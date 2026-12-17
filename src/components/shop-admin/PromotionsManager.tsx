@@ -89,8 +89,8 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
 
     if (!promo.is_active) return { label: "Inativa", color: "bg-muted text-muted-foreground" };
     if (now < start) return { label: "Agendada", color: "bg-blue-500 text-white" };
-    if (now > end) return { label: "Expirada", color: "bg-red-500 text-white" };
-    return { label: "Ativa", color: "bg-green-500 text-white" };
+    if (now > end) return { label: "Expirada", color: "bg-destructive/10 text-white" };
+    return { label: "Ativa", color: "bg-success/10 text-white" };
   }, []);
 
   if (isLoading) {
@@ -103,7 +103,7 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
         <h2 className="text-lg font-semibold">Promoções ({promotions?.length || 0})</h2>
         <Button onClick={handleCreate}>
           <Plus className="w-4 h-4 mr-2" />
-          Nova Promoção
+          Nova promoção
         </Button>
       </div>
 
@@ -129,11 +129,11 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
                   exit={{ opacity: 0, x: -20 }}
                   transition={{ delay: index * 0.02 }}
                 >
-                  <Card className="border-l-4 border-l-orange-500">
+                  <Card className="border-l-4 border-l-warning">
                     <CardContent className="py-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-white">
+                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-warning/10 to-destructive/10 flex items-center justify-center text-warning-strong">
                             <Zap className="w-5 h-5" />
                           </div>
                           <div>
@@ -164,13 +164,14 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <Button variant="ghost" size="sm" onClick={() => handleEdit(promo)}>
+                          <Button variant="ghost" size="sm" aria-label="Editar promoção" onClick={() => handleEdit(promo)}>
                             <Pencil className="w-4 h-4" />
                           </Button>
                           <Button
                             variant="ghost"
                             size="sm"
                             onClick={() => setDeleteConfirm(promo)}
+                            aria-label="Excluir promoção"
                             className="text-destructive hover:text-destructive"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -211,7 +212,7 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
               disabled={deletingPromoIds.has(deleteConfirm?.id || '')}
               className="bg-destructive text-destructive-foreground"
             >
-              {deletingPromoIds.has(deleteConfirm?.id || '') ? "Excluindo..." : "Excluir"}
+              {deletingPromoIds.has(deleteConfirm?.id || '') ? "Excluindo…" : "Excluir"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

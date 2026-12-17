@@ -84,7 +84,7 @@ export function CampaignNotificationPreferences() {
             {ROWS.map((row) => (
               <div key={row.key} className="rounded-lg border border-border/40 bg-card/40 p-3">
                 <div className="mb-2">
-                  <Label className="text-sm font-medium">{row.label}</Label>
+                  <span className="text-sm font-medium">{row.label}</span>
                   <p className="text-xs text-muted-foreground">{row.description}</p>
                 </div>
                 <div className="grid grid-cols-3 gap-2 sm:gap-3">
@@ -114,8 +114,8 @@ export function CampaignNotificationPreferences() {
                 </div>
               </div>
             ))}
-            <p className="pt-1 text-[11px] text-muted-foreground">
-              As RPCs <code>user_wants_in_app_notification</code>, <code>user_wants_push_notification</code> e{" "}
+            <p className="pt-1 text-caption text-muted-foreground">
+              As rPCs <code>user_wants_in_app_notification</code>, <code>user_wants_push_notification</code> e{" "}
               <code>user_wants_email_notification</code> respeitam estas preferências antes de qualquer envio.
             </p>
           </>

@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
 import { Users, Search, Filter, ChevronLeft, ChevronRight, Building2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,6 +19,7 @@ import {
   useAllUserRoles, useAssignRole, useRemoveRole, useAssignDepartment,
   useRemoveDepartmentMember, useAllTeamMembers, useBulkAssignRole,
   useBulkRemoveRole, useBulkAssignDepartment, useBulkRemoveFromDepartments,
+  type BulkActionResult,
 } from "@/hooks/useAdminUsers";
 import {
   roleConfig, AssignRoleDialog, AssignDeptDialog, RemoveRoleConfirm,
@@ -26,8 +27,11 @@ import {
 } from "./users";
 import { UserRow } from "./users/UserRow";
 import { BulkActionsBar } from "./users/BulkActionsBar";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const ITEMS_PER_PAGE = 10;
+/** Etapa 152: teto por lote para uma falha não derrubar uma alteração de 500 pessoas. */
+export const LIMITE_POR_LOTE = 200;
 
 export function UsersManager() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -94,33 +98,86 @@ export function UsersManager() {
     return matchesRole && matchesDept;
   });
 
+  const hasActiveFilters = debouncedSearchQuery.trim() !== "" || filterRole !== "all" || filterDepartment !== "all";
+  const handleClearFilters = () => { setSearchQuery(""); setFilterRole("all"); setFilterDepartment("all"); setCurrentPage(1); };
+
+  // Mudar filtro descarta seleção que o admin não enxerga mais (etapa 152).
+  // Só os filtros são dependência: reexecutar a cada render da lista travava a tela.
+  const idsDaListaFiltrada = filteredUsers.map((u) => u.id).join(",");
+  useEffect(() => {
+    const ids = new Set(idsDaListaFiltrada ? idsDaListaFiltrada.split(",") : []);
+    setSelectedUsers((prev) => prev.filter((id) => ids.has(id)));
+  }, [debouncedSearchQuery, filterRole, filterDepartment, idsDaListaFiltrada]);
+
   const totalPages = Math.ceil(filteredUsers.length / ITEMS_PER_PAGE);
   const paginatedUsers = filteredUsers.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
 
+  const idsDaPagina = paginatedUsers.map((u) => u.id);
+  const idsSelecionadosNaPagina = idsDaPagina.filter((id) => selectedUsers.includes(id));
+  const paginaTodaSelecionada = idsDaPagina.length > 0 && idsSelecionadosNaPagina.length === idsDaPagina.length;
+  const paginaParcial = idsSelecionadosNaPagina.length > 0 && !paginaTodaSelecionada;
+  const filtroInteiroSelecionado =
+    filteredUsers.length > 0 && filteredUsers.every((u) => selectedUsers.includes(u.id));
+
   const handleSelectAll = useCallback(() => {
-    setSelectedUsers(selectedUsers.length === paginatedUsers.length ? [] : paginatedUsers.map((u) => u.id));
-  }, [selectedUsers.length, paginatedUsers]);
+    setSelectedUsers((prev) => {
+      const marcados = idsDaPagina.filter((id) => prev.includes(id));
+      return marcados.length === idsDaPagina.length
+        ? prev.filter((id) => !idsDaPagina.includes(id))
+        : [...new Set([...prev, ...idsDaPagina])];
+    });
+  }, [idsDaPagina]);
+
+  const selecionarFiltroInteiro = useCallback(() => {
+    if (filteredUsers.length > LIMITE_POR_LOTE) {
+      toast.warning(
+        `Selecione no máximo ${LIMITE_POR_LOTE} por lote. Estreite o filtro para caber.`,
+      );
+      return;
+    }
+    setSelectedUsers(filteredUsers.map((u) => u.id));
+  }, [filteredUsers]);
 
   const handleSelectUser = useCallback((userId: string) => {
     setSelectedUsers((prev) => prev.includes(userId) ? prev.filter((id) => id !== userId) : [...prev, userId]);
   }, []);
 
+  // Etapa 153: lote com falha parcial mantém os falhos selecionados e oferece reenvio.
+  const [falhasDoLote, setFalhasDoLote] = useState<{ id: string; reason: string }[]>([]);
+
+  const relatarLote = (result: BulkActionResult, acao: string) => {
+    const { successful, failed, skipped, failedIds } = result;
+    const extras = skipped > 0 ? ` ${skipped} já estava${skipped === 1 ? "" : "m"} assim.` : "";
+    if (failed === 0) {
+      toast.success(`${acao}: ${successful} de ${result.total}.${extras}`);
+      setFalhasDoLote([]);
+      setSelectedUsers([]);
+      return;
+    }
+    toast.warning(`${acao}: ${successful} de ${result.total}.${extras}`, {
+      description: `${failed} não receberam${failed === 1 ? "" : "am"} a alteração. Ajuste a seleção e use "Tentar só os que falharam".`,
+      duration: 8000,
+    });
+    setFalhasDoLote(failedIds);
+    setSelectedUsers(failedIds.map((f) => f.id));
+  };
+
   const handleAssignRole = useCallback(async () => {
     if (!roleDialogUser) return;
     try {
       await assignRole.mutateAsync({ userId: roleDialogUser, role: selectedRole });
-      toast.success(`Role ${roleConfig[selectedRole].label} atribuído`);
+      toast.success("Perfil de acesso atribuído");
       setRoleDialogUser(null);
-    } catch { toast.error("Erro ao atribuir role"); }
+    } catch { toast.error("Não foi possível atribuir o perfil de acesso"); }
   }, [roleDialogUser, selectedRole, assignRole]);
 
   const handleRemoveRole = useCallback(async () => {
     if (!removeRoleConfirm) return;
     try {
       await removeRole.mutateAsync(removeRoleConfirm);
-      toast.success("Role removido");
+      toast.success("Perfil de acesso removido");
       setRemoveRoleConfirm(null);
-    } catch { toast.error("Erro ao remover role"); }
+    } catch { toast.error("Não foi possível remover o cargo de acesso"); }
   }, [removeRoleConfirm, removeRole]);
 
   const handleAssignDepartment = useCallback(async () => {
@@ -163,18 +220,18 @@ export function UsersManager() {
               <Input placeholder="Buscar por nome ou email..." value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }} className="pl-10" />
             </div>
             <Select value={filterRole} onValueChange={(v) => { setFilterRole(v); setCurrentPage(1); }}>
-              <SelectTrigger className="w-[150px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Role" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[150px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Cargo de acesso" /></SelectTrigger>
               <SelectContent>
-                <AllSelectItem label="Todos os Roles" />
+                <AllSelectItem label="Todos os cargos de acesso" />
                 <SelectItem value="admin">Admin</SelectItem>
                 <SelectItem value="manager">Gestor</SelectItem>
                 <SelectItem value="employee">Colaborador</SelectItem>
               </SelectContent>
             </Select>
             <Select value={filterDepartment} onValueChange={(v) => { setFilterDepartment(v); setCurrentPage(1); }}>
-              <SelectTrigger className="w-[180px]"><Building2 className="w-4 h-4 mr-2" /><SelectValue placeholder="Departamento" /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-[180px]"><Building2 className="w-4 h-4 mr-2" /><SelectValue placeholder="Departamento" /></SelectTrigger>
               <SelectContent>
-                <AllSelectItem label="Todos os Deptos" />
+                <AllSelectItem label="Todos os deptos" />
                 {departments?.map((dept) => (<SelectItem key={dept.id} value={dept.name}>{dept.name}</SelectItem>))}
               </SelectContent>
             </Select>
@@ -183,9 +240,48 @@ export function UsersManager() {
         </CardContent>
       </Card>
 
+      {idsSelecionadosNaPagina.length > 0 && !filtroInteiroSelecionado && filteredUsers.length > idsSelecionadosNaPagina.length && (
+        <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <span>
+            Selecionados {idsSelecionadosNaPagina.length} desta página · {selectedUsers.length} no total.
+          </span>
+          <Button variant="link" size="sm" className="h-auto p-0" onClick={selecionarFiltroInteiro}>
+            Selecionar os {filteredUsers.length} que batem com o filtro
+          </Button>
+        </div>
+      )}
+
+      {falhasDoLote.length > 0 && (
+        <div role="alert" className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">
+          <p className="font-medium text-foreground">
+            {falhasDoLote.length} alteração(ões) falharam — só elas seguem selecionadas.
+          </p>
+          <ul className="mt-1 list-disc pl-5 text-muted-foreground">
+            {falhasDoLote.slice(0, 5).map((falha) => {
+              const pessoa = (profiles || []).find((p) => p.id === falha.id);
+              return (
+                <li key={falha.id}>
+                  {pessoa?.display_name || pessoa?.email || falha.id}: {falha.reason}
+                </li>
+              );
+            })}
+          </ul>
+          <Button variant="link" size="sm" className="mt-1 h-auto p-0" onClick={() => setFalhasDoLote([])}>
+            Fechar
+          </Button>
+        </div>
+      )}
+
+      {selectedUsers.length > LIMITE_POR_LOTE && (
+        <p role="alert" className="text-sm text-destructive">
+          {selectedUsers.length} selecionados excede o limite de {LIMITE_POR_LOTE} por lote. Reduza a seleção.
+        </p>
+      )}
+
       {selectedUsers.length > 0 && (
         <BulkActionsBar
           selectedCount={selectedUsers.length}
+          limite={LIMITE_POR_LOTE}
           onClear={() => setSelectedUsers([])}
           onBulkAssignRole={() => setBulkRoleDialog(true)}
           onBulkAssignDept={() => setBulkDeptDialog(true)}
@@ -205,10 +301,14 @@ export function UsersManager() {
         <CardContent className="p-0">
           <div className="grid grid-cols-12 gap-4 p-4 border-b border-border bg-muted/30 text-sm font-medium text-muted-foreground">
             <div className="col-span-1 flex items-center">
-              <Checkbox checked={selectedUsers.length === paginatedUsers.length && paginatedUsers.length > 0} onCheckedChange={handleSelectAll} />
+              <Checkbox
+                checked={paginaTodaSelecionada ? true : paginaParcial ? "indeterminate" : false}
+                onCheckedChange={handleSelectAll}
+                aria-label="Selecionar página"
+              />
             </div>
             <div className="col-span-3">Usuário</div>
-            <div className="col-span-2">Roles</div>
+            <div className="col-span-2">Perfis de acesso</div>
             <div className="col-span-2">Departamentos</div>
             <div className="col-span-2">Stats</div>
             <div className="col-span-2 text-right">Ações</div>
@@ -243,10 +343,20 @@ export function UsersManager() {
             })}
           </AnimatePresence>
           {paginatedUsers.length === 0 && (
-            <div className="p-8 text-center text-muted-foreground">
-              <Users className="w-12 h-12 mx-auto mb-4 opacity-50" />
-              <p>Nenhum usuário encontrado</p>
-            </div>
+            hasActiveFilters ? (
+              <EmptyState
+                variant="no-results"
+                title="Nenhum colaborador com esses filtros"
+                description="Ajuste a busca, o perfil ou o departamento para ver mais pessoas."
+                action={{ label: "Limpar filtros", onClick: handleClearFilters }}
+              />
+            ) : (
+              <EmptyState
+                icon={Users}
+                title="Nenhum colaborador ainda"
+                description="Os colaboradores aparecem aqui assim que fizerem o primeiro acesso."
+              />
+            )
           )}
         </CardContent>
       </Card>
@@ -255,8 +365,8 @@ export function UsersManager() {
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">Página {currentPage} de {totalPages}</p>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1}><ChevronLeft className="w-4 h-4" /></Button>
-            <Button variant="outline" size="sm" onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages}><ChevronRight className="w-4 h-4" /></Button>
+            <Button variant="outline" size="sm" aria-label="Página anterior" onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1}><ChevronLeft className="w-4 h-4" /></Button>
+            <Button variant="outline" size="sm" aria-label="Próxima página" onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages}><ChevronRight className="w-4 h-4" /></Button>
           </div>
         </div>
       )}
@@ -264,10 +374,10 @@ export function UsersManager() {
       <AssignRoleDialog open={!!roleDialogUser} onClose={() => setRoleDialogUser(null)} selectedRole={selectedRole} onRoleChange={setSelectedRole} onAssign={handleAssignRole} isPending={assignRole.isPending} />
       <AssignDeptDialog open={!!deptDialogUser} onClose={() => setDeptDialogUser(null)} selectedDept={selectedDept} onDeptChange={setSelectedDept} departments={departments || []} onAssign={handleAssignDepartment} isPending={assignDepartment.isPending} />
       <RemoveRoleConfirm open={!!removeRoleConfirm} onClose={() => setRemoveRoleConfirm(null)} role={removeRoleConfirm?.role || null} onConfirm={handleRemoveRole} />
-      <BulkAssignRoleDialog open={bulkRoleDialog} onClose={() => setBulkRoleDialog(false)} selectedCount={selectedUsers.length} role={bulkRole} onRoleChange={setBulkRole} onAssign={async () => { try { const result = await bulkAssignRole.mutateAsync({ userIds: selectedUsers, role: bulkRole }); toast.success(`Role atribuído para ${result.successful} usuário(s)`); setBulkRoleDialog(false); setSelectedUsers([]); } catch { toast.error("Erro ao atribuir roles"); } }} isPending={bulkAssignRole.isPending} />
-      <BulkAssignDeptDialog open={bulkDeptDialog} onClose={() => setBulkDeptDialog(false)} selectedCount={selectedUsers.length} dept={bulkDept} onDeptChange={setBulkDept} departments={departments || []} onAssign={async () => { try { const result = await bulkAssignDepartment.mutateAsync({ userIds: selectedUsers, departmentId: bulkDept }); toast.success(`${result.successful} usuário(s) adicionado(s) ao departamento`); setBulkDeptDialog(false); setBulkDept(""); setSelectedUsers([]); } catch { toast.error("Erro ao adicionar ao departamento"); } }} isPending={bulkAssignDepartment.isPending} />
-      <BulkRemoveRoleConfirm open={!!bulkRemoveRoleConfirm} onClose={() => setBulkRemoveRoleConfirm(null)} role={bulkRemoveRoleConfirm} selectedCount={selectedUsers.length} onConfirm={async () => { if (!bulkRemoveRoleConfirm) return; try { const result = await bulkRemoveRole.mutateAsync({ userIds: selectedUsers, role: bulkRemoveRoleConfirm }); toast.success(`Role removido de ${result.successful} usuário(s)`); setBulkRemoveRoleConfirm(null); setSelectedUsers([]); } catch { toast.error("Erro ao remover roles"); } }} />
-      <BulkRemoveDeptsConfirm open={bulkRemoveDeptsConfirm} onClose={setBulkRemoveDeptsConfirm} selectedCount={selectedUsers.length} onConfirm={async () => { try { const result = await bulkRemoveFromDepartments.mutateAsync(selectedUsers); toast.success(`${result.successful} usuário(s) removido(s) dos departamentos`); setBulkRemoveDeptsConfirm(false); setSelectedUsers([]); } catch { toast.error("Erro ao remover dos departamentos"); } }} />
+      <BulkAssignRoleDialog open={bulkRoleDialog} onClose={() => setBulkRoleDialog(false)} selectedCount={selectedUsers.length} role={bulkRole} onRoleChange={setBulkRole} onAssign={async () => { try { const result = await bulkAssignRole.mutateAsync({ userIds: selectedUsers, role: bulkRole }); setBulkRoleDialog(false); relatarLote(result, "Perfil de acesso atribuído"); } catch { toast.error("Não foi possível atribuir os perfis de acesso"); } }} isPending={bulkAssignRole.isPending} />
+      <BulkAssignDeptDialog open={bulkDeptDialog} onClose={() => setBulkDeptDialog(false)} selectedCount={selectedUsers.length} dept={bulkDept} onDeptChange={setBulkDept} departments={departments || []} onAssign={async () => { try { const result = await bulkAssignDepartment.mutateAsync({ userIds: selectedUsers, departmentId: bulkDept }); setBulkDeptDialog(false); setBulkDept(""); relatarLote(result, "Adicionados ao departamento"); } catch { toast.error("Erro ao adicionar ao departamento"); } }} isPending={bulkAssignDepartment.isPending} />
+      <BulkRemoveRoleConfirm open={!!bulkRemoveRoleConfirm} onClose={() => setBulkRemoveRoleConfirm(null)} role={bulkRemoveRoleConfirm} selectedCount={selectedUsers.length} onConfirm={async () => { if (!bulkRemoveRoleConfirm) return; try { const result = await bulkRemoveRole.mutateAsync({ userIds: selectedUsers, role: bulkRemoveRoleConfirm }); setBulkRemoveRoleConfirm(null); relatarLote(result, "Perfil de acesso removido"); } catch { toast.error("Não foi possível remover os perfis de acesso"); } }} />
+      <BulkRemoveDeptsConfirm open={bulkRemoveDeptsConfirm} onClose={setBulkRemoveDeptsConfirm} selectedCount={selectedUsers.length} onConfirm={async () => { try { const result = await bulkRemoveFromDepartments.mutateAsync(selectedUsers); setBulkRemoveDeptsConfirm(false); relatarLote(result, "Removidos dos departamentos"); } catch { toast.error("Erro ao remover dos departamentos"); } }} />
     </div>
   );
 }

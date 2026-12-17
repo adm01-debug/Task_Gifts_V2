@@ -5,6 +5,8 @@
 
 import { useEffect, memo } from 'react';
 import { useLocation } from 'react-router-dom';
+import { tituloDaRota } from '@/lib/routes';
+import { atualizarAnuncioDeRota } from '@/lib/anuncioDeRota';
 
 interface SEOHeadProps {
   title?: string;
@@ -17,7 +19,6 @@ interface SEOHeadProps {
   jsonLd?: Record<string, unknown>;
 }
 
-const DEFAULT_TITLE = 'Task Gifts - Gamificação Corporativa';
 const DEFAULT_DESCRIPTION = 'Plataforma de gamificação e treinamento corporativo. Engaje sua equipe com quests, conquistas, ligas e recompensas.';
 const DEFAULT_KEYWORDS = [
   'gamificação',
@@ -35,8 +36,16 @@ const DEFAULT_KEYWORDS = [
   'leaderboard',
   'ranking',
 ];
-const BASE_URL = 'https://taskgifts.app';
-const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`;
+/**
+ * Domínio real de produção (único em `vercel domains` do projeto task-gifts-v2).
+ * O index.html apontava para taskgifts.promobrindes.com.br e este arquivo para
+ * taskgifts.app: nenhum dos dois serve o app, então canonical e og:url levavam
+ * a lugar nenhum. Quando o domínio próprio entrar, troque aqui e nas tags
+ * estáticas de index.html.
+ */
+const BASE_URL = 'https://task-gifts-v2.vercel.app';
+/** public/og-image.jpg — o .png referenciado antes não existe no repo. */
+const DEFAULT_IMAGE = `${BASE_URL}/og-image.jpg`;
 
 /**
  * Updates document head meta tags dynamically
@@ -47,22 +56,28 @@ export const SEOHead = memo(function SEOHead({
   keywords = DEFAULT_KEYWORDS,
   image = DEFAULT_IMAGE,
   type = 'website',
-  noindex = false,
+  // Plataforma corporativa interna: o padrão é NÃO indexar. Antes toda página
+  // autenticada saía com "index, follow", oferecendo título e descrição das
+  // telas internas aos buscadores.
+  noindex = true,
   canonical,
   jsonLd,
 }: SEOHeadProps) {
   const location = useLocation();
   
-  const fullTitle = title 
-    ? `${title} | Task Gifts` 
-    : DEFAULT_TITLE;
+  // Título da aba: documento único do useRouteTitle. Aqui o título da página
+  // só é usado no og:title/twitter:title (compartilhamento), para as duas
+  // fontes não brigarem pelo mesmo `document.title` com separadores diferentes.
+  const fullTitle = tituloDaRota(location.pathname, title);
   
   const currentUrl = canonical || `${BASE_URL}${location.pathname}`;
 
+  // Paginas fora do PageShell (44 delas) anunciam o titulo por aqui.
   useEffect(() => {
-    // Update title
-    document.title = fullTitle;
+    atualizarAnuncioDeRota(title);
+  }, [title]);
 
+  useEffect(() => {
     // Helper to update or create meta tag
     const updateMeta = (name: string, content: string, property = false) => {
       const selector = property 
@@ -91,6 +106,9 @@ export const SEOHead = memo(function SEOHead({
     updateMeta('og:title', fullTitle, true);
     updateMeta('og:description', description, true);
     updateMeta('og:image', image, true);
+    updateMeta('og:image:width', '1200', true);
+    updateMeta('og:image:height', '630', true);
+    updateMeta('og:image:alt', 'Task Gifts — plataforma de gamificação corporativa', true);
     updateMeta('og:url', currentUrl, true);
     updateMeta('og:type', type, true);
     updateMeta('og:site_name', 'Task Gifts', true);
@@ -101,6 +119,7 @@ export const SEOHead = memo(function SEOHead({
     updateMeta('twitter:title', fullTitle);
     updateMeta('twitter:description', description);
     updateMeta('twitter:image', image);
+    updateMeta('twitter:image:alt', 'Task Gifts — plataforma de gamificação corporativa');
 
     // Update canonical link
     let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;

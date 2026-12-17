@@ -1,5 +1,5 @@
 /**
- * Exportação auditável do Hall da Fama do Chefão.
+ * Exportação auditável do Hall da fama do Chefão.
  *
  * Premissas explícitas:
  * - a exportação reflete EXATAMENTE as batalhas concluídas do escopo pedido

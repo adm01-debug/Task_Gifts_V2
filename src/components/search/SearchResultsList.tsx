@@ -1,4 +1,4 @@
-import { Search, BookOpen, Target, User, Zap, Clock, Award, History, X } from "lucide-react";
+﻿import { Search, BookOpen, Target, User, Zap, Clock, Award, History, LayoutGrid, Gift, CornerDownLeft } from "lucide-react";
 import {
   CommandEmpty,
   CommandGroup,
@@ -12,6 +12,9 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getHighlightSegments } from "@/hooks/useFuseSearch";
 import { getDifficultyColor, type CategoryFilter } from "./SearchFilters";
+import { CloseButton } from "@/components/ui/close-button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { SUGESTOES_DO_VAZIO } from "./destinosDaBusca";
 
 interface RecentSearch {
   id: string;
@@ -59,6 +62,16 @@ interface SearchResultsListProps {
   questSearchResults: Array<{ item: { id: string; title: string; icon?: string; difficulty: string; xp_reward: number }; matches?: Array<{ key?: string; indices?: readonly [number, number][] }> }>;
   userSearchResults: Array<{ item: { id: string; display_name: string | null; email: string | null; avatar_url: string | null; level: number; xp: number }; matches?: Array<{ key?: string; indices?: readonly [number, number][] }> }>;
   handleSelect: (type: string, id: string, label: string, icon: string) => void;
+  /** Etapa 173: telas e acoes filtradas pelo papel, recompensas e trilhas por prefixo. */
+  telaSearchResults?: Array<{ item: { id: string; label: string; route: string }; matches?: Array<{ key?: string; indices?: readonly [number, number][] }> }>;
+  acaoSearchResults?: Array<{ item: { id: string; label: string; icon: string; route: string }; matches?: Array<{ key?: string; indices?: readonly [number, number][] }> }>;
+  recompensaSearchResults?: Array<{ item: { id: string; name: string; price_coins: number }; matches?: Array<{ key?: string; indices?: readonly [number, number][] }> }>;
+  onTelaSelect?: (rota: string, label: string) => void;
+  onAcaoSelect?: (acao: { id: string; label: string; icon: string; route: string }) => void;
+  onRecompensaSelect?: (recompensa: { id: string; name: string; price_coins: number }) => void;
+  /** Etapa 172: carregando / falha de rede / nenhum resultado para o termo. */
+  estadoDaBusca?: { tipo: "carregando" | "erro" | "vazio" | "resultados"; refazer?: () => void };
+  termoBuscado?: string;
 }
 
 export function SearchResultsList({
@@ -75,25 +88,70 @@ export function SearchResultsList({
   questSearchResults,
   userSearchResults,
   handleSelect,
+  estadoDaBusca,
+  termoBuscado,
+  telaSearchResults = [],
+  acaoSearchResults = [],
+  recompensaSearchResults = [],
+  onTelaSelect,
+  onAcaoSelect,
+  onRecompensaSelect,
 }: SearchResultsListProps) {
   return (
     <CommandList>
       <CommandEmpty>
-        <div className="flex flex-col items-center gap-2 py-4">
-          <Search className="w-8 h-8 text-muted-foreground/50" />
-          <p className="text-muted-foreground">Nenhum resultado encontrado.</p>
-          {hasActiveFilters && (
-            <Button variant="link" size="sm" onClick={clearFilters} className="text-xs">Limpar filtros</Button>
-          )}
-        </div>
+        {estadoDaBusca?.tipo === "carregando" ? (
+          <EmptyState
+            compact
+            variant="no-data"
+            icon={Search}
+            title="Carregandoâ€¦"
+            description="Buscando trilhas, quests e pessoas."
+          />
+        ) : estadoDaBusca?.tipo === "erro" ? (
+          <EmptyState
+            compact
+            variant="error"
+            icon={Search}
+            title="Não foi possível buscar"
+            description="Verifique sua conexão e tente de novo."
+            action={{ label: "Tentar de novo", onClick: () => estadoDaBusca.refazer?.() }}
+          />
+        ) : estadoDaBusca?.tipo === "vazio" && termoBuscado ? (
+          <EmptyState
+            compact
+            variant="no-results"
+            icon={Search}
+            title={`Nenhum resultado para "${termoBuscado}"`}
+            description="Tente outro termo ou veja as ações rápidas abaixo."
+            action={hasActiveFilters ? { label: "Limpar filtros", onClick: clearFilters } : undefined}
+          />
+        ) : (
+          <div className="py-6 px-4 text-center">
+            <Search className="w-6 h-6 mx-auto text-muted-foreground" aria-hidden="true" />
+            <p className="mt-2 text-sm font-medium">Nenhum resultado nesta busca</p>
+            <p className="mt-1 text-xs text-muted-foreground">Tente outra palavra ou comece pelo escopo:</p>
+            <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+              {SUGESTOES_DO_VAZIO.map((sugestao) => (
+                <Badge key={sugestao.exemplo} variant="secondary" className="font-mono text-caption">
+                  {sugestao.exemplo}
+                  <span className="ml-1 font-sans text-muted-foreground">{sugestao.rotulo}</span>
+                </Badge>
+              ))}
+            </div>
+            {hasActiveFilters && (
+              <Button variant="ghost" size="sm" onClick={clearFilters} className="mt-3">Limpar filtros</Button>
+            )}
+          </div>
+        )}
       </CommandEmpty>
 
       {recentSearches.length > 0 && categoryFilter === "all" && (
         <>
           <CommandGroup heading={
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5"><History className="w-3 h-3" />Buscas Recentes</span>
-              <Button variant="ghost" size="sm" onClick={handleClearAllRecent} className="h-5 px-1.5 text-[10px] text-muted-foreground hover:text-foreground">Limpar tudo</Button>
+              <span className="flex items-center gap-1.5"><History className="w-3 h-3" />Buscas recentes</span>
+              <Button variant="ghost" size="sm" onClick={handleClearAllRecent} className="h-5 px-1.5 text-caption text-muted-foreground hover:text-foreground">Limpar tudo</Button>
             </div>
           }>
             {recentSearches.map((recent) => (
@@ -103,7 +161,7 @@ export function SearchResultsList({
                   <p className="font-medium truncate">{recent.label}</p>
                   <div className="flex items-center gap-1.5 text-xs text-muted-foreground">{getTypeIcon(recent.type)}<span className="capitalize">{recent.type === "action" ? "Ação rápida" : recent.type}</span></div>
                 </div>
-                <Button variant="ghost" size="sm" onClick={(e) => handleRemoveRecent(e, recent.id, recent.type)} className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity"><X className="w-3 h-3" /></Button>
+                <CloseButton label="Remover dos recentes" iconClassName="size-3.5" onClick={(e) => handleRemoveRecent(e, recent.id, recent.type)} className="size-7 opacity-60 group-hover:opacity-100" />
               </CommandItem>
             ))}
           </CommandGroup>
@@ -113,7 +171,7 @@ export function SearchResultsList({
 
       {categoryFilter === "all" && (
         <>
-          <CommandGroup heading="Ações Rápidas">
+          <CommandGroup heading="Ações rápidas">
             {quickActions.map((action) => (
               <CommandItem key={action.label} onSelect={() => handleQuickAction(action)} className="flex items-center gap-3 cursor-pointer">
                 <span className="text-lg">{action.icon}</span>
@@ -125,15 +183,79 @@ export function SearchResultsList({
         </>
       )}
 
+      {/* Etapa 173: telas do manifesto, ja' filtradas pelo papel de quem busca. */}
+      {telaSearchResults.length > 0 && (
+        <>
+          <CommandGroup heading={<span className="flex items-center gap-1.5"><LayoutGrid className="w-3 h-3" />Telas</span>}>
+            {telaSearchResults.map((result) => {
+              const tela = result.item;
+              const match = result.matches?.find(m => m.key === "label");
+              return (
+                <CommandItem key={tela.id} onSelect={() => onTelaSelect?.(tela.route, tela.label)} className="flex items-center gap-3 cursor-pointer">
+                  <div className="w-8 h-8 rounded-lg bg-muted/60 flex items-center justify-center"><LayoutGrid className="w-4 h-4 text-muted-foreground" /></div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium truncate"><HighlightText text={tela.label} indices={match?.indices as [number, number][] | undefined} /></p>
+                    <p className="text-xs text-muted-foreground truncate">{tela.route}</p>
+                  </div>
+                  <CornerDownLeft className="w-3.5 h-3.5 text-muted-foreground" />
+                </CommandItem>
+              );
+            })}
+          </CommandGroup>
+          <CommandSeparator />
+        </>
+      )}
+
+      {acaoSearchResults.length > 0 && (
+        <>
+          <CommandGroup heading={<span className="flex items-center gap-1.5"><Zap className="w-3 h-3" />Ações</span>}>
+            {acaoSearchResults.map((result) => {
+              const acao = result.item;
+              const match = result.matches?.find(m => m.key === "label");
+              return (
+                <CommandItem key={acao.id} onSelect={() => onAcaoSelect?.(acao)} className="flex items-center gap-3 cursor-pointer">
+                  <span className="text-lg">{acao.icon}</span>
+                  <span className="flex-1"><HighlightText text={acao.label} indices={match?.indices as [number, number][] | undefined} /></span>
+                  <CornerDownLeft className="w-3.5 h-3.5 text-muted-foreground" />
+                </CommandItem>
+              );
+            })}
+          </CommandGroup>
+          <CommandSeparator />
+        </>
+      )}
+
+      {recompensaSearchResults.length > 0 && (
+        <>
+          <CommandGroup heading={<span className="flex items-center gap-1.5"><Gift className="w-3 h-3" />Loja</span>}>
+            {recompensaSearchResults.map((result) => {
+              const recompensa = result.item;
+              const match = result.matches?.find(m => m.key === "name");
+              return (
+                <CommandItem key={recompensa.id} onSelect={() => onRecompensaSelect?.(recompensa)} className="flex items-center gap-3 cursor-pointer">
+                  <div className="w-8 h-8 rounded-lg bg-warning/10 flex items-center justify-center"><Gift className="w-4 h-4 text-warning-strong" /></div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium truncate"><HighlightText text={recompensa.name} indices={match?.indices as [number, number][] | undefined} /></p>
+                    <p className="text-xs text-muted-foreground">{recompensa.price_coins} moedas</p>
+                  </div>
+                  <CornerDownLeft className="w-3.5 h-3.5 text-muted-foreground" />
+                </CommandItem>
+              );
+            })}
+          </CommandGroup>
+          <CommandSeparator />
+        </>
+      )}
+
       {(categoryFilter === "all" || categoryFilter === "trails") && trailSearchResults.length > 0 && (
         <>
-          <CommandGroup heading="Trilhas de Aprendizado">
+          <CommandGroup heading="Trilhas de aprendizado">
             {trailSearchResults.map((result) => {
               const trail = result.item;
               const titleMatch = result.matches?.find(m => m.key === 'title');
               return (
-                <CommandItem key={trail.id} onSelect={() => handleSelect("trail", trail.id, trail.title, trail.icon || "📚")} className="flex items-center gap-3 cursor-pointer">
-                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center"><span className="text-sm">{trail.icon || "📚"}</span></div>
+                <CommandItem key={trail.id} onSelect={() => handleSelect("trail", trail.id, trail.title, trail.icon || "ðŸ“š")} className="flex items-center gap-3 cursor-pointer">
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center"><span className="text-sm">{trail.icon || "ðŸ“š"}</span></div>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate"><HighlightText text={trail.title} indices={titleMatch?.indices as [number, number][] | undefined} /></p>
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -157,12 +279,12 @@ export function SearchResultsList({
               const quest = result.item;
               const titleMatch = result.matches?.find(m => m.key === 'title');
               return (
-                <CommandItem key={quest.id} onSelect={() => handleSelect("quest", quest.id, quest.title, quest.icon || "🎯")} className="flex items-center gap-3 cursor-pointer">
-                  <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center"><span className="text-sm">{quest.icon || "🎯"}</span></div>
+                <CommandItem key={quest.id} onSelect={() => handleSelect("quest", quest.id, quest.title, quest.icon || "ðŸŽ¯")} className="flex items-center gap-3 cursor-pointer">
+                  <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center"><span className="text-sm">{quest.icon || "ðŸŽ¯"}</span></div>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate"><HighlightText text={quest.title} indices={titleMatch?.indices as [number, number][] | undefined} /></p>
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <Badge variant="secondary" className={cn("text-[10px] px-1.5 py-0", getDifficultyColor(quest.difficulty))}>{quest.difficulty}</Badge>
+                      <Badge variant="secondary" className={cn("text-caption px-1.5 py-0", getDifficultyColor(quest.difficulty))}>{quest.difficulty}</Badge>
                       <span className="flex items-center gap-1 text-primary"><Zap className="w-3 h-3" />{quest.xp_reward} XP</span>
                     </div>
                   </div>

@@ -1,12 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { autoChallengesService, AutoChallenge } from "@/services/autoChallengesService";
 import { useAuth } from "./useAuth";
-import { useToast } from "./use-toast";
+import { toast } from "@/components/ui/sonner";
 import { profilesService } from "@/services/profilesService";
 
 export function useAutoChallenges() {
   const { user } = useAuth();
-  const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const challengesQuery = useQuery({
@@ -24,7 +23,7 @@ export function useAutoChallenges() {
       type: AutoChallenge["type"];
       increment?: number;
     }) => {
-      if (!user?.id) throw new Error("No user");
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return autoChallengesService.updateChallengeProgress(user.id, type, increment);
     },
     onSuccess: async (result) => {
@@ -33,9 +32,10 @@ export function useAutoChallenges() {
         await profilesService.addXp(
           user.id,
           result.challenge.xp_reward,
-          `Desafio: ${result.challenge.title}`
+          `Desafio: ${result.challenge.title}`,
+          { kind: 'challenge', sourceId: result.challenge.id }
         );
-        await profilesService.addCoins(user.id, result.challenge.coin_reward);
+        await profilesService.addCoins(user.id, result.challenge.coin_reward, { kind: 'challenge', sourceId: result.challenge.id });
 
         toast({
           title: `🎉 Desafio Completado!`,
@@ -43,7 +43,7 @@ export function useAutoChallenges() {
         });
 
         // Invalidate profile queries
-        queryClient.invalidateQueries({ queryKey: ["profile"] });
+        queryClient.invalidateQueries({ queryKey: ["profiles"] });
       }
       queryClient.invalidateQueries({ queryKey: ["auto-challenges"] });
     },
@@ -51,7 +51,7 @@ export function useAutoChallenges() {
 
   const resetChallengesMutation = useMutation({
     mutationFn: async () => {
-      if (!user?.id) throw new Error("No user");
+      if (!user?.id) throw new Error("Sessão expirada. Entre novamente para continuar.");
       autoChallengesService.resetChallenges(user.id);
     },
     onSuccess: () => {

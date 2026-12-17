@@ -1,5 +1,5 @@
 /**
- * Motor de integridade e detecção de anomalias da Pergunta do Dia (Wager).
+ * Motor de integridade e detecção de anomalias da Pergunta do dia (Wager).
  *
  * Por que existe: a mecânica de aposta movimenta moedas reais da economia
  * interna. Sem vigilância estatística, conluio (respostas vazadas), contas

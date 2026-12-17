@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, KeyRound, RotateCw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -29,6 +29,8 @@ import {
   type ExternalApiKeySummary,
   type IssuedApiCredential,
 } from "@/services/apiKeysService";
+import { EmptyState } from "@/components/ui/empty-state";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 function formatDate(value: string | null): string {
   if (!value) return "—";
@@ -38,10 +40,9 @@ function formatDate(value: string | null): string {
 export default function ApiKeysAdmin() {
   const queryClient = useQueryClient();
   const [issued, setIssued] = useState<IssuedApiCredential | null>(null);
-
-  useEffect(() => {
-    document.title = "Chaves de API — Administração";
-  }, []);
+  // Revogar e rotacionar derrubam a integracao na hora e nao tem volta: cada um pede confirmacao.
+  const [revogar, setRevogar] = useState<ExternalApiKeySummary | null>(null);
+  const [rotacionar, setRotacionar] = useState<ExternalApiKeySummary | null>(null);
 
   const { data, isLoading, error } = useQuery<ExternalApiKeySummary[]>({
     queryKey: ["external-api-keys"],
@@ -59,7 +60,7 @@ export default function ApiKeysAdmin() {
     onSuccess: (credential) => {
       invalidate();
       setIssued(credential);
-      toast.success("Segredo rotacionado. Atualize a integração.");
+      toast.success("Segredo rotacionado. atualize a integração.");
     },
     onError: (err: unknown) =>
       toast.error(err instanceof Error ? err.message : "Falha ao rotacionar o segredo."),
@@ -86,20 +87,14 @@ export default function ApiKeysAdmin() {
   });
 
   return (
-    <PageShell title="Chaves de API" backFallback="/admin">
+    <PageShell
+      title="Chaves de API"
+      subtitle="Credenciais de integrações externas — segredos armazenados apenas como hash"
+      icon={<KeyRound className="h-6 w-6" />}
+      backFallback="/admin"
+    >
       <div className="mx-auto max-w-7xl space-y-6 p-4 pb-24 md:p-6 lg:p-8">
         <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-primary/10 p-2">
-              <KeyRound className="h-6 w-6 text-primary" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold">Chaves de API</h1>
-              <p className="text-muted-foreground">
-                Credenciais de integrações externas — segredos armazenados apenas como hash
-              </p>
-            </div>
-          </div>
           <CreateApiKeyDialog onIssued={setIssued} />
         </header>
 
@@ -141,9 +136,12 @@ export default function ApiKeysAdmin() {
             )}
 
             {!isLoading && !error && keys.length === 0 && (
-              <p className="py-8 text-center text-muted-foreground">
-                Nenhuma chave de API cadastrada.
-              </p>
+              <EmptyState
+                compact
+                icon={KeyRound}
+                title="Nenhuma chave de API ainda"
+                description="Crie uma chave para integrar sistemas externos ao seu ambiente."
+              />
             )}
 
             {!isLoading && !error && keys.length > 0 && (
@@ -207,7 +205,7 @@ export default function ApiKeysAdmin() {
                                 size="sm"
                                 variant="outline"
                                 disabled={rotateMutation.isPending}
-                                onClick={() => rotateMutation.mutate(key.id)}
+                                onClick={() => setRotacionar(key)}
                               >
                                 <RotateCw className="mr-1 h-4 w-4" />
                                 Rotacionar
@@ -217,7 +215,7 @@ export default function ApiKeysAdmin() {
                                 variant="ghost"
                                 aria-label={`Remover chave ${key.name}`}
                                 disabled={deleteMutation.isPending}
-                                onClick={() => deleteMutation.mutate(key.id)}
+                                onClick={() => setRevogar(key)}
                               >
                                 <Trash2 className="h-4 w-4 text-destructive" />
                               </Button>
@@ -233,6 +231,36 @@ export default function ApiKeysAdmin() {
           </CardContent>
         </Card>
       </div>
+
+      <ConfirmDialog
+        open={!!revogar}
+        onOpenChange={(aberto) => { if (!aberto) setRevogar(null); }}
+        variant="danger"
+        title={`Revogar a chave "${revogar?.name ?? ""}"?`}
+        description={`Integrações que usam esta chave param de funcionar imediatamente e o segredo não pode ser recuperado. Último uso: ${formatDate(revogar?.last_used_at ?? null)}. Para suspender temporariamente, use o interruptor "Ativa" na linha da chave.`}
+        confirmText="Revogar chave"
+        cancelText="Manter chave"
+        loading={deleteMutation.isPending}
+        onConfirm={() => {
+          if (revogar) deleteMutation.mutate(revogar.id);
+          setRevogar(null);
+        }}
+      />
+
+      <ConfirmDialog
+        open={!!rotacionar}
+        onOpenChange={(aberto) => { if (!aberto) setRotacionar(null); }}
+        variant="warning"
+        title={`Rotacionar o segredo de "${rotacionar?.name ?? ""}"?`}
+        description="O segredo atual deixa de valer na hora. A integração só volta a funcionar depois que você atualizar o segredo com o valor novo, que aparece uma única vez."
+        confirmText="Rotacionar segredo"
+        cancelText="Cancelar"
+        loading={rotateMutation.isPending}
+        onConfirm={() => {
+          if (rotacionar) rotateMutation.mutate(rotacionar.id);
+          setRotacionar(null);
+        }}
+      />
 
       <IssuedCredentialDialog credential={issued} onClose={() => setIssued(null)} />
     </PageShell>

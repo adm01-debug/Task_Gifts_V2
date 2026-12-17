@@ -4,6 +4,18 @@ Regras do dono para qualquer agente de IA; vencem `docs/estado/`, `ESTADO_ATUAL.
 relatórios da raiz (histórico). Detalhe em `docs/agentes/<tema>.md`; divergiu da realidade → corrija
 no mesmo PR do fix. Responda sempre em PT-BR.
 
+## Onde fica o código nesta máquina (regra do dono)
+
+- Clone oficial: `~/projetos/Task_Gifts_V2`. **Não trabalhe nele**: pode ser espelho da `main`, sobrescrito por rotina automática.
+- Trabalho local: **worktree em `~/projetos/_worktrees/Task_Gifts_V2/<nome-curto>`**:
+  `git -C ~/projetos/Task_Gifts_V2 worktree add ~/projetos/_worktrees/Task_Gifts_V2/<nome> -b <branch> origin/main`
+- **Proibido** criar clone ou worktree em `/tmp` (some no reboot), `~/` solto, `~/work`, `~/tmp`,
+  `~/hermes-workspaces`, `C:\`, `C:\Temp`, `D:\` ou dentro de pastas de app (`.copilot`, `.codex`).
+  Pasta fora do lugar se perde ou faz outro agente refazer o trabalho. No Claude Code um hook recusa
+  esses comandos; um vigia diário resgata para o repo oficial o que ficar fora do lugar.
+- Ao terminar: push da branch, PR e `git worktree remove <pasta>`. Não deixe commit só local.
+- Sessão de nuvem (cada sessão com o próprio clone) não usa esta máquina: branch nova basta.
+
 Sistema: **Plataforma de gamificação e engajamento corporativo — Promo Brindes**.
 Repo `adm01-debug/Task_Gifts_V2`, branch `main`, **público**. Produção: https://task-gifts-v2.vercel.app
 
@@ -80,9 +92,11 @@ Repo `adm01-debug/Task_Gifts_V2`, branch `main`, **público**. Produção: https
 ## Banco — ler `docs/agentes/banco.md` antes de SQL, migration ou deploy
 - **Em uso (produção): `eidsaqymojyuhprobfpn`** — é o que o app lê em `VITE_SUPABASE_URL` e o que o MCP
   `supabase` do `.mcp.json` alcança. `supabase/config.toml:1` está alinhado com produção (corrigido no PR #33).
-- SQL pelo MCP **`supabase`** (gateway em `.mcp.json`) — tem acesso total (DDL e DML). **Não existe
-  `supabase_migrations.schema_migrations`:** as migrations de `supabase/migrations/` não estão rastreadas,
-  então o ledger não serve de verdade — o estado real do banco é a verdade (`pg_get_functiondef`,
+- SQL pelo MCP **`supabase`** (gateway em `.mcp.json`) — tem acesso total (DDL e DML). O ledger
+  `supabase_migrations.schema_migrations` **existe** e fecha com o repo (282 versões para 282 arquivos,
+  0 fora do padrão — medido em 2026-11-24T18:00Z, ver `docs/agentes/banco.md`), mas ele só prova que a
+  versão foi **marcada** como aplicada, não que o SQL de cada arquivo rodou: o estado real é a verdade
+  (`pg_get_functiondef`,
   `pg_policies`, `information_schema`).
 - MCPs de nome parecido disponíveis na sessão que **não são deste projeto** (confira qual carregou):
   `pgxfvjmuubtbowutlide` ("SUPABASE - GESTÃO DE CLIENTES", CRM) e `doufsxqlfjyuvxuezpln`
@@ -90,16 +104,19 @@ Repo `adm01-debug/Task_Gifts_V2`, branch `main`, **público**. Produção: https
 - Diagnóstico = produção só leitura; teste de comportamento de banco = Postgres descartável. DDL só pelo
   fluxo de `banco.md` (arquivo em `supabase/migrations/` → PR → merge → deploy do código → apply; nunca de
   branch aberta). Migration idempotente (`IF NOT EXISTS` / `ON CONFLICT`). Destrutivo, segredos e rotação:
-  só com o dono.
+  só com o dono. **Única exceção:** quando o dono autoriza aplicar em produção com a PR aberta como registro
+  (regra 8 do fluxo dele) — autorização explícita, sempre registrada na tabela de situações do `banco.md`.
 
 ## Serviços
 - **Edge Functions (Supabase)** — ler `docs/agentes/edge-functions.md` ao mexer em qualquer função de
-  `supabase/functions/`. 37 funções (cada uma com `index.ts`) + `_shared`. **Não há workflow de deploy**: é `supabase functions deploy`
-  manual. `supabase/config.toml` só desliga JWT em `migrate-helper` — toda outra função exige JWT do app,
+  `supabase/functions/`. 37 funções (cada uma com `index.ts`) + `_shared`. **Há workflow de deploy**:
+  `.github/workflows/deploy-edge-functions.yml` publica no push da `main` **depois** de o `deno.yml` passar
+  e de o job `quality` do CI ficar verde no mesmo commit (`workflow_run` + espera dos check-runs, CLI fixada
+  em 3.5.0); manual é `supabase functions deploy <nome>`. `supabase/config.toml` só desliga JWT em `migrate-helper` — toda outra função exige JWT do app,
   o que torna webhook externo (Bitrix24, `external-*`) inalcançável. O front só chama função listada em
   `VITE_DEPLOYED_EDGE_FUNCTIONS` (`src/lib/edgeAvailability.ts`).
 - **Vercel** — ler `docs/agentes/vercel-deploy.md` ao confirmar deploy ou mexer em env/domínio. Projeto
-  `task-gifts-v2`, team `juca` (`juca1`). Merge em `main` = deploy do front. SPA pura (`vercel.json` reescreve
+  `task-gifts-v2`, team `juca` (`promo-brindes-2027`). Merge em `main` = deploy do front. SPA pura (`vercel.json` reescreve
   tudo para `/index.html`): **não há serverless**, logo nenhum segredo de servidor deveria existir lá —
   e existem (ver o doc). `VITE_*` entra no bundle e é público.
 - **GitHub/CI** — ler `docs/agentes/github-ci.md` ao mexer em settings, branch protection ou
@@ -121,8 +138,9 @@ Repo `adm01-debug/Task_Gifts_V2`, branch `main`, **público**. Produção: https
 - **`bun run typecheck` verifica app e configuração Vite** com `-p tsconfig.app.json` e
   `-p tsconfig.node.json`, sem emitir arquivos. Preserve os projetos explícitos: `tsconfig.json` tem
   `"files": []` + `references`, e `tsc --noEmit` sozinho não segue essas referências.
-- `postinstall` roda `scripts/patch-recharts.cjs`, que **muta `node_modules`** (silencia um `console.warn`
-  do recharts); cache de CI que restaura `node_modules` sem rodar `postinstall` perde o patch.
+- **Não existe `postinstall`.** O antigo `scripts/patch-recharts.cjs` (mutava `node_modules` para calar um
+  `console.warn` do recharts) foi removido: o anchor não existe mais no recharts 3.11 e a mutação nunca
+  aplicava. Não reintroduza patch de `node_modules`.
 - Hooks do husky: `pre-commit` (`npx lint-staged` → `eslint --fix` + `vitest related` nos `.ts/.tsx`,
   `prettier --write` nos `.json`), `commit-msg` (`scripts/ci/commit-msg-lint.mjs`).
 - Guarda do CI que você pode rodar antes do PR: `node scripts/ci/check-claude-md-integrity.mjs` (GA02 — se

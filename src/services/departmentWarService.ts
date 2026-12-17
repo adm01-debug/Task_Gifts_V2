@@ -20,6 +20,10 @@ export interface DepartmentWar {
   placement_shares: number[];
   per_member_coins_cap: number;
   settled_at: string | null;
+  /** Metricas que pontuaram na guerra, quando a listagem as traz. */
+  metrics?: DepartmentWarMetric[];
+  /** Placar por departamento, quando a listagem o traz. */
+  standings?: WarStanding[];
 }
 
 export interface DepartmentWarMetric {

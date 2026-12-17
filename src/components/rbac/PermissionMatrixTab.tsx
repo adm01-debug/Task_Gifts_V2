@@ -2,8 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Crown, Loader2, Check, X } from "lucide-react";
+import { Crown, Check, X } from "lucide-react";
 import { rbacService, type Permission } from "@/services/rbacService";
+import { Spinner } from "@/components/ui/spinner";
 
 export function PermissionMatrixTab() {
   const { data: roles = [], isLoading: rolesLoading } = useQuery({
@@ -18,21 +19,14 @@ export function PermissionMatrixTab() {
 
   const { data: allRolePermissions = {}, isLoading: matrixLoading } = useQuery({
     queryKey: ["rbac-permission-matrix", roles.map(r => r.id)],
-    queryFn: async () => {
-      const matrix: Record<string, Set<string>> = {};
-      for (const role of roles) {
-        const perms = await rbacService.getRolePermissions(role.id);
-        matrix[role.id] = new Set(perms.map(p => p.id));
-      }
-      return matrix;
-    },
+    queryFn: () => rbacService.getRolePermissionsMatrix(),
     enabled: roles.length > 0,
   });
 
   const isLoading = rolesLoading || permissionsLoading || matrixLoading;
 
   if (isLoading) {
-    return <div className="flex items-center justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>;
+    return <div className="flex items-center justify-center py-12"><Spinner className="h-8 w-8 text-muted-foreground" /></div>;
   }
 
   const permissionsByModule = permissions.reduce((acc, perm) => {
@@ -44,8 +38,8 @@ export function PermissionMatrixTab() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Matriz de Permissões</CardTitle>
-        <CardDescription>Visualize todas as permissões por role</CardDescription>
+        <CardTitle>Matriz de permissões</CardTitle>
+        <CardDescription>Visualize todas as permissões por cargo de acesso</CardDescription>
       </CardHeader>
       <CardContent>
         <ScrollArea className="h-[60vh]">
@@ -75,7 +69,7 @@ export function PermissionMatrixTab() {
                         const hasPermission = allRolePermissions[role.id]?.has(perm.id);
                         return (
                           <TableCell key={role.id} className="text-center">
-                            {hasPermission ? <Check className="h-5 w-5 text-green-500 mx-auto" /> : <X className="h-5 w-5 text-muted-foreground/30 mx-auto" />}
+                            {hasPermission ? <Check className="h-5 w-5 text-success mx-auto" /> : <X className="h-5 w-5 text-muted-foreground mx-auto" />}
                           </TableCell>
                         );
                       })}

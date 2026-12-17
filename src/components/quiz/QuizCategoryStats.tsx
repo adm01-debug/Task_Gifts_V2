@@ -2,8 +2,10 @@ import { useCategoryStats } from "@/hooks/useQuizStats";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
-import { TrendingUp, TrendingDown, Target, Clock, HelpCircle } from "lucide-react";
+import { TrendingUp, TrendingDown, Target, Clock, HelpCircle, BarChart3 } from "lucide-react";
 import { motion } from "framer-motion";
+import { formatNumber } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const COLORS = {
   high: "hsl(var(--chart-1))",
@@ -53,7 +55,7 @@ export default function QuizCategoryStats() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Target className="h-5 w-5 text-primary" />
-          Estatísticas por Categoria
+          Estatísticas por categoria
         </CardTitle>
         <CardDescription>
           Desempenho dos colaboradores por categoria de pergunta
@@ -67,8 +69,8 @@ export default function QuizCategoryStats() {
             animate={{ opacity: 1, y: 0 }}
             className="p-4 rounded-lg bg-muted/50"
           >
-            <p className="text-sm text-muted-foreground">Total de Respostas</p>
-            <p className="text-2xl font-bold">{totalAnswers.toLocaleString()}</p>
+            <p className="text-sm text-muted-foreground">Total de respostas</p>
+            <p className="text-2xl font-bold">{formatNumber(totalAnswers)}</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -76,8 +78,8 @@ export default function QuizCategoryStats() {
             transition={{ delay: 0.1 }}
             className="p-4 rounded-lg bg-muted/50"
           >
-            <p className="text-sm text-muted-foreground">Respostas Corretas</p>
-            <p className="text-2xl font-bold text-green-500">{totalCorrect.toLocaleString()}</p>
+            <p className="text-sm text-muted-foreground">Respostas corretas</p>
+            <p className="text-2xl font-bold text-success">{formatNumber(totalCorrect)}</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -85,13 +87,13 @@ export default function QuizCategoryStats() {
             transition={{ delay: 0.2 }}
             className="p-4 rounded-lg bg-muted/50"
           >
-            <p className="text-sm text-muted-foreground">Taxa de Acerto Geral</p>
+            <p className="text-sm text-muted-foreground">Taxa de acerto geral</p>
             <div className="flex items-center gap-2">
               <p className="text-2xl font-bold">{overallRate}%</p>
               {overallRate >= 70 ? (
-                <TrendingUp className="h-4 w-4 text-green-500" />
+                <TrendingUp className="h-4 w-4 text-success" />
               ) : (
-                <TrendingDown className="h-4 w-4 text-red-500" />
+                <TrendingDown className="h-4 w-4 text-destructive" />
               )}
             </div>
           </motion.div>
@@ -101,7 +103,7 @@ export default function QuizCategoryStats() {
             transition={{ delay: 0.3 }}
             className="p-4 rounded-lg bg-muted/50"
           >
-            <p className="text-sm text-muted-foreground">Categorias Ativas</p>
+            <p className="text-sm text-muted-foreground">Categorias ativas</p>
             <p className="text-2xl font-bold">{stats?.length || 0}</p>
           </motion.div>
         </div>
@@ -115,7 +117,7 @@ export default function QuizCategoryStats() {
             className="h-64"
           >
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} layout="vertical" margin={{ left: 20, right: 20 }}>
+              <BarChart accessibilityLayer data={chartData} layout="vertical" margin={{ left: 20, right: 20 }}>
                 <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} />
                 <YAxis 
                   type="category" 
@@ -157,7 +159,7 @@ export default function QuizCategoryStats() {
         ) : (
           <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
             <HelpCircle className="h-12 w-12 mb-4 opacity-50" />
-            <p>Nenhuma resposta registrada ainda</p>
+            <EmptyState compact icon={BarChart3} title="Nenhuma resposta ainda" description="As estatísticas aparecem quando o time começar a responder." />
             <p className="text-sm">As estatísticas aparecerão conforme os quizzes forem jogados</p>
           </div>
         )}
@@ -165,7 +167,7 @@ export default function QuizCategoryStats() {
         {/* Category Details */}
         {hasData && (
           <div className="space-y-2">
-            <h4 className="text-sm font-medium text-muted-foreground">Detalhes por Categoria</h4>
+            <h4 className="text-sm font-medium text-muted-foreground">Detalhes por categoria</h4>
             <div className="grid gap-2">
               {stats?.filter(s => s.total_answers > 0).map((stat, idx) => (
                 <motion.div

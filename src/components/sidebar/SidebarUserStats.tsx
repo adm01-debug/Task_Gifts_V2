@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Flame, Zap, Medal, Sparkles, TrendingUp } from "lucide-react";
 import { useCurrentProfile } from "@/hooks/useProfiles";
 import { cn } from "@/lib/utils";
+import { levelProgress } from "@/lib/levels";
+import { formatNumber } from "@/lib/format";
 
 interface SidebarUserStatsProps {
   collapsed: boolean;
@@ -28,24 +30,18 @@ export const SidebarUserStats = memo(function SidebarUserStats({
       setXpDiff(xp - prevXP);
       const timer = setTimeout(() => setXpDiff(null), 2000);
       return () => clearTimeout(timer);
+    } else {
+      setPrevXP(xp);
     }
-    setPrevXP(xp);
   }, [xp, prevXP]);
 
   // Memoized XP calculations
   const { xpInCurrentLevel, xpNeededForNext, xpProgress } = useMemo(() => {
-   const xpForLevel = (lvl: number) => {
-     if (lvl <= 1) return 0;
-     return Math.floor(100 * Math.pow(1.5, lvl - 1));
-   };
-    const xpForCurrentLevel = xpForLevel(level);
-    const xpForNextLevel = xpForLevel(level + 1);
-    const inCurrent = xp - xpForCurrentLevel;
-    const neededForNext = xpForNextLevel - xpForCurrentLevel;
+    const inLevel = levelProgress(xp, level);
     return {
-      xpInCurrentLevel: Math.max(0, inCurrent),
-      xpNeededForNext: neededForNext,
-      xpProgress: neededForNext > 0 ? Math.min(100, (Math.max(0, inCurrent) / neededForNext) * 100) : 0,
+      xpInCurrentLevel: inLevel.inLevel,
+      xpNeededForNext: inLevel.needed,
+      xpProgress: inLevel.percent,
     };
   }, [level, xp]);
 
@@ -64,13 +60,13 @@ export const SidebarUserStats = memo(function SidebarUserStats({
              className="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg bg-card border-2 border-primary flex items-center justify-center shadow-lg"
              whileHover={{ scale: 1.2, y: -2 }}
            >
-             <span className="text-[11px] font-black text-primary italic">{level}</span>
+             <span className="text-caption font-black text-primary italic">{level}</span>
            </motion.div>
           
           {/* Streak indicator */}
           {streak > 0 && (
             <motion.div 
-              className="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center"
+              className="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-gradient-to-br from-warning/10 to-destructive/10 flex items-center justify-center"
               animate={{ scale: [1, 1.1, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
@@ -104,16 +100,16 @@ export const SidebarUserStats = memo(function SidebarUserStats({
                boxShadow: ["0 0 0px var(--primary)", "0 0 20px var(--primary)", "0 0 0px var(--primary)"]
              } : {}}
            >
-             <span className="text-[12px] font-black text-primary-foreground italic">{level}</span>
+             <span className="text-caption font-black text-primary-foreground italic">{level}</span>
            </motion.div>
            <div className="absolute inset-0 bg-primary/20 blur-2xl opacity-0 group-hover:opacity-40 transition-opacity rounded-full" />
          </div>
          
          <div className="flex-1 min-w-0">
-           <p className="font-black text-xs uppercase tracking-widest text-muted-foreground/60 leading-none mb-1">Elite Member</p>
+           <p className="font-black text-xs uppercase tracking-widest text-muted-foreground leading-none mb-1">Elite member</p>
            <p className="font-black text-lg tracking-tighter truncate italic">{displayName.toUpperCase()}</p>
            <div className="flex items-center gap-2 mt-1">
-             <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-orange-500/10 border border-orange-500/20">
+             <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-warning/10 border border-warning/40">
                <motion.div
                  animate={streak > 0 ? { 
                    scale: [1, 1.3, 1],
@@ -121,9 +117,9 @@ export const SidebarUserStats = memo(function SidebarUserStats({
                  } : {}}
                  transition={{ duration: 1, repeat: Infinity }}
                >
-                 <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-500/20" />
+                 <Flame className="w-3.5 h-3.5 text-warning-strong fill-warning/20" />
                </motion.div>
-               <span className="text-[10px] font-black text-orange-500 uppercase tracking-tighter">{streak} DAYS STREAK</span>
+               <span className="text-caption font-black text-warning-strong uppercase tracking-tighter">{streak} DAYS STREAK</span>
              </div>
            </div>
          </div>
@@ -134,13 +130,21 @@ export const SidebarUserStats = memo(function SidebarUserStats({
         <div className="flex justify-between text-xs">
           <span className="text-muted-foreground flex items-center gap-1">
             <Sparkles className="w-3 h-3" />
-            Nível {level + 1}
+            Nível {level}
           </span>
           <span className="text-xp font-semibold">
-            {xpInCurrentLevel.toLocaleString()} / {xpNeededForNext.toLocaleString()}
+            {formatNumber(xpInCurrentLevel)} / {formatNumber(xpNeededForNext)}
           </span>
         </div>
-        <div className="h-2.5 rounded-full bg-muted overflow-hidden relative">
+        <div
+          className="h-2.5 rounded-full bg-muted overflow-hidden relative"
+          role="progressbar"
+          aria-label={`XP do nível ${level}`}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(xpProgress)}
+          aria-valuetext={`${formatNumber(xpInCurrentLevel)} de ${formatNumber(xpNeededForNext)} XP, ${Math.round(xpProgress)}%`}
+        >
           <motion.div
             className="h-full xp-bar rounded-full relative"
             initial={{ width: 0 }}
@@ -163,7 +167,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
               initial={{ opacity: 0, y: 10, x: 0 }}
               animate={{ opacity: 1, y: -20, x: 20 }}
               exit={{ opacity: 0, y: -30 }}
-              className="absolute right-0 top-0 flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500 text-white text-xs font-bold shadow-lg"
+              className="absolute right-0 top-0 flex items-center gap-1 px-2 py-0.5 rounded-full bg-success/10 text-white text-xs font-bold shadow-lg"
             >
               <TrendingUp className="w-3 h-3" />
               +{xpDiff} XP
@@ -181,18 +185,18 @@ export const SidebarUserStats = memo(function SidebarUserStats({
           <div className="flex items-center justify-center gap-1 mb-1">
             <Zap className="w-4 h-4 text-blue-500" />
           </div>
-          <p className="font-bold text-sm text-blue-600 dark:text-blue-400">{xp.toLocaleString()}</p>
-          <p className="text-[10px] text-muted-foreground">XP Total</p>
+          <p className="font-bold text-sm text-blue-600 dark:text-blue-400">{formatNumber(xp)}</p>
+          <p className="text-caption text-muted-foreground">XP total</p>
         </motion.div>
         <motion.div 
           whileHover={{ scale: 1.03, y: -2 }}
-          className="bg-gradient-to-br from-amber-500/10 to-orange-500/10 border border-amber-500/20 rounded-xl p-2.5 text-center cursor-pointer"
+          className="bg-gradient-to-br from-warning/10 to-warning/10 border border-warning/40 rounded-xl p-2.5 text-center cursor-pointer"
         >
           <div className="flex items-center justify-center gap-1 mb-1">
-            <Medal className="w-4 h-4 text-amber-500" />
+            <Medal className="w-4 h-4 text-warning-strong" />
           </div>
-          <p className="font-bold text-sm text-amber-600 dark:text-amber-400">{coins.toLocaleString()}</p>
-          <p className="text-[10px] text-muted-foreground">Moedas</p>
+          <p className="font-bold text-sm text-warning-strong dark:text-warning-strong">{formatNumber(coins)}</p>
+          <p className="text-caption text-muted-foreground">Moedas</p>
         </motion.div>
       </div>
     </motion.div>

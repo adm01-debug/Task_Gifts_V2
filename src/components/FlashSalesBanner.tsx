@@ -4,7 +4,8 @@ import { Clock, Flame, Percent, Zap } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useActivePromotions } from "@/hooks/useShop";
+import { shopKeys, useActivePromotions } from "@/hooks/useShop";
+import { useQueryClient } from "@tanstack/react-query";
 import { shopService, type ShopPromotion } from "@/services/shopService";
 
 interface TimeLeft {
@@ -46,7 +47,7 @@ function CountdownTimer({ endDate }: { endDate: string }) {
   );
 
   return (
-    <div className={`flex items-center gap-1 text-sm font-mono ${isUrgent ? "text-red-500" : "text-muted-foreground"}`}>
+    <div className={`flex items-center gap-1 text-sm font-mono ${isUrgent ? "text-destructive" : "text-muted-foreground"}`}>
       <Clock className={`w-4 h-4 ${isUrgent ? "animate-pulse" : ""}`} />
       {timeLeft.days > 0 && (
         <span className="font-bold">{timeLeft.days}d</span>
@@ -62,7 +63,7 @@ function CountdownTimer({ endDate }: { endDate: string }) {
 
 interface PromotionCardProps {
   promotion: ShopPromotion;
-  onPurchase: (rewardId: string, discountedPrice: number) => void;
+  onPurchase: (rewardId: string) => void;
 }
 
 const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
@@ -92,9 +93,9 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
       animate={{ opacity: 1, scale: 1 }}
       className="relative"
     >
-      <Card className="overflow-hidden border-2 border-orange-500/50 bg-gradient-to-br from-orange-500/10 via-red-500/5 to-pink-500/10">
+      <Card className="overflow-hidden border-2 border-warning/40 bg-gradient-to-br from-warning/10 via-destructive/10 to-pink-500/10">
         {/* Flash sale banner */}
-        <div className="bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 text-white px-4 py-2 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-warning/20 via-destructive/20 to-pink-500/20 text-foreground px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Flame className="w-5 h-5 animate-pulse" />
             <span className="font-bold text-sm">{promotion.title}</span>
@@ -108,7 +109,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
             <div
               className={`w-16 h-16 rounded-xl flex items-center justify-center text-3xl shrink-0 ${
                 promotion.reward.rarity === "legendary"
-                  ? "bg-gradient-to-br from-amber-400 to-orange-500"
+                  ? "bg-gradient-to-br from-warning/10 to-warning/10"
                   : promotion.reward.rarity === "epic"
                   ? "bg-gradient-to-br from-purple-400 to-pink-500"
                   : promotion.reward.rarity === "rare"
@@ -142,18 +143,18 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
                   <span className="text-muted-foreground line-through text-sm">
                     🪙 {originalPrice}
                   </span>
-                  <span className="text-xl font-bold text-orange-500">
+                  <span className="text-xl font-bold text-warning-strong">
                     🪙 {discountedPrice}
                   </span>
                 </div>
                 {promotion.discount_percent && (
-                  <Badge className="bg-red-500 text-white">
+                  <Badge className="bg-destructive/10 text-white">
                     <Percent className="w-3 h-3 mr-1" />
                     -{promotion.discount_percent}%
                   </Badge>
                 )}
                 {savings > 0 && (
-                  <span className="text-sm text-green-500 font-medium">
+                  <span className="text-sm text-success font-medium">
                     Economize {savings}!
                   </span>
                 )}
@@ -164,7 +165,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
                 <div className="mt-2 flex items-center gap-2">
                   <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
                     <motion.div
-                      className="h-full bg-gradient-to-r from-orange-500 to-red-500"
+                      className="h-full bg-gradient-to-r from-warning/10 to-destructive/10"
                       initial={{ width: 0 }}
                       animate={{
                         width: `${Math.min(100, (promotion.current_claims / promotion.max_claims!) * 100)}%`,
@@ -181,9 +182,9 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
             {/* Action */}
             <div className="shrink-0 flex items-center">
               <Button
-                onClick={() => onPurchase(promotion.reward_id, discountedPrice)}
+                onClick={() => onPurchase(promotion.reward_id)}
                 disabled={isSoldOut}
-                className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600"
+                className="bg-gradient-to-r from-warning/10 to-destructive/10 hover:from-warning/10 hover:to-destructive/10"
               >
                 <Zap className="w-4 h-4 mr-1" />
                 {isSoldOut ? "Esgotado" : "Resgatar"}
@@ -202,6 +203,14 @@ interface FlashSalesBannerProps {
 
 export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
   const { data: promotions, isLoading } = useActivePromotions();
+  const queryClient = useQueryClient();
+
+  // O contador de resgates e o estoque são decididos no servidor; se a compra
+  // falhar (esgotou, moedas), a promoção em tela pode estar desatualizada.
+  const handlePurchase = (rewardId: string) => {
+    onPurchase(rewardId);
+    void queryClient.invalidateQueries({ queryKey: shopKeys.rewards() });
+  };
 
   if (isLoading || !promotions || promotions.length === 0) {
     return null;
@@ -210,8 +219,8 @@ export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <Flame className="w-5 h-5 text-orange-500" />
-        <h2 className="text-lg font-bold">Ofertas Relâmpago</h2>
+        <Flame className="w-5 h-5 text-warning-strong" />
+        <h2 className="text-lg font-bold">Ofertas relâmpago</h2>
         <Badge variant="destructive" className="animate-pulse">
           Por tempo limitado!
         </Badge>
@@ -222,7 +231,7 @@ export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
           <PromotionCard
             key={promo.id}
             promotion={promo}
-            onPurchase={onPurchase}
+            onPurchase={handlePurchase}
           />
         ))}
       </div>

@@ -23,13 +23,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useWebAuthn } from "@/hooks/useWebAuthn";
+import { useTwoFactor } from "@/hooks/useTwoFactor";
+import { isFunctionDeployed } from "@/lib/edgeAvailability";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
   Fingerprint,
   Key,
   Smartphone,
-  Monitor,
   Trash2,
   Plus,
   Edit2,
@@ -58,6 +59,19 @@ export function PasskeysPanel() {
   const [newName, setNewName] = useState("");
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [deviceName, setDeviceName] = useState("");
+
+  // O cadastro depende do login estar liberado e de a conta não exigir segundo
+  // fator: o servidor recusa a passkey em `mfa_obrigatorio` e a tela de login
+  // nem mostra a opção quando a função não está na allowlist — sem este aviso
+  // a pessoa cadastra uma passkey que não consegue usar.
+  const { isEnabled: isTwoFactorEnabled } = useTwoFactor();
+  const passkeyLoginReleased = isFunctionDeployed("passkey-auth");
+  const canAddPasskey = passkeyLoginReleased && !isTwoFactorEnabled;
+  const addBlockedReason = !passkeyLoginReleased
+    ? "O login por passkey ainda não está liberado neste ambiente, então o cadastro fica indisponível."
+    : isTwoFactorEnabled
+      ? "Sua conta usa verificação em duas etapas, que o login por passkey não substitui. Desative a verificação em duas etapas para entrar com biometria; as passkeys existentes podem ser removidas normalmente."
+      : null;
 
   const handleAddPasskey = async () => {
     await register(deviceName || undefined);
@@ -143,9 +157,9 @@ export function PasskeysPanel() {
                 Login biométrico usando impressão digital ou reconhecimento facial
               </CardDescription>
             </div>
-            <Button onClick={() => setAddDialogOpen(true)} disabled={isRegistering}>
+            <Button onClick={() => setAddDialogOpen(true)} disabled={isRegistering || !canAddPasskey}>
               <Plus className="h-4 w-4 mr-2" />
-              Adicionar Passkey
+              Adicionar passkey
             </Button>
           </div>
         </CardHeader>
@@ -154,7 +168,7 @@ export function PasskeysPanel() {
           <div className="flex items-center gap-2 p-3 rounded-lg bg-muted/50">
             {hasBiometric ? (
               <>
-                <CheckCircle2 className="h-5 w-5 text-green-500" />
+                <CheckCircle2 className="h-5 w-5 text-success" />
                 <span className="text-sm">
                   Biometria disponível neste dispositivo
                 </span>
@@ -170,6 +184,13 @@ export function PasskeysPanel() {
           </div>
 
           {/* Lista de credenciais */}
+          {addBlockedReason && (
+            <div className="flex items-start gap-3 p-3 rounded-lg bg-destructive/10 border border-destructive/20">
+              <AlertTriangle className="h-5 w-5 text-destructive shrink-0" />
+              <p className="text-sm text-destructive">{addBlockedReason}</p>
+            </div>
+          )}
+
           {isLoading ? (
             <div className="space-y-3">
               {[1, 2].map((i) => (
@@ -228,6 +249,7 @@ export function PasskeysPanel() {
                     <Button
                       variant="ghost"
                       size="icon"
+                      aria-label="Renomear passkey"
                       onClick={() => {
                         setSelectedCredential(credential.id);
                         setNewName(credential.device_name || "");
@@ -239,6 +261,7 @@ export function PasskeysPanel() {
                     <Button
                       variant="ghost"
                       size="icon"
+                      aria-label="Excluir passkey"
                       className="text-destructive hover:text-destructive"
                       onClick={() => {
                         setSelectedCredential(credential.id);
@@ -255,7 +278,7 @@ export function PasskeysPanel() {
 
           {/* Informações */}
           <div className="p-4 rounded-lg bg-muted/30 space-y-2 text-sm">
-            <p className="font-medium">Sobre Passkeys</p>
+            <p className="font-medium">Sobre passkeys</p>
             <ul className="space-y-1 text-muted-foreground list-disc list-inside">
               <li>Mais seguro que senhas tradicionais</li>
               <li>Não pode ser roubado por phishing</li>
@@ -272,7 +295,7 @@ export function PasskeysPanel() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Fingerprint className="h-5 w-5" />
-              Adicionar Passkey
+              Adicionar passkey
             </DialogTitle>
             <DialogDescription>
               Configure uma passkey para fazer login usando biometria
@@ -308,7 +331,7 @@ export function PasskeysPanel() {
       <Dialog open={renameDialogOpen} onOpenChange={setRenameDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Renomear Passkey</DialogTitle>
+            <DialogTitle>Renomear passkey</DialogTitle>
           </DialogHeader>
           <div className="py-4">
             <Input
@@ -322,7 +345,7 @@ export function PasskeysPanel() {
               Cancelar
             </Button>
             <Button onClick={handleRename} disabled={isRenaming || !newName.trim()}>
-              {isRenaming ? "Salvando..." : "Salvar"}
+              {isRenaming ? "Salvando…" : "Salvar"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -343,7 +366,7 @@ export function PasskeysPanel() {
               onClick={handleDelete}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {isRemoving ? "Removendo..." : "Remover"}
+              {isRemoving ? "Removendo…" : "Remover"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

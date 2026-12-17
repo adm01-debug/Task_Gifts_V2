@@ -60,64 +60,37 @@ export const achievementsService = {
     userId: string,
     achievementKey: string
   ): Promise<{ success: boolean; achievement?: Achievement; alreadyUnlocked?: boolean }> {
-    // Check if already unlocked
-    const hasIt = await this.hasAchievement(userId, achievementKey);
-    if (hasIt) {
+    // Quem decide se a conquista foi merecida e o banco (`unlock_achievement_secure`
+    // recalcula a condicao e insere o fato + credito numa transacao). Este servico
+    // so apresenta o resultado. Pendencia 07 de docs/pendencias/_ordem.md.
+    const { data, error } = await supabase.rpc("unlock_achievement_secure", {
+      p_key: achievementKey,
+    });
+
+    if (error) {
+      logger.apiError("Error unlocking achievement", error, "achievementsService");
+      return { success: false };
+    }
+
+    const result = (data ?? {}) as {
+      success?: boolean;
+      reason?: string;
+      alreadyUnlocked?: boolean;
+      achievement?: Achievement;
+    };
+
+    if (result.success && result.achievement) {
+      return { success: true, achievement: result.achievement };
+    }
+
+    if (result.alreadyUnlocked) {
       return { success: false, alreadyUnlocked: true };
     }
 
-    // Get achievement details
-    const { data: achievement, error: achError } = await supabase
-      .from("achievements")
-      .select("*")
-      .eq("key", achievementKey)
-      .maybeSingle();
-
-    if (achError || !achievement) {
-      logger.warn(`Achievement not found: ${achievementKey}`, "achievementsService");
-      return { success: false };
+    if (result.reason === "condition_not_met") {
+      logger.warn(`Condicao nao atingida no servidor: ${achievementKey}`, "achievementsService");
     }
-
-    // Insert user achievement
-    const { error: insertError } = await supabase
-      .from("user_achievements")
-      .insert({
-        user_id: userId,
-        achievement_id: achievement.id,
-      });
-
-    if (insertError) {
-      logger.apiError("Error unlocking achievement", insertError, "achievementsService");
-      return { success: false };
-    }
-
-    // Award XP and coins - get current values first
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("xp, coins")
-      .eq("id", userId)
-      .maybeSingle();
-
-    if (profile) {
-      await supabase
-        .from("profiles")
-        .update({
-          xp: profile.xp + achievement.xp_reward,
-          coins: profile.coins + achievement.coin_reward,
-        })
-        .eq("id", userId);
-    }
-
-    // Create notification
-    await supabase.from("notifications").insert({
-      user_id: userId,
-      title: "🏆 Conquista Desbloqueada!",
-      message: `Você desbloqueou "${achievement.name}"! +${achievement.xp_reward} XP, +${achievement.coin_reward} moedas`,
-      type: "achievement_unlocked",
-      data: { achievementKey, achievementName: achievement.name },
-    });
-
-    return { success: true, achievement };
+    return { success: false };
   },
 
   async checkComboAchievements(userId: string, multiplier: number): Promise<Achievement | null> {
@@ -249,6 +222,23 @@ export const achievementsService = {
     }
 
     return null;
+  },
+
+  /** Conquistas desbloqueadas do usuario, com os dados da conquista. */
+  async listUnlockHistory(userId: string): Promise<Array<{
+    unlocked_at: string;
+    achievements: { name: string; icon: string; rarity: string; xp_reward: number };
+  }>> {
+    const { data, error } = await supabase
+      .from("user_achievements")
+      .select("unlocked_at, achievements (name, icon, rarity, xp_reward)")
+      .eq("user_id", userId)
+      .order("unlocked_at", { ascending: true });
+    if (error) throw error;
+    return (data ?? []).filter((row) => row.achievements !== null) as Array<{
+      unlocked_at: string;
+      achievements: { name: string; icon: string; rarity: string; xp_reward: number };
+    }>;
   },
 
   async checkQuestAchievements(userId: string): Promise<Achievement | null> {

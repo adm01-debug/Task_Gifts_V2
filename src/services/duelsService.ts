@@ -20,6 +20,28 @@ export interface DirectDuel {
   updated_at: string;
 }
 
+/** Janela em que o desfazer ainda é aceito (etapa 124). */
+export const JANELA_DESFAZER_DUELO_MS = 15000;
+
+/** Retorno de `settle_duel`: o duelo encerrado e o prêmio pago na chamada. */
+export interface DueloSettled {
+  id: string;
+  status: DirectDuel["status"];
+  winner_id: string | null;
+  challenger_xp_gained: number;
+  opponent_xp_gained: number;
+  xp_pago: number;
+  coins_pago: number;
+}
+
+export type FaseDoDuelo = "recusar" | "desfazer-recusa" | "cancelar" | "desfazer-cancelamento";
+
+/** Status anterior de cada ação que o desfazer restaura. */
+const STATUS_ANTERIOR: Record<"recusar" | "cancelar", DirectDuel["status"]> = {
+  recusar: "declined",
+  cancelar: "cancelled",
+};
+
 export interface DuelWithProfiles extends DirectDuel {
   challenger?: {
     id: string;
@@ -169,7 +191,7 @@ export const duelsService = {
       .eq("id", duelId)
       .maybeSingle();
 
-    if (!duel) throw new Error("Duel not found");
+    if (!duel) throw new Error("Duelo não encontrado.");
 
     // Get fresh XP values
     const { data: profiles } = await supabase
@@ -223,6 +245,67 @@ export const duelsService = {
     return { ...data, status: data.status as DirectDuel['status'] };
   },
 
+  async restoreDuel(
+    duelId: string,
+    acao: "recusar" | "cancelar",
+    userId: string,
+  ): Promise<DirectDuel> {
+    const { data: atual, error: erroLeitura } = await supabase
+      .from("direct_duels")
+      .select("id, status, challenger_id, opponent_id, updated_at")
+      .eq("id", duelId)
+      .maybeSingle();
+
+    if (erroLeitura) throw erroLeitura;
+
+    if (
+      !atual ||
+      atual.status !== STATUS_ANTERIOR[acao] ||
+      (atual.challenger_id !== userId && atual.opponent_id !== userId)
+    ) {
+      throw new Error("O duelo mudou e não pode ser restaurado.");
+    }
+
+    const desde = Date.parse(atual.updated_at);
+    if (!Number.isFinite(desde) || Date.now() - desde > JANELA_DESFAZER_DUELO_MS) {
+      throw new Error("Passou do tempo de desfazer. O duelo não foi restaurado.");
+    }
+
+    const { data, error } = await supabase
+      .from("direct_duels")
+      .update({ status: "pending", updated_at: new Date().toISOString() })
+      .eq("id", duelId)
+      .eq("status", STATUS_ANTERIOR[acao])
+      .select()
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!data) throw new Error("O duelo mudou e não pode ser restaurado.");
+
+    return { ...data, status: data.status as DirectDuel["status"] };
+  },
+
+  /**
+   * Leva o XP atual para TODOS os duelos em andamento do usuário.
+   *
+   * Sem este gatilho `challenger_xp_gained`/`opponent_xp_gained` nunca saíam de
+   * zero: o card mostrava 0 × 0 e a barra ficava em 50/50 durante todo o duelo.
+   * Chamado a cada crédito de XP (best-effort: falha aqui não derruba o crédito).
+   */
+  async atualizarProgressoDoUsuario(userId: string, currentXp: number): Promise<void> {
+    const { data, error } = await supabase
+      .from("direct_duels")
+      .select("id, challenger_id, opponent_id")
+      .eq("status", "active")
+      .or(`challenger_id.eq.${userId},opponent_id.eq.${userId}`);
+
+    if (error) throw error;
+
+    for (const duelo of data ?? []) {
+      await this.updateDuelProgress(duelo.id, userId, currentXp);
+    }
+  },
+
   async updateDuelProgress(duelId: string, userId: string, currentXp: number): Promise<void> {
     const { data: duel } = await supabase
       .from("direct_duels")
@@ -244,49 +327,70 @@ export const duelsService = {
       .eq("id", duelId);
   },
 
+  /**
+   * Encerrar e pagar acontece no servidor (`settle_duel`): o cálculo do vencedor
+   * por delta de XP, a trava de estado (`status = 'active'`) e o crédito de
+   * `xp_reward`/`coin_reward` ficam num lugar só, e dois clientes encerrando ao
+   * mesmo tempo pagam uma vez.
+   */
   async completeDuel(duelId: string): Promise<DirectDuel> {
-    const { data: duel } = await supabase
+    const { error } = await supabase.rpc("settle_duel", { p_duel_id: duelId });
+
+    if (error) throw error;
+
+    const { data, error: erroLeitura } = await supabase
       .from("direct_duels")
       .select("*")
       .eq("id", duelId)
-      .maybeSingle();
-
-    if (!duel) throw new Error("Duel not found");
-
-    // Get current XP for both participants
-    const { data: profiles } = await supabase
-      .from("profiles")
-      .select("id, xp")
-      .in("id", [duel.challenger_id, duel.opponent_id]);
-
-    const challengerCurrentXp = profiles?.find(p => p.id === duel.challenger_id)?.xp || 0;
-    const opponentCurrentXp = profiles?.find(p => p.id === duel.opponent_id)?.xp || 0;
-
-    const challengerXpGained = challengerCurrentXp - duel.challenger_xp_start;
-    const opponentXpGained = opponentCurrentXp - duel.opponent_xp_start;
-
-    let winnerId: string | null = null;
-    if (challengerXpGained > opponentXpGained) {
-      winnerId = duel.challenger_id;
-    } else if (opponentXpGained > challengerXpGained) {
-      winnerId = duel.opponent_id;
-    }
-    // If equal, it's a draw (winner_id stays null)
-
-    const { data, error } = await supabase
-      .from("direct_duels")
-      .update({
-        status: 'completed',
-        challenger_xp_gained: challengerXpGained,
-        opponent_xp_gained: opponentXpGained,
-        winner_id: winnerId,
-      })
-      .eq("id", duelId)
-      .select()
       .single();
 
+    if (erroLeitura) throw erroLeitura;
+
+    return { ...data, status: data.status as DirectDuel["status"] };
+  },
+
+  /**
+   * O duelo termina no `ends_at` mesmo com o app fechado, então quem abre a tela
+   * alimenta o progresso dos duelos em prazo e encerra no servidor os vencidos.
+   */
+  async settleDueDuels(userId: string, currentXp?: number): Promise<DueloSettled[]> {
+    const { data, error } = await supabase
+      .from("direct_duels")
+      .select("*")
+      .or(`challenger_id.eq.${userId},opponent_id.eq.${userId}`)
+      .eq("status", "active");
+
     if (error) throw error;
-    return { ...data, status: data.status as DirectDuel['status'] };
+
+    const agora = Date.now();
+    const encerrados: DueloSettled[] = [];
+
+    for (const duelo of (data ?? []) as DirectDuel[]) {
+      const fim = duelo.ends_at ? Date.parse(duelo.ends_at) : NaN;
+
+      if (Number.isFinite(fim) && fim <= agora) {
+        const { data: resultado, error: erroEncerrar } = await supabase.rpc("settle_duel", {
+          p_duel_id: duelo.id,
+        });
+
+        if (erroEncerrar) throw erroEncerrar;
+
+        const linha = (Array.isArray(resultado) ? resultado[0] : resultado) as
+          | DueloSettled
+          | null;
+
+        // `status` fica `completed` mesmo quando o servidor respondeu "já encerrado":
+        // a RPC devolve o estado gravado e não paga de novo.
+        if (linha) encerrados.push({ ...linha, status: "completed" });
+        continue;
+      }
+
+      if (currentXp != null) {
+        await this.updateDuelProgress(duelo.id, userId, currentXp);
+      }
+    }
+
+    return encerrados;
   },
 
   async getPotentialOpponents(userId: string): Promise<Array<{

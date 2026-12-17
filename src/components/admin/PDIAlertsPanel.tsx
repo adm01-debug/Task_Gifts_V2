@@ -6,13 +6,11 @@ import {
   Target,
   Award,
   TrendingDown,
-  ChevronRight,
   Bell,
   Filter,
   Calendar,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -26,21 +24,22 @@ import {
 import { usePDIAlerts, PDIAlert } from "@/hooks/usePDIAlerts";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { Spinner } from "@/components/ui/spinner";
 
 const alertTypeConfig: Record<
   PDIAlert["type"],
   { icon: typeof AlertTriangle; color: string; label: string }
 > = {
-  pdi_overdue: { icon: Clock, color: "text-red-500", label: "PDI Vencido" },
-  pdi_expiring: { icon: Clock, color: "text-amber-500", label: "PDI Vencendo" },
-  low_performance: { icon: TrendingDown, color: "text-red-500", label: "Baixo Desempenho" },
-  competency_gap: { icon: Target, color: "text-orange-500", label: "Gap de Competência" },
+  pdi_overdue: { icon: Clock, color: "text-destructive", label: "PDI vencido" },
+  pdi_expiring: { icon: Clock, color: "text-warning-strong", label: "PDI vencendo" },
+  low_performance: { icon: TrendingDown, color: "text-destructive", label: "Baixo desempenho" },
+  competency_gap: { icon: Target, color: "text-warning-strong", label: "Gap de competência" },
   certification_expiring: { icon: Award, color: "text-blue-500", label: "Certificação" },
 };
 
 const severityConfig: Record<PDIAlert["severity"], { bg: string; border: string; text: string }> = {
-  critical: { bg: "bg-red-500/10", border: "border-red-500/30", text: "text-red-500" },
-  warning: { bg: "bg-amber-500/10", border: "border-amber-500/30", text: "text-amber-500" },
+  critical: { bg: "bg-destructive/10", border: "border-destructive/40", text: "text-destructive" },
+  warning: { bg: "bg-warning/10", border: "border-warning/40", text: "text-warning-strong" },
   info: { bg: "bg-blue-500/10", border: "border-blue-500/30", text: "text-blue-500" },
 };
 
@@ -97,10 +96,6 @@ function AlertCard({ alert, index }: { alert: PDIAlert; index: number }) {
                 )}
               </div>
             </div>
-
-            <Button variant="ghost" size="icon" className="shrink-0">
-              <ChevronRight className="w-4 h-4" />
-            </Button>
           </div>
         </CardContent>
       </Card>
@@ -132,7 +127,7 @@ export function PDIAlertsPanel() {
         <div>
           <h2 className="text-2xl font-bold flex items-center gap-2">
             <Bell className="w-6 h-6 text-primary" />
-            Central de Alertas
+            Central de alertas
           </h2>
           <p className="text-muted-foreground">
             Monitore PDIs, competências e certificações da equipe
@@ -141,7 +136,7 @@ export function PDIAlertsPanel() {
 
         <div className="flex items-center gap-3">
           <Select value={severityFilter} onValueChange={setSeverityFilter}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-full sm:w-[140px]">
               <Filter className="w-4 h-4 mr-2" />
               <SelectValue placeholder="Severidade" />
             </SelectTrigger>
@@ -154,14 +149,14 @@ export function PDIAlertsPanel() {
           </Select>
 
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger className="w-full sm:w-[160px]">
               <SelectValue placeholder="Tipo" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os tipos</SelectItem>
-              <SelectItem value="pdi_overdue">PDI Vencido</SelectItem>
-              <SelectItem value="pdi_expiring">PDI Vencendo</SelectItem>
-              <SelectItem value="low_performance">Baixo Desempenho</SelectItem>
+              <SelectItem value="pdi_overdue">PDI vencido</SelectItem>
+              <SelectItem value="pdi_expiring">PDI vencendo</SelectItem>
+              <SelectItem value="low_performance">Baixo desempenho</SelectItem>
               <SelectItem value="certification_expiring">Certificação</SelectItem>
             </SelectContent>
           </Select>
@@ -171,18 +166,18 @@ export function PDIAlertsPanel() {
       {/* Stats Cards */}
       <div className="grid grid-cols-3 gap-4">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <Card className="bg-red-500/10 border-red-500/30">
+          <Card className="bg-destructive/10 border-destructive/40">
             <CardContent className="p-4 text-center">
-              <div className="text-3xl font-bold text-red-500">{counts.critical}</div>
+              <div className="text-3xl font-bold text-destructive">{counts.critical}</div>
               <div className="text-sm text-muted-foreground">Críticos</div>
             </CardContent>
           </Card>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-          <Card className="bg-amber-500/10 border-amber-500/30">
+          <Card className="bg-warning/10 border-warning/40">
             <CardContent className="p-4 text-center">
-              <div className="text-3xl font-bold text-amber-500">{counts.warning}</div>
+              <div className="text-3xl font-bold text-warning-strong">{counts.warning}</div>
               <div className="text-sm text-muted-foreground">Atenção</div>
             </CardContent>
           </Card>
@@ -201,7 +196,7 @@ export function PDIAlertsPanel() {
       {/* Alerts List */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Alertas Ativos</CardTitle>
+          <CardTitle className="text-lg">Alertas ativos</CardTitle>
           <CardDescription>
             {filteredAlerts?.length || 0} alertas encontrados
           </CardDescription>
@@ -209,11 +204,11 @@ export function PDIAlertsPanel() {
         <CardContent>
           {isLoading ? (
             <div className="flex items-center justify-center py-12">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+              <Spinner className="h-8 w-8" />
             </div>
           ) : filteredAlerts?.length === 0 ? (
             <div className="text-center py-12">
-              <Bell className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
+              <Bell className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <h3 className="font-semibold text-foreground">Tudo em ordem!</h3>
               <p className="text-sm text-muted-foreground">
                 Não há alertas no momento

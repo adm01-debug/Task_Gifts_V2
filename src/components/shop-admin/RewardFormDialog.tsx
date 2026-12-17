@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -43,35 +44,70 @@ interface RewardFormDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   editingReward: ShopReward | null;
-  onSave: (data: RewardFormData) => void;
+  /** Etapa 151: true quando o dialogo foi aberto como copia de outra recompensa. */
+  duplicando?: boolean;
+  onSave: (data: RewardFormData, options?: { keepOpen?: boolean }) => void;
   isSaving: boolean;
+}
+
+function dadosDaRecompensa(reward: ShopReward): RewardFormData {
+  return {
+    name: reward.name,
+    description: reward.description || "",
+    category: reward.category,
+    price_coins: reward.price_coins,
+    stock: reward.stock,
+    rarity: reward.rarity,
+    is_active: reward.is_active,
+    image_url: reward.image_url || "",
+  } as RewardFormData;
+}
+
+/** Copia os campos repetiveis e deixa nome/estoque para o admin decidir. */
+export function dadosDaCopia(reward: ShopReward): RewardFormData {
+  return { ...dadosDaRecompensa(reward), name: `${reward.name} (cópia)`, stock: null };
 }
 
 export function RewardFormDialog({
   open,
   onOpenChange,
   editingReward,
+  duplicando = false,
   onSave,
   isSaving,
 }: RewardFormDialogProps) {
-  const [formData, setFormData] = useState<RewardFormData>(
-    editingReward
-      ? {
-          name: editingReward.name,
-          description: editingReward.description || "",
-          category: editingReward.category,
-          price_coins: editingReward.price_coins,
-          stock: editingReward.stock,
-          rarity: editingReward.rarity,
-          is_active: editingReward.is_active,
-          image_url: editingReward.image_url || "",
-        } as RewardFormData
-      : emptyFormData
+  const [formData, setFormData] = useState<RewardFormData>(() =>
+    editingReward ? (duplicando ? dadosDaCopia(editingReward) : dadosDaRecompensa(editingReward)) : emptyFormData
   );
+
+  // O dialogo fica montado o tempo todo em RewardsManager (`:215`, sem `key`),
+  // entao o useState acima so rodava na primeira montagem: "Editar" abria com
+  // o formulario vazio e salvar sobrescrevia a recompensa com os defaults.
+  useEffect(() => {
+    if (!open) return;
+    setFormData(
+      editingReward ? (duplicando ? dadosDaCopia(editingReward) : dadosDaRecompensa(editingReward)) : emptyFormData,
+    );
+  }, [open, editingReward, duplicando]);
+
+  const rascunhoSujo = Boolean(
+    formData.name?.trim() || formData.description?.trim(),
+  );
+  const telemetria = useFormTelemetry("shop_reward", {
+    dirty: rascunhoSujo,
+    ativo: open,
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    telemetria.iniciar("name");
+    telemetria.enviado();
     onSave(formData);
+  };
+
+  const handleSalvarECriarOutro = () => {
+    if (isSaving) return;
+    onSave(formData, { keepOpen: true });
   };
 
   return (
@@ -79,14 +115,18 @@ export function RewardFormDialog({
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle>
-            {editingReward ? "Editar Recompensa" : "Nova Recompensa"}
+            {editingReward ? "Editar Recompensa" : duplicando ? "Duplicar recompensa" : "Nova recompensa"}
           </DialogTitle>
           <DialogDescription>
             Preencha os dados da recompensa
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          onFocus={() => telemetria.iniciar("name")}
+          className="space-y-4"
+        >
           <div className="space-y-2">
             <Label htmlFor="name">Nome</Label>
             <Input
@@ -113,14 +153,14 @@ export function RewardFormDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Categoria</Label>
+              <Label htmlFor="reward-form-dialog-1">Categoria</Label>
               <Select
                 value={formData.category}
                 onValueChange={(v) =>
                   setFormData({ ...formData, category: v as RewardCategory })
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="reward-form-dialog-1">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -132,14 +172,14 @@ export function RewardFormDialog({
             </div>
 
             <div className="space-y-2">
-              <Label>Raridade</Label>
+              <Label htmlFor="reward-form-dialog-2">Raridade</Label>
               <Select
                 value={formData.rarity}
                 onValueChange={(v) =>
                   setFormData({ ...formData, rarity: v as RewardRarity })
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="reward-form-dialog-2">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -220,8 +260,11 @@ export function RewardFormDialog({
             >
               Cancelar
             </Button>
+            <Button variant="outline" type="button" disabled={isSaving} onClick={handleSalvarECriarOutro}>
+              Salvar e criar outro
+            </Button>
             <Button type="submit" disabled={isSaving}>
-              {isSaving ? "Salvando..." : "Salvar"}
+              {isSaving ? "Salvando…" : "Salvar"}
             </Button>
           </DialogFooter>
         </form>

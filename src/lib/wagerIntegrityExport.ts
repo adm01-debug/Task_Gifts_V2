@@ -1,5 +1,5 @@
 /**
- * Exportação auditável do relatório de Integridade & Antifraude (Wager).
+ * Exportação auditável do relatório de Integridade & antifraude (Wager).
  *
  * Por que existe: o painel é efêmero (recalculado a cada render). Auditoria
  * interna, RH e compliance precisam de um artefato imutável com o estado das
@@ -111,7 +111,7 @@ export function buildWagerIntegrityCsv(input: WagerIntegrityExportInput): string
   const index = buildReviewIndex(reviews);
 
   const rows: string[] = [
-    line(["Relatório de Integridade & Antifraude — Pergunta do Dia"]),
+    line(["Relatório de Integridade & antifraude — Pergunta do dia"]),
     line(["Gerado em", formatDateTime(generatedAt)]),
     line(["Janela (dias)", windowDays]),
     line(["Índice de saúde", report.healthScore]),

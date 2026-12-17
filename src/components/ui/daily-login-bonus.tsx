@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-interface DailyReward {
+export interface DailyReward {
   day: number;
   xp: number;
   coins: number;
@@ -19,63 +19,57 @@ interface DailyReward {
 }
 
 interface DailyLoginBonusProps {
-  currentStreak?: number;
-  rewards?: DailyReward[];
-  onClaimReward?: (day: number) => void;
+  currentStreak: number;
+  rewards: DailyReward[];
+  onClaimReward: (day: number) => Promise<void> | void;
   className?: string;
 }
 
-const defaultRewards: DailyReward[] = [
-  { day: 1, xp: 50, coins: 10, claimed: true, available: false },
-  { day: 2, xp: 75, coins: 15, claimed: true, available: false },
-  { day: 3, xp: 100, coins: 20, claimed: true, available: false },
-  { day: 4, xp: 125, coins: 25, claimed: false, available: true },
-  { day: 5, xp: 150, coins: 30, claimed: false, available: false },
-  { day: 6, xp: 175, coins: 35, claimed: false, available: false },
-  { day: 7, xp: 300, coins: 100, special: "Caixa Misteriosa", claimed: false, available: false, isMilestone: true },
-];
 
 /**
  * DailyLoginBonus - Calendar-style daily rewards with escalating bonuses
  */
 export function DailyLoginBonus({
-  currentStreak = 4,
-  rewards = defaultRewards,
+  currentStreak,
+  rewards,
   onClaimReward,
   className,
 }: DailyLoginBonusProps) {
   const [showConfetti, setShowConfetti] = useState(false);
   const [claimingDay, setClaimingDay] = useState<number | null>(null);
 
-  const handleClaim = (day: number) => {
+  const handleClaim = async (day: number) => {
     setClaimingDay(day);
-    setShowConfetti(true);
-    
-    setTimeout(() => {
-      onClaimReward?.(day);
-      setClaimingDay(null);
+
+    try {
+      await onClaimReward(day);
+      setShowConfetti(true);
       setTimeout(() => setShowConfetti(false), 2000);
-    }, 500);
+    } finally {
+      setClaimingDay(null);
+    }
   };
 
   const availableReward = rewards.find(r => r.available && !r.claimed);
 
   return (
-     <Card className={cn("overflow-hidden border border-white/5 bg-card/40 backdrop-blur-xl rounded-3xl", className)}>
-       <CardHeader className="pb-4 bg-white/5">
+     <Card className={cn("overflow-hidden border border-border bg-card/40 backdrop-blur-xl rounded-3xl", className)}>
+       <CardHeader className="pb-4 bg-muted/60">
          <div className="flex items-center justify-between">
            <div className="flex items-center gap-3">
              <div className="w-10 h-10 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-sm">
                <Calendar className="w-5 h-5 text-primary" />
              </div>
              <div>
-               <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Daily Protocol</CardTitle>
-               <p className="text-[10px] text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">REWARDS_SEQUENCE_ALPHA</p>
+               <CardTitle className="text-sm font-semibold leading-none mb-1">Prêmio de login diário</CardTitle>
+               <p className="text-caption text-muted-foreground">Uma recompensa por dia seguido</p>
              </div>
            </div>
-           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-orange-500/10 border border-orange-500/20">
-             <Flame className="w-4 h-4 text-orange-500 animate-pulse" />
-             <span className="text-[10px] font-black text-orange-500 uppercase tracking-widest">{currentStreak}D STREAK</span>
+           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-warning/10 border border-warning/40">
+             <Flame className="w-4 h-4 text-warning-strong animate-pulse" />
+             <span className="text-caption font-semibold text-warning-strong">
+               {currentStreak === 1 ? "1 dia seguido" : `${currentStreak} dias seguidos`}
+             </span>
            </div>
          </div>
        </CardHeader>
@@ -104,23 +98,23 @@ export function DailyLoginBonus({
                   disabled={!isToday || isClaiming}
                    className={cn(
                      "w-full aspect-square rounded-2xl flex flex-col items-center justify-center gap-1 transition-all duration-300 border relative overflow-hidden group",
-                     isClaimed && "bg-emerald-500/10 border-emerald-500/30 text-emerald-500 shadow-inner",
+                     isClaimed && "bg-success/10 border-success/40 text-success shadow-inner",
                      isToday && "bg-primary/20 border-primary ring-2 ring-primary/20 animate-pulse cursor-pointer",
-                     isLocked && "bg-white/5 border-white/5 text-muted-foreground/40",
-                     reward.isMilestone && !isClaimed && "bg-gradient-to-br from-amber-500/20 to-orange-500/20 border-amber-500/40 shadow-glow-sm"
+                     isLocked && "bg-muted/60 border-border text-muted-foreground",
+                     reward.isMilestone && !isClaimed && "bg-gradient-to-br from-warning/10 to-warning/10 border-warning/40 shadow-glow-sm"
                    )}
                 >
                   {/* Day number */}
-                  <span className="text-[10px] font-medium">Dia {reward.day}</span>
+                  <span className="text-caption font-medium">Dia {reward.day}</span>
                   
                   {/* Icon */}
                   <div className="relative">
                     {isClaimed ? (
-                      <Check className="w-5 h-5 text-green-500" />
+                      <Check className="w-5 h-5 text-success" />
                     ) : isLocked ? (
                       <Lock className="w-4 h-4" />
                     ) : reward.isMilestone ? (
-                      <Crown className="w-5 h-5 text-amber-500" />
+                      <Crown className="w-5 h-5 text-warning-strong" />
                     ) : (
                       <Gift className={cn("w-5 h-5", isToday && "text-primary")} />
                     )}
@@ -134,7 +128,7 @@ export function DailyLoginBonus({
                           exit={{ scale: 0 }}
                           className="absolute inset-0 flex items-center justify-center"
                         >
-                          <Sparkles className="w-8 h-8 text-amber-500" />
+                          <Sparkles className="w-8 h-8 text-warning-strong" />
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -142,7 +136,7 @@ export function DailyLoginBonus({
 
                   {/* Reward preview */}
                   {!isClaimed && !isLocked && (
-                    <span className="text-[8px] font-bold text-primary">
+                    <span className="text-caption font-bold text-primary">
                       +{reward.xp}
                     </span>
                   )}
@@ -155,7 +149,7 @@ export function DailyLoginBonus({
                     animate={{ y: [0, -3, 0] }}
                     transition={{ duration: 1, repeat: Infinity }}
                   >
-                    <div className="px-1.5 py-0.5 rounded-full bg-primary text-[8px] font-bold text-primary-foreground">
+                    <div className="px-1.5 py-0.5 rounded-full bg-primary text-caption font-bold text-primary-foreground">
                       HOJE
                     </div>
                   </motion.div>
@@ -185,8 +179,12 @@ export function DailyLoginBonus({
                   <p className="font-semibold text-sm">Recompensa do Dia {availableReward.day}</p>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span className="text-blue-500 font-medium">+{availableReward.xp} XP</span>
-                    <span>•</span>
-                    <span className="text-amber-500 font-medium">+{availableReward.coins} coins</span>
+                    {availableReward.coins > 0 && (
+                      <>
+                        <span>•</span>
+                        <span className="text-warning-strong font-medium">+{availableReward.coins} coins</span>
+                      </>
+                    )}
                     {availableReward.special && (
                       <>
                         <span>•</span>
@@ -214,7 +212,7 @@ export function DailyLoginBonus({
 
         {/* Streak Bonus Info */}
         <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
-          <Star className="w-3 h-3 text-amber-500" />
+          <Star className="w-3 h-3 text-warning-strong" />
           <span>Complete 7 dias para ganhar <strong className="text-foreground">bônus especial!</strong></span>
         </div>
 
@@ -273,13 +271,13 @@ export function MiniLoginBonus({
       onClick={onClick}
       className={cn(
         "relative flex items-center gap-2 px-3 py-1.5 rounded-full",
-        "bg-gradient-to-r from-orange-500/10 to-amber-500/10",
-        "border border-orange-500/20 hover:border-orange-500/40",
+        "bg-gradient-to-r from-warning/10 to-warning/10",
+        "border border-warning/40 hover:border-warning/40",
         "transition-all duration-200"
       )}
     >
-      <Flame className="w-4 h-4 text-orange-500" />
-      <span className="text-sm font-bold text-orange-600 dark:text-orange-400">
+      <Flame className="w-4 h-4 text-warning-strong" />
+      <span className="text-sm font-bold text-warning-strong dark:text-warning-strong">
         {streak}
       </span>
       
@@ -287,7 +285,7 @@ export function MiniLoginBonus({
         <motion.div
           animate={{ scale: [1, 1.2, 1] }}
           transition={{ duration: 1, repeat: Infinity }}
-          className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-green-500 border-2 border-background"
+          className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-success/10 border-2 border-background"
         />
       )}
     </motion.button>

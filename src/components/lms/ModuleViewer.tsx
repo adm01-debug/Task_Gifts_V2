@@ -2,9 +2,20 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import DOMPurify from "dompurify";
 import { 
-   X, CheckCircle2, ChevronLeft, ChevronRight, 
+   X, CheckCircle2, ChevronLeft, ChevronRight, ArrowLeft, ArrowRight,
    Video, FileText, HelpCircle, Layers, Play, Clock, Star, Trophy
 } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -73,23 +84,60 @@ interface ModuleViewerProps {
   module: TrailModule;
   onComplete: (score?: number) => void;
   onClose: () => void;
+  /** Titulo do proximo modulo, quando existe: vira o CTA "Proximo". */
+  nextModuleTitle?: string;
+  onNext?: () => void;
+}
+
+
+/**
+ * Id do vídeo quando a URL é mesmo do YouTube.
+ *
+ * O teste anterior era `videoUrl.includes("youtube.com")`, que aceita
+ * `https://site-qualquer.com/?x=youtube.com`, e o id saía de
+ * `split("/").pop()` ou de `searchParams.get("v")` sem validação nenhuma —
+ * indo direto para dentro da URL do iframe. Além disso, `new URL()` em valor
+ * inválido lança e derruba o viewer inteiro.
+ *
+ * Aqui o host é comparado inteiro e o id tem de ter o formato do YouTube
+ * (11 caracteres de [A-Za-z0-9_-]). Qualquer outra coisa devolve null e o
+ * componente cai no player de vídeo comum.
+ */
+function idDoYoutube(url: string): string | null {
+  let endereco: URL;
+  try {
+    endereco = new URL(url);
+  } catch {
+    return null;
+  }
+  if (endereco.protocol !== "https:" && endereco.protocol !== "http:") return null;
+
+  const host = endereco.hostname.replace(/^www\./, "");
+  let id: string | null = null;
+
+  if (host === "youtu.be") {
+    id = endereco.pathname.slice(1);
+  } else if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+    id = endereco.searchParams.get("v");
+    if (!id && endereco.pathname.startsWith("/embed/")) id = endereco.pathname.slice("/embed/".length);
+  }
+
+  return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
 }
 
  function VideoContent({ videoUrl }: { videoUrl: string }) {
-   const isYoutube = videoUrl.includes("youtube.com") || videoUrl.includes("youtu.be");
+   const videoId = idDoYoutube(videoUrl);
    const [isPlaying, setIsPlaying] = useState(false);
 
-   if (isYoutube) {
-    const videoId = videoUrl.includes("youtu.be") 
-      ? videoUrl.split("/").pop() 
-      : new URL(videoUrl).searchParams.get("v");
-    
+   if (videoId) {
     return (
       <div className="group relative aspect-video rounded-2xl overflow-hidden bg-black shadow-2xl ring-1 ring-white/10">
         <iframe
-          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`}
+          src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`}
           className="w-full h-full"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
           allowFullScreen
         />
         <div className="absolute inset-0 pointer-events-none border-[6px] border-white/5 rounded-2xl" />
@@ -111,7 +159,7 @@ interface ModuleViewerProps {
               whileHover={{ scale: 1.1, rotate: 5 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => setIsPlaying(true)}
-              className="relative w-24 h-24 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-[0_0_50px_rgba(var(--primary),0.5)] z-20"
+              className="relative w-24 h-24 rounded-full bg-primary text-primary-foreground dark:text-background flex items-center justify-center shadow-[0_0_50px_rgba(var(--primary),0.5)] z-20"
             >
               <Play className="h-10 w-10 ml-1 fill-current" />
             </motion.button>
@@ -121,7 +169,7 @@ interface ModuleViewerProps {
             animate={{ opacity: 1, y: 0 }}
             className="absolute bottom-12 text-white font-bold tracking-widest uppercase text-xs"
           >
-            Clique para Iniciar
+            Clique para iniciar
           </motion.p>
         </div>
       ) : null}
@@ -169,12 +217,14 @@ function QuizContent({
   initialPosition = 0,
   initialAnswers,
   onProgress,
+  onAnswersChange,
 }: { 
   questions: QuizQuestion[]; 
   onComplete: (score: number) => void;
   initialPosition?: number;
   initialAnswers?: number[];
   onProgress?: (snapshot: ProgressSnapshot) => void;
+  onAnswersChange?: (answeredCount: number) => void;
 }) {
   const [currentQuestion, setCurrentQuestion] = useState(initialPosition);
   const [answers, setAnswers] = useState<number[]>(initialAnswers ?? []);
@@ -192,6 +242,7 @@ function QuizContent({
     newAnswers[currentQuestion] = answerIndex;
     setAnswers(newAnswers);
     report(currentQuestion, newAnswers);
+    onAnswersChange?.(newAnswers.filter((a) => a !== undefined && a !== null).length);
   };
 
   const handleNext = () => {
@@ -242,7 +293,7 @@ function QuizContent({
           animate={{ scale: 1 }}
           transition={{ type: "spring", bounce: 0.5 }}
           className={`inline-flex items-center justify-center w-24 h-24 rounded-full mb-4 ${
-            passed ? "bg-emerald-500/20" : "bg-red-500/20"
+            passed ? "bg-success/10" : "bg-destructive/10"
           }`}
         >
           <span className="text-4xl font-bold">{score}%</span>
@@ -277,7 +328,8 @@ function QuizContent({
         <span className="text-sm text-muted-foreground" aria-live="polite">
           Questão {currentQuestion + 1} de {questions.length}
         </span>
-        <Progress value={(currentQuestion / questions.length) * 100} className="w-32 h-2" />
+        <Progress
+            aria-label="Questões respondidas no módulo" value={(currentQuestion / questions.length) * 100} className="w-32 h-2" />
       </div>
 
       <h3 className="text-lg font-medium">{question.question}</h3>
@@ -384,7 +436,8 @@ function FlashcardsContent({
         <span className="text-sm text-muted-foreground">
           Card {currentCard + 1} de {cards.length}
         </span>
-        <Progress value={(reviewed.size / cards.length) * 100} className="w-32 h-2" />
+        <Progress
+            aria-label="Cartas revisadas do módulo" value={(reviewed.size / cards.length) * 100} className="w-32 h-2" />
       </div>
 
       <div 
@@ -417,7 +470,7 @@ function FlashcardsContent({
         >
           <div className="absolute top-6 left-6 flex items-center gap-2 opacity-50">
              <Layers className="h-4 w-4 text-primary" />
-             <span className="text-[10px] font-black uppercase tracking-tighter">Flashcard</span>
+             <span className="text-caption font-black uppercase tracking-tighter">Flashcard</span>
           </div>
           <div className="space-y-6 translate-z-20">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-black uppercase tracking-widest border border-primary/20">
@@ -425,14 +478,14 @@ function FlashcardsContent({
             </div>
             <h4 className="text-3xl font-black leading-tight text-foreground tracking-tight">{cards[currentCard].front}</h4>
             <div className="flex flex-col items-center gap-2 mt-8 animate-bounce">
-              <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Toque para Girar</span>
+              <span className="text-caption text-muted-foreground font-bold uppercase tracking-widest">Toque para girar</span>
               <ChevronRight className="h-4 w-4 rotate-90 text-primary" />
             </div>
           </div>
         </motion.div>
 
         <motion.div
-          className="absolute inset-0 rounded-3xl border-2 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-background to-emerald-500/5 p-8 flex flex-col items-center justify-center text-center shadow-2xl preserve-3d"
+          className="absolute inset-0 rounded-3xl border-2 border-success/40 bg-gradient-to-br from-success/10 via-background to-success/10 p-8 flex flex-col items-center justify-center text-center shadow-2xl preserve-3d"
           initial={{ rotateY: 180 }}
           animate={{ 
             rotateY: isFlipped ? 0 : -180,
@@ -447,10 +500,10 @@ function FlashcardsContent({
           style={{ backfaceVisibility: "hidden" }}
         >
           <div className="absolute top-6 right-6">
-             <CheckCircle2 className="h-8 w-8 text-emerald-500/40" />
+             <CheckCircle2 className="h-8 w-8 text-success/40" />
           </div>
           <div className="space-y-6 translate-z-20">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-500 text-xs font-black uppercase tracking-widest border border-emerald-500/20">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-success/10 text-success text-xs font-black uppercase tracking-widest border border-success/40">
               Resposta
             </div>
             <p className="text-3xl font-black leading-tight text-foreground tracking-tight">{cards[currentCard].back}</p>
@@ -470,7 +523,7 @@ function FlashcardsContent({
              className="flex-1 h-12 font-black tracking-widest uppercase text-xs shadow-lg shadow-primary/20 rounded-xl gap-2"
            >
              <CheckCircle2 className="h-4 w-4" />
-             Protocolo Concluído
+             Protocolo concluído
            </Button>
          ) : (
           <Button onClick={handleNext} disabled={currentCard === cards.length - 1}>
@@ -527,7 +580,7 @@ function ChecklistContent({
               htmlFor={`checklist-item-${index}`}
               className={`flex items-center gap-3 p-4 rounded-lg border cursor-pointer transition-all ${
                 item.checked
-                  ? "border-emerald-500 bg-emerald-500/10"
+                  ? "border-success/40 bg-success/10"
                   : "border-border hover:border-primary/50"
               }`}
             >
@@ -547,16 +600,16 @@ function ChecklistContent({
        <Button 
          onClick={() => onComplete()} 
          disabled={!allChecked}
-         className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-emerald-500/20 rounded-xl"
+         className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
        >
          <CheckCircle2 className="h-5 w-5" />
-         Validar Checklist
+         Validar checklist
        </Button>
     </div>
   );
 }
 
-export default function ModuleViewer({ module, onComplete, onClose }: ModuleViewerProps) {
+export default function ModuleViewer({ module, onComplete, onClose, nextModuleTitle, onNext }: ModuleViewerProps) {
   const { user } = useAuth();
   const containerRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -596,13 +649,44 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
   );
 
   /** Conclusão limpa a retomada — o módulo deixa de estar "em andamento". */
+  /**
+   * Tela final depois de concluir. Antes o viewer sumia mudo e a lista da
+   * trilha reaparecia sem destaque; agora o colaborador ve que concluiu e
+   * tem o proximo passo na mao.
+   */
+  const [done, setDone] = useState<{ score?: number } | null>(null);
+  /** Respostas marcadas no quiz (inclui as da retomada): alimentam a guarda de saida. */
+  const [answeredCount, setAnsweredCount] = useState(0);
+  const [confirmarSaida, setConfirmarSaida] = useState(false);
+  const doneHeadingRef = useRef<HTMLHeadingElement>(null);
+  const exitTriggerRef = useRef<HTMLElement | null>(null);
+
   const handleComplete = useCallback(
     (score?: number) => {
       clearResume(user?.id, module.id);
+      setDone({ score });
       onComplete(score);
     },
     [module.id, onComplete, user?.id],
   );
+
+  /**
+   * Quiz com resposta marcada e ainda sem enviar: sair pelo X/ESC perderia o
+   * rascunho sem avisar. Conteudos com retomada ja salva nao perguntam,
+   * porque "Sair e retomar depois" e justamente o que o app promete.
+   */
+  const pedeConfirmacao = Boolean(
+    contentType === "quiz" && answeredCount > 0 && !savedResume && !done,
+  );
+
+  const sair = useCallback(() => {
+    if (pedeConfirmacao) {
+      exitTriggerRef.current = document.activeElement as HTMLElement | null;
+      setConfirmarSaida(true);
+      return;
+    }
+    onClose();
+  }, [onClose, pedeConfirmacao]);
 
   // Acessibilidade: foco inicial, ESC para sair e armadilha de foco no diálogo.
   useEffect(() => {
@@ -612,7 +696,7 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.stopPropagation();
-        onClose();
+        sair();
         return;
       }
       if (event.key !== "Tab") return;
@@ -640,7 +724,11 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
       document.body.style.overflow = overflow;
       previouslyFocused?.focus?.();
     };
-  }, [onClose]);
+  }, [sair]);
+
+  useEffect(() => {
+    if (done) doneHeadingRef.current?.focus();
+  }, [done]);
 
   const renderContent = () => {
     switch (module.content_type) {
@@ -650,10 +738,10 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
             <VideoContent videoUrl={module.video_url || ""} />
              <Button 
                onClick={() => handleComplete()} 
-               className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-emerald-500/20 rounded-xl"
+               className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
-               Validar Visualização
+               Validar visualização
              </Button>
           </div>
         );
@@ -666,10 +754,10 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
             </div>
              <Button 
                onClick={() => handleComplete()} 
-               className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-emerald-500/20 rounded-xl"
+               className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
-               Confirmar Leitura
+               Confirmar leitura
              </Button>
           </div>
         );
@@ -682,6 +770,7 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
             initialPosition={startPosition}
             initialAnswers={startAnswers}
             onProgress={handleProgress}
+            onAnswersChange={setAnsweredCount}
           />
         );
 
@@ -711,7 +800,7 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
           <div className="text-center py-8">
             <p className="text-muted-foreground">Tipo de conteúdo não suportado</p>
             <Button onClick={() => handleComplete()} className="mt-4">
-              Pular Módulo
+              Pular módulo
             </Button>
           </div>
         );
@@ -727,6 +816,7 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
        role="dialog"
        aria-modal="true"
        aria-labelledby="module-viewer-title"
+       data-no-swipe-back
        className="fixed inset-0 z-[100] bg-background/98 backdrop-blur-xl overflow-y-auto"
      >
        <div className="container max-w-4xl mx-auto px-4 py-8 md:py-12">
@@ -738,22 +828,35 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
              </div>
              <div>
                <div className="flex items-center gap-2 mb-1">
-                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary bg-primary/10 px-2 py-0.5 rounded-sm">
-                   Módulo em Curso
+                 <span className="text-caption font-black uppercase tracking-[0.2em] text-primary bg-primary/10 px-2 py-0.5 rounded-sm">
+                   Módulo em curso
                  </span>
                </div>
                <h2 id="module-viewer-title" className="text-2xl font-black tracking-tight">{module.title}</h2>
              </div>
            </div>
            
-           <Button 
-             variant="ghost" 
-             size="icon" 
-             onClick={onClose} 
-             className="rounded-full hover:bg-destructive/10 hover:text-destructive transition-colors h-12 w-12"
-           >
-             <X className="h-6 w-6" />
-           </Button>
+           <TooltipProvider>
+           <Tooltip>
+             <TooltipTrigger asChild>
+               <Button
+                 ref={closeButtonRef}
+                 variant="ghost"
+                 onClick={sair}
+                 aria-label="Fechar m?dulo e voltar a trilha"
+                 aria-keyshortcuts="Escape"
+                 className="h-12 gap-2 rounded-full px-3 sm:px-4 hover:bg-destructive/10 hover:text-destructive transition-colors"
+               >
+                 <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+                 <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline">
+                   Voltar a trilha
+                 </span>
+                 <X className="h-4 w-4 opacity-40 hidden sm:block" aria-hidden="true" />
+               </Button>
+             </TooltipTrigger>
+             <TooltipContent>Fechar m?dulo (Esc)</TooltipContent>
+           </Tooltip>
+           </TooltipProvider>
          </div>
 
          {showResumeBanner && savedResume && (
@@ -782,6 +885,40 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
            </div>
          )}
 
+         {done && (
+           <div
+             role="status"
+             className="mb-8 rounded-2xl border border-success/40 bg-success/10 p-6 md:p-8 text-center"
+           >
+             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-success/10 text-white">
+               <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
+             </div>
+             <h3
+               ref={doneHeadingRef}
+               tabIndex={-1}
+               className="text-2xl font-black tracking-tight outline-none"
+             >
+               M?dulo conclu?do
+             </h3>
+             <p className="mt-2 text-sm font-semibold text-muted-foreground">
+               +{module.xp_reward} XP
+               {typeof done.score === "number" ? ` ? nota ${done.score}%` : ""}
+               {" "}na trilha. Seu progresso foi salvo.
+             </p>
+             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+               {nextModuleTitle && onNext && (
+                 <Button onClick={onNext} className="h-12 gap-2 font-bold">
+                   Pr?ximo: {nextModuleTitle}
+                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                 </Button>
+               )}
+               <Button variant="outline" onClick={onClose} className="h-12 gap-2 font-bold">
+                 Voltar a trilha
+               </Button>
+             </div>
+           </div>
+         )}
+
          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
            {/* Main Content Area */}
            <div className="lg:col-span-8 space-y-6">
@@ -789,7 +926,7 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
                <CardContent className="p-0">
                  {/* A chave força a remontagem ao aplicar a retomada,
                      garantindo que os estados iniciais sejam reaplicados. */}
-                 <div className="p-6 md:p-8" key={resumeApplied ? "resumed" : "fresh"}>
+                 <div className="p-6 md:p-8" key={resumeApplied ? "resumed" : "fresh"} hidden={Boolean(done)}>
                    {renderContent()}
                  </div>
                </CardContent>
@@ -815,12 +952,12 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
                <CardContent className="space-y-4">
                  <div className="flex items-center justify-between p-4 rounded-xl bg-background/50 border border-primary/10">
                    <div className="flex items-center gap-3">
-                     <div className="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center">
-                       <Star className="h-5 w-5 text-amber-500 fill-amber-500" />
+                     <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
+                       <Star className="h-5 w-5 text-warning-strong fill-warning" />
                      </div>
-                     <span className="text-sm font-bold">XP Bonus</span>
+                     <span className="text-sm font-bold">XP bonus</span>
                    </div>
-                   <span className="text-xl font-black text-amber-500">+{module.xp_reward}</span>
+                   <span className="text-xl font-black text-warning-strong">+{module.xp_reward}</span>
                  </div>
 
                  <div className="flex items-center justify-between p-4 rounded-xl bg-background/50 border border-primary/10">
@@ -835,20 +972,45 @@ export default function ModuleViewer({ module, onComplete, onClose }: ModuleView
                </CardContent>
              </Card>
 
-             <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/20 p-6">
+             <div className="rounded-2xl bg-success/10 border border-success/40 p-6">
                <div className="flex items-center gap-3 mb-4">
-                 <div className="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center">
+                 <div className="w-8 h-8 rounded-full bg-success/10 text-white flex items-center justify-center">
                    <CheckCircle2 className="h-5 w-5" />
                  </div>
-                 <span className="font-bold text-emerald-500">Foco Total</span>
+                 <span className="font-bold text-success">Foco total</span>
                </div>
-               <p className="text-xs text-emerald-600/80 leading-relaxed font-medium">
+               <p className="text-xs text-success/80 leading-relaxed font-medium">
                  Você está no modo de aprendizagem profunda. Complete as atividades para validar seu progresso na trilha.
                </p>
              </div>
            </div>
          </div>
        </div>
+
+       <AlertDialog
+         open={confirmarSaida}
+         onOpenChange={(open) => {
+           setConfirmarSaida(open);
+           if (!open) exitTriggerRef.current?.focus?.();
+         }}
+       >
+         <AlertDialogContent>
+           <AlertDialogHeader>
+             <AlertDialogTitle>Sair e retomar depois?</AlertDialogTitle>
+             <AlertDialogDescription>
+               Suas respostas j? marcadas ficam guardadas neste dispositivo e o
+               m?dulo continua dispon?vel na trilha para voc? terminar quando quiser.
+             </AlertDialogDescription>
+           </AlertDialogHeader>
+           <AlertDialogFooter>
+             <AlertDialogCancel>Continuar aqui</AlertDialogCancel>
+             <AlertDialogAction onClick={onClose}>Sair e retomar depois</AlertDialogAction>
+           </AlertDialogFooter>
+         </AlertDialogContent>
+       </AlertDialog>
      </motion.div>
    );
 }
+
+/** Exposto para teste: a validação não tem outro acesso. */
+export const __testing = { idDoYoutube };

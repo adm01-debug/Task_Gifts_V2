@@ -6,7 +6,6 @@ import { enpsService } from "@/services/enpsService";
 import { nineBoxService } from "@/services/nineBoxService";
 import { positionsService } from "@/services/positionsService";
 import { quizQuestionsService } from "@/services/quizQuestionsService";
-import { weeklyChallengesService } from "@/services/weeklyChallengesService";
 
 const db = vi.hoisted(() => {
   const update = vi.fn(), insert = vi.fn(), select = vi.fn(), eq = vi.fn();
@@ -77,9 +76,5 @@ describe("payloads de atualização respeitam colunas reais", () => {
   it("questão preserva a atualização parcial de campos", async () => {
     await quizQuestionsService.updateQuestion("question", { question: "Qual a resposta?", points: 10 });
     expect(db.update).toHaveBeenCalledWith({ question: "Qual a resposta?", points: 10 });
-  });
-  it.each([true, false])("XP do desafio atualiza o participante correto: %s", async (challenger) => {
-    await weeklyChallengesService.updateXpGained("challenge", "fixture-user", challenger, 25);
-    expect(db.update).toHaveBeenCalledWith(challenger ? { challenger_xp_gained: 25 } : { opponent_xp_gained: 25 });
   });
 });

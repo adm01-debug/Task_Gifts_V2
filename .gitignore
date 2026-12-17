@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+storybook-static
 *.local
 
 # Coverage report (gerado pelo CI, sobido como artifact — não versionar)
@@ -45,3 +46,11 @@ __pycache__/
 # Estado local privado dos novos adaptadores de automação
 /.tools/repo-automation/
 /.tools/graphify/
+
+# Gerado por `deno` (bunx deno test/check); o repo nao versiona lockfile Deno de proposito (ver .github/workflows/deno.yml)
+deno.lock
+
+# Canal MCP de administracao: contem token de acesso total ao banco.
+# Nao versionar; crie localmente com a URL completa (ver .mcp.example.json).
+.mcp.json
+bun.lockb

@@ -81,22 +81,22 @@ export default function LuckyWheelPage() {
   return (
     <>
       <SEOHead
-        title="Roleta da Sorte | Task Gifts"
+        title="Roleta da sorte | task gifts"
         description="Gire a roleta uma vez por dia e ganhe moedas, XP e conquistas exclusivas."
       />
       <PageShell
-        title="Roleta da Sorte"
+        title="Roleta da sorte"
         subtitle="Um giro grátis por dia. Moedas, XP e prêmios lendários esperando por você."
         icon={<Dices className="h-5 w-5" />}
         backFallback="/"
       >
-        <SectionErrorBoundary sectionName="Roleta da Sorte">
+        <SectionErrorBoundary sectionName="Roleta da sorte">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <Card className="overflow-hidden border-border/60 bg-card/70 backdrop-blur">
                 <CardContent className="flex flex-col items-center gap-6 py-8">
                   {loadingPrizes ? (
-                    <Skeleton className="h-[320px] w-[320px] rounded-full" />
+                    <Skeleton className="aspect-square w-full max-w-[320px] rounded-full" />
                   ) : (
                     <LuckyWheel
                       prizes={prizes ?? []}

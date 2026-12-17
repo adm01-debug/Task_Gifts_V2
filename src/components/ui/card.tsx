@@ -77,18 +77,19 @@ const CardHeader = React.forwardRef<
 ));
 CardHeader.displayName = "CardHeader";
 
-const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(
-  ({ className, ...props }, ref) => (
-    <h3 
-      ref={ref} 
-      className={cn(
-        "font-display text-xl font-bold leading-none tracking-tight text-card-foreground", 
-        className
-      )} 
-      {...props} 
-    />
-  ),
-);
+const CardTitle = React.forwardRef<
+  HTMLHeadingElement,
+  React.HTMLAttributes<HTMLHeadingElement> & { as?: "h1" | "h2" | "h3" | "h4" }
+>(({ className, as: Tag = "h3", ...props }, ref) => (
+  <Tag
+    ref={ref}
+    className={cn(
+      "font-display text-xl font-bold leading-none tracking-tight text-card-foreground",
+      className
+    )}
+    {...props}
+  />
+));
 CardTitle.displayName = "CardTitle";
 
 const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(

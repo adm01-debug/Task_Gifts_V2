@@ -81,7 +81,8 @@ const QuestCard = ({
                 <span className="text-muted-foreground">Progresso</span>
                 <span className="font-medium">{progress}/{total}</span>
               </div>
-              <Progress value={percentage} className="h-2" />
+              <Progress
+            aria-label="Exemplo de progresso da missão" value={percentage} className="h-2" />
             </div>
 
             {deadline && (
@@ -244,7 +245,7 @@ const DailyMissions = () => (
     <CardHeader className="pb-2">
       <div className="flex items-center justify-between">
         <CardTitle className="text-base flex items-center gap-2">
-          <Zap className="h-4 w-4 text-warning" />
+          <Zap className="h-4 w-4 text-warning-strong" />
           Missões Diárias
         </CardTitle>
         <Badge variant="outline">3/5</Badge>
@@ -279,7 +280,7 @@ const WeeklyChallenge = () => (
           <Target className="h-5 w-5 text-white" />
         </div>
         <div>
-          <Badge className="mb-1 bg-gradient-primary text-white">Desafio Semanal</Badge>
+          <Badge className="mb-1 bg-gradient-primary text-white">Desafio semanal</Badge>
           <CardTitle className="text-lg">Sprint de Produtividade</CardTitle>
         </div>
       </div>
@@ -294,7 +295,8 @@ const WeeklyChallenge = () => (
           <span>Progresso</span>
           <span className="font-bold">14/20 tarefas</span>
         </div>
-        <Progress value={70} className="h-3" />
+        <Progress
+            aria-label="Exemplo de progresso da missão" value={70} className="h-3" />
       </div>
 
       <div className="flex items-center gap-2 text-sm text-muted-foreground">

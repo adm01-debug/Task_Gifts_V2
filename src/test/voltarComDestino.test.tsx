@@ -1,0 +1,51 @@
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { describe, expect, it, vi } from "vitest";
+import { BackLink } from "@/components/navigation/BackLink";
+
+/**
+ * Etapa 11: pagina filha nomeia o destino no Voltar (/loja/admin ->
+ * "Voltar para Loja"; /quest-builder -> "Voltar para Painel gestor"),
+ * com o mesmo texto no aria-label (WCAG 2.5.3).
+ */
+
+vi.mock("@/hooks/useHaptics", () => ({
+  useHapticFeedback: () => ({ buttonPress: vi.fn() }),
+}));
+
+function montar(rota: string) {
+  return render(
+    <MemoryRouter initialEntries={[rota]}>
+      <BackLink compacto />
+    </MemoryRouter>,
+  );
+}
+
+describe("Voltar com destino", () => {
+  it("nomeia o pai em /loja/admin", () => {
+    montar("/loja/admin");
+    const botao = screen.getByRole("link", { name: "Voltar para Loja" });
+    expect(botao).toBeTruthy();
+    expect(screen.getByText("Voltar")).toBeTruthy();
+  });
+
+  it("nomeia o pai em /quest-builder", () => {
+    montar("/quest-builder");
+    expect(screen.getByRole("link", { name: "Voltar para Painel gestor" })).toBeTruthy();
+  });
+
+  it("respeita o destino explicito da pagina mantendo o nome", () => {
+    montar("/audit");
+    expect(screen.getByRole("link", { name: "Voltar para Painel admin" })).toBeTruthy();
+  });
+
+  it("nomeia o nivel anterior em rota dinamica", () => {
+    montar("/trails/abc123");
+    expect(screen.getByRole("link", { name: /^Voltar para / })).toBeTruthy();
+  });
+
+  it("nao aparece na pagina inicial", () => {
+    const { container } = montar("/");
+    expect(container.querySelector("button")).toBeNull();
+  });
+});

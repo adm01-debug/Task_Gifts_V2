@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { useI18n, localeDisplayNames, localeFlags } from '@/hooks/useI18n';
+import { useI18nSeguro, localeDisplayNames, localeFlags } from '@/hooks/useI18n';
 import { SupportedLocale } from '@/i18n/translations';
 import { cn } from '@/lib/utils';
 
@@ -25,7 +25,11 @@ export const LanguageSelector = memo(function LanguageSelector({
   compact = false,
   className,
 }: LanguageSelectorProps) {
-  const { locale, setLocale, supportedLocales } = useI18n();
+  // Contexto, nao `useI18n()`: cada chamada de `useI18n()` cria estado proprio,
+  // entao o seletor trocava o idioma so no proprio componente e o resto da tela
+  // continuava em portugues. `useI18n()` fica como reserva para render sem
+  // `Providers` (teste, story), onde nao existe contexto para herdar.
+  const { locale, setLocale, supportedLocales } = useI18nSeguro();
 
   const handleChange = useCallback(
     (value: string) => {

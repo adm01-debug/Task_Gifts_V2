@@ -6,19 +6,20 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
+import { formatDate } from "@/lib/format";
 
 export type ActivityType = "all" | "xp_gained" | "level_up" | "quest_completed" | "kudos_given" | "kudos_received" | "achievement_unlocked" | "streak_updated";
 export type PeriodType = "today" | "week" | "month" | "all" | "custom";
 
 export const activityTypeConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
   all: { label: "Todas", icon: Activity, color: "text-primary" },
-  xp_gained: { label: "XP Ganho", icon: Zap, color: "text-yellow-500" },
-  level_up: { label: "Level Up", icon: Trophy, color: "text-purple-500" },
-  quest_completed: { label: "Quests", icon: CheckCircle, color: "text-green-500" },
-  kudos_given: { label: "Kudos Enviados", icon: Star, color: "text-amber-500" },
-  kudos_received: { label: "Kudos Recebidos", icon: Gift, color: "text-pink-500" },
-  achievement_unlocked: { label: "Conquistas", icon: Trophy, color: "text-orange-500" },
-  streak_updated: { label: "Streaks", icon: Flame, color: "text-red-500" },
+  xp_gained: { label: "XP ganho", icon: Zap, color: "text-warning-strong" },
+  level_up: { label: "Level up", icon: Trophy, color: "text-purple-500" },
+  quest_completed: { label: "Quests", icon: CheckCircle, color: "text-success" },
+  kudos_given: { label: "Kudos enviados", icon: Star, color: "text-warning-strong" },
+  kudos_received: { label: "Kudos recebidos", icon: Gift, color: "text-pink-500" },
+  achievement_unlocked: { label: "Conquistas", icon: Trophy, color: "text-warning-strong" },
+  streak_updated: { label: "Streaks", icon: Flame, color: "text-destructive" },
 };
 
 export const periodConfig: Record<PeriodType, { label: string; getDays: () => number | null }> = {
@@ -82,8 +83,8 @@ export function FeedFilters({ activityType, setActivityType, period, setPeriod, 
                   <Calendar className="w-4 h-4" />
                   {customDateRange.from
                     ? customDateRange.to
-                      ? `${customDateRange.from.toLocaleDateString()} - ${customDateRange.to.toLocaleDateString()}`
-                      : customDateRange.from.toLocaleDateString()
+                      ? `${formatDate(customDateRange.from)} - ${formatDate(customDateRange.to)}`
+                      : formatDate(customDateRange.from)
                     : "Selecionar datas"}
                 </Button>
               </PopoverTrigger>

@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { type AppRole } from "@/hooks/useRBAC";
 import { roleConfig } from "./index";
+import { Spinner } from "@/components/ui/spinner";
 
 interface UserRowProps {
   user: {
@@ -68,7 +69,11 @@ export function UserRow({
       className="grid grid-cols-12 gap-4 p-4 border-b border-border/50 hover:bg-muted/20 transition-colors items-center"
     >
       <div className="col-span-1">
-        <Checkbox checked={isSelected} onCheckedChange={() => onSelect(user.id)} />
+        <Checkbox
+          checked={isSelected}
+          onCheckedChange={() => onSelect(user.id)}
+          aria-label={`Selecionar ${user.display_name || user.email}`}
+        />
       </div>
 
       <div className="col-span-3 flex items-center gap-3">
@@ -115,8 +120,8 @@ export function UserRow({
       <div className="col-span-2">
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
           <span className="flex items-center gap-1"><Award className="w-3 h-3 text-primary" />Lv.{user.level}</span>
-          <span className="flex items-center gap-1"><Flame className="w-3 h-3 text-amber-500" />{user.streak}</span>
-          <span className="flex items-center gap-1"><Coins className="w-3 h-3 text-yellow-500" />{user.coins}</span>
+          <span className="flex items-center gap-1"><Flame className="w-3 h-3 text-warning-strong" />{user.streak}</span>
+          <span className="flex items-center gap-1"><Coins className="w-3 h-3 text-warning-strong" />{user.coins}</span>
         </div>
       </div>
 
@@ -131,15 +136,15 @@ export function UserRow({
             <DropdownMenuLabel>Gerenciar</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => onAssignRole(user.id)}>
-              <Shield className="w-4 h-4 mr-2" />Atribuir Role
+              <Shield className="w-4 h-4 mr-2" />Atribuir perfil de acesso
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => onAssignDept(user.id)}>
-              <Building2 className="w-4 h-4 mr-2" />Adicionar a Depto
+              <Building2 className="w-4 h-4 mr-2" />Adicionar a depto
             </DropdownMenuItem>
             {userRoles.length > 0 && (
               <>
                 <DropdownMenuSeparator />
-                <DropdownMenuLabel className="text-xs text-muted-foreground">Remover Role</DropdownMenuLabel>
+                <DropdownMenuLabel className="text-xs text-muted-foreground">Remover perfil de acesso</DropdownMenuLabel>
                 {userRoles.map((role) => (
                   <DropdownMenuItem key={role} onClick={() => onRemoveRole(user.id, role)} className="text-destructive">
                     <Trash2 className="w-4 h-4 mr-2" />{roleConfig[role].label}
@@ -150,11 +155,11 @@ export function UserRow({
             {userDepts.length > 0 && (
               <>
                 <DropdownMenuSeparator />
-                <DropdownMenuLabel className="text-xs text-muted-foreground">Remover de Depto</DropdownMenuLabel>
+                <DropdownMenuLabel className="text-xs text-muted-foreground">Remover de depto</DropdownMenuLabel>
                 {userDepts.map((dept) => (
                   <DropdownMenuItem key={dept.id} onClick={() => onRemoveDeptMember(dept.id)} className="text-destructive" disabled={removingDeptMemberId === dept.id}>
                     {removingDeptMemberId === dept.id ? (
-                      <div className="w-4 h-4 mr-2 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                      <Spinner className="mr-2 h-4 w-4" />
                     ) : (
                       <Trash2 className="w-4 h-4 mr-2" />
                     )}

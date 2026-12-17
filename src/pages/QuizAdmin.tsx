@@ -22,7 +22,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
-import { DesktopBackButton } from "@/components/navigation";
+import { BackLink } from "@/components/navigation";
 import { 
   useQuizQuestions, useCreateQuizQuestion, useUpdateQuizQuestion,
   useDeleteQuizQuestion, useToggleQuizQuestionActive, useQuizQuestion
@@ -32,16 +32,18 @@ import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
  import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
 import { Skeleton } from "@/components/ui/skeleton";
 import { QuestionFormDialog, emptyForm, type QuestionForm } from "@/components/quiz/QuestionFormDialog";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 const difficultyConfig = {
-  easy: { label: 'Fácil', color: 'bg-emerald-500/20 text-emerald-500' },
-  medium: { label: 'Médio', color: 'bg-amber-500/20 text-amber-500' },
-  hard: { label: 'Difícil', color: 'bg-red-500/20 text-red-500' },
+  easy: { label: 'Fácil', color: 'bg-success/10 text-success' },
+  medium: { label: 'Médio', color: 'bg-warning/10 text-warning-strong' },
+  hard: { label: 'Difícil', color: 'bg-destructive/10 text-destructive' },
 };
 
 const quizTypeConfig = {
-  magic_cards: { label: 'Cartas Mágicas', icon: Sparkles, color: 'text-primary' },
-  millionaire: { label: 'Show do Milhão', icon: Trophy, color: 'text-amber-500' },
+  magic_cards: { label: 'Cartas mágicas', icon: Sparkles, color: 'text-primary' },
+  millionaire: { label: 'Show do milhão', icon: Trophy, color: 'text-warning-strong' },
 };
 
 function QuizAdminContent() {
@@ -109,19 +111,19 @@ function QuizAdminContent() {
   }, [toggleActive]);
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container max-w-6xl mx-auto px-4 py-8">
+    <div>
+      <PageContainer className="px-4 py-8">
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-          <DesktopBackButton label="Voltar" />
+          <BackLink compacto to="/" />
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <div className="flex items-center gap-3 mb-2"><div className="p-2 rounded-xl bg-primary/10"><HelpCircle className="h-6 w-6 text-primary" /></div><h1 className="text-3xl font-bold">Administrar Perguntas</h1></div>
+              <div className="flex items-center gap-3 mb-2"><div className="p-2 rounded-xl bg-primary/10"><HelpCircle className="h-6 w-6 text-primary" /></div><h1 className="text-3xl font-bold">Administrar perguntas</h1></div>
               <p className="text-muted-foreground">Gerencie as perguntas dos quizzes</p>
             </div>
             <div className="flex gap-2">
               <Button variant={showStats ? "default" : "outline"} onClick={() => { setShowStats(!showStats); setShowAIGenerator(false); }} className="gap-2"><BarChart3 className="w-4 h-4" />Estatísticas</Button>
               <Button variant={showAIGenerator ? "default" : "outline"} onClick={() => { setShowAIGenerator(!showAIGenerator); setShowStats(false); }} className="gap-2"><Wand2 className="w-4 h-4" />Gerar com IA</Button>
-              <Button onClick={handleOpenCreate} className="gap-2"><Plus className="w-4 h-4" />Nova Pergunta</Button>
+              <Button onClick={handleOpenCreate} className="gap-2"><Plus className="w-4 h-4" />Nova pergunta</Button>
             </div>
           </div>
         </motion.div>
@@ -131,12 +133,12 @@ function QuizAdminContent() {
 
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex flex-wrap gap-4 mb-6">
           <div className="relative flex-1 min-w-[200px]"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input placeholder="Buscar perguntas..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10" /></div>
-          <Select value={filterType} onValueChange={setFilterType}><SelectTrigger className="w-[180px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Tipo de Quiz" /></SelectTrigger><SelectContent><AllSelectItem label="Todos os tipos" /><SelectItem value="magic_cards">Cartas Mágicas</SelectItem><SelectItem value="millionaire">Show do Milhão</SelectItem></SelectContent></Select>
-          {categories.length > 0 && <Select value={filterCategory} onValueChange={setFilterCategory}><SelectTrigger className="w-[180px]"><SelectValue placeholder="Categoria" /></SelectTrigger><SelectContent><AllSelectItem label="Todas categorias" />{categories.map((cat) => <SelectItem key={cat} value={cat as string}>{cat}</SelectItem>)}</SelectContent></Select>}
+          <Select value={filterType} onValueChange={setFilterType}><SelectTrigger className="w-full sm:w-[180px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Tipo de quiz" /></SelectTrigger><SelectContent><AllSelectItem label="Todos os tipos" /><SelectItem value="magic_cards">Cartas mágicas</SelectItem><SelectItem value="millionaire">Show do milhão</SelectItem></SelectContent></Select>
+          {categories.length > 0 && <Select value={filterCategory} onValueChange={setFilterCategory}><SelectTrigger className="w-full sm:w-[180px]"><SelectValue placeholder="Categoria" /></SelectTrigger><SelectContent><AllSelectItem label="Todas categorias" />{categories.map((cat) => <SelectItem key={cat} value={cat as string}>{cat}</SelectItem>)}</SelectContent></Select>}
         </motion.div>
 
         {isLoading ? <div className="space-y-4">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-24 w-full" />)}</div>
-        : filteredQuestions.length === 0 ? <Card className="text-center py-12"><CardContent><HelpCircle className="w-12 h-12 mx-auto mb-4 opacity-50" /><p className="text-muted-foreground">Nenhuma pergunta encontrada</p><Button onClick={handleOpenCreate} variant="outline" className="mt-4 gap-2"><Plus className="w-4 h-4" />Criar primeira pergunta</Button></CardContent></Card>
+        : filteredQuestions.length === 0 ? <Card><CardContent><EmptyState icon={HelpCircle} title="Nenhuma pergunta ainda" description="Crie a primeira pergunta do quiz ou importe um quiz pronto." action={{ label: "Criar primeira pergunta", onClick: handleOpenCreate }} /></CardContent></Card>
         : <motion.div className="space-y-3"><AnimatePresence mode="popLayout">{filteredQuestions.map((q, index) => {
           const TypeIcon = quizTypeConfig[q.quiz_type as keyof typeof quizTypeConfig]?.icon || HelpCircle;
           const typeColor = quizTypeConfig[q.quiz_type as keyof typeof quizTypeConfig]?.color || '';
@@ -147,7 +149,7 @@ function QuizAdminContent() {
                 <div className={`p-2 rounded-lg bg-muted ${typeColor}`}><TypeIcon className="w-5 h-5" /></div>
                 <div className="flex-1 min-w-0"><p className="font-medium line-clamp-2">{q.question}</p><div className="flex flex-wrap items-center gap-2 mt-2"><Badge variant="outline" className="text-xs">{quizTypeConfig[q.quiz_type as keyof typeof quizTypeConfig]?.label || q.quiz_type}</Badge><Badge className={`text-xs ${diffConfig?.color || ''}`}>{diffConfig?.label || q.difficulty}</Badge><Badge variant="secondary" className="text-xs">{q.points} pts</Badge>{q.category && <Badge variant="outline" className="text-xs">{q.category}</Badge>}<div className="ml-auto"><QuestionStatsInline questionId={q.id} /></div></div></div>
                 <div className="flex items-center gap-2">
-                  <Button variant="ghost" size="icon" onClick={() => handleToggleActive(q.id, q.is_active)} aria-label={q.is_active ? 'Desativar' : 'Ativar'}>{q.is_active ? <Eye className="w-4 h-4 text-emerald-500" /> : <EyeOff className="w-4 h-4 text-muted-foreground" />}</Button>
+                  <Button variant="ghost" size="icon" onClick={() => handleToggleActive(q.id, q.is_active)} aria-label={q.is_active ? 'Desativar' : 'Ativar'}>{q.is_active ? <Eye className="w-4 h-4 text-success" /> : <EyeOff className="w-4 h-4 text-muted-foreground" />}</Button>
                   <Button variant="ghost" size="icon" onClick={() => handleOpenEdit(q.id)} aria-label="Editar"><Edit2 className="w-4 h-4" /></Button>
                   <Button variant="ghost" size="icon" onClick={() => setDeleteId(q.id)} aria-label="Excluir"><Trash2 className="w-4 h-4 text-destructive" /></Button>
                 </div>
@@ -163,7 +165,7 @@ function QuizAdminContent() {
             <AlertDialogFooter><AlertDialogCancel>Cancelar</AlertDialogCancel><AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Excluir</AlertDialogAction></AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-      </div>
+      </PageContainer>
     </div>
   );
 }

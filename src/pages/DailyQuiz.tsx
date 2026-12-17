@@ -1,22 +1,22 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, Trophy, Gamepad2, ArrowLeft, AlertCircle } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Sparkles, Trophy, Gamepad2, X, AlertCircle } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MagicCardQuiz, QuizQuestion } from "@/components/quiz/MagicCardQuiz";
 import { MillionaireQuiz, MillionaireQuestion } from "@/components/quiz/MillionaireQuiz";
 import { QuizDailyRanking } from "@/components/quiz/QuizDailyRanking";
-import { useSaveQuizScore } from "@/hooks/useQuizScores";
+import { useSaveQuizScore, useUserTodayScores } from "@/hooks/useQuizScores";
 import { useQuizPlaySet } from "@/hooks/useQuizQuestions";
 import { QuizPlayQuestion } from "@/services/quizQuestionsService";
 import { toast } from "sonner";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
+import { PageContainer } from "@/components/navigation/PageContainer";
  import { MobilePageLayout } from "@/components/mobile";
  import { PageShell } from "@/components/navigation";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 // Transform database questions to MagicCardQuiz format (sem gabarito no cliente)
 function transformToMagicQuestions(dbQuestions: QuizPlayQuestion[]): QuizQuestion[] {
@@ -65,14 +65,15 @@ function shuffleArray<T>(array: T[]): T[] {
 
 export default function DailyQuiz() {
   const seoConfig = useSEO();
-  const navigate = useNavigate();
-  const isMobile = useIsMobile();
   const [activeQuiz, setActiveQuiz] = useState<"magic" | "millionaire" | null>(null);
-  const [completedToday, setCompletedToday] = useState({
-    magic: false,
-    millionaire: false,
-  });
   const saveScore = useSaveQuizScore();
+  const { data: todayScores } = useUserTodayScores();
+
+  // "✓ Concluído hoje" persistido em `quiz_scores` (resiste ao reload).
+  const completedToday = {
+    magic: (todayScores ?? []).some(s => s.quiz_type === 'magic_cards'),
+    millionaire: (todayScores ?? []).some(s => s.quiz_type === 'millionaire'),
+  };
 
   // Fetch questions from database
   const { data: magicDbQuestions, isLoading: loadingMagic } = useQuizPlaySet('magic_cards', 10);
@@ -89,31 +90,30 @@ export default function DailyQuiz() {
     return transformToMillionaireQuestions(millionaireDbQuestions).slice(0, 8);
   }, [millionaireDbQuestions]);
 
-  const handleMagicComplete = (score: number, totalPoints: number, correctAnswers: number) => {
+  const handleMagicComplete = () => {
     saveScore.mutate({
       quiz_type: 'magic_cards',
-      score,
-      correct_answers: correctAnswers,
-      total_questions: magicQuestions.length,
-      streak_bonus: score - (correctAnswers * 100),
+      question_ids: magicQuestions.map(q => q.id),
     }, {
       onSuccess: () => {
         toast.success("Pontuação salva no ranking!");
-        setCompletedToday(prev => ({ ...prev, magic: true }));
+      },
+      onError: () => {
+        toast.error("Não foi possível salvar sua pontuação. Tente de novo em instantes.");
       },
     });
   };
 
-  const handleMillionaireComplete = (level: number, prize: number) => {
+  const handleMillionaireComplete = () => {
     saveScore.mutate({
       quiz_type: 'millionaire',
-      score: prize,
-      correct_answers: level,
-      total_questions: millionaireQuestions.length,
+      question_ids: millionaireQuestions.map(q => q.id),
     }, {
       onSuccess: () => {
         toast.success("Pontuação salva no ranking!");
-        setCompletedToday(prev => ({ ...prev, millionaire: true }));
+      },
+      onError: () => {
+        toast.error("Não foi possível salvar sua pontuação. Tente de novo em instantes.");
       },
     });
   };
@@ -123,23 +123,14 @@ export default function DailyQuiz() {
   const hasMillionaireQuestions = millionaireQuestions.length >= 5;
 
    return (
-     <PageShell title="Quiz Diário">
+     <PageShell title="Quiz diário" subtitle="Aprenda jogando e ganhe XP" icon={<Gamepad2 className="h-6 w-6" />} hideHeader>
        <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
-       <div className="container max-w-5xl mx-auto px-4 pb-24">
-         <header className="py-6 border-b border-border/50 mb-6 flex items-center justify-between">
-           <div className="flex items-center gap-3">
-             <div className="p-3 rounded-xl bg-primary/10">
-               <Gamepad2 className="w-8 h-8 text-primary" />
-             </div>
-             <div>
-               <h1 className="text-3xl font-bold">Quiz Diário</h1>
-               <p className="text-muted-foreground text-sm">Aprenda jogando e ganhe XP</p>
-             </div>
-           </div>
+       <PageContainer className="px-4 pb-24">
+         <header className="py-6 border-b border-border/50 mb-6 flex items-center justify-end">
            {activeQuiz && (
              <Button variant="outline" size="sm" onClick={() => setActiveQuiz(null)} className="gap-2">
-               <ArrowLeft className="w-4 h-4" />
-               Voltar
+               <X className="w-4 h-4" aria-hidden="true" />
+               Cancelar quiz
              </Button>
            )}
          </header>
@@ -203,7 +194,7 @@ export default function DailyQuiz() {
                       <Sparkles className={`w-8 h-8 ${hasMagicQuestions ? 'text-primary' : 'text-muted-foreground'}`} />
                     </div>
                     {completedToday.magic && (
-                      <span className="text-xs text-emerald-500 font-medium">✓ Concluído hoje</span>
+                      <span className="text-xs text-success font-medium">✓ Concluído hoje</span>
                     )}
                     {!hasMagicQuestions && (
                       <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -212,7 +203,7 @@ export default function DailyQuiz() {
                       </span>
                     )}
                   </div>
-                  <CardTitle className="text-2xl mt-4">Cartas Mágicas</CardTitle>
+                  <CardTitle className="text-2xl mt-4">Cartas mágicas</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
@@ -238,7 +229,7 @@ export default function DailyQuiz() {
                       disabled={!hasMagicQuestions}
                     >
                       <Sparkles className="w-4 h-4" />
-                      {hasMagicQuestions ? 'Jogar Cartas Mágicas' : 'Cadastre perguntas'}
+                      {hasMagicQuestions ? 'Jogar Cartas mágicas' : 'Cadastre perguntas'}
                     </Button>
                   </div>
                 </CardContent>
@@ -248,18 +239,18 @@ export default function DailyQuiz() {
               <Card 
                 className={`overflow-hidden border-2 transition-all ${
                   hasMillionaireQuestions 
-                    ? "border-amber-500/20 bg-gradient-to-br from-amber-500/10 to-orange-500/10 hover:border-amber-500/40 cursor-pointer group"
+                    ? "border-warning/40 bg-gradient-to-br from-warning/10 to-warning/10 hover:border-warning/40 cursor-pointer group"
                     : "border-muted bg-muted/30 opacity-60"
                 }`}
                 onClick={() => hasMillionaireQuestions && setActiveQuiz("millionaire")}
               >
                 <CardHeader className="pb-4">
                   <div className="flex items-center justify-between">
-                    <div className={`p-3 rounded-xl ${hasMillionaireQuestions ? 'bg-amber-500/20 group-hover:scale-110' : 'bg-muted'} transition-transform`}>
-                      <Trophy className={`w-8 h-8 ${hasMillionaireQuestions ? 'text-amber-500' : 'text-muted-foreground'}`} />
+                    <div className={`p-3 rounded-xl ${hasMillionaireQuestions ? 'bg-warning/10 group-hover:scale-110' : 'bg-muted'} transition-transform`}>
+                      <Trophy className={`w-8 h-8 ${hasMillionaireQuestions ? 'text-warning-strong' : 'text-muted-foreground'}`} />
                     </div>
                     {completedToday.millionaire && (
-                      <span className="text-xs text-emerald-500 font-medium">✓ Concluído hoje</span>
+                      <span className="text-xs text-success font-medium">✓ Concluído hoje</span>
                     )}
                     {!hasMillionaireQuestions && (
                       <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -268,7 +259,7 @@ export default function DailyQuiz() {
                       </span>
                     )}
                   </div>
-                  <CardTitle className="text-2xl mt-4">Show do Milhão</CardTitle>
+                  <CardTitle className="text-2xl mt-4">Show do milhão</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
@@ -276,25 +267,25 @@ export default function DailyQuiz() {
                   </p>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-amber-500" />
+                      <span className="w-2 h-2 rounded-full bg-warning/10" />
                       Escada de prêmios progressiva
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-amber-500" />
+                      <span className="w-2 h-2 rounded-full bg-warning/10" />
                       3 ajudas: 50/50, Plateia, Telefone
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-amber-500" />
+                      <span className="w-2 h-2 rounded-full bg-warning/10" />
                       Timer e checkpoints de segurança
                     </li>
                   </ul>
                   <div className="mt-6">
                     <Button 
-                      className="w-full gap-2 bg-amber-500 hover:bg-amber-600" 
+                      className="w-full gap-2 bg-warning/10 hover:bg-warning/10" 
                       disabled={!hasMillionaireQuestions}
                     >
                       <Trophy className="w-4 h-4" />
-                      {hasMillionaireQuestions ? 'Jogar Show do Milhão' : 'Cadastre perguntas'}
+                      {hasMillionaireQuestions ? 'Jogar Show do milhão' : 'Cadastre perguntas'}
                     </Button>
                   </div>
                 </CardContent>
@@ -318,7 +309,7 @@ export default function DailyQuiz() {
           >
             <MagicCardQuiz 
               questions={magicQuestions} 
-              title="Quiz Diário - Cartas Mágicas"
+              title="Quiz diário - cartas mágicas"
               onComplete={handleMagicComplete}
             />
           </motion.div>
@@ -330,12 +321,12 @@ export default function DailyQuiz() {
           >
             <MillionaireQuiz 
               questions={millionaireQuestions}
-              title="Show do Milhão - Promo Brindes"
+              title="Show do milhão - promo brindes"
               onComplete={handleMillionaireComplete}
             />
           </motion.div>
         )}
-       </div>
+       </PageContainer>
      </PageShell>
    );
 }

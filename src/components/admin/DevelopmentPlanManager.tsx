@@ -27,6 +27,8 @@ import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
 import { format } from "date-fns";
 import { CreatePlanForm } from "./pdi/CreatePlanForm";
 import { PlanDetailView, PlanDetailInline, STATUS_COLORS, STATUS_LABELS } from "./pdi/PlanDetailView";
+import { EmptyState } from "@/components/ui/empty-state";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 export function DevelopmentPlanManager() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -34,6 +36,8 @@ export function DevelopmentPlanManager() {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [expandedPlans, setExpandedPlans] = useState<Set<string>>(new Set());
+  // Etapa 120: o confirm precisa viver fora do DropdownMenu (o menu desmonta ao fechar).
+  const [excluirPlano, setExcluirPlano] = useState<string | null>(null);
 
   const { data: plans, isLoading } = useDevelopmentPlans(undefined, statusFilter !== "all" ? statusFilter : undefined);
   const { data: profiles } = useProfiles();
@@ -69,7 +73,7 @@ export function DevelopmentPlanManager() {
             <Input placeholder="Buscar planos..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10 w-[200px]" />
           </div>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[140px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Status" /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-[140px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Status" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos</SelectItem>
               <SelectItem value="draft">Rascunho</SelectItem>
@@ -92,7 +96,7 @@ export function DevelopmentPlanManager() {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Total de PDIs", value: plans?.length || 0, color: "#6366f1", icon: FileText },
+          { label: "Total de pDIs", value: plans?.length || 0, color: "#6366f1", icon: FileText },
           { label: "Ativos", value: plans?.filter((p) => p.status === "active").length || 0, color: "#3b82f6", icon: Clock },
           { label: "Concluídos", value: plans?.filter((p) => p.status === "completed").length || 0, color: "#10b981", icon: CheckCircle2 },
           { label: "Colaboradores", value: new Set(plans?.map((p) => p.user_id)).size, color: "#8b5cf6", icon: Users },
@@ -112,14 +116,20 @@ export function DevelopmentPlanManager() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Planos de Desenvolvimento</CardTitle>
+          <CardTitle className="text-lg">Planos de desenvolvimento</CardTitle>
           <CardDescription>{filteredPlans?.length || 0} planos encontrados</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {isLoading ? (
-            <div className="text-center py-8 text-muted-foreground">Carregando...</div>
+            <div className="text-center py-8 text-muted-foreground">Carregando…</div>
           ) : filteredPlans?.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">Nenhum plano encontrado</div>
+            <EmptyState
+              compact
+              variant="no-results"
+              title="Nenhum plano com esses filtros"
+              description="Ajuste a busca ou o status para ver os planos de desenvolvimento do time."
+              action={{ label: "Limpar filtros", onClick: () => { setSearchQuery(""); setStatusFilter("all"); } }}
+            />
           ) : (
             <AnimatePresence>
               {filteredPlans?.map((plan, index) => {
@@ -132,7 +142,7 @@ export function DevelopmentPlanManager() {
                         <CardContent className="p-4">
                           <div className="flex items-center gap-4">
                             <CollapsibleTrigger asChild>
-                              <Button variant="ghost" size="icon" className="shrink-0">{isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</Button>
+                              <Button variant="ghost" size="icon" className="shrink-0" aria-label={isExpanded ? "Recolher plano" : "Expandir plano"} aria-expanded={isExpanded}>{isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</Button>
                             </CollapsibleTrigger>
                             <Avatar className="w-10 h-10"><AvatarImage src={profile?.avatar_url || ""} /><AvatarFallback>{profile?.display_name?.charAt(0)}</AvatarFallback></Avatar>
                             <div className="flex-1 min-w-0">
@@ -140,10 +150,10 @@ export function DevelopmentPlanManager() {
                               <p className="text-sm text-muted-foreground">{profile?.display_name} • Início: {format(new Date(plan.start_date), "dd/MM/yyyy")}{plan.target_date && ` • Meta: ${format(new Date(plan.target_date), "dd/MM/yyyy")}`}</p>
                             </div>
                             <DropdownMenu>
-                              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreVertical className="w-4 h-4" /></Button></DropdownMenuTrigger>
+                              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={`Ações do plano ${plan.title}`}><MoreVertical className="w-4 h-4" /></Button></DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
-                                <DropdownMenuItem onClick={() => setSelectedPlan(plan.id)}><Eye className="w-4 h-4 mr-2" />Ver Detalhes</DropdownMenuItem>
-                                <DropdownMenuItem className="text-destructive" onClick={() => deletePlan.mutate(plan.id)}><Trash2 className="w-4 h-4 mr-2" />Excluir</DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => setSelectedPlan(plan.id)}><Eye className="w-4 h-4 mr-2" />Ver detalhes</DropdownMenuItem>
+                                <DropdownMenuItem className="text-destructive" onSelect={(e) => { e.preventDefault(); setExcluirPlano(plan.id); }}><Trash2 className="w-4 h-4 mr-2" />Excluir</DropdownMenuItem>
                               </DropdownMenuContent>
                             </DropdownMenu>
                           </div>
@@ -160,10 +170,25 @@ export function DevelopmentPlanManager() {
       </Card>
 
       <Dialog open={selectedPlan !== null} onOpenChange={() => setSelectedPlan(null)}>
-        <DialogContent className="max-w-3xl max-h-[80vh] overflow-y-auto">
+        <DialogContent className="max-w-3xl overflow-y-auto">
           {selectedPlan && <PlanDetailView planId={selectedPlan} profiles={profiles || []} />}
         </DialogContent>
       </Dialog>
+      <ConfirmDialog
+        open={!!excluirPlano}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirPlano(null); }}
+        variant="danger"
+        title="Excluir este plano de desenvolvimento?"
+        description="O plano, as acoes dele e o progresso registrado sao apagados. A pessoa perde o historico. Nao da para desfazer."
+        confirmText="Excluir plano"
+        cancelText="Manter"
+        loading={deletePlan.isPending}
+        onConfirm={() => {
+          if (!excluirPlano) return;
+          deletePlan.mutate(excluirPlano, { onSettled: () => setExcluirPlano(null) });
+        }}
+        onCancel={() => setExcluirPlano(null)}
+      />
     </div>
   );
 }

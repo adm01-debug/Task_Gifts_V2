@@ -1,12 +1,12 @@
 import { supabase } from "@/integrations/supabase/client";
 import { auditService } from "./auditService";
 import { missionsService } from "./missionsService";
-import { comboService } from "./comboService";
 import { profilesService } from "./profilesService";
 import { achievementsService } from "./achievementsService";
 import { certificationsService } from "./certificationsService";
 import { Json } from "@/integrations/supabase/types";
 import { logger } from "./loggingService";
+import { registrarDanoNoChefao } from "./bossBattleService";
 
 export interface LearningTrail {
   id: string;
@@ -165,13 +165,17 @@ export const trailsService = {
 
   // Enroll user in trail
   async enrollInTrail(userId: string, trailId: string): Promise<TrailEnrollment> {
-    const { data, error } = await supabase
-      .from("trail_enrollments")
-      .insert({ user_id: userId, trail_id: trailId })
-      .select()
-      .single();
+    // A matricula e escrita pelo banco: `trail_enrollments` e somente leitura
+    // para o cliente (20261245010000), senao daria para inventar conclusao.
+    const { data: viaRpc, error } = await supabase.rpc("enroll_in_trail", { p_trail_id: trailId });
 
     if (error) throw error;
+
+    const resultado = viaRpc as { success: boolean; reason?: string; enrollment?: TrailEnrollment } | null;
+    if (!resultado?.success || !resultado.enrollment) {
+      throw new Error("Não foi possível entrar na trilha.");
+    }
+    const data = resultado.enrollment;
 
     await auditService.log({
       user_id: userId,
@@ -201,67 +205,62 @@ export const trailsService = {
 
   // Start module
   async startModule(userId: string, moduleId: string): Promise<ModuleProgress> {
-    const { data: existing } = await supabase
-      .from("module_progress")
-      .select("*")
-      .eq("user_id", userId)
-      .eq("module_id", moduleId)
-      .maybeSingle();
-
-    if (existing) {
-      // Update attempts
-      const { data, error } = await supabase
-        .from("module_progress")
-        .update({ attempts: (existing as ModuleProgress).attempts + 1 })
-        .eq("id", existing.id)
-        .select()
-        .single();
-
-      if (error) throw error;
-      return data as ModuleProgress;
-    }
-
-    const { data, error } = await supabase
-      .from("module_progress")
-      .insert({ user_id: userId, module_id: moduleId, attempts: 1 })
-      .select()
-      .single();
+    // `module_progress` e somente leitura para o cliente (20261245010000).
+    // O banco cria a linha na primeira abertura e soma a tentativa nas demais.
+    const { data: viaRpc, error } = await supabase.rpc("start_trail_module", { p_module_id: moduleId });
 
     if (error) throw error;
-    return data as ModuleProgress;
+
+    const resultado = viaRpc as { success: boolean; reason?: string; progress?: ModuleProgress } | null;
+    if (!resultado?.success || !resultado.progress) {
+      throw new Error("Progresso do módulo não encontrado ou sem permissão para alterar.");
+    }
+    return resultado.progress as ModuleProgress;
   },
 
   // Complete module
   async completeModule(userId: string, moduleId: string, score?: number, moduleXpReward: number = 25): Promise<{
     progress: ModuleProgress;
     comboResult: { finalXp: number; bonusXp: number; multiplier: number };
+    already?: boolean;
   }> {
-    const { data, error } = await supabase
-      .from("module_progress")
-      .update({
-        completed_at: new Date().toISOString(),
-        score: score ?? null,
-      })
-      .eq("user_id", userId)
-      .eq("module_id", moduleId)
-      .select()
-      .single();
+    // O fato "concluí o módulo" e o XP dele sao decididos pelo banco; reabrir
+    // nao reescreve a data nem repete XP (economy_grants trava por fonte).
+    const { data: viaRpc, error } = await supabase.rpc("complete_trail_module", {
+      p_module_id: moduleId,
+      p_score: score ?? null,
+    });
 
     if (error) throw error;
 
-    // Apply combo multiplier to module XP reward
-    let comboResult = { finalXp: moduleXpReward, bonusXp: 0, multiplier: 1.0 };
-    try {
-      const result = await comboService.registerAction(userId, moduleXpReward);
-      comboResult = {
-        finalXp: result.finalXp,
-        bonusXp: result.bonusXp,
-        multiplier: result.combo?.current_multiplier || 1.0,
-      };
-      await profilesService.addXp(userId, result.finalXp, 'module_completed');
-    } catch (e) {
-      logger.apiError("Failed to add XP for module completion", e, "trailsService");
+    const resultado = viaRpc as {
+      success: boolean;
+      reason?: string;
+      already?: boolean;
+      progress?: ModuleProgress;
+      xp?: number;
+    } | null;
+
+    if (!resultado?.success || !resultado.progress) {
+      if (resultado?.reason === "not_enrolled") throw new Error("Entre na trilha antes de concluir o módulo.");
+      throw new Error("Progresso do módulo não encontrado.");
     }
+
+    if (resultado.already) {
+      return {
+        progress: resultado.progress,
+        comboResult: { finalXp: 0, bonusXp: 0, multiplier: 1.0 },
+        already: true,
+      };
+    }
+
+    // O valor exibido vem do banco (bonus de combo decidido no servidor).
+    const ganho = Number(resultado.xp ?? 0);
+    const comboResult = {
+      finalXp: ganho,
+      bonusXp: Math.max(ganho - moduleXpReward, 0),
+      multiplier: moduleXpReward > 0 ? Number((ganho / moduleXpReward).toFixed(2)) : 1.0,
+    };
 
     // Auto-update mission progress for module completion
     try {
@@ -271,28 +270,40 @@ export const trailsService = {
       logger.apiError("Failed to update module mission progress", e, "trailsService");
     }
 
-    return { progress: data as ModuleProgress, comboResult };
+    // Chefao departamental: modulo concluido e uma das fontes de dano.
+    void registrarDanoNoChefao({ source: 'trail_completion', sourceId: moduleId });
+
+    return { progress: resultado.progress as ModuleProgress, comboResult };
   },
 
   // Update enrollment progress
   async updateEnrollmentProgress(userId: string, trailId: string, progressPercent: number): Promise<TrailEnrollment> {
-    const updates: Partial<TrailEnrollment> = { progress_percent: progressPercent };
-    
-    if (progressPercent >= 100) {
-      updates.completed_at = new Date().toISOString();
-    }
+    // O percentual e calculado no banco a partir dos módulos concluídos; o
+    // parametro fica só para compatibilidade de assinatura. `just_completed`
+    // diz se a trilha fechou agora e o premio dela ja foi creditado na RPC.
+    void progressPercent;
 
-    const { data, error } = await supabase
-      .from("trail_enrollments")
-      .update(updates)
-      .eq("user_id", userId)
-      .eq("trail_id", trailId)
-      .select()
-      .single();
+    const { data: viaRpc, error } = await supabase.rpc("sync_trail_progress", { p_trail_id: trailId });
 
     if (error) throw error;
 
-    if (progressPercent >= 100) {
+    const resultado = viaRpc as {
+      success: boolean;
+      reason?: string;
+      enrollment?: TrailEnrollment;
+      just_completed?: boolean;
+      xp?: number;
+      coins?: number;
+    } | null;
+
+    if (!resultado?.success || !resultado.enrollment) {
+      throw new Error("Matrícula na trilha não encontrada ou sem permissão para alterar.");
+    }
+
+    const data = resultado.enrollment;
+    const concluindoAgora = Boolean(resultado.just_completed);
+
+    if (concluindoAgora) {
       await auditService.log({
         user_id: userId,
         action: "quest_completed",
@@ -308,6 +319,9 @@ export const trailsService = {
       } catch (e) {
         logger.apiError("Failed to update trail mission progress", e, "trailsService");
       }
+
+      // Recompensa da trilha: creditada por `sync_trail_progress` com o valor
+      // de `learning_trails`, travada por enrollment em `economy_grants`.
 
       // Check for trail achievements
       try {
@@ -389,9 +403,10 @@ export const trailsService = {
       .update(updates)
       .eq("id", id)
       .select()
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+    if (!data) throw new Error("Trilha não encontrada ou sem permissão para alterar.");
     return data as LearningTrail;
   },
 
@@ -412,9 +427,10 @@ export const trailsService = {
       })
       .eq("id", id)
       .select()
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+    if (!data) throw new Error("Módulo não encontrado ou sem permissão para alterar.");
     return data as TrailModule;
   },
 

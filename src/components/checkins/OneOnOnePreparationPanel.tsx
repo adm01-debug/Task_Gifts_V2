@@ -1,9 +1,8 @@
 import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { 
   Brain, 
   AlertTriangle, 
-  CheckCircle2, 
   Clock, 
   Target,
   MessageSquare,
@@ -11,7 +10,6 @@ import {
   ChevronUp,
   Sparkles,
   ThumbsUp,
-  TrendingDown,
   Calendar,
   BookOpen,
   Award
@@ -62,8 +60,8 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
 
   const getPriorityColor = (priority: SuggestedAgenda["priority"]) => {
     switch (priority) {
-      case "high": return "bg-red-500/10 text-red-600 border-red-500/30";
-      case "medium": return "bg-amber-500/10 text-amber-600 border-amber-500/30";
+      case "high": return "bg-destructive/10 text-destructive border-destructive/40";
+      case "medium": return "bg-warning/10 text-warning-strong border-warning/40";
       case "low": return "bg-blue-500/10 text-blue-600 border-blue-500/30";
     }
   };
@@ -115,11 +113,68 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
         </CardHeader>
       </Card>
 
+      {/* Risco de desengajamento - estimativa heurística local */}
+      {context.churnRisk && (
+        <Card
+          className={
+            context.churnRisk.score >= 60
+              ? "border-destructive/40 bg-destructive/10"
+              : context.churnRisk.score >= 30
+                ? "border-warning/40 bg-warning/10"
+                : "border-muted bg-muted/30"
+          }
+        >
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4" />
+              Risco de Desengajamento
+              <Badge variant="outline" className="text-xs font-normal">
+                estimativa heurística
+              </Badge>
+            </CardTitle>
+            <CardDescription className="text-xs">
+              Calculado localmente a partir de humor, tempo sem contato, metas e PDI — não é análise de IA.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <div className="flex items-baseline gap-2">
+              <span className="text-2xl font-bold">{context.churnRisk.score}</span>
+              <span className="text-xs text-muted-foreground">
+                /100 ·{" "}
+                {context.churnRisk.score >= 60 ? "alto" : context.churnRisk.score >= 30 ? "médio" : "baixo"}
+              </span>
+            </div>
+            <div className="h-1.5 w-full rounded-full bg-muted">
+              <div
+                className={
+                  context.churnRisk.score >= 60
+                    ? "h-1.5 rounded-full bg-destructive"
+                    : context.churnRisk.score >= 30
+                      ? "h-1.5 rounded-full bg-warning"
+                      : "h-1.5 rounded-full bg-success"
+                }
+                style={{ width: `${Math.max(4, context.churnRisk.score)}%` }}
+              />
+            </div>
+            {context.churnRisk.factors.length > 0 && (
+              <ul className="space-y-1">
+                {context.churnRisk.factors.map((f, idx) => (
+                  <li key={idx} className="text-xs text-muted-foreground flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/60" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
       {/* Warning Flags */}
       {warningFlags.length > 0 && (
-        <Card className="border-red-500/30 bg-red-500/5">
+        <Card className="border-destructive/40 bg-destructive/10">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2 text-red-600">
+            <CardTitle className="text-sm flex items-center gap-2 text-destructive">
               <AlertTriangle className="h-4 w-4" />
               Pontos de Atenção ({warningFlags.length})
             </CardTitle>
@@ -127,7 +182,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
           <CardContent>
             <ul className="space-y-1.5">
               {warningFlags.map((flag, idx) => (
-                <li key={idx} className="text-sm text-red-700 dark:text-red-400">
+                <li key={idx} className="text-sm text-destructive dark:text-destructive">
                   {flag}
                 </li>
               ))}
@@ -138,9 +193,9 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
 
       {/* Positive Highlights */}
       {positiveHighlights.length > 0 && (
-        <Card className="border-green-500/30 bg-green-500/5">
+        <Card className="border-success/40 bg-success/10">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2 text-green-600">
+            <CardTitle className="text-sm flex items-center gap-2 text-success">
               <ThumbsUp className="h-4 w-4" />
               Destaques Positivos ({positiveHighlights.length})
             </CardTitle>
@@ -148,7 +203,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
           <CardContent>
             <ul className="space-y-1.5">
               {positiveHighlights.map((highlight, idx) => (
-                <li key={idx} className="text-sm text-green-700 dark:text-green-400">
+                <li key={idx} className="text-sm text-success dark:text-success">
                   {highlight}
                 </li>
               ))}
@@ -159,9 +214,9 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
 
       {/* Follow up from last meeting */}
       {followUpFromLast.length > 0 && (
-        <Card className="border-amber-500/30 bg-amber-500/5">
+        <Card className="border-warning/40 bg-warning/10">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2 text-amber-600">
+            <CardTitle className="text-sm flex items-center gap-2 text-warning-strong">
               <Calendar className="h-4 w-4" />
               Pendências do Último 1:1
             </CardTitle>
@@ -169,8 +224,8 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
           <CardContent>
             <ul className="space-y-1.5">
               {followUpFromLast.map((item, idx) => (
-                <li key={idx} className="text-sm text-amber-700 dark:text-amber-400 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                <li key={idx} className="text-sm text-warning-strong dark:text-warning-strong flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-warning/10" />
                   {item}
                 </li>
               ))}
@@ -184,7 +239,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
         <CardHeader className="pb-2">
           <CardTitle className="text-sm flex items-center gap-2">
             <Target className="h-4 w-4 text-primary" />
-            Pauta Sugerida
+            Pauta sugerida
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -250,7 +305,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <BookOpen className="h-4 w-4 text-primary" />
-              Insights Adicionais
+              Insights adicionais
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -270,13 +325,13 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
       <div className="grid grid-cols-3 gap-2">
         <Card className="p-3 text-center">
           <div className="text-lg font-bold text-primary">{context.goals.length}</div>
-          <div className="text-xs text-muted-foreground">Metas Ativas</div>
+          <div className="text-xs text-muted-foreground">Metas ativas</div>
         </Card>
         <Card className="p-3 text-center">
           <div className="text-lg font-bold text-primary">
             {context.recentKudos.length}
           </div>
-          <div className="text-xs text-muted-foreground">Kudos Recentes</div>
+          <div className="text-xs text-muted-foreground">Kudos recentes</div>
         </Card>
         <Card className="p-3 text-center">
           <div className="text-lg font-bold text-primary">
@@ -285,7 +340,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
               "N/A"
             }
           </div>
-          <div className="text-xs text-muted-foreground">PDI Concluído</div>
+          <div className="text-xs text-muted-foreground">PDI concluído</div>
         </Card>
       </div>
     </motion.div>

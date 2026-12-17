@@ -28,10 +28,13 @@ const createStringSchema = (
 
 export const emailSchema = z
   .string({ error: (issue) => issue.input === undefined ? "Email é obrigatório" : undefined})
+  // trim antes de validar: colar o email com espaco em volta (comum no celular)
+  // nao pode ser recusado como "Email inválido".
+  .trim()
   .min(1, "Email é obrigatório")
   .email("Email inválido")
   .max(255, "Email deve ter no máximo 255 caracteres")
-  .transform((val) => val.toLowerCase().trim());
+  .transform((val) => val.toLowerCase());
 
 export const passwordSchema = z
   .string({ error: (issue) => issue.input === undefined ? "Senha é obrigatória" : undefined})
@@ -69,6 +72,18 @@ export const signupFormSchema = z.object({
 export const forgotPasswordSchema = z.object({
   email: emailSchema,
 });
+
+export const resetPasswordSchema = z
+  .object({
+    password: strongPasswordSchema,
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Senhas não conferem",
+    path: ["confirmPassword"],
+  });
+
+export type ResetPasswordData = z.infer<typeof resetPasswordSchema>;
 
 // ============================================
 // Profile Schemas

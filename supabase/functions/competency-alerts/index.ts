@@ -1,12 +1,12 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { 
-  checkRateLimit, 
-  getRateLimitIdentifier, 
-  createRateLimitResponse,
-  RATE_LIMITS 
+import {
+  aplicarLimiteDeTaxa,
+  RATE_LIMITS
 } from "../_shared/rate-limiter.ts";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
+import { parseJsonBody } from "../_shared/validation.ts";
+import { CompetencyAlertsRequestSchema } from "../_shared/contracts/competency-alerts.ts";
 
 
 interface CompetencyData {
@@ -184,14 +184,10 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Apply rate limiting
-  const identifier = getRateLimitIdentifier(req, "competency-alerts");
-  const rateLimitResult = await checkRateLimit(identifier, RATE_LIMITS.standard);
-  
-  if (!rateLimitResult.allowed) {
-    console.log(`Rate limit exceeded for ${identifier}`);
-    return createRateLimitResponse(rateLimitResult.retryAfter || 60, corsHeaders);
-  }
+  // Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio
+  // grava o evento em rate_limit_logs para o painel do administrador.
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "competency-alerts", corsHeaders, RATE_LIMITS.standard);
+  if (respostaLimite) return respostaLimite;
 
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -201,19 +197,20 @@ serve(async (req) => {
     // Verify user JWT
     const authenticatedUser = await verifyUser(req);
     
-    const { userId: bodyUserId, checkAllUsers } = await req.json();
+    const parsed = await parseJsonBody(req, CompetencyAlertsRequestSchema, { headers: corsHeaders });
+    if (!parsed.ok) return parsed.response;
+    const { userId: bodyUserId, checkAllUsers } = parsed.data;
 
     let usersToAnalyze: string[] = [];
 
     if (checkAllUsers) {
-      // Admin only check
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', authenticatedUser.id)
-        .single();
-        
-      if (profile?.role !== 'admin') {
+          // Admin only check (profiles has no role column; roles live in
+          // user_roles and are exposed via the has_role security definer)
+          const { data: isAdmin } = await supabase.rpc("has_role", {
+            _user_id: authenticatedUser.id,
+            _role: "admin",
+          });
+          if (!isAdmin) {
         return new Response(JSON.stringify({ error: "Unauthorized: Admin access required for batch analysis" }), {
           status: 403,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -229,13 +226,11 @@ serve(async (req) => {
       
       if (bodyUserId && bodyUserId !== authenticatedUser.id) {
         // Check if admin
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('role')
-          .eq('id', authenticatedUser.id)
-          .single();
-          
-        if (profile?.role !== 'admin') {
+            const { data: isAdmin } = await supabase.rpc("has_role", {
+              _user_id: authenticatedUser.id,
+              _role: "admin",
+            });
+            if (!isAdmin) {
           return new Response(JSON.stringify({ error: "Unauthorized" }), {
             status: 403,
             headers: { ...corsHeaders, 'Content-Type': 'application/json' },

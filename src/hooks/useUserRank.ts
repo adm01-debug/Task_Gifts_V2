@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "./useAuth";
-import { supabase } from "@/integrations/supabase/client";
 import { getRankTier, type RankTier } from "@/components/RankingBadge";
+import { profilesService } from "@/services/profilesService";
 
 export interface UserRankData {
   rank: number | null;
@@ -27,30 +27,16 @@ export function useUserRank() {
         };
       }
 
-      // Get all profiles ordered by XP to calculate rank
-      const { data: profiles, error } = await supabase
-        .from("profiles")
-        .select("id, xp")
-        .order("xp", { ascending: false });
-
-      if (error) throw error;
-
-      const totalUsers = profiles?.length || 0;
-      const userIndex = profiles?.findIndex((p) => p.id === user.id) ?? -1;
-      const rank = userIndex >= 0 ? userIndex + 1 : null;
-      const userProfile = profiles?.find((p) => p.id === user.id);
-
-      const percentile =
-        rank !== null && totalUsers > 0
-          ? Math.round(((totalUsers - rank) / totalUsers) * 100)
-          : null;
+      // Rank = 1 + quantos perfis tem mais XP que o meu. O calculo (3
+      // contagens agregadas) vive no profilesService desde o A75.
+      const { xp: meuXp, rank, totalUsers, percentile } = await profilesService.getRank(user.id);
 
       return {
         rank,
         tier: getRankTier(rank),
         totalUsers,
         percentile,
-        xp: userProfile?.xp || 0,
+        xp: meuXp,
       };
     },
     enabled: !!user?.id,

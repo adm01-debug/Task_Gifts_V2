@@ -2,6 +2,7 @@ import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface GoalBetSearchInputProps {
   value: string;
@@ -55,7 +56,7 @@ export function GoalBetSearchInput({
           {pending
             ? "Buscando..."
             : resultCount === 0
-            ? "Nenhum mercado encontrado"
+            ? "Nenhum mercado aberto para aposta"
             : `${resultCount} ${resultCount === 1 ? "mercado encontrado" : "mercados encontrados"}`}
         </p>
       )}

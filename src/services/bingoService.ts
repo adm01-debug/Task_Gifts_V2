@@ -58,7 +58,7 @@ function toOptionalId(value: string | null | undefined): string | undefined {
 }
 
 /**
- * Camada de acesso do Bingo de Missões.
+ * Camada de acesso do Bingo de missões.
  *
  * O cliente nunca marca casas: `sync_bingo_card` recalcula tudo a partir
  * da atividade real do usuário e credita apenas as linhas novas.

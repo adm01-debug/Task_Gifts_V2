@@ -52,7 +52,7 @@ const OS_MATCHERS: UaMatch[] = [
 const BROWSER_MATCHERS: UaMatch[] = [
   { test: /Edg\//i, label: "Edge" },
   { test: /OPR\/|Opera/i, label: "Opera" },
-  { test: /SamsungBrowser/i, label: "Samsung Internet" },
+  { test: /SamsungBrowser/i, label: "Samsung internet" },
   { test: /Firefox\//i, label: "Firefox" },
   { test: /Chrome\//i, label: "Chrome" },
   { test: /Safari\//i, label: "Safari" },

@@ -76,7 +76,7 @@ serve(async (req) => {
       const alertType = `error_budget_${bucket}_${t.key}`;
       const dedupeKey = `${alertType}:${today}`;
 
-      // Dedupe: skip if same type already fired today
+      // Dedupe: mesmo tipo já disparado hoje é ignorado
       const { data: existing } = await supabase
         .from("security_alerts")
         .select("id")

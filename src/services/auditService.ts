@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+﻿import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 
 export type AuditAction = 
@@ -49,27 +49,53 @@ export interface AuditLogInsert {
   metadata?: Record<string, unknown>;
 }
 
+/**
+ * `audit_logs.user_id` identifica quem sofreu o evento, mas a policy de INSERT
+ * só aceita `user_id = auth.uid()` — eventos sobre outra pessoa (kudos recebido,
+ * ponto lançado pelo gestor) chegavam aqui com o id do alvo e o banco recusava
+ * sem devolver nada ao usuário. Grava-se o ator da sessão e o alvo fica em
+ * `metadata.subject_user_id`.
+ */
+async function resolverAtor(userIdPedido: string): Promise<{ userId: string; metadata: Record<string, unknown> }> {
+  let atorId: string | null = null;
+  try {
+    const { data } = await supabase.auth.getSession();
+    atorId = data?.session?.user?.id ?? null;
+  } catch {
+    // Sem sessão legível o insert segue com o id pedido e a policy decide.
+  }
+  if (!atorId || atorId === userIdPedido) return { userId: userIdPedido, metadata: {} };
+  return { userId: atorId, metadata: { subject_user_id: userIdPedido } };
+}
+
 export const auditService = {
   async log(data: AuditLogInsert): Promise<void> {
     try {
+      const { userId, metadata: metadataDoAtor } = await resolverAtor(data.user_id);
+
       const insertData = {
-        user_id: data.user_id,
+        user_id: userId,
         action: data.action,
         entity_type: data.entity_type,
         entity_id: data.entity_id ?? null,
         old_data: data.old_data ?? null,
         new_data: data.new_data ?? null,
-        metadata: data.metadata ?? {},
+        metadata: { ...(data.metadata ?? {}), ...metadataDoAtor },
         user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : null,
       };
 
       const { error } = await supabase
         .from("audit_logs")
         .insert(insertData as Database["public"]["Tables"]["audit_logs"]["Insert"]);
-      
-      // Fire and forget - no console.error in production
-    } catch {
-      // Silently fail - audit logging should not block main operations
+
+      if (error) {
+        // Auditoria não pode derrubar o fluxo do usuário, mas também não pode
+        // sumir calada: "Entrar na conta" e "dar kudos" perdiam o registro sem
+        // nenhum sinal em produção.
+        console.warn("[auditService] insert failed:", error.message);
+      }
+    } catch (err) {
+      console.warn("[auditService] unexpected error:", err);
     }
   },
 
@@ -194,6 +220,23 @@ export const auditService = {
       entity_id: questId,
       new_data: { xp_earned: xpEarned, coins_earned: coinsEarned },
     });
+  },
+
+  /** Historico de XP do usuario para a tela de estatisticas pessoais. */
+  async listXpGained(userId: string, sinceIso: string): Promise<Array<{
+    created_at: string;
+    new_data: unknown;
+    metadata: unknown;
+  }>> {
+    const { data, error } = await supabase
+      .from('audit_logs')
+      .select('created_at, new_data, metadata')
+      .eq('user_id', userId)
+      .eq('action', 'xp_gained')
+      .gte('created_at', sinceIso)
+      .order('created_at', { ascending: true });
+    if (error) throw error;
+    return data ?? [];
   },
 
   async logProfileUpdate(userId: string, oldData: Record<string, unknown>, newData: Record<string, unknown>): Promise<void> {

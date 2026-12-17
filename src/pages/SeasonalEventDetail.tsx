@@ -1,28 +1,31 @@
 import { useState, useMemo, useCallback } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Navigate } from "react-router-dom";
+import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { differenceInDays, differenceInHours, format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Calendar, Clock, Gift, Sparkles, Trophy, Check, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useSeasonalEventDetail, useClaimSeasonalReward } from "@/hooks/useSeasonalEvents";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
-import { DesktopBackButton } from "@/components/navigation";
+import { BackLink } from "@/components/navigation/BackLink";
 import confetti from "canvas-confetti";
 
 export default function SeasonalEventDetail() {
   const { eventId } = useParams<{ eventId: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const { user } = useAuth();
   const { event, isLoading } = useSeasonalEventDetail(eventId || "");
   const claimReward = useClaimSeasonalReward();
   const [claimingIds, setClaimingIds] = useState<Set<string>>(new Set());
-
+  // Breadcrumb mostra o nome real do evento em vez de "Evento".
+  useBreadcrumbLabel(event?.title ?? "Evento");
   // Memoize handleClaim
   const handleClaim = useCallback(async (challengeId: string) => {
     setClaimingIds(prev => new Set(prev).add(challengeId));
@@ -67,9 +70,10 @@ export default function SeasonalEventDetail() {
     return { completedChallenges, totalChallenges, overallProgress };
   }, [event?.challenges]);
 
+  // Redirecionar durante o render disparava aviso do React e um push sem
+  // lembrar a pagina: apos relogar a pessoa nao voltava ao evento.
   if (!user) {
-    navigate("/auth");
-    return null;
+    return <Navigate to={`/auth?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   }
 
   if (isLoading) {
@@ -90,9 +94,10 @@ export default function SeasonalEventDetail() {
     return (
       <div className="container mx-auto px-4 py-8 text-center">
         <p className="text-muted-foreground">Evento não encontrado</p>
-        <Button onClick={() => navigate("/")} className="mt-4">
-          Voltar ao início
-        </Button>
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <BackLink to="/conquistas" label="Conquistas" />
+          <Button onClick={() => navigate("/")}>Voltar ao início</Button>
+        </div>
       </div>
     );
   }
@@ -108,7 +113,7 @@ export default function SeasonalEventDetail() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-6"
       >
-        <DesktopBackButton label="Voltar" className="mb-4" />
+        <BackLink to="/conquistas" label="Conquistas" className="mb-4" />
       </motion.div>
 
       {/* Event Banner */}
@@ -191,10 +196,11 @@ export default function SeasonalEventDetail() {
             {/* Overall Progress */}
             <div className="mt-6">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium">Progresso Geral</span>
+                <span className="text-sm font-medium">Progresso geral</span>
                 <span className="text-sm text-muted-foreground">{Math.round(overallProgress)}%</span>
               </div>
               <Progress
+            aria-label="Progresso geral do evento"
                 value={overallProgress}
                 className="h-3"
                 style={
@@ -211,7 +217,7 @@ export default function SeasonalEventDetail() {
       {/* Challenges */}
       <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
         <Trophy className="h-5 w-5" style={{ color: event.banner_color }} />
-        Desafios do Evento
+        Desafios do evento
       </h2>
 
       <div className="space-y-4">
@@ -275,6 +281,7 @@ export default function SeasonalEventDetail() {
                             </span>
                           </div>
                           <Progress
+            aria-label="Progresso do evento sazonal"
                             value={progressPercent}
                             className="h-2"
                             style={
@@ -289,11 +296,11 @@ export default function SeasonalEventDetail() {
 
                         {/* Rewards */}
                         <div className="flex items-center gap-3 text-sm">
-                          <span className="flex items-center gap-1 text-amber-500">
+                          <span className="flex items-center gap-1 text-warning-strong">
                             <Sparkles className="h-3.5 w-3.5" />
                             +{challenge.xp_reward} XP
                           </span>
-                          <span className="flex items-center gap-1 text-yellow-500">
+                          <span className="flex items-center gap-1 text-warning-strong">
                             <Coins className="h-3.5 w-3.5" />
                             +{challenge.coin_reward}
                           </span>
@@ -303,7 +310,7 @@ export default function SeasonalEventDetail() {
                       {/* Action Button */}
                       <div className="flex-shrink-0">
                         {isClaimed ? (
-                          <Badge variant="secondary" className="bg-green-500/10 text-green-500">
+                          <Badge variant="secondary" className="bg-success/10 text-success">
                             <Check className="h-3 w-3 mr-1" />
                             Coletado
                           </Badge>

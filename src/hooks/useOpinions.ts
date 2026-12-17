@@ -92,7 +92,7 @@ export function useGenerateOpinionActionPlan() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: [KEY] });
       void queryClient.invalidateQueries({ queryKey: ["action-plans"] });
-      toast.success("Plano 5W2H criado", { description: "Acompanhe em Planos de Ação." });
+      toast.success("Plano 5W2H criado", { description: "Acompanhe em Planos de ação." });
     },
     onError: (err: unknown) => reportError(err, "Não foi possível gerar o plano de ação"),
   });

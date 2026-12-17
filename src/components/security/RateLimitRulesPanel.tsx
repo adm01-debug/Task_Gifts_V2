@@ -9,7 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { 
-  Shield, Plus, Pencil, Trash2, Loader2, Save
+  Shield, Plus, Pencil, Trash2, Save
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -21,12 +21,16 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 
 export function RateLimitRulesPanel() {
   const queryClient = useQueryClient();
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [editingRule, setEditingRule] = useState<RateLimitRule | null>(null);
+  // Etapa 120: apagar a regra de limite deixa o endpoint exposto ate alguem recriar.
+  const [excluirRegra, setExcluirRegra] = useState<RateLimitRule | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     endpoint_pattern: "",
@@ -107,7 +111,7 @@ export function RateLimitRulesPanel() {
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <Shield className="w-5 h-5 text-primary" />
-            Regras de Rate Limiting
+            Regras de rate limiting
           </CardTitle>
           <Dialog open={isAddDialogOpen} onOpenChange={(open) => {
             setIsAddDialogOpen(open);
@@ -119,28 +123,28 @@ export function RateLimitRulesPanel() {
             <DialogTrigger asChild>
               <Button>
                 <Plus className="w-4 h-4 mr-2" />
-                Nova Regra
+                Nova regra
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-md">
               <DialogHeader>
-                <DialogTitle>{editingRule ? "Editar Regra" : "Nova Regra"}</DialogTitle>
+                <DialogTitle>{editingRule ? "Editar Regra" : "Nova regra"}</DialogTitle>
                 <DialogDescription>
                   Configure os limites de requisições
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-4 pt-4">
                 <div>
-                  <Label>Nome</Label>
-                  <Input
-                    placeholder="Ex: API Geral"
+                  <Label htmlFor="rate-limit-rules-panel-1">Nome</Label>
+                  <Input id="rate-limit-rules-panel-1"
+                    placeholder="Ex: aPI Geral"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   />
                 </div>
                 <div>
-                  <Label>Padrão do Endpoint</Label>
-                  <Input
+                  <Label htmlFor="rate-limit-rules-panel-2">Padrão do endereço</Label>
+                  <Input id="rate-limit-rules-panel-2"
                     placeholder="Ex: /api/*"
                     value={formData.endpoint_pattern}
                     onChange={(e) => setFormData({ ...formData, endpoint_pattern: e.target.value })}
@@ -148,16 +152,16 @@ export function RateLimitRulesPanel() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Requisições/min</Label>
-                    <Input
+                    <Label htmlFor="rate-limit-rules-panel-3">Requisições/min</Label>
+                    <Input id="rate-limit-rules-panel-3"
                       type="number"
                       value={formData.requests_per_minute}
                       onChange={(e) => setFormData({ ...formData, requests_per_minute: parseInt(e.target.value) })}
                     />
                   </div>
                   <div>
-                    <Label>Requisições/hora</Label>
-                    <Input
+                    <Label htmlFor="rate-limit-rules-panel-4">Requisições/hora</Label>
+                    <Input id="rate-limit-rules-panel-4"
                       type="number"
                       value={formData.requests_per_hour}
                       onChange={(e) => setFormData({ ...formData, requests_per_hour: parseInt(e.target.value) })}
@@ -165,22 +169,22 @@ export function RateLimitRulesPanel() {
                   </div>
                 </div>
                 <div>
-                  <Label>Duração do bloqueio (min)</Label>
-                  <Input
+                  <Label htmlFor="rate-limit-rules-panel-5">Duração do bloqueio (min)</Label>
+                  <Input id="rate-limit-rules-panel-5"
                     type="number"
                     value={formData.block_duration_minutes}
                     onChange={(e) => setFormData({ ...formData, block_duration_minutes: parseInt(e.target.value) })}
                   />
                 </div>
                 <div className="flex items-center justify-between">
-                  <Label>Aplicar a autenticados</Label>
+                  <span className="text-sm font-medium leading-none">Aplicar a autenticados</span>
                   <Switch
                     checked={formData.applies_to_authenticated}
                     onCheckedChange={(checked) => setFormData({ ...formData, applies_to_authenticated: checked })}
                   />
                 </div>
                 <div className="flex items-center justify-between">
-                  <Label>Aplicar a anônimos</Label>
+                  <span className="text-sm font-medium leading-none">Aplicar a anônimos</span>
                   <Switch
                     checked={formData.applies_to_anonymous}
                     onCheckedChange={(checked) => setFormData({ ...formData, applies_to_anonymous: checked })}
@@ -192,7 +196,7 @@ export function RateLimitRulesPanel() {
                   disabled={saveMutation.isPending || !formData.name || !formData.endpoint_pattern}
                 >
                   {saveMutation.isPending ? (
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    <Spinner className="w-4 h-4" />
                   ) : (
                     <Save className="w-4 h-4 mr-2" />
                   )}
@@ -216,7 +220,7 @@ export function RateLimitRulesPanel() {
               <TableRow>
                 <TableHead>Ativo</TableHead>
                 <TableHead>Nome</TableHead>
-                <TableHead>Endpoint</TableHead>
+                <TableHead>Endereço de rede</TableHead>
                 <TableHead>Limites</TableHead>
                 <TableHead>Bloqueio</TableHead>
                 <TableHead>Aplica a</TableHead>
@@ -248,13 +252,14 @@ export function RateLimitRulesPanel() {
                   </TableCell>
                   <TableCell>
                     <div className="flex gap-1">
-                      <Button variant="ghost" size="icon" onClick={() => openEditDialog(rule)}>
+                      <Button variant="ghost" size="icon" aria-label="Editar regra" onClick={() => openEditDialog(rule)}>
                         <Pencil className="w-4 h-4" />
                       </Button>
                       <Button
                         variant="ghost"
                         size="icon"
-                        onClick={() => deleteMutation.mutate(rule.id)}
+                        onClick={() => setExcluirRegra(rule)}
+                        aria-label="Excluir regra"
                         disabled={deleteMutation.isPending}
                       >
                         <Trash2 className="w-4 h-4 text-destructive" />
@@ -267,6 +272,21 @@ export function RateLimitRulesPanel() {
           </Table>
         )}
       </CardContent>
+      <ConfirmDialog
+        open={!!excluirRegra}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirRegra(null); }}
+        variant="danger"
+        title="Excluir esta regra de limite?"
+        description="Sem a regra, o acesso a esta rota deixa de ser limitado. Em vez de excluir, use o interruptor para suspender temporariamente. Esta ação não pode ser desfeita."
+        confirmText="Excluir regra"
+        cancelText="Manter"
+        loading={deleteMutation.isPending}
+        onConfirm={() => {
+          if (!excluirRegra) return;
+          deleteMutation.mutate(excluirRegra.id, { onSettled: () => setExcluirRegra(null) });
+        }}
+        onCancel={() => setExcluirRegra(null)}
+      />
     </Card>
   );
 }

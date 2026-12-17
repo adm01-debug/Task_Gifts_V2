@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -44,6 +44,7 @@ import {
 } from "@/hooks/useTrails";
 import type { TrailModule } from "@/services/trailsService";
 import { toast } from "sonner";
+import { useDraftAutosave } from "@/hooks/useDraftAutosave";
 
 export interface TrailModuleEditorProps {
   trailId: string;
@@ -82,7 +83,10 @@ export function TrailModuleEditor({
   onOpenChange,
 }: TrailModuleEditorProps) {
   const [editing, setEditing] = useState<EditingState>({ mode: "closed" });
+  const criarOutroRef = useRef(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // Campos ja deixados pelo usuario: so eles mostram erro em tempo real.
+  const [camposTocados, setCamposTocados] = useState<Set<string>>(new Set());
   const [previewDraft, setPreviewDraft] = useState<ModuleDraft | null>(null);
   const [pendingDelete, setPendingDelete] = useState<TrailModule | null>(null);
 
@@ -97,6 +101,36 @@ export function TrailModuleEditor({
   );
 
   const isSaving = createModule.isPending || updateModule.isPending;
+
+  // Rascunho local só para modulo NOVO: restaurar um rascunho sobre um modulo ja
+  // alterado por outro admin sobrescreveria o conteudo dele (o update e
+  // last-write-wins). Na criacao nao existe conflito possivel.
+  const chaveDoRascunho = `module-draft:v1:${trailId}:new`;
+  const { rascunho, limpar: limparRascunho, descartar: descartarRascunho } = useDraftAutosave(
+    chaveDoRascunho,
+    editing.mode === "closed" ? null : editing.draft,
+    editing.mode === "create",
+  );
+
+  // Revalida so os campos ja tocados: erro em campo ainda nao visitado apareceria
+  // em tudo na primeira troca de foco.
+  const draftAberto = editing.mode === "closed" ? null : editing.draft;
+  useEffect(() => {
+    if (!draftAberto || camposTocados.size === 0) return;
+    const resultado = validateModuleDraft(draftAberto);
+    setErrors((atuais) => {
+      const proximo: Record<string, string> = {};
+      for (const campo of camposTocados) {
+        const mensagem = resultado.errors[campo] ?? atuais[campo];
+        if (mensagem) proximo[campo] = mensagem;
+      }
+      return proximo;
+    });
+  }, [draftAberto, camposTocados]);
+
+  const marcarCampoTocado = useCallback((campo: string) => {
+    setCamposTocados((atual) => (atual.has(campo) ? atual : new Set(atual).add(campo)));
+  }, []);
 
   const applyReorder = useCallback(
     (fromIndex: number, toIndex: number) => {
@@ -120,8 +154,9 @@ export function TrailModuleEditor({
     applyReorder(from, index);
   };
 
-  const handleSave = async () => {
+  const handleSave = async (criarOutro = false) => {
     if (editing.mode === "closed") return;
+    criarOutroRef.current = criarOutro;
 
     const result = validateModuleDraft(editing.draft);
     setErrors(result.errors);
@@ -149,15 +184,52 @@ export function TrailModuleEditor({
           order_index: orderedModules.length,
         });
         toast.success("Módulo criado com sucesso!");
+        if (criarOutroRef.current) {
+          criarOutroRef.current = false;
+          limparParaProximoModulo();
+          return;
+        }
       } else {
         await updateModule.mutateAsync({ id: editing.moduleId, updates: payload });
         toast.success("Módulo atualizado!");
       }
+      limparRascunho();
       setEditing({ mode: "closed" });
       setErrors({});
-    } catch {
-      // Toast already surfaced by the mutation hooks.
+      setCamposTocados(new Set());
+    } catch (erro) {
+      criarOutroRef.current = false;
+      // Na criacao o hook nao mostra toast: sem isto o botao voltava ao normal
+      // sem explicar que nada foi salvo (RLS negada, rede caiu).
+      if (editing.mode === "create") {
+        toast.error("Não foi possível criar o módulo", {
+          description: erro instanceof Error ? erro.message : "Tente novamente.",
+        });
+      }
     }
+  };
+
+  // Etapa 151: criacao repetitiva — mantem o dialogo aberto, preserva tipo e
+  // frente/verso (o que se repete) e limpa so titulo e corpo.
+  const limparParaProximoModulo = () => {
+    setEditing((atual) => {
+      if (atual.mode !== "create") return atual;
+      const base = emptyDraft(atual.draft.content_type);
+      // Frente/verso do primeiro card costuma servir de gabarito para os demais.
+      const primeiroCard = atual.draft.cards?.[0];
+      return {
+        ...atual,
+        draft: {
+          ...base,
+          cards: (base.cards ?? []).map((card) => ({
+            ...card,
+            front: primeiroCard?.front ?? card.front,
+            back: primeiroCard?.back ?? card.back,
+          })) as NonNullable<typeof base.cards>,
+        },
+      };
+    });
+    setErrors({});
   };
 
   const handleDuplicate = async (module: TrailModule) => {
@@ -199,7 +271,13 @@ export function TrailModuleEditor({
               size="sm"
               onClick={() => {
                 setErrors({});
-                setEditing({ mode: "create", draft: emptyDraft("text") });
+                setCamposTocados(new Set());
+                // Rascunho da sessao anterior volta pronto; a pessoa so continua.
+                setEditing({ mode: "create", draft: rascunho ? { ...emptyDraft("text"), ...rascunho.dados } : emptyDraft("text") });
+                if (rascunho) {
+                  descartarRascunho();
+                  toast.info("Rascunho do módulo restaurado");
+                }
               }}
             >
               <Plus className="h-4 w-4" />
@@ -230,7 +308,7 @@ export function TrailModuleEditor({
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold">{module.title}</p>
                       <div className="mt-1 flex flex-wrap items-center gap-2">
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="text-caption">
                           {CONTENT_TYPE_LABELS[module.content_type as ModuleContentType] ??
                             module.content_type}
                         </Badge>
@@ -311,6 +389,7 @@ export function TrailModuleEditor({
           if (!next) {
             setEditing({ mode: "closed" });
             setErrors({});
+            setCamposTocados(new Set());
           }
         }}
       >
@@ -330,6 +409,7 @@ export function TrailModuleEditor({
                 draft={editing.draft}
                 errors={errors}
                 onChange={(draft) => setEditing({ ...editing, draft })}
+                onBlur={marcarCampoTocado}
               />
             )}
           </ScrollArea>
@@ -346,9 +426,14 @@ export function TrailModuleEditor({
               <Eye className="h-4 w-4" />
               Pré-visualizar
             </Button>
-            <Button type="button" onClick={handleSave} disabled={isSaving}>
+            {editing.mode === "create" && (
+              <Button type="button" variant="secondary" onClick={() => void handleSave(true)} disabled={isSaving}>
+                Salvar e criar outro
+              </Button>
+            )}
+            <Button type="button" onClick={() => void handleSave()} disabled={isSaving}>
               <Save className="h-4 w-4" />
-              {isSaving ? "Salvando..." : "Salvar módulo"}
+              {isSaving ? "Salvando…" : "Salvar módulo"}
             </Button>
           </DialogFooter>
         </DialogContent>

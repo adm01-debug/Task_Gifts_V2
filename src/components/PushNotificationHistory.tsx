@@ -25,11 +25,11 @@ function deviceLabelFromUA(ua: string | null | undefined): string {
 function statusMeta(s: PushLogStatus) {
   switch (s) {
     case "sent":
-      return { label: "Enviado", cls: "bg-emerald-500/15 text-emerald-500 border-emerald-500/30", Icon: CheckCircle2 };
+      return { label: "Enviado", cls: "bg-success/10 text-success border-success/40", Icon: CheckCircle2 };
     case "failed":
       return { label: "Falha", cls: "bg-destructive/15 text-destructive border-destructive/30", Icon: XCircle };
     case "invalidated":
-      return { label: "Inscrição inválida", cls: "bg-amber-500/15 text-amber-500 border-amber-500/30", Icon: AlertTriangle };
+      return { label: "Inscrição inválida", cls: "bg-warning/10 text-warning-strong border-warning/40", Icon: AlertTriangle };
     case "skipped":
       return { label: "Ignorado", cls: "bg-muted text-muted-foreground border-border", Icon: AlertTriangle };
   }
@@ -56,21 +56,21 @@ export function PushNotificationHistory() {
       <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
         <div>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Smartphone className="h-4 w-4" /> Histórico de notificações Web Push
+            <Smartphone className="h-4 w-4" /> Histórico de notificações web push
           </CardTitle>
           <CardDescription>
             Últimos envios por dispositivo — status, horário e erro retornado pelo servidor de push.
           </CardDescription>
         </div>
-        <Button variant="ghost" size="sm" onClick={refetch} className="shrink-0">
-          <RefreshCw className="h-4 w-4" />
+        <Button variant="ghost" size="sm" onClick={refetch} aria-label="Atualizar histórico" className="shrink-0">
+          <RefreshCw className="h-4 w-4" aria-hidden="true" />
         </Button>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex flex-wrap gap-2 text-xs">
-          <Badge variant="outline" className="border-emerald-500/30 text-emerald-500">✓ {counts.sent} enviados</Badge>
+          <Badge variant="outline" className="border-success/40 text-success">✓ {counts.sent} enviados</Badge>
           <Badge variant="outline" className="border-destructive/30 text-destructive">✕ {counts.failed} falhas</Badge>
-          <Badge variant="outline" className="border-amber-500/30 text-amber-500">! {counts.invalidated} inválidos</Badge>
+          <Badge variant="outline" className="border-warning/40 text-warning-strong">! {counts.invalidated} inválidos</Badge>
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -133,8 +133,8 @@ export function PushNotificationHistory() {
                           <p className="truncate text-sm font-medium">{log.title}</p>
                         </div>
                         <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{log.message}</p>
-                        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
-                          <Badge variant="outline" className={cn("h-5 px-1.5 text-[10px]", meta.cls)}>
+                        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-caption text-muted-foreground">
+                          <Badge variant="outline" className={cn("h-5 px-1.5 text-caption", meta.cls)}>
                             {meta.label}
                             {log.status_code ? ` · ${log.status_code}` : ""}
                           </Badge>
@@ -151,7 +151,7 @@ export function PushNotificationHistory() {
                           ) : null}
                         </div>
                         {log.error ? (
-                          <p className="mt-2 rounded border border-destructive/20 bg-destructive/5 px-2 py-1 font-mono text-[11px] text-destructive/80">
+                          <p className="mt-2 rounded border border-destructive/20 bg-destructive/5 px-2 py-1 font-mono text-caption text-destructive/80">
                             {log.error.slice(0, 240)}
                           </p>
                         ) : null}

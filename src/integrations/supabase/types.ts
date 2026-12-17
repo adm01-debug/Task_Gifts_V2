@@ -2388,6 +2388,7 @@ export type Database = {
           description: string | null
           id: string
           is_public: boolean
+          reward_granted_at: string | null
           title: string
           user_id: string
           xp_reward: number
@@ -2402,6 +2403,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_public?: boolean
+          reward_granted_at?: string | null
           title: string
           user_id: string
           xp_reward?: number
@@ -2416,6 +2418,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_public?: boolean
+          reward_granted_at?: string | null
           title?: string
           user_id?: string
           xp_reward?: number
@@ -2500,6 +2503,45 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      challenge_templates: {
+        Row: {
+          coin_reward: number
+          created_at: string
+          description: string | null
+          difficulty: string
+          icon: string | null
+          id: string
+          target: number
+          title: string
+          type: string
+          xp_reward: number
+        }
+        Insert: {
+          coin_reward?: number
+          created_at?: string
+          description?: string | null
+          difficulty?: string
+          icon?: string | null
+          id?: string
+          target?: number
+          title: string
+          type: string
+          xp_reward?: number
+        }
+        Update: {
+          coin_reward?: number
+          created_at?: string
+          description?: string | null
+          difficulty?: string
+          icon?: string | null
+          id?: string
+          target?: number
+          title?: string
+          type?: string
+          xp_reward?: number
+        }
+        Relationships: []
       }
       checkin_templates: {
         Row: {
@@ -3977,6 +4019,68 @@ export type Database = {
           },
         ]
       }
+      lucky_drop_claims: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          rarity: string
+          request_id: string | null
+          reward_type: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          rarity: string
+          request_id?: string | null
+          reward_type: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          rarity?: string
+          request_id?: string | null
+          reward_type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+
+      economy_grants: {
+        Row: {
+          amount: number
+          created_at: string
+          credit: string
+          id: string
+          kind: string
+          source_id: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          credit: string
+          id?: string
+          kind: string
+          source_id: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          credit?: string
+          id?: string
+          kind?: string
+          source_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+
       engagement_factors: {
         Row: {
           created_at: string
@@ -4999,6 +5103,45 @@ export type Database = {
           log_all_access?: boolean
           updated_at?: string
           updated_by?: string | null
+        }
+        Relationships: []
+      }
+      goal_templates: {
+        Row: {
+          coin_reward: number
+          created_at: string
+          created_by: string | null
+          description: string | null
+          goal_type: string
+          id: string
+          priority: string
+          title: string
+          updated_at: string
+          xp_reward: number
+        }
+        Insert: {
+          coin_reward?: number
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          goal_type?: string
+          id?: string
+          priority?: string
+          title: string
+          updated_at?: string
+          xp_reward?: number
+        }
+        Update: {
+          coin_reward?: number
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          goal_type?: string
+          id?: string
+          priority?: string
+          title?: string
+          updated_at?: string
+          xp_reward?: number
         }
         Relationships: []
       }
@@ -7746,6 +7889,54 @@ export type Database = {
           },
         ]
       }
+      power_ups: {
+        Row: {
+          color: string
+          cost_coins: number
+          created_at: string
+          description: string
+          duration_minutes: number
+          gradient: string
+          icon: string
+          id: string
+          is_active: boolean
+          multiplier: number
+          name: string
+          order_index: number
+          slug: string
+        }
+        Insert: {
+          color: string
+          cost_coins: number
+          created_at?: string
+          description: string
+          duration_minutes: number
+          gradient: string
+          icon: string
+          id?: string
+          is_active?: boolean
+          multiplier: number
+          name: string
+          order_index?: number
+          slug: string
+        }
+        Update: {
+          color?: string
+          cost_coins?: number
+          created_at?: string
+          description?: string
+          duration_minutes?: number
+          gradient?: string
+          icon?: string
+          id?: string
+          is_active?: boolean
+          multiplier?: number
+          name?: string
+          order_index?: number
+          slug?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -8791,6 +8982,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      saved_filters: {
+        Row: {
+          created_at: string
+          entity_type: string
+          filters: Json
+          id: string
+          is_default: boolean
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          entity_type: string
+          filters?: Json
+          id?: string
+          is_default?: boolean
+          name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          entity_type?: string
+          filters?: Json
+          id?: string
+          is_default?: boolean
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       scratch_card_prizes: {
         Row: {
@@ -10163,6 +10387,7 @@ export type Database = {
         Row: {
           coin_reward: number
           completed_at: string | null
+          completed_by: string | null
           created_at: string | null
           current: number
           description: string | null
@@ -10181,6 +10406,7 @@ export type Database = {
         Insert: {
           coin_reward?: number
           completed_at?: string | null
+          completed_by?: string | null
           created_at?: string | null
           current?: number
           description?: string | null
@@ -10199,6 +10425,7 @@ export type Database = {
         Update: {
           coin_reward?: number
           completed_at?: string | null
+          completed_by?: string | null
           created_at?: string | null
           current?: number
           description?: string | null
@@ -10581,6 +10808,51 @@ export type Database = {
             columns: ["position_id"]
             isOneToOne: false
             referencedRelation: "positions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_power_ups: {
+        Row: {
+          activated_at: string
+          cost_coins: number
+          expires_at: string
+          id: string
+          multiplier: number
+          power_up_id: string
+          user_id: string
+        }
+        Insert: {
+          activated_at?: string
+          cost_coins: number
+          expires_at: string
+          id?: string
+          multiplier: number
+          power_up_id: string
+          user_id: string
+        }
+        Update: {
+          activated_at?: string
+          cost_coins?: number
+          expires_at?: string
+          id?: string
+          multiplier?: number
+          power_up_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_power_ups_power_up_id_fkey"
+            columns: ["power_up_id"]
+            isOneToOne: false
+            referencedRelation: "power_ups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_power_ups_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -11199,6 +11471,54 @@ export type Database = {
       }
     }
     Views: {
+      demographic_values_panel: {
+        Row: {
+          attribute_id: string
+          attribute_is_restricted: boolean | null
+          attribute_is_visible_in_reports: boolean | null
+          attribute_name: string | null
+          attribute_type: string | null
+          created_at: string
+          date_value: string | null
+          id: string
+          number_value: number | null
+          updated_at: string
+          user_id: string
+          value: string | null
+          values_array: Json | null
+        }
+        Insert: {
+          attribute_id: string
+          attribute_is_restricted?: boolean | null
+          attribute_is_visible_in_reports?: boolean | null
+          attribute_name?: string | null
+          attribute_type?: string | null
+          created_at?: string
+          date_value?: string | null
+          id?: string
+          number_value?: number | null
+          updated_at?: string
+          user_id: string
+          value?: string | null
+          values_array?: Json | null
+        }
+        Update: {
+          attribute_id?: string
+          attribute_is_restricted?: boolean | null
+          attribute_is_visible_in_reports?: boolean | null
+          attribute_name?: string | null
+          attribute_type?: string | null
+          created_at?: string
+          date_value?: string | null
+          id?: string
+          number_value?: number | null
+          updated_at?: string
+          user_id?: string
+          value?: string | null
+          values_array?: Json | null
+        }
+        Relationships: []
+      }
       profiles_public: {
         Row: {
           avatar_url: string | null
@@ -11274,8 +11594,308 @@ export type Database = {
           },
         ]
       }
+      colaborador_vinculo: {
+        Row: {
+          dp_colaborador_id: string
+          email: string
+          user_id: string
+          vinculado_em: string
+          vinculado_por: string | null
+        }
+        Insert: {
+          dp_colaborador_id: string
+          email: string
+          user_id: string
+          vinculado_em?: string
+          vinculado_por?: string | null
+        }
+        Update: {
+          dp_colaborador_id?: string
+          email?: string
+          user_id?: string
+          vinculado_em?: string
+          vinculado_por?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "colaborador_vinculo_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_pontuacao_config: {
+        Row: {
+          atualizado_em: string
+          atualizado_por: string | null
+          bonus_antecipacao_percent: number
+          coins_padrao: number
+          id: boolean
+          percentual_moedas_em_atraso: number
+          percentual_xp_em_atraso: number
+          xp_padrao: number
+          xp_por_hora_util_atraso: number
+        }
+        Insert: {
+          atualizado_em?: string
+          atualizado_por?: string | null
+          bonus_antecipacao_percent?: number
+          coins_padrao?: number
+          id?: boolean
+          percentual_moedas_em_atraso?: number
+          percentual_xp_em_atraso?: number
+          xp_padrao?: number
+          xp_por_hora_util_atraso?: number
+        }
+        Update: {
+          atualizado_em?: string
+          atualizado_por?: string | null
+          bonus_antecipacao_percent?: number
+          coins_padrao?: number
+          id?: boolean
+          percentual_moedas_em_atraso?: number
+          percentual_xp_em_atraso?: number
+          xp_padrao?: number
+          xp_por_hora_util_atraso?: number
+        }
+        Relationships: []
+      }
     }
     Functions: {
+      accept_campaign_goal: {
+        Args: { p_campaign_id: string; p_target?: number }
+        Returns: Json
+      }
+      attendance_check_in: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          record_id: string
+          check_in: string
+          is_punctual: boolean
+          late_minutes: number | null
+          current_streak: number
+          streak_updated: boolean
+          streak_milestone_reached: boolean
+        }[]
+      }
+      attendance_check_out: {
+        Args: Record<PropertyKey, never>
+        Returns: Database["public"]["Tables"]["attendance_records"]["Row"]
+      }
+      achievement_condition_met: {
+        Args: { p_user_id: string; p_key: string }
+        Returns: boolean
+      }
+      bulk_enroll_campaign: {
+        Args: { p_campaign_id: string }
+        Returns: Json
+      }
+      decline_campaign_goal: {
+        Args: { p_campaign_id: string }
+        Returns: Json
+      }
+      log_campaign_progress: {
+        Args: {
+          p_campaign_id: string
+          p_delta: number
+          p_user_id?: string
+          p_source?: string
+          p_reference_id?: string
+          p_note?: string
+        }
+        Returns: Json
+      }
+      mark_mentorship_mission_part: {
+        Args: { p_pair_id: string; p_mission_id: string }
+        Returns: Json
+      }
+      unlock_achievement_secure: {
+        Args: { p_key: string }
+        Returns: Json
+      }
+      enroll_in_trail: {
+        Args: { p_trail_id: string }
+        Returns: Json
+      }
+      sync_trail_progress: {
+        Args: { p_trail_id: string }
+        Returns: Json
+      }
+      start_trail_module: {
+        Args: { p_module_id: string }
+        Returns: Json
+      }
+      complete_trail_module: {
+        Args: { p_module_id: string; p_score?: number | null }
+        Returns: Json
+      }
+      refresh_weekly_challenges: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      registrar_meu_acesso: {
+        Args: Record<PropertyKey, never>
+        Returns: string | null
+      }
+      weekly_challenge_start: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      weekly_challenge_settle: {
+        Args: { p_challenge_id: string }
+        Returns: Json
+      }
+      weekly_challenges_settle_vencidos: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      advance_challenge: {
+        Args: { p_type: string; p_increment?: number }
+        Returns: Json
+      }
+      reset_weekly_challenges: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      open_mission_progress: {
+        Args: { p_mission_id: string }
+        Returns: Json
+      }
+      advance_mission: {
+        Args: { p_user_id: string; p_metric_key: string; p_increment?: number }
+        Returns: Json
+      }
+      init_onboarding_progress: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      complete_onboarding_step: {
+        Args: { p_step_id: string }
+        Returns: Json
+      }
+      claim_onboarding_step_reward: {
+        Args: { p_step_id: string }
+        Returns: Json
+      }
+      skip_onboarding: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      advance_seasonal_challenge: {
+        Args: { p_challenge_id: string; p_increment?: number }
+        Returns: Json
+      }
+      claim_celebration_reward: {
+        Args: { p_celebration_id: string }
+        Returns: Json
+      }
+      claim_mission_reward: {
+        Args: { p_progress_id: string }
+        Returns: {
+          progress_id: string
+          mission_id: string
+          xp_reward: number
+          coin_reward: number
+        }[]
+      }
+      add_league_weekly_xp: {
+        Args: { p_user_id: string; p_xp: number }
+        Returns: {
+          weekly_xp: number
+          week_start: string
+        }[]
+      }
+      add_coins: {
+        Args: { p_kind: string; p_source_id: string; p_user_id: string }
+        Returns: {
+          coins: number
+          id: string
+        }[]
+      }
+      open_lucky_drop: {
+        Args: {
+          p_request_id?: string
+        }
+        Returns: {
+          claim_id: string | null
+          reward_type: string | null
+          amount: number
+          rarity: string | null
+          coins: number
+          xp: number
+          level: number
+          daily_limit_hit: boolean
+          already_processed: boolean
+        }
+      }
+      lucky_drop_limite_diario: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      lucky_drop_rewards: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          reward_type: string
+          amount: number
+          rarity: string
+          weight: number
+        }[]
+      }
+      activate_power_up: { Args: { _slug: string }; Returns: Json }
+      my_active_power_up: { Args: never; Returns: Json }
+      add_xp: {
+        Args: {
+          p_bonus?: number
+          p_kind: string
+          p_source_id: string
+          p_user_id: string
+        }
+        Returns: {
+          already: boolean
+          amount: number
+          id: string
+          level: number
+          xp: number
+        }[]
+      }
+      settle_duel: {
+        Args: {
+          p_duel_id: string
+        }
+        Returns: {
+          id: string
+          status: string
+          winner_id: string | null
+          challenger_xp_gained: number
+          opponent_xp_gained: number
+          xp_pago: number
+          coins_pago: number
+        }[]
+      }
+      complete_quest_assignment: {
+        Args: { p_assignment_id: string }
+        Returns: {
+          already: boolean
+          assignment_id: string
+          coins: number
+          level: number
+          quest_id: string
+          user_id: string
+          xp: number
+        }[]
+      }
+      claim_seasonal_reward: {
+        Args: { p_challenge_id: string }
+        Returns: {
+          already: boolean
+          challenge_id: string
+          coins: number
+          level: number
+          xp: number
+        }[]
+      }
       _card_rarity_value: { Args: { p_rarity: string }; Returns: number }
       _card_set_milestone_split: {
         Args: { p_total: number }
@@ -11441,6 +12061,33 @@ export type Database = {
       cleanup_expired_idempotency_keys: { Args: never; Returns: undefined }
       cleanup_old_security_logs: {
         Args: { p_days_to_keep?: number }
+        Returns: Json
+      }
+      colaborador_vinculo_salvar: {
+        Args: { p_dp_colaborador_id: string; p_email: string }
+        Returns: Json
+      }
+      tarefa_pontuacao_salvar: {
+        Args: {
+          p_xp_padrao: number
+          p_coins_padrao: number
+          p_xp_por_hora_util_atraso: number
+          p_bonus_antecipacao_percent: number
+          p_percentual_xp_em_atraso: number
+          p_percentual_moedas_em_atraso: number
+        }
+        Returns: Json
+      }
+      climate_recalculate_pillar_scores: {
+        Args: { p_survey_id: string; p_min_responses?: number }
+        Returns: number
+      }
+      climate_submit_response: {
+        Args: { p_survey_id: string; p_answers: Json }
+        Returns: undefined
+      }
+      climate_survey_enps: {
+        Args: { p_survey_id: string; p_min_responses?: number }
         Returns: Json
       }
       close_auction: { Args: { p_auction_id: string }; Returns: Json }
@@ -11642,6 +12289,18 @@ export type Database = {
         }[]
       }
       get_auction_summary: { Args: { p_auction_id: string }; Returns: Json }
+      get_department_rankings: {
+        Args: { p_department_id?: string | null; p_period_type?: string }
+        Returns: {
+          user_id: string
+          department_id: string
+          period_start: string
+          period_end: string
+          total_score: number
+          rank_position: number
+          metrics: Json
+        }[]
+      }
       get_board_challenge_stats: {
         Args: { p_trail_id: string }
         Returns: {
@@ -12035,6 +12694,17 @@ export type Database = {
           credential_id: string
         }[]
       }
+      get_pending_password_reset_requests: {
+        Args: never
+        Returns: {
+          display_name: string
+          email: string
+          expires_at: string
+          id: string
+          requested_at: string
+          user_id: string
+        }[]
+      }
       get_prediction_odds_history: {
         Args: { p_buckets?: number; p_market_id: string }
         Returns: {
@@ -12081,6 +12751,10 @@ export type Database = {
       }
       get_quiz_lifeline: {
         Args: { p_kind: string; p_question_id: string }
+        Returns: Json
+      }
+      get_quiz_options_admin: {
+        Args: { p_question_ids: string[] }
         Returns: Json
       }
       get_quiz_play_set: {
@@ -12206,7 +12880,7 @@ export type Database = {
       }
       get_webhook_executive_metrics_7d: { Args: never; Returns: Json }
       grade_quiz_answer: {
-        Args: { p_option_id: string; p_question_id: string }
+        Args: { p_option_id: string; p_question_id: string; p_time_spent_ms?: number | null }
         Returns: Json
       }
       grant_card_pack: {
@@ -12221,6 +12895,31 @@ export type Database = {
       grant_scratch_card: {
         Args: { p_source: string; p_source_ref?: string }
         Returns: Json
+      }
+      purchase_shop_reward: {
+        Args: { p_reward_id: string; p_quantity: number; p_request_id?: string | null }
+        Returns: {
+          purchase_id: string
+          total_coins: number
+          unit_price: number
+          coins_restantes: number
+          promotion_id: string | null
+          already_processed: boolean
+        }[]
+      }
+      give_kudos: {
+        Args: {
+          p_to_user_id: string
+          p_message: string
+          p_badge_id?: string | null
+          p_is_public?: boolean
+        }
+        Returns: {
+          kudos_id: string
+          enviados_hoje: number
+          xp_creditado: number
+          xp_repetido: boolean
+        }[]
       }
       has_role: {
         Args: {
@@ -12374,6 +13073,14 @@ export type Database = {
       }
       publish_auction: { Args: { p_auction_id: string }; Returns: Json }
       quiz_fifty_fifty: { Args: { p_question_id: string }; Returns: string[] }
+      quiz_registrar_resposta: {
+        Args: { p_option_id?: string | null; p_question_id: string; p_time_spent_ms?: number }
+        Returns: Database["public"]["Tables"]["quiz_answers"]["Row"]
+      }
+      quiz_registrar_score: {
+        Args: { p_question_ids: string[]; p_quiz_type: string }
+        Returns: Database["public"]["Tables"]["quiz_scores"]["Row"]
+      }
       raise_lucky_wheel_window_alerts: {
         Args: {
           p_coins_per_spin_budget?: number
@@ -12432,6 +13139,10 @@ export type Database = {
         Returns: Json
       }
       request_password_reset: { Args: { p_user_id: string }; Returns: string }
+      request_password_reset_by_email: {
+        Args: { p_email: string }
+        Returns: boolean
+      }
       requeue_push_outbox: {
         Args: { p_ids?: string[]; p_include_stuck?: boolean }
         Returns: number
@@ -12559,6 +13270,10 @@ export type Database = {
       start_lightning_round: { Args: never; Returns: Json }
       start_memory_session: { Args: { p_deck_id: string }; Returns: Json }
       start_tournament: { Args: { p_tournament_id: string }; Returns: Json }
+      spend_coins: {
+        Args: { p_user_id: string; p_amount: number }
+        Returns: { id: string; coins: number }[]
+      }
       submit_daily_wager: {
         Args: { p_option: string; p_question_id: string; p_stake: number }
         Returns: Json
@@ -12611,6 +13326,7 @@ export type Database = {
         Args: { p_action: string; p_market_id: string }
         Returns: Json
       }
+      initialize_avatar_defaults: { Args: never; Returns: number }
       unblock_board_players: {
         Args: { p_max_hours?: number; p_trail_id?: string }
         Returns: {
@@ -12620,6 +13336,15 @@ export type Database = {
           trail_id: string
           trail_title: string
           user_id: string
+        }[]
+      }
+      unlock_avatar_item: {
+        Args: { p_item_id: string }
+        Returns: {
+          item_id: string
+          price_paid: number
+          coins_restantes: number
+          already_owned: boolean
         }[]
       }
       update_certification_statuses: { Args: never; Returns: undefined }
@@ -12647,6 +13372,53 @@ export type Database = {
         }[]
       }
       validate_reset_token: { Args: { p_token: string }; Returns: boolean }
+      increment_quests_completed: {
+        Args: { p_user_id: string }
+        Returns: {
+          id: string
+          quests_completed: number
+        }[]
+      }
+      increment_streak: {
+        Args: { p_user_id: string }
+        Returns: {
+          best_streak: number
+          id: string
+          streak: number
+        }[]
+      }
+      reset_password_with_token: {
+        Args: { p_token: string; p_password: string }
+        Returns: Json
+      }
+      two_factor_begin_setup: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      two_factor_confirm_setup: {
+        Args: { p_code: string }
+        Returns: Json
+      }
+      two_factor_disable: {
+        Args: { p_code?: string }
+        Returns: Json
+      }
+      two_factor_status: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      two_factor_verify: {
+        Args: { p_code: string }
+        Returns: Json
+      }
+      rbac_set_role_permissions: {
+        Args: { p_role_id: string; p_permission_ids: string[] }
+        Returns: undefined
+      }
+      rbac_set_user_roles: {
+        Args: { p_user_id: string; p_roles: Database["public"]["Enums"]["app_role"][] }
+        Returns: undefined
+      }
       verify_certificate: {
         Args: { _code: string }
         Returns: {

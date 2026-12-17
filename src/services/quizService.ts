@@ -1,4 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
+import { diaLocal } from "@/lib/diaLocal";
+import { usuarioDaSessao } from "@/lib/authSessao";
+import { registrarDanoNoChefao } from "./bossBattleService";
 
 export interface QuizScore {
   id: string;
@@ -25,44 +28,43 @@ export interface DailyRankingEntry {
 
 export const quizService = {
   async saveScore(data: {
-    quiz_type: string;
-    score: number;
-    correct_answers: number;
-    total_questions: number;
-    streak_bonus?: number;
-    time_bonus?: number;
+    quiz_type: 'magic_cards' | 'millionaire';
+    question_ids: string[];
   }): Promise<QuizScore | null> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return null;
+    const user = await usuarioDaSessao();
+    // Sessão sem usuário é erro, não sucesso: devolver null fazia o toast
+    // "Pontuação salva" aparecer sem nada ter sido gravado.
+    if (!user) throw new Error("Sessão expirada. Entre novamente para salvar a pontuação.");
 
-    const { data: score, error } = await supabase
-      .from('quiz_scores')
-      .insert({
-        user_id: user.id,
-        quiz_type: data.quiz_type,
-        score: data.score,
-        correct_answers: data.correct_answers,
-        total_questions: data.total_questions,
-        streak_bonus: data.streak_bonus || 0,
-        time_bonus: data.time_bonus || 0,
-      })
-      .select()
-      .single();
+    // Placar derivado no servidor: `quiz_registrar_score` recalcula acertos e
+    // pontos a partir de `quiz_answers`, então o navegador não escolhe mais
+    // o próprio score (era o que inflava o ranking diário).
+    const { data: score, error } = await supabase.rpc('quiz_registrar_score', {
+      p_quiz_type: data.quiz_type,
+      p_question_ids: data.question_ids,
+    });
 
     if (error) {
-      return null;
+      throw error;
     }
+
+    // Chefao departamental: quiz respondido e uma das fontes de dano.
+    void registrarDanoNoChefao({ source: 'quiz', sourceId: String(score.id) });
 
     return score;
   },
 
-  async getDailyRanking(date?: string): Promise<DailyRankingEntry[]> {
-    const targetDate = date || new Date().toISOString().split('T')[0];
+  // quizTypes: filtra os tipos de quiz incluídos no ranking.
+  // Padrão: só 'magic_cards', pois Millionaire usa escala de prêmios (até 1.000.000)
+  // incompatível com a pontuação de Magic Cards (~100-1.500), tornando o ranking inútil.
+  async getDailyRanking(date?: string, quizTypes: string[] = ['magic_cards']): Promise<DailyRankingEntry[]> {
+    const targetDate = date || diaLocal();
 
     const { data: scores, error } = await supabase
       .from('quiz_scores')
-      .select('user_id, score')
-      .eq('played_at', targetDate);
+      .select('user_id, score, quiz_type')
+      .eq('played_at', targetDate)
+      .in('quiz_type', quizTypes);
 
     if (error || !scores) {
       return [];
@@ -114,10 +116,10 @@ export const quizService = {
   },
 
   async getUserTodayScores(): Promise<QuizScore[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return [];
 
-    const today = new Date().toISOString().split('T')[0];
+    const today = diaLocal();
 
     const { data, error } = await supabase
       .from('quiz_scores')

@@ -2,11 +2,20 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- interactive-widget=resizes-content: no Android o layout encolhe junto com o
+         teclado virtual, entao o input focado nao fica escondido. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <!-- CSP e HSTS agora configurados como HTTP headers via vercel.json
          (mais seguro que meta — meta não protege recursos pré-render e não
           cobre redireccionamentos). Mantido comentário para documentação. -->
     
+    <!-- A rolagem e restaurada pelo app (useScrollRestoration, por entrada de
+         historico): sem isto o navegador concorre no Voltar e no F5. O
+         <BrowserRouter> nao aceita o <ScrollRestoration> do React Router. -->
+    <script>
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    </script>
+
     <!-- Mobile Web App Meta Tags -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -21,7 +30,7 @@
     <meta name="author" content="Promo Brindes" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#e07400" />
-    <link rel="canonical" href="https://taskgifts.promobrindes.com.br" />
+    <link rel="canonical" href="https://task-gifts-v2.vercel.app" />
     
     <!-- PWA Apple Touch Icons & Splash Screens -->
     <link rel="apple-touch-icon" href="/pwa-192x192.png" />
@@ -32,23 +41,33 @@
     <!-- Fonts - Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Fonts loaded via CSS @import in index.css -->
+    <!-- O preload começa o download junto com o HTML; o stylesheet logo abaixo
+         só espera o que já está vindo. Antes isso era um @import no topo do
+         index.css, que o navegador só descobre depois de baixar o CSS do app. -->
+    <link rel="preload" as="style"
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://taskgifts.promobrindes.com.br" />
+    <meta property="og:url" content="https://task-gifts-v2.vercel.app" />
     
     
-    <meta property="og:image" content="https://taskgifts.promobrindes.com.br/og-image.jpg">
+    <meta property="og:image" content="https://task-gifts-v2.vercel.app/og-image.jpg">
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Task Gifts — plataforma de gamificação corporativa" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Task Gifts by Promo Brindes" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://taskgifts.promobrindes.com.br" />
+    <meta name="twitter:url" content="https://task-gifts-v2.vercel.app" />
     
     
-    <meta name="twitter:image" content="https://taskgifts.promobrindes.com.br/og-image.jpg">
+    <meta name="twitter:image" content="https://task-gifts-v2.vercel.app/og-image.jpg">
+    <meta name="twitter:image:alt" content="Task Gifts — plataforma de gamificação corporativa" />
     <meta name="twitter:site" content="@PromoBrindes" />
 
     <!-- Favicon -->
@@ -61,13 +80,13 @@
       "@type": "WebApplication",
       "name": "Task Gifts",
       "description": "Plataforma de gamificação e treinamento corporativo",
-      "url": "https://taskgifts.promobrindes.com.br",
+      "url": "https://task-gifts-v2.vercel.app",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
+      "isAccessibleForFree": false,
       "offers": {
         "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "BRL"
+        "category": "Enterprise"
       },
       "creator": {
         "@type": "Organization",

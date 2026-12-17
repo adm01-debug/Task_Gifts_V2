@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, Clock } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Cell } from "recharts";
+import type { TooltipValueType } from "recharts";
 
 interface WeeklyTrendItem { week: string; rate: number; punctual: number; total: number }
 interface CheckInTimeItem { day: string; time: number; displayTime: string; isPunctual: boolean }
@@ -21,11 +22,11 @@ export function AttendanceCharts({ weeklyTrendData, checkInTimesData, targetMinu
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <Card className="border-border/50 bg-card/50">
-        <CardHeader><CardTitle className="flex items-center gap-2"><TrendingUp className="w-5 h-5 text-primary" />Tendência Semanal</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2"><TrendingUp className="w-5 h-5 text-primary" />Tendência semanal</CardTitle></CardHeader>
         <CardContent>
           <div className="h-[250px]">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={weeklyTrendData}>
+              <LineChart accessibilityLayer data={weeklyTrendData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                 <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" fontSize={12} />
                 <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} domain={[0, 100]} tickFormatter={(v) => `${v}%`} />
@@ -42,13 +43,13 @@ export function AttendanceCharts({ weeklyTrendData, checkInTimesData, targetMinu
         <CardContent>
           <div className="h-[250px]">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={checkInTimesData}>
+              <BarChart accessibilityLayer data={checkInTimesData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                 <XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={12} />
                 <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} domain={[420, 600]}
                   tickFormatter={(value) => { const h = Math.floor(value / 60); const m = value % 60; return `${h}:${m.toString().padStart(2, '0')}`; }} />
                 <Tooltip contentStyle={tooltipStyle}
-                  formatter={(_v: any, _n: any, props: any) => [props.payload?.displayTime || '', 'Horário']}
+                  formatter={(_v: TooltipValueType | undefined, _n: number | string | undefined, props: { payload?: CheckInTimeItem }) => [props.payload?.displayTime || '', 'Horário']}
                   labelFormatter={(label) => `Dia: ${label}`} />
                 {targetMinutes > 0 && (
                   <Line type="monotone" dataKey={() => targetMinutes} stroke="hsl(var(--destructive))" strokeDasharray="5 5" strokeWidth={2} dot={false} name="Limite" />

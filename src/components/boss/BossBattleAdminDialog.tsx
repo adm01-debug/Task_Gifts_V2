@@ -42,10 +42,10 @@ const VERDICT_LABEL: Record<BossPlanProjection["verdict"], string> = {
 
 const VERDICT_STYLE: Record<BossPlanProjection["verdict"], string> = {
   impossivel: "border-destructive/40 bg-destructive/10 text-destructive",
-  dificil: "border-amber-500/40 bg-amber-500/10 text-amber-500",
+  dificil: "border-warning/40 bg-warning/10 text-warning-strong",
   equilibrado: "border-primary/40 bg-primary/10 text-primary",
   facil: "border-muted-foreground/30 bg-muted text-muted-foreground",
-  trivial: "border-amber-500/40 bg-amber-500/10 text-amber-500",
+  trivial: "border-warning/40 bg-warning/10 text-warning-strong",
 };
 
 /** Converte Date -> valor aceito por <input type="datetime-local"> no fuso local. */
@@ -152,7 +152,7 @@ export function BossBattleAdminDialog() {
           Convocar chefão
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>Convocar um novo chefão</DialogTitle>
           <DialogDescription>
@@ -167,7 +167,7 @@ export function BossBattleAdminDialog() {
               id="boss-title"
               value={title}
               maxLength={120}
-              placeholder="Ex.: Chefão do Fechamento de Julho"
+              placeholder="Ex.: chefão do Fechamento de Julho"
               onChange={(event) => setTitle(event.target.value)}
             />
           </div>
@@ -184,9 +184,9 @@ export function BossBattleAdminDialog() {
           </div>
 
           <div className="space-y-2">
-            <Label>Departamento</Label>
+            <Label htmlFor="boss-battle-admin-dialog-1">Departamento</Label>
             <Select value={departmentId} onValueChange={setDepartmentId}>
-              <SelectTrigger>
+              <SelectTrigger id="boss-battle-admin-dialog-1">
                 <SelectValue placeholder="Todos" />
               </SelectTrigger>
               <SelectContent>

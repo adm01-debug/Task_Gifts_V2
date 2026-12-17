@@ -1,7 +1,7 @@
-import { useEffect, useMemo } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useMemo } from "react";
+import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Coins, HandCoins, Sparkles, Trophy, Users } from "lucide-react";
+import { Coins, HandCoins, Sparkles, Trophy, Users } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -23,12 +23,15 @@ import { useCampaignTeams } from "@/hooks/useCampaignTeams";
 import { campaignImportService } from "@/services/campaignImportService";
 import { previewTeamShares } from "@/lib/campaignTeamSplit";
 import { cn } from "@/lib/utils";
+import { BackLink } from "@/components/navigation/BackLink";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 /** Estética de pódio para as três primeiras equipes. */
 const PODIUM = [
-  "bg-gradient-to-br from-yellow-300 to-amber-500 text-yellow-950",
+  "bg-gradient-to-br from-medal-ouro to-warning/10 text-warning-strong",
   "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900",
-  "bg-gradient-to-br from-amber-500 to-amber-700 text-amber-50",
+  "bg-gradient-to-br from-warning/10 to-medal-ouro-forte text-medal-ouro-claro",
 ];
 
 const numberFormatter = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
@@ -68,12 +71,6 @@ export default function CampaignTeamRanking() {
     enabled: !!id,
     staleTime: 1000 * 30,
   });
-
-  useEffect(() => {
-    document.title = campaign
-      ? `Ranking por equipe · ${campaign.name}`
-      : "Ranking por equipe | Campanhas";
-  }, [campaign]);
 
   const unit = campaign?.metric_unit ?? "un";
 
@@ -178,13 +175,10 @@ export default function CampaignTeamRanking() {
   }, [results.data, ranking]);
 
   return (
-    <div className="container mx-auto max-w-6xl px-4 py-8 pb-24">
+    <PageContainer className="px-4 py-8 pb-24">
       <header className="mb-6">
         <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
-          <Link to={id ? `/campanhas/${id}` : "/campanhas"}>
-            <ArrowLeft className="mr-1 h-4 w-4" />
-            Voltar para a campanha
-          </Link>
+          <BackLink to={id ? `/campanhas/${id}` : "/campanhas"} label="a campanha" />
         </Button>
         <div className="flex items-center gap-2 text-sm font-semibold text-primary">
           <Sparkles className="h-4 w-4" />
@@ -232,12 +226,12 @@ export default function CampaignTeamRanking() {
           </div>
 
           {ranking.length === 0 ? (
-            <Card className="border-dashed p-10 text-center">
-              <Users className="mx-auto mb-3 h-10 w-10 text-muted-foreground" />
-              <h2 className="text-lg font-semibold">Nenhuma equipe cadastrada</h2>
-              <p className="mt-1 text-muted-foreground">
-                Crie equipes na página da campanha para acompanhar o ranking coletivo.
-              </p>
+            <Card className="border-dashed">
+              <EmptyState
+                icon={Users}
+                title="Nenhuma equipe ainda"
+                description="Crie equipes na página da campanha para acompanhar o ranking coletivo."
+              />
             </Card>
           ) : (
             <div className="space-y-6">
@@ -275,7 +269,8 @@ export default function CampaignTeamRanking() {
                       </p>
                     </div>
                     <div className="w-full sm:w-56">
-                      <Progress value={entry.percent} className="h-2" />
+                      <Progress
+            aria-label="Progresso da equipe no ranking" value={entry.percent} className="h-2" />
                       <div className="mt-1 text-right text-xs text-muted-foreground">
                         {entry.percent.toFixed(1)}%
                       </div>
@@ -391,6 +386,6 @@ export default function CampaignTeamRanking() {
           )}
         </>
       )}
-    </div>
+    </PageContainer>
   );
 }

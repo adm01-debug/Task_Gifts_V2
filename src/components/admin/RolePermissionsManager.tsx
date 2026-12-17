@@ -1,19 +1,12 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { PermissionModuleAccordion } from "@/components/admin/permissions/PermissionModuleAccordion";
 import { Separator } from "@/components/ui/separator";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import {
   Dialog,
   DialogContent,
@@ -23,6 +16,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { usePermissions } from "@/hooks/usePermissions";
+import { rbacService } from "@/services/rbacService";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   Shield,
@@ -30,20 +25,13 @@ import {
   Users,
   User,
   Lock,
-  Settings,
-  CheckCircle2,
   Search,
   Save,
   RotateCcw,
-  Eye,
-  Edit,
-  Trash2,
-  Plus,
   LayoutDashboard,
   UserCog,
   Building2,
   Trophy,
-  ShoppingBag,
   GraduationCap,
   MessageSquare,
   ClipboardList,
@@ -94,9 +82,9 @@ const moduleLabels: Record<string, string> = {
 
 const categoryColors: Record<string, string> = {
   view: "bg-blue-500/10 text-blue-500 border-blue-500/20",
-  create: "bg-green-500/10 text-green-500 border-green-500/20",
-  edit: "bg-yellow-500/10 text-yellow-500 border-yellow-500/20",
-  delete: "bg-red-500/10 text-red-500 border-red-500/20",
+  create: "bg-success/10 text-success border-success/40",
+  edit: "bg-warning/10 text-warning-strong border-warning/40",
+  delete: "bg-destructive/10 text-destructive border-destructive/40",
   admin: "bg-purple-500/10 text-purple-500 border-purple-500/20",
   export: "bg-cyan-500/10 text-cyan-500 border-cyan-500/20",
 };
@@ -113,9 +101,8 @@ export function RolePermissionsManager() {
     roles,
     isLoading,
     getRolePermissions,
-    assignPermission,
-    removePermission,
   } = usePermissions();
+  const queryClient = useQueryClient();
 
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [rolePermissions, setRolePermissions] = useState<Set<string>>(new Set());
@@ -248,25 +235,18 @@ export function RolePermissionsManager() {
 
     setIsSaving(true);
     try {
-      // Find permissions to add and remove
-      const toAdd = [...rolePermissions].filter((id) => !originalPermissions.has(id));
-      const toRemove = [...originalPermissions].filter((id) => !rolePermissions.has(id));
+      // Uma única RPC substitui o conjunto inteiro do papel dentro de uma
+      // transação. Antes era um Promise.all de add/remove individuais: se uma
+      // falhasse, o papel ficava com parte das permissões (podia zerar tudo)
+      // e o usuário só via os toasts de sucesso das chamadas que passaram.
+      await rbacService.setRolePermissions(selectedRole, [...rolePermissions]);
 
-      // Apply changes
-      await Promise.all([
-        ...toAdd.map((permId) =>
-          assignPermission({ roleId: selectedRole, permissionId: permId })
-        ),
-        ...toRemove.map((permId) =>
-          removePermission({ roleId: selectedRole, permissionId: permId })
-        ),
-      ]);
-
+      queryClient.invalidateQueries({ queryKey: ["rbac-role-permissions", selectedRole] });
       setOriginalPermissions(new Set(rolePermissions));
       setHasChanges(false);
       toast.success("Permissões atualizadas com sucesso!");
     } catch {
-      toast.error("Erro ao salvar permissões");
+      toast.error("Erro ao salvar permissões. Nada foi alterado.");
     } finally {
       setIsSaving(false);
     }
@@ -301,10 +281,10 @@ export function RolePermissionsManager() {
         <div>
           <h2 className="text-2xl font-bold flex items-center gap-2">
             <Shield className="h-6 w-6 text-primary" />
-            Gerenciador de Permissões
+            Gerenciador de permissões
           </h2>
           <p className="text-muted-foreground">
-            Configure permissões granulares para cada role do sistema
+            Configure permissões granulares para cada cargo de acesso do sistema
           </p>
         </div>
         {hasChanges && (
@@ -315,7 +295,7 @@ export function RolePermissionsManager() {
             </Button>
             <Button onClick={handleSaveChanges} disabled={isSaving}>
               <Save className="h-4 w-4 mr-2" />
-              {isSaving ? "Salvando..." : "Salvar Alterações"}
+              {isSaving ? "Salvando…" : "Salvar Alterações"}
             </Button>
           </div>
         )}
@@ -401,106 +381,17 @@ export function RolePermissionsManager() {
             </div>
           </CardHeader>
           <CardContent>
-            <ScrollArea className="h-[500px] pr-4">
-              <Accordion
-                type="multiple"
-                defaultValue={Object.keys(groupedPermissions)}
-                className="space-y-2"
-              >
-                {Object.entries(filteredGroupedPermissions).map(([module, perms]) => (
-                  <AccordionItem
-                    key={module}
-                    value={module}
-                    className="border rounded-lg px-4"
-                  >
-                    <AccordionTrigger className="hover:no-underline">
-                      <div className="flex items-center justify-between w-full pr-4">
-                        <div className="flex items-center gap-3">
-                          <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                            {moduleIcons[module] || <Lock className="h-4 w-4" />}
-                          </div>
-                          <div className="text-left">
-                            <p className="font-medium">
-                              {moduleLabels[module] || module}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                              {perms.filter((p) => rolePermissions.has(p.id)).length} /{" "}
-                              {perms.length} ativas
-                            </p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                          <Switch
-                            checked={isModuleFullyEnabled(module)}
-                            onCheckedChange={(checked) =>
-                              handleToggleModule(module, checked)
-                            }
-                            className={
-                              isModulePartiallyEnabled(module) ? "opacity-50" : ""
-                            }
-                          />
-                        </div>
-                      </div>
-                    </AccordionTrigger>
-                    <AccordionContent className="pt-2 pb-4">
-                      <div className="grid gap-2">
-                        {perms.map((perm) => (
-                          <div
-                            key={perm.id}
-                            className={`flex items-center justify-between p-3 rounded-lg border transition-colors ${
-                              rolePermissions.has(perm.id)
-                                ? "bg-primary/5 border-primary/20"
-                                : "bg-muted/30 border-transparent"
-                            }`}
-                          >
-                            <div className="flex items-center gap-3">
-                              <div
-                                className={`p-1.5 rounded ${
-                                  rolePermissions.has(perm.id)
-                                    ? "bg-primary/10"
-                                    : "bg-muted"
-                                }`}
-                              >
-                                {rolePermissions.has(perm.id) ? (
-                                  <CheckCircle2 className="h-4 w-4 text-primary" />
-                                ) : (
-                                  <Lock className="h-4 w-4 text-muted-foreground" />
-                                )}
-                              </div>
-                              <div>
-                                <p className="font-medium text-sm">{perm.name}</p>
-                                <p className="text-xs text-muted-foreground">
-                                  {perm.description}
-                                </p>
-                                <div className="flex gap-2 mt-1">
-                                  <Badge
-                                    variant="outline"
-                                    className={`text-[10px] py-0 ${
-                                      categoryColors[perm.category] || ""
-                                    }`}
-                                  >
-                                    {perm.category}
-                                  </Badge>
-                                  <span className="text-[10px] text-muted-foreground font-mono">
-                                    {perm.key}
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                            <Switch
-                              checked={rolePermissions.has(perm.id)}
-                              onCheckedChange={(checked) =>
-                                handleTogglePermission(perm.id, checked)
-                              }
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </ScrollArea>
+            <PermissionModuleAccordion
+              filteredGroupedPermissions={filteredGroupedPermissions}
+              groupedPermissions={groupedPermissions}
+              rolePermissions={rolePermissions}
+              moduleIcons={moduleIcons}
+              moduleLabels={moduleLabels}
+              onTogglePermission={handleTogglePermission}
+              onToggleModule={handleToggleModule}
+              isModuleFullyEnabled={isModuleFullyEnabled}
+              isModulePartiallyEnabled={isModulePartiallyEnabled}
+            />
           </CardContent>
         </Card>
       )}
@@ -509,10 +400,10 @@ export function RolePermissionsManager() {
       {!selectedRole && (
         <Card className="py-12">
           <CardContent className="flex flex-col items-center justify-center text-center">
-            <Shield className="h-16 w-16 text-muted-foreground/50 mb-4" />
-            <h3 className="text-lg font-medium">Selecione uma Role</h3>
+            <Shield className="h-16 w-16 text-muted-foreground mb-4" />
+            <h3 className="text-lg font-medium">Selecione um perfil de acesso</h3>
             <p className="text-muted-foreground max-w-md">
-              Clique em uma das roles acima para visualizar e editar suas permissões
+              Clique em um dos perfis acima para visualizar e editar as permissões
             </p>
           </CardContent>
         </Card>
@@ -533,7 +424,7 @@ export function RolePermissionsManager() {
               Cancelar
             </Button>
             <Button variant="destructive" onClick={handleConfirmSwitch}>
-              Descartar e Mudar
+              Descartar e mudar
             </Button>
           </DialogFooter>
         </DialogContent>

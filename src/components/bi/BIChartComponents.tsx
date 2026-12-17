@@ -11,10 +11,9 @@ interface KPICardProps {
   trend?: number;
   target?: number;
   current?: number;
-  color?: string;
 }
 
-export const KPICard = ({ title, value, subtitle, icon, trend, target, current, color = "primary" }: KPICardProps) => {
+export const KPICard = ({ title, value, subtitle, icon, trend, target, current }: KPICardProps) => {
   const progress = target && current ? (current / target) * 100 : undefined;
   
   return (
@@ -26,7 +25,7 @@ export const KPICard = ({ title, value, subtitle, icon, trend, target, current, 
       <Card className="card-interactive h-full">
         <CardContent className="p-4">
           <div className="flex items-start justify-between mb-3">
-            <div className={`p-2.5 rounded-xl bg-${color}/10`}>
+            <div className="p-2.5 rounded-xl bg-primary/10">
               {icon}
             </div>
             {trend !== undefined && (
@@ -42,7 +41,7 @@ export const KPICard = ({ title, value, subtitle, icon, trend, target, current, 
             <p className="text-2xl font-bold text-foreground">{value}</p>
             <p className="text-sm font-medium text-muted-foreground">{title}</p>
             {subtitle && (
-              <p className="text-xs text-muted-foreground/70">{subtitle}</p>
+              <p className="text-xs text-muted-foreground">{subtitle}</p>
             )}
           </div>
           {progress !== undefined && (
@@ -51,7 +50,8 @@ export const KPICard = ({ title, value, subtitle, icon, trend, target, current, 
                 <span className="text-muted-foreground">Meta: {target}</span>
                 <span className="font-medium">{Math.round(progress)}%</span>
               </div>
-              <Progress value={Math.min(progress, 100)} className="h-1.5" />
+              <Progress
+            aria-label="Progresso da métrica" value={Math.min(progress, 100)} className="h-1.5" />
             </div>
           )}
         </CardContent>
@@ -87,13 +87,5 @@ export const CustomTooltip = ({ active, payload, label }: {
   return null;
 };
 
-export const CHART_COLORS = [
-  "hsl(var(--primary))",
-  "hsl(var(--chart-2))",
-  "hsl(var(--chart-3))",
-  "hsl(var(--chart-4))",
-  "hsl(var(--chart-5))",
-  "hsl(142, 76%, 36%)",
-  "hsl(48, 96%, 53%)",
-  "hsl(280, 65%, 60%)"
-];
+/** Paleta unica dos graficos: ver src/hooks/useChartColors.ts. */
+export { CHART_COLORS } from "@/hooks/useChartColors";

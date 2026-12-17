@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Keyboard, X } from "lucide-react";
+import { Keyboard } from "lucide-react";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import {
   Dialog,
@@ -8,9 +8,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { useRBAC } from "@/hooks/useRBAC";
 
 export function KeyboardShortcutsHelp() {
-  const { showHelp, setShowHelp, shortcutGroups, gPressed } = useKeyboardShortcuts();
+  // Anexo A18: a ajuda lista so' os atalhos que o papel da pessoa pode usar.
+  const { isAdmin, isManager } = useRBAC();
+  const { showHelp, setShowHelp, shortcutGroups, gPressed } = useKeyboardShortcuts({ isAdmin, isManager });
 
   return (
     <>
@@ -21,10 +24,12 @@ export function KeyboardShortcutsHelp() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium shadow-lg"
+            className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg bg-primary text-primary-foreground dark:text-background font-medium shadow-lg"
+            role="status"
+            aria-live="polite"
           >
             <div className="flex items-center gap-2">
-              <Keyboard className="w-4 h-4" />
+              <Keyboard className="w-4 h-4" aria-hidden="true" />
               <span>Pressione uma tecla para navegar...</span>
             </div>
           </motion.div>
@@ -37,7 +42,7 @@ export function KeyboardShortcutsHelp() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Keyboard className="w-5 h-5" />
-              Atalhos de Teclado
+              Atalhos de teclado
             </DialogTitle>
           </DialogHeader>
 

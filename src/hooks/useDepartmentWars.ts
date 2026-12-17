@@ -105,7 +105,7 @@ function useInvalidateWars() {
   const queryClient = useQueryClient();
   return () => {
     void queryClient.invalidateQueries({ queryKey: departmentWarKeys.all });
-    void queryClient.invalidateQueries({ queryKey: ["profile"] });
+    void queryClient.invalidateQueries({ queryKey: ["profiles"] });
   };
 }
 

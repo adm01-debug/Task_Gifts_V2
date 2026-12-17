@@ -9,10 +9,11 @@ import { Separator } from "@/components/ui/separator";
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
-import { Crown, Key, Lock, Loader2 } from "lucide-react";
+import { Crown, Key, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { rbacService, type Permission } from "@/services/rbacService";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
+import { Spinner } from "@/components/ui/spinner";
 
 export function RolesTab({ searchTerm }: { searchTerm: string }) {
   const { data: roles = [], isLoading } = useQuery({
@@ -24,7 +25,7 @@ export function RolesTab({ searchTerm }: { searchTerm: string }) {
   const filteredRoles = searchResults.map(r => r.item);
 
   if (isLoading) {
-    return <div className="flex items-center justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>;
+    return <div className="flex items-center justify-center py-12"><Spinner className="h-8 w-8 text-muted-foreground" /></div>;
   }
 
   return (
@@ -67,16 +68,14 @@ function RolePermissionsDialog({ roleId, roleName }: { roleId: string; roleName:
     enabled: open,
   });
 
-  const assignMutation = useMutation({
-    mutationFn: (permissionId: string) => rbacService.assignPermissionToRole(roleId, permissionId),
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["rbac-role-permissions", roleId] }); toast.success("Permissão atribuída!"); },
-    onError: () => toast.error("Erro ao atribuir permissão"),
-  });
-
-  const removeMutation = useMutation({
-    mutationFn: (permissionId: string) => rbacService.removePermissionFromRole(roleId, permissionId),
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["rbac-role-permissions", roleId] }); toast.success("Permissão removida!"); },
-    onError: () => toast.error("Erro ao remover permissão"),
+  const setPermissionsMutation = useMutation({
+    // RPC atômica `rbac_set_role_permissions`: DELETE+INSERT numa transação e
+    // checagem de admin no servidor. Antes cada switch fazia insert/delete
+    // direto em `role_permissions`, defendido só pela policy — se a rede caísse
+    // entre as duas operações o papel ficava sem permissão alguma.
+    mutationFn: (permissionIds: string[]) => rbacService.setRolePermissions(roleId, permissionIds),
+    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["rbac-role-permissions", roleId] }); toast.success("Permissões atualizadas!"); },
+    onError: () => toast.error("Erro ao salvar permissões"),
   });
 
   const permissionIds = new Set(rolePermissions.map(p => p.id));
@@ -91,13 +90,13 @@ function RolePermissionsDialog({ roleId, roleName }: { roleId: string; roleName:
       <DialogTrigger asChild>
         <Button variant="ghost" size="sm"><Key className="h-4 w-4 mr-1" />Permissões</Button>
       </DialogTrigger>
-      <DialogContent className="max-w-2xl max-h-[80vh]">
+      <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>Permissões de {roleName}</DialogTitle>
-          <DialogDescription>Gerencie as permissões atribuídas a esta role</DialogDescription>
+          <DialogDescription>Gerencie as permissões atribuídas a este cargo de acesso</DialogDescription>
         </DialogHeader>
         {(permissionsLoading || allPermissionsLoading) ? (
-          <div className="flex items-center justify-center py-8"><Loader2 className="h-6 w-6 animate-spin" /></div>
+          <div className="flex items-center justify-center py-8"><Spinner className="h-6 w-6" /></div>
         ) : (
           <ScrollArea className="h-[50vh] pr-4">
             <div className="space-y-6">
@@ -110,7 +109,7 @@ function RolePermissionsDialog({ roleId, roleName }: { roleId: string; roleName:
                       return (
                         <div key={perm.id} className="flex items-center justify-between p-3 rounded-lg border bg-card">
                           <div className="flex-1"><p className="font-medium text-sm">{perm.name}</p><p className="text-xs text-muted-foreground">{perm.key}</p></div>
-                          <Switch checked={hasPermission} onCheckedChange={(checked) => { if (checked) assignMutation.mutate(perm.id); else removeMutation.mutate(perm.id); }} disabled={assignMutation.isPending || removeMutation.isPending} />
+                          <Switch checked={hasPermission} onCheckedChange={(checked) => { const proximo = new Set(permissionIds); if (checked) proximo.add(perm.id); else proximo.delete(perm.id); setPermissionsMutation.mutate([...proximo]); }} disabled={setPermissionsMutation.isPending} />
                         </div>
                       );
                     })}

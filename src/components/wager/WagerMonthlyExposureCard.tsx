@@ -33,7 +33,7 @@ const NUMBER = new Intl.NumberFormat("pt-BR");
 function usageTone(usage: number | null): string {
   if (usage === null) return "text-muted-foreground";
   if (usage >= 1) return "text-destructive";
-  if (usage >= 0.75) return "text-warning";
+  if (usage >= 0.75) return "text-warning-strong";
   return "text-muted-foreground";
 }
 
@@ -63,8 +63,9 @@ function MonthRow({ month, budget }: { month: WagerMonthExposure; budget: number
       )}
       {usage !== null && (
         <div className="mt-2 space-y-1">
-          <Progress value={Math.min(100, usage * 100)} className="h-1.5" />
-          <p className={cn("text-[11px]", usageTone(usage))}>
+          <Progress
+            aria-label="Exposição usada no mês" value={Math.min(100, usage * 100)} className="h-1.5" />
+          <p className={cn("text-caption", usageTone(usage))}>
             {(usage * 100).toFixed(0)}% do orçamento mensal
             {usage >= 1 && " — acima do limite definido"}
           </p>
@@ -125,9 +126,9 @@ export function WagerMonthlyExposureCard({
                 disabled={!isDirty || isSaving}
                 onClick={() => void onPersist()}
               >
-                {isSaving ? "Salvando..." : "Salvar parâmetros"}
+                {isSaving ? "Salvando…" : "Salvar parâmetros"}
               </Button>
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-caption text-muted-foreground">
                 {isDirty
                   ? "Alterações não salvas"
                   : updatedAt

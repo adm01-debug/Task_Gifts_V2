@@ -112,6 +112,8 @@ interface AuctionRpcResult {
   id?: string;
 }
 
+const ADMIN_REASON_LABELS_GENERIC = "Não foi possível concluir a operação do leilão.";
+
 const ADMIN_REASON_LABELS: Record<AuctionAdminReason, string> = {
   invalid_title: "Título inválido (mínimo de 3 caracteres).",
   invalid_economics: "Lance inicial e incremento precisam ser de pelo menos 1 moeda.",
@@ -124,11 +126,9 @@ const ADMIN_REASON_LABELS: Record<AuctionAdminReason, string> = {
 
 export class AuctionAdminError extends Error {
   constructor(public readonly reason: AuctionAdminReason | "unknown") {
-    super(
-      reason === "unknown"
-        ? "Não foi possível concluir a operação do leilão."
-        : ADMIN_REASON_LABELS[reason],
-    );
+    // Motivo vindo do servidor pode não estar na lista (versão nova da RPC,
+    // por exemplo). Sem esta guarda a mensagem sai vazia no aviso ao usuário.
+    super(ADMIN_REASON_LABELS[reason as AuctionAdminReason] ?? ADMIN_REASON_LABELS_GENERIC);
     this.name = "AuctionAdminError";
   }
 }

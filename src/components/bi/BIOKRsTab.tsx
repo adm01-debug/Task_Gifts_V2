@@ -25,7 +25,7 @@ export function BIOKRsTab({ okrData }: BIOKRsTabProps) {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Target className="h-5 w-5 text-primary" />
-              Progresso dos OKRs
+              Progresso dos oKRs
             </CardTitle>
             <CardDescription>Objetivos e resultados-chave do trimestre</CardDescription>
           </CardHeader>
@@ -52,7 +52,8 @@ export function BIOKRsTab({ okrData }: BIOKRsTabProps) {
                     </div>
                   </div>
                   <div className="relative">
-                    <Progress value={(okr.atual / okr.meta) * 100} className="h-3" />
+                    <Progress
+            aria-label="Progresso do OKR" value={(okr.atual / okr.meta) * 100} className="h-3" />
                     <div className="absolute top-0 h-3 w-0.5 bg-foreground/50" style={{ left: '100%' }} />
                   </div>
                 </motion.div>
@@ -64,20 +65,20 @@ export function BIOKRsTab({ okrData }: BIOKRsTabProps) {
 
       <div className="grid md:grid-cols-4 gap-4">
         <Card className="card-subtle text-center p-4">
-          <div className="text-3xl font-bold text-green-500">{okrData.filter(o => o.atual >= o.meta).length}</div>
-          <p className="text-xs text-muted-foreground">OKRs Atingidos</p>
+          <div className="text-3xl font-bold text-success">{okrData.filter(o => o.atual >= o.meta).length}</div>
+          <p className="text-xs text-muted-foreground">OKRs atingidos</p>
         </Card>
         <Card className="card-subtle text-center p-4">
-          <div className="text-3xl font-bold text-yellow-500">{okrData.filter(o => o.atual >= o.meta * 0.7 && o.atual < o.meta).length}</div>
-          <p className="text-xs text-muted-foreground">Em Progresso</p>
+          <div className="text-3xl font-bold text-warning-strong">{okrData.filter(o => o.atual >= o.meta * 0.7 && o.atual < o.meta).length}</div>
+          <p className="text-xs text-muted-foreground">Em progresso</p>
         </Card>
         <Card className="card-subtle text-center p-4">
-          <div className="text-3xl font-bold text-red-500">{okrData.filter(o => o.atual < o.meta * 0.7).length}</div>
-          <p className="text-xs text-muted-foreground">Em Risco</p>
+          <div className="text-3xl font-bold text-destructive">{okrData.filter(o => o.atual < o.meta * 0.7).length}</div>
+          <p className="text-xs text-muted-foreground">Em risco</p>
         </Card>
         <Card className="card-subtle text-center p-4">
           <div className="text-3xl font-bold text-primary">{Math.round(okrData.reduce((s, o) => s + (o.atual / o.meta) * 100, 0) / okrData.length)}%</div>
-          <p className="text-xs text-muted-foreground">Progresso Geral</p>
+          <p className="text-xs text-muted-foreground">Progresso geral</p>
         </Card>
       </div>
     </div>

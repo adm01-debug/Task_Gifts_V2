@@ -1,4 +1,4 @@
-import { useCallback, useRef, useContext } from "react";
+import { useCallback, useRef } from "react";
 import { createContext } from "react";
 
 // Sound settings context - used to check if sounds are enabled
@@ -218,7 +218,7 @@ export const useSoundEffects = () => {
     const ctx = getAudioContext();
     if (!ctx) return;
 
-    const volume = getVolume();
+    const __volume = getVolume();
     const now = ctx.currentTime;
     
     // Magical shimmer sweep
@@ -287,7 +287,7 @@ export const useSoundEffects = () => {
     const ctx = getAudioContext();
     if (!ctx) return;
 
-    const volume = getVolume();
+    const __volume = getVolume();
     const now = ctx.currentTime;
     
     // Grand opening sweep (brass-like)
@@ -384,7 +384,7 @@ export const useSoundEffects = () => {
     const ctx = getAudioContext();
     if (!ctx) return;
 
-    const volume = getVolume();
+    const __volume = getVolume();
     const now = ctx.currentTime;
     
     // Base frequencies increase with tier
@@ -475,7 +475,7 @@ export const useSoundEffects = () => {
     const ctx = getAudioContext();
     if (!ctx) return;
 
-    const volume = getVolume();
+    const __volume = getVolume();
     const now = ctx.currentTime;
     
     // Higher pitch for higher multiplier
@@ -522,7 +522,7 @@ export const useSoundEffects = () => {
     const ctx = getAudioContext();
     if (!ctx) return;
 
-    const volume = getVolume();
+    const __volume = getVolume();
     const now = ctx.currentTime;
     
     // Multiple coin hits
@@ -597,7 +597,7 @@ export const useSoundEffects = () => {
     const ctx = getAudioContext();
     if (!ctx) return;
 
-    const volume = getVolume();
+    const __volume = getVolume();
     const now = ctx.currentTime;
     
     // Cascade of coins

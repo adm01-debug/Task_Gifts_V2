@@ -165,16 +165,16 @@ export default function MemoryGamePage() {
   return (
     <>
       <SEOHead
-        title="Jogo da Memória | Task Gifts"
+        title="Jogo da memória | task gifts"
         description="Pareie termos técnicos do seu departamento, ganhe moedas e XP com bônus de precisão e velocidade."
       />
       <PageShell
-        title="Jogo da Memória"
+        title="Jogo da memória"
         subtitle="Encontre os pares corretos com o menor número de jogadas e no menor tempo."
         icon={<Brain className="h-5 w-5" />}
         backFallback="/"
       >
-        <SectionErrorBoundary sectionName="Jogo da Memória">
+        <SectionErrorBoundary sectionName="Jogo da memória">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <div className="space-y-4 lg:col-span-2">
               <Card className="border-border/60 bg-card/70 backdrop-blur">

@@ -50,17 +50,38 @@ export const rbacService = {
     user_roles: Array<{ id: string; role: AppRole; created_at: string }>;
   }>> {
     try {
-      const { data, error } = await supabase
+      // `user_roles.user_id` referencia `auth.users`, nao `profiles`: o embed
+      // `user_roles (...)` responde PGRST200 e a lista voltava vazia. Duas
+      // consultas + merge, mesmo padrao de `getAllUserRoles`.
+      const { data: profiles, error } = await supabase
         .from("profiles")
-        .select("id, display_name, email, user_roles (id, role, created_at)")
+              .select("id, display_name")
         .order("display_name");
       if (error) throw error;
-      return (data || []) as unknown as Array<{
-        id: string;
-        display_name: string | null;
-        email: string | null;
-        user_roles: Array<{ id: string; role: AppRole; created_at: string }>;
-      }>;
+
+            // E-mail saiu do SELECT de `profiles` (LGPD): o diretorio de gestao vem
+            // da RPC admin_profile_directory, que exige admin/gestor.
+            const { data: directory } = await supabase.rpc("admin_profile_directory");
+            const emailById = new Map((directory ?? []).map((entry) => [entry.id, entry.email]));
+
+      const { data: roles, error: rolesError } = await supabase
+        .from("user_roles")
+        .select("id, user_id, role, created_at");
+      if (rolesError) throw rolesError;
+
+      const rolesByUser = new Map<string, Array<{ id: string; role: AppRole; created_at: string }>>();
+      for (const role of roles ?? []) {
+        const list = rolesByUser.get(role.user_id) ?? [];
+        list.push({ id: role.id, role: role.role as AppRole, created_at: role.created_at });
+        rolesByUser.set(role.user_id, list);
+      }
+
+      return (profiles ?? []).map((profile) => ({
+        id: profile.id,
+        display_name: profile.display_name,
+        email: emailById.get(profile.id) ?? null,
+        user_roles: rolesByUser.get(profile.id) ?? [],
+      }));
     } catch (error) {
       logger.apiError("getUsersWithRoles", error, "RBACService");
       return [];
@@ -78,7 +99,7 @@ export const rbacService = {
         .order("name", { ascending: true });
 
       if (error) throw error;
-      return data as Permission[];
+      return (data ?? []) as Permission[];
     } catch (error) {
       logger.apiError("getPermissions", error, "RBACService");
       return [];
@@ -93,7 +114,7 @@ export const rbacService = {
       .order("name", { ascending: true });
 
     if (error) throw error;
-    return data as Permission[];
+    return (data ?? []) as Permission[];
   },
 
   async createPermission(permission: Omit<Permission, "id">): Promise<Permission> {
@@ -137,7 +158,7 @@ export const rbacService = {
       .order("level", { ascending: false });
 
     if (error) throw error;
-    return data as Role[];
+    return (data ?? []) as Role[];
   },
 
   async getRoleByKey(key: string): Promise<Role | null> {
@@ -203,6 +224,23 @@ export const rbacService = {
      });
   },
 
+  /**
+   * Matriz completa role x permissao em UMA consulta (a tela de matriz fazia
+   * `getRolePermissions` dentro de um `for` — uma request por papel).
+   */
+  async getRolePermissionsMatrix(): Promise<Record<string, Set<string>>> {
+    const { data, error } = await supabase
+      .from("role_permissions")
+      .select("role_id, permission_id");
+
+    if (error) throw error;
+    const matrix: Record<string, Set<string>> = {};
+    for (const row of (data ?? []) as { role_id: string; permission_id: string }[]) {
+      (matrix[row.role_id] ??= new Set<string>()).add(row.permission_id);
+    }
+    return matrix;
+  },
+
   async assignPermissionToRole(roleId: string, permissionId: string): Promise<void> {
     const { error } = await supabase
       .from("role_permissions")
@@ -222,25 +260,14 @@ export const rbacService = {
   },
 
   async setRolePermissions(roleId: string, permissionIds: string[]): Promise<void> {
-    // Remove all existing permissions
-    const { error: deleteError } = await supabase
-      .from("role_permissions")
-      .delete()
-      .eq("role_id", roleId);
-
-    if (deleteError) throw deleteError;
-
-    // Add new permissions
-    if (permissionIds.length > 0) {
-      const { error: insertError } = await supabase
-        .from("role_permissions")
-        .insert(permissionIds.map(permissionId => ({
-          role_id: roleId,
-          permission_id: permissionId,
-        })));
-
-      if (insertError) throw insertError;
-    }
+    // RPC atômica: DELETE + INSERT dentro de uma transação SQL.
+    // Antes era um par DELETE/INSERT separado — se o INSERT falhasse, o papel
+    // ficava sem permissão alguma (janela entre as duas operações).
+    const { error } = await supabase.rpc("rbac_set_role_permissions", {
+      p_role_id: roleId,
+      p_permission_ids: permissionIds,
+    });
+    if (error) throw error;
   },
 
   // ===== USER ROLES =====
@@ -252,7 +279,7 @@ export const rbacService = {
       .eq("user_id", userId);
 
     if (error) throw error;
-    return data as UserRole[];
+    return (data ?? []) as UserRole[];
   },
 
   async getAllUserRoles(): Promise<UserRoleWithProfile[]> {
@@ -267,13 +294,19 @@ export const rbacService = {
     const userIds = [...new Set(userRoles?.map(r => r.user_id) || [])];
     const { data: profiles, error: profilesError } = await supabase
       .from("profiles")
-      .select("id, display_name, email")
+      .select("id, display_name")
       .in("id", userIds);
 
     if (profilesError) throw profilesError;
 
+    // `email` saiu do SELECT de `profiles` (LGPD): vem do diretório de gestão.
+    const { data: directory } = await supabase.rpc("admin_profile_directory");
+    const emailById = new Map((directory ?? []).map((entry) => [entry.id, entry.email]));
+
     // Map profiles to roles
-    const profileMap = new Map(profiles?.map(p => [p.id, p]) || []);
+    const profileMap = new Map(
+      (profiles ?? []).map((p) => [p.id, { id: p.id, display_name: p.display_name, email: emailById.get(p.id) ?? null }]),
+    );
     
     return (userRoles || []).map(role => ({
       ...role,
@@ -303,25 +336,14 @@ export const rbacService = {
   },
 
   async setUserRoles(userId: string, roles: AppRole[]): Promise<void> {
-    // Remove all existing roles
-    const { error: deleteError } = await supabase
-      .from("user_roles")
-      .delete()
-      .eq("user_id", userId);
-
-    if (deleteError) throw deleteError;
-
-    // Add new roles
-    if (roles.length > 0) {
-      const { error: insertError } = await supabase
-        .from("user_roles")
-        .insert(roles.map(role => ({
-          user_id: userId,
-          role,
-        })));
-
-      if (insertError) throw insertError;
-    }
+    // RPC atômica: DELETE + INSERT dentro de uma transação SQL.
+    // Antes era um par DELETE/INSERT separado — se o INSERT falhasse após o
+    // DELETE bem-sucedido, o usuário perderia todos os papéis (janela de lockout).
+    const { error } = await supabase.rpc("rbac_set_user_roles", {
+      p_user_id: userId,
+      p_roles: roles,
+    });
+    if (error) throw error;
   },
 
   // ===== USER PERMISSIONS (computed) =====

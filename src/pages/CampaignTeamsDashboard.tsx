@@ -1,7 +1,6 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowLeft,
   BarChart3,
   Coins,
   HandCoins,
@@ -35,11 +34,12 @@ import {
 import { useCampaignTeamsDashboard } from "@/hooks/useCampaignTeamsDashboard";
 import { PERIOD_OPTIONS } from "@/lib/campaignTeamMetrics";
 import { cn } from "@/lib/utils";
+import { BackLink } from "@/components/navigation/BackLink";
 
 const PODIUM = [
-  "bg-gradient-to-br from-yellow-300 to-amber-500 text-yellow-950",
+  "bg-gradient-to-br from-medal-ouro to-warning/10 text-warning-strong",
   "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900",
-  "bg-gradient-to-br from-amber-500 to-amber-700 text-amber-50",
+  "bg-gradient-to-br from-warning/10 to-medal-ouro-forte text-medal-ouro-claro",
 ];
 
 const numberFormatter = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
@@ -85,10 +85,6 @@ export default function CampaignTeamsDashboard() {
     isLoading,
   } = useCampaignTeamsDashboard();
 
-  useEffect(() => {
-    document.title = "Dashboard de equipes | Campanhas";
-  }, []);
-
   /** Unidade exibida: única quando o recorte é de uma só campanha. */
   const unit = useMemo(() => {
     const units = new Set(visibleCampaigns.map((c) => c.metric_unit || "un"));
@@ -103,10 +99,7 @@ export default function CampaignTeamsDashboard() {
     <div className="container mx-auto max-w-7xl px-4 py-8 pb-24">
       <header className="mb-6">
         <Button asChild variant="ghost" size="sm" className="-ml-2 mb-3">
-          <Link to="/campanhas">
-            <ArrowLeft className="mr-1 h-4 w-4" />
-            Voltar para campanhas
-          </Link>
+          <BackLink to="/campanhas" label="campanhas" />
         </Button>
         <div className="flex items-center gap-2 text-sm font-semibold text-primary">
           <Sparkles className="h-4 w-4" />
@@ -196,7 +189,8 @@ export default function CampaignTeamsDashboard() {
               <span className="font-medium">Atingimento consolidado do recorte</span>
               <span className="text-muted-foreground">{globalPercent.toFixed(1)}%</span>
             </div>
-            <Progress value={globalPercent} className="h-2" />
+            <Progress
+            aria-label="Progresso: Atingimento consolidado do recorte" value={globalPercent} className="h-2" />
           </Card>
 
           {rows.length === 0 ? (
@@ -277,7 +271,8 @@ export default function CampaignTeamsDashboard() {
                           {formatNumber(row.contributionPerMember)}
                         </TableCell>
                         <TableCell>
-                          <Progress value={row.progressPercent} className="h-2" />
+                          <Progress
+            aria-label="Progresso da equipe na campanha" value={row.progressPercent} className="h-2" />
                           <div className="mt-1 text-right text-xs text-muted-foreground">
                             {row.progressPercent.toFixed(1)}%
                           </div>

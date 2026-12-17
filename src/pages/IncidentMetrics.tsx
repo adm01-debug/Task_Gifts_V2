@@ -1,19 +1,27 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, Activity, Clock, Timer, Download, TrendingDown, Settings2, Save, Trash2, Plus } from "lucide-react";
+import { Activity, Clock, Timer, Download, Settings2, Save, Trash2, Plus } from "lucide-react";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { BackLink } from "@/components/navigation/BackLink";
+import { EmptyState } from "@/components/ui/empty-state";
 
+import { CHART_COLORS } from "@/hooks/useChartColors";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { SkeletonList } from "@/components/ui/skeleton";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { cn } from "@/lib/utils";
+import { slaTargetsService } from "@/services/slaTargetsService";
 type SlaTarget = {
   id: string;
   alert_type: string;
@@ -36,6 +44,17 @@ type Row = {
   mtta_breached: boolean | null;
   mttr_breached: boolean | null;
 };
+
+/** Etapa 136: o selo de SLA e o mesmo na tabela (desktop) e no card (celular). */
+function SlaBadge({ row }: { row: Row }) {
+  if (row.mtta_target_seconds == null && row.mttr_target_seconds == null) {
+    return <span className="text-caption text-muted-foreground">sem SLA</span>;
+  }
+  if (row.mtta_breached || row.mttr_breached) {
+    return <Badge variant="outline" className="bg-destructive/15 text-destructive border-destructive/30">breach</Badge>;
+  }
+  return <Badge variant="outline" className="bg-success/10 text-success border-success/40">ok</Badge>;
+}
 
 function fmtDuration(sec: number | null | undefined) {
   if (sec == null || Number.isNaN(sec)) return "—";
@@ -83,6 +102,9 @@ export default function IncidentMetrics() {
     () => (typeFilter === "all" ? data : data.filter((r) => r.alert_type === typeFilter)),
     [data, typeFilter]
   );
+  // Etapa 136: abaixo de 768px a tabela de 9 colunas vira lista de cards — rolar
+  // a tabela na horizontal escondia justamente a coluna de SLA.
+  const ehCelular = useIsMobile();
 
   const totals = useMemo(() => {
     let inc = 0, ack = 0, res = 0, mttaSum = 0, mttaN = 0, mttrSum = 0, mttrN = 0;
@@ -142,11 +164,9 @@ export default function IncidentMetrics() {
     <div className="container mx-auto p-6 max-w-7xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link to="/admin/security-runbook" className="text-sm text-muted-foreground inline-flex items-center gap-1 hover:underline">
-            <ArrowLeft className="w-4 h-4" /> Security
-          </Link>
+          <BackLink to="/admin/security-runbook" label="Security runbook" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
-            <Activity className="w-7 h-7 text-primary" /> Incident Metrics
+            <Activity className="w-7 h-7 text-primary" /> Incident metrics
           </h1>
           <p className="text-muted-foreground text-sm">MTTA · MTTR · P95 por semana e por tipo de alerta.</p>
         </div>
@@ -199,7 +219,7 @@ export default function IncidentMetrics() {
           <CardContent className="p-4">
             <div className="text-xs text-muted-foreground flex items-center gap-1"><AlertTriangle className="w-3 h-3" /> SLA breaches</div>
             <div className={`text-2xl font-bold ${totals.breaches > 0 ? "text-destructive" : ""}`}>{totals.breaches}</div>
-            <div className="text-[10px] text-muted-foreground mt-0.5">Resolved rate: {totals.resRate}%</div>
+            <div className="text-caption text-muted-foreground mt-0.5">Resolved rate: {totals.resRate}%</div>
           </CardContent>
         </Card>
       </div>
@@ -209,7 +229,7 @@ export default function IncidentMetrics() {
         <CardContent>
           <div className="w-full h-72">
             <ResponsiveContainer>
-              <LineChart data={trend} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
+              <LineChart accessibilityLayer data={trend} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
                 <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" fontSize={12} />
                 <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" fontSize={12} />
@@ -217,8 +237,8 @@ export default function IncidentMetrics() {
                 <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
                 <Legend />
                 <Line yAxisId="left" type="monotone" dataKey="incidents" stroke="hsl(var(--primary))" name="Incidentes" strokeWidth={2} />
-                <Line yAxisId="right" type="monotone" dataKey="mtta_min" stroke="#f59e0b" name="MTTA (min)" strokeWidth={2} />
-                <Line yAxisId="right" type="monotone" dataKey="mttr_min" stroke="#10b981" name="MTTR (min)" strokeWidth={2} />
+                <Line yAxisId="right" type="monotone" dataKey="mtta_min" stroke={CHART_COLORS[1]} name="MTTA (min)" strokeWidth={2} strokeDasharray="6 4" dot={{ r: 3, fill: CHART_COLORS[1] }} />
+                <Line yAxisId="right" type="monotone" dataKey="mttr_min" stroke={CHART_COLORS[0]} name="MTTR (min)" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -229,11 +249,54 @@ export default function IncidentMetrics() {
         <CardHeader className="pb-2"><CardTitle className="text-base">Detalhamento por semana × tipo</CardTitle></CardHeader>
         <CardContent className="overflow-x-auto">
           {isLoading ? (
-            <div className="text-sm text-muted-foreground py-6 text-center">Carregando…</div>
+            <div aria-busy="true" aria-label="Carregando incidentes">
+              <SkeletonList items={4} />
+            </div>
           ) : filtered.length === 0 ? (
             <div className="text-sm text-muted-foreground py-6 text-center">Sem incidentes no período.</div>
+          ) : ehCelular ? (
+            <ul className="space-y-3" aria-label="Detalhamento por semana e tipo">
+              {filtered.map((r, i) => (
+                <li
+                  key={i}
+                  className={cn(
+                    "rounded-xl border border-border p-3 space-y-2",
+                    (r.mtta_breached || r.mttr_breached) && "bg-destructive/5 border-destructive/30",
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-medium">{new Date(r.week_start).toLocaleDateString("pt-BR")}</span>
+                    <SlaBadge row={r} />
+                  </div>
+                  <Badge variant="outline" className="font-mono text-caption">{r.alert_type}</Badge>
+                  <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                    <div className="flex justify-between"><dt className="text-muted-foreground">Incidentes</dt><dd className="font-semibold">{r.incidents}</dd></div>
+                    <div className="flex justify-between"><dt className="text-muted-foreground">Ack</dt><dd>{r.acknowledged}</dd></div>
+                    <div className="flex justify-between"><dt className="text-muted-foreground">Resolved</dt><dd>{r.resolved}</dd></div>
+                    <div className="flex justify-between"><dt className="text-muted-foreground">P95 MTTR</dt><dd>{fmtDuration(r.p95_mttr_seconds)}</dd></div>
+                    <div className="flex justify-between">
+                      <dt className="text-muted-foreground">MTTA</dt>
+                      <dd className={r.mtta_breached ? "text-destructive font-semibold" : undefined}>
+                        {fmtDuration(r.mtta_seconds)}
+                        {r.mtta_target_seconds != null && <span className="text-muted-foreground"> / {fmtDuration(r.mtta_target_seconds)}</span>}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between">
+                      <dt className="text-muted-foreground">MTTR</dt>
+                      <dd className={r.mttr_breached ? "text-destructive font-semibold" : undefined}>
+                        {fmtDuration(r.mttr_seconds)}
+                        {r.mttr_target_seconds != null && <span className="text-muted-foreground"> / {fmtDuration(r.mttr_target_seconds)}</span>}
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
           ) : (
-            <table className="w-full text-sm">
+            /* Sem o wrapper, a tabela empurra a largura da página inteira no
+               celular e o usuário rola o layout todo para ver a última coluna. */
+            <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-sm">
               <thead className="text-xs text-muted-foreground border-b">
                 <tr>
                   <th className="text-left py-2 px-2">Semana</th>
@@ -251,36 +314,31 @@ export default function IncidentMetrics() {
                 {filtered.map((r, i) => (
                   <tr key={i} className={`border-b last:border-0 hover:bg-muted/40 ${r.mtta_breached || r.mttr_breached ? "bg-destructive/5" : ""}`}>
                     <td className="py-2 px-2">{new Date(r.week_start).toLocaleDateString("pt-BR")}</td>
-                    <td className="py-2 px-2"><Badge variant="outline" className="font-mono text-[10px]">{r.alert_type}</Badge></td>
+                    <td className="py-2 px-2"><Badge variant="outline" className="font-mono text-caption">{r.alert_type}</Badge></td>
                     <td className="py-2 px-2 text-right font-semibold">{r.incidents}</td>
                     <td className="py-2 px-2 text-right">{r.acknowledged}</td>
                     <td className="py-2 px-2 text-right">{r.resolved}</td>
                     <td className={`py-2 px-2 text-right ${r.mtta_breached ? "text-destructive font-semibold" : ""}`}>
                       {fmtDuration(r.mtta_seconds)}
                       {r.mtta_target_seconds != null && (
-                        <div className="text-[10px] text-muted-foreground">/ {fmtDuration(r.mtta_target_seconds)}</div>
+                        <div className="text-caption text-muted-foreground">/ {fmtDuration(r.mtta_target_seconds)}</div>
                       )}
                     </td>
                     <td className={`py-2 px-2 text-right ${r.mttr_breached ? "text-destructive font-semibold" : ""}`}>
                       {fmtDuration(r.mttr_seconds)}
                       {r.mttr_target_seconds != null && (
-                        <div className="text-[10px] text-muted-foreground">/ {fmtDuration(r.mttr_target_seconds)}</div>
+                        <div className="text-caption text-muted-foreground">/ {fmtDuration(r.mttr_target_seconds)}</div>
                       )}
                     </td>
                     <td className="py-2 px-2 text-right text-muted-foreground">{fmtDuration(r.p95_mttr_seconds)}</td>
                     <td className="py-2 px-2 text-right">
-                      {r.mtta_target_seconds == null && r.mttr_target_seconds == null ? (
-                        <span className="text-[10px] text-muted-foreground">sem SLA</span>
-                      ) : r.mtta_breached || r.mttr_breached ? (
-                        <Badge variant="outline" className="bg-destructive/15 text-destructive border-destructive/30">breach</Badge>
-                      ) : (
-                        <Badge variant="outline" className="bg-emerald-500/15 text-emerald-600 border-emerald-500/30">ok</Badge>
-                      )}
+                      <SlaBadge row={r} />
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </CardContent>
       </Card>
@@ -318,6 +376,7 @@ function SlaTargetsDrawer({
   const [newMtta, setNewMtta] = useState("");
   const [newMttr, setNewMttr] = useState("");
   const [newNotes, setNewNotes] = useState("");
+  const [removerMeta, setRemoverMeta] = useState<SlaTarget | null>(null);
 
   const setDraft = (id: string, patch: Partial<SlaTarget>) =>
     setDrafts((prev) => ({ ...prev, [id]: { ...prev[id], ...patch } }));
@@ -348,8 +407,7 @@ function SlaTargetsDrawer({
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("sla_targets").delete().eq("id", id);
-      if (error) throw error;
+      await slaTargetsService.remove(id);
     },
     onSuccess: () => {
       toast.success("Meta removida");
@@ -367,13 +425,12 @@ function SlaTargetsDrawer({
       const mttr = Number(newMttr);
       if (!Number.isFinite(mtta) || mtta <= 0) throw new Error("MTTA inválido (segundos)");
       if (!Number.isFinite(mttr) || mttr <= 0) throw new Error("MTTR inválido (segundos)");
-      const { error } = await supabase.from("sla_targets").insert({
+      await slaTargetsService.create({
         alert_type: type,
         mtta_target_seconds: Math.round(mtta),
         mttr_target_seconds: Math.round(mttr),
         notes: newNotes.trim() || null,
       });
-      if (error) throw error;
     },
     onSuccess: () => {
       toast.success("Meta criada");
@@ -388,103 +445,125 @@ function SlaTargetsDrawer({
   const suggestions = knownTypes.filter((t) => !existingTypes.has(t));
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full sm:max-w-2xl overflow-y-auto">
-        <SheetHeader>
-          <SheetTitle className="flex items-center gap-2"><Settings2 className="w-5 h-5" /> Metas SLA por tipo de alerta</SheetTitle>
-          <SheetDescription>
-            Valores em segundos. MTTA = tempo até acknowledge · MTTR = tempo até resolução.
-          </SheetDescription>
-        </SheetHeader>
+    <>
+      <Sheet open={open} onOpenChange={onOpenChange}>
+        <SheetContent className="w-full sm:max-w-2xl overflow-y-auto">
+          <SheetHeader>
+            <SheetTitle className="flex items-center gap-2"><Settings2 className="w-5 h-5" /> Metas SLA por tipo de alerta</SheetTitle>
+            <SheetDescription>
+              Valores em segundos. MTTA = tempo até acknowledge · MTTR = tempo até resolução.
+            </SheetDescription>
+          </SheetHeader>
 
-        <div className="mt-6 space-y-6">
-          <Card>
-            <CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Plus className="w-4 h-4" /> Nova meta</CardTitle></CardHeader>
-            <CardContent className="space-y-3">
-              <div className="grid grid-cols-3 gap-2">
-                <div className="col-span-3">
-                  <Label className="text-xs">alert_type</Label>
-                  <Input value={newType} onChange={(e) => setNewType(e.target.value)} placeholder="ex.: burn_rate_fast" list="sla-suggestions" />
-                  <datalist id="sla-suggestions">
-                    {suggestions.map((s) => <option key={s} value={s} />)}
-                  </datalist>
+          <div className="mt-6 space-y-6">
+            <Card>
+              <CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Plus className="w-4 h-4" /> Nova meta</CardTitle></CardHeader>
+              <CardContent className="space-y-3">
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="col-span-3">
+                    <Label htmlFor="incident-metrics-1" className="text-xs">Tipo de alerta</Label>
+                    <Input id="incident-metrics-1" value={newType} onChange={(e) => setNewType(e.target.value)} placeholder="Ex.: taxa de consumo (janela curta)" list="sla-suggestions" />
+                    <datalist id="sla-suggestions">
+                      {suggestions.map((s) => <option key={s} value={s} />)}
+                    </datalist>
+                  </div>
+                  <div>
+                    <Label htmlFor="incident-metrics-2" className="text-xs">MTTA (s)</Label>
+                    <Input id="incident-metrics-2" inputMode="numeric" value={newMtta} onChange={(e) => setNewMtta(e.target.value)} placeholder="300" />
+                  </div>
+                  <div>
+                    <Label htmlFor="incident-metrics-3" className="text-xs">MTTR (s)</Label>
+                    <Input id="incident-metrics-3" inputMode="numeric" value={newMttr} onChange={(e) => setNewMttr(e.target.value)} placeholder="1800" />
+                  </div>
+                  <div className="col-span-1 flex items-end">
+                    <Button size="sm" className="w-full" onClick={() => createMutation.mutate()} disabled={createMutation.isPending}>
+                      <Plus className="w-3.5 h-3.5 mr-1" /> Criar
+                    </Button>
+                  </div>
                 </div>
                 <div>
-                  <Label className="text-xs">MTTA (s)</Label>
-                  <Input inputMode="numeric" value={newMtta} onChange={(e) => setNewMtta(e.target.value)} placeholder="300" />
+                  <Label htmlFor="incident-metrics-4" className="text-xs">Notas</Label>
+                  <Input id="incident-metrics-4" value={newNotes} onChange={(e) => setNewNotes(e.target.value)} placeholder="Descrição / referência do runbook" />
                 </div>
-                <div>
-                  <Label className="text-xs">MTTR (s)</Label>
-                  <Input inputMode="numeric" value={newMttr} onChange={(e) => setNewMttr(e.target.value)} placeholder="1800" />
-                </div>
-                <div className="col-span-1 flex items-end">
-                  <Button size="sm" className="w-full" onClick={() => createMutation.mutate()} disabled={createMutation.isPending}>
-                    <Plus className="w-3.5 h-3.5 mr-1" /> Criar
-                  </Button>
-                </div>
-              </div>
-              <div>
-                <Label className="text-xs">Notas</Label>
-                <Input value={newNotes} onChange={(e) => setNewNotes(e.target.value)} placeholder="Descrição / referência do runbook" />
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
 
-          <div className="space-y-3">
-            {isLoading ? (
-              <div className="text-sm text-muted-foreground text-center py-6">Carregando…</div>
-            ) : targets.length === 0 ? (
-              <div className="text-sm text-muted-foreground text-center py-6">Nenhuma meta cadastrada.</div>
-            ) : targets.map((t) => {
-              const d = drafts[t.id] ?? {};
-              const dirty = Object.keys(d).length > 0;
-              return (
-                <Card key={t.id} className={dirty ? "border-primary/50" : undefined}>
-                  <CardContent className="p-4 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <Badge variant="outline" className="font-mono text-[11px]">{t.alert_type}</Badge>
-                      <div className="flex items-center gap-1">
-                        <Button size="sm" variant="outline" disabled={!dirty || saveMutation.isPending} onClick={() => saveMutation.mutate(t)}>
-                          <Save className="w-3.5 h-3.5 mr-1" /> Salvar
-                        </Button>
-                        <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive"
-                          onClick={() => { if (confirm(`Remover meta para ${t.alert_type}?`)) deleteMutation.mutate(t.id); }}>
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </Button>
+            <div className="space-y-3">
+              {isLoading ? (
+                <div aria-busy="true" aria-label="Carregando metas">
+                  <SkeletonList items={3} />
+                </div>
+              ) : targets.length === 0 ? (
+                <EmptyState
+                  compact
+                  icon={Target}
+                  title="Nenhuma meta de incidentes ainda"
+                  description="Defina metas de SLA para acompanhar a resposta e a resolução."
+                />
+              ) : targets.map((t) => {
+                const d = drafts[t.id] ?? {};
+                const dirty = Object.keys(d).length > 0;
+                return (
+                  <Card key={t.id} className={dirty ? "border-primary/50" : undefined}>
+                    <CardContent className="p-4 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <Badge variant="outline" className="font-mono text-caption">{t.alert_type}</Badge>
+                        <div className="flex items-center gap-1">
+                          <Button size="sm" variant="outline" disabled={!dirty || saveMutation.isPending} onClick={() => saveMutation.mutate(t)}>
+                            <Save className="w-3.5 h-3.5 mr-1" /> Salvar
+                          </Button>
+                          <Button size="sm" variant="ghost" aria-label={`Remover meta de ${t.alert_type}`} className="text-destructive hover:text-destructive"
+                            onClick={() => setRemoverMeta(t)}>
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </Button>
+                        </div>
                       </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <Label htmlFor="incident-metrics-5" className="text-xs">MTTA (s)</Label>
+                          <Input id="incident-metrics-5"
+                            inputMode="numeric"
+                            value={String(d.mtta_target_seconds ?? t.mtta_target_seconds ?? "")}
+                            onChange={(e) => setDraft(t.id, { mtta_target_seconds: e.target.value === "" ? null : Number(e.target.value) })}
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="incident-metrics-6" className="text-xs">MTTR (s)</Label>
+                          <Input id="incident-metrics-6"
+                            inputMode="numeric"
+                            value={String(d.mttr_target_seconds ?? t.mttr_target_seconds ?? "")}
+                            onChange={(e) => setDraft(t.id, { mttr_target_seconds: e.target.value === "" ? null : Number(e.target.value) })}
+                          />
+                        </div>
+                      </div>
                       <div>
-                        <Label className="text-xs">MTTA (s)</Label>
-                        <Input
-                          inputMode="numeric"
-                          value={String(d.mtta_target_seconds ?? t.mtta_target_seconds ?? "")}
-                          onChange={(e) => setDraft(t.id, { mtta_target_seconds: e.target.value === "" ? null : Number(e.target.value) })}
+                        <Label htmlFor="incident-metrics-7" className="text-xs">Notas</Label>
+                        <Input id="incident-metrics-7"
+                          value={d.notes ?? t.notes ?? ""}
+                          onChange={(e) => setDraft(t.id, { notes: e.target.value })}
                         />
                       </div>
-                      <div>
-                        <Label className="text-xs">MTTR (s)</Label>
-                        <Input
-                          inputMode="numeric"
-                          value={String(d.mttr_target_seconds ?? t.mttr_target_seconds ?? "")}
-                          onChange={(e) => setDraft(t.id, { mttr_target_seconds: e.target.value === "" ? null : Number(e.target.value) })}
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <Label className="text-xs">Notas</Label>
-                      <Input
-                        value={d.notes ?? t.notes ?? ""}
-                        onChange={(e) => setDraft(t.id, { notes: e.target.value })}
-                      />
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </SheetContent>
-    </Sheet>
+        </SheetContent>
+      </Sheet>
+
+        <ConfirmDialog
+          open={removerMeta !== null}
+          onOpenChange={(aberto) => { if (!aberto) setRemoverMeta(null); }}
+          variant="danger"
+          title={`Remover meta para ${removerMeta?.alert_type ?? ""}?`}
+          description="Alertas desse tipo passam a ficar sem tempo alvo de atendimento e resolução."
+          confirmText="Remover meta"
+          cancelText="Manter"
+          onConfirm={() => { if (removerMeta) deleteMutation.mutate(removerMeta.id); setRemoverMeta(null); }}
+          onCancel={() => setRemoverMeta(null)}
+          loading={deleteMutation.isPending}
+        />
+  </>
   );
 }

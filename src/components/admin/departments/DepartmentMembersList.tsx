@@ -1,7 +1,9 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Crown, X, UserPlus } from "lucide-react";
+import { Crown, UserPlus } from "lucide-react";
+import { CloseButton } from "@/components/ui/close-button";
+import { Spinner } from "@/components/ui/spinner";
 
 interface DeptMember {
   memberId: string;
@@ -73,7 +75,7 @@ export function DepartmentMembersList({
                   </p>
                 </div>
                 {member.isManager && (
-                  <Badge className="bg-amber-500/20 text-amber-500 text-xs gap-1">
+                  <Badge className="bg-warning/10 text-warning-strong text-xs gap-1">
                     <Crown className="w-3 h-3" />
                     Gestor
                   </Badge>
@@ -88,26 +90,19 @@ export function DepartmentMembersList({
                   title={member.isManager ? "Remover como gestor" : "Definir como gestor"}
                 >
                   {togglingManagerIds.has(member.memberId) ? (
-                    <div className="w-4 h-4 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
+                    <Spinner className="h-4 w-4 text-warning-strong" />
                   ) : (
                     <Crown
-                      className={`w-4 h-4 ${member.isManager ? "text-amber-500" : "text-muted-foreground"}`}
+                      className={`w-4 h-4 ${member.isManager ? "text-warning-strong" : "text-muted-foreground"}`}
                     />
                   )}
                 </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
+                <CloseButton
+                  label="Remover do departamento"
                   onClick={() => onRemoveMember(member.memberId)}
                   disabled={removingMemberIds.has(member.memberId)}
                   className="text-destructive hover:text-destructive"
-                >
-                  {removingMemberIds.has(member.memberId) ? (
-                    <div className="w-4 h-4 border-2 border-destructive border-t-transparent rounded-full animate-spin" />
-                  ) : (
-                    <X className="w-4 h-4" />
-                  )}
-                </Button>
+                />
               </div>
             </div>
           ))}

@@ -38,11 +38,11 @@ interface RunbookEntry {
 const RUNBOOK: RunbookEntry[] = [
   {
     alertType: "webhook_sla_below_threshold",
-    title: "SLA de webhooks abaixo do limite",
+    title: "SLA das integrações abaixo do limite",
     severity: "high",
     icon: Activity,
     description:
-      "O watchdog identificou que a taxa de sucesso das entregas de webhook caiu abaixo de 95% nas últimas 24h.",
+      "O monitor identificou que a taxa de sucesso das entregas de integração caiu abaixo de 95% nas últimas 24h.",
     triage: [
       "Confirme os endpoints ofensivos no dashboard executivo.",
       "Verifique se há incidente conhecido no destinatário (Bitrix24, sistemas externos).",
@@ -70,7 +70,7 @@ const RUNBOOK: RunbookEntry[] = [
       "Cheque se o mesmo IP tem tentativas contra múltiplos e-mails.",
     ],
     steps: [
-      { action: "Confirmar bloqueio no painel de segurança", href: "/admin/seguranca", hrefLabel: "Central de Segurança" },
+      { action: "Confirmar bloqueio no painel de segurança", href: "/security", hrefLabel: "Central de segurança" },
       { action: "Elevar bloqueio para permanente se padrão persistir" },
       { action: "Forçar reset de senha e MFA se a conta alvo tiver acesso admin" },
       { action: "Registrar IP em geo_blocking_rules se vier de país fora da whitelist" },
@@ -91,7 +91,7 @@ const RUNBOOK: RunbookEntry[] = [
       "Confirme se o limite atual está alinhado ao SLA do consumidor.",
     ],
     steps: [
-      { action: "Analisar logs em Rate Limit Rules", href: "/admin/seguranca", hrefLabel: "Painel" },
+      { action: "Analisar logs em Rate Limit Rules", href: "/security", hrefLabel: "Painel" },
       { action: "Ajustar regra para endpoint específico se legítimo" },
       { action: "Aplicar bloqueio manual estendido se abuso confirmado" },
     ],
@@ -132,7 +132,7 @@ const RUNBOOK: RunbookEntry[] = [
   },
   {
     alertType: "webhook_secret_auto_promoted",
-    title: "Secret HMAC auto-promovido",
+    title: "Secret HMAC promovido automaticamente",
     severity: "medium",
     icon: KeyRound,
     description:
@@ -234,7 +234,7 @@ const RUNBOOK: RunbookEntry[] = [
       "Escale para equipe apropriada se severidade real for alta.",
     ],
     steps: [
-      { action: "Registrar análise no campo de resolução", href: "/admin/seguranca", hrefLabel: "Alertas" },
+      { action: "Registrar análise no campo de resolução", href: "/security", hrefLabel: "Alertas" },
       { action: "Criar runbook dedicado se este tipo se repetir" },
     ],
     owner: "Segurança",
@@ -243,9 +243,9 @@ const RUNBOOK: RunbookEntry[] = [
 ];
 
 const SEVERITY_BADGE: Record<string, string> = {
-  critical: "bg-red-500 text-white",
-  high: "bg-orange-500 text-white",
-  medium: "bg-yellow-500 text-black",
+  critical: "bg-destructive/10 text-white",
+  high: "bg-warning/10 text-white",
+  medium: "bg-warning/10 text-black",
   low: "bg-blue-500 text-white",
 };
 
@@ -346,13 +346,13 @@ export default function SecurityRunbook() {
   }, [query, family]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div>
       <div className="container mx-auto p-6 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold flex items-center gap-2">
               <BookOpen className="w-8 h-8 text-primary" />
-              Runbook de Segurança
+              Runbook de segurança
             </h1>
             <p className="text-muted-foreground mt-1 max-w-2xl">
               Procedimentos padronizados de resposta para cada tipo de alerta gerado pelo sistema.
@@ -386,18 +386,18 @@ export default function SecurityRunbook() {
               <Download className="w-4 h-4 mr-2" /> Exportar MTTR
             </Button>
             <Button asChild variant="outline">
-              <Link to="/admin/seguranca">
-                <Bug className="w-4 h-4 mr-2" /> Central de Segurança
+              <Link to="/security">
+                <Bug className="w-4 h-4 mr-2" /> Central de segurança
               </Link>
             </Button>
             <Button asChild variant="outline">
               <Link to="/admin/webhooks/executive">
-                <Activity className="w-4 h-4 mr-2" /> Webhooks Executivo
+                <Activity className="w-4 h-4 mr-2" /> Integrações executivo
               </Link>
             </Button>
             <Button asChild variant="outline">
               <Link to="/admin/security-digests">
-                <Activity className="w-4 h-4 mr-2" /> Digests Semanais
+                <Activity className="w-4 h-4 mr-2" /> Digests semanais
               </Link>
             </Button>
             <Button asChild variant="outline">
@@ -446,8 +446,8 @@ export default function SecurityRunbook() {
             const ratio = avg !== null && slaMinutes > 0 ? avg / slaMinutes : null;
             const mttrColor =
               ratio === null ? "text-muted-foreground" :
-              ratio <= 1 ? "text-green-600" :
-              ratio <= 1.5 ? "text-yellow-600" : "text-red-600";
+              ratio <= 1 ? "text-success" :
+              ratio <= 1.5 ? "text-warning-strong" : "text-destructive";
             const MttrIcon = ratio === null ? Minus : ratio <= 1 ? TrendingDown : TrendingUp;
             return (
               <Card
@@ -495,7 +495,7 @@ export default function SecurityRunbook() {
                         {avg !== null ? `${avg.toFixed(0)}min` : "—"}
                       </p>
                       {ratio !== null && (
-                        <p className="text-[10px] text-muted-foreground">
+                        <p className="text-caption text-muted-foreground">
                           {ratio <= 1 ? "dentro do SLA" : `${((ratio - 1) * 100).toFixed(0)}% acima`}
                         </p>
                       )}
@@ -511,7 +511,7 @@ export default function SecurityRunbook() {
                       <p className="font-semibold text-sm">
                         {stats?.total_count ?? 0}
                         {stats?.unresolved_count ? (
-                          <span className="ml-1 text-[10px] text-yellow-600">
+                          <span className="ml-1 text-caption text-warning-strong">
                             ({stats.unresolved_count} abertos)
                           </span>
                         ) : null}

@@ -1,5 +1,5 @@
 import { useState, useCallback, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { 
   Palette, Sparkles, Frame, Crown, Wand2, Shield,
   Lock, Check, Coins, ChevronRight
@@ -16,6 +16,7 @@ import {
 } from "@/hooks/useAvatar";
 import { AvatarCategory, AvatarItemWithOwnership, AvatarRarity } from "@/services/avatarService";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/format";
 
 interface AvatarCustomizerProps {
   userId: string;
@@ -99,7 +100,7 @@ export function AvatarCustomizer({
     } else if (item.canUnlock) {
       if (item.unlock_type === 'purchase' && item.price_coins) {
         if (userCoins >= item.price_coins) {
-          purchaseItem.mutate({ userId, itemId: item.id, price: item.price_coins });
+          purchaseItem.mutate({ userId, itemId: item.id });
         }
       } else {
         unlockItem.mutate({ userId, itemId: item.id });
@@ -109,15 +110,15 @@ export function AvatarCustomizer({
 
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <DialogContent className="max-w-2xl max-h-[85vh] overflow-hidden flex flex-col">
+      <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Wand2 className="w-5 h-5 text-secondary" />
-            Personalizar Avatar
+            Personalizar avatar
           </DialogTitle>
         </DialogHeader>
 
-        <div className="flex-1 overflow-hidden flex flex-col md:flex-row gap-6">
+        <div className="flex flex-col md:flex-row gap-6">
           {/* Preview */}
           <div className="md:w-1/3 flex flex-col items-center">
             <div className="relative">
@@ -181,18 +182,18 @@ export function AvatarCustomizer({
 
             <div className="flex items-center gap-2 mt-2 text-sm">
               <Coins className="w-4 h-4 text-gold" />
-              <span className="font-semibold">{userCoins.toLocaleString()}</span>
+              <span className="font-semibold">{formatNumber(userCoins)}</span>
             </div>
           </div>
 
           {/* Items */}
-          <div className="flex-1 overflow-hidden flex flex-col">
+          <div className="flex-1 flex flex-col">
             <Tabs value={activeCategory} onValueChange={(v) => setActiveCategory(v as AvatarCategory)}>
-              <TabsList className="w-full grid grid-cols-5 mb-4">
+              <TabsList className="mb-4 flex w-full gap-1 overflow-x-auto md:grid md:grid-cols-5">
                 {(Object.keys(categoryConfig) as AvatarCategory[]).map(cat => {
                   const Icon = categoryConfig[cat].icon;
                   return (
-                    <TabsTrigger key={cat} value={cat} className="flex-col gap-1 py-2">
+                    <TabsTrigger key={cat} value={cat} className="shrink-0 flex-col gap-1 py-2">
                       <Icon className="w-4 h-4" />
                       <span className="text-xs hidden md:block">{categoryConfig[cat].label}</span>
                     </TabsTrigger>
@@ -203,7 +204,7 @@ export function AvatarCustomizer({
               {(Object.keys(categoryConfig) as AvatarCategory[]).map(cat => (
                 <TabsContent key={cat} value={cat} className="flex-1 overflow-y-auto max-h-[300px]">
                   {isLoading ? (
-                    <div className="text-center py-8 text-muted-foreground">Carregando...</div>
+                    <div className="text-center py-8 text-muted-foreground">Carregando…</div>
                   ) : (
                     <div className="grid grid-cols-3 gap-3">
                       {categoryItems.map(item => {
@@ -233,7 +234,7 @@ export function AvatarCustomizer({
 
                             {/* Rarity */}
                             <p className={cn(
-                              "text-[10px] mt-1",
+                              "text-caption mt-1",
                               item.rarity === 'common' && "text-muted-foreground",
                               item.rarity === 'rare' && "text-secondary",
                               item.rarity === 'epic' && "text-accent",
@@ -253,7 +254,7 @@ export function AvatarCustomizer({
                               <div className="absolute top-1 right-1">
                                 {item.unlock_type === 'purchase' ? (
                                   <div className={cn(
-                                    "flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold",
+                                    "flex items-center gap-1 px-1.5 py-0.5 rounded text-caption font-semibold",
                                     canAfford ? "bg-gold/20 text-gold" : "bg-destructive/20 text-destructive"
                                   )}>
                                     <Coins className="w-3 h-3" />
@@ -269,7 +270,7 @@ export function AvatarCustomizer({
                               <div className="absolute inset-0 rounded-xl bg-background/60 flex items-center justify-center">
                                 <div className="text-center">
                                   <Lock className="w-4 h-4 mx-auto text-muted-foreground" />
-                                  <p className="text-[9px] text-muted-foreground mt-1 px-1">
+                                  <p className="text-caption text-muted-foreground mt-1 px-1">
                                     {item.unlockReason}
                                   </p>
                                 </div>
@@ -288,7 +289,7 @@ export function AvatarCustomizer({
 
         <div className="pt-4 border-t border-border">
           <Button onClick={onClose} className="w-full">
-            Salvar e Fechar
+            Salvar e fechar
           </Button>
         </div>
       </DialogContent>

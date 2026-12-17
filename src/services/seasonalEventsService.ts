@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { profilesService } from "./profilesService";
 
 export interface SeasonalEvent {
   id: string;
@@ -110,87 +111,29 @@ export const seasonalEventsService = {
   },
 
   async incrementProgress(userId: string, challengeId: string, amount: number = 1): Promise<void> {
-    // Get challenge to check target
-    const { data: challenge } = await supabase
-      .from("seasonal_challenges")
-      .select("target_value")
-      .eq("id", challengeId)
-      .maybeSingle();
-
-    if (!challenge) return;
-
-    // Get or create progress
-    let { data: progress } = await supabase
-      .from("user_seasonal_progress")
-      .select("*")
-      .eq("user_id", userId)
-      .eq("challenge_id", challengeId)
-      .maybeSingle();
-
-    if (!progress) {
-      const { data: newProgress, error: insertError } = await supabase
-        .from("user_seasonal_progress")
-        .insert({ user_id: userId, challenge_id: challengeId, current_value: amount })
-        .select()
-        .single();
-
-      if (insertError) throw insertError;
-      progress = newProgress;
-    } else {
-      const newValue = progress.current_value + amount;
-      const isCompleted = newValue >= challenge.target_value && !progress.completed_at;
-
-      const { error: updateError } = await supabase
-        .from("user_seasonal_progress")
-        .update({
-          current_value: newValue,
-          completed_at: isCompleted ? new Date().toISOString() : progress.completed_at,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", progress.id);
-
-      if (updateError) throw updateError;
-    }
-  },
-
-  async claimReward(userId: string, challengeId: string): Promise<{ xp: number; coins: number }> {
-    // Get challenge rewards
-    const { data: challenge } = await supabase
-      .from("seasonal_challenges")
-      .select("xp_reward, coin_reward, badge_name, badge_icon")
-      .eq("id", challengeId)
-      .maybeSingle();
-
-    if (!challenge) throw new Error("Challenge not found");
-
-    // Mark as claimed
-    const { error } = await supabase
-      .from("user_seasonal_progress")
-      .update({ claimed: true, updated_at: new Date().toISOString() })
-      .eq("user_id", userId)
-      .eq("challenge_id", challengeId);
+    // `user_seasonal_progress` e somente leitura para o cliente
+    // (20261245010000). O banco recusa evento fora da janela e marca a
+    // conclusão quando a meta é atingida.
+    void userId;
+    const { data, error } = await supabase.rpc("advance_seasonal_challenge", {
+      p_challenge_id: challengeId,
+      p_increment: amount,
+    });
 
     if (error) throw error;
 
-    // Update user profile with rewards
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("xp, coins")
-      .eq("id", userId)
-      .maybeSingle();
-
-    if (profile) {
-      await supabase
-        .from("profiles")
-        .update({
-          xp: profile.xp + challenge.xp_reward,
-          coins: profile.coins + challenge.coin_reward,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", userId);
+    const resultado = data as unknown as { success: boolean; reason?: string } | null;
+    if (!resultado?.success && resultado?.reason && resultado.reason !== "event_not_active") {
+      throw new Error("Não foi possível atualizar o progresso do desafio sazonal.");
     }
+  },
 
-    return { xp: challenge.xp_reward, coins: challenge.coin_reward };
+  async claimReward(_userId: string, challengeId: string): Promise<{ xp: number; coins: number }> {
+    // A RPC marca `claimed` e credita XP+coins atomicamente, com o valor do
+    // banco como fonte de verdade (20261230000000).
+    const credit = await profilesService.claimSeasonalReward(challengeId);
+
+    return { xp: credit.xp, coins: credit.coins };
   },
 
   async incrementByMetricKey(userId: string, metricKey: string, amount: number = 1): Promise<void> {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Target, Plus, Edit2, Trash2, Save, X, Copy } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -22,6 +22,15 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { showUndoToast } from "@/components/UndoToast";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
+
+const CHAVE_TEMPLATES = ["goal_templates"] as const;
 
 interface GoalTemplate {
   id: string;
@@ -33,60 +42,122 @@ interface GoalTemplate {
   coin_reward: number;
 }
 
-const defaultTemplates: GoalTemplate[] = [
-  {
-    id: "1",
-    title: "Aumentar Produtividade",
-    description: "Meta para aumentar a produtividade individual em 20%",
-    goal_type: "personal",
-    priority: "high",
-    xp_reward: 200,
-    coin_reward: 100,
-  },
-  {
-    id: "2",
-    title: "Concluir Treinamento",
-    description: "Finalizar todas as trilhas de aprendizado obrigatórias",
-    goal_type: "personal",
-    priority: "medium",
-    xp_reward: 150,
-    coin_reward: 75,
-  },
-  {
-    id: "3",
-    title: "Meta de Vendas da Equipe",
-    description: "Atingir R$ 100.000 em vendas no trimestre",
-    goal_type: "team",
-    priority: "high",
-    xp_reward: 500,
-    coin_reward: 250,
-  },
-];
-
 export function GoalsManager() {
-  const [templates, setTemplates] = useState<GoalTemplate[]>(defaultTemplates);
+  const { user } = useAuth();
+  const qc = useQueryClient();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [formData, setFormData] = useState<Partial<GoalTemplate>>({});
   const [editingId, setEditingId] = useState<string | null>(null);
 
+  const { data: templates = [], isLoading } = useQuery<GoalTemplate[]>({
+    queryKey: CHAVE_TEMPLATES,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("goal_templates")
+        .select("id, title, description, goal_type, priority, xp_reward, coin_reward")
+        .order("created_at", { ascending: true });
+      if (error) throw error;
+      return (data as unknown as GoalTemplate[]) || [];
+    },
+  });
+
+  const upsertMutation = useMutation({
+    mutationFn: async (tmpl: Partial<GoalTemplate> & { id?: string }) => {
+      if (tmpl.id) {
+        const { error } = await supabase
+          .from("goal_templates")
+          .update({
+            title: tmpl.title,
+            description: tmpl.description,
+            goal_type: tmpl.goal_type,
+            priority: tmpl.priority,
+            xp_reward: tmpl.xp_reward,
+            coin_reward: tmpl.coin_reward,
+          })
+          .eq("id", tmpl.id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase
+          .from("goal_templates")
+          .insert({
+            title: tmpl.title ?? "Novo template",
+            description: tmpl.description,
+            goal_type: tmpl.goal_type || "personal",
+            priority: tmpl.priority || "medium",
+            xp_reward: tmpl.xp_reward ?? 100,
+            coin_reward: tmpl.coin_reward ?? 50,
+            created_by: user?.id,
+          });
+        if (error) throw error;
+      }
+    },
+    onSuccess: (_, variables) => {
+      toast.success(variables.id ? "Template atualizado!" : "Template criado!");
+      qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
+    },
+    onError: (e) => toast.error(`Erro: ${(e as Error).message}`),
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase
+        .from("goal_templates")
+        .delete()
+        .eq("id", id);
+      if (error) throw error;
+    },
+    // O aviso com "Desfazer" ja confirma a acao; aqui so trata falha.
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
+    },
+    onError: (e) => {
+      toast.error(`Erro ao remover: ${(e as Error).message}`);
+      // Falhou no banco: devolve o card para a lista.
+      qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
+    },
+  });
+
+  const duplicateMutation = useMutation({
+    mutationFn: async (tmpl: GoalTemplate) => {
+      const { error } = await supabase
+        .from("goal_templates")
+        .insert({
+          title: `${tmpl.title} (Cópia)`,
+          description: tmpl.description,
+          goal_type: tmpl.goal_type,
+          priority: tmpl.priority,
+          xp_reward: tmpl.xp_reward,
+          coin_reward: tmpl.coin_reward,
+          created_by: user?.id,
+        });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Template duplicado!");
+      qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
+    },
+    onError: (e) => toast.error(`Erro ao duplicar: ${(e as Error).message}`),
+  });
+
+  const rascunhoSujo = Object.values(formData).some(
+    (valor) => valor !== undefined && valor !== null && valor !== "",
+  );
+  const telemetria = useFormTelemetry("goals_manager", {
+    dirty: rascunhoSujo,
+    ativo: isDialogOpen,
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (editingId) {
-      setTemplates(templates.map((t) => (t.id === editingId ? { ...t, ...formData } as GoalTemplate : t)));
-      toast.success("Template atualizado!");
-    } else {
-      const newTemplate: GoalTemplate = {
-        id: Date.now().toString(),
-        title: formData.title || "",
-        description: formData.description || "",
-        goal_type: formData.goal_type || "personal",
-        priority: formData.priority || "medium",
-        xp_reward: formData.xp_reward || 100,
-        coin_reward: formData.coin_reward || 50,
-      };
-      setTemplates([...templates, newTemplate]);
-      toast.success("Template criado!");
+    telemetria.iniciar("title");
+    const titulo = (formData.title ?? "").trim();
+    if (!editingId && !titulo) {
+      telemetria.falhou("title");
+      toast.error("Informe o título do template.");
+      return;
     }
+    telemetria.enviado();
+    upsertMutation.mutate({ ...formData, title: titulo || undefined, id: editingId ?? undefined });
     setIsDialogOpen(false);
     setFormData({});
     setEditingId(null);
@@ -98,53 +169,106 @@ export function GoalsManager() {
     setIsDialogOpen(true);
   };
 
-  const handleDelete = (id: string) => {
-    setTemplates(templates.filter((t) => t.id !== id));
-    toast.success("Template removido!");
+  // Etapa 71: a lixeira fica ao lado de Duplicar numa grade densa — apagar na
+  // hora e irreversivel. O card some na hora (cache), aparece "Desfazer" por
+  // 6 s e a exclusao so vai ao banco quando o prazo termina ou ao sair da tela.
+  const pendencia = useRef<{ id: string; template: GoalTemplate } | null>(null);
+
+  const executarExclusao = useCallback(
+    (id: string) => {
+      deleteMutation.mutate(id);
+    },
+    [deleteMutation],
+  );
+
+  const _confirmarPendente = useCallback(() => {
+    const p = pendencia.current;
+    if (!p) return;
+    pendencia.current = null;
+    executarExclusao(p.id);
+  }, [executarExclusao]);
+
+  const restaurar = useCallback((template: GoalTemplate) => {
+    pendencia.current = null;
+    qc.setQueryData<GoalTemplate[]>(CHAVE_TEMPLATES, (atual = []) =>
+      atual.some((t) => t.id === template.id) ? atual : [...atual, template],
+    );
+  }, [qc]);
+
+  useEffect(() => {
+    // Sair da aba Metas antes dos 6 s: aplica a exclusao pendente.
+    return () => {
+      const p = pendencia.current;
+      if (!p) return;
+      pendencia.current = null;
+      executarExclusao(p.id);
+    };
+  }, [executarExclusao]);
+
+  const handleDelete = (template: GoalTemplate) => {
+    const anterior = qc.getQueryData<GoalTemplate[]>(CHAVE_TEMPLATES);
+    qc.setQueryData<GoalTemplate[]>(CHAVE_TEMPLATES, (atual = []) => atual.filter((t) => t.id !== template.id));
+    pendencia.current = { id: template.id, template };
+
+    showUndoToast({
+      message: `Template "${template.title}" removido`,
+      duration: 6000,
+      onUndo: async () => {
+        restaurar(template);
+        await qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
+        if (!qc.getQueryData(CHAVE_TEMPLATES) && anterior) qc.setQueryData(CHAVE_TEMPLATES, anterior);
+      },
+    });
   };
 
   const handleDuplicate = (template: GoalTemplate) => {
-    const newTemplate = {
-      ...template,
-      id: Date.now().toString(),
-      title: `${template.title} (Cópia)`,
-    };
-    setTemplates([...templates, newTemplate]);
-    toast.success("Template duplicado!");
+    duplicateMutation.mutate(template);
   };
 
   const priorityColors = {
     low: "bg-blue-500/10 text-blue-500",
-    medium: "bg-yellow-500/10 text-yellow-500",
-    high: "bg-red-500/10 text-red-500",
+    medium: "bg-warning/10 text-warning-strong",
+    high: "bg-destructive/10 text-destructive",
   };
 
   const typeColors = {
     personal: "bg-purple-500/10 text-purple-500",
-    team: "bg-green-500/10 text-green-500",
-    company: "bg-orange-500/10 text-orange-500",
+    team: "bg-success/10 text-success",
+    company: "bg-warning/10 text-warning-strong",
   };
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Templates de Metas/OKRs</h2>
-          <p className="text-muted-foreground">Crie templates reutilizáveis para metas</p>
+          <h2 className="text-2xl font-bold flex items-center gap-2">
+            <Target className="w-6 h-6 text-primary" />
+            Gestão de templates de metas
+          </h2>
+          <p className="text-muted-foreground mt-1">
+            Configure templates reutilizáveis para metas de performance
+          </p>
         </div>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+
+        <Dialog open={isDialogOpen} onOpenChange={(o) => { setIsDialogOpen(o); if (!o) { setFormData({}); setEditingId(null); } }}>
           <DialogTrigger asChild>
             <Button className="gap-2">
               <Plus className="w-4 h-4" />
-              Novo Template
+              Novo template
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle>{editingId ? "Editar Template" : "Novo Template"}</DialogTitle>
+              <DialogTitle>
+                {editingId ? "Editar Template" : "Novo template de Meta"}
+              </DialogTitle>
             </DialogHeader>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
+            <form
+              onSubmit={handleSubmit}
+              onFocus={() => telemetria.iniciar("title")}
+              className="space-y-4"
+            >
+              <div className="space-y-2">
                 <Label htmlFor="title">Título</Label>
                 <Input
                   id="title"
@@ -154,23 +278,26 @@ export function GoalsManager() {
                   required
                 />
               </div>
-              <div>
+
+              <div className="space-y-2">
                 <Label htmlFor="description">Descrição</Label>
                 <Textarea
                   id="description"
                   value={formData.description || ""}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Descreva a meta..."
+                  placeholder="Descreva o objetivo desta meta..."
+                  rows={3}
                 />
               </div>
+
               <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="goal_type">Tipo</Label>
+                <div className="space-y-2">
+                  <Label htmlFor="goals-manager-1">Tipo</Label>
                   <Select
                     value={formData.goal_type || "personal"}
-                    onValueChange={(value) => setFormData({ ...formData, goal_type: value as GoalTemplate['goal_type'] })}
+                    onValueChange={(v) => setFormData({ ...formData, goal_type: v as GoalTemplate["goal_type"] })}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="goals-manager-1">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -180,13 +307,14 @@ export function GoalsManager() {
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
-                  <Label htmlFor="priority">Prioridade</Label>
+
+                <div className="space-y-2">
+                  <Label htmlFor="goals-manager-2">Prioridade</Label>
                   <Select
                     value={formData.priority || "medium"}
-                    onValueChange={(value) => setFormData({ ...formData, priority: value as GoalTemplate['priority'] })}
+                    onValueChange={(v) => setFormData({ ...formData, priority: v as GoalTemplate["priority"] })}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="goals-manager-2">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -196,35 +324,39 @@ export function GoalsManager() {
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
                   <Label htmlFor="xp_reward">Recompensa XP</Label>
                   <Input
                     id="xp_reward"
                     type="number"
-                    min={0}
+                    min="0"
                     value={formData.xp_reward || 100}
                     onChange={(e) => setFormData({ ...formData, xp_reward: parseInt(e.target.value) })}
                   />
                 </div>
-                <div>
-                  <Label htmlFor="coin_reward">Recompensa Coins</Label>
+                <div className="space-y-2">
+                  <Label htmlFor="coin_reward">Recompensa moedas</Label>
                   <Input
                     id="coin_reward"
                     type="number"
-                    min={0}
+                    min="0"
                     value={formData.coin_reward || 50}
                     onChange={(e) => setFormData({ ...formData, coin_reward: parseInt(e.target.value) })}
                   />
                 </div>
               </div>
-              <div className="flex gap-2 justify-end">
-                <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
-                  <X className="w-4 h-4 mr-2" />
+
+              <div className="flex justify-end gap-2">
+                <Button type="button" variant="outline" onClick={() => { setIsDialogOpen(false); setFormData({}); setEditingId(null); }}>
+                  <X className="w-4 h-4 mr-1" />
                   Cancelar
                 </Button>
-                <Button type="submit">
-                  <Save className="w-4 h-4 mr-2" />
-                  Salvar
+                <Button type="submit" disabled={upsertMutation.isPending}>
+                  {upsertMutation.isPending ? <Spinner className="w-4 h-4" /> : <Save className="w-4 h-4 mr-1" />}
+                  {editingId ? "Salvar" : "Criar"}
                 </Button>
               </div>
             </form>
@@ -232,63 +364,80 @@ export function GoalsManager() {
         </Dialog>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {templates.map((template, index) => (
-          <motion.div
-            key={template.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.05 }}
-          >
-            <Card className="hover:border-primary/40 transition-colors">
-              <CardHeader className="pb-2">
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                      <Target className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-base">{template.title}</CardTitle>
-                      <div className="flex gap-1 mt-1">
-                        <Badge className={typeColors[template.goal_type]} variant="secondary">
-                          {template.goal_type === "personal" ? "Pessoal" : template.goal_type === "team" ? "Equipe" : "Empresa"}
-                        </Badge>
-                        <Badge className={priorityColors[template.priority]} variant="secondary">
-                          {template.priority === "low" ? "Baixa" : template.priority === "medium" ? "Média" : "Alta"}
-                        </Badge>
+      {isLoading ? (
+        <div className="flex items-center justify-center p-12 text-muted-foreground gap-2">
+          <Spinner className="w-5 h-5" />
+          Carregando templates...
+        </div>
+      ) : templates.length === 0 ? (
+        <Card>
+          <CardContent>
+            <EmptyState
+              icon={Target}
+              title="Nenhum template de meta ainda"
+              description="Use Novo template para definir as metas que o time vai acompanhar."
+              action={{ label: "Criar primeiro template", onClick: () => { setFormData({}); setEditingId(null); setIsDialogOpen(true); } }}
+            />
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {templates.map((template, index) => (
+            <motion.div
+              key={template.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+            >
+              <Card className="h-full hover:shadow-md transition-shadow">
+                <CardHeader className="pb-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <CardTitle className="text-base leading-tight">{template.title}</CardTitle>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Editar ${template.title}`} onClick={() => handleEdit(template)}>
+                        <Edit2 className="w-3.5 h-3.5" />
+                      </Button>
+                      <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Duplicar ${template.title}`} onClick={() => handleDuplicate(template)} disabled={duplicateMutation.isPending}>
+                        <Copy className="w-3.5 h-3.5" />
+                      </Button>
+                      {/* Separada das demais: miss-clique aqui apagaria o template. */}
+                      <div className="ml-2 pl-2 border-l border-border/60">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                          aria-label={`Excluir ${template.title}`}
+                          onClick={() => handleDelete(template)}
+                          disabled={deleteMutation.isPending}
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </Button>
                       </div>
                     </div>
                   </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="mb-3">{template.description}</CardDescription>
-                <div className="flex items-center justify-between text-sm">
-                  <div className="flex gap-3">
-                    <span className="text-muted-foreground">
-                      <span className="font-semibold text-primary">{template.xp_reward}</span> XP
-                    </span>
-                    <span className="text-muted-foreground">
-                      <span className="font-semibold text-yellow-500">{template.coin_reward}</span> Coins
-                    </span>
+                  <div className="flex gap-1.5 flex-wrap">
+                    <Badge className={`text-xs ${priorityColors[template.priority]}`}>
+                      {template.priority === "low" ? "Baixa" : template.priority === "medium" ? "Média" : "Alta"}
+                    </Badge>
+                    <Badge className={`text-xs ${typeColors[template.goal_type]}`}>
+                      {template.goal_type === "personal" ? "Pessoal" : template.goal_type === "team" ? "Equipe" : "Empresa"}
+                    </Badge>
                   </div>
-                  <div className="flex gap-1">
-                    <Button variant="ghost" size="icon" onClick={() => handleDuplicate(template)}>
-                      <Copy className="w-4 h-4" />
-                    </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleEdit(template)}>
-                      <Edit2 className="w-4 h-4" />
-                    </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleDelete(template.id)}>
-                      <Trash2 className="w-4 h-4 text-destructive" />
-                    </Button>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  {template.description && (
+                    <CardDescription className="text-xs mb-3 line-clamp-2">{template.description}</CardDescription>
+                  )}
+                  <div className="flex justify-between text-xs text-muted-foreground">
+                    <span>⚡ {template.xp_reward} XP</span>
+                    <span>🪙 {template.coin_reward} moedas</span>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        ))}
-      </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

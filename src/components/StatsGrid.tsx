@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, useMemo, useCallback, memo } from "react";
 import { motion, Variants } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Zap, Flame, Trophy, Target, TrendingUp, Users, Clock, ArrowUpRight, ChevronRight } from "lucide-react";
+import { Zap, Flame, Trophy, Target, TrendingUp, Users, Clock, ArrowUpRight, ChevronRight, Heart, ShoppingBag } from "lucide-react";
+import { useRBAC } from "@/hooks/useRBAC";
 import { cn } from "@/lib/utils";
 import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useUserRank } from "@/hooks/useUserRank";
-import { Skeleton, SkeletonStatCard } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { AnimatedFireIndicator } from "@/components/effects/AnimatedFireIndicator";
 import { AnimatedTrophyIndicator } from "@/components/effects/AnimatedTrophyIndicator";
 import { AnimatedLevelIndicator } from "@/components/effects/AnimatedLevelIndicator";
@@ -15,6 +16,7 @@ import { MiniConfetti } from "@/components/effects/MiniConfetti";
 import { HelpTooltip, helpTexts } from "@/components/HelpTooltip";
 import { useFirstTimeIndicator } from "@/hooks/useFirstTimeIndicator";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
+import { formatNumber } from "@/lib/format";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -81,7 +83,7 @@ const colorClasses = {
   },
   warning: {
     bg: "from-warning/20 to-warning/5",
-    icon: "text-warning",
+    icon: "text-warning-strong",
     glow: "shadow-[0_0_30px_hsl(var(--warning)/0.2)]",
   },
   accent: {
@@ -162,7 +164,7 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
 
       {/* Coins indicator for quests card */}
       {coinsIndicator !== undefined && coinsIndicator >= 100 && (
-        <AnimatedCoinsIndicator coins={coinsIndicator} />
+        <AnimatedCoinsIndicator coins={coinsIndicator} playSound />
       )}
 
       {/* Advanced Glass Backdrop */}
@@ -196,7 +198,7 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: delay + 0.3 }}
                   className={cn(
-                    "flex items-center gap-0.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg border border-border/50 backdrop-blur-md",
+                    "flex items-center gap-0.5 text-caption font-black uppercase tracking-wider px-2.5 py-1 rounded-lg border border-border/50 backdrop-blur-md",
                     changeType === "positive" && "bg-success/10 text-success border-success/20",
                     changeType === "negative" && "bg-destructive/10 text-destructive border-destructive/20",
                     changeType === "neutral" && "bg-muted/50 text-muted-foreground"
@@ -210,7 +212,7 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
 
             <div className="mt-auto space-y-2">
               <div className="flex items-center gap-1.5">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">{label}</p>
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
                 {helpText && <HelpTooltip content={helpText} side="right" />}
               </div>
               <div className="flex items-end justify-between gap-2">
@@ -292,7 +294,7 @@ export const StatsGrid = () => {
      {
        icon: Zap,
        label: "Power XP",
-       value: profile?.xp?.toLocaleString() || "0",
+       value: formatNumber(profile?.xp) || "0",
        change: profile?.xp ? `Lvl ${profile.level}` : undefined,
        changeType: "positive" as const,
        color: "success" as const,
@@ -303,7 +305,7 @@ export const StatsGrid = () => {
      },
      {
        icon: Flame,
-       label: "On Fire",
+       label: "On fire",
        value: `${profile?.streak || 0} dias`,
        change: profile?.best_streak ? `Recorde: ${profile.best_streak}` : undefined,
        changeType: "neutral" as const,
@@ -315,7 +317,7 @@ export const StatsGrid = () => {
      },
      {
        icon: Trophy,
-       label: "Global Rank",
+       label: "Global rank",
        value: rankData?.rank ? `#${rankData.rank}` : "-",
        change: rankData?.tier || "Recruta",
        changeType: "positive" as const,
@@ -392,19 +394,45 @@ const quickActionItemVariants: Variants = {
   },
 };
 
+type AcaoRapida = {
+  icon: typeof Target;
+  label: string;
+  destino: string;
+  onClick: () => void;
+  primaria?: boolean;
+};
+
 // Additional component for quick actions
+// Uma acao dominante por perfil (a mais frequente) vem preenchida; as demais
+// ficam em contorno. Rotulo sempre igual ao destino para nao induzir clique errado.
 export const QuickActions = memo(function QuickActions() {
   const navigate = useNavigate();
+  const { isManager } = useRBAC();
 
   const goToQuestBuilder = useCallback(() => navigate("/quest-builder"), [navigate]);
   const goToDuels = useCallback(() => navigate("/duelos"), [navigate]);
   const goToTrails = useCallback(() => navigate("/trails"), [navigate]);
+  const goToKudos = useCallback(() => {
+    document
+      .getElementById("reconhecimento")
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, []);
+  const goToConquistas = useCallback(() => navigate("/conquistas"), [navigate]);
+  const goToShop = useCallback(() => navigate("/loja"), [navigate]);
   
-  const actions = useMemo(() => [
-    { icon: Target, label: "Nova Quest", color: "primary", onClick: goToQuestBuilder },
-    { icon: Users, label: "Desafio", color: "secondary", onClick: goToDuels },
-    { icon: Clock, label: "Evento", color: "accent", onClick: goToTrails },
-  ], [goToQuestBuilder, goToDuels, goToTrails]);
+  const actions = useMemo<AcaoRapida[]>(() => (
+    isManager
+      ? [
+          { icon: Target, label: "Criar missão", destino: "/quest-builder", onClick: goToQuestBuilder, primaria: true },
+          { icon: Users, label: "Desafio", destino: "/duelos", onClick: goToDuels },
+          { icon: Clock, label: "Trilhas", destino: "/trails", onClick: goToTrails },
+        ]
+      : [
+          { icon: Heart, label: "Dar kudos", destino: "seção Reconhecimento", onClick: goToKudos, primaria: true },
+          { icon: Trophy, label: "Conquistas", destino: "/conquistas", onClick: goToConquistas },
+          { icon: ShoppingBag, label: "Loja", destino: "/loja", onClick: goToShop },
+        ]
+  ), [isManager, goToQuestBuilder, goToDuels, goToTrails, goToKudos, goToConquistas, goToShop]);
 
   return (
     <motion.div
@@ -412,24 +440,27 @@ export const QuickActions = memo(function QuickActions() {
       variants={quickActionsContainerVariants}
       initial="hidden"
       animate="visible"
-      className="flex gap-2"
+      className="flex flex-wrap gap-2 md:gap-3"
     >
       {actions.map((action, index) => (
           <motion.button
             key={action.label}
+            type="button"
             variants={quickActionItemVariants}
             whileHover={{ 
-              scale: 1.05, 
-              y: -4,
-              boxShadow: "0 10px 20px -5px rgba(var(--primary), 0.2)"
+              scale: 1.04, 
+              y: -2,
+              boxShadow: "0 10px 20px -5px hsl(var(--primary) / 0.2)"
             }}
-            whileTap={{ scale: 0.95 }}
+            whileTap={{ scale: 0.97 }}
             onClick={action.onClick}
+            aria-label={action.destino.startsWith("/") ? `${action.label} (abre ${action.destino})` : action.label}
+            data-acao-primaria={action.primaria ? "sim" : undefined}
             className={cn(
-              "flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 backdrop-blur-md font-bold text-sm shadow-lg",
-              action.color === "primary" && "bg-primary/10 border-primary/20 hover:border-primary/40 text-primary hover:bg-primary/15",
-              action.color === "secondary" && "bg-secondary/10 border-secondary/20 hover:border-secondary/40 text-secondary hover:bg-secondary/15",
-              action.color === "accent" && "bg-accent/10 border-accent/20 hover:border-accent/40 text-accent hover:bg-accent/15"
+              "flex min-h-[44px] items-center gap-2 px-4 py-2.5 rounded-2xl border transition-all duration-300 backdrop-blur-md font-bold text-sm shadow-lg",
+              action.primaria
+                ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90 shadow-primary/25"
+                : "bg-background text-foreground border-border hover:border-primary/50 hover:bg-primary/5"
             )}
           >
           <motion.div
@@ -437,12 +468,7 @@ export const QuickActions = memo(function QuickActions() {
             animate={{ rotate: 0, opacity: 1 }}
             transition={{ delay: 0.5 + index * 0.1, type: "spring", stiffness: 200 }}
           >
-            <action.icon className={cn(
-              "w-4 h-4",
-              action.color === "primary" && "text-primary",
-              action.color === "secondary" && "text-secondary",
-              action.color === "accent" && "text-accent"
-            )} />
+            <action.icon className={cn("w-4 h-4", action.primaria ? "text-primary-foreground" : "text-primary")} />
           </motion.div>
           <span className="text-sm font-medium">{action.label}</span>
           <motion.div
@@ -450,7 +476,7 @@ export const QuickActions = memo(function QuickActions() {
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 0.6 + index * 0.1 }}
           >
-            <ArrowUpRight className="w-3 h-3 text-muted-foreground" />
+            <ArrowUpRight className={cn("w-3 h-3", action.primaria ? "text-primary-foreground/80" : "text-muted-foreground")} />
           </motion.div>
         </motion.button>
       ))}

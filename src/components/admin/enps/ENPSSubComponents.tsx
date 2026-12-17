@@ -1,7 +1,17 @@
 import { useState } from "react";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { format, differenceInDays, addDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { ThumbsUp, ThumbsDown, Minus, Eye, Trash2 } from "lucide-react";
+import { ThumbsUp, ThumbsDown, Minus, Eye, Trash2, MoreHorizontal, Send, Lock, Archive, RotateCcw } from "lucide-react";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -23,6 +33,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
+  useENPSSurvey,
   useENPSSurveyStats,
   useENPSResponses,
   useCreateENPSSurvey,
@@ -38,7 +49,7 @@ import {
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "bg-gray-100 text-gray-700",
-  active: "bg-green-100 text-green-700",
+  active: "bg-success/10 text-success",
   closed: "bg-blue-100 text-blue-700",
   archived: "bg-gray-100 text-gray-600",
 };
@@ -73,9 +84,17 @@ export function CreateSurveyForm({
 
   const createSurvey = useCreateENPSSurvey();
 
+  const telemetria = useFormTelemetry("enps_survey_creator", {
+    dirty: Boolean(title || description || followUpQuestion),
+  });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title) return;
+    telemetria.iniciar("title");
+    if (!title) {
+      telemetria.falhou("title");
+      return;
+    }
 
     await createSurvey.mutateAsync({
       title,
@@ -87,31 +106,36 @@ export function CreateSurveyForm({
       status: "active",
     });
 
+    telemetria.enviado();
     onClose();
   };
 
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Nova Pesquisa eNPS</DialogTitle>
+        <DialogTitle>Nova pesquisa eNPS</DialogTitle>
         <DialogDescription>Crie uma pesquisa para medir a satisfação</DialogDescription>
       </DialogHeader>
 
-      <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+      <form
+        onSubmit={handleSubmit}
+        onFocus={() => telemetria.iniciar("title")}
+        className="space-y-4 mt-4"
+      >
         <div className="space-y-2">
-          <Label>Título</Label>
-          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ex: Pesquisa de Satisfação Q1 2024" />
+          <Label htmlFor="e-n-p-s-sub-components-1">Título</Label>
+          <Input id="e-n-p-s-sub-components-1" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ex: pesquisa de Satisfação Q1 2024" />
         </div>
         <div className="space-y-2">
-          <Label>Descrição (opcional)</Label>
-          <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Contexto da pesquisa..." rows={2} />
+          <Label htmlFor="e-n-p-s-sub-components-2">Descrição (opcional)</Label>
+          <Textarea id="e-n-p-s-sub-components-2" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Contexto da pesquisa..." rows={2} />
         </div>
         <div className="space-y-2">
-          <Label>Departamento (opcional)</Label>
-          <Select value={departmentId} onValueChange={setDepartmentId}>
-            <SelectTrigger><SelectValue placeholder="Todos os departamentos" /></SelectTrigger>
+          <Label htmlFor="e-n-p-s-sub-components-3">Departamento (opcional)</Label>
+          <Select value={departmentId || "todos"} onValueChange={(v) => setDepartmentId(v === "todos" ? "" : v)}>
+            <SelectTrigger id="e-n-p-s-sub-components-3"><SelectValue placeholder="Todos os departamentos" /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="">Todos</SelectItem>
+              <SelectItem value="todos">Todos</SelectItem>
               {departments.map((dept) => (
                 <SelectItem key={dept.id} value={dept.id}>{dept.name}</SelectItem>
               ))}
@@ -119,21 +143,21 @@ export function CreateSurveyForm({
           </Select>
         </div>
         <div className="space-y-2">
-          <Label>Data de Encerramento</Label>
-          <Input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+          <Label htmlFor="e-n-p-s-sub-components-4">Data de encerramento</Label>
+          <Input id="e-n-p-s-sub-components-4" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
         </div>
         <div className="space-y-2">
-          <Label>Pergunta de Follow-up (opcional)</Label>
-          <Input value={followUpQuestion} onChange={(e) => setFollowUpQuestion(e.target.value)} placeholder="O que podemos melhorar?" />
+          <Label htmlFor="e-n-p-s-sub-components-5">Pergunta de Follow-up (opcional)</Label>
+          <Input id="e-n-p-s-sub-components-5" value={followUpQuestion} onChange={(e) => setFollowUpQuestion(e.target.value)} placeholder="O que podemos melhorar?" />
         </div>
         <div className="flex items-center justify-between">
-          <Label>Respostas Anônimas</Label>
+          <span className="text-sm font-medium leading-none">Respostas anônimas</span>
           <Switch checked={isAnonymous} onCheckedChange={setIsAnonymous} />
         </div>
         <div className="flex justify-end gap-3 pt-4">
           <Button type="button" variant="outline" onClick={onClose}>Cancelar</Button>
           <Button type="submit" disabled={!title || createSurvey.isPending}>
-            {createSurvey.isPending ? "Criando..." : "Criar Pesquisa"}
+            {createSurvey.isPending ? "Criando…" : "Criar pesquisa"}
           </Button>
         </div>
       </form>
@@ -162,6 +186,12 @@ export function SurveyCard({
 }) {
   const daysLeft = differenceInDays(new Date(survey.ends_at), new Date());
   const isActive = survey.status === "active";
+  const updateSurvey = useUpdateENPSSurvey();
+  const [confirmarStatus, setConfirmarStatus] = useState<"closed" | "archived" | null>(null);
+
+  const mudarStatus = (status: "active" | "closed" | "archived") =>
+    updateSurvey.mutate({ id: survey.id, status });
+  const pedirConfirmacao = (status: "closed" | "archived") => setConfirmarStatus(status);
 
   return (
     <Card className="border-border/50 hover:border-primary/30 transition-colors">
@@ -184,12 +214,62 @@ export function SurveyCard({
               <p className="text-xs text-muted-foreground">{survey.response_count || 0} respostas</p>
             </div>
             <div className="flex gap-1">
-              <Button variant="ghost" size="icon" onClick={onView}><Eye className="w-4 h-4" /></Button>
-              <Button variant="ghost" size="icon" onClick={onDelete}><Trash2 className="w-4 h-4 text-destructive" /></Button>
+              <Button variant="ghost" size="icon" onClick={onView} aria-label="Ver pesquisa"><Eye className="w-4 h-4" /></Button>
+              {survey.status !== "archived" && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" aria-label="Acoes da pesquisa" disabled={updateSurvey.isPending}><MoreHorizontal className="w-4 h-4" /></Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel>{STATUS_LABELS[survey.status] ?? survey.status}</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    {survey.status === "draft" && (
+                      <DropdownMenuItem onClick={() => mudarStatus("active")}>
+                        <Send className="w-4 h-4 mr-2" />Publicar pesquisa
+                      </DropdownMenuItem>
+                    )}
+                    {survey.status === "active" && (
+                      <DropdownMenuItem onClick={() => pedirConfirmacao("closed")}>
+                        <Lock className="w-4 h-4 mr-2" />Encerrar pesquisa
+                      </DropdownMenuItem>
+                    )}
+                    {survey.status === "closed" && (
+                      <DropdownMenuItem onClick={() => mudarStatus("active")}>
+                        <RotateCcw className="w-4 h-4 mr-2" />Reabrir pesquisa
+                      </DropdownMenuItem>
+                    )}
+                    {survey.status !== "archived" && (
+                      <DropdownMenuItem onClick={() => pedirConfirmacao("archived")}>
+                        <Archive className="w-4 h-4 mr-2" />Arquivar pesquisa
+                      </DropdownMenuItem>
+                    )}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+              <Button variant="ghost" size="icon" onClick={onDelete} aria-label="Excluir pesquisa"><Trash2 className="w-4 h-4 text-destructive" /></Button>
             </div>
           </div>
         </div>
       </CardContent>
+      <ConfirmDialog
+        open={confirmarStatus !== null}
+        onOpenChange={(aberto) => { if (!aberto) setConfirmarStatus(null); }}
+        variant={confirmarStatus === "closed" ? "warning" : "default"}
+        title={confirmarStatus === "closed" ? `Encerrar a pesquisa "${survey.title}"?` : `Arquivar a pesquisa "${survey.title}"?`}
+        description={
+          confirmarStatus === "closed"
+            ? "Ninguém mais consegue responder depois disso; as respostas já recebidas continuam lá."
+            : "A pesquisa sai da lista de ativas, mas o histórico continua disponível."
+        }
+        confirmText={confirmarStatus === "closed" ? "Encerrar pesquisa" : "Arquivar pesquisa"}
+        cancelText="Manter como está"
+        loading={updateSurvey.isPending}
+        onConfirm={() => {
+          if (!confirmarStatus) return;
+          updateSurvey.mutate({ id: survey.id, status: confirmarStatus }, { onSettled: () => setConfirmarStatus(null) });
+        }}
+        onCancel={() => setConfirmarStatus(null)}
+      />
     </Card>
   );
 }
@@ -213,50 +293,59 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg">Distribuição de Respostas</CardTitle>
+        <CardTitle className="text-lg">Distribuição de respostas</CardTitle>
         <CardDescription>Última pesquisa - {stats.total} respostas</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="flex items-center gap-6">
-          <div className="w-[200px] h-[200px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} dataKey="value"
-                  label={({ percent }) => `${((percent ?? 0) * 100).toFixed(0)}%`}>
-                  {pieData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-6">
+          <div className="relative w-full sm:flex-1 min-w-0 min-h-[240px] aspect-square max-h-[280px]">
+            {pieData.length === 0 ? (
+              <p className="flex h-full items-center justify-center text-sm text-muted-foreground">
+                Sem respostas para distribuir
+              </p>
+            ) : (
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart accessibilityLayer>
+                  <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} dataKey="value"
+                    label={({ percent }) => `${((percent ?? 0) * 100).toFixed(0)}%`}>
+                    {pieData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+            )}
           </div>
           <div className="flex-1 space-y-4">
             <div className="flex items-center gap-3">
-              <ThumbsUp className="w-5 h-5 text-green-500" />
+              <ThumbsUp className="w-5 h-5 text-success" />
               <div className="flex-1">
                 <div className="flex justify-between text-sm mb-1"><span>Promotores (9-10)</span><span className="font-medium">{stats.promoterPercent}%</span></div>
-                <Progress value={stats.promoterPercent} className="h-2" />
+                <Progress
+            aria-label="Promotores do eNPS" value={stats.promoterPercent} className="h-2" />
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Minus className="w-5 h-5 text-yellow-500" />
+              <Minus className="w-5 h-5 text-warning-strong" />
               <div className="flex-1">
                 <div className="flex justify-between text-sm mb-1"><span>Neutros (7-8)</span><span className="font-medium">{stats.passivePercent}%</span></div>
-                <Progress value={stats.passivePercent} className="h-2" />
+                <Progress
+            aria-label="Neutros do eNPS" value={stats.passivePercent} className="h-2" />
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <ThumbsDown className="w-5 h-5 text-red-500" />
+              <ThumbsDown className="w-5 h-5 text-destructive" />
               <div className="flex-1">
                 <div className="flex justify-between text-sm mb-1"><span>Detratores (0-6)</span><span className="font-medium">{stats.detractorPercent}%</span></div>
-                <Progress value={stats.detractorPercent} className="h-2" />
+                <Progress
+            aria-label="Detratores do eNPS" value={stats.detractorPercent} className="h-2" />
               </div>
             </div>
             <div className="pt-4 border-t">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium">Score eNPS</span>
-                <span className={`text-2xl font-bold ${stats.score >= 50 ? "text-green-500" : stats.score >= 0 ? "text-yellow-500" : "text-red-500"}`}>
+                <span className={`text-2xl font-bold ${stats.score >= 50 ? "text-success" : stats.score >= 0 ? "text-warning-strong" : "text-destructive"}`}>
                   {stats.score}
                 </span>
               </div>
@@ -272,19 +361,24 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
 export function SurveyDetailView({ surveyId }: { surveyId: string }) {
   const { data: stats } = useENPSSurveyStats(surveyId);
   const { data: responses } = useENPSResponses(surveyId);
+  const { data: survey } = useENPSSurvey(surveyId);
 
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Detalhes da Pesquisa</DialogTitle>
-        <DialogDescription>Resultados e respostas detalhadas</DialogDescription>
+        <DialogTitle>{survey?.title ?? "Detalhes da pesquisa"}</DialogTitle>
+        <DialogDescription>
+          {survey
+            ? `${format(new Date(survey.starts_at), "dd/MM/yyyy")} - ${format(new Date(survey.ends_at), "dd/MM/yyyy")} · ${STATUS_LABELS[survey.status] ?? survey.status}`
+            : "Resultados e respostas detalhadas"}
+        </DialogDescription>
       </DialogHeader>
       <div className="mt-4 space-y-6">
         {stats && (
           <div className="grid grid-cols-4 gap-4">
-            <Card className="bg-green-500/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-green-600">{stats.promoters}</p><p className="text-xs text-muted-foreground">Promotores</p></CardContent></Card>
-            <Card className="bg-yellow-500/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-yellow-600">{stats.passives}</p><p className="text-xs text-muted-foreground">Neutros</p></CardContent></Card>
-            <Card className="bg-red-500/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-red-600">{stats.detractors}</p><p className="text-xs text-muted-foreground">Detratores</p></CardContent></Card>
+            <Card className="bg-success/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-success">{stats.promoters}</p><p className="text-xs text-muted-foreground">Promotores</p></CardContent></Card>
+            <Card className="bg-warning/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-warning-strong">{stats.passives}</p><p className="text-xs text-muted-foreground">Neutros</p></CardContent></Card>
+            <Card className="bg-destructive/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-destructive">{stats.detractors}</p><p className="text-xs text-muted-foreground">Detratores</p></CardContent></Card>
             <Card className="bg-primary/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-primary">{stats.score}</p><p className="text-xs text-muted-foreground">Score</p></CardContent></Card>
           </div>
         )}
@@ -296,7 +390,7 @@ export function SurveyDetailView({ surveyId }: { surveyId: string }) {
                 <CardContent className="p-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <Badge className={response.category === "promoter" ? "bg-green-500" : response.category === "passive" ? "bg-yellow-500" : "bg-red-500"}>
+                      <Badge className={response.category === "promoter" ? "bg-success/10" : response.category === "passive" ? "bg-warning/10" : "bg-destructive/10"}>
                         {response.score}
                       </Badge>
                       <span className="text-sm capitalize">

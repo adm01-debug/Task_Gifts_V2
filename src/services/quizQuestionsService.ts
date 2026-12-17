@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface QuizOption {
   id: string;
@@ -41,6 +42,30 @@ export interface UpdateQuestionData extends Partial<Omit<CreateQuestionData, 'op
   options?: { id?: string; text: string; is_correct: boolean }[];
 }
 
+// Colunas de quiz_options sem `is_correct`: desde a 20261268000000 o cliente
+// nao tem SELECT no gabarito. Quem pode ver recebe as flags por
+// get_quiz_options_admin (SECURITY DEFINER, admin/manager).
+const COLUNAS_OPTION = 'id, question_id, text, order_index';
+
+async function gabaritoDasQuestoes(questionIds: string[]): Promise<Record<string, boolean>> {
+  if (questionIds.length === 0) return {};
+
+  const { data, error } = await supabase.rpc('get_quiz_options_admin', {
+    p_question_ids: questionIds,
+  });
+
+  // 42501/42883 = sem permissao ou RPC antiga: o gabarito simplesmente nao vem.
+  // Nao pode derrubar a tela de quem so precisa do texto das alternativas.
+  if (error) return {};
+
+  const flags: Record<string, boolean> = {};
+  const linhas = (Array.isArray(data) ? data : []) as { id?: string; is_correct?: boolean }[];
+  linhas.forEach((o) => {
+    if (o?.id) flags[o.id] = o.is_correct === true;
+  });
+  return flags;
+}
+
 export const quizQuestionsService = {
   async getQuestions(filters?: { 
     quiz_type?: string; 
@@ -79,13 +104,19 @@ export const quizQuestionsService = {
 
     const { data: options, error: oError } = await supabase
       .from('quiz_options')
-      .select('*')
+      .select(COLUNAS_OPTION)
       .eq('question_id', questionId)
       .order('order_index');
 
     if (oError) throw oError;
 
-    return { ...question, options: options || [] };
+    const flags = await gabaritoDasQuestoes([questionId]);
+    const comGabarito: QuizOption[] = (options || []).map((o) => ({
+      ...o,
+      is_correct: flags[o.id] === true,
+    }));
+
+    return { ...question, options: comGabarito };
   },
 
   async getQuestionsWithOptions(filters?: { 
@@ -115,11 +146,13 @@ export const quizQuestionsService = {
     // Fetch options for all questions
     const { data: allOptions, error: oError } = await supabase
       .from('quiz_options')
-      .select('*')
+      .select(COLUNAS_OPTION)
       .in('question_id', questions.map(q => q.id))
       .order('order_index');
 
     if (oError) throw oError;
+
+    const flags = await gabaritoDasQuestoes(questions.map(q => q.id));
 
     // Map options to questions
     const optionsMap: Record<string, QuizOption[]> = {};
@@ -127,7 +160,7 @@ export const quizQuestionsService = {
       if (!optionsMap[opt.question_id]) {
         optionsMap[opt.question_id] = [];
       }
-      optionsMap[opt.question_id].push(opt);
+      optionsMap[opt.question_id].push({ ...opt, is_correct: flags[opt.id] === true });
     });
 
     return questions.map(q => ({
@@ -137,8 +170,8 @@ export const quizQuestionsService = {
   },
 
   async createQuestion(data: CreateQuestionData): Promise<QuizQuestion> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error('Not authenticated');
+    const user = await usuarioDaSessao();
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     // Create question
     const { data: question, error: qError } = await supabase
@@ -197,7 +230,7 @@ export const quizQuestionsService = {
       .maybeSingle();
 
     if (qError) throw qError;
-    if (!question) throw new Error('Question not found');
+    if (!question) throw new Error('Questão não encontrada.');
 
     if (qError) throw qError;
 
@@ -289,11 +322,14 @@ export const quizPlayService = {
     }));
   },
 
-  /** Corrige a resposta no servidor e devolve o gabarito somente após o envio. */
-  async gradeAnswer(questionId: string, optionId: string): Promise<QuizGradeResult> {
+  /** Corrige a resposta no servidor, grava em `quiz_answers` e devolve o gabarito
+   *  somente após o envio. O tempo vai junto (parâmetro opcional para não quebrar
+   *  chamador antigo). */
+  async gradeAnswer(questionId: string, optionId: string, timeSpentMs?: number): Promise<QuizGradeResult> {
     const { data, error } = await supabase.rpc('grade_quiz_answer', {
       p_question_id: questionId,
       p_option_id: optionId,
+      p_time_spent_ms: timeSpentMs ?? null,
     });
     if (error) throw error;
     return data as unknown as QuizGradeResult;

@@ -11,7 +11,11 @@ async function getSentry(): Promise<any> {
     initPromise = (async () => {
       try {
         // @ts-ignore - runtime dynamic import; type-check skipped
-        const mod = await import("https://deno.land/x/sentry/index.ts");
+        // `deno.land/x/sentry` nao existe mais (404 desde 2026-12): o import
+        // falhava sempre e nenhum erro de edge function chegava ao Sentry.
+        // `esm.sh/@sentry/deno@11.27.0` serve o pacote oficial compilado para
+        // Deno, versao pinada - nao depende de node_modules no bundle.
+        const mod = await import("https://esm.sh/@sentry/deno@11.27.0");
         mod.init({
           dsn,
           tracesSampleRate: 1.0,

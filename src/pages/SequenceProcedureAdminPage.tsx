@@ -47,6 +47,7 @@ import {
   type ProcedureDraft,
   type StepDraft,
 } from "@/lib/sequenceProcedureAuthoring";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const NO_DEPARTMENT = "__none__";
 
@@ -178,8 +179,8 @@ export default function SequenceProcedureAdminPage() {
   return (
     <>
       <SEOHead
-        title="Procedimentos da Sequência | Task Gifts"
-        description="Cadastre e ordene as etapas dos procedimentos operacionais usados no jogo Ordene a Sequência."
+        title="Procedimentos da sequência | task gifts"
+        description="Cadastre e ordene as etapas dos procedimentos operacionais usados no jogo Ordene a sequência."
       />
       <PageShell
         title="Procedimentos (SOPs)"
@@ -203,9 +204,12 @@ export default function SequenceProcedureAdminPage() {
                     <Skeleton key={i} className="h-14 w-full rounded-lg" />
                   ))
                 ) : (procedures ?? []).length === 0 ? (
-                  <p className="text-sm text-muted-foreground">
-                    Nenhum procedimento cadastrado ainda.
-                  </p>
+                  <EmptyState
+                    compact
+                    icon={ListOrdered}
+                    title="Nenhum procedimento ainda"
+                    description="Cadastre o primeiro procedimento para padronizar a sequência das etapas."
+                  />
                 ) : (
                   (procedures ?? []).map((procedure) => (
                     <div
@@ -222,7 +226,7 @@ export default function SequenceProcedureAdminPage() {
                         <span className="font-medium">{procedure.title}</span>
                         <Badge
                           variant={procedure.is_active ? "secondary" : "outline"}
-                          className="ml-2 text-[10px]"
+                          className="ml-2 text-caption"
                         >
                           {procedure.is_active ? "Ativo" : "Inativo"}
                         </Badge>
@@ -256,7 +260,7 @@ export default function SequenceProcedureAdminPage() {
                       id="sop-title"
                       value={draft.title}
                       onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
-                      placeholder="Ex.: Abertura do Galpão"
+                      placeholder="Ex.: abertura do Galpão"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -321,7 +325,7 @@ export default function SequenceProcedureAdminPage() {
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <Label>Etapas na ordem correta ({validation.usableSteps} válidas)</Label>
+                    <span className="text-sm font-medium leading-none">Etapas na ordem correta ({validation.usableSteps} válidas)</span>
                     <Button
                       size="sm"
                       variant="outline"
@@ -409,7 +413,7 @@ export default function SequenceProcedureAdminPage() {
                   className="min-h-[44px] w-full sm:w-auto"
                 >
                   <Save className="mr-2 h-4 w-4" aria-hidden />
-                  {saveMutation.isPending ? "Salvando..." : "Salvar procedimento"}
+                  {saveMutation.isPending ? "Salvando…" : "Salvar procedimento"}
                 </Button>
               </CardContent>
             </Card>

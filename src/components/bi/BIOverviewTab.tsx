@@ -26,9 +26,10 @@ interface BIOverviewTabProps {
   trendsData: Array<Record<string, unknown>>;
   engagementData: Array<Record<string, unknown>>;
   deptData: Array<Record<string, unknown>>;
+  periodoLabel?: string;
 }
 
-export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOverviewTabProps) {
+export function BIOverviewTab({ trendsData, engagementData, deptData, periodoLabel = "6 meses" }: BIOverviewTabProps) {
   return (
     <div className="space-y-6">
       <div className="grid md:grid-cols-2 gap-6">
@@ -37,13 +38,13 @@ export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOvervi
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="h-5 w-5 text-primary" />
-                Evolução Mensal
+                Evolução mensal
               </CardTitle>
-              <CardDescription>Tendência dos últimos 6 meses</CardDescription>
+              <CardDescription>Tendência dos últimos {periodoLabel}</CardDescription>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
-                <ComposedChart data={trendsData}>
+                <ComposedChart accessibilityLayer data={trendsData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                   <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
                   <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" />
@@ -59,18 +60,18 @@ export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOvervi
           </Card>
         </SectionErrorBoundary>
 
-        <SectionErrorBoundary sectionName="Engajamento Semanal">
+        <SectionErrorBoundary sectionName="Engajamento semanal">
           <Card className="card-base">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Activity className="h-5 w-5 text-chart-2" />
-                Engajamento por Dia
+                Engajamento por dia
               </CardTitle>
               <CardDescription>Atividade ao longo da semana</CardDescription>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
-                <AreaChart data={engagementData}>
+                <AreaChart accessibilityLayer data={engagementData}>
                   <defs>
                     <linearGradient id="colorActivity" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor={CHART_COLORS[0]} stopOpacity={0.4}/>
@@ -93,14 +94,14 @@ export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOvervi
         <Card className="card-base">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Zap className="h-5 w-5 text-yellow-500" />
-              XP por Departamento
+              <Zap className="h-5 w-5 text-warning-strong" />
+              XP por departamento
             </CardTitle>
             <CardDescription>Distribuição de pontos de experiência</CardDescription>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={deptData} layout="vertical">
+              <BarChart accessibilityLayer data={deptData} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                 <XAxis type="number" stroke="hsl(var(--muted-foreground))" />
                 <YAxis dataKey="name" type="category" width={100} stroke="hsl(var(--muted-foreground))" />

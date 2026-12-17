@@ -5,9 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, Flame, Webhook, Zap, Download, AlertTriangle, BookOpen } from "lucide-react";
+import { Flame, Webhook, Zap, Download, AlertTriangle, BookOpen, Clock } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend, ReferenceLine } from "recharts";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
+import { BackLink } from "@/components/navigation/BackLink";
 
 type BudgetStatus = "healthy" | "warning" | "high" | "critical";
 
@@ -37,21 +38,25 @@ interface ErrorBudgetData {
   api_slo_pct: number;
   webhooks: BudgetBlock;
   external_api: BudgetBlock;
+  automation_slo_pct?: number;
+  // Opcional de proposito: se o front deployar antes da migration que adiciona o
+  // bloco, a tela mostra os 2 cards antigos em vez de quebrar.
+  automation?: BudgetBlock;
   timeline: TimelineRow[];
 }
 
 const STATUS_COPY: Record<BudgetStatus, { label: string; className: string }> = {
-  healthy: { label: "Saudável", className: "bg-emerald-500/15 text-emerald-600 border-emerald-500/30" },
-  warning: { label: "Atenção (50%+)", className: "bg-amber-500/15 text-amber-600 border-amber-500/30" },
-  high: { label: "Alto (75%+)", className: "bg-orange-500/15 text-orange-600 border-orange-500/30" },
+  healthy: { label: "Saudável", className: "bg-success/10 text-success border-success/40" },
+  warning: { label: "Atenção (50%+)", className: "bg-warning/10 text-warning-strong border-warning/40" },
+  high: { label: "Alto (75%+)", className: "bg-warning/10 text-warning-strong border-warning/40" },
   critical: { label: "Crítico (90%+)", className: "bg-destructive/15 text-destructive border-destructive/30" },
 };
 
 function burnBarColor(status: BudgetStatus): string {
   if (status === "critical") return "bg-destructive";
-  if (status === "high") return "bg-orange-500";
-  if (status === "warning") return "bg-amber-500";
-  return "bg-emerald-500";
+  if (status === "high") return "bg-warning";
+  if (status === "warning") return "bg-warning";
+  return "bg-success";
 }
 
 function BudgetCard({
@@ -59,15 +64,18 @@ function BudgetCard({
   icon,
   slo,
   block,
+  unidade = "eventos",
 }: {
   title: string;
   icon: React.ReactNode;
   slo: number;
   block: BudgetBlock;
+  unidade?: string;
 }) {
   const badge = STATUS_COPY[block.status];
+  const semDados = block.total === 0;
   const remaining = Math.max(0, block.budget_total - block.budget_consumed);
-  const clamped = Math.min(100, block.burn_pct);
+  const clamped = semDados ? 0 : Math.min(100, block.burn_pct);
   const runbookSlug =
     block.status === "critical" ? "error-budget-critical" :
     block.status === "high" ? "error-budget-high" : null;
@@ -76,13 +84,13 @@ function BudgetCard({
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-medium flex items-center gap-2">
           {icon} {title}
-          <Badge variant="outline" className="ml-auto text-[10px]">SLO {slo}%</Badge>
+          <Badge variant="outline" className="ml-auto text-caption">SLO {slo}%</Badge>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="flex items-baseline gap-2">
-          <div className={`text-3xl font-bold ${block.status === "critical" ? "text-destructive" : block.status === "high" ? "text-orange-500" : block.status === "warning" ? "text-amber-500" : "text-emerald-500"}`}>
-            {block.burn_pct}%
+          <div className={`text-3xl font-bold ${semDados ? "text-muted-foreground" : block.status === "critical" ? "text-destructive" : block.status === "high" ? "text-warning-strong" : block.status === "warning" ? "text-warning-strong" : "text-success"}`}>
+            {semDados ? "—" : `${block.burn_pct}%`}
           </div>
           <span className="text-xs text-muted-foreground">consumido em 30d</span>
         </div>
@@ -104,11 +112,17 @@ function BudgetCard({
           </div>
         </div>
         <div className="flex items-center gap-2 pt-2 border-t">
-          <Badge className={badge.className}>{badge.label}</Badge>
+          {semDados ? (
+            <Badge variant="outline">Sem dados</Badge>
+          ) : (
+            <Badge className={badge.className}>{badge.label}</Badge>
+          )}
           <span className="text-xs text-muted-foreground">
-            Sucesso {block.success_rate_pct}% • {block.total.toLocaleString("pt-BR")} eventos
+            {semDados
+              ? "Nenhum evento registrado em 30d"
+              : `Sucesso ${block.success_rate_pct}% · ${block.total.toLocaleString("pt-BR")} ${unidade}`}
           </span>
-          {runbookSlug && (
+          {runbookSlug && !semDados && (
             <Link to={`/admin/runbook/${runbookSlug}`} className="ml-auto">
               <Button variant="outline" size="sm" className="h-7">
                 <BookOpen className="w-3.5 h-3.5 mr-1" /> Runbook
@@ -162,21 +176,18 @@ export default function ErrorBudget() {
   };
 
   const anyCritical =
-    data && (data.webhooks.status === "critical" || data.external_api.status === "critical");
+    data && (data.webhooks.status === "critical" || data.external_api.status === "critical" ||
+      data.automation?.status === "critical");
   const anyHigh =
-    data && (data.webhooks.status === "high" || data.external_api.status === "high");
+    data && (data.webhooks.status === "high" || data.external_api.status === "high" ||
+      data.automation?.status === "high");
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-8">
+    <div className="p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <Link to="/admin/reliability">
-              <Button variant="ghost" size="sm">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Reliability
-              </Button>
-            </Link>
+            <BackLink to="/admin/reliability" label="Reliability" />
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
                 <Flame className="w-7 h-7 text-primary" />
@@ -208,9 +219,9 @@ export default function ErrorBudget() {
         {data && (
           <>
             {(anyCritical || anyHigh) && (
-              <Card className={anyCritical ? "border-destructive/60 bg-destructive/5" : "border-orange-500/60 bg-orange-500/5"}>
+              <Card className={anyCritical ? "border-destructive/60 bg-destructive/5" : "border-warning/40 bg-warning/10"}>
                 <CardContent className="p-4 flex items-start gap-3">
-                  <AlertTriangle className={`w-5 h-5 mt-0.5 ${anyCritical ? "text-destructive" : "text-orange-500"}`} />
+                  <AlertTriangle className={`w-5 h-5 mt-0.5 ${anyCritical ? "text-destructive" : "text-warning-strong"}`} />
                   <div className="text-sm">
                     <div className="font-semibold">
                       {anyCritical ? "Orçamento crítico — congelar releases não-essenciais" : "Orçamento em alerta — reduza mudanças arriscadas"}
@@ -223,19 +234,28 @@ export default function ErrorBudget() {
               </Card>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <BudgetCard
-                title="Webhooks"
+                title="Integrações"
                 icon={<Webhook className="w-4 h-4 text-primary" />}
                 slo={data.webhook_slo_pct}
                 block={data.webhooks}
               />
               <BudgetCard
-                title="API Externa"
+                title="API externa"
                 icon={<Zap className="w-4 h-4 text-primary" />}
                 slo={data.api_slo_pct}
                 block={data.external_api}
               />
+              {data.automation && (
+                <BudgetCard
+                  title="Automação (cron)"
+                  icon={<Clock className="w-4 h-4 text-primary" />}
+                  slo={data.automation_slo_pct ?? 99}
+                  block={data.automation}
+                  unidade="execuções"
+                />
+              )}
             </div>
 
             {chart.length > 0 && (
@@ -246,15 +266,15 @@ export default function ErrorBudget() {
                 <CardContent>
                   <div className="h-72">
                     <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart data={chart}>
+                      <AreaChart accessibilityLayer data={chart}>
                         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                        <XAxis dataKey="day" tick={{ fontSize: 10 }} />
-                        <YAxis tick={{ fontSize: 10 }} allowDecimals={false} />
+                        <XAxis dataKey="day" tick={{ fontSize: 12 }} />
+                        <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
                         <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
-                        <Legend wrapperStyle={{ fontSize: 11 }} />
+                        <Legend wrapperStyle={{ fontSize: 12 }} />
                         <ReferenceLine y={0} stroke="hsl(var(--border))" />
                         <Area type="monotone" dataKey="webhook_fail" name="Webhooks (falhas)" stroke="hsl(var(--destructive))" fill="hsl(var(--destructive) / 0.25)" strokeWidth={2} />
-                        <Area type="monotone" dataKey="api_fail" name="API Externa (falhas)" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.20)" strokeWidth={2} />
+                        <Area type="monotone" dataKey="api_fail" name="API externa (falhas)" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.20)" strokeWidth={2} />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>

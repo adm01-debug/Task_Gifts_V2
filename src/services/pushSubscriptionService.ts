@@ -13,6 +13,7 @@ import {
   type PushDeviceRow,
 } from "@/lib/pushDevices";
 import { getDeviceFingerprint } from "@/lib/deviceFingerprint";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as any;
@@ -41,7 +42,6 @@ async function recordSyncEvent(params: {
   }
 }
 
-const SW_URL = "/push-sw.js";
 
 function isPreviewHost(): boolean {
   if (typeof window === "undefined") return true;
@@ -79,8 +79,10 @@ export const pushSubscriptionService = {
     const publicKey = await this.getPublicKey();
     if (!publicKey) return { ok: false, reason: "vapid_not_configured" };
 
-    const registration = await navigator.serviceWorker.register(SW_URL, { scope: "/" });
-    await navigator.serviceWorker.ready;
+    // O SW do PWA (vite-plugin-pwa) é o único registrado em "/" e importa
+    // /push-handlers.js; registrar outro script aqui seria substituído no
+    // próximo carregamento pelo registerSW.js.
+    const registration = await navigator.serviceWorker.ready;
 
     let sub = await registration.pushManager.getSubscription();
     if (!sub) {
@@ -96,7 +98,7 @@ export const pushSubscriptionService = {
     const auth = json.keys?.auth;
     if (!sub.endpoint || !p256dh || !auth) return { ok: false, reason: "invalid_subscription" };
 
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return { ok: false, reason: "not_authenticated" };
 
     // Preserva o apelido já salvo pelo usuário quando a renovação não traz um novo.
@@ -159,10 +161,10 @@ export const pushSubscriptionService = {
   } | null> {
     try {
       if (!this.isSupported()) return null;
-      const reg = await navigator.serviceWorker.getRegistration(SW_URL);
+      const reg = await navigator.serviceWorker.getRegistration("/");
       const sub = await reg?.pushManager.getSubscription();
       if (!sub?.endpoint) return null;
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await usuarioDaSessao();
       if (!user) return null;
       const { data, error } = await db
         .from("push_subscriptions")
@@ -185,7 +187,7 @@ export const pushSubscriptionService = {
   async renameCurrentDevice(label: string): Promise<{ ok: boolean; label: string | null; reason?: string }> {
     const normalized = normalizeDeviceLabel(label);
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await usuarioDaSessao();
       if (!user) return { ok: false, label: null, reason: "not_authenticated" };
       const current = await this.getCurrentDevice();
       if (!current) return { ok: false, label: null, reason: "no_subscription" };
@@ -213,7 +215,7 @@ export const pushSubscriptionService = {
   /** Histórico curto de sincronizações do usuário logado. */
   async listSyncEvents(limit = 20): Promise<PushSyncEvent[]> {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await usuarioDaSessao();
       if (!user) return [];
       const { data, error } = await db
         .from("push_sync_events")
@@ -233,7 +235,7 @@ export const pushSubscriptionService = {
   async getCurrentEndpoint(): Promise<string | null> {
     try {
       if (!this.isSupported()) return null;
-      const reg = await navigator.serviceWorker.getRegistration(SW_URL);
+      const reg = await navigator.serviceWorker.getRegistration("/");
       const sub = await reg?.pushManager.getSubscription();
       return sub?.endpoint ?? null;
     } catch {
@@ -247,7 +249,7 @@ export const pushSubscriptionService = {
    */
   async listDevices(): Promise<PushDeviceRow[]> {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await usuarioDaSessao();
       if (!user) return [];
       const { data, error } = await db.rpc("get_account_devices");
       if (error) throw error;
@@ -328,7 +330,7 @@ export const pushSubscriptionService = {
         // Melhor esforço: se o navegador não soltar a inscrição, o servidor
         // já parou de enviar porque a linha está com disabled_at preenchido.
         try {
-          const reg = await navigator.serviceWorker.getRegistration(SW_URL);
+          const reg = await navigator.serviceWorker.getRegistration("/");
           const sub = await reg?.pushManager.getSubscription();
           await sub?.unsubscribe();
         } catch (err) {
@@ -364,7 +366,7 @@ export const pushSubscriptionService = {
     const notice = buildRevocationNotice(entry);
     if (!notice) return;
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const user = await usuarioDaSessao();
       if (!user) return;
       await db.from("notifications").insert({
         user_id: user.id,
@@ -406,11 +408,11 @@ export const pushSubscriptionService = {
   async unsubscribe(): Promise<boolean> {
     if (!("serviceWorker" in navigator)) return false;
     try {
-      const reg = await navigator.serviceWorker.getRegistration(SW_URL);
+      const reg = await navigator.serviceWorker.getRegistration("/");
       const sub = await reg?.pushManager.getSubscription();
       if (sub) {
         const endpoint = sub.endpoint;
-        const { data: { user } } = await supabase.auth.getUser();
+        const user = await usuarioDaSessao();
         const { data: row } = user
           ? await db
               .from("push_subscriptions")
@@ -449,7 +451,7 @@ export const pushSubscriptionService = {
 
   async isSubscribed(): Promise<boolean> {
     if (!this.isSupported()) return false;
-    const reg = await navigator.serviceWorker.getRegistration(SW_URL);
+    const reg = await navigator.serviceWorker.getRegistration("/");
     const sub = await reg?.pushManager.getSubscription();
     return !!sub;
   },

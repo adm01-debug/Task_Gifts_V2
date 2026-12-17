@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
+/* As fontes do Google entram por <link> no index.html: via @import o
+   navegador só descobre a URL depois de baixar e parsear o CSS do app,
+   encadeando duas viagens antes de qualquer texto aparecer. */
 @import './styles/accessibility.css';
 
 @tailwind base;
@@ -66,36 +68,95 @@
 }
 
 @layer base {
+  /* O cabecalho do PageShell fica fixo no desktop (56-64px): links de ancora
+     e o foco do Tab param abaixo dele em vez de ficarem escondidos atras
+     (WCAG 2.4.11). No celular quem cobre o topo e o MobileHeader (h-14) mais
+     o espaco da barra de status; com zoom 200% (<= 640px) os dois cabecalhos
+     somam menos (etapa 141). */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  @media (max-width: 640px) {
+    [id] {
+      scroll-margin-top: 4.5rem;
+    }
+
+    html {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+
+  /* Viewport baixo (celular deitado, zoom alto em tela pequena): cabecalho
+     fixo come metade da tela e esconde o foco. Deixa tudo rolar. */
+  @media (max-height: 500px) {
+    header[data-fixo] {
+      position: static !important;
+    }
+  }
 
   /* ========================================
      LIGHT MODE - Professional & Warm
      Enhanced depth, better contrast, refined shadows
      ======================================== */
   :root {
-    --background: 40 20% 97%;
-    --foreground: 225 35% 10%;
+    --background: 40 20% 97%;    --foreground: 225 35% 10%;
     --card: 0 0% 100%;
     --card-foreground: 225 35% 8%;
     --popover: 0 0% 100%;
     --popover-foreground: 225 35% 8%;
-    --primary: 24 95% 46%;
+    /* 34%: branco por cima dá 5,88:1, como texto sobre o fundo claro/card
+       5,55:1 e o hover (bg-primary/90 sobre o card) 4,46:1. O laranja vivo
+       fica em --primary-vivid, só para decoração (gradiente, glow).
+       Sempre use a variante -foreground por cima: branco sobre laranja vivo
+       reprova (3,52:1), então texto solto não vai sobre --primary-vivid. */
+    --primary: 24 95% 34%;
     --primary-foreground: 0 0% 100%;
+    /* Sempre com branco por cima: só a partir de 30% o branco passa 4,5:1. */
+    --success: 150 70% 30%;
+    --success-foreground: 0 0% 100%;
     --secondary: 215 90% 42%;
     --secondary-foreground: 0 0% 100%;
-    --success: 150 70% 32%;
-    --success-foreground: 0 0% 100%;
     --warning: 42 95% 48%;
     --warning-foreground: 30 100% 8%;
+    /* Texto de aviso no claro: o amarelo vivo é fundo/ícone. 28% dá 4,86:1
+       sobre o trilho cinza e 6:1 sobre o card. */
+    --warning-text: 38 92% 28%;
     --muted: 40 15% 90%;
     --muted-foreground: 225 22% 40%;
-    --accent: 275 75% 48%;
+    --accent: 275 70% 45%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 78% 45%;
+    --destructive: 0 70% 45%;
     --destructive-foreground: 0 0% 100%;
     --border: 225 20% 85%;
-    --input: 225 20% 90%;
-    --ring: 24 95% 46%;
+    /* Controle (Input/Select/Textarea), não decoração: precisa 3:1 sobre
+       background, card, popover e muted (etapa 92). --border segue suave. */
+    --input: 225 18% 48%;
+    --ring: 24 95% 34%;
+    --gold: 45 100% 45%;
+    --gold-foreground: 45 100% 8%;
+    /* Medalhas de ranking/campanha (etapa 91): ouro, ouro queimado e bronze.
+       Paleta fixa nos dois temas porque e fundo de gradiente com texto proprio
+       por cima, nunca texto solto sobre o card. */
+    --medal-ouro: 50 98% 64%;
+    --medal-ouro-claro: 53 98% 77%;
+    --medal-ouro-forte: 26 90% 37%;
+    --medal-ouro-escuro: 23 82% 31%;
+    --medal-brilho: 45 93% 47%;
+    --medal-bronze: 31 97% 72%;
+    --medal-bronze-forte: 15 75% 28%;
+    --medal-bronze-texto: 13 81% 15%;
+    /* Laranja de marca vivo, para decoração (gradiente, glow). */
+    --primary-vivid: 24 95% 52%;
     --radius: 0.85rem;
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary-vivid)) 0%, hsl(var(--accent)) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(var(--accent)) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(var(--success)) 0%, hsl(var(--secondary)) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--warning)) 100%);
     --shadow-xs: 0 1px 2px hsl(225 30% 10% / 0.05);
     --shadow-sm: 0 4px 6px -1px hsl(225 30% 10% / 0.08), 0 2px 4px -1px hsl(225 30% 10% / 0.05);
     --shadow-md: 0 10px 15px -3px hsl(225 30% 10% / 0.1), 0 4px 6px -2px hsl(225 30% 10% / 0.05);
@@ -104,6 +165,21 @@
     --shadow-glow-primary: 0 0 20px hsl(var(--primary) / 0.2);
     --shadow-glow-secondary: 0 0 20px hsl(var(--secondary) / 0.2);
     --shadow-glow-success: 0 0 20px hsl(var(--success) / 0.2);
+    --link: 24 95% 37%;
+    /* Graficos (etapa 107): 8 matizes separados por mais de 60 graus, sem o
+       par ambar/verde que some na deuteranopia; cada um passa de 3:1 sobre o
+       card branco. Series 6-8 so aparecem em relatorios densos. */
+    --chart-1: 225 70% 48%;
+    --chart-2: 18 80% 42%;
+    --chart-3: 190 95% 26%;
+    --chart-4: 275 70% 45%;
+    --chart-5: 330 75% 42%;
+    --chart-6: 160 85% 26%;
+    --chart-7: 300 60% 35%;
+    --chart-8: 45 95% 30%;
+    --chart-grid: 225 20% 85%;
+    --chart-axis: 225 22% 40%;
+    --on-media: 0 0% 100%;
   }
 
   .dark {
@@ -113,23 +189,45 @@
     --card-foreground: 220 25% 95%;
     --popover: 228 28% 12%;
     --popover-foreground: 220 25% 95%;
-    --primary: 24 95% 58%;
+    /* Mesmo laranja de ação do tema claro: branco por cima dá 5,88:1. Como
+       texto sobre o fundo escuro fica abaixo do minimo, texto de link usa --link. */
+    --primary: 24 95% 34%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 100% 60%;
+    --secondary: 210 100% 45%;
     --secondary-foreground: 0 0% 100%;
     --success: 145 75% 50%;
-    --success-foreground: 0 0% 100%;
+    /* Branco sobre este verde dá 1,77:1 — ilegível. Com a cor do fundo escuro
+       como texto são 11:1. Todas as 7 ocorrências de text-success-foreground
+       estão sobre bg-success/gradiente de success. */
+    --success-foreground: 228 35% 6%;
     --warning: 45 100% 55%;
     --warning-foreground: 228 35% 6%;
+    --warning-text: 45 100% 62%;
     --muted: 228 22% 14%;
     --muted-foreground: 220 18% 70%;
-    --accent: 280 80% 65%;
+    --accent: 20 90% 42%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 85% 60%;
+    --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
     --border: 228 22% 18%;
-    --input: 228 22% 16%;
-    --ring: 24 95% 58%;
+    /* 48% passa 3:1 também sobre popover e muted, onde ficam os formulários */
+    --input: 228 22% 48%;
+    --ring: 24 95% 34%;
+    --gold: 45 100% 55%;
+    --gold-foreground: 45 100% 8%;
+    --primary-vivid: 24 95% 52%;
+    /* Mesmos matizes do claro, claridade maior para contrastar com o card escuro. */
+    --chart-1: 220 90% 72%;
+    --chart-2: 22 95% 66%;
+    --chart-3: 190 90% 62%;
+    --chart-4: 275 85% 75%;
+    --chart-5: 330 85% 72%;
+    --chart-6: 160 70% 60%;
+    --chart-7: 300 75% 78%;
+    --chart-8: 45 100% 62%;
+    --chart-grid: 228 22% 18%;
+    --chart-axis: 220 18% 70%;
+    --on-media: 0 0% 100%;
     --shadow-xs: 0 1px 2px hsl(0 0% 0% / 0.3);
     --shadow-sm: 0 4px 6px -1px hsl(0 0% 0% / 0.4), inset 0 1px 0 hsl(0 0% 100% / 0.05);
     --shadow-md: 0 10px 15px -3px hsl(0 0% 0% / 0.5), inset 0 1px 0 hsl(0 0% 100% / 0.05);
@@ -138,6 +236,17 @@
     --shadow-glow-primary: 0 0 30px hsl(var(--primary) / 0.25);
     --shadow-glow-secondary: 0 0 30px hsl(var(--secondary) / 0.25);
     --shadow-glow-success: 0 0 30px hsl(var(--success) / 0.25);
+    /* Variante de texto do laranja de marca: 6,72:1 sobre --background e 6,26:1 sobre --card. */
+    --link: 24 90% 53%;
+  }
+
+  /* Links em texto corrido: o laranja de marca sobre o fundo escuro fica em 3,79:1
+     (2,4:1 sobre superfícies elevadas), então no escuro o texto do link usa --link. */
+  a:not([class*="bg-"]):not([class*="text-"]):not([class*="border-"]):not([class*="button"]) {
+    color: hsl(var(--link));
+  }
+  .dark a:not([class*="bg-"]):not([class*="text-"]):not([class*="border-"]):not([class*="button"]) {
+    color: hsl(var(--link));
   }
 }
 
@@ -148,6 +257,14 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  /* A classe .reduce-motion (accessibility.css) cobre o toggle do app; esta
+     media query cobre quem so pediu menos movimento no sistema. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
@@ -173,8 +290,12 @@
   }
 
   /* Enhanced focus states for accessibility - PHASE 3 UPGRADE */
+  /* Contorno transparente em vez de `outline: none`: no modo de cores forçadas
+     do Windows o navegador desenha o foco em cima dele; com `none` o foco some.
+     O contorno visível continua vindo do box-shadow abaixo. */
   :focus-visible {
-    @apply outline-none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow: 
       0 0 0 2px hsl(var(--background)), 
       0 0 0 4px hsl(var(--ring)),
@@ -218,6 +339,25 @@
   /* Input labels - Maior contraste */
   label {
     @apply text-foreground font-medium;
+  }
+
+  /* Cartão com overflow-hidden corta o anel externo: dentro de [data-clip] o
+     anel vira interno (offset negativo) para continuar visível. */
+  [data-clip] :focus-visible,
+  [data-clip]:focus-visible {
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 2px hsl(var(--ring));
+  }
+
+  /* Cores forçadas (alto contraste do Windows): box-shadow é descartado, então
+     o foco precisa sair do contorno transparente para uma cor de sistema. */
+  @media (forced-colors: active) {
+    :focus-visible,
+    [data-clip] :focus-visible,
+    [data-clip]:focus-visible {
+      outline: 2px solid Highlight;
+      box-shadow: none;
+    }
   }
 }
 
@@ -306,11 +446,14 @@
     box-shadow: 0 0 12px hsl(var(--primary) / 0.3);
   }
 
-  /* Input enhancements - Maior contraste */
+  /* Input enhancements. O fundo é --background: usando --input (agora um
+     token de contorno escuro, 48%) o texto --foreground cairia a 3,68:1. */
   .input-enhanced {
-    @apply bg-input border border-border rounded-lg px-4 py-2;
+    @apply bg-background border border-border rounded-lg px-4 py-2;
     @apply focus:border-primary focus:bg-background;
-    @apply placeholder:text-muted-foreground/70;
+    /* O /70 deixava o placeholder em 2,98:1 no tema claro: ilegível para
+       muita gente e abaixo do mínimo da WCAG para texto. */
+    @apply placeholder:text-muted-foreground;
     transition: all 0.2s ease;
   }
 
@@ -601,8 +744,11 @@
     @apply text-muted-foreground;
   }
 
+  /* Mantida só por compatibilidade: era muted-foreground/70 (2,98:1 no claro).
+     Hoje é igual a .text-medium-contrast — texto de apoio não pode ser
+     ilegível. Prefira .text-medium-contrast em código novo. */
   .text-low-contrast {
-    @apply text-muted-foreground/70;
+    @apply text-muted-foreground;
   }
 
   /* Gradient Text - Enhanced */
@@ -1200,17 +1346,29 @@
   scroll-behavior: smooth;
 }
 
+/* O toggle do app e a preferencia do sistema tambem vencem esta classe:
+   sem isso o scroll suave continua mesmo com "menos movimento" ligado. */
+.reduce-motion .scroll-smooth-mobile {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-smooth-mobile {
+    scroll-behavior: auto;
+  }
+}
+
 /* Prevent zoom on input focus (iOS) */
-@media screen and (max-width: 768px) {
-  input[type="text"],
-  input[type="email"],
-  input[type="password"],
-  input[type="number"],
-  input[type="tel"],
-  input[type="url"],
-  input[type="search"],
+/* O corte era `max-width: 768px`, que deixa de fora iPad em paisagem (1024px)
+   e qualquer tablet maior: neles o Safari ainda amplia ao focar. 1024px cobre
+   todo aparelho com toque. O seletor casa por tipo *ou* `input` sem tipo — sem
+   isso, `<input>` de formulário sem `type` (o default é texto) e os tipos raros
+   (`week`, `color`, `datetime-local`) continuavam em 14px e davam zoom. */
+@media screen and (max-width: 1024px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="image"]):not([type="hidden"]),
   textarea,
-  select {
+  select,
+  [contenteditable="true"] {
     font-size: 16px !important;
   }
 }
@@ -1429,3 +1587,23 @@ user-select: text;
 .global-message-progress-success { @apply bg-green-500; }
 .global-message-progress-warning { @apply bg-yellow-500; }
 .global-message-progress-info { @apply bg-primary; }
+
+/* ========================================
+   VIEW TRANSITIONS
+   ======================================== */
+/* Cross-fade curto entre telas (useViewTransition). O Chrome usa o padrao
+   nativo de 250ms; 180ms nao atrasa a troca percebida. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+}
+
+/* Sem animacao para quem pediu menos movimento: a troca de tela continua
+   instantanea, sem o cross-fade. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

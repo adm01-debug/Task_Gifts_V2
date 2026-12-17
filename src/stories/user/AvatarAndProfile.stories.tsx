@@ -7,6 +7,7 @@ import {
   Crown, Star, Trophy, Shield, Flame, 
   Medal, Zap, Target, Award, TrendingUp 
 } from 'lucide-react';
+import { formatNumber } from "@/lib/format";
 
 const meta: Meta = {
   title: 'User/Avatar & Profile',
@@ -56,9 +57,9 @@ export const AvatarWithRank: StoryObj = {
   render: () => (
     <div className="flex gap-6">
       {[
-        { color: 'bg-amber-500', icon: Crown, label: 'Ouro' },
+        { color: 'bg-warning/10', icon: Crown, label: 'Ouro' },
         { color: 'bg-slate-400', icon: Shield, label: 'Prata' },
-        { color: 'bg-amber-700', icon: Medal, label: 'Bronze' },
+        { color: 'bg-warning/10', icon: Medal, label: 'Bronze' },
         { color: 'bg-purple-500', icon: Star, label: 'Platina' },
         { color: 'bg-cyan-400', icon: Trophy, label: 'Diamante' },
       ].map((rank, i) => (
@@ -106,7 +107,7 @@ export const ProfileCard: StoryObj = {
     <Card className="w-80">
       <CardHeader className="relative pb-0">
         <div className="absolute right-4 top-4">
-          <Badge variant="secondary" className="bg-amber-500/10 text-amber-600">
+          <Badge variant="secondary" className="bg-warning/10 text-warning-strong">
             <Crown className="mr-1 h-3 w-3" /> Nível 42
           </Badge>
         </div>
@@ -131,13 +132,14 @@ export const ProfileCard: StoryObj = {
               <span>XP para próximo nível</span>
               <span className="text-xp">2,450 / 3,000</span>
             </div>
-            <Progress value={82} className="h-2" />
+            <Progress
+            aria-label="Progresso: XP para próximo nível" value={82} className="h-2" />
           </div>
           
           <div className="flex justify-around pt-2">
             <div className="text-center">
               <p className="text-2xl font-bold text-xp">12.5K</p>
-              <p className="text-xs text-muted-foreground">XP Total</p>
+              <p className="text-xs text-muted-foreground">XP total</p>
             </div>
             <div className="text-center">
               <p className="text-2xl font-bold text-coins">850</p>
@@ -151,7 +153,7 @@ export const ProfileCard: StoryObj = {
           
           <div className="flex flex-wrap gap-1 pt-2">
             <Badge variant="outline" className="text-xs">
-              <Trophy className="mr-1 h-3 w-3 text-amber-500" /> Top 10
+              <Trophy className="mr-1 h-3 w-3 text-warning-strong" /> Top 10
             </Badge>
             <Badge variant="outline" className="text-xs">
               <Star className="mr-1 h-3 w-3 text-purple-500" /> Mentor
@@ -206,9 +208,9 @@ export const LeaderboardEntry: StoryObj = {
           }`}
         >
           <span className={`w-6 text-center font-bold ${
-            user.pos === 1 ? 'text-amber-500' : 
+            user.pos === 1 ? 'text-warning-strong' : 
             user.pos === 2 ? 'text-slate-400' : 
-            user.pos === 3 ? 'text-amber-700' : 'text-muted-foreground'
+            user.pos === 3 ? 'text-warning-strong' : 'text-muted-foreground'
           }`}>
             #{user.pos}
           </span>
@@ -220,7 +222,7 @@ export const LeaderboardEntry: StoryObj = {
             <p className="font-medium">{user.name}</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-xp">{user.xp.toLocaleString()} XP</span>
+            <span className="text-sm font-semibold text-xp">{formatNumber(user.xp)} XP</span>
             {user.trend === 'up' && <TrendingUp className="h-4 w-4 text-success" />}
             {user.trend === 'down' && <TrendingUp className="h-4 w-4 rotate-180 text-destructive" />}
           </div>

@@ -4,6 +4,7 @@ import {
   Building2,
   Coins,
   Ban,
+  Copy,
   PlayCircle,
   Plus,
   Flame,
@@ -53,9 +54,9 @@ const SETTLE_ERROR: Record<string, string> = {
 };
 
 const PODIUM_STYLE: Record<number, string> = {
-  1: "border-amber-400/40 bg-amber-400/10",
+  1: "border-warning/40 bg-warning/10",
   2: "border-slate-300/40 bg-slate-300/10",
-  3: "border-orange-500/40 bg-orange-500/10",
+  3: "border-warning/40 bg-warning/10",
 };
 
 function formatPercent(value: number): string {
@@ -68,6 +69,7 @@ export default function DepartmentWarPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const [configOpen, setConfigOpen] = useState(false);
+  const [duplicarDe, setDuplicarDe] = useState<string | null>(null);
 
   const settleMutation = useSettleDepartmentWar();
   const statusMutation = useSetDepartmentWarStatus();
@@ -129,17 +131,36 @@ export default function DepartmentWarPage() {
 
   return (
     <PageShell
-      title="Guerra de Departamentos"
+      title="Guerra de departamentos"
       subtitle="Times competem por pontos ponderados — com equilíbrio automático entre áreas grandes e pequenas."
     >
       <SEOHead
-        title="Guerra de Departamentos | Task Gifts"
+        title="Guerra de departamentos | task gifts"
         description="Competição entre áreas com pontuação ponderada, normalização por tamanho de equipe e prêmios em moedas e XP."
       />
 
       {isAdmin ? (
-        <div className="mb-4 flex justify-end">
-          <Button className="min-h-[44px]" onClick={() => setConfigOpen(true)}>
+        <div className="mb-4 flex flex-wrap justify-end gap-2">
+          <Button
+            variant="outline"
+            className="min-h-[44px]"
+            disabled={!war}
+            onClick={() => {
+              if (!war) return;
+              setDuplicarDe(war.id);
+              setConfigOpen(true);
+            }}
+          >
+            <Copy className="mr-2 h-4 w-4" />
+            Repetir guerra atual
+          </Button>
+          <Button
+            className="min-h-[44px]"
+            onClick={() => {
+              setDuplicarDe(null);
+              setConfigOpen(true);
+            }}
+          >
             <Plus className="mr-2 h-4 w-4" />
             Nova guerra
           </Button>
@@ -148,11 +169,15 @@ export default function DepartmentWarPage() {
 
       <DepartmentWarConfigDialog
         open={configOpen}
-        onOpenChange={setConfigOpen}
+        baseDraftId={duplicarDe}
+        onOpenChange={(open) => {
+          setConfigOpen(open);
+          if (!open) setDuplicarDe(null);
+        }}
         onCreated={(warId) => setSelectedId(warId)}
       />
 
-      <SectionErrorBoundary sectionName="Guerra de Departamentos">
+      <SectionErrorBoundary sectionName="Guerra de departamentos">
         {isLoading ? (
           <div className="space-y-4">
             <Skeleton className="h-28 w-full rounded-xl" />
@@ -241,7 +266,8 @@ export default function DepartmentWarPage() {
                         <span>Progresso da temporada</span>
                         <span>{formatPercent(progress)}</span>
                       </div>
-                      <Progress value={progress * 100} />
+                      <Progress
+            aria-label="Progresso da temporada" value={progress * 100} />
                     </div>
 
                     {isAdmin ? (
@@ -349,7 +375,8 @@ export default function DepartmentWarPage() {
                                 </p>
                               </div>
                             </div>
-                            <Progress value={relative} className="mt-3 h-2" />
+                            <Progress
+            aria-label="Progresso relativo do setor" value={relative} className="mt-3 h-2" />
                           </motion.div>
                         );
                       })

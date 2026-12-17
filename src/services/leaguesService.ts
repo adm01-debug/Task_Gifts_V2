@@ -1,4 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
+import { diaLocal } from "@/lib/diaLocal";
+import { usuarioDaSessao } from "@/lib/authSessao";
+import { logger } from "@/services/loggingService";
 
 export interface League {
   id: string;
@@ -57,7 +60,7 @@ export const leaguesService = {
   },
 
   async getMyLeague(): Promise<UserLeague | null> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return null;
 
     const { data, error } = await supabase
@@ -86,7 +89,7 @@ export const leaguesService = {
     // user from before the trigger was applied), we create the row here
     // using upsert on the primary key so the FK on user_leagues.user_id
     // → profiles.id is satisfied.
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return;
 
     const email = user.email ?? "";
@@ -105,7 +108,7 @@ export const leaguesService = {
     if (error) {
       // Don't block initialization on a profiles issue — the FK below
       // will surface the real error if the profile really is missing.
-      console.warn("[leaguesService] ensureProfile soft-fail:", error.message);
+      logger.warn(`ensureProfile soft-fail: ${error.message}`, "leaguesService");
     }
   },
 
@@ -127,7 +130,7 @@ export const leaguesService = {
       .eq("tier", 1)
       .maybeSingle();
 
-    if (!bronzeLeague) throw new Error("Bronze league not found");
+    if (!bronzeLeague) throw new Error("Liga Bronze não encontrada.");
 
     // Defense in depth: ensure a profile exists. The handle_new_user
     // trigger normally creates it on signup, but if it's missing for any
@@ -177,7 +180,7 @@ export const leaguesService = {
           to_league_id: bronzeLeague.id,
           change_type: "initial",
           weekly_xp: 0,
-          week_date: new Date().toISOString().split("T")[0],
+          week_date: diaLocal(),
         });
 
       // 23505 here would mean another concurrent call already wrote the
@@ -200,6 +203,10 @@ export const leaguesService = {
       `)
       .eq("league_id", leagueId)
       .order("weekly_xp", { ascending: false })
+      // Desempate estável: sem ele, empatados trocam de lugar a cada recarga
+      // e a zona de promoção muda sozinha na tela.
+      .order("created_at", { ascending: true })
+      .order("user_id", { ascending: true })
       .limit(limit);
 
     if (error) throw error;
@@ -207,7 +214,7 @@ export const leaguesService = {
   },
 
   async getMyLeagueHistory(limit = 10): Promise<LeagueHistory[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return [];
 
     const { data, error } = await supabase
@@ -226,23 +233,29 @@ export const leaguesService = {
   },
 
   async addWeeklyXP(userId: string, xpAmount: number): Promise<void> {
-    const { data: userLeague } = await supabase
-      .from("user_leagues")
-      .select("weekly_xp")
-      .eq("user_id", userId)
-      .maybeSingle();
+    // O credito e' atomico no servidor. O read-modify-write anterior nao podia
+    // funcionar: `user_leagues` nao tem policy de UPDATE nem GRANT UPDATE para
+    // authenticated, entao o PostgREST devolvia 0 linhas sem erro e o ranking
+    // semanal ficava em zero para todo mundo (medido em producao em 2026-12-09:
+    // 2 linhas, nenhuma com weekly_xp > 0).
+    //
+    // `xpAmount` continua na assinatura, mas a RPC ignora o valor desde
+    // 20261242000000: `weekly_xp` e' recalculado da soma de `economy_grants`
+    // (credit='xp') da semana, porque o parametro deixava qualquer usuario
+    // autenticado forjar a propria pontuacao de liga.
+    const creditar = () =>
+      supabase.rpc("add_league_weekly_xp", { p_user_id: userId, p_xp: xpAmount });
 
-    if (!userLeague) {
+    const { data, error } = await creditar();
+    if (error) throw error;
+
+    // Nenhuma linha = usuario ainda sem vinculo de liga: entra no tier de
+    // entrada e credita de novo.
+    if (!Array.isArray(data) || data.length === 0) {
       await this.initializeUserLeague(userId);
-      return this.addWeeklyXP(userId, xpAmount);
+      const retry = await creditar();
+      if (retry.error) throw retry.error;
     }
-
-    await supabase
-      .from("user_leagues")
-      .update({ 
-        weekly_xp: (userLeague.weekly_xp || 0) + xpAmount 
-      })
-      .eq("user_id", userId);
   },
 
   async getPromotionZone(leagueId: string): Promise<UserLeague[]> {
@@ -262,6 +275,8 @@ export const leaguesService = {
       `)
       .eq("league_id", leagueId)
       .order("weekly_xp", { ascending: false })
+      .order("created_at", { ascending: true })
+      .order("user_id", { ascending: true })
       .limit(league.promotion_slots);
 
     if (error) throw error;
@@ -285,6 +300,8 @@ export const leaguesService = {
       `)
       .eq("league_id", leagueId)
       .order("weekly_xp", { ascending: true })
+      .order("created_at", { ascending: false })
+      .order("user_id", { ascending: false })
       .limit(league.demotion_slots);
 
     return (allUsers ?? []) as unknown as UserLeague[];

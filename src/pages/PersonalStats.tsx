@@ -5,6 +5,7 @@ import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useUserAchievements } from "@/hooks/useAchievements";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { formatNumber } from "@/lib/format";
  import { AppSidebar } from "@/components/AppSidebar";
 import { PageShell } from "@/components/navigation";
 import { MobilePageLayout } from "@/components/mobile";
@@ -20,9 +21,14 @@ import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer } from "recharts";
  import { TrendingUp, Trophy, Zap, Target, Flame, Star } from "lucide-react";
 import { format, subDays, eachDayOfInterval } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
 import { PersonalStatsCharts } from "@/components/stats/PersonalStatsCharts";
+import { SinalDeEngajamento } from "@/components/stats/SinalDeEngajamento";
+import { useUserStreak, useRecentAttendance } from "@/hooks/useAttendance";
+import { predictEngagement } from "@/services/predictiveFeedbackService";
+import { auditService } from "@/services/auditService";
+import { achievementsService } from "@/services/achievementsService";
+import { questsService } from "@/services/questsService";
 
 function useXpHistory(userId: string | undefined, days: number = 30) {
   return useQuery({
@@ -30,8 +36,7 @@ function useXpHistory(userId: string | undefined, days: number = 30) {
     queryFn: async () => {
       if (!userId) return [];
       const startDate = subDays(new Date(), days);
-      const { data, error } = await supabase.from("audit_logs").select("created_at, new_data, metadata").eq("user_id", userId).eq("action", "xp_gained").gte("created_at", startDate.toISOString()).order("created_at", { ascending: true });
-      if (error) throw error;
+      const data = await auditService.listXpGained(userId, startDate.toISOString());
       const dailyXp: Record<string, number> = {};
       data?.forEach((log) => { const day = format(new Date(log.created_at), "yyyy-MM-dd"); const xpGained = (log.metadata as { xp_gained?: number } | null)?.xp_gained || 0; dailyXp[day] = (dailyXp[day] || 0) + xpGained; });
       const allDays = eachDayOfInterval({ start: startDate, end: new Date() });
@@ -46,8 +51,7 @@ function useAchievementHistory(userId: string | undefined) {
     queryKey: ["achievement-history", userId],
     queryFn: async () => {
       if (!userId) return [];
-      const { data, error } = await supabase.from("user_achievements").select(`unlocked_at, achievements (name, icon, rarity, xp_reward)`).eq("user_id", userId).order("unlocked_at", { ascending: true });
-      if (error) throw error;
+      const data = await achievementsService.listUnlockHistory(userId);
       const monthly: Record<string, { count: number; achievements: AchievementRecord[] }> = {};
       data?.forEach((ua) => { const month = format(new Date(ua.unlocked_at), "yyyy-MM"); if (!monthly[month]) monthly[month] = { count: 0, achievements: [] }; monthly[month].count++; monthly[month].achievements.push(ua.achievements); });
       return Object.entries(monthly).map(([month, d]) => ({ month, displayMonth: format(new Date(month + "-01"), "MMM/yy", { locale: ptBR }), count: d.count, achievements: d.achievements }));
@@ -61,14 +65,49 @@ function useQuestStats(userId: string | undefined) {
     queryKey: ["quest-stats", userId],
     queryFn: async () => {
       if (!userId) return null;
-      const { data: assignments, error } = await supabase.from("quest_assignments").select(`completed_at, started_at, custom_quests (difficulty, xp_reward)`).eq("user_id", userId);
-      if (error) throw error;
+      const assignments = await questsService.getAssignmentsByUser(userId);
       const completed = assignments?.filter((a) => a.completed_at) || [];
       const inProgress = assignments?.filter((a) => !a.completed_at) || [];
       const byDifficulty = { easy: completed.filter((a) => a.custom_quests?.difficulty === "easy").length, medium: completed.filter((a) => a.custom_quests?.difficulty === "medium").length, hard: completed.filter((a) => a.custom_quests?.difficulty === "hard").length, expert: completed.filter((a) => a.custom_quests?.difficulty === "expert").length };
       return { total: assignments?.length || 0, completed: completed.length, inProgress: inProgress.length, byDifficulty, totalXpFromQuests: completed.reduce((sum, a) => sum + (a.custom_quests?.xp_reward || 0), 0) };
     },
     enabled: !!userId,
+  });
+}
+
+/**
+ * Sinais do feedback preditivo (Anexo A / A13 — o motor existia e nunca era
+ * consumido). Tudo sai de dados que a tela ja carrega: perfil (streak, ultimo
+ * acesso), historico de XP e quests concluidas nos ultimos 7 dias.
+ */
+function useEngagementSignals(
+  profile: { streak?: number | null; last_access_at?: string | null } | null | undefined,
+  xpHistory: { date: string; xp: number }[] | undefined,
+  questStats: { completed: number } | null | undefined,
+  presencas: { is_punctual?: boolean | null }[] | undefined,
+  streakAtual: number | undefined,
+) {
+  // O "agora" e lido uma vez na montagem, nunca durante o render.
+  const [agora] = useState(() => Date.now());
+
+  const recentXpGain = (xpHistory ?? [])
+    .filter((dia) => dia.date >= format(subDays(new Date(), 7), "yyyy-MM-dd"))
+    .reduce((soma, dia) => soma + dia.xp, 0);
+    const ultimoAcesso = profile?.last_access_at ? new Date(profile.last_access_at) : null;
+    const daysInactive = ultimoAcesso
+      ? Math.max(0, Math.floor((agora - ultimoAcesso.getTime()) / 86400000))
+      : 0;
+    const comPonto = (presencas ?? []).filter((p) => p.is_punctual !== null && p.is_punctual !== undefined);
+    const punctualityRate = comPonto.length > 0
+      ? comPonto.filter((p) => p.is_punctual === true).length / comPonto.length
+      : 0.5;
+
+  return predictEngagement({
+    streak: Math.max(0, streakAtual ?? profile?.streak ?? 0),
+    daysInactive,
+    recentXpGain,
+    punctualityRate,
+    questsCompleted7d: Math.min(questStats?.completed ?? 0, 10),
   });
 }
 
@@ -86,23 +125,32 @@ export default function PersonalStats() {
   const { data: achievementHistory } = useAchievementHistory(user?.id);
   const { data: userAchievements } = useUserAchievements();
   const { data: questStats } = useQuestStats(user?.id);
+  const { data: presencas } = useRecentAttendance(7);
+  const { data: streak } = useUserStreak();
+  const sinalDeEngajamento = useEngagementSignals(
+    profile,
+    xpHistory,
+    questStats,
+    presencas,
+    streak?.current_streak,
+  );
 
-  if (profileLoading) return <PageWrapper pageName="Estatísticas" className="min-h-screen bg-background p-4"><Skeleton className="h-96 w-full" /></PageWrapper>;
+  if (profileLoading) return <PageWrapper pageName="Estatísticas" className="p-4"><Skeleton className="h-96 w-full" /></PageWrapper>;
 
   const achievementsByRarity = userAchievements?.reduce((acc, ua) => { const rarity = (ua.achievement as { rarity?: string } | null)?.rarity || "common"; acc[rarity] = (acc[rarity] || 0) + 1; return acc; }, {} as Record<string, number>) || {};
   const rarityData = Object.entries(achievementsByRarity).map(([rarity, count]) => ({ name: rarity.charAt(0).toUpperCase() + rarity.slice(1), value: count, color: RARITY_COLORS[rarity as keyof typeof RARITY_COLORS] }));
   const difficultyData = questStats ? Object.entries(questStats.byDifficulty).map(([diff, count]) => ({ name: diff.charAt(0).toUpperCase() + diff.slice(1), value: count, color: DIFFICULTY_COLORS[diff as keyof typeof DIFFICULTY_COLORS] })) : [];
   const stats = [
-    { label: "XP Total", value: profile?.xp?.toLocaleString() || "0", icon: Zap, color: "from-yellow-500 to-orange-500" },
-    { label: "Nível Atual", value: profile?.level || 1, icon: TrendingUp, color: "from-blue-500 to-cyan-500" },
+    { label: "XP total", value: formatNumber(profile?.xp) || "0", icon: Zap, color: "from-warning/10 to-warning/10" },
+    { label: "Nível atual", value: profile?.level || 1, icon: TrendingUp, color: "from-blue-500 to-cyan-500" },
     { label: "Conquistas", value: userAchievements?.length || 0, icon: Trophy, color: "from-purple-500 to-pink-500" },
-    { label: "Quests Completas", value: questStats?.completed || 0, icon: Target, color: "from-green-500 to-emerald-500" },
-    { label: "Melhor Streak", value: profile?.best_streak || 0, icon: Flame, color: "from-red-500 to-orange-500" },
-    { label: "Moedas", value: profile?.coins?.toLocaleString() || "0", icon: Star, color: "from-amber-400 to-yellow-500" },
+    { label: "Quests completas", value: questStats?.completed || 0, icon: Target, color: "from-success/10 to-success/10" },
+    { label: "Melhor streak", value: profile?.best_streak || 0, icon: Flame, color: "from-destructive/10 to-warning/10" },
+    { label: "Moedas", value: formatNumber(profile?.coins) || "0", icon: Star, color: "from-warning/10 to-warning/10" },
   ];
 
    const content = (
-     <main className="flex-1 overflow-auto p-4 md:p-8 space-y-6">
+     <div className="flex-1 overflow-auto p-4 md:p-8 space-y-6">
        <SEOHead {...seoData} />
        
        {/* Header - Desktop only */}
@@ -112,7 +160,7 @@ export default function PersonalStats() {
              <TrendingUp className="h-6 w-6 text-primary-foreground" />
            </div>
            <div>
-             <h2 className="text-2xl font-bold">Estatísticas Pessoais</h2>
+             <h2 className="text-2xl font-bold">Estatísticas pessoais</h2>
              <p className="text-sm text-muted-foreground">Acompanhe sua evolução ao longo do tempo</p>
            </div>
          </div>
@@ -125,16 +173,20 @@ export default function PersonalStats() {
           ))}
         </div>
 
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
+          <SinalDeEngajamento feedback={sinalDeEngajamento} />
+        </motion.div>
+
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <Card>
-            <CardHeader><CardTitle className="flex items-center gap-2"><Zap className="h-5 w-5 text-yellow-500" />Evolução de XP - Últimos 30 Dias</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Zap className="h-5 w-5 text-warning-strong" />Evolução de XP - Últimos 30 Dias</CardTitle></CardHeader>
             <CardContent>
               {xpLoading ? <Skeleton className="h-64 w-full" /> : (
                 <ChartContainer config={{ xp: { label: "XP", color: "hsl(var(--primary))" } }} className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={xpHistory}>
+                    <AreaChart accessibilityLayer data={xpHistory}>
                       <defs><linearGradient id="xpGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4} /><stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} /></linearGradient></defs>
-                      <XAxis dataKey="displayDate" tick={{ fontSize: 10 }} interval="preserveStartEnd" /><YAxis tick={{ fontSize: 10 }} />
+                      <XAxis dataKey="displayDate" tick={{ fontSize: 12 }} interval="preserveStartEnd" /><YAxis tick={{ fontSize: 12 }} />
                       <ChartTooltip content={<ChartTooltipContent labelFormatter={(value) => `Data: ${value}`} />} />
                       <Area type="monotone" dataKey="xp" stroke="hsl(var(--primary))" fill="url(#xpGradient)" strokeWidth={2} />
                     </AreaChart>
@@ -149,7 +201,7 @@ export default function PersonalStats() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}><WeeklyPerformanceComparison /></motion.div>
 
          <PersonalStatsCharts rarityData={rarityData} difficultyData={difficultyData} achievementHistory={achievementHistory} questStats={questStats} />
-     </main>
+     </div>
    );
 
    return (
@@ -157,6 +209,7 @@ export default function PersonalStats() {
        title="Estatísticas" 
        subtitle="Visualize sua evolução detalhada e progresso no sistema"
        icon={<TrendingUp className="w-6 h-6 text-primary" />}
+       hideHeader
      >
        <SEOHead title={seoData.title} description={seoData.description} keywords={seoData.keywords} />
        <div className="container max-w-7xl mx-auto pb-24">

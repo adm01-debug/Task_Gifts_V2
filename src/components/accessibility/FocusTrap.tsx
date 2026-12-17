@@ -10,6 +10,8 @@ interface FocusTrapProps {
   initialFocus?: string;
   /** Called when trying to escape the trap */
   onEscape?: () => void;
+  /** Classes do container — o dialogo passa o layout do proprio no, que continua sendo o elemento focavel por fora. */
+  className?: string;
 }
 
 const FOCUSABLE_SELECTOR = [
@@ -30,6 +32,7 @@ export const FocusTrap = memo(function FocusTrap({
   returnFocus = true,
   initialFocus,
   onEscape,
+  className,
 }: FocusTrapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
@@ -115,7 +118,7 @@ export const FocusTrap = memo(function FocusTrap({
   }, [active, getFocusableElements, onEscape]);
 
   return (
-    <div ref={containerRef} tabIndex={-1}>
+    <div ref={containerRef} tabIndex={-1} className={className}>
       {children}
     </div>
   );

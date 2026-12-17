@@ -1,82 +1,119 @@
-import { useLocation, Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Home, ArrowLeft, Search } from "lucide-react";
+import { useEffect, useMemo, useRef } from "react";
+import { useLocation, Link, useNavigate } from "react-router-dom";
+import { Search } from "lucide-react";
+import { tituloDaRota } from "@/lib/routes";
 import { Button } from "@/components/ui/button";
+import { SEOHead } from "@/components/SEOHead";
+import { BackLink } from "@/components/navigation/BackLink";
+import { ErrorState } from "@/components/ui/error-state";
+import { aliasAntigo, rotasSemelhantes } from "@/lib/rotaSemelhante";
+import { useSmartBack } from "@/hooks/useNavigationHelpers";
+import { padraoDaRota, referrerDeOrigem, registrarQuatroCentoEQuatro, track } from "@/lib/trackEventos";
 
 const NotFound = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { goBack, canGoBack } = useSmartBack("/");
+  // Anexo A11: o 404 e uma pagina inteira; o foco vai para a regiao principal
+  // para o leitor de tela anunciar o novo conteudo em vez de continuar na tela
+  // anterior.
+  const mainRef = useRef<HTMLElement>(null);
+  // window.history.back() nao faz nada quando o 404 e a primeira pagina da aba
+  // (link compartilhado, push, atalho) e, quando faz, pode sair do app.
+  // Endereco antigo com casa fixa: vai direto, sem passar pelo 404.
+  const destinoAntigo = useMemo(() => aliasAntigo(location.pathname), [location.pathname]);
+  const sugestoes = useMemo(() => rotasSemelhantes(location.pathname, 3), [location.pathname]);
+  const caminhoPedido = location.pathname + location.search;
 
-  // Log 404 only in development
+  // Titulo da aba: a rota nao existe no manifesto, entao sem isto o 404
+  // herdaria o titulo da tela anterior (ou "Task Gifts" puro).
+  useEffect(() => {
+    document.title = tituloDaRota(location.pathname, "Pagina nao encontrada");
+    // O useRouteTitle roda antes e nao conhece esta rota; o SEOHead so cuida
+    // das metatags (og/twitter), por isso o title e aplicado aqui.
+  }, [location.pathname]);
+
+  // Etapa 184: em producao o 404 precisa chegar ao painel, nao so ao console.
+  // Uma vez por caminho (StrictMode/remontagem nao duplicam o evento).
+  useEffect(() => {
+    if (registrarQuatroCentoEQuatro(location.pathname, location.state)) return;
+    track("route_404", {
+      path: padraoDaRota(location.pathname),
+      referrer: referrerDeOrigem(document.referrer),
+      source: (location.state as { from?: string } | null)?.from ? "interno" : "direto",
+    });
+  }, [location.pathname, location.state]);
+
+  useEffect(() => {
+    mainRef.current?.focus();
+  }, [location.pathname]);
+
   if (import.meta.env.DEV) {
     console.warn("404 Error: User attempted to access non-existent route:", location.pathname);
   }
 
+  // Link quebrado (e-mail antigo, push) quase sempre aponta para algo que
+  // existe: a busca abre o painel de comandos ja preenchido com o que a pessoa
+  // tentou abrir.
+  const buscar = () => {
+    const termo = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() ?? "").replace(/[-_]/g, " ");
+    navigate(`/?busca=${encodeURIComponent(termo)}`);
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center max-w-md"
+    <main
+      id="main-content"
+      ref={mainRef}
+      tabIndex={-1}
+      className="min-h-dvh flex items-center justify-center bg-background p-4 focus:outline-none"
+    >
+      <SEOHead
+        title="Pagina nao encontrada (404)"
+        description="Erro 404: o endereco nao existe ou foi movido."
+        noindex
+      />
+      <ErrorState
+        variant="not-found"
+        tituloComo="h1"
+        title="Pagina nao encontrada (404)"
+        description="Este endereco nao existe ou foi movido. Se o link veio de uma mensagem antiga, a pagina pode ter ganhado outro nome."
+        detail={caminhoPedido}
+        homeTo="/"
+        homeLabel="Ir para o Dashboard"
+        className="min-h-0 w-full max-w-md"
       >
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", delay: 0.1 }}
-          className="mx-auto w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-6"
-        >
-          <Search className="w-12 h-12 text-primary" />
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="text-6xl font-bold text-primary mb-4"
-        >
-          404
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="text-xl font-semibold text-foreground mb-2"
-        >
-          Página não encontrada
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="text-muted-foreground mb-8"
-        >
-          A página que você está procurando não existe ou foi movida.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          className="flex flex-col sm:flex-row gap-3 justify-center"
-        >
-          <Button asChild variant="default" className="gap-2">
-            <Link to="/">
-              <Home className="w-4 h-4" />
-              Ir para o Dashboard
-            </Link>
+        {(destinoAntigo || sugestoes.length > 0) && (
+          <div className="mt-6" data-testid="sugestoes-de-rota">
+            <p className="text-caption uppercase tracking-wide text-muted-foreground mb-2">
+              {destinoAntigo
+                ? "Este endereço mudou de lugar"
+                : sugestoes.length === 1
+                  ? "Você quis dizer"
+                  : "Talvez você procurasse"}
+            </p>
+            <div className="flex flex-wrap gap-2 justify-center">
+              {destinoAntigo && (
+                <Button asChild variant="secondary" size="sm" className="gap-2">
+                  <Link to={destinoAntigo + location.search + location.hash}>Abrir {destinoAntigo}</Link>
+                </Button>
+              )}
+              {sugestoes.map((sugestao) => (
+                <Button key={sugestao.path} asChild variant="secondary" size="sm" className="gap-2">
+                  <Link to={sugestao.path}>{sugestao.label}</Link>
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
+        <div className="mt-4 flex justify-center">
+          <Button variant="outline" className="gap-2" onClick={buscar}>
+            <Search className="w-4 h-4" aria-hidden />
+            Buscar o que eu queria
           </Button>
-          <Button
-            variant="outline"
-            className="gap-2"
-            onClick={() => window.history.back()}
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Voltar
-          </Button>
-        </motion.div>
-      </motion.div>
-    </div>
+          {canGoBack && <BackLink to="/" compacto onBack={goBack} />}
+        </div>
+      </ErrorState>
+    </main>
   );
 };
 

@@ -6,7 +6,6 @@ import {
   Minus,
   Calendar,
   RefreshCw,
-  Download,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -36,6 +35,7 @@ import { useDepartments } from "@/hooks/useDepartments";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
+import { CHART_COLORS } from "@/hooks/useChartColors";
 export function ENPSTrendChart() {
   const [selectedDepartment, setSelectedDepartment] = useState<string>("");
   const [dataPoints, setDataPoints] = useState<string>("12");
@@ -81,9 +81,9 @@ export function ENPSTrendChart() {
 
   // Get score classification
   const getScoreClass = (score: number) => {
-    if (score >= 50) return { label: "Excelente", color: "text-green-500", bg: "bg-green-500/20" };
-    if (score >= 0) return { label: "Bom", color: "text-yellow-500", bg: "bg-yellow-500/20" };
-    return { label: "Crítico", color: "text-red-500", bg: "bg-red-500/20" };
+    if (score >= 50) return { label: "Excelente", color: "text-success", bg: "bg-success/10" };
+    if (score >= 0) return { label: "Bom", color: "text-warning-strong", bg: "bg-warning/10" };
+    return { label: "Crítico", color: "text-destructive", bg: "bg-destructive/10" };
   };
 
   const scoreClass = getScoreClass(latestScore);
@@ -103,12 +103,12 @@ export function ENPSTrendChart() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-            <SelectTrigger className="w-[180px]">
+          <Select value={selectedDepartment || "todos"} onValueChange={(v) => setSelectedDepartment(v === "todos" ? "" : v)}>
+            <SelectTrigger className="w-full sm:w-[180px]">
               <SelectValue placeholder="Todos departamentos" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">Todos</SelectItem>
+              <SelectItem value="todos">Todos</SelectItem>
               {departments?.map((dept) => (
                 <SelectItem key={dept.id} value={dept.id}>
                   {dept.name}
@@ -118,7 +118,7 @@ export function ENPSTrendChart() {
           </Select>
 
           <Select value={dataPoints} onValueChange={setDataPoints}>
-            <SelectTrigger className="w-[130px]">
+            <SelectTrigger className="w-full sm:w-[130px]">
               <Calendar className="w-4 h-4 mr-2" />
               <SelectValue />
             </SelectTrigger>
@@ -132,6 +132,7 @@ export function ENPSTrendChart() {
           <Button
             variant="outline"
             size="icon"
+            aria-label="Gerar novo retrato do eNPS"
             onClick={() => generateSnapshot.mutate({ departmentId: selectedDepartment || undefined })}
             disabled={generateSnapshot.isPending}
           >
@@ -147,7 +148,7 @@ export function ENPSTrendChart() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Score Atual</p>
+                  <p className="text-xs text-muted-foreground">Score atual</p>
                   <p className="text-3xl font-bold">{latestScore}</p>
                 </div>
                 <div className={`p-3 rounded-xl ${scoreClass.bg}`}>
@@ -172,7 +173,7 @@ export function ENPSTrendChart() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Média do Período</p>
+                  <p className="text-xs text-muted-foreground">Média do período</p>
                   <p className="text-3xl font-bold">{avgScore}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-blue-500/20">
@@ -193,21 +194,21 @@ export function ENPSTrendChart() {
                 <div>
                   <p className="text-xs text-muted-foreground">Variação</p>
                   <p className={`text-3xl font-bold ${
-                    trendInfo.trend === "up" ? "text-green-500" : 
-                    trendInfo.trend === "down" ? "text-red-500" : ""
+                    trendInfo.trend === "up" ? "text-success" : 
+                    trendInfo.trend === "down" ? "text-destructive" : ""
                   }`}>
                     {trendInfo.trend === "up" ? "+" : trendInfo.trend === "down" ? "-" : ""}
                     {trendInfo.value}
                   </p>
                 </div>
                 <div className={`p-3 rounded-xl ${
-                  trendInfo.trend === "up" ? "bg-green-500/20" : 
-                  trendInfo.trend === "down" ? "bg-red-500/20" : "bg-muted"
+                  trendInfo.trend === "up" ? "bg-success/10" : 
+                  trendInfo.trend === "down" ? "bg-destructive/10" : "bg-muted"
                 }`}>
                   {trendInfo.trend === "up" ? (
-                    <TrendingUp className="w-6 h-6 text-green-500" />
+                    <TrendingUp className="w-6 h-6 text-success" />
                   ) : trendInfo.trend === "down" ? (
-                    <TrendingDown className="w-6 h-6 text-red-500" />
+                    <TrendingDown className="w-6 h-6 text-destructive" />
                   ) : (
                     <Minus className="w-6 h-6 text-muted-foreground" />
                   )}
@@ -225,7 +226,7 @@ export function ENPSTrendChart() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Participação Média</p>
+                  <p className="text-xs text-muted-foreground">Participação média</p>
                   <p className="text-3xl font-bold">
                     {chartData.length > 0
                       ? Math.round(chartData.reduce((sum, d) => sum + d.participation, 0) / chartData.length)
@@ -262,7 +263,7 @@ export function ENPSTrendChart() {
           ) : (
             <div className="h-[350px]">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={chartData}>
+                <AreaChart accessibilityLayer data={chartData}>
                   <defs>
                     <linearGradient id="colorEnps" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#6366f1" stopOpacity={0.4} />
@@ -281,13 +282,13 @@ export function ENPSTrendChart() {
                     labelFormatter={(label) => `Data: ${label}`}
                   />
                   {/* Reference lines for zones */}
-                  <ReferenceLine y={50} stroke="#10b981" strokeDasharray="5 5" label={{ value: "Excelente (50+)", fill: "#10b981", fontSize: 10 }} />
-                  <ReferenceLine y={0} stroke="#f59e0b" strokeDasharray="5 5" label={{ value: "Neutro (0)", fill: "#f59e0b", fontSize: 10 }} />
-                  <ReferenceLine y={-50} stroke="#ef4444" strokeDasharray="5 5" />
+                  <ReferenceLine y={50} stroke={CHART_COLORS[2]} strokeDasharray="5 5" label={{ value: "Excelente (50+)", fill: CHART_COLORS[2], fontSize: 12 }} />
+                  <ReferenceLine y={0} stroke={CHART_COLORS[7]} strokeDasharray="5 5" label={{ value: "Neutro (0)", fill: CHART_COLORS[7], fontSize: 12 }} />
+                  <ReferenceLine y={-50} stroke={CHART_COLORS[5]} strokeDasharray="5 5" />
                   <Area
                     type="monotone"
                     dataKey="enps"
-                    stroke="#6366f1"
+                    stroke={CHART_COLORS[0]}
                     strokeWidth={2}
                     fillOpacity={1}
                     fill="url(#colorEnps)"
@@ -305,7 +306,7 @@ export function ENPSTrendChart() {
       {/* Multi-metric Chart */}
       <Card className="border-border/50">
         <CardHeader>
-          <CardTitle className="text-lg">Comparativo de Métricas</CardTitle>
+          <CardTitle className="text-lg">Comparativo de métricas</CardTitle>
           <CardDescription>eNPS, Mood, Participação e outros indicadores</CardDescription>
         </CardHeader>
         <CardContent>
@@ -316,7 +317,7 @@ export function ENPSTrendChart() {
           ) : (
             <div className="h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={chartData}>
+                <LineChart accessibilityLayer data={chartData}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                   <XAxis dataKey="date" className="text-xs" />
                   <YAxis className="text-xs" />
@@ -328,11 +329,11 @@ export function ENPSTrendChart() {
                     }}
                   />
                   <Legend />
-                  <Line type="monotone" dataKey="enps" name="eNPS" stroke="#6366f1" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="mood" name="Humor (%)" stroke="#10b981" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="participation" name="Participação (%)" stroke="#f59e0b" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="punctuality" name="Pontualidade (%)" stroke="#ec4899" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="training" name="Treinamentos (%)" stroke="#8b5cf6" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="enps" name="eNPS" stroke={CHART_COLORS[0]} strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="mood" name="Humor (%)" stroke={CHART_COLORS[2]} strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="participation" name="Participação (%)" stroke={CHART_COLORS[7]} strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="punctuality" name="Pontualidade (%)" stroke={CHART_COLORS[5]} strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="training" name="Treinamentos (%)" stroke={CHART_COLORS[3]} strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

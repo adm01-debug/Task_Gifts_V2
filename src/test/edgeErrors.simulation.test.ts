@@ -7,6 +7,7 @@ import {
   classifyEdgeError,
   describeEdgeError,
   normalizeRetryAfter,
+  pickPayloadCode,
   type EdgeErrorKind,
 } from "@/lib/edgeErrors";
 
@@ -164,5 +165,58 @@ describe("describeEdgeError — integração com FunctionsHttpError", () => {
       const info = await describeEdgeError(raw);
       expect(info.message.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("código do corpo preservado (401/429 trocam a mensagem)", () => {
+  it("expõe o código curto em vez de perdê-lo no status", async () => {
+    const unauthorized = await describeEdgeError(
+      fakeInvokeError(401, { ok: false, error: "challenge_invalido" }),
+    );
+    expect(unauthorized.kind).toBe("unauthorized");
+    expect(unauthorized.message).toBe("Sessão expirada. Entre novamente para continuar.");
+    expect(unauthorized.payloadCode).toBe("challenge_invalido");
+
+    const throttled = await describeEdgeError(
+      fakeInvokeError(429, { ok: false, error: "rate_limited", retryAfter: 30 }),
+    );
+    expect(throttled.payloadCode).toBe("rate_limited");
+    expect(throttled.retryAfterSeconds).toBe(30);
+
+    const conflict = await describeEdgeError(
+      fakeInvokeError(409, { ok: false, error: "conta_diferente" }),
+    );
+    expect(conflict.payloadCode).toBe("conta_diferente");
+
+    // 422 do contrato: o corpo traz prosa em `error` (não um código), mas o
+    // status precisa sobreviver para a tela dizer o que corrigir.
+    const invalidEmail = await describeEdgeError(
+      fakeInvokeError(422, { error: "A validação dos dados falhou", code: "VALIDATION_ERROR" }),
+    );
+    expect(invalidEmail.status).toBe(422);
+    expect(invalidEmail.payloadCode).toBeNull();
+  });
+
+  it("ignora prosa, código gigante e código ausente", () => {
+    expect(pickPayloadCode({ error: "A validação dos dados falhou" })).toBeNull();
+    expect(pickPayloadCode({ error: "a".repeat(60) })).toBeNull();
+    expect(pickPayloadCode({ error: 42 })).toBeNull();
+    expect(pickPayloadCode({})).toBeNull();
+    expect(pickPayloadCode(null)).toBeNull();
+    expect(pickPayloadCode({ error: "mfa_obrigatorio" })).toBe("mfa_obrigatorio");
+  });
+});
+
+describe("404 do gateway x 404 de negócio", () => {
+  it("marca functionMissing só quando o gateway diz que a função não existe", () => {
+    const gateway = classifyEdgeError(404, { code: "NOT_FOUND", message: "Requested function was not found" });
+    expect(gateway.functionMissing).toBe(true);
+  });
+
+  it("não marca functionMissing em 404 devolvido pelo handler", () => {
+    const negocio = classifyEdgeError(404, { error: "assinatura_nao_encontrada", message: "Assinatura não encontrada" });
+    expect(negocio.functionMissing).toBeFalsy();
+    const semCorpo = classifyEdgeError(404, null);
+    expect(semCorpo.functionMissing).toBeFalsy();
   });
 });

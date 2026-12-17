@@ -1,5 +1,5 @@
 /**
- * Motor puro da retrospectiva (Hall da Fama) do Chefão.
+ * Motor puro da retrospectiva (Hall da fama) do Chefão.
  *
  * Premissas explícitas:
  * - só entram no cálculo batalhas CONCLUÍDAS (`defeated`, `settled`, `expired`);

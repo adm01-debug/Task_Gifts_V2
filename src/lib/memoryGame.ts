@@ -1,5 +1,5 @@
 /**
- * Motor puro do Jogo da Memória (pareamento).
+ * Motor puro do Jogo da memória (pareamento).
  *
  * IMPORTANTE: a fonte de verdade do crédito é a RPC `finish_memory_session`
  * (SECURITY DEFINER). Este módulo apenas (a) monta o tabuleiro embaralhado de

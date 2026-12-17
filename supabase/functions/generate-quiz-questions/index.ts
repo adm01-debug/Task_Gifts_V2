@@ -1,12 +1,13 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { 
-  checkRateLimit, 
-  getRateLimitIdentifier, 
-  createRateLimitResponse,
-  RATE_LIMITS 
+import {
+  aplicarLimiteDeTaxa,
+  RATE_LIMITS
 } from "../_shared/rate-limiter.ts";
+import { fetchComMetrica } from "../_shared/apiMetrics.ts";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
+import { parseJsonBody } from "../_shared/validation.ts";
+import { GenerateQuizQuestionsRequestSchema } from "../_shared/contracts/generate-quiz-questions.ts";
 
 
 serve(async (req) => {
@@ -14,27 +15,18 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Apply rate limiting
-  const identifier = getRateLimitIdentifier(req, "generate-quiz-questions");
-  const rateLimitResult = await checkRateLimit(identifier, RATE_LIMITS.ai);
-  
-  if (!rateLimitResult.allowed) {
-    console.log(`Rate limit exceeded for ${identifier}`);
-    return createRateLimitResponse(rateLimitResult.retryAfter || 60, corsHeaders);
-  }
+  // Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio
+  // grava o evento em rate_limit_logs para o painel do administrador.
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "generate-quiz-questions", corsHeaders, RATE_LIMITS.ai);
+  if (respostaLimite) return respostaLimite;
 
   try {
     // Verify user JWT
     await verifyUser(req);
     
-    const { trailId, quizType = 'magic_cards', questionCount = 5 } = await req.json();
-
-    if (!trailId) {
-      return new Response(
-        JSON.stringify({ error: 'Trail ID is required' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
+    const parsed = await parseJsonBody(req, GenerateQuizQuestionsRequestSchema, { headers: corsHeaders });
+    if (!parsed.ok) return parsed.response;
+    const { trailId, quizType, questionCount } = parsed.data;
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -94,10 +86,10 @@ serve(async (req) => {
 
     // Content context built from trail and modules
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) {
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+        if (!OPENROUTER_API_KEY) {
       return new Response(
-        JSON.stringify({ error: 'LOVABLE_API_KEY not configured' }),
+            JSON.stringify({ error: 'OPENROUTER_API_KEY not configured' }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -141,14 +133,14 @@ Retorne APENAS um JSON válido no seguinte formato:
   ]
 }`;
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+    const response = await fetchComMetrica('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+            'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        model: 'google/gemini-2.5-flash-lite',
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt }

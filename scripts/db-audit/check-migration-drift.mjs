@@ -2,15 +2,18 @@
 /**
  * Guarda das migrations de supabase/migrations/.
  *
- * Por que existe: este banco NAO tem `supabase_migrations.schema_migrations`
- * (ver docs/agentes/banco.md), logo nao da' para comparar arquivo x ledger como
- * no Zapp_Web_V2 (scripts/db-audit/check-migration-drift.mjs de la'). Sem ledger,
- * "esta aplicada?" so' tem duas respostas possiveis:
+ * Por que existe: a comparacao arquivo x ledger do Zapp_Web_V2
+ * (scripts/db-audit/check-migration-drift.mjs de la') nao roda aqui, porque este
+ * guarda roda no CI, sem credencial de banco. O banco TEM
+ * `supabase_migrations.schema_migrations` - 282 registros para 282 arquivos, 0
+ * pendentes (medido em 2026-11-24; ver docs/agentes/banco.md). Sem consultar o
+ * ledger, "esta aplicada?" so' tem duas respostas possiveis:
  *
  *   FASE 1 (offline, sempre roda) - o arquivo e' seguro de reaplicar?
- *     Sem ledger, qualquer replay/reset reexecuta a migration inteira. Uma
+ *     Qualquer replay/reset reexecuta a migration inteira. Uma
  *     migration nao idempotente aborta no meio e deixa o banco pela metade.
- *     Confere nome, versao duplicada, idempotencia e DDL destrutivo, com
+ *     Confere nome, versao duplicada, codificacao (BOM), idempotencia e DDL
+ *     destrutivo, com
  *     ratchet (scripts/db-audit/migration-baseline.json): o legado nao quebra o
  *     CI, mas nenhum caso novo entra.
  *
@@ -52,6 +55,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const DIR = process.env.MIGRATIONS_DIR || 'supabase/migrations';
 const BASELINE_PATH = process.env.MIGRATION_BASELINE || 'scripts/db-audit/migration-baseline.json';
@@ -61,9 +65,21 @@ const LIMITE_LISTA = 20;
 export const TIPOS = [
   'nome_invalido',
   'versao_duplicada',
+  'codificacao',
   'nao_idempotente',
   'ddl_destrutivo',
 ];
+
+const BOM = [0xef, 0xbb, 0xbf];
+
+/**
+ * Schemas que existem no banco mas nao vem da aplicacao: tabelas de ferramenta
+ * de agente/observabilidade, criadas fora das migrations. Hoje so' `copilot`
+ * (`copilot.plan_status`, ~390 linhas de status de plano de agente, zero
+ * referencia no codigo do app). Sem esta lista a fase 2 acusa drift permanente
+ * e o aviso real de qualquer outra tabela se perde no meio do ruido.
+ */
+const SCHEMAS_DE_FERRAMENTA = new Set(['copilot']);
 
 const GUARDAS = /if not exists|if exists|to_regclass|to_regtype|to_regproc|pg_class|pg_policies|pg_policy|pg_type|pg_trigger|pg_proc|pg_matviews|pg_indexes|information_schema|exception when duplicate/;
 
@@ -275,8 +291,32 @@ const DESTRUTIVOS = [
   { rotulo: 'drop column', re: /drop\s+column\s+/gi },
   { rotulo: 'drop schema', re: /drop\s+schema\s+/gi },
   { rotulo: 'truncate', re: /truncate\s+/gi },
-  { rotulo: 'delete from', re: /delete\s+from\s+/gi },
+  { rotulo: 'delete from', re: /delete\s+from\s+/gi, alvo: true },
 ];
+
+/** `DELETE FROM <alvo>` na posicao informada do texto ja tokenizado. */
+function ALVO_APOS_DELETE(sql, pos) {
+  const m = new RegExp(`^delete\\s+from\\s+(${ALVO})`, 'i').exec(sql.slice(pos, pos + 200));
+  return m ? nomeObjeto(m[1]) : '';
+}
+
+/**
+ * `DELETE FROM <tabela>` cujo corpo `$$` da funcao TAMBEM faz INSERT INTO na
+ * mesma tabela: e' desfazer a reserva que a propria chamada acabou de gravar
+ * (rollback de trava de idempotencia), sempre dentro da mesma transacao. Sem
+ * esta dispensa o guarda trata como perda de dado um DELETE de uma linha que a
+ * funcao mesma inseriu.
+ */
+function apagaPropriaReserva(sql, faixas, pos, tabela) {
+  if (!tabela) return false;
+  const f = faixaDe(faixas, pos);
+  if (!f || f.tipo !== 'dollar' || !f.codigo) return false;
+  const corpo = sql.slice(f.inicio, f.fim);
+  const esc = tabela.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const inserir = new RegExp(`insert\\s+into\\s+(?:only\\s+)?${esc}\\b`, 'i');
+  const remover = new RegExp(`delete\\s+from\\s+(?:only\\s+)?${esc}\\b`, 'gi');
+  return inserir.test(corpo) && (corpo.match(remover) || []).length === 1;
+}
 
 const DROPS = [
   { kind: 'table', re: new RegExp(`drop\\s+table\\s+if\\s+exists\\s+(${ALVO})`, 'gi'), nome: (m) => nomeObjeto(m[1]) },
@@ -296,7 +336,7 @@ function analisavel(faixas, pos) {
   return f.codigo === true; // corpo $$ de funcao/DO conta; corpo que e' dado, nao
 }
 
-/** A posicao esta dentro de um corpo `$$` de codigo que tem guarda? */
+/** A posicao esta dentro de um REVOKE? La o privilegio e citado, nao executado. */
 function dispensadaPorBloco(faixas, pos) {
   const f = faixaDe(faixas, pos);
   return Boolean(f && f.tipo === 'dollar' && f.codigo && f.guardado);
@@ -348,6 +388,8 @@ export function analisarArquivo(nome, texto) {
     d.re.lastIndex = 0;
     for (const m of sql.matchAll(d.re)) {
       if (!analisavel(faixas, m.index)) continue;
+      if (citaPrivilegio(sql, m.index)) continue;
+      if (d.alvo && apagaPropriaReserva(sql, faixas, m.index, ALVO_APOS_DELETE(sql, m.index))) continue;
       destr.set(d.rotulo, (destr.get(d.rotulo) || 0) + 1);
     }
   }
@@ -360,23 +402,34 @@ export function analisarArquivo(nome, texto) {
 /**
  * Ledger de tabelas: processa os arquivos em ORDEM e remove o que foi dropado
  * depois. `create temp table` nunca entra (nao vive no catalogo).
+ *
+ * Dentro do MESMO arquivo a ordem do texto tambem vale: o padrao idempotente
+ * `DROP TABLE IF EXISTS public.x; CREATE TABLE public.x (...)` deixava `x`
+ * fora do ledger, e a fase 2 acusava "no banco sem CREATE TABLE em migration"
+ * numa tabela que a migration cria (public.geo_settings, public.geo_allowed_countries).
  */
 export function ledgerDeTabelas(arquivosOrdenados) {
   const vivas = new Set();
   for (const { sql, faixas } of arquivosOrdenados) {
     const criar = CRIACOES.find((r) => r.kind === 'table');
+    const dropRe = new RegExp(`drop\\s+table\\s+(?:if\\s+exists\\s+)?(${ALVO})`, 'gi');
+    const eventos = [];
     criar.re.lastIndex = 0;
     for (const m of sql.matchAll(criar.re)) {
       if (!analisavel(faixas, m.index)) continue;
       if (ehTemp(sql, m.index)) continue;
       const nome = criar.nome(m);
-      vivas.add(nome.includes('.') ? nome : `public.${nome}`);
+      eventos.push({ pos: m.index, cria: true, nome: nome.includes('.') ? nome : `public.${nome}` });
     }
-    const dropRe = new RegExp(`drop\\s+table\\s+(?:if\\s+exists\\s+)?(${ALVO})`, 'gi');
     for (const m of sql.matchAll(dropRe)) {
       if (!analisavel(faixas, m.index)) continue;
       const nome = nomeObjeto(m[1]);
-      vivas.delete(nome.includes('.') ? nome : `public.${nome}`);
+      eventos.push({ pos: m.index, cria: false, nome: nome.includes('.') ? nome : `public.${nome}` });
+    }
+    eventos.sort((a, b) => a.pos - b.pos);
+    for (const e of eventos) {
+      if (e.cria) vivas.add(e.nome);
+      else vivas.delete(e.nome);
     }
   }
   return vivas;
@@ -398,7 +451,16 @@ export function auditar(dir) {
   const versoes = new Map();
   const ordenados = [];
   for (const nome of arquivos) {
-    const texto = fs.readFileSync(path.join(dir, nome), 'utf8');
+    const bruto = fs.readFileSync(path.join(dir, nome));
+    if (BOM.every((b, i) => bruto[i] === b)) {
+      achados.push({
+        tipo: 'codificacao',
+        arquivo: nome,
+        rotulo: 'BOM no inicio do arquivo',
+        detalhe: 'os 3 primeiros bytes sao EF BB BF; o Postgres le o BOM como token e aborta com "syntax error at or near \\ufeff" (SQLSTATE 42601)',
+      });
+    }
+    const texto = bruto.toString('utf8');
     achados.push(...analisarArquivo(nome, texto));
     const m = NOME_RE.exec(nome);
     if (m) {
@@ -411,8 +473,35 @@ export function auditar(dir) {
   return { arquivos, achados, declaradas: ledgerDeTabelas(ordenados) };
 }
 
+/**
+ * Tabelas declaradas em migration e ainda NAO aplicadas no banco (DDL de
+ * producao aguardando autorizacao). O baseline de fase 1 e' um ratchet de
+ * defeitos; este arquivo e' outra coisa: uma lista de PENDENCIA DECLARADA, com
+ * prova de vida — a chave tem de continuar ausente do banco, e some do arquivo
+ * assim que a tabela aparece. Sem isso o CI fica vermelho para toda PR que
+ * cria tabela, que e' o funcionamento normal do repo, e o vermelho deixa de
+ * significar algo.
+ */
+const PENDENTES_PATH = process.env.MIGRATION_PENDENTES || 'scripts/db-audit/migration-pendentes.json';
+
+/** Chaves de `tabelas` em migration-pendentes.json; arquivo ausente = lista vazia. */
+export function lerPendentes(arquivo = PENDENTES_PATH) {
+  if (!fs.existsSync(arquivo)) return new Map();
+  let bruto;
+  try {
+    bruto = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+  } catch (erro) {
+    throw new Error(`${arquivo} ilegivel: ${erro.message}`);
+  }
+  const tabelas = bruto?.tabelas;
+  if (tabelas === null || typeof tabelas !== 'object' || Array.isArray(tabelas)) {
+    throw new Error(`${arquivo}: campo "tabelas" ausente ou nao e' objeto`);
+  }
+  return new Map(Object.entries(tabelas).map(([k, motivo]) => [k.toLowerCase(), motivo]));
+}
+
 /** Fase 2: migrations x catalogo real do snapshot (formato 2). */
-export function compararComSnapshot(declaradas, snapshotDir) {
+export function compararComSnapshot(declaradas, snapshotDir, pendentes = new Map()) {
   const arquivo = path.join(snapshotDir, 'snapshot.json');
   if (!fs.existsSync(arquivo)) {
     return { pulado: true, motivo: `${arquivo} nao existe (snapshot do banco nao foi gerado)` };
@@ -453,11 +542,23 @@ export function compararComSnapshot(declaradas, snapshotDir) {
   // entao so' compara nos dois sentidos os schemas que ele cobre de verdade.
   const cobertos = new Set(validas.map((t) => t.schema));
   const semNoBanco = [...declaradas]
-    .filter((t) => cobertos.has(t.split('.')[0]) && !existe.has(t)).sort();
+    .filter((t) => cobertos.has(t.split('.')[0]) && !existe.has(t) && !pendentes.has(t.toLowerCase())).sort();
   const foraDoSnapshot = [...declaradas]
     .filter((t) => !cobertos.has(t.split('.')[0])).sort();
-  const soNoBanco = [...reais].filter((t) => !declaradas.has(t)).sort();
-  return { pulado: false, reais: existe.size, semNoBanco, soNoBanco, foraDoSnapshot };
+  const soNoBanco = [...reais]
+    .filter((t) => !declaradas.has(t) && !SCHEMAS_DE_FERRAMENTA.has(t.split('.')[0])).sort();
+  const deFerramenta = [...reais]
+    .filter((t) => !declaradas.has(t) && SCHEMAS_DE_FERRAMENTA.has(t.split('.')[0])).sort();
+  // Prova de vida por direcao, para a pendencia nao virar fantasma:
+  //  - tabela ja no banco => a pendencia morreu, remova a linha;
+  //  - tabela que nenhuma migration declara => entrada orfa, idem.
+  const pendentesVivas = [...pendentes.keys()].filter((k) => declaradas.has(k) && !existe.has(k)).sort();
+  const pendentesJaAplicadas = [...pendentes.keys()].filter((k) => existe.has(k)).sort();
+  const pendentesOrfas = [...pendentes.keys()].filter((k) => !declaradas.has(k) && !existe.has(k)).sort();
+  return {
+    pulado: false, reais: existe.size, semNoBanco, soNoBanco, deFerramenta, foraDoSnapshot,
+    pendentesVivas, pendentesJaAplicadas, pendentesOrfas,
+  };
 }
 
 export function contar(achados) {
@@ -524,6 +625,13 @@ function main(argv) {
     return 2;
   }
   const { arquivos, achados, declaradas } = auditoria;
+  let pendentes;
+  try {
+    pendentes = lerPendentes();
+  } catch (erro) {
+    console.error(`::error::${erro.message} — sem a lista de pendentes o drift nao e' confiavel`);
+    return 2;
+  }
   const contagem = contar(achados);
   console.log(`migrations: ${arquivos.length} arquivo(s) em ${DIR}`);
   for (const tipo of TIPOS) console.log(`  ${tipo}: ${contagem[tipo]}`);
@@ -576,7 +684,7 @@ function main(argv) {
   }
 
   if (snapshotDir) {
-    const drift = compararComSnapshot(declaradas, snapshotDir);
+    const drift = compararComSnapshot(declaradas, snapshotDir, pendentes);
     if (drift.invalido) {
       console.error(`::error::fase 2: ${drift.motivo}`);
       return 2;
@@ -592,7 +700,20 @@ function main(argv) {
         console.log('fase 2: nenhuma tabela declarada falta no banco.');
       }
       if (drift.soNoBanco.length) console.log(`::warning::${lista(drift.soNoBanco, 'no banco sem CREATE TABLE em migration')}`);
+      if (drift.deFerramenta.length) console.log(`::notice::${lista(drift.deFerramenta, 'em schema de ferramenta (ignorada: nao vem da aplicacao)')}`);
       if (drift.foraDoSnapshot.length) console.log(`::warning::${lista(drift.foraDoSnapshot, 'declarada em schema que o snapshot nao cobre (nao conferida)')}`);
+      if (drift.pendentesVivas.length) {
+        console.log(`fase 2: ${drift.pendentesVivas.length} tabela(s) declarada(s) aguardando aplicacao (migration-pendentes.json)`);
+        for (const k of drift.pendentesVivas) console.log(`  pendente: ${k} — ${pendentes.get(k) ?? ''}`);
+      }
+      if (drift.pendentesJaAplicadas.length) {
+        console.error(`::error::ja existe(m) no banco, remova de ${PENDENTES_PATH}: ${drift.pendentesJaAplicadas.join(', ')}`);
+        falhou = true;
+      }
+      if (drift.pendentesOrfas.length) {
+        console.error(`::error::nenhuma migration declara, remova de ${PENDENTES_PATH}: ${drift.pendentesOrfas.join(', ')}`);
+        falhou = true;
+      }
     }
   } else {
     console.log('fase 2 nao solicitada (passe --snapshot <dir> para comparar com o banco).');
@@ -600,4 +721,14 @@ function main(argv) {
   return falhou ? 1 : 0;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) process.exit(main(process.argv.slice(2)));
+// `file://${process.argv[1]}` nunca casa no Windows (barra invertida e drive), e o
+// script saia com exit 0 sem analisar nada. pathToFileURL normaliza nos dois SOs.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  process.exit(main(process.argv.slice(2)));
+}
+/** A posicao esta dentro de um ? La o privilegio e citado, nao executado. */
+function citaPrivilegio(sql, pos) {
+  const stmt = sql.slice(sql.lastIndexOf(";", pos - 1) + 1, pos);
+  return /\brevoke\b/i.test(stmt);
+}
+

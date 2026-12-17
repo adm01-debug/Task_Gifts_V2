@@ -1,11 +1,25 @@
 import { motion } from "framer-motion";
- import { Flame, Zap, Trophy, Target, Users, BarChart3, Gift, Settings, Home, Medal, X, ClipboardList, PlusCircle, Shield, Activity, BookOpen, Clock, LineChart, ShoppingBag, MessageSquare, TrendingUp, Swords, Heart, Gamepad2, HelpCircle, Bot, Search, Link2, LogOut } from "lucide-react";
-import { useState, useCallback, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+ import { Flame, Zap, Gift, Settings, Medal, Bot, Search, LogOut, Accessibility } from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
+import { toast } from "sonner";
+import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { levelProgress } from "@/lib/levels";
+import { nivelInfo } from "@/lib/niveis";
+import { useNivelCatalogo } from "@/hooks/useNivelCatalogo";
+import { prefetchRoute } from "@/lib/routeChunks";
+import { LinkDeMenu } from "@/components/sidebar/LinkDeMenu";
+import { cliqueDeNovaAba } from "@/components/sidebar/sidebarNavigation";
+import { prepararCliqueEmItemDeMenu } from "@/components/sidebar/sidebarNavigation";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AICoachDialog } from "@/components/AICoachDialog";
 import { GlobalSearch } from "@/components/GlobalSearch";
+import { useHistoryModal } from "@/hooks/useHistoryModal";
+import { formatNumber } from "@/lib/format";
+import { rotuloDoMenu } from "@/lib/routes";
+import { useRBAC } from "@/hooks/useRBAC";
+import { useTraducaoSegura } from "@/hooks/useI18n";
+import { categoriasDoMenu } from "@/components/sidebar/menus";
  import { useCurrentProfile } from "@/hooks/useProfiles";
  import { useAuth } from "@/hooks/useAuth";
 import {
@@ -15,43 +29,9 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
-
-interface NavItem {
-  icon: React.ElementType;
-  label: string;
-  badge?: number;
-  path?: string;
-}
-
-const navItems: NavItem[] = [
-  { icon: Home, label: "Dashboard", path: "/" },
-  { icon: Target, label: "Metas & OKRs", path: "/goals" },
-  { icon: Activity, label: "Engajamento", path: "/engajamento" },
-  { icon: ClipboardList, label: "Check-ins 1:1", path: "/checkins" },
-  { icon: Trophy, label: "Ligas", path: "/leagues" },
-  { icon: BarChart3, label: "Pulse Surveys", path: "/surveys" },
-  { icon: MessageSquare, label: "Feedback 360°", path: "/feedback" },
-  { icon: Gift, label: "Anúncios", path: "/announcements" },
-  { icon: Trophy, label: "Conquistas", path: "/conquistas" },
-  { icon: TrendingUp, label: "Estatísticas", path: "/estatisticas" },
-  { icon: Clock, label: "Ponto", path: "/ponto" },
-  { icon: Swords, label: "Duelos", path: "/duelos" },
-  { icon: Heart, label: "Mentoria", path: "/mentoria" },
-  { icon: LineChart, label: "Executivo", path: "/executivo" },
-  { icon: BookOpen, label: "Trilhas", path: "/trails" },
-  { icon: Gamepad2, label: "Quiz Diário", path: "/quiz" },
-  { icon: HelpCircle, label: "Admin Quiz", path: "/quiz/admin" },
-  { icon: Target, label: "Quests", badge: 3, path: "/manager" },
-  { icon: PlusCircle, label: "Criar Quest", path: "/quest-builder" },
-  { icon: Users, label: "Equipes", path: "/manager" },
-  { icon: ShoppingBag, label: "Loja", path: "/loja", badge: 2 },
-  { icon: ShoppingBag, label: "Admin Loja", path: "/loja/admin" },
-  { icon: Activity, label: "Relatórios", path: "/reports" },
-  { icon: Activity, label: "Analytics", path: "/analytics" },
-  { icon: Shield, label: "Auditoria", path: "/audit" },
-  { icon: Settings, label: "Painel Admin", path: "/admin" },
-  { icon: Link2, label: "CRM Bitrix24", path: "/bitrix24" },
-];
+import { CloseButton } from "@/components/ui/close-button";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 
 interface MobileDrawerProps {
   open: boolean;
@@ -59,53 +39,85 @@ interface MobileDrawerProps {
 }
 
 export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
-  const [activeItem, setActiveItem] = useState("Dashboard");
   const navigate = useNavigate();
+  const location = useLocation();
+  const { isAdmin, isManager } = useRBAC();
+  const { t, locale } = useTraducaoSegura();
+  // Etapa 180: Voltar do celular fecha a gaveta em vez de sair da pagina.
+  const historicoDaGaveta = useHistoryModal(open, onClose, { id: "gaveta-mobile" });
+  // Uma lista so para gaveta, menu lateral e barra "Mais": o papel de cada item
+  // vem do manifesto de rotas (minRole), entao ninguem ve link que vai barrar.
+  const categorias = useMemo(
+    () => categoriasDoMenu({ isAdmin, isManager }, { t, locale }),
+    [isAdmin, isManager, t, locale],
+  );
    const { data: profile } = useCurrentProfile();
    const { signOut } = useAuth();
 
   const displayName = profile?.display_name || "Usuário";
   const initials = displayName.substring(0, 2).toUpperCase();
   const level = profile?.level || 1;
+  const catalogoNiveis = useNivelCatalogo();
+  const rotuloNivel = nivelInfo(level, catalogoNiveis);
   const xp = profile?.xp || 0;
   const streak = profile?.streak || 0;
   const coins = profile?.coins || 0;
 
   // Memoize XP calculations
   const { xpInCurrentLevel, xpNeededForNext, xpProgress } = useMemo(() => {
-    const xpForLevel = (lvl: number) => Math.floor(100 * Math.pow(1.5, lvl - 1));
-    const xpForCurrentLevel = xpForLevel(level);
-    const xpForNextLevel = xpForLevel(level + 1);
-    const inCurrent = xp - xpForCurrentLevel;
-    const neededForNext = xpForNextLevel - xpForCurrentLevel;
+    const inLevel = levelProgress(xp, level);
     return {
-      xpInCurrentLevel: inCurrent,
-      xpNeededForNext: neededForNext,
-      xpProgress: neededForNext > 0 ? Math.min(100, (inCurrent / neededForNext) * 100) : 0,
+      xpInCurrentLevel: inLevel.inLevel,
+      xpNeededForNext: inLevel.needed,
+      xpProgress: inLevel.percent,
     };
   }, [level, xp]);
 
-  // Memoize handlers
-  const handleItemClick = useCallback((item: NavItem) => {
-    setActiveItem(item.label);
-    if (item.path) {
-      navigate(item.path);
-    }
+  // Item de menu e link (etapa 146): o <a href> abre em nova aba com Ctrl/Cmd
+  // sozinho; o clique comum decide o historico e fecha a gaveta.
+  const aoEscolherItem = useCallback((path: string) => (evento: React.MouseEvent<HTMLAnchorElement>) => {
+    if (cliqueDeNovaAba(evento)) return;
+    prepararCliqueEmItemDeMenu(path, location.pathname, navigate);
+    historicoDaGaveta.descartarEntrada();
     onClose();
-  }, [navigate, onClose]);
+  }, [navigate, onClose, location.pathname, historicoDaGaveta]);
 
-   const handleSettingsClick = useCallback(() => {
-     navigate("/profile");
+   // Destino fora do menu (perfil, ancora da acessibilidade): push normal e
+   // fecha a gaveta; gesto de nova aba segue com o navegador.
+   const aoFecharEContinuar = useCallback((destino: string) => (evento: React.MouseEvent<HTMLAnchorElement>) => {
+     if (cliqueDeNovaAba(evento)) return;
+     navigate(destino);
+     historicoDaGaveta.descartarEntrada();
      onClose();
-   }, [navigate, onClose]);
+   }, [navigate, onClose, historicoDaGaveta]);
  
-   const handleSignOut = useCallback(async () => {
-     await signOut();
-     onClose();
+   // Anexo A8: sair da conta com formulario pela metade perdia o texto digitado
+   // sem aviso. A guarda de navegacao (NavigationGuardProvider) ja sabe se a
+   // tela tem trabalho pendente; so nesse caso pedimos confirmacao.
+   const [confirmandoSaida, setConfirmandoSaida] = useState(false);
+   const guarda = useNavigationGuardContext();
+
+   const sairAgora = useCallback(async () => {
+     try {
+       await signOut();
+       onClose();
+       toast.success("Até logo! 👋");
+     } catch {
+       toast.error("Não foi possível sair agora. Tente de novo.");
+     }
    }, [signOut, onClose]);
 
+   const handleSignOut = useCallback(() => {
+     if (guarda.temSaidaBloqueada()) {
+       setConfirmandoSaida(true);
+       return;
+     }
+     void sairAgora();
+   }, [guarda, sairAgora]);
+
   return (
-    <Drawer open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
+    <>
+    <Drawer open={open} onOpenChange={(isOpen) => !isOpen && historicoDaGaveta.fechar()}>
       <DrawerContent className="max-h-[85vh]">
         <DrawerHeader className="border-b border-border pb-4">
           <div className="flex items-center justify-between">
@@ -117,16 +129,11 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
               </div>
               <div>
                 <DrawerTitle className="text-left">Task Gifts</DrawerTitle>
-                <p className="text-xs text-muted-foreground">Gamify your work</p>
+                <p className="text-xs text-muted-foreground">Gamifique o seu trabalho</p>
               </div>
             </div>
             <DrawerClose asChild>
-              <motion.button
-                whileTap={{ scale: 0.9 }}
-                className="p-2 rounded-lg hover:bg-muted transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </motion.button>
+              <CloseButton className="rounded-lg hover:bg-muted" />
             </DrawerClose>
           </div>
         </DrawerHeader>
@@ -144,6 +151,9 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
             </div>
             <div className="flex-1">
               <p className="font-semibold">{displayName}</p>
+              <p className="text-xs font-medium" style={{ color: rotuloNivel.color }}>
+                {rotuloNivel.name}
+              </p>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Flame className="w-4 h-4 text-streak streak-fire" />
                 <span>{streak} dias de streak</span>
@@ -156,10 +166,20 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">XP até Nível {level + 1}</span>
               <span className="text-success font-semibold">
-                {xpInCurrentLevel.toLocaleString()} / {xpNeededForNext.toLocaleString()}
+                {formatNumber(xpInCurrentLevel)} / {formatNumber(xpNeededForNext)}
               </span>
             </div>
-            <div className="h-3 rounded-full bg-muted overflow-hidden">
+            {/* O texto "Nível X" logo acima da barra diz de que progresso se
+                trata; role/aria transformam o visual em progressbar real. */}
+            <div
+              className="h-3 rounded-full bg-muted overflow-hidden"
+              role="progressbar"
+              aria-label={`XP até o nível ${level + 1}`}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(xpProgress)}
+              aria-valuetext={`${formatNumber(xpInCurrentLevel)} de ${formatNumber(xpNeededForNext)} XP, ${Math.round(xpProgress)}%`}
+            >
               <motion.div
                 className="h-full xp-bar rounded-full"
                 initial={{ width: 0 }}
@@ -171,43 +191,46 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
         </div>
 
         {/* Navigation */}
-        <nav className="p-4 space-y-2" aria-label="Navegação mobile">
-          {navItems.map((item, index) => (
-            <motion.button
-              key={item.label}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.05 }}
-              onClick={() => handleItemClick(item)}
-              aria-label={item.label}
-              aria-current={activeItem === item.label ? "page" : undefined}
-              className={cn(
-                "w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all",
-                "active:scale-[0.98]",
-                activeItem === item.label
-                  ? "bg-primary/10 text-primary border border-primary/20"
-                  : "hover:bg-muted"
-              )}
-            >
-              <div className="relative">
-                <item.icon className={cn(
-                  "w-6 h-6",
-                  activeItem === item.label && "text-primary"
-                )} />
-                {item.badge && (
-                  <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-primary text-xs font-bold flex items-center justify-center text-primary-foreground">
-                    {item.badge}
-                  </span>
-                )}
-              </div>
-              <span className="font-medium text-base">{item.label}</span>
-              {activeItem === item.label && (
-                <motion.div
-                  layoutId="mobileActiveIndicator"
-                  className="ml-auto w-2 h-2 rounded-full bg-primary"
-                />
-              )}
-            </motion.button>
+        <nav className="p-4 space-y-4" aria-label="Navegação mobile">
+          {categorias.map((categoria) => (
+            <div key={categoria.title} className="space-y-1">
+              <h3 className="px-4 text-caption font-semibold uppercase tracking-wide text-muted-foreground">
+                {categoria.title}
+              </h3>
+              {categoria.items.map((item, index) => {
+                const ativo = location.pathname === item.path;
+                return (
+                  <LinkDeMenu
+                    key={item.path}
+                    to={item.path}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                    onClick={aoEscolherItem(item.path)}
+                    onPointerEnter={() => prefetchRoute(item.path)}
+                    onFocus={() => prefetchRoute(item.path)}
+                    onTouchStart={() => prefetchRoute(item.path)}
+                    aria-current={ativo ? "page" : undefined}
+                    className={cn(
+                      "w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all",
+                      "active:scale-[0.98]",
+                      ativo
+                        ? "bg-primary/10 text-primary border border-primary/20"
+                        : "hover:bg-muted"
+                    )}
+                  >
+                    <item.icon className={cn("w-6 h-6 shrink-0", ativo && "text-primary")} />
+                    <span className="font-medium text-base">{item.label}</span>
+                    {ativo && (
+                      <motion.div
+                        layoutId="mobileActiveIndicator"
+                        className="ml-auto w-2 h-2 rounded-full bg-primary"
+                      />
+                    )}
+                  </LinkDeMenu>
+                );
+              })}
+            </div>
           ))}
         </nav>
 
@@ -217,16 +240,16 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
             <div className="bg-muted/50 rounded-xl p-3 text-center">
               <div className="flex items-center justify-center gap-2 mb-1">
                 <Zap className="w-4 h-4 text-success" />
-                <span className="text-sm text-muted-foreground">XP Total</span>
+                <span className="text-sm text-muted-foreground">XP total</span>
               </div>
-              <p className="text-xl font-bold text-success">{xp.toLocaleString()}</p>
+              <p className="text-xl font-bold text-success">{formatNumber(xp)}</p>
             </div>
             <div className="bg-muted/50 rounded-xl p-3 text-center">
               <div className="flex items-center justify-center gap-2 mb-1">
-                <Medal className="w-4 h-4 text-warning coin-shine" />
+                <Medal className="w-4 h-4 text-warning-strong coin-shine" />
                 <span className="text-sm text-muted-foreground">Coins</span>
               </div>
-              <p className="text-xl font-bold text-warning">{coins.toLocaleString()}</p>
+              <p className="text-xl font-bold text-warning-strong">{formatNumber(coins)}</p>
             </div>
           </div>
         </div>
@@ -246,7 +269,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
                   <span className="font-medium">Buscar</span>
                   <p className="text-xs text-muted-foreground">Trilhas, quests, usuários</p>
                 </div>
-                <kbd className="hidden sm:inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground">
+                <kbd className="hidden sm:inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-caption text-muted-foreground">
                   ⌘K
                 </kbd>
               </motion.button>
@@ -263,7 +286,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
                   <Bot className="w-5 h-5 text-primary-foreground" />
                 </div>
                 <div className="text-left">
-                  <span className="font-semibold text-primary">AI Coach</span>
+                  <span className="font-semibold text-primary">AI coach</span>
                   <p className="text-xs text-muted-foreground">Pergunte qualquer coisa</p>
                 </div>
               </motion.button>
@@ -275,14 +298,24 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
             <ThemeToggle />
           </div>
            <div className="grid grid-cols-2 gap-2">
-             <motion.button
+             <LinkDeMenu
+               to="/profile"
                whileTap={{ scale: 0.98 }}
-               onClick={handleSettingsClick}
+               onClick={aoFecharEContinuar("/profile")}
                className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-muted transition-colors border border-transparent hover:border-border"
              >
                <Settings className="w-5 h-5 text-muted-foreground" />
                <span className="font-medium">Ajustes</span>
-             </motion.button>
+             </LinkDeMenu>
+             <LinkDeMenu
+               to="/profile#acessibilidade"
+               whileTap={{ scale: 0.98 }}
+               onClick={aoFecharEContinuar("/profile#acessibilidade")}
+               className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-muted transition-colors border border-transparent hover:border-border"
+             >
+               <Accessibility className="w-5 h-5 text-muted-foreground" />
+               <span className="font-medium">Acessibilidade</span>
+             </LinkDeMenu>
              <motion.button
                whileTap={{ scale: 0.98 }}
                onClick={handleSignOut}
@@ -295,5 +328,26 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
         </div>
       </DrawerContent>
     </Drawer>
+    <ConfirmDialog
+      open={confirmandoSaida}
+      onOpenChange={(aberto) => {
+        setConfirmandoSaida(aberto);
+        if (!aberto) guarda.registrarSaidaPendente(false);
+      }}
+      variant="warning"
+      title="Sair da conta agora?"
+      description="Há alterações que ainda não foram salvas. Se você sair, o que estava editando será perdido."
+      confirmText="Sair mesmo assim"
+      cancelText="Continuar aqui"
+      onConfirm={() => {
+        setConfirmandoSaida(false);
+        // Sair da conta desmonta a tela e redireciona: libera a guarda antes,
+        // senao o redirect para /auth seria barrado pela tela que esta saindo.
+        guarda.registrarSaidaPendente(true);
+        void sairAgora();
+      }}
+      onCancel={() => guarda.registrarSaidaPendente(false)}
+    />
+    </>
   );
 };

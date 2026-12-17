@@ -1,5 +1,5 @@
 /**
- * Motor puro do feed ao vivo da Guerra de Departamentos.
+ * Motor puro do feed ao vivo da Guerra de departamentos.
  *
  * O banco e a fonte de verdade dos dados; este modulo apenas normaliza a
  * resposta (que vem de um `jsonb`, portanto sem garantia de tipo) e deriva

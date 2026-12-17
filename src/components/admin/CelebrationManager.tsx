@@ -24,6 +24,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useCelebrations } from "@/hooks/useCelebrations";
+import { celebrationsService } from "@/services/celebrationsService";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
@@ -40,16 +42,39 @@ export function CelebrationManager() {
     is_public: true,
   });
 
+  const rascunhoSujo =
+    formData.title.trim() !== "" ||
+    formData.description.trim() !== "" ||
+    formData.celebration_date !== "";
+  const telemetria = useFormTelemetry("celebration_manager", {
+    dirty: rascunhoSujo,
+    ativo: isDialogOpen,
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    telemetria.iniciar("title");
     
-    createCelebration({
-      celebration_type: formData.celebration_type,
-      title: formData.title,
-      description: formData.description || undefined,
-      celebration_date: formData.celebration_date,
-      is_public: formData.is_public,
-    });
+    if (!formData.title.trim() || !formData.celebration_date) {
+      telemetria.falhou(!formData.title.trim() ? "title" : "celebration_date");
+      return;
+    }
+
+    createCelebration(
+      {
+        celebration_type: formData.celebration_type,
+        title: formData.title,
+        description: formData.description || undefined,
+        celebration_date: formData.celebration_date,
+        is_public: formData.is_public,
+        xp_reward: formData.xp_reward,
+        coin_reward: formData.coin_reward,
+      },
+      {
+        onSuccess: () => telemetria.enviado(),
+        onError: () => telemetria.falhou("title"),
+      },
+    );
     
     setIsDialogOpen(false);
     setFormData({
@@ -63,28 +88,22 @@ export function CelebrationManager() {
     });
   };
 
+  // Os tipos reais da tabela `celebrations` sao birthday | work_anniversary |
+  // milestone | custom; os mapas antigos usavam chaves que nunca existem no
+  // banco (anniversary/achievement/promotion) e deixavam o cartao sem cor,
+  // sem rotulo e sem emoji.
   const typeColors: Record<string, string> = {
     birthday: "bg-pink-500/10 text-pink-500",
-    anniversary: "bg-purple-500/10 text-purple-500",
-    achievement: "bg-yellow-500/10 text-yellow-500",
-    promotion: "bg-green-500/10 text-green-500",
+    work_anniversary: "bg-purple-500/10 text-purple-500",
+    milestone: "bg-warning/10 text-warning-strong",
     custom: "bg-blue-500/10 text-blue-500",
   };
 
   const typeLabels: Record<string, string> = {
     birthday: "Aniversário",
-    anniversary: "Tempo de Casa",
-    achievement: "Conquista",
-    promotion: "Promoção",
+    work_anniversary: "Tempo de Casa",
+    milestone: "Marco",
     custom: "Personalizado",
-  };
-
-  const typeIcons: Record<string, string> = {
-    birthday: "🎂",
-    anniversary: "🎉",
-    achievement: "🏆",
-    promotion: "⭐",
-    custom: "🎊",
   };
 
   if (isLoading) {
@@ -108,17 +127,21 @@ export function CelebrationManager() {
           <DialogTrigger asChild>
             <Button className="gap-2">
               <Plus className="w-4 h-4" />
-              Nova Celebração
+              Nova celebração
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Nova Celebração</DialogTitle>
+              <DialogTitle>Nova celebração</DialogTitle>
               <DialogDescription>
                 Crie uma celebração personalizada para reconhecer conquistas da equipe.
               </DialogDescription>
             </DialogHeader>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              onFocus={() => telemetria.iniciar("title")}
+              className="space-y-4"
+            >
               <div>
                 <Label htmlFor="title">Título</Label>
                 <Input
@@ -179,7 +202,7 @@ export function CelebrationManager() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="coins">Recompensa Coins</Label>
+                  <Label htmlFor="coins">Recompensa coins</Label>
                   <Input
                     id="coins"
                     type="number"
@@ -214,12 +237,12 @@ export function CelebrationManager() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {["birthday", "anniversary", "achievement", "promotion"].map((type) => {
+        {(["birthday", "work_anniversary", "milestone", "custom"] as const).map((type) => {
           const count = celebrations.filter((c) => c.celebration_type === type).length;
           return (
             <Card key={type} className="border-border/50">
               <CardContent className="p-4 text-center">
-                <div className="text-2xl mb-1">{typeIcons[type]}</div>
+                <div className="text-2xl mb-1">{celebrationsService.getCelebrationIcon(type)}</div>
                 <p className="text-2xl font-bold">{count}</p>
                 <p className="text-xs text-muted-foreground">{typeLabels[type]}</p>
               </CardContent>
@@ -236,7 +259,7 @@ export function CelebrationManager() {
             <p className="text-muted-foreground mb-4">As celebrações são geradas automaticamente ou você pode criar manualmente</p>
             <Button onClick={() => setIsDialogOpen(true)}>
               <Plus className="w-4 h-4 mr-2" />
-              Criar Celebração
+              Criar celebração
             </Button>
           </CardContent>
         </Card>
@@ -253,7 +276,7 @@ export function CelebrationManager() {
                 <CardHeader className="pb-2">
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="text-2xl">{typeIcons[celebration.celebration_type]}</div>
+                      <div className="text-2xl">{celebrationsService.getCelebrationIcon(celebration.celebration_type)}</div>
                       <div>
                         <CardTitle className="text-base">{celebration.title}</CardTitle>
                         <div className="flex gap-1 mt-1">
@@ -275,7 +298,7 @@ export function CelebrationManager() {
                   </div>
                   <div className="flex items-center gap-3 text-sm">
                     <span className="text-primary font-medium">{celebration.xp_reward} XP</span>
-                    <span className="text-yellow-500 font-medium">{celebration.coin_reward} Coins</span>
+                    <span className="text-warning-strong font-medium">{celebration.coin_reward} Coins</span>
                   </div>
                 </CardContent>
               </Card>

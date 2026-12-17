@@ -323,10 +323,15 @@ export default function ClimateDiagnostics() {
   );
 
   return (
-    <PageShell title="Diagnóstico de Clima">
+    <PageShell
+      title="Diagnóstico de clima"
+      subtitle="Resultados agregados e anônimos da pesquisa contínua de engajamento."
+      icon={<Gauge className="h-6 w-6" />}
+      hideHeader
+    >
       {isMobile ? (
         <MobilePageLayout
-          title="Diagnóstico de Clima"
+          title="Diagnóstico de clima"
           icon={Gauge}
           backPath="/engajamento"
           subtitle="Resultados agregados e anônimos"
@@ -335,12 +340,6 @@ export default function ClimateDiagnostics() {
         </MobilePageLayout>
       ) : (
         <div className="space-y-6">
-          <header>
-            <h1 className="text-2xl font-bold">Diagnóstico de Clima</h1>
-            <p className="text-sm text-muted-foreground">
-              Resultados agregados e anônimos da pesquisa contínua de engajamento.
-            </p>
-          </header>
           {content}
         </div>
       )}

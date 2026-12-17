@@ -26,6 +26,7 @@ import {
   type DeckDraft,
   type PairDraft,
 } from "@/lib/memoryDeckAuthoring";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const EMPTY_DRAFT: DeckDraft = { title: "", description: "", departmentId: null, isActive: true };
 
@@ -114,16 +115,16 @@ export default function MemoryDeckAdminPage() {
   return (
     <>
       <SEOHead
-        title="Baralhos do Jogo da Memória | Task Gifts"
-        description="Cadastre e edite os pares de cada baralho do Jogo da Memória por departamento."
+        title="Baralhos do jogo da memória | task gifts"
+        description="Cadastre e edite os pares de cada baralho do Jogo da memória por departamento."
       />
       <PageShell
-        title="Baralhos da Memória"
+        title="Baralhos da memória"
         subtitle="Crie pares de termo e correspondência para treinar conhecimento por departamento."
         icon={<Layers className="h-5 w-5" />}
         backFallback="/memoria"
       >
-        <SectionErrorBoundary sectionName="Baralhos da Memória">
+        <SectionErrorBoundary sectionName="Baralhos da memória">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <Card className="border-border/60 bg-card/70 backdrop-blur lg:col-span-1">
               <CardHeader className="flex flex-row items-center justify-between gap-2">
@@ -139,7 +140,12 @@ export default function MemoryDeckAdminPage() {
                     <Skeleton key={i} className="h-14 w-full rounded-lg" />
                   ))
                 ) : (decks ?? []).length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Nenhum baralho cadastrado ainda.</p>
+                  <EmptyState
+                    compact
+                    icon={Layers}
+                    title="Nenhum baralho ainda"
+                    description="Monte o primeiro baralho de memória para o time treinar."
+                  />
                 ) : (
                   (decks ?? []).map((deck) => (
                     <div
@@ -158,7 +164,7 @@ export default function MemoryDeckAdminPage() {
                         <span className="text-sm font-semibold text-foreground">{deck.title}</span>
                         <Badge
                           variant={deck.is_active ? "secondary" : "outline"}
-                          className="mt-1 text-[10px]"
+                          className="mt-1 text-caption"
                         >
                           {deck.is_active ? "Ativo" : "Inativo"}
                         </Badge>
@@ -192,7 +198,7 @@ export default function MemoryDeckAdminPage() {
                       id="deck-title"
                       value={draft.title}
                       onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
-                      placeholder="Ex.: Segurança do Trabalho"
+                      placeholder="Ex.: segurança do Trabalho"
                     />
                   </div>
                   <div className="flex items-center gap-3 pt-6">
@@ -234,7 +240,7 @@ export default function MemoryDeckAdminPage() {
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <Label>Pares ({validation.usablePairs} válidos)</Label>
+                    <span className="text-sm font-medium leading-none">Pares ({validation.usablePairs} válidos)</span>
                     <Button
                       size="sm"
                       variant="outline"
@@ -291,7 +297,7 @@ export default function MemoryDeckAdminPage() {
                   className="min-h-[44px] w-full sm:w-auto"
                 >
                   <Save className="mr-2 h-4 w-4" aria-hidden />
-                  {saveMutation.isPending ? "Salvando..." : "Salvar baralho"}
+                  {saveMutation.isPending ? "Salvando…" : "Salvar baralho"}
                 </Button>
               </CardContent>
             </Card>

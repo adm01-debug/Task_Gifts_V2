@@ -1,5 +1,5 @@
 /**
- * Relatório consolidado do Chefão (Hall da Fama + comparativo + metas).
+ * Relatório consolidado do Chefão (Hall da fama + comparativo + metas).
  *
  * Premissas explícitas:
  * - existe UM único conjunto de filtros (departamento, janela em dias, meta) e

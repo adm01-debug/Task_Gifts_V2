@@ -1,4 +1,55 @@
 project_id = "eidsaqymojyuhprobfpn"
 
-[functions.migrate-helper]
+# Producao roda PostgreSQL 17.6. Fixar a major aqui evita que `supabase start`
+# suba em PG15 (default de CLIs antigas) e faca a migration 20261228150000
+# falhar em `REVOKE ... MAINTAIN`, que so existe a partir do PG17.
+[db]
+major_version = 17
+
+[functions.passkey-auth]
+verify_jwt = false
+
+[functions.push-public-key]
+verify_jwt = false
+
+[functions.push-outbox-dispatcher]
+verify_jwt = false
+
+[functions.security-weekly-digest]
+verify_jwt = false
+
+[functions.burn-rate-monitor]
+verify_jwt = false
+
+[functions.error-budget-monitor]
+verify_jwt = false
+
+[functions.webhook-health-monitor]
+verify_jwt = false
+
+[functions.dispatch-critical-alert]
+verify_jwt = false
+
+[functions.zapp-mensagens]
+# Auth própria dentro da função (sessão + papel admin/manager ou segredo interno do cron).
+# `false` de proposito: o gateway exige `Authorization` antes de a função rodar e o job
+# `zapp-mensagens-pendentes-5min` manda so `x-internal-secret` — com `true` o cron levava
+# 401 do gateway (`UNAUTHORIZED_NO_AUTH_HEADER`) a cada 5 minutos, sem nunca chegar em
+# `notificarPendentes`. Todas as funcoes chamadas por cron usam `false` pelo mesmo motivo.
+verify_jwt = false
+
+[functions.zapp-mensagens-canal]
+# Linha de base do canal de envio do Zapp (`external-send-message`) dentro deste
+# projeto, para o aviso ao colaborador nao depender da linha de base do repo do
+# Zapp. Auth propria dentro da funcao (`x-cron-secret` = EXTERNAL_SEND_SECRET da
+# instancia, ou cadastro por sistema em `external_project_keys`). `false` porque
+# quem chama e o cron/servidor, sem sessao de usuario no gateway.
+verify_jwt = false
+
+[functions.tarefa-eventos]
+# Porta dos eventos `tarefa.*` do kit promo-tarefas (DD-88). Auth propria dentro da
+# funcao: `x-internal-secret` (TAREFA_EVENTOS_SECRET) para o sistema dono da tarefa,
+# ou sessao de admin/manager para reprocesso manual. `false` pelo mesmo motivo das
+# demais funcoes chamadas por servidor: o gateway exige `Authorization` antes de a
+# funcao rodar.
 verify_jwt = false

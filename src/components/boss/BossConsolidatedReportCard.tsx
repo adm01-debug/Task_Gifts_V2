@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { Download, FileText, Loader2 } from "lucide-react";
+import { Download, FileText } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ import {
   resolveDepartmentName,
 } from "@/lib/bossReport";
 import { cn } from "@/lib/utils";
+import { Spinner } from "@/components/ui/spinner";
 
 const WINDOWS = [
   { value: "30", label: "Últimos 30 dias" },
@@ -41,7 +42,7 @@ export interface BossConsolidatedReportCardProps {
 }
 
 /**
- * Relatório único com Hall da Fama, tendência, comparativo e metas — todos
+ * Relatório único com Hall da fama, tendência, comparativo e metas — todos
  * sob o MESMO conjunto de filtros, exportável em CSV e PDF.
  */
 export function BossConsolidatedReportCard({
@@ -150,7 +151,7 @@ export function BossConsolidatedReportCard({
           </Button>
           <Button size="sm" onClick={handlePdf} disabled={history.concluded === 0 || exportingPdf}>
             {exportingPdf ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Spinner className="h-4 w-4" />
             ) : (
               <FileText className="mr-2 h-4 w-4" />
             )}
@@ -175,7 +176,7 @@ export function BossConsolidatedReportCard({
             <div className="space-y-2 text-sm">
               <p className="font-medium">Seções incluídas</p>
               <ul className="space-y-1 text-muted-foreground">
-                <li>1. Resumo do Hall da Fama — {history.concluded} batalha(s)</li>
+                <li>1. Resumo do Hall da fama — {history.concluded} batalha(s)</li>
                 <li>2. Tendência mensal — {report.trend.points.length} mês(es)</li>
                 <li>3. Comparativo entre departamentos — {comparison.rows.length} área(s)</li>
                 <li>4. Metas de aproveitamento — meta de {pct(meta.target)}%</li>

@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useState } from "react";
 import { motion } from "framer-motion";
 import { 
   Accessibility, 
@@ -6,8 +6,11 @@ import {
   Type, 
   Sparkles, 
   MousePointer2,
-  Volume2,
-  RotateCcw
+  Vibrate,
+  RotateCcw,
+  Hand,
+  Keyboard,
+  Megaphone
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
@@ -22,6 +25,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAccessibility } from "./AccessibilityProvider";
+import { lerPreferenciasDeApoio, salvarPreferenciaDeApoio } from "@/lib/gestosDoApp";
 import { cn } from "@/lib/utils";
 
 interface AccessibilitySettingsProps {
@@ -35,6 +39,13 @@ export const AccessibilitySettings = memo(function AccessibilitySettings({
   className,
 }: AccessibilitySettingsProps) {
   const { settings, updateSetting, toggleSetting, resetSettings } = useAccessibility();
+  const [apoio, setApoio] = useState(() => lerPreferenciasDeApoio());
+
+  const alternarApoio = (chave: keyof typeof apoio) => {
+    const valor = !apoio[chave];
+    salvarPreferenciaDeApoio(chave, valor);
+    setApoio((anterior) => ({ ...anterior, [chave]: valor }));
+  };
 
   const settingsGroups = [
     {
@@ -59,6 +70,13 @@ export const AccessibilitySettings = memo(function AccessibilitySettings({
           label: "Alto contraste",
           description: "Aumenta o contraste entre cores",
           icon: <Eye className="h-4 w-4" />,
+          type: "toggle" as const,
+        },
+        {
+          id: "screenReaderMode",
+          label: "Modo leitor de tela",
+          description: "Mostra na tela os rótulos que hoje só o leitor de tela anuncia e pausa animações decorativas",
+          icon: <Megaphone className="h-4 w-4" />,
           type: "toggle" as const,
         },
         {
@@ -87,10 +105,24 @@ export const AccessibilitySettings = memo(function AccessibilitySettings({
           type: "toggle" as const,
         },
         {
-          id: "screenReaderMode",
-          label: "Modo leitor de tela",
-          description: "Otimiza para leitores de tela",
-          icon: <Volume2 className="h-4 w-4" />,
+          id: "hapticsEnabled",
+          label: "Vibração",
+          description: "Vibra em ações importantes (só em aparelhos com suporte)",
+          icon: <Vibrate className="h-4 w-4" />,
+          type: "toggle" as const,
+        },
+        {
+          id: "gestosDeVoltar",
+          label: "Deslizar para voltar",
+          description: "Deslize da borda esquerda para voltar de tela (o botão Voltar continua sempre disponível)",
+          icon: <Hand className="h-4 w-4" />,
+          type: "toggle" as const,
+        },
+        {
+          id: "atalhosDeTeclado",
+          label: "Atalhos de teclado",
+          description: "Teclas G + letra e ? para navegar. Desligue se usa ditado por voz ou teclado adaptado",
+          icon: <Keyboard className="h-4 w-4" />,
           type: "toggle" as const,
         },
       ],
@@ -115,7 +147,12 @@ export const AccessibilitySettings = memo(function AccessibilitySettings({
           <Button
             variant="ghost"
             size="sm"
-            onClick={resetSettings}
+            onClick={() => {
+              resetSettings();
+              salvarPreferenciaDeApoio("gestosDeVoltar", true);
+              salvarPreferenciaDeApoio("atalhosDeTeclado", true);
+              setApoio(lerPreferenciasDeApoio());
+            }}
             className="gap-2"
           >
             <RotateCcw className="h-4 w-4" />
@@ -160,7 +197,15 @@ export const AccessibilitySettings = memo(function AccessibilitySettings({
                       </div>
                     </div>
 
-                    {item.type === "toggle" && (
+                    {item.type === "toggle" && item.id in apoio && (
+                      <Switch
+                        id={item.id}
+                        checked={apoio[item.id as keyof typeof apoio]}
+                        onCheckedChange={() => alternarApoio(item.id as keyof typeof apoio)}
+                      />
+                    )}
+
+                    {item.type === "toggle" && !(item.id in apoio) && (
                       <Switch
                         id={item.id}
                         checked={settings[item.id as keyof typeof settings] as boolean}

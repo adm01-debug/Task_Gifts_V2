@@ -45,7 +45,8 @@ export const XPBar: Story = {
         <span className="text-sm text-muted-foreground">2,450 / 3,000 XP</span>
       </div>
       <div className="relative">
-        <Progress value={82} className="h-4" />
+        <Progress
+            aria-label="Exemplo de progresso" value={82} className="h-4" />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer" />
       </div>
       <p className="text-xs text-muted-foreground text-center">
@@ -66,7 +67,8 @@ export const QuestProgress: Story = {
           </div>
           <span className="text-sm font-semibold">3/5</span>
         </div>
-        <Progress value={60} className="h-2" />
+        <Progress
+            aria-label="Exemplo de barra de progresso" value={60} className="h-2" />
       </div>
       
       <div className="space-y-2">
@@ -77,7 +79,8 @@ export const QuestProgress: Story = {
           </div>
           <span className="text-sm font-semibold">1.5h/2h</span>
         </div>
-        <Progress value={75} className="h-2" />
+        <Progress
+            aria-label="Exemplo de barra de progresso" value={75} className="h-2" />
       </div>
       
       <div className="space-y-2">
@@ -88,7 +91,8 @@ export const QuestProgress: Story = {
           </div>
           <span className="text-sm font-semibold text-success">✓ Completo</span>
         </div>
-        <Progress value={100} className="h-2 [&>div]:bg-success" />
+        <Progress
+            aria-label="Progresso: ✓ Completo" value={100} className="h-2 [&>div]:bg-success" />
       </div>
     </div>
   ),
@@ -108,7 +112,8 @@ export const TrailProgress: Story = {
       </div>
       
       <div className="space-y-2">
-        <Progress value={67} className="h-3" />
+        <Progress
+            aria-label="Progresso: Trilha de Liderança" value={67} className="h-3" />
         <div className="flex justify-between text-xs text-muted-foreground">
           <span>67% concluído</span>
           <span className="text-xp font-medium">+800 XP disponíveis</span>
@@ -134,23 +139,28 @@ export const ProgressSizes: Story = {
     <div className="w-[300px] space-y-6">
       <div className="space-y-2">
         <span className="text-sm text-muted-foreground">Extra Small (h-1)</span>
-        <Progress value={70} className="h-1" />
+        <Progress
+            aria-label="Progresso: Trilha de Liderança" value={70} className="h-1" />
       </div>
       <div className="space-y-2">
         <span className="text-sm text-muted-foreground">Small (h-2)</span>
-        <Progress value={70} className="h-2" />
+        <Progress
+            aria-label="Progresso: Trilha de Liderança" value={70} className="h-2" />
       </div>
       <div className="space-y-2">
         <span className="text-sm text-muted-foreground">Medium (h-3)</span>
-        <Progress value={70} className="h-3" />
+        <Progress
+            aria-label="Exemplo de barra de progresso" value={70} className="h-3" />
       </div>
       <div className="space-y-2">
         <span className="text-sm text-muted-foreground">Large (h-4)</span>
-        <Progress value={70} className="h-4" />
+        <Progress
+            aria-label="Exemplo de barra de progresso" value={70} className="h-4" />
       </div>
       <div className="space-y-2">
         <span className="text-sm text-muted-foreground">Extra Large (h-6)</span>
-        <Progress value={70} className="h-6" />
+        <Progress
+            aria-label="Exemplo de barra de progresso" value={70} className="h-6" />
       </div>
     </div>
   ),
@@ -161,23 +171,28 @@ export const ColorVariants: Story = {
     <div className="w-[300px] space-y-4">
       <div className="space-y-1">
         <span className="text-sm">Default (Primary)</span>
-        <Progress value={60} className="h-3" />
+        <Progress
+            aria-label="Progresso: Default (Primary)" value={60} className="h-3" />
       </div>
       <div className="space-y-1">
         <span className="text-sm">Success</span>
-        <Progress value={100} className="h-3 [&>div]:bg-success" />
+        <Progress
+            aria-label="Progresso: Success" value={100} className="h-3 [&>div]:bg-success" />
       </div>
       <div className="space-y-1">
         <span className="text-sm">Warning</span>
-        <Progress value={40} className="h-3 [&>div]:bg-warning" />
+        <Progress
+            aria-label="Progresso: Warning" value={40} className="h-3 [&>div]:bg-warning" />
       </div>
       <div className="space-y-1">
         <span className="text-sm">Destructive</span>
-        <Progress value={20} className="h-3 [&>div]:bg-destructive" />
+        <Progress
+            aria-label="Progresso: Destructive" value={20} className="h-3 [&>div]:bg-destructive" />
       </div>
       <div className="space-y-1">
         <span className="text-sm">XP Gradient</span>
-        <Progress value={80} className="h-3 [&>div]:bg-gradient-to-r [&>div]:from-xp [&>div]:to-primary" />
+        <Progress
+            aria-label="Progresso: XP Gradient" value={80} className="h-3 [&>div]:bg-gradient-to-r [&>div]:from-xp [&>div]:to-primary" />
       </div>
     </div>
   ),

@@ -1,5 +1,5 @@
 /**
- * Motor puro das **recompensas de coleção** do Álbum de Cartas.
+ * Motor puro das **recompensas de coleção** do Álbum de cartas.
  *
  * Espelha exatamente a RPC `claim_card_set_reward` (`SECURITY DEFINER`),
  * permitindo simular centenas de cenários sem tocar no banco.

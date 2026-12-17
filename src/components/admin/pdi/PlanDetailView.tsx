@@ -23,12 +23,13 @@ import {
 } from "@/hooks/useDevelopmentPlans";
 import { ACTION_TYPES, PRIORITY_COLORS } from "@/services/developmentPlanService";
 import { format } from "date-fns";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "bg-gray-100 text-gray-700",
   active: "bg-blue-100 text-blue-700",
-  completed: "bg-green-100 text-green-700",
-  cancelled: "bg-red-100 text-red-700",
+  completed: "bg-success/10 text-success",
+  cancelled: "bg-destructive/10 text-destructive",
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -57,7 +58,7 @@ export function PlanDetailView({ planId, profiles }: PlanDetailViewProps) {
   const updatePlan = useUpdateDevelopmentPlan();
 
   if (isLoading || !plan) {
-    return <div className="text-center py-8">Carregando...</div>;
+    return <div className="text-center py-8">Carregando…</div>;
   }
 
   const profile = profiles.find((p) => p.id === plan.user_id);
@@ -82,10 +83,11 @@ export function PlanDetailView({ planId, profiles }: PlanDetailViewProps) {
               </Avatar>
               <div className="flex-1">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium">Progresso Geral</span>
+                  <span className="text-sm font-medium">Progresso geral</span>
                   <span className="text-sm text-muted-foreground">{completedActions}/{totalActions} ações</span>
                 </div>
-                <Progress value={progressPercent} />
+                <Progress
+            aria-label="Progresso geral do plano de desenvolvimento" value={progressPercent} />
               </div>
               <div className="text-right">
                 <p className="text-2xl font-bold">{progressPercent}%</p>
@@ -96,12 +98,12 @@ export function PlanDetailView({ planId, profiles }: PlanDetailViewProps) {
         </Card>
 
         <div className="flex items-center gap-2">
-          <Label className="min-w-fit">Status:</Label>
+          <Label htmlFor="plan-detail-view-1" className="min-w-fit">Status:</Label>
           <Select
             value={plan.status}
             onValueChange={(status) => updatePlan.mutate({ id: planId, status: status as "draft" | "active" | "completed" | "cancelled" })}
           >
-            <SelectTrigger className="w-[150px]"><SelectValue /></SelectTrigger>
+            <SelectTrigger id="plan-detail-view-1" className="w-[150px]"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="draft">Rascunho</SelectItem>
               <SelectItem value="active">Ativo</SelectItem>
@@ -123,10 +125,15 @@ export function PlanDetailInline({ planId }: { planId: string }) {
   const createAction = useCreatePlanAction();
   const updateAction = useUpdatePlanAction();
   const deleteAction = useDeletePlanAction();
+  // Etapa 120: a lixeira so aparecia no hover (invisivel no toque); agora confirma antes.
+  const [excluirAcao, setExcluirAcao] = useState<{ id: string; titulo: string } | null>(null);
 
   const [newAction, setNewAction] = useState({
-    title: "", description: "", action_type: "learning", priority: "medium", due_date: "",
+    title: "", description: "", action_type: "learning", priority: "medium", due_date: "", competency_id: "",
   });
+  // O PDI ja lia `competency_id` da acao (gargalos no 1:1 e no radar), mas o formulario
+  // nao oferecia escolher a competencia: toda acao nascia sem vinculo.
+  const { data: competencias = [] } = useCompetencies();
 
   const handleAddAction = async () => {
     if (!newAction.title) return;
@@ -137,12 +144,13 @@ export function PlanDetailInline({ planId }: { planId: string }) {
       action_type: newAction.action_type,
       priority: newAction.priority,
       due_date: newAction.due_date || undefined,
+      competency_id: newAction.competency_id || undefined,
     });
-    setNewAction({ title: "", description: "", action_type: "learning", priority: "medium", due_date: "" });
+    setNewAction({ title: "", description: "", action_type: "learning", priority: "medium", due_date: "", competency_id: "" });
     setShowAddAction(false);
   };
 
-  if (isLoading) return <div className="mt-4 text-center text-muted-foreground">Carregando...</div>;
+  if (isLoading) return <div className="mt-4 text-center text-muted-foreground">Carregando…</div>;
 
   return (
     <div className="mt-4 pt-4 border-t border-border/50 space-y-4">
@@ -179,6 +187,20 @@ export function PlanDetailInline({ planId }: { planId: string }) {
               </Select>
               <Input type="date" value={newAction.due_date} onChange={(e) => setNewAction({ ...newAction, due_date: e.target.value })} />
             </div>
+            <Select
+              value={newAction.competency_id || "nenhuma"}
+              onValueChange={(v) => setNewAction({ ...newAction, competency_id: v === "nenhuma" ? "" : v })}
+            >
+              <SelectTrigger aria-label="Competência que esta ação desenvolve">
+                <SelectValue placeholder="Competência (opcional)" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="nenhuma">Sem competência vinculada</SelectItem>
+                {competencias.filter((c) => c.is_active).map((c) => (
+                  <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <div className="flex justify-end gap-2">
               <Button size="sm" variant="ghost" onClick={() => setShowAddAction(false)}>Cancelar</Button>
               <Button size="sm" onClick={handleAddAction} disabled={!newAction.title}>Adicionar</Button>
@@ -195,22 +217,41 @@ export function PlanDetailInline({ planId }: { planId: string }) {
           return (
             <div key={action.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 transition-colors group">
               <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0"
+                aria-label={action.status === "completed" ? "Reabrir ação" : "Concluir ação"}
                 onClick={() => updateAction.mutate({ id: action.id, status: action.status === "completed" ? "pending" : "completed" })}>
-                <StatusIcon className={`w-4 h-4 ${action.status === "completed" ? "text-green-500" : "text-muted-foreground"}`} />
+                <StatusIcon className={`w-4 h-4 ${action.status === "completed" ? "text-success" : "text-muted-foreground"}`} />
               </Button>
               <span className="text-sm">{typeInfo.icon}</span>
               <div className="flex-1 min-w-0">
                 <p className={`text-sm font-medium truncate ${action.status === "completed" ? "line-through text-muted-foreground" : ""}`}>{action.title}</p>
+                {action.competencies?.name && (
+                  <p className="text-xs text-muted-foreground truncate">Competência: {action.competencies.name}</p>
+                )}
                 {action.due_date && <p className="text-xs text-muted-foreground">{format(new Date(action.due_date), "dd/MM/yyyy")}</p>}
               </div>
               <Badge className={`text-xs ${PRIORITY_COLORS[action.priority]}`}>{action.priority}</Badge>
-              <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover:opacity-100" onClick={() => deleteAction.mutate(action.id)}>
+              <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100" aria-label="Excluir ação" onClick={() => setExcluirAcao({ id: action.id, titulo: action.title })}>
                 <Trash2 className="w-3 h-3 text-destructive" />
               </Button>
             </div>
           );
         })}
       </div>
+      <ConfirmDialog
+        open={!!excluirAcao}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirAcao(null); }}
+        variant="danger"
+        title={`Excluir a ação "${excluirAcao?.titulo ?? ""}"?`}
+        description="A ação some do plano de desenvolvimento. Se ela já foi concluída, o histórico de progresso não mostra mais esse item."
+        confirmText="Excluir ação"
+        cancelText="Manter"
+        loading={deleteAction.isPending}
+        onConfirm={() => {
+          if (!excluirAcao) return;
+          deleteAction.mutate(excluirAcao.id, { onSettled: () => setExcluirAcao(null) });
+        }}
+        onCancel={() => setExcluirAcao(null)}
+      />
     </div>
   );
 }

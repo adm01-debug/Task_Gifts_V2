@@ -1,5 +1,5 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, BookOpen, ShieldAlert, Wrench, LifeBuoy, ClipboardList, ExternalLink, CheckCircle2, Loader2, Download, Filter } from "lucide-react";
+import { BookOpen, ShieldAlert, Wrench, LifeBuoy, ClipboardList, ExternalLink, CheckCircle2, Download, Filter } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -10,11 +10,16 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getRunbook, type RunbookStep } from "@/lib/runbooks";
+import { BackLink } from "@/components/navigation/BackLink";
+import { formatDate } from "@/lib/format";
+import { Spinner } from "@/components/ui/spinner";
+import { SkeletonList } from "@/components/ui/skeleton";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 const SEV_STYLE: Record<string, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
-  high: "bg-orange-500/15 text-orange-600 border-orange-500/30",
-  warning: "bg-amber-500/15 text-amber-600 border-amber-500/30",
+  high: "bg-warning/10 text-warning-strong border-warning/40",
+  warning: "bg-warning/10 text-warning-strong border-warning/40",
 };
 
 const PHASE_LABEL: Record<string, string> = {
@@ -27,8 +32,8 @@ const PHASE_LABEL: Record<string, string> = {
 
 const PHASE_COLOR: Record<string, string> = {
   diagnose: "bg-primary/15 text-primary border-primary/30",
-  mitigate: "bg-orange-500/15 text-orange-600 border-orange-500/30",
-  recover: "bg-emerald-500/15 text-emerald-600 border-emerald-500/30",
+  mitigate: "bg-warning/10 text-warning-strong border-warning/40",
+  recover: "bg-success/10 text-success border-success/40",
   postmortem: "bg-violet-500/15 text-violet-600 border-violet-500/30",
   note: "bg-muted text-muted-foreground border-border",
 };
@@ -75,7 +80,7 @@ function StepList({
                   className="shrink-0"
                 >
                   {loggingKey === `${phase}:${i + 1}` ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <Spinner className="w-3.5 h-3.5" />
                   ) : (
                     <><CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Registrar</>
                   )}
@@ -154,13 +159,13 @@ export default function Runbook() {
   };
 
   const filtered = useMemo(
-    () => (phaseFilter === "all" ? timeline : timeline.filter((t: any) => t.phase === phaseFilter)),
+    () => (phaseFilter === "all" ? timeline : timeline.filter((t) => t.phase === phaseFilter)),
     [timeline, phaseFilter]
   );
 
   const exportCSV = () => {
     const rows = [["created_at", "phase", "step_index", "step_title", "notes", "alert_id"]];
-    filtered.forEach((t: any) => {
+    filtered.forEach((t) => {
       rows.push([
         new Date(t.created_at).toISOString(),
         t.phase,
@@ -183,9 +188,7 @@ export default function Runbook() {
   if (!rb) {
     return (
       <div className="container mx-auto p-6 max-w-3xl">
-        <Link to="/admin/security-runbook" className="text-sm text-muted-foreground inline-flex items-center gap-1 hover:underline">
-          <ArrowLeft className="w-4 h-4" /> Security Runbook
-        </Link>
+        <BackLink to="/admin/security-runbook" label="Security runbook" />
         <Card className="mt-4">
           <CardContent className="p-8 text-center space-y-3">
             <BookOpen className="w-10 h-10 mx-auto text-muted-foreground" />
@@ -198,12 +201,10 @@ export default function Runbook() {
   }
 
   return (
-    <div className="container mx-auto p-6 max-w-5xl space-y-6">
+    <PageContainer className="p-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link to="/admin/security-runbook" className="text-sm text-muted-foreground inline-flex items-center gap-1 hover:underline">
-            <ArrowLeft className="w-4 h-4" /> Voltar
-          </Link>
+          <BackLink to="/admin/security-runbook" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
             <BookOpen className="w-7 h-7 text-primary" /> {rb.title}
           </h1>
@@ -232,8 +233,8 @@ export default function Runbook() {
       )}
 
       <StepList steps={rb.diagnose} icon={<ShieldAlert className="w-4 h-4 text-primary" />} title="1. Diagnosticar" phase="diagnose" onLog={handleLogStep} loggingKey={logging} disabled={logStep.isPending} />
-      <StepList steps={rb.mitigate} icon={<Wrench className="w-4 h-4 text-orange-500" />} title="2. Mitigar" phase="mitigate" onLog={handleLogStep} loggingKey={logging} disabled={logStep.isPending} />
-      <StepList steps={rb.recover} icon={<LifeBuoy className="w-4 h-4 text-emerald-500" />} title="3. Recuperar" phase="recover" onLog={handleLogStep} loggingKey={logging} disabled={logStep.isPending} />
+      <StepList steps={rb.mitigate} icon={<Wrench className="w-4 h-4 text-warning-strong" />} title="2. Mitigar" phase="mitigate" onLog={handleLogStep} loggingKey={logging} disabled={logStep.isPending} />
+      <StepList steps={rb.recover} icon={<LifeBuoy className="w-4 h-4 text-success" />} title="3. Recuperar" phase="recover" onLog={handleLogStep} loggingKey={logging} disabled={logStep.isPending} />
 
       <Card>
         <CardHeader className="pb-2">
@@ -279,19 +280,21 @@ export default function Runbook() {
               className="flex-1"
             />
             <Button onClick={handleAddNote} disabled={!note.trim() || logStep.isPending} className="sm:self-end">
-              {logging === "note" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Adicionar nota"}
+              {logging === "note" ? <Spinner className="w-3.5 h-3.5" /> : "Adicionar nota"}
             </Button>
           </div>
 
           {isLoading ? (
-            <div className="text-sm text-muted-foreground text-center py-6">Carregando timeline…</div>
+            <div aria-busy="true" aria-label="Carregando linha do tempo">
+              <SkeletonList items={4} />
+            </div>
           ) : filtered.length === 0 ? (
             <div className="text-sm text-muted-foreground text-center py-6">
               Nenhuma etapa registrada ainda. Clique em <strong>Registrar</strong> nas etapas acima para começar a trilha auditável.
             </div>
           ) : (
             <ol className="relative border-l-2 border-border pl-4 space-y-3">
-              {filtered.map((t: any) => (
+              {filtered.map((t) => (
                 <li key={t.id} className="relative">
                   <span className="absolute -left-[22px] top-1.5 w-3 h-3 rounded-full bg-primary ring-2 ring-background" />
                   <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -299,9 +302,9 @@ export default function Runbook() {
                     {t.step_index != null && (
                       <span className="text-muted-foreground">Etapa #{t.step_index}</span>
                     )}
-                    <span className="text-muted-foreground">{new Date(t.created_at).toLocaleString()}</span>
+                    <span className="text-muted-foreground">{formatDate(t.created_at, "datetime")}</span>
                     {!alertId && t.alert_id && (
-                      <code className="text-[10px] text-muted-foreground">alerta {t.alert_id.slice(0, 8)}…</code>
+                      <code className="text-caption text-muted-foreground">alerta {t.alert_id.slice(0, 8)}…</code>
                     )}
                   </div>
                   {t.step_title && <div className="text-sm font-medium mt-0.5">{t.step_title}</div>}
@@ -325,6 +328,6 @@ export default function Runbook() {
           ))}
         </CardContent>
       </Card>
-    </div>
+    </PageContainer>
   );
 }

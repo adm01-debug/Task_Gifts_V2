@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Loader2, ShieldQuestion } from "lucide-react";
+import { ShieldQuestion } from "lucide-react";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -15,6 +15,7 @@ import { useBoardChallenge, useResolveBoardChallenge } from "@/hooks/useBoardTra
 import { BOARD_CHALLENGE_MAX_ATTEMPTS, buildChallengeDedupeKey } from "@/lib/boardChallenge";
 import { getErrorMessage } from "@/lib/errorMessages";
 import { cn } from "@/lib/utils";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface BoardChallengeDialogProps {
   open: boolean;
@@ -136,7 +137,7 @@ export function BoardChallengeDialog({
           disabled={!selected || resolve.isPending}
           className="w-full"
         >
-          {resolve.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />}
+          {resolve.isPending && <Spinner className="h-4 w-4" aria-hidden />}
           Confirmar resposta
         </Button>
       </DialogContent>

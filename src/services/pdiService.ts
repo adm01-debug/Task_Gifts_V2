@@ -56,7 +56,7 @@ export const pdiService = {
   async createTemplate(template: Omit<PDITemplate, 'id' | 'created_at'>): Promise<PDITemplate> {
     const { data, error } = await supabase.from('pdi_templates').insert(template).select().maybeSingle();
     if (error) { logger.error('Failed to create template', 'PDIService', error); throw error; }
-    if (!data) throw new Error('Failed to create template');
+    if (!data) throw new Error("Não foi possível criar o modelo.");
     return data as unknown as PDITemplate;
   },
 
@@ -69,7 +69,7 @@ export const pdiService = {
   async addMentor(mentor: Omit<PDIMentor, 'id' | 'created_at'>): Promise<PDIMentor> {
     const { data, error } = await supabase.from('pdi_mentors').insert(mentor).select().maybeSingle();
     if (error) { logger.error('Failed to add mentor', 'PDIService', error); throw error; }
-    if (!data) throw new Error('Failed to add mentor');
+    if (!data) throw new Error("Não foi possível adicionar o mentor.");
     return data as unknown as PDIMentor;
   },
 
@@ -87,13 +87,57 @@ export const pdiService = {
   async createCheckin(checkin: Omit<PDICheckin, 'id' | 'created_at'>): Promise<PDICheckin> {
     const { data, error } = await supabase.from('pdi_checkins').insert(checkin).select().maybeSingle();
     if (error) { logger.error('Failed to create checkin', 'PDIService', error); throw error; }
-    if (!data) throw new Error('Failed to create checkin');
+    if (!data) throw new Error("Não foi possível criar o check-in.");
     return data as unknown as PDICheckin;
+  },
+
+  // --- Alertas de PDI (dados minimos) ---
+  async getActivePlansForAlerts(): Promise<Array<{
+    id: string;
+    title: string;
+    target_date: string | null;
+    status: string;
+    user_id: string;
+  }>> {
+    const { data, error } = await supabase
+      .from("development_plans")
+      .select("id, title, target_date, status, user_id")
+      .in("status", ["active", "in_progress"])
+      .order("target_date", { ascending: true });
+    if (error) throw error;
+    return data ?? [];
+  },
+
+  async getOverdueActions(nowIso: string): Promise<Array<{
+    id: string;
+    title: string;
+    due_date: string | null;
+    status: string;
+    plan_id: string;
+  }>> {
+    const { data, error } = await supabase
+      .from("development_plan_actions")
+      .select("id, title, due_date, status, plan_id")
+      .in("status", ["pending", "in_progress"])
+      .lt("due_date", nowIso)
+      .limit(20);
+    if (error) throw error;
+    return data ?? [];
+  },
+
+  async getPlanOwners(planIds: string[]): Promise<Array<{ id: string; user_id: string }>> {
+    if (planIds.length === 0) return [];
+    const { data, error } = await supabase
+      .from("development_plans")
+      .select("id, user_id")
+      .in("id", planIds);
+    if (error) throw error;
+    return data ?? [];
   },
 
   async applyTemplate(planId: string, templateId: string): Promise<void> {
     const template = await this.getTemplateById(templateId);
-    if (!template) throw new Error('Template not found');
+    if (!template) throw new Error('Template não encontrado.');
     
     const actions = template.actions_template.map((action, index) => ({
       plan_id: planId,

@@ -26,23 +26,23 @@ const routeSEOConfig: Record<string, PageSEOConfig> = {
     description: 'Veja todas as suas conquistas desbloqueadas e descubra novas metas para alcançar.',
     keywords: ['conquistas', 'achievements', 'badges', 'medalhas', 'recompensas'],
   },
-  '/metas': {
+  '/goals': {
     title: 'Metas',
     description: 'Gerencie suas metas individuais e acompanhe o progresso dos resultados-chave.',
     keywords: ['metas', 'OKR', 'objetivos', 'resultados-chave', 'goals'],
   },
-  '/ligas': {
+  '/leagues': {
     title: 'Ligas',
     description: 'Compete nas ligas semanais e suba no ranking para ganhar bônus de XP.',
     keywords: ['ligas', 'competição', 'ranking', 'semanal', 'XP bonus'],
   },
   '/trails': {
-    title: 'Trilhas de Aprendizado',
+    title: 'Trilhas de aprendizado',
     description: 'Explore trilhas de aprendizado e desenvolva novas habilidades com gamificação.',
     keywords: ['trilhas', 'aprendizado', 'cursos', 'módulos', 'certificações'],
   },
   '/quiz': {
-    title: 'Quiz Diário',
+    title: 'Quiz diário',
     description: 'Teste seus conhecimentos no quiz diário e ganhe XP e moedas.',
     keywords: ['quiz', 'perguntas', 'conhecimento', 'diário', 'XP'],
   },
@@ -51,7 +51,7 @@ const routeSEOConfig: Record<string, PageSEOConfig> = {
     description: 'Troque suas moedas por itens exclusivos e recompensas na loja virtual.',
     keywords: ['loja', 'shop', 'moedas', 'recompensas', 'itens'],
   },
-  '/perfil': {
+  '/profile': {
     title: 'Perfil',
     description: 'Visualize e edite seu perfil, avatar e configurações pessoais.',
     keywords: ['perfil', 'avatar', 'configurações', 'conta'],
@@ -67,11 +67,11 @@ const routeSEOConfig: Record<string, PageSEOConfig> = {
     keywords: ['estatísticas', 'analytics', 'performance', 'histórico', 'dados'],
   },
   '/feed': {
-    title: 'Feed Social',
+    title: 'Feed social',
     description: 'Acompanhe as atividades e conquistas da sua equipe em tempo real.',
     keywords: ['feed', 'social', 'equipe', 'atividades', 'comunidade'],
   },
-  '/comunicados': {
+  '/announcements': {
     title: 'Comunicados',
     description: 'Leia os comunicados e novidades importantes da empresa.',
     keywords: ['comunicados', 'anúncios', 'notícias', 'empresa'],
@@ -86,7 +86,7 @@ const routeSEOConfig: Record<string, PageSEOConfig> = {
     description: 'Realize check-ins 1:1 com seu gestor para alinhamento e feedback.',
     keywords: ['checkins', '1:1', 'feedback', 'gestor', 'alinhamento'],
   },
-  '/pesquisas': {
+  '/surveys': {
     title: 'Pesquisas',
     description: 'Responda pesquisas de clima e eNPS para melhorar o ambiente de trabalho.',
     keywords: ['pesquisas', 'clima', 'eNPS', 'feedback', 'satisfação'],
@@ -138,23 +138,9 @@ export function useSEO() {
 }
 
 /**
- * Generate canonical URL for current page
+ * O canonical por rota e o controle de `noindex` não moram aqui:
+ * `src/components/SEOHead.tsx` é a fonte única (BASE_URL real de produção e
+ * `noindex` padrão). Os antigos `useCanonicalUrl` (base `taskgifts.app`, domínio
+ * que não serve o app) e `useShouldIndex` nunca tiveram chamador e foram removidos
+ * para não gerar canonical errado se alguém os ligasse.
  */
-export function useCanonicalUrl(baseUrl = 'https://taskgifts.app') {
-  const location = useLocation();
-  return useMemo(() => `${baseUrl}${location.pathname}`, [baseUrl, location.pathname]);
-}
-
-/**
- * Check if current page should be indexed
- */
-export function useShouldIndex() {
-  const location = useLocation();
-  
-  // Pages that should not be indexed
-  const noIndexPaths = ['/admin', '/auth'];
-  
-  return useMemo(() => {
-    return !noIndexPaths.some(path => location.pathname.startsWith(path));
-  }, [location.pathname]);
-}

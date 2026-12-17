@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { diaLocal } from "@/lib/diaLocal";
 import { logger } from "./loggingService";
 
 export interface UserCombo {
@@ -16,14 +17,14 @@ export interface UserCombo {
 export const COMBO_TIERS = [
   { minActions: 0, multiplier: 1.0, label: "Normal", color: "text-muted-foreground", bgColor: "bg-muted" },
   { minActions: 3, multiplier: 1.5, label: "Aquecendo", color: "text-blue-500", bgColor: "bg-blue-500/20" },
-  { minActions: 5, multiplier: 2.0, label: "Em Chamas!", color: "text-orange-500", bgColor: "bg-orange-500/20" },
-  { minActions: 8, multiplier: 2.5, label: "Imparável!", color: "text-red-500", bgColor: "bg-red-500/20" },
-  { minActions: 12, multiplier: 3.0, label: "LENDÁRIO!", color: "text-amber-500", bgColor: "bg-amber-500/20" },
+  { minActions: 5, multiplier: 2.0, label: "Em Chamas!", color: "text-warning-strong", bgColor: "bg-warning/10" },
+  { minActions: 8, multiplier: 2.5, label: "Imparável!", color: "text-destructive", bgColor: "bg-destructive/10" },
+  { minActions: 12, multiplier: 3.0, label: "LENDÁRIO!", color: "text-warning-strong", bgColor: "bg-warning/10" },
 ] as const;
 
 export const comboService = {
   async getTodayCombo(userId: string): Promise<UserCombo | null> {
-    const today = new Date().toISOString().split("T")[0];
+    const today = diaLocal();
 
     const { data, error } = await supabase
       .from("user_combos")
@@ -41,7 +42,7 @@ export const comboService = {
   },
 
   async initTodayCombo(userId: string): Promise<UserCombo | null> {
-    const today = new Date().toISOString().split("T")[0];
+    const today = diaLocal();
 
     const { data, error } = await supabase
       .from("user_combos")
@@ -87,50 +88,15 @@ export const comboService = {
     return null;
   },
 
-  async registerAction(userId: string, baseXp: number): Promise<{ 
-    finalXp: number; 
-    bonusXp: number; 
-    combo: UserCombo | null;
-    tierUp: boolean;
-  }> {
-    let combo = await this.getTodayCombo(userId);
-    
-    if (!combo) {
-      combo = await this.initTodayCombo(userId);
-    }
-
-    if (!combo) {
-      return { finalXp: baseXp, bonusXp: 0, combo: null, tierUp: false };
-    }
-
-    const previousTier = this.getComboTier(combo.actions_count);
-    const newActionsCount = combo.actions_count + 1;
-    const newTier = this.getComboTier(newActionsCount);
-    
-    const tierUp = newTier.multiplier > previousTier.multiplier;
-    const bonusXp = Math.round(baseXp * (newTier.multiplier - 1));
-    const finalXp = baseXp + bonusXp;
-
-    // Update combo in database
-    const { data: updatedCombo, error } = await supabase
-      .from("user_combos")
-      .update({
-        actions_count: newActionsCount,
-        current_multiplier: newTier.multiplier,
-        max_multiplier_reached: Math.max(combo.max_multiplier_reached, newTier.multiplier),
-        total_bonus_xp: combo.total_bonus_xp + bonusXp,
-         last_action_at: new Date().toISOString() || "",
-      })
-      .eq("id", combo.id)
-      .select()
-      .single();
-
-    if (error) {
-      logger.apiError("Error updating combo", error, "comboService");
-      return { finalXp: baseXp, bonusXp: 0, combo, tierUp: false };
-    }
-
-    return { finalXp, bonusXp, combo: updatedCombo as unknown as UserCombo, tierUp };
+  /**
+   * Registra uma ação do dia no combo. O contador e o multiplicador agora sao
+   * decididos no servidor, dentro de `economy_credit` (20261232060000), que e
+   * quem credita todo XP. Aqui so devolvemos o estado atual do dia para a UI.
+   * @deprecated nao grava mais em `user_combos`; use o retorno de addXp.
+   */
+  async registerAction(userId: string): Promise<{ combo: UserCombo | null }> {
+    const combo = await this.getTodayCombo(userId);
+    return { combo };
   },
 
   async getComboHistory(userId: string, days: number = 7): Promise<UserCombo[]> {
@@ -141,7 +107,7 @@ export const comboService = {
       .from("user_combos")
       .select("*")
       .eq("user_id", userId)
-      .gte("combo_date", startDate.toISOString().split("T")[0])
+      .gte("combo_date", diaLocal(startDate))
       .order("combo_date", { ascending: false });
 
     if (error) {

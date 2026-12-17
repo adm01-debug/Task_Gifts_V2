@@ -1,5 +1,5 @@
 /**
- * Motor puro de vigilancia de lideranca da Guerra de Departamentos.
+ * Motor puro de vigilancia de lideranca da Guerra de departamentos.
  *
  * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois
  * snapshots consecutivos e deriva eventos narrativos ("voce perdeu a lideranca",

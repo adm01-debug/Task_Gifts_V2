@@ -7,10 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useOrganization } from "@/hooks/useOrganization";
+import { useUrlDoArquivo } from "@/hooks/useArquivoDaOrganizacao";
 import { useAuth } from "@/hooks/useAuth";
 import { organizationService, type OrganizationUpdate } from "@/services/organizationService";
-import { getContrastRatio, hexToHslString } from "@/utils/colorContrast";
+import { getContrastRatio, hexToHslString, meetsWCAG_AA, toHexColor } from "@/utils/colorContrast";
 
 function ColorField({
   label,
@@ -23,7 +25,7 @@ function ColorField({
 }) {
   return (
     <div className="space-y-2">
-      <Label>{label}</Label>
+      <span className="text-sm font-medium leading-none">{label}</span>
       <div className="flex items-center gap-2">
         <input
           type="color"
@@ -53,21 +55,30 @@ export function OrganizationSettings() {
   const [accent, setAccent] = useState("#10b981");
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const [faviconUrl, setFaviconUrl] = useState<string | null>(null);
+  // `logo_url` guarda o caminho no bucket: a URL exibida vem assinada (etapa 34).
+  const logoPreview = useUrlDoArquivo(logoUrl);
+  const faviconPreview = useUrlDoArquivo(faviconUrl);
 
   useEffect(() => {
     if (!org) return;
     setName(org.name);
     setTagline(org.tagline ?? "");
     setCustomDomain(org.custom_domain ?? "");
-    setPrimary(org.primary_color ?? "#6366f1");
-    setSecondary(org.secondary_color ?? "#a855f7");
-    setAccent(org.accent_color ?? "#10b981");
+    setPrimary(toHexColor(org.primary_color, "#6366f1"));
+    setSecondary(toHexColor(org.secondary_color, "#a855f7"));
+    setAccent(toHexColor(org.accent_color, "#10b981"));
     setLogoUrl(org.logo_url);
     setFaviconUrl(org.favicon_url);
   }, [org]);
 
   const contrast = getContrastRatio(primary, "#ffffff");
-  const wcagOk = contrast >= 4.5;
+  // Limiar WCAG AA num só lugar: o helper de utils é a fonte da regra.
+  const wcagOk = meetsWCAG_AA(primary, "#ffffff");
+
+  // Etapa 123: o campo inválido recebe a mensagem ao lado e o foco, em vez de só um toast.
+  const [erroCampo, setErroCampo] = useState<{ campo: "dominio" | "cor"; mensagem: string } | null>(null);
+  const dominioRef = useRef<HTMLInputElement | null>(null);
+  const corRef = useRef<HTMLDivElement | null>(null);
 
   const saveMutation = useMutation({
     mutationFn: async () => {
@@ -94,7 +105,21 @@ export function OrganizationSettings() {
       qc.invalidateQueries({ queryKey: ["organization"] });
     },
     onError: (err: unknown) => {
-      toast.error(err instanceof Error ? err.message : "Falha ao salvar");
+      const mensagem = err instanceof Error ? err.message : "Falha ao salvar";
+      if (/dom[ií]nio/i.test(mensagem)) {
+        setErroCampo({ campo: "dominio", mensagem });
+        window.setTimeout(() => dominioRef.current?.focus(), 0);
+      } else if (/contraste|cor/i.test(mensagem)) {
+        setErroCampo({ campo: "cor", mensagem });
+        window.setTimeout(() => corRef.current?.focus(), 0);
+      } else {
+        setErroCampo(null);
+      }
+      toast.error("Não salvamos a identidade.", {
+        description: `${mensagem} O que você preencheu foi mantido.`,
+        duration: Infinity,
+        closeButton: true,
+      });
     },
   });
 
@@ -114,7 +139,27 @@ export function OrganizationSettings() {
     }
   };
 
-  if (isLoading) return <div className="p-6 text-muted-foreground">Carregando organização...</div>;
+  if (isLoading) {
+    // Anexo A1: skeleton com a forma do formulario, nao um texto de "Carregando"
+    // para a tela nao pular quando os campos chegam.
+    return (
+      <Card aria-busy="true" aria-live="polite">
+        <CardHeader>
+          <Skeleton className="h-5 w-40" />
+          <Skeleton className="h-3 w-64" />
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="sr-only">Carregando organização…</p>
+          {[0, 1, 2, 3].map((linha) => (
+            <div key={linha} className="space-y-2">
+              <Skeleton className="h-3 w-24" />
+              <Skeleton className="h-10 w-full" />
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+    );
+  }
 
   if (!org) {
     return (
@@ -141,7 +186,7 @@ export function OrganizationSettings() {
               <Palette className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <CardTitle>Identidade Visual</CardTitle>
+              <CardTitle>Identidade visual</CardTitle>
               <CardDescription>Customize logo, cores e marca da sua organização</CardDescription>
             </div>
           </div>
@@ -149,23 +194,32 @@ export function OrganizationSettings() {
         <CardContent className="space-y-6">
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Nome</Label>
-              <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
+              <Label htmlFor="organization-settings-1">Nome</Label>
+              <Input id="organization-settings-1" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
             </div>
             <div className="space-y-2">
-              <Label>Slogan</Label>
-              <Input value={tagline} onChange={(e) => setTagline(e.target.value)} maxLength={120} />
+              <Label htmlFor="organization-settings-2">Slogan</Label>
+              <Input id="organization-settings-2" value={tagline} onChange={(e) => setTagline(e.target.value)} maxLength={120} />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label>Domínio customizado</Label>
-            <Input
+            <Label htmlFor="organization-settings-3">Domínio customizado</Label>
+            <Input id="organization-settings-3"
+              ref={dominioRef}
               value={customDomain}
-              onChange={(e) => setCustomDomain(e.target.value)}
+              onChange={(e) => { setCustomDomain(e.target.value); if (erroCampo?.campo === "dominio") setErroCampo(null); }}
               placeholder="ex.: portal.minhaempresa.com"
               maxLength={253}
+              aria-invalid={erroCampo?.campo === "dominio" ? true : undefined}
+              aria-describedby={erroCampo?.campo === "dominio" ? "dominio-erro" : undefined}
+              className={erroCampo?.campo === "dominio" ? "border-destructive" : undefined}
             />
+            {erroCampo?.campo === "dominio" && (
+              <p id="dominio-erro" role="alert" className="text-xs text-destructive">
+                {erroCampo.mensagem}
+              </p>
+            )}
             <p className="text-xs text-muted-foreground">
               Após configurar o CNAME apontando para a plataforma, o tema desta organização será aplicado automaticamente ao acessar por este domínio (mesmo antes do login).
             </p>
@@ -173,11 +227,11 @@ export function OrganizationSettings() {
 
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Logo (máx 2MB)</Label>
+              <span className="text-sm font-medium leading-none">Logo (máx 2MB)</span>
               <div className="flex items-center gap-3">
-                {logoUrl && (
+                {logoPreview && (
                   <img
-                    src={logoUrl}
+                    src={logoPreview}
                     alt="Logo"
                     className="w-16 h-16 rounded-lg border border-border object-contain bg-muted"
                   />
@@ -195,11 +249,11 @@ export function OrganizationSettings() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Favicon (máx 2MB)</Label>
+              <span className="text-sm font-medium leading-none">Favicon (máx 2MB)</span>
               <div className="flex items-center gap-3">
-                {faviconUrl && (
+                {faviconPreview && (
                   <img
-                    src={faviconUrl}
+                    src={faviconPreview}
                     alt="Favicon"
                     className="w-10 h-10 rounded border border-border object-contain bg-muted"
                   />
@@ -219,7 +273,18 @@ export function OrganizationSettings() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-4">
-            <ColorField label="Cor primária" value={primary} onChange={setPrimary} />
+            <div
+              ref={corRef}
+              tabIndex={-1}
+              aria-describedby={erroCampo?.campo === "cor" ? "cor-primaria-erro" : undefined}
+            >
+              <ColorField label="Cor primária" value={primary} onChange={setPrimary} />
+              {erroCampo?.campo === "cor" && (
+                <p id="cor-primaria-erro" role="alert" className="text-xs text-destructive mt-1">
+                  {erroCampo.mensagem}
+                </p>
+              )}
+            </div>
             <ColorField label="Cor secundária" value={secondary} onChange={setSecondary} />
             <ColorField label="Cor de destaque" value={accent} onChange={setAccent} />
           </div>
@@ -257,9 +322,9 @@ export function OrganizationSettings() {
                   if (!org) return;
                   setName(org.name);
                   setTagline(org.tagline ?? "");
-                  setPrimary(org.primary_color ?? "#6366f1");
-                  setSecondary(org.secondary_color ?? "#a855f7");
-                  setAccent(org.accent_color ?? "#10b981");
+                  setPrimary(toHexColor(org.primary_color, "#6366f1"));
+                  setSecondary(toHexColor(org.secondary_color, "#a855f7"));
+                  setAccent(toHexColor(org.accent_color, "#10b981"));
                   setLogoUrl(org.logo_url);
                   setFaviconUrl(org.favicon_url);
                 }}
@@ -267,7 +332,7 @@ export function OrganizationSettings() {
                 <RotateCcw className="w-4 h-4 mr-2" /> Reverter
               </Button>
               <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || !wcagOk}>
-                {saveMutation.isPending ? "Salvando..." : "Salvar identidade"}
+                {saveMutation.isPending ? "Salvando…" : "Salvar identidade"}
               </Button>
             </div>
           </div>

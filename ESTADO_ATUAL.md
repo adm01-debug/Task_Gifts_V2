@@ -2,6 +2,21 @@
 
 **Auditoria de estado · 2026-08-16 · branch `claude/system-status-roadmap-9f4hf9`**
 
+> ### ⚠️ STATUS ATUAL (2026-12-11) — leia antes do restante do documento
+> As 21 edge functions mortas/vulneráveis citadas abaixo como existentes (`external-db-bridge`,
+> `external-api`, `external-webhook`, `bitrix24-api`, `bitrix24-oauth`, `bitrix24-webhook`,
+> `verify-geo`, `cleanup-*`, `send-email-*` etc.) **foram removidas do repositório na PR #54**
+> (commit `e1b0f368d`, 2026-11-13), junto com a mitigação de 4 vulnerabilidades nas funções que
+> permaneceram. Os achados de segurança sobre elas (item 2, item "Geolocalização por HTTP puro",
+> item 12 do plano de ação etc.) são **históricos — não há o que corrigir, pois o código não existe
+> mais**. Decisão e evidência completas em [`docs/prod-readiness.md`](./docs/prod-readiness.md).
+> Inventário de funções vivas hoje: [`docs/agentes/edge-functions.md`](./docs/agentes/edge-functions.md).
+>
+> O item 3 ("gate de IP sempre libera", `.env:25` vazia) também está **desatualizado**: o secret
+> `VITE_DEPLOYED_EDGE_FUNCTIONS` foi criado em produção em 2026-12-09
+> (`docs/pendencias/06-secret-edge-allowlist-ausente.md`, CONCLUÍDO) e verificado ao vivo em
+> 2026-12-11 no bundle publicado — `verify-ip` está no allowlist compilado. O gate funciona hoje.
+
 Levantamento do que o sistema **deveria** fazer versus o que **de fato** está implementado e
 funcionando. Método: medição direta de 242.673 linhas de código e do banco de produção em modo
 somente leitura. Documentação do projeto tratada como hipótese, nunca como fonte.
@@ -458,7 +473,10 @@ lugares.
 Some-se à lista de obsoletos `docs/api/openapi.yaml`: 39 linhas, título de outro produto
 ("Dashboard Elite Edge Functions API"), documenta 2 dos 36 endpoints e um deles
 (`/auth-email-hook`) não existe em `supabase/functions/`. *(Achado na validação; a auditoria
-original não o abriu.)*
+original não o abriu.)* **Removido em 2026-12-12**: nenhuma função `bitrix24-webhook`,
+`auth-email-hook` ou `external-api` existe em `supabase/functions/` (22 funções, conferidas em
+2026-12-12), nada no CI valida o arquivo e a superfície real está documentada em
+`docs/estado/05-edge-functions.md`. Conteúdo preservado no histórico (`git log --follow`).
 
 ---
 

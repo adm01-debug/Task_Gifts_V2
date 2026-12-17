@@ -31,6 +31,8 @@ export interface EdgeErrorPayload {
   error?: unknown;
   message?: unknown;
   retryAfter?: unknown;
+  /** Código do gateway do Supabase (ex.: "NOT_FOUND" quando a função não existe). */
+  code?: unknown;
 }
 
 export interface EdgeErrorInfo {
@@ -39,10 +41,23 @@ export interface EdgeErrorInfo {
   status: number | null;
   /** Segundos sugeridos de espera (apenas em `rate_limited`). */
   retryAfterSeconds: number | null;
+  /**
+   * Código curto devolvido pela edge em `payload.error` (`rate_limited`,
+   * `credencial_nao_encontrada`, ...). Status com mensagem fixa (401/429)
+   * descartariam o código, e a tela não teria como diferenciar os motivos.
+   */
+  payloadCode?: string | null;
   /** Mensagem amigável em PT-BR, segura para exibir ao usuário. */
   message: string;
   /** Indica se faz sentido oferecer "Tentar novamente" imediatamente. */
   retryable: boolean;
+  /**
+   * Só em 404: `true` quando o gateway respondeu que a FUNÇÃO não existe
+   * (`{"code":"NOT_FOUND"}`), e não quando o handler devolveu 404 de negócio
+   * ("assinatura não encontrada"). Um 404 de negócio não pode desabilitar a
+   * função inteira para o resto da sessão.
+   */
+  functionMissing?: boolean;
 }
 
 const DEFAULT_RETRY_AFTER = 60;
@@ -75,6 +90,19 @@ function pickPayloadMessage(payload: EdgeErrorPayload | null): string | null {
     return candidate;
   }
   return null;
+}
+
+/**
+ * Códigos das edges são identificadores (`snake_case`). A mensagem humana
+ * também chega em `error` (ver `_shared/contracts/README.md`), então só
+ * aceitamos o que parece código — assim nada de prosa interna vaza para a UI.
+ */
+const PAYLOAD_CODE_PATTERN = /^[a-z][a-z0-9_]{0,39}$/;
+
+/** Código curto de `payload.error`, quando ele é um identificador. */
+export function pickPayloadCode(payload: EdgeErrorPayload | null): string | null {
+  const candidate = payload?.error;
+  return typeof candidate === "string" && PAYLOAD_CODE_PATTERN.test(candidate) ? candidate : null;
 }
 
 /**
@@ -147,6 +175,7 @@ export function classifyEdgeError(
       retryAfterSeconds: null,
       message: payloadMessage ?? "Recurso não encontrado.",
       retryable: false,
+      functionMissing: payload?.code === "NOT_FOUND" && payload?.error === undefined,
     };
   }
 
@@ -226,7 +255,7 @@ export async function describeEdgeError(err: unknown): Promise<EdgeErrorInfo> {
         : undefined;
 
   const { status, payload } = await readContext(err);
-  return classifyEdgeError(status, payload, fallback);
+  return { ...classifyEdgeError(status, payload, fallback), payloadCode: pickPayloadCode(payload) };
 }
 
 /** Açúcar sintático quando só a mensagem importa. */

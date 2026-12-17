@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { 
   AlertTriangle, CheckCircle, XCircle, Clock, Shield, 
-  Bell, Loader2, ChevronDown, ChevronUp, Filter, ExternalLink, Activity, BookOpen, Dices
+  Bell, ChevronDown, ChevronUp, Filter, ExternalLink, Activity, BookOpen, Dices
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -23,6 +23,8 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { Spinner } from "@/components/ui/spinner";
+import { alertTypeToRunbookSlug, getRunbook } from "@/lib/runbooks";
 
 interface AlertMetadata {
   request_count?: number;
@@ -122,9 +124,9 @@ export function SecurityAlertsPanel() {
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case "critical": return "bg-red-500 text-white";
-      case "high": return "bg-orange-500 text-white";
-      case "medium": return "bg-yellow-500 text-black";
+      case "critical": return "bg-destructive/10 text-white";
+      case "high": return "bg-warning/10 text-white";
+      case "medium": return "bg-warning/10 text-black";
       case "low": return "bg-blue-500 text-white";
       default: return "bg-gray-500 text-white";
     }
@@ -141,7 +143,7 @@ export function SecurityAlertsPanel() {
   };
 
   const unresolvedAlerts = alerts?.filter((a) => !a.is_resolved) || [];
-  const resolvedAlerts = alerts?.filter((a) => a.is_resolved) || [];
+  const _resolvedAlerts = alerts?.filter((a) => a.is_resolved) || [];
 
   const uniqueTypes = Array.from(new Set((alerts || []).map((a) => a.alert_type)));
 
@@ -158,7 +160,7 @@ export function SecurityAlertsPanel() {
   });
 
   const isWebhookSlaAlert = (type: string) => type === "webhook_sla_below_threshold";
-  /** Alertas emitidos pelo motor econômico da Roleta da Sorte. */
+  /** Alertas emitidos pelo motor econômico da Roleta da sorte. */
   const isLuckyWheelAlert = (type: string) => typeof type === "string" && type.startsWith("lucky_wheel_");
   const luckyWheelPending = unresolvedAlerts.filter((a) => isLuckyWheelAlert(a.alert_type)).length;
 
@@ -174,15 +176,20 @@ export function SecurityAlertsPanel() {
     "lucky_wheel_window_budget_overrun",
     "lucky_wheel_window_volume_drop",
   ]);
-  const runbookHref = (type: string) =>
-    `/admin/security-runbook#type-${RUNBOOK_TYPES.has(type) ? type : "generic"}`;
+  const runbookHref = (type: string) => {
+    const slug = alertTypeToRunbookSlug(type);
+    // Tipos com playbook detalhado abrem a página com passos e timeline;
+    // os demais caem no card correspondente (ou genérico) do runbook de segurança.
+    if (getRunbook(slug)) return `/admin/runbook/${slug}`;
+    return `/admin/security-runbook#type-${RUNBOOK_TYPES.has(type) ? type : "generic"}`;
+  };
 
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <AlertTriangle className="w-5 h-5 text-yellow-500" />
-          Alertas de Segurança
+          <AlertTriangle className="w-5 h-5 text-warning-strong" />
+          Alertas de segurança
           {unresolvedAlerts.length > 0 && (
             <Badge variant="destructive">{unresolvedAlerts.length} pendentes</Badge>
           )}
@@ -197,7 +204,7 @@ export function SecurityAlertsPanel() {
         <div className="flex flex-wrap items-center gap-2 mb-4 p-3 rounded-lg border bg-muted/30">
           <Filter className="w-4 h-4 text-muted-foreground" />
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[160px] h-9"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-[160px] h-9"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os status</SelectItem>
               <SelectItem value="unresolved">Pendentes</SelectItem>
@@ -205,7 +212,7 @@ export function SecurityAlertsPanel() {
             </SelectContent>
           </Select>
           <Select value={severityFilter} onValueChange={setSeverityFilter}>
-            <SelectTrigger className="w-[160px] h-9"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-[160px] h-9"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todas severidades</SelectItem>
               <SelectItem value="critical">Critical</SelectItem>
@@ -215,7 +222,7 @@ export function SecurityAlertsPanel() {
             </SelectContent>
           </Select>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="w-[220px] h-9"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-[220px] h-9"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os tipos</SelectItem>
               {uniqueTypes.map((t) => (
@@ -234,7 +241,7 @@ export function SecurityAlertsPanel() {
             className="ml-auto"
           >
             <Activity className="w-4 h-4 mr-2" />
-            SLA de Webhooks
+            SLA das integrações
           </Button>
           <Button
             variant={typeFilter === "lucky_wheel" ? "default" : "outline"}
@@ -259,7 +266,7 @@ export function SecurityAlertsPanel() {
           </div>
         ) : filteredAlerts.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
-            <CheckCircle className="w-12 h-12 mx-auto mb-2 text-green-500 opacity-50" />
+            <CheckCircle className="w-12 h-12 mx-auto mb-2 text-success opacity-50" />
             <p>Nenhum alerta corresponde aos filtros</p>
           </div>
         ) : (
@@ -293,12 +300,12 @@ export function SecurityAlertsPanel() {
                           {alert.severity}
                         </Badge>
                         {alert.is_resolved ? (
-                          <Badge variant="outline" className="text-green-500 border-green-500">
+                          <Badge variant="outline" className="text-success border-success/40">
                             <CheckCircle className="w-3 h-3 mr-1" />
                             Resolvido
                           </Badge>
                         ) : (
-                          <Badge variant="outline" className="text-yellow-500 border-yellow-500">
+                          <Badge variant="outline" className="text-warning-strong border-warning/40">
                             <Clock className="w-3 h-3 mr-1" />
                             Pendente
                           </Badge>
@@ -343,7 +350,7 @@ export function SecurityAlertsPanel() {
                       <Button asChild variant="secondary" size="sm">
                         <Link to="/admin/webhooks/executive">
                           <ExternalLink className="w-4 h-4 mr-2" />
-                          Abrir dashboard executivo de webhooks
+                          Abrir painel executivo das integrações
                         </Link>
                       </Button>
                     )}
@@ -365,8 +372,8 @@ export function SecurityAlertsPanel() {
                     </Button>
 
                     {alert.is_resolved ? (
-                      <div className="p-3 bg-green-500/10 rounded-lg text-sm">
-                        <p className="font-medium text-green-600">
+                      <div className="p-3 bg-success/10 rounded-lg text-sm">
+                        <p className="font-medium text-success">
                           Resolvido em{" "}
                           {format(new Date(alert.resolved_at!), "dd/MM/yy HH:mm", { locale: ptBR })}
                         </p>
@@ -396,7 +403,7 @@ export function SecurityAlertsPanel() {
                           disabled={resolveMutation.isPending}
                         >
                           {resolveMutation.isPending ? (
-                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            <Spinner className="w-4 h-4" />
                           ) : (
                             <CheckCircle className="w-4 h-4 mr-2" />
                           )}

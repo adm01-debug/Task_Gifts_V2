@@ -1,9 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { kudosService, type KudosInsert, type KudosWithDetails } from "@/services/kudosService";
+import { tratarStatusRealtime } from "@/lib/realtimeStatus";
+import { kudosService, type KudosInsert } from "@/services/kudosService";
 import { useAuth } from "./useAuth";
-import { useToast } from "./use-toast";
+import { toast } from "@/components/ui/sonner";
 
 export const kudosKeys = {
   all: ["kudos"] as const,
@@ -22,8 +23,62 @@ export function useKudosBadges() {
   });
 }
 
+/**
+ * Uma assinatura de kudos por usuário, compartilhada entre as montagens do
+ * hook. Guarda os callbacks de cada montagem e derruba o canal quando a última
+ * sai. Sem isso, cada componente que usa useRecentKudos abria o próprio canal
+ * e o mesmo INSERT chegava N vezes (N toasts).
+ */
+type OuvinteKudos = { invalidar: () => void; avisar: () => void };
+const assinantesKudos = new Map<
+  string,
+  { canal: ReturnType<typeof supabase.channel>; ouvintes: Set<OuvinteKudos>; estado: { descartado: boolean } }
+>();
+
+function assinaturaDeKudos(userId: string, invalidar: () => void, avisar: () => void): () => void {
+  const ouvinte: OuvinteKudos = { invalidar, avisar };
+  let registro = assinantesKudos.get(userId);
+
+  if (!registro) {
+    const ouvintes = new Set<OuvinteKudos>();
+    const estado = { descartado: false };
+    const canal = supabase
+      .channel(`kudos:${userId}`)
+      // Sem filtro: o feed precisa saber de qualquer kudos novo para atualizar.
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "kudos" }, () => {
+        ouvintes.forEach((o) => o.invalidar());
+      })
+      // Com filtro: só o kudos destinado a este usuário dispara o aviso.
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "kudos", filter: `to_user_id=eq.${userId}` },
+        () => {
+          const [primeiro] = [...ouvintes];
+          primeiro?.avisar();
+        },
+      )
+      // Canal é compartilhado entre montagens: ao reconectar, todos os
+      // ouvintes revalidam (etapa 37).
+      .subscribe(tratarStatusRealtime("kudos", () => ouvintes.forEach((o) => o.invalidar()), () => !estado.descartado));
+    registro = { canal, ouvintes, estado };
+    assinantesKudos.set(userId, registro);
+  }
+
+  registro.ouvintes.add(ouvinte);
+
+  return () => {
+    const atual = assinantesKudos.get(userId);
+    if (!atual) return;
+    atual.ouvintes.delete(ouvinte);
+    if (atual.ouvintes.size === 0) {
+      atual.estado.descartado = true;
+      supabase.removeChannel(atual.canal);
+      assinantesKudos.delete(userId);
+    }
+  };
+}
+
 export function useRecentKudos(limit = 20) {
-  const { toast } = useToast();
   const queryClient = useQueryClient();
   const { user } = useAuth();
 
@@ -31,35 +86,20 @@ export function useRecentKudos(limit = 20) {
   useEffect(() => {
     if (!user?.id) return;
 
-    const channel = supabase
-      .channel("kudos-realtime")
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "kudos",
-        },
-        (payload) => {
-          // Invalidate queries to refetch with new data
-          queryClient.invalidateQueries({ queryKey: kudosKeys.recent(limit) });
-          
-          // If this kudos is for the current user, show a toast
-          const newKudos = payload.new as { to_user_id: string };
-          if (newKudos.to_user_id === user.id) {
-            toast({
-              title: "🎉 Você recebeu um reconhecimento!",
-              description: "Alguém te reconheceu pelo seu trabalho!",
-            });
-          }
-        }
-      )
-      .subscribe();
+    // O canal é compartilhado por referência: useRecentKudos é montado em mais
+    // de um componente (feed e ranking) e, com uma assinatura por montagem, o
+    // mesmo kudos gerava dois toasts "você recebeu um reconhecimento".
+    const assinar = assinaturaDeKudos(user.id, () => {
+      queryClient.invalidateQueries({ queryKey: kudosKeys.all });
+    }, () => {
+      toast({
+        title: "🎉 Você recebeu um reconhecimento!",
+        description: "Alguém te reconheceu pelo seu trabalho!",
+      });
+    });
 
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [user?.id, queryClient, limit, toast]);
+    return assinar;
+  }, [user?.id, queryClient, toast]);
 
   return useQuery({
     queryKey: kudosKeys.recent(limit),
@@ -91,30 +131,64 @@ export function useKudosCount(userId: string) {
   });
 }
 
-export function useGiveKudos() {
+export function useGiveKudos(opcoes?: { onReenviar?: () => void }) {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
+  const reenviar = useRef(opcoes?.onReenviar);
+  useEffect(() => {
+    reenviar.current = opcoes?.onReenviar;
+  });
 
   return useMutation({
-    mutationFn: (kudos: KudosInsert) => kudosService.giveKudos(kudos),
-    onSuccess: (result) => {
+    mutationFn: (kudos: KudosInsert & { toName?: string }) => kudosService.giveKudos(kudos),
+    onSuccess: (result, variaveis) => {
       queryClient.invalidateQueries({ queryKey: kudosKeys.all });
       queryClient.invalidateQueries({ queryKey: ['combo'] });
-      
-      const comboText = result.comboResult && result.comboResult.bonusXp > 0 
-        ? ` (+${result.comboResult.bonusXp} bônus combo!)`
-        : '';
-      
-      toast({
-        title: "Reconhecimento enviado! 🎉",
-        description: `Seu colega receberá ${result.comboResult?.finalXp || 25} XP${comboText}`,
+
+      const refresh = (mensagem: string, tom?: "error") => {
+        queryClient.invalidateQueries({ queryKey: kudosKeys.all });
+        if (tom === "error") toast.error(mensagem);
+        else toast.success(mensagem);
+      };
+      // Etapa 118: nomeia o colega, usa o XP que a API devolveu e oferece desfazer.
+      const nome = variaveis.toName || "seu colega";
+      const xp = result.xpCreditado;
+      const descricao = result.xpRepetido
+        ? "O XP deste badge já foi creditado nesta semana."
+        : xp > 0
+          ? `${nome} recebe +${xp} XP.`
+          : "Reconhecimento registrado.";
+      toast.success(`Kudos enviado para ${nome}.`, {
+        description: `${descricao} Visível no feed do time.`,
+        duration: 8000,
+        action: result.kudos?.id
+          ? {
+              label: "Desfazer",
+              onClick: () => {
+                const desfazer = kudosService.deleteKudos(result.kudos.id).then(
+                  () => refresh("Envio desfeito."),
+                  () => refresh("Não foi possível desfazer — o colega já pode ter lido.", "error"),
+                );
+                toast.promise(desfazer, {
+                  loading: "Desfazendo o envio...",
+                  success: "Envio desfeito.",
+                  error: "Não foi possível desfazer — o colega já pode ter lido.",
+                });
+              },
+            }
+          : undefined,
       });
     },
-    onError: () => {
-      toast({
-        title: "Erro ao enviar reconhecimento",
-        description: "Tente novamente mais tarde.",
-        variant: "destructive",
+    onError: (error) => {
+      const mensagem = error instanceof Error ? error.message : "";
+      const limite = /limite|limit|di[aá]rio|por dia|semana/i.test(mensagem);
+      toast.error("Não enviamos seu reconhecimento.", {
+        description: limite
+          ? "Você já usou o limite de hoje. O texto digitado foi mantido."
+          : `${mensagem || "A conexão falhou."} Seu texto foi mantido.`,
+        action: reenviar.current ? { label: "Tentar de novo", onClick: () => reenviar.current?.() } : undefined,
+        // Etapa 123: erro acionável não pode sumir sozinho; só sai quando a pessoa dispensa.
+        duration: Infinity,
+        closeButton: true,
       });
     },
   });
@@ -130,3 +204,6 @@ export function useDeleteKudos() {
     },
   });
 }
+
+/** Exposto só para teste: a assinatura compartilhada não tem outro acesso. */
+export const __testing = { assinaturaDeKudos };

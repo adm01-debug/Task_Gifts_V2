@@ -68,10 +68,10 @@ export const ACTION_TYPES: Record<string, { label: string; icon: string }> = {
 };
 
 export const PRIORITY_COLORS: Record<string, string> = {
-  low: "bg-gray-100 text-gray-700",
-  medium: "bg-blue-100 text-blue-700",
-  high: "bg-orange-100 text-orange-700",
-  critical: "bg-red-100 text-red-700",
+  low: "bg-muted text-muted-foreground",
+  medium: "bg-secondary/10 text-secondary",
+  high: "bg-warning/10 text-warning-strong",
+  critical: "bg-destructive/10 text-destructive",
 };
 
 export const developmentPlanService = {
@@ -105,7 +105,7 @@ export const developmentPlanService = {
     // Get actions separately
     const { data: actions } = await supabase
       .from("development_plan_actions")
-      .select("*")
+      .select("*, competencies(name, category)")
       .eq("plan_id", planId)
       .order("created_at");
     
@@ -217,7 +217,17 @@ export const developmentPlanService = {
 
     const { data, error } = await query;
     if (error) throw error;
-    return data as Competency[];
+    return (data ?? []) as Competency[];
+  },
+
+  async getCompetenciesForAdmin(): Promise<Competency[]> {
+    const { data, error } = await supabase
+      .from("competencies")
+      .select("*")
+      .order("name");
+
+    if (error) throw error;
+    return (data ?? []) as Competency[];
   },
 
   async createCompetency(competency: {
@@ -234,5 +244,26 @@ export const developmentPlanService = {
 
     if (error) throw error;
     return data;
+  },
+
+  async updateCompetency(
+    id: string,
+    updates: Partial<Pick<Competency, "name" | "description" | "category" | "department_id" | "is_active">>,
+  ) {
+    const { data, error } = await supabase
+      .from("competencies")
+      .update(updates)
+      .eq("id", id)
+      .select()
+      .single();
+
+    if (error) throw error;
+    return data;
+  },
+
+  async deleteCompetency(id: string) {
+    const { error } = await supabase.from("competencies").delete().eq("id", id);
+
+    if (error) throw error;
   },
 };

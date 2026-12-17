@@ -1,9 +1,10 @@
-// Multi-window burn-rate alerts (Google SRE style)
-// Windows evaluated:
-//  - Fast page:  1h  AND 5min   burn >= 14.4x  -> critical (2% budget in 1h)
-//  - Slow page:  6h  AND 30min  burn >= 6x     -> high     (5% budget in 6h)
-// Alert only when BOTH long and short windows exceed the threshold (reduces noise).
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+// Edge Function: burn-rate-monitor
+// Alertas de burn rate (Google SRE style), executado via pg_cron (a cada 5 min).
+// Janelas avaliadas:
+//  - Rápida:  1h  E 5min   burn >= 14.4x  -> critical (2% do budget em 1h)
+//  - Lenta:   6h  E 30min  burn >= 6x     -> high     (5% do budget em 6h)
+// Dispara apenas quando AMBAS as janelas (curta e longa) cruzam o limite (menos ruído).
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { guardInternalRequest } from "../_shared/security.ts";
 
@@ -18,7 +19,7 @@ const PAIRS: Pair[] = [
   { name: "slow", long: 360, short: 30, threshold: 6, severity: "high" },
 ];
 
-async function burn(sb: ReturnType<typeof createClient>, minutes: number) {
+async function burn(sb: SupabaseClient, minutes: number) {
   const { data, error } = await sb.rpc("get_burn_rate", { _minutes: minutes, _slo: SLO });
   if (error) throw new Error(`get_burn_rate(${minutes}): ${error.message}`);
   return data as Record<string, any>;
@@ -39,11 +40,11 @@ Deno.serve(async (req) => {
         const sb_ = Number(shortW[surface]?.burn_rate ?? 0);
         const lTotal = Number(longW[surface]?.total ?? 0);
         const sTotal = Number(shortW[surface]?.total ?? 0);
-        // require minimum volume to avoid false positives
+        // volume mínimo para evitar falso positivo
         if (lTotal < 20 || sTotal < 5) continue;
         if (lb >= pair.threshold && sb_ >= pair.threshold) {
           const alertType = `burn_rate_${pair.name}_${surface}`;
-          // dedupe: skip if same alert emitted within long window
+          // dedupe: não reemite o mesmo alerta dentro da janela longa
           const sinceIso = new Date(Date.now() - pair.long * 60_000).toISOString();
           const { data: existing } = await sb
             .from("security_alerts")
@@ -65,6 +66,7 @@ Deno.serve(async (req) => {
               severity: pair.severity,
               title,
               description,
+              is_resolved: false,
               metadata: { pair, surface, long: longW[surface], short: shortW[surface] },
             })
             .select("id")

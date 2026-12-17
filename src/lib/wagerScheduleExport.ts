@@ -1,5 +1,5 @@
 /**
- * Exportação CSV da agenda de Perguntas do Dia (round-trip).
+ * Exportação CSV da agenda de Perguntas do dia (round-trip).
  *
  * Premissa central: o arquivo gerado aqui DEVE ser reimportável por
  * `parseWagerImportCsv` sem edição manual. Por isso o cabeçalho é exatamente

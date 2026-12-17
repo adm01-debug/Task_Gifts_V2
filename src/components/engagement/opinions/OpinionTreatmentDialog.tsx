@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ClipboardList, Loader2 } from "lucide-react";
+import { ClipboardList } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -31,7 +31,9 @@ import {
   useGenerateOpinionActionPlan,
   useOpinionResponses,
   useRespondToOpinion,
+  useSetOpinionStatus,
 } from "@/hooks/useOpinions";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface OpinionTreatmentDialogProps {
   entry: OpinionFeedEntry | null;
@@ -45,6 +47,7 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
   const [isInternal, setIsInternal] = useState(false);
   const [status, setStatus] = useState<OpinionStatus>("in_progress");
   const respond = useRespondToOpinion();
+  const changeStatus = useSetOpinionStatus();
   const generatePlan = useGenerateOpinionActionPlan();
   const responses = useOpinionResponses(entry?.id ?? null);
 
@@ -63,14 +66,33 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
     );
   };
 
+  const handleStatus = (value: string) => {
+    if (!entry || value === entry.status) return;
+    const novo = value as OpinionStatus;
+    changeStatus.mutate(
+      { opinionId: entry.id, status: novo },
+      {
+        // A lista é recarregada pelo invalidador do hook; aqui só acompanha a escolha.
+        onSuccess: () => setStatus(novo),
+      },
+    );
+  };
+
   return (
     <Dialog open={entry !== null} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{entry?.subject ?? "Manifestação"}</DialogTitle>
           <DialogDescription>
             {entry?.authorName} · {entry?.categoryLabel} · {entry?.sla.label}
           </DialogDescription>
+          {entry && (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Badge variant="secondary" className="text-caption">
+                Situação atual: {entry.statusLabel}
+              </Badge>
+            </div>
+          )}
         </DialogHeader>
 
         {entry && (
@@ -85,7 +107,7 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
                 {(responses.data ?? []).map((r) => (
                   <div key={r.id} className="rounded-lg border border-border/60 p-3 text-sm">
                     <div className="mb-1 flex items-center gap-2">
-                      <Badge variant={r.isInternal ? "outline" : "secondary"} className="text-[10px]">
+                      <Badge variant={r.isInternal ? "outline" : "secondary"} className="text-caption">
                         {r.isInternal ? "Nota interna" : "Resposta oficial"}
                       </Badge>
                       <span className="text-xs text-muted-foreground">
@@ -115,6 +137,29 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
                 Nota interna (não visível ao autor)
               </Label>
               <Switch id="opinion-internal" checked={isInternal} onCheckedChange={setIsInternal} />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="opinion-move">Mover situação agora (sem responder)</Label>
+              <Select
+                value={entry.status}
+                onValueChange={handleStatus}
+                disabled={changeStatus.isPending}
+              >
+                <SelectTrigger id="opinion-move" className="min-h-11" aria-label="Nova situação da manifestação">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {OPINION_STATUSES.map((key) => (
+                    <SelectItem key={key} value={key}>
+                      {STATUS_LABELS[key]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-xs text-muted-foreground">
+                Use para reconhecer o recebimento ou colocar em espera antes de escrever a resposta.
+              </p>
             </div>
 
             <div className="space-y-2">
@@ -152,7 +197,7 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
             }
           >
             {generatePlan.isPending ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />
+              <Spinner className="h-4 w-4" aria-hidden />
             ) : (
               <ClipboardList className="mr-2 h-4 w-4" aria-hidden />
             )}

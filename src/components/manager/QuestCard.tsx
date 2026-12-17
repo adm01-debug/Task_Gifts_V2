@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MoreHorizontal, Edit3, BarChart2, Users, Target, Eye, Trash2, Play, Pause, Sparkles } from "lucide-react";
+import { MoreHorizontal, Edit3, BarChart2, Users, Target, Eye, Trash2, Play, Pause, Sparkles, UserPlus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -14,15 +14,15 @@ import {
 import { type Quest } from "@/services/questsService";
 
 export const difficultyConfig = {
-  easy: { label: "Fácil", color: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" },
-  medium: { label: "Médio", color: "bg-amber-500/20 text-amber-400 border-amber-500/30" },
-  hard: { label: "Difícil", color: "bg-orange-500/20 text-orange-400 border-orange-500/30" },
-  expert: { label: "Expert", color: "bg-red-500/20 text-red-400 border-red-500/30" },
+  easy: { label: "Fácil", color: "bg-success/10 text-success border-success/40" },
+  medium: { label: "Médio", color: "bg-warning/10 text-warning-strong border-warning/40" },
+  hard: { label: "Difícil", color: "bg-warning/10 text-warning-strong border-warning/40" },
+  expert: { label: "Expert", color: "bg-destructive/10 text-destructive border-destructive/40" },
 };
 
 export const statusConfig = {
   draft: { label: "Rascunho", color: "bg-muted text-muted-foreground" },
-  active: { label: "Ativa", color: "bg-green-500/20 text-green-400" },
+  active: { label: "Ativa", color: "bg-success/10 text-success" },
   archived: { label: "Arquivada", color: "bg-gray-500/20 text-gray-400" },
 };
 
@@ -33,9 +33,10 @@ interface QuestCardProps {
   onArchive: (quest: Quest) => void;
   onActivate: (quest: Quest) => void;
   onDelete: (quest: Quest) => void;
+  onAssign?: (quest: Quest) => void;
 }
 
-export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, onDelete }: QuestCardProps) {
+export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, onDelete, onAssign }: QuestCardProps) {
   const navigate = useNavigate();
   const diffConfig = difficultyConfig[quest.difficulty as keyof typeof difficultyConfig] || difficultyConfig.medium;
   const statConfig = statusConfig[quest.status as keyof typeof statusConfig] || statusConfig.draft;
@@ -52,8 +53,8 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
     >
       <Card className="group relative overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm transition-all hover:border-primary/30 hover:shadow-lg">
         <div className={`absolute inset-x-0 top-0 h-1 ${
-          quest.status === "active" ? "bg-green-500" :
-          quest.status === "draft" ? "bg-yellow-500" : "bg-gray-500"
+          quest.status === "active" ? "bg-success/10" :
+          quest.status === "draft" ? "bg-warning/10" : "bg-gray-500"
         }`} />
 
         <div className="p-4">
@@ -74,29 +75,35 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
 
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" aria-label="Opções da quest">
+                    <Button variant="ghost" size="icon" className="shrink-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity" aria-label="Opções da quest">
                       <MoreHorizontal className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem onClick={() => onViewStats(quest)}>
                       <BarChart2 className="mr-2 h-4 w-4" />
-                      Ver Estatísticas
+                      Ver estatísticas
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => navigate(`/quest-builder?edit=${quest.id}`)}>
                       <Edit3 className="mr-2 h-4 w-4" />
-                      Editar Quest
+                      Editar quest
                     </DropdownMenuItem>
+                    {quest.status === "active" && onAssign && (
+                      <DropdownMenuItem onClick={() => onAssign(quest)}>
+                        <UserPlus className="mr-2 h-4 w-4" />
+                        Atribuir a participante
+                      </DropdownMenuItem>
+                    )}
                     <DropdownMenuSeparator />
                     {quest.status === "active" ? (
                       <DropdownMenuItem onClick={() => onArchive(quest)}>
                         <Pause className="mr-2 h-4 w-4" />
-                        Pausar / Arquivar
+                        Pausar / arquivar
                       </DropdownMenuItem>
                     ) : quest.status === "draft" || quest.status === "archived" ? (
                       <DropdownMenuItem onClick={() => onActivate(quest)}>
                         <Play className="mr-2 h-4 w-4" />
-                        Ativar Quest
+                        Ativar quest
                       </DropdownMenuItem>
                     ) : null}
                     <DropdownMenuSeparator />
@@ -105,7 +112,7 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
                       className="text-destructive focus:text-destructive"
                     >
                       <Trash2 className="mr-2 h-4 w-4" />
-                      Excluir Quest
+                      Excluir quest
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -130,7 +137,7 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
                   <span>{totalAssignments} participantes</span>
                 </div>
                 {completedAssignments > 0 && (
-                  <div className="flex items-center gap-1 text-green-400">
+                  <div className="flex items-center gap-1 text-success">
                     <Eye className="h-4 w-4" />
                     <span>{completedAssignments} concluídos</span>
                   </div>

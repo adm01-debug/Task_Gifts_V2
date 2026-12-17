@@ -24,6 +24,7 @@ import {
   RechartsTooltipProps,
   RechartsTooltipPayloadItem,
 } from "@/types/charts";
+import { formatNumber } from "@/lib/format";
 
 // Tooltip content function - avoids forwardRef warning from recharts
 const renderCustomTooltip = ({
@@ -37,7 +38,7 @@ const renderCustomTooltip = ({
         <p className="font-semibold text-sm mb-1">{label}</p>
         {payload.map((entry: RechartsTooltipPayloadItem, i: number) => (
           <p key={i} className="text-xs" style={{ color: entry.color }}>
-            {entry.name}: {entry.value?.toLocaleString() ?? ""}
+            {entry.name}: {typeof entry.value === "number" ? formatNumber(entry.value) : String(entry.value ?? "")}
           </p>
         ))}
       </div>
@@ -105,16 +106,16 @@ export const AnalyticsWidget = () => {
 
   const metrics = [
     {
-      label: "Usuários Ativos",
+      label: "Usuários ativos",
       value: activeUsers.toString(),
       change: totalUsers > 0 ? `${totalUsers} total` : "0",
       positive: true,
       icon: Users,
     },
     {
-      label: "Taxa de Engajamento",
+      label: "Taxa de engajamento",
       value: `${engagementRate}%`,
-      change: activeUsers > 0 ? "+ativo" : "-",
+      change: `${activeUsers} de ${totalUsers}`,
       positive: engagementRate > 50,
       icon: TrendingUp,
     },
@@ -126,13 +127,13 @@ export const AnalyticsWidget = () => {
       icon: Target,
     },
     {
-      label: "XP Distribuído",
+      label: "XP distribuído",
       value:
         totalXp >= 1000
           ? `${(totalXp / 1000).toFixed(1)}K`
           : totalXp.toString(),
-      change: "+acumulado",
-      positive: true,
+      change: totalXp > 0 ? `${totalXp >= 1_000 ? `${Math.round(totalXp / 1_000)}K pts` : `${totalXp} pts`}` : "sem XP",
+      positive: totalXp > 0,
       icon: Zap,
     },
   ];
@@ -230,7 +231,7 @@ export const AnalyticsWidget = () => {
             <div className="flex items-center justify-between mb-1">
               <metric.icon className="w-4 h-4 text-muted-foreground" />
               <div
-                className={`flex items-center gap-0.5 text-[10px] font-medium ${
+                className={`flex items-center gap-0.5 text-caption font-medium ${
                   metric.positive ? "text-success" : "text-destructive"
                 }`}
               >
@@ -243,7 +244,7 @@ export const AnalyticsWidget = () => {
               </div>
             </div>
             <p className="text-lg font-bold">{metric.value}</p>
-            <p className="text-[10px] text-muted-foreground">{metric.label}</p>
+            <p className="text-caption text-muted-foreground">{metric.label}</p>
           </motion.div>
         ))}
       </div>
@@ -251,10 +252,10 @@ export const AnalyticsWidget = () => {
       {/* Chart */}
       {engagementData.length > 0 && (
         <div className="p-4">
-          <p className="text-sm font-medium mb-3">Top Usuários por XP</p>
+          <p className="text-sm font-medium mb-3">Top usuários por XP</p>
           <div className="h-32">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={engagementData}>
+              <AreaChart accessibilityLayer data={engagementData}>
                 <defs>
                   <linearGradient id="xpGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop
@@ -273,7 +274,7 @@ export const AnalyticsWidget = () => {
                   dataKey="day"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                  tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
                 />
                 <YAxis hide />
                 <Tooltip content={renderCustomTooltip} />
@@ -294,17 +295,17 @@ export const AnalyticsWidget = () => {
       {/* Level Distribution */}
       {levelGroups.length > 0 && (
         <div className="p-4 border-t border-border">
-          <p className="text-sm font-medium mb-3">XP por Nível</p>
+          <p className="text-sm font-medium mb-3">XP por nível</p>
           <div className="h-24">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={levelGroups} layout="vertical">
+              <BarChart accessibilityLayer data={levelGroups} layout="vertical">
                 <XAxis type="number" hide />
                 <YAxis
                   type="category"
                   dataKey="team"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                  tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
                   width={50}
                 />
                 <Tooltip content={renderCustomTooltip} />
@@ -312,7 +313,7 @@ export const AnalyticsWidget = () => {
                   dataKey="score"
                   fill="hsl(var(--secondary))"
                   radius={[0, 4, 4, 0]}
-                  name="XP Total"
+                  name="XP total"
                 />
               </BarChart>
             </ResponsiveContainer>

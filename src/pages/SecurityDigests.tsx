@@ -4,11 +4,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, TrendingDown, TrendingUp, Minus, Download, ShieldAlert, CheckCircle2, Users } from "lucide-react";
+import { TrendingDown, TrendingUp, Minus, Download, ShieldAlert, CheckCircle2, Users } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { BackLink } from "@/components/navigation/BackLink";
+import { SkeletonList } from "@/components/ui/skeleton";
 
 interface DigestRow {
   week_key: string;
@@ -27,14 +29,14 @@ interface DigestRow {
 
 function slaColor(pct: number | null): string {
   if (pct === null) return "text-muted-foreground";
-  if (pct >= 95) return "text-emerald-500";
-  if (pct >= 85) return "text-amber-500";
+  if (pct >= 95) return "text-success";
+  if (pct >= 85) return "text-warning-strong";
   return "text-destructive";
 }
 
 function trendIcon(curr: number | null, prev: number | null) {
   if (curr === null || prev === null) return <Minus className="w-4 h-4 text-muted-foreground" />;
-  if (curr > prev) return <TrendingUp className="w-4 h-4 text-emerald-500" />;
+  if (curr > prev) return <TrendingUp className="w-4 h-4 text-success" />;
   if (curr < prev) return <TrendingDown className="w-4 h-4 text-destructive" />;
   return <Minus className="w-4 h-4 text-muted-foreground" />;
 }
@@ -92,20 +94,15 @@ export default function SecurityDigests() {
   };
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-8">
+    <div className="p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <Link to="/admin/security-runbook">
-              <Button variant="ghost" size="sm">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Runbook
-              </Button>
-            </Link>
+            <BackLink to="/admin/security-runbook" label="Runbook" />
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
                 <ShieldAlert className="w-7 h-7 text-primary" />
-                Histórico de Digests de Segurança
+                Histórico de digests de segurança
               </h1>
               <p className="text-sm text-muted-foreground">
                 Últimas 12 semanas — SLA, MTTR e top ofensores
@@ -119,7 +116,11 @@ export default function SecurityDigests() {
         </div>
 
         {isLoading && (
-          <Card><CardContent className="p-8 text-center text-muted-foreground">Carregando histórico...</CardContent></Card>
+          <Card>
+            <CardContent className="p-8" aria-busy="true" aria-label="Carregando histórico">
+              <SkeletonList items={4} />
+            </CardContent>
+          </Card>
         )}
 
         {error && (
@@ -140,16 +141,16 @@ export default function SecurityDigests() {
         {chartData.length > 0 && (
           <Card>
             <CardHeader>
-              <CardTitle>Tendência SLA e MTTR</CardTitle>
+              <CardTitle>Tendência de SLA e MTTR</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={chartData}>
+                  <LineChart accessibilityLayer data={chartData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="week" tick={{ fontSize: 11 }} />
-                    <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 11 }} label={{ value: "SLA %", angle: -90, position: "insideLeft", fontSize: 11 }} />
-                    <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11 }} label={{ value: "MTTR min", angle: 90, position: "insideRight", fontSize: 11 }} />
+                    <XAxis dataKey="week" tick={{ fontSize: 12 }} />
+                    <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 12 }} label={{ value: "SLA %", angle: -90, position: "insideLeft", fontSize: 12 }} />
+                    <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} label={{ value: "MTTR min", angle: 90, position: "insideRight", fontSize: 12 }} />
                     <Tooltip
                       contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }}
                     />
@@ -185,7 +186,7 @@ export default function SecurityDigests() {
                         <Users className="w-3 h-3" /> {d.ack_count} revisão{d.ack_count !== 1 ? "es" : ""}
                       </Badge>
                       {d.acknowledged_by_me ? (
-                        <Badge className="gap-1 bg-emerald-500/15 text-emerald-600 hover:bg-emerald-500/20 border-emerald-500/30">
+                        <Badge className="gap-1 bg-success/10 text-success hover:bg-success/10 border-success/40">
                           <CheckCircle2 className="w-3 h-3" /> Revisado por você
                         </Badge>
                       ) : (
@@ -226,7 +227,7 @@ export default function SecurityDigests() {
                     </div>
                     <div className="rounded-lg border p-3">
                       <div className="text-xs text-muted-foreground">Alta severidade</div>
-                      <div className="text-2xl font-bold text-amber-500">{d.high}</div>
+                      <div className="text-2xl font-bold text-warning-strong">{d.high}</div>
                     </div>
                   </div>
 

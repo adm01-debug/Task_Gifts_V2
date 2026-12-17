@@ -56,7 +56,7 @@ export const certificationsService = {
       .order('name');
 
     if (error) throw error;
-    return data as Certification[];
+    return (data ?? []) as Certification[];
   },
 
   async getMandatoryCertifications(): Promise<Certification[]> {
@@ -67,7 +67,7 @@ export const certificationsService = {
       .order('name');
 
     if (error) throw error;
-    return data as Certification[];
+    return (data ?? []) as Certification[];
   },
 
   async getUserCertifications(userId: string): Promise<UserCertification[]> {
@@ -79,8 +79,11 @@ export const certificationsService = {
 
     if (error) throw error;
     
+    const registros = data ?? [];
+    if (registros.length === 0) return [];
+
     // Fetch certification details
-    const certIds = data.map(uc => uc.certification_id);
+    const certIds = registros.map(uc => uc.certification_id);
     const { data: certs } = await supabase
       .from('certifications')
       .select('*')
@@ -88,7 +91,7 @@ export const certificationsService = {
 
     const certsMap = new Map(certs?.map(c => [c.id, c]) || []);
     
-    return data.map(uc => ({
+    return registros.map(uc => ({
       ...uc,
       certification: certsMap.get(uc.certification_id) as Certification
     })) as UserCertification[];
@@ -109,8 +112,12 @@ export const certificationsService = {
 
     if (error) throw error;
 
+    // Usuário sem certificação cadastrada vem como null, não [].
+    const registros = data ?? [];
+    if (registros.length === 0) return [];
+
     // Fetch certification details
-    const certIds = data.map(uc => uc.certification_id);
+    const certIds = registros.map(uc => uc.certification_id);
     const { data: certs } = await supabase
       .from('certifications')
       .select('*')
@@ -118,7 +125,7 @@ export const certificationsService = {
 
     const certsMap = new Map(certs?.map(c => [c.id, c]) || []);
     
-    return data.map(uc => ({
+    return registros.map(uc => ({
       ...uc,
       certification: certsMap.get(uc.certification_id) as Certification
     })) as UserCertification[];
@@ -134,7 +141,10 @@ export const certificationsService = {
 
     if (error) throw error;
 
-    const certIds = data.map(uc => uc.certification_id);
+    const registros = data ?? [];
+    if (registros.length === 0) return [];
+
+    const certIds = registros.map(uc => uc.certification_id);
     const { data: certs } = await supabase
       .from('certifications')
       .select('*')
@@ -142,7 +152,7 @@ export const certificationsService = {
 
     const certsMap = new Map(certs?.map(c => [c.id, c]) || []);
     
-    return data.map(uc => ({
+    return registros.map(uc => ({
       ...uc,
       certification: certsMap.get(uc.certification_id) as Certification
     })) as UserCertification[];
@@ -161,7 +171,7 @@ export const certificationsService = {
       .maybeSingle();
 
     if (certError) throw certError;
-    if (!cert) throw new Error("Certification not found");
+    if (!cert) throw new Error("Certificado não encontrado.");
 
     const expiresAt = cert.validity_months
       ? new Date(Date.now() + cert.validity_months * 30 * 24 * 60 * 60 * 1000).toISOString()
@@ -206,11 +216,11 @@ export const certificationsService = {
       .maybeSingle();
 
     if (currentError) throw currentError;
-    if (!current) throw new Error("User certification not found");
+    if (!current) throw new Error("Certificado do usuário não encontrado.");
 
     const cert = current.certifications as { name?: string; validity_months?: number } | null | undefined;
     
-    if (!cert) throw new Error("Certification details not found");
+    if (!cert) throw new Error("Detalhes do certificado não encontrados.");
 
     const newExpiresAt = cert?.validity_months
       ? new Date(Date.now() + (cert.validity_months || 0) * 30 * 24 * 60 * 60 * 1000).toISOString()
@@ -263,7 +273,7 @@ export const certificationsService = {
       } else if (daysUntilExpiry <= 7) {
         await notificationsService.create({
           user_id: userId,
-          title: '🔔 Certificação Expirando!',
+          title: '🔔 Certificação expirando!',
           message: `Sua certificação "${uc.certification.name}" expira em ${daysUntilExpiry} dia(s). Renove antes do vencimento.`,
           type: 'warning',
           data: { certification_id: uc.certification_id, user_certification_id: uc.id }
@@ -271,7 +281,7 @@ export const certificationsService = {
       } else if (daysUntilExpiry <= 30) {
         await notificationsService.create({
           user_id: userId,
-          title: '📅 Renovação Próxima',
+          title: '📅 renovação próxima',
           message: `Sua certificação "${uc.certification.name}" expira em ${daysUntilExpiry} dias. Planeje sua renovação.`,
           type: 'info',
           data: { certification_id: uc.certification_id, user_certification_id: uc.id }
@@ -289,52 +299,69 @@ export const certificationsService = {
     expiredCertifications: number;
     mandatoryMissing: number;
   }[]> {
-    // Get team members
+    // `team_members.user_id` referencia `auth.users`, nao `profiles`: o embed
+        // `profiles!inner(...)` falha com PGRST200. Duas consultas + merge.
+        const managerDepartmentId = (
+          await supabase
+            .from('team_members')
+            .select('department_id')
+            .eq('user_id', managerId)
+            .eq('is_manager', true)
+            .maybeSingle()
+        ).data?.department_id || '';
+
     const { data: teamMembers, error: teamError } = await supabase
       .from('team_members')
-      .select('user_id, profiles!inner(id, display_name)')
-      .eq('department_id', (
-        await supabase
-          .from('team_members')
-          .select('department_id')
-          .eq('user_id', managerId)
-          .eq('is_manager', true)
-          .maybeSingle()
-      ).data?.department_id || '');
+          .select('user_id, department_id')
+          .eq('department_id', managerDepartmentId);
 
     if (teamError) throw teamError;
 
-    // Get mandatory certifications count
-    const { count: mandatoryCount } = await supabase
+        const memberIds = (teamMembers || []).map(m => m.user_id);
+        const { data: memberProfiles } = memberIds.length
+          ? await supabase.from('profiles').select('id, display_name').in('id', memberIds)
+          : { data: [] as { id: string; display_name: string | null }[] };
+        const displayNameById = new Map((memberProfiles || []).map(p => [p.id, p.display_name]));
+
+    // Listas fixas: uma consulta cada, em vez de refazer as duas por membro.
+    const { data: mandatoryCerts } = await supabase
       .from('certifications')
-      .select('*', { count: 'exact', head: true })
+      .select('id')
       .eq('is_mandatory', true);
+    const mandatoryIds = (mandatoryCerts || []).map(c => c.id);
+
+    const { data: teamCerts, error: certsError } = memberIds.length
+      ? await supabase
+          .from('user_certifications')
+          .select('user_id, status, certification_id')
+          .in('user_id', memberIds)
+      : { data: [] as { user_id: string; status: string; certification_id: string }[], error: null };
+
+    if (certsError) throw certsError;
+
+    const certsByUser = new Map<string, { status: string; certification_id: string }[]>();
+    for (const uc of teamCerts || []) {
+      const lista = certsByUser.get(uc.user_id);
+      if (lista) lista.push(uc);
+      else certsByUser.set(uc.user_id, [uc]);
+    }
 
     const results = [];
 
     for (const member of teamMembers || []) {
-      const { data: userCerts } = await supabase
-        .from('user_certifications')
-        .select('status, certification_id')
-        .eq('user_id', member.user_id);
+      const userCerts = certsByUser.get(member.user_id) || [];
 
-      const activeCerts = userCerts?.filter(c => c.status === 'active') || [];
-      const expiringCerts = userCerts?.filter(c => c.status === 'expiring_soon') || [];
-      const expiredCerts = userCerts?.filter(c => c.status === 'expired') || [];
+      const activeCerts = userCerts.filter(c => c.status === 'active');
+      const expiringCerts = userCerts.filter(c => c.status === 'expiring_soon');
+      const expiredCerts = userCerts.filter(c => c.status === 'expired');
 
-      // Get mandatory certs the user has
-      const { data: mandatoryCerts } = await supabase
-        .from('certifications')
-        .select('id')
-        .eq('is_mandatory', true);
-
-      const userCertIds = new Set(userCerts?.map(c => c.certification_id) || []);
-      const mandatoryMissing = mandatoryCerts?.filter(c => !userCertIds.has(c.id)).length || 0;
+      const userCertIds = new Set(userCerts.map(c => c.certification_id));
+      const mandatoryMissing = mandatoryIds.filter(id => !userCertIds.has(id)).length;
 
       results.push({
         userId: member.user_id,
-        displayName: (member.profiles as { display_name?: string } | null)?.display_name || 'Usuário',
-        totalCertifications: userCerts?.length || 0,
+        displayName: displayNameById.get(member.user_id) || 'Usuário',
+        totalCertifications: userCerts.length,
         activeCertifications: activeCerts.length,
         expiringCertifications: expiringCerts.length,
         expiredCertifications: expiredCerts.length,
@@ -350,6 +377,30 @@ export const certificationsService = {
    * Verificação pública de autenticidade. Não exige sessão: a RPC roda como
    * SECURITY DEFINER e devolve apenas dados não sensíveis do certificado.
    */
+  /** Certificacoes ativas vencendo dentro da janela informada. */
+  async getExpiringAssignments(fromIso: string, toIso: string) {
+    const { data, error } = await supabase
+      .from("user_certifications")
+      .select("id, user_id, expires_at, status, certification_id")
+      .eq("status", "active")
+      .lt("expires_at", toIso)
+      .gt("expires_at", fromIso)
+      .limit(10);
+    if (error) throw error;
+    return data ?? [];
+  },
+
+  /** Nomes das certificacoes por id. */
+  async getByIds(ids: string[]): Promise<Array<{ id: string; name: string }>> {
+    if (ids.length === 0) return [];
+    const { data, error } = await supabase
+      .from("certifications")
+      .select("id, name")
+      .in("id", ids);
+    if (error) throw error;
+    return data ?? [];
+  },
+
   async verifyCertificate(code: string): Promise<CertificateVerification | null> {
     const normalized = code.trim().toUpperCase();
     if (normalized.length < 6) return null;

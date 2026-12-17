@@ -32,6 +32,8 @@ interface Particle {
   velocityY: number;
   rotation: number;
   isEmoji: boolean;
+  duration: number;
+  round: boolean;
 }
 
 export function MiniConfetti({ isActive, type, originX, originY, onComplete }: MiniConfettiProps) {
@@ -63,6 +65,8 @@ export function MiniConfetti({ isActive, type, originX, originY, onComplete }: M
         velocityY: Math.sin(angle) * velocity - 3,
         rotation: Math.random() * 360,
         isEmoji,
+        duration: 1.8 + (i % 5) * 0.1,
+        round: i % 2 === 0,
       });
     }
 
@@ -87,8 +91,8 @@ export function MiniConfetti({ isActive, type, originX, originY, onComplete }: M
   if (!isActive && particles.length === 0) return null;
 
   const glowColor = type === "level" ? "from-success/50 to-success/20" : 
-                    type === "streak" ? "from-primary/50 to-orange-500/20" : 
-                    "from-warning/50 to-amber-500/20";
+                    type === "streak" ? "from-primary/50 to-warning/10" : 
+                    "from-warning/50 to-warning/10";
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[100] overflow-hidden">
@@ -125,7 +129,7 @@ export function MiniConfetti({ isActive, type, originX, originY, onComplete }: M
           >
             <div className={`text-lg font-bold px-4 py-2 rounded-full shadow-lg ${
               type === "level" ? "bg-success text-success-foreground" :
-              type === "streak" ? "bg-primary text-primary-foreground" :
+              type === "streak" ? "bg-primary text-primary-foreground dark:text-background" :
               "bg-warning text-warning-foreground"
             }`}>
               {type === "level" && "🎉 Primeiro Nível!"}
@@ -155,7 +159,7 @@ export function MiniConfetti({ isActive, type, originX, originY, onComplete }: M
             scale: particle.isEmoji ? [0, 1.2, 1] : 1,
           }}
           transition={{
-            duration: 1.8 + Math.random() * 0.5,
+            duration: particle.duration,
             ease: [0.25, 0.46, 0.45, 0.94],
           }}
           className="absolute flex items-center justify-center"
@@ -164,7 +168,7 @@ export function MiniConfetti({ isActive, type, originX, originY, onComplete }: M
             width: particle.isEmoji ? undefined : particle.size,
             height: particle.isEmoji ? undefined : particle.size,
             backgroundColor: particle.isEmoji ? "transparent" : particle.color,
-            borderRadius: particle.isEmoji ? undefined : Math.random() > 0.5 ? "50%" : "2px",
+            borderRadius: particle.isEmoji ? undefined : particle.round ? "50%" : "2px",
             boxShadow: particle.isEmoji ? undefined : `0 0 6px ${particle.color}`,
           }}
         >

@@ -3,7 +3,6 @@ import type { Tables, TablesInsert, TablesUpdate, Enums } from "@/integrations/s
 import { notificationsService } from "./notificationsService";
 import { auditService } from "./auditService";
 import { missionsService } from "./missionsService";
-import { comboService } from "./comboService";
 import { profilesService } from "./profilesService";
 import { achievementsService } from "./achievementsService";
 import { logger } from "./loggingService";
@@ -14,7 +13,7 @@ type BaseQuest = Tables<"custom_quests">;
 // Define the extended type with joined fields
 export interface Quest extends BaseQuest {
   quest_steps: { id: string }[];
-  quest_assignments: { id: string; completed_at: string | null }[];
+  quest_assignments: { id: string; user_id: string; completed_at: string | null }[];
 }
 
 export type QuestInsert = TablesInsert<"custom_quests">;
@@ -32,7 +31,7 @@ export interface QuestWithSteps extends Quest {
 export const questsService = {
   // Quests CRUD
   async getAll(status?: QuestStatus): Promise<Quest[]> {
-    let query = supabase.from("custom_quests").select(`*, quest_steps(id), quest_assignments(id, completed_at)`);
+    let query = supabase.from("custom_quests").select(`*, quest_steps(id), quest_assignments(id, user_id, completed_at)`);
     
     if (status) {
       query = query.eq("status", status);
@@ -46,7 +45,7 @@ export const questsService = {
   async getById(id: string): Promise<QuestWithSteps | null> {
     const { data, error } = await supabase
       .from("custom_quests")
-      .select("*, quest_steps(*), quest_assignments(id, completed_at)")
+      .select("*, quest_steps(*), quest_assignments(id, user_id, completed_at)")
       .eq("id", id)
       .maybeSingle();
     
@@ -57,7 +56,7 @@ export const questsService = {
   async getByCreator(creatorId: string): Promise<Quest[]> {
     const { data, error } = await supabase
       .from("custom_quests")
-      .select(`*, quest_steps(id), quest_assignments(id, completed_at)`)
+      .select(`*, quest_steps(id), quest_assignments(id, user_id, completed_at)`)
       .eq("created_by", creatorId)
       .order("created_at", { ascending: false });
     
@@ -69,11 +68,11 @@ export const questsService = {
     const { data, error } = await supabase
       .from("custom_quests")
       .insert(quest)
-      .select(`*, quest_steps(id), quest_assignments(id, completed_at)`)
+      .select(`*, quest_steps(id), quest_assignments(id, user_id, completed_at)`)
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Failed to create quest");
+    if (!data) throw new Error("Não foi possível criar a quest.");
 
     // Audit quest creation
     try {
@@ -90,11 +89,11 @@ export const questsService = {
       .from("custom_quests")
       .update(updates)
       .eq("id", id)
-      .select(`*, quest_steps(id), quest_assignments(id, completed_at)`)
+      .select(`*, quest_steps(id), quest_assignments(id, user_id, completed_at)`)
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Quest not found");
+    if (!data) throw new Error("Quest não encontrada.");
     return data as unknown as Quest;
   },
 
@@ -135,7 +134,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Failed to create quest step");
+    if (!data) throw new Error("Não foi possível criar a etapa da quest.");
     return data;
   },
 
@@ -187,7 +186,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Failed to create quest assignment");
+    if (!data) throw new Error("Não foi possível atribuir a quest.");
 
     // Get quest details for notification
     try {
@@ -211,7 +210,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Assignment not found");
+    if (!data) throw new Error("Atribuição não encontrada.");
     return data;
   },
 
@@ -220,15 +219,25 @@ export const questsService = {
     quest: Quest | null;
     comboResult: { finalXp: number; bonusXp: number; multiplier: number } | null;
   }> {
+    // A RPC fecha o fato e credita XP+coins de uma vez; o valor do banco e a
+    // unica fonte de verdade (20261230000000).
+    const credit = await profilesService.completeQuestAssignment(assignmentId);
+
     const { data, error } = await supabase
       .from("quest_assignments")
-      .update({ completed_at: new Date().toISOString() })
-      .eq("id", assignmentId)
       .select()
+      .eq("id", assignmentId)
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Assignment not found");
+    if (!data) throw new Error("Atribuição não encontrada.");
+
+    // Já estava creditada: a RPC devolve `already` e o efeito acontece uma vez
+    // só. Sem este curto-circuito o segundo clique repetia notificação, combo,
+    // contador de quests e conquistas.
+    if (credit.already) {
+      return { assignment: data, quest: null, comboResult: null };
+    }
 
     // Get quest details for notification and audit
     let quest: Quest | null = null;
@@ -238,22 +247,16 @@ export const questsService = {
       quest = await this.getById(data.quest_id);
       if (quest) {
         // Audit quest completion
-        await auditService.logQuestCompleted(data.user_id, quest.id, quest.xp_reward, quest.coin_reward);
+        await auditService.logQuestCompleted(data.user_id, quest.id, credit.xp, credit.coins);
 
-        // Apply combo multiplier to quest XP reward
-        const result = await comboService.registerAction(data.user_id, quest.xp_reward);
+        // XP ja creditado pelo banco (com o combo vigente); aqui so refletimos
+        // o efeito na UI.
         comboResult = {
-          finalXp: result.finalXp,
-          bonusXp: result.bonusXp,
-          multiplier: result.combo?.current_multiplier || 1.0,
+          finalXp: credit.xp,
+          bonusXp: 0,
+          multiplier: 1.0,
         };
-        await profilesService.addXp(data.user_id, result.finalXp, `Quest: ${quest.title}`);
-        
-        // Add coins (no combo multiplier for coins)
-        if (quest.coin_reward > 0) {
-          await profilesService.addCoins(data.user_id, quest.coin_reward);
-        }
-        
+
         // Increment quests completed counter
         await profilesService.incrementQuestsCompleted(data.user_id);
 
@@ -265,9 +268,9 @@ export const questsService = {
           data: { 
             questId: quest.id, 
             questTitle: quest.title,
-            xpReward: result.finalXp,
-            bonusXp: result.bonusXp,
-            coinReward: quest.coin_reward
+            xpReward: credit.xp,
+            bonusXp: 0,
+            coinReward: credit.coins
           },
         });
 
@@ -290,6 +293,16 @@ export const questsService = {
     }
 
     return { assignment: data, quest, comboResult };
+  },
+
+  // Stats por usuario (tela de estatisticas pessoais)
+  async getAssignmentsByUser(userId: string) {
+    const { data, error } = await supabase
+      .from("quest_assignments")
+      .select("completed_at, started_at, custom_quests (difficulty, xp_reward)")
+      .eq("user_id", userId);
+    if (error) throw error;
+    return data ?? [];
   },
 
   // Stats

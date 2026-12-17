@@ -2,6 +2,7 @@ import { memo } from "react";
 import { motion } from "framer-motion";
 import { Gift } from "lucide-react";
 import { useOrganization } from "@/hooks/useOrganization";
+import { useUrlDoArquivo } from "@/hooks/useArquivoDaOrganizacao";
 
 interface SidebarLogoProps {
   collapsed: boolean;
@@ -10,8 +11,8 @@ interface SidebarLogoProps {
 export const SidebarLogo = memo(function SidebarLogo({ collapsed }: SidebarLogoProps) {
   const { data: org } = useOrganization();
   const name = org?.name ?? "Task Gifts";
-  const tagline = org?.tagline ?? "Gamify your work";
-  const logoUrl = org?.logo_url;
+  const tagline = org?.tagline ?? "Gamifique o seu trabalho";
+  const logoUrl = useUrlDoArquivo(org?.logo_url);
 
   return (
     <div className="p-4 border-b border-sidebar-border">
@@ -46,7 +47,7 @@ export const SidebarLogo = memo(function SidebarLogo({ collapsed }: SidebarLogoP
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -10 }}
           >
-            <h1 className="font-bold text-lg text-sidebar-foreground">{name}</h1>
+            <p className="font-bold text-lg text-sidebar-foreground">{name}</p>
             <p className="text-xs text-muted-foreground">{tagline}</p>
           </motion.div>
         )}

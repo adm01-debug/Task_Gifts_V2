@@ -12,11 +12,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { TelemetryStatsCards } from "@/components/admin/telemetry/TelemetryStatsCards";
 import { TopOffendersCard } from "@/components/admin/telemetry/TopOffendersCard";
+import { TelemetriaDeNavegacao } from "@/components/admin/telemetry/TelemetriaDeNavegacao";
+import { TelemetryTable } from "@/components/admin/telemetry/TelemetryTable";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { SatisfacaoPorRotaCard } from "@/components/admin/telemetry/SatisfacaoPorRotaCard";
 import { toast } from "sonner";
 import { PageShell } from "@/components/navigation";
  import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
 import { PageWrapper } from "@/components/PageWrapper";
-import { DesktopBackButton } from "@/components/navigation";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import jsPDF from "jspdf";
@@ -96,7 +99,7 @@ export function exportTelemetryCSV(rows: TelemetryRow[]) {
 export function exportTelemetryPDF(rows: TelemetryRow[]) {
   const doc = new jsPDF({ orientation: "landscape", format: "a4" });
   doc.setFontSize(16);
-  doc.text("Telemetria de Queries — Relatório", 14, 15);
+  doc.text("Telemetria de queries — Relatório", 14, 15);
   doc.setFontSize(9);
   doc.text(`Gerado em: ${format(new Date(), "dd/MM/yyyy HH:mm")} · ${rows.length} registros`, 14, 22);
 
@@ -143,7 +146,7 @@ function AdminTelemetriaContent() {
     queryKey: ["query-telemetry", severityFilter, timeFilter, customStartDate?.toISOString(), customEndDate?.toISOString()],
     queryFn: async () => {
       let query = supabase
-        .from("query_telemetry" as any)
+        .from("query_telemetry")
         .select("*")
         .gte("created_at", threshold)
         .order("created_at", { ascending: false })
@@ -168,7 +171,7 @@ function AdminTelemetriaContent() {
   const handleCleanup = async () => {
     const cleanupThreshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
     const { error } = await supabase
-      .from("query_telemetry" as any)
+      .from("query_telemetry")
       .delete()
       .lt("created_at", cleanupThreshold);
     if (error) {
@@ -201,30 +204,35 @@ function AdminTelemetriaContent() {
   const getSeverityBadge = (severity: string) => {
     switch (severity) {
       case "very_slow":
-        return <Badge className="bg-destructive/20 text-destructive border-destructive/30 text-[10px]">🔴 Muito Lenta</Badge>;
+        return <Badge className="bg-destructive/20 text-destructive border-destructive/30 text-caption">🔴 Muito Lenta</Badge>;
       case "slow":
-        return <Badge className="bg-yellow-500/20 text-yellow-600 border-yellow-500/30 text-[10px]">🟡 Lenta</Badge>;
+        return <Badge className="bg-warning/10 text-warning-strong border-warning/40 text-caption">🟡 Lenta</Badge>;
       case "error":
-        return <Badge className="bg-destructive/20 text-destructive border-destructive/30 text-[10px]">❌ Erro</Badge>;
+        return <Badge className="bg-destructive/20 text-destructive border-destructive/30 text-caption">❌ Erro</Badge>;
       default:
-        return <Badge variant="secondary" className="text-[10px]">{severity}</Badge>;
+        return <Badge variant="secondary" className="text-caption">{severity}</Badge>;
     }
   };
 
    return (
-     <PageShell title="Telemetria de Queries" backFallback="/admin">
-       <PageWrapper pageName="Telemetria de Queries">
+     <PageShell
+       title="Telemetria de queries"
+       subtitle="Monitoramento de performance do banco externo"
+       icon={<Activity className="h-6 w-6" />}
+       backFallback="/admin"
+     >
+       <PageWrapper pageName="Telemetria de queries">
          <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
+           <Tabs defaultValue="queries">
+           <TabsList>
+             <TabsTrigger value="queries">Queries</TabsTrigger>
+             <TabsTrigger value="navegacao">Navegação</TabsTrigger>
+           </TabsList>
+           <TabsContent value="navegacao" className="mt-6">
+             <TelemetriaDeNavegacao />
+           </TabsContent>
+           <TabsContent value="queries" className="mt-6 space-y-6">
            <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-             <div className="flex items-center gap-3">
-               <div className="p-2 rounded-xl bg-primary/10">
-                 <Activity className="h-6 w-6 text-primary" />
-               </div>
-               <div>
-                 <h1 className="text-3xl font-bold">Telemetria de Queries</h1>
-                 <p className="text-muted-foreground">Monitoramento de performance do banco externo</p>
-               </div>
-             </div>
              <div className="flex items-center gap-2">
                <Button variant="outline" size="sm" onClick={() => exportTelemetryCSV(rows)} disabled={rows.length === 0}>
                  <Download className="h-3.5 w-3.5 mr-1.5" />
@@ -248,6 +256,9 @@ function AdminTelemetriaContent() {
            <TelemetryStatsCards verySlow={verySlow} slow={slow} errors={errors} avgDuration={avgDuration} />
 
           <TopOffendersCard topOffenders={topOffenders} />
+
+          {/* Etapa 196: CES por tela ("Esta tela ajudou?"). */}
+          <SatisfacaoPorRotaCard />
 
           {/* Charts */}
           <TelemetryCharts rows={rows} timeFilter={timeFilter} />
@@ -311,79 +322,13 @@ function AdminTelemetriaContent() {
             </span>
           </div>
 
-          {/* Table */}
-          <Card>
-            <CardContent className="p-0">
-              {isLoading ? (
-                <div className="p-4 space-y-3">
-                  {Array.from({ length: 8 }).map((_, i) => (
-                    <Skeleton key={i} className="h-12 w-full" />
-                  ))}
-                </div>
-              ) : rows.length === 0 ? (
-                <div className="text-center py-16 text-muted-foreground">
-                  <Activity className="h-12 w-12 mx-auto mb-3 opacity-30" />
-                  <p className="font-medium">Nenhuma query lenta registrada</p>
-                  <p className="text-sm mt-1">Isso é bom! O sistema está performando bem.</p>
-                </div>
-              ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b bg-muted/30">
-                        <th className="text-left p-3 font-medium text-muted-foreground">Quando</th>
-                        <th className="text-left p-3 font-medium text-muted-foreground">Operação</th>
-                        <th className="text-left p-3 font-medium text-muted-foreground">Tabela/RPC</th>
-                        <th className="text-right p-3 font-medium text-muted-foreground">Duração</th>
-                        <th className="text-right p-3 font-medium text-muted-foreground">Records</th>
-                        <th className="text-right p-3 font-medium text-muted-foreground">Limit</th>
-                        <th className="text-right p-3 font-medium text-muted-foreground">Offset</th>
-                        <th className="text-left p-3 font-medium text-muted-foreground">Count</th>
-                        <th className="text-left p-3 font-medium text-muted-foreground">Severidade</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {rows.map((row) => (
-                        <tr key={row.id} className="border-b border-border/30 hover:bg-muted/20 transition-colors">
-                          <td className="p-3 text-xs text-muted-foreground whitespace-nowrap font-mono">
-                            {formatTime(row.created_at)}
-                          </td>
-                          <td className="p-3">
-                            <Badge variant="outline" className="text-[10px] font-mono">
-                              {row.operation}
-                            </Badge>
-                          </td>
-                          <td className="p-3 font-mono text-xs font-medium">
-                            {row.rpc_name || row.table_name || "-"}
-                          </td>
-                          <td className="p-3 text-right font-mono font-bold tabular-nums">
-                            <span className={row.duration_ms >= 8000 ? "text-destructive" : row.duration_ms >= 3000 ? "text-yellow-600" : ""}>
-                              {formatDuration(row.duration_ms)}
-                            </span>
-                          </td>
-                          <td className="p-3 text-right font-mono text-xs tabular-nums">
-                            {row.record_count ?? "-"}
-                          </td>
-                          <td className="p-3 text-right font-mono text-xs tabular-nums text-muted-foreground">
-                            {row.query_limit ?? "-"}
-                          </td>
-                          <td className="p-3 text-right font-mono text-xs tabular-nums text-muted-foreground">
-                            {row.query_offset ?? "-"}
-                          </td>
-                          <td className="p-3 text-xs text-muted-foreground">
-                            {row.count_mode || "-"}
-                          </td>
-                          <td className="p-3">
-                            {getSeverityBadge(row.severity)}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+          <TelemetryTable
+            rows={rows}
+            isLoading={isLoading}
+            getSeverityBadge={getSeverityBadge}
+          />
+           </TabsContent>
+           </Tabs>
            </div>
          </PageWrapper>
        </PageShell>

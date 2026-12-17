@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, ReactNode, forwardRef } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode, forwardRef, useCallback, useMemo } from "react";
 
 interface SoundSettings {
   enabled: boolean;
@@ -45,20 +45,25 @@ export const SoundSettingsProvider = forwardRef<HTMLDivElement, { children: Reac
       }
     }, [settings]);
 
-    const setEnabled = (enabled: boolean) => {
+    const setEnabled = useCallback((enabled: boolean) => {
       setSettings(prev => ({ ...prev, enabled }));
-    };
+    }, []);
 
-    const setVolume = (volume: number) => {
+    const setVolume = useCallback((volume: number) => {
       setSettings(prev => ({ ...prev, volume: Math.max(0, Math.min(1, volume)) }));
-    };
+    }, []);
 
-    const toggleSound = () => {
+    const toggleSound = useCallback(() => {
       setSettings(prev => ({ ...prev, enabled: !prev.enabled }));
-    };
+    }, []);
+
+    const valorDoContexto = useMemo(
+      () => ({ settings, setEnabled, setVolume, toggleSound }),
+      [settings, setEnabled, setVolume, toggleSound]
+    );
 
     return (
-      <SoundSettingsContext.Provider value={{ settings, setEnabled, setVolume, toggleSound }}>
+      <SoundSettingsContext.Provider value={valorDoContexto}>
         {children}
       </SoundSettingsContext.Provider>
     );

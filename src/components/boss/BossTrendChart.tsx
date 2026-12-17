@@ -55,20 +55,20 @@ export function BossTrendChart({
 
       <div className="h-[160px] w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={trend.points} margin={{ top: 4, right: 4, bottom: 0, left: -22 }}>
+          <BarChart accessibilityLayer data={trend.points} margin={{ top: 4, right: 4, bottom: 0, left: -22 }}>
             <CartesianGrid strokeDasharray="3 3" className="stroke-border/50" vertical={false} />
             <XAxis
               dataKey="label"
               tickLine={false}
               axisLine={false}
-              fontSize={11}
+              fontSize={12}
               className="fill-muted-foreground"
             />
             <YAxis
               allowDecimals={false}
               tickLine={false}
               axisLine={false}
-              fontSize={11}
+              fontSize={12}
               className="fill-muted-foreground"
             />
             <Tooltip
@@ -98,7 +98,7 @@ export function BossTrendChart({
       </div>
 
       {trend.bestMonth && (
-        <p className="mt-1 text-[11px] text-muted-foreground">
+        <p className="mt-1 text-caption text-muted-foreground">
           Melhor mês: {trend.bestMonth.label} ({trend.bestMonth.victories} vitórias)
           {trend.undated > 0 && ` · ${trend.undated} sem data de encerramento`}
         </p>

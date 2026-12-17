@@ -1,15 +1,12 @@
+// Alerta crítico: recebe um alerta (high/critical) e o encaminha para Slack
+// (opt-in via SLACK_ALERT_WEBHOOK_URL) e como notificação in-app para todos
+// os admins. Chamado pelos monitores (burn-rate, error-budget) e pelo trigger
+// do banco (trg_security_alerts_dispatch_critical) via net.http_post.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, verifyServiceRole } from "../_shared/security.ts";
-
-interface AlertPayload {
-  alert_id?: string;
-  alert_type: string;
-  severity: string;
-  title: string;
-  description?: string | null;
-  metadata?: Record<string, unknown> | null;
-}
+import { parseJsonBody } from "../_shared/validation.ts";
+import { AlertPayloadSchema } from "../_shared/contracts/dispatch-critical-alert.ts";
 
 const SEVERITY_EMOJI: Record<string, string> = {
   critical: "🚨",
@@ -33,10 +30,13 @@ serve(async (req) => {
   try {
     verifyServiceRole(req);
 
-    const payload: AlertPayload = await req.json();
+    const parsed = await parseJsonBody(req, AlertPayloadSchema, { headers: corsHeaders });
+    if (!parsed.ok) return parsed.response;
+    const payload = parsed.data;
     const severity = (payload.severity || "medium").toLowerCase();
+    const title = payload.title?.trim() || payload.message?.trim() || payload.alert_type || "Alerta de segurança";
 
-    // Only escalate high/critical
+    // Só escalona high/critical
     if (!["high", "critical"].includes(severity)) {
       return new Response(
         JSON.stringify({ success: true, skipped: true, reason: "severity_below_threshold" }),
@@ -63,7 +63,7 @@ serve(async (req) => {
         attachments: [
           {
             color,
-            title: `${emoji} [${severity.toUpperCase()}] ${payload.title}`,
+            title: `${emoji} [${severity.toUpperCase()}] ${title}`,
             text: payload.description || "",
             fields: [
               { title: "Tipo", value: payload.alert_type, short: true },
@@ -86,7 +86,7 @@ serve(async (req) => {
       }
     }
 
-    // 2) In-app notifications for admins
+    // 2) Notificações in-app para admins
     const { data: admins } = await supabase
       .from("user_roles")
       .select("user_id")
@@ -96,7 +96,7 @@ serve(async (req) => {
       const rows = admins.map((a: { user_id: string }) => ({
         user_id: a.user_id,
         type: "security",
-        title: `${SEVERITY_EMOJI[severity] ?? "⚠️"} ${payload.title}`,
+        title: `${SEVERITY_EMOJI[severity] ?? "⚠️"} ${title}`,
         message: payload.description ?? `Novo alerta crítico: ${payload.alert_type}`,
         data: {
           alert_id: payload.alert_id,
@@ -111,7 +111,7 @@ serve(async (req) => {
     }
 
     return new Response(
-      JSON.stringify({ success: true, severity, results }),
+      JSON.stringify({ success: true, skipped: false, severity, results }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (error: unknown) {

@@ -3,12 +3,11 @@ import {
   campaignTeamsService,
   type CampaignTeamInsert,
 } from "@/services/campaignTeamsService";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
 
 /** Equipes, membros e rateio coletivo de uma campanha de vendas. */
 export function useCampaignTeams(campaignId: string | undefined) {
   const qc = useQueryClient();
-  const { toast } = useToast();
 
   const teams = useQuery({
     queryKey: ["campaign-teams", campaignId],
@@ -78,8 +77,8 @@ export function useCampaignTeams(campaignId: string | undefined) {
     mutationFn: (userId: string) =>
       campaignTeamsService.removeMember({ campaignId: campaignId!, userId }),
     onSuccess: () => {
+      // O aviso com Desfazer fica no painel (etapa 116): quem remove precisa poder voltar atras.
       invalidate();
-      toast({ title: "Colaborador removido da equipe" });
     },
     onError: failure("Erro ao remover colaborador"),
   });

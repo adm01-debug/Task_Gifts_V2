@@ -1,5 +1,5 @@
 /**
- * Exportação auditável do relatório de calibração da Trilha Tabuleiro.
+ * Exportação auditável do relatório de calibração da Trilha tabuleiro.
  *
  * Premissas explícitas:
  * - `buildChallengeReport` é a ÚNICA fonte da verdade: o CSV nunca recalcula

@@ -4,13 +4,12 @@ import {
   type CampaignInsert,
   type SalesCampaign,
 } from "@/services/salesCampaignsService";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { useHaptics } from "@/hooks/useHaptics";
 
 export function useSalesCampaigns(status?: SalesCampaign["status"]) {
   const qc = useQueryClient();
-  const { toast } = useToast();
 
   const list = useQuery({
     queryKey: ["sales-campaigns", status ?? "all"],
@@ -60,7 +59,6 @@ export function useSalesCampaigns(status?: SalesCampaign["status"]) {
 
 export function useSalesCampaign(id: string | undefined) {
   const qc = useQueryClient();
-  const { toast } = useToast();
   const { playQuestCompleteSound, playXPSound, playEpicCelebrationSound } = useSoundEffects();
   const haptics = useHaptics();
 

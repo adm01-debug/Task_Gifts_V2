@@ -26,6 +26,7 @@ import {
   type OpinionUrgency,
 } from "@/lib/opinionChannel";
 import { useCreateOpinion } from "@/hooks/useOpinions";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 
 export interface OpinionComposerProps {
   className?: string;
@@ -48,13 +49,22 @@ export function OpinionComposer({ className }: OpinionComposerProps) {
   const slaHours = SLA_HOURS_BY_URGENCY[urgency];
   const slaLabel = slaHours >= 48 ? `${Math.round(slaHours / 24)} dias` : `${slaHours} horas`;
 
+  const telemetria = useFormTelemetry("opinion_composer", {
+    dirty: subject.trim() !== "" || content.trim() !== "",
+  });
+
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
-    if (!validation.valid) return;
+    telemetria.iniciar("subject");
+    if (!validation.valid) {
+      telemetria.falhou("subject");
+      return;
+    }
     create.mutate(
       { subject, content, category, urgency, isAnonymous },
       {
         onSuccess: () => {
+          telemetria.enviado();
           setSubject("");
           setContent("");
           setCategory("suggestion");
@@ -74,7 +84,11 @@ export function OpinionComposer({ className }: OpinionComposerProps) {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form className="space-y-4" onSubmit={handleSubmit}>
+        <form
+        className="space-y-4"
+        onSubmit={handleSubmit}
+        onFocus={() => telemetria.iniciar("subject")}
+      >
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="opinion-category">Categoria</Label>

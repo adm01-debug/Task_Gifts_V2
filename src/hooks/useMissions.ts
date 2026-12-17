@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { missionsService, type DepartmentMission, type MissionWithProgress } from "@/services/missionsService";
+import { missionsService, type MissionWithProgress, type MissionAdminInput } from "@/services/missionsService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
 
@@ -58,6 +58,60 @@ export function useAllMissions() {
       return missions as MissionWithProgress[];
     },
     staleTime: 30000,
+  });
+}
+
+export function useMissionsForAdmin() {
+  return useQuery({
+    queryKey: [...missionKeys.all, "admin"],
+    queryFn: () => missionsService.getMissionsForAdmin(),
+    staleTime: 15000,
+  });
+}
+
+export function useCreateMission() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: MissionAdminInput) => missionsService.createMission(input),
+    onSuccess: (mission) => {
+      queryClient.invalidateQueries({ queryKey: missionKeys.all });
+      toast.success(`Missao criada: ${mission.title}`);
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || "Erro ao criar missao");
+    },
+  });
+}
+
+export function useUpdateMission() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: Partial<MissionAdminInput> }) =>
+      missionsService.updateMission(id, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: missionKeys.all });
+      toast.success("Missao atualizada");
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || "Erro ao atualizar missao");
+    },
+  });
+}
+
+export function useDeleteMission() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => missionsService.deleteMission(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: missionKeys.all });
+      toast.success("Missao excluida");
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || "Erro ao excluir missao");
+    },
   });
 }
 

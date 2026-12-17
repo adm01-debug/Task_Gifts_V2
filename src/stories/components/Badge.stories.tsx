@@ -86,7 +86,7 @@ export const AchievementRarity: Story = {
         <span className="text-sm text-muted-foreground">Drop rate: 4%</span>
       </div>
       <div className="flex items-center gap-4">
-        <Badge className="bg-gradient-to-r from-rank-gold to-amber-400 text-background">
+        <Badge className="bg-gradient-to-r from-rank-gold to-warning/10 text-background">
           <Trophy className="mr-1 h-3 w-3" />
           Lendário
         </Badge>
@@ -102,7 +102,7 @@ export const StatusBadges: Story = {
       <Badge className="bg-success/20 text-success border-success/30">
         Completo
       </Badge>
-      <Badge className="bg-warning/20 text-warning border-warning/30">
+      <Badge className="bg-warning/20 text-warning-strong border-warning/30">
         Em Progresso
       </Badge>
       <Badge className="bg-muted text-muted-foreground">

@@ -1,5 +1,5 @@
 /**
- * Motor puro do jogo "Ordene a Sequência" (procedimentos operacionais).
+ * Motor puro do jogo "Ordene a sequência" (procedimentos operacionais).
  *
  * A fonte de verdade da correção e do crédito é a RPC `submit_sequence_attempt`
  * (SECURITY DEFINER). Aqui apenas (a) embaralhamos as etapas de forma

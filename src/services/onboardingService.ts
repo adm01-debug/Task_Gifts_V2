@@ -23,16 +23,16 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "profile",
-    title: "Complete seu Perfil",
+    title: "Complete seu perfil",
     description: "Adicione sua foto e informações pessoais",
     icon: "👤",
     xpReward: 25,
     coinReward: 10,
-    route: "/perfil",
+    route: "/profile",
   },
   {
     id: "explore_dashboard",
-    title: "Explore o Dashboard",
+    title: "Explore o dashboard",
     description: "Conheça suas estatísticas e progresso",
     icon: "📊",
     xpReward: 15,
@@ -41,7 +41,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "first_checkin",
-    title: "Faça seu Primeiro Check-in",
+    title: "Faça seu primeiro check-in",
     description: "Registre sua presença e ganhe XP",
     icon: "⏰",
     xpReward: 30,
@@ -50,7 +50,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "send_kudos",
-    title: "Envie seu Primeiro Kudos",
+    title: "Envie seu primeiro kudos",
     description: "Reconheça um colega de trabalho",
     icon: "💖",
     xpReward: 20,
@@ -58,16 +58,16 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "start_trail",
-    title: "Inicie uma Trilha de Aprendizado",
+    title: "Inicie uma trilha de aprendizado",
     description: "Comece seu desenvolvimento profissional",
     icon: "📚",
     xpReward: 25,
     coinReward: 15,
-    route: "/trilhas",
+    route: "/trails",
   },
   {
     id: "visit_shop",
-    title: "Visite a Loja de Recompensas",
+    title: "Visite a loja de recompensas",
     description: "Descubra como trocar suas moedas",
     icon: "🛒",
     xpReward: 15,
@@ -76,7 +76,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "set_goal",
-    title: "Defina uma Meta",
+    title: "Defina uma meta",
     description: "Crie seu primeiro objetivo ou OKR",
     icon: "🎯",
     xpReward: 25,
@@ -94,7 +94,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "answer_survey",
-    title: "Responda uma Pesquisa",
+    title: "Responda uma pesquisa",
     description: "Participe das pesquisas de clima",
     icon: "📋",
     xpReward: 20,
@@ -103,7 +103,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "check_mood",
-    title: "Registre seu Humor",
+    title: "Registre seu humor",
     description: "Compartilhe como você está se sentindo",
     icon: "😊",
     xpReward: 15,
@@ -138,103 +138,62 @@ export const onboardingService = {
   },
 
   async initProgress(userId: string): Promise<OnboardingProgress | null> {
-    const { data, error } = await supabase
-      .from("onboarding_progress")
-      .insert({ user_id: userId, current_step: 0, completed_steps: [], rewards_claimed: [] })
-      .select()
-      .single();
+    // `onboarding_progress` e somente leitura para o cliente
+    // (20261245010000). A RPC é idempotente: devolve o progresso existente.
+    void userId;
+    const { data, error } = await supabase.rpc("init_onboarding_progress");
 
     if (error) {
       logger.apiError('initProgress', error, 'onboardingService');
       return null;
     }
 
-    return data as unknown as OnboardingProgress;
+    const resultado = data as { success: boolean; progress?: unknown } | null;
+    if (!resultado?.success || !resultado.progress) return null;
+    return resultado.progress as unknown as OnboardingProgress;
   },
 
   async completeStep(userId: string, stepId: string): Promise<boolean> {
-    const progress = await this.getProgress(userId);
-    if (!progress) return false;
-
-    const completedSteps = progress.completed_steps.includes(stepId)
-      ? progress.completed_steps
-      : [...progress.completed_steps, stepId];
-
-    const allCompleted = completedSteps.length === ONBOARDING_STEPS.length;
-
-    const { error } = await supabase
-      .from("onboarding_progress")
-      .update({
-        completed_steps: completedSteps,
-        current_step: Math.min(completedSteps.length, ONBOARDING_STEPS.length - 1),
-        completed_at: allCompleted ? new Date().toISOString() : null,
-      })
-      .eq("user_id", userId);
+    // Passo concluído, `current_step` e `completed_at` são decididos no banco.
+    void userId;
+    const { data, error } = await supabase.rpc("complete_onboarding_step", { p_step_id: stepId });
 
     if (error) {
       logger.apiError('completeStep', error, 'onboardingService');
       return false;
     }
 
-    return true;
+    const resultado = data as { success: boolean; reason?: string } | null;
+    if (!resultado?.success && resultado?.reason) {
+      logger.warn?.(`completeStep recusado: ${resultado.reason}`, 'onboardingService');
+    }
+    return Boolean(resultado?.success);
   },
 
   async claimReward(userId: string, stepId: string): Promise<boolean> {
-    const progress = await this.getProgress(userId);
-    if (!progress) return false;
+    // Marca o passo como resgatado e credita XP/coins numa operação só, com o
+    // valor do catálogo `onboarding_step_rewards()` no banco.
+    void userId;
+    const { data, error } = await supabase.rpc("claim_onboarding_step_reward", { p_step_id: stepId });
 
-    if (progress.rewards_claimed.includes(stepId)) return false;
-    if (!progress.completed_steps.includes(stepId)) return false;
-
-    const step = ONBOARDING_STEPS.find((s) => s.id === stepId);
-    if (!step) return false;
-
-    // Update claimed rewards
-    const { error: progressError } = await supabase
-      .from("onboarding_progress")
-      .update({
-        rewards_claimed: [...progress.rewards_claimed, stepId],
-      })
-      .eq("user_id", userId);
-
-    if (progressError) {
-      logger.apiError('claimReward', progressError, 'onboardingService');
+    if (error) {
+      logger.apiError('claimReward', error, 'onboardingService');
       return false;
     }
 
-    // Award XP and coins to user
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("xp, coins")
-      .eq("id", userId)
-      .maybeSingle();
-
-    if (profile) {
-      await supabase
-        .from("profiles")
-        .update({
-          xp: profile.xp + step.xpReward,
-          coins: profile.coins + step.coinReward,
-        })
-        .eq("id", userId);
-    }
-
-    return true;
+    const resultado = data as { success: boolean; reason?: string } | null;
+    return Boolean(resultado?.success);
   },
 
   async skipOnboarding(userId: string): Promise<boolean> {
-    const { error } = await supabase
-      .from("onboarding_progress")
-      .update({
-        completed_at: new Date().toISOString(),
-      })
-      .eq("user_id", userId);
+    void userId;
+    const { data, error } = await supabase.rpc("skip_onboarding");
 
     if (error) {
       logger.apiError('skipOnboarding', error, 'onboardingService');
       return false;
     }
-    return true;
+    return Boolean((data as { success?: boolean } | null)?.success);
   },
 
    isOnboardingComplete(progress: OnboardingProgress | null | undefined): boolean {

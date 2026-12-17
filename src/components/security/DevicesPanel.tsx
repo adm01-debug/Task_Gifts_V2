@@ -3,20 +3,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { 
-  Monitor, 
-  Smartphone, 
-  Tablet, 
-  Shield, 
-  ShieldCheck, 
-  Trash2,
-  Clock,
-  MapPin
-} from 'lucide-react';
+import { Monitor, Smartphone, Tablet, Shield, ShieldCheck, Trash2, Clock, MapPin, MonitorSmartphone } from 'lucide-react';
 import { useDeviceDetection } from '@/hooks/useDeviceDetection';
 import { toast } from 'sonner';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface Device {
   id: string;
@@ -79,7 +71,7 @@ export const DevicesPanel = () => {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Dispositivos Conectados</CardTitle>
+          <CardTitle>Dispositivos conectados</CardTitle>
           <CardDescription>Gerencie os dispositivos que acessaram sua conta</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -96,7 +88,7 @@ export const DevicesPanel = () => {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Shield className="h-5 w-5" />
-          Dispositivos Conectados
+          Dispositivos conectados
         </CardTitle>
         <CardDescription>
           Gerencie os dispositivos que acessaram sua conta. Remova dispositivos desconhecidos.
@@ -105,7 +97,7 @@ export const DevicesPanel = () => {
       <CardContent className="space-y-4">
         {devices.length === 0 ? (
           <p className="text-muted-foreground text-center py-8">
-            Nenhum dispositivo registrado
+            <EmptyState compact icon={MonitorSmartphone} title="Nenhum dispositivo conectado" description="Os dispositivos aparecem aqui após o primeiro acesso." />
           </p>
         ) : (
           devices.map((device) => {
@@ -134,7 +126,7 @@ export const DevicesPanel = () => {
                           </Badge>
                         )}
                         {device.is_trusted && (
-                          <Badge variant="outline" className="text-xs text-green-600">
+                          <Badge variant="outline" className="text-xs text-success">
                             <ShieldCheck className="h-3 w-3 mr-1" />
                             Confiável
                           </Badge>
@@ -180,6 +172,7 @@ export const DevicesPanel = () => {
                         variant="destructive"
                         size="sm"
                         onClick={() => handleRemove(device.id)}
+                        aria-label="Remover dispositivo"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>

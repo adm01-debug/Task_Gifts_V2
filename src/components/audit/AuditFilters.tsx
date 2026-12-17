@@ -12,13 +12,13 @@ import { AuditAction } from "@/hooks/useAudit";
 
 const actionLabels: Record<AuditAction, string> = {
   user_signup: "Cadastro", user_login: "Login", profile_update: "Atualização de Perfil",
-  xp_gained: "XP Ganho", level_up: "Subiu de Nível", coins_earned: "Moedas Ganhas",
-  coins_spent: "Moedas Gastas", quest_created: "Quest Criada", quest_updated: "Quest Atualizada",
-  quest_deleted: "Quest Excluída", quest_assigned: "Quest Atribuída", quest_completed: "Quest Completa",
+  xp_gained: "XP ganho", level_up: "Subiu de Nível", coins_earned: "Moedas Ganhas",
+  coins_spent: "Moedas Gastas", quest_created: "Quest criada", quest_updated: "Quest atualizada",
+  quest_deleted: "Quest excluída", quest_assigned: "Quest Atribuída", quest_completed: "Quest Completa",
   kudos_given: "Kudos Enviado", kudos_received: "Kudos Recebido",
-  achievement_unlocked: "Conquista Desbloqueada", streak_updated: "Streak Atualizado",
+  achievement_unlocked: "Conquista desbloqueada", streak_updated: "Streak atualizado",
   department_created: "Departamento Criado", department_updated: "Departamento Atualizado",
-  team_member_added: "Membro Adicionado", team_member_removed: "Membro Removido",
+  team_member_added: "Membro adicionado", team_member_removed: "Membro removido",
   role_assigned: "Cargo Atribuído", role_removed: "Cargo Removido",
 };
 

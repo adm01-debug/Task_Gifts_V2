@@ -10,7 +10,7 @@ import { useSoundEffects } from "@/hooks/useSoundEffects";
 
 const SOUND_OPTIONS = [
   { value: "achievement", label: "🏆 Conquista", icon: "🏆" },
-  { value: "levelUp", label: "⬆️ Level Up", icon: "⬆️" },
+  { value: "levelUp", label: "⬆️ level up", icon: "⬆️" },
   { value: "coins", label: "💰 Moedas", icon: "💰" },
   { value: "combo", label: "🔥 Combo", icon: "🔥" },
   { value: "quest", label: "🎯 Quest", icon: "🎯" },
@@ -63,7 +63,7 @@ export const SoundSettingsCard = () => {
     >
       <h3 className="text-lg font-bold flex items-center gap-2 mb-6">
         <Music className="w-5 h-5 text-primary" />
-        Configurações de Som
+        Configurações de som
       </h3>
 
       <div className="space-y-6">
@@ -81,7 +81,7 @@ export const SoundSettingsCard = () => {
               )}
             </div>
             <div>
-              <p className="font-medium">Efeitos Sonoros</p>
+              <p className="font-medium">Efeitos sonoros</p>
               <p className="text-sm text-muted-foreground">
                 Sons de conquistas, níveis e ações
               </p>
@@ -107,7 +107,7 @@ export const SoundSettingsCard = () => {
             </div>
             <div className="flex items-center gap-3">
               <Select value={selectedSound} onValueChange={setSelectedSound}>
-                <SelectTrigger className="w-[140px]">
+                <SelectTrigger className="w-full sm:w-[140px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -130,6 +130,7 @@ export const SoundSettingsCard = () => {
                 variant="outline"
                 size="sm"
                 onClick={handleTestSound}
+                aria-label="Testar som"
                 className="shrink-0 gap-1.5"
               >
                 <Play className="w-3.5 h-3.5" />

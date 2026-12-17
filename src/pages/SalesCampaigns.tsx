@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSalesCampaigns } from "@/hooks/useSalesCampaigns";
 import { CampaignCard } from "@/components/campaigns/CampaignCard";
 import { CreateCampaignDialog } from "@/components/campaigns/CreateCampaignDialog";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
-import { BarChart3, Megaphone, Sparkles } from "lucide-react";
+import { BarChart3, Megaphone, Sparkles, History } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useRBAC } from "@/hooks/useRBAC";
@@ -27,10 +27,6 @@ export default function SalesCampaigns() {
   const { data: departments = [] } = useDepartments();
   const canCreate = hasRole("admin") || hasRole("manager");
 
-  useEffect(() => {
-    document.title = "Campanhas de Vendas | Gamificação";
-  }, []);
-
   const filteredCampaigns = campaigns.filter((c) => {
     if (departmentFilter === "all") return true;
     if (departmentFilter === "global") return !c.department_id;
@@ -44,9 +40,9 @@ export default function SalesCampaigns() {
           <div>
             <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-1">
               <Sparkles className="h-4 w-4" />
-              Incentivo & Reconhecimento
+              Incentivo & reconhecimento
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Campanhas de Vendas</h1>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Campanhas de vendas</h1>
             <p className="text-muted-foreground mt-2 max-w-2xl">
               Acompanhe metas individuais, coletivas e globais. Aceite sua meta, avance no ranking e conquiste XP + moedas.
             </p>
@@ -56,6 +52,12 @@ export default function SalesCampaigns() {
               <Link to="/campanhas/equipes">
                 <BarChart3 className="mr-2 h-4 w-4" />
                 Dashboard de equipes
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/campanhas/historico">
+                <History className="mr-2 h-4 w-4" />
+                Histórico
               </Link>
             </Button>
             {canCreate && <CreateCampaignDialog />}
@@ -72,7 +74,7 @@ export default function SalesCampaigns() {
           </TabsList>
         </Tabs>
         <Select value={departmentFilter} onValueChange={setDepartmentFilter}>
-          <SelectTrigger className="w-[220px]">
+          <SelectTrigger className="w-full sm:w-[220px]">
             <SelectValue placeholder="Filtrar por departamento" />
           </SelectTrigger>
           <SelectContent>

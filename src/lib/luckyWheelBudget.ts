@@ -1,10 +1,11 @@
 /**
- * Configuração do teto de moedas por giro da Roleta da Sorte.
+ * Configuração do teto de moedas por giro da Roleta da sorte.
  *
  * Motor PURO + persistência local tolerante a falhas. Nunca lança: entradas
  * hostis (NaN, negativos, texto, storage indisponível) caem no padrão seguro.
  */
 import { supabase } from "@/integrations/supabase/client";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export const DEFAULT_COINS_PER_SPIN_BUDGET = 30;
 export const MIN_COINS_PER_SPIN_BUDGET = 1;
@@ -96,14 +97,14 @@ export async function fetchBudgetHistory(limit = 5): Promise<BudgetAuditEntry[]>
 /** Persiste o teto no banco (upsert do registro único) e atualiza o cache local. */
 export async function persistRemoteBudget(raw: unknown): Promise<number> {
   const applied = parseBudget(raw) ?? DEFAULT_COINS_PER_SPIN_BUDGET;
-  const { data: userData } = await supabase.auth.getUser();
+  const usuario = await usuarioDaSessao();
   const { error } = await supabase
     .from("lucky_wheel_settings")
     .upsert(
       {
         id: true,
         coins_per_spin_budget: applied,
-        updated_by: userData.user?.id ?? null,
+        updated_by: usuario?.id ?? null,
       },
       { onConflict: "id" },
     );

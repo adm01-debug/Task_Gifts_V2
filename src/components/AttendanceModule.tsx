@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Clock, 
@@ -10,6 +11,7 @@ import {
   Zap
 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { diaLocal } from "@/lib/diaLocal";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -42,7 +44,13 @@ export const AttendanceModule = () => {
   const checkInMutation = useCheckIn();
   const checkOutMutation = useCheckOut();
 
-  const now = new Date();
+  // Relógio vivo: antes era `new Date()` calculado uma vez no render e
+  // congelava no horário do mount. Atualiza a cada segundo via setInterval.
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
   const currentTime = format(now, 'HH:mm');
   
   // Calculate if within work hours
@@ -106,7 +114,7 @@ export const AttendanceModule = () => {
         <CardHeader className="relative">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Clock className="h-5 w-5 text-primary" />
-            Ponto Digital
+            Ponto digital
           </CardTitle>
         </CardHeader>
         
@@ -142,12 +150,12 @@ export const AttendanceModule = () => {
           <div className="flex justify-center">
             {!hasCheckedIn ? (
               isWithinTolerance ? (
-                <Badge variant="outline" className="bg-green-500/10 text-green-500 border-green-500/30">
+                <Badge variant="outline" className="bg-success/10 text-success border-success/40">
                   <CheckCircle2 className="h-3 w-3 mr-1" />
                   Dentro da tolerância (+{tolerance}min)
                 </Badge>
               ) : (
-                <Badge variant="outline" className="bg-orange-500/10 text-orange-500 border-orange-500/30">
+                <Badge variant="outline" className="bg-warning/10 text-warning-strong border-warning/40">
                   <Clock className="h-3 w-3 mr-1" />
                   Fora da tolerância
                 </Badge>
@@ -176,8 +184,8 @@ export const AttendanceModule = () => {
                   className={cn(
                     "gap-2 min-w-[160px]",
                     isWithinTolerance 
-                      ? "bg-green-600 hover:bg-green-700" 
-                      : "bg-orange-600 hover:bg-orange-700"
+                      ? "bg-success/10 hover:bg-success/10" 
+                      : "bg-warning/10 hover:bg-medal-ouro-forte"
                   )}
                 >
                   <LogIn className="h-4 w-4" />
@@ -212,9 +220,9 @@ export const AttendanceModule = () => {
                 <span className="font-medium flex items-center gap-1">
                   {format(parseISO(todayRecord.check_in), 'HH:mm')}
                   {todayRecord.is_punctual ? (
-                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                    <CheckCircle2 className="h-4 w-4 text-success" />
                   ) : (
-                    <span className="text-orange-500 text-xs">
+                    <span className="text-warning-strong text-xs">
                       (+{todayRecord.late_minutes}min)
                     </span>
                   )}
@@ -234,11 +242,11 @@ export const AttendanceModule = () => {
       </Card>
 
       {/* Streak Card */}
-      <Card variant="elevated" className="bg-gradient-to-br from-orange-500/10 to-red-500/10 border-orange-500/20">
+      <Card variant="elevated" className="bg-gradient-to-br from-warning/10 to-destructive/10 border-warning/40">
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Flame className="h-5 w-5 text-orange-500" />
-            Streak de Pontualidade
+            <Flame className="h-5 w-5 text-warning-strong" />
+            Streak de pontualidade
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -250,7 +258,7 @@ export const AttendanceModule = () => {
                 animate={{ scale: 1 }}
                 className="flex items-baseline gap-1"
               >
-                <span className="text-4xl font-bold text-orange-500">
+                <span className="text-4xl font-bold text-warning-strong">
                   {streak?.current_streak || 0}
                 </span>
                 <span className="text-muted-foreground text-sm">dias</span>
@@ -262,7 +270,7 @@ export const AttendanceModule = () => {
             
             <div className="text-right">
               <div className="flex items-center gap-1 text-sm">
-                <Zap className="h-4 w-4 text-yellow-500" />
+                <Zap className="h-4 w-4 text-warning-strong" />
                 <span className="font-medium">+{settings?.xp_punctual_checkin || 15} XP</span>
               </div>
               <p className="text-xs text-muted-foreground">por check-in pontual</p>
@@ -275,7 +283,8 @@ export const AttendanceModule = () => {
               <span>Próximo bônus</span>
               <span>{(streak?.current_streak || 0) % (settings?.streak_milestone || 5)}/{settings?.streak_milestone || 5} dias</span>
             </div>
-            <Progress 
+            <Progress
+            aria-label="Progresso: Próximo bônus" 
               value={((streak?.current_streak || 0) % (settings?.streak_milestone || 5)) / (settings?.streak_milestone || 5) * 100} 
               className="h-2"
             />
@@ -292,7 +301,7 @@ export const AttendanceModule = () => {
           <CardTitle className="flex items-center justify-between text-lg">
             <div className="flex items-center gap-2">
               <Calendar className="h-5 w-5 text-primary" />
-              Histórico da Semana
+              Histórico da semana
             </div>
             <Badge variant="secondary" className="font-normal">
               {punctualityRate.toFixed(0)}% pontual
@@ -304,7 +313,7 @@ export const AttendanceModule = () => {
             {Array.from({ length: 7 }, (_, i) => {
               const date = new Date();
               date.setDate(date.getDate() - (6 - i));
-              const dateStr = date.toISOString().split('T')[0];
+              const dateStr = diaLocal(date);
               const record = recentRecords?.find(r => 
                 r.check_in.startsWith(dateStr)
               );
@@ -330,15 +339,15 @@ export const AttendanceModule = () => {
                     className={cn(
                       "w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium transition-colors",
                       !record && "bg-muted text-muted-foreground",
-                      record?.is_punctual && "bg-green-500/20 text-green-500",
-                      record && !record.is_punctual && "bg-orange-500/20 text-orange-500",
+                      record?.is_punctual && "bg-success/10 text-success",
+                      record && !record.is_punctual && "bg-warning/10 text-warning-strong",
                       isToday && "ring-2 ring-primary ring-offset-2 ring-offset-background"
                     )}
                   >
                     {format(date, 'd')}
                   </div>
                   {record && (
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-caption text-muted-foreground">
                       {format(parseISO(record.check_in), 'HH:mm')}
                     </span>
                   )}
@@ -353,8 +362,8 @@ export const AttendanceModule = () => {
       <Card variant="subtle">
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Trophy className="h-5 w-5 text-yellow-500" />
-            Top Streaks
+            <Trophy className="h-5 w-5 text-warning-strong" />
+            Top streaks
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -370,16 +379,16 @@ export const AttendanceModule = () => {
                     transition={{ delay: index * 0.1 }}
                     className={cn(
                       "flex items-center gap-3 p-2 rounded-lg",
-                      index === 0 && "bg-yellow-500/10",
+                      index === 0 && "bg-warning/10",
                       index === 1 && "bg-slate-400/10",
-                      index === 2 && "bg-amber-700/10"
+                      index === 2 && "-bg-warning/10"
                     )}
                   >
                     <span className={cn(
                       "w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold",
-                      index === 0 && "bg-yellow-500 text-yellow-950",
+                      index === 0 && "bg-warning/10 text-warning-strong",
                       index === 1 && "bg-slate-400 text-slate-950",
-                      index === 2 && "bg-amber-700 text-amber-100",
+                      index === 2 && "bg-warning/10 text-warning-strong",
                       index > 2 && "bg-muted text-muted-foreground"
                     )}>
                       {index + 1}
@@ -394,7 +403,7 @@ export const AttendanceModule = () => {
                       {profile?.display_name || 'Usuário'}
                     </span>
                     <div className="flex items-center gap-1">
-                      <Flame className="h-4 w-4 text-orange-500" />
+                      <Flame className="h-4 w-4 text-warning-strong" />
                       <span className="text-sm font-bold">{entry.current_streak}</span>
                     </div>
                   </motion.div>

@@ -1,5 +1,5 @@
 /**
- * Camada pura de análise da Trilha Tabuleiro.
+ * Camada pura de análise da Trilha tabuleiro.
  *
  * Responsabilidades:
  *  - Classificar a dificuldade de cada desafio a partir da taxa de acerto real.

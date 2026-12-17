@@ -8,7 +8,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { AlertTriangle, Trash2, X, Ban } from "lucide-react";
+import { AlertTriangle, Trash2, Ban } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type ConfirmVariant = "danger" | "warning" | "default";
@@ -24,6 +24,8 @@ interface ConfirmDialogProps {
   onConfirm: () => void;
   onCancel?: () => void;
   loading?: boolean;
+  /** Texto do botao enquanto a acao roda (ex.: "Salvando…", "Excluindo…"). */
+  loadingText?: string;
 }
 
 const variantConfig = {
@@ -36,7 +38,7 @@ const variantConfig = {
   warning: {
     icon: AlertTriangle,
     iconBg: "bg-warning/10",
-    iconColor: "text-warning",
+    iconColor: "text-warning-strong",
     confirmClass: "bg-warning text-warning-foreground hover:bg-warning/90",
   },
   default: {
@@ -58,6 +60,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
   loading = false,
+  loadingText = "Aguarde…",
 }: ConfirmDialogProps) {
   const config = variantConfig[variant];
   const Icon = config.icon;
@@ -99,7 +102,9 @@ export function ConfirmDialog({
             className={cn(config.confirmClass)}
             disabled={loading}
           >
-            {loading ? "Aguarde..." : confirmText}
+            {/* Anexo A9: o botao diz o que esta acontecendo, e nao um
+                "Aguarde…" generico que nao informa qual acao esta em curso. */}
+            {loading ? loadingText : confirmText}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

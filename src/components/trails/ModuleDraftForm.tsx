@@ -22,12 +22,14 @@ export interface ModuleDraftFormProps {
   draft: ModuleDraft;
   errors: Record<string, string>;
   onChange: (draft: ModuleDraft) => void;
+  /** Campo deixado pelo usuario: so a partir daqui o erro daquele campo aparece. */
+  onBlur?: (campo: string) => void;
 }
 
-function FieldError({ message }: { message?: string }) {
+function FieldError({ message, id }: { message?: string; id?: string }) {
   if (!message) return null;
   return (
-    <p role="alert" className="text-xs font-medium text-destructive">
+    <p id={id} role="alert" className="text-xs font-medium text-destructive">
       {message}
     </p>
   );
@@ -37,6 +39,7 @@ export const ModuleDraftForm = memo(function ModuleDraftForm({
   draft,
   errors,
   onChange,
+  onBlur,
 }: ModuleDraftFormProps) {
   const patch = (updates: Partial<ModuleDraft>) => onChange({ ...draft, ...updates });
 
@@ -53,9 +56,12 @@ export const ModuleDraftForm = memo(function ModuleDraftForm({
           value={draft.title}
           maxLength={150}
           onChange={(event) => patch({ title: event.target.value })}
+          onBlur={() => onBlur?.("title")}
+          aria-invalid={errors.title ? true : undefined}
+          aria-describedby={errors.title ? "module-title-erro" : undefined}
           placeholder="Ex.: Fundamentos de atendimento"
         />
-        <FieldError message={errors.title} />
+        <FieldError id="module-title-erro" message={errors.title} />
       </div>
 
       <div className="space-y-2">
@@ -166,7 +172,7 @@ export const ModuleDraftForm = memo(function ModuleDraftForm({
       {draft.content_type === "quiz" && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <Label>Perguntas</Label>
+            <span className="text-sm font-medium leading-none">Perguntas</span>
             <Button
               type="button"
               variant="outline"
@@ -277,7 +283,7 @@ export const ModuleDraftForm = memo(function ModuleDraftForm({
       {draft.content_type === "flashcard" && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <Label>Cards</Label>
+            <span className="text-sm font-medium leading-none">Cards</span>
             <Button
               type="button"
               variant="outline"
@@ -301,8 +307,11 @@ export const ModuleDraftForm = memo(function ModuleDraftForm({
                     next[index] = { ...card, front: event.target.value };
                     patch({ cards: next });
                   }}
+                  onBlur={() => onBlur?.(`cards.${index}.front`)}
+                  aria-invalid={errors[`cards.${index}.front`] ? true : undefined}
+                  aria-describedby={errors[`cards.${index}.front`] ? `card-${index}-front-erro` : undefined}
                 />
-                <FieldError message={errors[`cards.${index}.front`]} />
+                <FieldError id={`card-${index}-front-erro`} message={errors[`cards.${index}.front`]} />
               </div>
               <div className="space-y-1">
                 <Input
@@ -314,8 +323,11 @@ export const ModuleDraftForm = memo(function ModuleDraftForm({
                     next[index] = { ...card, back: event.target.value };
                     patch({ cards: next });
                   }}
+                  onBlur={() => onBlur?.(`cards.${index}.back`)}
+                  aria-invalid={errors[`cards.${index}.back`] ? true : undefined}
+                  aria-describedby={errors[`cards.${index}.back`] ? `card-${index}-back-erro` : undefined}
                 />
-                <FieldError message={errors[`cards.${index}.back`]} />
+                <FieldError id={`card-${index}-back-erro`} message={errors[`cards.${index}.back`]} />
               </div>
               <Button
                 type="button"
@@ -335,7 +347,7 @@ export const ModuleDraftForm = memo(function ModuleDraftForm({
       {(draft.content_type === "checklist" || draft.content_type === "simulation") && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <Label>Itens</Label>
+            <span className="text-sm font-medium leading-none">Itens</span>
             <Button
               type="button"
               variant="outline"

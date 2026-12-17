@@ -92,7 +92,7 @@ export const SEVERITY_LABEL: Record<InsightSeverity, string> = {
 /** Classes de token semântico — nunca cores hard-coded. */
 export const SEVERITY_CLASS: Record<InsightSeverity, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
-  high: "bg-warning/15 text-warning border-warning/30",
+  high: "bg-warning/15 text-warning-strong border-warning/30",
   medium: "bg-primary/15 text-primary border-primary/30",
   info: "bg-muted text-muted-foreground border-border",
   positive: "bg-success/15 text-success border-success/30",

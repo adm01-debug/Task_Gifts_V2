@@ -29,11 +29,14 @@ interface BasicInfoSectionProps {
   setXpReward: (v: number) => void;
   coinReward: number;
   setCoinReward: (v: number) => void;
+  /** Etapa 157: erros por campo desta etapa (id do campo -> mensagem). */
+  erros?: Record<string, string>;
 }
 
 export function BasicInfoSection({
   icon, setIcon, title, setTitle, description, setDescription,
   difficulty, setDifficulty, xpReward, setXpReward, coinReward, setCoinReward,
+  erros = {},
 }: BasicInfoSectionProps) {
   return (
     <section className="space-y-6 rounded-xl border border-border/50 bg-card p-6">
@@ -41,23 +44,25 @@ export function BasicInfoSection({
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
           <Target className="h-5 w-5 text-primary" />
         </div>
-        <h2 className="text-lg font-semibold text-foreground">Informações Básicas</h2>
+        <h2 className="text-lg font-semibold text-foreground">Informações básicas</h2>
       </div>
       <div className="flex gap-4">
         <div>
-          <Label className="mb-2 block text-sm">Ícone</Label>
+          <span className="mb-2 block text-sm">Ícone</span>
           <IconPicker value={icon} onChange={setIcon} />
         </div>
         <div className="flex-1 space-y-4">
           <div>
             <Label htmlFor="title">Título da Quest *</Label>
-            <Input id="title" placeholder="Ex: Onboarding de Novos Colaboradores" value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1" />
+            <Input id="title" placeholder="Ex: onboarding de Novos Colaboradores" value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1" aria-invalid={!!erros.title} aria-describedby={erros.title ? "title-erro" : undefined} />
+            {erros.title && <p id="title-erro" role="alert" className="mt-1 text-sm text-destructive">{erros.title}</p>}
           </div>
         </div>
       </div>
       <div>
         <Label htmlFor="description">Descrição *</Label>
-        <Textarea id="description" placeholder="Descreva os objetivos..." value={description} onChange={(e) => setDescription(e.target.value)} className="mt-1 min-h-[100px]" />
+        <Textarea id="description" placeholder="Descreva os objetivos..." value={description} onChange={(e) => setDescription(e.target.value)} className="mt-1 min-h-[100px]" aria-invalid={!!erros.description} aria-describedby={erros.description ? "description-erro" : undefined} />
+        {erros.description && <p id="description-erro" role="alert" className="mt-1 text-sm text-destructive">{erros.description}</p>}
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
@@ -113,7 +118,7 @@ export function AdvancedSection({
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10">
           <Users className="h-5 w-5 text-accent" />
         </div>
-        <h2 className="text-lg font-semibold text-foreground">Configurações Avançadas</h2>
+        <h2 className="text-lg font-semibold text-foreground">Configurações avançadas</h2>
       </div>
       <div className="space-y-4">
         <div className="flex items-center justify-between rounded-lg bg-muted/50 p-4">
@@ -160,14 +165,14 @@ export function AdvancedSection({
       <div>
         <div className="mb-2 flex items-center gap-2">
           <Tag className="h-4 w-4 text-muted-foreground" />
-          <Label>Tags</Label>
+          <span className="text-sm font-medium leading-none">Tags</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {tags.map((tag) => (
             <motion.div key={tag} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
               <Badge variant="secondary" className="gap-1 pr-1">
                 #{tag}
-                <button type="button" onClick={() => removeTag(tag)} className="ml-1 rounded-full p-0.5 hover:bg-muted-foreground/20">
+                <button type="button" onClick={() => removeTag(tag)} aria-label={`Remover etiqueta ${tag}`} className="ml-1 rounded-full p-0.5 hover:bg-muted-foreground/20">
                   <X className="h-3 w-3" />
                 </button>
               </Badge>
@@ -195,7 +200,7 @@ export function StepsSection({ steps, onStepsChange, totalXP }: StepsSectionProp
             <Sparkles className="h-5 w-5 text-purple-500" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-foreground">Etapas da Trilha</h2>
+            <h2 className="text-lg font-semibold text-foreground">Etapas da trilha</h2>
             <p className="text-sm text-muted-foreground">Total: {totalXP} XP</p>
           </div>
         </div>

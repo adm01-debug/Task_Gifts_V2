@@ -184,13 +184,13 @@ export default function BoardTrailAdminPage() {
 
   return (
     <PageShell
-      title="Trilhas de Tabuleiro"
+      title="Trilhas de tabuleiro"
       subtitle="Monte o tabuleiro, valide as regras e simule o custo antes de publicar."
       backFallback="/admin"
       icon={<Dices className="h-5 w-5" />}
     >
       <SEOHead
-        title="Admin — Trilhas de Tabuleiro"
+        title="Admin — trilhas de tabuleiro"
         description="Autoria de trilhas do jogo de tabuleiro com validação e simulação de economia."
       />
 
@@ -225,7 +225,7 @@ export default function BoardTrailAdminPage() {
                   id="trail-title"
                   value={draft.title}
                   onChange={(event) => setDraft((prev) => ({ ...prev, title: event.target.value }))}
-                  placeholder="Ex.: Trilha de Onboarding"
+                  placeholder="Ex.: trilha de Onboarding"
                 />
               </div>
 
@@ -242,7 +242,7 @@ export default function BoardTrailAdminPage() {
               </div>
 
               <div className="space-y-1">
-                <Label>Departamento</Label>
+                <Label htmlFor="board-trail-admin-page-1">Departamento</Label>
                 <Select
                   value={draft.departmentId ?? NO_DEPARTMENT}
                   onValueChange={(value) =>
@@ -268,14 +268,14 @@ export default function BoardTrailAdminPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label>Status</Label>
+                  <Label htmlFor="board-trail-admin-page-2">Status</Label>
                   <Select
                     value={draft.status}
                     onValueChange={(value) =>
                       setDraft((prev) => ({ ...prev, status: value as TrailDraft["status"] }))
                     }
                   >
-                    <SelectTrigger aria-label="Status">
+                    <SelectTrigger id="board-trail-admin-page-2" aria-label="Status">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -341,7 +341,7 @@ export default function BoardTrailAdminPage() {
                   className="flex-1"
                 >
                   <Save className="mr-2 h-4 w-4" />
-                  {saveMutation.isPending ? "Salvando..." : "Salvar trilha"}
+                  {saveMutation.isPending ? "Salvando…" : "Salvar trilha"}
                 </Button>
                 {selectedId !== NEW_TRAIL && (
                   <Button

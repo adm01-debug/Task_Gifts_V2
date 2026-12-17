@@ -13,7 +13,7 @@ test.describe('Smoke — bootstrap da aplicação', () => {
     });
 
     await page.goto('/auth', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('input[type="email"]')).toBeVisible();
+    await expect(page.locator('input[type="email"]:visible').first()).toBeVisible();
 
     const critical = errors.filter(
       (e) => !/favicon|Sentry|manifest|sw\.js|analytics|service worker/i.test(e),
@@ -31,6 +31,19 @@ test.describe('Smoke — bootstrap da aplicação', () => {
     await page.waitForURL(/\/auth/, { timeout: 8000 });
     expect(page.url()).toContain('/auth');
   });
+
+      test('rota /previsoes da gamificacao e protegida e navega de verdade', async ({ page }) => {
+        await page.goto('/auth');
+        await page.evaluate(() => {
+          localStorage.clear();
+          sessionStorage.clear();
+        });
+        const resp = await page.goto('/previsoes', { waitUntil: 'domcontentloaded' });
+        // SPA: status nao deve ser 5xx; rota protegida redireciona para /auth deslogado
+        expect(resp ? resp.status() : 200).toBeLessThan(500);
+        await page.waitForURL(/\/auth/, { timeout: 8000 });
+        expect(page.url()).toContain('/auth');
+      });
 
   test('404 renderiza NotFound', async ({ page }) => {
     const resp = await page.goto('/rota-que-nao-existe-xyz');
@@ -55,7 +68,7 @@ test.describe('Smoke — bootstrap da aplicação', () => {
   test('responsividade mobile no /auth', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/auth');
-    const email = page.locator('input[type="email"]');
+    const email = page.locator('input[type="email"]:visible').first();
     await expect(email).toBeVisible();
     const box = await email.boundingBox();
     expect(box?.width).toBeGreaterThan(200);
@@ -81,11 +94,14 @@ test.describe('Smoke — bootstrap da aplicação', () => {
 test.describe('Smoke — acessibilidade básica', () => {
   test('/auth tem landmark e labels', async ({ page }) => {
     await page.goto('/auth');
-    const emailInput = page.locator('input[type="email"]');
+    const emailInput = page.locator('input[type="email"]:visible').first();
     await expect(emailInput).toBeVisible();
     // Deve ter algum label associado ou aria-label
-    const hasLabel = await emailInput.evaluate((el: HTMLInputElement) => {
-      return !!(el.labels?.length || el.getAttribute('aria-label') || el.placeholder);
+    // O `el` e um HTMLInputElement do browser: o lib do tsconfig do Node nao
+    // carrega o DOM, entao tipar aqui explicitamente evita 3 erros falsos.
+    const hasLabel = await emailInput.evaluate((el) => {
+      const input = el as HTMLInputElement;
+      return !!(input.labels?.length || input.getAttribute('aria-label') || input.placeholder);
     });
     expect(hasLabel).toBe(true);
   });

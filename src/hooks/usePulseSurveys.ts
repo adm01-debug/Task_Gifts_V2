@@ -1,9 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { pulseSurveysService, SurveyInsert } from "@/services/pulseSurveysService";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
 
 export function usePulseSurveys() {
-  const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const activeSurveysQuery = useQuery({
@@ -47,6 +46,28 @@ export function usePulseSurveys() {
     },
   });
 
+  const deleteSurveyMutation = useMutation({
+    mutationFn: (surveyId: string) => pulseSurveysService.deleteSurvey(surveyId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["pulse-surveys"] });
+      toast({ title: "Pesquisa excluída" });
+    },
+    onError: () => {
+      toast({ title: "Erro ao excluir pesquisa", variant: "destructive" });
+    },
+  });
+
+  const reopenSurveyMutation = useMutation({
+    mutationFn: (surveyId: string) => pulseSurveysService.updateSurvey(surveyId, { status: 'active' }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["pulse-surveys"] });
+      toast({ title: "Pesquisa reaberta" });
+    },
+    onError: () => {
+      toast({ title: "Erro ao reabrir pesquisa", variant: "destructive" });
+    },
+  });
+
   return {
     activeSurveys: activeSurveysQuery.data ?? [],
     mySurveys: mySurveysQuery.data ?? [],
@@ -54,6 +75,9 @@ export function usePulseSurveys() {
     createSurvey: createSurveyMutation.mutate,
     submitResponse: submitResponseMutation.mutate,
     closeSurvey: closeSurveyMutation.mutate,
+    reopenSurvey: reopenSurveyMutation.mutate,
+    deleteSurvey: deleteSurveyMutation.mutate,
+    getSurveyAnalytics: pulseSurveysService.getSurveyAnalytics,
     isSubmitting: submitResponseMutation.isPending,
   };
 }

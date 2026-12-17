@@ -16,7 +16,7 @@ const META: Record<string, { title: string; description: string }> = {
 function npsTone(score: number | null): string {
   if (score === null) return "text-muted-foreground";
   if (score < 0) return "text-destructive";
-  if (score < 30) return "text-warning";
+  if (score < 30) return "text-warning-strong";
   if (score < 70) return "text-primary";
   return "text-success";
 }

@@ -121,12 +121,12 @@ export default function SequenceGamePage() {
 
   return (
     <PageShell
-      title="Ordene a Sequência"
+      title="Ordene a sequência"
       subtitle="Coloque as etapas do procedimento na ordem correta e ganhe moedas."
       icon={<ListOrdered className="h-5 w-5" aria-hidden />}
     >
       <SEOHead
-        title="Ordene a Sequência | Task Gifts"
+        title="Ordene a sequência | task gifts"
         description="Treine os procedimentos operacionais ordenando as etapas na sequência correta."
       />
 
@@ -189,7 +189,7 @@ export default function SequenceGamePage() {
                         onClick={() => void handleSubmit()}
                       >
                         <Send className="h-4 w-4" aria-hidden />
-                        {submitMutation.isPending ? "Enviando..." : "Conferir sequência"}
+                        {submitMutation.isPending ? "Enviando…" : "Conferir sequência"}
                       </Button>
                       {revealed ? (
                         <Button
@@ -252,7 +252,7 @@ export default function SequenceGamePage() {
                   >
                     <span className="flex items-center gap-2">
                       {attempt.is_perfect ? (
-                        <Trophy className="h-4 w-4 text-amber-500" aria-hidden />
+                        <Trophy className="h-4 w-4 text-warning-strong" aria-hidden />
                       ) : null}
                       {attempt.correct_positions}/{attempt.steps_total} etapas
                     </span>

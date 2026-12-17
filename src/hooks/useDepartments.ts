@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { departmentsService, type Department, type DepartmentInsert, type DepartmentUpdate } from "@/services/departmentsService";
+import { departmentsService, type DepartmentInsert, type DepartmentUpdate } from "@/services/departmentsService";
 
 export const departmentKeys = {
   all: ["departments"] as const,
@@ -11,10 +11,11 @@ export const departmentKeys = {
 };
 
 // Queries
-export function useDepartments() {
+export function useDepartments(opcoes?: { enabled?: boolean }) {
   return useQuery({
     queryKey: departmentKeys.lists(),
     queryFn: () => departmentsService.getAll(),
+    enabled: opcoes?.enabled ?? true,
   });
 }
 
@@ -102,7 +103,7 @@ export function useRemoveTeamMember() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ memberId, departmentId }: { memberId: string; departmentId: string }) =>
+    mutationFn: ({ memberId }: { memberId: string; departmentId: string }) =>
       departmentsService.removeTeamMember(memberId),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: departmentKeys.teamMembers(variables.departmentId) });

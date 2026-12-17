@@ -1,5 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { resumirLote } from "./useAdminUsers.utils";
+export type { BulkActionResult } from "./useAdminUsers.utils";
 import { type AppRole } from "./useRBAC";
 
 export const adminUsersKeys = {
@@ -82,12 +84,12 @@ export function useAssignRole() {
         .maybeSingle();
 
       if (error) throw error;
-      if (!data) throw new Error('Failed to assign role');
+      if (!data) throw new Error("Não foi possível definir o papel do usuário.");
       return data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
-      queryClient.invalidateQueries({ queryKey: ["user-roles"] });
+      queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
     },
   });
 }
@@ -108,7 +110,7 @@ export function useRemoveRole() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
-      queryClient.invalidateQueries({ queryKey: ["user-roles"] });
+      queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
     },
   });
 }
@@ -146,7 +148,7 @@ export function useAssignDepartment() {
         .maybeSingle();
 
       if (error) throw error;
-      if (!data) throw new Error('Failed to assign department');
+      if (!data) throw new Error("Não foi possível definir o departamento.");
       return data;
     },
     onSuccess: () => {
@@ -201,6 +203,7 @@ export function useSetDepartmentManager() {
 }
 
 // ============ BULK ACTIONS ============
+// (resumirLote vive em useAdminUsers.utils.ts para testes sem Supabase)
 
 // Bulk assign role to multiple users
 export function useBulkAssignRole() {
@@ -233,14 +236,11 @@ export function useBulkAssignRole() {
         })
       );
 
-      const successful = results.filter((r) => r.status === "fulfilled").length;
-      const failed = results.filter((r) => r.status === "rejected").length;
-
-      return { successful, failed, total: userIds.length };
+      return resumirLote(userIds, results);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
-      queryClient.invalidateQueries({ queryKey: ["user-roles"] });
+      queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
     },
   });
 }
@@ -264,14 +264,11 @@ export function useBulkRemoveRole() {
         })
       );
 
-      const successful = results.filter((r) => r.status === "fulfilled").length;
-      const failed = results.filter((r) => r.status === "rejected").length;
-
-      return { successful, failed, total: userIds.length };
+      return resumirLote(userIds, results);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
-      queryClient.invalidateQueries({ queryKey: ["user-roles"] });
+      queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
     },
   });
 }
@@ -307,10 +304,7 @@ export function useBulkAssignDepartment() {
         })
       );
 
-      const successful = results.filter((r) => r.status === "fulfilled").length;
-      const failed = results.filter((r) => r.status === "rejected").length;
-
-      return { successful, failed, total: userIds.length };
+      return resumirLote(userIds, results);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminUsersKeys.teamMembers() });
@@ -337,10 +331,7 @@ export function useBulkRemoveFromDepartments() {
         })
       );
 
-      const successful = results.filter((r) => r.status === "fulfilled").length;
-      const failed = results.filter((r) => r.status === "rejected").length;
-
-      return { successful, failed, total: userIds.length };
+      return resumirLote(userIds, results);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: adminUsersKeys.teamMembers() });

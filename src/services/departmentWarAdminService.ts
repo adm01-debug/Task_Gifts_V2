@@ -4,7 +4,7 @@ import { normalizeWarDraft, reviewWarDraft, type WarConfigDraft } from "@/lib/de
 import type { DepartmentWarStatus } from "./departmentWarService";
 
 /**
- * Operacoes administrativas da Guerra de Departamentos.
+ * Operacoes administrativas da Guerra de departamentos.
  *
  * Defesa em camadas:
  *   1. `reviewWarDraft` (aqui e na UI) bloqueia configuracao invalida.
@@ -37,26 +37,59 @@ function describeError(error: unknown): string {
 }
 
 export const departmentWarAdminService = {
-  /** Departamentos disponiveis com efetivo real calculado no banco. */
+  /**
+   * Departamentos disponiveis, com efetivo medido no cliente.
+   *
+   * O numero segue a mesma regra de `sync_department_war_headcount`, para o
+   * gestor nao ver um valor no seletor e outro na guerra criada: vinculo
+   * aberto (`ended_at IS NULL`), cargo com departamento e perfil confirmado.
+   */
   async departmentOptions(): Promise<WarDepartmentOption[]> {
-    const { data, error } = await supabase
-      .from("departments")
-      .select("id, name")
-      .order("name", { ascending: true });
+    const [departmentsRes, positionsRes, assignmentsRes, profilesRes] = await Promise.all([
+      supabase.from("departments").select("id, name").order("name", { ascending: true }),
+      supabase.from("positions").select("id, department_id"),
+      supabase.from("user_positions").select("user_id, position_id").is("ended_at", null),
+      supabase.from("profiles").select("id").eq("status", "confirmed"),
+    ]);
 
-    if (error) {
+    if (departmentsRes.error) {
       logger.error(
         "Falha ao listar departamentos para a guerra",
         "departmentWarAdminService.departmentOptions",
-        error,
+        departmentsRes.error,
       );
-      throw error;
+      throw departmentsRes.error;
     }
 
-    return (data ?? []).map((row) => ({
+    const lookupError = positionsRes.error ?? assignmentsRes.error ?? profilesRes.error;
+    if (lookupError) {
+      logger.warn(
+        "Efetivo indisponivel no seletor de departamentos",
+        "departmentWarAdminService.departmentOptions",
+        lookupError,
+      );
+    }
+
+    const confirmados = new Set((profilesRes.data ?? []).map((profile) => profile.id));
+    const cargoDoDepartamento = new Map<string, string>();
+    for (const cargo of positionsRes.data ?? []) {
+      if (!cargo.department_id) continue;
+      cargoDoDepartamento.set(cargo.id, cargo.department_id);
+    }
+    const efetivo = new Map<string, Set<string>>();
+    for (const vinculo of assignmentsRes.data ?? []) {
+      if (!confirmados.has(vinculo.user_id)) continue;
+      const departamentoId = cargoDoDepartamento.get(vinculo.position_id);
+      if (!departamentoId) continue;
+      const pessoas = efetivo.get(departamentoId) ?? new Set<string>();
+      pessoas.add(vinculo.user_id);
+      efetivo.set(departamentoId, pessoas);
+    }
+
+    return (departmentsRes.data ?? []).map((row) => ({
       id: row.id,
       name: row.name ?? "",
-      headcount: 0,
+      headcount: efetivo.get(row.id)?.size ?? 0,
     }));
   },
 

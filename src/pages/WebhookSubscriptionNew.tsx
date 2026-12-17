@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,7 +9,11 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { ArrowLeft, KeyRound, RefreshCw, Save, Webhook, Copy, Check } from "lucide-react";
+import { KeyRound, RefreshCw, Save, Webhook, Copy, Check } from "lucide-react";
+import { BackLink } from "@/components/navigation/BackLink";
+import { useSmartBack } from "@/hooks/useNavigationHelpers";
+import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 const COMMON_EVENTS = [
   "task.completed",
@@ -30,6 +34,7 @@ function generateSecret(bytes = 32): string {
 
 export default function WebhookSubscriptionNew() {
   const navigate = useNavigate();
+  const { goBack } = useSmartBack("/admin/webhooks");
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [secret, setSecret] = useState(() => generateSecret());
@@ -42,9 +47,46 @@ export default function WebhookSubscriptionNew() {
   const [isActive, setIsActive] = useState(true);
   const [saving, setSaving] = useState(false);
 
+
+  // Assinatura ja criada: salvar de novo duplicaria o webhook, entao nada a
+  // confirmar ao sair.
+  const [assinaturaCriada, setAssinaturaCriada] = useState(false);
+  const temConteudo = !assinaturaCriada && (name.trim() !== "" || url.trim() !== "" || events.length > 0);
+  const [dialogoDescarteAberto, setDialogoDescarteAberto] = useState(false);
+  const { registrarInterceptador, continuarNavegacao, cancelarNavegacao, registrarSaidaPendente } = useNavigationGuardContext();
+  const fecharDialogoDescarte = useCallback((aberto: boolean) => {
+    setDialogoDescarteAberto(aberto);
+    // Esc e clique fora "cancelam" a navegacao que o router interceptou.
+    if (!aberto) cancelarNavegacao();
+  }, [cancelarNavegacao]);
+
   useEffect(() => {
-    document.title = "Nova assinatura de Webhook";
-  }, []);
+    if (!temConteudo) return;
+    return registrarInterceptador(() => setDialogoDescarteAberto(true));
+  }, [temConteudo, registrarInterceptador]);
+
+  // Dialogo aberto libera a saida ja barrada (Voltar do app ou rota guardada
+  // pelo router); fechar pelo Esc volta a barrar.
+  useEffect(() => {
+    registrarSaidaPendente(dialogoDescarteAberto);
+  }, [dialogoDescarteAberto, registrarSaidaPendente]);
+
+  // Saida ja confirmada no dialogo.
+  const [saindo, setSaindo] = useState(false);
+  const descartarESair = () => {
+    setDialogoDescarteAberto(false);
+    setAssinaturaCriada(true);
+    setSaindo(true);
+  };
+
+  // Limpar a sujeira no mesmo clique que fecha o dialogo ainda deixa o router
+  // com o bloqueio antigo ate o proximo render; por isso a saida acontece
+  // depois, ja sem nada para barrar.
+  useEffect(() => {
+    if (!saindo) return;
+    continuarNavegacao();
+    goBack();
+  }, [saindo, continuarNavegacao, goBack]);
 
   const headersValid = useMemo(() => {
     try {
@@ -104,8 +146,11 @@ export default function WebhookSubscriptionNew() {
         .select("id")
         .maybeSingle();
       if (error) throw error;
+      if (!data?.id) throw new Error("A assinatura foi criada, mas o identificador nao retornou. Recarregue a lista de webhooks.");
       toast.success("Assinatura criada com sucesso");
-      navigate(`/admin/webhooks/${data?.id ?? ""}`);
+      setAssinaturaCriada(true);
+      // replace: o formulario de criacao nao deve voltar com o Voltar.
+      navigate(`/admin/webhooks/${data.id}`, { replace: true });
     } catch (e) {
       toast.error(`Falha ao criar: ${(e as Error).message}`);
     } finally {
@@ -114,11 +159,9 @@ export default function WebhookSubscriptionNew() {
   };
 
   return (
-    <main className="container mx-auto px-4 py-8 max-w-3xl space-y-6">
+    <section className="container mx-auto px-4 py-8 max-w-3xl space-y-6">
       <div className="flex items-center justify-between">
-        <Button variant="ghost" size="sm" onClick={() => navigate("/admin/webhooks")}>
-          <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
-        </Button>
+        <BackLink to="/admin/webhooks" />
       </div>
 
       <header className="flex items-center gap-3">
@@ -186,7 +229,7 @@ export default function WebhookSubscriptionNew() {
                   onClick={() => toggleEvent(evt)}
                   className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                     active
-                      ? "bg-primary text-primary-foreground border-primary"
+                      ? "bg-primary text-primary-foreground dark:text-background border-primary"
                       : "bg-transparent hover:bg-muted border-border text-muted-foreground"
                   }`}
                 >
@@ -245,12 +288,27 @@ export default function WebhookSubscriptionNew() {
       </Card>
 
       <div className="flex items-center justify-end gap-2 sticky bottom-4 bg-background/80 backdrop-blur border rounded-xl p-3">
-        <Button variant="ghost" onClick={() => navigate("/admin/webhooks")}>Cancelar</Button>
+        <Button variant="ghost" onClick={goBack}>Cancelar</Button>
         <Button onClick={save} disabled={!canSave}>
           <Save className="w-4 h-4 mr-2" />
           {saving ? "Salvando…" : "Criar assinatura"}
         </Button>
       </div>
-    </main>
+
+      <AlertDialog open={dialogoDescarteAberto} onOpenChange={fecharDialogoDescarte}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Descartar alterações?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A assinatura de webhook ainda não foi criada. O que você preencheu será perdido.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Continuar editando</AlertDialogCancel>
+            <AlertDialogAction onClick={descartarESair}>Descartar</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </section>
   );
 }

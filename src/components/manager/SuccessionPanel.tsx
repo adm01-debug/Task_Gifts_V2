@@ -3,18 +3,19 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Users, AlertTriangle, TrendingUp, Target, Crown, Shield, Clock, CheckCircle2, XCircle, Briefcase } from "lucide-react";
-import { useCriticalPositions, useSuccessionManual, useSuccessionHealth } from "@/hooks/useSuccession";
+import { AlertTriangle, TrendingUp, Target, Crown, Shield, Clock, CheckCircle2, XCircle, Briefcase } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useCriticalPositions, useSuccessionPlan, useSuccessionHealth } from "@/hooks/useSuccession";
 import { CriticalPosition } from "@/services/successionService";
 import { PositionsList } from "@/components/succession/PositionsList";
 import { SuccessionPlanDetails } from "@/components/succession/SuccessionPlanDetails";
 
 const getRiskColor = (risk: string) => {
   switch (risk) {
-    case "critical": return "text-red-500 bg-red-500/10";
-    case "at_risk": case "high": return "text-orange-500 bg-orange-500/10";
-    case "medium": return "text-yellow-500 bg-yellow-500/10";
-    default: return "text-green-500 bg-green-500/10";
+    case "critical": return "text-destructive bg-destructive/10";
+    case "at_risk": case "high": return "text-warning-strong bg-warning/10";
+    case "medium": return "text-warning-strong bg-warning/10";
+    default: return "text-success bg-success/10";
   }
 };
 
@@ -29,9 +30,9 @@ const getRiskIcon = (risk: string) => {
 
 const getReadinessColor = (readiness: string) => {
   switch (readiness) {
-    case "ready_now": return "bg-green-500";
+    case "ready_now": return "bg-success/10";
     case "ready_1_year": return "bg-blue-500";
-    case "ready_2_years": return "bg-yellow-500";
+    case "ready_2_years": return "bg-warning/10";
     default: return "bg-gray-500";
   }
 };
@@ -41,22 +42,24 @@ const getReadinessLabel = (readiness: string) => {
     case "ready_now": return "Pronto Agora";
     case "ready_1_year": return "1 Ano";
     case "ready_2_years": return "2 Anos";
-    default: return "Em Desenvolvimento";
+    default: return "Em desenvolvimento";
   }
 };
 
 export function SuccessionPanel() {
   const { data: criticalPositions, isLoading: loadingPositions } = useCriticalPositions();
   const { data: healthData, isLoading: loadingHealth } = useSuccessionHealth();
-  const { plan, isLoading: loadingPlan, loadPlan, clear } = useSuccessionManual();
+  const [posicaoDoPlano, setPosicaoDoPlano] = useState<string | null>(null);
+  const { data: plan, isLoading: loadingPlan, isError: erroDoPlano, refetch: recarregarPlano } =
+    useSuccessionPlan(posicaoDoPlano);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const handleViewPlan = async (position: CriticalPosition) => {
-    await loadPlan(position.id);
+  const handleViewPlan = (position: CriticalPosition) => {
+    setPosicaoDoPlano(position.id);
     setIsDialogOpen(true);
   };
 
-  const handleCloseDialog = () => { setIsDialogOpen(false); clear(); };
+  const handleCloseDialog = () => { setIsDialogOpen(false); setPosicaoDoPlano(null); };
 
   if (loadingPositions || loadingHealth) {
     return (<div className="space-y-4"><Skeleton className="h-32 w-full" /><Skeleton className="h-64 w-full" /></div>);
@@ -68,16 +71,16 @@ export function SuccessionPanel() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
-          { label: "Posições Críticas", value: healthData?.criticalPositions || 0, icon: Briefcase, color: "primary" },
-          { label: "Cobertas", value: healthData?.coveredPositions || 0, icon: Shield, color: "green-500" },
-          { label: "Descobertas", value: uncoveredPositions, icon: AlertTriangle, color: "red-500" },
-          { label: "Bench Strength", value: `${healthData?.benchStrength || 0}%`, icon: TrendingUp, color: "blue-500" },
+          { label: "Posições críticas", value: healthData?.criticalPositions || 0, icon: Briefcase, cardClass: "from-primary/10 to-primary/5", iconBgClass: "bg-primary/20", iconClass: "text-primary" },
+          { label: "Cobertas", value: healthData?.coveredPositions || 0, icon: Shield, cardClass: "from-success/10 to-success/5", iconBgClass: "bg-success/20", iconClass: "text-success" },
+          { label: "Descobertas", value: uncoveredPositions, icon: AlertTriangle, cardClass: "from-destructive/10 to-destructive/5", iconBgClass: "bg-destructive/20", iconClass: "text-destructive" },
+          { label: "Bench strength", value: `${healthData?.benchStrength || 0}%`, icon: TrendingUp, cardClass: "from-warning/10 to-warning/5", iconBgClass: "bg-warning/20", iconClass: "text-warning-strong" },
         ].map((stat) => (
-          <Card key={stat.label} className={`bg-gradient-to-br from-${stat.color}/10 to-${stat.color}/5`}>
+          <Card key={stat.label} className={`bg-gradient-to-br ${stat.cardClass}`}>
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
-                <div className={`p-2 rounded-lg bg-${stat.color}/20`}>
-                  <stat.icon className={`h-5 w-5 text-${stat.color}`} />
+                <div className={`p-2 rounded-lg ${stat.iconBgClass}`}>
+                  <stat.icon className={`h-5 w-5 ${stat.iconClass}`} />
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">{stat.label}</p>
@@ -91,7 +94,7 @@ export function SuccessionPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Crown className="h-5 w-5 text-primary" />Posições Críticas e Planos de Sucessão</CardTitle>
+          <CardTitle className="flex items-center gap-2"><Crown className="h-5 w-5 text-primary" />Posições críticas e planos de sucessão</CardTitle>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="all">
@@ -114,12 +117,21 @@ export function SuccessionPanel() {
       </Card>
 
       <Dialog open={isDialogOpen} onOpenChange={handleCloseDialog}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden">
+        <DialogContent className="max-w-4xl">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2"><Target className="h-5 w-5 text-primary" />Plano de Sucessão</DialogTitle>
+            <DialogTitle className="flex items-center gap-2"><Target className="h-5 w-5 text-primary" />Plano de sucessão</DialogTitle>
           </DialogHeader>
           {loadingPlan ? (
             <div className="space-y-4 p-4"><Skeleton className="h-20 w-full" /><Skeleton className="h-40 w-full" /></div>
+          ) : erroDoPlano ? (
+            <div className="space-y-3 p-4">
+              <p className="text-sm text-muted-foreground">
+                Não foi possível carregar o plano deste cargo.
+              </p>
+              <Button variant="outline" className="min-h-11" onClick={() => recarregarPlano()}>
+                Tentar novamente
+              </Button>
+            </div>
           ) : plan ? (
             <SuccessionPlanDetails plan={plan} getReadinessColor={getReadinessColor} getReadinessLabel={getReadinessLabel} />
           ) : null}

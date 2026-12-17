@@ -1,14 +1,13 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { z } from "https://esm.sh/zod@3.23.8";
+import { parseJsonBody } from "../_shared/validation.ts";
+import { AiCourseBuilderRequestSchema } from "../_shared/contracts/ai-course-builder.ts";
+import { fetchComMetrica } from "../_shared/apiMetrics.ts";
+import { aplicarLimiteDeTaxa, RATE_LIMITS } from "../_shared/rate-limiter.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY")!;
-
-const BodySchema = z.object({
-  job_id: z.string().uuid(),
-});
+const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY")!;
 
 interface AICourseSchema {
   trail_title: string;
@@ -127,14 +126,14 @@ CONTEÚDO:
 ${sourceText}
 """`;
 
-  const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+  const res = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        Authorization: `Bearer ${OPENROUTER_API_KEY}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: "google/gemini-2.5-flash",
+      model: "google/gemini-2.5-flash-lite",
       messages: [
         { role: "system", content: systemMsg },
         { role: "user", content: userMsg },
@@ -147,7 +146,7 @@ ${sourceText}
   if (!res.ok) {
     const body = await res.text();
     if (res.status === 429) throw new Error("Limite de uso da IA atingido, tente em instantes.");
-    if (res.status === 402) throw new Error("Créditos da Lovable AI esgotados. Adicione créditos no workspace.");
+    if (res.status === 402) throw new Error("Créditos da OpenRouter esgotados. Adicione créditos na sua conta OpenRouter.");
     throw new Error(`Falha da IA [${res.status}]: ${body}`);
   }
   const data = await res.json();
@@ -158,6 +157,11 @@ ${sourceText}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  // Limite de taxa do endpoint `/functions/ai-course-builder` pela regra do banco;
+  // o bloqueio grava em `rate_limit_logs` (painel do admin).
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "ai-course-builder", corsHeaders, RATE_LIMITS.ai);
+  if (respostaLimite) return respostaLimite;
 
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
   let jobId: string | null = null;
@@ -183,13 +187,22 @@ Deno.serve(async (req) => {
     }
     const userId = userRes.user.id;
 
-    const parsed = BodySchema.safeParse(await req.json());
-    if (!parsed.success) {
-      return new Response(JSON.stringify({ error: parsed.error.flatten() }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+    // Somente admins e gestores podem criar trilhas via IA (evita consumo
+    // arbitrário de créditos OpenRouter por qualquer usuário autenticado).
+    const { data: roleRows } = await admin
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", userId);
+    const userRoles = (roleRows ?? []).map((r: { role: string }) => r.role);
+    if (!userRoles.includes("admin") && !userRoles.includes("manager")) {
+      return new Response(
+        JSON.stringify({ error: "Somente admins e gestores podem criar trilhas com IA" }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
     }
+
+    const parsed = await parseJsonBody(req, AiCourseBuilderRequestSchema, { headers: corsHeaders });
+    if (!parsed.ok) return parsed.response;
     jobId = parsed.data.job_id;
 
     // Load job (must belong to user)

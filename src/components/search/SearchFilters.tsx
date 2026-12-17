@@ -25,14 +25,16 @@ interface SearchFiltersProps {
   departments: Array<{ id: string; name: string; color: string | null }> | undefined;
   hasActiveFilters: boolean;
   clearFilters: () => void;
+  /** Quest so' abre para gestor (/manager exige papel); o chip acompanha. */
+  podeVerQuests?: boolean;
 }
 
 export const getDifficultyColor = (difficulty: string) => {
   switch (difficulty) {
-    case "easy": return "bg-green-500/20 text-green-600";
-    case "medium": return "bg-yellow-500/20 text-yellow-600";
-    case "hard": return "bg-orange-500/20 text-orange-600";
-    case "expert": return "bg-red-500/20 text-red-600";
+    case "easy": return "bg-success/10 text-success";
+    case "medium": return "bg-warning/10 text-warning-strong";
+    case "hard": return "bg-warning/10 text-warning-strong";
+    case "expert": return "bg-destructive/10 text-destructive";
     default: return "bg-muted text-muted-foreground";
   }
 };
@@ -67,11 +69,13 @@ export function SearchFilters({
   departments,
   hasActiveFilters,
   clearFilters,
+  podeVerQuests = true,
 }: SearchFiltersProps) {
   return (
     <AnimatePresence>
       {showFilters && (
         <motion.div
+          id="busca-filtros"
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
@@ -90,7 +94,9 @@ export function SearchFilters({
               <DropdownMenuContent align="start">
                 <DropdownMenuLabel className="text-xs">Categoria</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                {(["all", "trails", "quests", "users"] as CategoryFilter[]).map((cat, index) => (
+                {(["all", "trails", "quests", "users"] as CategoryFilter[])
+                  .filter((cat) => cat !== "quests" || podeVerQuests)
+                  .map((cat, index) => (
                   <DropdownMenuCheckboxItem
                     key={cat}
                     checked={categoryFilter === cat}
@@ -98,7 +104,7 @@ export function SearchFilters({
                     className="flex items-center justify-between"
                   >
                     <span>{getCategoryLabel(cat)}</span>
-                    <kbd className="ml-2 h-4 select-none items-center rounded border bg-muted px-1 font-mono text-[10px] font-medium text-muted-foreground">
+                    <kbd className="ml-2 h-4 select-none items-center rounded border bg-muted px-1 font-mono text-caption font-medium text-muted-foreground">
                       {index + 1}
                     </kbd>
                   </DropdownMenuCheckboxItem>

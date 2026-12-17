@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Coins, Info, Loader2, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, Coins, Info, Plus, Trash2, Building2 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,19 +19,39 @@ import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
 import {
   emptyWarDraft,
+  renewWarWindow,
   reviewWarDraft,
   type WarConfigDraft,
 } from "@/lib/departmentWarConfig";
+import { departmentWarAdminService } from "@/services/departmentWarAdminService";
 import {
   useCreateDepartmentWar,
+  useDepartmentWars,
   useWarDepartmentOptions,
 } from "@/hooks/useDepartmentWars";
+import type { DepartmentWar } from "@/services/departmentWarService";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface DepartmentWarConfigDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onCreated?: (warId: string) => void;
+  /** Id de uma guerra anterior, usada como molde para a proxima edicao. */
+  baseDraftId?: string | null;
+}
+
+/** Departamentos que participaram da guerra de referencia, com o efetivo atual. */
+function departamentosDoRascunho(
+  war: DepartmentWar | undefined,
+): { department_id: string; name: string; headcount: number }[] {
+  if (!war) return [];
+  return (war.standings ?? []).map((s) => ({
+    department_id: s.department_id,
+    name: s.name,
+    headcount: s.headcount,
+  }));
 }
 
 /** Metricas sugeridas — cobrem as dimensoes ja rastreadas pelo sistema. */
@@ -62,15 +82,39 @@ export function DepartmentWarConfigDialog({
   open,
   onOpenChange,
   onCreated,
+  baseDraftId,
 }: DepartmentWarConfigDialogProps) {
   const [draft, setDraft] = useState<WarConfigDraft>(() => emptyWarDraft());
   const { data: options, isLoading: loadingOptions } = useWarDepartmentOptions(open);
   const createMutation = useCreateDepartmentWar();
+  const { data: wars } = useDepartmentWars();
 
-  // Reabrir o diálogo sempre parte de um rascunho limpo.
+  const base = useMemo(
+    () => (baseDraftId ? (wars ?? []).find((war) => war.id === baseDraftId) : undefined),
+    [baseDraftId, wars],
+  );
+  const departamentosDaBase = useMemo(() => departamentosDoRascunho(base), [base]);
+
+  /** Espelha a guerra de referência com o período renovado para o próximo ciclo. */
+  const copiaInicial = useMemo(() => {
+    if (!base) return null;
+    const deptos =
+      departamentosDaBase.length >= 2
+        ? departamentosDaBase
+        : (options ?? []).map((option) => ({
+            department_id: option.id,
+            name: option.name,
+            headcount: option.headcount,
+          }));
+    return renewWarWindow(
+      departmentWarAdminService.buildDraftFrom(base, base.metrics ?? [], deptos),
+    );
+  }, [base, departamentosDaBase, options]);
+
+  // Reabrir o diálogo parte da guerra de referência (quando há) ou de um rascunho limpo.
   useEffect(() => {
-    if (open) setDraft(emptyWarDraft());
-  }, [open]);
+    if (open) setDraft(copiaInicial ?? emptyWarDraft());
+  }, [open, copiaInicial]);
 
   const review = useMemo(() => reviewWarDraft(draft), [draft]);
   const errors = review.issues.filter((issue) => issue.level === "error");
@@ -79,11 +123,11 @@ export function DepartmentWarConfigDialog({
   const patch = (changes: Partial<WarConfigDraft>) =>
     setDraft((current) => ({ ...current, ...changes }));
 
-  const toggleDepartment = (id: string, name: string, checked: boolean) => {
+  const toggleDepartment = (id: string, name: string, headcount: number, checked: boolean) => {
     setDraft((current) => ({
       ...current,
       departments: checked
-        ? [...current.departments, { department_id: id, name, headcount: 0 }]
+        ? [...current.departments, { department_id: id, name, headcount }]
         : current.departments.filter((dept) => dept.department_id !== id),
     }));
   };
@@ -135,9 +179,13 @@ export function DepartmentWarConfigDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl">
         <DialogHeader>
-          <DialogTitle>Nova Guerra de Departamentos</DialogTitle>
+          <DialogTitle>
+            {baseDraftId ? "Nova edição da guerra" : "Nova guerra de departamentos"}
+          </DialogTitle>
           <DialogDescription>
-            Configure a disputa. O custo máximo é projetado em tempo real antes de salvar.
+            {baseDraftId
+              ? "Cópia da guerra anterior com período renovado. Ajuste o que mudou antes de salvar."
+              : "Configure a disputa. O custo máximo é projetado em tempo real antes de salvar."}
           </DialogDescription>
         </DialogHeader>
 
@@ -151,7 +199,7 @@ export function DepartmentWarConfigDialog({
                   id="war-title"
                   value={draft.title}
                   maxLength={120}
-                  placeholder="Ex.: Guerra de Outubro"
+                  placeholder="Ex.: guerra de Outubro"
                   onChange={(e) => patch({ title: e.target.value })}
                 />
               </div>
@@ -190,13 +238,16 @@ export function DepartmentWarConfigDialog({
 
             {/* Departamentos */}
             <section className="space-y-2">
-              <Label>Departamentos na disputa</Label>
+              <span className="text-sm font-medium leading-none">Departamentos na disputa</span>
               {loadingOptions ? (
                 <p className="text-sm text-muted-foreground">Carregando departamentos…</p>
               ) : !options || options.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                  Nenhum departamento cadastrado.
-                </p>
+                <EmptyState
+                  compact
+                  icon={Building2}
+                  title="Nenhum departamento ainda"
+                  description="Cadastre departamentos antes de montar uma guerra entre equipes."
+                />
               ) : (
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {options.map((option) => {
@@ -211,10 +262,13 @@ export function DepartmentWarConfigDialog({
                         <Checkbox
                           checked={checked}
                           onCheckedChange={(value) =>
-                            toggleDepartment(option.id, option.name, value === true)
+                            toggleDepartment(option.id, option.name, option.headcount, value === true)
                           }
                         />
                         <span>{option.name}</span>
+                        <span className="ml-auto text-xs text-muted-foreground">
+                          {option.headcount > 0 ? `${option.headcount} pessoas` : "sem efetivo"}
+                        </span>
                       </label>
                     );
                   })}
@@ -227,7 +281,7 @@ export function DepartmentWarConfigDialog({
 
             {/* Métricas */}
             <section className="space-y-2">
-              <Label>Métricas que pontuam</Label>
+              <span className="text-sm font-medium leading-none">Métricas que pontuam</span>
               <p className="text-xs text-muted-foreground">
                 Todas as métricas abaixo são alimentadas automaticamente pelos eventos
                 reais do sistema — ninguém precisa lançar pontos à mão.
@@ -272,7 +326,7 @@ export function DepartmentWarConfigDialog({
             <section className="space-y-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label>Fator de equilíbrio entre áreas</Label>
+                  <span className="text-sm font-medium leading-none">Fator de equilíbrio entre áreas</span>
                   <Badge variant="secondary">{draft.fairness_alpha.toFixed(2)}</Badge>
                 </div>
                 <Slider
@@ -289,7 +343,7 @@ export function DepartmentWarConfigDialog({
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label>Bônus por adesão</Label>
+                  <span className="text-sm font-medium leading-none">Bônus por adesão</span>
                   <Badge variant="secondary">
                     +{Math.round(draft.participation_bonus * 100)}%
                   </Badge>
@@ -317,7 +371,7 @@ export function DepartmentWarConfigDialog({
 
             {/* Premiação */}
             <section className="space-y-3">
-              <Label>Premiação</Label>
+              <span className="text-sm font-medium leading-none">Premiação</span>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="war-coins" className="text-xs text-muted-foreground">
@@ -358,9 +412,9 @@ export function DepartmentWarConfigDialog({
               </div>
 
               <div className="space-y-2">
-                <Label className="text-xs text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   Fatia do prêmio por colocação
-                </Label>
+                </span>
                 {draft.placement_shares.map((share, index) => (
                   <div key={index} className="flex items-center gap-3">
                     <span className="w-16 text-sm text-muted-foreground">{index + 1}º lugar</span>
@@ -473,7 +527,7 @@ export function DepartmentWarConfigDialog({
             disabled={!review.valid || createMutation.isPending}
           >
             {createMutation.isPending ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Spinner className="h-4 w-4" />
             ) : null}
             Criar rascunho
           </Button>

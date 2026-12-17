@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
 import {
   Brain, AlertTriangle, TrendingDown, Calendar, Target,
@@ -36,7 +36,27 @@ export function AICopilotDashboard() {
   const { data: plans } = useDevelopmentPlans();
   const { data: evaluations } = useNineBoxEvaluations();
   const { goals } = useGoals();
-  const [dismissedAlerts, setDismissedAlerts] = useState<string[]>([]);
+  // Alertas descartados persistidos em localStorage com TTL de 24h.
+  // Sem persistência, alertas voltavam a cada refresh — criando ruído para o gestor.
+  const DISMISSED_KEY = "ai_copilot_dismissed_alerts";
+  const TTL_MS = 24 * 60 * 60 * 1000;
+
+  type DismissEntry = { id: string; dismissedAt: number };
+
+  const loadDismissed = (): DismissEntry[] => {
+    try {
+      const raw = localStorage.getItem(DISMISSED_KEY);
+      if (!raw) return [];
+      const parsed: DismissEntry[] = JSON.parse(raw);
+      const now = Date.now();
+      return parsed.filter((e) => now - e.dismissedAt < TTL_MS);
+    } catch {
+      return [];
+    }
+  };
+
+  const [dismissedEntries, setDismissedEntries] = useState<DismissEntry[]>(loadDismissed);
+  const dismissedAlerts = useMemo(() => dismissedEntries.map((e) => e.id), [dismissedEntries]);
 
   const alerts = useMemo<CopilotAlert[]>(() => {
     const generatedAlerts: CopilotAlert[] = [];
@@ -105,7 +125,7 @@ export function AICopilotDashboard() {
         description: `Avaliado como "${BOX_LABELS[evaluation.box_position]?.name}".`,
         userId: profile?.id, userName: profile?.display_name || "Colaborador",
         userAvatar: profile?.avatar_url || undefined,
-        actions: [{ label: "Plano de Retenção", onClick: () => navigate("/admin?tab=development"), variant: "outline" }],
+        actions: [{ label: "Plano de retenção", onClick: () => navigate("/admin?tab=development"), variant: "outline" }],
       });
     });
 
@@ -132,12 +152,25 @@ export function AICopilotDashboard() {
     }
     const highPerformers = evaluations?.filter((e) => e.box_position >= 7).length || 0;
     if (highPerformers > 0) {
-      s.push({ id: "develop-hipos", icon: Sparkles, title: "Desenvolva seus High Potentials", description: `${highPerformers} colaborador(es) de alto potencial.`, priority: "low" });
+      s.push({ id: "develop-hipos", icon: Sparkles, title: "Desenvolva seus high potentials", description: `${highPerformers} colaborador(es) de alto potencial.`, priority: "low" });
     }
     return s;
   }, [profiles, plans, evaluations]);
 
-  const dismissAlert = (alertId: string) => setDismissedAlerts((prev) => [...prev, alertId]);
+  // Persiste entradas no localStorage sempre que a lista muda.
+  useEffect(() => {
+    try {
+      localStorage.setItem(DISMISSED_KEY, JSON.stringify(dismissedEntries));
+    } catch {
+      /* storage indisponível — mantém só em memória */
+    }
+  }, [dismissedEntries]);
+
+  const dismissAlert = (alertId: string) =>
+    setDismissedEntries((prev) => [
+      ...prev.filter((e) => e.id !== alertId),
+      { id: alertId, dismissedAt: Date.now() },
+    ]);
 
   const urgentAlerts = alerts.filter((a) => a.type === "urgent");
   const warningAlerts = alerts.filter((a) => a.type === "warning");
@@ -151,8 +184,8 @@ export function AICopilotDashboard() {
         </div>
         <div className="flex-1">
           <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-amber-500" />
-            IA Copilot
+            <Sparkles className="w-5 h-5 text-warning-strong" />
+            IA copilot
           </h2>
           <p className="text-muted-foreground">Alertas inteligentes e sugestões personalizadas</p>
         </div>
@@ -164,9 +197,9 @@ export function AICopilotDashboard() {
 
       {urgentAlerts.length > 0 && (
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-red-500 flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-destructive flex items-center gap-2">
             <AlertTriangle className="w-4 h-4" />
-            URGENTE - Ação Imediata Necessária
+            URGENTE - ação imediata necessária
           </h3>
           <div className="space-y-2">
             <AnimatePresence>
@@ -181,9 +214,9 @@ export function AICopilotDashboard() {
       <div className="grid md:grid-cols-2 gap-6">
         <Card className="border-border/50">
           <CardHeader className="pb-3">
-            <CardTitle className="text-lg flex items-center gap-2 text-amber-500">
+            <CardTitle className="text-lg flex items-center gap-2 text-warning-strong">
               <Clock className="w-5 h-5" />
-              Atenção Necessária
+              Atenção necessária
             </CardTitle>
             <CardDescription>Itens que requerem acompanhamento</CardDescription>
           </CardHeader>
@@ -193,7 +226,7 @@ export function AICopilotDashboard() {
                 <AnimatePresence>
                   {warningAlerts.length === 0 ? (
                     <div className="text-center py-8 text-muted-foreground">
-                      <CheckCircle2 className="w-10 h-10 mx-auto mb-2 text-green-500" />
+                      <CheckCircle2 className="w-10 h-10 mx-auto mb-2 text-success" />
                       <p>Tudo em ordem!</p>
                     </div>
                   ) : (
@@ -209,9 +242,9 @@ export function AICopilotDashboard() {
 
         <Card className="border-border/50">
           <CardHeader className="pb-3">
-            <CardTitle className="text-lg flex items-center gap-2 text-green-500">
+            <CardTitle className="text-lg flex items-center gap-2 text-success">
               <Award className="w-5 h-5" />
-              Boas Notícias
+              Boas notícias
             </CardTitle>
             <CardDescription>Destaques positivos da equipe</CardDescription>
           </CardHeader>

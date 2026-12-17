@@ -1,14 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Trophy, HelpCircle, Users, Phone, Percent, Timer, Zap, Check, Sparkles, ChevronRight } from "lucide-react";
+import { Trophy, HelpCircle, Users, Phone, Percent, Timer, Zap, Sparkles, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import confetti from "canvas-confetti";
-import { useRecordAnswer } from "@/hooks/useQuizStats";
 import { AudienceHelp, PhoneHelp, PrizeLadder, GameOverScreen, PRIZE_LADDER, CHECKPOINTS, formatPrize } from "./MillionaireHelpers";
 import { quizPlayService } from "@/services/quizQuestionsService";
+import { quizStatsService } from "@/services/quizStatsService";
 import { logger } from "@/services/loggingService";
 import { toast } from "sonner";
 
@@ -27,7 +27,7 @@ interface MillionaireQuizProps {
   onComplete?: (level: number, prize: number) => void;
 }
 
-export function MillionaireQuiz({ questions, title = "Show do Milhão", onComplete }: MillionaireQuizProps) {
+export function MillionaireQuiz({ questions, title = "Show do milhão", onComplete }: MillionaireQuizProps) {
   const [currentLevel, setCurrentLevel] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isRevealed, setIsRevealed] = useState(false);
@@ -38,7 +38,7 @@ export function MillionaireQuiz({ questions, title = "Show do Milhão", onComple
   const [timeLeft, setTimeLeft] = useState(30);
   const [isTimerPaused, setIsTimerPaused] = useState(false);
   const questionStartTime = useRef<number>(Date.now());
-  const recordAnswer = useRecordAnswer();
+  const respostaEmBrancoRegistrada = useRef(false);
   const [usedLifelines, setUsedLifelines] = useState({ fifty: false, audience: false, phone: false });
   const [eliminatedOptions, setEliminatedOptions] = useState<Set<string>>(new Set());
   const [showAudience, setShowAudience] = useState(false);
@@ -48,11 +48,18 @@ export function MillionaireQuiz({ questions, title = "Show do Milhão", onComple
   const currentPrize = PRIZE_LADDER[currentLevel];
   const guaranteedPrize = CHECKPOINTS.filter(cp => cp < currentLevel).length > 0 ? PRIZE_LADDER[CHECKPOINTS.filter(cp => cp < currentLevel).pop()!] : 0;
 
-  useEffect(() => { questionStartTime.current = Date.now(); }, [currentLevel]);
+  useEffect(() => { questionStartTime.current = Date.now(); respostaEmBrancoRegistrada.current = false; }, [currentLevel]);
 
   useEffect(() => {
     if (isRevealed || isGameOver || isTimerPaused || showAudience || showPhone) return;
-    if (timeLeft === 0) { setIsGameOver(true); setWonPrize(guaranteedPrize); onComplete?.(currentLevel, guaranteedPrize); return; }
+    if (timeLeft === 0) {
+      if (!respostaEmBrancoRegistrada.current && currentQuestion) {
+        respostaEmBrancoRegistrada.current = true;
+        // Sem alternativa escolhida: a RPC grava is_correct = false no servidor.
+        void quizStatsService.recordAnswer({ question_id: currentQuestion.id, time_spent_ms: 30_000 });
+      }
+      setIsGameOver(true); setWonPrize(guaranteedPrize); onComplete?.(currentLevel, guaranteedPrize); return;
+    }
     const timer = setTimeout(() => setTimeLeft(t => t - 1), 1000);
     return () => clearTimeout(timer);
   }, [timeLeft, isRevealed, isGameOver, isTimerPaused, showAudience, showPhone]);
@@ -61,10 +68,9 @@ export function MillionaireQuiz({ questions, title = "Show do Milhão", onComple
     if (!selectedOption || isGrading) return;
     setIsGrading(true);
     try {
-      const result = await quizPlayService.gradeAnswer(currentQuestion.id, selectedOption);
+      const result = await quizPlayService.gradeAnswer(currentQuestion.id, selectedOption, Date.now() - questionStartTime.current);
       setCorrectOptionId(result.correct_option_id);
       setIsRevealed(true);
-      recordAnswer.mutate({ question_id: currentQuestion.id, selected_option_id: selectedOption, is_correct: result.is_correct, time_spent_ms: Date.now() - questionStartTime.current });
       if (result.is_correct) confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 }, colors: ['#fbbf24', '#f59e0b', '#d97706'] });
     } catch (err: unknown) {
       logger.apiError("grade_quiz_answer", err, "MillionaireQuiz");
@@ -85,9 +91,9 @@ export function MillionaireQuiz({ questions, title = "Show do Milhão", onComple
 
   const getOptionStyle = (option: { id: string }) => {
     if (eliminatedOptions.has(option.id)) return "opacity-30 pointer-events-none";
-    if (!isRevealed) return selectedOption === option.id ? "border-amber-500 bg-amber-500/20 shadow-lg shadow-amber-500/20" : "border-border/50 hover:border-primary/50";
-    if (option.id === correctOptionId) return "border-emerald-500 bg-emerald-500/20";
-    if (selectedOption === option.id) return "border-red-500 bg-red-500/20";
+    if (!isRevealed) return selectedOption === option.id ? "border-warning/40 bg-warning/10 shadow-lg shadow-warning/20" : "border-border/50 hover:border-primary/50";
+    if (option.id === correctOptionId) return "border-success/40 bg-success/10";
+    if (selectedOption === option.id) return "border-destructive/40 bg-destructive/10";
     return "border-border/30 opacity-50";
   };
 
@@ -96,10 +102,10 @@ export function MillionaireQuiz({ questions, title = "Show do Milhão", onComple
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-4">
-        <div><h2 className="text-xl font-bold flex items-center gap-2"><Trophy className="w-5 h-5 text-amber-400" />{title}</h2><p className="text-sm text-muted-foreground">Pergunta {currentLevel + 1} de {questions.length}</p></div>
+        <div><h2 className="text-xl font-bold flex items-center gap-2"><Trophy className="w-5 h-5 text-warning-strong" />{title}</h2><p className="text-sm text-muted-foreground">Pergunta {currentLevel + 1} de {questions.length}</p></div>
         <div className="flex items-center gap-3">
-          <Badge variant="outline" className={`text-lg px-4 py-2 ${timeLeft <= 10 ? 'border-red-500 text-red-500 animate-pulse' : ''}`}><Timer className="w-4 h-4 mr-1" />{timeLeft}s</Badge>
-          <Badge className="text-lg px-4 py-2 bg-amber-500/20 text-amber-400 border-amber-500/30"><Zap className="w-4 h-4 mr-1" />{formatPrize(currentPrize)}</Badge>
+          <Badge variant="outline" className={`text-lg px-4 py-2 ${timeLeft <= 10 ? 'border-destructive/40 text-destructive animate-pulse' : ''}`}><Timer className="w-4 h-4 mr-1" />{timeLeft}s</Badge>
+          <Badge className="text-lg px-4 py-2 bg-warning/10 text-warning-strong border-warning/40"><Zap className="w-4 h-4 mr-1" />{formatPrize(currentPrize)}</Badge>
         </div>
       </div>
 
@@ -133,7 +139,7 @@ export function MillionaireQuiz({ questions, title = "Show do Milhão", onComple
                 onClick={() => { if (!isRevealed && !eliminatedOptions.has(option.id)) setSelectedOption(option.id); }} whileHover={!isRevealed && !eliminatedOptions.has(option.id) ? { scale: 1.02 } : {}} whileTap={!isRevealed ? { scale: 0.98 } : {}}>
                 <span className="w-8 h-8 rounded-full border-2 border-current flex items-center justify-center text-sm font-bold shrink-0">{String.fromCharCode(65 + idx)}</span>
                 <span className="text-sm font-medium">{option.text}</span>
-                {isRevealed && option.id === correctOptionId && <Sparkles className="w-5 h-5 text-emerald-500 ml-auto" />}
+                {isRevealed && option.id === correctOptionId && <Sparkles className="w-5 h-5 text-success ml-auto" />}
               </motion.button>
             ))}
           </div>
@@ -144,7 +150,7 @@ export function MillionaireQuiz({ questions, title = "Show do Milhão", onComple
             {!isRevealed ? (
               <>
                 <Button variant="outline" onClick={() => { const prize = currentLevel > 0 ? PRIZE_LADDER[currentLevel - 1] : 0; setIsGameOver(true); setWonPrize(prize); onComplete?.(currentLevel, prize); }}>Parar (garantir {formatPrize(currentLevel > 0 ? PRIZE_LADDER[currentLevel - 1] : 0)})</Button>
-                <Button onClick={handleConfirm} disabled={!selectedOption || isGrading} size="lg" className="gap-2 bg-gradient-to-r from-amber-500 to-orange-500"><HelpCircle className="w-4 h-4" />{isGrading ? "Validando..." : "Confirmar Resposta"}</Button>
+                <Button onClick={handleConfirm} disabled={!selectedOption || isGrading} size="lg" className="gap-2 bg-gradient-to-r from-warning/10 to-warning/10"><HelpCircle className="w-4 h-4" />{isGrading ? "Validando…" : "Confirmar Resposta"}</Button>
               </>
             ) : <Button onClick={handleNext} size="lg" className="gap-2"><ChevronRight className="w-4 h-4" />{selectedOption === correctOptionId ? "Próxima Pergunta" : "Ver Resultado"}</Button>}
           </div>

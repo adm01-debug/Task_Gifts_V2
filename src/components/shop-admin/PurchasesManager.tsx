@@ -21,6 +21,16 @@ import { ptBR } from "date-fns/locale";
 
 type AdminPurchase = ShopPurchase & { profile?: { display_name: string; email: string } };
 
+/**
+ * A compra sai de `pending` para `approved` com duas aprovações quando a análise
+ * de risco exige: a primeira grava `first_approver_id` e mantém o status. Mostrar
+ * só "Pendente" esconde que já houve uma aprovação.
+ */
+const awaitingSecondApproval = (purchase: Pick<ShopPurchase, "status" | "requires_dual_approval" | "first_approver_id">) =>
+  purchase.status === "pending" &&
+  Boolean(purchase.requires_dual_approval) &&
+  Boolean(purchase.first_approver_id);
+
 export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesManager(_, ref) {
   const { data: purchases, isLoading } = useAdminPurchases();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -28,7 +38,7 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
   const statusConfig = useMemo(() => ({
     pending: {
       label: "Pendente",
-      color: "bg-yellow-500",
+      color: "bg-warning/10",
       icon: <Clock className="w-4 h-4" />,
     },
     approved: {
@@ -38,12 +48,12 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
     },
     delivered: {
       label: "Entregue",
-      color: "bg-green-500",
+      color: "bg-success/10",
       icon: <Truck className="w-4 h-4" />,
     },
     cancelled: {
       label: "Cancelado",
-      color: "bg-red-500",
+      color: "bg-destructive/10",
       icon: <XCircle className="w-4 h-4" />,
     },
   } as Record<PurchaseStatus, { label: string; color: string; icon: React.ReactNode }>), []);
@@ -91,11 +101,17 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
               >
                 <Card
                   className={`${
-                    purchase.status === "pending" ? "border-yellow-500" : ""
+                    purchase.status === "pending" ? "border-warning/40" : ""
                   }`}
                 >
                   <CardContent className="py-4">
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      {awaitingSecondApproval(purchase) && (
+                        <p className="mb-3 flex items-center gap-1.5 text-xs font-medium text-warning-strong">
+                          <Clock className="w-3.5 h-3.5" />
+                          Aguardando 2ª aprovação — primeira aprovação registrada
+                        </p>
+                      )}
+                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex items-start gap-3">
                         <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center text-xl">
                           {purchase.reward
@@ -120,7 +136,7 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
                             )}
                           </div>
                           <div className="text-sm">
-                            <span className="text-amber-600 font-medium">
+                            <span className="text-warning-strong font-medium">
                               🪙 {purchase.total_coins} moedas
                             </span>
                             {purchase.quantity > 1 && (

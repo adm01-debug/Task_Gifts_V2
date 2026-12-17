@@ -6,7 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-interface StreakData {
+export interface StreakData {
   currentStreak: number;
   bestStreak: number;
   lastActiveDate: string;
@@ -16,31 +16,22 @@ interface StreakData {
 }
 
 interface StreakTrackerProps {
-  data?: StreakData;
+  data: StreakData;
   onMilestoneReached?: (milestone: number) => void;
   className?: string;
 }
 
-const defaultStreakData: StreakData = {
-  currentStreak: 7,
-  bestStreak: 14,
-  lastActiveDate: new Date().toISOString(),
-  weeklyActivity: [true, true, true, false, true, true, true],
-  milestones: [3, 7, 14, 30, 60, 100],
-  nextMilestone: 14,
-};
-
 const streakLevels = [
   { min: 0, max: 2, color: "text-muted-foreground", bg: "bg-muted", label: "Iniciante" },
-  { min: 3, max: 6, color: "text-orange-500", bg: "bg-orange-500/20", label: "Aquecendo" },
-  { min: 7, max: 13, color: "text-orange-600", bg: "bg-orange-600/20", label: "Em Chamas" },
-  { min: 14, max: 29, color: "text-red-500", bg: "bg-red-500/20", label: "Incandescente" },
-  { min: 30, max: 59, color: "text-red-600", bg: "bg-red-600/20", label: "Inferno" },
+  { min: 3, max: 6, color: "text-warning-strong", bg: "bg-warning/10", label: "Aquecendo" },
+  { min: 7, max: 13, color: "text-warning-strong", bg: "bg-warning/10", label: "Em Chamas" },
+  { min: 14, max: 29, color: "text-destructive", bg: "bg-destructive/10", label: "Incandescente" },
+  { min: 30, max: 59, color: "text-destructive", bg: "bg-destructive/10", label: "Inferno" },
   { min: 60, max: Infinity, color: "text-purple-500", bg: "bg-purple-500/20", label: "Lendário" },
 ];
 
 export function StreakTracker({ 
-  data = defaultStreakData, 
+  data, 
   onMilestoneReached,
   className 
 }: StreakTrackerProps) {
@@ -97,7 +88,7 @@ export function StreakTracker({
                 exit={{ scale: 0, opacity: 0 }}
                 className="absolute inset-0 flex items-center justify-center"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-orange-500/20 via-red-500/20 to-purple-500/20 rounded-lg animate-pulse" />
+                <div className="absolute inset-0 bg-gradient-to-r from-warning/10 via-destructive/10 to-purple-500/20 rounded-lg animate-pulse" />
                 <motion.div
                   animate={{ rotate: [0, 10, -10, 0] }}
                   transition={{ duration: 0.5, repeat: 3 }}
@@ -158,7 +149,8 @@ export function StreakTracker({
             </span>
             <span className="font-medium">{data.nextMilestone} dias</span>
           </div>
-          <Progress value={progressToNextMilestone} className="h-2" />
+          <Progress
+            aria-label="Progresso: dias" value={progressToNextMilestone} className="h-2" />
           <p className="text-xs text-muted-foreground text-center">
             Faltam {data.nextMilestone - data.currentStreak} dias para o próximo marco!
           </p>
@@ -180,7 +172,7 @@ export function StreakTracker({
                 className={cn(
                   "flex-1 aspect-square rounded-lg flex flex-col items-center justify-center text-xs transition-colors",
                   data.weeklyActivity[index]
-                    ? "bg-primary text-primary-foreground"
+                    ? "bg-primary text-primary-foreground dark:text-background"
                     : "bg-muted text-muted-foreground"
                 )}
               >
@@ -196,7 +188,7 @@ export function StreakTracker({
         {/* Stats */}
         <div className="grid grid-cols-2 gap-3 pt-2">
           <div className="flex items-center gap-2 p-2 rounded-lg bg-muted/50">
-            <Trophy className="w-4 h-4 text-yellow-500" />
+            <Trophy className="w-4 h-4 text-warning-strong" />
             <div>
               <p className="text-xs text-muted-foreground">Melhor streak</p>
               <p className="font-semibold">{data.bestStreak} dias</p>
@@ -237,10 +229,10 @@ export function StreakTracker({
 
 // Mini version for dashboard
 export function MiniStreakTracker({ 
-  streak = 7, 
+  streak, 
   className 
 }: { 
-  streak?: number; 
+  streak: number; 
   className?: string;
 }) {
   const currentLevel = streakLevels.find(

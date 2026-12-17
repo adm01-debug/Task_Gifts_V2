@@ -71,6 +71,14 @@ export interface Translations {
     surveys: string;
     attendance: string;
     feedback: string;
+    categories: {
+      myProgress: string;
+      goals: string;
+      learning: string;
+      competition: string;
+      communication: string;
+      rewards: string;
+    };
   };
   dashboard: {
     welcome: string;
@@ -294,7 +302,7 @@ export const translations: Record<SupportedLocale, Translations> = {
       trails: 'Trilhas',
       quiz: 'Quiz',
       shop: 'Loja',
-      socialFeed: 'Feed Social',
+      socialFeed: 'Feed social',
       announcements: 'Comunicados',
       settings: 'Configurações',
       admin: 'Administração',
@@ -306,21 +314,29 @@ export const translations: Record<SupportedLocale, Translations> = {
       surveys: 'Pesquisas',
       attendance: 'Ponto',
       feedback: 'Feedback',
+      categories: {
+        myProgress: 'Meu progresso',
+        goals: 'Objetivos',
+        learning: 'Aprendizado',
+        competition: 'Competição',
+        communication: 'Comunicação',
+        rewards: 'Recompensas',
+      },
     },
     dashboard: {
       welcome: 'Bem-vindo',
-      totalXp: 'XP Total',
-      currentStreak: 'Streak Atual',
+      totalXp: 'XP total',
+      currentStreak: 'Streak atual',
       ranking: 'Ranking',
-      questsCompleted: 'Quests Completas',
+      questsCompleted: 'Quests completas',
       level: 'Nível',
       coins: 'Moedas',
       weeklyProgress: 'Progresso Semanal',
-      recentActivity: 'Atividade Recente',
-      teamFeed: 'Feed da Equipe',
+      recentActivity: 'Atividade recente',
+      teamFeed: 'Feed da equipe',
       leaderboard: 'Classificação',
-      quickActions: 'Ações Rápidas',
-      newQuest: 'Nova Quest',
+      quickActions: 'Ações rápidas',
+      newQuest: 'Nova quest',
       challenge: 'Desafio',
       event: 'Evento',
     },
@@ -379,7 +395,7 @@ export const translations: Record<SupportedLocale, Translations> = {
       last: 'Últimos',
     },
     trails: {
-      title: 'Trilhas de Aprendizado',
+      title: 'Trilhas de aprendizado',
       myTrails: 'Minhas trilhas',
       recommended: 'Recomendadas',
       inProgress: 'Em andamento',
@@ -399,7 +415,7 @@ export const translations: Record<SupportedLocale, Translations> = {
     },
     quiz: {
       title: 'Quiz',
-      dailyQuiz: 'Quiz Diário',
+      dailyQuiz: 'Quiz diário',
       startQuiz: 'Iniciar quiz',
       question: 'Pergunta',
       answer: 'Resposta',
@@ -524,7 +540,7 @@ export const translations: Record<SupportedLocale, Translations> = {
       achievements: 'Achievements',
       goals: 'Goals',
       leagues: 'Leagues',
-      trails: 'Learning Trails',
+      trails: 'Learning trails',
       quiz: 'Quiz',
       shop: 'Shop',
       socialFeed: 'Social Feed',
@@ -539,6 +555,14 @@ export const translations: Record<SupportedLocale, Translations> = {
       surveys: 'Surveys',
       attendance: 'Attendance',
       feedback: 'Feedback',
+      categories: {
+        myProgress: 'My progress',
+        goals: 'Goals',
+        learning: 'Learning',
+        competition: 'Competition',
+        communication: 'Communication',
+        rewards: 'Rewards',
+      },
     },
     dashboard: {
       welcome: 'Welcome',
@@ -612,7 +636,7 @@ export const translations: Record<SupportedLocale, Translations> = {
       last: 'Last',
     },
     trails: {
-      title: 'Learning Trails',
+      title: 'Learning trails',
       myTrails: 'My trails',
       recommended: 'Recommended',
       inProgress: 'In progress',
@@ -772,10 +796,18 @@ export const translations: Record<SupportedLocale, Translations> = {
       surveys: 'Encuestas',
       attendance: 'Asistencia',
       feedback: 'Feedback',
+      categories: {
+        myProgress: 'Mi progreso',
+        goals: 'Objetivos',
+        learning: 'Aprendizaje',
+        competition: 'Competencia',
+        communication: 'Comunicación',
+        rewards: 'Recompensas',
+      },
     },
     dashboard: {
       welcome: 'Bienvenido',
-      totalXp: 'XP Total',
+      totalXp: 'XP total',
       currentStreak: 'Racha actual',
       ranking: 'Ranking',
       questsCompleted: 'Misiones completadas',
@@ -845,7 +877,7 @@ export const translations: Record<SupportedLocale, Translations> = {
       last: 'Últimos',
     },
     trails: {
-      title: 'Rutas de Aprendizaje',
+      title: 'Rutas de aprendizaje',
       myTrails: 'Mis rutas',
       recommended: 'Recomendadas',
       inProgress: 'En progreso',

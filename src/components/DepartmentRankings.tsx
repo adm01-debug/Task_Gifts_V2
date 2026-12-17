@@ -6,16 +6,17 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AllSelectItem } from "@/components/ui/all-select-item";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
 import { useDepartments } from "@/hooks/useDepartments";
 import { useProfiles } from "@/hooks/useProfiles";
-import { useAllMissions } from "@/hooks/useMissions";
+import { useAllRankings, useDepartmentRankings } from "@/hooks/useMissions";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
+import { formatNumber } from "@/lib/format";
 
 interface RankingMetric {
   key: string;
@@ -26,38 +27,38 @@ interface RankingMetric {
 
 const departmentMetrics: Record<string, RankingMetric[]> = {
   comercial: [
-    { key: "sales_value", label: "Valor em Vendas", icon: "💰", format: (v) => `R$ ${v.toLocaleString()}` },
-    { key: "orders_closed", label: "Pedidos Fechados", icon: "📦", format: (v) => `${v} pedidos` },
-    { key: "conversion_rate", label: "Taxa Conversão", icon: "📈", format: (v) => `${v}%` },
-    { key: "response_time", label: "Tempo Resposta", icon: "⚡", format: (v) => `${v}min` },
+    { key: "sales_value", label: "Valor em vendas", icon: "💰", format: (v) => `R$ ${formatNumber(v)}` },
+    { key: "orders_closed", label: "Pedidos fechados", icon: "📦", format: (v) => `${v} pedidos` },
+    { key: "conversion_rate", label: "Taxa conversão", icon: "📈", format: (v) => `${v}%` },
+    { key: "response_time", label: "Tempo resposta", icon: "⚡", format: (v) => `${v}min` },
   ],
   artes: [
-    { key: "layouts_delivered", label: "Layouts Entregues", icon: "🎨", format: (v) => `${v} layouts` },
+    { key: "layouts_delivered", label: "Layouts entregues", icon: "🎨", format: (v) => `${v} layouts` },
     { key: "first_approval", label: "Aprovação 1ª", icon: "✅", format: (v) => `${v}%` },
-    { key: "avg_time", label: "Tempo Médio", icon: "⏱️", format: (v) => `${v}h` },
+    { key: "avg_time", label: "Tempo médio", icon: "⏱️", format: (v) => `${v}h` },
     { key: "corrections", label: "Correções", icon: "🔄", format: (v) => `${v}` },
   ],
   compras: [
-    { key: "orders_processed", label: "Pedidos Processados", icon: "📋", format: (v) => `${v} pedidos` },
-    { key: "savings", label: "Economia Negociada", icon: "💰", format: (v) => `${v}%` },
-    { key: "quote_time", label: "Tempo de Cotação", icon: "⏱️", format: (v) => `${v}h` },
-    { key: "active_suppliers", label: "Fornecedores Ativos", icon: "🏪", format: (v) => `${v}` },
+    { key: "orders_processed", label: "Pedidos processados", icon: "📋", format: (v) => `${v} pedidos` },
+    { key: "savings", label: "Economia negociada", icon: "💰", format: (v) => `${v}%` },
+    { key: "quote_time", label: "Tempo de cotação", icon: "⏱️", format: (v) => `${v}h` },
+    { key: "active_suppliers", label: "Fornecedores ativos", icon: "🏪", format: (v) => `${v}` },
   ],
   gravacao: [
-    { key: "volume_produced", label: "Volume Produzido", icon: "🖨️", format: (v) => `${v} un` },
-    { key: "quality_rate", label: "Taxa Qualidade", icon: "✨", format: (v) => `${v}%` },
-    { key: "avg_batch_time", label: "Tempo Médio/Lote", icon: "⏱️", format: (v) => `${v}min` },
-    { key: "zero_rework", label: "Dias Sem Retrabalho", icon: "🏆", format: (v) => `${v} dias` },
+    { key: "volume_produced", label: "Volume produzido", icon: "🖨️", format: (v) => `${v} un` },
+    { key: "quality_rate", label: "Taxa qualidade", icon: "✨", format: (v) => `${v}%` },
+    { key: "avg_batch_time", label: "Tempo médio/Lote", icon: "⏱️", format: (v) => `${v}min` },
+    { key: "zero_rework", label: "Dias sem retrabalho", icon: "🏆", format: (v) => `${v} dias` },
   ],
   expedicao: [
     { key: "checks_done", label: "Conferências", icon: "📦", format: (v) => `${v}` },
-    { key: "divergences_found", label: "Divergências Identificadas", icon: "⚠️", format: (v) => `${v}` },
-    { key: "processing_time", label: "Tempo Processamento", icon: "⏱️", format: (v) => `${v}min` },
+    { key: "divergences_found", label: "Divergências identificadas", icon: "⚠️", format: (v) => `${v}` },
+    { key: "processing_time", label: "Tempo processamento", icon: "⏱️", format: (v) => `${v}min` },
     { key: "box_organization", label: "Organização BOX", icon: "🗃️", format: (v) => `${v}%` },
   ],
 };
 
-
+/** Linha do ranking: XP acumulado na vida + XP ganho no período selecionado. */
 interface RankingUser {
   id: string;
   name: string;
@@ -68,16 +69,16 @@ interface RankingUser {
 }
 
 function getRankIcon(rank: number) {
-  if (rank === 1) return <Crown className="h-5 w-5 text-amber-400" />;
+  if (rank === 1) return <Crown className="h-5 w-5 text-warning-strong" />;
   if (rank === 2) return <Medal className="h-5 w-5 text-slate-400" />;
-  if (rank === 3) return <Medal className="h-5 w-5 text-amber-600" />;
+  if (rank === 3) return <Medal className="h-5 w-5 text-warning-strong" />;
   return <span className="text-sm font-bold text-muted-foreground">#{rank}</span>;
 }
 
 function getRankStyles(rank: number) {
-  if (rank === 1) return "bg-gradient-to-r from-amber-500/20 to-amber-500/5 border-amber-500/30";
+  if (rank === 1) return "bg-gradient-to-r from-warning/10 to-warning/10 border-warning/40";
   if (rank === 2) return "bg-gradient-to-r from-slate-400/20 to-slate-400/5 border-slate-400/30";
-  if (rank === 3) return "bg-gradient-to-r from-amber-600/20 to-amber-600/5 border-amber-600/30";
+  if (rank === 3) return "bg-gradient-to-r from-warning/10 to-warning/10 border-warning/40";
   return "bg-card/50 border-border/50";
 }
 
@@ -129,8 +130,8 @@ function RankingCard({
               
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
-                  <Star className="h-3 w-3 text-amber-400" />
-                  {user.xp.toLocaleString()} XP
+                  <Star className="h-3 w-3 text-warning-strong" />
+                  {formatNumber(user.xp)} XP
                 </span>
                 <span className="flex items-center gap-1">
                   <Trophy className="h-3 w-3 text-primary" />
@@ -141,7 +142,8 @@ function RankingCard({
 
             {/* Score Bar */}
             <div className="w-24">
-              <Progress value={scorePercent} className="h-2" />
+              <Progress
+            aria-label="Score do setor no ranking" value={scorePercent} className="h-2" />
             </div>
           </div>
         </CardContent>
@@ -157,20 +159,31 @@ export default function DepartmentRankings() {
   const { data: departments = [], isLoading: deptsLoading } = useDepartments();
   const { data: profiles = [], isLoading: profilesLoading } = useProfiles();
 
-  const isLoading = deptsLoading || profilesLoading;
+  // O ranking do período vem do servidor (XP ganho na semana/mês por equipe).
+  // Antes a lista era profiles ordenado por XP acumulado: trocar departamento ou
+  // semanal/mensal não mudava nada.
+  const rankingsGerais = useAllRankings(periodType);
+  const rankingDepartamento = useDepartmentRankings(selectedDepartment, periodType);
+  const consultaRanking = selectedDepartment === "all" ? rankingsGerais : rankingDepartamento;
 
-  // Use profiles as ranking data for now
-  const rankings = profiles
-    .sort((a, b) => b.xp - a.xp)
+  const isLoading = deptsLoading || profilesLoading || consultaRanking.isLoading;
+
+  const profilesPorId = new Map(profiles.map(p => [p.id, p]));
+  const rankings: RankingUser[] = (consultaRanking.data ?? [])
+    .slice()
+    .sort((a, b) => (a.rank_position ?? 0) - (b.rank_position ?? 0))
     .slice(0, 10)
-    .map((p, i) => ({
-      id: p.id,
-      name: p.display_name || "Usuário",
-      avatar: p.avatar_url as string | null,
-      score: Math.round(p.xp * 0.8 + p.quests_completed * 50 + p.streak * 10),
-      xp: p.xp,
-      metrics: { orders: 0, rate: 0, time: 0 },
-    }));
+    .map((linha) => {
+      const perfil = profilesPorId.get(linha.user_id);
+      return {
+        id: linha.user_id,
+        name: perfil?.display_name || "Usuário",
+        avatar: (perfil?.avatar_url as string | null) ?? null,
+        score: linha.total_score,
+        xp: perfil?.xp ?? 0,
+        metrics: { orders: 0, rate: 0, time: 0 },
+      };
+    });
 
   const maxScore = rankings[0]?.score || 1;
 
@@ -238,7 +251,7 @@ export default function DepartmentRankings() {
               <Trophy className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <CardTitle className="text-lg">Rankings Departamentais</CardTitle>
+              <CardTitle className="text-lg">Rankings departamentais</CardTitle>
               <p className="text-sm text-muted-foreground">
                 Melhores desempenhos por área
               </p>
@@ -247,11 +260,11 @@ export default function DepartmentRankings() {
 
           <div className="flex items-center gap-2">
             <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-full sm:w-[180px]">
                 <SelectValue placeholder="Departamento" />
               </SelectTrigger>
               <SelectContent>
-                <AllSelectItem label="Ranking Geral" />
+                <AllSelectItem label="Ranking geral" />
                 {departments.map(dept => (
                   <SelectItem key={dept.id} value={dept.id}>
                     {dept.name}
@@ -294,6 +307,11 @@ export default function DepartmentRankings() {
           <EmptyState
             icon={Users}
             title="Nenhum dado de ranking disponível"
+            description={
+              selectedDepartment === "all"
+                ? "Ninguém ganhou XP neste período ainda."
+                : "Esta equipe não pontuou neste período ainda."
+            }
             compact
           />
         ) : (
@@ -330,26 +348,26 @@ export default function DepartmentRankings() {
 
             {/* 1st Place */}
             <div className="flex flex-col items-center">
-              <Avatar className="h-12 w-12 border-2 border-amber-400">
-                <AvatarFallback className="bg-amber-400/20 text-amber-400">
+              <Avatar className="h-12 w-12 border-2 border-warning/40">
+                <AvatarFallback className="bg-warning/10 text-warning-strong">
                   {rankings[0].name.split(" ").map(n => n[0]).join("").slice(0, 2)}
                 </AvatarFallback>
               </Avatar>
-              <div className="w-20 h-28 bg-amber-400/20 rounded-t-lg flex items-center justify-center mt-2">
-                <Crown className="h-8 w-8 text-amber-400" />
+              <div className="w-20 h-28 bg-warning/10 rounded-t-lg flex items-center justify-center mt-2">
+                <Crown className="h-8 w-8 text-warning-strong" />
               </div>
               <span className="text-xs font-bold mt-1">1º</span>
             </div>
 
             {/* 3rd Place */}
             <div className="flex flex-col items-center">
-              <Avatar className="h-10 w-10 border-2 border-amber-600">
-                <AvatarFallback className="bg-amber-600/20 text-amber-600 text-sm">
+              <Avatar className="h-10 w-10 border-2 border-warning/40">
+                <AvatarFallback className="bg-warning/10 text-warning-strong text-sm">
                   {rankings[2].name.split(" ").map(n => n[0]).join("").slice(0, 2)}
                 </AvatarFallback>
               </Avatar>
-              <div className="w-16 h-16 bg-amber-600/20 rounded-t-lg flex items-center justify-center mt-2">
-                <Medal className="h-6 w-6 text-amber-600" />
+              <div className="w-16 h-16 bg-warning/10 rounded-t-lg flex items-center justify-center mt-2">
+                <Medal className="h-6 w-6 text-warning-strong" />
               </div>
               <span className="text-xs font-medium mt-1">3º</span>
             </div>

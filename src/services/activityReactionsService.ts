@@ -1,6 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
-import { toast } from "sonner";
 
 export interface ActivityReaction {
   id: string;
@@ -96,8 +95,8 @@ export const activityReactionsService = {
         return true;
       }
     } catch (error) {
+      // A mensagem ao usuario fica no hook (`onError`): service nao monta UI.
       logger.apiError("toggleReaction", error, "activityReactionsService");
-      toast.error("Erro ao processar reação");
       throw error;
     }
   },

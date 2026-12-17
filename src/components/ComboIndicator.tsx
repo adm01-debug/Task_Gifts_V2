@@ -36,6 +36,8 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
 
   const currentTier = comboService.getComboTier(combo.actions_count);
   const nextTier = comboService.getNextTier(combo.actions_count);
+  // O contador e gravado pelo servidor; o multiplicador exibido é derivado dele.
+  const multiplier = currentTier.multiplier;
 
   const progressToNext = nextTier
     ? ((combo.actions_count - currentTier.minActions) /
@@ -43,7 +45,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
       100
     : 100;
 
-  const isOnFire = combo.current_multiplier >= 2.0;
+  const isOnFire = multiplier >= 2.0;
 
   const glowStyles = {
     1: "",
@@ -54,7 +56,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
     6: "shadow-[0_0_30px_rgba(239,68,68,0.7)]",
   };
 
-  const tierIndex = COMBO_TIERS.findIndex(t => t.multiplier === combo.current_multiplier) + 1;
+  const tierIndex = COMBO_TIERS.findIndex(t => t.multiplier === multiplier) + 1;
   const glowClass = glowStyles[tierIndex as keyof typeof glowStyles] || "";
 
   if (variant === "compact") {
@@ -100,9 +102,9 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
              </AnimatePresence>
  
              <div className="flex flex-col -space-y-1">
-               <span className={`text-[10px] font-black uppercase tracking-widest ${currentTier.color} opacity-70`}>Multiplier</span>
+               <span className={`text-caption font-black uppercase tracking-widest ${currentTier.color} opacity-70`}>Multiplier</span>
                <span className={`text-base font-black italic tracking-tighter ${currentTier.color}`}>
-                 x{combo.current_multiplier.toFixed(1)}
+                 x{multiplier.toFixed(1)}
                </span>
              </div>
            </div>
@@ -113,7 +115,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
  
            {combo.actions_count > 0 && (
              <div className="flex flex-col -space-y-1">
-               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground opacity-50">Actions</span>
+               <span className="text-caption font-black uppercase tracking-widest text-muted-foreground opacity-50">Actions</span>
                <span className="text-xs font-black text-muted-foreground">
                  {combo.actions_count}
                </span>
@@ -144,7 +146,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
       <Card
         variant="elevated"
         className={`overflow-hidden transition-all duration-300 ${
-          isOnFire ? "border-orange-500/50" : ""
+          isOnFire ? "border-warning/40" : ""
         } ${glowClass}`}
       >
       <CardContent className="p-4">
@@ -161,7 +163,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
               )}
             </motion.div>
             <div>
-              <h3 className="font-bold">Combo do Dia</h3>
+              <h3 className="font-bold">Combo do dia</h3>
               <p className="text-xs text-muted-foreground">
                 {combo.actions_count} ações realizadas
               </p>
@@ -177,7 +179,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
           {/* Multiplier Display */}
           <div className="flex items-center justify-center py-3">
             <motion.div
-              key={combo.current_multiplier}
+              key={multiplier}
               initial={{ scale: 1.5, opacity: 0 }}
               animate={{ 
                 scale: [1, isOnFire ? 1.1 : 1, 1],
@@ -199,7 +201,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
                 } : {}}
                 transition={{ repeat: Infinity, duration: 1.5 }}
               >
-                x{combo.current_multiplier}
+                x{multiplier}
               </motion.span>
               <p className="text-xs text-muted-foreground mt-1">Multiplicador de XP</p>
             </motion.div>
@@ -212,7 +214,8 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
                 <span className="text-muted-foreground">Próximo: {nextTier.label}</span>
                 <span className={nextTier.color}>x{nextTier.multiplier}</span>
               </div>
-              <Progress value={progressToNext} className="h-2" />
+              <Progress
+            aria-label="Progresso: Multiplicador de XP" value={progressToNext} className="h-2" />
               <p className="text-xs text-muted-foreground text-center">
                 +{nextTier.minActions - combo.actions_count} ações para x{nextTier.multiplier}
               </p>
@@ -222,16 +225,16 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
           {/* Stats */}
           <div className="grid grid-cols-2 gap-2 pt-2 border-t">
             <div className="text-center p-2 rounded-lg bg-muted/50">
-              <TrendingUp className="w-4 h-4 mx-auto mb-1 text-green-500" />
-              <p className="text-lg font-bold text-green-500">+{combo.total_bonus_xp}</p>
-              <p className="text-xs text-muted-foreground">XP Bônus Hoje</p>
+              <TrendingUp className="w-4 h-4 mx-auto mb-1 text-success" />
+              <p className="text-lg font-bold text-success">+{combo.total_bonus_xp}</p>
+              <p className="text-xs text-muted-foreground">XP bônus hoje</p>
             </div>
             <div className="text-center p-2 rounded-lg bg-muted/50">
-              <Flame className="w-4 h-4 mx-auto mb-1 text-amber-500" />
-              <p className="text-lg font-bold text-amber-500">
+              <Flame className="w-4 h-4 mx-auto mb-1 text-warning-strong" />
+              <p className="text-lg font-bold text-warning-strong">
                 x{combo.max_multiplier_reached}
               </p>
-              <p className="text-xs text-muted-foreground">Máximo Hoje</p>
+              <p className="text-xs text-muted-foreground">Máximo hoje</p>
             </div>
           </div>
 
@@ -241,21 +244,21 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
               <div
                 key={tier.minActions}
                 className={`flex flex-col items-center ${
-                  combo.current_multiplier >= tier.multiplier
+                  multiplier >= tier.multiplier
                     ? tier.color
-                    : "text-muted-foreground/40"
+                    : "text-muted-foreground"
                 }`}
               >
                 <div
                   className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                    combo.current_multiplier >= tier.multiplier
+                    multiplier >= tier.multiplier
                       ? tier.bgColor
                       : "bg-muted/30"
                   }`}
                 >
                   {index + 1}
                 </div>
-                <span className="text-[10px] mt-1">x{tier.multiplier}</span>
+                <span className="text-caption mt-1">x{tier.multiplier}</span>
               </div>
             ))}
           </div>

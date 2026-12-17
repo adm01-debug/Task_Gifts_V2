@@ -6,8 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Activity, AlertTriangle, ArrowLeft, CheckCircle2, Timer, TrendingDown } from "lucide-react";
+import { Activity, AlertTriangle, CheckCircle2, Timer, TrendingDown } from "lucide-react";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
+import { BackLink } from "@/components/navigation/BackLink";
 
 interface UnstableEndpoint {
   subscription_id: string;
@@ -58,21 +59,19 @@ export default function WebhooksExecutive() {
 
   const slaColor =
     !data?.sla_pct ? "text-muted-foreground"
-    : data.sla_pct >= 99 ? "text-emerald-500"
-    : data.sla_pct >= 95 ? "text-amber-500"
+    : data.sla_pct >= 99 ? "text-success"
+    : data.sla_pct >= 95 ? "text-warning-strong"
     : "text-destructive";
 
   return (
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" asChild>
-            <Link to="/admin/webhooks" aria-label="Voltar"><ArrowLeft className="h-4 w-4" /></Link>
-          </Button>
+          <BackLink to="/admin/webhooks" />
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
               <Activity className="h-6 w-6 text-primary" />
-              Saúde executiva de webhooks
+              Saúde executiva das integrações
             </h1>
             <p className="text-sm text-muted-foreground">SLA, MTTR e endpoints mais instáveis nos últimos 7 dias</p>
           </div>
@@ -153,7 +152,7 @@ export default function WebhooksExecutive() {
         <CardContent className="h-72">
           {isLoading ? <Skeleton className="h-full w-full" /> : (
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={data?.daily ?? []}>
+              <LineChart accessibilityLayer data={data?.daily ?? []}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
                 <XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={12} />
                 <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} domain={[0, 100]} unit="%" />

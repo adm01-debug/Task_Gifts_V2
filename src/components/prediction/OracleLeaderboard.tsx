@@ -24,9 +24,9 @@ import { cn } from "@/lib/utils";
 
 const TIER_STYLE: Record<OracleTier, string> = {
   oracle: "border-primary/60 bg-primary/10 text-primary",
-  analyst: "border-emerald-500/50 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+  analyst: "border-success/40 bg-success/10 text-success dark:text-success",
   apprentice: "border-border bg-muted text-muted-foreground",
-  contrarian: "border-amber-500/50 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  contrarian: "border-warning/40 bg-warning/10 text-warning-strong dark:text-warning-strong",
 };
 
 const MEDAL = ["🥇", "🥈", "🥉"];
@@ -66,7 +66,7 @@ function OracleRow({ entry, name, avatarUrl }: RowProps) {
         <span
           className={cn(
             "inline-flex items-center gap-1 text-sm font-semibold tabular-nums",
-            positive ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground",
+            positive ? "text-success dark:text-success" : "text-muted-foreground",
           )}
         >
           {positive ? (
@@ -78,7 +78,7 @@ function OracleRow({ entry, name, avatarUrl }: RowProps) {
         </span>
         <Badge
           variant="outline"
-          className={cn("mt-1 block text-[0.65rem]", TIER_STYLE[entry.tier])}
+          className={cn("mt-1 block text-2xs", TIER_STYLE[entry.tier])}
         >
           {TIER_LABEL[entry.tier]}
         </Badge>
@@ -115,7 +115,7 @@ export function OracleLeaderboard({ limit = 10, className }: OracleLeaderboardPr
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
           <Award className="h-4 w-4 text-primary" aria-hidden />
-          Ranking Oráculo
+          Ranking oráculo
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger

@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { useRBAC, type AccessCheckOptions, type AppRole } from "@/hooks/useRBAC";
-import { Loader2, ShieldX } from "lucide-react";
+import { ShieldX } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 
 interface AccessControlProps extends AccessCheckOptions {
   children: ReactNode;
@@ -60,7 +61,7 @@ export function AccessControl({
       <>{loadingFallback}</>
     ) : (
       <div className="flex items-center justify-center p-4">
-        <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
+        <Spinner className="w-5 h-5 text-muted-foreground" />
       </div>
     );
   }

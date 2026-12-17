@@ -38,7 +38,7 @@ export const BasicTabs: Story = {
   render: () => (
     <Tabs defaultValue="overview" className="w-[400px]">
       <TabsList className="grid w-full grid-cols-3">
-        <TabsTrigger value="overview">Visão Geral</TabsTrigger>
+        <TabsTrigger value="overview">Visão geral</TabsTrigger>
         <TabsTrigger value="analytics">Analytics</TabsTrigger>
         <TabsTrigger value="settings">Configurações</TabsTrigger>
       </TabsList>
@@ -92,7 +92,7 @@ export const TabsWithIcons: Story = {
       <TabsContent value="quests">
         <Card>
           <CardContent className="p-6">
-            <h3 className="font-semibold mb-2">Suas Quests Ativas</h3>
+            <h3 className="font-semibold mb-2">Suas Quests ativas</h3>
             <p className="text-muted-foreground">3 quests em andamento</p>
           </CardContent>
         </Card>
@@ -108,7 +108,7 @@ export const TabsWithIcons: Story = {
       <TabsContent value="training">
         <Card>
           <CardContent className="p-6">
-            <h3 className="font-semibold mb-2">Trilhas de Aprendizado</h3>
+            <h3 className="font-semibold mb-2">Trilhas de aprendizado</h3>
             <p className="text-muted-foreground">5 treinamentos disponíveis</p>
           </CardContent>
         </Card>
@@ -261,7 +261,7 @@ export const BreadcrumbWithIcons: Story = {
 // Pagination
 const Pagination = ({ current, total }: { current: number; total: number }) => (
   <div className="flex items-center gap-2">
-    <Button variant="outline" size="icon" disabled={current === 1}>
+    <Button variant="outline" size="icon" aria-label="Página anterior" disabled={current === 1}>
       <ChevronLeft className="h-4 w-4" />
     </Button>
     {Array.from({ length: Math.min(5, total) }, (_, i) => {
@@ -285,7 +285,7 @@ const Pagination = ({ current, total }: { current: number; total: number }) => (
         </Button>
       </>
     )}
-    <Button variant="outline" size="icon" disabled={current === total}>
+    <Button variant="outline" size="icon" aria-label="Próxima página" disabled={current === total}>
       <ChevronRight className="h-4 w-4" />
     </Button>
   </div>

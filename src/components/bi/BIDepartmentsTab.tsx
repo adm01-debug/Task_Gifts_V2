@@ -22,8 +22,8 @@ import {
   PieChart as RechartsPieChart,
   Pie,
 } from "recharts";
-import { CustomTooltip, CHART_COLORS } from "./BIChartComponents";
-
+import { CustomTooltip } from "./BIChartComponents";
+import { CHART_COLORS } from "@/hooks/useChartColors";
 interface BIDepartmentsTabProps {
   deptData: Array<{
     name: string;
@@ -46,13 +46,13 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Building2 className="h-5 w-5 text-primary" />
-                Comparativo de Departamentos
+                Comparativo de departamentos
               </CardTitle>
               <CardDescription>Métricas por área</CardDescription>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={350}>
-                <BarChart data={deptData}>
+                <BarChart accessibilityLayer data={deptData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                   <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" angle={-45} textAnchor="end" height={80} />
                   <YAxis stroke="hsl(var(--muted-foreground))" />
@@ -60,7 +60,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                   <Legend />
                   <Bar dataKey="funcionarios" name="Funcionários" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
                   <Bar dataKey="quests" name="Quests" fill={CHART_COLORS[1]} radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="nivelMedio" name="Nível Médio" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="nivelMedio" name="Nível médio" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </CardContent>
@@ -72,7 +72,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <PieChartIcon className="h-5 w-5 text-chart-2" />
-                Score por Departamento
+                Score por departamento
               </CardTitle>
               <CardDescription>Pontuação geral por área</CardDescription>
             </CardHeader>
@@ -86,7 +86,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                     labelLine={false}
                     label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
                     outerRadius={120}
-                    fill="#8884d8"
+                    fill={CHART_COLORS[0]}
                     dataKey="score"
                   >
                     {deptData.map((_, index) => (
@@ -106,19 +106,20 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Target className="h-5 w-5 text-chart-3" />
-              Radar de Competências
+              Radar de competências
             </CardTitle>
-            <CardDescription>Análise multidimensional por departamento</CardDescription>
+            <CardDescription>Pontualidade e score em escala 0–100; médias por colaborador normalizadas pelo maior departamento</CardDescription>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={400}>
-              <RadarChart data={radarData}>
+              <RadarChart accessibilityLayer data={radarData}>
                 <PolarGrid stroke="hsl(var(--border))" />
                 <PolarAngleAxis dataKey="departamento" stroke="hsl(var(--muted-foreground))" />
                 <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="hsl(var(--muted-foreground))" />
-                <Radar name="Produtividade" dataKey="produtividade" stroke={CHART_COLORS[0]} fill={CHART_COLORS[0]} fillOpacity={0.3} />
-                <Radar name="Engajamento" dataKey="engajamento" stroke={CHART_COLORS[1]} fill={CHART_COLORS[1]} fillOpacity={0.3} />
-                <Radar name="Treinamento" dataKey="treinamento" stroke={CHART_COLORS[2]} fill={CHART_COLORS[2]} fillOpacity={0.3} />
+                <Radar name="Pontualidade (%)" dataKey="pontualidade" stroke={CHART_COLORS[0]} fill={CHART_COLORS[0]} fillOpacity={0.3} />
+                <Radar name="Score" dataKey="score" stroke={CHART_COLORS[1]} fill={CHART_COLORS[1]} fillOpacity={0.3} />
+                <Radar name="Quests/colaborador (relativo)" dataKey="questsPorColaborador" stroke={CHART_COLORS[2]} fill={CHART_COLORS[2]} fillOpacity={0.3} />
+                <Radar name="XP/colaborador (relativo)" dataKey="xpPorColaborador" stroke={CHART_COLORS[3]} fill={CHART_COLORS[3]} fillOpacity={0.3} />
                 <Legend />
                 <Tooltip content={<CustomTooltip />} />
               </RadarChart>
@@ -131,7 +132,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
       <SectionErrorBoundary sectionName="Tabela Departamentos">
         <Card className="card-base">
           <CardHeader>
-            <CardTitle>Ranking de Departamentos</CardTitle>
+            <CardTitle>Ranking de departamentos</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
@@ -141,8 +142,8 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                     <th className="text-left p-3 font-medium text-muted-foreground">Posição</th>
                     <th className="text-left p-3 font-medium text-muted-foreground">Departamento</th>
                     <th className="text-right p-3 font-medium text-muted-foreground">Funcionários</th>
-                    <th className="text-right p-3 font-medium text-muted-foreground">XP Total</th>
-                    <th className="text-right p-3 font-medium text-muted-foreground">Nível Médio</th>
+                    <th className="text-right p-3 font-medium text-muted-foreground">XP total</th>
+                    <th className="text-right p-3 font-medium text-muted-foreground">Nível médio</th>
                     <th className="text-right p-3 font-medium text-muted-foreground">Pontualidade</th>
                     <th className="text-right p-3 font-medium text-muted-foreground">Score</th>
                   </tr>
@@ -159,10 +160,10 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                       <td className="p-3"><Badge variant={index < 3 ? "default" : "secondary"}>#{index + 1}</Badge></td>
                       <td className="p-3 font-medium">{dept.name}</td>
                       <td className="p-3 text-right">{dept.funcionarios}</td>
-                      <td className="p-3 text-right">{(dept.xpTotal * 1000).toLocaleString('pt-BR')}</td>
+                      <td className="p-3 text-right">{dept.xpTotal.toLocaleString('pt-BR')}</td>
                       <td className="p-3 text-right">{dept.nivelMedio.toFixed(1)}</td>
                       <td className="p-3 text-right">
-                        <span className={dept.pontualidade >= 90 ? 'text-green-500' : dept.pontualidade >= 70 ? 'text-yellow-500' : 'text-red-500'}>
+                        <span className={dept.pontualidade >= 90 ? 'text-success' : dept.pontualidade >= 70 ? 'text-warning-strong' : 'text-destructive'}>
                           {dept.pontualidade}%
                         </span>
                       </td>

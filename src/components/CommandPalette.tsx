@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { rotuloDoMenu } from "@/lib/routes";
 import {
   CommandDialog,
   CommandEmpty,
@@ -15,12 +16,14 @@ import {
   Gamepad2, ShoppingBag, Swords, Heart, Award,
   ClipboardCheck, BarChart3, Megaphone, MessageSquare,
   User, Settings, Shield, LogOut, Search, Bell,
-  Moon, Sun, Activity, Dices, Gift, Grid3X3, Flag
+  Moon, Sun, Activity, Dices, Gift, Grid3X3, Flag, Gauge
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useTheme } from "@/hooks/useTheme";
 import { useFuseSearch, getHighlightSegments, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
 import { toast } from "sonner";
+import { EmptyState } from "@/components/ui/empty-state";
+import { haModalAberto } from "@/lib/modalAberto";
 
 interface CommandItemData {
   id: string;
@@ -57,89 +60,118 @@ function HighlightLabel({
 }
 
 export function CommandPalette() {
-  const [open, setOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  // ?busca=<termo> abre o painel de comandos ja preenchido (o 404 usa para
+  // transformar o link quebrado em busca).
+  const [searchParams, setSearchParams] = useSearchParams();
+  const termoDaUrl = searchParams.get("busca");
+  const [open, setOpen] = useState(termoDaUrl !== null);
+  const [searchQuery, setSearchQuery] = useState(termoDaUrl ?? "");
+  const [termoDaUrlAnterior, setTermoDaUrlAnterior] = useState(termoDaUrl);
+  if (termoDaUrl !== termoDaUrlAnterior) {
+    setTermoDaUrlAnterior(termoDaUrl);
+    if (termoDaUrl) {
+      setOpen(true);
+      setSearchQuery(termoDaUrl);
+    }
+  }
   const navigate = useNavigate();
   const { signOut } = useAuth();
   const { theme, setTheme } = useTheme();
+
+  const handleOpenChange = useCallback((novo: boolean) => {
+    setOpen(novo);
+    // Fecha limpando o termo da URL: senao o Voltar reabriria o painel.
+    if (!novo && termoDaUrl !== null) {
+      setSearchParams((atuais) => {
+        const proximos = new URLSearchParams(atuais);
+        proximos.delete("busca");
+        return proximos;
+      }, { replace: true });
+    }
+  }, [termoDaUrl, setSearchParams]);
 
   // Toggle with keyboard shortcut
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+        // Anexo A17: com um dialogo ja aberto, o atalho nao entra por cima —
+        // o foco e o Esc daquele dialogo precisam continuar sendo dele.
+        if (!open && haModalAberto()) return;
         e.preventDefault();
-        setOpen((open) => !open);
+        handleOpenChange(!open);
       }
     };
 
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
-  }, []);
+  }, [handleOpenChange, open]);
 
-  // Reset search when dialog closes
-  useEffect(() => {
-    if (!open) {
-      setSearchQuery("");
-    }
-  }, [open]);
+  // Reset search when dialog closes (na propria renderizacao, sem efeito)
+  const [estavaAberto, setEstavaAberto] = useState(open);
+  if (estavaAberto !== open) {
+    setEstavaAberto(open);
+    if (!open && searchQuery) setSearchQuery("");
+  }
 
   const handleNavigate = useCallback((path: string) => {
     navigate(path);
-    setOpen(false);
-  }, [navigate]);
+    handleOpenChange(false);
+  }, [navigate, handleOpenChange]);
 
   const handleSignOut = useCallback(async () => {
     await signOut();
     toast.success("Até logo! 👋");
     navigate("/auth");
-    setOpen(false);
-  }, [signOut, navigate]);
+    handleOpenChange(false);
+  }, [signOut, navigate, handleOpenChange]);
 
   const handleToggleTheme = useCallback(() => {
     setTheme(theme === "dark" ? "light" : "dark");
     toast.success(`Tema ${theme === "dark" ? "claro" : "escuro"} ativado`);
-    setOpen(false);
-  }, [theme, setTheme]);
+    handleOpenChange(false);
+  }, [theme, setTheme, handleOpenChange]);
 
   const commands: CommandItemData[] = useMemo(() => [
     // Navigation
-    { id: "home", label: "Dashboard", icon: Home, action: () => handleNavigate("/"), keywords: ["início", "home"], category: "navigation" },
-    { id: "stats", label: "Estatísticas", icon: TrendingUp, action: () => handleNavigate("/estatisticas"), keywords: ["stats", "números"], category: "navigation" },
-    { id: "achievements", label: "Conquistas", icon: Trophy, action: () => handleNavigate("/conquistas"), keywords: ["badges", "troféus"], category: "navigation" },
-    { id: "goals", label: "Metas & OKRs", icon: Target, action: () => handleNavigate("/goals"), keywords: ["objetivos", "okr"], category: "navigation" },
-    { id: "engagement", label: "Engajamento", icon: Activity, action: () => handleNavigate("/engajamento"), keywords: ["pesquisa", "clima", "continua"], category: "navigation" },
-    { id: "climate-diagnostics", label: "Diagnóstico de Clima", icon: Activity, action: () => handleNavigate("/engajamento/diagnostico"), keywords: ["clima", "enps", "favorabilidade", "pilares", "fatores"], category: "navigation" },
-    { id: "opinion-channel", label: "Canal de Opiniões", icon: Activity, action: () => handleNavigate("/engajamento/opinioes"), keywords: ["opiniao", "opinioes", "anonimo", "sugestao", "reclamacao", "elogio", "voz"], category: "navigation" },
-    { id: "action-plans", label: "Planos de Ação", icon: ClipboardCheck, action: () => handleNavigate("/planos-acao"), keywords: ["5w2h", "plano", "acao", "clima", "melhoria"], category: "navigation" },
-    { id: "nr1-risks", label: "Riscos Psicossociais (NR-1)", icon: Activity, action: () => handleNavigate("/engajamento/nr1"), keywords: ["nr1", "nr-1", "psicossocial", "iso 45003", "saude mental", "risco"], category: "navigation" },
-    { id: "checkins", label: "Check-ins 1:1", icon: ClipboardCheck, action: () => handleNavigate("/checkins"), keywords: ["reunião", "one on one"], category: "navigation" },
-    { id: "attendance", label: "Ponto", icon: Clock, action: () => handleNavigate("/ponto"), keywords: ["registro", "hora"], category: "navigation" },
-    { id: "trails", label: "Trilhas de Aprendizado", icon: BookOpen, action: () => handleNavigate("/trails"), keywords: ["cursos", "learning"], category: "navigation" },
-    { id: "quiz", label: "Quiz Diário", icon: Gamepad2, action: () => handleNavigate("/quiz"), keywords: ["perguntas", "game"], category: "navigation" },
-    { id: "mentorship", label: "Mentoria", icon: Heart, action: () => handleNavigate("/mentoria"), keywords: ["mentor", "coach"], category: "navigation" },
-    { id: "leagues", label: "Ligas", icon: Award, action: () => handleNavigate("/leagues"), keywords: ["competição", "ranking"], category: "navigation" },
-    { id: "duels", label: "Duelos", icon: Swords, action: () => handleNavigate("/duelos"), keywords: ["batalha", "1v1"], category: "navigation" },
-    { id: "lucky-wheel", label: "Roleta da Sorte", icon: Dices, action: () => handleNavigate("/roleta"), keywords: ["roleta", "sorte", "giro", "premio"], category: "navigation" },
-    { id: "card-album", label: "Álbum de Cartas", icon: Gift, action: () => handleNavigate("/album"), keywords: ["album", "cartas", "colecao", "troca", "pacote"], category: "navigation" },
-    { id: "scratch-card", label: "Raspadinha Digital", icon: Gift, action: () => handleNavigate("/raspadinha"), keywords: ["raspadinha", "sorte", "premio", "surpresa"], category: "navigation" },
-    { id: "lightning-quiz", label: "Verdadeiro ou Falso Relâmpago", icon: Gamepad2, action: () => handleNavigate("/relampago"), keywords: ["relampago", "verdadeiro", "falso", "quiz", "rapido"], category: "navigation" },
-    { id: "bingo", label: "Bingo de Missões", icon: Grid3X3, action: () => handleNavigate("/bingo"), keywords: ["bingo", "cartela", "missoes", "linhas"], category: "navigation" },
-    { id: "tabuleiro", label: "Trilha Tabuleiro", icon: Dices, action: () => handleNavigate("/tabuleiro"), keywords: ["tabuleiro", "trilha", "casas", "dado", "board", "desafio"], category: "navigation" },
-    { id: "torneios", label: "Torneio Mata-Mata", icon: Swords, action: () => handleNavigate("/torneios"), keywords: ["torneio", "mata-mata", "chave", "bracket", "final"], category: "navigation" },
-    { id: "leilao", label: "Leilão de Recompensas", icon: Gavel, action: () => handleNavigate("/leilao"), keywords: ["leilao", "lance", "moedas", "raro", "loja"], category: "navigation" },
-    { id: "guerra-departamentos", label: "Guerra de Departamentos", icon: Flag, action: () => handleNavigate("/guerra-departamentos"), keywords: ["guerra", "departamento", "area", "time", "ranking"], category: "navigation" },
-    { id: "surveys", label: "Pulse Surveys", icon: BarChart3, action: () => handleNavigate("/surveys"), keywords: ["pesquisa", "opinião"], category: "navigation" },
-    { id: "feedback", label: "Feedback 360°", icon: MessageSquare, action: () => handleNavigate("/feedback"), keywords: ["avaliação", "review"], category: "navigation" },
-    { id: "announcements", label: "Anúncios", icon: Megaphone, action: () => handleNavigate("/announcements"), keywords: ["comunicados", "news"], category: "navigation" },
-    { id: "shop", label: "Loja de Recompensas", icon: ShoppingBag, action: () => handleNavigate("/loja"), keywords: ["comprar", "rewards", "coins"], category: "navigation" },
+    { id: "home", label: rotuloDoMenu("/"), icon: Home, action: () => handleNavigate("/"), keywords: ["início", "home"], category: "navigation" },
+    { id: "stats", label: rotuloDoMenu("/estatisticas"), icon: TrendingUp, action: () => handleNavigate("/estatisticas"), keywords: ["stats", "números"], category: "navigation" },
+    { id: "achievements", label: rotuloDoMenu("/conquistas"), icon: Trophy, action: () => handleNavigate("/conquistas"), keywords: ["badges", "troféus"], category: "navigation" },
+    { id: "goals", label: rotuloDoMenu("/goals"), icon: Target, action: () => handleNavigate("/goals"), keywords: ["objetivos", "okr"], category: "navigation" },
+    { id: "engagement", label: rotuloDoMenu("/engajamento"), icon: Activity, action: () => handleNavigate("/engajamento"), keywords: ["pesquisa", "clima", "continua"], category: "navigation" },
+    { id: "climate-diagnostics", label: rotuloDoMenu("/engajamento/diagnostico"), icon: Activity, action: () => handleNavigate("/engajamento/diagnostico"), keywords: ["clima", "enps", "favorabilidade", "pilares", "fatores"], category: "navigation" },
+    { id: "opinion-channel", label: rotuloDoMenu("/engajamento/opinioes"), icon: Activity, action: () => handleNavigate("/engajamento/opinioes"), keywords: ["opiniao", "opinioes", "anonimo", "sugestao", "reclamacao", "elogio", "voz"], category: "navigation" },
+    { id: "action-plans", label: rotuloDoMenu("/planos-acao"), icon: ClipboardCheck, action: () => handleNavigate("/planos-acao"), keywords: ["5w2h", "plano", "acao", "clima", "melhoria"], category: "navigation" },
+    { id: "nr1-risks", label: rotuloDoMenu("/engajamento/nr1"), icon: Activity, action: () => handleNavigate("/engajamento/nr1"), keywords: ["nr1", "nr-1", "psicossocial", "iso 45003", "saude mental", "risco"], category: "navigation" },
+    { id: "checkins", label: rotuloDoMenu("/checkins"), icon: ClipboardCheck, action: () => handleNavigate("/checkins"), keywords: ["reunião", "one on one"], category: "navigation" },
+    { id: "attendance", label: rotuloDoMenu("/ponto"), icon: Clock, action: () => handleNavigate("/ponto"), keywords: ["registro", "hora"], category: "navigation" },
+    { id: "trails", label: rotuloDoMenu("/trails"), icon: BookOpen, action: () => handleNavigate("/trails"), keywords: ["cursos", "learning"], category: "navigation" },
+    { id: "quiz", label: rotuloDoMenu("/quiz"), icon: Gamepad2, action: () => handleNavigate("/quiz"), keywords: ["perguntas", "game"], category: "navigation" },
+    { id: "mentorship", label: rotuloDoMenu("/mentoria"), icon: Heart, action: () => handleNavigate("/mentoria"), keywords: ["mentor", "coach"], category: "navigation" },
+    { id: "pdi", label: rotuloDoMenu("/pdi"), icon: Target, action: () => handleNavigate("/pdi"), keywords: ["desenvolvimento", "plano individual", "template", "mentor", "check-in", "carreira"], category: "navigation" },
+    { id: "leagues", label: rotuloDoMenu("/leagues"), icon: Award, action: () => handleNavigate("/leagues"), keywords: ["competição", "ranking"], category: "navigation" },
+    { id: "duels", label: rotuloDoMenu("/duelos"), icon: Swords, action: () => handleNavigate("/duelos"), keywords: ["batalha", "1v1"], category: "navigation" },
+    { id: "lucky-wheel", label: rotuloDoMenu("/roleta"), icon: Dices, action: () => handleNavigate("/roleta"), keywords: ["roleta", "sorte", "giro", "premio"], category: "navigation" },
+    { id: "card-album", label: rotuloDoMenu("/album"), icon: Gift, action: () => handleNavigate("/album"), keywords: ["album", "cartas", "colecao", "troca", "pacote"], category: "navigation" },
+    { id: "scratch-card", label: rotuloDoMenu("/raspadinha"), icon: Gift, action: () => handleNavigate("/raspadinha"), keywords: ["raspadinha", "sorte", "premio", "surpresa"], category: "navigation" },
+    { id: "lightning-quiz", label: rotuloDoMenu("/relampago"), icon: Gamepad2, action: () => handleNavigate("/relampago"), keywords: ["relampago", "verdadeiro", "falso", "quiz", "rapido"], category: "navigation" },
+    { id: "bingo", label: rotuloDoMenu("/bingo"), icon: Grid3X3, action: () => handleNavigate("/bingo"), keywords: ["bingo", "cartela", "missoes", "linhas"], category: "navigation" },
+    { id: "tabuleiro", label: rotuloDoMenu("/tabuleiro"), icon: Dices, action: () => handleNavigate("/tabuleiro"), keywords: ["tabuleiro", "trilha", "casas", "dado", "board", "desafio"], category: "navigation" },
+    { id: "torneios", label: rotuloDoMenu("/torneios"), icon: Swords, action: () => handleNavigate("/torneios"), keywords: ["torneio", "mata-mata", "chave", "bracket", "final"], category: "navigation" },
+    { id: "leilao", label: rotuloDoMenu("/leilao"), icon: Gavel, action: () => handleNavigate("/leilao"), keywords: ["leilao", "lance", "moedas", "raro", "loja"], category: "navigation" },
+    { id: "guerra-departamentos", label: rotuloDoMenu("/guerra-departamentos"), icon: Flag, action: () => handleNavigate("/guerra-departamentos"), keywords: ["guerra", "departamento", "area", "time", "ranking"], category: "navigation" },
+    { id: "surveys", label: rotuloDoMenu("/surveys"), icon: BarChart3, action: () => handleNavigate("/surveys"), keywords: ["pesquisa", "opinião"], category: "navigation" },
+    { id: "clima", label: rotuloDoMenu("/clima"), icon: Gauge, action: () => handleNavigate("/clima"), keywords: ["clima", "pesquisa", "enps", "engajamento", "rh"], category: "navigation" },
+    { id: "feedback", label: rotuloDoMenu("/feedback"), icon: MessageSquare, action: () => handleNavigate("/feedback"), keywords: ["avaliação", "review"], category: "navigation" },
+    { id: "announcements", label: rotuloDoMenu("/announcements"), icon: Megaphone, action: () => handleNavigate("/announcements"), keywords: ["comunicados", "news"], category: "navigation" },
+    { id: "shop", label: rotuloDoMenu("/loja"), icon: ShoppingBag, action: () => handleNavigate("/loja"), keywords: ["comprar", "rewards", "coins"], category: "navigation" },
     
     // Actions
     { id: "search", label: "Buscar...", icon: Search, action: () => { setOpen(false); document.querySelector<HTMLButtonElement>('[data-search-trigger]')?.click(); }, keywords: ["pesquisar", "find"], category: "actions" },
     { id: "notifications", label: "Notificações", icon: Bell, action: () => { setOpen(false); document.querySelector<HTMLButtonElement>('[data-notifications-trigger]')?.click(); }, keywords: ["alertas", "mensagens"], category: "actions" },
     
     // Settings
-    { id: "profile", label: "Meu Perfil", icon: User, action: () => handleNavigate("/profile"), keywords: ["conta", "avatar"], category: "settings" },
-    { id: "settings", label: "Configurações", icon: Settings, action: () => handleNavigate("/profile"), keywords: ["preferências", "config"], category: "settings" },
+    { id: "profile", label: rotuloDoMenu("/profile"), icon: User, action: () => handleNavigate("/profile"), keywords: ["conta", "avatar"], category: "settings" },
+    { id: "settings", label: rotuloDoMenu("/profile"), icon: Settings, action: () => handleNavigate("/profile"), keywords: ["preferências", "config"], category: "settings" },
     { id: "security", label: "Segurança", icon: Shield, action: () => handleNavigate("/security"), keywords: ["senha", "2fa"], category: "settings" },
     { id: "theme", label: `Tema ${theme === "dark" ? "Claro" : "Escuro"}`, icon: theme === "dark" ? Sun : Moon, action: handleToggleTheme, keywords: ["dark", "light", "modo"], category: "settings" },
     { id: "logout", label: "Sair", icon: LogOut, action: handleSignOut, keywords: ["logout", "desconectar"], category: "settings" },
@@ -177,7 +209,7 @@ export function CommandPalette() {
   }, [searchResults]);
 
   return (
-    <CommandDialog open={open} onOpenChange={setOpen}>
+    <CommandDialog open={open} onOpenChange={handleOpenChange}>
       <CommandInput 
         placeholder="Digite um comando ou busque..." 
         value={searchQuery}
@@ -185,11 +217,13 @@ export function CommandPalette() {
       />
       <CommandList>
         <CommandEmpty>
-          <div className="flex flex-col items-center gap-2 py-6">
-            <Search className="w-10 h-10 text-muted-foreground/50" />
-            <p>Nenhum resultado encontrado.</p>
-            <p className="text-sm text-muted-foreground">Tente buscar por outra palavra</p>
-          </div>
+          <EmptyState
+            compact
+            variant="no-results"
+            icon={Search}
+            title="Nenhum resultado para essa busca"
+            description="Tente outra palavra: nome de tela, quest, pessoa ou ação."
+          />
         </CommandEmpty>
         
         {groupedResults.navigation.length > 0 && (
@@ -215,7 +249,7 @@ export function CommandPalette() {
         )}
         
         {groupedResults.actions.length > 0 && (
-          <CommandGroup heading="Ações Rápidas">
+          <CommandGroup heading="Ações rápidas">
             {groupedResults.actions.map((result) => {
               const command = result.item;
               const labelMatch = result.matches?.find(m => m.key === 'label');
@@ -257,15 +291,15 @@ export function CommandPalette() {
       
       <div className="border-t border-border px-3 py-2 text-xs text-muted-foreground flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">↵</kbd>
+          <kbd className="px-1.5 py-0.5 bg-muted rounded text-caption font-mono">↵</kbd>
           <span>selecionar</span>
         </div>
         <div className="flex items-center gap-2">
-          <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">↑↓</kbd>
+          <kbd className="px-1.5 py-0.5 bg-muted rounded text-caption font-mono">↑↓</kbd>
           <span>navegar</span>
         </div>
         <div className="flex items-center gap-2">
-          <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">esc</kbd>
+          <kbd className="px-1.5 py-0.5 bg-muted rounded text-caption font-mono">esc</kbd>
           <span>fechar</span>
         </div>
       </div>

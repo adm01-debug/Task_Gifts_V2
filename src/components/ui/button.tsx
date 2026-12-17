@@ -1,13 +1,15 @@
 import * as React from "react";
+import { flushSync } from "react-dom";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { triggerHaptic, type HapticStyle } from "@/hooks/useHaptics";
 import { useSoundFeedback } from "@/hooks/useFeedback";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl text-sm font-bold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:shadow-[0_0_0_5px_hsl(var(--ring)/0.15)] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4.5 [&_svg]:shrink-0 active:scale-[0.96] active:brightness-95",
+  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl text-sm font-bold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:shadow-[0_0_0_5px_hsl(var(--ring)/0.15)] disabled:bg-muted disabled:text-muted-foreground disabled:border-transparent disabled:shadow-none disabled:active:scale-100 disabled:[&_svg]:opacity-100 [&_svg]:pointer-events-none [&_svg]:size-4.5 [&_svg]:shrink-0 active:scale-[0.96] active:brightness-95",
   {
     variants: {
       variant: {
@@ -49,62 +51,160 @@ export interface ButtonProps
   asChild?: boolean;
   loading?: boolean;
   loadingText?: string;
+  /** Motivo do bloqueio; vira tooltip e texto lido pelo leitor de tela. */
+  disabledReason?: string;
   haptic?: HapticStyle;
   sound?: "click" | "success" | "error" | "achievement";
 }
 
+/** Mede o rotulo final (com o texto de loading) para o botao nao pular de largura. */
+function useLarguraEstavel(rotulo: React.ReactNode) {
+  const [largura, setLargura] = React.useState<number | undefined>(undefined);
+  const medidor = React.useRef<HTMLSpanElement | null>(null);
+
+  React.useLayoutEffect(() => {
+    const node = medidor.current;
+    if (!node) return;
+    // Arredonda para cima: subpixel em fontes variaveis deixava 1 px de salto.
+    const medida = Math.ceil(node.getBoundingClientRect().width);
+    // Sem fontes carregadas a medida e 0: min-width: 0px so criaria um salto.
+    if (medida > 0) setLargura((atual) => (atual === medida ? atual : medida));
+  });
+
+  const elemento = (
+    <span
+      ref={medidor}
+      aria-hidden="true"
+      className="pointer-events-none invisible absolute whitespace-nowrap"
+      style={{ position: "absolute" }}
+    >
+      {rotulo}
+    </span>
+  );
+  return { largura, elemento };
+}
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, loading = false, loadingText, haptic, sound, children, disabled, onClick, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, loading = false, loadingText, disabledReason, haptic, sound, children, disabled, onClick, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
     const { playSound } = useSoundFeedback();
+    // `disabled` tira o foco do botao (e some a referencia do leitor de tela);
+    // em carregamento o botao fica inerte mas continua focavel (WCAG 3.3.1/4.1.3).
+    const { largura, elemento: medidor } = useLarguraEstavel(loading ? loadingText || children : null);
+    const [travado, setTravado] = React.useState(false);
+    React.useEffect(() => {
+      if (!loading) setTravado(false);
+    }, [loading]);
     
+    /**
+     * O clique ainda não é resultado: a API pode recusar (saldo insuficiente,
+     * ação bloqueada). Háptico leve e som só com `haptic`/`sound` explícitos —
+     * nunca por variante, senão "Excluir" já soa erro antes de a ação dar certo
+     * (etapas 56 e 74). O sucesso vai no onSuccess de quem sabe que deu certo.
+     */
+    const reagirAoClique = () => {
+      const estilo: HapticStyle = haptic && haptic !== "none" ? haptic : size === "xl" ? "medium" : "light";
+      triggerHaptic(estilo);
+      if (sound) playSound(sound);
+    };
+
+    // Com motivo, o botao continua focavel por Tab (aria-disabled em vez de
+    // `disabled`): o leitor de tela e o tooltip explicam o bloqueio.
+    const idMotivo = React.useId();
+    const motivoId = disabledReason && disabled && !loading ? idMotivo : "";
+    const comMotivo = (node: React.ReactNode) =>
+      motivoId ? (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span
+              className="inline-flex max-w-full"
+              title={disabledReason}
+            >
+              {node}
+            </span>
+          </TooltipTrigger>
+          {/* Descricao sempre presente: o portal do tooltip so existe aberto. */}
+          <span id={motivoId} className="sr-only">
+            {disabledReason}
+          </span>
+          <TooltipContent side="top">{disabledReason}</TooltipContent>
+        </Tooltip>
+      ) : (
+        node
+      );
+
+    if (process.env.NODE_ENV !== "production" && asChild && (loading || loadingText)) {
+      // `loading` com `asChild` nao tem efeito (o Slot repassa o filho), entao falha
+      // em vez de fingir que travou o clique.
+      throw new Error("Button: `loading` e `loadingText` nao funcionam com `asChild`.");
+    }
+
     if (asChild) {
-      return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
+      // Slot repassa as props ao filho unico; sem `children` aqui o conteudo do
+      // link (ex.: <Button asChild><Link>Ir para o Dashboard</Link></Button>) sumia.
+      // O haptico é o mesmo do botão normal e o onClick do filho continua rodando.
+      const aoClicarFilho = (e: React.MouseEvent<HTMLButtonElement>) => {
+        reagirAoClique();
+        if (disabled) {
+          e.preventDefault();
+          return;
+        }
+        onClick?.(e);
+      };
+      const link = (
+        <Comp
+          className={cn(buttonVariants({ variant, size, className }))}
+          ref={ref}
+          aria-disabled={disabled || undefined}
+          aria-describedby={motivoId || undefined}
+          {...props}
+          onClick={aoClicarFilho}
+        >
+          {children}
+        </Comp>
+      );
+      return comMotivo(link);
     }
     
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-      // Priority haptic
-      if (haptic && haptic !== "none") {
-        triggerHaptic(haptic);
-      } else {
-        // Default haptics based on variant
-        if (variant === "hero" || variant === "premium") triggerHaptic("success");
-        else if (variant === "destructive") triggerHaptic("error");
-        else if (size === "xl") triggerHaptic("medium");
-        else triggerHaptic("light");
-      }
+      reagirAoClique();
 
-      // Sound feedback
-      if (sound) {
-        playSound(sound);
-      } else {
-        // Default sounds based on variant
-        if (variant === "hero" || variant === "premium" || variant === "success") playSound("success");
-        else if (variant === "destructive" || variant === "warning") playSound("error");
-        else playSound("click");
+      if (loading || travado || disabled) {
+        // Dois cliques no mesmo quadro nao disparam duas mutacoes: o travamento
+        // vale ja no clique seguinte, mesmo se quem chama demora a marcar
+        // `loading`. Foca o proprio botao em vez de perder a posicao.
+        if (!disabled) flushSync(() => setTravado(true));
+        e.preventDefault();
+        e.currentTarget.focus?.();
+        return;
       }
-
       onClick?.(e);
     };
 
-    return (
-      <Comp 
-        className={cn(buttonVariants({ variant, size, className }))} 
-        ref={ref} 
-        disabled={disabled || loading}
+    const botao = (
+      <Comp
+        className={cn(buttonVariants({ variant, size, className }))}
+        ref={ref}
+        disabled={motivoId ? undefined : disabled}
+        aria-disabled={loading || travado || disabled || undefined}
+        aria-describedby={motivoId || undefined}
+        aria-busy={loading || undefined}
         onClick={handleClick}
         {...props}
+        style={largura ? { ...props.style, minWidth: largura, position: "relative" } : props.style}
       >
         {loading ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" />
             {loadingText || children}
+            {medidor}
           </>
         ) : (
           children
         )}
       </Comp>
     );
+    return comMotivo(botao);
   },
 );
 Button.displayName = "Button";

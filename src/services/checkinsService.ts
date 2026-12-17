@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface CheckinTemplate {
   id: string;
@@ -67,8 +68,8 @@ export const checkinsService = {
   },
 
   async getMyCheckins(): Promise<Checkin[]> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    const user = await usuarioDaSessao();
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("checkins")
@@ -85,8 +86,8 @@ export const checkinsService = {
   },
 
   async getUpcomingCheckins(): Promise<Checkin[]> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    const user = await usuarioDaSessao();
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("checkins")
@@ -106,8 +107,8 @@ export const checkinsService = {
   },
 
   async createCheckin(checkin: CheckinInsert): Promise<Checkin> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    const user = await usuarioDaSessao();
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("checkins")
@@ -159,7 +160,7 @@ export const checkinsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!checkin) throw new Error("Checkin not found");
+    if (!checkin) throw new Error("Check-in não encontrado.");
 
     const currentItems = (checkin?.action_items || []) as unknown as ActionItem[];
     const newItem: ActionItem = {
@@ -180,7 +181,7 @@ export const checkinsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!checkin) throw new Error("Checkin not found");
+    if (!checkin) throw new Error("Check-in não encontrado.");
 
     const items = (checkin?.action_items || []) as unknown as ActionItem[];
     const updatedItems = items.map(item => 

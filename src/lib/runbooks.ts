@@ -22,13 +22,19 @@ export interface Runbook {
 
 const commonWebhookLinks = [
   { label: "Burn Rate (multi-window)", href: "/admin/burn-rate" },
-  { label: "Error Budget 30d", href: "/admin/error-budget" },
-  { label: "Reliability SLO", href: "/admin/reliability" },
+  { label: "Error budget 30d", href: "/admin/error-budget" },
+  { label: "SLO de confiabilidade", href: "/admin/reliability" },
 ];
 
 const predictionLinks = [
-  { label: "Admin de Previsões", href: "/previsoes/admin" },
-  { label: "Central de Segurança", href: "/admin/security" },
+  { label: "Admin de previsões", href: "/previsoes/admin" },
+  { label: "Central de segurança", href: "/security" },
+];
+
+const luckyWheelLinks = [
+  { label: "Administrar roleta", href: "/roleta/admin" },
+  { label: "Runbook de segurança", href: "/admin/security-runbook" },
+  { label: "Central de segurança", href: "/security" },
 ];
 
 /**
@@ -42,7 +48,7 @@ export function alertTypeToRunbookSlug(alertType: string): string {
 export const RUNBOOKS: Record<string, Runbook> = {
   "burn-rate-fast": {
     slug: "burn-rate-fast",
-    title: "Burn Rate Rápido (1h ∧ 5min ≥ 14.4x)",
+    title: "Burn rate rápido (1h ∧ 5min ≥ 14.4x)",
     severity: "critical",
     summary:
       "Ambas as janelas do par rápido cruzaram o threshold. O SLO 99% será totalmente queimado em ~2h se nada for feito.",
@@ -71,7 +77,7 @@ export const RUNBOOKS: Record<string, Runbook> = {
   },
   "burn-rate-slow": {
     slug: "burn-rate-slow",
-    title: "Burn Rate Lento (6h ∧ 30min ≥ 6x)",
+    title: "Burn rate lento (6h ∧ 30min ≥ 6x)",
     severity: "high",
     summary:
       "Degradação sustentada. O par lento indica erro crônico — ainda há orçamento, mas se ignorado consome o mês.",
@@ -97,7 +103,7 @@ export const RUNBOOKS: Record<string, Runbook> = {
   },
   "error-budget-critical": {
     slug: "error-budget-critical",
-    title: "Error Budget Crítico (≥ 90% consumido)",
+    title: "Error budget crítico (≥ 90% consumido)",
     severity: "critical",
     summary:
       "Mais de 90% do orçamento mensal foi queimado. Política: congelar releases não-essenciais até estabilizar.",
@@ -122,7 +128,7 @@ export const RUNBOOKS: Record<string, Runbook> = {
   },
   "error-budget-high": {
     slug: "error-budget-high",
-    title: "Error Budget Alto (≥ 75% consumido)",
+    title: "Error budget alto (≥ 75% consumido)",
     severity: "high",
     summary: "Sinal amarelo forte. Reduzir mudanças arriscadas e investigar as maiores fontes de falha.",
     owner: "Tech Lead",
@@ -254,6 +260,205 @@ export const RUNBOOKS: Record<string, Runbook> = {
       "Se foi esquecimento, definir dono nomeado para apuração no momento da criação do mercado.",
     ],
     relatedLinks: predictionLinks,
+  },
+  "lucky-wheel-chi-square": {
+    slug: "lucky-wheel-chi-square",
+    title: "Roleta: distribuição de prêmios fora da calibração",
+    severity: "critical",
+    summary:
+      "O qui-quadrado dos giros ultrapassou o limite crítico para os pesos vigentes: os prêmios sorteados não seguem a probabilidade configurada. Pode ser sorteio lendo peso antigo, peso editado no meio do dia ou concentração real em poucos setores.",
+    owner: "Admin de Gamificação · Backend on-call",
+    sloImpact:
+      "Risco econômico direto: setor super-sorteado multiplica o custo em moedas. Confirmar o desvio antes de mexer nos pesos.",
+    diagnose: [
+      {
+        title: "Conferir observado x esperado por prêmio",
+        detail:
+          "Abrir a reconciliação de payout do dia do alerta: cada prêmio mostra giros observados, esperados pela calibração e desvio. O setor culpado aparece na primeira coluna da tabela.",
+        cmd: "/roleta/admin",
+      },
+      {
+        title: "Ver se o peso mudou no dia",
+        detail:
+          "A trilha de auditoria registra toda edição de prêmio com autor e antes/depois. Peso alterado depois dos giros explica o desvio sem nenhum bug.",
+        cmd: "/roleta/admin",
+      },
+      {
+        title: "Descartar amostra pequena",
+        detail:
+          "A regra só dispara com 50 giros ou mais e 1 grau de liberdade. Abaixo disso o alerta não existe por construção — se apareceu, houve volume real.",
+      },
+    ],
+    mitigate: [
+      {
+        title: "Corrigir o peso do setor desviado",
+        detail:
+          "Se o desvio vem de peso errado, reajustar o peso do prêmio devolve a distribuição ao esperado. Registrar o motivo na própria edição da auditoria.",
+        cmd: "/roleta/admin",
+      },
+      {
+        title: "Baixar exposição enquanto investiga",
+        detail:
+          "Reduzir o peso dos prêmios de maior valor contém o custo imediato. É contenção, não correção da causa.",
+      },
+    ],
+    recover: [
+      {
+        title: "Confirmar no snapshot seguinte",
+        detail:
+          "A rotina diária recalcula o qui-quadrado. O alerta só deixa de reaparecer quando o valor volta abaixo do limite de aviso.",
+      },
+      {
+        title: "Fechar o alerta com o número novo",
+        detail:
+          "Registrar nas notas de resolução o valor do qui-quadrado depois da correção e o que foi alterado.",
+        cmd: "/security",
+      },
+    ],
+    postmortem: [
+      "Se o desvio era real, verificar se o sorteio usa os pesos vigentes e não um snapshot antigo da configuração.",
+      "Registrar a variação de custo em moedas causada pelo desvio.",
+    ],
+    relatedLinks: luckyWheelLinks,
+  },
+  "lucky-wheel-cost-deviation": {
+    slug: "lucky-wheel-cost-deviation",
+    title: "Roleta: custo em moedas divergente da projeção",
+    severity: "high",
+    summary:
+      "O total pago em moedas no dia desviou mais de 25% do que a calibração projetava para a mesma quantidade de giros. O sistema pagou caro demais (ou de menos) para a distribuição configurada.",
+    owner: "Admin de Gamificação",
+    sloImpact:
+      "Impacto direto no orçamento de moedas: desvio de 50% dobra o custo por giro daquele dia.",
+    diagnose: [
+      {
+        title: "Ler o desvio absoluto",
+        detail:
+          "O alerta traz moedas pagas e moedas projetadas. Diferença de poucas dezenas em dia de volume alto é tolerável; o que importa é o percentual.",
+        cmd: "/roleta/admin",
+      },
+      {
+        title: "Checar valor de prêmio adulterado",
+        detail:
+          "A reconciliação mostra `amount_mismatches` por prêmio: giro pago com valor diferente do configurado. É causa diferente de peso errado e aparece na mesma tabela.",
+        cmd: "/roleta/admin",
+      },
+    ],
+    mitigate: [
+      {
+        title: "Repor o valor configurado do prêmio",
+        detail:
+          "Se houve adulteração, corrigir o `amount` do prêmio devolve o custo projetado. O histórico da auditoria mostra o valor anterior.",
+        cmd: "/roleta/admin",
+      },
+      {
+        title: "Revisar o orçamento por giro",
+        detail:
+          "Se a calibração é que está cara para o negócio, ajustar o teto de moedas por giro muda a régua dos próximos alertas de janela.",
+        cmd: "/roleta/admin",
+      },
+    ],
+    recover: [
+      {
+        title: "Conferir o desvio do dia seguinte",
+        detail:
+          "O snapshot diário recalcula custo pago e projetado. Sem correção, o alerta reaparece todos os dias com o mesmo desvio.",
+      },
+    ],
+    postmortem: [
+      "Registrar quantas moedas acima do projetado foram pagas e o efeito no orçamento do mês.",
+    ],
+    relatedLinks: luckyWheelLinks,
+  },
+  "lucky-wheel-duplicate-spins": {
+    slug: "lucky-wheel-duplicate-spins",
+    title: "Roleta: giros duplicados detectados",
+    severity: "critical",
+    summary:
+      "Existe mais de um giro para o mesmo usuário no mesmo dia. O índice único deveria impedir isso — quando aparece, alguém conseguiu chamar a RPC de sorteio mais de uma vez e recebeu prêmio em duplicidade.",
+    owner: "Backend on-call · Admin de Gamificação",
+    sloImpact:
+      "Prejuízo direto: cada giro extra entrega prêmio sem contrapartida. Risco de exploração em massa se a RPC estiver aberta.",
+    diagnose: [
+      {
+        title: "Listar os giros do dia",
+        detail:
+          "Usuário, prêmio, valor e horário de cada giro duplicado — o padrão (mesmo segundo, mesmo usuário) indica chamada repetida da RPC.",
+        cmd: "/roleta/admin",
+      },
+      {
+        title: "Verificar o índice único",
+        detail:
+          "A garantia é o índice único de um giro por usuário por dia em `lucky_wheel_spins`. Se ele existe e há duplicata, o problema está na escrita (service role ou função SECURITY DEFINER).",
+      },
+    ],
+    mitigate: [
+      {
+        title: "Estornar os giros excedentes",
+        detail:
+          "Devolver moedas/XP creditados além do primeiro giro do dia, com registro na auditoria do usuário.",
+      },
+      {
+        title: "Fechar a porta antes de investigar",
+        detail:
+          "Confirmar que a RPC de sorteio exige autenticação e valida o limite diário no servidor — não no cliente.",
+      },
+    ],
+    recover: [
+      {
+        title: "Confirmar ausência no snapshot seguinte",
+        detail:
+          "A rotina diária recalcula duplicatas do dia. O alerta deixa de aparecer quando a contagem volta a zero.",
+      },
+    ],
+    postmortem: [
+      "Registrar quantos giros extras ocorreram, valor total entregue e o caminho usado para gerar a duplicata.",
+      "Avaliar se o limite diário precisa ser reforçado por constraint além do índice único.",
+    ],
+    relatedLinks: luckyWheelLinks,
+  },
+  "lucky-wheel-unconfigured-prizes": {
+    slug: "lucky-wheel-unconfigured-prizes",
+    title: "Roleta: prêmios pagos fora da calibração vigente",
+    severity: "warning",
+    summary:
+      "Há giros do dia sem prêmio identificado (`prize_id` nulo). A reconciliação não consegue atribuir aqueles giros a nenhum setor, então o custo real fica subestimado nas projeções.",
+    owner: "Admin de Gamificação",
+    sloImpact:
+      "Não afeta disponibilidade. Distorce o cálculo de custo e de qui-quadrado, mascarando desvios reais.",
+    diagnose: [
+      {
+        title: "Identificar os giros sem prêmio",
+        detail:
+          "Comparar os giros do dia com a lista de prêmios ativos. Normalmente é um prêmio desativado que continua sendo sorteado.",
+        cmd: "/roleta/admin",
+      },
+      {
+        title: "Verificar prêmios desativados",
+        detail:
+          "A lista de prêmios mostra `is_active`. Sorteio que ainda alcança prêmio inativo grava `prize_id` nulo e cai fora da reconciliação.",
+        cmd: "/roleta/admin",
+      },
+    ],
+    mitigate: [
+      {
+        title: "Reativar ou remover o prêmio órfão",
+        detail:
+          "Se o prêmio deve continuar pagando, reativar; se não, garantir que o sorteio não o selecione mais.",
+        cmd: "/roleta/admin",
+      },
+    ],
+    recover: [
+      {
+        title: "Conferir a próxima contagem",
+        detail:
+          "O snapshot diário volta a zerar `unconfigured_spins` quando nenhum giro fica sem prêmio identificado.",
+      },
+    ],
+    postmortem: [
+      "Revisar se o sorteio deve ignorar prêmios inativos ou se o prêmio foi desativado com giros em andamento.",
+    ],
+    relatedLinks: luckyWheelLinks,
   },
 };
 

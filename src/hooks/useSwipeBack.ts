@@ -1,6 +1,12 @@
 import { useCallback, useRef, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useHapticFeedback } from "@/hooks/useHaptics";
+import {
+  aoMudarProgressoDoSwipe,
+  lerProgressoDoSwipe,
+  publicarProgressoDoSwipe,
+  type ProgressoDoSwipe,
+} from "@/lib/gestosDoApp";
 
 interface SwipeBackOptions {
   /** Minimum horizontal distance to trigger navigation (default: 80) */
@@ -106,10 +112,13 @@ export function useSwipeBack({
     
     const shouldNavigate = swipeState.progress >= 1;
     
+    // useSwipeNavigation (montado sempre, no ScrollRestorationProvider) ja e
+    // dono de "voltar" e respeita a guarda de formulario sujo; este hook so
+    // avisa e nao navega de novo, senao um arrasto voltava duas telas.
     if (shouldNavigate) {
       haptic.trigger("success");
-      onNavigate?.();
-      navigate(-1);
+      if (onNavigate) onNavigate();
+      else navigate(-1);
     }
     
     setSwipeState({
@@ -120,6 +129,14 @@ export function useSwipeBack({
       progress: 0,
     });
   }, [swipeState.isSwiping, swipeState.progress, navigate, haptic, onNavigate]);
+
+  // O indicador visual le deste estado, e nao de um terceiro listener de
+  // toque: tres donos do mesmo gesto (global, hook e indicador) se anulavam.
+  useEffect(() => {
+    publicarProgressoDoSwipe({ ativo: swipeState.isSwiping, progresso: swipeState.progress });
+  }, [swipeState.isSwiping, swipeState.progress]);
+
+  useEffect(() => () => publicarProgressoDoSwipe({ ativo: false, progresso: 0 }), []);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -138,10 +155,14 @@ export function useSwipeBack({
     };
   }, [handleTouchStart, handleTouchMove, handleTouchEnd, disabled]);
 
+  const [indicador, setIndicador] = useState<ProgressoDoSwipe>(() => lerProgressoDoSwipe());
+  useEffect(() => aoMudarProgressoDoSwipe(setIndicador), []);
+  const mostraIndicador = indicador.ativo;
+
   return {
     containerRef,
-    isSwiping: swipeState.isSwiping,
-    progress: swipeState.progress,
+    isSwiping: mostraIndicador,
+    progress: mostraIndicador ? indicador.progresso : swipeState.progress,
     swipeDistance: swipeState.currentX - swipeState.startX,
   };
 }

@@ -7,10 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { AlertTriangle, BellRing, CheckCircle2, Loader2, RefreshCw, RotateCcw } from "lucide-react";
+import { AlertTriangle, BellRing, CheckCircle2, RefreshCw, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { evaluateOutboxHealth, type OutboxHealthSnapshot } from "@/lib/pushOutboxHealth";
+import { Spinner } from "@/components/ui/spinner";
 
 interface RawHealth {
   window_hours: number;
@@ -62,6 +63,32 @@ export function PushOutboxHealthPanel() {
 
   const report = useMemo(() => (data ? evaluateOutboxHealth(toSnapshot(data)) : null), [data]);
 
+  // Adiados pela janela de silencio ficam fora de `get_push_outbox_health` (que
+  // conta `pending`/`processing`), entao o numero vem de contagem direta. E' o
+  // que explica uma fila "vazia" com aviso guardado esperando a hora. A segunda
+  // contagem e' o sinal de alerta: adiado com prazo vencido quer dizer que o
+  // despachante parou e ninguem esta drenando a fila. A margem de 5 min cobre a
+  // cadencia do cron (1 min) e o relogio de quem esta olhando o painel.
+  const deferredQuery = useQuery({
+    queryKey: ["push-outbox-deferred-count"],
+    queryFn: async () => {
+      const adiados = () =>
+        supabase
+          .from("push_outbox")
+          .select("id", { count: "exact", head: true })
+          .eq("status", "deferred");
+      const limite = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+      const [todos, vencidos] = await Promise.all([
+        adiados(),
+        adiados().lt("deferred_until", limite),
+      ]);
+      if (todos.error) throw todos.error;
+      if (vencidos.error) throw vencidos.error;
+      return { adiados: todos.count ?? 0, vencidos: vencidos.count ?? 0 };
+    },
+    refetchInterval: 60000,
+  });
+
   const requeueMutation = useMutation({
     mutationFn: async (ids?: string[]) => {
       const { data, error } = await supabase.rpc("requeue_push_outbox", {
@@ -88,8 +115,8 @@ export function PushOutboxHealthPanel() {
         <CardHeader><Skeleton className="h-6 w-56" /></CardHeader>
         <CardContent className="space-y-3">
           <Skeleton className="h-3 w-full" />
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-20 w-full" />)}
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+            {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-20 w-full" />)}
           </div>
         </CardContent>
       </Card>
@@ -106,14 +133,23 @@ export function PushOutboxHealthPanel() {
   }
 
   const severityStyles: Record<string, string> = {
-    ok: "text-emerald-500",
-    warning: "text-amber-500",
+    ok: "text-success",
+    warning: "text-warning-strong",
     critical: "text-destructive",
   };
 
   const metrics = [
     { label: "Pendentes", value: data.pending },
     { label: "Processando", value: data.processing },
+    {
+      label: "Adiados (silencio)",
+      // Sem dado (consulta falhou) nao pode aparecer como zero.
+      value: deferredQuery.isError ? "-" : (deferredQuery.data?.adiados ?? 0),
+      hint:
+        !deferredQuery.isError && (deferredQuery.data?.vencidos ?? 0) > 0
+          ? `${deferredQuery.data?.vencidos} vencido(s) ha mais de 5 min`
+          : undefined,
+    },
     { label: "Entregues (24h)", value: data.sent },
     { label: "Falhas (24h)", value: data.failed },
   ];
@@ -124,14 +160,19 @@ export function PushOutboxHealthPanel() {
         <div>
           <CardTitle className="flex items-center gap-2 text-lg">
             <BellRing className="h-5 w-5 text-primary" />
-            Fila de Notificações Push
+            Fila de notificações push
           </CardTitle>
           <CardDescription>
             Saúde do outbox nas últimas {data.window_hours}h · entrega {(report.deliveryRate * 100).toFixed(1)}%
           </CardDescription>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => { refetch(); deferredQuery.refetch(); }}
+            disabled={isFetching || deferredQuery.isFetching}
+          >
             <RefreshCw className={cn("mr-2 h-4 w-4", isFetching && "animate-spin")} />
             Atualizar
           </Button>
@@ -141,7 +182,7 @@ export function PushOutboxHealthPanel() {
             disabled={requeueMutation.isPending || (data.failed === 0 && data.stuck === 0)}
           >
             {requeueMutation.isPending
-              ? <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ? <Spinner className="h-4 w-4" />
               : <RotateCcw className="mr-2 h-4 w-4" />}
             Reenfileirar falhas
           </Button>
@@ -154,21 +195,23 @@ export function PushOutboxHealthPanel() {
             <span className="text-muted-foreground">Score de saúde</span>
             <span className={cn("font-semibold", severityStyles[report.severity])}>{report.score}/100</span>
           </div>
-          <Progress value={report.score} />
+          <Progress
+            aria-label="Progresso: Score de saúde" value={report.score} />
         </div>
 
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
           {metrics.map((m) => (
             <div key={m.label} className="rounded-lg border bg-card p-3">
               <p className="text-xs text-muted-foreground">{m.label}</p>
               <p className="text-2xl font-bold">{m.value}</p>
+              {m.hint ? <p className="mt-1 text-caption text-warning-strong">{m.hint}</p> : null}
             </div>
           ))}
         </div>
 
         {report.alerts.length === 0 ? (
           <Alert>
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+            <CheckCircle2 className="h-4 w-4 text-success" />
             <AlertDescription>Fila saudável — nenhum alerta ativo.</AlertDescription>
           </Alert>
         ) : (
@@ -216,6 +259,7 @@ export function PushOutboxHealthPanel() {
                     variant="ghost"
                     size="sm"
                     onClick={() => requeueMutation.mutate([f.id])}
+                    aria-label="Reenfileirar envio"
                     disabled={requeueMutation.isPending}
                   >
                     <RotateCcw className="h-4 w-4" />

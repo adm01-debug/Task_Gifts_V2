@@ -4,6 +4,7 @@
  */
 
 import { format } from "date-fns";
+import { formatCurrency } from "@/utils/formatters";
 import { ptBR } from "date-fns/locale";
 
 // ============================================
@@ -45,6 +46,15 @@ function escapeCSVValue(value: unknown): string {
   return stringValue;
 }
 
+function escapeHTML(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function formatValue(
   value: unknown, 
   formatType?: "number" | "currency" | "percent" | "date"
@@ -55,9 +65,7 @@ function formatValue(
     case "number":
       return typeof value === "number" ? value.toLocaleString("pt-BR") : String(value);
     case "currency":
-      return typeof value === "number" 
-        ? value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
-        : String(value);
+      return typeof value === "number" ? formatCurrency(value) : String(value);
     case "percent":
       return typeof value === "number" ? `${value.toFixed(1)}%` : String(value);
     case "date":
@@ -169,8 +177,8 @@ export function exportToExcel(report: ReportData, options: ExportOptions = { for
   const content = BOM + lines.join("\n");
   downloadFile(
     content, 
-    getFilename(report.title, "xlsx", options), 
-    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    getFilename(report.title, "csv", options), 
+    "text/csv;charset=utf-8;"
   );
 }
 
@@ -178,7 +186,7 @@ export function exportToExcel(report: ReportData, options: ExportOptions = { for
 // PDF Export (HTML-based)
 // ============================================
 
-export function exportToPDF(report: ReportData, options: ExportOptions = { format: "pdf" }): void {
+export function exportToPDF(report: ReportData, _options: ExportOptions = { format: "pdf" }): void {
   const html = generatePDFHTML(report);
   
   // Open in new window for printing
@@ -190,12 +198,11 @@ export function exportToPDF(report: ReportData, options: ExportOptions = { forma
   printWindow.document.write(html);
   printWindow.document.close();
   
-  // Wait for styles to load then print
-  printWindow.onload = () => {
-    setTimeout(() => {
-      printWindow.print();
-    }, 250);
-  };
+  // Aguarda o navegador renderizar o HTML antes de abrir o diálogo de impressão
+  setTimeout(() => {
+    printWindow.focus();
+    printWindow.print();
+  }, 250);
 }
 
 function generatePDFHTML(report: ReportData): string {
@@ -204,7 +211,7 @@ function generatePDFHTML(report: ReportData): string {
     
     if (section.columns && section.data.length > 0) {
       const headerRow = section.columns
-        .map((col) => `<th>${col.label}</th>`)
+        .map((col) => `<th>${escapeHTML(col.label)}</th>`)
         .join("");
       
       const dataRows = section.data
@@ -212,7 +219,7 @@ function generatePDFHTML(report: ReportData): string {
           const cells = section.columns!
             .map((col) => {
               const value = row[col.key];
-              return `<td>${formatValue(value, col.format)}</td>`;
+              return `<td>${escapeHTML(formatValue(value, col.format))}</td>`;
             })
             .join("");
           return `<tr>${cells}</tr>`;
@@ -227,11 +234,11 @@ function generatePDFHTML(report: ReportData): string {
       `;
     } else if (section.data.length > 0) {
       const keys = Object.keys(section.data[0]);
-      const headerRow = keys.map((key) => `<th>${key}</th>`).join("");
+      const headerRow = keys.map((key) => `<th>${escapeHTML(key)}</th>`).join("");
       
       const dataRows = section.data
         .map((row) => {
-          const cells = keys.map((key) => `<td>${row[key] ?? "-"}</td>`).join("");
+          const cells = keys.map((key) => `<td>${escapeHTML(row[key] ?? "-")}</td>`).join("");
           return `<tr>${cells}</tr>`;
         })
         .join("");
@@ -246,7 +253,7 @@ function generatePDFHTML(report: ReportData): string {
     
     return `
       <section>
-        <h2>${section.title}</h2>
+        <h2>${escapeHTML(section.title)}</h2>
         ${tableHTML}
       </section>
     `;
@@ -257,7 +264,7 @@ function generatePDFHTML(report: ReportData): string {
     <html lang="pt-BR">
     <head>
       <meta charset="UTF-8">
-      <title>${report.title}</title>
+      <title>${escapeHTML(report.title)}</title>
       <style>
         * {
           margin: 0;
@@ -358,11 +365,11 @@ function generatePDFHTML(report: ReportData): string {
     </head>
     <body>
       <header>
-        <h1>${report.title}</h1>
-        ${report.subtitle ? `<p class="subtitle">${report.subtitle}</p>` : ""}
+        <h1>${escapeHTML(report.title)}</h1>
+        ${report.subtitle ? `<p class="subtitle">${escapeHTML(report.subtitle)}</p>` : ""}
         <p class="meta">
           Gerado em ${format(report.generatedAt, "dd 'de' MMMM 'de' yyyy 'às' HH:mm", { locale: ptBR })}
-          por ${report.generatedBy}
+          por ${escapeHTML(report.generatedBy)}
         </p>
       </header>
       
@@ -446,13 +453,13 @@ export function createTeamPerformanceReport(
     generatedBy,
     sections: [
       {
-        title: "Resumo Geral",
+        title: "Resumo geral",
         type: "summary",
         data: [
           { metric: "Total de Membros", value: members.length },
-          { metric: "XP Total da Equipe", value: totalXP },
-          { metric: "Nível Médio", value: avgLevel.toFixed(1) },
-          { metric: "Quests Completadas", value: members.reduce((sum, m) => sum + m.questsCompleted, 0) },
+          { metric: "XP total da Equipe", value: totalXP },
+          { metric: "Nível médio", value: avgLevel.toFixed(1) },
+          { metric: "Quests completadas", value: members.reduce((sum, m) => sum + m.questsCompleted, 0) },
         ],
         columns: [
           { key: "metric", label: "Métrica" },
@@ -460,7 +467,7 @@ export function createTeamPerformanceReport(
         ],
       },
       {
-        title: "Performance Individual",
+        title: "Performance individual",
         type: "table",
         data: members.map((m) => ({
           nome: m.name,
@@ -495,19 +502,19 @@ export function createEngagementReport(
   }
 ): ReportData {
   return {
-    title: "Relatório de Engajamento",
+    title: "Relatório de engajamento",
     subtitle: "Análise de uso e participação na plataforma",
     generatedAt: new Date(),
     generatedBy,
     sections: [
       {
-        title: "Métricas de Usuários Ativos",
+        title: "Métricas de usuários ativos",
         type: "summary",
         data: [
           { metric: "DAU (Diário)", value: data.dailyActiveUsers },
           { metric: "WAU (Semanal)", value: data.weeklyActiveUsers },
           { metric: "MAU (Mensal)", value: data.monthlyActiveUsers },
-          { metric: "Tempo Médio de Sessão", value: `${data.avgSessionDuration} min` },
+          { metric: "Tempo médio de Sessão", value: `${data.avgSessionDuration} min` },
         ],
         columns: [
           { key: "metric", label: "Métrica" },
@@ -515,7 +522,7 @@ export function createEngagementReport(
         ],
       },
       {
-        title: "Conquistas Mais Desbloqueadas",
+        title: "Conquistas mais desbloqueadas",
         type: "table",
         data: data.topAchievements,
         columns: [
@@ -524,7 +531,7 @@ export function createEngagementReport(
         ],
       },
       {
-        title: "Trilhas Mais Completadas",
+        title: "Trilhas mais completadas",
         type: "table",
         data: data.topTrails,
         columns: [

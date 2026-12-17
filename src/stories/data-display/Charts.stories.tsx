@@ -61,7 +61,7 @@ export const LineChartXP: StoryObj = {
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
-          <LineChart data={lineData}>
+          <LineChart accessibilityLayer data={lineData}>
             <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
             <XAxis dataKey="name" className="text-xs" />
             <YAxis className="text-xs" />
@@ -100,11 +100,11 @@ export const BarChartDepartments: StoryObj = {
   render: () => (
     <Card className="w-full max-w-2xl">
       <CardHeader>
-        <CardTitle>Score por Departamento</CardTitle>
+        <CardTitle>Score por departamento</CardTitle>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
-          <BarChart data={barData} layout="vertical">
+          <BarChart accessibilityLayer data={barData} layout="vertical">
             <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
             <XAxis type="number" domain={[0, 100]} />
             <YAxis dataKey="department" type="category" width={80} />
@@ -136,7 +136,7 @@ export const PieChartTasks: StoryObj = {
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
-          <PieChart>
+          <PieChart accessibilityLayer>
             <Pie
               data={pieData}
               cx="50%"
@@ -167,7 +167,7 @@ export const AreaChartEngagement: StoryObj = {
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
-          <AreaChart data={lineData}>
+          <AreaChart accessibilityLayer data={lineData}>
             <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
             <XAxis dataKey="name" />
             <YAxis />
@@ -200,7 +200,7 @@ export const RadarChartCompetencies: StoryObj = {
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={350}>
-          <RadarChart data={radarData}>
+          <RadarChart accessibilityLayer data={radarData}>
             <PolarGrid />
             <PolarAngleAxis dataKey="subject" />
             <Radar 

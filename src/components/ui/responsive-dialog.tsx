@@ -122,18 +122,12 @@ export function ResponsiveDialogContent({
   const isMobile = useIsMobile();
 
   if (isMobile) {
-    return (
-      <DrawerContent className={cn("px-4 pb-safe-bottom", className)}>
-        {children}
-      </DrawerContent>
-    );
+    // Etapa 76: folha inferior com titulo e rodape fixos e so o corpo rolando;
+    // `p-0` cancela o p-6 do DialogContent para o conteudo ir de borda a borda.
+    return <DrawerContent className={cn("max-h-[85dvh] p-0", className)}>{children}</DrawerContent>;
   }
 
-  return (
-    <DialogContent className={className}>
-      {children}
-    </DialogContent>
-  );
+  return <DialogContent className={className}>{children}</DialogContent>;
 }
 
 export function ResponsiveDialogHeader({ 
@@ -143,7 +137,9 @@ export function ResponsiveDialogHeader({
   const isMobile = useIsMobile();
 
   if (isMobile) {
-    return <DrawerHeader className={className}>{children}</DrawerHeader>;
+    return (
+      <DrawerHeader className={cn("px-4 pt-2 text-left", className)}>{children}</DrawerHeader>
+    );
   }
 
   return <DialogHeader className={className}>{children}</DialogHeader>;
@@ -182,7 +178,13 @@ export function ResponsiveDialogFooter({
   const isMobile = useIsMobile();
 
   if (isMobile) {
-    return <DrawerFooter className={className}>{children}</DrawerFooter>;
+    return (
+      <DrawerFooter
+        className={cn("mt-0 pb-[calc(1rem+env(safe-area-inset-bottom))]", className)}
+      >
+        {children}
+      </DrawerFooter>
+    );
   }
 
   return <DialogFooter className={className}>{children}</DialogFooter>;

@@ -2,9 +2,31 @@ import * as React from "react";
 import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
 
 import { cn } from "@/lib/utils";
+import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 import { buttonVariants } from "@/components/ui/button";
+import { FocusTrap } from "@/components/accessibility/FocusTrap";
 
-const AlertDialog = AlertDialogPrimitive.Root;
+interface AlertDialogRaizProps extends React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Root> {
+  /** Desliga o Voltar do sistema fechando a confirmacao. */
+  fecharNoVoltar?: boolean;
+}
+
+const AlertDialog = ({ open, defaultOpen, onOpenChange, fecharNoVoltar = true, ...props }: AlertDialogRaizProps) => {
+  const [abertoInterno, setAbertoInterno] = React.useState(defaultOpen ?? false);
+  const aberto = open ?? abertoInterno;
+
+  const mudar = React.useCallback(
+    (valor: boolean) => {
+      setAbertoInterno(valor);
+      onOpenChange?.(valor);
+    },
+    [onOpenChange],
+  );
+
+  useOverlayHistory(aberto, () => mudar(false));
+
+  return <AlertDialogPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={fecharNoVoltar ? mudar : onOpenChange} {...props} />;
+};
 
 const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 
@@ -28,17 +50,21 @@ AlertDialogOverlay.displayName = AlertDialogPrimitive.Overlay.displayName;
 const AlertDialogContent = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Content>
->(({ className, ...props }, ref) => (
+>(({ className, children, ...props }, ref) => (
   <AlertDialogPortal>
     <AlertDialogOverlay />
     <AlertDialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg",
+        // Etapa 76: mesma regra do dialog — teto no no, rolagem so no corpo.
+        "fixed left-[50%] top-[50%] z-50 flex max-h-[calc(100dvh-2rem)] w-full max-w-lg translate-x-[-50%] translate-y-[-50%] flex-col overflow-hidden border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] overflow-y-auto overscroll-contain sm:rounded-lg",
         className,
       )}
       {...props}
-    />
+    >
+      {/* AlertDialog: abrir no botao de confirmacao deixaria o Enter repetindo a acao de risco. */}
+      <FocusTrap initialFocus="button:not([disabled]):last-of-type">{children}</FocusTrap>
+    </AlertDialogPrimitive.Content>
   </AlertDialogPortal>
 ));
 AlertDialogContent.displayName = AlertDialogPrimitive.Content.displayName;

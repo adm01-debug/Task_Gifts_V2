@@ -1,4 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
+import { PERGUNTAS_SUS, susDaResposta } from "@/lib/sus";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface PulseSurvey {
   id: string;
@@ -49,6 +51,10 @@ export interface SurveyAnalytics {
   question_stats: Record<string, QuestionStats>;
   nps_score?: number;
   average_ratings: Record<string, number>;
+  /** Etapa 187: preenchido quando a pesquisa e o SUS (10 afirmacoes fixas). */
+  sus_score?: number;
+  sus_respostas?: number;
+  sus_scores?: number[];
 }
 
 export interface QuestionStats {
@@ -62,8 +68,8 @@ export interface QuestionStats {
 
 export const pulseSurveysService = {
   async getActiveSurveys(): Promise<PulseSurvey[]> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    const user = await usuarioDaSessao();
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data: surveys, error } = await supabase
       .from("pulse_surveys")
@@ -91,8 +97,8 @@ export const pulseSurveysService = {
   },
 
   async getMySurveys(): Promise<PulseSurvey[]> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    const user = await usuarioDaSessao();
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("pulse_surveys")
@@ -124,8 +130,8 @@ export const pulseSurveysService = {
   },
 
   async createSurvey(survey: SurveyInsert): Promise<PulseSurvey> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    const user = await usuarioDaSessao();
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const insertPayload = {
       title: survey.title,
@@ -153,8 +159,8 @@ export const pulseSurveysService = {
   },
 
   async submitResponse(surveyId: string, answers: Record<string, string | number>): Promise<PulseResponse> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    const user = await usuarioDaSessao();
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("pulse_responses")
@@ -173,7 +179,7 @@ export const pulseSurveysService = {
   async getSurveyAnalytics(surveyId: string): Promise<SurveyAnalytics> {
     const { data: survey } = await supabase
       .from("pulse_surveys")
-      .select("questions")
+      .select("questions, department_id")
       .eq("id", surveyId)
       .maybeSingle();
 
@@ -231,12 +237,41 @@ export const pulseSurveysService = {
       npsScore = Math.round(((promoters - detractors) / npsResponses.length) * 100);
     }
 
+    // Taxa de adesão: elegíveis = membros do dept (se survey segmentada) ou todos os perfis.
+    let totalEligivel = 0;
+    const deptId = (survey as { department_id?: string | null } | null)?.department_id;
+    if (deptId) {
+      const { count } = await supabase
+        .from("team_members")
+        .select("user_id", { count: "exact", head: true })
+        .eq("department_id", deptId);
+      totalEligivel = count ?? 0;
+    } else {
+      const { count } = await supabase
+        .from("profiles")
+        .select("id", { count: "exact", head: true });
+      totalEligivel = count ?? 0;
+    }
+
+    // Etapa 187: SUS e reconhecido pelo texto das 10 afirmacoes na ordem oficial.
+    const ehSUS =
+      questions.length === PERGUNTAS_SUS.length &&
+      questions.every((q, i) => q.question === PERGUNTAS_SUS[i]);
+    let susScores: number[] | undefined;
+    if (ehSUS) {
+      const ids = questions.map(q => q.id);
+      susScores = allResponses
+        .map(r => susDaResposta(r.answers as Record<string, string | number>, ids))
+        .filter((s): s is number => s !== null);
+    }
+
     return {
       total_responses: allResponses.length,
-      completion_rate: 0, // Would need total eligible users
+      completion_rate: totalEligivel > 0 ? Math.round((allResponses.length / totalEligivel) * 100) : 0,
       question_stats: questionStats,
       nps_score: npsScore,
       average_ratings: averageRatings,
+      sus_scores: susScores,
     };
   },
 
@@ -244,6 +279,24 @@ export const pulseSurveysService = {
     const { error } = await supabase
       .from("pulse_surveys")
       .update({ status: 'closed' })
+      .eq("id", surveyId);
+
+    if (error) throw error;
+  },
+
+  async deleteSurvey(surveyId: string): Promise<void> {
+    const { error } = await supabase
+      .from("pulse_surveys")
+      .delete()
+      .eq("id", surveyId);
+
+    if (error) throw error;
+  },
+
+  async updateSurvey(surveyId: string, updates: { status?: PulseSurvey['status']; title?: string; description?: string; ends_at?: string }): Promise<void> {
+    const { error } = await supabase
+      .from("pulse_surveys")
+      .update(updates)
       .eq("id", surveyId);
 
     if (error) throw error;

@@ -9,8 +9,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Slider } from "@/components/ui/slider";
 import { usePulseSurveys } from "@/hooks/usePulseSurveys";
-import { ClipboardList, Check, ChevronRight, ChevronLeft, Send } from "lucide-react";
-import { format, differenceInDays } from "date-fns";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
+import { ClipboardList, ChevronRight, ChevronLeft, Send } from "lucide-react";
+import { differenceInDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 export function PulseSurveyWidget() {
@@ -22,13 +23,22 @@ export function PulseSurveyWidget() {
   const pendingSurveys = activeSurveys.filter(s => !s.has_responded);
   const activeSurvey = pendingSurveys.find(s => s.id === activeSurveyId);
 
+  // Etapa 195: abandono por etapa do formulario multi-etapa.
+  const telemetria = useFormTelemetry("pulse_survey", {
+    dirty: Object.keys(answers).length > 0,
+    etapa: currentQuestionIndex,
+    ativo: Boolean(activeSurvey),
+  });
+
   const handleAnswer = (questionId: string, value: string | number) => {
+    telemetria.marcarCampo(questionId);
     setAnswers(prev => ({ ...prev, [questionId]: value }));
   };
 
   const handleSubmit = () => {
     if (!activeSurveyId) return;
-    
+
+    telemetria.enviado();
     submitResponse({ surveyId: activeSurveyId, answers });
     setActiveSurveyId(null);
     setCurrentQuestionIndex(0);
@@ -53,7 +63,8 @@ export function PulseSurveyWidget() {
       >
         <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
           <span>Pergunta {currentQuestionIndex + 1} de {activeSurvey.questions.length}</span>
-          <Progress 
+          <Progress
+            aria-label="Respostas da pesquisa de pulso" 
             value={((currentQuestionIndex + 1) / activeSurvey.questions.length) * 100} 
             className="w-24 h-2" 
           />
@@ -63,18 +74,30 @@ export function PulseSurveyWidget() {
 
         {question.type === 'rating' && (
           <div className="space-y-4">
-            <Slider
-              value={[Number(currentAnswer) || 5]}
-              onValueChange={([value]) => handleAnswer(question.id, value)}
-              min={1}
-              max={10}
-              step={1}
-            />
-            <div className="flex justify-between text-xs text-muted-foreground">
-              <span>Muito Insatisfeito</span>
-              <span className="font-bold text-lg text-primary">{currentAnswer || 5}</span>
-              <span>Muito Satisfeito</span>
-            </div>
+            {/* Escala 1-10 para satisfacao; 1-5 quando o texto declara (SUS, etapa 187). */}
+            {(() => {
+              const escalaCurta = /\(1\s*a\s*5\)/.test(question.question);
+              const minimo = 1;
+              const maximo = escalaCurta ? 5 : 10;
+              const meio = escalaCurta ? 3 : 5;
+              return (
+                <>
+                  <Slider
+                    value={[Number(currentAnswer) || meio]}
+                    onValueChange={([value]) => handleAnswer(question.id, value)}
+                    min={minimo}
+                    max={maximo}
+                    step={1}
+                    aria-label={`Nota de ${minimo} a ${maximo} para: ${question.question}`}
+                  />
+                  <div className="flex justify-between text-xs text-muted-foreground">
+                    <span>Muito insatisfeito</span>
+                    <span className="font-bold text-lg text-primary">{currentAnswer || meio}</span>
+                    <span>Muito satisfeito</span>
+                  </div>
+                </>
+              );
+            })()}
           </div>
         )}
 
@@ -87,9 +110,9 @@ export function PulseSurveyWidget() {
                   onClick={() => handleAnswer(question.id, i)}
                   className={`w-8 h-10 rounded text-sm font-medium transition-colors ${
                     currentAnswer === i
-                      ? i <= 6 ? 'bg-red-500 text-white' 
-                        : i <= 8 ? 'bg-amber-500 text-white'
-                        : 'bg-green-500 text-white'
+                      ? i <= 6 ? 'bg-destructive/10 text-white' 
+                        : i <= 8 ? 'bg-warning/10 text-white'
+                        : 'bg-success/10 text-white'
                       : 'bg-muted hover:bg-muted/80'
                   }`}
                 >
@@ -150,7 +173,7 @@ export function PulseSurveyWidget() {
         <CardHeader className="pb-2">
           <CardTitle className="text-base flex items-center gap-2">
             <ClipboardList className="h-4 w-4 text-primary" />
-            Pesquisas Pendentes
+            Pesquisas pendentes
             <Badge variant="secondary">{pendingSurveys.length}</Badge>
           </CardTitle>
         </CardHeader>

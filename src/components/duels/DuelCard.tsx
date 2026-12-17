@@ -1,10 +1,11 @@
 import { forwardRef } from "react";
 import { motion } from "framer-motion";
-import { Swords, Check, X, Zap, Timer } from "lucide-react";
+import { Swords, Check, X, Zap, Timer, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DuelWithProfiles } from "@/services/duelsService";
 import { formatDistanceToNow, differenceInSeconds } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { useRealceDeNotificacao } from "@/hooks/useDestaqueDeNotificacao";
 
 interface DuelCardProps {
   duel: DuelWithProfiles;
@@ -12,14 +13,16 @@ interface DuelCardProps {
   onAccept?: () => void;
   onDecline?: () => void;
   onCancel?: () => void;
-  pendingAction?: { duelId: string; type: 'accept' | 'decline' | 'cancel' } | null;
+  onSettle?: () => void;
+  pendingAction?: { duelId: string; type: 'accept' | 'decline' | 'cancel' | 'settle' } | null;
 }
 
-export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userId, onAccept, onDecline, onCancel, pendingAction }, ref) => {
+export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userId, onAccept, onDecline, onCancel, onSettle, pendingAction }, ref) => {
   const isThisDuelPending = pendingAction?.duelId === duel.id;
   const isAccepting = isThisDuelPending && pendingAction?.type === 'accept';
   const isDeclining = isThisDuelPending && pendingAction?.type === 'decline';
   const isCancelling = isThisDuelPending && pendingAction?.type === 'cancel';
+  const isSettling = isThisDuelPending && pendingAction?.type === 'settle';
   const isChallenger = duel.challenger_id === userId;
   const opponent = isChallenger ? duel.opponent : duel.challenger;
   const myXpGained = isChallenger ? duel.challenger_xp_gained : duel.opponent_xp_gained;
@@ -34,9 +37,13 @@ export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userI
     return `${hours}h ${minutes}m`;
   };
 
+  // Passou do prazo e ainda está `active`: falta encerrar e pagar o prêmio.
+  const prazoVencido = duel.status === 'active' && !!duel.ends_at
+    && differenceInSeconds(new Date(duel.ends_at), new Date()) <= 0;
+
   const getStatusColor = () => {
     switch (duel.status) {
-      case 'pending': return 'bg-warning/20 text-warning border-warning/30';
+      case 'pending': return 'bg-warning/20 text-warning-strong border-warning/30';
       case 'accepted': return 'bg-primary/20 text-primary border-primary/30';
       case 'active': return 'bg-success/20 text-success border-success/30';
       case 'completed': return 'bg-secondary/20 text-secondary border-secondary/30';
@@ -59,10 +66,12 @@ export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userI
   };
 
   const isWinner = duel.status === 'completed' && duel.winner_id === userId;
+  const { realcado, atributos } = useRealceDeNotificacao('duel', duel.id);
 
   return (
     <motion.div ref={ref} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-      className={`relative p-5 rounded-2xl border bg-card overflow-hidden ${isWinner ? 'border-gold/50 shadow-[0_0_30px_hsl(var(--gold)/0.2)]' : 'border-border'}`}>
+      data-destaque={atributos["data-destaque"]}
+      className={`relative p-5 rounded-2xl border bg-card overflow-hidden transition-shadow ${isWinner ? 'border-gold/50 shadow-[0_0_30px_hsl(var(--gold)/0.2)]' : 'border-border'} ${realcado ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : ''}`}>
       {isWinner && <div className="absolute inset-0 bg-gradient-to-br from-gold/10 via-transparent to-transparent pointer-events-none" />}
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">
@@ -118,6 +127,13 @@ export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userI
 
         {duel.status === 'pending' && isChallenger && onCancel && (
           <Button onClick={onCancel} variant="outline" className="w-full" disabled={isCancelling}>{isCancelling ? "Cancelando..." : "Cancelar Desafio"}</Button>
+        )}
+
+        {prazoVencido && onSettle && (
+          <Button onClick={onSettle} className="w-full gap-2" disabled={isSettling}>
+            <Trophy className="w-4 h-4" />
+            {isSettling ? "Encerrando..." : "Encerrar e ver o resultado"}
+          </Button>
         )}
 
         <p className="text-xs text-muted-foreground text-center mt-3">{formatDistanceToNow(new Date(duel.created_at), { addSuffix: true, locale: ptBR })}</p>

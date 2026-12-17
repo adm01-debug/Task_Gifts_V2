@@ -113,7 +113,7 @@ export const enpsService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Survey not found");
+    if (!data) throw new Error("Pesquisa não encontrada.");
     return data as ENPSSurvey;
   },
 
@@ -244,7 +244,7 @@ export const enpsService = {
 
     const { data, error } = await query;
     if (error) throw error;
-    return data as EngagementSnapshot[];
+    return (data ?? []) as EngagementSnapshot[];
   },
 
   async generateSnapshot(departmentId?: string, periodType = "weekly") {
@@ -269,10 +269,23 @@ export const enpsService = {
 
     if (error) throw error;
 
+    const ativos = surveys || [];
+    if (ativos.length === 0) return null;
+
+    // Etapa 128: uma consulta para todos os questionarios ativos em vez de um
+    // SELECT por questionario (o dashboard chamava isso a cada carregamento).
+    const { data: respondidos, error: erroRespondidos } = await supabase
+      .from("enps_responses")
+      .select("survey_id")
+      .eq("user_id", userId)
+      .in("survey_id", ativos.map((s) => s.id));
+
+    if (erroRespondidos) throw erroRespondidos;
+
     // Find first survey user hasn't responded to
-    for (const survey of surveys || []) {
-      const hasResponded = await this.hasResponded(survey.id, userId);
-      if (!hasResponded) {
+    const jaRespondidos = new Set((respondidos || []).map((r) => r.survey_id));
+    for (const survey of ativos) {
+      if (!jaRespondidos.has(survey.id)) {
         return survey;
       }
     }

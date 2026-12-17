@@ -31,13 +31,13 @@ import { ChurnPrediction } from "@/services/churnPredictionService";
 const RiskBadge = ({ level }: { level: "high" | "medium" }) => {
   const config = {
     high: {
-      label: "Alto Risco",
-      className: "bg-red-500/20 text-red-400 border-red-500/30",
+      label: "Alto risco",
+      className: "bg-destructive/10 text-destructive border-destructive/40",
       icon: AlertTriangle,
     },
     medium: {
-      label: "Médio Risco",
-      className: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
+      label: "Médio risco",
+      className: "bg-warning/10 text-warning-strong border-warning/40",
       icon: TrendingDown,
     },
   };
@@ -70,8 +70,8 @@ const PredictionCard = ({
       <Card
         className={`p-4 transition-all duration-300 ${
           prediction.riskLevel === "high"
-            ? "bg-red-500/5 border-red-500/20 hover:border-red-500/40"
-            : "bg-yellow-500/5 border-yellow-500/20 hover:border-yellow-500/40"
+            ? "bg-destructive/10 border-destructive/40 hover:border-destructive/40"
+            : "bg-warning/10 border-warning/40 hover:border-warning/40"
         }`}
       >
         <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -80,8 +80,8 @@ const PredictionCard = ({
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${
                   prediction.riskLevel === "high"
-                    ? "bg-red-500/20 text-red-400"
-                    : "bg-yellow-500/20 text-yellow-400"
+                    ? "bg-destructive/10 text-destructive"
+                    : "bg-warning/10 text-warning-strong"
                 }`}
               >
                 {prediction.displayName
@@ -125,14 +125,14 @@ const PredictionCard = ({
                 <p className="text-xs text-muted-foreground">Inativo</p>
               </div>
               <div className="text-center p-2 rounded-lg bg-background/50">
-                <Flame className="w-4 h-4 mx-auto text-amber-400" />
+                <Flame className="w-4 h-4 mx-auto text-warning-strong" />
                 <p className="text-sm font-bold text-foreground mt-1">
                   {prediction.metrics.streak}
                 </p>
                 <p className="text-xs text-muted-foreground">Streak</p>
               </div>
               <div className="text-center p-2 rounded-lg bg-background/50">
-                <Target className="w-4 h-4 mx-auto text-green-400" />
+                <Target className="w-4 h-4 mx-auto text-success" />
                 <p className="text-sm font-bold text-foreground mt-1">
                   {prediction.metrics.punctualityRate}%
                 </p>
@@ -152,8 +152,8 @@ const PredictionCard = ({
             {/* Risk Indicators */}
             <div>
               <h5 className="text-sm font-medium text-foreground flex items-center gap-2 mb-2">
-                <AlertTriangle className="w-4 h-4 text-red-400" />
-                Indicadores de Risco
+                <AlertTriangle className="w-4 h-4 text-destructive" />
+                Indicadores de risco
               </h5>
               <ul className="space-y-1">
                 {prediction.riskIndicators.map((indicator, i) => (
@@ -164,7 +164,7 @@ const PredictionCard = ({
                     transition={{ delay: i * 0.1 }}
                     className="text-sm text-muted-foreground flex items-start gap-2"
                   >
-                    <span className="text-red-400 mt-0.5">•</span>
+                    <span className="text-destructive mt-0.5">•</span>
                     {indicator}
                   </motion.li>
                 ))}
@@ -174,8 +174,8 @@ const PredictionCard = ({
             {/* Intervention Suggestions */}
             <div>
               <h5 className="text-sm font-medium text-foreground flex items-center gap-2 mb-2">
-                <Lightbulb className="w-4 h-4 text-yellow-400" />
-                Sugestões de Intervenção
+                <Lightbulb className="w-4 h-4 text-warning-strong" />
+                Sugestões de intervenção
               </h5>
               <ul className="space-y-1">
                 {prediction.interventionSuggestions.map((suggestion, i) => (
@@ -186,7 +186,7 @@ const PredictionCard = ({
                     transition={{ delay: i * 0.1 + 0.2 }}
                     className="text-sm text-muted-foreground flex items-start gap-2"
                   >
-                    <span className="text-green-400 mt-0.5">→</span>
+                    <span className="text-success mt-0.5">→</span>
                     {suggestion}
                   </motion.li>
                 ))}
@@ -241,7 +241,7 @@ export function ChurnPredictionPanel() {
           </div>
           <div>
             <h2 className="text-lg font-bold text-foreground">
-              Predição de Churn IA
+              Predição de churn IA
             </h2>
             <p className="text-sm text-muted-foreground">
               Colaboradores em risco de desengajamento
@@ -275,26 +275,26 @@ export function ChurnPredictionPanel() {
             </p>
             <p className="text-xs text-muted-foreground">Analisados</p>
           </div>
-          <div className="p-3 rounded-lg bg-red-500/10 text-center">
-            <AlertTriangle className="w-5 h-5 mx-auto text-red-400" />
-            <p className="text-xl font-bold text-red-400 mt-1">
+          <div className="p-3 rounded-lg bg-destructive/10 text-center">
+            <AlertTriangle className="w-5 h-5 mx-auto text-destructive" />
+            <p className="text-xl font-bold text-destructive mt-1">
               {summary.highRiskCount}
             </p>
-            <p className="text-xs text-muted-foreground">Alto Risco</p>
+            <p className="text-xs text-muted-foreground">Alto risco</p>
           </div>
-          <div className="p-3 rounded-lg bg-yellow-500/10 text-center">
-            <TrendingDown className="w-5 h-5 mx-auto text-yellow-400" />
-            <p className="text-xl font-bold text-yellow-400 mt-1">
+          <div className="p-3 rounded-lg bg-warning/10 text-center">
+            <TrendingDown className="w-5 h-5 mx-auto text-warning-strong" />
+            <p className="text-xl font-bold text-warning-strong mt-1">
               {summary.mediumRiskCount}
             </p>
-            <p className="text-xs text-muted-foreground">Médio Risco</p>
+            <p className="text-xs text-muted-foreground">Médio risco</p>
           </div>
-          <div className="p-3 rounded-lg bg-green-500/10 text-center">
-            <Shield className="w-5 h-5 mx-auto text-green-400" />
-            <p className="text-xl font-bold text-green-400 mt-1">
+          <div className="p-3 rounded-lg bg-success/10 text-center">
+            <Shield className="w-5 h-5 mx-auto text-success" />
+            <p className="text-xl font-bold text-success mt-1">
               {summary.overallHealthScore}%
             </p>
-            <p className="text-xs text-muted-foreground">Saúde Geral</p>
+            <p className="text-xs text-muted-foreground">Saúde geral</p>
           </div>
         </motion.div>
       )}
@@ -304,13 +304,14 @@ export function ChurnPredictionPanel() {
         <div className="mb-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-muted-foreground">
-              Índice de Saúde da Equipe
+              Índice de saúde da equipe
             </span>
             <span className="text-sm font-medium text-foreground">
               {summary.overallHealthScore}%
             </span>
           </div>
           <Progress
+            aria-label="Progresso: Saúde geral"
             value={summary.overallHealthScore}
             className="h-2"
           />
@@ -327,7 +328,7 @@ export function ChurnPredictionPanel() {
             Erro ao carregar predições. Tente novamente.
           </p>
           <Button variant="outline" size="sm" onClick={handleRefresh} className="mt-4">
-            Tentar Novamente
+            Tentar novamente
           </Button>
         </div>
       ) : predictions.length === 0 ? (
@@ -336,7 +337,7 @@ export function ChurnPredictionPanel() {
           animate={{ opacity: 1 }}
           className="text-center py-8"
         >
-          <Shield className="w-12 h-12 mx-auto text-green-400 mb-4" />
+          <Shield className="w-12 h-12 mx-auto text-success mb-4" />
           <p className="text-lg font-medium text-foreground">
             Nenhum colaborador em risco!
           </p>
@@ -349,7 +350,7 @@ export function ChurnPredictionPanel() {
           {/* High Risk Section */}
           {highRiskPredictions.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-red-400 mb-3 flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-destructive mb-3 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4" />
                 Alto Risco ({highRiskPredictions.length})
               </h3>
@@ -370,7 +371,7 @@ export function ChurnPredictionPanel() {
           {/* Medium Risk Section */}
           {mediumRiskPredictions.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-yellow-400 mb-3 flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-warning-strong mb-3 flex items-center gap-2">
                 <TrendingDown className="w-4 h-4" />
                 Médio Risco ({mediumRiskPredictions.length})
               </h3>

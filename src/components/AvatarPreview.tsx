@@ -167,7 +167,7 @@ export function AvatarPreview({
       >
         <span className={cn(
           "font-bold text-primary",
-          size === "sm" && "text-[10px]",
+          size === "sm" && "text-caption",
           size === "md" && "text-xs",
           size === "lg" && "text-sm",
           size === "xl" && "text-base"

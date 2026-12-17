@@ -3,11 +3,12 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { format, subDays, startOfDay, endOfDay, eachHourOfInterval, eachDayOfInterval } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Activity, Radio, RefreshCw, BarChart3 } from "lucide-react";
+import { Radio, RefreshCw, BarChart3 } from "lucide-react";
 import { AnalyticsChartTabs } from "@/components/analytics/AnalyticsChartTabs";
 import { AnalyticsStatsCards } from "@/components/analytics/AnalyticsStatsCards";
 import { ActivityByTypeCard } from "@/components/analytics/ActivityByTypeCard";
 import { MostActiveUsersCard } from "@/components/analytics/MostActiveUsersCard";
+import { FlowFunnelCard } from "@/components/analytics/FlowFunnelCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PageWrapper } from "@/components/PageWrapper";
@@ -52,7 +53,10 @@ export default function RealTimeAnalytics() {
 
   useEffect(() => {
     if (!isLive) return;
-    const interval = setInterval(() => { refetch(); setLastUpdate(new Date()); }, 30000);
+    // O realtime acima já atualiza a cada INSERT; este intervalo é só a rede de
+    // segurança para quando o canal cair (300 s, não 30 s). Trazer 1000 linhas
+    // de audit_logs a cada 30 s por aba aberta era o maior custo da tela.
+    const interval = setInterval(() => { refetch(); setLastUpdate(new Date()); }, 300_000);
     return () => clearInterval(interval);
   }, [isLive, refetch]);
 
@@ -107,21 +111,19 @@ export default function RealTimeAnalytics() {
   const seo = useSEO();
 
    return (
-     <PageShell title="Analytics em Tempo Real" backFallback="/admin">
-       <PageWrapper pageName="Analytics em Tempo Real">
+     <PageShell
+       title="Analytics em tempo real"
+       subtitle="Monitoramento de atividade do sistema"
+       icon={<BarChart3 className="h-6 w-6" />}
+       backFallback="/admin"
+     >
+       <PageWrapper pageName="Analytics em tempo real">
          <SEOHead {...seo} />
          <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
            <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
              <div className="flex items-center gap-3">
-               <div className="p-2 rounded-xl bg-primary/10">
-                 <BarChart3 className="h-6 w-6 text-primary" />
-               </div>
                <div>
-                 <div className="flex items-center gap-2">
-                   <h1 className="text-3xl font-bold">Analytics em Tempo Real</h1>
-                   {isLive && <Badge variant="outline" className="bg-success/10 text-success border-success/30 animate-pulse"><Radio className="w-3 h-3 mr-1" />AO VIVO</Badge>}
-                 </div>
-                 <p className="text-muted-foreground">Monitoramento de atividade do sistema</p>
+                 {isLive && <Badge variant="outline" className="bg-success/10 text-success border-success/30 animate-pulse mb-1"><Radio className="w-3 h-3 mr-1" />Ao vivo</Badge>}
                </div>
              </div>
              <div className="flex items-center gap-3">
@@ -133,6 +135,8 @@ export default function RealTimeAnalytics() {
 
            <AnalyticsStatsCards stats={stats} />
            <AnalyticsChartTabs hourlyData={hourlyData} dailyData={dailyData} categoryColors={categoryColors} categoryLabels={categoryLabels} />
+
+           <FlowFunnelCard />
  
            <div className="grid lg:grid-cols-2 gap-6">
              <ActivityByTypeCard activityByType={activityByType} />

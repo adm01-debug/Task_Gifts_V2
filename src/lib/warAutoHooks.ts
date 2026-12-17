@@ -1,5 +1,5 @@
 /**
- * Motor puro dos GANCHOS AUTOMATICOS da Guerra de Departamentos.
+ * Motor puro dos GANCHOS AUTOMATICOS da Guerra de departamentos.
  *
  * Por que existe: ate agora uma contribuicao so entrava se alguem chamasse a
  * RPC manualmente. Isso torna a guerra um placar declarado, nao medido — e

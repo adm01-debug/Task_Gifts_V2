@@ -1,7 +1,7 @@
 import { RolePermissionsManager } from "@/components/admin/RolePermissionsManager";
 import { PermissionsManager } from "@/components/admin/PermissionsManager";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
@@ -14,14 +14,11 @@ import {
   Users,
   Lock,
   UserCog,
-  ChevronLeft,
   Settings,
   Info
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 
 export default function PermissionsAdmin() {
-  const navigate = useNavigate();
   const { permissions, roles, isLoading } = usePermissions();
 
   // Get user counts per role
@@ -44,19 +41,13 @@ export default function PermissionsAdmin() {
   });
 
    return (
-     <PageShell title="Gestão de Permissões" backFallback="/admin">
+     <PageShell
+       title="Gestão de permissões"
+       subtitle="Cargos de acesso e permissões do sistema"
+       icon={<Shield className="h-6 w-6" />}
+       backFallback="/admin"
+     >
        <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
-         <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-           <div className="flex items-center gap-3">
-             <div className="p-2 rounded-xl bg-primary/10">
-               <Shield className="h-6 w-6 text-primary" />
-             </div>
-             <div>
-               <h1 className="text-3xl font-bold">Gestão de Permissões</h1>
-               <p className="text-muted-foreground">Controle de acesso e roles do sistema</p>
-             </div>
-           </div>
-         </header>
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -64,7 +55,7 @@ export default function PermissionsAdmin() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">Roles</p>
+                  <p className="text-sm text-muted-foreground">Perfis de acesso</p>
                   <p className="text-2xl font-bold">
                     {isLoading ? <Skeleton className="h-8 w-12" /> : roles.length}
                   </p>
@@ -85,8 +76,8 @@ export default function PermissionsAdmin() {
                     {isLoading ? <Skeleton className="h-8 w-12" /> : permissions.length}
                   </p>
                 </div>
-                <div className="p-3 bg-green-500/10 rounded-full">
-                  <Lock className="h-6 w-6 text-green-500" />
+                <div className="p-3 bg-success/10 rounded-full">
+                  <Lock className="h-6 w-6 text-success" />
                 </div>
               </div>
             </CardContent>
@@ -116,7 +107,7 @@ export default function PermissionsAdmin() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">Usuários com Role</p>
+                  <p className="text-sm text-muted-foreground">Usuários com perfil</p>
                   <p className="text-2xl font-bold">
                     {roleCounts ? (
                       Object.values(roleCounts).reduce((a, b) => a + b, 0)
@@ -125,8 +116,8 @@ export default function PermissionsAdmin() {
                     )}
                   </p>
                 </div>
-                <div className="p-3 bg-orange-500/10 rounded-full">
-                  <UserCog className="h-6 w-6 text-orange-500" />
+                <div className="p-3 bg-warning/10 rounded-full">
+                  <UserCog className="h-6 w-6 text-warning-strong" />
                 </div>
               </div>
             </CardContent>
@@ -139,7 +130,7 @@ export default function PermissionsAdmin() {
             <div className="flex items-start gap-3">
               <Info className="h-5 w-5 text-primary mt-0.5" />
               <div className="space-y-1">
-                <p className="font-medium">Sistema de Permissões Granulares</p>
+                <p className="font-medium">Sistema de permissões granulares</p>
                 <p className="text-sm text-muted-foreground">
                   As permissões são organizadas por módulos e podem ser atribuídas individualmente a cada role.
                   Usuários herdam todas as permissões das roles que possuem.
@@ -154,11 +145,11 @@ export default function PermissionsAdmin() {
           <TabsList className="grid w-full grid-cols-2 max-w-md">
             <TabsTrigger value="roles" className="flex items-center gap-2">
               <Users className="h-4 w-4" />
-              Permissões por Role
+              Permissões por perfil de acesso
             </TabsTrigger>
             <TabsTrigger value="all" className="flex items-center gap-2">
               <Lock className="h-4 w-4" />
-              Todas Permissões
+              Todas permissões
             </TabsTrigger>
           </TabsList>
 

@@ -151,10 +151,15 @@ export default function OpinionChannel() {
   );
 
   return (
-    <PageShell title="Canal de Opiniões">
+    <PageShell
+      title="Canal de opiniões"
+      subtitle="Sugestões, reclamações e elogios com anonimato garantido, prazo de tratativa por urgência e virada direta para plano de ação 5W2H."
+      icon={<MessageSquareHeart className="h-6 w-6" />}
+      hideHeader
+    >
       {isMobile ? (
         <MobilePageLayout
-          title="Canal de Opiniões"
+          title="Canal de opiniões"
           icon={MessageSquareHeart}
           backPath="/engajamento"
           subtitle="Voz do colaborador, com anonimato garantido"
@@ -163,13 +168,6 @@ export default function OpinionChannel() {
         </MobilePageLayout>
       ) : (
         <div className="space-y-6">
-          <header>
-            <h1 className="text-2xl font-bold">Canal de Opiniões</h1>
-            <p className="text-sm text-muted-foreground">
-              Sugestões, reclamações e elogios com anonimato garantido, prazo de tratativa por
-              urgência e virada direta para plano de ação 5W2H.
-            </p>
-          </header>
           {content}
         </div>
       )}

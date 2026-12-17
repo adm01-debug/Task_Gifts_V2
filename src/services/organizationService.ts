@@ -29,7 +29,25 @@ export type OrganizationUpdate = Partial<
   >
 >;
 
+/** Validade da URL assinada usada para exibir o arquivo de uma organizacao. */
+const DURACAO_DA_ASSINATURA = 60 * 60 * 24 * 365;
+
+/**
+ * O banco guarda o **caminho** do arquivo em `org-assets`, nao uma URL.
+ * A URL assinada antiga expirava em 1 ano e ficava gravada em
+ * `organizations.logo_url`: no aniversario o logo sumia do menu e a identidade
+ * ficava sem imagem. Caminho estavel + assinatura renovada a cada leitura
+ * (`useArquivoDaOrganizacao`).
+ */
+async function assinarLogo(caminho: string): Promise<string | null> {
+  const { data } = await supabase.storage
+    .from("org-assets")
+    .createSignedUrl(caminho, DURACAO_DA_ASSINATURA);
+  return data?.signedUrl ?? null;
+}
+
 export const organizationService = {
+  assinarLogo,
   async getOrganizationByHostname(hostname: string): Promise<Organization | null> {
     const normalized = hostname.toLowerCase().replace(/^www\./, "");
     const { data, error } = await supabase
@@ -82,6 +100,10 @@ export const organizationService = {
     return data as Organization;
   },
 
+  /**
+   * Sobe o arquivo e devolve o **caminho** no bucket — e isso que vai para
+   * `logo_url`/`favicon_url`. A URL para exibir sai de `assinarLogo`.
+   */
   async uploadAsset(orgId: string, file: File, kind: "logo" | "favicon"): Promise<string> {
     const ext = file.name.split(".").pop() ?? "png";
     const path = `${orgId}/${kind}-${Date.now()}.${ext}`;
@@ -90,7 +112,6 @@ export const organizationService = {
       contentType: file.type,
     });
     if (error) throw error;
-    const { data } = await supabase.storage.from("org-assets").createSignedUrl(path, 60 * 60 * 24 * 365);
-    return data?.signedUrl ?? path;
+    return path;
   },
 };

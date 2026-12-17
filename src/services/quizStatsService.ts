@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface QuizAnswer {
   id: string;
@@ -21,26 +22,23 @@ export interface CategoryStats {
 }
 
 export const quizStatsService = {
+  // `grade_quiz_answer` ja grava a resposta de quem escolheu alternativa. Este
+  // caminho existe para as respostas sem correcao (tempo esgotado): a tabela nao
+  // aceita INSERT do cliente e a RPC decide o acerto (`is_correct = false`).
+  // Nao chame os dois para a mesma resposta: duplicaria a linha em `quiz_answers`.
   async recordAnswer(data: {
     question_id: string;
     selected_option_id?: string;
-    is_correct: boolean;
     time_spent_ms?: number;
   }): Promise<QuizAnswer | null> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return null;
 
-    const { data: answer, error } = await supabase
-      .from('quiz_answers')
-      .insert({
-        user_id: user.id,
-        question_id: data.question_id,
-        selected_option_id: data.selected_option_id || null,
-        is_correct: data.is_correct,
-         time_spent_ms: data.time_spent_ms ?? 0,
-      })
-      .select()
-      .single();
+    const { data: answer, error } = await supabase.rpc('quiz_registrar_resposta', {
+      p_question_id: data.question_id,
+      p_option_id: data.selected_option_id || null,
+      p_time_spent_ms: data.time_spent_ms ?? 0,
+    });
 
     if (error) {
       logger.apiError('recordAnswer', error, 'quizStatsService');

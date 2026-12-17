@@ -1,8 +1,75 @@
 import { supabase } from "@/integrations/supabase/client";
-import { profilesService } from "./profilesService";
 import { notificationsService } from "./notificationsService";
 import { auditService } from "./auditService";
 import { logger } from "./loggingService";
+
+
+/** As exceções da RPC vêm em texto; a tela mostra a mensagem como está. */
+function traduzErroDeCompra(mensagem: string): string {
+  const mapa: Record<string, string> = {
+    "coins insuficientes": "Moedas insuficientes.",
+    "estoque insuficiente": "Estoque insuficiente.",
+    "recompensa indisponivel": "Esta recompensa não está mais disponível.",
+    "recompensa nao encontrada": "Recompensa não encontrada.",
+    "quantidade invalida": "Quantidade inválida.",
+    "promocao esgotada": "A promoção terminou. O desconto não está mais disponível.",
+    "nao autenticado": "Sessão expirada. Entre novamente para continuar.",
+  };
+  for (const [chave, texto] of Object.entries(mapa)) {
+    if (mensagem?.includes(chave)) return texto;
+  }
+  // Erro de infraestrutura (função ausente, rede) não ganha a mensagem crua do
+  // Postgres na tela.
+  if (!mensagem) return "Não foi possível concluir o resgate.";
+  return /function .* does not exist|failed to fetch|network/i.test(mensagem)
+    ? "Não foi possível concluir o resgate."
+    : mensagem;
+}
+
+/** Auditoria e notificação da compra. */
+async function registrarEfeitosDaCompra(
+  userId: string,
+  rewardId: string,
+  purchaseId: string,
+  totalCoins: number,
+  quantity: number,
+  nomeConhecido?: string,
+): Promise<void> {
+  let nome = nomeConhecido;
+  if (!nome) {
+    const { data: reward } = await supabase
+      .from("shop_rewards")
+      .select("name")
+      .eq("id", rewardId)
+      .maybeSingle();
+    nome = (reward as { name?: string } | null)?.name ?? "Recompensa";
+  }
+
+  try {
+    await auditService.log({
+      user_id: userId,
+      action: "coins_spent",
+      entity_type: "shop_purchase",
+      entity_id: purchaseId,
+      new_data: { reward_name: nome, quantity, total_coins: totalCoins },
+    });
+  } catch (e) {
+    logger.apiError("Failed to audit purchase", e, "shopService");
+  }
+
+  try {
+    await notificationsService.create({
+      user_id: userId,
+      type: "achievement",
+      title: "🛍️ Compra Realizada!",
+      message: `Você resgatou: ${nome}`,
+      data: { purchase_id: purchaseId, reward_id: rewardId, reward_name: nome, total_coins: totalCoins },
+    });
+  } catch (e) {
+    logger.apiError("Failed to create purchase notification", e, "shopService");
+  }
+}
+
 
 export type RewardCategory = "product" | "benefit" | "experience";
 export type RewardRarity = "common" | "rare" | "epic" | "legendary";
@@ -23,6 +90,7 @@ export interface ShopPromotion {
   created_at: string;
   updated_at: string;
   reward?: ShopReward;
+  request_id?: string | null;
 }
 
 export interface ShopReward {
@@ -62,10 +130,21 @@ export interface ShopPurchase {
 }
 
 // Input types for mutations (without auto-generated fields)
+export interface PurchaseResult {
+  purchase: ShopPurchase;
+  /** true quando o servidor reconheceu a chave de idempotencia e nao cobrou de novo. */
+  alreadyProcessed: boolean;
+}
+
 export type CreateRewardInput = Omit<ShopReward, "id" | "created_at" | "updated_at">;
 export type UpdateRewardInput = Partial<CreateRewardInput>;
 
-export type CreatePromotionInput = Omit<ShopPromotion, "id" | "created_at" | "updated_at" | "current_claims" | "reward">;
+// Colunas reais de shop_promotions: o tipo gerado do banco rejeita chaves extras.
+type PromotionColumns = Pick<
+  PromotionQueryResult,
+  "reward_id" | "title" | "description" | "discount_percent" | "discount_coins" | "starts_at" | "ends_at" | "is_active" | "max_claims"
+>;
+export type CreatePromotionInput = PromotionColumns;
 export type UpdatePromotionInput = Partial<Omit<CreatePromotionInput, "reward_id">>;
 
 // Query result types for supabase joins
@@ -105,12 +184,15 @@ export const shopService = {
   },
 
   // Get user's purchases
-  async getUserPurchases(userId: string): Promise<ShopPurchase[]> {
+  // Limite + colunas explicitas (etapa 132): o historico crescia sem teto e
+  // `reward:*` repetia todas as colunas da recompensa em cada linha.
+  async getUserPurchases(userId: string, limite = 50): Promise<ShopPurchase[]> {
     const { data, error } = await supabase
       .from("shop_purchases")
-      .select("*, reward:shop_rewards(*)")
+      .select("id, user_id, reward_id, status, quantity, total_coins, created_at, reward:shop_rewards(id, name, image_url, price_coins, category)")
       .eq("user_id", userId)
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(limite);
 
     if (error) throw error;
     return (data || []).map((row) => {
@@ -126,99 +208,51 @@ export const shopService = {
   async purchaseReward(
     userId: string,
     rewardId: string,
-    quantity: number = 1
-  ): Promise<ShopPurchase> {
-    // Get reward details
-    const { data: reward, error: rewardError } = await supabase
-      .from("shop_rewards")
-      .select("*")
-      .eq("id", rewardId)
-      .maybeSingle();
+    quantity: number = 1,
+    requestId?: string
+  ): Promise<PurchaseResult> {
+    // Uma transacao no banco decide preco, promocao, estoque, debito e
+    // registro da compra (supabase/migrations/20261232000000). O cliente manda
+    // so a recompensa e a quantidade: preco nunca vem daqui.
+    // request_id e a chave de idempotencia: repetir a mesma operacao devolve a
+    // compra original em vez de cobrar duas vezes.
+     
+    const { data: viaRpc, error: erroRpc } = await supabase.rpc("purchase_shop_reward", {
+      p_reward_id: rewardId,
+      p_quantity: quantity,
+      p_request_id: requestId ?? null,
+    });
 
-    if (rewardError || !reward) throw new Error("Recompensa não encontrada");
-    
-    const typedReward = reward as ShopReward;
+    if (!erroRpc) {
+      const resultado = (Array.isArray(viaRpc) ? viaRpc[0] : viaRpc) as
+        | { purchase_id: string; total_coins: number; already_processed?: boolean }
+        | undefined;
+      if (!resultado?.purchase_id) throw new Error("Não foi possível registrar o resgate.");
 
-    // Check stock
-    if (typedReward.stock !== null && typedReward.stock < quantity) {
-      throw new Error("Estoque insuficiente");
-    }
+      const { data: compra } = await supabase
+        .from("shop_purchases")
+        .select("*")
+        .eq("id", resultado.purchase_id)
+        .maybeSingle();
 
-    // Get user's coins
-    const profile = await profilesService.getById(userId);
-    if (!profile) throw new Error("Perfil não encontrado");
-
-    const totalCost = typedReward.price_coins * quantity;
-    if (profile.coins < totalCost) {
-      throw new Error("Moedas insuficientes");
-    }
-
-    // Deduct coins
-    await supabase
-      .from("profiles")
-      .update({ coins: profile.coins - totalCost })
-      .eq("id", userId);
-
-    // Update stock if limited
-    if (typedReward.stock !== null) {
-      await supabase
-        .from("shop_rewards")
-        .update({ stock: typedReward.stock - quantity })
-        .eq("id", rewardId);
-    }
-
-    // Create purchase record
-    const { data: purchase, error: purchaseError } = await supabase
-      .from("shop_purchases")
-      .insert({
+      const alreadyProcessed = resultado.already_processed === true;
+      // Operacao repetida: a auditoria e a notificacao ja foram feitas na primeira vez.
+      if (!alreadyProcessed) {
+        await registrarEfeitosDaCompra(userId, rewardId, resultado.purchase_id, resultado.total_coins, quantity);
+      }
+      const purchase = (compra ?? {
+        id: resultado.purchase_id,
         user_id: userId,
         reward_id: rewardId,
         quantity,
-        total_coins: totalCost,
-      })
-      .select()
-      .maybeSingle();
-
-    if (purchaseError) throw purchaseError;
-    if (!purchase) throw new Error("Failed to create purchase record");
-
-    // Log audit
-    try {
-      await auditService.log({
-        user_id: userId,
-        action: "coins_spent",
-        entity_type: "shop_purchase",
-        entity_id: purchase.id,
-        new_data: {
-          reward_name: typedReward.name,
-          quantity,
-          total_coins: totalCost,
-        },
-      });
-    } catch (e) {
-      logger.apiError("Failed to audit purchase", e, "shopService");
+        total_coins: resultado.total_coins,
+        status: "pending",
+      }) as ShopPurchase;
+      return { purchase, alreadyProcessed };
     }
 
-    // Send notification
-    try {
-      await notificationsService.create({
-        user_id: userId,
-        type: "achievement",
-        title: "🛍️ Compra Realizada!",
-        message: `Você resgatou: ${typedReward.name}`,
-        data: {
-          reward_id: rewardId,
-          reward_name: typedReward.name,
-          total_coins: totalCost,
-        },
-      });
-    } catch (e) {
-      logger.apiError("Failed to create purchase notification", e, "shopService");
-    }
-
-    return purchase as ShopPurchase;
+    throw new Error(traduzErroDeCompra(erroRpc.message));
   },
-
   // Get rarity config
   getRarityConfig(rarity: RewardRarity) {
     const configs = {
@@ -245,10 +279,10 @@ export const shopService = {
       },
       legendary: {
         label: "Lendário",
-        color: "bg-amber-500",
-        textColor: "text-amber-500",
-        borderColor: "border-amber-500",
-        bgGlow: "shadow-amber-500/40",
+        color: "bg-warning/10",
+        textColor: "text-warning-strong",
+        borderColor: "border-warning/40",
+        bgGlow: "shadow-warning/40",
       },
     };
     return configs[rarity];
@@ -288,7 +322,7 @@ export const shopService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Failed to create reward");
+    if (!data) throw new Error("Não foi possível criar a recompensa.");
     return data as ShopReward;
   },
 
@@ -305,7 +339,7 @@ export const shopService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Reward not found");
+    if (!data) throw new Error("Recompensa não encontrada.");
     return data as ShopReward;
   },
 
@@ -320,69 +354,28 @@ export const shopService = {
   },
 
   // Get all purchases (admin) with user profiles
-  async getAllPurchasesAdmin(): Promise<(ShopPurchase & { profile?: { display_name: string; email: string } })[]> {
+    async getAllPurchasesAdmin(limite = 50): Promise<(ShopPurchase & { profile?: { display_name: string; email: string | null } })[]> {
     const { data, error } = await supabase
       .from("shop_purchases")
-      .select("*, reward:shop_rewards(*), profile:profiles(display_name, email)")
-      .order("created_at", { ascending: false });
+        .select("id, user_id, reward_id, status, quantity, total_coins, notes, created_at, requires_dual_approval, first_approver_id, risk_level, risk_score, reward:shop_rewards(id, name, image_url, price_coins, category), profile:profiles(display_name)")
+      .order("created_at", { ascending: false })
+      .limit(limite);
 
     if (error) throw error;
+
+      // E-mail nao esta mais no SELECT de `profiles` (LGPD): vem da RPC de gestao.
+      const { data: directory } = await supabase.rpc("admin_profile_directory");
+      const emailById = new Map((directory ?? []).map((entry) => [entry.id, entry.email]));
+
     return (data || []).map((p: unknown) => {
-      const purchase = p as PurchaseQueryResult & { profile?: { display_name: string; email: string } };
+        const purchase = p as PurchaseQueryResult & { profile?: { display_name: string; email: string | null } };
+        const email = emailById.get(purchase.user_id) ?? null;
       return {
         ...purchase,
         reward: purchase.reward as ShopReward,
-        profile: purchase.profile,
+          profile: purchase.profile ? { ...purchase.profile, email } : undefined,
       };
     });
-  },
-
-  // Update purchase status
-  async updatePurchaseStatus(
-    purchaseId: string,
-    status: PurchaseStatus,
-    processedBy: string,
-    notes?: string
-  ): Promise<void> {
-    const { error } = await supabase
-      .from("shop_purchases")
-      .update({
-        status,
-        processed_by: processedBy,
-        processed_at: new Date().toISOString(),
-        notes: notes || null,
-      })
-      .eq("id", purchaseId);
-
-    if (error) throw error;
-
-    // Get purchase details for notification
-    const { data: purchase } = await supabase
-      .from("shop_purchases")
-      .select("user_id, reward:shop_rewards(name)")
-      .eq("id", purchaseId)
-      .maybeSingle();
-
-    if (purchase) {
-      const statusLabels: Record<PurchaseStatus, string> = {
-        pending: "Pendente",
-        approved: "Aprovado",
-        delivered: "Entregue",
-        cancelled: "Cancelado",
-      };
-
-      try {
-        await notificationsService.create({
-          user_id: purchase.user_id,
-          type: "info",
-          title: "📦 Atualização do Pedido",
-          message: `Seu pedido de "${(purchase.reward as { name?: string })?.name || 'item'}" foi atualizado para: ${statusLabels[status]}`,
-          data: { purchase_id: purchaseId, status },
-        });
-      } catch (e) {
-        logger.apiError("Failed to notify user", e, "shopService");
-      }
-    }
   },
 
   // ========== PROMOTIONS FUNCTIONS ==========
@@ -430,7 +423,7 @@ export const shopService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Failed to create promotion");
+    if (!data) throw new Error("Não foi possível criar a promoção.");
     return data as ShopPromotion;
   },
 
@@ -447,7 +440,7 @@ export const shopService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Promotion not found");
+    if (!data) throw new Error("Promoção não encontrada.");
     return data as ShopPromotion;
   },
 

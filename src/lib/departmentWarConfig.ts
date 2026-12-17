@@ -1,6 +1,6 @@
 /**
  * Motor puro de validacao e projecao economica da configuracao de uma
- * "Guerra de Departamentos".
+ * "Guerra de departamentos".
  *
  * Por que existe: a criacao de uma guerra e um ato economico. Uma configuracao
  * errada (pool alto + teto por membro alto + muitos departamentos premiados)
@@ -194,6 +194,28 @@ export function normalizeWarDraft(
     per_member_coins_cap: clamp(toInt(source.per_member_coins_cap, 0), 0, 1_000_000),
     metrics,
     departments,
+  };
+}
+
+/**
+ * Reaproveita a duracao de um rascunho copiado e desloca o inicio para depois
+ * do termino original — uma copia identica nasceria com o periodo ja vencido.
+ */
+export function renewWarWindow(draft: WarConfigDraft, now: Date = new Date()): WarConfigDraft {
+  const inicioOriginal = parseDate(draft.starts_at);
+  const fimOriginal = parseDate(draft.ends_at);
+  if (inicioOriginal === null || fimOriginal === null) return draft;
+
+  const duracao = Math.max(fimOriginal - inicioOriginal, WAR_LIMITS.MIN_DURATION_MS);
+  const amanha = new Date(now.getTime());
+  amanha.setHours(0, 0, 0, 0);
+  amanha.setDate(amanha.getDate() + 1);
+
+  const inicio = Math.max(amanha.getTime(), fimOriginal);
+  return {
+    ...draft,
+    starts_at: new Date(inicio).toISOString(),
+    ends_at: new Date(inicio + duracao).toISOString(),
   };
 }
 

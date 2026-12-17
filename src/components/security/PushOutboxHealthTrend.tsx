@@ -109,7 +109,7 @@ export function PushOutboxHealthTrend() {
           </p>
         ) : (
           <ResponsiveContainer width="100%" height={240}>
-            <AreaChart data={rows} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
+            <AreaChart accessibilityLayer data={rows} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="pushScoreFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.35} />
@@ -117,8 +117,8 @@ export function PushOutboxHealthTrend() {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-              <XAxis dataKey="label" tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" />
-              <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" />
+              <XAxis dataKey="label" tick={{ fontSize: 12 }} stroke="hsl(var(--muted-foreground))" />
+              <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} stroke="hsl(var(--muted-foreground))" />
               <Tooltip
                 contentStyle={{
                   background: "hsl(var(--card))",

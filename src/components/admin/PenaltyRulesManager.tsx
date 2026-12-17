@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Plus, Edit, AlertTriangle, Clock, RotateCcw, XCircle, CheckCircle2 } from "lucide-react";
+import { Plus, Edit, AlertTriangle, Clock, RotateCcw, XCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { usePenaltyRules, useUpdatePenaltyRule, useCreatePenaltyRule, useTaskPenalties } from "@/hooks/usePositions";
 import { PenaltyRule } from "@/services/positionsService";
@@ -40,9 +40,9 @@ export const PenaltyRulesManager = () => {
   });
 
   const penaltyTypeIcons: Record<string, React.ReactNode> = {
-    late: <Clock className="h-4 w-4 text-yellow-500" />,
-    rework: <RotateCcw className="h-4 w-4 text-orange-500" />,
-    incomplete: <XCircle className="h-4 w-4 text-red-500" />,
+    late: <Clock className="h-4 w-4 text-warning-strong" />,
+    rework: <RotateCcw className="h-4 w-4 text-warning-strong" />,
+    incomplete: <XCircle className="h-4 w-4 text-destructive" />,
     quality: <AlertTriangle className="h-4 w-4 text-purple-500" />
   };
 
@@ -127,7 +127,7 @@ export const PenaltyRulesManager = () => {
                 <AlertTriangle className="h-6 w-6 text-destructive" />
               </div>
               <div>
-                <CardTitle>Regras de Penalidade</CardTitle>
+                <CardTitle>Regras de penalidade</CardTitle>
                 <CardDescription>
                   Configure as regras automáticas de penalização por atraso, retrabalho e qualidade
                 </CardDescription>
@@ -137,37 +137,37 @@ export const PenaltyRulesManager = () => {
               <DialogTrigger asChild>
                 <Button onClick={() => { setEditingRule(null); resetForm(); }}>
                   <Plus className="h-4 w-4 mr-2" />
-                  Nova Regra
+                  Nova regra
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-2xl">
                 <DialogHeader>
-                  <DialogTitle>{editingRule ? "Editar Regra" : "Nova Regra de Penalidade"}</DialogTitle>
+                  <DialogTitle>{editingRule ? "Editar Regra" : "Nova regra de Penalidade"}</DialogTitle>
                   <DialogDescription>
                     Configure quando e quanto será penalizado automaticamente
                   </DialogDescription>
                 </DialogHeader>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="col-span-2">
-                    <Label>Nome da Regra *</Label>
-                    <Input 
+                    <Label htmlFor="penalty-rules-manager-1">Nome da Regra *</Label>
+                    <Input id="penalty-rules-manager-1" 
                       value={form.name} 
                       onChange={(e) => setForm({ ...form, name: e.target.value })} 
-                      placeholder="Ex: Atraso Leve (até 24h)"
+                      placeholder="Ex: atraso Leve (até 24h)"
                     />
                   </div>
                   <div className="col-span-2">
-                    <Label>Descrição</Label>
-                    <Textarea 
+                    <Label htmlFor="penalty-rules-manager-2">Descrição</Label>
+                    <Textarea id="penalty-rules-manager-2" 
                       value={form.description} 
                       onChange={(e) => setForm({ ...form, description: e.target.value })} 
                       placeholder="Quando essa regra se aplica..."
                     />
                   </div>
                   <div>
-                    <Label>Tipo de Penalidade</Label>
+                    <Label htmlFor="penalty-rules-manager-3">Tipo de penalidade</Label>
                     <Select value={form.penalty_type} onValueChange={(v) => setForm({ ...form, penalty_type: v })}>
-                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectTrigger id="penalty-rules-manager-3"><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="late">Atraso</SelectItem>
                         <SelectItem value="rework">Retrabalho</SelectItem>
@@ -177,40 +177,40 @@ export const PenaltyRulesManager = () => {
                     </Select>
                   </div>
                   <div>
-                    <Label>Condição de Disparo *</Label>
-                    <Input 
+                    <Label htmlFor="penalty-rules-manager-4">Condição de Disparo *</Label>
+                    <Input id="penalty-rules-manager-4" 
                       value={form.trigger_condition} 
                       onChange={(e) => setForm({ ...form, trigger_condition: e.target.value })} 
-                      placeholder="Ex: late_hours > 24"
+                      placeholder="Ex.: horas de atraso > 24"
                     />
                   </div>
                   <div>
-                    <Label>Penalidade XP (%)</Label>
-                    <Input 
+                    <Label htmlFor="penalty-rules-manager-5">Penalidade XP (%)</Label>
+                    <Input id="penalty-rules-manager-5" 
                       type="number" 
                       value={form.xp_penalty_percent} 
                       onChange={(e) => setForm({ ...form, xp_penalty_percent: parseInt(e.target.value) || 0 })} 
                     />
                   </div>
                   <div>
-                    <Label>Penalidade XP (fixo)</Label>
-                    <Input 
+                    <Label htmlFor="penalty-rules-manager-6">Penalidade XP (fixo)</Label>
+                    <Input id="penalty-rules-manager-6" 
                       type="number" 
                       value={form.xp_penalty_fixed} 
                       onChange={(e) => setForm({ ...form, xp_penalty_fixed: parseInt(e.target.value) || 0 })} 
                     />
                   </div>
                   <div>
-                    <Label>Penalidade Moedas (%)</Label>
-                    <Input 
+                    <Label htmlFor="penalty-rules-manager-7">Penalidade Moedas (%)</Label>
+                    <Input id="penalty-rules-manager-7" 
                       type="number" 
                       value={form.coin_penalty_percent} 
                       onChange={(e) => setForm({ ...form, coin_penalty_percent: parseInt(e.target.value) || 0 })} 
                     />
                   </div>
                   <div>
-                    <Label>Penalidade Moedas (fixo)</Label>
-                    <Input 
+                    <Label htmlFor="penalty-rules-manager-8">Penalidade Moedas (fixo)</Label>
+                    <Input id="penalty-rules-manager-8" 
                       type="number" 
                       value={form.coin_penalty_fixed} 
                       onChange={(e) => setForm({ ...form, coin_penalty_fixed: parseInt(e.target.value) || 0 })} 
@@ -221,12 +221,12 @@ export const PenaltyRulesManager = () => {
                       checked={form.is_escalating} 
                       onCheckedChange={(c) => setForm({ ...form, is_escalating: c })} 
                     />
-                    <Label>Escalonamento (aumenta com reincidência)</Label>
+                    <span className="text-sm font-medium leading-none">Escalonamento (aumenta com reincidência)</span>
                   </div>
                   {form.is_escalating && (
                     <div>
-                      <Label>Multiplicador</Label>
-                      <Input 
+                      <Label htmlFor="penalty-rules-manager-9">Multiplicador</Label>
+                      <Input id="penalty-rules-manager-9" 
                         type="number" 
                         step="0.1"
                         value={form.escalation_multiplier} 
@@ -239,7 +239,7 @@ export const PenaltyRulesManager = () => {
                       checked={form.is_active} 
                       onCheckedChange={(c) => setForm({ ...form, is_active: c })} 
                     />
-                    <Label>Regra ativa</Label>
+                    <span className="text-sm font-medium leading-none">Regra ativa</span>
                   </div>
                 </div>
                 <DialogFooter>
@@ -288,7 +288,7 @@ export const PenaltyRulesManager = () => {
                         checked={rule.is_active} 
                         onCheckedChange={() => toggleRuleActive(rule)}
                       />
-                      <Button variant="ghost" size="icon" onClick={() => openEditDialog(rule)}>
+                      <Button variant="ghost" size="icon" aria-label={`Editar regra ${rule.name}`} onClick={() => openEditDialog(rule)}>
                         <Edit className="h-4 w-4" />
                       </Button>
                     </div>
@@ -303,7 +303,7 @@ export const PenaltyRulesManager = () => {
       {/* Penalidades Recentes */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Penalidades Recentes</CardTitle>
+          <CardTitle className="text-lg">Penalidades recentes</CardTitle>
           <CardDescription>Últimas penalidades aplicadas no sistema</CardDescription>
         </CardHeader>
         <CardContent>
@@ -313,7 +313,7 @@ export const PenaltyRulesManager = () => {
                 <TableRow>
                   <TableHead>Data</TableHead>
                   <TableHead>Tipo</TableHead>
-                  <TableHead>XP Deduzido</TableHead>
+                  <TableHead>XP deduzido</TableHead>
                   <TableHead>Motivo</TableHead>
                 </TableRow>
               </TableHeader>
@@ -329,7 +329,7 @@ export const PenaltyRulesManager = () => {
                         {penaltyTypeLabels[penalty.penalty_type] || penalty.penalty_type}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-red-400 font-medium">
+                    <TableCell className="text-destructive font-medium">
                       -{penalty.xp_deducted} XP
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground max-w-[200px] truncate">

@@ -54,7 +54,7 @@ function Stat({ icon, label, value, hint, tone = "default" }: StatProps) {
       <p
         className={cn(
           "mt-2 text-2xl font-semibold tabular-nums",
-          tone === "warn" && "text-amber-600 dark:text-amber-400",
+          tone === "warn" && "text-warning-strong dark:text-warning-strong",
           tone === "danger" && "text-destructive",
         )}
       >
@@ -227,11 +227,11 @@ export function LuckyWheelPayoutTrend() {
 
         <div className="h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+            <LineChart accessibilityLayer data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
               <CartesianGrid strokeDasharray="3 3" className="stroke-border/50" />
-              <XAxis dataKey="date" tick={{ fontSize: 11 }} interval="preserveStartEnd" />
-              <YAxis yAxisId="left" tick={{ fontSize: 11 }} />
-              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11 }} />
+              <XAxis dataKey="date" tick={{ fontSize: 12 }} interval="preserveStartEnd" />
+              <YAxis yAxisId="left" tick={{ fontSize: 12 }} />
+              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} />
               <Tooltip
                 contentStyle={{
                   background: "hsl(var(--card))",

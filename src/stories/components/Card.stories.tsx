@@ -62,7 +62,8 @@ export const QuestCard: Story = {
             <span className="text-muted-foreground">Progresso</span>
             <span className="font-medium">2/3</span>
           </div>
-          <Progress value={66} className="h-2" />
+          <Progress
+            aria-label="Exemplo de progresso do card" value={66} className="h-2" />
         </div>
         <div className="flex gap-4 mt-4">
           <div className="flex items-center gap-1 text-sm">
@@ -85,7 +86,7 @@ export const AchievementCard: Story = {
   render: () => (
     <Card className="w-[350px] border-rank-gold/30 bg-gradient-to-br from-card to-rank-gold/10">
       <CardHeader className="text-center pb-2">
-        <div className="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-rank-gold to-amber-400 flex items-center justify-center mb-2">
+        <div className="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-rank-gold to-warning/10 flex items-center justify-center mb-2">
           <Trophy className="h-8 w-8 text-background" />
         </div>
         <Badge className="mx-auto bg-rank-gold/20 text-rank-gold border-rank-gold/30">

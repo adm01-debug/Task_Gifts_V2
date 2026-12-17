@@ -58,7 +58,7 @@ export const QuestCard: StoryObj = {
               </div>
             </div>
           </div>
-          <Button variant="ghost" size="icon">
+          <Button variant="ghost" size="icon" aria-label="Mais opções">
             <MoreHorizontal className="w-4 h-4" />
           </Button>
         </div>
@@ -72,7 +72,8 @@ export const QuestCard: StoryObj = {
             <span>Progresso</span>
             <span className="font-medium">75%</span>
           </div>
-          <Progress value={75} className="h-2" />
+          <Progress
+            aria-label="Exemplo de progresso do card" value={75} className="h-2" />
         </div>
         <div className="flex items-center gap-4 pt-2">
           <div className="flex items-center gap-1 text-xp">
@@ -142,7 +143,7 @@ export const StatsCard: StoryObj = {
         <CardContent className="pt-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-muted-foreground">XP Total</p>
+              <p className="text-sm text-muted-foreground">XP total</p>
               <p className="text-3xl font-bold text-xp">12,450</p>
               <p className="text-xs text-xp/80 mt-1">+350 esta semana</p>
             </div>
@@ -214,7 +215,7 @@ export const SocialCard: StoryObj = {
             <Trophy className="w-5 h-5 text-white" />
           </div>
           <div>
-            <p className="font-medium text-sm">Conquista Desbloqueada</p>
+            <p className="font-medium text-sm">Conquista desbloqueada</p>
             <p className="text-xs text-muted-foreground">Líder Nato</p>
           </div>
         </div>
@@ -229,7 +230,7 @@ export const SocialCard: StoryObj = {
             <MessageCircle className="w-4 h-4" />
             <span>8</span>
           </Button>
-          <Button variant="ghost" size="sm" className="gap-2 ml-auto">
+          <Button variant="ghost" size="sm" aria-label="Compartilhar" className="gap-2 ml-auto">
             <Share className="w-4 h-4" />
           </Button>
         </div>
@@ -242,7 +243,7 @@ export const CompactCard: StoryObj = {
   render: () => (
     <div className="space-y-2 max-w-md">
       {[
-        { icon: Trophy, title: 'Primeira Vitória', xp: 50, color: 'text-yellow-500' },
+        { icon: Trophy, title: 'Primeira Vitória', xp: 50, color: 'text-warning-strong' },
         { icon: Star, title: 'Colecionador', xp: 100, color: 'text-purple-500' },
         { icon: Zap, title: 'Velocista', xp: 75, color: 'text-blue-500' },
       ].map((item, i) => (

@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface Goal {
   id: string;
@@ -48,14 +49,14 @@ export interface GoalUpdate {
 
 export interface GoalInsert {
   title: string;
-  description?: string;
+  description?: string | null;
   goal_type?: 'personal' | 'team' | 'company';
   priority?: 'low' | 'medium' | 'high' | 'critical';
   status?: 'draft' | 'active' | 'completed' | 'cancelled';
   progress_percent?: number;
   start_date?: string;
-  due_date?: string;
-  department_id?: string;
+  due_date?: string | null;
+  department_id?: string | null;
   xp_reward?: number;
   coin_reward?: number;
 }
@@ -72,8 +73,8 @@ export interface KeyResultInsert {
 
 export const goalsService = {
   async getMyGoals(): Promise<Goal[]> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    const user = await usuarioDaSessao();
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("goals")
@@ -133,8 +134,8 @@ export const goalsService = {
   },
 
   async createGoal(goal: GoalInsert): Promise<Goal> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    const user = await usuarioDaSessao();
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     const { data, error } = await supabase
       .from("goals")
@@ -143,7 +144,7 @@ export const goalsService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Failed to create goal");
+    if (!data) throw new Error("Não foi possível criar a meta.");
     return data as Goal;
   },
 
@@ -156,7 +157,7 @@ export const goalsService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Goal not found");
+    if (!data) throw new Error("Meta não encontrada.");
     return data as Goal;
   },
 
@@ -177,13 +178,13 @@ export const goalsService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Failed to create key result");
+    if (!data) throw new Error("Não foi possível criar o resultado-chave.");
     return data as KeyResult;
   },
 
   async updateKeyResult(krId: string, currentValue: number, note?: string): Promise<KeyResult> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    const user = await usuarioDaSessao();
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     // Get previous value
     const { data: kr } = await supabase
@@ -201,7 +202,7 @@ export const goalsService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Key result not found");
+    if (!data) throw new Error("Resultado-chave não encontrado.");
 
     // Log update
     if (kr) {

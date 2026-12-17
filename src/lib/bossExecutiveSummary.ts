@@ -1,5 +1,5 @@
 /**
- * Motor puro do **Painel Executivo do Chefão** (visão de chefia).
+ * Motor puro do **Painel executivo do Chefão** (visão de chefia).
  *
  * Objetivo: entregar, em um único cálculo determinístico, o resumo que a
  * liderança precisa para decidir em menos de 30 segundos — tendência do
@@ -154,7 +154,7 @@ export function buildBossExecutiveSummary(
   const rows = goals.rows.map(toRow);
 
   // O agregado global é recalculado a partir das MESMAS batalhas concluídas na
-  // janela, garantindo coerência com o Hall da Fama.
+  // janela, garantindo coerência com o Hall da fama.
   const list = Array.isArray(battles) ? battles : [];
   const concludedIn = (fromMs: number, toMs: number) =>
     list.filter((battle) =>

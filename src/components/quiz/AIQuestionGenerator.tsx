@@ -7,11 +7,13 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
-import { Sparkles, Loader2, Check, BookOpen, AlertCircle } from "lucide-react";
+import { Sparkles, Check, BookOpen, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { logger } from "@/services/loggingService";
 import { invokeEdgeSafe } from "@/lib/requestId";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 interface GeneratedQuestion {
   question: string;
@@ -131,10 +133,10 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
       <CardContent className="space-y-6">
         <div className="grid gap-4 md:grid-cols-3">
           <div className="space-y-2">
-            <Label>Trilha de Aprendizado</Label>
+            <Label htmlFor="a-i-question-generator-1">Trilha de aprendizado</Label>
             <Select value={selectedTrail} onValueChange={setSelectedTrail}>
-              <SelectTrigger>
-                <SelectValue placeholder={trailsLoading ? "Carregando..." : "Selecione uma trilha"} />
+              <SelectTrigger id="a-i-question-generator-1">
+                <SelectValue placeholder={trailsLoading ? "Carregando…" : "Selecione uma trilha"} />
               </SelectTrigger>
               <SelectContent>
                 {trails?.map((trail) => (
@@ -150,20 +152,20 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
           </div>
 
           <div className="space-y-2">
-            <Label>Tipo de Quiz</Label>
+            <Label htmlFor="a-i-question-generator-2">Tipo de quiz</Label>
             <Select value={quizType} onValueChange={setQuizType}>
-              <SelectTrigger>
+              <SelectTrigger id="a-i-question-generator-2">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="magic_cards">🎴 Cartas Mágicas</SelectItem>
-                <SelectItem value="millionaire">💰 Show do Milhão</SelectItem>
+                <SelectItem value="magic_cards">🎴 Cartas mágicas</SelectItem>
+                <SelectItem value="millionaire">💰 Show do milhão</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-2">
-            <Label>Quantidade: {questionCount}</Label>
+            <span className="text-sm font-medium leading-none">Quantidade: {questionCount}</span>
             <Slider
               value={[questionCount]}
               onValueChange={([v]) => setQuestionCount(v)}
@@ -191,13 +193,13 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
         >
           {isGenerating ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Spinner className="h-4 w-4" />
               Gerando perguntas...
             </>
           ) : (
             <>
               <Sparkles className="mr-2 h-4 w-4" />
-              Gerar Perguntas
+              Gerar perguntas
             </>
           )}
         </Button>
@@ -216,7 +218,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
                 </h4>
                 <Button onClick={handleSaveAll} disabled={isSaving}>
                   {isSaving ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Spinner className="h-4 w-4" />
                   ) : (
                     <Check className="mr-2 h-4 w-4" />
                   )}
@@ -244,9 +246,9 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
                       </div>
                       <span className={`
                         text-xs px-2 py-0.5 rounded-full shrink-0
-                        ${q.difficulty === 'easy' ? 'bg-green-500/20 text-green-500' : ''}
-                        ${q.difficulty === 'medium' ? 'bg-yellow-500/20 text-yellow-500' : ''}
-                        ${q.difficulty === 'hard' ? 'bg-red-500/20 text-red-500' : ''}
+                        ${q.difficulty === 'easy' ? 'bg-success/10 text-success' : ''}
+                        ${q.difficulty === 'medium' ? 'bg-warning/10 text-warning-strong' : ''}
+                        ${q.difficulty === 'hard' ? 'bg-destructive/10 text-destructive' : ''}
                       `}>
                         {q.difficulty}
                       </span>
@@ -255,7 +257,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
                       {q.options.map((opt, optIdx) => (
                         <div
                           key={optIdx}
-                          className={`flex items-center gap-1 ${opt.is_correct ? 'text-green-500 font-medium' : ''}`}
+                          className={`flex items-center gap-1 ${opt.is_correct ? 'text-success font-medium' : ''}`}
                         >
                           {opt.is_correct && <Check className="h-3 w-3" />}
                           {opt.text}
@@ -272,7 +274,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
         {!selectedTrail && trails?.length === 0 && (
           <div role="alert" className="flex items-center gap-2 p-3 rounded-lg bg-destructive/10 text-destructive">
             <AlertCircle className="h-4 w-4" />
-            <span className="text-sm">Nenhuma trilha publicada encontrada</span>
+            <span className="text-sm">Nenhuma trilha publicada. Publique uma trilha para gerar perguntas a partir dela.</span>
           </div>
         )}
       </CardContent>

@@ -1,16 +1,17 @@
-import { memo, ReactNode, useRef } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { memo, ReactNode, useCallback, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ChevronLeft, LucideIcon } from "lucide-react";
+import { ChevronLeft, LucideIcon } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useScrollHeader } from "@/hooks/useScrollHeader";
 import { useSwipeBack } from "@/hooks/useSwipeBack";
-import { useViewTransition } from "@/hooks/useViewTransition";
 import { PullToRefresh } from "./PullToRefresh";
+import { MobileHidingHeader } from "./MobileHidingHeader";
 import { useHapticFeedback } from "@/hooks/useHaptics";
-import { MobileBottomNav } from "./MobileBottomNav";
-import { ScrollToTopFAB } from "./ScrollToTopFAB";
+import { useSmartBack } from "@/hooks/useNavigationHelpers";
+import { BackLink } from "@/components/navigation/BackLink";
 
 interface MobilePageLayoutProps {
   children: ReactNode;
@@ -20,14 +21,12 @@ interface MobilePageLayoutProps {
   headerGradient?: string;
   /** Show back button (default: true) */
   showBackButton?: boolean;
-  /** Custom back path (default: navigate(-1)) */
+  /** Fallback quando nao ha historico interno (deep link); padrao "/" */
   backPath?: string;
   /** Right side actions */
   headerActions?: ReactNode;
   /** Additional className for main content */
   className?: string;
-  /** Hide bottom navigation */
-  hideBottomNav?: boolean;
   /** Subtitle text */
   subtitle?: string;
   /** Enable swipe-back gesture */
@@ -47,29 +46,32 @@ export const MobilePageLayout = memo(function MobilePageLayout({
   backPath,
   headerActions,
   className,
-  hideBottomNav = false,
   subtitle,
   enableSwipeBack = true,
 }: MobilePageLayoutProps) {
-  const navigate = useNavigate();
-  const navigateWithTransition = useViewTransition();
-  const location = useLocation();
+  const _location = useLocation();
   const haptic = useHapticFeedback();
+  const queryClient = useQueryClient();
   const isMobile = useIsMobile();
   const isScrolled = useScrollHeader(10);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // Prefere o historico interno quando existe; backPath vira fallback para
+  // quem entrou direto (deep link/e-mail/push) e nao tem para onde voltar.
+  const { goBack } = useSmartBack(backPath ?? "/");
+
   const handleBack = () => {
     haptic.trigger("light");
-    if (backPath) {
-      navigateWithTransition(backPath);
-    } else {
-      navigateWithTransition(-1 as any);
-    }
+    goBack();
   };
 
+  const handleRefresh = useCallback(async () => {
+    haptic.trigger("success");
+    await queryClient.invalidateQueries({ refetchType: "active" });
+  }, [haptic, queryClient]);
+
   // Swipe-back gesture support
-  const { isSwiping, progress } = useSwipeBack({
+  const { containerRef: swipeRef, isSwiping, progress } = useSwipeBack({
     onNavigate: handleBack,
     disabled: !enableSwipeBack || !showBackButton,
   });
@@ -80,9 +82,15 @@ export const MobilePageLayout = memo(function MobilePageLayout({
   }
 
   return (
-    <div 
-      ref={containerRef}
-      className="min-h-screen bg-background pb-20"
+    <div
+      ref={(no) => {
+        // Dois refs no mesmo no: o local (usado pelo componente) e o do hook
+        // de swipe (que registra os listeners). So um deles era ligado antes,
+        // entao o hook nunca escutava nada.
+        containerRef.current = no;
+        swipeRef.current = no;
+      }}
+      className="min-h-dvh bg-background pb-[calc(5rem+env(safe-area-inset-bottom))]"
     >
       {/* Swipe back indicator */}
       <AnimatePresence>
@@ -106,32 +114,33 @@ export const MobilePageLayout = memo(function MobilePageLayout({
         />
       )}
 
-      {/* Sticky Header */}
-      <header
-        className={cn(
-          "sticky top-0 z-40 transition-all duration-300",
+      {/* Header fixo: esconde ao rolar para baixo e volta ao rolar para cima.
+          fixed (e nao sticky): a pagina pode renderizar MobileHeader (PageShell) e este
+          cabecalho; sticky com offset do outro nao funciona. */}
+      <MobileHidingHeader
+        position="fixed"
+        threshold={10}
+        surfaceClassName={cn(
           headerGradient || "bg-background/80 backdrop-blur-2xl border-b border-border/30 shadow-sm",
-          isScrolled && "shadow-md bg-background/95",
-          headerGradient && "text-white"
+          isScrolled && "shadow-md bg-background/95"
         )}
+        className={cn(headerGradient && "text-white")}
       >
         <div className="flex items-center justify-between h-16 px-4 gap-2">
           {/* Left: Back button */}
           <div className="flex items-center gap-3 flex-1 min-w-0">
             {showBackButton ? (
-              <motion.button
-                whileTap={{ scale: 0.9 }}
-                onClick={handleBack}
+              <BackLink
+                to={backPath ?? "/"}
+                compacto
+                onBack={handleBack}
                 className={cn(
-                  "flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-200",
-                  headerGradient 
-                    ? "bg-white/10 hover:bg-white/20 active:bg-white/30" 
+                  "flex-shrink-0 justify-center px-0 rounded-xl transition-all duration-200",
+                  headerGradient
+                    ? "bg-white/10 text-white hover:bg-white/20 active:bg-white/30"
                     : "bg-muted/50 hover:bg-muted active:bg-muted/80 border border-border/50"
                 )}
-                aria-label="Voltar"
-              >
-                <ArrowLeft className="w-5 h-5" />
-              </motion.button>
+              />
             ) : (
               <div className="w-10 flex-shrink-0" />
             )}
@@ -176,15 +185,14 @@ export const MobilePageLayout = memo(function MobilePageLayout({
             {headerActions}
           </div>
         </div>
-      </header>
+      </MobileHidingHeader>
 
       {/* Main Content with swipe transform and PullToRefresh */}
-      <PullToRefresh onRefresh={async () => {
-        haptic.trigger("success");
-        window.location.reload(); // Simple reload for now, but could be specific refresh
-      }}>
+      <PullToRefresh onRefresh={handleRefresh}>
         <motion.main 
-          className={cn("relative", className)}
+          // pt-16 (h-16 do header fixo): antes o conteudo da primeira tela
+          // ficava por baixo do cabecalho no mobile.
+          className={cn("relative pt-16", className)}
           style={{
             transform: isSwiping ? `translateX(${progress * 30}px)` : 'translateX(0)',
             transition: isSwiping ? 'none' : 'transform 0.2s ease-out'
@@ -194,11 +202,8 @@ export const MobilePageLayout = memo(function MobilePageLayout({
         </motion.main>
       </PullToRefresh>
 
-      {/* Bottom Navigation */}
-      {!hideBottomNav && <MobileBottomNav />}
-      
-      {/* Scroll to top FAB */}
-      <ScrollToTopFAB />
+      {/* Barra inferior e FAB vêm de MobileGlobalComponents (src/App.tsx:201),
+          montado uma única vez para todo o app. */}
     </div>
   );
 });

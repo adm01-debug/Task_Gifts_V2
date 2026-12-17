@@ -92,7 +92,7 @@ export function CreateApiKeyDialog({ onIssued }: CreateApiKeyDialogProps) {
               id="api-key-name"
               value={name}
               maxLength={80}
-              placeholder="Ex.: ERP Financeiro"
+              placeholder="Ex.: eRP Financeiro"
               onChange={(e) => setName(e.target.value)}
             />
           </div>

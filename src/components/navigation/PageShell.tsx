@@ -1,14 +1,20 @@
- import { memo, ReactNode, useEffect, useCallback } from "react";
- import { Sparkles } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
+ import { memo, ReactNode, useCallback, useEffect, useRef, useState } from "react";
+ import { useIsMobile } from "@/hooks/use-mobile";
+import { useLocation } from "react-router-dom";
+
+import { atualizarAnuncioDeRota } from "@/lib/anuncioDeRota";
+import { encontrarRota } from "@/lib/routes";
+import { PageTitleContext } from "@/lib/pageTitle";
 import { GlobalBreadcrumbs } from "./GlobalBreadcrumbs";
-import { DesktopBackButton } from "./DesktopBackButton";
+import { CopiarLink } from "./CopiarLink";
+import { BackLink } from "./BackLink";
 import { MobileHeader } from "../MobileHeader";
-import { PageTransition } from "./PageTransition";
-import { TopLoadingBar } from "./TopLoadingBar";
 import { cn } from "@/lib/utils";
-import { useScrollRestoration } from "@/hooks/useNavigationHelpers";
+import { mainNavItems } from "../mobile/MobileBottomNav";
+import { PageContainer } from "@/components/navigation/PageContainer";
+import { ScreenFeedback } from "./ScreenFeedback";
  import { PullToRefresh } from "../mobile/PullToRefresh";
+import { BotaoAtualizar } from "./BotaoAtualizar";
  import { useQueryClient } from "@tanstack/react-query";
  import { useHapticFeedback } from "@/hooks/useHaptics";
 
@@ -32,8 +38,13 @@ interface PageShellProps {
   hideBreadcrumbs?: boolean;
   /** Hide the entire header section */
   hideHeader?: boolean;
-  /** Custom header background gradient */
-  headerGradient?: string;
+  /** Voltar da propria tela (ex.: fechar um visualizador aberto por URL). */
+  onBack?: () => void;
+  /**
+   * `compact`: titulo menor e espaco vertical curto, para telas densas
+   * (tabelas e logs de admin) verem mais linhas.
+   */
+  density?: "default" | "compact";
 }
 
 /**
@@ -53,99 +64,168 @@ export const PageShell = memo(function PageShell({
    className,
    backFallback = "/",
    backPath,
+   onBack,
    hideBackButton = false,
    hideBreadcrumbs = false,
    hideHeader = false,
-   headerGradient,
+   density = "default",
  }: PageShellProps) {
+  // Desktop: ao rolar, o cabecalho encolhe para uma faixa de 56px com titulo e
+  // acoes; no topo volta ao tamanho cheio. A tabela ganha ~150px em 768px de
+  // altura. O observador acompanha uma seta invisivel de 64px no topo.
+  const [compacto, setCompacto] = useState(false);
+  const setaRef = useRef<HTMLDivElement | null>(null);
   const isMobile = useIsMobile();
-
-  // Apply scroll restoration to all pages using PageShell
-  useScrollRestoration();
-
-  // Focus management: scroll to top on mount for level 2+ pages
+  const location = useLocation();
+  // O titulo da tela alimenta a regiao viva de rota (leitor de tela sabe
+  // que a pagina mudou) assim que o PageShell monta.
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+    atualizarAnuncioDeRota(title);
+  }, [title]);
+  useEffect(() => {
+    const seta = setaRef.current;
+    if (!seta || isMobile || hideHeader || typeof IntersectionObserver === "undefined") return;
+    const observador = new IntersectionObserver(([entrada]) => setCompacto(!entrada.isIntersecting), { threshold: 0 });
+    observador.observe(seta);
+    return () => observador.disconnect();
+  }, [isMobile, hideHeader]);
+
+  // Fora das abas o MobileHeader ja mostra Voltar (mesma regra, mesmo manifesto).
+  const rotaComVoltarProprio = !mainNavItems.some((item) => item.path === location.pathname);
+  // Celular: o MobileHeader mostra a trilha (nome da secao acima, ou o rotulo
+  // da aba atual) em uma linha. E o unico lugar com navegacao em texto no topo.
+  const rotaAtual = encontrarRota(location.pathname)?.rota;
+  const contextoMobile = rotaAtual?.parent
+    ? encontrarRota(rotaAtual.parent)?.rota.label
+    : rotaAtual?.label;
+
+  // A rolagem (salvar e restaurar so no Voltar) fica no App, em um unico
+  // lugar: aqui o hook desmontava a cada troca de rota e zerava o topo.
 
    const queryClient = useQueryClient();
    const haptic = useHapticFeedback();
  
    const handleRefresh = useCallback(async () => {
      haptic.trigger("light");
-     // Invalida todas as queries para recarregar os dados da página
-     await queryClient.invalidateQueries();
-     haptic.trigger("success");
+     // Só as queries ativas (as que a rota atual usa): invalidar o cache
+     // inteiro refazia chamadas de outras telas sem ninguém ver o resultado,
+     // gastando rede e bateria. O erro sobe para o PullToRefresh mostrar.
+     await queryClient.invalidateQueries({ refetchType: "active" });
    }, [queryClient, haptic]);
  
    const content = (
-     <div className={cn("min-h-screen", className)}>
-       <TopLoadingBar />
+     <div className={cn("min-h-dvh", className)}>
+       {!isMobile && !hideHeader && <div ref={setaRef} aria-hidden="true" className="h-16" />}
        
-       {isMobile && !hideHeader && <MobileHeader title={title} />}
+       {isMobile && !hideHeader && (
+        <MobileHeader
+          title={title}
+          context={contextoMobile && contextoMobile !== title ? contextoMobile : undefined}
+          backFallback={backPath || backFallback}
+          onBack={onBack}
+        />
+      )}
  
          {!hideHeader && (
-          <header className={cn(
-            "px-6 md:px-12 pt-8 pb-8 border-b border-border/30 mb-8 sticky top-0 z-20 transition-all duration-500 shadow-xl shadow-black/5",
-            headerGradient || "bg-background/60 backdrop-blur-2xl"
+          <header
+            data-fixo={!isMobile && compacto ? "true" : undefined}
+            data-compacto={!isMobile && compacto ? "true" : undefined}
+            style={!isMobile && compacto ? { position: "sticky", top: 0, zIndex: 20 } : undefined}
+            className={cn(
+            "px-6 md:px-12 border-b border-border/30 shadow-xl shadow-black/5",
+            // No celular o MobileHeader ja e o unico elemento fixo do topo; o titulo rola com o conteudo.
+            isMobile
+              ? "py-4 mb-4"
+              : cn(
+                  // `sticky` entra por estilo em runtime (o observador so roda no
+                  // desktop): no celular o titulo continua rolando.
+                  "bg-background/60 backdrop-blur-2xl duration-500 motion-reduce:transition-none",
+                  density === "compact" ? "mb-4" : "mb-8",
+                  compacto ? "py-2 shadow-lg" : density === "compact" ? "py-4" : "pt-8 pb-8",
+                )
           )}>
-            <div className="max-w-7xl mx-auto w-full">
-              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-                <div className="flex items-center gap-4">
-                  {!isMobile && !hideBackButton && (
-                    <DesktopBackButton fallbackPath={backPath || backFallback} />
+            <PageContainer>
+              <div className={cn(
+                "flex flex-col lg:flex-row items-start lg:items-center justify-between",
+                !isMobile && compacto ? "gap-2" : "gap-6",
+              )}>
+                <div className="flex items-center gap-4 min-w-0">
+                  {!isMobile && !hideBackButton && !compacto && (
+                    <BackLink to={backPath || backFallback} compacto onBack={onBack} />
                   )}
                   <div className="flex flex-col">
-                    {!isMobile && !hideBreadcrumbs && <GlobalBreadcrumbs className="mb-3 opacity-70" />}
-                    {isMobile && !hideBreadcrumbs && (
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-primary/80 font-black mb-1.5 ml-0.5">
-                        Visualizando {title}
-                      </span>
+                    {!isMobile && !hideBreadcrumbs && !compacto && <GlobalBreadcrumbs className="mb-3" />}
+                    {/* Celular: a trilha vira um link compacto para o nivel de cima,
+                        acima do titulo. Alvo de toque do BackLink e >= 44px.
+                        Fica desligado quando a tela ja tem Voltar (o MobileHeader
+                        mostra um em toda rota que nao e aba; duas setas iguais
+                        na mesma tela confundem). */}
+                    {isMobile && !hideBreadcrumbs && !hideBackButton && !rotaComVoltarProprio && (
+                      <BackLink className="mb-2 -ml-3 w-fit" />
                     )}
-                    <div className="flex items-center gap-4">
-                      {icon && (
-                        <div className="p-3 rounded-2xl bg-primary/10 text-primary shadow-glow-sm ring-1 ring-primary/30 backdrop-blur-md">
+                    <div className={cn("flex items-center gap-4", compacto && "gap-2")}>
+                      {icon && !compacto && (
+                        <div
+                          className={cn(
+                            "bg-primary/10 text-primary shadow-glow-sm ring-1 ring-primary/30 backdrop-blur-md",
+                            isMobile ? "hidden" : density === "compact" ? "p-2 rounded-xl" : "p-3 rounded-2xl",
+                          )}
+                        >
                           {icon}
                         </div>
                       )}
-                      <h1 className="text-3xl md:text-5xl font-black tracking-tight text-foreground leading-none drop-shadow-sm">
+                      {/* Mobile: o nome da tela ja esta no MobileHeader; aqui o
+                          h1 fica so para leitor de tela e sobra a dobra para o
+                          conteudo. Desktop mantem o titulo grande. */}
+                      <h1
+                        className={cn(
+                          "font-bold tracking-tight text-foreground leading-tight",
+                          isMobile ? "sr-only" : compacto ? "text-xl truncate" : density === "compact" ? "text-2xl" : "text-3xl",
+                        )}
+                      >
                         {title}
                       </h1>
                     </div>
-                    {subtitle && (
-                      <p className="text-base md:text-lg text-muted-foreground mt-3 max-w-3xl leading-relaxed opacity-90 font-medium">
+                    {subtitle && !compacto && (
+                      <p
+                        className={cn(
+                          "text-muted-foreground max-w-3xl font-medium",
+                          isMobile
+                            ? "mt-0 truncate text-sm leading-snug"
+                            : density === "compact"
+                              ? "mt-1 text-sm leading-snug"
+                              : "mt-3 text-lg leading-relaxed",
+                        )}
+                      >
                         {subtitle}
                       </p>
                     )}
                   </div>
                 </div>
-                <div className="hidden lg:flex items-center gap-3 bg-primary/5 backdrop-blur-xl px-4 py-2.5 rounded-2xl border border-primary/20 shadow-glow-sm shrink-0">
-                  <Sparkles className="w-5 h-5 text-primary animate-pulse" />
-                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary/90">
-                    Protocolo de Treinamento Elite
-                  </span>
+                {/* Link da tela com o estado atual na URL (aba, filtros, item aberto). */}
+                <div className="shrink-0 self-end lg:self-center flex items-center gap-2">
+                  <BotaoAtualizar onAtualizar={handleRefresh} />
+                  <CopiarLink />
                 </div>
               </div>
-            </div>
+            </PageContainer>
           </header>
         )}
  
        {/* Content */}
-       <main className="focus:outline-none" tabIndex={-1}>
+       <main id="main-content" aria-label={title} className="focus:outline-none" tabIndex={-1}>
          {children}
        </main>
+       {/* Etapa 196: CES por rota, discreto e no rodape. */}
+       <ScreenFeedback key={location.pathname} />
      </div>
    );
  
-   return (
-     <PageTransition>
-       {isMobile ? (
-         <PullToRefresh onRefresh={handleRefresh}>
-           {content}
-         </PullToRefresh>
-       ) : (
-         content
-       )}
-     </PageTransition>
-   );
+   // O App ja envolve cada rota em PageTransition; embrulhar aqui de novo
+  // duplicava a animacao (0,5 s no Voltar). So o pull-to-refresh e local.
+  // O titulo da tela vai para o `document.title` via useRouteTitle (App).
+  const conteudoComTitulo = (
+    <PageTitleContext.Provider value={title}>{content}</PageTitleContext.Provider>
+  );
+  return isMobile ? <PullToRefresh onRefresh={handleRefresh}>{conteudoComTitulo}</PullToRefresh> : conteudoComTitulo;
 });

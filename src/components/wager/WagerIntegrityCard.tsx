@@ -53,7 +53,7 @@ const FILTERS: ReadonlyArray<{ value: ReviewFilter; label: string }> = [
 
 const SEVERITY_STYLE: Record<WagerAnomalySeverity, string> = {
   critical: "border-destructive/40 bg-destructive/10 text-destructive",
-  warning: "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  warning: "border-warning/40 bg-warning/10 text-warning-strong dark:text-warning-strong",
   info: "border-border bg-muted/40 text-muted-foreground",
 };
 
@@ -69,7 +69,7 @@ export interface WagerIntegrityCardProps {
 }
 
 /**
- * Painel antifraude da Pergunta do Dia: cruza o ranking do período com o motor
+ * Painel antifraude da Pergunta do dia: cruza o ranking do período com o motor
  * estatístico e lista suspeitas para revisão humana.
  */
 export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCardProps) {
@@ -188,7 +188,7 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
       <CardHeader className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-base">
-            <ShieldCheck className="h-4 w-4" /> Integridade & Antifraude
+            <ShieldCheck className="h-4 w-4" /> Integridade & antifraude
           </CardTitle>
           <div className="flex gap-1">
             {WINDOWS.map((value) => (
@@ -230,7 +230,8 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
                 <span className="text-muted-foreground">Índice de saúde do jogo</span>
                 <span className="font-semibold text-foreground">{report.healthScore}/100</span>
               </div>
-              <Progress value={report.healthScore} />
+              <Progress
+            aria-label="Progresso: Índice de saúde do jogo" value={report.healthScore} />
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center">
@@ -293,11 +294,11 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
                         <span className="text-sm font-semibold text-foreground">
                           {anomaly.displayName}
                         </span>
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="text-caption">
                           {severityLabel(anomaly.severity)}
                         </Badge>
                         {reviewIndex.has(reviewKey(anomaly.userId, anomaly.code, days)) && (
-                          <Badge variant="secondary" className="text-[10px]">
+                          <Badge variant="secondary" className="text-caption">
                             {
                               REVIEW_LABEL[
                                 reviewIndex.get(reviewKey(anomaly.userId, anomaly.code, days))!

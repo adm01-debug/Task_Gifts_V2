@@ -1,4 +1,5 @@
 import { useState, useEffect, forwardRef } from "react";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { Percent } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -77,13 +78,23 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
     }
   }, [editingPromotion, open]);
 
+  const rascunhoSujo = Boolean(
+    formData.reward_id || formData.title.trim() || (formData.description ?? "").trim(),
+  );
+  const telemetria = useFormTelemetry("shop_promotion", {
+    dirty: rascunhoSujo,
+    ativo: open,
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    telemetria.iniciar("reward_id");
     const submitData = {
       ...formData,
       discount_percent: discountType === "percent" ? formData.discount_percent : null,
       discount_coins: discountType === "coins" ? formData.discount_coins : null,
     };
+    telemetria.enviado();
     onSave(submitData);
   };
 
@@ -91,22 +102,26 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-lg overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            {editingPromotion ? "Editar Promoção" : "Nova Promoção"}
+            {editingPromotion ? "Editar Promoção" : "Nova promoção"}
           </DialogTitle>
           <DialogDescription>Configure os detalhes da oferta temporária</DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          onFocus={() => telemetria.iniciar("reward_id")}
+          className="space-y-4"
+        >
           <div className="space-y-2">
-            <Label>Recompensa</Label>
+            <Label htmlFor="promotion-form-dialog-1">Recompensa</Label>
             <Select
               value={formData.reward_id}
               onValueChange={(v) => setFormData({ ...formData, reward_id: v })}
             >
-              <SelectTrigger>
+              <SelectTrigger id="promotion-form-dialog-1">
                 <SelectValue placeholder="Selecione uma recompensa" />
               </SelectTrigger>
               <SelectContent>
@@ -120,12 +135,12 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="promo-title">Título da Promoção</Label>
+            <Label htmlFor="promo-title">Título da promoção</Label>
             <Input
               id="promo-title"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              placeholder="Ex: Black Friday - 50% OFF!"
+              placeholder="Ex: black Friday - 50% OFF!"
               required
             />
           </div>
@@ -142,7 +157,7 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
           </div>
 
           <div className="space-y-3">
-            <Label>Tipo de Desconto</Label>
+            <span className="text-sm font-medium leading-none">Tipo de desconto</span>
             <div className="flex gap-2">
               <Button
                 type="button"
@@ -189,7 +204,7 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
               </div>
             ) : (
               <div className="space-y-2">
-                <Label htmlFor="discount-coins">Desconto em Moedas</Label>
+                <Label htmlFor="discount-coins">Desconto em moedas</Label>
                 <Input
                   id="discount-coins"
                   type="number"
@@ -253,7 +268,7 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
           </div>
 
           <div className="flex items-center justify-between">
-            <Label htmlFor="promo-active">Promoção Ativa</Label>
+            <Label htmlFor="promo-active">Promoção ativa</Label>
             <Switch
               id="promo-active"
               checked={formData.is_active}
@@ -266,7 +281,7 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
               Cancelar
             </Button>
             <Button type="submit" disabled={isSaving || !formData.reward_id}>
-              {isSaving ? "Salvando..." : "Salvar"}
+              {isSaving ? "Salvando…" : "Salvar"}
             </Button>
           </DialogFooter>
         </form>

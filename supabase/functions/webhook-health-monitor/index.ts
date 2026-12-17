@@ -1,4 +1,4 @@
-// Monitor de saúde de webhooks — dispara alertas Sentry quando taxa de sucesso
+// Monitor de saúde de webhooks — dispara alertas quando a taxa de sucesso
 // por assinatura cai abaixo do limiar (default 90%) na última hora.
 // Executado via pg_cron (a cada 15 min) ou invocação manual admin.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
@@ -52,7 +52,6 @@ serve(withSentry("webhook-health-monitor", async (req, { requestId }) => {
         {
           subscription_id: r.subscription_id,
           subscription_name: r.subscription_name,
-          subscription_url: r.subscription_url,
           total_deliveries: r.total_deliveries,
           failed_deliveries: r.failed_deliveries,
           success_rate_pct: r.success_rate_pct,

@@ -11,6 +11,7 @@ import {
   TrendingUp, TrendingDown, Users, Target, Zap, 
   Trophy, BookOpen, CheckCircle2, Clock, MoreHorizontal 
 } from "lucide-react";
+import { formatNumber } from "@/lib/format";
 
 const meta: Meta = {
   title: "Data Display/Stats & Tables",
@@ -62,9 +63,9 @@ const StatCard = ({ title, value, change, icon: Icon, color = "text-primary" }: 
 export const StatCards: Story = {
   render: () => (
     <div className="grid grid-cols-2 gap-4">
-      <StatCard title="Usuários Ativos" value="1,234" change={12} icon={Users} />
-      <StatCard title="Quests Completadas" value="456" change={8} icon={Target} />
-      <StatCard title="XP Total Distribuído" value="45.2K" change={-3} icon={Zap} color="text-xp" />
+      <StatCard title="Usuários ativos" value="1,234" change={12} icon={Users} />
+      <StatCard title="Quests completadas" value="456" change={8} icon={Target} />
+      <StatCard title="XP total distribuído" value="45.2K" change={-3} icon={Zap} color="text-xp" />
       <StatCard title="Treinamentos" value="89" change={15} icon={BookOpen} color="text-success" />
     </div>
   ),
@@ -84,9 +85,9 @@ const MiniStat = ({ label, value, icon: Icon }: { label: string; value: string; 
 export const MiniStats: Story = {
   render: () => (
     <div className="w-80 space-y-2">
-      <MiniStat label="Nível Atual" value="15" icon={Trophy} />
-      <MiniStat label="XP Total" value="12,450" icon={Zap} />
-      <MiniStat label="Quests Ativas" value="3" icon={Target} />
+      <MiniStat label="Nível atual" value="15" icon={Trophy} />
+      <MiniStat label="XP total" value="12,450" icon={Zap} />
+      <MiniStat label="Quests ativas" value="3" icon={Target} />
       <MiniStat label="Conquistas" value="24" icon={CheckCircle2} />
     </div>
   ),
@@ -101,7 +102,8 @@ const ProgressStat = ({ label, current, max, color }: {
       <span className="text-muted-foreground">{label}</span>
       <span className="font-medium">{current}/{max}</span>
     </div>
-    <Progress value={(current / max) * 100} className={`h-2 ${color}`} />
+    <Progress
+            aria-label="Exemplo de progresso" value={(current / max) * 100} className={`h-2 ${color}`} />
   </div>
 );
 
@@ -114,7 +116,7 @@ export const ProgressStats: Story = {
       <CardContent className="space-y-4">
         <ProgressStat label="Tarefas" current={45} max={60} />
         <ProgressStat label="Treinamentos" current={8} max={10} />
-        <ProgressStat label="Kudos Enviados" current={12} max={15} />
+        <ProgressStat label="Kudos enviados" current={12} max={15} />
         <ProgressStat label="Check-ins" current={20} max={22} />
       </CardContent>
     </Card>
@@ -171,7 +173,7 @@ export const DataTable: Story = {
                   <Badge variant="outline">{row.department}</Badge>
                 </TableCell>
                 <TableCell className="text-right font-medium text-xp">
-                  {row.xp.toLocaleString()}
+                  {formatNumber(row.xp)}
                 </TableCell>
                 <TableCell className="text-right">{row.level}</TableCell>
                 <TableCell>

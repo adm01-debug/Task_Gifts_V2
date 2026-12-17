@@ -9,8 +9,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, FileText, Save, ExternalLink, Search, Plus, Trash2, AlertTriangle, Sparkles, X, CircleDot, Flame, CheckCircle2, Clock, Pencil, Check, ArrowDownWideNarrow } from "lucide-react";
+import { FileText, Save, ExternalLink, Search, Plus, Trash2, AlertTriangle, Sparkles, X, CircleDot, Flame, CheckCircle2, Clock, Pencil, Check, ArrowDownWideNarrow } from "lucide-react";
 import { toast } from "sonner";
+import { BackLink } from "@/components/navigation/BackLink";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { SkeletonList } from "@/components/ui/skeleton";
+import { postmortemActionsService } from "@/services/postmortemActionsService";
 
 type Postmortem = {
   id: string;
@@ -63,20 +67,20 @@ const SEVERITY_META: Record<SeverityKey, { label: string; dot: string; badge: st
   },
   high: {
     label: "Alta",
-    dot: "bg-orange-500",
-    badge: "border-orange-500/40 text-orange-600 dark:text-orange-400 bg-orange-500/10",
+    dot: "bg-warning/10",
+    badge: "border-warning/40 text-warning-strong dark:text-warning-strong bg-warning/10",
     ring: "border-l-orange-500",
   },
   medium: {
     label: "Média",
-    dot: "bg-amber-500",
-    badge: "border-amber-500/40 text-amber-700 dark:text-amber-400 bg-amber-500/10",
+    dot: "bg-warning/10",
+    badge: "border-warning/40 text-warning-strong dark:text-warning-strong bg-warning/10",
     ring: "border-l-amber-500",
   },
   low: {
     label: "Baixa",
-    dot: "bg-emerald-500",
-    badge: "border-emerald-500/40 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10",
+    dot: "bg-success/10",
+    badge: "border-success/40 text-success dark:text-success bg-success/10",
     ring: "border-l-emerald-500",
   },
 };
@@ -143,8 +147,8 @@ function IncidentTimeline({
 
   const toneClasses: Record<Milestone["tone"], string> = {
     muted: "bg-muted text-muted-foreground border-border",
-    warn: "bg-orange-500/10 text-orange-600 border-orange-500/30 dark:text-orange-400",
-    success: "bg-emerald-500/10 text-emerald-600 border-emerald-500/30 dark:text-emerald-400",
+    warn: "bg-warning/10 text-warning-strong border-warning/40 dark:text-warning-strong",
+    success: "bg-success/10 text-success border-success/40 dark:text-success",
     info: "bg-primary/10 text-primary border-primary/30",
   };
 
@@ -159,10 +163,10 @@ function IncidentTimeline({
           <Button
             size="sm"
             variant="outline"
-            className="h-7 text-xs gap-1 border-emerald-500/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
+            className="h-7 text-xs gap-1 border-success/40 text-success dark:text-success hover:bg-success/10"
             onClick={onResolveNow}
             disabled={resolving}
-            title="Marca incident_resolved_at = agora e recalcula a duração"
+            title="Encerra o incidente agora e recalcula a duração"
           >
             <Check className="w-3.5 h-3.5" aria-hidden />
             {resolving ? "Resolvendo…" : "Marcar como resolvido agora"}
@@ -177,19 +181,19 @@ function IncidentTimeline({
             <li key={m.key} className="relative">
               <span
                 className={`absolute -left-[22px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full border ${
-                  missing ? "bg-background text-muted-foreground/50 border-dashed" : toneClasses[m.tone]
+                  missing ? "bg-background text-muted-foreground border-dashed" : toneClasses[m.tone]
                 }`}
                 aria-hidden
               >
                 <Icon className="w-2.5 h-2.5" />
               </span>
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className={missing ? "text-muted-foreground/70" : "font-medium"}>{m.label}</span>
+                <span className={missing ? "text-muted-foreground" : "font-medium"}>{m.label}</span>
                 <span className="font-mono text-muted-foreground">
                   {m.at ? new Date(m.at).toLocaleString("pt-BR") : "aguardando"}
                 </span>
                 {m.hint && (
-                  <Badge variant="outline" className="text-[10px] font-mono">
+                  <Badge variant="outline" className="text-caption font-mono">
                     {m.hint}
                   </Badge>
                 )}
@@ -439,9 +443,7 @@ export default function Postmortems() {
     <div className="container mx-auto p-6 max-w-7xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link to="/admin/incident-metrics" className="text-sm text-muted-foreground inline-flex items-center gap-1 hover:underline">
-            <ArrowLeft className="w-4 h-4" /> Incident Metrics
-          </Link>
+          <BackLink to="/admin/incident-metrics" label="Incident metrics" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
             <FileText className="w-7 h-7 text-primary" /> Postmortems
           </h1>
@@ -459,11 +461,11 @@ export default function Postmortems() {
           <CardContent className="space-y-2">
             {(totalPendingActions > 0 || totalOverdueActions > 0 || noPlanCount > 0) && (
               <div
-                className="flex items-center justify-between gap-2 rounded border border-border/60 bg-muted/30 px-2.5 py-1.5 text-[11px] font-medium"
+                className="flex items-center justify-between gap-2 rounded border border-border/60 bg-muted/30 px-2.5 py-1.5 text-caption font-medium"
                 aria-label="Resumo agregado dos postmortems"
                 title="Somatório em todos os postmortems visíveis"
               >
-                <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400" title="Ações pendentes (abertas ou em progresso)">
+                <span className="flex items-center gap-1 text-warning-strong dark:text-warning-strong" title="Ações pendentes (abertas ou em progresso)">
                   <span className="font-mono tabular-nums">{totalPendingActions}</span>
                   <span className="text-muted-foreground">pend.</span>
                 </span>
@@ -489,7 +491,7 @@ export default function Postmortems() {
                 aria-keyshortcuts="/"
               />
               <kbd
-                className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center justify-center h-5 min-w-[20px] px-1.5 rounded border border-border bg-muted/60 text-[10px] font-mono text-muted-foreground"
+                className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center justify-center h-5 min-w-[20px] px-1.5 rounded border border-border bg-muted/60 text-caption font-mono text-muted-foreground"
                 aria-hidden
               >
                 /
@@ -519,7 +521,7 @@ export default function Postmortems() {
                 Criados a partir de anomalia
                 <Badge
                   variant="outline"
-                  className={`text-[10px] font-mono px-1.5 py-0 ${
+                  className={`text-caption font-mono px-1.5 py-0 ${
                     anomalyOnly ? "border-destructive/50 text-destructive" : ""
                   }`}
                 >
@@ -537,7 +539,7 @@ export default function Postmortems() {
                   : "border-border hover:bg-muted/50 text-muted-foreground"
               }`}
               aria-pressed={sortBySeverity}
-              title="Ordena Crítica → Alta → Média → Baixa → Sem severidade"
+              title="Ordena crítica → alta → média → baixa → sem severidade"
             >
               <span className="flex items-center gap-1.5">
                 <ArrowDownWideNarrow className="w-3.5 h-3.5" />
@@ -550,7 +552,7 @@ export default function Postmortems() {
               onClick={() => setPendingOnly((v) => !v)}
               className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
                 pendingOnly
-                  ? "bg-amber-500/10 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                  ? "bg-warning/10 border-warning/40 text-warning-strong dark:text-warning-strong"
                   : "border-border hover:bg-muted/50 text-muted-foreground"
               }`}
               aria-pressed={pendingOnly}
@@ -561,8 +563,8 @@ export default function Postmortems() {
                 Somente com pendências
                 <Badge
                   variant="outline"
-                  className={`text-[10px] font-mono px-1.5 py-0 ${
-                    pendingOnly ? "border-amber-500/50 text-amber-600 dark:text-amber-400" : ""
+                  className={`text-caption font-mono px-1.5 py-0 ${
+                    pendingOnly ? "border-warning/40 text-warning-strong dark:text-warning-strong" : ""
                   }`}
                 >
                   {pendingCount}
@@ -586,7 +588,7 @@ export default function Postmortems() {
                 Publicado sem plano
                 <Badge
                   variant="outline"
-                  className={`text-[10px] font-mono px-1.5 py-0 ${
+                  className={`text-caption font-mono px-1.5 py-0 ${
                     noPlanOnly ? "border-destructive/50 text-destructive" : ""
                   }`}
                 >
@@ -604,14 +606,14 @@ export default function Postmortems() {
                   : "border-border hover:bg-muted/50 text-muted-foreground"
               }`}
               aria-pressed={overdueOnly}
-              title="Mostra apenas postmortems com action items vencidos por SLA (due_date no passado)"
+              title="Mostra apenas postmortems com planos de ação vencidos por SLA"
             >
               <span className="flex items-center gap-1.5">
                 <AlertTriangle className={`w-3.5 h-3.5 ${overdueOnly ? "animate-pulse" : ""}`} />
                 SLA estourado
                 <Badge
                   variant="outline"
-                  className={`text-[10px] font-mono px-1.5 py-0 ${
+                  className={`text-caption font-mono px-1.5 py-0 ${
                     overdueOnly ? "border-destructive/50 text-destructive" : ""
                   }`}
                 >
@@ -622,7 +624,9 @@ export default function Postmortems() {
             </button>
             <div className="space-y-1 max-h-[70vh] overflow-y-auto">
               {isLoading ? (
-                <div className="text-xs text-muted-foreground text-center py-6">Carregando…</div>
+                <div aria-busy="true" aria-label="Carregando postmortems">
+                  <SkeletonList items={3} />
+                </div>
               ) : filtered.length === 0 ? (
                 <div className="text-xs text-muted-foreground text-center py-6">Nenhum postmortem.</div>
               ) : filtered.map((p) => {
@@ -651,7 +655,7 @@ export default function Postmortems() {
                         <div className="text-sm font-medium line-clamp-1 flex items-center gap-1">
                           {slaBoostedIds.has(p.id) && (
                             <span
-                              className="text-destructive text-[10px] font-bold leading-none flex-shrink-0"
+                              className="text-destructive text-caption font-bold leading-none flex-shrink-0"
                               title="Priorizado pelo desempate de SLA (ações vencidas)"
                               aria-label="Priorizado por SLA"
                             >
@@ -661,17 +665,17 @@ export default function Postmortems() {
                           <span className="truncate">{p.title}</span>
                         </div>
                         <div className="flex items-center flex-wrap gap-1.5 mt-1">
-                          <Badge variant="outline" className="text-[10px] font-mono">{STATUS_LABEL[p.status]}</Badge>
+                          <Badge variant="outline" className="text-caption font-mono">{STATUS_LABEL[p.status]}</Badge>
                           {sev && (
-                            <Badge variant="outline" className={`text-[10px] font-mono ${sev.badge}`}>
+                            <Badge variant="outline" className={`text-caption font-mono ${sev.badge}`}>
                               {sev.label}
                             </Badge>
                           )}
-                          {p.alert_type && <Badge variant="outline" className="text-[10px] font-mono">{p.alert_type}</Badge>}
+                          {p.alert_type && <Badge variant="outline" className="text-caption font-mono">{p.alert_type}</Badge>}
                           {(pendingByPostmortem[p.id] ?? 0) > 0 && (
                             <Badge
                               variant="outline"
-                              className="text-[10px] font-mono border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                              className="text-caption font-mono border-warning/40 bg-warning/10 text-warning-strong dark:text-warning-strong"
                               title={`${pendingByPostmortem[p.id]} ação(ões) pendente(s)`}
                             >
                               {pendingByPostmortem[p.id]} pendente(s)
@@ -680,7 +684,7 @@ export default function Postmortems() {
                           {(overdueByPostmortem[p.id] ?? 0) > 0 && (
                             <Badge
                               variant="outline"
-                              className="text-[10px] font-mono border-destructive/50 bg-destructive/10 text-destructive animate-pulse"
+                              className="text-caption font-mono border-destructive/50 bg-destructive/10 text-destructive animate-pulse"
                               title={`${overdueByPostmortem[p.id]} ação(ões) vencida(s) por SLA`}
                             >
                               {overdueByPostmortem[p.id]} vencida(s)
@@ -689,13 +693,13 @@ export default function Postmortems() {
                           {p.status === "published" && (totalByPostmortem[p.id] ?? 0) === 0 && (
                             <Badge
                               variant="outline"
-                              className="text-[10px] font-mono border-destructive/50 bg-destructive/10 text-destructive"
+                              className="text-caption font-mono border-destructive/50 bg-destructive/10 text-destructive"
                               title="Postmortem publicado sem nenhum action item registrado — investigação incompleta"
                             >
                               Sem plano
                             </Badge>
                           )}
-                          <span className="text-[10px] text-muted-foreground ml-auto">
+                          <span className="text-caption text-muted-foreground ml-auto">
                             {new Date(p.created_at).toLocaleDateString("pt-BR")}
                           </span>
                         </div>
@@ -748,13 +752,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
 
   const create = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.from("postmortem_actions").insert({
-        postmortem_id: postmortemId,
-        title: "Nova ação",
-        priority: "medium",
-        status: "open",
-      });
-      if (error) throw error;
+      await postmortemActionsService.create(postmortemId, { status: "open" });
     },
     onSuccess: () => { toast.success("Ação criada"); invalidate(); },
     onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao criar"),
@@ -763,17 +761,18 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
   const update = useMutation({
     mutationFn: async (patch: Partial<ActionItem> & { id: string }) => {
       const { id, ...rest } = patch;
-      const { error } = await supabase.from("postmortem_actions").update(rest).eq("id", id);
-      if (error) throw error;
+      await postmortemActionsService.update(id, rest);
     },
     onSuccess: () => invalidate(),
     onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao atualizar"),
   });
 
+  // Etapa 120: a lixeira fica colada no campo de titulo em lista densa.
+  const [excluirItem, setExcluirItem] = useState<string | null>(null);
+
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("postmortem_actions").delete().eq("id", id);
-      if (error) throw error;
+      await postmortemActionsService.remove(id);
     },
     onSuccess: () => { toast.success("Ação removida"); invalidate(); },
   });
@@ -789,7 +788,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
         <CardTitle className="text-sm flex items-center gap-2">
           Itens de ação ({items.length})
           {overdueCount > 0 && (
-            <Badge variant="destructive" className="text-[10px] gap-1">
+            <Badge variant="destructive" className="text-caption gap-1">
               <AlertTriangle className="w-3 h-3" /> {overdueCount} atrasado(s)
             </Badge>
           )}
@@ -800,7 +799,9 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
       </CardHeader>
       <CardContent className="space-y-2">
         {isLoading ? (
-          <div className="text-xs text-muted-foreground text-center py-4">Carregando…</div>
+          <div aria-busy="true" aria-label="Carregando itens">
+            <SkeletonList items={3} />
+          </div>
         ) : items.length === 0 ? (
           <div className="text-xs text-muted-foreground text-center py-6">
             Nenhuma ação registrada. Clique em "Nova ação" para começar.
@@ -822,7 +823,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     className="text-sm font-medium border-0 px-0 focus-visible:ring-0 h-auto"
                     placeholder="Título da ação"
                   />
-                  <Button size="sm" variant="ghost" onClick={() => remove.mutate(it.id)} className="h-7 w-7 p-0">
+                  <Button size="sm" variant="ghost" aria-label="Remover item" onClick={() => setExcluirItem(it.id)} className="h-7 w-7 p-0">
                     <Trash2 className="w-3.5 h-3.5 text-destructive" />
                   </Button>
                 </div>
@@ -837,8 +838,8 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                 />
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                   <div>
-                    <Label className="text-[10px] text-muted-foreground">Responsável</Label>
-                    <Input
+                    <Label htmlFor="postmortems-1" className="text-caption text-muted-foreground">Responsável</Label>
+                    <Input id="postmortems-1"
                       defaultValue={it.owner_label ?? ""}
                       onBlur={(e) => {
                         if ((e.target.value || null) !== it.owner_label) update.mutate({ id: it.id, owner_label: e.target.value || null });
@@ -848,8 +849,8 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     />
                   </div>
                   <div>
-                    <Label className="text-[10px] text-muted-foreground">Prazo</Label>
-                    <Input
+                    <Label htmlFor="postmortems-2" className="text-caption text-muted-foreground">Prazo</Label>
+                    <Input id="postmortems-2"
                       type="date"
                       defaultValue={it.due_date ?? ""}
                       onBlur={(e) => {
@@ -859,12 +860,12 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     />
                   </div>
                   <div>
-                    <Label className="text-[10px] text-muted-foreground">Prioridade</Label>
+                    <Label htmlFor="postmortems-3" className="text-caption text-muted-foreground">Prioridade</Label>
                     <Select
                       value={it.priority}
                       onValueChange={(v) => update.mutate({ id: it.id, priority: v as ActionItem["priority"] })}
                     >
-                      <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
+                      <SelectTrigger id="postmortems-3" className="h-8 text-xs"><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="low">Baixa</SelectItem>
                         <SelectItem value="medium">Média</SelectItem>
@@ -874,12 +875,12 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     </Select>
                   </div>
                   <div>
-                    <Label className="text-[10px] text-muted-foreground">Status</Label>
+                    <Label htmlFor="postmortems-4" className="text-caption text-muted-foreground">Status</Label>
                     <Select
                       value={it.status}
                       onValueChange={(v) => update.mutate({ id: it.id, status: v as ActionItem["status"] })}
                     >
-                      <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
+                      <SelectTrigger id="postmortems-4" className="h-8 text-xs"><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="open">Aberto</SelectItem>
                         <SelectItem value="in_progress">Em progresso</SelectItem>
@@ -894,6 +895,21 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
           })
         )}
       </CardContent>
+      <ConfirmDialog
+        open={!!excluirItem}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirItem(null); }}
+        variant="danger"
+        title="Remover este item de ação?"
+        description="O item, o responsavel e o prazo saem do plano pos-incidente. Nao da para desfazer."
+        confirmText="Remover item"
+        cancelText="Manter"
+        loading={remove.isPending}
+        onConfirm={() => {
+          if (!excluirItem) return;
+          remove.mutate(excluirItem, { onSettled: () => setExcluirItem(null) });
+        }}
+        onCancel={() => setExcluirItem(null)}
+      />
     </Card>
   );
 }
@@ -976,7 +992,7 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
               return (
                 <Badge
                   variant="outline"
-                  className="text-[10px] gap-1 border-primary/40 bg-primary/10 text-primary"
+                  className="text-caption gap-1 border-primary/40 bg-primary/10 text-primary"
                 >
                   <Sparkles className="w-3 h-3" aria-hidden />
                   Criado a partir de anomalia
@@ -993,7 +1009,7 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
                 </Badge>
               );
             })()}
-            {draft.alert_type && <Badge variant="outline" className="text-[10px] font-mono">{draft.alert_type}</Badge>}
+            {draft.alert_type && <Badge variant="outline" className="text-caption font-mono">{draft.alert_type}</Badge>}
             <span>Início: {draft.incident_started_at ? new Date(draft.incident_started_at).toLocaleString("pt-BR") : "—"}</span>
             <span>·</span>
             <span>Duração: {fmtDur(draft.duration_seconds)}</span>
@@ -1048,8 +1064,8 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
           ["lessons_learned", "Lições aprendidas"],
         ] as const).map(([field, label]) => (
           <div key={field}>
-            <Label className="text-xs">{label}</Label>
-            <Textarea
+            <Label htmlFor="postmortems-5" className="text-xs">{label}</Label>
+            <Textarea id="postmortems-5"
               value={draft[field] ?? ""}
               onChange={(e) => setDraft({ ...draft, [field]: e.target.value } as Postmortem)}
               rows={field === "timeline" || field === "summary" ? 6 : 4}

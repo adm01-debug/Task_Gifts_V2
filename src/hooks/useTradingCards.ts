@@ -95,8 +95,7 @@ export function useClaimCardSetReward() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: tradingCardKeys.setRewards() });
       // O crédito altera moedas/XP do perfil exibidos no cabeçalho.
-      void queryClient.invalidateQueries({ queryKey: ["profile"] });
-      void queryClient.invalidateQueries({ queryKey: ["userStats"] });
+      void queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
   });
 }

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import { formatDistanceToNow, differenceInDays, differenceInHours } from "date-fns";
+import { differenceInDays, differenceInHours } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Calendar, Clock, Sparkles, Gift, ChevronRight } from "lucide-react";
+import { Clock, Gift, ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -93,7 +93,7 @@ export function SeasonalEventBanner() {
                    {event.title}
                  </h3>
                  <motion.div
-                   className="px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-widest shadow-[0_0_30px_rgba(var(--primary-rgb),0.4)] border border-white/20"
+                   className="px-3 py-1.5 rounded-xl text-caption font-black uppercase tracking-widest shadow-[0_0_30px_rgba(var(--primary-rgb),0.4)] border border-white/20"
                    style={{ 
                      backgroundColor: event.banner_color,
                      color: '#fff',
@@ -101,21 +101,21 @@ export function SeasonalEventBanner() {
                    animate={{ scale: [1, 1.1, 1], y: [0, -2, 0] }}
                    transition={{ duration: 1.5, repeat: Infinity }}
                  >
-                   {event.xp_multiplier}x XP MULTIPLIER
+                   Multiplicador {event.xp_multiplier}x XP
                  </motion.div>
                </div>
-               <p className="text-sm text-foreground/80 font-bold line-clamp-1 uppercase tracking-tight">
-                 <span className="text-primary mr-2">PROTOCOL_ACTIVE:</span>
+               <p className="text-sm text-foreground/80 font-medium line-clamp-1">
+                 <span className="text-primary mr-2">Evento ativo:</span>
                  {event.description}
                </p>
                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
-                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/40 text-[11px] font-black text-primary border border-primary/30 shadow-glow-sm">
+                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/40 text-caption font-black text-primary border border-primary/30 shadow-glow-sm">
                    <Clock className="h-4 w-4 animate-pulse" />
                    <span className="tracking-widest uppercase">{timeText.toUpperCase()}</span>
                  </div>
-                 <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] animate-bounce" style={{ color: event.banner_color }}>
+                 <div className="flex items-center gap-2 text-caption font-black uppercase tracking-[0.2em] animate-bounce" style={{ color: event.banner_color }}>
                    <Gift className="h-4 w-4" />
-                   <span className="drop-shadow-lg">LEGENDARY DROPS DETECTED</span>
+                   <span className="drop-shadow-lg">Drops lendários detectados</span>
                  </div>
                </div>
              </div>
@@ -123,7 +123,7 @@ export function SeasonalEventBanner() {
              {/* Action Visual */}
              <div className="flex flex-col items-center gap-1 opacity-40 group-hover:opacity-100 transition-all group-hover:translate-x-2">
                <ChevronRight className="h-8 w-8 text-primary" strokeWidth={3} />
-               <span className="text-[8px] font-black uppercase tracking-widest">JOIN</span>
+               <span className="text-caption font-black uppercase tracking-widest">JOIN</span>
              </div>
            </div>
          </CardContent>

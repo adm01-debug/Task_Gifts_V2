@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
-import { TrendingUp, Calendar, Target, Award, Flame } from "lucide-react";
+import { TrendingUp, Calendar, Target, Award, Flame, BarChart3 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, Legend,
 } from "recharts";
+import { EmptyState } from "@/components/ui/empty-state";
 
+import { CHART_COLORS } from "@/hooks/useChartColors";
 const tooltipStyle = {
   backgroundColor: 'hsl(var(--card))',
   border: '1px solid hsl(var(--border))',
@@ -37,13 +39,13 @@ export function MetricsCharts({
           <Card className="border-border/50">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-base">
-                <TrendingUp className="w-4 h-4 text-primary" />Crescimento de Usuários
+                <TrendingUp className="w-4 h-4 text-primary" />Crescimento de usuários
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={userGrowthData}>
+                  <AreaChart accessibilityLayer data={userGrowthData}>
                     <defs>
                       <linearGradient id="colorTotal" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#6366f1" stopOpacity={0.3} />
@@ -55,8 +57,8 @@ export function MetricsCharts({
                     <YAxis className="text-xs" tick={{ fill: tickFill }} />
                     <Tooltip contentStyle={tooltipStyle} />
                     <Legend />
-                    <Area type="monotone" dataKey="total" name="Total Acumulado" stroke="#6366f1" fill="url(#colorTotal)" strokeWidth={2} />
-                    <Bar dataKey="novos" name="Novos" fill="#10b981" radius={[4, 4, 0, 0]} />
+                    <Area type="monotone" dataKey="total" name="Total Acumulado" stroke={CHART_COLORS[0]} fill="url(#colorTotal)" strokeWidth={2} />
+                    <Bar dataKey="novos" name="Novos" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -74,14 +76,14 @@ export function MetricsCharts({
             <CardContent>
               <div className="h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={dailyActivityData}>
+                  <BarChart accessibilityLayer data={dailyActivityData}>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
                     <XAxis dataKey="day" className="text-xs" tick={{ fill: tickFill }} />
                     <YAxis className="text-xs" tick={{ fill: tickFill }} />
                     <Tooltip contentStyle={tooltipStyle} />
                     <Legend />
-                    <Bar dataKey="checkins" name="Check-ins" fill="#6366f1" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="pontuais" name="Pontuais" fill="#10b981" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="checkins" name="Check-ins" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="pontuais" name="Pontuais" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -95,14 +97,14 @@ export function MetricsCharts({
           <Card className="border-border/50">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-base">
-                <Target className="w-4 h-4 text-primary" />Distribuição por Departamento
+                <Target className="w-4 h-4 text-primary" />Distribuição por departamento
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[250px]">
                 {departmentDistribution.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
+                    <PieChart accessibilityLayer>
                       <Pie data={departmentDistribution} cx="50%" cy="50%" innerRadius={50} outerRadius={80} paddingAngle={2} dataKey="value">
                         {departmentDistribution.map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={entry.color} />
@@ -113,7 +115,7 @@ export function MetricsCharts({
                     </PieChart>
                   </ResponsiveContainer>
                 ) : (
-                  <div className="h-full flex items-center justify-center text-muted-foreground">Nenhum dado disponível</div>
+                  <EmptyState compact icon={BarChart3} title="Ainda sem dados nesse período" description="O gráfico aparece quando houver respostas no período selecionado." />
                 )}
               </div>
             </CardContent>
@@ -124,13 +126,13 @@ export function MetricsCharts({
           <Card className="border-border/50">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-base">
-                <Award className="w-4 h-4 text-primary" />Distribuição por Nível
+                <Award className="w-4 h-4 text-primary" />Distribuição por nível
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={levelDistribution} layout="vertical">
+                  <BarChart accessibilityLayer data={levelDistribution} layout="vertical">
                     <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
                     <XAxis type="number" className="text-xs" tick={{ fill: tickFill }} />
                     <YAxis type="category" dataKey="name" className="text-xs" tick={{ fill: tickFill }} width={50} />
@@ -151,20 +153,20 @@ export function MetricsCharts({
           <Card className="border-border/50">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-base">
-                <Flame className="w-4 h-4 text-primary" />Atividade de Quiz
+                <Flame className="w-4 h-4 text-primary" />Atividade de quiz
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={quizActivityData}>
+                  <LineChart accessibilityLayer data={quizActivityData}>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
                     <XAxis dataKey="day" className="text-xs" tick={{ fill: tickFill }} />
                     <YAxis className="text-xs" tick={{ fill: tickFill }} />
                     <Tooltip contentStyle={tooltipStyle} />
                     <Legend />
-                    <Line type="monotone" dataKey="partidas" name="Partidas" stroke="#6366f1" strokeWidth={2} dot={{ fill: '#6366f1' }} />
-                    <Line type="monotone" dataKey="mediaScore" name="Score Médio" stroke="#f59e0b" strokeWidth={2} dot={{ fill: '#f59e0b' }} />
+                    <Line type="monotone" dataKey="partidas" name="Partidas" stroke={CHART_COLORS[0]} strokeWidth={2} dot={{ fill: CHART_COLORS[0] }} />
+                    <Line type="monotone" dataKey="mediaScore" name="Score Médio" stroke={CHART_COLORS[1]} strokeWidth={2} dot={{ fill: CHART_COLORS[1] }} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>

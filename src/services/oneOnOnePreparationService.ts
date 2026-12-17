@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { PROFILE_SAFE_COLUMNS } from "@/services/profilesService";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface OneOnOneContext {
   employee: {
@@ -103,8 +104,8 @@ interface MoodEntry {
 
 export const oneOnOnePreparationService = {
   async getEmployeeContext(employeeId: string): Promise<OneOnOneContext> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error("Not authenticated");
+    const user = await usuarioDaSessao();
+    if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
 
     // Fetch employee profile
     const { data: profile } = await supabase
@@ -239,6 +240,8 @@ export const oneOnOnePreparationService = {
       } : undefined,
       competencyGaps,
     };
+
+    context.churnRisk = computeChurnRisk(context);
 
     return context;
   },
@@ -398,6 +401,26 @@ export const oneOnOnePreparationService = {
       }
     }
 
+    // 8. Risco de desengajamento (heurística local, sem IA)
+    if (context.churnRisk && context.churnRisk.score >= 30) {
+      suggestedAgenda.push({
+        priority: context.churnRisk.score >= 60 ? 'high' : 'medium',
+        topic: "Risco de Desengajamento",
+        duration: 10,
+        reason: `Sinais de desengajamento (${context.churnRisk.score}/100 na estimativa heurística)`,
+        questions: [
+          "Como você está se sentindo em relação ao trabalho nas últimas semanas?",
+          "O que mudou desde a nossa última conversa?",
+          "O que precisaria acontecer para você se sentir mais realizado aqui?",
+        ],
+      });
+      if (context.churnRisk.score >= 60) {
+        warningFlags.push(
+          `⚠️ Risco de desengajamento alto (${context.churnRisk.score}/100): ${context.churnRisk.factors.slice(0, 3).join('; ')}`
+        );
+      }
+    }
+
     // Sort agenda by priority
     suggestedAgenda.sort((a, b) => {
       const priorityOrder = { high: 0, medium: 1, low: 2 };
@@ -427,6 +450,81 @@ export const oneOnOnePreparationService = {
     return this.generatePreparation(context);
   },
 };
+
+/**
+ * Estimativa heurística (sem IA) de risco de desengajamento a partir dos dados
+ * que a preparação do 1:1 já carrega. Não substitui a edge `churn-prediction`
+ * (que usa LLM sobre métricas de toda a empresa): serve para o gestor ter o
+ * sinal na tela de preparação sem depender de nova chamada de rede.
+ * Score 0-100; 0 = nenhum sinal observado.
+ */
+export function computeChurnRisk(
+  context: Pick<OneOnOneContext, "recentPulses" | "lastCheckin" | "goals" | "pdiProgress" | "recentKudos">,
+): { score: number; factors: string[] } {
+  const fatores: string[] = [];
+  let score = 0;
+
+  const pulsos = context.recentPulses.slice(0, 5);
+  const saudeMedia = pulsos.length > 0
+    ? pulsos.reduce((acc, p) => acc + p.mood, 0) / pulsos.length
+    : null;
+
+  // Humor recente baixo: humor 4 → 0, humor 1 → 30 pontos
+  if (saudeMedia !== null && saudeMedia < 4) {
+    score += Math.round(Math.min(30, (4 - saudeMedia) * 12));
+    if (saudeMedia <= 2.5) {
+      fatores.push(`Humor médio ${saudeMedia.toFixed(1)}/5 nos últimos pulsos`);
+    }
+  }
+
+  // Tendência de queda entre os pulsos mais recentes e os mais antigos
+  if (pulsos.length >= 2) {
+    const tendencia = pulsos[0].mood - pulsos[pulsos.length - 1].mood;
+    if (tendencia <= -1) {
+      score += Math.min(20, Math.abs(tendencia) * 8);
+      fatores.push(`Humor em queda (${tendencia.toFixed(0)} pontos entre os pulsos)`);
+    }
+  }
+
+  // Tempo sem nenhum contato (1:1 concluído ou pulso de humor)
+  const datas = [
+    context.lastCheckin?.date,
+    context.recentPulses[0]?.date,
+  ].filter((d): d is string => Boolean(d)).map((d) => new Date(d).getTime());
+  const ultimoContato = datas.length > 0 ? Math.max(...datas) : null;
+  const diasSemContato = ultimoContato === null
+    ? null
+    : Math.floor((Date.now() - ultimoContato) / (1000 * 60 * 60 * 24));
+  if (diasSemContato === null) {
+    score += 20;
+    fatores.push("Nenhum 1:1 concluído e nenhum pulso de humor registrado");
+  } else if (diasSemContato > 14) {
+    score += Math.min(25, 10 + Math.floor((diasSemContato - 14) / 7) * 5);
+    fatores.push(`${diasSemContato} dias sem 1:1 nem pulso de humor`);
+  }
+
+  // Metas ativas muito abaixo do esperado para o trimestre
+  const esperado = getExpectedProgress();
+  const metasEmRisco = context.goals.filter((g) => g.progress < 100 && g.progress < esperado - 20);
+  if (metasEmRisco.length > 0) {
+    score += Math.min(20, metasEmRisco.length * 10);
+    fatores.push(`${metasEmRisco.length} meta(s) abaixo do esperado`);
+  }
+
+  // Ações de PDI atrasadas
+  if (context.pdiProgress && context.pdiProgress.overdueActions > 0) {
+    score += Math.min(15, context.pdiProgress.overdueActions * 5);
+    fatores.push(`${context.pdiProgress.overdueActions} ação(ões) de PDI atrasada(s)`);
+  }
+
+  // Nenhum reconhecimento recente
+  if (context.recentKudos.length === 0) {
+    score += 10;
+    fatores.push("Nenhum reconhecimento recebido recentemente");
+  }
+
+  return { score: Math.min(100, Math.round(score)), factors: fatores };
+}
 
 function getQuadrantName(performance: number, potential: number): string {
   if (potential >= 4 && performance >= 4) return "Top Talent";

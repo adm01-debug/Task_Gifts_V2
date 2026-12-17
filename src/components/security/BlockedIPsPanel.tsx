@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { securityService, type BlockedIP } from "@/services/securityService";
+import { securityService } from "@/services/securityService";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
-  Ban, Globe, Trash2, Clock, ShieldOff, Search, Plus, Loader2
+  Ban, Globe, Trash2, Clock, ShieldOff, Search, Plus
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -29,7 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
+import { Spinner } from "@/components/ui/spinner";
 
 export function BlockedIPsPanel() {
   const queryClient = useQueryClient();
@@ -97,10 +97,10 @@ export function BlockedIPsPanel() {
 
   const getBlockTypeBadge = (type: string) => {
     const colors: Record<string, string> = {
-      rate_limit: "bg-orange-500/10 text-orange-500",
+      rate_limit: "bg-warning/10 text-warning-strong",
       manual: "bg-blue-500/10 text-blue-500",
       suspicious: "bg-purple-500/10 text-purple-500",
-      brute_force: "bg-red-500/10 text-red-500",
+      brute_force: "bg-destructive/10 text-destructive",
     };
     return colors[type] || "bg-gray-500/10 text-gray-500";
   };
@@ -110,14 +110,14 @@ export function BlockedIPsPanel() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
-            <Ban className="w-5 h-5 text-red-500" />
-            IPs Bloqueados
+            <Ban className="w-5 h-5 text-destructive" />
+            IPs bloqueados
           </CardTitle>
           <div className="flex gap-2">
             <div className="relative w-64">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
-                placeholder="Buscar IP ou motivo..."
+                placeholder="Buscar IP ou motivo…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-10"
@@ -132,45 +132,45 @@ export function BlockedIPsPanel() {
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>Bloquear IP Manualmente</DialogTitle>
+                  <DialogTitle>Bloquear IP manualmente</DialogTitle>
                   <DialogDescription>
                     Adicione um IP à lista de bloqueio
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
                   <div>
-                    <Label>Endereço IP</Label>
-                    <Input
+                    <Label htmlFor="blocked-i-ps-panel-1">Endereço IP</Label>
+                    <Input id="blocked-i-ps-panel-1"
                       placeholder="192.168.1.1"
                       value={newIP}
                       onChange={(e) => setNewIP(e.target.value)}
                     />
                   </div>
                   <div>
-                    <Label>Motivo</Label>
-                    <Input
+                    <Label htmlFor="blocked-i-ps-panel-2">Motivo</Label>
+                    <Input id="blocked-i-ps-panel-2"
                       placeholder="Motivo do bloqueio"
                       value={newReason}
                       onChange={(e) => setNewReason(e.target.value)}
                     />
                   </div>
                   <div>
-                    <Label>Tipo</Label>
+                    <Label htmlFor="blocked-i-ps-panel-3">Tipo</Label>
                     <Select value={newBlockType} onValueChange={setNewBlockType}>
-                      <SelectTrigger>
+                      <SelectTrigger id="blocked-i-ps-panel-3">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="manual">Manual</SelectItem>
                         <SelectItem value="suspicious">Suspeito</SelectItem>
-                        <SelectItem value="brute_force">Brute Force</SelectItem>
+                        <SelectItem value="brute_force">Brute force</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                   <div>
-                    <Label>Duração</Label>
+                    <Label htmlFor="blocked-i-ps-panel-4">Duração</Label>
                     <Select value={newDuration} onValueChange={setNewDuration}>
-                      <SelectTrigger>
+                      <SelectTrigger id="blocked-i-ps-panel-4">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -189,7 +189,7 @@ export function BlockedIPsPanel() {
                     disabled={blockMutation.isPending || !newIP || !newReason}
                   >
                     {blockMutation.isPending ? (
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      <Spinner className="w-4 h-4" />
                     ) : (
                       <Ban className="w-4 h-4 mr-2" />
                     )}
@@ -254,7 +254,7 @@ export function BlockedIPsPanel() {
                   </TableCell>
                   <TableCell className="text-sm">
                     {ip.is_permanent ? (
-                      <span className="text-red-500">Nunca</span>
+                      <span className="text-destructive">Nunca</span>
                     ) : ip.expires_at ? (
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3" />
@@ -269,6 +269,7 @@ export function BlockedIPsPanel() {
                       variant="ghost"
                       size="icon"
                       onClick={() => unblockMutation.mutate(ip.id)}
+                      aria-label="Desbloquear IP"
                       disabled={unblockMutation.isPending}
                     >
                       <Trash2 className="w-4 h-4 text-destructive" />

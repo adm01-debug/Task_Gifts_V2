@@ -2,16 +2,18 @@ import { TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   LayoutDashboard, TrendingUp, Users, Building2, AlertTriangle, History,
   Trophy, Target, BarChart3, MessageSquare, Megaphone, PartyPopper,
-  Heart, Briefcase, Grid3X3, FileText, Gauge, Globe, Shield, Key, Palette,
+  Heart, Briefcase, Grid3X3, FileText, Gauge, Globe, Shield, Key, Palette, Coins, Bell,
+  Send, ListChecks,
 } from "lucide-react";
 
 const tabs = [
-  { value: "overview", label: "Visão Geral", icon: LayoutDashboard },
+  { value: "overview", label: "Visão geral", icon: LayoutDashboard },
   { value: "metrics", label: "Métricas", icon: TrendingUp },
+  { value: "economy", label: "Economia", icon: Coins },
   { value: "users", label: "Usuários", icon: Users },
   { value: "departments", label: "Departamentos", icon: Building2 },
   { value: "organization", label: "Organização", icon: Palette },
-  { value: "alerts", label: "Alertas Sistema", icon: AlertTriangle },
+  { value: "alerts", label: "Alertas sistema", icon: AlertTriangle },
   { value: "pdi-alerts", label: "Alertas PDI", icon: AlertTriangle },
   { value: "history", label: "Histórico", icon: History },
   { value: "leagues", label: "Ligas", icon: Trophy },
@@ -25,9 +27,12 @@ const tabs = [
   { value: "ninebox", label: "9-Box", icon: Grid3X3 },
   { value: "pdi", label: "PDI", icon: FileText },
   { value: "enps", label: "eNPS", icon: Gauge },
-  { value: "ip-whitelist", label: "IP Whitelist", icon: Globe },
+  { value: "ip-whitelist", label: "IP whitelist", icon: Globe },
+  { value: "notificacoes", label: "Notificações", icon: Bell },
+  { value: "mensagens", label: "Mensagens", icon: Send },
+  { value: "tarefas", label: "Tarefas", icon: ListChecks },
   { value: "rbac", label: "RBAC", icon: Shield },
-  { value: "password-reset", label: "Reset Senha", icon: Key },
+  { value: "password-reset", label: "Reset senha", icon: Key },
 ] as const;
 
 export function AdminTabsList() {

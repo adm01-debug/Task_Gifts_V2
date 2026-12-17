@@ -1,5 +1,5 @@
 /**
- * Série histórica de payout da Roleta da Sorte.
+ * Série histórica de payout da Roleta da sorte.
  *
  * Motor PURO (sem I/O): recebe as linhas de `lucky_wheel_payout_snapshots`
  * geradas pelo cron diário e devolve uma série densa (dias sem snapshot viram
@@ -366,7 +366,7 @@ export function buildPayoutTrendCsv(result: PayoutTrendResult, meta: PayoutTrend
   const lines: string[] = [];
   const { summary, points } = result;
 
-  lines.push(csvLine(["Série histórica de payout — Roleta da Sorte"]));
+  lines.push(csvLine(["Série histórica de payout — Roleta da sorte"]));
   lines.push(csvLine(["Período", meta.periodLabel ?? "não informado"]));
   lines.push(csvLine(["Gerado em", meta.generatedAt ?? new Date().toISOString()]));
   lines.push("");

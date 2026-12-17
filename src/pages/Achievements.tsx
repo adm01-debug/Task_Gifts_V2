@@ -8,6 +8,7 @@ import { useAllAchievements, useUserAchievements } from "@/hooks/useAchievements
 import { Skeleton } from "@/components/ui/skeleton";
 import { BehavioralBadgesWidget } from "@/components/BehavioralBadgesWidget";
 import { PageWrapper } from "@/components/PageWrapper";
+import { LARGURAS_DA_PAGINA } from "@/lib/larguraDaPagina";
 import { cn } from "@/lib/utils";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
@@ -47,11 +48,11 @@ const rarityConfig: Record<string, {
   },
   legendary: {
     label: "Lenda",
-    color: "text-amber-400",
-    bgColor: "bg-amber-500/10",
-    borderColor: "border-amber-500/30",
-    glow: "shadow-amber-500/50 shadow-[0_0_40px_rgba(245,158,11,0.5)]",
-    gradient: "from-amber-500/20 to-transparent",
+    color: "text-warning-strong",
+    bgColor: "bg-warning/10",
+    borderColor: "border-warning/40",
+    glow: "shadow-warning/50 shadow-[0_0_40px_hsl(var(--warning)/0.5)]",
+    gradient: "from-warning/10 to-transparent",
   },
 };
 
@@ -82,12 +83,12 @@ export default function Achievements() {
 
   return (
     <PageShell 
-      title="Terminal de Conquistas" 
+      title="Terminal de conquistas" 
       subtitle="Gerencie seus registros táticos e troféus de elite"
       icon={<Trophy className="w-6 h-6 text-primary" />}
       backFallback="/"
     >
-      <PageWrapper pageName="Conquistas" className="container max-w-5xl px-4 pb-24 mx-auto">
+      <PageWrapper pageName="Conquistas" className={cn("mx-auto w-full px-4 pb-24", LARGURAS_DA_PAGINA.padrao)}>
         <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
         
         {isLoading ? (
@@ -107,7 +108,7 @@ export default function Achievements() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <Card className="relative overflow-hidden border border-white/5 bg-[#0A0C10] shadow-2xl">
+              <Card className="relative overflow-hidden border border-white/5 bg-card shadow-2xl">
                 {/* Background decorative elements */}
                 <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full -mr-32 -mt-32 pointer-events-none" />
                 <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 blur-[100px] rounded-full -ml-20 -mb-20 pointer-events-none" />
@@ -116,19 +117,19 @@ export default function Achievements() {
                   <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
                     <div className="text-center lg:text-left space-y-4">
                       <div className="space-y-1">
-                        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Sincronização de Dados</p>
+                        <p className="text-caption font-black uppercase tracking-[0.4em] text-primary">Sincronização de dados</p>
                         <h3 className="text-5xl font-black tracking-tighter italic uppercase text-white flex items-baseline gap-3">
                           {unlockedCount} <span className="text-xl font-bold text-slate-500 not-italic tracking-normal">/ {totalCount}</span>
                         </h3>
                       </div>
-                      <p className="text-sm text-slate-400 font-medium uppercase tracking-widest">Registros de Elite Desbloqueados</p>
+                      <p className="text-sm text-slate-400 font-medium uppercase tracking-widest">Registros de elite desbloqueados</p>
                       
                       <div className="flex flex-wrap gap-2 pt-2 justify-center lg:justify-start">
-                        <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary font-black uppercase tracking-widest text-[9px] py-1 px-3">
+                        <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary font-black uppercase tracking-widest text-caption py-1 px-3">
                           Operador Nível {Math.floor(progressPercent / 10)}
                         </Badge>
-                        <Badge variant="outline" className="bg-white/5 border-white/10 text-white font-black uppercase tracking-widest text-[9px] py-1 px-3">
-                          Taxa de Conclusão: {progressPercent.toFixed(1)}%
+                        <Badge variant="outline" className="bg-white/5 border-white/10 text-white font-black uppercase tracking-widest text-caption py-1 px-3">
+                          Taxa de conclusão: {progressPercent.toFixed(1)}%
                         </Badge>
                       </div>
                     </div>
@@ -149,7 +150,7 @@ export default function Achievements() {
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
                         <span className="text-4xl font-black text-white italic tracking-tighter">{progressPercent.toFixed(0)}%</span>
-                        <span className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500 mt-1">Concluído</span>
+                        <span className="text-caption font-black uppercase tracking-[0.2em] text-slate-500 mt-1">Concluído</span>
                       </div>
                     </div>
 
@@ -163,8 +164,8 @@ export default function Achievements() {
                         return (
                           <div key={rarity} className="min-w-[120px] p-4 rounded-xl border border-white/5 bg-white/[0.02] space-y-3">
                             <div className="flex justify-between items-center">
-                              <span className={cn("text-[9px] font-black uppercase tracking-widest", config.color)}>{config.label}</span>
-                              <span className="text-[10px] font-black text-white">{unlocked}/{total}</span>
+                              <span className={cn("text-caption font-black uppercase tracking-widest", config.color)}>{config.label}</span>
+                              <span className="text-caption font-black text-white">{unlocked}/{total}</span>
                             </div>
                             <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
                               <motion.div 
@@ -199,7 +200,7 @@ export default function Achievements() {
                     value="all" 
                     className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-4 h-auto text-xs font-black uppercase tracking-[0.2em]"
                   >
-                    Todos Arquivos
+                    Todos arquivos
                   </TabsTrigger>
                   {categories.map((cat) => (
                     <TabsTrigger 

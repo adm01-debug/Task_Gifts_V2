@@ -128,7 +128,7 @@ export function SequenceProcedureStatsCard({
         </CardTitle>
         <div className="flex flex-wrap items-center justify-end gap-2">
           <Select value={days} onValueChange={setDays}>
-            <SelectTrigger className="w-[170px]" aria-label="Período do relatório">
+            <SelectTrigger className="w-full sm:w-[170px]" aria-label="Período do relatório">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -155,7 +155,7 @@ export function SequenceProcedureStatsCard({
             disabled={!data || data.summary.attempts === 0 || exportingPdf}
           >
             <FileText className="mr-1.5 h-4 w-4" aria-hidden />
-            {exportingPdf ? "Gerando..." : "PDF"}
+            {exportingPdf ? "Gerando…" : "PDF"}
           </Button>
         </div>
       </CardHeader>
@@ -210,8 +210,8 @@ export function SequenceProcedureStatsCard({
                 </div>
 
                 {weak.length > 0 && (
-                  <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3">
-                    <p className="flex items-center gap-2 text-sm font-semibold text-amber-600 dark:text-amber-400">
+                  <div className="rounded-lg border border-warning/40 bg-warning/10 p-3">
+                    <p className="flex items-center gap-2 text-sm font-semibold text-warning-strong dark:text-warning-strong">
                       <AlertTriangle className="h-4 w-4" aria-hidden />
                       Etapas que mais confundem
                     </p>
@@ -242,7 +242,8 @@ export function SequenceProcedureStatsCard({
                           {step.noSample ? "sem amostra" : `${step.accuracy}%`}
                         </span>
                       </div>
-                      <Progress value={step.accuracy} className="h-1.5" />
+                      <Progress
+            aria-label="Progresso: Acerto por etapa" value={step.accuracy} className="h-1.5" />
                     </div>
                   ))}
                 </div>

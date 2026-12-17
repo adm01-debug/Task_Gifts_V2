@@ -21,7 +21,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   // Feedback challenges
   {
     type: "feedback",
-    title: "Semana do Feedback",
+    title: "Semana do feedback",
     description: "Envie 3 feedbacks construtivos para colegas",
     icon: "💬",
     target: 3,
@@ -31,7 +31,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   },
   {
     type: "feedback",
-    title: "Mestre do Feedback",
+    title: "Mestre do feedback",
     description: "Envie 5 feedbacks para diferentes pessoas",
     icon: "🎯",
     target: 5,
@@ -43,7 +43,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   // Learning challenges
   {
     type: "learning",
-    title: "Aprendiz Dedicado",
+    title: "Aprendiz dedicado",
     description: "Complete 2 módulos de trilhas de aprendizado",
     icon: "📚",
     target: 2,
@@ -53,7 +53,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   },
   {
     type: "learning",
-    title: "Maratona do Conhecimento",
+    title: "Maratona do conhecimento",
     description: "Complete 5 módulos de trilhas",
     icon: "🧠",
     target: 5,
@@ -65,7 +65,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   // Check-in challenges
   {
     type: "checkin",
-    title: "Presente & Pontual",
+    title: "Presente & pontual",
     description: "Faça check-in pontual 5 dias seguidos",
     icon: "⏰",
     target: 5,
@@ -87,7 +87,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   },
   {
     type: "kudos",
-    title: "Embaixador da Gratidão",
+    title: "Embaixador da gratidão",
     description: "Dê 7 kudos durante a semana",
     icon: "🌟",
     target: 7,
@@ -99,7 +99,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   // Goal challenges
   {
     type: "goal",
-    title: "Foco nos Resultados",
+    title: "Foco nos resultados",
     description: "Atualize o progresso de 2 OKRs",
     icon: "🎯",
     target: 2,
@@ -111,7 +111,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   // Streak challenges
   {
     type: "streak",
-    title: "Fogo Ardente",
+    title: "Fogo ardente",
     description: "Mantenha um streak de 7 dias",
     icon: "🔥",
     target: 7,
@@ -123,7 +123,7 @@ const CHALLENGE_TEMPLATES: Omit<AutoChallenge, "id" | "current" | "expires_at" |
   // PDI challenges
   {
     type: "pdi",
-    title: "Desenvolvedor Pessoal",
+    title: "Desenvolvedor pessoal",
     description: "Complete 1 ação do seu PDI",
     icon: "📈",
     target: 1,
@@ -189,41 +189,46 @@ export const autoChallengesService = {
        .select("*")
        .eq("user_id", userId)
        .eq("is_active", true)
-       .gte("expires_at", new Date().toISOString());
- 
+       .gte("expires_at", new Date().toISOString()); 
      if (error) {
        logger.apiError("Error fetching challenges", error, "autoChallengesService");
        return [];
      }
  
      if (data && data.length > 0) {
-       return data as AutoChallenge[];
+       return (data ?? []) as AutoChallenge[];
      }
  
-     // Generate new challenges if none found or expired
-     const newChallenges = await this.generateWeeklyChallenges(userId);
-     
-     // Clean up old active challenges first
-     await supabase
-       .from("user_challenges")
-       .update({ is_active: false })
-       .eq("user_id", userId)
-       .eq("is_active", true);
+     // Generate new challenges if none found or expired. O sorteio, a meta e o
+     // premio vem do catalogo `challenge_templates` no banco; `user_challenges`
+     // e somente leitura para o cliente (20261245010000).
+     const { data: viaRpc, error: erroRpc } = await supabase.rpc("refresh_weekly_challenges");
  
-     const { data: inserted, error: insertError } = await supabase
-       .from("user_challenges")
-       .insert(newChallenges.map(c => {
-         const { id: _discard, ...rest } = c;
-         return { ...rest, user_id: userId };
-       }))
-       .select();
- 
-     if (insertError) {
-       logger.apiError("Error inserting new challenges", insertError, "autoChallengesService");
-       return newChallenges; // Fallback to memory for session
+     if (!erroRpc) {
+       const resultado = viaRpc as { success: boolean; reason?: string; challenges?: AutoChallenge[] } | null;
+       if (resultado?.success && resultado.challenges) return resultado.challenges;
+       // `already_active` e `already_drawn_this_week` significam que o sorteio NAO
+       // criou nada porque ja existia desafio vivo - inclusive os que um gatilho
+       // acabou de criar entre a leitura acima e a RPC. Devolver lista vazia aqui
+       // escondia desafios vivos numa corrida; reler o banco e' a resposta certa
+       // nos dois casos.
+       if (resultado?.success) {
+         const { data: vivos } = await supabase
+           .from("user_challenges")
+           .select("*")
+           .eq("user_id", userId)
+           .eq("is_active", true)
+           .gte("expires_at", new Date().toISOString());
+
+         if (vivos && vivos.length > 0) return vivos as AutoChallenge[];
+       }
+     } else {
+       logger.apiError("Error creating new challenges", erroRpc, "autoChallengesService");
      }
  
-     return inserted as AutoChallenge[];
+     // Fallback so para banco sem a RPC (deploy fora de ordem): gera em memória
+     // para a sessão atual em vez de deixar a tela vazia.
+     return this.generateWeeklyChallenges(userId);
    },
  
    // Update challenge progress
@@ -232,39 +237,32 @@ export const autoChallengesService = {
      challengeType: AutoChallenge["type"],
      increment: number = 1
    ): Promise<{ challenge: AutoChallenge | null; completed: boolean }> {
-     const { data: challenges, error } = await supabase
-       .from("user_challenges")
-       .select("*")
-       .eq("user_id", userId)
-       .eq("type", challengeType)
-       .eq("is_active", true);
+     // O banco avança um desafio por tipo, marca a conclusão e credita o prêmio
+     // (economy_grants trava repetição). Nada disso pode vir do cliente.
+     void userId;
+     const { data, error } = await supabase.rpc("advance_challenge", {
+       p_type: challengeType,
+       p_increment: increment,
+     });
  
-     const activeChallenge = (challenges || []).find(c => c.current < c.target);
- 
-     if (!activeChallenge) {
+     if (error) {
+       logger.apiError("Error updating challenge progress", error, "autoChallengesService");
        return { challenge: null, completed: false };
      }
  
-     const newCurrent = Math.min(activeChallenge.current + increment, activeChallenge.target);
-     const completed = newCurrent >= activeChallenge.target;
+     const resultado = data as {
+       success: boolean;
+       reason?: string;
+       challenge?: AutoChallenge | null;
+       completed?: boolean;
+     } | null;
  
-     const { data: updated, error: updateError } = await supabase
-       .from("user_challenges")
-       .update({
-         current: newCurrent,
-         is_active: !completed,
-         completed_at: completed ? new Date().toISOString() : null
-       })
-       .eq("id", activeChallenge.id)
-       .select()
-       .single();
+     if (!resultado?.success) return { challenge: null, completed: false };
  
-     if (updateError) {
-       logger.apiError("Error updating challenge progress", updateError, "autoChallengesService");
-       return { challenge: null, completed: false };
-     }
- 
-     return { challenge: updated as AutoChallenge, completed };
+     return {
+       challenge: (resultado.challenge ?? null) as AutoChallenge | null,
+       completed: Boolean(resultado.completed),
+     };
    },
 
   // Get challenge progress stats
@@ -291,9 +289,8 @@ export const autoChallengesService = {
 
    // Reset challenges (for testing)
    async resetChallenges(userId: string): Promise<void> {
-     await supabase
-       .from("user_challenges")
-       .update({ is_active: false })
-       .eq("user_id", userId);
+     void userId;
+     // Desativa so os desafios do proprio usuario, no banco.
+     await supabase.rpc("reset_weekly_challenges");
    },
 };

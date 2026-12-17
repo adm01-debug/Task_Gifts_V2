@@ -11,8 +11,8 @@ interface TelemetryStatsCardsProps {
 
 export function TelemetryStatsCards({ verySlow, slow, errors, avgDuration }: TelemetryStatsCardsProps) {
   const items = [
-    { icon: AlertTriangle, color: "bg-destructive/10", iconColor: "text-destructive", value: verySlow, label: "Muito Lentas (>8s)" },
-    { icon: Clock, color: "bg-yellow-500/10", iconColor: "text-yellow-600", value: slow, label: "Lentas (>3s)" },
+    { icon: AlertTriangle, color: "bg-destructive/10", iconColor: "text-destructive", value: verySlow, label: "Muito lentas (>8s)" },
+    { icon: Clock, color: "bg-warning/10", iconColor: "text-warning-strong", value: slow, label: "Lentas (>3s)" },
     { icon: Zap, color: "bg-destructive/10", iconColor: "text-destructive", value: errors, label: "Erros" },
     { icon: Database, color: "bg-primary/10", iconColor: "text-primary", value: formatDuration(avgDuration), label: "Média de duração" },
   ];
@@ -27,7 +27,7 @@ export function TelemetryStatsCards({ verySlow, slow, errors, avgDuration }: Tel
             </div>
             <div>
               <p className="text-2xl font-bold">{item.value}</p>
-              <p className="text-[11px] text-muted-foreground">{item.label}</p>
+              <p className="text-caption text-muted-foreground">{item.label}</p>
             </div>
           </CardContent>
         </Card>

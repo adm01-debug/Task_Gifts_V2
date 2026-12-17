@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Loader2, RefreshCw, Sparkles } from 'lucide-react';
+import { RefreshCw, Sparkles } from 'lucide-react';
+import { Spinner } from '@/components/ui/spinner';
+import { Button } from '@/components/ui/button';
 
 const meta: Meta = {
   title: 'Feedback/Loading States',
@@ -23,11 +25,11 @@ export const Spinners: StoryObj = {
   render: () => (
     <div className="flex items-center gap-8">
       <div className="text-center">
-        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+        <Spinner size="default" />
         <p className="mt-2 text-xs text-muted-foreground">Default</p>
       </div>
       <div className="text-center">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        <Spinner size="lg" variant="muted" />
         <p className="mt-2 text-xs text-muted-foreground">Muted</p>
       </div>
       <div className="text-center">
@@ -47,7 +49,7 @@ export const FullPageLoader: StoryObj = {
   render: () => (
     <div className="flex h-64 w-full flex-col items-center justify-center gap-4 rounded-lg border bg-background">
       <div className="relative">
-        <div className="h-16 w-16 animate-spin rounded-full border-4 border-muted border-t-primary" />
+        <Spinner size="xl" />
         <Sparkles className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 text-primary" />
       </div>
       <p className="animate-pulse text-muted-foreground">Carregando sua jornada...</p>
@@ -146,18 +148,9 @@ export const SkeletonTable: StoryObj = {
 export const LoadingButtons: StoryObj = {
   render: () => (
     <div className="flex flex-wrap gap-4">
-      <button className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground opacity-70" disabled>
-        <Loader2 className="h-4 w-4 animate-spin" />
-        Carregando...
-      </button>
-      <button className="inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-medium opacity-70" disabled>
-        <Loader2 className="h-4 w-4 animate-spin" />
-        Salvando...
-      </button>
-      <button className="inline-flex items-center gap-2 rounded-md bg-success px-4 py-2 text-sm font-medium text-success-foreground opacity-70" disabled>
-        <RefreshCw className="h-4 w-4 animate-spin" />
-        Sincronizando...
-      </button>
+      <Button loading loadingText="Carregando…" />
+      <Button variant="outline" loading loadingText="Salvando…" />
+      <Button loading loadingText="Sincronizando…" />
     </div>
   ),
 };

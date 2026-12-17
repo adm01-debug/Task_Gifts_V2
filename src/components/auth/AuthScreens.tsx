@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { Globe, Loader2, ShieldX, AlertTriangle, RefreshCw } from "lucide-react";
+import { Globe, ShieldX, AlertTriangle, RefreshCw } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 
 interface IpVerificationResult {
   allowed: boolean;
@@ -12,7 +13,7 @@ interface IpVerificationResult {
 
 export function IpCheckingScreen() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
+    <div className="min-h-dvh flex items-center justify-center bg-background">
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -24,8 +25,9 @@ export function IpCheckingScreen() {
           </div>
           <motion.div
             className="absolute inset-0 w-16 h-16 mx-auto rounded-full border-2 border-primary/30"
-            animate={{ scale: [1, 1.2, 1], opacity: [1, 0, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
+            initial={{ opacity: 0, scale: 0.75 }}
+            animate={{ opacity: 0.6, scale: 1 }}
+            style={{ willChange: "auto" }}
           />
         </div>
         <h2 className="text-lg font-semibold text-foreground mb-2">Verificando acesso...</h2>
@@ -42,7 +44,7 @@ interface IpBlockedScreenProps {
 
 export function IpBlockedScreen({ ipInfo, onRetry }: IpBlockedScreenProps) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+    <div className="min-h-dvh flex items-center justify-center bg-background p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -52,7 +54,7 @@ export function IpBlockedScreen({ ipInfo, onRetry }: IpBlockedScreenProps) {
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-destructive/10 flex items-center justify-center">
               <ShieldX className="w-8 h-8 text-destructive" />
             </div>
-            <CardTitle className="text-destructive">Acesso Negado</CardTitle>
+            <CardTitle className="text-destructive">Acesso negado</CardTitle>
             <CardDescription>
               Seu endereço IP não está autorizado para acessar o sistema
             </CardDescription>
@@ -69,8 +71,8 @@ export function IpBlockedScreen({ ipInfo, onRetry }: IpBlockedScreenProps) {
               </div>
             </div>
             
-            <div className="flex items-start gap-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
-              <AlertTriangle className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 p-3 rounded-lg bg-warning/10 border border-warning/40">
+              <AlertTriangle className="w-5 h-5 text-warning-strong flex-shrink-0 mt-0.5" />
               <p className="text-sm text-muted-foreground">
                 {ipInfo?.message || 'Entre em contato com o administrador para solicitar acesso.'}
               </p>
@@ -93,8 +95,8 @@ export function IpBlockedScreen({ ipInfo, onRetry }: IpBlockedScreenProps) {
 
 export function AuthLoadingScreen() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <Loader2 className="w-8 h-8 animate-spin text-primary" />
+    <div className="min-h-dvh flex items-center justify-center bg-background">
+      <Spinner className="w-8 h-8 text-primary" />
     </div>
   );
 }

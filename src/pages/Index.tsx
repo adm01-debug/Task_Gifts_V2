@@ -1,13 +1,10 @@
 // Core & Libs
 import { useState, useCallback, useEffect } from "react";
-import { motion } from "framer-motion";
 
  // Components
  import { AppSidebar } from "@/components/AppSidebar";
 import { MobileDrawer } from "@/components/MobileDrawer";
-import { MobileBottomNav } from "@/components/mobile";
 import { StatsGrid, QuickActions } from "@/components/StatsGrid";
-import { AchievementContainer, useAchievements } from "@/components/AchievementSystem";
 import { OnboardingWidget } from "@/components/onboarding/OnboardingWidget";
 import { SeasonalEventBanner } from "@/components/SeasonalEventBanner";
 import { DashboardHeader, DashboardLeftColumn, DashboardRightColumn, DashboardFooter } from "@/components/dashboard";
@@ -49,14 +46,6 @@ function Index() {
   });
   
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-  
-  // Defensive defaults for useAchievements
-  const { 
-    achievements = [], 
-    hideAchievement = () => {}, 
-    levelUp = null, 
-    closeLevelUp = () => {} 
-  } = useAchievements() ?? {};
   
   // Use hydration-aware mobile detection to prevent layout shift
   const { isMobile, isHydrated } = useIsMobileWithHydration();
@@ -104,29 +93,24 @@ function Index() {
         hideBackButton
         hideBreadcrumbs
         hideHeader
-        className="flex bg-background min-h-screen relative overflow-hidden"
+        className="flex bg-background min-h-dvh relative overflow-hidden"
       >
+        <h1 className="sr-only">Dashboard</h1>
         {/* Premium Ambient Background */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-          <motion.div 
-            className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full opacity-20 blur-[120px]" 
+          {/* Eram dois elementos de 40-50% da viewport com blur de 120-150px
+              animados para sempre (x/y/scale). Blur desse tamanho é rasterizado
+              a cada frame: a GPU ficava ocupada enquanto o dashboard estivesse
+              aberto, em disputa com as outras animações da tela. O gradiente
+              radial sozinho dá o mesmo resultado visual sem filtro e sem
+              animação infinita. */}
+          <div
+            className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full opacity-20"
             style={{ background: "radial-gradient(circle, hsl(var(--primary)) 0%, transparent 70%)" }}
-            animate={{ 
-              x: [0, 50, 0], 
-              y: [0, 30, 0],
-              scale: [1, 1.1, 1]
-            }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
           />
-          <motion.div 
-            className="absolute bottom-[10%] -right-[10%] w-[50%] h-[50%] rounded-full opacity-10 blur-[150px]" 
+          <div
+            className="absolute bottom-[10%] -right-[10%] w-[50%] h-[50%] rounded-full opacity-10"
             style={{ background: "radial-gradient(circle, hsl(var(--accent)) 0%, transparent 70%)" }}
-            animate={{ 
-              x: [0, -40, 0], 
-              y: [0, 60, 0],
-              scale: [1, 1.2, 1]
-            }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
           />
           <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-[0.03]" />
         </div>
@@ -137,14 +121,6 @@ function Index() {
          keywords={seoConfig.keywords}
        />
        
-       {/* Achievement System */}
-       <AchievementContainer
-         achievements={achievements}
-         onHide={hideAchievement}
-         levelUp={levelUp}
-         onCloseLevelUp={closeLevelUp}
-       />
- 
        {/* Mobile Drawer */}
        <MobileDrawer open={mobileDrawerOpen} onClose={handleCloseMobileDrawer} />
  
@@ -164,12 +140,29 @@ function Index() {
        )}
  
         {/* Main Content Container */}
-        <div id="main-content" className={`flex-1 overflow-auto relative z-10 ${isMobile ? 'pb-24' : ''}`} aria-label="Dashboard principal">
+        {/* No desktop o Dashboard rola aqui dentro, nao na janela:
+            data-scroll-container liga a restauracao do Voltar neste div.
+            No mobile o wrapper externo ja rola a pagina inteira. */}
+        <div
+          data-scroll-container={isMobile ? undefined : ""}
+          // O espaco da barra inferior vem do CSS (pb-24 md:pb-0) e nao depende
+          // do JS: antes o padding so entrava depois do primeiro render e o
+          // conteudo inteiro pulava (etapa 55). A area segura do aparelho entra
+          // como padding extra: 6rem (a altura real da barra, h-24) + a area
+          // segura. Tudo em CSS, entao ja vale no primeiro paint do celular.
+          className="flex-1 overflow-auto relative z-10 [padding-bottom:calc(6rem+env(safe-area-inset-bottom,0px))] md:[padding-bottom:0px]"
+        >
          {/* Top Header */}
-         <DashboardHeader onMenuClick={handleMenuClick} />
+         <DashboardHeader
+           onMenuClick={handleMenuClick}
+           menuExpanded={isMobile ? undefined : !sidebarCollapsed}
+         />
  
+         {/* O landmark principal vem do PageShell; aqui e so uma regiao nomeada. */}
+         <div role="region" aria-label="Dashboard principal">
          {/* Dashboard Content */}
          <div className="p-6 md:p-10 space-y-8 md:space-y-12 max-w-[1920px] mx-auto">
+           <p className="sr-only">Painel do colaborador</p>
            {/* Seasonal Event Banner */}
            <SeasonalEventBanner />
            
@@ -185,7 +178,7 @@ function Index() {
            </SectionWrapper>
  
            {/* Quick Actions */}
-           <SectionWrapper sectionName="Ações Rápidas">
+           <SectionWrapper sectionName="Ações rápidas">
              <section className="flex flex-wrap items-center gap-2 md:gap-4" aria-label="Ações rápidas">
                <QuickActions />
              </section>
@@ -211,10 +204,11 @@ function Index() {
  
          {/* Footer */}
          <DashboardFooter />
+         </div>
        </div>
  
-       {/* Mobile Bottom Navigation */}
-       {isMobile && <MobileBottomNav />}
+       {/* A barra inferior vem de MobileGlobalComponents (src/App.tsx:201),
+           montada uma única vez para todo o app. */}
      </PageShell>
    );
 }

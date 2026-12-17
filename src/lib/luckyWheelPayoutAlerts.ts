@@ -1,11 +1,11 @@
 /**
- * Decisão de alerta estatístico da Roleta da Sorte.
+ * Decisão de alerta estatístico da Roleta da sorte.
  *
  * Motor PURO: não toca no banco, não dispara nada. Ele apenas decide, a partir
  * de um `PayoutReport` já reconciliado, se o desvio observado justifica abrir
- * um registro em `security_alerts`. A mesma regra é reimplementada na função
- * SQL agendada (`raise_lucky_wheel_payout_alerts`) — este módulo é a
- * especificação executável e testável dessa regra.
+ * um registro em `security_alerts`. A mesma regra é reimplementada na rotina
+ * SQL agendada (`snapshot_lucky_wheel_payout`, cron `lucky-wheel-payout-snapshot`)
+ * — este módulo é a especificação executável e testável dessa regra.
  */
 import type { PayoutReport } from "./luckyWheelPayout";
 

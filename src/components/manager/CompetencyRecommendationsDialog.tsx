@@ -4,9 +4,7 @@ import {
   AlertTriangle,
   Target,
   BookOpen,
-  Sparkles,
-  Loader2,
-} from "lucide-react";
+  Sparkles, } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -32,6 +30,8 @@ interface RecommendationsResponse {
     gaps: string[];
     nextSteps: string;
   };
+  /** "heuristica" = o provedor de IA falhou e a resposta saiu das regras locais. */
+  source?: "ia" | "heuristica";
 }
 
 interface CompetencyRecommendationsDialogProps {
@@ -47,11 +47,16 @@ export function CompetencyRecommendationsDialog({
 }: CompetencyRecommendationsDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-2xl overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-primary" />
             Recomendações de Trilhas para {memberName}
+            {recommendations?.source === "heuristica" && (
+              <Badge variant="outline" className="text-xs font-normal text-muted-foreground">
+                por regras
+              </Badge>
+            )}
           </DialogTitle>
         </DialogHeader>
 
@@ -87,16 +92,16 @@ export function CompetencyRecommendationsDialog({
           <div className="space-y-6">
             {recommendations.analysis && (
               <Card className="p-4 bg-muted/30 border-border/50">
-                <h4 className="font-semibold text-foreground mb-3">Análise do Perfil</h4>
+                <h4 className="font-semibold text-foreground mb-3">Análise do perfil</h4>
                 <div className="grid md:grid-cols-2 gap-4">
                   {recommendations.analysis.strengths?.length > 0 && (
                     <div>
                       <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1">
-                        <TrendingUp className="w-3 h-3 text-green-400" /> Pontos Fortes
+                        <TrendingUp className="w-3 h-3 text-success" /> Pontos fortes
                       </p>
                       <div className="flex flex-wrap gap-1">
                         {recommendations.analysis.strengths.map((s, i) => (
-                          <Badge key={i} variant="outline" className="text-xs border-green-500/30 text-green-400">{s}</Badge>
+                          <Badge key={i} variant="outline" className="text-xs border-success/40 text-success">{s}</Badge>
                         ))}
                       </div>
                     </div>
@@ -104,11 +109,11 @@ export function CompetencyRecommendationsDialog({
                   {recommendations.analysis.gaps?.length > 0 && (
                     <div>
                       <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1">
-                        <AlertTriangle className="w-3 h-3 text-amber-400" /> Gaps Identificados
+                        <AlertTriangle className="w-3 h-3 text-warning-strong" /> Gaps identificados
                       </p>
                       <div className="flex flex-wrap gap-1">
                         {recommendations.analysis.gaps.map((g, i) => (
-                          <Badge key={i} variant="outline" className="text-xs border-amber-500/30 text-amber-400">{g}</Badge>
+                          <Badge key={i} variant="outline" className="text-xs border-warning/40 text-warning-strong">{g}</Badge>
                         ))}
                       </div>
                     </div>
@@ -123,7 +128,13 @@ export function CompetencyRecommendationsDialog({
             )}
 
             <div>
-              <h4 className="font-semibold text-foreground mb-3">Trilhas Recomendadas</h4>
+              <h4 className="font-semibold text-foreground mb-3">Trilhas recomendadas</h4>
+              {recommendations.source === "heuristica" && (
+                <p className="text-xs text-muted-foreground mb-3">
+                  A IA está indisponível no momento: estas sugestões saíram das regras de departamento
+                  e não de uma análise do perfil deste colaborador.
+                </p>
+              )}
               <div className="space-y-3">
                 <AnimatePresence mode="popLayout">
                   {recommendations.recommendations?.map((rec, index) => (
@@ -135,9 +146,9 @@ export function CompetencyRecommendationsDialog({
                               <BookOpen className="w-4 h-4 text-primary" />
                               <h5 className="font-medium text-foreground">{rec.title}</h5>
                               <Badge variant="outline" className={`text-xs ${
-                                rec.priority === "alta" ? "border-red-500/30 text-red-400"
-                                : rec.priority === "média" ? "border-amber-500/30 text-amber-400"
-                                : "border-green-500/30 text-green-400"
+                                rec.priority === "alta" ? "border-destructive/40 text-destructive"
+                                : rec.priority === "média" ? "border-warning/40 text-warning-strong"
+                                : "border-success/40 text-success"
                               }`}>{rec.priority}</Badge>
                             </div>
                             <p className="text-sm text-muted-foreground">{rec.reason}</p>

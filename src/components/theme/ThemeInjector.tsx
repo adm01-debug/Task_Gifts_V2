@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useOrganization } from "@/hooks/useOrganization";
+import { definirMarcaApp } from "@/lib/routes";
 import { hexToHslString } from "@/utils/colorContrast";
 
 function apply(varName: string, value: string | null) {
@@ -16,6 +17,8 @@ export function ThemeInjector() {
 
   useEffect(() => {
     if (!org) return;
+    // Marca branca: o mesmo sufixo do titulo da aba de todas as telas.
+    definirMarcaApp(org.name);
     apply("--primary", org.primary_color);
     apply("--secondary", org.secondary_color);
     apply("--accent", org.accent_color);
@@ -29,7 +32,9 @@ export function ThemeInjector() {
       }
       link.href = org.favicon_url;
     }
-    if (org.name) document.title = org.name;
+    // O título por rota é do SEOHead/useSEO. Sobrescrever aqui com o nome da
+    // organização apagava o título de TODAS as páginas (a aba só dizia o nome
+    // da empresa, sem indicar a tela). A marca branca fica no favicon e na UI.
   }, [org]);
 
   return null;

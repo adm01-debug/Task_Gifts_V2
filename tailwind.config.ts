@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
+import typography from "@tailwindcss/typography";
 
 export default {
   darkMode: ["class"],
@@ -22,6 +23,7 @@ export default {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        "on-media": "hsl(var(--on-media))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
@@ -39,6 +41,7 @@ export default {
         warning: {
           DEFAULT: "hsl(var(--warning))",
           foreground: "hsl(var(--warning-foreground))",
+          strong: "hsl(var(--warning-text))",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
@@ -76,6 +79,20 @@ export default {
           DEFAULT: "hsl(var(--streak))",
           foreground: "hsl(var(--streak-foreground))",
         },
+        medal: {
+          ouro: {
+            DEFAULT: "hsl(var(--medal-ouro))",
+            claro: "hsl(var(--medal-ouro-claro))",
+            forte: "hsl(var(--medal-ouro-forte))",
+            escuro: "hsl(var(--medal-ouro-escuro))",
+          },
+          brilho: "hsl(var(--medal-brilho))",
+          bronze: {
+            DEFAULT: "hsl(var(--medal-bronze))",
+            forte: "hsl(var(--medal-bronze-forte))",
+            texto: "hsl(var(--medal-bronze-texto))",
+          },
+        },
         gold: {
           DEFAULT: "hsl(var(--gold))",
           foreground: "hsl(var(--gold-foreground))",
@@ -94,16 +111,6 @@ export default {
           "3": "hsl(var(--chart-3))",
           "4": "hsl(var(--chart-4))",
           "5": "hsl(var(--chart-5))",
-        },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
         },
       },
       spacing: {
@@ -241,6 +248,19 @@ export default {
         "wiggle": "wiggle 0.3s ease-in-out",
         "pop": "pop 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
       },
+      // Escala tipografica em rem (etapa 87): cresce junto com .font-large/.font-larger.
+      fontSize: {
+        caption: ["0.75rem", { lineHeight: "1.125rem" }],
+        label: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.05em" }],
+        // Piso legivel de micro-rotulo: cresce junto com o ajuste de fonte
+        // (rem), nunca em px fixo (etapa 145).
+        "2xs": ["0.75rem", { lineHeight: "1rem" }],
+        "3xs": ["0.6875rem", { lineHeight: "0.9375rem" }],
+        // Piso de legibilidade (etapa 109): nada abaixo de 12px no corpo da
+        // interface. O alias abaixo aponta para o piso — nao para 0,6875rem,
+        // que a etapa 145 ja havia superado.
+        "caption-xs": ["0.75rem", { lineHeight: "1rem" }],
+      },
       transitionDuration: {
         '150': '150ms',
         '200': '200ms',
@@ -255,5 +275,7 @@ export default {
       },
     },
   },
-  plugins: [tailwindcssAnimate],
+  // `prose` do ModuleViewer (aula do LMS) so gera CSS se o plugin estiver
+  // registrado; sem ele o conteudo do modulo ficava sem estilo nenhum.
+  plugins: [tailwindcssAnimate, typography],
 } satisfies Config;

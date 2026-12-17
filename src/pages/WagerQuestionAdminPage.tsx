@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertTriangle, CalendarDays, Coins, Dices, Download, Lock, Plus, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -112,6 +114,36 @@ export default function WagerQuestionAdminPage() {
     !!budgetSettings &&
     (budgetSettings.expectedPlayers !== expectedPlayers ||
       budgetSettings.monthlyCoinBudget !== monthlyBudget);
+
+  // Orcamento editado e nao salvo: sair pela sidebar, pelo Voltar ou pelo
+  // navegador passa pela guarda e pede confirmacao.
+  const { registrarInterceptador, continuarNavegacao, cancelarNavegacao, registrarSaidaPendente } =
+    useNavigationGuardContext();
+  const [dialogoDescarteAberto, setDialogoDescarteAberto] = useState(false);
+
+  const fecharDialogoDescarte = useCallback((aberto: boolean) => {
+    setDialogoDescarteAberto(aberto);
+    if (!aberto) cancelarNavegacao();
+  }, [cancelarNavegacao]);
+
+  useEffect(() => {
+    if (!budgetDirty) return;
+    return registrarInterceptador(() => setDialogoDescarteAberto(true));
+  }, [budgetDirty, registrarInterceptador]);
+
+  useEffect(() => {
+    registrarSaidaPendente(dialogoDescarteAberto);
+  }, [dialogoDescarteAberto, registrarSaidaPendente]);
+
+  // Volta os controles ao valor persistido (o mesmo que o servidor tem).
+  const descartarESair = () => {
+    setDialogoDescarteAberto(false);
+    if (budgetSettings) {
+      setExpectedPlayers(budgetSettings.expectedPlayers);
+      setMonthlyBudget(budgetSettings.monthlyCoinBudget);
+    }
+    continuarNavegacao();
+  };
 
   const handleSaveBudget = async () => {
     try {
@@ -239,16 +271,16 @@ export default function WagerQuestionAdminPage() {
 
   return (
     <PageShell
-      title="Perguntas do Dia"
+      title="Perguntas do dia"
       subtitle="Agende, revise e acompanhe as perguntas com aposta"
       icon={<Dices className="h-5 w-5" />}
     >
       <SEOHead
-        title="Autoria da Pergunta do Dia | Task Gifts"
+        title="Autoria da pergunta do dia | task gifts"
         description="Painel administrativo para agendar perguntas com aposta, definir multiplicadores e acompanhar a participação."
       />
 
-      <SectionErrorBoundary sectionName="Autoria da Pergunta do Dia">
+      <SectionErrorBoundary sectionName="Autoria da Pergunta do dia">
         <div className="mb-4 flex flex-wrap justify-end gap-2">
           <Button
             variant="outline"
@@ -277,7 +309,7 @@ export default function WagerQuestionAdminPage() {
             <CardContent className="space-y-5">
               {isLocked && (
                 <p className="flex items-start gap-2 rounded-lg border border-border bg-muted/50 p-3 text-sm text-muted-foreground">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning-strong" />
                   Esta pergunta já recebeu apostas liquidadas. Para preservar a integridade das
                   moedas, só a explicação e a ativação podem ser alteradas.
                 </p>
@@ -300,7 +332,7 @@ export default function WagerQuestionAdminPage() {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label>Alternativas</Label>
+                  <span className="text-sm font-medium leading-none">Alternativas</span>
                   <Button
                     type="button"
                     variant="outline"
@@ -446,7 +478,7 @@ export default function WagerQuestionAdminPage() {
               <div className="flex flex-wrap gap-2">
                 <Button onClick={handleSave} disabled={saveMutation.isPending}>
                   <Save className="mr-2 h-4 w-4" />
-                  {saveMutation.isPending ? "Salvando..." : "Salvar pergunta"}
+                  {saveMutation.isPending ? "Salvando…" : "Salvar pergunta"}
                 </Button>
                 {draft.id && (
                   <Button variant="outline" onClick={() => setDraft(emptyDraft())}>
@@ -573,6 +605,17 @@ export default function WagerQuestionAdminPage() {
           </div>
         </div>
       </SectionErrorBoundary>
+      <ConfirmDialog
+        open={dialogoDescarteAberto}
+        onOpenChange={fecharDialogoDescarte}
+        variant="warning"
+        title="Sair sem salvar o orçamento?"
+        description="A previsão de exposição e o teto mensal editados não foram salvos; o cálculo continua usando os valores antigos."
+        confirmText="Sair sem salvar"
+        cancelText="Ficar e salvar"
+        onConfirm={descartarESair}
+        onCancel={() => fecharDialogoDescarte(false)}
+      />
     </PageShell>
   );
 }

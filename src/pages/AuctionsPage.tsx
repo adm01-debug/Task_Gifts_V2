@@ -33,16 +33,16 @@ export default function AuctionsPage() {
   return (
     <>
       <SEOHead
-        title="Leilão de Recompensas | Task Gifts"
+        title="Leilão de recompensas | task gifts"
         description="Dispute itens raros da loja com lances às cegas em moedas conquistadas."
       />
       <PageShell
-        title="Leilão de Recompensas"
+        title="Leilão de recompensas"
         subtitle="Lance às cegas: ninguém vê a oferta dos outros. Perdeu? As moedas voltam integralmente."
         icon={<Gavel className="h-5 w-5" />}
         backFallback="/"
       >
-        <SectionErrorBoundary sectionName="Leilão de Recompensas">
+        <SectionErrorBoundary sectionName="Leilão de recompensas">
           {isLoading ? (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 6 }).map((_, index) => (

@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Trophy, Medal, Crown, TrendingUp, TrendingDown, Minus } from "lucide-react";
+import { formatNumber } from "@/lib/format";
 
 const meta: Meta = {
   title: "Gamification/Leaderboard",
@@ -46,9 +47,9 @@ const RankChange = ({ current, previous }: { current: number; previous: number }
 };
 
 const RankBadge = ({ rank }: { rank: number }) => {
-  if (rank === 1) return <Crown className="h-5 w-5 text-yellow-500" />;
+  if (rank === 1) return <Crown className="h-5 w-5 text-warning-strong" />;
   if (rank === 2) return <Medal className="h-5 w-5 text-gray-400" />;
-  if (rank === 3) return <Medal className="h-5 w-5 text-amber-600" />;
+  if (rank === 3) return <Medal className="h-5 w-5 text-warning-strong" />;
   return <span className="w-5 text-center font-bold text-muted-foreground">{rank}</span>;
 };
 
@@ -72,7 +73,7 @@ const Leaderboard = ({ entries, title }: { entries: LeaderboardEntry[]; title: s
           <div className="w-8 flex justify-center">
             <RankBadge rank={entry.rank} />
           </div>
-          <Avatar className={`h-10 w-10 ${entry.rank === 1 ? 'ring-2 ring-yellow-500' : ''}`}>
+          <Avatar className={`h-10 w-10 ${entry.rank === 1 ? 'ring-2 ring-warning' : ''}`}>
             <AvatarImage src={entry.avatar} />
             <AvatarFallback>{entry.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
           </Avatar>
@@ -81,7 +82,7 @@ const Leaderboard = ({ entries, title }: { entries: LeaderboardEntry[]; title: s
             <div className="text-xs text-muted-foreground">{entry.department}</div>
           </div>
           <div className="text-right">
-            <div className="font-bold text-xp">{entry.xp.toLocaleString()}</div>
+            <div className="font-bold text-xp">{formatNumber(entry.xp)}</div>
             <div className="text-xs text-muted-foreground">Nível {entry.level}</div>
           </div>
           <RankChange current={entry.rank} previous={entry.previousRank} />
@@ -113,7 +114,7 @@ const Podium = ({ entries }: { entries: LeaderboardEntry[] }) => {
           <AvatarFallback>{second?.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
         </Avatar>
         <div className="font-medium text-sm">{second?.name}</div>
-        <div className="text-xs text-muted-foreground mb-2">{second?.xp.toLocaleString()} XP</div>
+        <div className="text-xs text-muted-foreground mb-2">{formatNumber(second?.xp)} XP</div>
         <div className="w-20 h-24 bg-gradient-to-t from-gray-400 to-gray-300 rounded-t-lg flex items-center justify-center">
           <span className="text-3xl font-bold text-white">2</span>
         </div>
@@ -121,27 +122,27 @@ const Podium = ({ entries }: { entries: LeaderboardEntry[] }) => {
 
       {/* First Place */}
       <div className="text-center">
-        <Crown className="h-8 w-8 mx-auto mb-1 text-yellow-500" />
-        <Avatar className="h-20 w-20 mx-auto mb-2 ring-4 ring-yellow-500">
+        <Crown className="h-8 w-8 mx-auto mb-1 text-warning-strong" />
+        <Avatar className="h-20 w-20 mx-auto mb-2 ring-4 ring-warning">
           <AvatarImage src={first?.avatar} />
           <AvatarFallback>{first?.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
         </Avatar>
         <div className="font-bold">{first?.name}</div>
-        <div className="text-xs text-muted-foreground mb-2">{first?.xp.toLocaleString()} XP</div>
-        <div className="w-24 h-32 bg-gradient-to-t from-yellow-500 to-yellow-400 rounded-t-lg flex items-center justify-center">
+        <div className="text-xs text-muted-foreground mb-2">{formatNumber(first?.xp)} XP</div>
+        <div className="w-24 h-32 bg-gradient-to-t from-warning/10 to-warning/10 rounded-t-lg flex items-center justify-center">
           <span className="text-4xl font-bold text-white">1</span>
         </div>
       </div>
 
       {/* Third Place */}
       <div className="text-center">
-        <Avatar className="h-14 w-14 mx-auto mb-2 ring-2 ring-amber-600">
+        <Avatar className="h-14 w-14 mx-auto mb-2 ring-2 ring-warning">
           <AvatarImage src={third?.avatar} />
           <AvatarFallback>{third?.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
         </Avatar>
         <div className="font-medium text-sm">{third?.name}</div>
-        <div className="text-xs text-muted-foreground mb-2">{third?.xp.toLocaleString()} XP</div>
-        <div className="w-18 h-16 bg-gradient-to-t from-amber-600 to-amber-500 rounded-t-lg flex items-center justify-center">
+        <div className="text-xs text-muted-foreground mb-2">{formatNumber(third?.xp)} XP</div>
+        <div className="w-18 h-16 bg-gradient-to-t from-warning/10 to-warning/10 rounded-t-lg flex items-center justify-center">
           <span className="text-2xl font-bold text-white">3</span>
         </div>
       </div>
@@ -180,8 +181,8 @@ const DepartmentLeaderboard = () => (
             <div className="text-xs text-muted-foreground">{dept.members} membros</div>
           </div>
           <div className="text-right">
-            <div className="font-bold text-xp">{dept.totalXp.toLocaleString()}</div>
-            <div className="text-xs text-muted-foreground">~{dept.avgXp.toLocaleString()}/pessoa</div>
+            <div className="font-bold text-xp">{formatNumber(dept.totalXp)}</div>
+            <div className="text-xs text-muted-foreground">~{formatNumber(dept.avgXp)}/pessoa</div>
           </div>
         </div>
       ))}

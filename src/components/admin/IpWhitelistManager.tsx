@@ -11,7 +11,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Shield, Plus, Trash2, Edit, RefreshCw, Clock, CheckCircle, XCircle, Globe } from "lucide-react";
+import { Shield, Plus, Trash2, Edit, RefreshCw, Clock, CheckCircle, XCircle, Globe, MapPin } from "lucide-react";
+import { GeoBlockingManager } from "@/components/admin/GeoBlockingManager";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
@@ -74,7 +75,7 @@ export function IpWhitelistManager() {
     if (entry.expires_at && new Date(entry.expires_at) < new Date()) {
       return <Badge variant="destructive">Expirado</Badge>;
     }
-    return <Badge className="bg-green-500/20 text-green-400 border-green-500/30">Ativo</Badge>;
+    return <Badge className="bg-success/10 text-success border-success/40">Ativo</Badge>;
   };
 
   return (
@@ -86,7 +87,7 @@ export function IpWhitelistManager() {
               <Shield className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <CardTitle>Whitelist de IPs</CardTitle>
+              <CardTitle>Whitelist de iPs</CardTitle>
               <CardDescription>Gerencie IPs confiáveis com acesso permitido</CardDescription>
             </div>
           </div>
@@ -99,7 +100,7 @@ export function IpWhitelistManager() {
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Adicionar IP à Whitelist</DialogTitle>
+                <DialogTitle>Adicionar IP à whitelist</DialogTitle>
                 <DialogDescription>
                   Adicione um endereço IP ou range CIDR para permitir acesso
                 </DialogDescription>
@@ -159,7 +160,11 @@ export function IpWhitelistManager() {
             </TabsTrigger>
             <TabsTrigger value="logs" className="gap-2">
               <Clock className="h-4 w-4" />
-              Logs de Acesso
+              Logs de acesso
+            </TabsTrigger>
+            <TabsTrigger value="geo" className="gap-2">
+              <MapPin className="h-4 w-4" />
+              Países
             </TabsTrigger>
           </TabsList>
 
@@ -251,13 +256,14 @@ export function IpWhitelistManager() {
                           <Button
                             variant="ghost"
                             size="icon"
+                            aria-label={`Editar endereço ${entry.ip_address}`}
                             onClick={() => setEditingId(entry.id)}
                           >
                             <Edit className="h-4 w-4" />
                           </Button>
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <Button variant="ghost" size="icon" className="text-destructive">
+                              <Button variant="ghost" size="icon" className="text-destructive" aria-label={`Remover endereço ${entry.ip_address}`}>
                                 <Trash2 className="h-4 w-4" />
                               </Button>
                             </AlertDialogTrigger>
@@ -314,7 +320,7 @@ export function IpWhitelistManager() {
                   <TableRow>
                     <TableHead>Status</TableHead>
                     <TableHead>IP</TableHead>
-                    <TableHead>Endpoint</TableHead>
+                    <TableHead>Endereço de rede</TableHead>
                     <TableHead>Razão</TableHead>
                     <TableHead>Data</TableHead>
                   </TableRow>
@@ -324,7 +330,7 @@ export function IpWhitelistManager() {
                     <TableRow key={log.id}>
                       <TableCell>
                         {log.was_allowed ? (
-                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <CheckCircle className="h-4 w-4 text-success" />
                         ) : (
                           <XCircle className="h-4 w-4 text-destructive" />
                         )}
@@ -342,6 +348,10 @@ export function IpWhitelistManager() {
                 </TableBody>
               </Table>
             )}
+          </TabsContent>
+
+          <TabsContent value="geo" className="space-y-4">
+            <GeoBlockingManager />
           </TabsContent>
         </Tabs>
       </CardContent>

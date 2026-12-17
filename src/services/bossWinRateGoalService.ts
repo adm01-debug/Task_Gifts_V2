@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
+import { usuarioDaSessao } from "@/lib/authSessao";
 
 /** Meta de aproveitamento persistida. `departmentId === null` = padrão global. */
 export interface BossWinRateGoal {
@@ -66,7 +67,7 @@ export const bossWinRateGoalService = {
 
   /** Cria ou atualiza a meta do departamento (ou o padrão global). */
   async save(payload: BossWinRateGoalPayload): Promise<BossWinRateGoal> {
-    const { data: auth } = await supabase.auth.getUser();
+    const auth = { user: await usuarioDaSessao() };
     const record = {
       department_id: payload.departmentId,
       target_pct: clamp(payload.target * 100, 0, 100),

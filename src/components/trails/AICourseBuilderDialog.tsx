@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, Upload, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+import { Sparkles, Upload, CheckCircle2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,11 +16,19 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { aiCourseBuilderService, type AICourseJob } from "@/services/aiCourseBuilderService";
+import { Spinner } from "@/components/ui/spinner";
 
 const ACCEPT = ".pdf,.txt,.md";
 const MAX_SIZE = 10 * 1024 * 1024; // 10 MB
+
+const rotuloDoJob: Record<AICourseJob["status"], string> = {
+  pending: "na fila",
+  processing: "processando",
+  succeeded: "concluida",
+  failed: "falhou",
+};
 
 export function AICourseBuilderDialog() {
   const navigate = useNavigate();
@@ -31,6 +39,27 @@ export function AICourseBuilderDialog() {
   const [job, setJob] = useState<AICourseJob | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const pollRef = useRef<number | null>(null);
+
+  // `listMyJobs` existia sem chamador: quem fechava o dialogo perdia o
+  // resultado da geracao e nao tinha como reabrir a trilha criada.
+  const jobsQuery = useQuery({
+    queryKey: ["ai-course-jobs"],
+    queryFn: () => aiCourseBuilderService.listMyJobs(5),
+    enabled: open,
+    staleTime: 0,
+  });
+  const jobsRecentes = jobsQuery.data ?? [];
+  // Durante o envio/processamento o quadro ja mostra o job em andamento.
+  const historico = job ? jobsRecentes.filter((j) => j.id !== job.id) : jobsRecentes;
+  const abrirDaLista = (j: AICourseJob) => {
+    if (j.status === "succeeded" || j.status === "failed") {
+      setJob(j);
+      return;
+    }
+    // A edge pode ter morrido sem gravar o status final: volta a acompanhar.
+    setJob(j);
+    startPolling(j.id);
+  };
 
   useEffect(() => {
     return () => {
@@ -58,6 +87,7 @@ export function AICourseBuilderDialog() {
           if (pollRef.current) window.clearInterval(pollRef.current);
           pollRef.current = null;
           queryClient.invalidateQueries({ queryKey: ["trails"] });
+          queryClient.invalidateQueries({ queryKey: ["ai-course-jobs"] });
           if (fresh.status === "succeeded") {
             toast.success("Trilha gerada com IA!", {
               description: `${fresh.modules_created} módulos e ${fresh.questions_created} perguntas criados.`,
@@ -78,13 +108,14 @@ export function AICourseBuilderDialog() {
       return;
     }
     if (file.size > MAX_SIZE) {
-      toast.error("Arquivo muito grande. Máximo 10 MB.");
+      toast.error("Arquivo muito grande. máximo 10 MB.");
       return;
     }
     setSubmitting(true);
     try {
       const created = await aiCourseBuilderService.uploadAndCreateJob(file, hint.trim() || null);
       setJob(created);
+      queryClient.invalidateQueries({ queryKey: ["ai-course-jobs"] });
       startPolling(created.id);
       // Fire-and-forget: the edge function processes asynchronously; polling picks up the result.
       aiCourseBuilderService.triggerBuild(created.id).catch((err) => {
@@ -176,7 +207,7 @@ export function AICourseBuilderDialog() {
               ) : job.status === "failed" ? (
                 <AlertCircle className="h-6 w-6 text-destructive" />
               ) : (
-                <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                <Spinner className="h-6 w-6 text-primary" />
               )}
               <div>
                 <p className="font-semibold">
@@ -188,7 +219,8 @@ export function AICourseBuilderDialog() {
                 <p className="text-xs text-muted-foreground">{job.source_file_name}</p>
               </div>
             </div>
-            <Progress value={progressValue} />
+            <Progress
+            aria-label="Progresso da geração do curso" value={progressValue} />
             {job.status === "succeeded" && (
               <p className="text-sm text-muted-foreground">
                 {job.modules_created} módulos • {job.questions_created} perguntas de quiz.
@@ -200,10 +232,36 @@ export function AICourseBuilderDialog() {
           </div>
         )}
 
+        {!job && (
+          <div className="space-y-2 border-t pt-3">
+            <p className="text-sm font-medium">Geracoes anteriores</p>
+            {jobsQuery.isLoading ? (
+              <p className="text-xs text-muted-foreground">Carregando…</p>
+            ) : jobsQuery.isError ? (
+              <p className="text-xs text-destructive">Nao foi possivel carregar as geracoes anteriores.</p>
+            ) : historico.length === 0 ? (
+              <p className="text-xs text-muted-foreground">Nenhuma outra geracao de trilha por IA.</p>
+            ) : (
+              <ul className="space-y-1">
+                {historico.map((j) => (
+                  <li key={j.id} className="flex items-center justify-between gap-2 text-xs">
+                    <span className="truncate text-muted-foreground">
+                      {j.source_file_name} — {rotuloDoJob[j.status]}
+                    </span>
+                    <Button size="sm" variant="ghost" onClick={() => abrirDaLista(j)} aria-label={`Abrir geracao ${j.source_file_name}`}>
+                      Abrir
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
         <DialogFooter>
           {!job && (
             <Button onClick={handleSubmit} disabled={!file || submitting} className="gap-2">
-              {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+              {submitting ? <Spinner className="h-4 w-4" /> : <Upload className="h-4 w-4" />}
               Enviar e gerar
             </Button>
           )}

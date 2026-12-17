@@ -3,39 +3,30 @@ import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { supabase } from "@/integrations/supabase/client";
+import { limparCachesDoUsuario } from "@/lib/logoutCleanup";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { logger } from "@/services/loggingService";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Lock, CheckCircle2, Loader2, Eye, EyeOff, Shield, XCircle } from "lucide-react";
+import { Lock, CheckCircle2, Eye, EyeOff, Shield, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { PasswordStrengthIndicator } from "@/components/PasswordStrengthIndicator";
-
-
-const resetPasswordSchema = z.object({
-  password: z
-    .string()
-    .min(8, "Mínimo 8 caracteres")
-    .max(72, "Máximo 72 caracteres")
-    .regex(/[A-Z]/, "Pelo menos 1 letra maiúscula")
-    .regex(/[a-z]/, "Pelo menos 1 letra minúscula")
-    .regex(/[0-9]/, "Pelo menos 1 número")
-    .regex(/[^A-Za-z0-9]/, "Pelo menos 1 caractere especial"),
-  confirmPassword: z.string(),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Senhas não conferem",
-  path: ["confirmPassword"],
-});
+import { destinoAposRedefinirSenha } from "@/lib/redirecionamentoSeguro";
+import { Spinner } from "@/components/ui/spinner";
+import { resetPasswordSchema } from "@/lib/validations";
 
 type ResetPasswordForm = z.infer<typeof resetPasswordSchema>;
 
 export default function ResetPassword() {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
+  const [searchParams] = useSearchParams();
 
   useEffect(() => {
     // Only redirect if authenticated AND not in a recovery session
@@ -50,13 +41,18 @@ export default function ResetPassword() {
     checkAuth();
   }, [user, authLoading, navigate]);
 
-  const [searchParams] = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [isValidToken, setIsValidToken] = useState<boolean | null>(null);
   const [isCheckingToken, setIsCheckingToken] = useState(true);
+  // Link do gestor com destino: /reset-password?token=..&redirect=.. — depois
+  // da senha nova a pessoa volta para a tela que estava tentando abrir.
+  const [loginComDestino] = useState(() => {
+    const destino = destinoAposRedefinirSenha(searchParams.toString() ? `?${searchParams.toString()}` : "", "");
+    return destino ? `/auth?redirect=${encodeURIComponent(destino)}` : "/auth";
+  });
 
   const form = useForm<ResetPasswordForm>({
     resolver: zodResolver(resetPasswordSchema),
@@ -69,6 +65,12 @@ export default function ResetPassword() {
   useEffect(() => {
     const checkSession = async () => {
       try {
+        // Link de redefinição entregue pelo gestor: /reset-password?token=<uuid>
+        if (searchParams.get("token")) {
+          setIsValidToken(true);
+          return;
+        }
+
         const { data: { session }, error } = await supabase.auth.getSession();
         
         if (error) {
@@ -113,10 +115,37 @@ export default function ResetPassword() {
     checkSession();
   }, [searchParams]);
 
+  const telemetria = useFormTelemetry("reset_password", {
+    dirty: form.formState.isDirty,
+  });
+
   const onSubmit = async (data: ResetPasswordForm) => {
     setIsLoading(true);
+    telemetria.iniciar("password");
 
     try {
+      const resetToken = searchParams.get("token");
+
+      if (resetToken) {
+        const { data: result, error } = await supabase.rpc("reset_password_with_token", {
+          p_token: resetToken,
+          p_password: data.password,
+        });
+
+        const res = result as { success: boolean; error?: string } | null;
+        if (error || !res?.success) {
+          toast.error(res?.error || "Link inválido ou expirado. Peça um novo ao seu gestor.");
+          setIsValidToken(false);
+          return;
+        }
+
+        telemetria.enviado();
+        setIsSuccess(true);
+        toast.success("Senha redefinida com sucesso!");
+        setTimeout(() => navigate(loginComDestino), 3000);
+        return;
+      }
+
       const { error } = await supabase.auth.updateUser({
         password: data.password,
       });
@@ -132,15 +161,20 @@ export default function ResetPassword() {
         return;
       }
 
+      telemetria.enviado();
       setIsSuccess(true);
       toast.success("Senha redefinida com sucesso!");
       
       // Sign out and redirect to login after 3 seconds
       setTimeout(async () => {
         await supabase.auth.signOut();
-        navigate("/auth");
+        // Anexo A25: senha trocada encerra a sessao; os caches de dado
+        // autenticado do Service Worker tambem precisam ser esquecidos.
+        await limparCachesDoUsuario();
+        navigate(loginComDestino);
       }, 3000);
     } catch {
+      telemetria.falhou("password");
       toast.error("Erro ao redefinir senha");
     } finally {
       setIsLoading(false);
@@ -150,10 +184,10 @@ export default function ResetPassword() {
   // Loading state
   if (isCheckingToken) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
+      <div className="min-h-dvh flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
         <Card className="w-full max-w-md">
           <CardContent className="flex flex-col items-center justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-primary mb-4" />
+            <Spinner className="w-8 h-8 text-primary mb-4" />
             <p className="text-muted-foreground">Verificando link...</p>
           </CardContent>
         </Card>
@@ -164,13 +198,13 @@ export default function ResetPassword() {
   // Invalid or expired token
   if (isValidToken === false) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
+      <div className="min-h-dvh flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center space-y-4">
             <div className="mx-auto w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center">
               <XCircle className="w-8 h-8 text-destructive" />
             </div>
-            <CardTitle className="text-2xl">Link Inválido ou Expirado</CardTitle>
+            <CardTitle as="h1" className="text-2xl">Link inválido ou expirado</CardTitle>
             <CardDescription className="text-base">
               O link de redefinição de senha não é válido ou expirou. Links expiram após 1 hora.
             </CardDescription>
@@ -189,7 +223,7 @@ export default function ResetPassword() {
                   Solicitar novo link
                 </Button>
               </Link>
-              <Link to="/auth">
+              <Link to={loginComDestino}>
                 <Button variant="ghost" className="w-full">
                   Voltar ao login
                 </Button>
@@ -204,13 +238,13 @@ export default function ResetPassword() {
   // Success state
   if (isSuccess) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
+      <div className="min-h-dvh flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center space-y-4">
-            <div className="mx-auto w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center">
-              <CheckCircle2 className="w-8 h-8 text-green-500" />
+            <div className="mx-auto w-16 h-16 bg-success/10 rounded-full flex items-center justify-center">
+              <CheckCircle2 className="w-8 h-8 text-success" />
             </div>
-            <CardTitle className="text-2xl">Senha Redefinida!</CardTitle>
+            <CardTitle as="h1" className="text-2xl">Senha Redefinida!</CardTitle>
             <CardDescription className="text-base">
               Sua senha foi alterada com sucesso. Você será redirecionado para o login...
             </CardDescription>
@@ -230,13 +264,13 @@ export default function ResetPassword() {
 
   // Reset password form
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
+    <div className="min-h-dvh flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center space-y-4">
           <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
             <Lock className="w-8 h-8 text-primary" />
           </div>
-          <CardTitle className="text-2xl">Criar Nova Senha</CardTitle>
+          <CardTitle as="h1" className="text-2xl">Criar nova senha</CardTitle>
           <CardDescription className="text-base">
             Escolha uma senha forte e única para sua conta.
           </CardDescription>
@@ -249,7 +283,7 @@ export default function ResetPassword() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nova Senha</FormLabel>
+                    <FormLabel>Nova senha</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <Input
@@ -259,19 +293,21 @@ export default function ResetPassword() {
                           disabled={isLoading}
                           {...field}
                         />
-                        <Button
+                        <IconButton
                           type="button"
                           variant="ghost"
-                          size="icon"
+                          label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                          tooltipSide="left"
                           className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
                           onClick={() => setShowPassword(!showPassword)}
-                        >
-                          {showPassword ? (
-                            <EyeOff className="h-4 w-4 text-muted-foreground" />
-                          ) : (
-                            <Eye className="h-4 w-4 text-muted-foreground" />
-                          )}
-                        </Button>
+                          icon={
+                            showPassword ? (
+                              <EyeOff className="h-4 w-4 text-muted-foreground" />
+                            ) : (
+                              <Eye className="h-4 w-4 text-muted-foreground" />
+                            )
+                          }
+                        />
                       </div>
                     </FormControl>
                     <PasswordStrengthIndicator password={password} />
@@ -285,7 +321,7 @@ export default function ResetPassword() {
                 name="confirmPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Confirmar Nova Senha</FormLabel>
+                    <FormLabel>Confirmar nova senha</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <Input
@@ -295,19 +331,21 @@ export default function ResetPassword() {
                           disabled={isLoading}
                           {...field}
                         />
-                        <Button
+                        <IconButton
                           type="button"
                           variant="ghost"
-                          size="icon"
+                          label={showConfirmPassword ? "Ocultar confirmacao de senha" : "Mostrar confirmacao de senha"}
+                          tooltipSide="left"
                           className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
                           onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        >
-                          {showConfirmPassword ? (
-                            <EyeOff className="h-4 w-4 text-muted-foreground" />
-                          ) : (
-                            <Eye className="h-4 w-4 text-muted-foreground" />
-                          )}
-                        </Button>
+                          icon={
+                            showConfirmPassword ? (
+                              <EyeOff className="h-4 w-4 text-muted-foreground" />
+                            ) : (
+                              <Eye className="h-4 w-4 text-muted-foreground" />
+                            )
+                          }
+                        />
                       </div>
                     </FormControl>
                     <FormMessage />
@@ -325,13 +363,13 @@ export default function ResetPassword() {
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? (
                   <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    <Spinner className="w-4 h-4" />
                     Redefinindo...
                   </>
                 ) : (
                   <>
                     <Lock className="w-4 h-4 mr-2" />
-                    Redefinir Senha
+                    Redefinir senha
                   </>
                 )}
               </Button>

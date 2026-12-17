@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { diaLocal } from "@/lib/diaLocal";
 import { profilesService } from "./profilesService";
 import { logger } from "./loggingService";
 
@@ -47,31 +48,30 @@ export interface DepartmentRanking {
   created_at: string;
 }
 
-// Helper to get period dates
-function getPeriodDates(frequency: "daily" | "weekly" | "monthly"): { start: Date; end: Date } {
-  const now = new Date();
-  const start = new Date(now);
-  const end = new Date(now);
+/** Campos editaveis de uma missao de departamento (tela de administracao). */
+export interface MissionAdminInput {
+  title: string;
+  description: string | null;
+  department_id: string | null;
+  frequency: DepartmentMission["frequency"];
+  metric_key: string;
+  target_value: number;
+  xp_reward: number;
+  coin_reward: number;
+  icon: string;
+  order_index: number;
+  is_active: boolean;
+}
 
-  if (frequency === "daily") {
-    start.setHours(0, 0, 0, 0);
-    end.setHours(23, 59, 59, 999);
-  } else if (frequency === "weekly") {
-    const dayOfWeek = start.getDay();
-    const diff = start.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
-    start.setDate(diff);
-    start.setHours(0, 0, 0, 0);
-    end.setDate(start.getDate() + 6);
-    end.setHours(23, 59, 59, 999);
-  } else {
-    start.setDate(1);
-    start.setHours(0, 0, 0, 0);
-    end.setMonth(end.getMonth() + 1);
-    end.setDate(0);
-    end.setHours(23, 59, 59, 999);
-  }
-
-  return { start, end };
+/** Linha devolvida por get_department_rankings (XP do periodo, calculado na leitura). */
+interface RankingLinhaRpc {
+  user_id: string;
+  department_id: string;
+  period_start: string;
+  period_end: string;
+  total_score: number;
+  rank_position: number | null;
+  metrics: Record<string, number> | null;
 }
 
 export const missionsService = {
@@ -106,18 +106,65 @@ export const missionsService = {
     return (data || []) as DepartmentMission[];
   },
 
+  // Tela de administracao: inclui missoes inativas e sem filtro de departamento
+  async getMissionsForAdmin(): Promise<DepartmentMission[]> {
+    const { data, error } = await supabase
+      .from("department_missions")
+      .select("*")
+      .order("department_id", { nullsFirst: true })
+      .order("order_index");
+
+    if (error) throw error;
+    return (data || []) as DepartmentMission[];
+  },
+
+  async createMission(input: MissionAdminInput): Promise<DepartmentMission> {
+    const { data, error } = await supabase
+      .from("department_missions")
+      .insert(input)
+      .select("*")
+      .single();
+
+    if (error) throw error;
+    return data as DepartmentMission;
+  },
+
+  async updateMission(
+    id: string,
+    input: Partial<MissionAdminInput>
+  ): Promise<DepartmentMission> {
+    const { data, error } = await supabase
+      .from("department_missions")
+      .update(input)
+      .eq("id", id)
+      .select("*")
+      .single();
+
+    if (error) throw error;
+    return data as DepartmentMission;
+  },
+
+  async deleteMission(id: string): Promise<void> {
+    const { error } = await supabase.from("department_missions").delete().eq("id", id);
+    if (error) throw error;
+  },
+
   // Get user's progress for missions
   async getUserProgress(userId: string, missionIds: string[]): Promise<UserMissionProgress[]> {
     if (missionIds.length === 0) return [];
 
-    const today = new Date().toISOString().split("T")[0];
+    const today = diaLocal();
 
+    // Uma missao pode ter a linha do periodo anterior ainda dentro da janela
+    // (`.in` traz todas): a mais recente vence, senao a UI mostra o progresso
+    // de ontem. Por isso a ordenacao explicita antes do Map do hook.
     const { data, error } = await supabase
       .from("user_mission_progress")
       .select("*")
       .eq("user_id", userId)
       .in("mission_id", missionIds)
-      .gte("period_end", today);
+      .gte("period_end", today)
+      .order("period_start", { ascending: true });
 
     if (error) throw error;
     return (data || []) as UserMissionProgress[];
@@ -125,154 +172,187 @@ export const missionsService = {
 
   // Get or create progress for a mission
   async getOrCreateProgress(userId: string, mission: DepartmentMission): Promise<UserMissionProgress> {
-    const { start, end } = getPeriodDates(mission.frequency);
-    const periodStart = start.toISOString().split("T")[0];
-    const periodEnd = end.toISOString().split("T")[0];
-
-    // Try to get existing progress
-    const { data: existing } = await supabase
-      .from("user_mission_progress")
-      .select("*")
-      .eq("user_id", userId)
-      .eq("mission_id", mission.id)
-      .eq("period_start", periodStart)
-      .maybeSingle();
-
-    if (existing) return existing as UserMissionProgress;
-
-    // Create new progress
-    const { data, error } = await supabase
-      .from("user_mission_progress")
-      .insert({
-        user_id: userId,
-        mission_id: mission.id,
-        period_start: periodStart,
-        period_end: periodEnd,
-        current_value: 0,
-      })
-      .select()
-      .maybeSingle();
+    // `user_mission_progress` e somente leitura para o cliente
+    // (20261245010000). O periodo (dia/semana/mes) e calculado no banco em
+    // America/Sao_Paulo; a RPC é idempotente e devolve a linha do periodo.
+    const { data, error } = await supabase.rpc("open_mission_progress", { p_mission_id: mission.id });
 
     if (error) throw error;
-    if (!data) throw new Error("Failed to create mission progress");
-    return data as UserMissionProgress;
+
+    const resultado = data as unknown as {
+      success: boolean;
+      reason?: string;
+      progress?: UserMissionProgress;
+    } | null;
+
+    if (!resultado?.success || !resultado.progress) {
+      throw new Error("Não foi possível registrar o progresso da missão.");
+    }
+    return resultado.progress as UserMissionProgress;
   },
 
   // Update mission progress
   async updateProgress(userId: string, missionId: string, increment: number = 1): Promise<UserMissionProgress> {
-    // Get mission to check target
+    // Get mission to check metric key (leitura; a escrita é da RPC).
     const { data: mission } = await supabase
       .from("department_missions")
-      .select("*")
+      .select("metric_key")
       .eq("id", missionId)
       .maybeSingle();
 
-    if (!mission) throw new Error("Mission not found");
+    if (!mission?.metric_key) throw new Error("Missão não encontrada.");
 
-    const progress = await this.getOrCreateProgress(userId, mission as DepartmentMission);
-
-    const newValue = Math.min(progress.current_value + increment, (mission as DepartmentMission).target_value);
-    const isCompleted = newValue >= (mission as DepartmentMission).target_value;
-
-    const { data, error } = await supabase
-      .from("user_mission_progress")
-      .update({
-        current_value: newValue,
-        completed_at: isCompleted && !progress.completed_at ? new Date().toISOString() : progress.completed_at,
-      })
-      .eq("id", progress.id)
-      .select()
-      .maybeSingle();
+    const { data, error } = await supabase.rpc("advance_mission", {
+      p_user_id: userId,
+      p_metric_key: mission.metric_key,
+      p_increment: increment,
+    });
 
     if (error) throw error;
-    if (!data) throw new Error("Failed to update mission progress");
-    return data as UserMissionProgress;
+
+    const resultado = data as unknown as { success: boolean; reason?: string } | null;
+    if (!resultado?.success) {
+      throw new Error("Não foi possível atualizar o progresso da missão.");
+    }
+
+    return this.getOrCreateProgress(userId, { id: missionId } as DepartmentMission);
   },
 
   // Claim mission reward
   async claimReward(userId: string, progressId: string): Promise<{ xp: number; coins: number }> {
     // Get progress with mission
+    // Caminho novo: UPDATE condicional no banco (dono + concluída + ainda não
+    // resgatada) numa operação só — dois cliques ou duas abas não passam os dois
+    // (supabase/migrations/20261232010000).
+     
+    const { data: viaRpc, error: erroRpc } = await supabase.rpc("claim_mission_reward", {
+      p_progress_id: progressId,
+    });
+
+    if (!erroRpc) {
+      const linha = (Array.isArray(viaRpc) ? viaRpc[0] : viaRpc) as
+        | { xp_reward?: number; coin_reward?: number; xp_credited?: number; coins_credited?: number }
+        | undefined;
+      // 20261267000000: a RPC marca o resgate e credita na mesma transação.
+      // Só quando ela não devolve os campos novos (migration não aplicada) o
+      // crédito sai por fora.
+      const creditadoNoServidor =
+        typeof linha?.xp_credited === "number" || typeof linha?.coins_credited === "number";
+      const xp = creditadoNoServidor ? (linha?.xp_credited ?? 0) : (linha?.xp_reward ?? 0);
+      const coins = creditadoNoServidor ? (linha?.coins_credited ?? 0) : (linha?.coin_reward ?? 0);
+      if (!creditadoNoServidor && xp > 0) {
+        await profilesService.addXp(userId, xp, `mission_claim`, { kind: 'mission', sourceId: progressId });
+      }
+      if (!creditadoNoServidor && coins > 0) {
+        await profilesService.addCoins(userId, coins, { kind: 'mission', sourceId: progressId });
+      }
+      return { xp, coins };
+    }
+
+    // Função ainda não existe no banco (migration não aplicada): caminho antigo.
+    if (!(erroRpc.code === "42883" || /claim_mission_reward.* does not exist/i.test(erroRpc.message ?? ""))) {
+      throw new Error(
+        /ja resgatada|nao concluida/i.test(erroRpc.message ?? "")
+          ? "Esta recompensa já foi resgatada ou a missão não está concluída."
+          : erroRpc.message || "Não foi possível resgatar a recompensa.",
+      );
+    }
+
     const { data: progress } = await supabase
       .from("user_mission_progress")
       .select("*, mission:department_missions(*)")
       .eq("id", progressId)
       .maybeSingle();
 
-    if (!progress) throw new Error("Progress not found");
-    
+    if (!progress) throw new Error("Progresso da missão não encontrado.");
+
     const typedProgress = progress as { claimed?: boolean; completed_at?: string; mission?: DepartmentMission };
-    if (typedProgress.claimed) throw new Error("Already claimed");
-    if (!typedProgress.completed_at) throw new Error("Mission not completed");
+    if (typedProgress.claimed) throw new Error("Esta recompensa já foi resgatada.");
+    if (!typedProgress.completed_at) throw new Error("A missão ainda não foi concluída.");
 
     const mission = typedProgress.mission as DepartmentMission;
 
-    // Mark as claimed
-    await supabase
+    // Marca como resgatada de forma condicional: `claimed = false` no filtro
+    // evita dois resgates concorrentes e o `.select()` prova que a linha foi
+    // realmente atingida — sem isso o crédito abaixo seria dado mesmo com o
+    // UPDATE barrado por RLS, e o toast anunciaria uma recompensa inexistente.
+    const { data: linhaResgatada, error: erroResgate } = await supabase
       .from("user_mission_progress")
       .update({ claimed: true })
-      .eq("id", progressId);
+      .eq("id", progressId)
+      .eq("claimed", false)
+      .select("id")
+      .maybeSingle();
+
+    if (erroResgate) {
+      throw new Error(erroResgate.message || "Não foi possível registrar o resgate da recompensa.");
+    }
+    if (!linhaResgatada) throw new Error("Esta recompensa já foi resgatada.");
 
     // Add rewards
     if (mission.xp_reward > 0) {
-      await profilesService.addXp(userId, mission.xp_reward, `mission_${mission.metric_key}`);
+      await profilesService.addXp(userId, mission.xp_reward, `mission_${mission.metric_key}`, { kind: 'mission', sourceId: progressId });
     }
     if (mission.coin_reward > 0) {
-      await profilesService.addCoins(userId, mission.coin_reward);
+      await profilesService.addCoins(userId, mission.coin_reward, { kind: 'mission', sourceId: progressId });
     }
 
     return { xp: mission.xp_reward, coins: mission.coin_reward };
   },
 
-  // Get department rankings
+  // Ranking departamental do periodo corrente. Sai da RPC que agrega o extrato
+  // real de XP (economy_grants) por equipe — a tabela department_rankings nunca
+  // teve escritor, entao ler dela sempre devolvia vazio.
   async getDepartmentRankings(departmentId: string, periodType: "weekly" | "monthly" = "weekly"): Promise<DepartmentRanking[]> {
-    const { start } = getPeriodDates(periodType);
-    const periodStart = start.toISOString().split("T")[0];
-
-    const { data, error } = await supabase
-      .from("department_rankings")
-      .select("*")
-      .eq("department_id", departmentId)
-      .eq("period_type", periodType)
-      .eq("period_start", periodStart)
-      .order("rank_position");
-
-    if (error) throw error;
-    return (data || []) as DepartmentRanking[];
+    return this.getRankingsPorPeriodo(departmentId, periodType);
   },
 
   // Get all rankings for current period
   async getAllRankings(periodType: "weekly" | "monthly" = "weekly"): Promise<DepartmentRanking[]> {
-    const { start } = getPeriodDates(periodType);
-    const periodStart = start.toISOString().split("T")[0];
+    return this.getRankingsPorPeriodo(undefined, periodType);
+  },
 
-    const { data, error } = await supabase
-      .from("department_rankings")
-      .select("*")
-      .eq("period_type", periodType)
-      .eq("period_start", periodStart)
-      .order("rank_position");
+  async getRankingsPorPeriodo(departmentId: string | undefined, periodType: "weekly" | "monthly"): Promise<DepartmentRanking[]> {
+    const { data, error } = await supabase.rpc("get_department_rankings", {
+      p_department_id: departmentId ?? null,
+      p_period_type: periodType,
+    });
 
     if (error) throw error;
-    return (data || []) as DepartmentRanking[];
+
+    return ((data ?? []) as RankingLinhaRpc[]).map((linha) => ({
+      id: `${linha.department_id}:${linha.user_id}:${linha.period_start}`,
+      department_id: linha.department_id,
+      user_id: linha.user_id,
+      period_type: periodType,
+      period_start: linha.period_start,
+      period_end: linha.period_end,
+      metrics: linha.metrics ?? {},
+      total_score: linha.total_score ?? 0,
+      rank_position: linha.rank_position,
+      created_at: linha.period_start,
+    }));
   },
 
   // Increment progress for all missions matching a metric key
   async incrementByMetricKey(userId: string, metricKey: string, increment: number = 1): Promise<void> {
     try {
-      // Get all active missions that match this metric key
-      const { data: missions, error } = await supabase
-        .from("department_missions")
-        .select("*")
-        .eq("is_active", true)
-        .eq("metric_key", metricKey);
+      // Uma chamada só: o banco abre/atualiza o progresso de todas as missoes
+      // ativas daquela metrica, com o periodo calculado no servidor.
+      const { data, error } = await supabase.rpc("advance_mission", {
+        p_user_id: userId,
+        p_metric_key: metricKey,
+        p_increment: increment,
+      });
 
       if (error) throw error;
-      if (!missions || missions.length === 0) return;
 
-      // Update progress for each matching mission
-      for (const mission of missions) {
-        await this.getOrCreateProgress(userId, mission as DepartmentMission);
-        await this.updateProgress(userId, mission.id, increment);
+      const resultado = data as unknown as { success: boolean; reason?: string } | null;
+      if (!resultado?.success) {
+        logger.warn(
+          `Mission progress para ${metricKey} recusado: ${resultado?.reason}`,
+          "missionsService"
+        );
       }
     } catch (e) {
       logger.apiError(`Failed to update mission progress for metric ${metricKey}`, e, "missionsService");

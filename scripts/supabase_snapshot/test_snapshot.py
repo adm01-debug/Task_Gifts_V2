@@ -372,6 +372,28 @@ for _section in ("functions", "migrations"):
                         recovery_case(_section, _history, _attempts, _recovery))
 
 
+class SnapshotCredencialMortaTests(SnapshotFixture):
+    """Credencial que nao le mais o banco nao pode virar snapshot verde com dado velho."""
+
+    def test_todas_as_secoes_reaproveitadas_falham_e_nao_reescrevem(self):
+        # Primeira coleta le o banco de verdade.
+        self.assertEqual(self.collect(), 0)
+        manifest = (self.out / "manifest.json").read_text(encoding="utf-8")
+
+        # Segunda coleta: nada e lido (Management API 401), tudo vem do historico.
+        falhas = {fn.__name__ for fn in self.snapshot.DB_SECTIONS}
+        self.assertEqual(self.collect(failures=falhas), 3)
+        self.assertTrue(self.snapshot.leitura_morta(self.snapshot.CARRIED))
+        # Nada publicado: o manifest e o mesmo da coleta que leu o banco.
+        self.assertEqual((self.out / "manifest.json").read_text(encoding="utf-8"), manifest)
+
+    def test_uma_secao_viva_nao_dispara_a_trava(self):
+        self.assertEqual(self.collect(), 0)
+        falhas = {fn.__name__ for fn in self.snapshot.DB_SECTIONS if fn.__name__ != "server"}
+        self.assertEqual(self.collect(failures=falhas), 0)
+        self.assertFalse(self.snapshot.leitura_morta(self.snapshot.CARRIED))
+
+
 class SnapshotFunctionCallerTests(SnapshotFixture):
     def callers(self, files, *, scan_dirs=None, kind="function"):
         root = pathlib.Path(self.temp.name) / "repo"
@@ -818,6 +840,43 @@ class SnapshotDBStatsTests(SnapshotFixture):
         stats, _, errors = self.stats(failure="database")
         self.assertIsNone(stats)
         self.assertEqual(errors, {"db_stats"})
+
+
+class SnapshotApiParameterTests(unittest.TestCase):
+    """A Management API nao aceita placeholders: %s cru virava HTTP 400 em toda secao filtrada."""
+
+    def setUp(self):
+        script = pathlib.Path(__file__).with_name("snapshot.py")
+        driver = types.ModuleType("psycopg")
+        driver.connect = mock.Mock(side_effect=AssertionError("conexao proibida"))
+        rows = types.ModuleType("psycopg.rows")
+        rows.dict_row = object()
+        spec = importlib.util.spec_from_file_location("snapshot_api_params", script)
+        self.snapshot = importlib.util.module_from_spec(spec)
+        with mock.patch.dict(sys.modules, {"psycopg": driver, "psycopg.rows": rows}):
+            with mock.patch.dict(os.environ, {"SUPABASE_DB_URL": "offline-fixture"}, clear=True):
+                spec.loader.exec_module(self.snapshot)
+
+    def test_texto_vira_literal_entre_aspas(self):
+        self.assertEqual(self.snapshot._interpolar("WHERE extname = %s", ("pg_cron",)),
+                         "WHERE extname = 'pg_cron'")
+
+    def test_aspa_simples_e_escapada(self):
+        self.assertEqual(self.snapshot._interpolar("WHERE x = %s", ("it's",)), "WHERE x = 'it''s'")
+
+    def test_numero_sai_sem_aspas(self):
+        self.assertEqual(self.snapshot._interpolar("WHERE rn <= %s", (3,)), "WHERE rn <= 3")
+
+    def test_percentual_do_like_e_preservado(self):
+        self.assertEqual(self.snapshot._interpolar("WHERE a LIKE 'pg_%%'", ()), "WHERE a LIKE 'pg_%'")
+
+    def test_lista_vira_array(self):
+        self.assertEqual(self.snapshot._interpolar("WHERE a IN %s", (["a", "b"],)),
+                         "WHERE a IN ARRAY['a', 'b']")
+
+    def test_contagem_divergente_de_parametros_falha(self):
+        with self.assertRaises(RuntimeError):
+            self.snapshot._interpolar("WHERE a = %s AND b = %s", ("so um",))
 
 
 class SnapshotConfigurationTests(unittest.TestCase):

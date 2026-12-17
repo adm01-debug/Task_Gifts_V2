@@ -1,9 +1,10 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { profileKeys } from "./useProfiles";
+import type { Profile } from "@/services/profilesService";
 import {
   shopService,
   type RewardCategory,
   type ShopReward,
-  type PurchaseStatus,
   type ShopPromotion,
   type CreateRewardInput,
   type CreatePromotionInput,
@@ -22,11 +23,14 @@ export const shopKeys = {
   adminPurchases: () => [...shopKeys.all, "admin", "purchases"] as const,
 };
 
-export function useShopRewards() {
+export function useShopRewards(opcoes?: { enabled?: boolean }) {
   return useQuery({
     queryKey: shopKeys.rewards(),
     queryFn: () => shopService.getRewards(),
-    staleTime: 60000,
+    enabled: opcoes?.enabled ?? true,
+    // Etapa 167: estoque muda quando outra pessoa (ou outra aba) resgata.
+    staleTime: 30_000,
+    refetchOnWindowFocus: true,
   });
 }
 
@@ -49,20 +53,86 @@ export function useUserPurchases() {
   });
 }
 
-export function usePurchaseReward() {
+type ResgateEmAndamento = { rewardId: string; quantity: number; precoUnitario: number; saldoAntes: number };
+
+export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
+  const { onVerResgates } = opcoes;
   const queryClient = useQueryClient();
   const { user } = useAuth();
 
   return useMutation({
-    mutationFn: ({ rewardId, quantity = 1 }: { rewardId: string; quantity?: number }) =>
-      shopService.purchaseReward(user!.id, rewardId, quantity),
-    onSuccess: () => {
+    mutationKey: ["shop", "resgate"],
+    mutationFn: ({ rewardId, quantity = 1, requestId }: { rewardId: string; quantity?: number; requestId?: string }) =>
+      shopService.purchaseReward(user!.id, rewardId, quantity, requestId),
+    // O saldo cai na hora: com a API lenta (2 s) o contador nao fica parado.
+    // O servidor continua sendo a fonte da verdade (onSettled invalida).
+    onMutate: async ({ rewardId, quantity = 1 }) => {
+      const chavePerfil = profileKeys.detail(user!.id);
+      await queryClient.cancelQueries({ queryKey: chavePerfil });
+      const perfil = queryClient.getQueryData<Profile>(chavePerfil);
+      const precoUnitario = queryClient
+        .getQueryData<ShopReward[]>(shopKeys.rewards())
+        ?.find((r) => r.id === rewardId)?.price_coins ?? 0;
+      if (perfil && typeof perfil.coins === "number") {
+        queryClient.setQueryData<Profile>(chavePerfil, { ...perfil, coins: perfil.coins - precoUnitario * quantity });
+      }
+      return { rewardId, quantity, precoUnitario, saldoAntes: perfil?.coins ?? 0 } satisfies ResgateEmAndamento;
+    },
+    onSuccess: ({ purchase, alreadyProcessed }, _variaveis, contexto) => {
       queryClient.invalidateQueries({ queryKey: shopKeys.all });
       queryClient.invalidateQueries({ queryKey: ["profiles"] });
-      toast.success("🎉 Recompensa resgatada com sucesso!");
+      // Repeticao da mesma operacao: a compra ja existia, nada foi cobrado de novo.
+      if (alreadyProcessed) {
+        toast.info("Este resgate ja foi registrado. Nenhuma moeda a mais foi debitada.");
+        return;
+      }
+      // Etapa 115: o aviso diz o que mudou (item, saldo) e qual o proximo passo.
+      // Saldo = o que havia antes do resgate menos o valor cobrado no servidor.
+      const saldo = Math.max(
+        0,
+        (contexto?.saldoAntes ?? purchase.total_coins) - purchase.total_coins
+      ).toLocaleString("pt-BR");
+      const nomeItem = purchase.reward?.name ?? "Recompensa";
+      const proximoPasso =
+        purchase.status === "pending"
+          ? "Aguardando aprovação do gestor."
+          : "Separe o item na entrega.";
+      toast.success(`${nomeItem} resgatado`, {
+        description: `Saldo: ${saldo} moedas. ${proximoPasso}`,
+        duration: 8000,
+        // Ir para o histórico é papel da tela: o hook não depende de rota.
+        action: { label: "Ver meus resgates", onClick: () => onVerResgates?.() },
+      });
     },
-    onError: (error: Error) => {
-      toast.error(error.message || "Erro ao resgatar recompensa");
+    onError: (error: Error, _variaveis, contexto) => {
+      // Devolve o saldo debitado na hora e diz que ele voltou, para a pessoa nao
+      // ficar em duvida sobre quanto tem.
+      if (contexto && user) {
+        const chavePerfil = profileKeys.detail(user.id);
+        const perfil = queryClient.getQueryData<Profile>(chavePerfil);
+        if (perfil) {
+          queryClient.setQueryData<Profile>(chavePerfil, {
+            ...perfil,
+            coins: perfil.coins + contexto.precoUnitario * contexto.quantity,
+          });
+        }
+      }
+      // Preco e estoque vem do servidor: o saldo/promocao em tela pode ter mudado.
+      queryClient.invalidateQueries({ queryKey: shopKeys.rewards() });
+      queryClient.invalidateQueries({ queryKey: ["profiles"] });
+      const motivo = error.message || "Erro ao resgatar recompensa";
+      // Etapa 167: o RPC so diz "coins insuficientes". Se o saldo baixou em outra
+      // aba, o numero em tela esta velho; o fetch do perfil ja foi refeito acima.
+      toast.error(
+        /insuficiente/i.test(motivo)
+          ? "Saldo insuficiente — seu saldo foi atualizado. Confira o valor na tela."
+          : `Resgate não concluído — suas moedas foram devolvidas. ${motivo}`,
+        {
+          description: /estoque|esgotad/i.test(motivo)
+            ? "O item aparece como esgotado na loja."
+            : undefined,
+        },
+      );
     },
   });
 }
@@ -81,6 +151,7 @@ export function useAdminPurchases() {
   return useQuery({
     queryKey: shopKeys.adminPurchases(),
     queryFn: () => shopService.getAllPurchasesAdmin(),
+    placeholderData: keepPreviousData,
     staleTime: 30000,
   });
 }
@@ -128,23 +199,6 @@ export function useDeleteReward() {
     },
     onError: (error: Error) => {
       toast.error(error.message || "Erro ao remover recompensa");
-    },
-  });
-}
-
-export function useUpdatePurchaseStatus() {
-  const queryClient = useQueryClient();
-  const { user } = useAuth();
-
-  return useMutation({
-    mutationFn: ({ purchaseId, status, notes }: { purchaseId: string; status: PurchaseStatus; notes?: string }) =>
-      shopService.updatePurchaseStatus(purchaseId, status, user!.id, notes),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: shopKeys.all });
-      toast.success("Status do pedido atualizado!");
-    },
-    onError: (error: Error) => {
-      toast.error(error.message || "Erro ao atualizar status");
     },
   });
 }

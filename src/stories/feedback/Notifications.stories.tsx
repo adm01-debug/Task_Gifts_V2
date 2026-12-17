@@ -35,7 +35,7 @@ interface ToastProps {
 const toastConfig = {
   success: { icon: CheckCircle2, bg: "bg-success", iconColor: "text-success" },
   error: { icon: AlertCircle, bg: "bg-destructive", iconColor: "text-destructive" },
-  warning: { icon: AlertCircle, bg: "bg-warning", iconColor: "text-warning" },
+  warning: { icon: AlertCircle, bg: "bg-warning", iconColor: "text-warning-strong" },
   info: { icon: Info, bg: "bg-primary", iconColor: "text-primary" },
   xp: { icon: Zap, bg: "bg-xp", iconColor: "text-xp" },
   achievement: { icon: Trophy, bg: "bg-coins", iconColor: "text-coins" },
@@ -76,7 +76,7 @@ export const XPToast: Story = {
 };
 
 export const AchievementToast: Story = {
-  render: () => <Toast type="achievement" title="Conquista Desbloqueada!" description="Maratonista - Complete 10 treinamentos" />,
+  render: () => <Toast type="achievement" title="Conquista desbloqueada!" description="Maratonista - Complete 10 treinamentos" />,
 };
 
 export const AllToasts: Story = {
@@ -87,7 +87,7 @@ export const AllToasts: Story = {
       <Toast type="warning" title="Atenção" description="Sua sessão expira em 5 minutos" />
       <Toast type="info" title="Nova funcionalidade" description="Confira as novidades do mês" />
       <Toast type="xp" title="+100 XP" description="Bônus de sequência ativado!" />
-      <Toast type="achievement" title="Conquista Desbloqueada!" description="Maratonista - Complete 10 treinamentos" />
+      <Toast type="achievement" title="Conquista desbloqueada!" description="Maratonista - Complete 10 treinamentos" />
     </div>
   ),
 };
@@ -141,7 +141,7 @@ const NotificationCenter = () => (
       <NotificationItem
         icon={Trophy}
         iconBg="bg-coins"
-        title="Conquista Desbloqueada!"
+        title="Conquista desbloqueada!"
         description="Você completou 'Primeiro Login' e ganhou 50 XP"
         time="Agora"
         unread
@@ -201,7 +201,7 @@ interface AlertProps {
 const alertConfig = {
   success: { icon: CheckCircle2, bg: "bg-success/10", border: "border-success/30", text: "text-success" },
   error: { icon: AlertCircle, bg: "bg-destructive/10", border: "border-destructive/30", text: "text-destructive" },
-  warning: { icon: AlertCircle, bg: "bg-warning/10", border: "border-warning/30", text: "text-warning" },
+  warning: { icon: AlertCircle, bg: "bg-warning/10", border: "border-warning/30", text: "text-warning-strong" },
   info: { icon: Info, bg: "bg-primary/10", border: "border-primary/30", text: "text-primary" },
 };
 
@@ -290,7 +290,7 @@ export const ActivityFeed: Story = {
   render: () => (
     <Card className="w-80">
       <div className="p-4 border-b">
-        <h3 className="font-semibold">Atividade Recente</h3>
+        <h3 className="font-semibold">Atividade recente</h3>
       </div>
       <div className="divide-y">
         <ActivityFeedItem 

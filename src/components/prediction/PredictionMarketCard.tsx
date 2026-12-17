@@ -89,7 +89,7 @@ export function PredictionMarketCard({
               className={cn(
                 "rounded-lg border border-border/60 p-3 transition-colors",
                 isMine && "border-primary/60 bg-primary/5",
-                isWinner && "border-emerald-500/60 bg-emerald-500/10",
+                isWinner && "border-success/40 bg-success/10",
               )}
             >
               <div className="flex items-center justify-between gap-2">
@@ -101,7 +101,8 @@ export function PredictionMarketCard({
                     : "—"}
                 </span>
               </div>
-              <Progress value={share} className="mt-2 h-1.5" />
+              <Progress
+            aria-label="Participação do palpite" value={share} className="mt-2 h-1.5" />
               <div className="mt-2 flex items-center justify-between gap-2">
                 <span className="text-xs text-muted-foreground">
                   {option.pool} moedas · {share.toFixed(0)}%

@@ -1,7 +1,8 @@
-import { useState, useEffect, useCallback, ReactNode, createContext, useContext } from "react";
-import { AlertCircle, X, CheckCircle2, Info } from "lucide-react";
+import { useState, useEffect, useCallback, ReactNode, createContext, useContext, useMemo } from "react";
+import { AlertCircle, CheckCircle2, Info } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { CloseButton } from "@/components/ui/close-button";
 
 export type MessageType = "error" | "success" | "info" | "warning";
 
@@ -43,8 +44,13 @@ export function GlobalMessageProvider({ children }: { children: ReactNode }) {
     };
   }, [showMessage]);
 
+  const valorDoContexto = useMemo(
+    () => ({ showMessage, hideMessage }),
+    [showMessage, hideMessage]
+  );
+
   return (
-    <GlobalMessageContext.Provider value={{ showMessage, hideMessage }}>
+    <GlobalMessageContext.Provider value={valorDoContexto}>
       {children}
       <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 w-full max-w-sm pointer-events-none">
         <AnimatePresence>
@@ -57,8 +63,8 @@ export function GlobalMessageProvider({ children }: { children: ReactNode }) {
               className={cn(
                 "pointer-events-auto relative p-4 rounded-xl border shadow-lg flex gap-3 overflow-hidden",
                 msg.type === "error" && "bg-destructive/10 border-destructive/20 text-destructive",
-                msg.type === "success" && "bg-green-500/10 border-green-500/20 text-green-600",
-                msg.type === "warning" && "bg-yellow-500/10 border-yellow-500/20 text-yellow-700",
+                msg.type === "success" && "bg-success/10 border-success/40 text-success",
+                msg.type === "warning" && "bg-warning/10 border-warning/40 text-warning-strong",
                 msg.type === "info" && "bg-primary/10 border-primary/20 text-primary"
               )}
             >
@@ -72,12 +78,7 @@ export function GlobalMessageProvider({ children }: { children: ReactNode }) {
                 {msg.title && <h4 className="font-bold text-sm mb-1">{msg.title}</h4>}
                 <p className="text-sm leading-relaxed opacity-90">{msg.text}</p>
               </div>
-              <button 
-                onClick={() => hideMessage(msg.id)}
-                className="flex-shrink-0 opacity-50 hover:opacity-100 transition-opacity"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <CloseButton onClick={() => hideMessage(msg.id)} className="shrink-0 opacity-70" />
               
               {msg.duration && msg.duration > 0 && (
                 <motion.div 

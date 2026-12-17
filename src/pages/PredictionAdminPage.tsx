@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Plus, ShieldCheck, Target } from "lucide-react";
+import { Plus, ShieldCheck, Target, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -21,6 +21,7 @@ import {
 import { summarizeMarkets, type PredictionStateView } from "@/lib/predictionAdmin";
 import { runWatchdog, type WatchedMarket } from "@/lib/predictionWatchdog";
 import type { PredictionMarketRow } from "@/services/predictionMarketService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const EVENT_LABEL: Record<string, string> = {
   created: "Mercado criado",
@@ -47,6 +48,7 @@ export default function PredictionAdminPage() {
   const [goalBetOpen, setGoalBetOpen] = useState(false);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [settleTarget, setSettleTarget] = useState<PredictionMarketRow | null>(null);
+  const [duplicarDe, setDuplicarDe] = useState<PredictionMarketRow | null>(null);
 
   const rows = useMemo(() => markets ?? [], [markets]);
   const overview = useMemo(() => {
@@ -78,16 +80,16 @@ export default function PredictionAdminPage() {
   return (
     <>
       <SEOHead
-        title="Governança do Mercado de Previsões | Task Gifts"
+        title="Governança do mercado de previsões | task gifts"
         description="Crie, publique, trave e apure mercados de previsão com trilha auditável."
       />
       <PageShell
-        title="Governança de Previsões"
+        title="Governança de previsões"
         subtitle="Criação, publicação, travamento e apuração com trilha auditável completa."
         icon={<ShieldCheck className="h-5 w-5" />}
         backFallback="/previsoes"
       >
-        <SectionErrorBoundary sectionName="Governança de Previsões">
+        <SectionErrorBoundary sectionName="Governança de previsões">
           {isLoading ? (
             <div className="space-y-3">
               {Array.from({ length: 5 }).map((_, index) => (
@@ -121,10 +123,22 @@ export default function PredictionAdminPage() {
                   </TabsList>
                 </Tabs>
                 {visibleRows.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-border/60 p-10 text-center text-sm text-muted-foreground">
-                    {rows.length === 0
-                      ? "Nenhum mercado cadastrado. Comece criando um rascunho."
-                      : "Nenhum mercado neste status."}
+                  <div className="rounded-xl border border-dashed border-border/60">
+                    {rows.length === 0 ? (
+                      <EmptyState
+                        compact
+                        icon={TrendingUp}
+                        title="Nenhum mercado de aposta ainda"
+                        description="Crie um rascunho de mercado para o time começar a palpitar."
+                      />
+                    ) : (
+                      <EmptyState
+                        compact
+                        variant="no-results"
+                        title="Nenhum mercado neste status"
+                        description="Troque a aba para ver os mercados de outro status."
+                      />
+                    )}
                   </div>
                 ) : (
                   visibleRows.map((market) => (
@@ -132,6 +146,7 @@ export default function PredictionAdminPage() {
                       key={market.id}
                       market={market}
                       onSettle={setSettleTarget}
+                      onDuplicate={setDuplicarDe}
                     />
                   ))
                 )}
@@ -165,7 +180,14 @@ export default function PredictionAdminPage() {
         </SectionErrorBoundary>
       </PageShell>
 
-      <CreateMarketDialog open={createOpen} onOpenChange={setCreateOpen} />
+      <CreateMarketDialog
+        open={createOpen}
+        onOpenChange={(aberto) => {
+          setCreateOpen(aberto);
+          if (!aberto) setDuplicarDe(null);
+        }}
+        duplicandoDe={duplicarDe}
+      />
       <GoalBetDialog open={goalBetOpen} onOpenChange={setGoalBetOpen} />
       <SettleMarketDialog
         market={settleTarget}

@@ -1,4 +1,4 @@
-import { useMemo, useState, useCallback } from "react";
+import { useMemo, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   GitBranch, ChevronDown, ChevronRight, CheckCircle2, 
@@ -11,6 +11,7 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { GestureHandler } from "@/components/mobile/GestureHandler";
 import { usePublishedTrails, useUserEnrollments, useTrailPrerequisites } from "@/hooks/useTrails";
 import type { LearningTrail, TrailEnrollment, TrailPrerequisite } from "@/services/trailsService";
 
@@ -112,7 +113,6 @@ function buildDependencyTree(
 
 function TreeNodeCard({ 
   node, 
-  isLast,
   parentConnector = false,
 }: { 
   node: TreeNode; 
@@ -123,9 +123,9 @@ function TreeNodeCard({
   const hasChildren = node.children.length > 0;
 
   const statusColor = node.isCompleted 
-    ? "border-emerald-500 bg-emerald-500/10" 
+    ? "border-success/40 bg-success/10" 
     : node.isInProgress 
-      ? "border-amber-500 bg-amber-500/10"
+      ? "border-warning/40 bg-warning/10"
       : node.isLocked
         ? "border-muted-foreground/50 bg-muted/50 opacity-60"
         : "border-primary/50 bg-primary/10";
@@ -139,9 +139,9 @@ function TreeNodeCard({
         : Sparkles;
 
   const statusIconColor = node.isCompleted 
-    ? "text-emerald-500" 
+    ? "text-success" 
     : node.isInProgress 
-      ? "text-amber-500"
+      ? "text-warning-strong"
       : node.isLocked
         ? "text-muted-foreground"
         : "text-primary";
@@ -285,6 +285,20 @@ export function TrailDependencyTree() {
   const handleZoomOut = useCallback(() => setZoom(prev => Math.max(0.5, prev - 0.1)), []);
   const handleZoomIn = useCallback(() => setZoom(prev => Math.min(1.5, prev + 0.1)), []);
 
+  // A escala do pinch é cumulativa desde o início do gesto; guardamos o último valor
+  // reportado para aplicar só o incremento e manter os botões de zoom coerentes.
+  const ultimaEscalaPinch = useRef(1);
+  const handlePinch = useCallback((escala: number) => {
+    const ultima = ultimaEscalaPinch.current;
+    ultimaEscalaPinch.current = escala;
+    if (ultima <= 0) return;
+    const fator = escala / ultima;
+    setZoom(prev => Math.min(1.5, Math.max(0.5, prev * fator)));
+  }, []);
+  const handlePinchEnd = useCallback(() => {
+    ultimaEscalaPinch.current = 1;
+  }, []);
+
   const { data: trails = [], isLoading: isLoadingTrails } = usePublishedTrails();
   const { data: enrollments = [], isLoading: isLoadingEnrollments } = useUserEnrollments();
   const { data: prerequisites = [], isLoading: isLoadingPrerequisites } = useTrailPrerequisites();
@@ -362,11 +376,11 @@ export function TrailDependencyTree() {
       {/* Legend */}
       <div className="flex flex-wrap gap-4 mb-6 p-4 rounded-lg bg-muted/30 border border-border/50">
         <div className="flex items-center gap-2 text-sm">
-          <div className="w-4 h-4 rounded border-2 border-emerald-500 bg-emerald-500/20" />
+          <div className="w-4 h-4 rounded border-2 border-success/40 bg-success/10" />
           <span>Concluída</span>
         </div>
         <div className="flex items-center gap-2 text-sm">
-          <div className="w-4 h-4 rounded border-2 border-amber-500 bg-amber-500/20" />
+          <div className="w-4 h-4 rounded border-2 border-warning/40 bg-warning/10" />
           <span>Em andamento</span>
         </div>
         <div className="flex items-center gap-2 text-sm">
@@ -381,7 +395,9 @@ export function TrailDependencyTree() {
 
       {/* Tree */}
       <ScrollArea className="h-[500px] pr-4">
-        <TreeVisualization roots={treeRoots} zoom={zoom} />
+        <GestureHandler onPinch={handlePinch} onPinchEnd={handlePinchEnd}>
+          <TreeVisualization roots={treeRoots} zoom={zoom} />
+        </GestureHandler>
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
     </>
@@ -396,7 +412,7 @@ export function TrailDependencyTree() {
               <GitBranch className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <CardTitle className="text-lg">Árvore de Dependências</CardTitle>
+              <CardTitle className="text-lg">Árvore de dependências</CardTitle>
               <p className="text-sm text-muted-foreground">
                 Visualize a hierarquia entre trilhas de aprendizado
               </p>
@@ -405,7 +421,10 @@ export function TrailDependencyTree() {
 
           <div className="flex items-center gap-2">
             {/* Zoom controls */}
-            <div className="flex items-center gap-1 bg-muted/50 rounded-lg p-1">
+            <div
+              className="flex items-center gap-1 bg-muted/50 rounded-lg p-1"
+              title="Use os botões ou pinça com dois dedos para ajustar o zoom"
+            >
               <Button
                 variant="ghost"
                 size="icon"
@@ -438,11 +457,11 @@ export function TrailDependencyTree() {
                   <Maximize2 className="h-4 w-4" />
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-4xl max-h-[90vh]">
+              <DialogContent className="max-w-4xl">
                 <DialogHeader>
                   <DialogTitle className="flex items-center gap-2">
                     <GitBranch className="h-5 w-5" />
-                    Árvore de Dependências
+                    Árvore de dependências
                   </DialogTitle>
                 </DialogHeader>
                 <div className="mt-4">

@@ -14,7 +14,7 @@ const rankColors = {
     primary: "hsl(45, 100%, 50%)", // Gold
     secondary: "hsl(45, 100%, 70%)",
     glow: "hsl(45, 100%, 50%)",
-    bg: "from-yellow-400 to-amber-500",
+    bg: "from-warning/10 to-warning/10",
     label: "👑",
   },
   2: {
@@ -28,7 +28,7 @@ const rankColors = {
     primary: "hsl(25, 60%, 50%)", // Bronze
     secondary: "hsl(25, 60%, 70%)",
     glow: "hsl(25, 60%, 55%)",
-    bg: "from-amber-600 to-amber-700",
+    bg: "from-warning/10 to-medal-ouro-forte",
     label: "🥉",
   },
 };
@@ -149,7 +149,7 @@ export const AnimatedTrophyIndicator = ({ rank, className = "", playSound = fals
               ease: "easeInOut",
             }}
           >
-            <Crown className="w-5 h-5 text-yellow-300 drop-shadow-lg" fill="currentColor" />
+            <Crown className="w-5 h-5 text-warning-strong drop-shadow-lg" fill="currentColor" />
           </motion.div>
         )}
 
@@ -212,7 +212,7 @@ export const AnimatedTrophyIndicator = ({ rank, className = "", playSound = fals
                 ease: "easeInOut",
               }}
             >
-              <Star className="w-3 h-3 text-yellow-300" fill="currentColor" />
+              <Star className="w-3 h-3 text-warning-strong" fill="currentColor" />
             </motion.div>
           ))}
         </>
@@ -243,7 +243,7 @@ export const AnimatedTrophyIndicator = ({ rank, className = "", playSound = fals
 
       {/* Rank badge */}
       <motion.div
-        className="absolute -bottom-1 -right-1 bg-background border-2 text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-lg"
+        className="absolute -bottom-1 -right-1 bg-background border-2 text-caption font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-lg"
         style={{ borderColor: colors.primary }}
         animate={{
           scale: [1, 1.1, 1],

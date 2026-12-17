@@ -4,6 +4,19 @@
 > Evidência em `arquivo:linha`. Correções da Fase D estão em `ESTADO_ATUAL.md` e em `04-dados-e-runtime.md`.
 > Runtime de build/teste = `NAO_VERIFICADO` (node_modules ausente no ambiente da auditoria).
 
+> ## STATUS ATUAL (2026-11-24) — leia antes da tabela e dos "Achados graves" abaixo
+>
+> Retrato da **auditoria original**; onde divergir do código, vale o código.
+>
+> | Afirmação no documento | Estado real hoje |
+> |---|---|
+> | "O CI nunca executou um único comando" / "YAML inválido, 0 de 10 steps" (tabela e **Achado grave 1**) | **Corrigido.** O `ci.yml` atual é válido e os jobs rodam de fato: `quality`, `Contratos da automação local`, `Tipos e testes das Edge Functions`, `Dependency Review`. Evidência: `quality` verde nas PRs #125, #126, #127 e na `main`. O histórico de 372 runs com 100% de falha é anterior à correção. |
+> | "`typecheck` é no-op" (**Achado grave 2**) | **Corrigido.** `package.json:16` = `tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json`; compila os dois projetos e falha em erro de tipo. É esse comando que o job `quality` executa. |
+> | "Só existe `ci.yml`" | **Desatualizado.** `.github/workflows/` tem **7** arquivos (recontado 2026-12-13): `ci.yml`, `deno.yml`, `deploy-edge-functions.yml`, `db-migrate.yml`, `dependency-review.yml`, `automation-local.yml`, `contexto.yml`. O deploy das **Edge Functions** roda no Actions (`deploy-edge-functions.yml`, `workflow_dispatch` + push na `main`); o **front** é deployado pelo Vercel (fora do Actions). |
+> | "`postinstall` roda `scripts/patch-recharts.cjs`" (tabela de *Scripts*) | **Removido.** O script e o `postinstall` não existem mais: o anchor `console.warn(msg);` desapareceu no recharts 3.11 e o patch nunca aplicava. Não há mutação de `node_modules`. Ver `AGENTS.md` (seção de stack/scripts). |
+> | **Achados graves 3, 4 e 5** (RLS/RPC mortos por env, testes-cópia, e2e decorativa) | **Corrigidos.** Revalidado 2026-12-12: `VITE_SUPABASE_ANON_KEY` vem da publishable em `src/test/setup.ts:19-39`; `external-db-bridge.test.ts` importa `AdminTelemetria` (cabeçalho `A15`); `happy-paths.spec.ts` autentica de verdade e `smoke.spec.ts:81` pede `/manifest.webmanifest`. |
+> | **Storybook inalcançável** e **`prettier` fantasma** (menções honrosas) | **Corrigidos.** Storybook builda (`bun run build-storybook`, PR #685); `prettier@^3.10.2` está em `devDependencies`. |
+
 ---
 
 # Auditoria — Testes e Infra (task-gifts-v2)
@@ -64,7 +77,7 @@ de módulo — mas ver a variante e2e (seletores CSS inexistentes) na tabela aba
 | **(b) SUÍTE DESLIGADA + (c) env indefinida** | `src/test/rls.test.ts:18` | `const describeIf = hasEnv ? describe : describe.skip;` com `hasEnv = !!(VITE_SUPABASE_URL && VITE_SUPABASE_ANON_KEY)` (`:8-10`). **`VITE_SUPABASE_ANON_KEY` não existe em lugar nenhum**: o `.env` versionado define `VITE_SUPABASE_PUBLISHABLE_KEY`, não `ANON_KEY`. Logo `hasEnv` é sempre `false` e os **3 casos de RLS estão permanentemente pulados**. |
 | **(b) + (c)** | `src/test/rpcAccess.test.ts:22` | Mesmo padrão (`:12-14`). **9 casos de teste** permanentemente pulados (4 `it` + 1 `it` dentro de `for` sobre 5 RPCs, `:26-41`) — cobrindo `get_executive_metrics`, `get_security_stats`, `get_2fa_status`, `validate_reset_token` etc. Comentário em `:9-10` assume que os testes "são pulados para não falhar builds" — o efeito real é que **toda a camada de teste de segurança (12 casos) nunca executou**. |
 | **(b) — prova de que nunca rodou** | `src/test/rls.test.ts:38` | `const { error } = await anonClient.from('profiles')…` — **`anonClient` não está declarado neste escopo** (declarado só dentro dos casos `:22` e `:49`). É um `ReferenceError` garantido. O código sobreviveu no repo porque o `describe.skip` impede a execução. |
-| **(b) — prova de que nunca rodou** | `src/test/rpcAccess.test.ts:53` | Idêntico: `await anon.rpc(…)` com `anon` não declarado no escopo do caso `get_user_stats_api`. `ReferenceError` latente. |
+| **(b) — linha desatualizada (resolvida)** | `src/test/rpcAccess.test.ts:53` | Esta linha afirmava um `ReferenceError` latente (`await anon.rpc(…)` sem `anon` no escopo). **Não procede no código atual**: cada caso abre com `const anon = getAnonClient();` (`:46`, `:53`, `:66`, `:73`, `:93`). O que continua verdadeiro é a linha acima — o bloco inteiro está sob `describe.skip` por falta de `VITE_SUPABASE_ANON_KEY`, então os 9 casos nunca rodam. |
 | **(b) ASSERÇÃO COMENTADA** | `tests/e2e/happy-paths.spec.ts:17` | `// await expect(page).toHaveURL(/.*dashboard/);` — o caso `1. Login Flow` preenche e-mail/senha, clica em submit e **não asserta nada depois**. A única asserção viva (`:8`) é o redirect *antes* do login. O teste passa mesmo que o login esteja 100% quebrado. |
 | **(c) ASSERÇÃO VACUAMENTE VERDADEIRA** | `tests/e2e/smoke.spec.ts:64-72` | `service worker/PWA manifest disponível`: todas as asserções estão dentro de `if (manifest && manifest.ok())`. O `webServer` do Playwright roda `bun run dev` (`playwright.config.ts:21`) e o `VitePWA` **não tem `devOptions.enabled`** em `vite.config.ts:14-147` → nenhum SW/manifest é gerado em dev. Além disso o teste busca `/manifest.json`, mas o vite-plugin-pwa emite `manifest.webmanifest`. O `if` nunca é verdadeiro → **teste com zero asserções, sempre verde**. |
 | **(c) ASSERÇÃO CONDICIONAL** | `src/test/rls.test.ts:30-34` | `if (error) { console.log(...) } else { expect(data).toBeDefined() }` — qualquer resultado passa. Mesmo se executasse, não protegeria nada. |
@@ -215,24 +228,24 @@ Legenda: ✅ ok · 🟨 funciona com risco/inconsistência · 🟦 configurado m
 
 | Item | Arquivo:linha | Estado | Avaliação |
 |---|---|:--:|---|
-| **GitHub Actions CI** | `.github/workflows/ci.yml:25` | ⬛ | YAML inválido. 0 de 10 steps executam. 372 runs, 100% failure na amostra. Não há job de deploy — o CI é só quality gate, e o gate está desligado. |
-| **Único pipeline de CI** | `.github/workflows/` | ⬛ | Só existe `ci.yml`. Não há `deploy.yml`, `vercel.json`, `netlify.toml`, `Dockerfile`, `fly.toml`. |
+| **GitHub Actions CI** | `.github/workflows/ci.yml` | ✅ | **Corrigido.** O YAML é válido e os jobs executam de fato (`quality`, `Contratos da automação local`, `Tipos e testes das Edge Functions`, `Dependency Review`). Evidência: `quality` verde em PRs recentes (#125, #126, #127) e na `main`. Continua **só quality gate** para o front — o deploy do front é feito pelo Vercel fora do Actions; o das Edge Functions roda no Actions (`deploy-edge-functions.yml`). |
+| **Único pipeline de CI** | `.github/workflows/` | 🟨 | Existem 6 workflows: `ci.yml`, `deno.yml`, `deploy-edge-functions.yml`, `dependency-review.yml`, `automation-local.yml`, `contexto.yml`. Não há `Dockerfile`, `fly.toml` nem `netlify.toml`. O deploy do **front** fica fora do repo (Vercel). Efeito líquido: o portão de qualidade do front (`quality`) existe e roda, mas o Vercel publica sem depender dele. |
 | **Pipelines de deploy concorrentes** | `package.json:19,118`, `.lovable/plan.md`, `.mcp.json` | 🟨 | Não há dois pipelines de deploy no repo. Há **um deploy fora do repo**: a plataforma Lovable (deps `@lovable.dev/cloud-auth-js`, `lovable-tagger`, diretório `.lovable/`). Concorrência real = **Lovable publica sem passar pelo CI do GitHub**, e o CI do GitHub (que seria o gate) está morto. Efeito líquido: **deploy sem nenhum portão de qualidade**. |
-| **`typecheck` é no-op** | `tsconfig.json:16-24` + `package.json:11` | ⬛ | `"files": []` + `"references"` faz de `tsconfig.json` um *solution file*. `tsc --noEmit` (sem `--build`) **não resolve as references** → compila **zero arquivos** e sai com código 0. O script `typecheck` passa vacuamente. Correção seria `tsc -b --noEmit` ou apontar para `tsconfig.app.json`. `NAO_VERIFICADO` em runtime (sem `node_modules`), mas é comportamento documentado do TypeScript. |
+| **`typecheck` é no-op** | `tsconfig.json:16-24` + `package.json:16` | ✅ | **Corrigido.** O script é `tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json` — compila os dois projetos de verdade e falha se houver erro de tipo. É esse comando que o job `quality` executa em `.github/workflows/ci.yml`. O `tsconfig.json` raiz continua sendo um *solution file* (`"files": []` + `references`), mas nada depende de rodá-lo sozinho. |
 | **`strict` divergente entre tsconfigs** | `tsconfig.json:6-7` vs `tsconfig.app.json:20-21` | 🟨 | Raiz: `noUnusedLocals: true`, `noUnusedParameters: true`. App: ambos `false`. Como o raiz não compila nada, os valores permissivos do app são os únicos que valeriam — as flags estritas da raiz são decorativas. |
 | **ESLint** | `eslint.config.js:23` | 🟨 | `"@typescript-eslint/no-unused-vars": "off"` desliga a regra que mais pega código morto — justamente o tipo de resíduo encontrado nos testes. Sem `eslint-plugin-storybook`, sem `eslint-plugin-playwright`, sem `plugin:vitest`. `ignores: ["dist"]` apenas. |
 | **husky pre-commit** | `.husky/pre-commit:1` | 🟨 | Conteúdo: `npx lint-staged`. Instalado via `"prepare": "husky"` (`package.json:14`). Modo do arquivo é **644 (não executável)** e `.git/hooks/` contém **apenas os `.sample`** — ou seja, no clone atual **o hook não está instalado**; só passa a existir após um `npm/bun install` que dispare `prepare`. |
 | **lint-staged — `vitest related`** | `package.json:126-130` | 🟨 | `*.{ts,tsx}` → `eslint --fix` + `vitest related --run`. `vitest related` resolve o grafo de imports: como 2 arquivos de teste **não importam nada da app** (`external-db-bridge`, `pushFlow`), eles **nunca serão selecionados** por nenhuma alteração de código-fonte. O gate local tem o mesmo ponto cego dos testes-espelho. |
-| **lint-staged — `prettier`** | `package.json:131-133` | ⬛ | `"*.json": ["prettier --write"]` mas **`prettier` não está em `dependencies` nem `devDependencies`**. Qualquer commit tocando um `.json` cai em `npx prettier` → download on-the-fly ou falha do hook. Além disso não há `.prettierrc`, então o formato aplicado é o default, divergente do restante do repo. |
+| **lint-staged — `prettier`** | `package.json` | ✅ | `prettier` está declarado em `devDependencies` (`^3.10.2`), então o hook `"*.json": ["prettier --write"]` roda local. Continua sem `.prettierrc` (formato default), o que é inofensivo para `.json`. Revalidado 2026-12-12. |
 | **dependabot** | `.github/dependabot.yml:1-18` | 🟨 | Bem formado (npm semanal segunda 09:00 com `groups: ["*"]`; github-actions semanal). Mas agrupar **todas** as deps num único PR (`patterns: ["*"]`, limite 10) produz PRs gigantes e infusíveis — e como o CI está quebrado, **todo PR do dependabot chega vermelho** e é irrevisável. Contribui diretamente para os 372 runs falhos. |
 | **PWA — configurado** | `vite.config.ts:14-147` | ✅ | `VitePWA` está de fato configurado: `registerType: "autoUpdate"`, manifest completo (nome, ícones 64/192/512, screenshots wide+narrow, 3 shortcuts), `workbox` com `globPatterns` e 4 regras de `runtimeCaching` (Google Fonts, gstatic, API Supabase StaleWhileRevalidate, imagens CacheFirst). **Sim, gera Service Worker** — no `vite build`. |
 | **PWA — inerte em dev/teste** | `vite.config.ts:14` (ausência de `devOptions`) | 🟦 | Sem `devOptions: { enabled: true }`, o SW e o manifest **não existem em `bun run dev`**. Como o Playwright sobe justamente o dev server (`playwright.config.ts:21`), o único teste de PWA (`tests/e2e/smoke.spec.ts:64`) nunca encontra o manifest e passa vazio. **A PWA nunca foi validada por nenhum teste.** |
 | **PWA — nome do manifest** | `tests/e2e/smoke.spec.ts:66` vs vite-plugin-pwa | 🟨 | O teste pede `/manifest.json`; o plugin emite `manifest.webmanifest`. Mesmo em build o assert erraria o alvo. |
 | **PWA — ícones** | `vite.config.ts:33-44` | 🟨 | Referencia `/pwa-192x192.png` e `/pwa-512x512.png`. Não verifiquei presença em `public/` como bloqueante, mas o `includeAssets` (`:16`) lista só `favicon.ico`, `placeholder.svg`, `og-image.jpg` — os PNGs do PWA não estão no `includeAssets`. |
-| **CSP x PWA** | `index.html:6` | 🟨 | CSP inline declara `worker-src 'self' blob:` e `manifest-src 'self'` (ok para SW), mas `script-src` inclui `'unsafe-inline' 'unsafe-eval'` — o que anula boa parte do valor da CSP. Fora do meu escopo de segurança; registrado como fato. |
+| **CSP x PWA** | `vercel.json:18` | 🟨 | A CSP efetiva é a do deploy (`vercel.json`), não `index.html` — `index.html` não tem CSP. Ela declara `worker-src 'self' blob:` e `manifest-src 'self'` (ok para SW), mas `script-src` inclui `'unsafe-inline'` — o que reduz boa parte do valor da CSP. Fora do meu escopo de segurança; registrado como fato. |
 | **Storybook — config** | `.storybook/main.ts:4`, `preview.ts:1-48` | 🟦 | Config válida: stories em `../src/**/*.{mdx,stories.*}`, 3 addons, framework `react-vite`, alias `@`→`/src`, decorator de tema dark/light. Nada de errado no arquivo. |
-| **Storybook — sem script** | `package.json:6-16` | ⬛ | **Não existe `"storybook"` nem `"build-storybook"`.** Não há como iniciar nem buildar o Storybook por script. 30 arquivos / 7.195 linhas de stories inalcançáveis. Nenhum step de CI o builda (e o CI não roda de todo jeito). |
-| **Storybook — versões incompatíveis** | `package.json:51-56, 93` | ⬛ | `storybook@^10.1.11`, `@storybook/react@^10.1.11`, `@storybook/react-vite@^10.1.11`, `@storybook/addon-a11y@^10.1.11` **misturados com** `@storybook/addon-essentials@^8.6.14`, `@storybook/addon-interactions@^8.6.14`, `@storybook/blocks@^8.6.14`. `addon-essentials` e `addon-interactions` foram absorvidos pelo core a partir do SB 9 e não existem como addons no SB 10. O `.storybook/main.ts:5-9` os lista explicitamente → **o Storybook não subiria mesmo se houvesse script**. `NAO_VERIFICADO` (sem install), mas o desalinhamento major 8↔10 é inequívoco. |
+| **Storybook — scripts** | `package.json` | ✅ | `"storybook": "storybook dev -p 6006"` e `"build-storybook": "storybook build"` criados em 2026-12-12 (PR do script). `storybook-static/` entrou no `.gitignore`. |
+| **Storybook — build** | `.storybook/main.ts`, `package.json` | ✅ | Corrigido em 2026-12-12: o build morria com `[PARSE_ERROR] Invalid Character` em `src/stories/Introduction.mdx:1:2` porque faltava `@storybook/addon-docs` (sem ele o `.mdx` chega cru ao bundler). Instalado `@storybook/addon-docs@^10.6.9` (mesma família das outras 4 deps) e adicionado aos `addons`. `bun run build-storybook` **completa com sucesso** (verificado 2026-12-12) — as 30 stories deixaram de ser inalcançáveis. |
 | **`postinstall` patch-recharts** | `package.json:15`, `scripts/patch-recharts.cjs:1-58` | 🟨 | **O que faz:** reescreve `node_modules/recharts/{lib,es6}/util/LogUtils.js`, inserindo um early-return antes de `console.warn(msg)` para suprimir o aviso *"maybe you don't need to use a ResponsiveContainer"*. Usa marcador `// project-patch:…` (`:17`) para ser idempotente. **É frágil, sim, mas com atenuantes:** (+) idempotente via `MARKER` (`:42`); (+) não falha o install — `existsSync` (`:37`) e `includes(ANCHOR)` (`:46`) apenas emitem `console.warn` e seguem; (+) escopo minúsculo. (−) Depende de um **caminho interno** (`util/LogUtils.js`) e de uma **string literal exata** (`console.warn(msg);`) que qualquer patch do recharts pode mudar — nesse caso o patch silenciosamente para de aplicar e o ruído volta sem aviso. (−) Muta `node_modules`, portanto **não sobrevive a cache de CI** que restaura `node_modules` sem rodar `postinstall`. (−) Solução correta seria `patch-package`/`pnpm patch` (versionado e verificável) ou simplesmente filtrar o warning no `setup.ts`. (−) O CI usa `bun install` (`ci.yml:17`) — `bun` executa `postinstall` de scripts do próprio projeto, mas isso é `NAO_VERIFICADO` aqui. |
 | **Aliases do Vite** | `vite.config.ts:149-153`, `vitest.config.ts:15-17`, `.storybook/main.ts:22-25`, `tsconfig.app.json:22-26` | 🟨 | Todos mapeiam `@` → `src`, então funcionam. Mas em **4 formas diferentes**: `path.resolve(__dirname,"./src")` (vite), idem (vitest), string literal `"/src"` (storybook), `"./src/*"` (tsconfig). Playwright não tem alias (não precisa). Risco: qualquer alias novo precisa ser replicado em 4 lugares e nada valida a sincronia. |
 | **`.filter(Boolean)` órfão** | `vite.config.ts:148` | 🟨 | O array de plugins não contém nenhuma entrada condicional; `.filter(Boolean)` é resíduo do template Lovable, onde havia `mode === "development" && componentTagger()`. |
@@ -241,11 +254,11 @@ Legenda: ✅ ok · 🟨 funciona com risco/inconsistência · 🟦 configurado m
 | **`manualChunks` estático** | `vite.config.ts:154-167` | ✅ | 6 chunks nomeados (vendor, ui, charts, animation, supabase, query). Razoável. Sem `chunkSizeWarningLimit` ajustado. |
 | **`build` sem sourcemaps nem target** | `vite.config.ts:154` | 🟨 | Sem `sourcemap: true`, mas há `@sentry/react` e `@sentry/browser` nas deps (`package.json:47-49`) — **stack traces do Sentry em produção virão minificadas e inúteis**. Não há upload de sourcemap no CI (que também não roda). |
 | **Sentry duplicado/conflitante** | `package.json:47-50` | 🟨 | `@sentry/browser@^10`, `@sentry/react@^10`, `@sentry/deno@^10` e `@sentry/tracing@^7.120.4` — o `@sentry/tracing` v7 é pacote **deprecado** e incompatível com o SDK v10 (tracing foi integrado ao core). |
-| **`.env` versionado** | `.gitignore` (sem entrada `.env`), `git ls-files` → `.env` | ⬛ | `.env` está **rastreado no git** e **não está no `.gitignore`**. Contém `VITE_SUPABASE_URL`, `VITE_SUPABASE_PROJECT_ID`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_DEPLOYED_EDGE_FUNCTIONS`. Fora do meu escopo (segredos), mas **materialmente relevante para testes**: é por causa da divergência `PUBLISHABLE_KEY` vs `ANON_KEY` que 12 testes de segurança estão mortos. |
-| **`.env` vs `.env.example` divergentes** | `.env` vs `.env.example` | ⬛ | `.env.example` documenta `VITE_SUPABASE_ANON_KEY`, `VITE_APP_ENV`, `VITE_APP_NAME`, `VITE_BITRIX_WEBHOOK_URL`, `VITE_ENABLE_ANALYTICS`, `VITE_ENABLE_DEBUG` — **nenhuma delas existe no `.env` real**. E `VITE_SUPABASE_PROJECT_ID`/`PUBLISHABLE_KEY`/`DEPLOYED_EDGE_FUNCTIONS` do `.env` real **não estão no example**. Interseção: só `VITE_SUPABASE_URL`. |
+| **`.env` versionado** | `.gitignore` | ✅ | `git ls-files .env` → vazio e `.gitignore:29` cobre `.env`: não está mais rastreado nem versionado. Revalidado 2026-12-12. |
+| **`.env` vs `.env.example` divergentes** | `.env` vs `.env.example` | 🟨 | Ambos existem e `.env.example` é o modelo versionado; como o `.env` real não está mais no repo, a divergência deixou de ser risco de segredo. Resta só manter o example atualizado quando entrar variável nova (higiene, não bloqueia). Revalidado 2026-12-12. |
 | **CI: step "Generate Audit PDF"** | `ci.yml:34-43` | 🟨 | Gera PDF de `audit_report.md` (4.320 bytes, existe) usando `md-to-pdf` — que baixa **Chromium via Puppeteer** em todo run. Custo alto num pipeline de qualidade; deveria ser job separado/manual. Como nada roda, é hipotético. |
 | **`components.json` (shadcn)** | `components.json:1-20` | ✅ | Coerente com `tailwind.config.ts`, `src/index.css` e os aliases `@/components`, `@/lib/utils`, `@/hooks`. Sem divergências. |
-| **`index.html`** | `index.html:6` | ✅ (estrutura) | Presente, com CSP inline. Sem `<link rel="manifest">` explícito — correto, o vite-plugin-pwa injeta no build. |
+| **`index.html`** | `index.html:6` | ✅ (estrutura) | Presente e **sem CSP** (a CSP efetiva é `vercel.json:18`, no deploy). Sem `<link rel="manifest">` explícito — correto, o vite-plugin-pwa injeta no build. |
 | **`playwright.config.ts`** | `playwright.config.ts:6-8, 20-24` | ✅ | `forbidOnly` em CI, `retries: 2` em CI, `workers: 1` em CI, `reuseExistingServer` só fora de CI. Configuração sã. Único senão: um só projeto (`chromium`), sem cobertura cross-browser/mobile. |
 | **`vitest.config.ts`** | `vitest.config.ts:12-13` | 🟨 | `testTimeout: 60000` e `hookTimeout: 30000` — timeouts altíssimos para testes de lógica pura. Mascaram lentidão e loops. Sem `coverage` configurado → **não há métrica de cobertura em lugar nenhum**. Sem `pool`/`threads` tuning para 1.618 casos. |
 | **`src/test/setup.ts`** | `src/test/setup.ts:3-23` | ✅ | Polyfills mínimos e corretos: `matchMedia` e `ResizeObserver` (necessário para recharts). Sem `cleanup()` explícito, mas o Testing Library v16 faz auto-cleanup com `globals: true`. |
@@ -253,6 +266,8 @@ Legenda: ✅ ok · 🟨 funciona com risco/inconsistência · 🟦 configurado m
 ---
 
 ## Achados graves
+
+> **Achados 1 a 5 estão corrigidos no código atual** (ver bloco STATUS ATUAL no topo e a revalidação deste arquivo): o `ci.yml` é válido e roda, o `typecheck` compila de verdade, os testes de RLS/RPC rodam com `VITE_SUPABASE_ANON_KEY` derivada da publishable (`src/test/setup.ts:19-39`), o `external-db-bridge.test.ts` importa o código real (cabeçalho `A15`, 5.419 bytes contra 1.099 linhas antes) e `tests/e2e/happy-paths.spec.ts` foi reescrito autenticando de verdade. Mantidos abaixo como registro do diagnóstico original.
 
 ### 1. ⬛ O CI nunca executou um único comando — 372 runs, 100% de falha no parse
 `.github/workflows/ci.yml:25` quebra o YAML (`- name: Unit Tests` em indent 8 contra indent 7 dos itens
@@ -269,7 +284,7 @@ alguém conserte o YAML do CI amanhã, o step "Type Check" continuará passando 
 portões (CI + typecheck) que parecem existir e não existem — o pior modo de falha possível, porque
 inspira confiança.
 
-### 3. ⬛ Toda a camada de teste de segurança está morta por uma variável de ambiente que não existe
+### 3. ✅ Toda a camada de teste de segurança está morta por uma variável de ambiente que não existe
 `src/test/rls.test.ts:18` e `src/test/rpcAccess.test.ts:22` usam
 `describeIf = hasEnv ? describe : describe.skip` com `hasEnv` dependendo de **`VITE_SUPABASE_ANON_KEY`**.
 Essa variável **não existe**: o `.env` versionado define `VITE_SUPABASE_PUBLISHABLE_KEY`. Resultado:
@@ -279,7 +294,7 @@ permanentemente pulados. A prova de que nunca rodaram está no próprio código:
 `rpcAccess.test.ts:53` referenciam `anonClient`/`anon` **não declarados naquele escopo** — `ReferenceError`
 certo, que sobreviveu no repositório porque o `.skip` nunca deixou a linha executar.
 
-### 4. ⬛ ~2.900 linhas de teste testam cópias do código, não o código — com prova de shadowing
+### 4. ✅ ~2.900 linhas de teste testam cópias do código, não o código — com prova de shadowing
 `src/test/external-db-bridge.test.ts` (1.099 linhas, 25 `describe`, zero imports da aplicação) declara
 no cabeçalho `// Extracted logic from AdminTelemetria + external-db-bridge` (`:5`) e redefine 8 funções.
 Três delas — `formatDuration:42`, `formatTime:47`, `getTimeThreshold:56` — são **exports reais e
@@ -292,7 +307,7 @@ implementação real fosse deletada**. Agravante: `lint-staged` usa `vitest rela
 que resolve o grafo de imports — **arquivos sem import do alvo nunca serão selecionados** por mudança
 no código-fonte, então o gate local tem exatamente o mesmo ponto cego.
 
-### 5. ⬛ A camada e2e é decorativa: 4 dos 5 "happy paths" são impossíveis e o teste de PWA é vazio
+### 5. ✅ A camada e2e é decorativa: 4 dos 5 "happy paths" são impossíveis e o teste de PWA é vazio
 `tests/e2e/happy-paths.spec.ts`: o caso `1. Login Flow` tem a **única asserção pós-login comentada**
 (`:17`) — passa mesmo com o login totalmente quebrado. Os casos 2–5 (`:20-55`) navegam para `/quests`,
 `/kudos`, `/shop`, `/profile` **sem autenticar**, e `smoke.spec.ts:24-33` prova que rota protegida
@@ -309,24 +324,53 @@ teste algum.**
 
 ### Menções honrosas (não entraram no top 5)
 
-- **`supabase/functions/external-webhook/validation.test.ts`** — 8 `Deno.test` de contrato de webhook
-  (Bitrix24/External/Dispatcher, versionamento v1/v2) que **nenhum glob alcança** (`vitest` cobre só
-  `src/**`, Playwright só `./tests`, e não há `deno test` em script nem em CI). Um dos 8 (`:20-31`) tem
-  o corpo composto **inteiramente de comentários**, sem uma única asserção.
-- **Storybook inalcançável** — 30 arquivos / 7.195 linhas, **sem script `storybook` nem `build-storybook`**
-  em `package.json`, e com `@storybook/addon-essentials@8` + `addon-interactions@8` listados em
-  `.storybook/main.ts:5-9` contra um core `storybook@10` — addons que não existem mais no SB 10.
-- **`prettier` fantasma no pre-commit** — `package.json:131-133` chama `prettier --write` em `*.json`
-  sem `prettier` declarado em nenhuma seção de dependências e sem `.prettierrc`.
-- **Deploy sem portão** — não há dois pipelines de deploy concorrentes no repo (só `ci.yml`, que não
-  faz deploy). Mas a plataforma Lovable (`.lovable/`, `@lovable.dev/cloud-auth-js`, `lovable-tagger`)
-  publica **fora** do GitHub Actions. Com o CI morto, **o deploy acontece sem nenhum gate de qualidade**.
-- **`lovable-tagger`** declarado em `package.json:118` e **nunca importado** (grep: 1 ocorrência, a
-  própria declaração) — resíduo que também explica o `.filter(Boolean)` inerte em `vite.config.ts:148`.
-- **`.env` rastreado no git** e ausente do `.gitignore`; divergente do `.env.example` em **6 de 7
-  variáveis** — a causa raiz do achado #3.
+- **`supabase/functions/external-webhook/validation.test.ts`** — ~~8 `Deno.test` de contrato de webhook
+  (Bitrix24/External/Dispatcher, versionamento v1/v2) que **nenhum glob alcança**~~ — **OBSOLETO
+  (revalidado 2026-12-13)**: a função `external-webhook` foi removida na PR #54 e o arquivo não existe
+  mais (`find` em `supabase/functions` por `*.test.ts` ⇒ 0).
+- **Storybook inalcançável** — ✅ resolvido em 2026-12-12: `@storybook/addon-docs` instalado, scripts `storybook`/`build-storybook` criados e `bun run build-storybook` completa com sucesso. A auditoria original apontava `@storybook/addon-essentials@8` + `addon-interactions@8` em `.storybook/main.ts` contra um core `storybook@10` — addons que não existem mais no SB 9+; hoje `.storybook/main.ts:5-12` lista só `@storybook/addon-a11y` e `@storybook/addon-docs`.
+- **`prettier` fantasma no pre-commit** — ✅ resolvido: `prettier@^3.10.2` está em `devDependencies` (`package.json:141`) e o hook o executa (`:156`). Não há `.prettierrc` — o prettier roda com defaults.
+- **Deploy sem portão** — não há dois pipelines de deploy concorrentes no repo (o `ci.yml` não faz deploy). Mas a plataforma Lovable (`.lovable/` continua no repo, e `@lovable.dev/cloud-auth-js` é usado no login Google em `src/pages/Auth.tsx:17,274`) publica **fora** do GitHub Actions. Sem o Actions cobrindo o front, **o deploy acontece sem gate de qualidade do CI** — o portão real é o Vercel + o job `quality` das PRs.
+- **`lovable-tagger`** ~~declarado em `package.json:118` e **nunca importado**~~ — **OBSOLETO
+  (revalidado 2026-12-13)**: `grep -n "lovable" package.json` ⇒ só `@lovable.dev/cloud-auth-js`
+  (`:49`), que **é usado**: `src/pages/Auth.tsx:17,274` faz login OAuth pelo broker da Lovable.
+  `lovable-tagger` não está mais no `package.json`.
+- **`.env` rastreado no git** — ✅ resolvido: `.env` saiu do índice e entrou no `.gitignore:30`
+  (a auditoria citava `:29`).
 
 ---
+
+## Fila do Actions (medido em 2026-12-12, 20:35Z)
+
+Depois dos merges das PRs #785/#786 a fila ficou entupida: na medição havia **9 runs em `queued`, 4 em `pending` e 1 em `in_progress`**, entre eles os `Deploy Edge Functions` dos dois merges e o `CI`/`Automação local` do merge da #786. O último run completo era `Edge Functions (Deno)` (`49022225564`, 20:26Z). Um `db-migrate.yml mode=check` disparado à mão com `gh workflow run` entrou em `queued` e não executou em 13 minutos de observação; as migrations dessa rodada foram aplicadas por `psql` e registradas no ledger manualmente por isso.
+
+Há também um **run fantasma**: `Deploy Edge Functions` (`44626029721`, `workflow_dispatch`) está `queued` desde **2026-11-19T22:10:28Z** — quase um mês parado, de um disparo manual antigo.
+
+Infra: `GET /repos/adm01-debug/Task_Gifts_V2/actions/runners` devolve `total_count = 0` (sem self-hosted runner), e `GET /users/adm01-debug/settings/billing/actions` responde **404** com o token atual — não é possível provar daqui se é limite de minutos do plano ou fila lenta do lado do GitHub.
+
+**Efeito no negócio:** o `db-migrate` e o `Deploy Edge Functions` automáticos não entregam o que o merge promete. As migrations desta rodada só entraram porque foram aplicadas por `psql`; as edge functions em produção estão na versão que subiu por `supabase functions deploy` em rodadas anteriores. Quem confiar no verde da CI pós-merge está confiando em nada.
+
+### O que a fila travada custou nesta rodada
+
+A PR #785 (mergeada em `6d2e7226`) **não chegou à produção pelo workflow**: o `Deploy Edge Functions` dela seguiu `queued`. Medido na Management API em 2026-12-12: as 22 funções estavam todas com `updated_at` de **2026-12-11 ou anterior**, e `verify-ip` ainda era a **v13** (2026-12-11 04:20) — a versão sem blocklist. Ou seja, o merge de segurança estava aplicado no repositório e **ausente no runtime**.
+
+Corrigido à mão: `supabase functions deploy verify-ip --project-ref eidsaqymojyuhprobfpn` → **v14**, 2026-12-12 20:37Z. Prova de que a versão nova está de pé: com uma linha em `blocked_ips` para o IP do cliente, `verify-ip` responde **403** `{"allowed":false,"reason":"ip_blocked"}` e grava `ip_access_logs`; sem a linha, `200 {"allowed":true,"reason":"whitelist_empty"}`.
+
+### Causa raiz de o deploy de Edge Functions nunca publicar (2026-12-12, PR #794)
+
+O deploy parado **não era** só a fila de runners. O `.github/workflows/deploy-edge-functions.yml` tinha uma segunda barreira que, combinada com o `ci.yml`, **impedia o deploy por desenho**:
+
+1. `ci.yml:15-17` usa `concurrency.cancel-in-progress: true`. Todo push novo na `main` **cancela** o check-run `quality` do commit anterior.
+2. O job `aguardar-quality` só aceitava `completed/success`; `completed/cancelled` caía em `completed/*) desistir ...`.
+3. `desistir()` desistia **de propósito** quando a `main` já tinha avançado ("quality de `<sha>` não vale mais como barreira — deploy deste commit não será feito").
+
+Numa `main` ativa, o `quality` quase nunca fechava `success` → nenhum deploy. Medido: **nenhuma edge function publicada entre 2026-12-11 04:20Z e 2026-12-12**; as 7 funções (`ai-coach`, `churn-prediction`, `competency-alerts`, `generate-quiz-questions`, `trail-recommendations`, `ai-course-builder`, `send-campaign-push`) só subiram porque foram deployadas à mão nesta sessão.
+
+**Correção (PR #794)**: `cancelled` passou a publicar (não é falha, e a barreira real para função é o `deno.yml`, que já passou antes desse workflow rodar), `desistir()` virou `falhar()` (falha real e timeout de 20 min continuam abortando) e o `concurrency.group` deixou de ser por sha — com grupo por commit dois runs rodavam em paralelo e o mais lento sobrescrevia o deploy do mais novo.
+
+**Mitigação da fila aplicada nesta sessão**: 4 runs `queued` que não importavam foram cancelados e o CI da PR #793 passou a rodar em ~3 min. O run fantasma `44626029721` (2026-11-19) **não é cancelável** — a API responde "Cannot cancel a workflow run that is completed", embora ele apareça como `queued`. Cancelar runs antigos libera o pool: é a mitigação prática enquanto o limite de minutos do Actions não for resolvido pelo dono.
+
+**A branch `contexto` também está presa.** A automação `contexto.yml` (de hora em hora) republica `docs/contexto/{codigo,supabase,regras}` em `origin/contexto`, e o `ci.yml:126-135` **depende dessa branch** para a fase 2 do snapshot (sem ela, a fase é pulada com aviso). O último commit de `contexto` é `7eb48a40` (`@ main c0c5ec7`) enquanto a `main` está em `1cd21dff` — a branch está congelada porque os runs da automação não saem da fila. Ela **não pode ser apagada**: é dependência declarada do CI.
 
 ## Estado de verificação
 
@@ -340,7 +384,7 @@ teste algum.**
 | Existência dos seletores CSS do e2e em `src/` | ✅ MEDIDO (3 ausentes) |
 | Match dos globs vitest/playwright vs localização real | ✅ MEDIDO |
 | Variáveis presentes em `.env` / `.env.example` | ✅ MEDIDO (nomes apenas) |
-| **Execução de testes / lint / typecheck / build** | ⛔ **NAO_VERIFICADO** — `node_modules` ausente |
-| **Comportamento em runtime do `tsc --noEmit` com `files: []`** | ⛔ **NAO_VERIFICADO** — inferência estática |
-| **Incompatibilidade Storybook 8↔10 em runtime** | ⛔ **NAO_VERIFICADO** — inferência por versão |
-| **Se `bun install` dispara o `postinstall`** | ⛔ **NAO_VERIFICADO** |
+| **Execução de testes / lint / typecheck / build** | ⛔ **NAO_VERIFICADO** — `node_modules` ausente no ambiente da auditoria original. **MEDIDO em 2026-12-13** (worktree com bun): `bun run test` ⇒ **567 arquivos, 5414 testes passando, 17 skipped, exit 0**; `bun run lint` ⇒ **1814 problemas, 0 erros** (só `no-explicit-any` warning); `bun run typecheck` verde. |
+| **Comportamento em runtime do `tsc --noEmit` com `files: []`** | ⛔ NAO_VERIFICADO na auditoria. **MEDIDO em 2026-12-13**: o `typecheck` real compila `tsconfig.app.json` + `tsconfig.node.json` e falha em erro de tipo (é o que o job `quality` roda). |
+| **Incompatibilidade Storybook 8↔10 em runtime** | ⛔ NAO_VERIFICADO na auditoria — inferência por versão. **MEDIDO em 2026-12-12**: `bun run build-storybook` completa (PR #685); os addons 8 foram removidos de `.storybook/main.ts`. |
+| **Se `bun install` dispara o `postinstall`** | ⛔ NAO_VERIFICADO — irrelevante hoje: `postinstall` e `scripts/patch-recharts.cjs` não existem mais no `package.json`. |

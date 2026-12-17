@@ -1,8 +1,7 @@
 import { Component, ErrorInfo, ReactNode } from "react";
-import { Button } from "@/components/ui/button";
-import { AlertTriangle, RefreshCw, Home } from "lucide-react";
-import { motion } from "framer-motion";
 import { logger } from "@/services/loggingService";
+import { ErrorState } from "@/components/ui/error-state";
+import { descricaoDoCrash, encurtarCodigo, reportarErro } from "@/lib/reportError";
 
 interface Props {
   children: ReactNode;
@@ -13,6 +12,8 @@ interface State {
   hasError: boolean;
   error: Error | null;
   errorInfo: ErrorInfo | null;
+  /** Codigo curto de suporte (id do evento no Sentry), quando o envio esta ativo. */
+  codigo: string | null;
 }
 
 export class ErrorBoundary extends Component<Props, State> {
@@ -20,6 +21,7 @@ export class ErrorBoundary extends Component<Props, State> {
     hasError: false,
     error: null,
     errorInfo: null,
+    codigo: null,
   };
 
   public static getDerivedStateFromError(error: Error): Partial<State> {
@@ -27,24 +29,16 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    logger.error("ErrorBoundary caught an error", "ErrorBoundary", {
-      error: error.message,
-      stack: error.stack,
+    // Etapa 192: um erro = um evento no Sentry (o reportarErro devolve o id). O
+    // loggingService ja faz `captureException` por conta propria; chamar os dois
+    // contava o mesmo crash duas vezes.
+    this.setState({ errorInfo, codigo: reportarErro(error, {
+      origem: "raiz",
       componentStack: errorInfo.componentStack,
-    });
-    this.setState({ errorInfo });
+    }) });
   }
-
-  private handleReload = () => {
-    window.location.reload();
-  };
-
-  private handleGoHome = () => {
-    window.location.href = "/";
-  };
-
   private handleRetry = () => {
-    this.setState({ hasError: false, error: null, errorInfo: null });
+    this.setState({ hasError: false, error: null, errorInfo: null, codigo: null });
   };
 
   public render() {
@@ -54,53 +48,36 @@ export class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="min-h-screen flex items-center justify-center bg-background p-4">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="max-w-md w-full text-center space-y-6"
+        <div className="min-h-dvh flex items-center justify-center bg-background p-4">
+          <ErrorState
+            variant="crash"
+            title="Algo deu errado"
+            description={descricaoDoCrash(this.state.codigo ? encurtarCodigo(this.state.codigo) : null)}
+            onRetry={this.handleRetry}
+            homeTo="/"
+            homeLabel="Ir para início"
+            className="max-w-md"
           >
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", delay: 0.1 }}
-              className="mx-auto w-20 h-20 rounded-full bg-destructive/10 flex items-center justify-center"
-            >
-              <AlertTriangle className="w-10 h-10 text-destructive" />
-            </motion.div>
-
-            <div className="space-y-2">
-              <h1 className="text-2xl font-bold text-foreground">
-                Ops! Algo deu errado
-              </h1>
-              <p className="text-muted-foreground">
-                Encontramos um problema inesperado. Nossa equipe foi notificada.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button onClick={this.handleRetry} variant="default">
-                <RefreshCw className="w-4 h-4 mr-2" />
-                Tentar novamente
-              </Button>
-              <Button onClick={this.handleGoHome} variant="outline">
-                <Home className="w-4 h-4 mr-2" />
-                Ir para início
-              </Button>
-            </div>
-
-            {process.env.NODE_ENV === "development" && this.state.error && (
-              <details className="mt-6 text-left p-4 bg-muted rounded-lg">
-                <summary className="cursor-pointer text-sm font-medium text-muted-foreground">
-                  Detalhes técnicos (dev)
-                </summary>
-                <pre className="mt-2 text-xs overflow-auto max-h-40 text-destructive">
-                  {this.state.error.toString()}
-                  {this.state.errorInfo?.componentStack}
-                </pre>
-              </details>
+            {this.state.codigo && (
+              <div className="flex items-center justify-center gap-2 mt-3">
+                <span className="text-xs text-muted-foreground">Código para o suporte:</span>
+                <code className="text-xs font-mono px-2 py-1 rounded-md bg-muted/60 select-all">
+                  {encurtarCodigo(this.state.codigo)}
+                </code>
+              </div>
             )}
-          </motion.div>
+          </ErrorState>
+          {process.env.NODE_ENV === "development" && this.state.error && (
+            <details className="fixed bottom-4 left-4 right-4 text-left p-4 bg-muted rounded-lg">
+              <summary className="cursor-pointer text-sm font-medium text-muted-foreground">
+                Detalhes técnicos (dev)
+              </summary>
+              <pre className="mt-2 text-xs overflow-auto max-h-40 text-destructive">
+                {this.state.error.toString()}
+                {this.state.errorInfo?.componentStack}
+              </pre>
+            </details>
+          )}
         </div>
       );
     }

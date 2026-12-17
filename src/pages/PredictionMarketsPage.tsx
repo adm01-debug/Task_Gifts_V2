@@ -101,16 +101,16 @@ export default function PredictionMarketsPage() {
   return (
     <>
       <SEOHead
-        title="Mercado de Previsões | Task Gifts"
+        title="Mercado de previsões | task gifts"
         description="Aposte moedas em previsões da operação e divida o pote com quem acertar."
       />
       <PageShell
-        title="Mercado de Previsões"
+        title="Mercado de previsões"
         subtitle="Aposte moedas no que vai acontecer. Quem acerta divide o pote proporcionalmente."
         icon={<LineChart className="h-5 w-5" />}
         backFallback="/"
       >
-        <SectionErrorBoundary sectionName="Mercado de Previsões">
+        <SectionErrorBoundary sectionName="Mercado de previsões">
           <GoalBetExposureAlert exposure={exposure} className="mb-4" />
           {portfolio.markets > 0 && (
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/60 bg-card/60 p-4 text-sm backdrop-blur-sm">
@@ -186,7 +186,7 @@ export default function PredictionMarketsPage() {
 
         {/* Isolado do bloco de mercados: uma falha no ranking não pode
             impedir alguém de apostar. */}
-        <SectionErrorBoundary sectionName="Ranking Oráculo">
+        <SectionErrorBoundary sectionName="Ranking oráculo">
           <OracleLeaderboard className="mt-6" />
         </SectionErrorBoundary>
 

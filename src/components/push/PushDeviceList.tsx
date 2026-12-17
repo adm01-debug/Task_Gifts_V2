@@ -2,7 +2,6 @@ import { useState } from "react";
 import {
   HelpCircle,
   Laptop,
-  Loader2,
   ShieldCheck,
   Smartphone,
   Tablet,
@@ -25,6 +24,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { usePushDevices } from "@/hooks/usePushDevice";
 import type { PushDeviceEntry, PushDeviceKind, PushDeviceStatus } from "@/lib/pushDevices";
+import { Spinner } from "@/components/ui/spinner";
 
 const STATUS_VARIANT: Record<PushDeviceStatus, "default" | "secondary" | "outline" | "destructive"> = {
   current: "default",
@@ -101,16 +101,16 @@ export function PushDeviceList({ className }: PushDeviceListProps) {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-medium leading-tight">{entry.label}</p>
-                    <Badge variant={STATUS_VARIANT[entry.status]} className="text-[10px]">
+                    <Badge variant={STATUS_VARIANT[entry.status]} className="text-caption">
                       {entry.statusLabel}
                     </Badge>
                     {!entry.pushActive && entry.status !== "revoked" && (
-                      <Badge variant="outline" className="text-[10px]">
+                      <Badge variant="outline" className="text-caption">
                         Sem notificações
                       </Badge>
                     )}
                     {entry.isTrusted && entry.status !== "revoked" && (
-                      <Badge variant="outline" className="gap-1 text-[10px]">
+                      <Badge variant="outline" className="gap-1 text-caption">
                         <ShieldCheck className="h-3 w-3" aria-hidden />
                         Confiável
                       </Badge>
@@ -138,7 +138,7 @@ export function PushDeviceList({ className }: PushDeviceListProps) {
                     aria-label={`Encerrar acesso de ${entry.label}`}
                   >
                     {revokingId === entry.id ? (
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                      <Spinner className="h-4 w-4" aria-hidden />
                     ) : (
                       "Encerrar acesso"
                     )}

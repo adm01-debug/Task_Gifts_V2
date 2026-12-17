@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Users, Building2, HelpCircle, ShoppingBag, BookOpen, Settings, Shield, LayoutDashboard, Key, Award, ChevronRight, Search, Activity, BarChart3, Lock, KeyRound } from "lucide-react";
+import { Users, Building2, HelpCircle, ShoppingBag, BookOpen, Settings, Shield, LayoutDashboard, Award, ChevronRight, Search, Activity, BarChart3, Lock, KeyRound, Gavel, ListOrdered, CalendarDays, FileWarning, ClipboardList } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,36 +11,87 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { PageWrapper } from "@/components/PageWrapper";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
-import { UsersManager } from "@/components/admin/UsersManager";
-import { DepartmentsManager } from "@/components/admin/DepartmentsManager";
-import { OrganizationSettings } from "@/components/admin/OrganizationSettings";
-import { AdminChangeHistory } from "@/components/admin/AdminChangeHistory";
-import { AdminMetricsDashboard } from "@/components/admin/AdminMetricsDashboard";
-import { AdminAlertsPanel } from "@/components/admin/AdminAlertsPanel";
-import { LeaguesManager } from "@/components/admin/LeaguesManager";
-import { GoalsManager } from "@/components/admin/GoalsManager";
-import { SurveyCreator } from "@/components/admin/SurveyCreator";
-import { FeedbackCycleManager } from "@/components/admin/FeedbackCycleManager";
-import { AnnouncementPublisher } from "@/components/admin/AnnouncementPublisher";
-import { CelebrationManager } from "@/components/admin/CelebrationManager";
-import { MoodAnalytics } from "@/components/admin/MoodAnalytics";
-import { PositionsManager } from "@/components/admin/PositionsManager";
-import { PenaltyRulesManager } from "@/components/admin/PenaltyRulesManager";
-import { NineBoxMatrix } from "@/components/admin/NineBoxMatrix";
-import { DevelopmentPlanManager } from "@/components/admin/DevelopmentPlanManager";
-import { ENPSDashboard } from "@/components/admin/ENPSDashboard";
-import { PDIAlertsPanel } from "@/components/admin/PDIAlertsPanel";
-import { IpWhitelistManager } from "@/components/admin/IpWhitelistManager";
-import { RBACDashboard } from "@/components/rbac";
-import { PasswordResetApprovalPanel } from "@/components/admin/PasswordResetApprovalPanel";
-import { useProfiles } from "@/hooks/useProfiles";
-import { useDepartments } from "@/hooks/useDepartments";
-import { useAdminRewards } from "@/hooks/useShop";
-import { useQuizQuestions } from "@/hooks/useQuizQuestions";
-import { usePublishedTrails } from "@/hooks/useTrails";
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const UsersManager = lazy(() => import("@/components/admin/UsersManager").then((m) => ({ default: m.UsersManager })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const DepartmentsManager = lazy(() => import("@/components/admin/DepartmentsManager").then((m) => ({ default: m.DepartmentsManager })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const OrganizationSettings = lazy(() => import("@/components/admin/OrganizationSettings").then((m) => ({ default: m.OrganizationSettings })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const AdminChangeHistory = lazy(() => import("@/components/admin/AdminChangeHistory").then((m) => ({ default: m.AdminChangeHistory })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const AdminMetricsDashboard = lazy(() => import("@/components/admin/AdminMetricsDashboard").then((m) => ({ default: m.AdminMetricsDashboard })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const AdminAlertsPanel = lazy(() => import("@/components/admin/AdminAlertsPanel").then((m) => ({ default: m.AdminAlertsPanel })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const LeaguesManager = lazy(() => import("@/components/admin/LeaguesManager").then((m) => ({ default: m.LeaguesManager })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const GoalsManager = lazy(() => import("@/components/admin/GoalsManager").then((m) => ({ default: m.GoalsManager })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const SurveyCreator = lazy(() => import("@/components/admin/SurveyCreator").then((m) => ({ default: m.SurveyCreator })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const FeedbackCycleManager = lazy(() => import("@/components/admin/FeedbackCycleManager").then((m) => ({ default: m.FeedbackCycleManager })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const AnnouncementPublisher = lazy(() => import("@/components/admin/AnnouncementPublisher").then((m) => ({ default: m.AnnouncementPublisher })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const CelebrationManager = lazy(() => import("@/components/admin/CelebrationManager").then((m) => ({ default: m.CelebrationManager })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const MoodAnalytics = lazy(() => import("@/components/admin/MoodAnalytics").then((m) => ({ default: m.MoodAnalytics })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const PositionsManager = lazy(() => import("@/components/admin/PositionsManager").then((m) => ({ default: m.PositionsManager })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const PenaltyRulesManager = lazy(() => import("@/components/admin/PenaltyRulesManager").then((m) => ({ default: m.PenaltyRulesManager })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const NineBoxMatrix = lazy(() => import("@/components/admin/NineBoxMatrix").then((m) => ({ default: m.NineBoxMatrix })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const DevelopmentPlanManager = lazy(() => import("@/components/admin/DevelopmentPlanManager").then((m) => ({ default: m.DevelopmentPlanManager })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const ENPSDashboard = lazy(() => import("@/components/admin/ENPSDashboard").then((m) => ({ default: m.ENPSDashboard })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const PDIAlertsPanel = lazy(() => import("@/components/admin/PDIAlertsPanel").then((m) => ({ default: m.PDIAlertsPanel })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const IpWhitelistManager = lazy(() => import("@/components/admin/IpWhitelistManager").then((m) => ({ default: m.IpWhitelistManager })));
+const NotificationTemplatesAdmin = lazy(() => import("@/components/admin/NotificationTemplatesAdmin").then((m) => ({ default: m.NotificationTemplatesAdmin })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const MensagensColaboradores = lazy(() => import("@/components/admin/MensagensColaboradores").then((m) => ({ default: m.MensagensColaboradores })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const RBACDashboard = lazy(() => import("@/components/rbac").then((m) => ({ default: m.RBACDashboard })));
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+// Aba carregada sob demanda: o JS de cada gerenciador s? entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const TarefaPontuacaoManager = lazy(() => import("@/components/admin/TarefaPontuacaoManager").then((m) => ({ default: m.TarefaPontuacaoManager })));
+const PasswordResetApprovalPanel = lazy(() => import("@/components/admin/PasswordResetApprovalPanel").then((m) => ({ default: m.PasswordResetApprovalPanel })));
+import { useContadoresAdmin } from "@/hooks/useContadoresAdmin";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
  import { PageShell } from "@/components/navigation";
+import { useUrlState } from "@/hooks/useUrlState";
 import { AdminTabsList } from "@/components/admin/AdminTabsList";
+// Aba carregada sob demanda: o JS de cada gerenciador só entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const SaudeDaEconomia = lazy(() => import("@/components/admin/economia/SaudeDaEconomia").then((m) => ({ default: m.SaudeDaEconomia })));
 
 interface QuickLinkProps {
   icon: React.ElementType;
@@ -76,29 +127,81 @@ const QuickLink = ({ icon: Icon, title, description, href, badge, color }: Quick
   );
 };
 
-function AdminPanelContent() {
-  const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("overview");
-  const [searchQuery, setSearchQuery] = useState("");
-  const { data: profiles } = useProfiles();
-  const { data: departments } = useDepartments();
-  const { data: rewards } = useAdminRewards();
-  const { data: questions } = useQuizQuestions();
-  const { data: trails } = usePublishedTrails();
+const ABAS_ADMIN = [
+  "overview",
+  "metrics",
+  "economy",
+  "users",
+  "departments",
+  "organization",
+  "alerts",
+  "pdi-alerts",
+  "history",
+  "leagues",
+  "goals",
+  "surveys",
+  "feedback",
+  "announcements",
+  "celebrations",
+  "mood",
+  "positions",
+  "penalties",
+  "ninebox",
+  "pdi",
+  "enps",
+  "ip-whitelist",
+  "notificacoes",
+  "mensagens",
+  "tarefas",
+  "rbac",
+  "password-reset",
+] as const;
 
-  const stats = { users: profiles?.length || 0, departments: departments?.length || 0, rewards: rewards?.length || 0, questions: questions?.length || 0, trails: trails?.length || 0 };
+/** Fallback das abas carregadas sob demanda: espaço reservado, sem salto de layout. */
+function AbaCarregando() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-[240px] items-center justify-center text-sm text-muted-foreground"
+    >
+      Carregando painel…
+    </div>
+  );
+}
+
+function AdminPanelContent() {
+  // Aba na URL (?tab=seguranca): o Voltar de uma subpagina volta para a
+  // mesma aba e o link fica compartilhavel com o suporte.
+  const [activeTab, setActiveTab] = useUrlState("tab", "overview", ABAS_ADMIN);
+  const [searchQuery, setSearchQuery] = useState("");
+  const { data: contadores } = useContadoresAdmin({ enabled: activeTab === "overview" });
+
+  const stats = {
+    users: contadores?.usuarios ?? 0,
+    departments: contadores?.departamentos ?? 0,
+    rewards: contadores?.recompensas ?? 0,
+    questions: contadores?.perguntas ?? 0,
+    trails: contadores?.trilhas ?? 0,
+  };
 
   const quickLinks: QuickLinkProps[] = [
-    { icon: HelpCircle, title: "Perguntas do Quiz", description: "Gerenciar perguntas e gerar com IA", href: "/quiz/admin", badge: `${stats.questions}`, color: "#6366f1" },
-    { icon: ShoppingBag, title: "Loja de Recompensas", description: "Produtos, promoções e pedidos", href: "/loja/admin", badge: `${stats.rewards}`, color: "#10b981" },
-    { icon: BookOpen, title: "Trilhas de Aprendizado", description: "Criar e gerenciar trilhas", href: "/trails", badge: `${stats.trails}`, color: "#f59e0b" },
-    { icon: LayoutDashboard, title: "Dashboard Gestor", description: "Visão geral da equipe", href: "/manager", color: "#8b5cf6" },
-    { icon: Award, title: "Dashboard Executivo", description: "Métricas e KPIs C-Level", href: "/executivo", color: "#ec4899" },
-    { icon: Shield, title: "Logs de Auditoria", description: "Histórico de ações do sistema", href: "/audit", color: "#64748b" },
-    { icon: Activity, title: "Observabilidade de Webhooks", description: "Métricas de entrega, latência P95/P99 (24h)", href: "/admin/webhooks", color: "#0ea5e9" },
+    { icon: HelpCircle, title: "Perguntas do quiz", description: "Gerenciar perguntas e gerar com IA", href: "/quiz/admin", badge: `${stats.questions}`, color: "#6366f1" },
+    { icon: ShoppingBag, title: `Loja — painel`, description: "Produtos, promoções e pedidos", href: "/loja/admin", badge: `${stats.rewards}`, color: "#10b981" },
+    { icon: BookOpen, title: "Trilhas de aprendizado", description: "Criar e gerenciar trilhas", href: "/trails", badge: `${stats.trails}`, color: "#f59e0b" },
+    { icon: LayoutDashboard, title: "Dashboard gestor", description: "Visão geral da equipe", href: "/manager", color: "#8b5cf6" },
+    { icon: Award, title: "Dashboard executivo", description: "Métricas e kPIs c-Level", href: "/executivo", color: "#ec4899" },
+    { icon: Shield, title: "Logs de auditoria", description: "Histórico de ações do sistema", href: "/audit", color: "#64748b" },
+    { icon: Activity, title: "Monitoramento de integrações", description: "Métricas de entrega, latência P95/P99 (24h)", href: "/admin/webhooks", color: "#0ea5e9" },
     { icon: BarChart3, title: "Telemetria", description: "Queries lentas e métricas de performance", href: "/admin/telemetria", color: "#14b8a6" },
-    { icon: Lock, title: "Permissões & Papéis", description: "Gerenciar roles e permissões", href: "/admin/permissions", color: "#a855f7" },
+    { icon: BarChart3, title: "Saúde da navegação", description: "Onde as pessoas se perdem entre as telas", href: "/admin/saude-navegacao", color: "#0ea5e9" },
+    { icon: Lock, title: "Permissões & papéis", description: "Gerenciar cargos de acesso e permissões", href: "/admin/permissions", color: "#a855f7" },
     { icon: KeyRound, title: "Chaves de API", description: "Emitir, rotacionar e revogar credenciais externas", href: "/admin/api-keys", color: "#f59e0b" },
+    { icon: Gavel, title: "Leilão de recompensas", description: "Lotes, lances e arremates do leilão", href: "/leilao/admin", color: "#f97316" },
+    { icon: ListOrdered, title: "Sequência de procedimentos", description: "Gerar e revisar sequências de procedimentos", href: "/sequencia/admin", color: "#22c55e" },
+    { icon: CalendarDays, title: "Pergunta do dia", description: "Banco de perguntas e apostas diárias", href: "/pergunta-do-dia/admin", color: "#eab308" },
+    { icon: FileWarning, title: "Postmortems de incidentes", description: "Análise pós-incidente e ações corretivas", href: "/admin/postmortems", color: "#ef4444" },
+        { icon: ClipboardList, title: "Perfil demográfico", description: "Atributos dos colaboradores e respostas coletadas", href: "/admin/atributos-demograficos", color: "#06b6d4" },
   ];
 
   const searchResults = useFuseSearch(quickLinks, ['title', 'description'], searchQuery, { ...SEARCH_PRESETS.commands, limit: 20 });
@@ -106,23 +209,16 @@ function AdminPanelContent() {
   const seo = useSEO();
 
    return (
-     <PageShell title="Painel Administrativo">
-       <PageWrapper pageName="Painel Administrativo">
+     <PageShell
+       title="Painel administrativo"
+       subtitle="Gerenciamento centralizado da plataforma"
+       icon={<Settings className="h-6 w-6" />}
+     >
+       <PageWrapper pageName="Painel administrativo">
          <SEOHead {...seo} />
-         <div className="min-h-screen bg-background">
-           <header className="px-4 md:px-6 py-6">
-             <div className="flex items-center gap-3">
-               <div className="p-2 rounded-xl bg-primary/10">
-                 <Settings className="h-6 w-6 text-primary" />
-               </div>
-               <div>
-                 <h1 className="text-3xl font-bold">Painel Administrativo</h1>
-                 <p className="text-muted-foreground">Gerenciamento centralizado da plataforma</p>
-               </div>
-             </div>
-           </header>
+         <div className="bg-background">
  
-           <main className="container max-w-7xl mx-auto px-4 py-6 space-y-6">
+           <div className="container max-w-7xl mx-auto px-4 py-6 space-y-6">
              <Tabs value={activeTab} onValueChange={setActiveTab}>
             <AdminTabsList />
 
@@ -143,7 +239,7 @@ function AdminPanelContent() {
               <Card className="border-border/50">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <div><CardTitle>Acesso Rápido</CardTitle><CardDescription>Navegue para outras áreas administrativas</CardDescription></div>
+                    <div><CardTitle>Acesso rápido</CardTitle><CardDescription>Navegue para outras áreas administrativas</CardDescription></div>
                     <div className="relative w-64"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input placeholder="Buscar..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10" /></div>
                   </div>
                 </CardHeader>
@@ -160,30 +256,34 @@ function AdminPanelContent() {
                 </CardContent>
               </Card>
             </TabsContent>
-            <TabsContent value="metrics"><AdminMetricsDashboard /></TabsContent>
-            <TabsContent value="users"><UsersManager /></TabsContent>
-            <TabsContent value="departments"><DepartmentsManager /></TabsContent>
-            <TabsContent value="organization"><OrganizationSettings /></TabsContent>
-            <TabsContent value="alerts"><AdminAlertsPanel /></TabsContent>
-            <TabsContent value="pdi-alerts"><PDIAlertsPanel /></TabsContent>
-            <TabsContent value="history"><AdminChangeHistory /></TabsContent>
-            <TabsContent value="leagues"><LeaguesManager /></TabsContent>
-            <TabsContent value="goals"><GoalsManager /></TabsContent>
-            <TabsContent value="surveys"><SurveyCreator /></TabsContent>
-            <TabsContent value="feedback"><FeedbackCycleManager /></TabsContent>
-            <TabsContent value="announcements"><AnnouncementPublisher /></TabsContent>
-            <TabsContent value="celebrations"><CelebrationManager /></TabsContent>
-            <TabsContent value="mood"><MoodAnalytics /></TabsContent>
-            <TabsContent value="positions"><PositionsManager /></TabsContent>
-            <TabsContent value="penalties"><PenaltyRulesManager /></TabsContent>
-            <TabsContent value="ninebox"><NineBoxMatrix /></TabsContent>
-            <TabsContent value="pdi"><DevelopmentPlanManager /></TabsContent>
-            <TabsContent value="enps"><ENPSDashboard /></TabsContent>
-            <TabsContent value="ip-whitelist"><IpWhitelistManager /></TabsContent>
-            <TabsContent value="rbac"><RBACDashboard /></TabsContent>
-            <TabsContent value="password-reset"><PasswordResetApprovalPanel /></TabsContent>
+            <TabsContent value="metrics"><Suspense fallback={<AbaCarregando />}><AdminMetricsDashboard /></Suspense></TabsContent>
+            <TabsContent value="economy"><Suspense fallback={<AbaCarregando />}><SaudeDaEconomia /></Suspense></TabsContent>
+            <TabsContent value="users"><Suspense fallback={<AbaCarregando />}><UsersManager /></Suspense></TabsContent>
+            <TabsContent value="departments"><Suspense fallback={<AbaCarregando />}><DepartmentsManager /></Suspense></TabsContent>
+            <TabsContent value="organization"><Suspense fallback={<AbaCarregando />}><OrganizationSettings /></Suspense></TabsContent>
+            <TabsContent value="alerts"><Suspense fallback={<AbaCarregando />}><AdminAlertsPanel /></Suspense></TabsContent>
+            <TabsContent value="pdi-alerts"><Suspense fallback={<AbaCarregando />}><PDIAlertsPanel /></Suspense></TabsContent>
+            <TabsContent value="history"><Suspense fallback={<AbaCarregando />}><AdminChangeHistory /></Suspense></TabsContent>
+            <TabsContent value="leagues"><Suspense fallback={<AbaCarregando />}><LeaguesManager /></Suspense></TabsContent>
+            <TabsContent value="goals"><Suspense fallback={<AbaCarregando />}><GoalsManager /></Suspense></TabsContent>
+            <TabsContent value="surveys"><Suspense fallback={<AbaCarregando />}><SurveyCreator /></Suspense></TabsContent>
+            <TabsContent value="feedback"><Suspense fallback={<AbaCarregando />}><FeedbackCycleManager /></Suspense></TabsContent>
+            <TabsContent value="announcements"><Suspense fallback={<AbaCarregando />}><AnnouncementPublisher /></Suspense></TabsContent>
+            <TabsContent value="celebrations"><Suspense fallback={<AbaCarregando />}><CelebrationManager /></Suspense></TabsContent>
+            <TabsContent value="mood"><Suspense fallback={<AbaCarregando />}><MoodAnalytics /></Suspense></TabsContent>
+            <TabsContent value="positions"><Suspense fallback={<AbaCarregando />}><PositionsManager /></Suspense></TabsContent>
+            <TabsContent value="penalties"><Suspense fallback={<AbaCarregando />}><PenaltyRulesManager /></Suspense></TabsContent>
+            <TabsContent value="ninebox"><Suspense fallback={<AbaCarregando />}><NineBoxMatrix /></Suspense></TabsContent>
+            <TabsContent value="pdi"><Suspense fallback={<AbaCarregando />}><DevelopmentPlanManager /></Suspense></TabsContent>
+            <TabsContent value="enps"><Suspense fallback={<AbaCarregando />}><ENPSDashboard /></Suspense></TabsContent>
+            <TabsContent value="ip-whitelist"><Suspense fallback={<AbaCarregando />}><IpWhitelistManager /></Suspense></TabsContent>
+            <TabsContent value="notificacoes"><Suspense fallback={<AbaCarregando />}><NotificationTemplatesAdmin /></Suspense></TabsContent>
+            <TabsContent value="mensagens"><Suspense fallback={<AbaCarregando />}><MensagensColaboradores /></Suspense></TabsContent>
+            <TabsContent value="tarefas"><Suspense fallback={<AbaCarregando />}><TarefaPontuacaoManager /></Suspense></TabsContent>
+            <TabsContent value="rbac"><Suspense fallback={<AbaCarregando />}><RBACDashboard /></Suspense></TabsContent>
+            <TabsContent value="password-reset"><Suspense fallback={<AbaCarregando />}><PasswordResetApprovalPanel /></Suspense></TabsContent>
              </Tabs>
-           </main>
+           </div>
          </div>
        </PageWrapper>
      </PageShell>

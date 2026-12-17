@@ -3,15 +3,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
 import { resolveClientIp } from "../_shared/clientIp.ts";
 import { withSentry, addBreadcrumb, captureException } from "../_shared/sentry.ts";
-
-interface DeviceRequest {
-  userId: string;
-  fingerprint: string;
-  userAgent: string;
-  browser?: string;
-  os?: string;
-  deviceType?: string;
-}
+import { parseJsonBody } from "../_shared/validation.ts";
+import { DetectNewDeviceRequestSchema } from "../_shared/contracts/detect-new-device.ts";
+import { fetchComMetrica } from "../_shared/apiMetrics.ts";
 
 serve(withSentry("detect-new-device", async (req, { requestId }) => {
   // Handle CORS preflight
@@ -30,19 +24,13 @@ serve(withSentry("detect-new-device", async (req, { requestId }) => {
     const authenticatedUser = await verifyUser(req);
     addBreadcrumb("device:auth", { userId: authenticatedUser?.id, requestId });
     
-    const body: DeviceRequest = await req.json();
-    const { userId: bodyUserId, fingerprint, userAgent, browser, os, deviceType } = body;
+    // Contrato: 422 no formato único quando o corpo é inválido (fingerprint/userAgent obrigatórios).
+    const parsed = await parseJsonBody(req, DetectNewDeviceRequestSchema, { headers: corsHeaders, requestId });
+    if (!parsed.ok) return parsed.response;
+    const { fingerprint, userAgent, browser, os, deviceType } = parsed.data;
     
-    // Ensure the user is only registering devices for themselves
+    // Ensure the user is only registering devices for themselves (userId do corpo é ignorado)
     const userId = authenticatedUser.id;
-
-    
-    if (!userId || !fingerprint) {
-      return new Response(
-        JSON.stringify({ error: "userId and fingerprint are required" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
     
     // IP inforjável: alertas de novo dispositivo dependem disso para não serem
     // burlados com um header falso. Ver _shared/clientIp.ts.
@@ -67,6 +55,24 @@ serve(withSentry("detect-new-device", async (req, { requestId }) => {
     }
     
     console.log(`Device registration result:`, data);
+
+    // Log da sessão — a tabela session_logs é consultada pelo SessionsPanel.
+    // O service role ignora RLS, então não é necessária uma policy de INSERT.
+    // Erros aqui são silenciosos: a funcionalidade principal (device registration)
+    // já foi concluída com sucesso.
+    supabase.from("session_logs").insert({
+      user_id: userId,
+      ip_address: ipAddress,
+      user_agent: userAgent,
+      browser: browser || null,
+      os: os || null,
+      device_type: deviceType || "desktop",
+      is_active: true,
+      login_at: new Date().toISOString(),
+      last_activity_at: new Date().toISOString(),
+    }).then(({ error: logErr }) => {
+      if (logErr) console.warn("session_logs insert failed (non-fatal):", logErr.message);
+    });
     
     // If new device, send email notification and log security event
     if (data?.is_new_device) {
@@ -158,7 +164,7 @@ serve(withSentry("detect-new-device", async (req, { requestId }) => {
             </div>
           `;
           
-          const emailResponse = await fetch("https://api.resend.com/emails", {
+          const emailResponse = await fetchComMetrica("https://api.resend.com/emails", {
             method: "POST",
             headers: {
               "Authorization": `Bearer ${resendApiKey}`,

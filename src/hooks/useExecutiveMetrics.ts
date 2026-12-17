@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { executiveService, ExecutiveMetrics, MonthlyTrend, DepartmentMetric } from "@/services/executiveService";
+import { executiveService } from "@/services/executiveService";
 
 export const executiveKeys = {
   all: ['executive'] as const,

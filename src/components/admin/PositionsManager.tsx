@@ -10,9 +10,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Plus, Edit, Trash2, Briefcase, ListTodo, Users, Building2 } from "lucide-react";
+import { Plus, Edit, Trash2, Briefcase, ListTodo, Users, Building2, ClipboardCheck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { usePositions, useCreatePosition, useUpdatePosition, useDeletePosition, useTaskTemplates, useCreateTaskTemplate, useUpdateTaskTemplate, useDeleteTaskTemplate, useUserPositions, useAssignUserPosition, useRemoveUserPosition } from "@/hooks/usePositions";
+import { usePositions, useActivePositions, useCreatePosition, useUpdatePosition, useDeletePosition, useTaskTemplates, useCreateTaskTemplate, useUpdateTaskTemplate, useDeleteTaskTemplate, useUserPositions, useAssignUserPosition, useRemoveUserPosition, useTaskScores, useCreateTaskScore, useCompleteTaskScore, useApplyPenalty } from "@/hooks/usePositions";
 import { useDepartments } from "@/hooks/useDepartments";
 import { useProfiles } from "@/hooks/useProfiles";
 import { useAuth } from "@/hooks/useAuth";
@@ -20,14 +20,38 @@ import { Position, PositionTaskTemplate } from "@/services/positionsService";
 import { PositionFormDialog } from "@/components/positions/PositionFormDialog";
 import { TaskTemplateFormDialog } from "@/components/positions/TaskTemplateFormDialog";
 import { AssignmentsTab } from "@/components/admin/positions/AssignmentsTab";
+import { TaskExecutionTab } from "@/components/admin/positions/TaskExecutionTab";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+
+/**
+ * Defaults de recompensa de um template de tarefa. Ficam num lugar so para o
+ * formulario de criacao, o reset apos salvar e o botao "novo template" nao
+ * divergirem entre si.
+ */
+const TEMPLATE_FORM_PADRAO = {
+  position_id: "",
+  title: "",
+  description: "",
+  frequency: "daily",
+  priority: "medium",
+  expected_duration_minutes: 60,
+  xp_reward: 50,
+  coin_reward: 25,
+  xp_penalty_late: 25,
+  xp_penalty_rework: 50,
+  deadline_hours: 24,
+  is_active: true,
+};
 
 export const PositionsManager = () => {
   const { user } = useAuth();
-  const { data: positions = [], isLoading: loadingPositions } = usePositions();
+  const { data: positions = [], isLoading: _loadingPositions } = usePositions();
+  const { data: cargosAtivos = [] } = useActivePositions();
   const { data: departments = [] } = useDepartments();
   const { data: taskTemplates = [] } = useTaskTemplates();
   const { data: userPositions = [] } = useUserPositions();
   const { data: profiles = [] } = useProfiles();
+  const { data: taskScores = [] } = useTaskScores();
   
   const createPosition = useCreatePosition();
   const updatePosition = useUpdatePosition();
@@ -37,6 +61,9 @@ export const PositionsManager = () => {
   const deleteTemplate = useDeleteTaskTemplate();
   const assignPosition = useAssignUserPosition();
   const removeUserPosition = useRemoveUserPosition();
+  const createTaskScore = useCreateTaskScore();
+  const completeTaskScore = useCompleteTaskScore();
+  const aplicarPenalidade = useApplyPenalty();
   
   const [activeTab, setActiveTab] = useState("positions");
   const [isPositionDialogOpen, setIsPositionDialogOpen] = useState(false);
@@ -46,12 +73,12 @@ export const PositionsManager = () => {
   const [editingTemplate, setEditingTemplate] = useState<PositionTaskTemplate | null>(null);
   
   // Form states
+  // Etapa 120: excluir cargo ou template apaga em cascata (vinculos, competencias,
+  // historico) e nao volta. Por isso o clique pede confirmacao com o que se perde.
+  const [excluirCargo, setExcluirCargo] = useState<Position | null>(null);
+  const [excluirTemplate, setExcluirTemplate] = useState<PositionTaskTemplate | null>(null);
   const [positionForm, setPositionForm] = useState({ name: "", description: "", department_id: "", level: 1, is_active: true });
-  const [templateForm, setTemplateForm] = useState({
-    position_id: "", title: "", description: "", frequency: "daily", priority: "medium",
-    expected_duration_minutes: 60, xp_reward: 50, coin_reward: 25, xp_penalty_late: 25,
-    xp_penalty_rework: 50, deadline_hours: 24, is_active: true
-  });
+  const [templateForm, setTemplateForm] = useState({ ...TEMPLATE_FORM_PADRAO });
   const [assignForm, setAssignForm] = useState({ user_id: "", position_id: "", is_primary: true });
 
   const handleSavePosition = async () => {
@@ -90,13 +117,11 @@ export const PositionsManager = () => {
     setIsTemplateDialogOpen(false);
     setEditingTemplate(null);
     setTemplateForm({
-      position_id: "", title: "", description: "", frequency: "daily", priority: "medium",
-      expected_duration_minutes: 60, xp_reward: 50, coin_reward: 25, xp_penalty_late: 25,
-      xp_penalty_rework: 50, deadline_hours: 24, is_active: true
+      ...TEMPLATE_FORM_PADRAO
     });
   };
 
-  const handleAssignPosition = async () => {
+  const _handleAssignPosition = async () => {
     if (!assignForm.user_id || !assignForm.position_id) return;
     
     await assignPosition.mutateAsync({ userId: assignForm.user_id, positionId: assignForm.position_id, isPrimary: assignForm.is_primary });
@@ -136,10 +161,10 @@ export const PositionsManager = () => {
   };
 
   const priorityColors: Record<string, string> = {
-    low: "bg-green-500/20 text-green-400",
-    medium: "bg-yellow-500/20 text-yellow-400",
-    high: "bg-orange-500/20 text-orange-400",
-    critical: "bg-red-500/20 text-red-400"
+    low: "bg-success/10 text-success",
+    medium: "bg-warning/10 text-warning-strong",
+    high: "bg-warning/10 text-warning-strong",
+    critical: "bg-destructive/10 text-destructive"
   };
 
   const frequencyLabels: Record<string, string> = {
@@ -158,7 +183,7 @@ export const PositionsManager = () => {
                 <Briefcase className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <CardTitle>Cargos, Funções e Tarefas</CardTitle>
+                <CardTitle>Cargos, funções e tarefas</CardTitle>
                 <CardDescription>
                   Gerencie cargos da empresa e vincule tarefas rotineiras a cada função
                 </CardDescription>
@@ -169,18 +194,22 @@ export const PositionsManager = () => {
       </Card>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
           <TabsTrigger value="positions" className="gap-2">
             <Briefcase className="h-4 w-4" />
             Cargos ({positions.length})
           </TabsTrigger>
           <TabsTrigger value="tasks" className="gap-2">
             <ListTodo className="h-4 w-4" />
-            Tarefas ({taskTemplates.length})
+            Templates ({taskTemplates.length})
           </TabsTrigger>
           <TabsTrigger value="assignments" className="gap-2">
             <Users className="h-4 w-4" />
             Vínculos ({userPositions.length})
+          </TabsTrigger>
+          <TabsTrigger value="execution" className="gap-2">
+            <ClipboardCheck className="h-4 w-4" />
+            Execução ({taskScores.length})
           </TabsTrigger>
         </TabsList>
 
@@ -189,10 +218,10 @@ export const PositionsManager = () => {
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Cargos da Empresa</CardTitle>
+                <CardTitle className="text-lg">Cargos da empresa</CardTitle>
                 <Button onClick={() => { setEditingPosition(null); setPositionForm({ name: "", description: "", department_id: "", level: 1, is_active: true }); setIsPositionDialogOpen(true); }}>
                   <Plus className="h-4 w-4 mr-2" />
-                  Novo Cargo
+                  Novo cargo
                 </Button>
               </div>
             </CardHeader>
@@ -229,10 +258,10 @@ export const PositionsManager = () => {
                           <Badge variant={position.is_active ? "default" : "secondary"}>
                             {position.is_active ? "Ativo" : "Inativo"}
                           </Badge>
-                          <Button variant="ghost" size="icon" onClick={() => openEditPosition(position)}>
+                          <Button variant="ghost" size="icon" aria-label={`Editar cargo ${position.name}`} onClick={() => openEditPosition(position)}>
                             <Edit className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => deletePosition.mutate(position.id)}>
+                          <Button variant="ghost" size="icon" aria-label={`Excluir cargo ${position.name}`} onClick={() => setExcluirCargo(position)}>
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
                         </div>
@@ -250,24 +279,24 @@ export const PositionsManager = () => {
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Tarefas por Cargo</CardTitle>
+                <CardTitle className="text-lg">Tarefas por cargo</CardTitle>
                 <Dialog open={isTemplateDialogOpen} onOpenChange={setIsTemplateDialogOpen}>
                   <DialogTrigger asChild>
-                    <Button onClick={() => { setEditingTemplate(null); setTemplateForm({ position_id: "", title: "", description: "", frequency: "daily", priority: "medium", expected_duration_minutes: 60, xp_reward: 50, coin_reward: 25, xp_penalty_late: 25, xp_penalty_rework: 50, deadline_hours: 24, is_active: true }); }}>
+                    <Button onClick={() => { setEditingTemplate(null); setTemplateForm({ ...TEMPLATE_FORM_PADRAO }); }}>
                       <Plus className="h-4 w-4 mr-2" />
-                      Nova Tarefa
+                      Nova tarefa
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="max-w-2xl">
                     <DialogHeader>
-                      <DialogTitle>{editingTemplate ? "Editar Tarefa" : "Nova Tarefa"}</DialogTitle>
+                      <DialogTitle>{editingTemplate ? "Editar Tarefa" : "Nova tarefa"}</DialogTitle>
                       <DialogDescription>Configure a tarefa e suas recompensas/penalidades</DialogDescription>
                     </DialogHeader>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="col-span-2">
-                        <Label>Cargo *</Label>
+                        <Label htmlFor="positions-manager-1">Cargo *</Label>
                         <Select value={templateForm.position_id} onValueChange={(v) => setTemplateForm({ ...templateForm, position_id: v })}>
-                          <SelectTrigger><SelectValue placeholder="Selecione o cargo" /></SelectTrigger>
+                          <SelectTrigger id="positions-manager-1"><SelectValue placeholder="Selecione o cargo" /></SelectTrigger>
                           <SelectContent>
                             {positions.map((p) => (
                               <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>
@@ -276,17 +305,17 @@ export const PositionsManager = () => {
                         </Select>
                       </div>
                       <div className="col-span-2">
-                        <Label>Título da Tarefa *</Label>
-                        <Input value={templateForm.title} onChange={(e) => setTemplateForm({ ...templateForm, title: e.target.value })} placeholder="Ex: Atualizar pipeline de vendas" />
+                        <Label htmlFor="positions-manager-2">Título da Tarefa *</Label>
+                        <Input id="positions-manager-2" value={templateForm.title} onChange={(e) => setTemplateForm({ ...templateForm, title: e.target.value })} placeholder="Ex: Atualizar pipeline de vendas" />
                       </div>
                       <div className="col-span-2">
-                        <Label>Descrição</Label>
-                        <Textarea value={templateForm.description} onChange={(e) => setTemplateForm({ ...templateForm, description: e.target.value })} placeholder="Detalhes da tarefa..." />
+                        <Label htmlFor="positions-manager-3">Descrição</Label>
+                        <Textarea id="positions-manager-3" value={templateForm.description} onChange={(e) => setTemplateForm({ ...templateForm, description: e.target.value })} placeholder="Detalhes da tarefa..." />
                       </div>
                       <div>
-                        <Label>Frequência</Label>
+                        <Label htmlFor="positions-manager-4">Frequência</Label>
                         <Select value={templateForm.frequency} onValueChange={(v) => setTemplateForm({ ...templateForm, frequency: v })}>
-                          <SelectTrigger><SelectValue /></SelectTrigger>
+                          <SelectTrigger id="positions-manager-4"><SelectValue /></SelectTrigger>
                           <SelectContent>
                             <SelectItem value="daily">Diária</SelectItem>
                             <SelectItem value="weekly">Semanal</SelectItem>
@@ -295,9 +324,9 @@ export const PositionsManager = () => {
                         </Select>
                       </div>
                       <div>
-                        <Label>Prioridade</Label>
+                        <Label htmlFor="positions-manager-5">Prioridade</Label>
                         <Select value={templateForm.priority} onValueChange={(v) => setTemplateForm({ ...templateForm, priority: v })}>
-                          <SelectTrigger><SelectValue /></SelectTrigger>
+                          <SelectTrigger id="positions-manager-5"><SelectValue /></SelectTrigger>
                           <SelectContent>
                             <SelectItem value="low">Baixa</SelectItem>
                             <SelectItem value="medium">Média</SelectItem>
@@ -307,28 +336,28 @@ export const PositionsManager = () => {
                         </Select>
                       </div>
                       <div>
-                        <Label>Prazo (horas)</Label>
-                        <Input type="number" value={templateForm.deadline_hours} onChange={(e) => setTemplateForm({ ...templateForm, deadline_hours: parseInt(e.target.value) || 24 })} />
+                        <Label htmlFor="positions-manager-6">Prazo (horas)</Label>
+                        <Input id="positions-manager-6" type="number" value={templateForm.deadline_hours} onChange={(e) => setTemplateForm({ ...templateForm, deadline_hours: parseInt(e.target.value) || 24 })} />
                       </div>
                       <div>
-                        <Label>Duração Estimada (min)</Label>
-                        <Input type="number" value={templateForm.expected_duration_minutes} onChange={(e) => setTemplateForm({ ...templateForm, expected_duration_minutes: parseInt(e.target.value) || 60 })} />
+                        <Label htmlFor="positions-manager-7">Duração Estimada (min)</Label>
+                        <Input id="positions-manager-7" type="number" value={templateForm.expected_duration_minutes} onChange={(e) => setTemplateForm({ ...templateForm, expected_duration_minutes: parseInt(e.target.value) || 60 })} />
                       </div>
                       <div>
-                        <Label>XP Recompensa</Label>
-                        <Input type="number" value={templateForm.xp_reward} onChange={(e) => setTemplateForm({ ...templateForm, xp_reward: parseInt(e.target.value) || 0 })} />
+                        <Label htmlFor="positions-manager-8">XP recompensa</Label>
+                        <Input id="positions-manager-8" type="number" value={templateForm.xp_reward} onChange={(e) => setTemplateForm({ ...templateForm, xp_reward: parseInt(e.target.value) || 0 })} />
                       </div>
                       <div>
-                        <Label>Moedas Recompensa</Label>
-                        <Input type="number" value={templateForm.coin_reward} onChange={(e) => setTemplateForm({ ...templateForm, coin_reward: parseInt(e.target.value) || 0 })} />
+                        <Label htmlFor="positions-manager-9">Moedas recompensa</Label>
+                        <Input id="positions-manager-9" type="number" value={templateForm.coin_reward} onChange={(e) => setTemplateForm({ ...templateForm, coin_reward: parseInt(e.target.value) || 0 })} />
                       </div>
                       <div>
-                        <Label>Penalidade Atraso (XP)</Label>
-                        <Input type="number" value={templateForm.xp_penalty_late} onChange={(e) => setTemplateForm({ ...templateForm, xp_penalty_late: parseInt(e.target.value) || 0 })} />
+                        <Label htmlFor="positions-manager-10">Penalidade Atraso (XP)</Label>
+                        <Input id="positions-manager-10" type="number" value={templateForm.xp_penalty_late} onChange={(e) => setTemplateForm({ ...templateForm, xp_penalty_late: parseInt(e.target.value) || 0 })} />
                       </div>
                       <div>
-                        <Label>Penalidade Retrabalho (XP)</Label>
-                        <Input type="number" value={templateForm.xp_penalty_rework} onChange={(e) => setTemplateForm({ ...templateForm, xp_penalty_rework: parseInt(e.target.value) || 0 })} />
+                        <Label htmlFor="positions-manager-11">Penalidade Retrabalho (XP)</Label>
+                        <Input id="positions-manager-11" type="number" value={templateForm.xp_penalty_rework} onChange={(e) => setTemplateForm({ ...templateForm, xp_penalty_rework: parseInt(e.target.value) || 0 })} />
                       </div>
                     </div>
                     <DialogFooter>
@@ -370,13 +399,13 @@ export const PositionsManager = () => {
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="text-right text-sm">
-                          <p className="text-green-400">+{template.xp_reward} XP / +{template.coin_reward} 🪙</p>
-                          <p className="text-red-400">-{template.xp_penalty_late} atraso / -{template.xp_penalty_rework} retrab.</p>
+                          <p className="text-success">+{template.xp_reward} XP / +{template.coin_reward} 🪙</p>
+                          <p className="text-destructive">-{template.xp_penalty_late} atraso / -{template.xp_penalty_rework} retrab.</p>
                         </div>
-                        <Button variant="ghost" size="icon" onClick={() => openEditTemplate(template)}>
+                        <Button variant="ghost" size="icon" aria-label={`Editar template ${template.title}`} onClick={() => openEditTemplate(template)}>
                           <Edit className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" onClick={() => deleteTemplate.mutate(template.id)}>
+                        <Button variant="ghost" size="icon" aria-label={`Excluir template ${template.title}`} onClick={() => setExcluirTemplate(template)}>
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       </div>
@@ -391,7 +420,7 @@ export const PositionsManager = () => {
         <TabsContent value="assignments" className="mt-4">
           <AssignmentsTab
             userPositions={userPositions}
-            positions={positions}
+            positions={cargosAtivos}
             profiles={profiles}
             onAssign={async (data) => {
               await assignPosition.mutateAsync({ userId: data.user_id, positionId: data.position_id, isPrimary: data.is_primary });
@@ -400,7 +429,86 @@ export const PositionsManager = () => {
             isAssigning={assignPosition.isPending}
           />
         </TabsContent>
+        <TabsContent value="execution" className="mt-4">
+          <TaskExecutionTab
+            taskScores={taskScores}
+            profiles={profiles}
+            taskTemplates={taskTemplates}
+            onAssign={async (data) => {
+              await createTaskScore.mutateAsync({
+                user_id: data.user_id,
+                title: data.title,
+                task_template_id: data.task_template_id,
+                deadline_at: data.deadline_at,
+              });
+            }}
+            onComplete={async (data) => {
+              await completeTaskScore.mutateAsync({ taskScoreId: data.id, status: data.status });
+            }}
+            onApplyPenalty={async (data) => {
+              await aplicarPenalidade.mutateAsync({
+                userId: data.userId,
+                taskScoreId: data.taskScoreId,
+                penaltyType: data.penaltyType,
+                xpDeducted: data.xpDeducted,
+                coinsDeducted: data.coinsDeducted,
+                reason: data.reason,
+              });
+            }}
+            isAssigning={createTaskScore.isPending}
+            isCompleting={completeTaskScore.isPending}
+            isApplyingPenalty={aplicarPenalidade.isPending}
+          />
+        </TabsContent>
       </Tabs>
+      <PositionFormDialog
+        open={isPositionDialogOpen}
+        onOpenChange={(aberto) => {
+          setIsPositionDialogOpen(aberto);
+          if (!aberto) setEditingPosition(null);
+        }}
+        form={positionForm}
+        onFormChange={setPositionForm}
+        onSave={handleSavePosition}
+        isEditing={!!editingPosition}
+        isSaving={createPosition.isPending || updatePosition.isPending}
+        departments={departments}
+      />
+      <ConfirmDialog
+        open={!!excluirCargo}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirCargo(null); }}
+        variant="danger"
+        title={`Excluir o cargo "${excluirCargo?.name ?? ""}"?`}
+        description={[
+          `${userPositions.filter((vinculo) => vinculo.position_id === excluirCargo?.id).length} pessoa(s) ocupam este cargo hoje e ficam sem cargo.`,
+          "As tarefas padrão e competências do cargo são apagadas junto. Não dá para desfazer.",
+        ].join(" ")}
+        confirmText="Excluir cargo"
+        cancelText="Manter"
+        loading={deletePosition.isPending}
+        loadingText="Excluindo…"
+        onConfirm={() => {
+          if (!excluirCargo) return;
+          deletePosition.mutate(excluirCargo.id, { onSettled: () => setExcluirCargo(null) });
+        }}
+        onCancel={() => setExcluirCargo(null)}
+      />
+      <ConfirmDialog
+        open={!!excluirTemplate}
+        onOpenChange={(aberto) => { if (!aberto) setExcluirTemplate(null); }}
+        variant="danger"
+        title={`Excluir o template "${excluirTemplate?.title ?? ""}"?`}
+        description="Tarefas antigas que usaram este template perdem o vinculo com ele e deixam de aparecer nos relatorios por template. Nao da para desfazer."
+        confirmText="Excluir template"
+        cancelText="Manter"
+        loading={deleteTemplate.isPending}
+        loadingText="Excluindo…"
+        onConfirm={() => {
+          if (!excluirTemplate) return;
+          deleteTemplate.mutate(excluirTemplate.id, { onSettled: () => setExcluirTemplate(null) });
+        }}
+        onCancel={() => setExcluirTemplate(null)}
+      />
     </div>
   );
 };

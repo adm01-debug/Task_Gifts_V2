@@ -124,7 +124,7 @@ administrativa. Não verificado em runtime (exigiria autenticar).
 | **`close-expired-campaigns`** | `30 * * * *` | **0** | **364** | 2026-08-16 16:30 |
 | **`update-profile-name-daily`** | `0 9 * * *` | 9 | 0 | 2026-08-16 09:00 |
 
-### 🔴 `close-expired-campaigns` — 364 falhas, zero sucessos
+### ✅ `close-expired-campaigns` — RESOLVIDO em 2026-12-12 (função corrigida; job segue agendado e verde)
 
 Falha a cada 30 minutos desde que existe, sempre com o mesmo erro:
 
@@ -139,6 +139,17 @@ A coluna não existe. `sales_campaigns` tem 22 colunas e a equivalente chama-se 
 Nenhuma campanha de vendas jamais foi encerrada automaticamente. É o exemplo perfeito de falha
 sem erro visível: nada quebra na tela, ninguém abre chamado.
 
+**Revalidado em 2026-12-12:** a função `public.close_expired_sales_campaigns()` foi reescrita — o
+corpo atual seleciona apenas `sc.id, sc.name`, sem referência a `goal_amount`, e é `SECURITY DEFINER`.
+`sales_campaigns.target_global` é a coluna correta e existe. Não há campanha `status='active'` com
+`end_date < now()` pendente (0 linhas), então não sobrou trabalho represado.
+
+**Correção da errata (2026-12-14):** este parágrafo afirmava que o job tinha sido removido. Não foi:
+ele **continua agendado** (`cron.job` jobid 5, `30 * * * *`) e é justamente por isso que a correção da
+função basta — as 5 últimas execuções em `cron.job_run_details` são `succeeded` (até 2026-12-12 19:30),
+contra 364 falhas no histórico anterior. Remover o job teria desligado o encerramento automático de
+campanha; manter + corrigir preserva a funcionalidade.
+
 ### 🔴 `update-profile-name-daily` — job fantasma escrevendo dado fictício
 
 ```sql
@@ -151,30 +162,45 @@ WHERE id = '69cd2b25-189d-47f8-99eb-33cb5bda9267'
 - Roda diariamente às 09:00, **9 execuções bem-sucedidas**.
 - O alvo `69cd2b25-…` é a conta **`ti@promobrindes.com.br`** — a conta do dono do sistema, e a única
   com papel `admin`.
-- Valor atual de `profiles.display_name` para essa conta: **`"Abner Pereira 9"`**.
+- Valor atual de `profiles.display_name` para essa conta: **`"Abner Pereira 25"`** (medido em
+  2026-12-12; são mais execuções do que as 9 registradas em `cron.job_run_details`).
 - `grep -rin "Abner\|update.profile.name"` em todo o repositório retorna **zero ocorrências**.
 
 O job não existe em nenhuma migration, em nenhum arquivo, em lugar nenhum do código versionado. Foi
 criado diretamente no banco. Um reprovisionamento a partir do repositório não o recriaria — e
 tampouco revelaria que ele existe.
 
+**Estado em 2026-12-12:** o job **já não está em `cron.job`** e `grep` nas migrations confirma que
+nada no repositório o recria — o vetor de recorrência está fechado. O **dado**, porém, continuava
+corrompido: `profiles.display_name` da conta admin ainda era `Abner Pereira 25`. A correção do dado
+(mais o `cron.unschedule` defensivo) estava na **PR #743**, aberta por ser DML em produção
+(regra 8).
+
+**Fechado (medido em 2026-12-14):** a PR #743 foi mergeada em 2026-12-12 11:46 (commit `7cf87c10`)
+— `profiles.display_name` da conta `69cd2b25-…` hoje é `Abner Pereira`, e
+`SELECT count(*) FROM cron.job WHERE jobname LIKE '%profile%'` devolve **0**. Job e dado limpos.
+
 ---
 
-## 6. Reconstrutibilidade: o ambiente NÃO nasce do repositório
+## 6. Reconstrutibilidade: o ambiente NÃO nascia do repositório — **estado corrigido em 2026-12-09**
 
-| Verificação | Resultado |
-|---|---|
-| Existe `supabase_migrations.schema_migrations`? | **Não.** `relation does not exist` |
-| Migrations versionadas no repo | 262 |
-| Migrations rastreadas como aplicadas no banco | **0 — não há registro algum** |
-| Jobs cron declarados no repo | 22 |
-| Jobs cron vivos no banco | 11 |
-| Jobs vivos **ausentes** do repo | 1 (`update-profile-name-daily`) |
-| Jobs declarados no repo que **não** estão vivos | 12 |
+| Verificação | Medição de 2026-12-12 (registro) | Medição de 2026-12-14 |
+|---|---|---|
+| Existe `supabase_migrations.schema_migrations`? | **Não.** `relation does not exist` | **Sim**, tabela criada pelo `db-migrate.yml` e com **362** linhas — as 362 migrations versionadas no repo |
+| Migrations versionadas no repo | 262 | 362 |
+| Migrations rastreadas como aplicadas no banco | **0 — não há registro algum** | **362** — nenhuma pendente. A `20261263000000` (REVOKE de `anon` em `validate_api_key`, `log_geo_access` e `is_country_allowed`) veio da PR #784, foi mergeada em `89d7e48c` e **aplicada em produção em 2026-12-12**, com a versão registrada no ledger; conferido: `has_function_privilege('anon', …)` = `false` nas três e `service_role` = `true` |
+| Jobs cron vivos no banco | 11 | **37** |
+| Jobs vivos **ausentes** do repo | 1 (`update-profile-name-daily`) | **0** — o job fantasma saiu de `cron.job`, o `display_name` da conta admin voltou a `Abner Pereira` (PR #743, mergeada), e o cruzamento dos 37 nomes vivos com as migrations mostra que todos têm origem versionada (os que não usam `cron.schedule('nome'` literal estão em `supabase/config.toml` ou em migrations com variável). O único sem origem versionada hoje é `varredura-brute-force`, criado pela PR #785 (ainda aberta) |
+| Jobs declarados no repo que **não** estão vivos | 12 | `cleanup-logs-daily`, que é a linha **comentada** de `20260520162624_…sql:21` — não é declaração ativa |
 
-Não existe forma de provar que o banco vivo corresponde às migrations. Os números divergem em todas
-as dimensões: o repo declara 228 tabelas, o banco tem 233; o repo declara 244 funções, o banco tem
-265; o repo declara 579 políticas, o banco tem 536.
+O parágrafo original dizia que "não existe forma de provar que o banco vivo corresponde às
+migrations". **Isso deixou de ser verdade em 2026-12-09**, quando o workflow `db-migrate.yml`
+(`mode=check`) passou a comparar o ledger com o banco a cada PR e a `main` ficou verde (runs
+`48338227037`, `48342683055`, `48370134566`). Drift de schema hoje reprova a PR antes do merge.
+
+Números de 2026-12-14 (produção `eidsaqymojyuhprobfpn`): **243** tabelas em `public`, **348**
+funções em `public` (inclui as de extensão), **535** políticas em `public`. Os números de 2026-12-12
+(228/244/579 no repo contra 233/265/536 no banco) ficam como registro do estado anterior ao ledger.
 
 ### Objetos que o repositório/documentação assume e que não existem no banco
 
@@ -183,13 +209,13 @@ as dimensões: o repo declara 228 tabelas, o banco tem 233; o repo declara 244 f
 | `email_outbox` | `.claude/prompts/deploy-edge-functions.md` (functions de e-mail) | **não existe** |
 | `push_devices` | idem (functions de push) | **não existe** |
 | `webhook_deliveries` | idem (webhook-dispatcher) | **não existe** |
-| `public.security_logs` | `migrations/20260520162624_…sql:10` faz `DELETE FROM` | **não existe** |
+| `public.security_logs` | `migrations/20260520162624_…sql:10` faz `DELETE FROM` | **não existe — e não é preciso**: `cleanup_old_security_logs()` foi reescrita e hoje limpa `rate_limit_logs`, `login_attempts`, `session_logs`, `blocked_ips` e `bitrix24_webhook_logs`; os dois jobs que a chamam (`cleanup-old-security-logs` e `daily-cleanup-security-logs-30d`) estão `succeeded` em todas as 7 execuções registradas |
 
-### Divergência de projeto
+### Divergência de projeto — ✅ corrigido
 
-`supabase/config.toml:1` declara `project_id = "awzhgfmqwddzgbqzqusc"`, mas o app aponta para
-`eidsaqymojyuhprobfpn` (`.env`) e o MCP também. O `config.toml` versionado aponta para um projeto
-diferente do que está em uso.
+`supabase/config.toml:1` declarava `project_id = "awzhgfmqwddzgbqzqusc"`, mas o app aponta para
+`eidsaqymojyuhprobfpn` (`.env`). **Revalidado em 2026-12-14:** a linha 1 hoje é
+`project_id = "eidsaqymojyuhprobfpn"`, igual ao projeto em uso — a divergência foi fechada.
 
 ---
 
@@ -203,7 +229,7 @@ Não há motivo para alarme nesta dimensão, e seria desonesto fabricar um:
 | Tabelas com RLS ligado e **sem nenhuma policy** (bloqueio acidental total) | **0** |
 | Políticas abertas (`USING true`) para `anon`/`public` em **escrita** | **0** |
 | Políticas abertas para `anon`/`public` em **leitura** | 31 |
-| Funções `SECURITY DEFINER` sem `search_path` fixado | **1 de 250** (`audit_lucky_wheel_prize`) |
+| Funções `SECURITY DEFINER` sem `search_path` fixado | **0 de 322** (medido 2026-12-12) |
 
 As 31 leituras públicas incidem quase todas sobre tabelas de catálogo/referência (`achievements`,
 `departments`, `leagues`, `positions`, `competencies`, `level_configs`…), o que é legítimo. Dois
@@ -214,8 +240,19 @@ subconjuntos merecem revisão, sem urgência:
 - **Modelo de permissões legível por anônimo:** `roles`, `permissions`, `role_permissions`,
   `permission_groups` — revela a estrutura de RBAC.
 
-`audit_lucky_wheel_prize` é o único `SECURITY DEFINER` sem `search_path` fixado — endurecimento
-barato e recomendado, mas não é uma brecha explorável por si só.
+**Correção 2026-12-12:** a linha acima dizia "1 de 250 (`audit_lucky_wheel_prize`)" e o parágrafo
+seguinte recomendava fixar o `search_path` dela. As duas coisas **não se sustentam** quando medidas no
+banco: `pg_proc.proconfig` está preenchido nas **322** funções `SECURITY DEFINER` de `public` — zero sem
+fixação. `audit_lucky_wheel_prize` recebeu `SET search_path = public, extensions` em
+`20260905120000_onda1_security_fixes.sql:10`, migration anterior à medição; o relatório original mediu
+antes dela ou ignorou o delta. Endurecimento já feito, nada a fazer.
+
+O que sobra de real é outra coisa: `audit_lucky_wheel_prize` é **trigger function órfã**. O trigger
+`lucky_wheel_prizes_audit` foi reapontado para `log_lucky_wheel_prize_change` em
+`20261228200000_alinha_triggers_department_war_e_auditoria.sql:32-35` — a função nova é superior (ignora
+`UPDATE` que só mexeu em `updated_at`, então não polui a trilha). A antiga ficou sem trigger, ainda com
+`EXECUTE` para `authenticated`, inofensiva (trigger function chamada fora de trigger só dá erro), mas é
+código morto confirmado. **Removida no PR #797** (migration `20261265000000_remove_audit_lucky_wheel_prize_orfao.sql`, `DROP FUNCTION IF EXISTS` sem `CASCADE`), com teste em Postgres descartável provando que o trigger continua na função nova e a trilha continua gravando.
 
 ---
 
@@ -223,7 +260,7 @@ barato e recomendado, mas não é uma brecha explorável por si só.
 
 | Origem | Evidência | Efeito |
 |---|---|---|
-| Job cron fantasma | `cron.job` jobid 12 | `profiles.display_name` = `"Abner Pereira 9"` na conta do dono |
+| Job cron fantasma | `cron.job` jobid 12 (job **já removido** em 2026-12-12; valor medido em 2026-12-12) | `profiles.display_name` = `"Abner Pereira 25"` na conta do dono — dado corrompido, correção na PR #743 |
 | Seed de benchmark | `migrations/20251225223108_0cefeb56-…sql:490-503`, marcado no próprio SQL como *"dados fictícios para exemplo"*, `sample_size = 1500` | Alimenta comparativo de clima organizacional exibido como benchmark de mercado |
 | Contas sintéticas | `auth.users` (`jogador1..4@torneio.local`) | Aparecem em rankings, contribuições de guerra de departamentos e lances de leilão |
 

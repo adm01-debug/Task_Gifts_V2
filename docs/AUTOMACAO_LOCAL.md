@@ -56,7 +56,6 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/ci/supabase-snapshot.unit.mjs`      | `node --test scripts/ci/supabase-snapshot.unit.mjs`     | package.json:scripts, .github/workflows/ci.yml, .github/workflows/contexto.yml |
 | `scripts/db-audit/check-migration-drift.mjs` | `node scripts/db-audit/check-migration-drift.mjs`       | package.json:scripts, .github/workflows/ci.yml                                 |
 | `scripts/graphify/setup.sh`                  | `sh scripts/graphify/setup.sh`                          | package.json:scripts                                                           |
-| `scripts/patch-recharts.cjs`                 | `node scripts/patch-recharts.cjs`                       | package.json:scripts                                                           |
 | `scripts/regras_negocio/generate.py`         | `python3 scripts/regras_negocio/generate.py`            | package.json:scripts, .github/workflows/contexto.yml                           |
 | `scripts/regras_negocio/indice.py`           | `python3 scripts/regras_negocio/indice.py`              | .github/workflows/contexto.yml                                                 |
 | `scripts/regras_negocio/publish.sh`          | `sh scripts/regras_negocio/publish.sh`                  | .github/workflows/contexto.yml                                                 |

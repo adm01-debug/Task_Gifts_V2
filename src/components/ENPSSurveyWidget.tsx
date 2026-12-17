@@ -14,13 +14,14 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { useActiveSurveyForUser, useSubmitENPSResponse } from "@/hooks/useENPS";
-import { format, differenceInDays } from "date-fns";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
+import { differenceInDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 const SCORE_COLORS: Record<string, string> = {
-  detractor: "bg-red-500 hover:bg-red-600",
-  passive: "bg-yellow-500 hover:bg-yellow-600",
-  promoter: "bg-green-500 hover:bg-green-600",
+  detractor: "bg-destructive/10 hover:bg-destructive/10",
+  passive: "bg-warning/10 hover:bg-warning/10",
+  promoter: "bg-success/10 hover:bg-success/10",
 };
 
 export function ENPSSurveyWidget() {
@@ -31,15 +32,30 @@ export function ENPSSurveyWidget() {
 
   const submitResponse = useSubmitENPSResponse();
 
+  // Etapa 195: funil do eNPS (escolha da nota + comentario).
+  const telemetria = useFormTelemetry("enps_survey", {
+    dirty: selectedScore !== null || followUpAnswer.length > 0,
+    ativo: Boolean(activeSurvey) && !isSubmitted,
+  });
+
   const handleSubmit = async () => {
     if (selectedScore === null || !activeSurvey) return;
 
-    await submitResponse.mutateAsync({
-      survey_id: activeSurvey.id,
-      score: selectedScore,
-      follow_up_answer: followUpAnswer || undefined,
-    });
+    if (followUpAnswer.trim()) telemetria.marcarCampo("follow_up_answer");
+    telemetria.iniciar("score");
 
+    try {
+      await submitResponse.mutateAsync({
+        survey_id: activeSurvey.id,
+        score: selectedScore,
+        follow_up_answer: followUpAnswer || undefined,
+      });
+    } catch (erro) {
+      telemetria.falhou("score");
+      throw erro;
+    }
+
+    telemetria.enviado();
     setIsSubmitted(true);
     refetch();
   };
@@ -69,14 +85,14 @@ export function ENPSSurveyWidget() {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
       >
-        <Card className="border-border/50 bg-gradient-to-br from-green-500/10 to-emerald-500/5 border-green-500/20">
+        <Card className="border-border/50 bg-gradient-to-br from-success/10 to-success/10 border-success/40">
           <CardContent className="p-6 text-center">
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", delay: 0.2 }}
             >
-              <CheckCircle2 className="w-12 h-12 mx-auto text-green-500 mb-3" />
+              <CheckCircle2 className="w-12 h-12 mx-auto text-success mb-3" />
             </motion.div>
             <h3 className="font-semibold text-lg mb-1">Obrigado pelo feedback!</h3>
             <p className="text-sm text-muted-foreground">
@@ -104,7 +120,7 @@ export function ENPSSurveyWidget() {
           <div className="flex items-center justify-between">
             <CardTitle className="text-base flex items-center gap-2">
               <BarChart3 className="w-4 h-4 text-primary" />
-              Pesquisa de Satisfação
+              Pesquisa de satisfação
             </CardTitle>
             {daysLeft > 0 && (
               <Badge variant="outline" className="text-xs">
@@ -175,10 +191,10 @@ export function ENPSSurveyWidget() {
                   <Badge
                     className={
                       selectedScore >= 9
-                        ? "bg-green-500"
+                        ? "bg-success/10"
                         : selectedScore >= 7
-                        ? "bg-yellow-500"
-                        : "bg-red-500"
+                        ? "bg-warning/10"
+                        : "bg-destructive/10"
                     }
                   >
                     {selectedScore >= 9 ? "Promotor" : selectedScore >= 7 ? "Neutro" : "Detrator"}
@@ -212,11 +228,11 @@ export function ENPSSurveyWidget() {
                   disabled={submitResponse.isPending}
                 >
                   {submitResponse.isPending ? (
-                    "Enviando..."
+                    "Enviando…"
                   ) : (
                     <>
                       <Send className="w-4 h-4 mr-2" />
-                      Enviar Resposta
+                      Enviar resposta
                     </>
                   )}
                 </Button>

@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Download, X, Smartphone, Share, Zap, Wifi, Bell, CheckCircle2, Sparkles } from "lucide-react";
+import { Download, Smartphone, Share, Zap, Wifi, Bell, CheckCircle2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CloseButton } from "@/components/ui/close-button";
 import { usePWAInstall } from "@/hooks/usePWAInstall";
 
 const features = [
@@ -9,6 +10,33 @@ const features = [
   { icon: Wifi, text: "Funciona offline", color: "text-success" },
   { icon: Bell, text: "Notificações", color: "text-primary" },
 ];
+
+// localStorage pode lancar (cookies bloqueados, modo restrito de iframe). Como
+// este componente vive no layout global, uma excecao aqui derrubaria a arvore
+// toda por causa de um convite que pode simplesmente aparecer de novo.
+function lerDoStorage(chave: string): string | null {
+  try {
+    return localStorage.getItem(chave);
+  } catch {
+    return null;
+  }
+}
+
+function gravarNoStorage(chave: string, valor: string): void {
+  try {
+    localStorage.setItem(chave, valor);
+  } catch {
+    /* sem storage o convite apenas volta na proxima visita */
+  }
+}
+
+function removerDoStorage(chave: string): void {
+  try {
+    localStorage.removeItem(chave);
+  } catch {
+    /* idem */
+  }
+}
 
 export function PWAInstallPrompt() {
   const { isInstallable, isInstalled, isIOS, promptInstall } = usePWAInstall();
@@ -19,8 +47,8 @@ export function PWAInstallPrompt() {
 
   useEffect(() => {
     // Check if user has dismissed before
-    const hasDismissed = localStorage.getItem("pwa-install-dismissed");
-    const dismissedAt = localStorage.getItem("pwa-install-dismissed-at");
+    const hasDismissed = lerDoStorage("pwa-install-dismissed");
+    const dismissedAt = lerDoStorage("pwa-install-dismissed-at");
     
     // Reset dismissal after 7 days
     if (hasDismissed && dismissedAt) {
@@ -29,8 +57,8 @@ export function PWAInstallPrompt() {
       const daysSinceDismissed = (now.getTime() - dismissedDate.getTime()) / (1000 * 60 * 60 * 24);
       
       if (daysSinceDismissed > 7) {
-        localStorage.removeItem("pwa-install-dismissed");
-        localStorage.removeItem("pwa-install-dismissed-at");
+        removerDoStorage("pwa-install-dismissed");
+        removerDoStorage("pwa-install-dismissed-at");
       } else {
         setDismissed(true);
         return;
@@ -61,8 +89,8 @@ export function PWAInstallPrompt() {
   const handleDismiss = () => {
     setShowPrompt(false);
     setDismissed(true);
-    localStorage.setItem("pwa-install-dismissed", "true");
-    localStorage.setItem("pwa-install-dismissed-at", Date.now().toString());
+    gravarNoStorage("pwa-install-dismissed", "true");
+    gravarNoStorage("pwa-install-dismissed-at", Date.now().toString());
   };
 
   const handleShowIOSInstructions = () => {
@@ -104,12 +132,7 @@ export function PWAInstallPrompt() {
               
               <div className="relative z-10 p-5">
                 {/* Close button */}
-                <button
-                  onClick={handleDismiss}
-                  className="absolute top-3 right-3 p-1.5 rounded-full bg-muted/50 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+                <CloseButton onClick={handleDismiss} className="absolute right-2 top-2 rounded-full bg-muted/50" />
 
                 {/* Header */}
                 <div className="flex items-start gap-4 mb-4">
@@ -162,7 +185,7 @@ export function PWAInstallPrompt() {
                       <div className={`p-2 rounded-lg bg-card ${feature.color}`}>
                         <feature.icon className="w-4 h-4" />
                       </div>
-                      <span className="text-[10px] text-muted-foreground font-medium">
+                      <span className="text-caption text-muted-foreground font-medium">
                         {feature.text}
                       </span>
                     </motion.div>
@@ -214,7 +237,7 @@ export function PWAInstallPrompt() {
                       ) : (
                         <>
                           <Download className="w-4 h-4" />
-                          Instalar App
+                          Instalar app
                         </>
                       )}
                     </Button>
@@ -246,12 +269,7 @@ export function PWAInstallPrompt() {
               <div className="p-5">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-bold text-lg">Como instalar no iPhone</h3>
-                  <button
-                    onClick={() => setShowIOSInstructions(false)}
-                    className="p-1.5 rounded-full bg-muted/50 text-muted-foreground hover:text-foreground"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
+                  <CloseButton onClick={() => setShowIOSInstructions(false)} className="rounded-full bg-muted/50" />
                 </div>
 
                 <div className="space-y-4">

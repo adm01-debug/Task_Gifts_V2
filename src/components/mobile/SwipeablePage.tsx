@@ -41,7 +41,7 @@ export const SwipeablePage = memo(function SwipeablePage({
   return (
     <div
       ref={containerRef}
-      className={cn("relative min-h-screen", className)}
+      className={cn("relative min-h-dvh", className)}
     >
       {/* Edge Indicator */}
       {showIndicator && isSwiping && (

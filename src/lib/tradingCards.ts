@@ -1,5 +1,5 @@
 /**
- * Motor puro do Álbum de Cartas Colecionáveis (Onda 3 — Economia).
+ * Motor puro do Álbum de cartas Colecionáveis (Onda 3 — Economia).
  *
  * Espelha as regras de sorteio de pacote e de troca executadas pelas RPCs
  * `open_card_pack` / `respond_card_trade` (`SECURITY DEFINER`), permitindo

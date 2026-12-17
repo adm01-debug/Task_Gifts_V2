@@ -24,10 +24,10 @@ interface QuestPreviewProps {
 }
 
 const difficultyConfig = {
-  easy: { label: "Fácil", color: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" },
-  medium: { label: "Médio", color: "bg-amber-500/20 text-amber-400 border-amber-500/30" },
-  hard: { label: "Difícil", color: "bg-orange-500/20 text-orange-400 border-orange-500/30" },
-  expert: { label: "Expert", color: "bg-red-500/20 text-red-400 border-red-500/30" },
+  easy: { label: "Fácil", color: "bg-success/10 text-success border-success/40" },
+  medium: { label: "Médio", color: "bg-warning/10 text-warning-strong border-warning/40" },
+  hard: { label: "Difícil", color: "bg-warning/10 text-warning-strong border-warning/40" },
+  expert: { label: "Expert", color: "bg-destructive/10 text-destructive border-destructive/40" },
 };
 
 export function QuestPreview({
@@ -87,7 +87,7 @@ export function QuestPreview({
             {xpReward} XP
           </Badge>
           
-          <Badge variant="outline" className="border-yellow-500/30 bg-yellow-500/20 text-yellow-400">
+          <Badge variant="outline" className="border-warning/40 bg-warning/10 text-warning-strong">
             <Coins className="mr-1 h-3 w-3" />
             {coinReward} coins
           </Badge>
@@ -130,13 +130,14 @@ export function QuestPreview({
             <span className="text-muted-foreground">Progresso</span>
             <span className="font-medium text-foreground">0/{steps.length || 1} etapas</span>
           </div>
-          <Progress value={0} className="h-2" />
+          <Progress
+            aria-label="Prévia do progresso da missão" value={0} className="h-2" />
         </div>
 
         {/* Steps preview */}
         {steps.length > 0 && (
           <div className="space-y-2">
-            <h4 className="text-sm font-medium text-foreground">Etapas da Trilha</h4>
+            <h4 className="text-sm font-medium text-foreground">Etapas da trilha</h4>
             <div className="space-y-2">
               {steps.map((step, index) => (
                 <motion.div
@@ -166,7 +167,7 @@ export function QuestPreview({
 
         {steps.length === 0 && (
           <div className="rounded-lg border-2 border-dashed border-muted-foreground/20 p-4 text-center">
-            <CheckCircle2 className="mx-auto mb-2 h-8 w-8 text-muted-foreground/40" />
+            <CheckCircle2 className="mx-auto mb-2 h-8 w-8 text-muted-foreground" />
             <p className="text-sm text-muted-foreground">
               Adicione etapas para criar uma trilha de aprendizado
             </p>

@@ -1,13 +1,14 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.87.0";
-import { 
-  checkRateLimit, 
-  getRateLimitIdentifier, 
-  createRateLimitResponse,
-  RATE_LIMITS 
+import {
+  aplicarLimiteDeTaxa,
+  RATE_LIMITS
 } from "../_shared/rate-limiter.ts";
+import { fetchComMetrica } from "../_shared/apiMetrics.ts";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
 import { withSentry, addBreadcrumb, captureException } from "../_shared/sentry.ts";
+import { parseJsonBody } from "../_shared/validation.ts";
+import { AiCoachRequestSchema } from "../_shared/contracts/ai-coach.ts";
 
 const SYSTEM_PROMPT = `Você é o AI Coach do Task Gifts, uma plataforma de gamificação corporativa da Promo Brindes.
 
@@ -51,13 +52,12 @@ serve(withSentry("ai-coach", async (req, { requestId }) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Apply rate limiting
-  const identifier = getRateLimitIdentifier(req, "ai-coach");
-  const rateLimitResult = await checkRateLimit(identifier, RATE_LIMITS.ai);
-  
-  if (!rateLimitResult.allowed) {
-    addBreadcrumb("ai-coach:rate-limited", { identifier, requestId }, "warning");
-    return createRateLimitResponse(rateLimitResult.retryAfter || 60, corsHeaders);
+  // Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio
+  // grava o evento em rate_limit_logs para o painel do administrador.
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "ai-coach", corsHeaders, RATE_LIMITS.ai);
+  if (respostaLimite) {
+    addBreadcrumb("ai-coach:rate-limited", { endpoint: "/functions/ai-coach", requestId }, "warning");
+    return respostaLimite;
   }
 
   try {
@@ -65,19 +65,21 @@ serve(withSentry("ai-coach", async (req, { requestId }) => {
     const authenticatedUser = await verifyUser(req);
     addBreadcrumb("ai-coach:auth", { userId: authenticatedUser?.id, requestId });
 
-    const { messages, userContext, generateSuggestions } = await req.json();
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    const parsed = await parseJsonBody(req, AiCoachRequestSchema, { headers: corsHeaders, requestId });
+    if (!parsed.ok) return parsed.response;
+    const { messages, userContext, generateSuggestions } = parsed.data;
+        const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
     
-    if (!LOVABLE_API_KEY) {
-      throw new Error("LOVABLE_API_KEY is not configured");
+        if (!OPENROUTER_API_KEY) {
+          throw new Error("OPENROUTER_API_KEY is not configured");
     }
 
     // If this is a suggestions request
     if (generateSuggestions) {
-      const suggestionsResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      const suggestionsResponse = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${LOVABLE_API_KEY}`,
+                Authorization: `Bearer ${OPENROUTER_API_KEY}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -153,14 +155,14 @@ serve(withSentry("ai-coach", async (req, { requestId }) => {
       }
     }
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+            Authorization: `Bearer ${OPENROUTER_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: "google/gemini-2.5-flash-lite",
         messages: [
           { role: "system", content: enhancedSystemPrompt },
           ...messages,

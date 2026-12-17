@@ -27,8 +27,8 @@ const PERIODS = [
 ] as const;
 
 const STATUS_META: Record<ReconciliationStatus, { label: string; className: string }> = {
-  ok: { label: "Dentro do esperado", className: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" },
-  watch: { label: "Em observação", className: "bg-amber-500/15 text-amber-600 dark:text-amber-400" },
+  ok: { label: "Dentro do esperado", className: "bg-success/10 text-success dark:text-success" },
+  watch: { label: "Em observação", className: "bg-warning/10 text-warning-strong dark:text-warning-strong" },
   anomaly: { label: "Anomalia", className: "bg-destructive/15 text-destructive" },
   insufficient: { label: "Amostra pequena", className: "bg-muted text-muted-foreground" },
   unconfigured: { label: "Fora da calibração", className: "bg-destructive/15 text-destructive" },
@@ -63,7 +63,7 @@ function SectorRow({ row }: { row: PrizeReconciliation }) {
     <div className="grid grid-cols-1 gap-2 rounded-lg border border-border/50 p-3 sm:grid-cols-[1.6fr_repeat(4,1fr)] sm:items-center">
       <div className="min-w-0">
         <p className="truncate text-sm font-medium text-foreground">{row.label}</p>
-        <Badge variant="secondary" className={cn("mt-1 text-[11px]", meta.className)}>
+        <Badge variant="secondary" className={cn("mt-1 text-caption", meta.className)}>
           {meta.label}
         </Badge>
       </div>
@@ -155,13 +155,13 @@ export function LuckyWheelPayoutPanel() {
         </div>
         <div className="flex items-center gap-2">
           {severity === "ok" ? (
-            <Badge variant="secondary" className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            <Badge variant="secondary" className="bg-success/10 text-success dark:text-success">
               <ShieldCheck className="mr-1 h-3.5 w-3.5" aria-hidden />
               Saudável
             </Badge>
           ) : null}
           <Select value={period} onValueChange={setPeriod}>
-            <SelectTrigger className="w-[170px]" aria-label="Período de análise">
+            <SelectTrigger className="w-full sm:w-[170px]" aria-label="Período de análise">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

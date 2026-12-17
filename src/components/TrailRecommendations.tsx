@@ -28,11 +28,13 @@ interface AnalysisResult {
 interface RecommendationsResponse {
   recommendations: TrailRecommendation[];
   analysis: AnalysisResult;
+  /** "heuristica" = o provedor de IA falhou e a resposta saiu das regras locais. */
+  source?: "ia" | "heuristica";
 }
 
 const priorityConfig = {
-  alta: { color: "text-red-500", bgColor: "bg-red-500/10", label: "Alta" },
-  média: { color: "text-amber-500", bgColor: "bg-amber-500/10", label: "Média" },
+  alta: { color: "text-destructive", bgColor: "bg-destructive/10", label: "Alta" },
+  média: { color: "text-warning-strong", bgColor: "bg-warning/10", label: "Média" },
   baixa: { color: "text-blue-500", bgColor: "bg-blue-500/10", label: "Baixa" },
 };
 
@@ -76,7 +78,14 @@ export function TrailRecommendations() {
       }
 
       setRecommendations(data);
-      toast.success("Recomendações geradas com sucesso!");
+      // Aviso honesto: quando o provedor de IA falha a edge devolve a reserva
+      // heurística com 200, e um "sucesso" seco faria o colaborador achar que a
+      // análise veio do modelo.
+      if (data.source === "heuristica") {
+        toast.info("A IA está indisponível: sugestões geradas pelas regras do seu perfil.");
+      } else {
+        toast.success("Recomendações geradas com sucesso!");
+      }
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Falha ao gerar recomendações.";
       logger.apiError(
@@ -104,14 +113,14 @@ export function TrailRecommendations() {
               <Brain className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h3 className="text-lg font-bold">Recomendações Inteligentes</h3>
+              <h3 className="text-lg font-bold">Recomendações inteligentes</h3>
               <p className="text-sm text-muted-foreground mt-1">
                 Nossa IA analisa seu perfil, cargo e gaps de competência para sugerir as melhores trilhas para você.
               </p>
             </div>
             <Button onClick={fetchRecommendations} className="gap-2">
               <Sparkles className="w-4 h-4" />
-              Gerar Recomendações
+              Gerar recomendações
             </Button>
           </motion.div>
         </CardContent>
@@ -172,8 +181,13 @@ export function TrailRecommendations() {
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Lightbulb className="w-5 h-5 text-amber-500" />
-                  <CardTitle className="text-lg">Análise do Perfil</CardTitle>
+                  <Lightbulb className="w-5 h-5 text-warning-strong" />
+                  <CardTitle className="text-lg">Análise do perfil</CardTitle>
+                  {recommendations.source === "heuristica" && (
+                    <Badge variant="outline" className="text-xs font-normal text-muted-foreground">
+                      por regras
+                    </Badge>
+                  )}
                 </div>
                 <Button
                   variant="ghost"
@@ -189,10 +203,10 @@ export function TrailRecommendations() {
             <CardContent className="space-y-3">
               {recommendations.analysis.strengths.length > 0 && (
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Pontos Fortes</p>
+                  <p className="text-xs text-muted-foreground mb-1">Pontos fortes</p>
                   <div className="flex flex-wrap gap-1">
                     {recommendations.analysis.strengths.map((s, i) => (
-                      <Badge key={i} variant="outline" className="text-green-500 border-green-500/30 bg-green-500/10">
+                      <Badge key={i} variant="outline" className="text-success border-success/40 bg-success/10">
                         {s}
                       </Badge>
                     ))}
@@ -201,10 +215,10 @@ export function TrailRecommendations() {
               )}
               {recommendations.analysis.gaps.length > 0 && (
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Gaps Identificados</p>
+                  <p className="text-xs text-muted-foreground mb-1">Gaps identificados</p>
                   <div className="flex flex-wrap gap-1">
                     {recommendations.analysis.gaps.map((g, i) => (
-                      <Badge key={i} variant="outline" className="text-amber-500 border-amber-500/30 bg-amber-500/10">
+                      <Badge key={i} variant="outline" className="text-warning-strong border-warning/40 bg-warning/10">
                         {g}
                       </Badge>
                     ))}
@@ -224,10 +238,15 @@ export function TrailRecommendations() {
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2">
             <Target className="w-5 h-5 text-primary" />
-            <CardTitle className="text-lg">Trilhas Recomendadas</CardTitle>
+            <CardTitle className="text-lg">Trilhas recomendadas</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
+          {recommendations?.source === "heuristica" && (
+            <p className="text-xs text-muted-foreground">
+              A IA está indisponível no momento: estas sugestões saíram das regras de competência do seu perfil.
+            </p>
+          )}
           <AnimatePresence>
             {recommendations?.recommendations.map((rec, index) => {
               const priority = priorityConfig[rec.priority] || priorityConfig.média;
@@ -250,8 +269,8 @@ export function TrailRecommendations() {
                       </div>
                       <p className="text-sm text-muted-foreground line-clamp-2">{rec.reason}</p>
                       <div className="flex items-center gap-2 mt-2">
-                        <TrendingUp className="w-3 h-3 text-green-500" />
-                        <span className="text-xs text-green-500">{rec.skillGap}</span>
+                        <TrendingUp className="w-3 h-3 text-success" />
+                        <span className="text-xs text-success">{rec.skillGap}</span>
                       </div>
                     </div>
                     <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />

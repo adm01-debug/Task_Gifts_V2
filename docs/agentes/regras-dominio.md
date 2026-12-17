@@ -9,11 +9,15 @@ Este repo tem feature completa e inalcançável em produção. Antes de afirmar 
 percorra o caminho inteiro: rota em `src/App.tsx` → entrada na UI → hook/service → edge na allowlist e
 deployada → tabela existente com RLS. Casos já confirmados:
 
-- **Bitrix24 é código órfão.** As três edges existem (`bitrix24-oauth`, `bitrix24-api`,
-  `bitrix24-webhook`), mas **não há nenhum chamador em `src/`** (grep por `bitrix24-`: zero) e
-  **não existe rota `/bitrix24`** — e `src/components/MobileDrawer.tsx:53` linka justamente para ela
-  ("CRM Bitrix24"). Link morto no menu mobile. Qualquer tarefa de Bitrix24 começa por decidir a rota,
-  não por mexer na edge.
+- **Bitrix24 é código órfão.** As três edges (`bitrix24-oauth`, `bitrix24-api`,
+  `bitrix24-webhook`) foram **removidas na PR #54** (sem autenticação, risco de segurança) e não
+  existem mais em `supabase/functions/`. Não reconstrua-as achando que é trabalho pendente — ver
+  `docs/prod-readiness.md`. O que resta é `src/services/positionsService.ts` (`createBitrixTaskScore`/
+  `getBitrixTaskScore`), código frontend órfão que grava direto em `task_scores`, **sem depender**
+  das edges removidas; **não há nenhum chamador em `src/`** (grep por `bitrix24-`: zero). A rota
+  `/bitrix24` também não existe — `src/components/MobileDrawer.tsx:53` linka justamente para ela
+  ("CRM Bitrix24"). Link morto no menu mobile. Qualquer tarefa de Bitrix24 começa por decidir se vale
+  a pena reconstruir a integração do zero, não por "recuperar" a edge removida.
 - **Allowlist/kill-switch de edge.** `VITE_DEPLOYED_EDGE_FUNCTIONS` e
   `localStorage["edge-skills:disabled"]` desligam chamadas **sem nenhum sinal** — nem request, nem log.
   Detalhe em `docs/agentes/edge-functions.md`.
@@ -75,3 +79,20 @@ falhando há meses sem que nada apareça na UI. Diagnóstico de "a liga não vir
   regerar. Não edite à mão para "resolver" erro de tipo.
 - Renomear rótulo ≠ renomear rota: rota é contrato com link externo, favorito e PWA shortcut
   (`vite.config.ts` declara shortcuts no manifest). Mudou caminho → trate o antigo com redirect.
+
+## Vocabulário de gamificação (etapa 85 do plano de UX)
+
+Nome único para cada coisa, na tela e no código. Mudou o vocabulário? Mude aqui primeiro.
+
+| Conceito | Termo na tela | Rota/identificador (não muda) |
+| --- | --- | --- |
+| Moeda da loja | **moedas** (nunca "Tokens", "Tesouro", "coins") | `userCoins`, tabela de saldo |
+| Experiência | **XP** | `xp` |
+| Missão/desafio | **missão** (a rota continua `/missoes`; o antigo "Quest" só sobrevive em identificador) | `/missoes`, `/quest-builder` |
+| Perfil de acesso (RBAC) | **perfil de acesso** (nunca "Role" na tela) | `role`, `app_role` |
+| Sequência de dias | **sequência** | `streak` |
+| Reconhecimento entre colegas | **kudos** (verbo: "enviar kudos") | `kudos` |
+| Marca | **Task Gifts** em `title`, rodapé e compartilhamento; tagline "Gamifique o seu trabalho" | `index.html`, `SEOHead` |
+
+Regra de marca: o título de qualquer página termina em `| Task Gifts`. Texto vindo do banco (nome de
+badge, nome de recompensa, tagline da organização) não é traduzido nem reescrito pelo front.

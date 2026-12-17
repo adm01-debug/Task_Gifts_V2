@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { textoDoModelo } from "@/services/notificationTemplatesService";
 import type { Json } from "@/integrations/supabase/types";
 
 export interface Notification {
@@ -106,11 +107,17 @@ export const notificationsService = {
 
   // Helper methods for specific notification types
   async notifyAchievement(userId: string, achievementName: string, xpReward: number): Promise<Notification> {
+    // Modelo de `notification_templates` quando existir; o texto abaixo e o
+    // fallback para quando o template estiver desativado ou o banco falhar.
+    const modelo = await textoDoModelo("achievement_unlocked", {
+      achievement_name: achievementName,
+      xp_reward: xpReward,
+    });
     return this.create({
       user_id: userId,
       type: "achievement",
-      title: "🏆 Nova Conquista!",
-      message: `Você desbloqueou: ${achievementName}`,
+      title: modelo?.title ?? "🏆 Nova Conquista!",
+      message: modelo?.message ?? `Você desbloqueou: ${achievementName}`,
       data: { achievement: achievementName, xp: xpReward },
     });
   },
@@ -132,18 +139,22 @@ export const notificationsService = {
     return this.create({
       user_id: userId,
       type: "quest",
-      title: "📋 Nova Quest Atribuída!",
+      title: "📋 nova quest atribuída!",
       message: `Você recebeu a quest: ${questTitle}`,
       data: { questId, questTitle },
     });
   },
 
   async notifyLevelUp(userId: string, newLevel: number): Promise<Notification> {
+    const modelo = await textoDoModelo("level_up", {
+      new_level: newLevel,
+      old_level: Math.max(newLevel - 1, 0),
+    });
     return this.create({
       user_id: userId,
       type: "level_up",
-      title: "⬆️ Level Up!",
-      message: `Parabéns! Você chegou ao nível ${newLevel}!`,
+      title: modelo?.title ?? "⬆️ level up!",
+      message: modelo?.message ?? `Parabéns! Você chegou ao nível ${newLevel}!`,
       data: { level: newLevel },
     });
   },
@@ -152,7 +163,7 @@ export const notificationsService = {
     return this.create({
       user_id: userId,
       type: "xp",
-      title: "✨ XP Ganho!",
+      title: "✨ XP ganho!",
       message: `+${amount} XP de ${source}`,
       data: { amount, source },
     });
@@ -163,7 +174,7 @@ export const notificationsService = {
     return this.create({
       user_id: userId,
       type: "competency_gap",
-      title: "⚠️ Gaps de Competência Detectados",
+      title: "⚠️ gaps de competência detectados",
       message: `Áreas que precisam de atenção: ${gapAreas}`,
       data: { gaps },
     });
@@ -173,7 +184,7 @@ export const notificationsService = {
     return this.create({
       user_id: userId,
       type: "development_tip",
-      title: "💡 Dica de Desenvolvimento",
+      title: "💡 dica de desenvolvimento",
       message: `Desenvolva sua competência em ${icon} ${area}`,
       data: { area, recommendation },
     });

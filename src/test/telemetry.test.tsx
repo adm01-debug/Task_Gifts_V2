@@ -306,7 +306,7 @@ describe("Telemetry Data Computation", () => {
   describe("Duration color thresholds", () => {
     const getColorClass = (ms: number) => {
       if (ms >= 8000) return "text-destructive";
-      if (ms >= 3000) return "text-yellow-600";
+      if (ms >= 3000) return "text-warning";
       return "";
     };
 
@@ -317,9 +317,9 @@ describe("Telemetry Data Computation", () => {
     });
 
     it(">=3000ms and <8000ms is yellow", () => {
-      expect(getColorClass(3000)).toBe("text-yellow-600");
-      expect(getColorClass(5000)).toBe("text-yellow-600");
-      expect(getColorClass(7999)).toBe("text-yellow-600");
+      expect(getColorClass(3000)).toBe("text-warning");
+      expect(getColorClass(5000)).toBe("text-warning");
+      expect(getColorClass(7999)).toBe("text-warning");
     });
 
     it("<3000ms has no color class", () => {
@@ -352,27 +352,27 @@ describe("TelemetryCharts Component", () => {
   it("renders charts when rows are provided", () => {
     const rows = generateRows(10, { severity: "slow", duration_ms: 4000 });
     render(<TelemetryCharts rows={rows} timeFilter="24h" />, { wrapper });
-    expect(screen.getByText("Volume de Queries por Severidade")).toBeInTheDocument();
-    expect(screen.getByText("Duração Média / Máxima por Tabela (ms)")).toBeInTheDocument();
-    expect(screen.getByText("Distribuição por Severidade")).toBeInTheDocument();
+    expect(screen.getByText("Volume de consultas por severidade")).toBeInTheDocument();
+    expect(screen.getByText("Duração média e máxima por tabela (ms)")).toBeInTheDocument();
+    expect(screen.getByText("Distribuição por gravidade")).toBeInTheDocument();
   });
 
   it("renders with 1h time filter", () => {
     const rows = generateRows(5);
     render(<TelemetryCharts rows={rows} timeFilter="1h" />, { wrapper });
-    expect(screen.getByText("Volume de Queries por Severidade")).toBeInTheDocument();
+    expect(screen.getByText("Volume de consultas por severidade")).toBeInTheDocument();
   });
 
   it("renders with 6h time filter", () => {
     const rows = generateRows(5);
     render(<TelemetryCharts rows={rows} timeFilter="6h" />, { wrapper });
-    expect(screen.getByText("Volume de Queries por Severidade")).toBeInTheDocument();
+    expect(screen.getByText("Volume de consultas por severidade")).toBeInTheDocument();
   });
 
   it("renders with 7d time filter", () => {
     const rows = generateRows(5);
     render(<TelemetryCharts rows={rows} timeFilter="7d" />, { wrapper });
-    expect(screen.getByText("Volume de Queries por Severidade")).toBeInTheDocument();
+    expect(screen.getByText("Volume de consultas por severidade")).toBeInTheDocument();
   });
 
   it("handles mixed severity rows", () => {
@@ -383,25 +383,25 @@ describe("TelemetryCharts Component", () => {
       ...generateRows(4, { severity: "normal" }),
     ];
     render(<TelemetryCharts rows={rows} timeFilter="24h" />, { wrapper });
-    expect(screen.getByText("Distribuição por Severidade")).toBeInTheDocument();
+    expect(screen.getByText("Distribuição por gravidade")).toBeInTheDocument();
   });
 
   it("handles rows with only rpc_name (no table_name)", () => {
     const rows = generateRows(5, { rpc_name: "get_executive_metrics", table_name: null as any });
     render(<TelemetryCharts rows={rows} timeFilter="24h" />, { wrapper });
-    expect(screen.getByText("Duração Média / Máxima por Tabela (ms)")).toBeInTheDocument();
+    expect(screen.getByText("Duração média e máxima por tabela (ms)")).toBeInTheDocument();
   });
 
   it("handles single row", () => {
     const rows = [makeTelemetryRow({ duration_ms: 5000, severity: "slow" })];
     render(<TelemetryCharts rows={rows} timeFilter="24h" />, { wrapper });
-    expect(screen.getByText("Volume de Queries por Severidade")).toBeInTheDocument();
+    expect(screen.getByText("Volume de consultas por severidade")).toBeInTheDocument();
   });
 
   it("handles 200 rows (max limit)", () => {
     const rows = generateRows(200, { severity: "normal" });
     render(<TelemetryCharts rows={rows} timeFilter="7d" />, { wrapper });
-    expect(screen.getByText("Volume de Queries por Severidade")).toBeInTheDocument();
+    expect(screen.getByText("Volume de consultas por severidade")).toBeInTheDocument();
   });
 });
 

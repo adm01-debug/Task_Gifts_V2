@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
@@ -19,6 +19,8 @@ import {
 } from "@/hooks/useOnboarding";
 import { onboardingService } from "@/services/onboardingService";
 import confetti from "canvas-confetti";
+import { useAuth } from "@/hooks/useAuth";
+import { useExperiment } from "@/hooks/useExperiment";
 
 interface OnboardingModalProps {
   open: boolean;
@@ -27,10 +29,24 @@ interface OnboardingModalProps {
 
 export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  // Anexo A24: teste A/B da primeira tela do onboarding. Sem usuario o
+  // resultado e sempre o controle (tutorial), o que mantem o fluxo atual.
+  const experimentoDaAbertura = useExperiment("onboarding_abertura", {
+    variantes: ["tutorial", "checklist"],
+    sujeito: user?.id,
+  });
+  const { ehVariante: ehVarianteDaAbertura, expor: exporAbertura } = experimentoDaAbertura;
   const { data: progress, isLoading } = useOnboardingProgress();
   const completeStep = useCompleteOnboardingStep();
   const claimReward = useClaimOnboardingReward();
-  const [currentView, setCurrentView] = useState<"tutorial" | "checklist">("tutorial");
+  const [currentView, setCurrentView] = useState<"tutorial" | "checklist">(
+    ehVarianteDaAbertura("checklist") ? "checklist" : "tutorial",
+  );
+
+  useEffect(() => {
+    if (open) exporAbertura();
+  }, [open, exporAbertura]);
   const [tutorialStep, setTutorialStep] = useState(0);
   const [claimingStepIds, setClaimingStepIds] = useState<Set<string>>(new Set());
   const [completingStepIds, setCompletingStepIds] = useState<Set<string>>(new Set());
@@ -44,19 +60,19 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
     },
     {
       icon: "⭐",
-      title: "Ganhe XP e Suba de Nível",
+      title: "Ganhe XP e suba de nível",
       description:
         "Complete missões, faça check-in pontual e participe de treinamentos para acumular XP e evoluir seu perfil.",
     },
     {
       icon: "🪙",
-      title: "Acumule Moedas",
+      title: "Acumule moedas",
       description:
         "Suas conquistas rendem moedas que podem ser trocadas por benefícios reais na loja de recompensas.",
     },
     {
       icon: "🏆",
-      title: "Compita e Colabore",
+      title: "Compita e colabore",
       description:
         "Participe dos rankings, envie kudos para colegas e ajude seu departamento a alcançar o topo!",
     },
@@ -122,7 +138,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg max-h-[85vh] overflow-hidden p-0">
+      <DialogContent className="max-w-lg p-0">
         <AnimatePresence mode="wait">
           {currentView === "tutorial" ? (
             <motion.div
@@ -175,7 +191,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                     </>
                   ) : (
                     <>
-                      Começar Jornada
+                      Começar jornada
                       <Sparkles className="w-4 h-4 ml-2" />
                     </>
                   )}
@@ -192,15 +208,16 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
             >
               <DialogHeader className="p-6 pb-4 border-b">
                 <DialogTitle className="flex items-center gap-2">
-                  <Trophy className="w-5 h-5 text-amber-500" />
-                  Primeiros Passos
+                  <Trophy className="w-5 h-5 text-warning-strong" />
+                  Primeiros passos
                 </DialogTitle>
                 <div className="mt-3">
                   <div className="flex justify-between text-sm mb-1">
                     <span className="text-muted-foreground">Progresso</span>
                     <span className="font-medium">{completionPercentage}%</span>
                   </div>
-                  <Progress value={completionPercentage} className="h-2" />
+                  <Progress
+            aria-label="Progresso do onboarding" value={completionPercentage} className="h-2" />
                 </div>
               </DialogHeader>
 
@@ -218,7 +235,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                       transition={{ delay: index * 0.05 }}
                       className={`p-4 rounded-lg border transition-all ${
                         isCompleted
-                          ? "bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-800"
+                          ? "bg-success/10 border-success/40"
                           : "bg-card hover:bg-muted/50"
                       }`}
                     >
@@ -226,7 +243,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                         <div
                           className={`w-10 h-10 rounded-full flex items-center justify-center text-xl ${
                             isCompleted
-                              ? "bg-green-500 text-white"
+                              ? "bg-success/10 text-white"
                               : "bg-muted"
                           }`}
                         >
@@ -266,13 +283,13 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                               size="sm"
                               onClick={() => handleClaimReward(step.id)}
                               disabled={claimingStepIds.has(step.id)}
-                              className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600"
+                              className="bg-gradient-to-r from-warning/10 to-warning/10 hover:from-warning/10 hover:to-warning/10"
                             >
                               <Gift className="w-4 h-4 mr-1" />
                               {claimingStepIds.has(step.id) ? "..." : "Resgatar"}
                             </Button>
                           ) : isClaimed ? (
-                            <Badge className="bg-green-500">
+                            <Badge className="bg-success/10">
                               <Check className="w-3 h-3 mr-1" />
                               Resgatado
                             </Badge>
@@ -298,10 +315,10 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-4 border-t bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30"
+                  className="p-4 border-t bg-gradient-to-r from-success/10 to-success/5 dark:from-success/20 dark:to-success/15"
                 >
                   <div className="text-center">
-                    <Trophy className="w-8 h-8 mx-auto text-amber-500 mb-2" />
+                    <Trophy className="w-8 h-8 mx-auto text-warning-strong mb-2" />
                     <h3 className="font-bold text-lg">Parabéns!</h3>
                     <p className="text-sm text-muted-foreground">
                       Você completou o onboarding. Boa jornada!
@@ -310,7 +327,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                       className="mt-3"
                       onClick={() => onOpenChange(false)}
                     >
-                      Começar a Explorar
+                      Começar a explorar
                     </Button>
                   </div>
                 </motion.div>

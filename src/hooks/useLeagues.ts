@@ -1,11 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useCallback, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { leaguesService, League } from "@/services/leaguesService";
 import { supabase } from "@/integrations/supabase/client";
-import { useToast } from "@/hooks/use-toast";
+import { tratarStatusRealtime } from "@/lib/realtimeStatus";
+import { toast } from "@/components/ui/sonner";
 
 export function useLeagues() {
-  const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const leaguesQuery = useQuery({
@@ -36,15 +36,21 @@ export function useLeagues() {
   });
 
   // Realtime subscription para league_members
+  const minhaLigaId = myLeagueQuery.data?.league_id;
   useEffect(() => {
+    let ativo = true;
     const channel = supabase
-      .channel('league-realtime')
+      .channel(minhaLigaId ? `league-realtime:${minhaLigaId}` : 'league-realtime')
       .on(
         'postgres_changes',
         {
           event: '*',
           schema: 'public',
           table: 'league_members',
+          // Sem filtro, movimento de membro em QUALQUER liga invalidava a
+          // minha liga e o placar. Ate' saber qual e' a minha, assina sem
+          // filtro e o efeito reassina quando a liga chega (etapa 30).
+          ...(minhaLigaId ? { filter: `league_id=eq.${minhaLigaId}` } : {}),
         },
         () => {
           // Invalidar queries quando houver mudanças
@@ -63,12 +69,19 @@ export function useLeagues() {
           queryClient.invalidateQueries({ queryKey: ["leagues", "history"] });
         }
       )
-      .subscribe();
+      .subscribe(
+        tratarStatusRealtime("leagues", () => {
+          queryClient.invalidateQueries({ queryKey: ["leagues", "mine"] });
+          queryClient.invalidateQueries({ queryKey: ["leagues", "leaderboard"] });
+          queryClient.invalidateQueries({ queryKey: ["leagues", "history"] });
+        }, () => ativo)
+      );
 
     return () => {
+      ativo = false;
       supabase.removeChannel(channel);
     };
-  }, [queryClient]);
+  }, [queryClient, minhaLigaId]);
 
   const createLeagueMutation = useMutation({
     mutationFn: (league: Omit<League, 'id' | 'created_at'>) => leaguesService.createLeague(league),

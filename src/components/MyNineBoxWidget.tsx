@@ -10,15 +10,15 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 const BOX_COLORS: Record<number, string> = {
-  1: "from-red-500/20 to-red-600/10 border-red-500/30",
-  2: "from-orange-400/20 to-orange-500/10 border-orange-400/30",
-  3: "from-yellow-500/20 to-yellow-600/10 border-yellow-500/30",
-  4: "from-orange-500/20 to-orange-600/10 border-orange-500/30",
+  1: "from-destructive/10 to-destructive/10 border-destructive/40",
+  2: "from-warning/10 to-warning/10 border-warning/40",
+  3: "from-warning/10 to-warning/10 border-warning/40",
+  4: "from-warning/10 to-warning/10 border-warning/40",
   5: "from-blue-400/20 to-blue-500/10 border-blue-400/30",
-  6: "from-green-400/20 to-green-500/10 border-green-400/30",
+  6: "from-success/10 to-success/10 border-success/40",
   7: "from-purple-400/20 to-purple-500/10 border-purple-400/30",
-  8: "from-emerald-500/20 to-emerald-600/10 border-emerald-500/30",
-  9: "from-amber-400/20 to-amber-500/10 border-amber-400/30",
+  8: "from-success/10 to-success/10 border-success/40",
+  9: "from-warning/10 to-warning/10 border-warning/40",
 };
 
 const getBoxIcon = (box: number) => {
@@ -119,21 +119,23 @@ export function MyNineBoxWidget() {
                 <span className="text-muted-foreground">Desempenho</span>
                 <span className="font-semibold">{evaluation.performance_score}%</span>
               </div>
-              <Progress value={evaluation.performance_score} className="h-2" />
+              <Progress
+            aria-label="Progresso: Desempenho" value={evaluation.performance_score} className="h-2" />
             </div>
             <div className="space-y-2">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Potencial</span>
                 <span className="font-semibold">{evaluation.potential_score}%</span>
               </div>
-              <Progress value={evaluation.potential_score} className="h-2" />
+              <Progress
+            aria-label="Progresso: Potencial" value={evaluation.potential_score} className="h-2" />
             </div>
           </div>
 
           {/* Strengths */}
           {evaluation.strengths && evaluation.strengths.length > 0 && (
             <div>
-              <p className="text-xs text-muted-foreground mb-2">Pontos Fortes</p>
+              <p className="text-xs text-muted-foreground mb-2">Pontos fortes</p>
               <div className="flex flex-wrap gap-1">
                 {evaluation.strengths.map((s, i) => (
                   <Badge key={i} variant="secondary" className="text-xs">
@@ -147,7 +149,7 @@ export function MyNineBoxWidget() {
           {/* Development Areas */}
           {evaluation.development_areas && evaluation.development_areas.length > 0 && (
             <div>
-              <p className="text-xs text-muted-foreground mb-2">Áreas de Desenvolvimento</p>
+              <p className="text-xs text-muted-foreground mb-2">Áreas de desenvolvimento</p>
               <div className="flex flex-wrap gap-1">
                 {evaluation.development_areas.map((s, i) => (
                   <Badge key={i} variant="outline" className="text-xs">

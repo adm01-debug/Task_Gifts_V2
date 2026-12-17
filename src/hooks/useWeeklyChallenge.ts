@@ -2,9 +2,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "./useAuth";
 import { weeklyChallengesService, WeeklyChallenge } from "@/services/weeklyChallengesService";
 import { supabase } from "@/integrations/supabase/client";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { profilesService } from "@/services/profilesService";
 import { notificationsService } from "@/services/notificationsService";
+import { diaLocal } from "@/lib/diaLocal";
 
 interface ChallengeWithProfiles extends WeeklyChallenge {
   challengerProfile: {
@@ -42,81 +43,49 @@ export function useWeeklyChallenge() {
     queryFn: async (): Promise<ChallengeWithProfiles | null> => {
       if (!user?.id) return null;
 
-      let currentChallenge = await weeklyChallengesService.getCurrentChallenge(user.id);
+      // O servidor cria (ou devolve) o duelo da semana: ele escolhe o oponente
+      // mais proximo em XP e grava o XP inicial.
+      const started = await weeklyChallengesService
+        .startChallenge()
+        .catch((error: unknown) => {
+          const mensagem = String((error as Error)?.message ?? error);
+          // Sem oponente nesta semana o duelo simplesmente nao acontece.
+          if (mensagem.includes("sem oponente")) return null;
+          throw error;
+        });
 
-      // If no challenge exists, create one automatically
-      if (!currentChallenge) {
-        const userProfile = await profilesService.getById(user.id);
-        if (!userProfile) return null;
+      if (!started) return null;
 
-        // Find opponent
-        const { data: profiles } = await supabase
-          .from("profiles")
-          .select("id, xp")
-          .order("xp", { ascending: false });
+      const currentChallenge = started.challenge;
 
-        if (!profiles || profiles.length < 2) return null;
-
-        const userRank = profiles.findIndex((p) => p.id === user.id) + 1;
-        const opponent = await weeklyChallengesService.findOpponent(user.id, userRank);
-
-        if (!opponent) return null;
-
-        currentChallenge = await weeklyChallengesService.createChallenge(
-          user.id,
-          opponent.id,
-          userProfile.xp,
-          opponent.xp
-        );
-
-        // Notify both users
+      if (started.created) {
         await notificationsService.create({
           user_id: user.id,
           type: "challenge",
-          title: "🎯 Novo Desafio Semanal!",
+          title: "🎯 novo desafio semanal!",
           message: "Um novo desafio semanal começou! Ganhe mais XP que seu oponente para vencer.",
+          data: { challenge_id: currentChallenge.id },
         });
 
-        await notificationsService.create({
-          user_id: opponent.id,
-          type: "challenge",
-          title: "🎯 Novo Desafio Semanal!",
-          message: "Você foi desafiado! Ganhe mais XP que seu oponente para vencer.",
-        });
+        // A RLS de notifications so aceita INSERT com user_id = auth.uid() (ou admin);
+        // recusa do aviso ao oponente nao pode derrubar o desafio.
+        try {
+          await notificationsService.create({
+            user_id: currentChallenge.opponent_id,
+            type: "challenge",
+            title: "🎯 novo desafio semanal!",
+            message: "Você foi desafiado! Ganhe mais XP que seu oponente para vencer.",
+            data: { challenge_id: currentChallenge.id },
+          });
+        } catch (error) {
+          console.warn("aviso do desafio semanal nao entregue ao oponente", error);
+        }
       }
 
-      // Fetch profiles for both users
       const [challengerProfile, opponentProfile] = await Promise.all([
         profilesService.getById(currentChallenge.challenger_id),
         profilesService.getById(currentChallenge.opponent_id),
       ]);
-
-      // Calculate current XP gained
-      if (challengerProfile && opponentProfile) {
-        const challengerXpGained = Math.max(0, challengerProfile.xp - currentChallenge.challenger_xp_start);
-        const opponentXpGained = Math.max(0, opponentProfile.xp - currentChallenge.opponent_xp_start);
-
-        // Update XP gained in database if changed
-        if (challengerXpGained !== currentChallenge.challenger_xp_gained) {
-          await weeklyChallengesService.updateXpGained(
-            currentChallenge.id,
-            currentChallenge.challenger_id,
-            true,
-            challengerXpGained
-          );
-          currentChallenge.challenger_xp_gained = challengerXpGained;
-        }
-
-        if (opponentXpGained !== currentChallenge.opponent_xp_gained) {
-          await weeklyChallengesService.updateXpGained(
-            currentChallenge.id,
-            currentChallenge.opponent_id,
-            false,
-            opponentXpGained
-          );
-          currentChallenge.opponent_xp_gained = opponentXpGained;
-        }
-      }
 
       return {
         ...currentChallenge,
@@ -126,7 +95,6 @@ export function useWeeklyChallenge() {
     },
     enabled: !!user?.id,
     staleTime: 30000,
-    refetchInterval: 60000,
   });
 
   // Subscribe to realtime updates
@@ -166,59 +134,53 @@ export function useWeeklyChallenge() {
     };
   }, [user?.id, queryClient]);
 
-  // Check for challenge completion and victory
+  // Apuracao do duelo vencido: calculo, vencedor e premio sao do servidor.
+  const apurados = useRef<Set<string>>(new Set());
+
   useEffect(() => {
     if (!challenge || !user?.id) return;
+    if (challenge.status !== "active") return;
+    if (!(diaLocal(new Date()) > challenge.week_end)) return;
 
-    const weekEnd = new Date(challenge.week_end);
-    const now = new Date();
-    
-    // Check if challenge week has ended and hasn't been processed
-    if (now > weekEnd && challenge.status === "active") {
-      const isChallenger = user.id === challenge.challenger_id;
-      const myXpGained = isChallenger ? challenge.challenger_xp_gained : challenge.opponent_xp_gained;
-      const opponentXpGained = isChallenger ? challenge.opponent_xp_gained : challenge.challenger_xp_gained;
-      const opponentProfile = isChallenger ? challenge.opponentProfile : challenge.challengerProfile;
+    const isChallenger = user.id === challenge.challenger_id;
+    const isOpponent = user.id === challenge.opponent_id;
+    if (!isChallenger && !isOpponent) return;
+    if (apurados.current.has(challenge.id)) return;
+    apurados.current.add(challenge.id);
 
-      // Determine winner
-      const iWon = myXpGained > opponentXpGained;
-      const winnerId = myXpGained > opponentXpGained 
-        ? (isChallenger ? challenge.challenger_id : challenge.opponent_id)
-        : myXpGained < opponentXpGained
-        ? (isChallenger ? challenge.opponent_id : challenge.challenger_id)
-        : null; // Tie
+    weeklyChallengesService
+      .settleChallenge(challenge.id)
+      .then((result) => {
+        if (result.winner_id !== user.id) return;
 
-      // Complete the challenge
-      weeklyChallengesService.completeChallenge(challenge.id, winnerId);
-
-      // Show victory celebration if user won
-      if (iWon) {
         const victoryKey = `victory-shown-${challenge.id}`;
-        if (!localStorage.getItem(victoryKey)) {
-          setVictoryData({
-            opponentName: opponentProfile?.display_name || "Oponente",
-            xpGained: myXpGained,
-            opponentXpGained: opponentXpGained,
-            xpReward: challenge.xp_reward,
-            coinReward: challenge.coin_reward,
-          });
-          setShowVictory(true);
-          localStorage.setItem(victoryKey, "true");
+        if (localStorage.getItem(victoryKey)) return;
 
-          // Award rewards
-          profilesService.addXp(user.id, challenge.xp_reward, "weekly_challenge_victory");
-          profilesService.addCoins(user.id, challenge.coin_reward);
+        const opponentProfile = isChallenger
+          ? challenge.opponentProfile
+          : challenge.challengerProfile;
 
-          // Send notification
-          notificationsService.create({
-            user_id: user.id,
-            type: "victory",
-            title: "🏆 Desafio Semanal Vencido!",
-            message: `Você venceu ${opponentProfile?.display_name || "seu oponente"} e ganhou ${challenge.xp_reward} XP e ${challenge.coin_reward} moedas!`,
-          });
-        }
-      }
-    }
+        setVictoryData({
+          opponentName: opponentProfile?.display_name || "Oponente",
+          xpGained: isChallenger ? result.challenger_xp_gained : result.opponent_xp_gained,
+          opponentXpGained: isChallenger ? result.opponent_xp_gained : result.challenger_xp_gained,
+          xpReward: challenge.xp_reward,
+          coinReward: challenge.coin_reward,
+        });
+        setShowVictory(true);
+        localStorage.setItem(victoryKey, "true");
+
+        notificationsService.create({
+          user_id: user.id,
+          type: "victory",
+          title: "🏆 desafio semanal vencido!",
+          message: `Você venceu ${opponentProfile?.display_name || "seu oponente"} e ganhou ${challenge.xp_reward} XP e ${challenge.coin_reward} moedas!`,
+          data: { challenge_id: challenge.id },
+        });
+      })
+      .catch((error) => {
+        console.warn("apuracao do desafio semanal nao concluida", error);
+      });
   }, [challenge, user?.id]);
 
   const closeVictory = useCallback(() => {

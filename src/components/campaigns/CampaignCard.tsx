@@ -17,8 +17,8 @@ interface CampaignCardProps {
 const STATUS_STYLES: Record<SalesCampaign["status"], string> = {
   draft: "bg-muted text-muted-foreground",
   active: "bg-primary/15 text-primary border border-primary/30",
-  paused: "bg-yellow-500/15 text-yellow-600 border border-yellow-500/30",
-  completed: "bg-green-500/15 text-green-600 border border-green-500/30",
+  paused: "bg-warning/10 text-warning-strong border border-warning/40",
+  completed: "bg-success/10 text-success border border-success/40",
   cancelled: "bg-destructive/15 text-destructive border border-destructive/30",
 };
 
@@ -58,7 +58,7 @@ export function CampaignCard({ campaign, className }: CampaignCardProps) {
                 <div className="flex items-center gap-2">
                   <h3 className="text-lg font-bold text-foreground truncate">{campaign.name}</h3>
                   {isNew && (
-                    <Badge className="shrink-0 bg-primary text-primary-foreground gap-1 animate-pulse">
+                    <Badge className="shrink-0 bg-primary text-primary-foreground dark:text-background gap-1 animate-pulse">
                       <Sparkles className="h-3 w-3" /> Nova
                     </Badge>
                   )}
@@ -97,7 +97,8 @@ export function CampaignCard({ campaign, className }: CampaignCardProps) {
                 <span className="text-muted-foreground">Progresso global</span>
                 <span className="font-semibold text-foreground">{pct}%</span>
               </div>
-              <Progress value={pct} className="h-2" />
+              <Progress
+            aria-label="Progresso global da campanha" value={pct} className="h-2" />
             </div>
           </div>
         </Card>

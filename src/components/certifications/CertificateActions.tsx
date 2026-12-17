@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { Download, Link2, Loader2, Check } from "lucide-react";
+import { Download, Link2, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/components/ui/sonner";
 import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useOrganization } from "@/hooks/useOrganization";
 import { buildVerificationUrl, downloadCertificatePdf } from "@/lib/certificatePdf";
 import type { UserCertification } from "@/services/certificationsService";
 import { logger } from "@/services/loggingService";
+import { Spinner } from "@/components/ui/spinner";
 
 export interface CertificateActionsProps {
   userCert: UserCertification;
@@ -17,7 +18,6 @@ export interface CertificateActionsProps {
  * e cópia do link público de validação.
  */
 export function CertificateActions({ userCert }: CertificateActionsProps) {
-  const { toast } = useToast();
   const { data: profile } = useCurrentProfile();
   const { data: organization } = useOrganization();
   const [isGenerating, setIsGenerating] = useState(false);
@@ -44,7 +44,7 @@ export function CertificateActions({ userCert }: CertificateActionsProps) {
       logger.error("Falha ao gerar PDF do certificado", "CertificateActions", err);
       toast({
         title: "Não foi possível gerar o PDF",
-        description: "Tente novamente em instantes.",
+        description: "Tentar novamente em instantes.",
         variant: "destructive",
       });
     } finally {
@@ -68,11 +68,11 @@ export function CertificateActions({ userCert }: CertificateActionsProps) {
     <div className="mt-3 flex flex-wrap items-center gap-2">
       <Button size="sm" variant="secondary" onClick={handleDownload} disabled={isGenerating}>
         {isGenerating ? (
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+          <Spinner className="h-4 w-4" aria-hidden="true" />
         ) : (
           <Download className="mr-2 h-4 w-4" aria-hidden="true" />
         )}
-        {isGenerating ? "Gerando..." : "Baixar PDF"}
+        {isGenerating ? "Gerando…" : "Baixar PDF"}
       </Button>
       <Button size="sm" variant="ghost" onClick={handleCopy} aria-label="Copiar link de verificação">
         {copied ? (

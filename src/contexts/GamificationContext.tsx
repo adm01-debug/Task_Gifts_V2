@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, ReactNode, useEffect } from "react";
+import { createContext, useContext, useState, useCallback, ReactNode, useMemo } from "react";
 import { LevelUpCelebration } from "@/components/ui/level-up-celebration";
 import { gamifiedToast } from "@/components/ui/gamified-toast";
 
@@ -100,33 +100,24 @@ export function GamificationProvider({ children }: GamificationProviderProps) {
     gamifiedToast.streak(days);
   }, []);
 
-  const value: GamificationContextType = {
-    celebrateLevelUp,
-    toast: gamifiedToast,
-    rewardXP,
-    rewardCoins,
-    unlockAchievement,
-    completeQuest,
-    updateStreak,
-  };
-
-  // Expose methods for service layer usage
-  useEffect(() => {
-    (window as any).__GAMIFICATION_CONTEXT__ = {
+  const value: GamificationContextType = useMemo(
+    () => ({
+      celebrateLevelUp,
+      toast: gamifiedToast,
       rewardXP,
       rewardCoins,
       unlockAchievement,
       completeQuest,
       updateStreak,
-      celebrateLevelUp
-    };
-  }, [rewardXP, rewardCoins, unlockAchievement, completeQuest, updateStreak, celebrateLevelUp]);
+    }),
+    [celebrateLevelUp, gamifiedToast, rewardXP, rewardCoins, unlockAchievement, completeQuest, updateStreak]
+  );
 
   return (
     <GamificationContext.Provider value={value}>
       {children}
       
-      {/* Level Up Celebration Modal */}
+      {/* Level up Celebration Modal */}
       <LevelUpCelebration
         isOpen={levelUpState.isOpen}
         onClose={closeLevelUp}

@@ -29,15 +29,15 @@ export interface NineBoxDistribution {
 }
 
 export const BOX_LABELS: Record<number, { name: string; color: string; description: string }> = {
-  1: { name: "Iceberg", color: "bg-red-500", description: "Baixo Desempenho / Baixo Potencial" },
-  2: { name: "Dilema", color: "bg-orange-400", description: "Médio Desempenho / Baixo Potencial" },
-  3: { name: "Profissional de Confiança", color: "bg-yellow-500", description: "Alto Desempenho / Baixo Potencial" },
-  4: { name: "Enigma", color: "bg-orange-500", description: "Baixo Desempenho / Médio Potencial" },
-  5: { name: "Mantenedor", color: "bg-blue-400", description: "Médio Desempenho / Médio Potencial" },
-  6: { name: "Forte Desempenho", color: "bg-green-400", description: "Alto Desempenho / Médio Potencial" },
-  7: { name: "Diamante Bruto", color: "bg-purple-400", description: "Baixo Desempenho / Alto Potencial" },
-  8: { name: "Futuro Líder", color: "bg-emerald-500", description: "Médio Desempenho / Alto Potencial" },
-  9: { name: "Estrela", color: "bg-amber-400", description: "Alto Desempenho / Alto Potencial" },
+  1: { name: "Iceberg", color: "bg-destructive/10", description: "Baixo desempenho / baixo potencial" },
+  2: { name: "Dilema", color: "bg-warning/10", description: "Médio desempenho / baixo potencial" },
+  3: { name: "Profissional de Confiança", color: "bg-warning/10", description: "Alto desempenho / baixo potencial" },
+  4: { name: "Enigma", color: "bg-warning/10", description: "Baixo desempenho / médio potencial" },
+  5: { name: "Mantenedor", color: "bg-blue-400", description: "Médio desempenho / médio potencial" },
+  6: { name: "Forte Desempenho", color: "bg-success/10", description: "Alto desempenho / médio potencial" },
+  7: { name: "Diamante Bruto", color: "bg-purple-400", description: "Baixo desempenho / alto potencial" },
+  8: { name: "Futuro Líder", color: "bg-success/10", description: "Médio desempenho / alto potencial" },
+  9: { name: "Estrela", color: "bg-warning/10", description: "Alto desempenho / alto potencial" },
 };
 
 export const nineBoxService = {
@@ -46,6 +46,17 @@ export const nineBoxService = {
       .from("nine_box_evaluations")
       .select("*")
       .order("created_at", { ascending: false });
+
+    if (departmentId) {
+      const { data: equipe, error: erroEquipe } = await supabase
+        .from("team_members")
+        .select("user_id")
+        .eq("department_id", departmentId);
+      if (erroEquipe) throw erroEquipe;
+      const ids = (equipe ?? []).map((m) => (m as { user_id: string }).user_id);
+      if (ids.length === 0) return [];
+      query = query.in("user_id", ids);
+    }
 
     if (period) {
       query = query.eq("evaluation_period", period);
@@ -113,6 +124,18 @@ export const nineBoxService = {
 
     if (error) throw error;
     return data as unknown as NineBoxDistribution;
+  },
+
+  /** Avaliacoes mais recentes em posicoes de baixo desempenho (boxes 1 e 4). */
+  async getLowPerformanceEvaluations() {
+    const { data, error } = await supabase
+      .from("nine_box_evaluations")
+      .select("id, user_id, box_position, performance_score, potential_score, created_at")
+      .in("box_position", [1, 4])
+      .order("created_at", { ascending: false })
+      .limit(10);
+    if (error) throw error;
+    return data ?? [];
   },
 
   async getAvailablePeriods() {

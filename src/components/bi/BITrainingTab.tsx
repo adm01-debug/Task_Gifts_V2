@@ -34,13 +34,13 @@ export function BITrainingTab({ completionTrend, metrics }: BITrainingTabProps) 
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BookOpen className="h-5 w-5 text-primary" />
-              Taxa de Conclusão
+              Taxa de conclusão
             </CardTitle>
             <CardDescription>Evolução mensal de treinamentos</CardDescription>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={completionTrend || []}>
+              <LineChart accessibilityLayer data={completionTrend || []}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                 <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
                 <YAxis stroke="hsl(var(--muted-foreground))" />
@@ -59,37 +59,40 @@ export function BITrainingTab({ completionTrend, metrics }: BITrainingTabProps) 
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <GraduationCap className="h-5 w-5 text-chart-2" />
-              Métricas de Treinamento
+              Métricas de treinamento
             </CardTitle>
             <CardDescription>Indicadores de aprendizagem</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-sm text-muted-foreground">Trilhas Concluídas</span>
+                <span className="text-sm text-muted-foreground">Trilhas concluídas</span>
                 <span className="font-bold">{metrics?.completedTrails || 0}</span>
               </div>
-              <Progress value={(metrics?.trainingCompletionRate || 0)} className="h-2" />
+              <Progress
+            aria-label="Progresso: Trilhas concluídas" value={(metrics?.trainingCompletionRate || 0)} className="h-2" />
             </div>
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-sm text-muted-foreground">Matrículas Totais</span>
+                <span className="text-sm text-muted-foreground">Matrículas totais</span>
                 <span className="font-bold">{metrics?.totalEnrollments || 0}</span>
               </div>
-              <Progress value={Math.min(100, ((metrics?.totalEnrollments || 0) / (metrics?.totalUsers || 1)) * 100)} className="h-2" />
+              <Progress
+            aria-label="Progresso: Matrículas totais" value={Math.min(100, ((metrics?.totalEnrollments || 0) / (metrics?.totalUsers || 1)) * 100)} className="h-2" />
             </div>
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-sm text-muted-foreground">Horas Médias de Treino</span>
+                <span className="text-sm text-muted-foreground">Horas médias de treino</span>
                 <span className="font-bold">{(metrics?.avgTrainingHours || 0).toFixed(1)}h</span>
               </div>
-              <Progress value={Math.min(100, ((metrics?.avgTrainingHours || 0) / 20) * 100)} className="h-2" />
+              <Progress
+            aria-label="Progresso: Horas médias de treino" value={Math.min(100, ((metrics?.avgTrainingHours || 0) / 20) * 100)} className="h-2" />
             </div>
             <div className="pt-4 border-t border-border">
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center p-3 bg-muted/50 rounded-lg">
                   <p className="text-2xl font-bold text-primary">{metrics?.totalQuestsCompleted || 0}</p>
-                  <p className="text-xs text-muted-foreground">Quests Feitas</p>
+                  <p className="text-xs text-muted-foreground">Quests feitas</p>
                 </div>
                 <div className="text-center p-3 bg-muted/50 rounded-lg">
                   <p className="text-2xl font-bold text-chart-2">

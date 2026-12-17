@@ -197,16 +197,16 @@ export default function LightningQuizPage() {
 
   return (
     <PageShell
-      title="Verdadeiro ou Falso Relâmpago"
+      title="Verdadeiro ou falso relâmpago"
       subtitle="60 segundos, 10 afirmações. Responda rápido, acerte em sequência e leve moedas e XP."
       icon={<Zap className="h-5 w-5" aria-hidden />}
     >
       <SEOHead
-        title="Verdadeiro ou Falso Relâmpago | Task Gifts"
+        title="Verdadeiro ou falso relâmpago | task gifts"
         description="Desafio relâmpago de 60 segundos com afirmações sobre cultura, segurança e processos."
       />
 
-      <SectionErrorBoundary sectionName="Verdadeiro ou Falso Relâmpago">
+      <SectionErrorBoundary sectionName="Verdadeiro ou falso relâmpago">
         <div className="space-y-6">
           {phase === "idle" && (
             <Card className="border-border/60 bg-card/70 backdrop-blur">

@@ -43,7 +43,7 @@ export function QuestStepEditor({ steps, onStepsChange }: QuestStepEditorProps) 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <Label className="text-base font-semibold">Etapas da Trilha</Label>
+        <span className="text-base font-semibold">Etapas da trilha</span>
         <Button
           type="button"
           variant="outline"
@@ -52,7 +52,7 @@ export function QuestStepEditor({ steps, onStepsChange }: QuestStepEditorProps) 
           className="gap-2"
         >
           <Plus className="h-4 w-4" />
-          Adicionar Etapa
+          Adicionar etapa
         </Button>
       </div>
 
@@ -73,7 +73,7 @@ export function QuestStepEditor({ steps, onStepsChange }: QuestStepEditorProps) 
           </p>
           <Button type="button" variant="default" onClick={addStep} className="gap-2">
             <Plus className="h-4 w-4" />
-            Criar Primeira Etapa
+            Criar primeira etapa
           </Button>
         </motion.div>
       ) : (
@@ -145,7 +145,7 @@ export function QuestStepEditor({ steps, onStepsChange }: QuestStepEditorProps) 
                     variant="ghost"
                     size="icon"
                     onClick={() => removeStep(step.id)}
-                    className="shrink-0 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100"
+                    className="shrink-0 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"
                     aria-label="Remover etapa"
                   >
                     <Trash2 className="h-4 w-4" />

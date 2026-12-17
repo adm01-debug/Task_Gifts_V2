@@ -50,10 +50,11 @@ export function DepartmentFormDialog({ open, onOpenChange, editingDept, formData
           <div className="space-y-2"><Label htmlFor="name">Nome</Label><Input id="name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Ex: Comercial" /></div>
           <div className="space-y-2"><Label htmlFor="description">Descrição (opcional)</Label><Textarea id="description" value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} placeholder="Descrição do departamento..." rows={2} /></div>
           <div className="space-y-2">
-            <Label className="flex items-center gap-2"><Palette className="w-4 h-4" />Cor</Label>
+            <span className="flex items-center gap-2 text-sm font-medium leading-none"><Palette className="w-4 h-4" />Cor</span>
             <div className="flex flex-wrap gap-2">
               {PRESET_COLORS.map((color) => (
                 <button key={color} type="button" onClick={() => setFormData({ ...formData, color })}
+                  aria-label={`Cor ${color}`} aria-pressed={formData.color === color}
                   className={`w-8 h-8 rounded-lg border-2 transition-all ${formData.color === color ? "border-foreground scale-110" : "border-transparent hover:scale-105"}`}
                   style={{ backgroundColor: color }} />
               ))}
@@ -62,7 +63,7 @@ export function DepartmentFormDialog({ open, onOpenChange, editingDept, formData
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
-          <Button onClick={onSave} disabled={isSaving}>{isSaving ? "Salvando..." : "Salvar"}</Button>
+          <Button onClick={onSave} disabled={isSaving}>{isSaving ? "Salvando…" : "Salvar"}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -80,7 +81,7 @@ export function DeleteConfirmDialog({ department, onClose, onDelete }: DeleteCon
     <AlertDialog open={!!department} onOpenChange={onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Excluir Departamento</AlertDialogTitle>
+          <AlertDialogTitle>Excluir departamento</AlertDialogTitle>
           <AlertDialogDescription>Tem certeza que deseja excluir o departamento "{department?.name}"? Todos os membros serão removidos. Esta ação não pode ser desfeita.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -107,14 +108,14 @@ export function AddMemberDialog({ open, onClose, selectedUserId, setSelectedUser
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Adicionar Membro</DialogTitle>
+          <DialogTitle>Adicionar membro</DialogTitle>
           <DialogDescription>Selecione um usuário para adicionar ao departamento</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Usuário</Label>
+            <Label htmlFor="department-dialogs-1">Usuário</Label>
             <Select value={selectedUserId} onValueChange={setSelectedUserId}>
-              <SelectTrigger><SelectValue placeholder="Selecione um usuário..." /></SelectTrigger>
+              <SelectTrigger id="department-dialogs-1"><SelectValue placeholder="Selecione um usuário..." /></SelectTrigger>
               <SelectContent>
                 {availableUsers.map((user) => (
                   <SelectItem key={user.id} value={user.id}><span>{user.display_name || user.email}</span></SelectItem>

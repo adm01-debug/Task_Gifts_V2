@@ -3,6 +3,8 @@ import { logger } from "./loggingService";
 import type { Tables, TablesInsert, TablesUpdate } from "@/integrations/supabase/types";
 import { notificationsService } from "./notificationsService";
 import { auditService } from "./auditService";
+import { leaguesService } from "./leaguesService";
+import { duelsService } from "./duelsService";
 
 export type Profile = Tables<"profiles">;
 export type ProfileInsert = TablesInsert<"profiles">;
@@ -16,6 +18,33 @@ export interface PublicProfile {
 }
 
 /**
+ * Evento de economia que autoriza um crédito.
+ *
+ * O valor NÃO é escolhido pelo cliente: `kind` + `sourceId` identificam o fato
+ * já registrado no banco (conquista desbloqueada, quest concluída, kudos
+ * enviado, check-in pontual...) e a função `economy_reward_source` resolve
+ * quanto creditar. Ver `supabase/migrations/20261230000000_economia_valor_no_servidor.sql`.
+ */
+export interface EconomyEvent {
+  kind:
+    | "achiev"
+    | "seasonal"
+    | "quest"
+    | "mission"
+    | "checkin"
+    | "kudos"
+    | "onboard"
+    | "mentoring"
+    | "trail"
+    | "campaign"
+    | "weekly"
+    | "challenge";
+  sourceId: string;
+  /** Bônus de combo em XP; o banco limita ao valor autorizado do evento. */
+  bonus?: number;
+}
+
+/**
  * Colunas de `profiles` legíveis por qualquer usuário autenticado.
  *
  * CPF, e-mail pessoal, telefone, matrícula e tipo de contrato foram removidos
@@ -24,7 +53,13 @@ export interface PublicProfile {
  * dados sensíveis e a RPC `admin_profile_directory` para fluxos de gestão.
  */
 export const PROFILE_SAFE_COLUMNS =
-  "id, display_name, avatar_url, level, xp, coins, streak, best_streak, quests_completed, status, created_at, updated_at, email, birth_date, hire_date, last_access_at" as const;
+  "id, display_name, avatar_url, level, xp, coins, streak, best_streak, quests_completed, status, created_at, updated_at, birth_date, hire_date, last_access_at" as const;
+
+/**
+ * E-mail e dados pessoais saíram do SELECT de `profiles` para qualquer usuário
+ * autenticado. Fluxos de gestão usam a RPC `admin_profile_directory`; o próprio
+ * usuário usa `getMyPrivate()` (ou `supabase.auth.getUser()`).
+ */
 
 const PUBLIC_PROFILE_COLUMNS = PROFILE_SAFE_COLUMNS;
 
@@ -71,7 +106,15 @@ export const profilesService = {
    },
 
    getAll: async (): Promise<Profile[]> => {
-     const { data, error } = await supabase.from("profiles").select(PUBLIC_PROFILE_COLUMNS).order("xp", { ascending: false });
+     // Anexo B11: sem teto explicito o PostgREST corta em `max-rows` e a lista
+     // chega truncada sem aviso. O teto declarado aqui e o mesmo limite do
+     // servidor, entao o comportamento fica previsivel e documentado.
+     const LIMITE_DE_LISTAGEM = 1000;
+     const { data, error } = await supabase
+       .from("profiles")
+       .select(PUBLIC_PROFILE_COLUMNS)
+       .order("xp", { ascending: false })
+       .limit(LIMITE_DE_LISTAGEM);
      if (error) throw error;
      return (data ?? []) as unknown as Profile[];
    },
@@ -83,8 +126,7 @@ export const profilesService = {
     */
    getMyPrivate: async (): Promise<PrivateProfile | null> => {
      try {
-       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-       const { data, error } = await (supabase as any).rpc("get_my_profile_private");
+       const { data, error } = await supabase.rpc("get_my_profile_private");
        if (error) throw error;
        const rows = (data ?? []) as PrivateProfile[];
        return rows[0] ?? null;
@@ -100,15 +142,15 @@ export const profilesService = {
      return (data ?? []) as unknown as Profile[];
    },
 
-   getTopByLevel: async (limit = 20): Promise<Array<Pick<Profile, "id" | "display_name" | "email" | "level" | "xp">>> => {
+   getTopByLevel: async (limit = 20): Promise<Array<Pick<Profile, "id" | "display_name" | "level" | "xp">>> => {
      try {
        const { data, error } = await supabase
          .from("profiles")
-         .select("id, display_name, email, level, xp")
+         .select("id, display_name, level, xp")
          .order("level", { ascending: false })
          .limit(limit);
        if (error) throw error;
-       return (data ?? []) as Array<Pick<Profile, "id" | "display_name" | "email" | "level" | "xp">>;
+       return (data ?? []) as Array<Pick<Profile, "id" | "display_name" | "level" | "xp">>;
      } catch (error) {
        logger.apiError("getTopByLevel", error, "ProfilesService");
        return [];
@@ -117,75 +159,171 @@ export const profilesService = {
 
   async update(id: string, updates: ProfileUpdate): Promise<Profile> {
     try {
-      const { data, error } = await supabase.from("profiles").update(updates).eq("id", id).select().single();
+      // Etapa 36: UPDATE por id com 0 linhas (registro removido ou RLS
+      // filtrando) virava PGRST116 genérico. maybeSingle + mensagem diz o que
+      // aconteceu.
+      // Le antes para a trilha de auditoria mostrar de/para (getById nunca lanca).
+      const antes = (await this.getById(id)) as unknown as Record<string, unknown> | null;
+      const { data, error } = await supabase.from("profiles").update(updates).eq("id", id).select(PROFILE_SAFE_COLUMNS).maybeSingle();
       if (error) throw error;
-      return data;
+      if (!data) throw new Error("Perfil não encontrado ou sem permissão para alterar.");
+      const depois = data as unknown as Record<string, unknown>;
+      if (antes) {
+        const anterior: Record<string, unknown> = {};
+        const novo: Record<string, unknown> = {};
+        for (const chave of Object.keys(updates)) {
+          if (JSON.stringify(antes[chave]) !== JSON.stringify(depois[chave])) {
+            anterior[chave] = antes[chave] ?? null;
+            novo[chave] = depois[chave] ?? null;
+          }
+        }
+        if (Object.keys(novo).length > 0) {
+          // auditoria nao pode derrubar a edicao do perfil
+          auditService.logProfileUpdate(id, anterior, novo).catch(() => {});
+        }
+      }
+      return data as unknown as Profile;
     } catch (error) {
       logger.apiError("updateProfile", error, "ProfilesService");
       throw error;
     }
   },
 
-  async addXp(id: string, xpAmount: number, source?: string): Promise<{ profile: Profile; leveledUp: boolean; newLevel?: number }> {
-    const profile = await this.getById(id);
-    if (!profile) throw new Error("Profile not found");
+  /**
+   * Soma XP via RPC `add_xp` (SECURITY DEFINER). Preserva o contrato do
+   * hook `useAddXp`: {@link { profile, leveledUp, newLevel }}.
+   *
+   * O valor NAO vem do cliente: `kind`/`sourceId` identificam o evento e o
+   * banco resolve o quanto creditar (20261230000000). `xpAmount` fica apenas
+   * como registro de auditoria/notificacao e nao e enviado ao servidor.
+   *
+   * A RPC devolve `amount` (creditado agora, ja com o bonus de combo do
+   * servidor) e `already` (evento repetido); a UI mostra esses valores em vez
+   * de recalcular o combo no cliente (20261232060000).
+   */
+  async addXp(id: string, _xpAmount: number, source?: string, event?: EconomyEvent): Promise<{ profile: Profile; leveledUp: boolean; newLevel?: number; earned: number; already: boolean }> {
+      // Lê o perfil ANTES da RPC para comparar o nível pré-incremento
+      const oldProfile = await this.getById(id);
+    const { data, error } = await supabase.rpc("add_xp", {
+      p_user_id: id,
+      // "legacy" não existe em economy_reward_source e a RPC recusa a chamada;
+      // "quest" é o kind genérico válido para crédito sem evento explícito.
+      p_kind: event?.kind ?? "quest",
+      p_source_id: event?.sourceId ?? source ?? "sem_evento",
+      p_bonus: event?.bonus ?? 0,
+    });
+    if (error) throw error;
+    const row = (data ?? [])[0] as { id: string; xp: number; level: number; amount?: number; already?: boolean } | undefined;
+    if (!row) throw new Error("Perfil não encontrado.");
 
-    const newXp = profile.xp + xpAmount;
-    const oldLevel = profile.level;
-    const newLevel = Math.floor(newXp / 1000) + 1;
+    const oldLevel = oldProfile?.level ?? row.level;
+    const newLevel = row.level;
     const leveledUp = newLevel > oldLevel;
+    // `amount` vem da RPC (20261232060000). Perfis anteriores a ela devolvem
+    // as colunas antigas, entao o delta de XP continua como reserva.
+    const credited = typeof row.amount === "number" ? row.amount : (row.xp ?? 0) - (oldProfile?.xp ?? 0);
+    const earned = credited > 0 ? credited : 0;
+    const already = row.already === true;
 
-    // Check for XP decay (Issue 15.2 Sugestão 1)
-    // If user hasn't logged in for 3+ days, we might apply a small penalty 
-    // but typically decay is a scheduled task. Here we just log gain.
-
-    const updatedProfile = await this.update(id, { xp: newXp, level: newLevel });
-
-    auditService.logXpGain(id, xpAmount, source || "atividade").catch(() => {});
-    notificationsService.notifyXpGain(id, xpAmount, source || "atividade").catch(() => {});
+    if (earned > 0) {
+      auditService.logXpGain(id, earned, source || "atividade").catch(() => {});
+      notificationsService.notifyXpGain(id, earned, source || "atividade").catch(() => {});
+      // O XP realmente creditado também alimenta o ciclo semanal da liga.
+      // Sem isso `user_leagues.weekly_xp` ficava em 0 e o ranking de ligas
+      // nunca refletia a atividade da semana.
+      leaguesService.addWeeklyXP(id, earned).catch(() => {});
+      // E alimenta o placar dos duelos em andamento do usuário (row.xp é o
+      // total já creditado). Sem isso o duelo ficava 0 × 0 até o encerramento.
+      duelsService.atualizarProgressoDoUsuario(id, row.xp).catch(() => {});
+    }
 
     if (leveledUp) {
       auditService.logLevelUp(id, oldLevel, newLevel).catch(() => {});
       notificationsService.notifyLevelUp(id, newLevel).catch(() => {});
-      
       // Integration with sound effects or celebrations can be triggered in UI
     }
 
-    return { profile: updatedProfile, leveledUp, newLevel: leveledUp ? newLevel : undefined };
+    return { profile: { id: row.id, xp: row.xp, level: row.level } as unknown as Profile, leveledUp, newLevel: leveledUp ? newLevel : undefined, earned, already };
+  },
+  async addCoins(id: string, _coinsAmount: number, event?: EconomyEvent): Promise<Profile> {
+    const { data, error } = await supabase.rpc("add_coins", {
+      p_user_id: id,
+      p_kind: event?.kind ?? "quest",
+      p_source_id: event?.sourceId ?? "sem_evento",
+    });
+    if (error) throw error;
+    const row = (data ?? [])[0] as { id: string; coins: number } | undefined;
+    if (!row) throw new Error("Perfil não encontrado.");
+    return { id: row.id, coins: row.coins } as unknown as Profile;
   },
 
-  async addCoins(id: string, coinsAmount: number): Promise<Profile> {
-    const profile = await this.getById(id);
-    if (!profile) throw new Error("Profile not found");
-    return this.update(id, { coins: profile.coins + coinsAmount });
+  /**
+   * Fecha a quest e credita XP+coins no banco, em um passo atomico
+   * (`complete_quest_assignment`), evitando creditar sem fato previo.
+   */
+  async completeQuestAssignment(assignmentId: string): Promise<{ xp: number; level: number; coins: number; already: boolean }> {
+    const { data, error } = await supabase.rpc("complete_quest_assignment", { p_assignment_id: assignmentId });
+    if (error) throw error;
+    const row = (data ?? [])[0] as { xp: number; level: number; coins: number; already: boolean } | undefined;
+    if (!row) throw new Error("Atribuição não encontrada.");
+    return { xp: row.xp, level: row.level, coins: row.coins, already: row.already };
+  },
+
+  async claimSeasonalReward(challengeId: string): Promise<{ xp: number; level: number; coins: number; already: boolean }> {
+    const { data, error } = await supabase.rpc("claim_seasonal_reward", { p_challenge_id: challengeId });
+    if (error) throw error;
+    const row = (data ?? [])[0] as { xp: number; level: number; coins: number; already: boolean } | undefined;
+    if (!row) throw new Error("Desafio não encontrado.");
+    return { xp: row.xp, level: row.level, coins: row.coins, already: row.already };
+  },
+
+  /**
+   * Rank do usuario na gamificacao inteira.
+   *
+   * Rank = 1 + quantos perfis tem mais XP que o meu, calculado com tres
+   * contagens agregadas no servidor (nenhuma linha de perfil trafega). Empate
+   * divide a posicao, sem depender da ordem de retorno das linhas.
+   */
+  async getRank(id: string): Promise<{ xp: number; rank: number | null; totalUsers: number; percentile: number | null }> {
+    const { data: meuPerfil, error: erroPerfil } = await supabase
+      .from("profiles")
+      .select("xp")
+      .eq("id", id)
+      .single();
+    if (erroPerfil) throw erroPerfil;
+
+    const meuXp = meuPerfil?.xp ?? 0;
+
+    const [acima, total] = await Promise.all([
+      supabase.from("profiles").select("id", { count: "exact", head: true }).gt("xp", meuXp),
+      supabase.from("profiles").select("id", { count: "exact", head: true }),
+    ]);
+    if (acima.error) throw acima.error;
+    if (total.error) throw total.error;
+
+    const totalUsers = total.count ?? 0;
+    const rank = totalUsers > 0 ? (acima.count ?? 0) + 1 : null;
+    const percentile =
+      rank !== null && totalUsers > 0 ? Math.round(((totalUsers - rank) / totalUsers) * 100) : null;
+
+    return { xp: meuXp, rank, totalUsers, percentile };
   },
 
   async incrementStreak(id: string): Promise<Profile> {
-    const profile = await this.getById(id);
-    if (!profile) throw new Error("Profile not found");
+    const { data, error } = await supabase.rpc("increment_streak", { p_user_id: id });
+    if (error) throw error;
+    const row = (data ?? [])[0] as { id: string; streak: number; best_streak: number } | undefined;
+    if (!row) throw new Error("Perfil não encontrado.");
 
-    const now = new Date();
-    const lastAccess = profile.last_access_at ? new Date(profile.last_access_at) : null;
-    
-    let newStreak = profile.streak + 1;
-    
-    // Logic to reset streak if 24h+ gap (simple version)
-    if (lastAccess) {
-      const diffHours = (now.getTime() - lastAccess.getTime()) / (1000 * 60 * 60);
-      if (diffHours > 48) newStreak = 1; // More than 2 days gap
-      else if (diffHours < 12) newStreak = profile.streak; // Same day access
-    }
-
-    const bestStreak = Math.max(profile.best_streak, newStreak);
-    const updatedProfile = await this.update(id, { streak: newStreak, best_streak: bestStreak, last_access_at: now.toISOString() });
-
-    auditService.logStreakUpdate(id, profile.streak, newStreak).catch(() => {});
-    return updatedProfile;
+    auditService.logStreakUpdate(id, Math.max(row.streak - 1, 0), row.streak).catch(() => {});
+    return { id: row.id, streak: row.streak, best_streak: row.best_streak } as unknown as Profile;
   },
 
   async incrementQuestsCompleted(id: string): Promise<Profile> {
-    const profile = await this.getById(id);
-    if (!profile) throw new Error("Profile not found");
-    return this.update(id, { quests_completed: profile.quests_completed + 1 });
+    const { data, error } = await supabase.rpc("increment_quests_completed", { p_user_id: id });
+    if (error) throw error;
+    const row = (data ?? [])[0] as { id: string; quests_completed: number } | undefined;
+    if (!row) throw new Error("Perfil não encontrado.");
+    return { id: row.id, quests_completed: row.quests_completed } as unknown as Profile;
   },
 };

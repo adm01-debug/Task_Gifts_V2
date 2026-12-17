@@ -1,11 +1,10 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { 
-  checkRateLimit, 
-  getRateLimitIdentifier, 
-  createRateLimitResponse,
-  RATE_LIMITS 
+import {
+  aplicarLimiteDeTaxa,
+  RATE_LIMITS
 } from "../_shared/rate-limiter.ts";
+import { fetchComMetrica } from "../_shared/apiMetrics.ts";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
 
 
@@ -33,22 +32,30 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Apply rate limiting (AI function, stricter limits)
-  const identifier = getRateLimitIdentifier(req, "churn-prediction");
-  const rateLimitResult = await checkRateLimit(identifier, RATE_LIMITS.ai);
-  
-  if (!rateLimitResult.allowed) {
-    console.log(`Rate limit exceeded for ${identifier}`);
-    return createRateLimitResponse(rateLimitResult.retryAfter || 60, corsHeaders);
-  }
+  // Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio
+  // grava o evento em rate_limit_logs para o painel do administrador.
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "churn-prediction", corsHeaders, RATE_LIMITS.ai);
+  if (respostaLimite) return respostaLimite;
 
   try {
-    // Verify user JWT
-    await verifyUser(req);
+    // Verify user JWT e restringir a admin/manager (evita leitura de
+    // dados de todos os colaboradores por qualquer usuário autenticado).
+    const authUser = await verifyUser(req);
+    const supabaseUrl0 = Deno.env.get('SUPABASE_URL')!;
+    const supabaseKey0 = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const adminCheck = await createClient(supabaseUrl0, supabaseKey0)
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', authUser.id);
+    const roles = (adminCheck.data ?? []).map((r: { role: string }) => r.role);
+    if (!roles.includes('admin') && !roles.includes('manager')) {
+      return new Response(JSON.stringify({ error: 'Somente admins e gestores podem ver predição de churn' }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 403 });
+    }
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY is not configured');
+    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
+        if (!OPENROUTER_API_KEY) {
+          throw new Error('OPENROUTER_API_KEY is not configured');
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -173,14 +180,14 @@ ${JSON.stringify(userMetrics, null, 2)}
 
 Retorne apenas colaboradores com risco médio ou alto no formato JSON.`;
 
-    const aiResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const aiResponse = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+            Authorization: `Bearer ${OPENROUTER_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: "google/gemini-2.5-flash-lite",
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt }
@@ -251,7 +258,7 @@ Retorne apenas colaboradores com risco médio ou alto no formato JSON.`;
         });
       }
       if (aiResponse.status === 402) {
-        return new Response(JSON.stringify({ error: "Payment required, please add funds to your Lovable AI workspace." }), {
+        return new Response(JSON.stringify({ error: "Payment required, please add funds to your OpenRouter account." }), {
           status: 402,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });

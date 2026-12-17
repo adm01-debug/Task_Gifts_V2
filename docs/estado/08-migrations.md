@@ -3,6 +3,10 @@
 > Documento de detalhe da auditoria de estado — 262 arquivos SQL, inventário por altitude.
 > Evidência em `arquivo:linha`. Correções da Fase D estão em `ESTADO_ATUAL.md` e em `04-dados-e-runtime.md`.
 > Runtime de build/teste = `NAO_VERIFICADO` (node_modules ausente no ambiente da auditoria).
+>
+> **Atualização 25/11/2026 (reconstrução provada):** o inventário acima é o retrato da auditoria (262 arquivos). O repositório já está em **301 migrations** e um `supabase db reset` do zero roda com exit 0; o banco reconstruído tem o mesmo catálogo do vivo (tabelas, colunas, funções, 6 views, RLS em 236 tabelas, 548 policies, grants). A comparação das 548 policies foi feita por hash (`md5` de tabela+nome+comando+perfis+`USING`+`WITH CHECK`) e deu igual dos dois lados, e dos grants de `anon`+`authenticated` sobrou só o que as migrations pendentes revogam no vivo. Única divergência consciente: `external_api_keys.api_secret` deixa de ser `NOT NULL` (ver `20261228160000`), porque a coluna é obrigatória no vivo e nenhuma função a escreve — criar chave de API falhava com *not-null constraint*.
+>
+> **Corpos de função (medido por `md5` de `pg_get_functiondef`, normalizando comentários e espaço):** 285 funções no vivo × 285 no rebuild, 0 só no rebuild, 36 corpos diferentes — 7 mudam apenas o texto das mensagens e 29 mudam lógica. Nos 29 a versão do repositório é a mais nova e é a que o frontend consome (`last_spin`, `days_since_rotation`, `total_damage`, `registration_not_open`), ou seja: **produção está atrás das migrations que ela mesma registra como aplicadas**. A `20261228170000` reemite essas 29 definições exatamente como o rebuild as produz, para convergir o vivo sem tocar em permissão. Detalhe e evidências na PR #172.
 
 ---
 
@@ -32,9 +36,9 @@ Método: extração por `grep`/`perl` sobre o texto das migrations. Tudo abaixo 
 | Objetos distintos com política RLS | **231** | 230 tabelas `public.*` + `storage.objects` |
 | Ocorrências `CREATE [UNIQUE] INDEX` | 276 | grep |
 | **Índices distintos declarados** | **259** | nomes únicos |
-| Ocorrências `cron.schedule` | 23 | grep |
-| **Jobs cron distintos declarados (ativos)** | **22** | 1 das 23 está comentada |
-| Ocorrências `cron.unschedule` | 13 | grep |
+| Ocorrências `cron.schedule` | 44 | grep (3 comentadas) |
+| **Jobs cron distintos declarados** | **40 nomes** | 8 nomes antigos são desagendados por `20261228120000`; 32 ativos em rebuild |
+| Ocorrências `cron.unschedule` | 14 | grep (1 dinâmica, dentro de loop) |
 | Statements `DROP` | 137 | 81 POLICY, 31 TRIGGER, 13 FUNCTION, 13 CONSTRAINT, 9 INDEX, 3 TABLE, 1 VIEW, 1 COLUMN |
 
 Distribuição de migrations por mês (timestamp do nome):
@@ -50,6 +54,35 @@ Distribuição de migrations por mês (timestamp do nome):
 | 2026-08 | 11 |
 
 > 66% de todas as migrations do projeto (172/262) foram criadas em julho/2026 — sinal de um ciclo de retrabalho intenso e concentrado.
+
+**Nota (2026-11-25) — drift de schema fechado:** `20251220144518:355-393` (arquivo já aplicado, alinhado
+ao banco como já se fez com `20261220000000`) passa a versionar as **7** colunas de `public.profiles` que
+só existiam em produção (`status`, `phone`, `personal_email`, `cpf`, `employee_id`, `contract_type`,
+`last_access_at`) mais as CHECKs `profiles_status_check` e `profiles_contract_type_check` — definições
+medidas em `pg_constraint` e tipos/defaults em `information_schema.columns`, na ordem ordinal 15..21 de
+produção (`hire_date`, ordinal 14, já era versionado na mesma migration). Objetos já versionados
+dependiam dessas colunas e quebravam num banco limpo: `20260728184034:2-12` (RPC
+`get_my_profile_private`, `LANGUAGE sql`, validada na criação), `20260728184034:39-43`,
+`20261218000000:211,214` e `20261226200000:41,44-61` (GRANT por coluna em
+`hire_date`/`status`/`last_access_at`) e a matview de `20261228120000`. `sync_department_war_headcount`
+(`20260727230544:549`) só quebrava em runtime — mesmo sintoma, invisível no rebuild. **Não** virou
+arquivo novo com versão retroativa de propósito: o `supabase db push` padrão não aplica migration mais
+antiga que a última do ledger (só com `--include-all`), então um `2025122…` novo travaria todo apply
+seguinte e deixaria o ledger sem a versão. Folding no arquivo aplicado não cria versão, não cria
+pendência e o efeito em produção é nenhum (`ADD COLUMN IF NOT EXISTS` + guarda em `pg_constraint`).
+
+**Nota (2026-11-25) — dois arquivos `.sql` não eram SQL válido:** `20260806141640_user_challenges_insert_policy.sql`
+terminava com `</content>` e `</invoke>` (restos de uma chamada de ferramenta colada dentro do arquivo):
+um rebuild morria no statement 3 com `syntax error at or near "</"`. As duas linhas foram removidas
+(787 → 766 bytes); o SQL de fato era só a policy. Com isso os **296** arquivos de migration passam no
+parser oficial do PostgreSQL (`libpg-query`) sem um único erro de sintaxe.
+
+**O que isso prova e o que não prova:** prova que nenhum arquivo tem SQL inválido. **Não** prova a ordem
+das dependências nem que um banco limpo chega ao fim — `supabase db reset` não roda nesta máquina (sem
+Docker/CLI) e um rebuild ainda falharia por drift fora do escopo desta nota: `20251225230238:59` faz
+`ALTER TABLE public.notification_preferences`, tabela que nenhuma migration cria, e há mais 5 tabelas
+(`CREATE TABLE` inexistente no repo) e 22 colunas ausentes — lista medida na PR #171, seção "Fora do
+escopo". Reconstrução só é considerada provada quando esse drift zerar e houver um `db reset` verde.
 
 Primeira/última migration:
 - `supabase/migrations/20241231000000_saved_filters.sql`
@@ -298,6 +331,8 @@ Primeira/última migration:
 | `role_permissions` | 2 |
 | `lightning_quiz_answers` | 2 |
 | `lightning_quiz_sessions` | 2 |
+
+**`entity_versions` é a única tabela sem uso em runtime** (medido em 2026-12-12 cruzando as 243 tabelas de `public` com os tokens de `src/`, `supabase/functions` e com os corpos de funções, políticas, triggers e views de produção): 0 linhas, policies de INSERT/SELECT ativas, nenhum produtor e nenhum leitor — o versionamento genérico de entidades da `20241231000001_entity_versions.sql` nunca foi adotado por nenhuma tela. Mantida: apagá-la não gera valor e ela é a base de qualquer histórico de entidade futuro.
 
 ---
 
@@ -720,6 +755,38 @@ Nota: `profiles_public` foi criada e imediatamente recriada com 29 segundos de d
 
 ## Jobs cron declarados no repo
 
+**Nota (2026-11-25):** a tabela abaixo é o retrato da maior migration da época. A paridade com
+produção — 34 jobs ativos medidos em `cron.job` — foi fechada por
+`20261228120000_cron_jobs_e_leaderboard_cache.sql`, que declara os 15 jobs que faltavam
+(`auto-promote-webhook-secrets`, `boss-win-rate-critical-alerts`, `check-overdue-postmortems`,
+`cleanup-expired-challenges`, `cleanup-idempotency-keys`, `cleanup-job-run-details-7d`,
+`cleanup-old-security-logs`, `cleanup-query-telemetry`, `cleanup-webhook-logs`,
+`close-expired-campaigns`, `exec-monthly-report-generation`, `refresh-leaderboard-cache`,
+`sla-breach-weekly-check`, `update-certification-statuses`, `weekly-analyze`) e desagenda os 8
+nomes substituídos (`daily-cleanup-idempotency`, `daily-cleanup-security-logs-90d`,
+`weekly-cleanup-expired-challenges`, `close-expired-sales-campaigns`,
+`postmortem_overdue_daily_check`, `auto-promote-expired-webhook-secrets`,
+`exec_monthly_report_generation`, `sla_breach_weekly_check`). Os jobs internos
+`burn-rate-monitor-5min` e `error-budget-monitor-daily` continuam vindo de
+`20261224110000_cron_internal_jobs_drift.sql`, que os reagenda lendo o `x-internal-secret` de
+`_internal.dispatch_config`.
+
+Num **rebuild limpo** o `cron.job` termina com **32** jobs, não 34, e os três jobs internos que sobram
+seguem com a autenticação antiga: o passo 2 de `20261224110000` (linhas 50-72) semeia `cron_secret`
+copiando o `x-internal-secret` de um dos cinco jobs já agendados, e num banco vazio **nenhum** deles tem
+esse header — as migrations originais (`20260712194718`, `20260712203400`) gravam a anon key de um
+projeto morto. Sem `cron_secret`, o passo 3 (linhas 104-111) emite `RAISE WARNING` e faz `RETURN`:
+**nenhum** dos cinco é reagendado. Por isso faltam `burn-rate-monitor-5min` e
+`error-budget-monitor-daily` (as duas que nunca tiveram migration) e `push-outbox-dispatcher`,
+`security-weekly-digest` e `webhook-health-monitor-every-15min` continuam com a anon key velha. Medido
+no replay de 25/11/2026: `select count(*) from cron.job` = 32.
+
+No banco vivo os cinco jobs já carregam `x-internal-secret`, então o passo 2 encontra a chave, os cinco
+são reagendados e o total fica em **34**. Para um banco novo ficar idêntico, grave `project_url` e
+`cron_secret` (≥32 chars) em `_internal.dispatch_config` e reaplique `20261224110000`; a migration não
+tem como inventar a credencial, e o guard existe justamente para não agendar job que tomaria 401 para
+sempre.
+
 **22 jobs ativos** (nome = 1º argumento de `cron.schedule`), ordenados alfabeticamente:
 
 | # | Nome do job | Arquivo:linha |
@@ -800,20 +867,15 @@ Comando executado sobre todo o repositório:
 grep -rin "update-profile-name-daily\|update_profile_name_daily\|Abner" /home/user/task-gifts-v2
 → 0 resultados
 ```
-Verificação cruzada: os 22 jobs de `cron.schedule` declarados estão listados na seção anterior — nenhum manipula `profiles.display_name`. Nenhuma migration contém a string `Abner` em nenhum lugar do repositório (busca em todos os arquivos, não só `.sql`).
+**Estado em 2026-12-13:** o job **já não está em `cron.job`** e `grep -rin "update-profile-name-daily\|Abner"` no repositório continua em **0 resultados** — o vetor de recorrência está fechado. A correção do dado + `cron.unschedule` defensivo foi versionada e **aplicada em produção em 2026-12-12 (PR #743, merge `7cf87c10`)**: `cron.job` segue em 36 jobs, nenhum casando `%profile%`, e `profiles.display_name` do usuário `69cd2b25…` foi corrigido de `'Abner Pereira 25'` para `'Abner Pereira'`. A migration foi renumerada para `20261258000000` (PR #757) porque colidia com a versão `20261249000000` do #752 — a mesma versão em dois arquivos passa a ser barrada pelo job `quality`.
 
 **Conclusão:** se o job `update-profile-name-daily` existe no banco vivo e renomeia diariamente o perfil de um usuário específico para `'Abner Pereira N'`, ele foi criado **fora do controle de versão** — via SQL Editor do Supabase, via MCP, ou por outro canal. Isto significa que:
 - O banco tem código executando diariamente que **ninguém pode revisar pelo repositório**.
 - Um `supabase db reset` ou reprovisionamento a partir das migrations **não recriaria** esse job — e nem revelaria sua existência.
 - É um job que escreve em `profiles` de forma hardcoded para um único usuário: perfil de comportamento de backdoor/pegadinha, não de feature.
 
-### G2 — Migration concede `admin` + `manager` a um UUID hardcoded, sem qualquer condição
-`supabase/migrations/20260306012145_1621918a-fb50-4f2d-8af2-799429f5c8ea.sql:1-2`
-```sql
-INSERT INTO public.user_roles (user_id, role) VALUES ('2ad6e986-5a6c-4173-8d39-40de4287bba7', 'admin') ON CONFLICT (user_id, role) DO NOTHING;
-INSERT INTO public.user_roles (user_id, role) VALUES ('2ad6e986-5a6c-4173-8d39-40de4287bba7', 'manager') ON CONFLICT (user_id, role) DO NOTHING;
-```
-Migration de 2 linhas, sem comentário, sem verificação de existência do usuário. Escalação de privilégio permanente e versionada para um indivíduo específico. Vale cruzar este UUID com o usuário-alvo do job do achado G1.
+### G2 — ~~Migration concede `admin` + `manager` a um UUID hardcoded, sem qualquer condição~~ — **PARCIALMENTE REFUTADO (revalidado 2026-12-13)**
+`supabase/migrations/20260306012145_1621918a-fb50-4f2d-8af2-799429f5c8ea.sql` **não** é um `INSERT` cego de 2 linhas: hoje a migration está embrulhada em `DO $$ ... $$` e a concessão só acontece **se o usuário existir** (`:6 IF EXISTS (SELECT 1 FROM auth.users WHERE id = '2ad6e986-...')`), com `ON CONFLICT DO NOTHING` (`:7-8`). O que resta é o defeito de origem: um UUID individual recebe `admin`+`manager` por migration versionada, mantendo escalação de privilégio permanente e não auditável. **Não é mais escalação incondicional**; segue como dívida de governança até o papel ser tratado por dado operacional, não por migration.
 
 ### G3 — Senha de usuário admin em texto claro versionada no repositório
 `supabase/migrations/20260306011941_220c1381-806a-40d8-8510-d2558ac0369d.sql:18`
@@ -822,20 +884,18 @@ crypt('QaTest2026!', gen_salt('bf')),
 ```
 O usuário `qa-test@taskgifts.com` recebe role `admin` na linha 33. A migration seguinte (`20260306012041_...sql`) apaga o usuário, mas **a senha continua no histórico git para sempre**. Se o padrão `QaTest2026!` for reutilizado em outras contas, é credencial comprometida.
 
-### G4 — Funções referenciam objetos que não existem no repositório (esquema incompleto/divergente)
-Três referências a objetos nunca criados por nenhuma migration:
+### G4 — Funções referenciam objetos que não existem no repositório (esquema incompleto/divergente) — **REDUZIDO A 1 CASO (revalidado 2026-12-13)**
+Das três tabelas apontadas antes, **duas são falso positivo**: `geo_access_logs` e `geo_blocking_rules` são criadas em `supabase/migrations/20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql` (`CREATE TABLE`), então as `CREATE POLICY`/`REVOKE` posteriores têm alvo legítimo. Resta **uma** referência órfã:
 
 | Objeto ausente | Onde é referenciado | Evidência |
 |---|---|---|
-| tabela `public.security_logs` | `20260520162624_05dce903-e1a2-49e8-93a1-64ec4f6421b4.sql:10` (`DELETE FROM public.security_logs`) | zero `CREATE TABLE ... security_logs` no repo |
-| tabela `geo_access_logs` | `20260306000318_cc14b254-e622-48a0-a219-de592646bf75.sql:20` (`CREATE POLICY ... ON geo_access_logs`) e `20260728190509_...sql:1` (`REVOKE`) | zero `CREATE TABLE` |
-| tabela `geo_blocking_rules` | `CREATE POLICY` sem `CREATE TABLE` correspondente | zero `CREATE TABLE` |
+| tabela `public.security_logs` | `20260520162624_05dce903-e1a2-49e8-93a1-64ec4f6421b4.sql:10` (`DELETE FROM public.security_logs`) | `grep -rn "CREATE TABLE.*security_logs" supabase/migrations` ⇒ **0 resultados** em 350 migrations |
 
 A própria base admite o problema em `supabase/migrations/20260728180424_040c01ed-24d7-4c7e-af93-4ad3cbf536dc.sql:58`:
 ```
 -- 2) Remove a sobrecarga sem argumentos de cleanup_old_security_logs (ambígua e apontando para tabela inexistente)
 ```
-Ou seja: **o repositório sozinho não reconstrói o banco.** Existem objetos no banco vivo (ou esperados por ele) que só existem lá.
+Ou seja: **o repositório sozinho não reconstrói o banco**; `security_logs` (e o `cleanup_old_security_logs` que a usa) só existe no banco vivo.
 
 ### G5 — Migration que limpa artefato nunca criado pelo repo: chave de API `tg_probe`
 `supabase/migrations/20260728205625_eef465d5-b0c9-4c52-81a9-0e870313599d.sql:1` (arquivo de uma linha só)
@@ -844,13 +904,44 @@ DELETE FROM public.external_api_keys WHERE api_key = 'tg_probe';
 ```
 Não existe nenhum `INSERT` de `tg_probe` em nenhuma migration. Alguém criou uma chave de API de teste chamada `tg_probe` **diretamente no banco de produção** e depois versionou apenas a limpeza. É a mesma assinatura de drift do achado G1: escrita direta no banco vivo, repositório usado só para o remendo.
 
-### G6 (adicional) — Nível alto de retrabalho: 137 `DROP` e 5 funções redefinidas 4×
-- 81 `DROP POLICY`, 31 `DROP TRIGGER`, 13 `DROP FUNCTION` em 262 migrations.
-- 5 funções (`answer_lightning_question`, `cleanup_old_security_logs`, `close_expired_sales_campaigns`, `settle_auction`, `unblock_board_players`) foram redefinidas 4 vezes cada; 8 outras 3 vezes; 30 duas vezes.
-- Pares de migrations quase idênticas com minutos de diferença, ex.: `20260728180043_71553ac9-...sql` e `20260728180133_93c53b2d-...sql` (50s de diferença, ambas com `DELETE FROM _unblocked_board_players`); `20260728180424_040c01ed-...sql` e `20260728180730_1d09218b-...sql` (3min, ambas redefinem `cleanup_old_security_logs`); `20260711192623_...sql` e `20260711192652_...sql` (29s, ambas criam a view `profiles_public`).
-- 172 das 262 migrations (66%) são de um único mês (julho/2026).
+### G6 (adicional) — Nível alto de retrabalho: `DROP`s massivos e funções redefinidas 4× — **remedido em 2026-12-13**
+Medição atual sobre **350** migrations (`ls supabase/migrations/*.sql | wc -l`):
+- **833** linhas `DROP POLICY` (em 55 arquivos), **57** `DROP TRIGGER`, **19** `DROP FUNCTION`.
+- **482** comandos `CREATE [OR REPLACE] FUNCTION` para 244 funções distintas.
+- **49** chamadas `cron.schedule` declaradas.
+- 5 funções (`answer_lightning_question`, `cleanup_old_security_logs`, `close_expired_sales_campaigns`, `settle_auction`, `unblock_board_players`) redefinidas 4 vezes cada; 8 outras 3 vezes; 30 duas vezes.
+- Pares de migrations quase idênticas com minutos de diferença, ex.: `20260728180043_71553ac9-...sql` e `20260728180133_93c53b2d-...sql` (50s, ambas `DELETE FROM _unblocked_board_players`); `20260728180424_040c01ed-...sql` e `20260728180730_1d09218b-...sql` (3min, ambas redefinem `cleanup_old_security_logs`); `20260711192623_...sql` e `20260711192652_...sql` (29s, ambas criam a view `profiles_public`).
+- **172 das 350 migrations (49%)** são de um único mês (julho/2026).
 
 Consequência prática: a ordem de aplicação importa muito e o estado final é difícil de prever a partir da leitura estática — o que amplifica o risco dos drifts G1/G4/G5.
+
+---
+
+## Registro de aplicação em produção (2026-12-12)
+
+Cinco migrations de segurança declaradas no repositório foram aplicadas no projeto `eidsaqymojyuhprobfpn` via Management API, uma por vez, com o catálogo conferido depois de cada uma:
+
+| Migration | PR | O que mudou no banco vivo | Conferido |
+|---|---|---|---|
+| `20261249000000_revoga_execute_anon_funcoes_de_sessao.sql` | #752 | `REVOKE EXECUTE FROM anon` em `is_ip_whitelisted`, `is_ip_blocked`, `log_ip_access` e 17 funções de sessão | `pg_proc.proacl` sem `anon` nas funções alvo |
+| `20261258000000_remove_job_fantasma_update_profile_name_daily.sql` | #743 / #757 | `cron.unschedule` defensivo + correção de `profiles.display_name` | 36 jobs, nenhum `%profile%`; `display_name` = `'Abner Pereira'` |
+| `20261250000000_two_factor_no_servidor.sql` | #746 | 5 RPCs `two_factor_*`, helpers `_base32_decode/_totp_code/_totp_validate`, tabela `user_two_factor` | `authenticated` só tem SELECT nas 6 colunas seguras; segredo e códigos de recuperação restritos a `postgres`/`service_role` |
+| `20261255000000_campanha_e_mentoria_no_servidor.sql` | #748 | 6 RPCs de economia/campanha/mentoria + remoção das policies de escrita direta em 3 tabelas | tabelas com SELECT de `authenticated` e sem INSERT/UPDATE/DELETE; `economy_reward_source` só `postgres`/`service_role` |
+| `20261211170000_rbac_set_roles_permissoes_atomico.sql` | #740 | `rbac_set_role_permissions` e `rbac_set_user_roles` (DELETE+INSERT transacional) | ambas com ACL `postgres, authenticated, service_role` — o `anon` concedido pelo `ALTER DEFAULT PRIVILEGES` do Supabase foi revogado na própria migration |
+| `20261259000000_log_ip_access_so_service_role.sql` | #761 | `log_ip_access` sai também de `authenticated` (o #752 havia deixado, supondo `ipWhitelistService.logAccess` usado pela UI — está órfão) | ACL `postgres, service_role` nas 3 funções de IP; `SET LOCAL ROLE authenticated; SELECT log_ip_access(...)` → `42501 permission denied`; `service_role` grava normalmente |
+| `20261261000000_blocklist_aplicada_e_varredura_brute_force.sql` | #785 | `varrer_brute_force_e_bloquear(integer, integer)` + `blocked_ips` passa a valer no gate + cron `varredura-brute-force` (`*/15`, jobid 68) | Provado ao vivo com `BEGIN/ROLLBACK`: 10 falhas de senha → `{bloqueados:1}`, linha em `blocked_ips` (`expires_at` +30 min), `is_ip_blocked` = `true`, `security_alerts.alert_type='ip_blocked'`; segunda execução não duplica (`{bloqueados:0}`). Pós-ROLLBACK: 0 linhas e 0 alertas — nenhum dado de teste ficou. `varrer_brute_force_e_bloquear` = `anon=false auth=false svc=true`. **Efeito no gate provado com dado persistente:** `verify-ip` passou a responder **403** para IP em `blocked_ips` (antes respondia 200 `whitelist_empty`) |
+| `20261263000000_revoga_anon_em_oraculo_e_log_geo.sql` | #784 | `REVOKE EXECUTE FROM anon` em `validate_api_key`, `log_geo_access` e `is_country_allowed` (as três continuavam abertas: a versão original colidia com `20261261000000`, já no ledger, e o migrador pulou o arquivo) | `has_function_privilege('anon', …)` = `false` nas três; `authenticated` = `false`; `service_role` = `true`. Versão `20261263000000` registrada no ledger na mesma transação |
+| `20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql` | #765 (aberta — regra 8) | `rate_limit_regra_efetiva(text)` e `rate_limit_registrar(...)` (`SECURITY DEFINER`, só `service_role`) + 5 regras por função em `rate_limit_rules` | ACL `postgres=X, service_role=X` nas duas funções (sem `anon`/`authenticated`); `rate_limit_regra_efetiva('/functions/ai-coach')` → `AI Coach, 10/min`, `/functions/webhook-dispatcher` → `Edge Functions, 30/min`; `rate_limit_registrar` gravou a linha de verificação em `rate_limit_logs` (`was_blocked = true`, `ip 203.0.113.9`) e ela foi removida depois |
+| `20261271000000_badges_de_trilha_e_temporada.sql` | esta PR (aberta — regra 8) | `_grant_badge_internal` (revogada de `public`) + triggers `badge_hook_trail_enrollments` e `badge_hook_user_seasonal_progress`, que criam a conquista sob demanda a partir de `learning_trails.badge_name`/`seasonal_challenges.badge_name` quando `completed_at` passa de nulo para preenchido | Aplicada em Postgres 17 descartável: trilha com badge gera 1 conquista + 1 vínculo + 1 notificação; trilha sem badge não gera nada; reexecução não duplica; desafio sazonal idem. **NÃO aplicada em produção** (`db-migrate` é `workflow_dispatch`) |
+
+| `20261286000000_motor_de_penalidades.sql` | esta PR (aberta — regra 8) | `penalidade_da_regra(text, integer, integer, uuid)` + `complete_task_score` passa a aplicar as regras ativas de `penalty_rules` (antes decorativas) | Aplicada em Postgres 16 descartável com schema mínimo: sem regra → comportamento antigo (`late` = 25 XP, template intacto); regra `late` 50%+10 → 60 XP; escalonamento ×2 com 2 penalidades anteriores → 240 XP; `rework` 100% → 100 XP; `rejected` caindo em `incomplete` 25%+5 → 30 XP; `profiles` e `task_penalties` batem com cada retorno. **NÃO aplicada em produção** |
+| `20261287000000_penalidade_manual_pelo_gestor.sql` | esta PR (aberta — regra 8) | `apply_task_penalty` reescrita: checagem de `admin`/`manager` no servidor, `applied_by` = `auth.uid()`, bloqueio quando `p_user_id` diverge do dono da tarefa, `GRANT EXECUTE` para `authenticated` | Provado em Postgres descartável: colaborador sem papel → `42501`; gestor → penalidade gravada com `applied_by` correto, `xp 500→490`, `coins 50→45`, `task_scores.xp_penalty +10`; `user_id` divergente → `42501`. **NÃO aplicada em produção** |
+
+**Quirk que vale para toda migration nova de função:** o Supabase concede `EXECUTE` a `anon` por `ALTER DEFAULT PRIVILEGES`. `REVOKE ... FROM PUBLIC` + `GRANT ... TO authenticated` **não** tira o `anon`; é preciso `REVOKE ... FROM anon` explícito. Aconteceu no #752 e no #740, e ambas foram corrigidas antes do merge. Conferir `pg_proc.proacl` depois de aplicar é obrigatório.
+
+**Aplicar por Management API não registra a versão.** `POST /database/query` roda o SQL mas não insere linha em `supabase_migrations.schema_migrations`, ao contrário de `db push`. Depois de aplicar qualquer migration na mão é preciso registrar a versão (`INSERT INTO supabase_migrations.schema_migrations (version, name, statements) ... ON CONFLICT DO NOTHING`), senão o próximo `db push`/ambiente novo trata o arquivo como pendente. Estado conferido em 2026-12-12 (fim do dia): **362 arquivos locais e 362 versões registradas — zero pendentes**. No início daquele dia eram 358/357, com a `20261259000000` faltando; depois entraram as `20261260000000`, `20261261000000`, `20261262000000` e, por último, a `20261263000000`.
+
+**Prosa de verificação em migration precisa estar comentada.** O arquivo `20261259000000` tinha as linhas "APLICADA EM PRODUCAO …", "Verificacao pos-aplicacao …" e "Prova de negacao …" **fora** de comentário — rodar o arquivo num banco novo quebraria com erro de sintaxe na primeira dessas linhas. Corrigido em 2026-12-12 (`-- ` em cada linha). Varredura nas 362 migrations: nenhuma outra tem o problema (checagem: último conteúdo não-comentado termina em `;` ou `$$`).
 
 ---
 

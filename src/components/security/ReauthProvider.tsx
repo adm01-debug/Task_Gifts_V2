@@ -1,4 +1,4 @@
-import { useState, useCallback, createContext, useContext, ReactNode } from "react";
+import { useState, useCallback, createContext, useContext, useMemo, ReactNode } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useTwoFactor } from "@/hooks/useTwoFactor";
@@ -7,9 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Loader2, Shield, Lock, AlertTriangle } from "lucide-react";
+import { Shield, Lock, AlertTriangle } from "lucide-react";
 import { logger } from "@/services/loggingService";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 interface ReauthContextType {
   requireReauth: (action: string, onSuccess: () => void | Promise<void>) => void;
@@ -18,12 +19,42 @@ interface ReauthContextType {
 
 const ReauthContext = createContext<ReauthContextType | undefined>(undefined);
 
+/**
+ * Sem o provider montado, a acao nao pode ficar sem saida (o botao
+ * "desativar" simplesmente nao faria nada): roda direto, como antes.
+ */
+const SEM_PROVIDER: ReauthContextType = {
+  requireReauth: (_action, onSuccess) => {
+    void onSuccess();
+  },
+  isReauthenticating: false,
+};
+
 export function useReauth() {
-  const context = useContext(ReauthContext);
-  if (!context) {
-    throw new Error("useReauth must be used within a ReauthProvider");
+  return useContext(ReauthContext) ?? SEM_PROVIDER;
+}
+
+/** Quanto tempo a identidade confirmada vale antes de pedir senha de novo. */
+export const JANELA_REAUTH_MS = 5 * 60 * 1000;
+
+/** Chave por acao: confirmar o 2FA nao libera excluir uma quest. */
+const chaveDaAcao = (action: string) => `reauth:${action}`;
+
+function lerUltimaConfirmacao(action: string): number {
+  try {
+    const valor = Number(window.sessionStorage.getItem(chaveDaAcao(action)));
+    return Number.isFinite(valor) ? valor : 0;
+  } catch {
+    return 0;
   }
-  return context;
+}
+
+function gravarConfirmacao(action: string) {
+  try {
+    window.sessionStorage.setItem(chaveDaAcao(action), String(Date.now()));
+  } catch {
+    // sessionStorage bloqueado: a janela simplesmente nao vale.
+  }
 }
 
 interface ReauthProviderProps {
@@ -54,6 +85,13 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
   }, []);
 
   const requireReauth = useCallback((actionName: string, onSuccess: () => void | Promise<void>) => {
+    // Janela de cortesia: numa sequencia de acoes sensiveis (ex.: excluir tres
+    // itens) nao pede a senha a cada uma.
+    const desde = lerUltimaConfirmacao(actionName);
+    if (desde && Date.now() - desde < JANELA_REAUTH_MS) {
+      void onSuccess();
+      return;
+    }
     setAction(actionName);
     setPendingCallback(() => onSuccess);
     setIsOpen(true);
@@ -123,6 +161,7 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
       if (pendingCallback) {
         await pendingCallback();
       }
+      if (action) gravarConfirmacao(action);
       toast.success("Ação autorizada com sucesso");
       setIsOpen(false);
       reset();
@@ -138,8 +177,13 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
     reset();
   };
 
+  const valor = useMemo(
+    () => ({ requireReauth, isReauthenticating: isLoading }),
+    [requireReauth, isLoading],
+  );
+
   return (
-    <ReauthContext.Provider value={{ requireReauth, isReauthenticating: isLoading }}>
+    <ReauthContext.Provider value={valor}>
       {children}
       
       <Dialog open={isOpen} onOpenChange={handleClose}>
@@ -147,7 +191,7 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Shield className="w-5 h-5 text-primary" />
-              Confirmação de Segurança
+              Confirmação de segurança
             </DialogTitle>
             <DialogDescription>
               Para {action}, confirme sua identidade.
@@ -165,8 +209,8 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
             {step === "password" ? (
               <div className="space-y-4">
                 <div>
-                  <Label>Senha atual</Label>
-                  <Input
+                  <Label htmlFor="reauth-provider-1">Senha atual</Label>
+                  <Input id="reauth-provider-1"
                     type="password"
                     placeholder="Digite sua senha"
                     value={password}
@@ -190,7 +234,7 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
                     className="flex-1"
                   >
                     {isLoading ? (
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      <Spinner className="w-4 h-4" />
                     ) : (
                       <Lock className="w-4 h-4 mr-2" />
                     )}
@@ -201,8 +245,8 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
             ) : (
               <div className="space-y-4">
                 <div>
-                  <Label>Código 2FA</Label>
-                  <Input
+                  <Label htmlFor="reauth-provider-2">Código 2FA</Label>
+                  <Input id="reauth-provider-2"
                     type="text"
                     placeholder="000000"
                     value={twoFactorCode}
@@ -227,7 +271,7 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
                     className="flex-1"
                   >
                     {isLoading ? (
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      <Spinner className="w-4 h-4" />
                     ) : (
                       <Shield className="w-4 h-4 mr-2" />
                     )}

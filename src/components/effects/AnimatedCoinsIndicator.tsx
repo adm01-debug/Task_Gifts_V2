@@ -6,15 +6,17 @@ import { useSoundEffects } from "@/hooks/useSoundEffects";
 interface AnimatedCoinsIndicatorProps {
   coins: number;
   className?: string;
+  /** Autoriza o componente a tocar som. Padrão false, consistente com AnimatedLevelIndicator. */
+  playSound?: boolean;
 }
 
-export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsIndicatorProps) => {
+export const AnimatedCoinsIndicator = ({ coins, className = "", playSound = false }: AnimatedCoinsIndicatorProps) => {
   const { playCoinsSound, playRichCoinsSound } = useSoundEffects();
   const hasPlayedSound = useRef(false);
 
-  // Play sound on first render
+  // Play sound on first render (only when caller opts-in via playSound)
   useEffect(() => {
-    if (coins >= 100 && !hasPlayedSound.current) {
+    if (playSound && coins >= 100 && !hasPlayedSound.current) {
       hasPlayedSound.current = true;
       // Small delay to let the visual appear first
       const timer = setTimeout(() => {
@@ -26,7 +28,7 @@ export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsI
       }, 300);
       return () => clearTimeout(timer);
     }
-  }, [coins, playCoinsSound, playRichCoinsSound]);
+  }, [playSound, coins, playCoinsSound, playRichCoinsSound]);
 
   if (coins < 100) return null;
 
@@ -82,7 +84,7 @@ export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsI
           }}
         >
           <div
-            className="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shadow-lg"
+            className="w-4 h-4 rounded-full flex items-center justify-center text-caption font-bold shadow-lg"
             style={{
               background: "linear-gradient(135deg, #fcd34d, #f59e0b, #d97706)",
               color: "#7c2d12",
@@ -142,7 +144,7 @@ export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsI
             ease: "easeInOut",
           }}
         >
-          <Coins className="w-5 h-5 text-amber-800 drop-shadow-md" />
+          <Coins className="w-5 h-5 text-medal-ouro-escuro drop-shadow-md" />
         </motion.div>
 
         {/* Sparkles for wealthy users */}
@@ -151,7 +153,7 @@ export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsI
             {[...Array(4)].map((_, i) => (
               <motion.div
                 key={`sparkle-${i}`}
-                className="absolute w-1.5 h-1.5 rounded-full bg-yellow-200"
+                className="absolute w-1.5 h-1.5 rounded-full bg-medal-ouro-claro"
                 style={{
                   left: `${-2 + i * 10}px`,
                   top: `${-2 + (i % 2) * 14}px`,
@@ -203,7 +205,7 @@ export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsI
 
       {/* Coin count badge */}
       <motion.div
-        className="absolute -bottom-1 -left-1 bg-gradient-to-r from-amber-500 to-yellow-500 text-amber-900 text-[8px] font-bold px-1.5 py-0.5 rounded-full shadow-lg"
+        className="absolute -bottom-1 -left-1 bg-gradient-to-r from-warning/10 to-warning/10 text-warning-strong text-caption font-bold px-1.5 py-0.5 rounded-full shadow-lg"
         animate={{
           scale: [1, 1.05, 1],
         }}

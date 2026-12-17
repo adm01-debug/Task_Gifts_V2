@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { seasonalEventsService, SeasonalEvent } from "@/services/seasonalEventsService";
+import { seasonalEventsService } from "@/services/seasonalEventsService";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 
@@ -30,6 +30,8 @@ export function useActiveSeasonalEvents() {
           event: "*",
           schema: "public",
           table: "seasonal_events",
+          // Evento desativado nao muda a lista visivel (etapa 30).
+          filter: "is_active=eq.true",
         },
         () => {
           queryClient.invalidateQueries({ queryKey: seasonalEventsKeys.all });
@@ -100,13 +102,13 @@ export function useClaimSeasonalReward() {
 
   return useMutation({
     mutationFn: (challengeId: string) => {
-      if (!user) throw new Error("User not authenticated");
+      if (!user) throw new Error("Sessão expirada. Entre novamente para continuar.");
       return seasonalEventsService.claimReward(user.id, challengeId);
     },
     onSuccess: (rewards) => {
       toast.success(`Recompensa coletada! +${rewards.xp} XP, +${rewards.coins} moedas`);
       queryClient.invalidateQueries({ queryKey: seasonalEventsKeys.all });
-      queryClient.invalidateQueries({ queryKey: ["profile"] });
+      queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
     onError: () => {
       toast.error("Erro ao coletar recompensa");

@@ -29,8 +29,8 @@ import {
 import { type AppRole } from "@/hooks/useRBAC";
 
 export const roleConfig: Record<AppRole, { label: string; color: string; icon: React.ElementType }> = {
-  admin: { label: "Admin", color: "bg-red-500/20 text-red-500", icon: Shield },
-  manager: { label: "Gestor", color: "bg-amber-500/20 text-amber-500", icon: UserCog },
+  admin: { label: "Admin", color: "bg-destructive/10 text-destructive", icon: Shield },
+  manager: { label: "Gestor", color: "bg-warning/10 text-warning-strong", icon: UserCog },
   employee: { label: "Colaborador", color: "bg-blue-500/20 text-blue-500", icon: User },
 };
 
@@ -40,13 +40,13 @@ function RoleSelectContent() {
     <SelectContent>
       <SelectItem value="admin">
         <div className="flex items-center gap-2">
-          <Shield className="w-4 h-4 text-red-500" />
+          <Shield className="w-4 h-4 text-destructive" />
           Admin
         </div>
       </SelectItem>
       <SelectItem value="manager">
         <div className="flex items-center gap-2">
-          <UserCog className="w-4 h-4 text-amber-500" />
+          <UserCog className="w-4 h-4 text-warning-strong" />
           Gestor
         </div>
       </SelectItem>
@@ -75,14 +75,14 @@ export function AssignRoleDialog({ open, onClose, selectedRole, onRoleChange, on
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Atribuir Role</DialogTitle>
-          <DialogDescription>Selecione o role a ser atribuído ao usuário</DialogDescription>
+          <DialogTitle>Atribuir perfil de acesso</DialogTitle>
+          <DialogDescription>Selecione o perfil de acesso do usuário</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Role</Label>
+            <Label htmlFor="user-dialogs-1">Perfil de acesso</Label>
             <Select value={selectedRole} onValueChange={(v) => onRoleChange(v as AppRole)}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectTrigger id="user-dialogs-1"><SelectValue /></SelectTrigger>
               <RoleSelectContent />
             </Select>
           </div>
@@ -114,14 +114,14 @@ export function AssignDeptDialog({ open, onClose, selectedDept, onDeptChange, de
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Adicionar a Departamento</DialogTitle>
+          <DialogTitle>Adicionar a departamento</DialogTitle>
           <DialogDescription>Selecione o departamento</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Departamento</Label>
+            <Label htmlFor="user-dialogs-2">Departamento</Label>
             <Select value={selectedDept} onValueChange={onDeptChange}>
-              <SelectTrigger><SelectValue placeholder="Selecione..." /></SelectTrigger>
+              <SelectTrigger id="user-dialogs-2"><SelectValue placeholder="Selecione..." /></SelectTrigger>
               <SelectContent>
                 {departments.map((dept) => (
                   <SelectItem key={dept.id} value={dept.id}>{dept.name}</SelectItem>
@@ -154,9 +154,9 @@ export function RemoveRoleConfirm({ open, onClose, role, onConfirm }: RemoveRole
     <AlertDialog open={open} onOpenChange={onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remover Role</AlertDialogTitle>
+          <AlertDialogTitle>Remover perfil de acesso</AlertDialogTitle>
           <AlertDialogDescription>
-            Tem certeza que deseja remover o role{" "}
+            Tem certeza que deseja remover o perfil de acesso{" "}
             <strong>{role && roleConfig[role].label}</strong>?
             Esta ação pode afetar as permissões do usuário.
           </AlertDialogDescription>
@@ -188,16 +188,16 @@ export function BulkAssignRoleDialog({ open, onClose, selectedCount, role, onRol
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Atribuir Role em Lote</DialogTitle>
+          <DialogTitle>Atribuir perfil de acesso em lote</DialogTitle>
           <DialogDescription>
-            Atribuir role para {selectedCount} usuário{selectedCount > 1 ? "s" : ""} selecionado{selectedCount > 1 ? "s" : ""}
+            Atribuir perfil de acesso para {selectedCount} usuário{selectedCount > 1 ? "s" : ""} selecionado{selectedCount > 1 ? "s" : ""}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Role</Label>
+            <Label htmlFor="user-dialogs-3">Perfil de acesso</Label>
             <Select value={role} onValueChange={(v) => onRoleChange(v as AppRole)}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectTrigger id="user-dialogs-3"><SelectValue /></SelectTrigger>
               <RoleSelectContent />
             </Select>
           </div>
@@ -230,16 +230,16 @@ export function BulkAssignDeptDialog({ open, onClose, selectedCount, dept, onDep
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Adicionar a Departamento em Lote</DialogTitle>
+          <DialogTitle>Adicionar a departamento em lote</DialogTitle>
           <DialogDescription>
             Adicionar {selectedCount} usuário{selectedCount > 1 ? "s" : ""} ao departamento
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Departamento</Label>
+            <Label htmlFor="user-dialogs-4">Departamento</Label>
             <Select value={dept} onValueChange={onDeptChange}>
-              <SelectTrigger><SelectValue placeholder="Selecione..." /></SelectTrigger>
+              <SelectTrigger id="user-dialogs-4"><SelectValue placeholder="Selecione..." /></SelectTrigger>
               <SelectContent>
                 {departments.map((d) => (
                   <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>
@@ -273,9 +273,9 @@ export function BulkRemoveRoleConfirm({ open, onClose, role, selectedCount, onCo
     <AlertDialog open={open} onOpenChange={onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remover Role em Lote</AlertDialogTitle>
+          <AlertDialogTitle>Remover perfil de acesso em lote</AlertDialogTitle>
           <AlertDialogDescription>
-            Tem certeza que deseja remover o role{" "}
+            Tem certeza que deseja remover o perfil de acesso{" "}
             <strong>{role && roleConfig[role].label}</strong>{" "}
             de {selectedCount} usuário{selectedCount > 1 ? "s" : ""}?
           </AlertDialogDescription>
@@ -304,7 +304,7 @@ export function BulkRemoveDeptsConfirm({ open, onClose, selectedCount, onConfirm
     <AlertDialog open={open} onOpenChange={onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remover de Departamentos em Lote</AlertDialogTitle>
+          <AlertDialogTitle>Remover de departamentos em lote</AlertDialogTitle>
           <AlertDialogDescription>
             Tem certeza que deseja remover {selectedCount} usuário{selectedCount > 1 ? "s" : ""}{" "}
             de todos os departamentos?

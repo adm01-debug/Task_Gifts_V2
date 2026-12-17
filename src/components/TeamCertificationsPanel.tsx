@@ -1,15 +1,21 @@
 import { motion } from 'framer-motion';
-import { Award, AlertTriangle, CheckCircle, Users, Shield, Clock, TrendingDown } from 'lucide-react';
+import { useState } from 'react';
+import { Award, AlertTriangle, CheckCircle, Users, Shield, Clock, TrendingDown, Plus } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useTeamCertificationStatus, useMandatoryCertifications } from '@/hooks/useCertifications';
+import { useRBAC } from '@/hooks/useRBAC';
+import { EmitirCertificacaoDialog } from '@/components/certifications/EmitirCertificacaoDialog';
 
 export function TeamCertificationsPanel() {
   const { data: teamStatus, isLoading } = useTeamCertificationStatus();
   const { data: mandatoryCerts } = useMandatoryCertifications();
+  const { isAdmin } = useRBAC();
+  const [emitindo, setEmitindo] = useState<{ aberto: boolean; membro?: string }>({ aberto: false });
 
   if (isLoading) {
     return (
@@ -41,15 +47,23 @@ export function TeamCertificationsPanel() {
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <Award className="w-5 h-5 text-primary" />
-            Certificações da Equipe
+            Certificações da equipe
           </CardTitle>
           
-          {criticalMembers.length > 0 && (
-            <Badge className="bg-red-500/20 text-red-400 border-red-500/30">
-              <AlertTriangle className="w-3 h-3 mr-1" />
-              {criticalMembers.length} não conformes
-            </Badge>
-          )}
+          <div className="flex items-center gap-2">
+            {criticalMembers.length > 0 && (
+              <Badge className="bg-destructive/10 text-destructive border-destructive/40">
+                <AlertTriangle className="w-3 h-3 mr-1" />
+                {criticalMembers.length} não conformes
+              </Badge>
+            )}
+            {isAdmin && teamSize > 0 && (
+              <Button size="sm" variant="outline" onClick={() => setEmitindo({ aberto: true })}>
+                <Plus className="w-4 h-4 mr-1" />
+                Emitir certificação
+              </Button>
+            )}
+          </div>
         </div>
       </CardHeader>
 
@@ -64,11 +78,12 @@ export function TeamCertificationsPanel() {
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium flex items-center gap-2">
                 <Shield className="w-4 h-4 text-primary" />
-                Conformidade Geral
+                Conformidade geral
               </span>
               <span className="text-2xl font-bold text-primary">{teamComplianceRate.toFixed(0)}%</span>
             </div>
-            <Progress value={teamComplianceRate} className="h-2" />
+            <Progress
+            aria-label="Conformidade das certificações da equipe" value={teamComplianceRate} className="h-2" />
             <p className="text-xs text-muted-foreground mt-2">
               {compliantMembers.length} de {teamSize} colaboradores em dia
             </p>
@@ -78,13 +93,13 @@ export function TeamCertificationsPanel() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1 }}
-            className="p-4 rounded-xl bg-red-500/5 border border-red-500/20"
+            className="p-4 rounded-xl bg-destructive/10 border border-destructive/40"
           >
             <div className="flex items-center gap-2 mb-2">
-              <AlertTriangle className="w-4 h-4 text-red-400" />
+              <AlertTriangle className="w-4 h-4 text-destructive" />
               <span className="text-sm font-medium">Crítico</span>
             </div>
-            <div className="text-2xl font-bold text-red-400">{criticalMembers.length}</div>
+            <div className="text-2xl font-bold text-destructive">{criticalMembers.length}</div>
             <p className="text-xs text-muted-foreground">
               Certificações expiradas ou obrigatórias pendentes
             </p>
@@ -94,13 +109,13 @@ export function TeamCertificationsPanel() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="p-4 rounded-xl bg-yellow-500/5 border border-yellow-500/20"
+            className="p-4 rounded-xl bg-warning/10 border border-warning/40"
           >
             <div className="flex items-center gap-2 mb-2">
-              <Clock className="w-4 h-4 text-yellow-400" />
+              <Clock className="w-4 h-4 text-warning-strong" />
               <span className="text-sm font-medium">Atenção</span>
             </div>
-            <div className="text-2xl font-bold text-yellow-400">{warningMembers.length}</div>
+            <div className="text-2xl font-bold text-warning-strong">{warningMembers.length}</div>
             <p className="text-xs text-muted-foreground">
               Certificações expirando em breve
             </p>
@@ -111,7 +126,7 @@ export function TeamCertificationsPanel() {
         {mandatoryCerts && mandatoryCerts.length > 0 && (
           <div className="p-4 rounded-xl border border-border/50 bg-card/30">
             <h4 className="text-sm font-medium mb-3 flex items-center gap-2">
-              <Shield className="w-4 h-4 text-red-400" />
+              <Shield className="w-4 h-4 text-destructive" />
               Certificações Obrigatórias ({totalMandatory})
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -127,9 +142,9 @@ export function TeamCertificationsPanel() {
         {/* Critical Members */}
         {criticalMembers.length > 0 && (
           <div className="space-y-3">
-            <h4 className="text-sm font-medium flex items-center gap-2 text-red-400">
+            <h4 className="text-sm font-medium flex items-center gap-2 text-destructive">
               <TrendingDown className="w-4 h-4" />
-              Colaboradores em Não Conformidade
+              Colaboradores em não conformidade
             </h4>
             
             <div className="space-y-2">
@@ -139,11 +154,11 @@ export function TeamCertificationsPanel() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  className="flex items-center justify-between p-3 rounded-lg border border-red-500/30 bg-red-500/5"
+                  className="flex items-center justify-between p-3 rounded-lg border border-destructive/40 bg-destructive/10"
                 >
                   <div className="flex items-center gap-3">
                     <Avatar className="w-8 h-8">
-                      <AvatarFallback className="bg-red-500/20 text-red-400 text-xs">
+                      <AvatarFallback className="bg-destructive/10 text-destructive text-xs">
                         {member.displayName.substring(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -152,7 +167,7 @@ export function TeamCertificationsPanel() {
                       <div className="flex items-center gap-2 text-xs text-muted-foreground">
                         <span>{member.activeCertifications} ativas</span>
                         {member.expiredCertifications > 0 && (
-                          <Badge className="bg-red-500/20 text-red-400 text-[10px] px-1">
+                          <Badge className="bg-destructive/10 text-destructive text-caption px-1">
                             {member.expiredCertifications} expiradas
                           </Badge>
                         )}
@@ -161,11 +176,21 @@ export function TeamCertificationsPanel() {
                   </div>
                   
                   <div className="flex items-center gap-2">
+                    {isAdmin && (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setEmitindo({ aberto: true, membro: member.userId })}
+                      >
+                        <Plus className="w-4 h-4 mr-1" />
+                        Emitir
+                      </Button>
+                    )}
                     {member.mandatoryMissing > 0 && (
                       <TooltipProvider>
                         <Tooltip>
                           <TooltipTrigger>
-                            <Badge className="bg-red-500/20 text-red-400 border-red-500/30">
+                            <Badge className="bg-destructive/10 text-destructive border-destructive/40">
                               <Shield className="w-3 h-3 mr-1" />
                               {member.mandatoryMissing} pendentes
                             </Badge>
@@ -186,9 +211,9 @@ export function TeamCertificationsPanel() {
         {/* Warning Members */}
         {warningMembers.length > 0 && (
           <div className="space-y-3">
-            <h4 className="text-sm font-medium flex items-center gap-2 text-yellow-400">
+            <h4 className="text-sm font-medium flex items-center gap-2 text-warning-strong">
               <Clock className="w-4 h-4" />
-              Próximas Renovações
+              Próximas renovações
             </h4>
             
             <div className="space-y-2">
@@ -198,11 +223,11 @@ export function TeamCertificationsPanel() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  className="flex items-center justify-between p-3 rounded-lg border border-yellow-500/30 bg-yellow-500/5"
+                  className="flex items-center justify-between p-3 rounded-lg border border-warning/40 bg-warning/10"
                 >
                   <div className="flex items-center gap-3">
                     <Avatar className="w-8 h-8">
-                      <AvatarFallback className="bg-yellow-500/20 text-yellow-400 text-xs">
+                      <AvatarFallback className="bg-warning/10 text-warning-strong text-xs">
                         {member.displayName.substring(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -214,7 +239,7 @@ export function TeamCertificationsPanel() {
                     </div>
                   </div>
                   
-                  <Badge className="bg-yellow-500/20 text-yellow-400 border-yellow-500/30">
+                  <Badge className="bg-warning/10 text-warning-strong border-warning/40">
                     <Clock className="w-3 h-3 mr-1" />
                     {member.expiringCertifications} expirando
                   </Badge>
@@ -227,7 +252,7 @@ export function TeamCertificationsPanel() {
         {/* Compliant Members */}
         {compliantMembers.length > 0 && (
           <div className="space-y-3">
-            <h4 className="text-sm font-medium flex items-center gap-2 text-green-400">
+            <h4 className="text-sm font-medium flex items-center gap-2 text-success">
               <CheckCircle className="w-4 h-4" />
               Em Conformidade ({compliantMembers.length})
             </h4>
@@ -237,8 +262,8 @@ export function TeamCertificationsPanel() {
                 <TooltipProvider key={member.userId}>
                   <Tooltip>
                     <TooltipTrigger>
-                      <Avatar className="w-8 h-8 border-2 border-green-500/30">
-                        <AvatarFallback className="bg-green-500/20 text-green-400 text-xs">
+                      <Avatar className="w-8 h-8 border-2 border-success/40">
+                        <AvatarFallback className="bg-success/10 text-success text-xs">
                           {member.displayName.substring(0, 2).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
@@ -263,6 +288,13 @@ export function TeamCertificationsPanel() {
           </div>
         )}
       </CardContent>
+
+      <EmitirCertificacaoDialog
+        key={emitindo.membro ?? 'livre'}
+        open={emitindo.aberto}
+        onOpenChange={(aberto) => setEmitindo((atual) => ({ ...atual, aberto }))}
+        membroInicial={emitindo.membro}
+      />
     </Card>
   );
 }

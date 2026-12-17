@@ -1,14 +1,29 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { 
-  checkRateLimit, 
-  getRateLimitIdentifier, 
-  createRateLimitResponse,
-  RATE_LIMITS 
+import {
+  aplicarLimiteDeTaxa,
+  RATE_LIMITS
 } from "../_shared/rate-limiter.ts";
-import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
+import { corsHeaders, verifyUser, errorResponse, HttpError } from "../_shared/security.ts";
+import { withSentry, captureException, addBreadcrumb } from "../_shared/sentry.ts";
+import { parseJsonBody } from "../_shared/validation.ts";
+import {
+  TrailRecommendationsRequestSchema,
+  TrailRecommendationsResponseSchema,
+} from "../_shared/contracts/trail-recommendations.ts";
 
+import {
+  extrairJson,
+  montarRecomendacoesHeuristicas,
+  normalizarRespostaModelo,
+} from "./recomendacoes.ts";
+import type { TrilhaDisponivel } from "./recomendacoes.ts";
 
+/** Falha do provedor de IA (nao do nosso banco): o produto responde com heuristica. */
+class ErroDoProvedor extends HttpError {}
+
+const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
+const OPENROUTER_MODEL = "google/gemini-2.5-flash-lite";
 
 // Type definitions for query results
 interface TeamMemberWithDept {
@@ -37,55 +52,48 @@ interface ModuleProgressWithModule {
   trail_modules: { title: string; content_type: string } | null;
 }
 
-interface AvailableTrail {
-  id: string;
-  title: string;
-  description: string | null;
-  department_id: string | null;
-  estimated_hours: number | null;
-  xp_reward: number | null;
-  departments: { name: string } | null;
-}
+type AvailableTrail = TrilhaDisponivel;
 
-serve(async (req) => {
+serve(withSentry("trail-recommendations", async (req, { requestId }) => {
+  // Preenchidos durante o fluxo; o fallback do catch depende deles.
+  let trilhasDisponiveis: AvailableTrail[] = [];
+  let departamentoDoUsuario: string | null = null;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Apply rate limiting
-  const identifier = getRateLimitIdentifier(req, "trail-recommendations");
-  const rateLimitResult = await checkRateLimit(identifier, RATE_LIMITS.ai);
-  
-  if (!rateLimitResult.allowed) {
-    console.log(`Rate limit exceeded for ${identifier}`);
-    return createRateLimitResponse(rateLimitResult.retryAfter || 60, corsHeaders);
-  }
+  // Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio
+  // grava o evento em rate_limit_logs para o painel do administrador.
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "trail-recommendations", corsHeaders, RATE_LIMITS.ai);
+  if (respostaLimite) return respostaLimite;
 
   try {
     // Verify user JWT
     const authenticatedUser = await verifyUser(req);
-    const { userId: bodyUserId } = await req.json();
+    const parsed = await parseJsonBody(req, TrailRecommendationsRequestSchema, { headers: corsHeaders, requestId });
+    if (!parsed.ok) return parsed.response;
+    const { userId: bodyUserId } = parsed.data;
     const userId = bodyUserId || authenticatedUser.id;
     
-    // Safety check: users can only get their own recommendations unless they are managers/admins
-    // For now, we'll enforce that the authenticated user gets their own data
+    // Security: usuário só consulta a si mesmo, exceto admin/gestor.
     if (bodyUserId && bodyUserId !== authenticatedUser.id) {
-      console.log(`User ${authenticatedUser.id} attempted to get recommendations for ${bodyUserId}`);
-      // In a more complex system, we'd check if authenticatedUser is a manager of bodyUserId
+      const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+      const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+      const admin = createClient(supabaseUrl, supabaseKey);
+      const { data: roleRows } = await admin
+        .from('user_roles').select('role').eq('user_id', authenticatedUser.id);
+      const roles = (roleRows ?? []).map((r: { role: string }) => r.role);
+      if (!roles.includes('admin') && !roles.includes('manager')) {
+        console.warn(`[trail-recommendations] ${authenticatedUser.id} tentou ler dados de ${bodyUserId}`);
+        return new Response(JSON.stringify({ error: "Não autorizado a consultar dados de outro usuário" }), {
+          status: 403,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
     }
 
-    
-    if (!userId) {
-      return new Response(JSON.stringify({ error: "userId is required" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) {
-      throw new Error("LOVABLE_API_KEY is not configured");
-    }
+    const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -128,6 +136,9 @@ serve(async (req) => {
       .from("learning_trails")
       .select("id, title, description, department_id, estimated_hours, xp_reward, departments(name)")
       .eq("status", "published") as { data: AvailableTrail[] | null };
+
+    trilhasDisponiveis = availableTrails ?? [];
+    departamentoDoUsuario = teamMember?.departments?.name ?? null;
 
     // Type helpers
     const getDeptName = (tm: TeamMemberWithDept | null) => tm?.departments?.name || "Não definido";
@@ -234,62 +245,126 @@ ${userContext.availableTrails.map(t =>
 
 Com base nessas informações, quais trilhas você recomenda e por quê?`;
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
-        ],
-      }),
-    });
-
-    if (!response.ok) {
-      if (response.status === 429) {
-        return new Response(JSON.stringify({ error: "Rate limit exceeded. Try again later." }), {
-          status: 429,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
+    const chamarModelo = async (messages: unknown[]) => {
+      // Chave lida aqui, e não antes da coleta: com ela ausente o fallback
+      // heurístico precisa das trilhas já carregadas. Sem isto o throw caía no
+      // catch como erro comum e o colaborador via 500 em vez da reserva local.
+      if (!OPENROUTER_API_KEY) {
+        throw new ErroDoProvedor(
+          503,
+          "OPENROUTER_API_KEY is not configured",
+          "O assistente de recomendações está temporariamente indisponível.",
+        );
       }
-      if (response.status === 402) {
-        return new Response(JSON.stringify({ error: "Payment required. Please add credits." }), {
-          status: 402,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
+      let response: Response;
+      try {
+        response = await fetch(OPENROUTER_URL, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ model: OPENROUTER_MODEL, messages }),
+          // Sem prazo o fetch herda o timeout da edge: o botao gira por minutos
+          // antes de o usuario ver qualquer mensagem.
+          signal: AbortSignal.timeout(25_000),
         });
+      } catch (erroDeRede) {
+        // DNS, TLS, conexao derrubada ou aborto por prazo lancam TypeError, que
+        // nao era HttpError: caia no catch geral e virava 500 em vez de cair no
+        // fallback heuristico com as trilhas que ja estavam carregadas.
+        console.error("trail-recommendations: provedor inacessivel", erroDeRede, "requestId:", requestId);
+        throw new ErroDoProvedor(
+          504,
+          `OpenRouter inacessivel: ${String(erroDeRede).slice(0, 300)}`,
+          "O assistente está sobrecarregado agora. Tente novamente em alguns minutos.",
+        );
       }
-      const errorText = await response.text();
-      console.error("AI gateway error:", response.status, errorText);
-      throw new Error("AI gateway error");
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("AI gateway error:", response.status, errorText, "requestId:", requestId);
+        addBreadcrumb("trail-recommendations:openrouter", { status: response.status, requestId }, "error");
+        // 429/402 são do provedor, não do nosso banco: repassar o status exato
+        // permite ao cliente diferenciar "sem créditos hoje" de "sistema fora".
+        const mensagem = response.status === 429
+          ? "O assistente está sobrecarregado agora. Tente novamente em alguns minutos."
+          : response.status === 402
+          ? "O assistente de recomendações está temporariamente indisponível."
+          : "Falha ao consultar o assistente de recomendações.";
+        throw new ErroDoProvedor(response.status, `OpenRouter ${response.status}: ${errorText.slice(0, 500)}`, mensagem);
+      }
+
+      let data: { choices?: { message?: { content?: string } }[] };
+      try {
+        data = await response.json();
+      } catch {
+        // 200 com corpo nao-JSON (HTML de gateway, por exemplo) tambem e' falha
+        // do provedor: sem isto o SyntaxError virava 500.
+        throw new ErroDoProvedor(502, "OpenRouter nao devolveu JSON", "O assistente devolveu uma resposta inválida. Tente novamente.");
+      }
+      const content: string | undefined = data.choices?.[0]?.message?.content;
+      if (!content) {
+        throw new ErroDoProvedor(502, "OpenRouter sem conteudo na resposta", "O assistente não devolveu recomendações.");
+      }
+      return content;
+    };
+
+    const messages = [
+      { role: "system", content: systemPrompt },
+      { role: "user", content: userPrompt },
+    ];
+
+    let raw = await chamarModelo(messages);
+    let respostaModelo: unknown;
+    try {
+      respostaModelo = JSON.parse(extrairJson(raw));
+    } catch (erroJson) {
+      // O modelo às vezes escreve prosa em volta do JSON. Uma segunda passada
+      // com a instrução explícita evita devolver 500 para o usuário.
+      console.warn("trail-recommendations: resposta nao-JSON, repetindo", erroJson, "requestId:", requestId);
+      raw = await chamarModelo([
+        ...messages,
+        { role: "assistant", content: raw },
+        { role: "user", content: "Responda apenas com o JSON válido, sem texto antes ou depois." },
+      ]);
+      try {
+        respostaModelo = JSON.parse(extrairJson(raw));
+      } catch {
+        throw new ErroDoProvedor(502, "Resposta do modelo nao e JSON", "O assistente devolveu uma resposta inválida. Tente novamente.");
+      }
     }
 
-    const data = await response.json();
-    const content = data.choices?.[0]?.message?.content;
-
-    if (!content) {
-      throw new Error("No content in AI response");
+    // Normaliza o formato: garante o contrato mesmo quando o modelo omite campos.
+    const validado = TrailRecommendationsResponseSchema.safeParse(normalizarRespostaModelo(respostaModelo));
+    if (!validado.success) {
+      console.error("trail-recommendations: fora do contrato", validado.error.issues.slice(0, 5), "requestId:", requestId);
+      throw new ErroDoProvedor(502, "Resposta do modelo fora do contrato", "O assistente devolveu uma resposta inválida. Tente novamente.");
     }
 
-    // Parse JSON from response (handle markdown code blocks)
-    let jsonContent = content;
-    if (content.includes("```json")) {
-      jsonContent = content.split("```json")[1].split("```")[0].trim();
-    } else if (content.includes("```")) {
-      jsonContent = content.split("```")[1].split("```")[0].trim();
-    }
-
-    const recommendations = JSON.parse(jsonContent);
-
-    return new Response(JSON.stringify(recommendations), {
+    return new Response(JSON.stringify({ source: "ia", ...validado.data }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
 
   } catch (error) {
-    console.error("Error in trail-recommendations:", error);
-    return errorResponse(error);
+    captureException(error, { fn: "trail-recommendations", requestId });
+
+    // Falha do provedor não é falha do produto: entrega recomendações
+    // heurísticas com 200 em vez de deixar o botão morto com 500.
+    // Qualquer falha do provedor (chave invalida, modelo descontinuado, limite,
+    // 5xx) vira heuristica: a lista fixa de status deixava passar 404 do modelo.
+    const falhaDoProvedor = error instanceof ErroDoProvedor;
+
+    // Quando o colaborador ainda não tem trilha publicada para receber, a
+    // reserva volta com lista vazia e a tela explica o motivo — melhor que 500.
+    if (falhaDoProvedor) {
+      addBreadcrumb("trail-recommendations:fallback", { requestId, status: (error as HttpError).status }, "warning");
+      return new Response(
+        JSON.stringify(montarRecomendacoesHeuristicas(trilhasDisponiveis, departamentoDoUsuario)),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
+    return errorResponse(error, requestId, req);
   }
-});
+}));

@@ -419,7 +419,7 @@ export interface RevocationBroadcast {
  *    é sempre redigido na terceira pessoa e traz a orientação de contestação;
  *  - carrega `exclude_subscription_id` para o servidor nunca tentar entregar
  *    ao aparelho que acabou de ser desligado (entrega garantida a falhar);
- *  - `url` aponta para a aba de dispositivos da Central de Segurança.
+ *  - `url` aponta para a aba de dispositivos da Central de segurança.
  */
 export function buildRevocationBroadcast(
   entry: Pick<PushDeviceEntry, "id" | "label" | "isCurrent"> | null | undefined,
@@ -432,7 +432,7 @@ export function buildRevocationBroadcast(
     type: "security_device_revoked",
     title: "🔐 Dispositivo removido da sua conta",
     message: `O aparelho "${label}" deixou de receber notificações desta conta. Se não foi você, troque sua senha imediatamente.`,
-    url: "/security?tab=devices",
+    url: "/profile#dispositivos",
     exclude_subscription_id: notice.data.subscription_id,
     data: notice.data,
   };

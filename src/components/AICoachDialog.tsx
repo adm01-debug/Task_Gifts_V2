@@ -1,33 +1,23 @@
-import { useState, useRef, useEffect, useMemo } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Lightbulb,
-  Copy,
-  Check,
-  Volume2,
-  VolumeX,
-  RotateCcw,
-  Maximize2,
-  Minimize2,
   Sparkles,
   Send,
-  X,
   Trash2,
   Bot,
   User,
-  Loader2,
   BookOpen,
   Clock,
   Zap,
-  Target,
-  Trophy,
-  Flame,
-  TrendingUp,
-  AlertCircle,
+  Copy,
+  Check,
+  RefreshCw,
 } from "lucide-react";
 import { useHaptics } from "@/hooks/useHaptics";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/ui/icon-button";
 import {
   Dialog,
   DialogContent,
@@ -36,15 +26,14 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
 import { useAICoach } from "@/hooks/useAICoach";
 import { usePublishedTrails } from "@/hooks/useTrails";
-import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { aiCoachMessageSchema } from "@/lib/validations";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
+import { Spinner } from "@/components/ui/spinner";
 
 const QUICK_PROMPTS = [
   { icon: "🎯", text: "Como ganhar mais XP?", category: "xp" },
@@ -113,8 +102,6 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [activeTab, setActiveTab] = useState<"chat" | "stats">("chat");
   const {
     messages,
     suggestions,
@@ -126,7 +113,6 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
   const { vibrate } = useHaptics();
   const { playClickSound, playXPSound } = useSoundEffects();
   const { data: trails } = usePublishedTrails();
-  const { data: profile } = useCurrentProfile();
   const navigate = useNavigate();
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -152,20 +138,38 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
     }
   }, [open]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const rascunhoSujo = input.trim() !== "";
+  const telemetria = useFormTelemetry("ai_coach", { dirty: rascunhoSujo, ativo: open });
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (input.trim() && !isLoading) {
+      telemetria.iniciar("mensagem");
       vibrate("light");
       playClickSound();
-      sendMessage(input);
-      setInput("");
+      // O schema aplica o limite de 2000 caracteres e a sanetização antes de
+      // gastar uma chamada à edge function.
+      const validada = aiCoachMessageSchema.safeParse(input);
+      if (!validada.success) {
+        toast.error(validada.error.issues[0]?.message ?? "Mensagem inválida");
+        telemetria.falhou("mensagem");
+        return;
+      }
+      if (await sendMessage(validada.data)) {
+        telemetria.enviado();
+        setInput("");
+      } else {
+        telemetria.falhou("mensagem");
+      }
+    } else if (!input.trim()) {
+      telemetria.falhou("mensagem");
     }
   };
 
-  const handleQuickPrompt = (prompt: string) => {
+  const handleQuickPrompt = async (prompt: string) => {
     vibrate("light");
     playClickSound();
-    sendMessage(prompt);
+    await sendMessage(prompt);
   };
 
   const handleNavigateToTrail = (trailId: string) => {
@@ -259,7 +263,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
             className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-accent/20 to-primary/20 border border-accent/30 hover:border-accent/50 transition-colors"
           >
             <Sparkles className="w-4 h-4 text-accent" />
-            <span className="text-sm font-medium">AI Coach</span>
+            <span className="text-sm font-medium">AI coach</span>
           </motion.button>
         )}
       </DialogTrigger>
@@ -270,16 +274,17 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center">
                 <Bot className="w-4 h-4 text-white" />
               </div>
-              AI Coach
+              AI coach
             </DialogTitle>
             {messages.length > 0 && (
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={clearMessages}
+                aria-label="Limpar conversa"
                 className="h-8 w-8 text-muted-foreground hover:text-destructive"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="w-4 h-4" aria-hidden="true" />
               </Button>
             )}
           </div>
@@ -294,7 +299,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground">
-                    Olá! Sou seu AI Coach
+                    Olá! Sou seu AI coach
                   </h3>
                   <p className="text-sm text-muted-foreground mt-1">
                     Posso ajudar com dúvidas sobre gamificação, sugerir trilhas
@@ -334,17 +339,47 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
                         <Bot className="w-3.5 h-3.5 text-white" />
                       </div>
                     )}
-                    <div
-                      className={cn(
-                        "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm",
-                        msg.role === "user"
-                          ? "bg-primary text-primary-foreground rounded-br-md"
-                          : "bg-muted rounded-bl-md",
-                      )}
-                    >
-                      {renderMessageContent(
-                        msg.content,
-                        msg.role === "assistant",
+                    <div className="max-w-[85%] space-y-1">
+                      <div
+                        className={cn(
+                          "rounded-2xl px-4 py-2.5 text-sm",
+                          msg.role === "user"
+                            ? "bg-primary text-primary-foreground dark:text-background rounded-br-md"
+                            : "bg-muted rounded-bl-md",
+                        )}
+                      >
+                        {renderMessageContent(
+                          msg.content,
+                          msg.role === "assistant",
+                        )}
+                      </div>
+                      {msg.role === "assistant" && (
+                        <div className="flex items-center gap-1">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7 text-muted-foreground"
+                            aria-label="Copiar resposta"
+                            onClick={() => handleCopyMessage(msg.content, idx)}
+                          >
+                            {copiedIndex === idx ? (
+                              <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                            ) : (
+                              <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                            )}
+                          </Button>
+                          {idx === messages.length - 1 && !isLoading && (
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-7 w-7 text-muted-foreground"
+                              aria-label="Tentar novamente"
+                              onClick={handleRetryMessage}
+                            >
+                              <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                            </Button>
+                          )}
+                        </div>
                       )}
                     </div>
                     {msg.role === "user" && (
@@ -458,23 +493,22 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
             ref={inputRef}
             type="text"
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => {
+              setInput(e.target.value);
+              telemetria.marcarCampo("mensagem");
+            }}
             placeholder="Digite sua pergunta..."
             disabled={isLoading}
-            className="flex-1 bg-muted rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/50 transition-shadow disabled:opacity-50"
+            className="flex-1 bg-muted rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/50 transition-shadow disabled:cursor-not-allowed disabled:text-muted-foreground"
           />
-          <Button
+          <IconButton
             type="submit"
-            size="icon"
+            label={isLoading ? "Enviando mensagem" : "Enviar mensagem"}
+            hideTooltip
             disabled={!input.trim() || isLoading}
             className="rounded-xl h-10 w-10"
-          >
-            {isLoading ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <Send className="w-4 h-4" />
-            )}
-          </Button>
+            icon={isLoading ? <Spinner className="w-4 h-4" /> : <Send className="w-4 h-4" />}
+          />
         </form>
       </DialogContent>
     </Dialog>

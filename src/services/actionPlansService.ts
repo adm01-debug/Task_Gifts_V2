@@ -38,8 +38,28 @@ export interface ActionPlanItem {
   order_index: number;
 }
 
+export interface ActionPlanUpdate {
+  id: string;
+  plan_id: string;
+  user_id: string;
+  update_type: string;
+  old_value: string | null;
+  new_value: string | null;
+  comment: string | null;
+  created_at: string;
+}
+
 /** Evita o parsing type-level das strings de select (custo de compilação). */
 const sel = (value: string): string => value;
+
+/** Peso de cada status no progresso do plano; cancelada não puxa o andamento para trás. */
+const PESO_STATUS_ITEM: Record<ActionItemStatus, number> = {
+  pending: 0,
+  in_progress: 50,
+  completed: 100,
+  blocked: 0,
+  cancelled: 0,
+};
 
 export const PLAN_STATUS_LABEL: Record<ActionPlanStatus, string> = {
   planning: "Planejamento",
@@ -68,7 +88,7 @@ export const PRIORITY_LABEL: Record<ActionItemPriority, string> = {
 export const PRIORITY_CLASS: Record<ActionItemPriority, string> = {
   low: "bg-muted text-muted-foreground border-border",
   medium: "bg-primary/10 text-primary border-primary/30",
-  high: "bg-warning/15 text-warning border-warning/30",
+  high: "bg-warning/15 text-warning-strong border-warning/30",
   critical: "bg-destructive/15 text-destructive border-destructive/30",
 };
 
@@ -143,5 +163,127 @@ export const actionPlansService = {
       logger.error("Falha ao atualizar plano de ação", error.message);
       throw error;
     }
+    await registrarAndamento(planId, "status", null, status, null);
+  },
+
+  /**
+   * Recompoe o progresso do plano a partir das acoes dele.
+   *
+   * `action_plans.progress_percent` era escrito a mao e nunca recalculado, entao o cabecalho do
+   * plano ficava parado em 0% enquanto as acoes avancavam. Devolve o percentual gravado.
+   */
+  async recalcularProgresso(planId: string): Promise<number> {
+    const itens = await actionPlansService.listItems(planId);
+    const validos = itens.filter((item) => item.status !== "cancelled");
+    const bruto =
+      validos.length === 0
+        ? 0
+        : Math.round(
+            validos.reduce((soma, item) => soma + PESO_STATUS_ITEM[item.status], 0) / validos.length,
+          );
+    const percentual = Math.min(100, Math.max(0, bruto));
+
+    const { error } = await supabase
+      .from("action_plans")
+      .update({ progress_percent: percentual })
+      .eq("id", planId);
+
+    if (error) {
+      logger.error("Falha ao recalcular o progresso do plano de ação", error.message);
+      throw error;
+    }
+    return percentual;
+  },
+
+  /**
+   * Muda a situacao de uma acao, recompoe o progresso do plano e registra o andamento.
+   *
+   * A alteracao da acao nao pode ser desfeita pelo registro: se ele falhar, a acao ja foi salva e
+   * apenas o rastro de auditoria falta — por isso o erro do historico e reportado, nao relancado.
+   */
+  async alterarStatusItem(itemId: string, planId: string, status: ActionItemStatus): Promise<number> {
+    await actionPlansService.updateItemStatus(itemId, status);
+    const percentual = await actionPlansService.recalcularProgresso(planId);
+    await registrarAndamento(planId, "item", null, status, null);
+    return percentual;
+  },
+
+  async listUpdates(planId: string): Promise<ActionPlanUpdate[]> {
+    const { data, error } = await supabase
+      .from("action_plan_updates")
+      .select(sel("id, plan_id, user_id, update_type, old_value, new_value, comment, created_at"))
+      .eq("plan_id", planId)
+      .order("created_at", { ascending: false })
+      .returns<ActionPlanUpdate[]>();
+
+    if (error) {
+      logger.error("Falha ao carregar o histórico do plano de ação", error.message);
+      throw error;
+    }
+    return data ?? [];
+  },
+
+  /** Registra um andamento do plano. Devolve `false` quando o banco recusou. */
+  async addUpdate(
+    planId: string,
+    comment: string,
+    updateType = "comment",
+  ): Promise<boolean> {
+    const texto = comment.trim();
+    if (!texto) {
+      throw new Error("Escreva o andamento antes de registrar.");
+    }
+    if (texto.length > 2000) {
+      throw new Error("O andamento pode ter no máximo 2000 caracteres.");
+    }
+
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError || !userData.user) {
+      logger.error("Falha ao identificar quem registra o andamento", userError?.message ?? "sessão ausente");
+      throw new Error("Sua sessão expirou. Entre de novo para registrar o andamento.");
+    }
+
+    const { error } = await supabase.from("action_plan_updates").insert({
+      plan_id: planId,
+      user_id: userData.user.id,
+      update_type: updateType,
+      comment: texto,
+    });
+
+    if (error) {
+      logger.error("Falha ao registrar andamento do plano de ação", error.message);
+      throw error;
+    }
+    return true;
   },
 };
+
+/**
+ * Rastro de auditoria: nunca impede a alteracao que ja foi gravada.
+ *
+ * `action_plan_updates` so aceita `user_id = auth.uid()` e so para plano em que a pessoa e dona,
+ * revisora ou admin/gestor — as mesmas regras que liberam a alteracao.
+ */
+async function registrarAndamento(
+  planId: string,
+  updateType: string,
+  oldValue: string | null,
+  newValue: string | null,
+  comment: string | null,
+): Promise<void> {
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData?.user) return;
+
+  const { error } = await supabase.from("action_plan_updates").insert({
+    plan_id: planId,
+    user_id: userData.user.id,
+    update_type: updateType,
+    old_value: oldValue,
+    new_value: newValue,
+    comment,
+  });
+
+  if (error) {
+    logger.error("Andamento do plano não registrado no histórico", error.message);
+  }
+}

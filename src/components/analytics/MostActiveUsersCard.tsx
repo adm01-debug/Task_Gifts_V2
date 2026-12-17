@@ -28,7 +28,7 @@ export function MostActiveUsersCard({ users }: MostActiveUsersCardProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Users className="w-5 h-5 text-primary" />
-            Usuários Mais Ativos
+            Usuários mais ativos
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -53,7 +53,7 @@ export function MostActiveUsersCard({ users }: MostActiveUsersCardProps) {
                       : index === 1
                       ? "bg-gradient-to-br from-muted-foreground to-muted-foreground/70"
                       : index === 2
-                      ? "bg-gradient-to-br from-amber-700 to-amber-700/70"
+                      ? "bg-gradient-to-br from-medal-ouro-forte to-medal-ouro-forte/70"
                       : "bg-gradient-to-br from-primary to-primary/70"
                   )}
                 >

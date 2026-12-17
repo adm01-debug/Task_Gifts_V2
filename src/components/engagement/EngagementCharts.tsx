@@ -6,6 +6,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AlertTriangle, Target } from "lucide-react";
 
 // StatCard component
+/** Alturas (em %) do skeleton de gráfico — fixas para não piscar a cada render. */
+const ALTURAS_DO_SKELETON = [70, 45, 85, 55, 90, 60, 75];
+
 export const StatCard = ({
   icon: Icon, label, value, subValue, change, changeType, color, delay, loading = false,
 }: {
@@ -30,7 +33,7 @@ export const StatCard = ({
             <div className="flex items-start justify-between">
               <div className="p-2.5 rounded-xl" style={{ backgroundColor: `${color}20` }}><Icon className="w-5 h-5" style={{ color }} /></div>
               {change && (
-                <div className={`flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full ${changeType === "positive" ? "bg-green-500/10 text-green-400" : changeType === "negative" ? "bg-red-500/10 text-red-400" : "bg-muted text-muted-foreground"}`}>
+                <div className={`flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full ${changeType === "positive" ? "bg-success/10 text-success" : changeType === "negative" ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground"}`}>
                   {change}
                 </div>
               )}
@@ -70,9 +73,11 @@ export const ChartCard = ({
       {loading ? (
         <div className="h-72 space-y-4 p-4">
           <div className="flex items-end justify-between h-full gap-3">
-            {[...Array(7)].map((_, i) => (
+            {/* Alturas fixas: com Math.random() cada render do skeleton mudava de
+                tamanho e a tela piscava enquanto os dados não chegavam. */}
+            {ALTURAS_DO_SKELETON.map((altura, i) => (
               <div key={i} className="flex-1 flex flex-col justify-end gap-2">
-                <Skeleton className="w-full" style={{ height: `${Math.random() * 50 + 30}%` }} />
+                <Skeleton className="w-full" style={{ height: `${altura}%` }} />
                 <Skeleton className="h-3 w-full" />
               </div>
             ))}
@@ -109,7 +114,7 @@ export function StrugglingAreasSection({ strugglingAreas, loading }: {
 }) {
   return (
     <>
-      <ChartCard title="Áreas com Alto Abandono" subtitle="Quests com taxa de abandono ≥ 20%" delay={0.1} loading={loading}>
+      <ChartCard title="Áreas com alto abandono" subtitle="Quests com taxa de abandono ≥ 20%" delay={0.1} loading={loading}>
         <div className="space-y-4">
           {(strugglingAreas || []).length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-8">Nenhuma área crítica identificada. Excelente!</p>
@@ -121,9 +126,10 @@ export function StrugglingAreasSection({ strugglingAreas, loading }: {
                     <div className="flex items-center gap-2 mb-1"><AlertTriangle className="w-4 h-4 text-destructive" /><h4 className="font-semibold text-foreground">{area.name}</h4></div>
                     <p className="text-sm text-muted-foreground">Taxa de abandono: <span className="text-destructive font-medium">{area.dropRate}%</span></p>
                   </div>
-                  <Badge variant="outline" className={area.difficulty === "Expert" ? "border-red-500/50 text-red-500" : area.difficulty === "Difícil" ? "border-orange-500/50 text-orange-500" : "border-yellow-500/50 text-yellow-500"}>{area.difficulty}</Badge>
+                  <Badge variant="outline" className={area.difficulty === "Expert" ? "border-destructive/40 text-destructive" : area.difficulty === "Difícil" ? "border-warning/40 text-warning-strong" : "border-warning/40 text-warning-strong"}>{area.difficulty}</Badge>
                 </div>
-                <div className="mt-3"><Progress value={100 - area.dropRate} className="h-2" /></div>
+                <div className="mt-3"><Progress
+            aria-label="Taxa de permanência da área" value={100 - area.dropRate} className="h-2" /></div>
                 <div className="mt-3 p-3 rounded bg-muted/50"><p className="text-xs text-muted-foreground"><strong>Recomendação:</strong> Considere dividir em módulos menores ou adicionar materiais de apoio.</p></div>
               </motion.div>
             ))
@@ -132,7 +138,10 @@ export function StrugglingAreasSection({ strugglingAreas, loading }: {
       </ChartCard>
 
       <Card className="p-6 bg-gradient-to-br from-primary/5 to-accent/5 border-border/50">
-        <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2"><Target className="w-5 h-5 text-primary" />Recomendações de Melhoria</h3>
+        <h3 className="font-semibold text-foreground mb-1 flex items-center gap-2"><Target className="w-5 h-5 text-primary" />Recomendações de melhoria</h3>
+        <p className="text-sm text-muted-foreground mb-4">
+          Sugestões fixas de boas práticas — não são uma análise dos dados deste relatório.
+        </p>
         <div className="grid md:grid-cols-2 gap-4">
           {[
             { icon: "📚", title: "Conteúdo", text: "Divida quests longas em módulos de 15-20 minutos para melhorar retenção." },

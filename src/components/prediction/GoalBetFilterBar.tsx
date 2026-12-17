@@ -43,7 +43,7 @@ export function GoalBetFilterBar({
               className={cn(
                 "ml-2 rounded-full px-1.5 text-xs",
                 active
-                  ? "bg-primary-foreground/20"
+                  ? "bg-background/30"
                   : "bg-muted text-muted-foreground",
               )}
             >

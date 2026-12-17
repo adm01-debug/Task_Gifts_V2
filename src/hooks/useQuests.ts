@@ -1,7 +1,10 @@
+import { useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { questsService, type Quest, type QuestInsert, type QuestUpdate, type QuestStepInsert, type QuestStatus } from "@/services/questsService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
+import { logger } from "@/services/loggingService";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export const questKeys = {
   all: ["quests"] as const,
@@ -17,10 +20,12 @@ export const questKeys = {
 };
 
 // Queries
-export function useQuests(status?: QuestStatus) {
+/** `opcoes.enabled` permite carregar so quando a busca global abrir (etapa 172). */
+export function useQuests(status?: QuestStatus, opcoes?: { enabled?: boolean }) {
   return useQuery({
     queryKey: questKeys.list(status),
     queryFn: () => questsService.getAll(status),
+    enabled: opcoes?.enabled ?? true,
   });
 }
 
@@ -79,6 +84,10 @@ export function useQuestStats(questId: string) {
 // Mutations
 export function useCreateQuest() {
   const queryClient = useQueryClient();
+  // Etapa 164: a quest nasce num insert e as etapas em outro. Guardar o id ja
+  // criado faz a segunda tentativa inserir so as etapas que faltaram, em vez de
+  // publicar outra quest igual.
+  const questCriadaRef = useRef<Quest | null>(null);
 
   return useMutation({
     mutationFn: async ({ 
@@ -88,7 +97,8 @@ export function useCreateQuest() {
       quest: QuestInsert; 
       steps?: Omit<QuestStepInsert, "quest_id">[] 
     }) => {
-      const createdQuest = await questsService.create(quest);
+      const createdQuest = questCriadaRef.current ?? await questsService.create(quest);
+      questCriadaRef.current = createdQuest;
       
       if (steps && steps.length > 0) {
         const stepsWithQuestId = steps.map((step, index) => ({
@@ -96,8 +106,22 @@ export function useCreateQuest() {
           quest_id: createdQuest.id,
           order_index: index,
         }));
-        await questsService.createSteps(stepsWithQuestId);
+        try {
+          await questsService.createSteps(stepsWithQuestId);
+        } catch (erro) {
+          // Sem etapas gravadas a quest nao serve a ninguem: desfaz para nao
+          // deixar quest orfa visivel aos colaboradores.
+          try {
+            await questsService.deleteSteps(createdQuest.id);
+            await questsService.delete(createdQuest.id);
+            questCriadaRef.current = null;
+          } catch (limpeza) {
+            logger.apiError("Falha ao desfazer quest sem etapas", limpeza, "useCreateQuest");
+          }
+          throw erro;
+        }
       }
+      questCriadaRef.current = null;
       
       return createdQuest;
     },
@@ -152,7 +176,7 @@ export function useDeleteQuest() {
   return useMutation({
     mutationFn: (id: string) => questsService.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: questKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: questKeys.all });
     },
   });
 }
@@ -164,7 +188,7 @@ export function useArchiveQuest() {
     mutationFn: (id: string) => questsService.archive(id),
     onSuccess: (data) => {
       queryClient.setQueryData(questKeys.detail(data.id), data);
-      queryClient.invalidateQueries({ queryKey: questKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: questKeys.all });
     },
   });
 }
@@ -176,7 +200,7 @@ export function useActivateQuest() {
     mutationFn: (id: string) => questsService.activate(id),
     onSuccess: (data) => {
       queryClient.setQueryData(questKeys.detail(data.id), data);
-      queryClient.invalidateQueries({ queryKey: questKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: questKeys.all });
     },
   });
 }
@@ -192,6 +216,7 @@ export function useAssignQuest() {
       queryClient.invalidateQueries({ queryKey: questKeys.userAssignments(data.user_id) });
       queryClient.invalidateQueries({ queryKey: questKeys.stats(data.quest_id) });
     },
+    onError: (erro) => showErrorToast(erro, "atribuir missão"),
   });
 }
 

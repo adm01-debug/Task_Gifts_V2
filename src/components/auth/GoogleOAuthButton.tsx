@@ -1,5 +1,5 @@
-import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 
 interface GoogleOAuthButtonProps {
   loading: boolean;
@@ -26,7 +26,7 @@ export function GoogleOAuthButton({ loading, onClick }: GoogleOAuthButtonProps) 
         disabled={loading}
       >
         {loading ? (
-          <Loader2 className="w-5 h-5 animate-spin" />
+          <Spinner className="w-5 h-5" />
         ) : (
           <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />

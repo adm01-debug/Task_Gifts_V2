@@ -115,7 +115,8 @@ export function ContinuousSurveyWidget() {
             {answered}/{total}
           </Badge>
         </div>
-        <Progress value={total > 0 ? (answered / total) * 100 : 0} className="mt-3 h-2" />
+        <Progress
+            aria-label="Respostas da pesquisa contínua" value={total > 0 ? (answered / total) * 100 : 0} className="mt-3 h-2" />
       </CardHeader>
 
       <CardContent className="space-y-6">
@@ -155,7 +156,7 @@ export function ContinuousSurveyWidget() {
             disabled={!canSubmit || submit.isPending}
             className="min-h-11 flex-1"
           >
-            {submit.isPending ? "Enviando..." : "Enviar resposta"}
+            {submit.isPending ? "Enviando…" : "Enviar resposta"}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
           <Button

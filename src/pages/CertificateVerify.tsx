@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { BadgeCheck, ShieldAlert, ShieldCheck, Search, Loader2 } from "lucide-react";
+import { BadgeCheck, ShieldAlert, ShieldCheck, Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,8 @@ import { certificationsService, type CertificateVerification } from "@/services/
 import { logger } from "@/services/loggingService";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 type VerifyState =
   | { kind: "idle" }
@@ -50,15 +53,25 @@ export default function CertificateVerify() {
     if (routeCode) void runVerification(routeCode);
   }, [routeCode, runVerification]);
 
+  const telemetria = useFormTelemetry("certificate_verify", {
+    dirty: code.trim() !== "",
+  });
+
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
+    telemetria.iniciar("codigo");
     const normalized = code.trim().toUpperCase();
+    if (!normalized) {
+      telemetria.falhou("codigo");
+      return;
+    }
+    telemetria.enviado();
     navigate(`/verificar/${encodeURIComponent(normalized)}`, { replace: true });
     void runVerification(normalized);
   };
 
   return (
-    <main className="min-h-dvh bg-background px-4 py-10">
+    <main id="main-content" tabIndex={-1} className="min-h-dvh bg-background px-4 py-10 focus:outline-none">
       <div className="mx-auto w-full max-w-2xl space-y-6">
         <header className="text-center space-y-2">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
@@ -75,7 +88,11 @@ export default function CertificateVerify() {
             <CardTitle className="text-base">Consultar código</CardTitle>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
+            <form
+              onSubmit={handleSubmit}
+              onFocus={() => telemetria.iniciar("codigo")}
+              className="flex flex-col gap-3 sm:flex-row"
+            >
               <label htmlFor="certificate-code" className="sr-only">
                 Código do certificado
               </label>
@@ -91,7 +108,7 @@ export default function CertificateVerify() {
               />
               <Button type="submit" className="min-h-11 sm:w-40" disabled={state.kind === "loading"}>
                 {state.kind === "loading" ? (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <Spinner className="h-4 w-4" aria-hidden="true" />
                 ) : (
                   <Search className="h-4 w-4" aria-hidden="true" />
                 )}
@@ -146,7 +163,7 @@ export default function CertificateVerify() {
                     )}
                   </div>
                   {state.data.verification_hash && (
-                    <p className="break-all pt-1 font-mono text-[11px] text-muted-foreground">
+                    <p className="break-all pt-1 font-mono text-caption text-muted-foreground">
                       Assinatura: {state.data.verification_hash}
                     </p>
                   )}
@@ -157,11 +174,14 @@ export default function CertificateVerify() {
 
           {state.kind === "not-found" && (
             <Card className="border-destructive/40">
-              <CardContent className="flex items-center gap-3 py-5 text-sm">
-                <ShieldAlert className="h-5 w-5 text-destructive" aria-hidden="true" />
-                <span className="text-foreground">
-                  Nenhum certificado encontrado para este código. Confira os caracteres e tente novamente.
-                </span>
+              <CardContent>
+                <EmptyState
+                  compact
+                  variant="error"
+                  icon={ShieldAlert}
+                  title="Certificado não localizado"
+                  description="Confira os caracteres do código e tente novamente."
+                />
               </CardContent>
             </Card>
           )}

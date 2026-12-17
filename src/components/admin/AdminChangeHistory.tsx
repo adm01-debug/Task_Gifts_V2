@@ -37,6 +37,7 @@ import { useProfiles } from "@/hooks/useProfiles";
 import { formatDistanceToNow, format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import type { Database } from "@/integrations/supabase/types";
+import { EmptyState } from "@/components/ui/empty-state";
 
 type AuditAction = Database["public"]["Enums"]["audit_action"];
 
@@ -57,19 +58,19 @@ const adminActions: AuditAction[] = [
 ];
 
 const actionConfig: Record<string, { label: string; color: string; icon: React.ElementType }> = {
-  role_assigned: { label: "Role Atribuído", color: "bg-green-500/20 text-green-500", icon: Shield },
-  role_removed: { label: "Role Removido", color: "bg-red-500/20 text-red-500", icon: Shield },
-  department_created: { label: "Depto Criado", color: "bg-blue-500/20 text-blue-500", icon: Building2 },
-  department_updated: { label: "Depto Atualizado", color: "bg-amber-500/20 text-amber-500", icon: Building2 },
-  team_member_added: { label: "Membro Adicionado", color: "bg-emerald-500/20 text-emerald-500", icon: User },
-  team_member_removed: { label: "Membro Removido", color: "bg-orange-500/20 text-orange-500", icon: User },
-  quest_created: { label: "Quest Criada", color: "bg-purple-500/20 text-purple-500", icon: Calendar },
-  quest_updated: { label: "Quest Atualizada", color: "bg-indigo-500/20 text-indigo-500", icon: Calendar },
-  quest_deleted: { label: "Quest Excluída", color: "bg-rose-500/20 text-rose-500", icon: Calendar },
-  api_key_created: { label: "Chave de API Criada", color: "bg-cyan-500/20 text-cyan-500", icon: KeyRound },
-  api_key_rotated: { label: "Chave de API Rotacionada", color: "bg-amber-500/20 text-amber-500", icon: KeyRound },
+  role_assigned: { label: "Cargo de acesso atribuído", color: "bg-success/10 text-success", icon: Shield },
+  role_removed: { label: "Cargo de acesso removido", color: "bg-destructive/10 text-destructive", icon: Shield },
+  department_created: { label: "Depto criado", color: "bg-blue-500/20 text-blue-500", icon: Building2 },
+  department_updated: { label: "Depto atualizado", color: "bg-warning/10 text-warning-strong", icon: Building2 },
+  team_member_added: { label: "Membro adicionado", color: "bg-success/10 text-success", icon: User },
+  team_member_removed: { label: "Membro removido", color: "bg-warning/10 text-warning-strong", icon: User },
+  quest_created: { label: "Quest criada", color: "bg-purple-500/20 text-purple-500", icon: Calendar },
+  quest_updated: { label: "Quest atualizada", color: "bg-indigo-500/20 text-indigo-500", icon: Calendar },
+  quest_deleted: { label: "Quest excluída", color: "bg-destructive/20 text-destructive", icon: Calendar },
+  api_key_created: { label: "Chave de API criada", color: "bg-cyan-500/20 text-cyan-500", icon: KeyRound },
+  api_key_rotated: { label: "Chave de API rotacionada", color: "bg-warning/10 text-warning-strong", icon: KeyRound },
   api_key_status_changed: { label: "Chave de API Ativada/Desativada", color: "bg-sky-500/20 text-sky-500", icon: KeyRound },
-  api_key_deleted: { label: "Chave de API Excluída", color: "bg-red-500/20 text-red-500", icon: KeyRound },
+  api_key_deleted: { label: "Chave de API excluída", color: "bg-destructive/10 text-destructive", icon: KeyRound },
 };
 
 const entityFilters: { value: string; label: string }[] = [
@@ -181,7 +182,7 @@ export function AdminChangeHistory() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <History className="w-5 h-5" />
-            Histórico de Alterações
+            Histórico de alterações
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -199,11 +200,11 @@ export function AdminChangeHistory() {
         <div className="flex items-center justify-between flex-wrap gap-4">
           <CardTitle className="flex items-center gap-2">
             <History className="w-5 h-5" />
-            Histórico de Alterações
+            Histórico de alterações
           </CardTitle>
           <div className="flex items-center gap-2">
             <Select value={actionFilter} onValueChange={setActionFilter}>
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-full sm:w-[180px]">
                 <Filter className="w-4 h-4 mr-2" />
                 <SelectValue placeholder="Filtrar ação" />
               </SelectTrigger>
@@ -217,7 +218,7 @@ export function AdminChangeHistory() {
               </SelectContent>
             </Select>
             <Select value={entityFilter} onValueChange={setEntityFilter}>
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-full sm:w-[180px]">
                 <Filter className="w-4 h-4 mr-2" />
                 <SelectValue placeholder="Filtrar entidade" />
               </SelectTrigger>
@@ -232,6 +233,7 @@ export function AdminChangeHistory() {
             <Button
               variant="outline"
               size="icon"
+              aria-label="Atualizar histórico"
               onClick={() => refetch()}
               disabled={isFetching}
             >
@@ -245,7 +247,7 @@ export function AdminChangeHistory() {
           {logs?.length === 0 ? (
             <div className="p-8 text-center text-muted-foreground">
               <History className="w-12 h-12 mx-auto mb-4 opacity-30" />
-              <p>Nenhuma alteração registrada</p>
+              <EmptyState compact icon={History} title="Nenhuma alteração registrada" description="Mudanças de configuração e permissões aparecem aqui." />
             </div>
           ) : (
             <div className="divide-y divide-border/50">
@@ -326,10 +328,10 @@ export function AdminChangeHistory() {
                                       <span className="font-medium text-muted-foreground capitalize">
                                         {change.field.replace(/_/g, " ")}
                                       </span>
-                                      <span className="text-red-500/80 line-through truncate">
+                                      <span className="text-destructive/80 line-through truncate">
                                         {change.old}
                                       </span>
-                                      <span className="text-green-500 truncate">
+                                      <span className="text-success truncate">
                                         {change.new}
                                       </span>
                                     </div>

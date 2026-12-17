@@ -6,6 +6,7 @@ import {
   ShieldCheck, ShieldAlert, AlertTriangle, Smartphone, Monitor, Key, Users, CheckCircle, TrendingUp, Fingerprint,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import { PESOS_DA_PONTUACAO } from "@/lib/pontuacaoSeguranca";
 import { ptBR } from "date-fns/locale";
 
 interface SecurityOverviewTabProps {
@@ -17,21 +18,26 @@ interface SecurityOverviewTabProps {
   devicesLoading: boolean;
   stats: { active_sessions?: number; unresolved_alerts?: number; failed_logins?: number; rate_limit_violations?: number; blocked_ips?: number } | undefined;
   statsLoading: boolean;
+  /** `get_security_stats` falhou: zero não é medição, é ausência de dado. */
+  statsError?: boolean;
   deviceAlerts: Array<{ id: string; user_agent: string | null; ip_address: unknown; created_at: string; is_acknowledged: boolean }> | undefined;
   setActiveTab: (tab: string) => void;
 }
 
 export function SecurityOverviewTab({
-  securityScore, is2FAEnabled, is2FALoading, hasPasskeys, devices, devicesLoading, stats, statsLoading, deviceAlerts, setActiveTab,
+  securityScore, is2FAEnabled, is2FALoading, hasPasskeys, devices, devicesLoading, stats, statsLoading, statsError, deviceAlerts, setActiveTab,
 }: SecurityOverviewTabProps) {
-  const getScoreColor = (score: number) => score >= 80 ? "text-green-500" : score >= 60 ? "text-yellow-500" : "text-red-500";
+  const getScoreColor = (score: number) => score >= 80 ? "text-success" : score >= 60 ? "text-warning-strong" : "text-destructive";
   const getScoreLabel = (score: number) => score >= 80 ? "Excelente" : score >= 60 ? "Bom" : score >= 40 ? "Regular" : "Crítico";
+  // Sem resposta da RPC o cartão diz "indisponível" em vez de "0 online"/"Nenhum
+  // pendente": zero inventado esconde telemetria quebrada como se estivesse tudo bem.
+  const semTelemetria = <span className="text-muted-foreground" title="Não foi possível consultar as estatísticas">Indisponível</span>;
 
   return (
     <>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-1">
-          <CardHeader><CardTitle className="flex items-center gap-2"><ShieldCheck className="w-5 h-5 text-primary" />Pontuação de Segurança</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2"><ShieldCheck className="w-5 h-5 text-primary" />Pontuação de segurança</CardTitle></CardHeader>
           <CardContent className="flex flex-col items-center justify-center space-y-4">
             <div className="relative w-32 h-32">
               <svg className="w-32 h-32 transform -rotate-90">
@@ -44,17 +50,21 @@ export function SecurityOverviewTab({
               </div>
             </div>
             <Badge variant="outline" className={`${getScoreColor(securityScore)} border-current`}>{getScoreLabel(securityScore)}</Badge>
+            <p className="text-xs text-muted-foreground text-center">
+              MFA +{PESOS_DA_PONTUACAO.mfa}, passkeys +{PESOS_DA_PONTUACAO.passkeys}, dispositivo confiável até{" "}
+              +{PESOS_DA_PONTUACAO.dispositivosConfiadosMaximo}, sem alertas +{PESOS_DA_PONTUACAO.semAlertasAbertos}, sem falhas de login +{PESOS_DA_PONTUACAO.semFalhasDeLogin}
+            </p>
           </CardContent>
         </Card>
 
         <Card className="lg:col-span-2">
-          <CardHeader><CardTitle>Status de Segurança</CardTitle><CardDescription>Resumo das configurações de proteção</CardDescription></CardHeader>
+          <CardHeader><CardTitle>Status de segurança</CardTitle><CardDescription>Resumo das configurações de proteção</CardDescription></CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="p-4 rounded-lg border bg-card">
-                <div className="flex items-center gap-2 mb-2"><div className={`p-2 rounded-full ${is2FAEnabled ? 'bg-green-500/10' : 'bg-yellow-500/10'}`}><Key className={`w-4 h-4 ${is2FAEnabled ? 'text-green-500' : 'text-yellow-500'}`} /></div></div>
+                <div className="flex items-center gap-2 mb-2"><div className={`p-2 rounded-full ${is2FAEnabled ? 'bg-success/10' : 'bg-warning/10'}`}><Key className={`w-4 h-4 ${is2FAEnabled ? 'text-success' : 'text-warning-strong'}`} /></div></div>
                 <p className="text-sm font-medium">MFA</p>
-                <p className="text-xs text-muted-foreground">{is2FALoading ? <Skeleton className="h-4 w-16" /> : is2FAEnabled ? <span className="text-green-500">Ativado</span> : <span className="text-yellow-500">Desativado</span>}</p>
+                <p className="text-xs text-muted-foreground">{is2FALoading ? <Skeleton className="h-4 w-16" /> : is2FAEnabled ? <span className="text-success">Ativado</span> : <span className="text-warning-strong">Desativado</span>}</p>
               </div>
               <div className="p-4 rounded-lg border bg-card">
                 <div className="flex items-center gap-2 mb-2"><div className="p-2 rounded-full bg-blue-500/10"><Monitor className="w-4 h-4 text-blue-500" /></div></div>
@@ -63,13 +73,13 @@ export function SecurityOverviewTab({
               </div>
               <div className="p-4 rounded-lg border bg-card">
                 <div className="flex items-center gap-2 mb-2"><div className="p-2 rounded-full bg-purple-500/10"><Users className="w-4 h-4 text-purple-500" /></div></div>
-                <p className="text-sm font-medium">Sessões Ativas</p>
-                <p className="text-xs text-muted-foreground">{statsLoading ? <Skeleton className="h-4 w-16" /> : `${stats?.active_sessions || 0} online`}</p>
+                <p className="text-sm font-medium">Sessões ativas</p>
+                <p className="text-xs text-muted-foreground">{statsLoading ? <Skeleton className="h-4 w-16" /> : statsError || !stats ? semTelemetria : `${stats.active_sessions || 0} online`}</p>
               </div>
               <div className="p-4 rounded-lg border bg-card">
-                <div className="flex items-center gap-2 mb-2"><div className={`p-2 rounded-full ${stats?.unresolved_alerts ? 'bg-red-500/10' : 'bg-green-500/10'}`}><AlertTriangle className={`w-4 h-4 ${stats?.unresolved_alerts ? 'text-red-500' : 'text-green-500'}`} /></div></div>
+                <div className="flex items-center gap-2 mb-2"><div className={`p-2 rounded-full ${stats?.unresolved_alerts ? 'bg-destructive/10' : 'bg-success/10'}`}><AlertTriangle className={`w-4 h-4 ${stats?.unresolved_alerts ? 'text-destructive' : 'text-success'}`} /></div></div>
                 <p className="text-sm font-medium">Alertas</p>
-                <p className="text-xs text-muted-foreground">{statsLoading ? <Skeleton className="h-4 w-16" /> : stats?.unresolved_alerts ? <span className="text-red-500">{stats.unresolved_alerts} pendentes</span> : <span className="text-green-500">Nenhum pendente</span>}</p>
+                <p className="text-xs text-muted-foreground">{statsLoading ? <Skeleton className="h-4 w-16" /> : statsError || !stats ? semTelemetria : stats.unresolved_alerts ? <span className="text-destructive">{stats.unresolved_alerts} pendentes</span> : <span className="text-success">Nenhum pendente</span>}</p>
               </div>
             </div>
           </CardContent>
@@ -77,7 +87,7 @@ export function SecurityOverviewTab({
       </div>
 
       <Card>
-        <CardHeader><CardTitle className="flex items-center gap-2"><TrendingUp className="w-5 h-5 text-primary" />Recomendações de Segurança</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2"><TrendingUp className="w-5 h-5 text-primary" />Recomendações de segurança</CardTitle></CardHeader>
         <CardContent>
           <div className="space-y-3">
             {!hasPasskeys && (
@@ -88,8 +98,8 @@ export function SecurityOverviewTab({
               </div>
             )}
             {!is2FAEnabled && (
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
-                <ShieldAlert className="w-5 h-5 text-yellow-500" />
+              <div className="flex items-center gap-3 p-3 rounded-lg bg-warning/10 border border-warning/40">
+                <ShieldAlert className="w-5 h-5 text-warning-strong" />
                 <div className="flex-1"><p className="text-sm font-medium">Ative a autenticação de dois fatores</p><p className="text-xs text-muted-foreground">Adicione uma camada extra de proteção à sua conta</p></div>
                 <Button size="sm" variant="outline" onClick={() => setActiveTab("mfa")}>Configurar</Button>
               </div>
@@ -102,15 +112,15 @@ export function SecurityOverviewTab({
               </div>
             )}
             {stats?.unresolved_alerts && stats.unresolved_alerts > 0 && (
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-red-500/10 border border-red-500/20">
-                <AlertTriangle className="w-5 h-5 text-red-500" />
+              <div className="flex items-center gap-3 p-3 rounded-lg bg-destructive/10 border border-destructive/40">
+                <AlertTriangle className="w-5 h-5 text-destructive" />
                 <div className="flex-1"><p className="text-sm font-medium">Alertas de segurança pendentes</p><p className="text-xs text-muted-foreground">Você tem {stats.unresolved_alerts} alerta(s) que precisam de atenção</p></div>
-                <Button size="sm" variant="outline" onClick={() => setActiveTab("alerts")}>Ver Alertas</Button>
+                <Button size="sm" variant="outline" onClick={() => setActiveTab("alerts")}>Ver alertas</Button>
               </div>
             )}
             {is2FAEnabled && hasPasskeys && (!devices || devices.filter(d => !d.is_trusted).length === 0) && !stats?.unresolved_alerts && (
-              <div className="flex items-center gap-3 p-3 rounded-lg bg-green-500/10 border border-green-500/20">
-                <CheckCircle className="w-5 h-5 text-green-500" />
+              <div className="flex items-center gap-3 p-3 rounded-lg bg-success/10 border border-success/40">
+                <CheckCircle className="w-5 h-5 text-success" />
                 <div className="flex-1"><p className="text-sm font-medium">Sua conta está bem protegida!</p><p className="text-xs text-muted-foreground">Todas as configurações de segurança recomendadas estão ativas</p></div>
               </div>
             )}
@@ -120,7 +130,7 @@ export function SecurityOverviewTab({
 
       {deviceAlerts && deviceAlerts.length > 0 && (
         <Card>
-          <CardHeader><CardTitle className="flex items-center gap-2"><Fingerprint className="w-5 h-5 text-primary" />Acessos Recentes de Novos Dispositivos</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2"><Fingerprint className="w-5 h-5 text-primary" />Acessos recentes de novos dispositivos</CardTitle></CardHeader>
           <CardContent>
             <div className="space-y-3">
               {deviceAlerts.map((alert) => (
@@ -140,18 +150,18 @@ export function SecurityOverviewTab({
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {[
-          { label: "Violações Rate Limit", value: stats?.rate_limit_violations, icon: <div className="p-3 bg-orange-500/10 rounded-full"><AlertTriangle className="w-6 h-6 text-orange-500" /></div>, sub: "Últimas 24h" },
-          { label: "IPs Bloqueados", value: stats?.blocked_ips, icon: <div className="p-3 bg-red-500/10 rounded-full"><AlertTriangle className="w-6 h-6 text-red-500" /></div>, sub: "Ativos agora" },
-          { label: "Logins Falhados", value: stats?.failed_logins, icon: <div className="p-3 bg-yellow-500/10 rounded-full"><ShieldAlert className="w-6 h-6 text-yellow-500" /></div>, sub: "Últimas 24h" },
-          { label: "Sessões Ativas", value: stats?.active_sessions, icon: <div className="p-3 bg-green-500/10 rounded-full"><Users className="w-6 h-6 text-green-500" /></div>, sub: "Usuários online" },
-          { label: "Alertas Pendentes", value: stats?.unresolved_alerts, icon: <div className="p-3 bg-purple-500/10 rounded-full"><AlertTriangle className="w-6 h-6 text-purple-500" /></div>, sub: "Não resolvidos" },
+          { label: "Violações Rate Limit", value: stats?.rate_limit_violations, icon: <div className="p-3 bg-warning/10 rounded-full"><AlertTriangle className="w-6 h-6 text-warning-strong" /></div>, sub: "Últimas 24h" },
+          { label: "IPs bloqueados", value: stats?.blocked_ips, icon: <div className="p-3 bg-destructive/10 rounded-full"><AlertTriangle className="w-6 h-6 text-destructive" /></div>, sub: "Ativos agora" },
+          { label: "Logins falhados", value: stats?.failed_logins, icon: <div className="p-3 bg-warning/10 rounded-full"><ShieldAlert className="w-6 h-6 text-warning-strong" /></div>, sub: "Últimas 24h" },
+          { label: "Sessões ativas", value: stats?.active_sessions, icon: <div className="p-3 bg-success/10 rounded-full"><Users className="w-6 h-6 text-success" /></div>, sub: "Usuários online" },
+          { label: "Alertas pendentes", value: stats?.unresolved_alerts, icon: <div className="p-3 bg-purple-500/10 rounded-full"><AlertTriangle className="w-6 h-6 text-purple-500" /></div>, sub: "Não resolvidos" },
         ].map((item) => (
           <Card key={item.label}>
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-muted-foreground">{item.label}</p>
-                  <p className="text-2xl font-bold">{statsLoading ? <Skeleton className="h-8 w-16" /> : item.value || 0}</p>
+                  <p className="text-2xl font-bold">{statsLoading ? <Skeleton className="h-8 w-16" /> : statsError || !stats ? <span className="text-base text-muted-foreground">—</span> : item.value || 0}</p>
                 </div>
                 {item.icon}
               </div>

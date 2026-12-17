@@ -1,6 +1,9 @@
-import { useMemo, useState } from "react";
-import { AlertTriangle, Dices, Plus, RotateCcw, Save, Trash2 } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AlertTriangle, Dices, Plus, RotateCcw, Save, Trash2, Gift } from "lucide-react";
 import { toast } from "sonner";
+
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
@@ -35,6 +38,7 @@ import {
   type OddsPrize,
 } from "@/lib/luckyWheelOdds";
 import type { LuckyWheelPrize, LuckyWheelPrizeType, LuckyWheelRarity } from "@/services/luckyWheelService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const TYPE_LABEL: Record<LuckyWheelPrizeType, string> = {
   coins: "Moedas",
@@ -94,6 +98,33 @@ export default function LuckyWheelAdmin() {
   const dirtyIds = Object.keys(edits);
   const isDirty = dirtyIds.length > 0;
 
+  // Saida com calibracao sem salvar: Voltar, swipe, link da sidebar e Voltar do
+  // navegador passam pela guarda e abrem a confirmacao abaixo.
+  const { registrarInterceptador, continuarNavegacao, cancelarNavegacao, registrarSaidaPendente } =
+    useNavigationGuardContext();
+  const [dialogoDescarteAberto, setDialogoDescarteAberto] = useState(false);
+
+  const fecharDialogoDescarte = useCallback((aberto: boolean) => {
+    setDialogoDescarteAberto(aberto);
+    // Esc e clique fora cancelam a navegacao que a guarda barrou.
+    if (!aberto) cancelarNavegacao();
+  }, [cancelarNavegacao]);
+
+  useEffect(() => {
+    if (!isDirty) return;
+    return registrarInterceptador(() => setDialogoDescarteAberto(true));
+  }, [isDirty, registrarInterceptador]);
+
+  useEffect(() => {
+    registrarSaidaPendente(dialogoDescarteAberto);
+  }, [dialogoDescarteAberto, registrarSaidaPendente]);
+
+  const descartarESair = () => {
+    setDialogoDescarteAberto(false);
+    setEdits({});
+    continuarNavegacao();
+  };
+
   const patch = (id: string, value: Partial<Draft>) => {
     setEdits((prev) => ({ ...prev, [id]: { ...prev[id], ...value } }));
   };
@@ -147,16 +178,16 @@ export default function LuckyWheelAdmin() {
   return (
     <>
       <SEOHead
-        title="Calibrar Roleta da Sorte | Task Gifts"
-        description="Ajuste pesos, raridades e projeção econômica dos prêmios da Roleta da Sorte."
+        title="Calibrar roleta da sorte | task gifts"
+        description="Ajuste pesos, raridades e projeção econômica dos prêmios da Roleta da sorte."
       />
       <PageShell
-        title="Calibração da Roleta"
+        title="Calibração da roleta"
         subtitle="Ajuste os pesos e veja em tempo real a probabilidade e o custo mensal de cada setor."
         icon={<Dices className="h-5 w-5" />}
         backFallback="/roleta"
       >
-        <SectionErrorBoundary sectionName="Calibração da Roleta">
+        <SectionErrorBoundary sectionName="Calibração da roleta">
           <div className="space-y-6">
           <div className="flex flex-wrap justify-end gap-2">
           <Button variant="outline" onClick={handleCreate} disabled={createMutation.isPending}>
@@ -169,7 +200,7 @@ export default function LuckyWheelAdmin() {
           </Button>
           <Button onClick={handleSave} disabled={!isDirty || blocked || saveMutation.isPending}>
             <Save className="mr-2 h-4 w-4" aria-hidden />
-            {saveMutation.isPending ? "Salvando..." : "Salvar calibração"}
+            {saveMutation.isPending ? "Salvando…" : "Salvar calibração"}
           </Button>
           </div>
 
@@ -278,9 +309,12 @@ export default function LuckyWheelAdmin() {
                     ))}
                   </div>
                 ) : drafts.length === 0 ? (
-                  <p className="py-8 text-center text-sm text-muted-foreground">
-                    Nenhum prêmio cadastrado ainda.
-                  </p>
+                  <EmptyState
+                    compact
+                    icon={Gift}
+                    title="Nenhum prêmio ainda"
+                    description="Adicione os prêmios da roleta para definir as chances de cada um."
+                  />
                 ) : (
                   drafts.map((draft) => {
                     const odds = projection.odds.find((o) => o.id === draft.id);
@@ -381,7 +415,8 @@ export default function LuckyWheelAdmin() {
                             {draft.is_active ? "Ativo" : "Inativo"}
                           </Badge>
                           <div className="min-w-[160px] flex-1">
-                            <Progress value={probability} className="h-2" />
+                            <Progress
+            aria-label="Probabilidade do prêmio" value={probability} className="h-2" />
                           </div>
                           <span className="text-xs text-muted-foreground">
                             {draft.is_active
@@ -408,6 +443,17 @@ export default function LuckyWheelAdmin() {
           </div>
         </SectionErrorBoundary>
       </PageShell>
+      <ConfirmDialog
+        open={dialogoDescarteAberto}
+        onOpenChange={fecharDialogoDescarte}
+        variant="warning"
+        title="Sair sem salvar a calibração?"
+        description={`${dirtyIds.length === 1 ? "1 prêmio tem" : `${dirtyIds.length} prêmios têm`} ajuste não salvo. Os novos giros continuam usando os pesos antigos.`}
+        confirmText="Sair sem salvar"
+        cancelText="Ficar e salvar"
+        onConfirm={descartarESair}
+        onCancel={() => fecharDialogoDescarte(false)}
+      />
     </>
   );
 }

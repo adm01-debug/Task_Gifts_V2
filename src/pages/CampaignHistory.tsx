@@ -1,8 +1,8 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Trophy, Coins, Sparkles, Calendar, ArrowLeft, Medal } from "lucide-react";
+import { Trophy, Coins, Sparkles, Calendar, Medal } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -10,6 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { logger } from "@/services/loggingService";
+import { BackLink } from "@/components/navigation/BackLink";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 interface CompletedCampaignRow {
   id: string;
@@ -52,10 +54,6 @@ function rankMedal(position: number | null): string | null {
 export default function CampaignHistory() {
   const { user } = useAuth();
 
-  useEffect(() => {
-    document.title = "Histórico de Campanhas | Gamificação";
-  }, []);
-
   const { data, isLoading, error } = useQuery({
     queryKey: ["campaign-history", user?.id],
     enabled: !!user?.id,
@@ -89,19 +87,16 @@ export default function CampaignHistory() {
   }, [data]);
 
   return (
-    <div className="container mx-auto max-w-5xl px-4 py-8 pb-24">
+    <PageContainer className="px-4 py-8 pb-24">
       <header className="mb-8">
         <Button variant="ghost" size="sm" asChild className="mb-4 -ml-2">
-          <Link to="/campanhas">
-            <ArrowLeft className="h-4 w-4 mr-1" />
-            Voltar para campanhas
-          </Link>
+          <BackLink to="/campanhas" label="campanhas" />
         </Button>
         <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-1">
           <Sparkles className="h-4 w-4" />
           Suas conquistas
         </div>
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Histórico de Campanhas</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Histórico de campanhas</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl">
           Todas as metas que você concluiu, com recompensas, posições e datas de conclusão.
         </p>
@@ -124,11 +119,11 @@ export default function CampaignHistory() {
       ) : error ? (
         <Card className="p-8 text-center border-destructive/40">
           <p className="text-destructive font-medium">Não foi possível carregar o histórico.</p>
-          <p className="text-sm text-muted-foreground mt-1">Tente novamente em alguns instantes.</p>
+          <p className="text-sm text-muted-foreground mt-1">Tentar novamente em alguns instantes.</p>
         </Card>
       ) : !data || data.length === 0 ? (
         <Card className="p-10 text-center border-dashed">
-          <Trophy className="h-12 w-12 mx-auto text-muted-foreground/50 mb-3" />
+          <Trophy className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
           <h3 className="text-lg font-semibold">Ainda sem metas concluídas</h3>
           <p className="text-sm text-muted-foreground mt-1 max-w-md mx-auto">
             Participe de uma campanha ativa e registre seu progresso — quando bater a meta ela aparecerá aqui.
@@ -152,8 +147,8 @@ export default function CampaignHistory() {
                 <Link to={`/campanhas/${row.campaign_id}`} className="block group">
                   <Card className="p-4 md:p-5 hover:border-primary/40 hover:shadow-md transition-all">
                     <div className="flex items-start gap-4">
-                      <div className="shrink-0 h-12 w-12 rounded-xl bg-gradient-to-br from-amber-400/20 to-amber-600/10 border border-amber-500/30 flex items-center justify-center text-2xl">
-                        {medal || <Trophy className="h-5 w-5 text-amber-500" />}
+                      <div className="shrink-0 h-12 w-12 rounded-xl bg-gradient-to-br from-warning/10 to-warning/10 border border-warning/40 flex items-center justify-center text-2xl">
+                        {medal || <Trophy className="h-5 w-5 text-warning-strong" />}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2 flex-wrap">
@@ -177,7 +172,7 @@ export default function CampaignHistory() {
                           <Stat label="Progresso" value={`${row.progress}${row.campaign?.metric_unit ? ` ${row.campaign.metric_unit}` : ""}`} />
                           <Stat label="Meta" value={`${row.target_adjusted}${row.campaign?.metric_unit ? ` ${row.campaign.metric_unit}` : ""}`} />
                           <Stat label="XP" value={`+${row.xp_earned}`} accent="text-primary" />
-                          <Stat label="Moedas" value={`+${row.coins_earned}`} accent="text-amber-500" />
+                          <Stat label="Moedas" value={`+${row.coins_earned}`} accent="text-warning-strong" />
                         </div>
                         <div className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
                           <Calendar className="h-3 w-3" />
@@ -192,7 +187,7 @@ export default function CampaignHistory() {
           })}
         </div>
       )}
-    </div>
+    </PageContainer>
   );
 }
 

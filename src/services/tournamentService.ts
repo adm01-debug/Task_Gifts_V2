@@ -76,7 +76,7 @@ export interface TournamentActionResult {
 }
 
 /**
- * Camada de acesso do Torneio Mata-Mata.
+ * Camada de acesso do Torneio mata-Mata.
  *
  * Todo o chaveamento, placar e crédito de recompensas acontecem em RPCs
  * SECURITY DEFINER — o cliente apenas lê e dispara ações autorizadas.

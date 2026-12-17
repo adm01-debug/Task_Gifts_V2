@@ -7,9 +7,9 @@ import { useMemoryLeaderboard } from "@/hooks/useMemoryGame";
 import { cn } from "@/lib/utils";
 
 const MEDAL_TONE: Record<number, string> = {
-  1: "text-amber-500",
+  1: "text-warning-strong",
   2: "text-slate-400",
-  3: "text-orange-600",
+  3: "text-warning-strong",
 };
 
 function formatDuration(ms: number): string {
@@ -30,7 +30,7 @@ export function MemoryLeaderboard({ deckId, days = 7 }: MemoryLeaderboardProps) 
     <Card className="border-border/60 bg-card/70 backdrop-blur">
       <CardHeader className="flex flex-row items-center justify-between gap-2">
         <CardTitle className="text-base">Ranking da semana</CardTitle>
-        <Badge variant="secondary" className="text-[10px]">
+        <Badge variant="secondary" className="text-caption">
           Últimos {days} dias
         </Badge>
       </CardHeader>

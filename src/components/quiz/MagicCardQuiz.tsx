@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Check, X, Trophy, Zap, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,7 +6,6 @@ import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import confetti from "canvas-confetti";
-import { useRecordAnswer } from "@/hooks/useQuizStats";
 import { quizPlayService } from "@/services/quizQuestionsService";
 import { logger } from "@/services/loggingService";
 import { toast } from "sonner";
@@ -48,8 +47,8 @@ function MagicCard({
 }) {
   const getOptionStyle = (option: { id: string }) => {
     if (!isAnswered) return "border-border/50 hover:border-primary/50 hover:bg-primary/5";
-    if (option.id === correctOptionId) return "border-emerald-500 bg-emerald-500/20 text-emerald-400";
-    if (selectedAnswer === option.id) return "border-red-500 bg-red-500/20 text-red-400";
+    if (option.id === correctOptionId) return "border-success/40 bg-success/10 text-success";
+    if (selectedAnswer === option.id) return "border-destructive/40 bg-destructive/10 text-destructive";
     return "border-border/30 opacity-50";
   };
 
@@ -83,7 +82,7 @@ function MagicCard({
             >
               <Sparkles className="w-16 h-16 text-primary mx-auto mb-4" />
               <p className="text-lg font-bold text-primary">Toque para revelar</p>
-              <p className="text-sm text-muted-foreground mt-1">Carta Mágica</p>
+              <p className="text-sm text-muted-foreground mt-1">Carta mágica</p>
             </motion.div>
           </Card>
         </div>
@@ -129,10 +128,10 @@ function MagicCard({
                   </span>
                   <span className="flex-1 text-sm">{option.text}</span>
                   {isAnswered && option.id === correctOptionId && (
-                    <Check className="w-5 h-5 text-emerald-500 shrink-0" />
+                    <Check className="w-5 h-5 text-success shrink-0" />
                   )}
                   {isAnswered && selectedAnswer === option.id && option.id !== correctOptionId && (
-                    <X className="w-5 h-5 text-red-500 shrink-0" />
+                    <X className="w-5 h-5 text-destructive shrink-0" />
                   )}
                 </motion.button>
               ))}
@@ -160,7 +159,7 @@ function MagicCard({
   );
 }
 
-export function MagicCardQuiz({ questions, title = "Quiz Cartas Mágicas", onComplete }: MagicCardQuizProps) {
+export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onComplete }: MagicCardQuizProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
   const [answers, setAnswers] = useState<Map<number, string>>(new Map());
@@ -170,7 +169,6 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas Mágicas", onCom
   const [isComplete, setIsComplete] = useState(false);
   const [streak, setStreak] = useState(0);
   const questionStartTime = useRef<number>(Date.now());
-  const recordAnswer = useRecordAnswer();
 
   const currentQuestion = questions[currentIndex];
   const isCurrentFlipped = flippedCards.has(currentIndex);
@@ -193,7 +191,7 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas Mágicas", onCom
 
     let isCorrect = false;
     try {
-      const result = await quizPlayService.gradeAnswer(currentQuestion.id, optionId);
+      const result = await quizPlayService.gradeAnswer(currentQuestion.id, optionId, timeSpent);
       isCorrect = result.is_correct;
       setAnswers(prev => new Map([...prev, [currentIndex, optionId]]));
       setGradedAnswers(prev => new Map([...prev, [currentIndex, { correctOptionId: result.correct_option_id, isCorrect }]]));
@@ -204,14 +202,6 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas Mágicas", onCom
       return;
     }
     setIsGrading(false);
-
-    // Record answer for statistics
-    recordAnswer.mutate({
-      question_id: currentQuestion.id,
-      selected_option_id: optionId,
-      is_correct: isCorrect,
-      time_spent_ms: timeSpent,
-    });
 
     if (isCorrect) {
       const streakBonus = streak >= 2 ? Math.floor(currentQuestion.points * 0.1 * streak) : 0;
@@ -274,7 +264,7 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas Mágicas", onCom
           }}
           transition={{ duration: 0.5 }}
         >
-          <Trophy className={`w-20 h-20 mx-auto mb-6 ${isPerfect ? 'text-amber-400' : 'text-primary'}`} />
+          <Trophy className={`w-20 h-20 mx-auto mb-6 ${isPerfect ? 'text-warning-strong' : 'text-primary'}`} />
         </motion.div>
         
         <h2 className="text-3xl font-bold mb-2">
@@ -290,19 +280,19 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas Mágicas", onCom
             <p className="text-2xl font-bold text-primary">{score}</p>
             <p className="text-xs text-muted-foreground">Pontos</p>
           </Card>
-          <Card className="p-4 bg-emerald-500/10 border-emerald-500/20">
-            <p className="text-2xl font-bold text-emerald-500">{correctCount}/{questions.length}</p>
+          <Card className="p-4 bg-success/10 border-success/40">
+            <p className="text-2xl font-bold text-success">{correctCount}/{questions.length}</p>
             <p className="text-xs text-muted-foreground">Acertos</p>
           </Card>
-          <Card className="p-4 bg-amber-500/10 border-amber-500/20">
-            <p className="text-2xl font-bold text-amber-500">{percentage}%</p>
+          <Card className="p-4 bg-warning/10 border-warning/40">
+            <p className="text-2xl font-bold text-warning-strong">{percentage}%</p>
             <p className="text-xs text-muted-foreground">Aproveitamento</p>
           </Card>
         </div>
 
         <Button onClick={handleRestart} size="lg" className="gap-2">
           <RotateCcw className="w-4 h-4" />
-          Jogar Novamente
+          Jogar novamente
         </Button>
       </motion.div>
     );
@@ -323,12 +313,12 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas Mágicas", onCom
         </div>
         <div className="flex items-center gap-4">
           {streak >= 2 && (
-            <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 animate-pulse">
+            <Badge className="bg-warning/10 text-warning-strong border-warning/40 animate-pulse">
               🔥 Streak x{streak}
             </Badge>
           )}
           <Badge variant="outline" className="text-lg px-4 py-2">
-            <Zap className="w-4 h-4 mr-1 text-amber-400" />
+            <Zap className="w-4 h-4 mr-1 text-warning-strong" />
             {score} pts
           </Badge>
         </div>
@@ -336,7 +326,8 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas Mágicas", onCom
 
       {/* Progress */}
       <div className="space-y-2">
-        <Progress value={(currentIndex / questions.length) * 100} className="h-2" />
+        <Progress
+            aria-label="Perguntas respondidas no quiz" value={(currentIndex / questions.length) * 100} className="h-2" />
         <div className="flex justify-between text-xs text-muted-foreground">
           <span>{correctCount} acertos</span>
           <span>{questions.length - currentIndex - 1} restantes</span>

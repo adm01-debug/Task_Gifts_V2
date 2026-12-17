@@ -45,7 +45,7 @@ const LEVEL_ICON: Record<ExecutiveAlertLevel, React.ComponentType<{ className?: 
 
 const LEVEL_STYLE: Record<ExecutiveAlertLevel, string> = {
   critical: "border-destructive/40 bg-destructive/10 text-destructive",
-  warning: "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  warning: "border-warning/40 bg-warning/10 text-warning-strong dark:text-warning-strong",
   info: "border-border/60 bg-muted/40 text-muted-foreground",
 };
 
@@ -193,13 +193,14 @@ export function BossExecutiveSummaryCard({ battles, className }: BossExecutiveSu
                             ? "destructive"
                             : "secondary"
                       }
-                      className="text-[10px]"
+                      className="text-caption"
                     >
                       {row.winRatePct}% · meta {row.targetPct}%
                     </Badge>
                   </div>
-                  <Progress value={row.winRatePct} className="mt-2 h-1.5" />
-                  <p className="mt-1.5 text-[11px] text-muted-foreground">
+                  <Progress
+            aria-label="Taxa de vitória do setor" value={row.winRatePct} className="mt-2 h-1.5" />
+                  <p className="mt-1.5 text-caption text-muted-foreground">
                     {row.battles} batalha(s) ·{" "}
                     {row.deltaPp === null
                       ? "sem base anterior"
@@ -245,9 +246,9 @@ interface KpiProps {
 function Kpi({ label, value, hint, icon: Icon }: KpiProps) {
   return (
     <div className="rounded-lg border border-border/60 bg-background/60 p-3">
-      <p className="text-[11px] text-muted-foreground">{label}</p>
+      <p className="text-caption text-muted-foreground">{label}</p>
       <p className="mt-0.5 text-xl font-semibold tabular-nums">{value}</p>
-      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-muted-foreground">
+      <p className="mt-0.5 flex items-center gap-1 text-caption text-muted-foreground">
         {Icon && <Icon className="h-3 w-3" />}
         {hint}
       </p>
@@ -272,7 +273,7 @@ function AlertRow({ alert, departmentLabel }: AlertRowProps) {
             <span className="font-normal"> · {departmentLabel}</span>
           )}
         </p>
-        <p className="mt-0.5 text-[11px] opacity-90">{alert.detail}</p>
+        <p className="mt-0.5 text-caption opacity-90">{alert.detail}</p>
       </div>
     </li>
   );

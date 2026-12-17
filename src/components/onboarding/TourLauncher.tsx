@@ -26,11 +26,14 @@ export const TourLauncher = memo(function TourLauncher({
   className,
   variant = "floating",
 }: TourLauncherProps) {
-  const { availableTours, completedTours, startTour, resetTourProgress, isActive } = useOnboardingTour();
+  const { availableTours, completedTours, startTour, resetTourProgress, isActive, passoDeRetomada } = useOnboardingTour();
   const [isOpen, setIsOpen] = useState(false);
 
   const incompleteTours = availableTours.filter((t) => !completedTours.includes(t.id));
   const hasIncompleteTours = incompleteTours.length > 0;
+  // Etapa 161: o primeiro tour pulado no meio vira "Retomar tour (4/7)".
+  const primeiroRetomavel = incompleteTours.find((t) => passoDeRetomada(t.id) > 0);
+  const passoInicial = primeiroRetomavel ? passoDeRetomada(primeiroRetomavel.id) : 0;
 
   if (availableTours.length === 0 || isActive) return null;
 
@@ -40,11 +43,16 @@ export const TourLauncher = memo(function TourLauncher({
         variant="ghost"
         size="sm"
         className={cn("gap-2", className)}
-        onClick={() => incompleteTours[0] && startTour(incompleteTours[0].id)}
+        onClick={() => {
+          const alvo = primeiroRetomavel ?? incompleteTours[0];
+          if (alvo) startTour(alvo.id);
+        }}
         disabled={!hasIncompleteTours}
       >
         <HelpCircle className="h-4 w-4" />
-        Iniciar tour
+        {primeiroRetomavel
+          ? `Retomar tour (${passoInicial + 1}/${primeiroRetomavel.steps.length})`
+          : "Iniciar tour"}
       </Button>
     );
   }
@@ -60,7 +68,7 @@ export const TourLauncher = memo(function TourLauncher({
             whileTap={{ scale: 0.95 }}
             className={cn(
               "fixed bottom-24 right-4 z-50 w-12 h-12 rounded-full",
-              "bg-primary text-primary-foreground shadow-lg",
+              "bg-primary text-primary-foreground dark:text-background shadow-lg",
               "flex items-center justify-center",
               "hover:shadow-xl transition-shadow",
               className
@@ -106,6 +114,7 @@ export const TourLauncher = memo(function TourLauncher({
         <AnimatePresence>
           {availableTours.map((tour, index) => {
             const isCompleted = completedTours.includes(tour.id);
+            const passoDeRetomadaDoTour = passoDeRetomada(tour.id);
             
             return (
               <motion.div
@@ -125,7 +134,7 @@ export const TourLauncher = memo(function TourLauncher({
                     className={cn(
                       "w-8 h-8 rounded-lg flex items-center justify-center shrink-0",
                       isCompleted
-                        ? "bg-green-500/10 text-green-500"
+                        ? "bg-success/10 text-success"
                         : "bg-primary/10 text-primary"
                     )}
                   >
@@ -140,8 +149,13 @@ export const TourLauncher = memo(function TourLauncher({
                     <div className="flex items-center gap-2">
                       <span className="font-medium text-sm truncate">{tour.name}</span>
                       {isCompleted && (
-                        <Badge variant="secondary" className="text-[10px] px-1.5">
+                        <Badge variant="secondary" className="text-caption px-1.5">
                           Concluído
+                        </Badge>
+                      )}
+                      {!isCompleted && passoDeRetomadaDoTour > 0 && (
+                        <Badge variant="secondary" className="text-caption px-1.5">
+                          Retomar ({passoDeRetomadaDoTour + 1}/{tour.steps.length})
                         </Badge>
                       )}
                     </div>

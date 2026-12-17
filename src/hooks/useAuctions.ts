@@ -59,7 +59,7 @@ export function usePlaceBid() {
     }) => auctionService.placeBid(auctionId, amount, dedupeKey),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: auctionKeys.all });
-      void queryClient.invalidateQueries({ queryKey: ["profile"] });
+      void queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
   });
 }

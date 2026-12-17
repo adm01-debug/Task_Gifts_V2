@@ -1,5 +1,5 @@
 # docs:
-#   gatilho: push em main que toque código, banco, scripts das automações ou docs/contexto/regras/manual/; a cada 10 min (minuto 3); dispatch
+#   gatilho: push em main que toque código, banco, scripts das automações ou docs/contexto/regras/manual/; de hora em hora (minuto 3); dispatch
 #   prova: branch contexto com docs/contexto/{codigo,supabase,regras}/ regerados das três fontes de verdade (código em main, banco oficial, código+migrations+manual/) e docs/contexto/00-INDEX.md montado a partir dos manifests
 #   falha: falha fatal de produtor reprova o workflow; fontes com artefato publicam e as demais mantêm a última versão; erro de download impede a publicação
 #   avisa: ninguém (a branch contexto é a prova; errors.md em supabase/ e erros_do_gerador em codigo/ listam seções com falha)
@@ -7,7 +7,7 @@
 #   - sem-commit: "nada mudou" no publicar significa que nenhuma das três fontes mudou desde a última publicação
 #   - metricas: métricas/manifests do banco aguardam 60 min desde a coleta publicada; commits de código não reiniciam o prazo; data ausente/inválida/futura e mudanças de saúde/estado do índice publicam sem espera
 #   - banco-pulado: sem o secret SUPABASE_DB_URL o job do banco sai verde com aviso e a pasta supabase/ fica como estava
-name: Contexto para agentes de IA (10 min)
+name: Contexto para agentes de IA (de hora em hora)
 
 # UM workflow, TRÊS produtores independentes (um job cada), UM índice, UMA branch:
 # Falha fatal deixa o workflow vermelho; publicar ainda reúne as fontes disponíveis via !cancelled().
@@ -19,7 +19,7 @@ name: Contexto para agentes de IA (10 min)
 #
 # Cada fato tem um dono: schema real = supabase/; onde fica o código = codigo/; o que pode/não pode = regras/.
 # Onde fica: branch `contexto` (gerada, com histórico; nunca abra PR dela). A main tem branch protection
-# (push direto = GH006) e um PR a cada 10 min dispararia o CI inteiro. Push com GITHUB_TOKEN não dispara
+# (push direto = GH006) e um PR agendado dispararia o CI inteiro. Push com GITHUB_TOKEN não dispara
 # outros workflows (anti-loop). A Vercel não builda a branch (vercel.json próprio com ignoreCommand).
 # Como ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md, ou MCP
 # get_file(ref=contexto), ou raw.githubusercontent.com/<owner>/<repo>/contexto/docs/contexto/00-INDEX.md.
@@ -42,7 +42,7 @@ on:
       - '.env.example'
       - '.github/workflows/**'
   schedule:
-    - cron: '3-59/10 * * * *' # minuto 3: fora do minuto 0, onde a fila do GitHub se concentra
+    - cron: '3 * * * *' # minuto 3: fora do minuto 0, onde a fila do GitHub se concentra
   workflow_dispatch:
     inputs:
       graphify:
@@ -56,7 +56,7 @@ on:
 
 concurrency:
   # Grupo por evento: o GitHub mantem so UM run pendente por grupo, entao com a fila
-  # acima de 10 min cada agendado cancelava o anterior e o push ficava atras deles.
+  # acima de ~55 min cada agendado cancelava o anterior e o push ficava atras deles.
   group: contexto-${{ github.event_name }}
   cancel-in-progress: false # push em main nunca é cancelado; o gate por commit evita trabalho repetido
 
@@ -101,13 +101,21 @@ jobs:
             last_codigo="$(git show "FETCH_HEAD:$CONTEXTO_DIR/codigo/manifest.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("commit",""))' 2>/dev/null || echo "")"
             last_regras="$(git show "FETCH_HEAD:$CONTEXTO_DIR/regras/manifest.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("commit",""))' 2>/dev/null || echo "")"
           fi
+          last_banco=""
+          if git fetch -q --depth=1 origin "$CONTEXTO_BRANCH" 2>/dev/null; then
+            last_banco="$(git show "FETCH_HEAD:$CONTEXTO_DIR/supabase/manifest.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("commit",""))' 2>/dev/null || echo "")"
+          fi
           codigo=true; regras=true
           if [ "$EVENT_NAME" = "schedule" ] && [ "$FORCE" != "true" ]; then
             [ "$head" = "$last_codigo" ] && codigo=false
             [ "$head" = "$last_regras" ] && regras=false
           fi
-          # banco muda sem push: coleta no agendamento e no dispatch, nunca no push
-          banco=true; [ "$EVENT_NAME" = "push" ] && banco=false
+          # banco muda sem push. No push so' coleta se a supabase/ publicada ainda nao veio deste
+          # commit: senao a primeira publicacao apos o push sai com "banco real=ainda nao gerado"
+          # porque o produtor sempre foi pulado no push.
+          banco=true
+          if [ "$EVENT_NAME" = "push" ] && [ "$head" = "$last_banco" ]; then banco=false; fi
+          if [ "$EVENT_NAME" = "schedule" ] && [ "$FORCE" != "true" ] && [ "$head" = "$last_banco" ]; then banco=false; fi
           echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
           echo "regras=$regras" >> "$GITHUB_OUTPUT"
           echo "banco=$banco" >> "$GITHUB_OUTPUT"
@@ -129,7 +137,7 @@ jobs:
           fetch-depth: 300 # baseline.json usa git log dos últimos 90 dias
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
 
@@ -230,23 +238,58 @@ jobs:
       - name: Gerar supabase/
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_PROJECT_REF: eidsaqymojyuhprobfpn
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           EVENTO: ${{ github.event_name }}
         run: |
-          if [ -z "${SUPABASE_DB_URL:-}" ]; then
-            # Sem o secret não há o que coletar. No agendamento sai verde com aviso para não pintar
-            # 144 runs/dia de vermelho; no dispatch manual falha para a pessoa ver.
-            echo "::warning::Secret SUPABASE_DB_URL não definido — snapshot pulado (ver scripts/supabase_snapshot/README.md)"
+          # Sem SUPABASE_DB_URL o snapshot.py lê pela Management API (mesmo token do db-migrate).
+          # Só pula se faltar também o token, porque aí não existe caminho nenhum até o banco.
+          if [ -z "${SUPABASE_DB_URL:-}" ] && [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
+            echo "::warning::Nem SUPABASE_DB_URL nem SUPABASE_ACCESS_TOKEN definidos — snapshot pulado (ver scripts/supabase_snapshot/README.md)"
             echo "SNAPSHOT_SKIPPED=1" >> "$GITHUB_ENV"
             if [ "$EVENTO" = "workflow_dispatch" ]; then exit 1; fi
             exit 0
+          fi
+          # O runner do GitHub não tem rota IPv6. Se a URL resolver para IPv6 (pooler Supabase
+          # responde A+AAAA e o glibc prefere IPv6), a coleta morre com "Network is unreachable".
+          # Fixamos o IPv4 resolvido do hostname em hostaddr, preservando o host para TLS/SNI.
+          if [ -n "${SUPABASE_DB_URL:-}" ]; then
+            host="$(python3 -c 'import sys,urllib.parse as u; print(u.urlparse(sys.argv[1]).hostname or "")' "$SUPABASE_DB_URL")"
+            if [ -n "$host" ]; then
+              ip4="$(getent ahostsv4 "$host" | awk 'NR==1{print $1}')"
+              if [ -z "$ip4" ]; then
+                echo "::error::Nenhum IPv4 para $host — o runner não alcança IPv6"
+                exit 1
+              fi
+              echo "$host resolve para $ip4; fixando hostaddr para evitar IPv6"
+              sep="?"
+              case "$SUPABASE_DB_URL" in *\?*) sep="&" ;; esac
+              echo "SUPABASE_DB_URL=${SUPABASE_DB_URL}${sep}hostaddr=${ip4}" >> "$GITHUB_ENV"
+            fi
           fi
           python3 scripts/supabase_snapshot/snapshot.py
 
       - name: Guard — nenhum segredo na saída
         if: env.SNAPSHOT_SKIPPED != '1'
         run: |
-          if grep -rIEl 'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|sb_secret_|sb_publishable_|postgres(ql)?://[^ ]*:[^ @]+@' "$SNAPSHOT_DIR"; then
-            echo "::error::Possível segredo detectado no snapshot — publicação abortada"; exit 1
+          # O DSN ja redigido (`postgresql://user:[REDACTED]@host`) casaria o padrao de DSN com senha:
+          # o guard acusava a propria redacao e travava toda publicacao. `[REDACTED]@` e' permitido.
+          # 1) JWT/sb_secret barram sempre; 2) DSN com senha barra so' se a senha nao for [REDACTED].
+          culpados="$(grep -rIEl 'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|sb_secret_|sb_publishable_|postgres(ql)?://[^ ]*:[^ @]+@' "$SNAPSHOT_DIR" || true)"
+          reais=""
+          for f in $culpados; do
+            if grep -qE 'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|sb_secret_|sb_publishable_' "$f" \
+               || grep -E 'postgres(ql)?://[^ ]*:[^ @]+@' "$f" | grep -qvE 'postgres(ql)?://[^ ]*:\[REDACTED\]@'; then
+              reais="$reais $f"
+            fi
+          done
+          if [ -n "$reais" ]; then
+            echo "Arquivos com possível segredo (valor mascarado):"
+            for f in $reais; do
+              echo "  $f: $(grep -oEn 'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|sb_secret_|sb_publishable_|postgres(ql)?://[^ ]*:[^ @]+@' "$f" | head -3 | sed -E 's/(:\s*).*/\1<MASCARADO>/')"
+            done
+            echo "::error::Possível segredo detectado no snapshot — publicação abortada"
+            exit 1
           fi
 
       - name: Reportar seções com erro (não falha o job)
@@ -385,8 +428,8 @@ jobs:
           cat > "$PUB/README.md" <<'EOF'
           # Branch gerada: contexto para agentes de IA
 
-          Comece por `docs/contexto/00-INDEX.md`. Pastas `codigo/`, `supabase/` e `regras/` são regeradas a cada
-          10 min pelo workflow `contexto.yml` da main — não edite nem abra PR desta branch. Regras humanas vivem
+          Comece por `docs/contexto/00-INDEX.md`. Pastas `codigo/`, `supabase/` e `regras/` são regeradas de
+          hora em hora (minuto 3) pelo workflow `contexto.yml` da main — não edite nem abra PR desta branch. Regras humanas vivem
           em `docs/contexto/regras/manual/` na **main**.
           EOF
           # Sem isto a Vercel faria um preview deploy a cada push (a Vercel lê o vercel.json do commit deployado).

@@ -1,8 +1,11 @@
-import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useState, useEffect, useCallback } from "react";
+import { useParams, useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
+import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
+import { BackLink } from "@/components/navigation/BackLink";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-   ArrowLeft, BookOpen, Clock, Star, Trophy, Play, TrendingUp,
+   BookOpen, Clock, Star, Trophy, Play, TrendingUp,
   CheckCircle2, Video, FileText, HelpCircle, Layers,
   ChevronRight, Lock, Sparkles, Award, Pencil
 } from "lucide-react";
@@ -17,16 +20,19 @@ import TrailModuleEditor from "@/components/trails/TrailModuleEditor";
 import { useAuth } from "@/hooks/useAuth";
 import type { TrailModule, ModuleProgress } from "@/services/trailsService";
 import { PageShell } from "@/components/navigation";
+import { Skeleton } from "@/components/ui/skeleton";
 import ModuleViewer from "@/components/lms/ModuleViewer";
+import { useFlow } from "@/hooks/useFlow";
+import { Spinner } from "@/components/ui/spinner";
 
 const contentTypeConfig = {
-  video: { icon: Video, label: "Vídeo", color: "text-red-500" },
+  video: { icon: Video, label: "Vídeo", color: "text-destructive" },
   text: { icon: FileText, label: "Texto", color: "text-blue-500" },
-  quiz: { icon: HelpCircle, label: "Quiz", color: "text-amber-500" },
+  quiz: { icon: HelpCircle, label: "Quiz", color: "text-warning-strong" },
   flashcard: { icon: Layers, label: "Flashcards", color: "text-purple-500" },
-  infographic: { icon: FileText, label: "Infográfico", color: "text-emerald-500" },
+  infographic: { icon: FileText, label: "Infográfico", color: "text-success" },
   simulation: { icon: Play, label: "Simulação", color: "text-cyan-500" },
-  checklist: { icon: CheckCircle2, label: "Checklist", color: "text-green-500" },
+  checklist: { icon: CheckCircle2, label: "Checklist", color: "text-success" },
 };
 
 function ModuleCard({
@@ -34,12 +40,15 @@ function ModuleCard({
   progress,
   isLocked,
   isActive,
+  isOpening = false,
   onClick,
 }: {
   module: TrailModule;
   progress?: ModuleProgress;
   isLocked: boolean;
   isActive: boolean;
+  /** Enquanto o servidor marca o modulo como iniciado (POST). */
+  isOpening?: boolean;
   onClick: () => void;
 }) {
   const config = contentTypeConfig[module.content_type];
@@ -56,23 +65,34 @@ function ModuleCard({
           isActive 
             ? "border-primary bg-primary/5 shadow-lg shadow-primary/10" 
             : isCompleted
-              ? "border-emerald-500/50 bg-emerald-500/5"
+              ? "border-success/40 bg-success/10"
               : isLocked
                 ? "opacity-60 cursor-not-allowed"
                 : "hover:border-primary/30"
         }`}
-        onClick={!isLocked ? onClick : undefined}
+        onClick={!isLocked && !isOpening ? onClick : undefined}
+        aria-busy={isOpening || undefined}
+        role="button"
+        tabIndex={isLocked ? -1 : 0}
+        aria-label={module.title}
+        onKeyDown={(evento) => {
+          if (isLocked || isOpening) return;
+          if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault();
+            onClick();
+          }
+        }}
       >
         <CardContent className="p-4 flex items-center gap-4">
           <div className={`p-3 rounded-xl ${
             isCompleted 
-              ? "bg-emerald-500/20" 
+              ? "bg-success/10" 
               : isLocked 
                 ? "bg-muted" 
                 : "bg-primary/10"
           }`}>
             {isCompleted ? (
-              <CheckCircle2 className="h-6 w-6 text-emerald-500" />
+              <CheckCircle2 className="h-6 w-6 text-success" />
             ) : isLocked ? (
               <Lock className="h-6 w-6 text-muted-foreground" />
             ) : (
@@ -99,11 +119,15 @@ function ModuleCard({
 
           <div className="flex items-center gap-2">
             <Badge variant="secondary" className="gap-1">
-              <Star className="h-3 w-3 text-amber-400" />
+              <Star className="h-3 w-3 text-warning-strong" />
               {module.xp_reward}
             </Badge>
-            {!isLocked && !isCompleted && (
-              <ChevronRight className="h-5 w-5 text-muted-foreground" />
+            {isOpening ? (
+              <Spinner className="h-5 w-5 text-primary" aria-label="Abrindo módulo" />
+            ) : (
+              !isLocked && !isCompleted && (
+                <ChevronRight className="h-5 w-5 text-muted-foreground" />
+              )
             )}
           </div>
         </CardContent>
@@ -114,7 +138,6 @@ function ModuleCard({
 
 export default function TrailDetail() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
   const { user } = useAuth();
 
   const { data: trail, isLoading: trailLoading } = useTrailWithModules(id || "");
@@ -126,10 +149,17 @@ export default function TrailDetail() {
   const enrollMutation = useEnrollInTrail();
   const startModuleMutation = useStartModule();
   const completeModuleMutation = useCompleteModule();
+  // Etapa 199: funil da trilha — do modulo aberto ate' a conclusao gravada.
+  const funilDaTrilha = useFlow("trilha_modulo");
 
-  const [activeModuleId, setActiveModuleId] = useState<string | null>(null);
-  const [showViewer, setShowViewer] = useState(false);
+  // Modulo aberto e estado da URL (?modulo=id): Voltar do sistema fecha o
+  // viewer, recarregar reabre o mesmo modulo e links de "continuar" funcionam.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const moduloNaUrl = searchParams.get("modulo");
+  const [activeModuleId, setActiveModuleId] = useState<string | null>(moduloNaUrl);
+  const [abrindoModuloId, setAbrindoModuloId] = useState<string | null>(null);
   const [showEditor, setShowEditor] = useState(false);
+  const showViewer = !!moduloNaUrl;
 
   const { isAdmin, isManager } = useRBAC();
   const canAuthor = isAdmin || isManager;
@@ -145,8 +175,12 @@ export default function TrailDetail() {
     ? Math.round((completedModules / totalModules) * 100) 
     : 0;
 
-  // Find first incomplete module
+  // Sem modulo na URL, sugere o primeiro incompleto (nao abre o viewer).
   useEffect(() => {
+    if (moduloNaUrl) {
+      if (moduloNaUrl !== activeModuleId) setActiveModuleId(moduloNaUrl);
+      return;
+    }
     if (trail?.modules && isEnrolled && !activeModuleId) {
       const firstIncomplete = trail.modules.find(
         m => !progressMap.get(m.id)?.completed_at
@@ -155,7 +189,7 @@ export default function TrailDetail() {
         setActiveModuleId(firstIncomplete.id);
       }
     }
-  }, [trail, isEnrolled, progressMap, activeModuleId]);
+  }, [trail, isEnrolled, progressMap, activeModuleId, moduloNaUrl]);
 
   const handleEnroll = async () => {
     if (id) {
@@ -163,28 +197,63 @@ export default function TrailDetail() {
     }
   };
 
+  /** Fecha o viewer. Se o modulo foi aberto por push, o Voltar do sistema
+   *  tambem fecha; aqui o botao Fechar apenas remove o parametro. */
+  const fecharViewer = useCallback(() => {
+    const proximo = new URLSearchParams(searchParams);
+    proximo.delete("modulo");
+    setSearchParams(proximo, { replace: true });
+  }, [searchParams, setSearchParams]);
+
   const handleModuleClick = async (module: TrailModule) => {
+    if (startModuleMutation.isPending) return;
+    setAbrindoModuloId(module.id);
+    funilDaTrilha.start();
+    try {
+      await startModuleMutation.mutateAsync(module.id);
+    } catch (erro) {
+      funilDaTrilha.fail(erro instanceof Error ? erro.message.slice(0, 80) : "desconhecido");
+      toast.error("Não foi possível abrir o módulo. Tente novamente.");
+      console.error("Falha ao iniciar módulo", erro);
+      return;
+    } finally {
+      setAbrindoModuloId(null);
+    }
     setActiveModuleId(module.id);
-    await startModuleMutation.mutateAsync(module.id);
-    setShowViewer(true);
+    const proximo = new URLSearchParams(searchParams);
+    proximo.set("modulo", module.id);
+    // Com o modulo ja aberto (seta do proximo/continuar) troca no lugar; sem
+    // modulo aberto empilha, para o Voltar fechar o viewer em vez de sair.
+    setSearchParams(proximo, { replace: !!moduloNaUrl });
   };
 
   const handleModuleComplete = async (score?: number) => {
     if (!activeModuleId || !trail) return;
+    // Dois cliques em "Concluir" chamavam o serviço duas vezes, sem guarda.
+    if (completeModuleMutation.isPending) return;
 
     const module = trail.modules.find(m => m.id === activeModuleId);
-    if (!module) return;
+    if (!module) {
+      funilDaTrilha.fail("modulo_ausente");
+      return;
+    }
 
-    await completeModuleMutation.mutateAsync({
-      moduleId: activeModuleId,
-      score,
-      xpReward: module.xp_reward,
-      trailId: trail.id,
-      totalModules,
-      completedModules,
-    });
+    try {
+      await completeModuleMutation.mutateAsync({
+        moduleId: activeModuleId,
+        score,
+        xpReward: module.xp_reward,
+        trailId: trail.id,
+        totalModules,
+        completedModules,
+      });
+    } catch (erro) {
+      funilDaTrilha.fail(erro instanceof Error ? erro.message.slice(0, 80) : "desconhecido");
+      throw erro;
+    }
+    funilDaTrilha.done();
 
-    setShowViewer(false);
+    fecharViewer();
 
     // Move to next module
     const currentIndex = trail.modules.findIndex(m => m.id === activeModuleId);
@@ -193,33 +262,50 @@ export default function TrailDetail() {
     }
   };
 
+  // Titulo dinamico ainda desconhecido: titulo generico com a mesma altura do
+  // header final (sem salto) e esqueleto no lugar do conteudo.
   if (trailLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-          className="h-8 w-8 border-2 border-primary border-t-transparent rounded-full"
-        />
-      </div>
+      <PageShell title="Trilha" backFallback="/trails">
+        <div className="container max-w-7xl mx-auto px-4 py-8 md:py-12 pb-24 space-y-8">
+          <Skeleton className="h-10 w-64" />
+          <Skeleton className="h-48 w-full" />
+          <div className="grid lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-8 space-y-4">
+              {[0, 1, 2].map((i) => (
+                <Skeleton key={i} className="h-24 w-full" />
+              ))}
+            </div>
+            <div className="lg:col-span-4">
+              <Skeleton className="h-72 w-full" />
+            </div>
+          </div>
+        </div>
+      </PageShell>
     );
   }
 
   if (!trail) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold mb-2">Trilha não encontrada</h2>
-          <Button onClick={() => navigate("/trails")}>Voltar às Trilhas</Button>
+      <PageShell title="Trilha" backFallback="/trails">
+        <div className="min-h-[50vh] flex flex-col items-center justify-center text-center gap-2">
+          <h2 className="text-2xl font-bold">Trilha não encontrada</h2>
+          <BackLink to="/trails" label="Trilhas" />
         </div>
-      </div>
+      </PageShell>
     );
   }
 
-  const activeModule = trail.modules.find(m => m.id === activeModuleId);
+  const activeModule = trail.modules.find(m => m.id === moduloNaUrl);
 
   return (
-    <PageShell title={trail.title} backFallback="/trails">
+    <PageShell
+      title={trail.title}
+      backFallback="/trails"
+      // Com o modulo aberto, o Voltar da pagina fecha o viewer (sai do ?modulo=)
+      // antes de sair da trilha.
+      onBack={showViewer ? fecharViewer : undefined}
+    >
       {/* Page Header Background Decoration */}
       <div className="absolute top-0 left-0 w-full h-[350px] bg-gradient-to-b from-primary/10 via-primary/5 to-transparent pointer-events-none" />
       
@@ -237,8 +323,8 @@ export default function TrailDetail() {
                   
                   <div className="relative z-10">
                     <div className="flex items-center gap-2 mb-4">
-                      <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
-                        Trilha de Especialização
+                      <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 font-black uppercase tracking-widest text-caption">
+                        Trilha de especialização
                       </Badge>
                     </div>
 
@@ -255,7 +341,7 @@ export default function TrailDetail() {
                       </div>
                     )}
                     
-                    <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-4 text-foreground">{trail.title}</h1>
+                     <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2 text-foreground">{trail.title}</h2>
                     <p className="text-lg text-muted-foreground max-w-2xl mb-8 leading-relaxed">
                       {trail.description}
                     </p>
@@ -270,7 +356,7 @@ export default function TrailDetail() {
                         <span className="text-sm font-bold">{totalModules} módulos</span>
                       </div>
                       <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-background/50 backdrop-blur-md border border-border/50">
-                        <Star className="h-4 w-4 text-amber-500" />
+                        <Star className="h-4 w-4 text-warning-strong" />
                         <span className="text-sm font-bold">{trail.xp_reward} XP Reward</span>
                       </div>
                     </div>
@@ -287,8 +373,8 @@ export default function TrailDetail() {
                             <TrendingUp className="h-5 w-5 text-primary" />
                           </div>
                           <div className="flex flex-col">
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/70">Sync Protocol Progress</span>
-                            <span className="text-sm font-bold text-foreground">Otimização de Carreira</span>
+                            <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground">Sync protocol progress</span>
+                            <span className="text-sm font-bold text-foreground">Otimização de carreira</span>
                           </div>
                         </div>
                         <div className="flex flex-col items-end">
@@ -309,12 +395,12 @@ export default function TrailDetail() {
                       </div>
                       <div className="flex justify-between mt-4">
                         <div className="flex items-center gap-1.5">
-                          <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                          <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">{completedModules} COMPLETED</span>
+                          <div className="w-1.5 h-1.5 rounded-full bg-success/10" />
+                          <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">{completedModules} COMPLETED</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground/30" />
-                          <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">{totalModules - completedModules} PENDING</span>
+                          <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">{totalModules - completedModules} PENDING</span>
                         </div>
                       </div>
                     </div>
@@ -330,7 +416,7 @@ export default function TrailDetail() {
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                     <BookOpen className="h-5 w-5 text-primary" />
                   </div>
-                  Conteúdo do Programa
+                  Conteúdo do programa
                 </h2>
                 {isEnrolled && (
                    <Badge variant="secondary" className="font-bold">
@@ -357,6 +443,7 @@ export default function TrailDetail() {
                         progress={progress}
                         isLocked={isLocked}
                         isActive={activeModuleId === module.id}
+                        isOpening={abrindoModuloId === module.id}
                         onClick={() => handleModuleClick(module)}
                       />
                     </motion.div>
@@ -380,7 +467,7 @@ export default function TrailDetail() {
                        </div>
                     </div>
                     <div className="space-y-2">
-                      <h3 className="text-2xl font-black tracking-tight">Liberar Acesso</h3>
+                      <h3 className="text-2xl font-black tracking-tight">Liberar acesso</h3>
                       <p className="text-muted-foreground">
                         Inscreva-se agora para começar a trilha e conquistar recompensas exclusivas.
                       </p>
@@ -391,35 +478,35 @@ export default function TrailDetail() {
                       disabled={enrollMutation.isPending}
                     >
                       {enrollMutation.isPending ? (
-                        <div className="w-6 h-6 border-4 border-white/30 border-t-white rounded-full animate-spin" />
+                        <Spinner className="h-6 w-6 border-white/30 border-t-white" />
                       ) : (
                         <>
                           <Play className="h-5 w-5 fill-current" />
-                          INICIAR AGORA
+                          Iniciar agora
                         </>
                       )}
                     </Button>
                   </CardContent>
                 </Card>
               ) : progressPercent >= 100 ? (
-                <Card className="border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-background to-emerald-500/5 overflow-hidden">
+                <Card className="border-success/40 bg-gradient-to-br from-success/10 via-background to-success/10 overflow-hidden">
                   <CardContent className="p-8 text-center space-y-6">
                     <div className="relative mx-auto w-24 h-24">
                        <motion.div 
                         animate={{ rotate: [0, 10, -10, 10, 0] }}
                         transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 3 }}
                        >
-                         <Award className="h-24 w-24 text-emerald-500" />
+                         <Award className="h-24 w-24 text-success" />
                        </motion.div>
                     </div>
                     <div className="space-y-2">
-                      <h3 className="text-2xl font-black tracking-tight text-emerald-500">EXCELÊNCIA ATINGIDA</h3>
+                      <h3 className="text-2xl font-black tracking-tight text-success">Excelência atingida</h3>
                       <p className="text-muted-foreground font-medium">
                         Você dominou todos os conceitos desta trilha com maestria!
                       </p>
                     </div>
                     {trail.badge_name && (
-                      <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex flex-col items-center gap-2">
+                      <div className="p-4 rounded-2xl bg-success/10 border border-success/40 flex flex-col items-center gap-2">
                         <span className="text-4xl">{trail.badge_icon}</span>
                         <span className="font-black text-xs tracking-[0.2em] uppercase">{trail.badge_name}</span>
                       </div>
@@ -429,7 +516,7 @@ export default function TrailDetail() {
               ) : (
                 <Card variant="stat" className="bg-card/50 backdrop-blur-xl border-border/50">
                   <CardHeader>
-                    <CardTitle className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">Status da Missão</CardTitle>
+                    <CardTitle className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">Status da missão</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <div className="flex justify-between items-end border-b border-border/50 pb-4">
@@ -441,12 +528,12 @@ export default function TrailDetail() {
                     </div>
                     
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center">
-                        <Star className="h-5 w-5 text-amber-500" />
+                      <div className="w-10 h-10 rounded-xl bg-warning/10 flex items-center justify-center">
+                        <Star className="h-5 w-5 text-warning-strong" />
                       </div>
                       <div>
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">XP Acumulado</p>
-                        <p className="font-black text-amber-500">
+                        <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest">XP acumulado</p>
+                        <p className="font-black text-warning-strong">
                           {moduleProgressList.filter(p => p.completed_at).reduce((acc, p) => {
                             const mod = trail.modules.find(m => m.id === p.module_id);
                             return acc + (mod?.xp_reward || 0);
@@ -462,7 +549,7 @@ export default function TrailDetail() {
                         if (next) handleModuleClick(next);
                       }}
                     >
-                      CONTINUAR APRENDIZADO
+                      Continuar aprendizado
                     </Button>
                   </CardContent>
                 </Card>
@@ -475,27 +562,27 @@ export default function TrailDetail() {
                 <CardHeader>
                   <CardTitle className="text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2">
                     <Trophy className="h-4 w-4 text-primary" />
-                    Prêmios da Trilha
+                    Prêmios da trilha
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 to-transparent border-l-4 border-amber-500 flex items-center justify-between">
+                  <div className="p-4 rounded-2xl bg-gradient-to-r from-warning/10 to-transparent border-l-4 border-warning/40 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <Star className="h-6 w-6 text-amber-500" />
+                      <Star className="h-6 w-6 text-warning-strong" />
                       <div>
                         <p className="font-black text-lg">+{trail.xp_reward}</p>
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">XP de Bônus</p>
+                        <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest">XP de bônus</p>
                       </div>
                     </div>
                   </div>
                   
                   {trail.coin_reward > 0 && (
-                    <div className="p-4 rounded-2xl bg-gradient-to-r from-yellow-500/10 to-transparent border-l-4 border-yellow-500 flex items-center justify-between">
+                    <div className="p-4 rounded-2xl bg-gradient-to-r from-warning/10 to-transparent border-l-4 border-warning/40 flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <span className="text-2xl">🪙</span>
                         <div>
                           <p className="font-black text-lg">+{trail.coin_reward}</p>
-                          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Coins Corporativos</p>
+                          <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest">Coins corporativos</p>
                         </div>
                       </div>
                     </div>
@@ -507,7 +594,7 @@ export default function TrailDetail() {
                         <span className="text-2xl">{trail.badge_icon}</span>
                         <div>
                           <p className="font-black text-lg">{trail.badge_name}</p>
-                          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Badge de Mestria</p>
+                          <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest">Badge de mestria</p>
                         </div>
                       </div>
                     </div>
@@ -526,7 +613,18 @@ export default function TrailDetail() {
             <ModuleViewer
               module={activeModule}
               onComplete={handleModuleComplete}
-              onClose={() => setShowViewer(false)}
+              onClose={fecharViewer}
+              nextModuleTitle={
+                trail.modules[trail.modules.findIndex(m => m.id === activeModule.id) + 1]?.title
+              }
+              onNext={() => {
+                const proximo = trail.modules[trail.modules.findIndex(m => m.id === activeModule.id) + 1];
+                if (!proximo) return;
+                setActiveModuleId(proximo.id);
+                const params = new URLSearchParams(searchParams);
+                params.set("modulo", proximo.id);
+                setSearchParams(params, { replace: true });
+              }}
             />
           </SectionErrorBoundary>
         )}

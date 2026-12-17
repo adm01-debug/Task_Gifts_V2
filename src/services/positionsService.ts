@@ -1,5 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { usuarioDaSessao } from "@/lib/authSessao";
+import { registrarDanoNoChefao } from "./bossBattleService";
 
 type PositionInsert = Database["public"]["Tables"]["positions"]["Insert"];
 type TaskTemplateInsert = Database["public"]["Tables"]["position_task_templates"]["Insert"];
@@ -73,6 +75,7 @@ export interface TaskScore {
   bitrix_metadata: Record<string, unknown> | null;
   created_at: string;
   updated_at: string;
+  position_task_templates?: { title: string; position_id: string } | null;
 }
 
 export interface TaskPenalty {
@@ -279,7 +282,7 @@ export const positionsService = {
   async getTaskScores(userId?: string, status?: string): Promise<TaskScore[]> {
     let query = supabase
       .from("task_scores")
-      .select("*")
+      .select("*, position_task_templates(title, position_id)")
       .order("assigned_at", { ascending: false });
     
     if (userId) {
@@ -295,7 +298,7 @@ export const positionsService = {
   },
 
   async getMyTaskScores(): Promise<TaskScore[]> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     if (!user) return [];
     
     return this.getTaskScores(user.id);
@@ -327,6 +330,11 @@ export const positionsService = {
     });
     
     if (error) throw error;
+    // Chefao departamental: tarefa entregue e uma das fontes de dano; recusa
+    // e retrabalho nao golpeiam o chefe.
+    if (status === 'on_time' || status === 'late') {
+      void registrarDanoNoChefao({ source: 'task_score', sourceId: taskScoreId });
+    }
      return data as unknown as { success: boolean; xp_earned?: number; coins_earned?: number; xp_penalty?: number };
   },
 
@@ -354,7 +362,7 @@ export const positionsService = {
     coinsDeducted: number = 0, 
     reason?: string
   ): Promise<string> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await usuarioDaSessao();
     
     const { data, error } = await supabase
       .rpc("apply_task_penalty", {

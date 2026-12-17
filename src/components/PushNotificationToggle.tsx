@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bell, BellOff, BellRing, Check, Loader2, Smartphone } from "lucide-react";
+import { Bell, BellOff, BellRing, Check, Smartphone } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
@@ -8,11 +8,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { usePushSubscription } from "@/hooks/usePushSubscription";
 import { usePushDevice } from "@/hooks/usePushDevice";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import {
   DEVICE_LABEL_MAX_LENGTH,
   normalizeDeviceLabel,
   suggestDeviceLabel,
 } from "@/lib/deviceLabel";
+import { Spinner } from "@/components/ui/spinner";
 
 /**
  * Campo de apelido do dispositivo. O valor é gravado no perfil do usuário
@@ -26,19 +28,24 @@ function DeviceNicknameField() {
     setValue(normalizeDeviceLabel(device?.device_label) ?? "");
   }, [device?.device_label]);
 
-  if (isLoading) return null;
-
   const placeholder = suggestDeviceLabel(
     device?.user_agent ?? (typeof navigator !== "undefined" ? navigator.userAgent : null),
   );
   const savedLabel = normalizeDeviceLabel(device?.device_label);
   const isDirty = (normalizeDeviceLabel(value) ?? null) !== (savedLabel ?? null);
+  const telemetria = useFormTelemetry("push_device_apelido", {
+    dirty: isDirty,
+    ativo: Boolean(device),
+  });
+
+  if (isLoading) return null;
 
   return (
     <form
       className="mt-3 space-y-2"
       onSubmit={(event) => {
         event.preventDefault();
+        telemetria.iniciar("apelido");
         save(value);
       }}
     >
@@ -52,14 +59,17 @@ function DeviceNicknameField() {
           maxLength={DEVICE_LABEL_MAX_LENGTH}
           placeholder={placeholder}
           disabled={!device || isSaving}
-          onChange={(event) => setValue(event.target.value)}
+          onChange={(event) => {
+            setValue(event.target.value);
+            telemetria.marcarCampo("apelido");
+          }}
           aria-describedby="device-nickname-help"
         />
         <Button type="submit" variant="outline" size="icon" disabled={!device || isSaving || !isDirty} aria-label="Salvar apelido">
-          {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
+          {isSaving ? <Spinner className="h-4 w-4" /> : <Check className="h-4 w-4" />}
         </Button>
       </div>
-      <p id="device-nickname-help" className="text-[11px] text-muted-foreground">
+      <p id="device-nickname-help" className="text-caption text-muted-foreground">
         {device
           ? "Salvo na sua conta — o apelido aparece no histórico e nos alertas de segurança."
           : "Ative as notificações acima para dar um apelido a este dispositivo."}
@@ -100,7 +110,7 @@ export function PushNotificationToggle({ compact = false }: PushNotificationTogg
     return (
       <div className="flex items-center gap-2">
         {loading ? (
-          <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
+          <Spinner className="w-4 h-4 text-muted-foreground" />
         ) : subscribed ? (
           <BellRing className="w-4 h-4 text-success" />
         ) : (
@@ -144,7 +154,7 @@ export function PushNotificationToggle({ compact = false }: PushNotificationTogg
         <div className="flex items-center justify-between p-3 rounded-xl border border-border/60 bg-card/40">
           <div className="flex items-center gap-3">
             {loading ? (
-              <Loader2 className="w-5 h-5 text-muted-foreground animate-spin" />
+              <Spinner className="w-5 h-5 text-muted-foreground" />
             ) : subscribed ? (
               <BellRing className="w-5 h-5 text-success" />
             ) : (
@@ -170,7 +180,7 @@ export function PushNotificationToggle({ compact = false }: PushNotificationTogg
         </div>
         <DeviceNicknameField />
 
-        <p className="text-[11px] text-muted-foreground mt-3">
+        <p className="text-caption text-muted-foreground mt-3">
           Ative por dispositivo. Preferências por tipo (campanhas, marcos, etc.) ficam no bloco
           abaixo.
         </p>

@@ -1,10 +1,27 @@
-import { memo, useCallback, useState, useEffect, useRef } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Home, Target, Trophy, User, BookOpen, MoreHorizontal, Gamepad2, BarChart3, MessageSquare, Sparkles, Settings, Bell, HelpCircle } from "lucide-react";
-import { motion, AnimatePresence, useDragControls } from "framer-motion";
+import { Home, MoreHorizontal, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { prefetchRoute } from "@/lib/routeChunks";
 import { useHapticFeedback } from "@/hooks/useHaptics";
+import { LinkDeMenu } from "@/components/sidebar/LinkDeMenu";
+import { cliqueDeNovaAba } from "@/components/sidebar/sidebarNavigation";
+import { prepararCliqueEmItemDeMenu } from "@/components/sidebar/sidebarNavigation";
+import { useOverlayHistory } from "@/hooks/useOverlayHistory";
+import { useDeteccaoDeFrustracao } from "@/hooks/useDeteccaoDeFrustracao";
+import { useRBAC } from "@/hooks/useRBAC";
+import { useNotifications } from "@/hooks/useNotifications";
+import { useTraducaoSegura } from "@/hooks/useI18n";
+import { itensDoMenuMaisPara } from "@/components/sidebar/menus";
+import { itemAtivo } from "@/lib/navegacaoAtiva";
+import { rotasDaBarraInferior } from "@/lib/routes";
 
+/**
+ * Abas e itens do menu "Mais" sao links (etapa 146): Ctrl/Cmd, botao do meio e
+ * o menu do toque longo abrem em nova aba. O motion nao troca o elemento por
+ * baixo (continua <a href>), so anima.
+ */
 interface NavItem {
   icon: React.ElementType;
   label: string;
@@ -12,23 +29,15 @@ interface NavItem {
   color?: string;
 }
 
-const mainNavItems: NavItem[] = [
-   { icon: Home, label: "Dashboard", path: "/" },
-  { icon: Target, label: "Metas", path: "/goals" },
-  { icon: Trophy, label: "Ligas", path: "/leagues" },
-  { icon: BookOpen, label: "Trilhas", path: "/trails" },
-];
-
-const moreNavItems: NavItem[] = [
-   { icon: Gamepad2, label: "Quiz Diário", path: "/quiz", color: "text-orange-500" },
-   { icon: BarChart3, label: "Estatísticas", path: "/estatisticas", color: "text-blue-500" },
-   { icon: MessageSquare, label: "Feed Social", path: "/feed", color: "text-green-500" },
-   { icon: User, label: "Perfil", path: "/profile", color: "text-slate-500" },
-   { icon: Sparkles, label: "Conquistas", path: "/conquistas", color: "text-amber-500" },
-  { icon: Bell, label: "Avisos", path: "/announcements", color: "text-pink-500" },
-   { icon: Settings, label: "Painel Admin", path: "/admin", color: "text-slate-500" },
-   { icon: HelpCircle, label: "Pesquisas", path: "/surveys", color: "text-cyan-500" },
-];
+/**
+ * Abas principais do app (as do manifesto com `bottomNav`): no celular elas nao
+ * mostram a seta de voltar. Rotulo e icone vem de src/lib/routes.ts.
+ */
+export const mainNavItems: NavItem[] = rotasDaBarraInferior().map((rota) => ({
+  icon: rota.icon ?? Home,
+  label: rota.label,
+  path: rota.path,
+}));
 
 interface MobileBottomNavProps {
   className?: string;
@@ -40,36 +49,75 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
   const haptic = useHapticFeedback();
   const [showMore, setShowMore] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
-  const dragControls = useDragControls();
+  const btnMaisRef = useRef<HTMLButtonElement>(null);
 
-  // Close more menu when route changes
-  useEffect(() => {
-    setShowMore(false);
-  }, [location.pathname]);
+  // O Voltar do celular fecha a gaveta em vez de sair da tela (entrada propria
+  // no historico); fechar pelo X, backdrop ou item do menu desfaz ela, para
+  // nao sobrar um Voltar "fantasma".
+  useOverlayHistory(showMore, () => setShowMore(false));
 
-  const handleNavClick = useCallback((path: string) => {
+  const fecharGaveta = useCallback(() => {
     haptic.buttonPress();
-    navigate(path);
     setShowMore(false);
-  }, [navigate, haptic]);
+    // O foco estava dentro do sheet: sem devolve-lo ao gatilho, o leitor de
+    // tela e o teclado externo voltam para o inicio da pagina. O rAF+timeout
+    // cobre o unmount do no focado pela animacao de saida.
+    requestAnimationFrame(() => {
+      btnMaisRef.current?.focus();
+      setTimeout(() => btnMaisRef.current?.focus(), 0);
+    });
+  }, [haptic]);
+
+  // replace: trocar de aba nao empilha historico. Sem isso o Voltar do
+  // celular percorre toda a sequencia de abas tocadas antes de sair da tela.
+  // Aba ja ativa: nao navega, so volta ao topo (regra unica de navegacao).
+  // Sem preventDefault: o <a href> do menu e o link de verdade (etapa 146) e o
+  // React Router navega pelo proprio href. Aqui so a regra de historico.
+  const aoNavegarAba = (path: string) => (evento: React.MouseEvent<HTMLAnchorElement>) => {
+    if (cliqueDeNovaAba(evento)) return;
+    haptic.buttonPress();
+    setShowMore(false);
+    prepararCliqueEmItemDeMenu(path, location.pathname, navigate);
+  };
 
   const toggleMore = useCallback(() => {
     haptic.buttonPress();
     setShowMore(prev => !prev);
   }, [haptic]);
 
-  const isActive = useCallback((path: string) => {
-    if (path === "/") {
-      return location.pathname === "/";
-    }
-    return location.pathname.startsWith(path);
-  }, [location.pathname]);
+  // No celular o teclado externo e o switch control precisam comecar dentro do
+  // sheet; sem isto o Tab continuava na barra de tras.
+  useEffect(() => {
+    if (!showMore) return;
+    const primeiro = sheetRef.current?.querySelector<HTMLElement>("button, a[href]");
+    primeiro?.focus();
+  }, [showMore]);
 
-  const isMoreActive = moreNavItems.some(item => isActive(item.path));
+  const { isAdmin, isManager } = useRBAC();
+  const { unreadCount } = useNotifications();
+  const { t, locale } = useTraducaoSegura();
+  // "Painel admin" no menu do colaborador levava direto ao Acesso Negado: o
+  // menu "Mais" passa pelo mesmo filtro de papel das rotas.
+  const maisItensVisiveis = useMemo(
+    () => itensDoMenuMaisPara({ isAdmin, isManager }, { t, locale }),
+    [isAdmin, isManager, t, locale],
+  );
+
+  // Regra unica de item ativo (etapa 49): so o caminho mais longo que casa
+  // aparece marcado, por segmento (/leagues nao acende /leaguesX).
+  const ativoDaBarra = itemAtivo(location.pathname, [...mainNavItems, ...maisItensVisiveis]);
+  const isActive = useCallback((path: string) => {
+    return ativoDaBarra?.path === path;
+  }, [ativoDaBarra?.path]);
+
+  const isMoreActive = maisItensVisiveis.some(item => isActive(item.path));
+
+  // Anexo A15: rage-click e toque morto nos itens da barra viram evento.
+  const { aoClicar: aoClicarNaBarra } = useDeteccaoDeFrustracao(location.pathname);
 
   return (
     <>
-      {/* More menu - draggable bottom sheet */}
+      {/* More menu */}
       <AnimatePresence>
         {showMore && (
           <>
@@ -78,7 +126,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
-              onClick={() => setShowMore(false)}
+              onClick={fecharGaveta}
             />
             <motion.div
               ref={sheetRef}
@@ -86,48 +134,80 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", stiffness: 400, damping: 40 }}
-              drag="y"
-              dragControls={dragControls}
-              dragConstraints={{ top: 0, bottom: 0 }}
-              dragElastic={{ top: 0, bottom: 0.5 }}
-              onDragEnd={(_, info) => {
-                if (info.offset.y > 100 || info.velocity.y > 500) {
-                  setShowMore(false);
+              id="menu-rapido"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="menu-rapido-titulo"
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  fecharGaveta();
+                  return;
+                }
+                // Sem o trap, Tab saia do sheet para a barra escondida atras.
+                if (e.key !== "Tab") return;
+                // Os icones usam motion.div, que tambem e focavel: contar so os
+                // focaveis externos evita o Tab parar em icone inerte.
+                const focaveis = [
+                  ...(sheetRef.current?.querySelectorAll<HTMLElement>(
+                    'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+                  ) ?? []),
+                ].filter((el) => !el.parentElement?.closest("button, a[href]"));
+                if (focaveis.length === 0) return;
+                const primeiro = focaveis[0];
+                const ultimo = focaveis[focaveis.length - 1];
+                if (e.shiftKey && document.activeElement === primeiro) {
+                  e.preventDefault();
+                  ultimo.focus();
+                } else if (!e.shiftKey && document.activeElement === ultimo) {
+                  e.preventDefault();
+                  primeiro.focus();
                 }
               }}
-              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-[28px] shadow-2xl touch-none"
+              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-[28px] shadow-2xl max-h-[85dvh] overflow-y-auto overscroll-contain"
               style={{ paddingBottom: "max(env(safe-area-inset-bottom), 20px)" }}
             >
-              {/* Drag handle with animation */}
-               <div className="flex justify-center pt-3 pb-2 cursor-grab active:cursor-grabbing" onPointerDown={(e) => dragControls.start(e)}>
+              {/* Alca visual do sheet (nao e mais arrastavel) */}
+               <div className="flex justify-center pt-3 pb-2">
                  <div className="w-12 h-1.5 bg-muted-foreground/20 rounded-full" />
                </div>
 
               {/* Title */}
-              <div className="px-5 pb-4">
-                <h3 className="text-base font-semibold text-foreground">Menu rápido</h3>
-                <p className="text-xs text-muted-foreground mt-0.5">Acesse suas funcionalidades favoritas</p>
+              <div className="px-5 pb-4 flex items-start justify-between gap-3">
+                <div>
+                  <h3 id="menu-rapido-titulo" className="text-base font-semibold text-foreground">Menu rápido</h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">Acesse suas funcionalidades favoritas</p>
+                </div>
+                {/* Alternativa visivel ao gesto de arrastar (etapa 129). */}
+                <button
+                  type="button"
+                  onClick={fecharGaveta}
+                  aria-label="Fechar menu rápido"
+                  className="p-2 -mr-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
               
               {/* Quick access grid */}
               <div className="px-4 pb-6">
                 <div className="grid grid-cols-4 gap-2.5">
-                  {moreNavItems.map((item, index) => {
+                  {maisItensVisiveis.map((item, index) => {
                     const active = isActive(item.path);
                     const Icon = item.icon;
                     return (
-                      <motion.button
+                      <LinkDeMenu
                         key={item.path}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.04, type: "spring", stiffness: 300, damping: 24 }}
-                        onClick={() => handleNavClick(item.path)}
+                        to={item.path}
+                        onClick={aoNavegarAba(item.path)}
+                        onPointerEnter={() => prefetchRoute(item.path)}
+                        onFocus={() => prefetchRoute(item.path)}
+                        onTouchStart={() => prefetchRoute(item.path)}
                         whileTap={{ scale: 0.92 }}
                         whileHover={{ y: -2 }}
                         className={cn(
                           "flex flex-col items-center justify-center gap-1.5 py-3 rounded-2xl transition-all",
                           active 
-                            ? "bg-primary text-primary-foreground shadow-md shadow-primary/25" 
+                            ? "bg-primary text-primary-foreground dark:text-background shadow-md shadow-primary/25" 
                             : "bg-muted/40 text-foreground active:bg-muted"
                         )}
                       >
@@ -135,7 +215,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                           className={cn(
                             "w-10 h-10 rounded-xl flex items-center justify-center transition-all",
                             active 
-                              ? "bg-primary-foreground/20" 
+                              ? "bg-background/25" 
                               : "bg-background/80 shadow-sm border border-border/30"
                           )}
                           whileTap={{ rotate: [0, -10, 10, 0] }}
@@ -147,12 +227,12 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                           )} />
                         </motion.div>
                         <span className={cn(
-                          "text-[10px] font-medium leading-tight",
+                          "text-caption font-medium leading-tight",
                           active && "font-semibold"
                         )}>
                           {item.label}
                         </span>
-                      </motion.button>
+                      </LinkDeMenu>
                     );
                   })}
                 </div>
@@ -164,6 +244,9 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
 
       {/* Main bottom nav with floating pill style */}
       <nav
+        id="mobile-nav"
+        aria-label="Navegação principal"
+        onClickCapture={aoClicarNaBarra}
         className={cn(
           "fixed bottom-0 left-0 right-0 z-30",
           "transition-all duration-300",
@@ -174,7 +257,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
       >
         <div className="mx-3 mb-2">
           <div className={cn(
-            "flex items-center justify-around h-[68px] px-3",
+            "flex items-center justify-around gap-1 min-h-[4.25rem] py-1 px-2",
             "bg-card/70 backdrop-blur-[32px]",
             "rounded-[2.5rem]",
             "border border-white/20 dark:border-white/10",
@@ -185,17 +268,20 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               const Icon = item.icon;
 
               return (
-                <motion.button
+                <LinkDeMenu
                   key={item.path}
-                  onClick={() => handleNavClick(item.path)}
+                  to={item.path}
+                  onClick={aoNavegarAba(item.path)}
+                  onPointerEnter={() => prefetchRoute(item.path)}
+                  onFocus={() => prefetchRoute(item.path)}
+                  onTouchStart={() => prefetchRoute(item.path)}
                   whileTap={{ scale: 0.88, y: 2 }}
                   className={cn(
                     "relative flex flex-col items-center justify-center",
-                    "w-[58px] h-[50px] rounded-xl",
+                    "flex-1 min-w-0 max-w-[4.75rem] min-h-[3.125rem] rounded-xl",
                     "transition-colors duration-200",
                     "active:bg-muted/50"
                   )}
-                  aria-label={item.label}
                   aria-current={active ? "page" : undefined}
                 >
                   {active && (
@@ -220,28 +306,31 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                   </motion.div>
                   <motion.span 
                     className={cn(
-                      "relative z-10 text-[10px] mt-0.5 transition-all duration-200",
+                      "relative z-10 text-caption mt-0.5 transition-all duration-200 truncate max-w-full px-0.5",
                       active ? "text-primary font-semibold" : "text-muted-foreground font-medium"
                     )}
                     animate={{ opacity: active ? 1 : 0.75 }}
                   >
                     {item.label}
                   </motion.span>
-                </motion.button>
+                </LinkDeMenu>
               );
             })}
 
             {/* More button with dot indicator */}
             <motion.button
+              ref={btnMaisRef}
               onClick={toggleMore}
               whileTap={{ scale: 0.85 }}
               className={cn(
                 "relative flex flex-col items-center justify-center",
-                "w-[58px] h-[50px] rounded-xl",
+                "flex-1 min-w-0 max-w-[4.75rem] min-h-[3.125rem] rounded-xl",
                 "transition-colors duration-200"
               )}
               aria-label="Mais opções"
               aria-expanded={showMore}
+              aria-haspopup="dialog"
+              aria-controls="menu-rapido"
             >
               {isMoreActive && (
                 <motion.div
@@ -261,17 +350,19 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                   "w-[22px] h-[22px] transition-colors duration-200",
                   isMoreActive ? "text-primary" : "text-muted-foreground"
                 )} />
-                {/* Notification dot */}
-                <motion.div 
-                  className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-destructive rounded-full"
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.5 }}
-                />
+                {/* Notification dot — só aparece quando há notificações não lidas */}
+                {unreadCount > 0 && (
+                  <motion.div
+                    className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-destructive rounded-full"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                  />
+                )}
               </motion.div>
               <motion.span 
                 className={cn(
-                  "relative z-10 text-[10px] font-medium mt-1 transition-colors duration-200",
+                  "relative z-10 text-caption font-medium mt-1 transition-colors duration-200",
                   isMoreActive ? "text-primary font-semibold" : "text-muted-foreground"
                 )}
               >

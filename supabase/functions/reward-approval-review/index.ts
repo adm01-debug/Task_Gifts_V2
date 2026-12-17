@@ -1,15 +1,14 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { z } from "https://esm.sh/zod@3.23.8";
+import { parseJsonBody } from "../_shared/validation.ts";
+import { RewardApprovalReviewRequestSchema } from "../_shared/contracts/reward-approval-review.ts";
 import { assessPurchaseRisk, applyAiAdjustment, type PurchaseRiskSignals } from "./risk.ts";
+import { aplicarLimiteDeTaxa, RATE_LIMITS } from "../_shared/rate-limiter.ts";
+import { fetchComMetrica } from "../_shared/apiMetrics.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY")!;
-
-const BodySchema = z.object({
-  purchase_id: z.string().uuid(),
-});
+const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY")!;
 
 const AI_TOOL_SCHEMA = {
   type: "function",
@@ -62,14 +61,14 @@ async function callAI(
   heuristic: ReturnType<typeof assessPurchaseRisk>,
 ): Promise<{ score_adjustment: number; summary: string; recommendation: string } | null> {
   try {
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const res = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+            Authorization: `Bearer ${OPENROUTER_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: "google/gemini-2.5-flash-lite",
         messages: [
           {
             role: "system",
@@ -106,6 +105,10 @@ ${heuristic.factors.map((f) => `- ${f.label} (${f.points > 0 ? "+" : ""}${f.poin
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  // Limite de taxa do endpoint `/functions/reward-approval-review` pela regra cadastrada em
+  // `rate_limit_rules`; o bloqueio grava em `rate_limit_logs` (painel do admin).
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "reward-approval-review", corsHeaders, RATE_LIMITS.standard);
+  if (respostaLimite) return respostaLimite;
 
   try {
     const authHeader = req.headers.get("Authorization");
@@ -127,8 +130,8 @@ Deno.serve(async (req) => {
     const isStaff = (roles ?? []).some((r: { role: string }) => r.role === "admin" || r.role === "manager");
     if (!isStaff) return json({ error: "Permissão negada" }, 403);
 
-    const parsed = BodySchema.safeParse(await req.json());
-    if (!parsed.success) return json({ error: parsed.error.flatten() }, 400);
+    const parsed = await parseJsonBody(req, RewardApprovalReviewRequestSchema, { headers: corsHeaders });
+    if (!parsed.ok) return parsed.response;
     const purchaseId = parsed.data.purchase_id;
 
     const { data: purchase, error: pErr } = await admin

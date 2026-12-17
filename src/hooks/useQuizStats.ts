@@ -1,4 +1,4 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { quizStatsService, CategoryStats } from "@/services/quizStatsService";
 
 const statsKeys = {
@@ -27,18 +27,5 @@ export function useHardestQuestions(limit: number = 10) {
   return useQuery({
     queryKey: statsKeys.hardest(limit),
     queryFn: () => quizStatsService.getHardestQuestions(limit),
-  });
-}
-
-export function useRecordAnswer() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: quizStatsService.recordAnswer,
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: statsKeys.categories() });
-      queryClient.invalidateQueries({ queryKey: statsKeys.question(variables.question_id) });
-      queryClient.invalidateQueries({ queryKey: statsKeys.all });
-    },
   });
 }

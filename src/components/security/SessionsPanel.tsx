@@ -1,20 +1,32 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
-  Users, Search, Globe, Monitor, LogOut, Loader2
+  Users, Search, Globe, Monitor, LogOut
 } from "lucide-react";
 import { toast } from "sonner";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useAuth } from "@/hooks/useAuth";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
+import { Spinner } from "@/components/ui/spinner";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 interface SessionLog {
   id: string;
@@ -63,7 +75,9 @@ export function SessionsPanel() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast.success("Sessão encerrada");
+      toast.success("Sessão marcada como encerrada no registro", {
+        description: "É auditoria: o token já emitido continua válido até expirar.",
+      });
       queryClient.invalidateQueries({ queryKey: ["session-logs"] });
       queryClient.invalidateQueries({ queryKey: ["security-stats"] });
     },
@@ -85,7 +99,9 @@ export function SessionsPanel() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast.success("Todas as sessões foram encerradas");
+      toast.success("Sessões dos outros usuários marcadas como encerradas no registro", {
+        description: "É auditoria: os tokens já emitidos continuam válidos até expirarem.",
+      });
       queryClient.invalidateQueries({ queryKey: ["session-logs"] });
       queryClient.invalidateQueries({ queryKey: ["security-stats"] });
     },
@@ -130,7 +146,7 @@ export function SessionsPanel() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-green-500" />
+            <Users className="w-5 h-5 text-success" />
             Sessões
             <Badge variant="secondary">{activeSessions.length} ativas</Badge>
           </CardTitle>
@@ -144,22 +160,49 @@ export function SessionsPanel() {
                 className="pl-10"
               />
             </div>
-            <Button
-              variant="destructive"
-              onClick={() => terminateAllMutation.mutate()}
-              disabled={terminateAllMutation.isPending || activeSessions.length <= 1}
-            >
-              {terminateAllMutation.isPending ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              ) : (
-                <LogOut className="w-4 h-4 mr-2" />
-              )}
-              Encerrar Todas
-            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="destructive"
+                  disabled={terminateAllMutation.isPending || activeSessions.length <= 1}
+                >
+                  {terminateAllMutation.isPending ? (
+                    <Spinner className="w-4 h-4" />
+                  ) : (
+                    <LogOut className="w-4 h-4 mr-2" />
+                  )}
+                  Encerrar Todas
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Encerrar as sessões ativas dos outros usuários?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Encerrar aqui é auditoria: marca{" "}
+                    {activeSessions.filter((s) => s.user_id !== user?.id).length}{" "}
+                    {activeSessions.filter((s) => s.user_id !== user?.id).length === 1
+                      ? "sessão registrada como encerrada"
+                      : "sessões registradas como encerradas"}{" "}
+                    de outros usuários, sem revogar o token já emitido a eles (continua válido até
+                    expirar). A sua própria sessão é mantida.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                  <AlertDialogAction onClick={() => terminateAllMutation.mutate()}>
+                    Marcar como encerradas
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="space-y-3">
+        <p className="text-xs text-muted-foreground">
+          Encerrar aqui marca a sessão como encerrada no registro de sessões. É auditoria: o token
+          já emitido ao usuário continua válido até expirar.
+        </p>
         {isLoading ? (
           <div className="space-y-2">
             {[...Array(5)].map((_, i) => (
@@ -175,7 +218,7 @@ export function SessionsPanel() {
                   <TableHead>IP</TableHead>
                   <TableHead>Navegador/OS</TableHead>
                   <TableHead>Login</TableHead>
-                  <TableHead>Última Atividade</TableHead>
+                  <TableHead>Última atividade</TableHead>
                   <TableHead className="w-[80px]">Ações</TableHead>
                 </TableRow>
               </TableHeader>
@@ -189,7 +232,7 @@ export function SessionsPanel() {
                     <TableRow key={session.id}>
                       <TableCell>
                         {session.is_active ? (
-                          <Badge className="bg-green-500">Ativa</Badge>
+                          <Badge className="bg-success/10">Ativa</Badge>
                         ) : (
                           <Badge variant="secondary">Encerrada</Badge>
                         )}
@@ -223,6 +266,7 @@ export function SessionsPanel() {
                             variant="ghost"
                             size="icon"
                             onClick={() => terminateMutation.mutate(session.id)}
+                            aria-label="Marcar sessão como encerrada no registro"
                             disabled={terminateMutation.isPending}
                           >
                             <LogOut className="w-4 h-4 text-destructive" />

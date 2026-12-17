@@ -1,5 +1,5 @@
 /**
- * Simulacao massiva do motor de configuracao da Guerra de Departamentos.
+ * Simulacao massiva do motor de configuracao da Guerra de departamentos.
  *
  * Objetivo: provar, antes de qualquer gestor tocar na tela, que nenhuma
  * combinacao de entradas (inclusive hostis) produz configuracao que estoure a

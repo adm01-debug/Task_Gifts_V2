@@ -9,16 +9,16 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useGoals } from "@/hooks/useGoals";
-import { Skeleton, SkeletonQuestList } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Target, Plus, ChevronRight, Trophy, Calendar, TrendingUp } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 const PRIORITY_CONFIG = {
-  low: { label: "Baixa", color: "bg-green-500" },
-  medium: { label: "Média", color: "bg-amber-500" },
-  high: { label: "Alta", color: "bg-orange-500" },
-  critical: { label: "Crítica", color: "bg-red-500" },
+  low: { label: "Baixa", color: "bg-success/10" },
+  medium: { label: "Média", color: "bg-warning/10" },
+  high: { label: "Alta", color: "bg-warning/10" },
+  critical: { label: "Crítica", color: "bg-destructive/10" },
 };
 
 const TYPE_CONFIG = {
@@ -110,18 +110,18 @@ export function GoalsWidget() {
       <CardHeader className="flex-row items-center justify-between pb-2">
         <div className="flex items-center gap-2">
           <Target className="h-5 w-5 text-primary" />
-          <CardTitle className="text-lg">Metas & OKRs</CardTitle>
+          <CardTitle className="text-lg">Metas & oKRs</CardTitle>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button size="sm">
               <Plus className="h-4 w-4 mr-1" />
-              Nova Meta
+              Nova meta
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Criar Nova Meta</DialogTitle>
+              <DialogTitle>Criar nova meta</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
               <Input
@@ -184,7 +184,7 @@ export function GoalsWidget() {
                 disabled={isCreating || !newGoal.title}
                 className="w-full"
               >
-                Criar Meta
+                Criar meta
               </Button>
             </div>
           </DialogContent>
@@ -197,7 +197,7 @@ export function GoalsWidget() {
             <span>{activeGoals.length} ativas</span>
           </div>
           <div className="flex items-center gap-1">
-            <Trophy className="h-4 w-4 text-amber-500" />
+            <Trophy className="h-4 w-4 text-warning-strong" />
             <span>{completedCount} concluídas</span>
           </div>
         </div>
@@ -224,7 +224,8 @@ export function GoalsWidget() {
                         {typeConfig.icon} {typeConfig.label}
                       </Badge>
                     </div>
-                    <Progress value={goal.progress_percent} className="h-2 mb-2" />
+                    <Progress
+            aria-label="Progresso da meta" value={goal.progress_percent} className="h-2 mb-2" />
                     <div className="flex items-center justify-between text-xs text-muted-foreground">
                       <span>{goal.progress_percent}% concluído</span>
                       {goal.due_date && (

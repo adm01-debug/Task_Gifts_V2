@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { usuarioDaSessao } from "@/lib/authSessao";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, FileBarChart2, RefreshCw, Download, ExternalLink, TrendingUp, TrendingDown, Minus, FileText } from "lucide-react";
+import { FileBarChart2, RefreshCw, Download, ExternalLink, TrendingUp, TrendingDown, Minus, FileText } from "lucide-react";
 import { MessageSquareText, Save, Pencil, X } from "lucide-react";
 import { AlertTriangle, Settings2, RotateCcw, FilePlus2 } from "lucide-react";
 import { LineChart, Line, ResponsiveContainer, Tooltip as ReTooltip, YAxis } from "recharts";
@@ -15,6 +16,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "sonner";
+import { BackLink } from "@/components/navigation/BackLink";
+import { SkeletonList } from "@/components/ui/skeleton";
 
 type Report = {
   id: string;
@@ -112,8 +115,8 @@ export default function ExecutiveMonthlyReport() {
 
   const saveCommentary = useMutation({
     mutationFn: async (payload: { id: string; commentary: string }) => {
-      const { data: userData } = await supabase.auth.getUser();
-      const uid = userData.user?.id ?? null;
+      const usuario = await usuarioDaSessao();
+      const uid = usuario?.id ?? null;
       const trimmed = payload.commentary.trim();
       const { error } = await supabase
         .from("executive_monthly_reports")
@@ -266,8 +269,8 @@ export default function ExecutiveMonthlyReport() {
       if (!selected || !previous || anomalies.length === 0) {
         throw new Error("Nada para investigar neste período.");
       }
-      const { data: userData } = await supabase.auth.getUser();
-      const uid = userData.user?.id ?? null;
+      const usuario = await usuarioDaSessao();
+      const uid = usuario?.id ?? null;
       const period = fmtPeriod(selected.period_year, selected.period_month);
       const prevPeriod = fmtPeriod(previous.period_year, previous.period_month);
       const bullets = anomalies.map((a) => `- **${a.label}:** ${a.detail}`).join("\n");
@@ -311,11 +314,9 @@ export default function ExecutiveMonthlyReport() {
     <div className="container mx-auto p-6 max-w-7xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link to="/admin/incident-metrics" className="text-sm text-muted-foreground inline-flex items-center gap-1 hover:underline">
-            <ArrowLeft className="w-4 h-4" /> Incident Metrics
-          </Link>
+          <BackLink to="/admin/incident-metrics" label="Incident metrics" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
-            <FileBarChart2 className="w-7 h-7 text-primary" /> Relatório Executivo Mensal
+            <FileBarChart2 className="w-7 h-7 text-primary" /> Relatório executivo mensal
           </h1>
           <p className="text-muted-foreground text-sm">
             Snapshot mensal consolidado de incidentes, SLA, postmortems e ações. Regerado automaticamente todo dia 1.
@@ -339,7 +340,7 @@ export default function ExecutiveMonthlyReport() {
             {selected && linkedPostmortems > 0 && (
               <Link
                 to="/admin/postmortems?source=anomaly"
-                className="inline-flex items-center gap-1 text-[11px] font-normal px-2 py-0.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                className="inline-flex items-center gap-1 text-caption font-normal px-2 py-0.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
                 title="Ver postmortems criados a partir deste mês"
               >
                 <FileText className="w-3 h-3" aria-hidden />
@@ -368,7 +369,9 @@ export default function ExecutiveMonthlyReport() {
       </Card>
 
       {isLoading ? (
-        <div className="text-sm text-muted-foreground text-center py-12">Carregando…</div>
+        <div aria-busy="true" aria-label="Carregando relatório">
+          <SkeletonList items={5} />
+        </div>
       ) : !selected ? (
         <Card><CardContent className="p-12 text-center space-y-3">
           <p className="text-sm text-muted-foreground">Nenhum relatório gerado ainda.</p>
@@ -427,7 +430,7 @@ export default function ExecutiveMonthlyReport() {
                   >
                     <Settings2 className="w-3.5 h-3.5" aria-hidden />
                     Limiares de anomalia
-                    <Badge variant="secondary" className="ml-1 font-mono text-[10px]">
+                    <Badge variant="secondary" className="ml-1 font-mono text-caption">
                       {relPct}% · {ppAbs}pp
                     </Badge>
                   </Button>
@@ -483,7 +486,7 @@ export default function ExecutiveMonthlyReport() {
                     </div>
                   </div>
                   <div className="flex items-center justify-between pt-1 border-t">
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-caption text-muted-foreground">
                       Padrão: {DEFAULT_REL_PCT}% · {DEFAULT_PP}pp
                     </span>
                     <Button
@@ -591,7 +594,7 @@ export default function ExecutiveMonthlyReport() {
                     maxLength={4000}
                     className="text-sm"
                   />
-                  <div className="text-[11px] text-muted-foreground mt-1 text-right">
+                  <div className="text-caption text-muted-foreground mt-1 text-right">
                     {commentaryDraft.length}/4000
                   </div>
                 </>
@@ -599,7 +602,7 @@ export default function ExecutiveMonthlyReport() {
                 <>
                   <p className="text-sm whitespace-pre-wrap leading-relaxed">{selected.commentary}</p>
                   {selected.commentary_updated_at && (
-                    <div className="text-[11px] text-muted-foreground mt-2">
+                    <div className="text-caption text-muted-foreground mt-2">
                       Atualizado em {new Date(selected.commentary_updated_at).toLocaleString("pt-BR")}
                     </div>
                   )}
@@ -642,7 +645,7 @@ export default function ExecutiveMonthlyReport() {
                           <td className="py-2 pr-3 font-mono text-xs">{row.alert_type}</td>
                           <td className="py-2 pr-3 text-right">{row.total}</td>
                           <td className="py-2 pr-3 text-right">
-                            <Badge variant="outline" className="text-[10px]">
+                            <Badge variant="outline" className="text-caption">
                               {row.total > 0 ? Math.round((row.resolved / row.total) * 100) : 0}%
                             </Badge>
                           </td>
@@ -700,12 +703,12 @@ function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsB
 }) {
   const toneClass =
     tone === "warn" ? "border-destructive/40 bg-destructive/5"
-    : tone === "ok" ? "border-emerald-500/30 bg-emerald-500/5"
+    : tone === "ok" ? "border-success/40 bg-success/10"
     : "border-border/60";
   const DeltaIcon = delta?.direction === "up" ? TrendingUp
     : delta?.direction === "down" ? TrendingDown : Minus;
   const deltaColor = !delta ? "" : delta.better
-    ? "text-emerald-600 dark:text-emerald-400"
+    ? "text-success dark:text-success"
     : "text-destructive";
   // Sparkline color mirrors the trend of the last vs first point in the window.
   const sparkTrendUp = spark && spark.length >= 2 ? spark[spark.length - 1].v > spark[0].v : true;
@@ -715,12 +718,12 @@ function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsB
     : "hsl(var(--muted-foreground))";
   return (
     <div className={`rounded-lg border p-3 ${toneClass}`}>
-      <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</div>
+      <div className="text-caption uppercase tracking-wide text-muted-foreground">{label}</div>
       <div className="flex items-baseline gap-2 mt-1">
         <div className="text-2xl font-semibold">{value}</div>
         {delta && (
           <span
-            className={`inline-flex items-center gap-0.5 text-[11px] font-medium ${deltaColor}`}
+            className={`inline-flex items-center gap-0.5 text-caption font-medium ${deltaColor}`}
             title="Variação vs. mês anterior"
             aria-label={`Variação vs mês anterior: ${delta.direction === "flat" ? "estável" : delta.direction === "up" ? "aumento" : "queda"}`}
           >
@@ -729,15 +732,15 @@ function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsB
           </span>
         )}
       </div>
-      {hint && <div className="text-[11px] text-muted-foreground mt-0.5">{hint}</div>}
+      {hint && <div className="text-caption text-muted-foreground mt-0.5">{hint}</div>}
       {spark && spark.length >= 2 && (
         <div className="h-8 mt-2 -mx-1" aria-hidden>
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={spark} margin={{ top: 2, bottom: 2, left: 2, right: 2 }}>
+            <LineChart accessibilityLayer data={spark} margin={{ top: 2, bottom: 2, left: 2, right: 2 }}>
               <YAxis hide domain={["auto", "auto"]} />
               <ReTooltip
                 cursor={false}
-                contentStyle={{ fontSize: 11, padding: "4px 8px", borderRadius: 6 }}
+                contentStyle={{ fontSize: 12, padding: "4px 8px", borderRadius: 6 }}
                 labelFormatter={(l) => String(l)}
                 formatter={(v) => [v, label]}
               />

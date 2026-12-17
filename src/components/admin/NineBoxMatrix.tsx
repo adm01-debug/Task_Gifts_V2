@@ -14,7 +14,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { useNineBoxEvaluations, useNineBoxPeriods } from "@/hooks/useNineBox";
+import { useNineBoxDistribution, useNineBoxEvaluations, useNineBoxPeriods } from "@/hooks/useNineBox";
 import { useProfiles } from "@/hooks/useProfiles";
 import { useDepartments } from "@/hooks/useDepartments";
 import { BOX_LABELS } from "@/services/nineBoxService";
@@ -22,15 +22,15 @@ import { CreateEvaluationForm } from "./ninebox/CreateEvaluationForm";
 import { BoxDetailView } from "./ninebox/BoxDetailView";
 
 const BOX_COLORS: Record<number, string> = {
-  1: "bg-red-500/20 border-red-500/40 hover:bg-red-500/30",
-  2: "bg-orange-400/20 border-orange-400/40 hover:bg-orange-400/30",
-  3: "bg-yellow-500/20 border-yellow-500/40 hover:bg-yellow-500/30",
-  4: "bg-orange-500/20 border-orange-500/40 hover:bg-orange-500/30",
+  1: "bg-destructive/10 border-destructive/40 hover:bg-destructive/10",
+  2: "bg-warning/10 border-warning/40 hover:bg-warning/10",
+  3: "bg-warning/10 border-warning/40 hover:bg-warning/10",
+  4: "bg-warning/10 border-warning/40 hover:bg-warning/10",
   5: "bg-blue-400/20 border-blue-400/40 hover:bg-blue-400/30",
-  6: "bg-green-400/20 border-green-400/40 hover:bg-green-400/30",
+  6: "bg-success/10 border-success/40 hover:bg-success/10",
   7: "bg-purple-400/20 border-purple-400/40 hover:bg-purple-400/30",
-  8: "bg-emerald-500/20 border-emerald-500/40 hover:bg-emerald-500/30",
-  9: "bg-amber-400/20 border-amber-400/40 hover:bg-amber-400/30",
+  8: "bg-success/10 border-success/40 hover:bg-success/10",
+  9: "bg-warning/10 border-warning/40 hover:bg-warning/10",
 };
 
 const getBoxIcon = (box: number) => {
@@ -59,6 +59,12 @@ export function NineBoxMatrix() {
     selectedPeriod || undefined
   );
   const { data: periods } = useNineBoxPeriods();
+  // `useNineBoxDistribution` vinha pronto (RPC admin-only get_nine_box_distribution,
+  // que conta só a última avaliação de cada pessoa) e sem nenhuma tela usando.
+  const { data: distribution } = useNineBoxDistribution(
+    selectedDepartment !== "all" ? selectedDepartment : undefined,
+    selectedPeriod || undefined
+  );
   const { data: profiles } = useProfiles();
   const { data: departments } = useDepartments();
 
@@ -79,7 +85,7 @@ export function NineBoxMatrix() {
           <div className="flex items-center gap-2"><Icon className="w-4 h-4 text-foreground/70" /><span className="text-xs font-semibold text-foreground/80">{label.name}</span></div>
           <Badge variant="secondary" className="text-xs">{people.length}</Badge>
         </div>
-        <p className="text-[10px] text-muted-foreground mb-2 line-clamp-1">{label.description}</p>
+        <p className="text-caption text-muted-foreground mb-2 line-clamp-1">{label.description}</p>
         <div className="flex flex-wrap gap-1">
           {people.slice(0, 5).map((evaluation) => {
              const profile = profiles?.find((p) => p.id === evaluation.user_id);
@@ -89,7 +95,7 @@ export function NineBoxMatrix() {
                   <TooltipTrigger>
                     <Avatar className="w-6 h-6 border-2 border-background">
                       <AvatarImage src={profile?.avatar_url || ""} />
-                      <AvatarFallback className="text-[10px]">{profile?.display_name?.charAt(0) || "?"}</AvatarFallback>
+                      <AvatarFallback className="text-caption">{profile?.display_name?.charAt(0) || "?"}</AvatarFallback>
                     </Avatar>
                   </TooltipTrigger>
                   <TooltipContent><p>{profile?.display_name}</p><p className="text-xs text-muted-foreground">P: {evaluation.performance_score}% | Pot: {evaluation.potential_score}%</p></TooltipContent>
@@ -97,7 +103,7 @@ export function NineBoxMatrix() {
               </TooltipProvider>
             );
           })}
-          {people.length > 5 && <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-[10px] font-medium">+{people.length - 5}</div>}
+          {people.length > 5 && <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-caption font-medium">+{people.length - 5}</div>}
         </div>
       </motion.div>
     );
@@ -112,15 +118,15 @@ export function NineBoxMatrix() {
         </div>
         <div className="flex items-center gap-3">
           <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-            <SelectTrigger className="w-[180px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Departamento" /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-[180px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Departamento" /></SelectTrigger>
             <SelectContent><SelectItem value="all">Todos</SelectItem>{departments?.map((dept) => <SelectItem key={dept.id} value={dept.id}>{dept.name}</SelectItem>)}</SelectContent>
           </Select>
-          <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
-            <SelectTrigger className="w-[150px]"><Calendar className="w-4 h-4 mr-2" /><SelectValue placeholder="Período" /></SelectTrigger>
-            <SelectContent><SelectItem value="">Todos</SelectItem>{periods?.map((period) => <SelectItem key={period} value={period}>{period}</SelectItem>)}</SelectContent>
+          <Select value={selectedPeriod || "todos"} onValueChange={(v) => setSelectedPeriod(v === "todos" ? "" : v)}>
+            <SelectTrigger className="w-full sm:w-[150px]"><Calendar className="w-4 h-4 mr-2" /><SelectValue placeholder="Período" /></SelectTrigger>
+            <SelectContent><SelectItem value="todos">Todos</SelectItem>{periods?.map((period) => <SelectItem key={period} value={period}>{period}</SelectItem>)}</SelectContent>
           </Select>
           <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
-            <DialogTrigger asChild><Button><Plus className="w-4 h-4 mr-2" />Nova Avaliação</Button></DialogTrigger>
+            <DialogTrigger asChild><Button><Plus className="w-4 h-4 mr-2" />Nova avaliação</Button></DialogTrigger>
             <DialogContent className="max-w-md">
               <CreateEvaluationForm 
                 profiles={profiles || []} 
@@ -132,7 +138,7 @@ export function NineBoxMatrix() {
       </div>
 
       <Card>
-        <CardHeader><CardTitle className="text-lg">Distribuição de Talentos</CardTitle><CardDescription>{evaluations?.length || 0} avaliações no período selecionado</CardDescription></CardHeader>
+        <CardHeader><CardTitle className="text-lg">Distribuição de talentos</CardTitle><CardDescription>{evaluations?.length || 0} avaliações no período selecionado</CardDescription></CardHeader>
         <CardContent>
           <div className="relative">
             <div className="absolute -left-8 top-1/2 -translate-y-1/2 -rotate-90 text-sm font-medium text-muted-foreground whitespace-nowrap">POTENCIAL →</div>
@@ -150,11 +156,34 @@ export function NineBoxMatrix() {
               <div key={key} className="flex items-center gap-2 text-xs"><div className={`w-3 h-3 rounded ${label.color}`} /><span className="text-muted-foreground truncate">{label.name}</span></div>
             ))}
           </div>
+
+          {distribution && distribution.total > 0 && (
+            <div className="mt-6 space-y-2">
+              <p className="text-sm font-medium">
+                Panorama por colaborador
+                <span className="ml-2 text-muted-foreground font-normal">
+                  {distribution.total} {distribution.total === 1 ? "pessoa" : "pessoas"} · última avaliação de cada uma
+                </span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {Object.entries(distribution.distribution)
+                  .sort(([a], [b]) => Number(a) - Number(b))
+                  .map(([box, count]) => (
+                    <div key={box} className="flex items-center gap-2 rounded-lg border border-border/50 px-2 py-1 text-xs">
+                      <div className={`w-2.5 h-2.5 rounded ${BOX_LABELS[Number(box)]?.color ?? "bg-muted"}`} />
+                      <span className="text-muted-foreground">{BOX_LABELS[Number(box)]?.name ?? distribution.labels[box] ?? box}</span>
+                      <span className="font-semibold">{count}</span>
+                      <span className="text-muted-foreground">({Math.round((count / distribution.total) * 100)}%)</span>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
 
       <Dialog open={selectedBox !== null} onOpenChange={() => setSelectedBox(null)}>
-        <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+        <DialogContent className="max-w-2xl overflow-y-auto">
           {selectedBox && <BoxDetailView box={selectedBox} evaluations={evaluationsByBox[selectedBox] || []} profiles={profiles || []} />}
         </DialogContent>
       </Dialog>

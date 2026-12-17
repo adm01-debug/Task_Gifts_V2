@@ -5,9 +5,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Activity, Webhook, ShieldAlert, Zap, Download } from "lucide-react";
+import { Activity, Webhook, ShieldAlert, Zap, Download } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend, AreaChart, Area } from "recharts";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
+import { BackLink } from "@/components/navigation/BackLink";
+import { SkeletonList } from "@/components/ui/skeleton";
 
 interface SLOData {
   window_hours: number;
@@ -28,8 +30,8 @@ interface TimelineRow {
 }
 
 function healthColor(rate: number): string {
-  if (rate >= 99) return "text-emerald-500";
-  if (rate >= 95) return "text-amber-500";
+  if (rate >= 99) return "text-success";
+  if (rate >= 95) return "text-warning-strong";
   return "text-destructive";
 }
 
@@ -68,7 +70,7 @@ export default function ReliabilitySLO() {
 
   const chart = (timeline ?? []).map((r) => ({
     time: new Date(r.bucket).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
-    wh_rate: r.webhook_total > 0 ? Math.round((r.webhook_success / r.webhook_total) * 10000) / 100 : 100,
+    wh_rate: r.webhook_total > 0 ? Math.round((r.webhook_success / r.webhook_total) * 10000) / 100 : null,
     wh_p95: r.webhook_p95_ms,
     api_errors: r.api_errors,
     api_p95: r.api_p95_ms,
@@ -84,7 +86,7 @@ export default function ReliabilitySLO() {
           bucket: r.bucket,
           webhook_total: r.webhook_total,
           webhook_success: r.webhook_success,
-          webhook_success_rate_pct: r.webhook_total > 0 ? Math.round((r.webhook_success / r.webhook_total) * 10000) / 100 : 100,
+          webhook_success_rate_pct: r.webhook_total > 0 ? Math.round((r.webhook_success / r.webhook_total) * 10000) / 100 : "",
           webhook_p95_ms: r.webhook_p95_ms,
           api_total: r.api_total,
           api_errors: r.api_errors,
@@ -95,20 +97,15 @@ export default function ReliabilitySLO() {
   };
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-8">
+    <div className="p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <Link to="/admin/security-runbook">
-              <Button variant="ghost" size="sm">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Runbook
-              </Button>
-            </Link>
+            <BackLink to="/admin/security-runbook" label="Runbook" />
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
                 <Activity className="w-7 h-7 text-primary" />
-                Reliability & SLO Dashboard
+                Reliability & SLO dashboard
               </h1>
               <p className="text-sm text-muted-foreground">
                 Saúde consolidada — webhooks, API externa e alertas de segurança
@@ -132,14 +129,18 @@ export default function ReliabilitySLO() {
             </Button>
             <Link to="/admin/error-budget">
               <Button size="sm" variant="secondary">
-                Error Budget 30d
+                Error budget 30d
               </Button>
             </Link>
           </div>
         </div>
 
         {sloLoading && (
-          <Card><CardContent className="p-8 text-center text-muted-foreground">Carregando métricas SLO...</CardContent></Card>
+          <Card>
+            <CardContent className="p-8" aria-busy="true" aria-label="Carregando métricas SLO">
+              <SkeletonList items={4} />
+            </CardContent>
+          </Card>
         )}
 
         {slo && (
@@ -149,22 +150,28 @@ export default function ReliabilitySLO() {
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm font-medium flex items-center gap-2">
-                    <Webhook className="w-4 h-4 text-primary" /> Webhooks
+                    <Webhook className="w-4 h-4 text-primary" /> Integrações
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                  <div className={`text-3xl font-bold ${healthColor(slo.webhooks.success_rate)}`}>
-                    {slo.webhooks.success_rate}%
+                  <div className={`text-3xl font-bold ${slo.webhooks.total === 0 ? "text-muted-foreground" : healthColor(slo.webhooks.success_rate)}`}>
+                    {slo.webhooks.total === 0 ? "—" : `${slo.webhooks.success_rate}%`}
                   </div>
                   <div className="text-xs text-muted-foreground">
-                    {slo.webhooks.success}/{slo.webhooks.total} entregues • {slo.webhooks.failed} falhas
+                    {slo.webhooks.total === 0
+                      ? "Nenhuma entrega registrada na janela"
+                      : `${slo.webhooks.success}/${slo.webhooks.total} entregues · ${slo.webhooks.failed} falhas`}
                   </div>
                   <div className="flex items-center gap-2 pt-2 border-t">
                     <Badge variant="outline">p95 {slo.webhooks.p95_ms}ms</Badge>
                     <Badge variant="outline">avg {slo.webhooks.avg_ms}ms</Badge>
-                    <Badge variant={healthBadge(slo.webhooks.success_rate)}>
-                      {slo.webhooks.success_rate >= 99 ? "Saudável" : slo.webhooks.success_rate >= 95 ? "Degradado" : "Crítico"}
-                    </Badge>
+                    {slo.webhooks.total === 0 ? (
+                      <Badge variant="outline">Sem dados</Badge>
+                    ) : (
+                      <Badge variant={healthBadge(slo.webhooks.success_rate)}>
+                        {slo.webhooks.success_rate >= 99 ? "Saudável" : slo.webhooks.success_rate >= 95 ? "Degradado" : "Crítico"}
+                      </Badge>
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -173,15 +180,17 @@ export default function ReliabilitySLO() {
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm font-medium flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-primary" /> API Externa
+                    <Zap className="w-4 h-4 text-primary" /> API externa
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                  <div className={`text-3xl font-bold ${healthColor(slo.external_api.success_rate)}`}>
-                    {slo.external_api.success_rate}%
+                  <div className={`text-3xl font-bold ${slo.external_api.total === 0 ? "text-muted-foreground" : healthColor(slo.external_api.success_rate)}`}>
+                    {slo.external_api.total === 0 ? "—" : `${slo.external_api.success_rate}%`}
                   </div>
                   <div className="text-xs text-muted-foreground">
-                    {slo.external_api.success}/{slo.external_api.total} requests • {slo.external_api.server_errors} 5xx
+                    {slo.external_api.total === 0
+                      ? "Nenhuma chamada de API registrada na janela"
+                      : `${slo.external_api.success}/${slo.external_api.total} requests · ${slo.external_api.server_errors} 5xx`}
                   </div>
                   <div className="flex items-center gap-2 pt-2 border-t">
                     <Badge variant="outline">p95 {slo.external_api.p95_ms}ms</Badge>
@@ -189,6 +198,7 @@ export default function ReliabilitySLO() {
                     {slo.external_api.server_errors > 0 && (
                       <Badge variant="destructive">{slo.external_api.server_errors} 5xx</Badge>
                     )}
+                    {slo.external_api.total === 0 && <Badge variant="outline">Sem dados</Badge>}
                   </div>
                 </CardContent>
               </Card>
@@ -197,7 +207,7 @@ export default function ReliabilitySLO() {
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm font-medium flex items-center gap-2">
-                    <ShieldAlert className="w-4 h-4 text-primary" /> Alertas de Segurança
+                    <ShieldAlert className="w-4 h-4 text-primary" /> Alertas de segurança
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
@@ -215,12 +225,12 @@ export default function ReliabilitySLO() {
                       <Badge variant="destructive">{slo.security_alerts.critical} críticos</Badge>
                     )}
                     {slo.security_alerts.high > 0 && (
-                      <Badge className="bg-amber-500/15 text-amber-600 border-amber-500/30">
+                      <Badge className="bg-warning/10 text-warning-strong border-warning/40">
                         {slo.security_alerts.high} altos
                       </Badge>
                     )}
                     {slo.security_alerts.pending === 0 && (
-                      <Badge className="bg-emerald-500/15 text-emerald-600 border-emerald-500/30">
+                      <Badge className="bg-success/10 text-success border-success/40">
                         Tudo tratado
                       </Badge>
                     )}
@@ -238,13 +248,13 @@ export default function ReliabilitySLO() {
                   <CardContent>
                     <div className="h-64">
                       <ResponsiveContainer width="100%" height="100%">
-                        <LineChart data={chart}>
+                        <LineChart accessibilityLayer data={chart}>
                           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                          <XAxis dataKey="time" tick={{ fontSize: 10 }} />
-                          <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 10 }} />
-                          <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10 }} />
+                          <XAxis dataKey="time" tick={{ fontSize: 12 }} />
+                          <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 12 }} />
+                          <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} />
                           <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
-                          <Legend wrapperStyle={{ fontSize: 11 }} />
+                          <Legend wrapperStyle={{ fontSize: 12 }} />
                           <Line yAxisId="left" type="monotone" dataKey="wh_rate" name="Sucesso %" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
                           <Line yAxisId="right" type="monotone" dataKey="wh_p95" name="p95 (ms)" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
                         </LineChart>
@@ -255,17 +265,17 @@ export default function ReliabilitySLO() {
 
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-base">API Externa — volume & erros</CardTitle>
+                    <CardTitle className="text-base">API externa — volume & erros</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="h-64">
                       <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={chart}>
+                        <AreaChart accessibilityLayer data={chart}>
                           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                          <XAxis dataKey="time" tick={{ fontSize: 10 }} />
-                          <YAxis tick={{ fontSize: 10 }} />
+                          <XAxis dataKey="time" tick={{ fontSize: 12 }} />
+                          <YAxis tick={{ fontSize: 12 }} />
                           <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
-                          <Legend wrapperStyle={{ fontSize: 11 }} />
+                          <Legend wrapperStyle={{ fontSize: 12 }} />
                           <Area type="monotone" dataKey="api_total" name="Total" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.15)" strokeWidth={2} />
                           <Area type="monotone" dataKey="api_errors" name="Erros" stroke="hsl(var(--destructive))" fill="hsl(var(--destructive) / 0.25)" strokeWidth={2} />
                         </AreaChart>

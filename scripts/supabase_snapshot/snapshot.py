@@ -37,6 +37,7 @@ Variáveis de ambiente:
 
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import hashlib
 import json
@@ -343,13 +344,59 @@ def scrub_value(v: Any) -> Any:
     return v
 
 
+def _sql_literal(valor: Any) -> str:
+    """Literal SQL para interpolar na Management API, que não aceita placeholders."""
+    if valor is None:
+        return "NULL"
+    if isinstance(valor, bool):
+        return "TRUE" if valor else "FALSE"
+    if isinstance(valor, (int, float)):
+        return str(valor)
+    if isinstance(valor, (list, tuple)):
+        return "ARRAY[" + ", ".join(_sql_literal(v) for v in valor) + "]"
+    return "'" + str(valor).replace("'", "''") + "'"
+
+
+def _interpolar(sql: str, params: tuple) -> str:
+    """Troca cada %s pelo literal correspondente, ignorando %% (escape de percentual do psycopg)."""
+    partes = re.split(r"(%%|%s)", sql)
+    saida, i = [], 0
+    for parte in partes:
+        if parte == "%%":
+            saida.append("%")
+        elif parte == "%s":
+            if i >= len(params):
+                raise RuntimeError(f"q(): {sql.count('%s')} placeholders para {len(params)} parametros")
+            saida.append(_sql_literal(params[i]))
+            i += 1
+        else:
+            saida.append(parte)
+    if i != len(params):
+        raise RuntimeError(f"q(): {len(params)} parametros para {i} placeholders")
+    return "".join(saida)
+
+
 def q(conn: psycopg.Connection, sql: str, params: tuple | None = None) -> list[dict]:
     # params=None -> psycopg não interpreta '%' como placeholder (LIKE 'pg_%' funciona sem escapar).
     # Todo texto que sai do banco passa pelo scrub: pg_cron chamando edge function com service_role no
     # header, migration com senha, trigger http_request com apikey — tudo isso existe na prática.
-    with conn.cursor(row_factory=dict_row) as cur:
-        cur.execute(sql, params or None)
-        return [{k: scrub_value(v) for k, v in dict(r).items()} for r in cur.fetchall()]
+    with _cursor_para(conn, _interpolar(sql, params) if params else sql) as cur:
+        if isinstance(conn, ApiConnection):
+            linhas = cur.fetchall()
+        else:
+            cur.execute(sql, params or None)
+            linhas = cur.fetchall()
+        return [{k: scrub_value(v) for k, v in dict(r).items()} for r in linhas]
+
+
+@contextlib.contextmanager
+def _cursor_para(conn, sql: str):
+    # A Management API não tem sessão: o cursor nasce com o SQL. psycopg recebe execute() depois.
+    if isinstance(conn, ApiConnection):
+        yield conn.cursor(sql=sql)
+    else:
+        with conn.cursor(row_factory=dict_row) as cur:
+            yield cur
 
 
 def has_ext(conn, name: str) -> bool:
@@ -615,14 +662,16 @@ def get_grants(conn):
         FROM information_schema.role_table_grants
         WHERE grantee NOT IN ({sys_roles}) AND ({excluded_sql('table_schema')} OR table_schema IN ('storage'))
         GROUP BY 1, 2, 3 ORDER BY 1, 2, 3""")
+    # NOT IN (tupla) em vez de NOT EXISTS correlacionado: o NOT EXISTS roda a subconsulta por
+    # linha e estourava o statement_timeout da Management API (57014), derrubando a coleta inteira.
     columns = q(conn, f"""
-        SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee,
-               string_agg(privilege_type, ', ' ORDER BY privilege_type) AS privileges
+        SELECT cp.table_schema AS schema, cp.table_name AS "table", cp.column_name AS "column", cp.grantee,
+               string_agg(cp.privilege_type, ', ' ORDER BY cp.privilege_type) AS privileges
         FROM information_schema.column_privileges cp
-        WHERE grantee NOT IN ({sys_roles}) AND {excluded_sql('table_schema')}
-          AND NOT EXISTS (SELECT 1 FROM information_schema.role_table_grants g
-                          WHERE g.table_schema = cp.table_schema AND g.table_name = cp.table_name
-                            AND g.grantee = cp.grantee AND g.privilege_type = cp.privilege_type)
+        WHERE cp.grantee NOT IN ({sys_roles}) AND {excluded_sql('cp.table_schema')}
+          AND (cp.table_schema, cp.table_name, cp.grantee, cp.privilege_type) NOT IN (
+                SELECT g.table_schema, g.table_name, g.grantee, g.privilege_type
+                FROM information_schema.role_table_grants g)
         GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4""")
     sequences = q(conn, f"""
         SELECT n.nspname AS schema, c.relname AS sequence, r.rolname AS grantee,
@@ -898,9 +947,100 @@ DB_SECTIONS: list[Callable] = [
 ]
 
 
+class _ApiCursor:
+    # Só o que o q() usa: execute + fetchall de dicionários já com o scrub aplicado.
+    def __init__(self, rows: list[dict[str, Any]]):
+        self._rows = rows
+
+    def execute(self, sql, params=None):  # noqa: ANN001
+        raise RuntimeError("ApiConnection não executa SQL direto: use q()/cursor()")
+
+    def fetchall(self) -> list[dict[str, Any]]:
+        return self._rows
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+class ApiConnection:
+    """Conexão de leitura sobre a Management API, para quando não há SUPABASE_DB_URL.
+
+    Mesma porta do scripts/db-audit/apply-migrations.mjs (POST /v1/projects/{ref}/database/query),
+    que já está provada em produção. Sem sessão, não há transação: `SET`, `rollback` e afins são
+    no-op; toda seção do snapshot é read-only por construção.
+    """
+
+    def __init__(self) -> None:
+        self._pending = ""
+
+    def execute(self, sql: str, params=None):  # noqa: ANN001
+        self._pending = sql
+        return self
+
+    def fetchall(self) -> list[dict[str, Any]]:
+        raise RuntimeError("ApiConnection: use cursor() para ler")
+
+    def cursor(self, row_factory=None, sql: str | None = None):  # noqa: ANN001
+        consulta, self._pending = sql or self._pending, ""
+        if not consulta:
+            raise RuntimeError("cursor() sem SQL: passe sql= ou chame execute() antes")
+        return _ApiCursor(api_consulta(consulta))
+
+    def rollback(self) -> None:
+        return None
+
+    def commit(self) -> None:
+        return None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def api_consulta(sql: str) -> list[dict[str, Any]]:
+    """Roda um SELECT pelo endpoint /database/query e devolve as linhas com o scrub aplicado."""
+    payload = json.dumps({"query": sql}).encode("utf-8")
+    req = urllib.request.Request(
+        f"{MGMT_API}/projects/{PROJECT_REF}/database/query",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {ACCESS_TOKEN}",
+            "Content-Type": "application/json",
+            "User-Agent": "supabase-snapshot/2",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=300) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if not isinstance(data, list):
+        raise RuntimeError(f"Management API devolveu {type(data).__name__}, esperado lista")
+    return [{k: scrub_value(v) for k, v in dict(r).items()} for r in data]
+
+
 def introspect_db(previous_db: dict | None) -> tuple[dict[str, Any], dict[str, Any]]:
     db: dict[str, Any] = {}
     stats: dict[str, Any] = {}
+    if not DB_URL:
+        # Sem a string de conexão, a leitura vai pela Management API — o mesmo caminho que o
+        # db-migrate usa com SUPABASE_ACCESS_TOKEN. Antes isto abortava a coleta inteira.
+        log("SUPABASE_DB_URL ausente: introspecção via Management API")
+        conn = ApiConnection()
+        for fn in DB_SECTIONS:
+            data = fn(conn)
+            if getattr(fn, "volatile", False):
+                stats[fn.__name__] = data
+            elif data is None and previous_db and previous_db.get(fn.__name__) is not None:
+                db[fn.__name__] = previous_db[fn.__name__]
+                CARRIED.append(fn.__name__)
+                log(f"{fn.__name__}: reaproveitado da coleta anterior")
+            else:
+                db[fn.__name__] = data
+        return db, stats
     # prepare_threshold=None: compatível com pooler em transaction mode (sem prepared statements).
     with psycopg.connect(DB_URL, connect_timeout=30, application_name="supabase-snapshot",
                          prepare_threshold=None, autocommit=True) as conn:
@@ -931,13 +1071,14 @@ def api(path: str) -> Any:
         return json.loads(body.decode("utf-8")) if body else None
 
 
-def api_section(name: str, path: str, transform=lambda x: x, optional: bool = False):
+def api_section(name: str, path: str, transform=lambda x: x, optional: bool = False,
+                benign_codes: tuple[int, ...] = (403, 404)):
     try:
         data = transform(api(path))
         log(f"api {name}: ok")
         return data
     except urllib.error.HTTPError as e:
-        if optional and e.code in (403, 404):
+        if optional and e.code in benign_codes:
             log(f"api {name}: indisponível ({e.code}), ignorado")
             return None
         record_error(f"api.{name}", f"HTTP {e.code} em {path}")
@@ -970,7 +1111,9 @@ def introspect_api(previous_api: dict | None) -> tuple[dict[str, Any], dict[str,
     out["storage_config"] = api_section("storage_config", f"/projects/{ref}/config/storage", redact, optional=True)
     out["network_restrictions"] = api_section("network_restrictions", f"/projects/{ref}/network-restrictions", redact, optional=True)
     out["ssl_enforcement"] = api_section("ssl_enforcement", f"/projects/{ref}/ssl-enforcement", redact, optional=True)
-    out["custom_hostname"] = api_section("custom_hostname", f"/projects/{ref}/custom-hostname", redact, optional=True)
+    # optional+4xx: projeto sem dominio proprio devolve 400 em /custom-hostname, nao e' falha de coleta.
+    out["custom_hostname"] = api_section("custom_hostname", f"/projects/{ref}/custom-hostname", redact,
+                                         optional=True, benign_codes=(400, 403, 404))
     out["branches"] = api_section("branches", f"/projects/{ref}/branches",
                                   lambda bs: [keep(b, ("id", "name", "git_branch", "status", "is_default", "persistent")) for b in bs], optional=True)
     backups = api_section("backups", f"/projects/{ref}/database/backups", redact, optional=True)
@@ -1567,7 +1710,7 @@ def render_simple(db: dict, api_: dict, caller_sources: dict[str, str] | None = 
             ["projeto", (api_.get("project") or {}).get("name")], ["região", (api_.get("project") or {}).get("region")], ["URL", api_["url"]],
             ["schemas expostos (PostgREST)", pr.get("db_schema")], ["max_rows (PostgREST)", pr.get("max_rows")],
             ["extra_search_path", pr.get("db_extra_search_path")], ["PITR", (api_.get("backups_config") or {}).get("pitr_enabled")],
-            ["branches", len(api_.get("branches") or [])]]) + "\n```json\n" + dumps(cfg) + "\n```\n")
+            ["branches", len(api_.get("branches") or [])]]) + "\n```json\n" + dumps(scrub_value(redact(cfg))) + "\n```\n")
     else:
         write(OUT / "edge-functions.md", "# Edge Functions\n\n_Management API desabilitada: defina SUPABASE_PROJECT_REF e SUPABASE_ACCESS_TOKEN._\n")
         write(OUT / "project-config.md", "# Configuração do projeto\n\n_Management API desabilitada._\n")
@@ -1708,12 +1851,32 @@ def update_changelog(diff: list[tuple[str, str, list[str]]], previous_existed: b
 # Main
 # --------------------------------------------------------------------------- #
 
+def leitura_morta(carried: list[str]) -> bool:
+    """Toda secao do banco veio do historico: a credencial nao le mais o banco.
+
+    Sem esta trava o snapshot publica dado velho, o job sai verde e um token morto
+    (Management API 401) passa despercebido por horas - foi o que aconteceu em
+    28/11/2026: 24 secoes "carried", 0 erro fatal, job verde.
+    """
+    return bool(DB_SECTIONS) and set(carried) >= {fn.__name__ for fn in DB_SECTIONS}
+
+
+def leitura_morta(carried: list[str]) -> bool:
+    """Toda secao do banco veio do historico: a credencial nao le mais o banco.
+
+    Sem esta trava o snapshot publica dado velho, o job sai verde e um token morto
+    (Management API 401) passa despercebido por horas - foi o que aconteceu em
+    28/11/2026: 24 secoes "carried", 0 erro fatal, job verde.
+    """
+    return bool(DB_SECTIONS) and set(carried) >= {fn.__name__ for fn in DB_SECTIONS}
+
+
 def main() -> int:
     if CONFIG_ERRORS:
         print("Configuração inválida: " + "; ".join(CONFIG_ERRORS), file=sys.stderr)
         return 2
-    if not DB_URL:
-        print("SUPABASE_DB_URL não definido", file=sys.stderr)
+    if not DB_URL and not (PROJECT_REF and ACCESS_TOKEN):
+        print("Sem SUPABASE_DB_URL e sem SUPABASE_PROJECT_REF/SUPABASE_ACCESS_TOKEN: não há como ler o banco", file=sys.stderr)
         return 2
     try:
         prepare_output_directory()
@@ -1737,7 +1900,16 @@ def main() -> int:
         return 1
 
     caller_sources = build_function_callers(db)
+    # Credencial morta nao pode virar snapshot verde com dado velho: falha alto e sem publicar.
+    if leitura_morta(CARRIED):
+        log("Nenhuma secao do banco foi lida nesta coleta (todas reaproveitadas de antes): "
+            "a credencial nao le mais o banco. Nada sera sobrescrito.")
+        return 3
+
     api_, api_stats = introspect_api((previous or {}).get("api"))
+    # dumps() não redige: a Management API devolve DSN do pooler, jwt_secret e afins. Passar pelo
+    # redact+scrub antes de serializar é o que impede o guard de segredo barrar a publicação.
+    api_ = scrub_value(redact(api_))
     schema_sql = run_pg_dump()
     types_ts = run_gen_types()
     # Se pg_dump/gen types falharam, mantém a versão anterior (com aviso em errors.md) em vez de apagar.

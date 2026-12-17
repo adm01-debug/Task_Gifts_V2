@@ -5,10 +5,11 @@ import {
    ChevronRight, Sparkles, Calendar, TrendingUp, Zap
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 
-interface WeeklyGoal {
+export interface WeeklyGoal {
   id: string;
   title: string;
   description?: string;
@@ -21,63 +22,17 @@ interface WeeklyGoal {
 }
 
 interface WeeklyGoalsTrackerProps {
-  goals?: WeeklyGoal[];
-  daysRemaining?: number;
+  goals: WeeklyGoal[];
+  daysRemaining: number;
   className?: string;
 }
 
-const defaultGoals: WeeklyGoal[] = [
-  {
-    id: "1",
-    title: "Ganhar XP",
-    description: "Acumule XP completando atividades",
-    target: 1000,
-    current: 750,
-    unit: "XP",
-    icon: Flame,
-    category: "xp",
-    xpReward: 200,
-  },
-  {
-    id: "2",
-    title: "Completar Missões",
-    description: "Finalize missões diárias",
-    target: 7,
-    current: 5,
-    unit: "missões",
-    icon: Target,
-    category: "quests",
-    xpReward: 150,
-  },
-  {
-    id: "3",
-    title: "Horas de Aprendizado",
-    description: "Estude nas trilhas de conhecimento",
-    target: 5,
-    current: 3,
-    unit: "horas",
-    icon: TrendingUp,
-    category: "learning",
-    xpReward: 100,
-  },
-  {
-    id: "4",
-    title: "Dias Pontuais",
-    description: "Registre ponto no horário",
-    target: 5,
-    current: 4,
-    unit: "dias",
-    icon: Calendar,
-    category: "attendance",
-    xpReward: 100,
-  },
-];
 
 const categoryColors = {
-  xp: "from-orange-500 to-red-500",
+  xp: "from-warning/10 to-destructive/10",
   quests: "from-blue-500 to-indigo-500",
-  learning: "from-green-500 to-emerald-500",
-  social: "from-pink-500 to-rose-500",
+  learning: "from-success/10 to-success/10",
+  social: "from-accent to-destructive",
   attendance: "from-purple-500 to-violet-500",
 };
 
@@ -85,33 +40,35 @@ const categoryColors = {
  * WeeklyGoalsTracker - Track weekly goals with progress visualization
  */
 export function WeeklyGoalsTracker({
-  goals = defaultGoals,
-  daysRemaining = 3,
+  goals,
+  daysRemaining,
   className,
 }: WeeklyGoalsTrackerProps) {
   const [expandedGoal, setExpandedGoal] = useState<string | null>(null);
 
   const completedGoals = goals.filter(g => g.current >= g.target).length;
-  const totalProgress = goals.reduce((acc, g) => acc + Math.min(g.current / g.target, 1), 0) / goals.length * 100;
+  const totalProgress = goals.length === 0
+    ? 0
+    : (goals.reduce((acc, g) => acc + Math.min(g.current / g.target, 1), 0) / goals.length) * 100;
   const totalXPReward = goals.reduce((acc, g) => g.current >= g.target ? acc + g.xpReward : acc, 0);
   const potentialXP = goals.reduce((acc, g) => acc + g.xpReward, 0);
 
   return (
-     <Card className={cn("overflow-hidden border border-white/5 bg-card/40 backdrop-blur-xl rounded-3xl", className)}>
-       <CardHeader className="pb-4 bg-white/5">
+     <Card className={cn("overflow-hidden border border-border bg-card/40 backdrop-blur-xl rounded-3xl", className)}>
+       <CardHeader className="pb-4 bg-muted/60">
          <div className="flex items-center justify-between">
            <div className="flex items-center gap-3">
-             <div className="w-10 h-10 rounded-2xl bg-amber-500/20 flex items-center justify-center shadow-glow-sm">
-               <Target className="w-5 h-5 text-amber-500" />
+             <div className="w-10 h-10 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow-sm">
+               <Target className="w-5 h-5 text-warning-strong" />
              </div>
              <div>
-               <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Weekly Directives</CardTitle>
-               <p className="text-[10px] text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">MISSION_CYCLE_04</p>
+               <CardTitle className="text-sm font-semibold leading-none mb-1">Metas da semana</CardTitle>
+               <p className="text-caption text-muted-foreground font-semibold">Ciclo semanal</p>
              </div>
            </div>
-           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/40 border border-white/5 text-[10px] font-black uppercase tracking-widest text-primary">
+           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-muted/60 border border-border text-caption font-semibold text-primary">
              <Calendar className="w-3 h-3 animate-pulse" />
-             <span>{daysRemaining}D REMAINING</span>
+             <span>Faltam {daysRemaining} dias</span>
            </div>
          </div>
        </CardHeader>
@@ -125,9 +82,9 @@ export function WeeklyGoalsTracker({
                  <Sparkles className="w-6 h-6 text-primary drop-shadow-glow" />
                </div>
                <div>
-                 <p className="text-[10px] font-black uppercase tracking-widest text-primary opacity-70">Total Efficiency</p>
-                 <p className="text-base font-black italic tracking-tighter">
-                   {completedGoals} / {goals.length} <span className="text-muted-foreground/50 not-italic ml-1 uppercase text-[10px] tracking-normal font-bold">Goals Locked</span>
+                 <p className="text-caption font-semibold text-primary">Progresso total</p>
+                 <p className="text-base font-semibold">
+                   {completedGoals} de {goals.length} <span className="text-muted-foreground ml-1 text-caption font-medium">metas</span>
                  </p>
                </div>
              </div>
@@ -135,13 +92,13 @@ export function WeeklyGoalsTracker({
                <p className="text-3xl font-black italic tracking-tighter text-primary leading-none">{Math.round(totalProgress)}%</p>
                <div className="flex items-center justify-end gap-1 mt-1">
                  <Zap className="w-3 h-3 text-primary" />
-                 <p className="text-[10px] font-black uppercase tracking-tighter text-muted-foreground">
+                 <p className="text-caption font-black uppercase tracking-tighter text-muted-foreground">
                    {totalXPReward} / {potentialXP} XP SECURED
                  </p>
                </div>
              </div>
            </div>
-           <div className="relative h-2.5 bg-black/40 rounded-full overflow-hidden border border-white/5 p-0.5">
+           <div className="relative h-2.5 bg-black/40 rounded-full overflow-hidden border border-border p-0.5">
              <motion.div 
                className="h-full bg-gradient-to-r from-primary via-primary to-accent rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)]"
                initial={{ width: 0 }}
@@ -150,6 +107,15 @@ export function WeeklyGoalsTracker({
              />
            </div>
          </div>
+
+        {goals.length === 0 && (
+          <EmptyState
+            compact
+            icon={Target}
+            title="Nenhuma meta ativa"
+            description="As metas da semana aparecem aqui assim que forem criadas em Metas."
+          />
+        )}
 
         {/* Goals List */}
         <div className="space-y-2">
@@ -167,7 +133,7 @@ export function WeeklyGoalsTracker({
                 className={cn(
                   "p-3 rounded-xl border transition-all duration-200 cursor-pointer",
                   isCompleted 
-                    ? "bg-green-500/5 border-green-500/20" 
+                    ? "bg-success/10 border-success/40" 
                     : "bg-card border-border hover:border-primary/30"
                 )}
                 onClick={() => setExpandedGoal(isExpanded ? null : goal.id)}
@@ -178,16 +144,16 @@ export function WeeklyGoalsTracker({
                     className={cn(
                       "w-10 h-10 rounded-xl flex items-center justify-center",
                       isCompleted 
-                        ? "bg-green-500" 
+                        ? "bg-success" 
                         : `bg-gradient-to-br ${categoryColors[goal.category]}`
                     )}
                     animate={isCompleted ? { scale: [1, 1.1, 1] } : {}}
                     transition={{ duration: 0.3 }}
                   >
                     {isCompleted ? (
-                      <CheckCircle2 className="w-5 h-5 text-white" />
+                      <CheckCircle2 className="w-5 h-5 text-on-media" />
                     ) : (
-                      <goal.icon className="w-5 h-5 text-white" />
+                      <goal.icon className="w-5 h-5 text-on-media" />
                     )}
                   </motion.div>
 
@@ -196,7 +162,7 @@ export function WeeklyGoalsTracker({
                     <div className="flex items-center justify-between mb-1">
                       <h4 className={cn(
                         "text-sm font-medium truncate",
-                        isCompleted && "text-green-600 dark:text-green-400"
+                        isCompleted && "text-success dark:text-success"
                       )}>
                         {goal.title}
                       </h4>
@@ -213,7 +179,7 @@ export function WeeklyGoalsTracker({
                         className={cn(
                           "absolute inset-y-0 left-0 rounded-full",
                           isCompleted 
-                            ? "bg-green-500" 
+                            ? "bg-success/10" 
                             : `bg-gradient-to-r ${categoryColors[goal.category]}`
                         )}
                         initial={{ width: 0 }}
@@ -227,7 +193,7 @@ export function WeeklyGoalsTracker({
                   <div className={cn(
                     "flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium",
                     isCompleted 
-                      ? "bg-green-500/10 text-green-600" 
+                      ? "bg-success/10 text-success" 
                       : "bg-primary/10 text-primary"
                   )}>
                     <Flame className="w-3 h-3" />
@@ -266,11 +232,11 @@ export function WeeklyGoalsTracker({
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 text-center"
+            className="p-4 rounded-xl bg-gradient-to-r from-warning/10 to-warning/10 border border-warning/40 text-center"
           >
             <div className="flex items-center justify-center gap-2 mb-2">
-              <Trophy className="w-6 h-6 text-amber-500" />
-              <span className="font-bold text-amber-600 dark:text-amber-400">
+              <Trophy className="w-6 h-6 text-warning-strong" />
+              <span className="font-bold text-warning-strong dark:text-warning-strong">
                 Todas as metas completas!
               </span>
             </div>
@@ -288,11 +254,10 @@ export function WeeklyGoalsTracker({
  * MiniWeeklyProgress - Compact version for sidebars/headers
  */
 export function MiniWeeklyProgress({
-  goals = defaultGoals,
+  goals,
   className,
 }: Pick<WeeklyGoalsTrackerProps, "goals" | "className">) {
   const completedGoals = goals.filter(g => g.current >= g.target).length;
-  const totalProgress = goals.reduce((acc, g) => acc + Math.min(g.current / g.target, 1), 0) / goals.length * 100;
 
   return (
     <div className={cn("flex items-center gap-2", className)}>
@@ -305,14 +270,14 @@ export function MiniWeeklyProgress({
               className={cn(
                 "w-6 h-6 rounded-full border-2 border-background flex items-center justify-center",
                 isCompleted 
-                  ? "bg-green-500" 
+                  ? "bg-success" 
                   : `bg-gradient-to-br ${categoryColors[goal.category]}`
               )}
             >
               {isCompleted ? (
-                <CheckCircle2 className="w-3 h-3 text-white" />
+                <CheckCircle2 className="w-3 h-3 text-on-media" />
               ) : (
-                <Circle className="w-3 h-3 text-white/50" />
+                <Circle className="w-3 h-3 text-on-media/70" />
               )}
             </div>
           );

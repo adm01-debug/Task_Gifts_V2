@@ -48,7 +48,7 @@ export function useSubmitSequence() {
       sequenceGameService.submit(input.procedureId, input.order, input.durationMs),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: sequenceGameKeys.history() });
-      void queryClient.invalidateQueries({ queryKey: ["profile"] });
+      void queryClient.invalidateQueries({ queryKey: ["profiles"] });
     },
   });
 }

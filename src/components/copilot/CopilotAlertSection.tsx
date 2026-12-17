@@ -1,8 +1,9 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { motion } from "framer-motion";
+import {  } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { CloseButton } from "@/components/ui/close-button";
 
 export interface CopilotAlert {
   id: string;
@@ -24,11 +25,11 @@ export interface CopilotAlert {
 export function getAlertStyle(type: CopilotAlert["type"]) {
   switch (type) {
     case "urgent":
-      return "bg-red-500/10 border-red-500/30 hover:border-red-500/50";
+      return "bg-destructive/10 border-destructive/40 hover:border-destructive/40";
     case "warning":
-      return "bg-amber-500/10 border-amber-500/30 hover:border-amber-500/50";
+      return "bg-warning/10 border-warning/40 hover:border-warning/40";
     case "positive":
-      return "bg-green-500/10 border-green-500/30 hover:border-green-500/50";
+      return "bg-success/10 border-success/40 hover:border-success/40";
     case "suggestion":
       return "bg-blue-500/10 border-blue-500/30 hover:border-blue-500/50";
     default:
@@ -39,11 +40,11 @@ export function getAlertStyle(type: CopilotAlert["type"]) {
 export function getAlertIconColor(type: CopilotAlert["type"]) {
   switch (type) {
     case "urgent":
-      return "text-red-500";
+      return "text-destructive";
     case "warning":
-      return "text-amber-500";
+      return "text-warning-strong";
     case "positive":
-      return "text-green-500";
+      return "text-success";
     case "suggestion":
       return "text-blue-500";
     default:
@@ -68,7 +69,7 @@ export function UrgentAlertCard({ alert, onDismiss }: UrgentAlertCardProps) {
       <Card className={`border ${getAlertStyle(alert.type)} transition-all`}>
         <CardContent className="p-4">
           <div className="flex items-start gap-4">
-            <div className="p-2 rounded-lg bg-red-500/20">
+            <div className="p-2 rounded-lg bg-destructive/10">
               <alert.icon className={`w-5 h-5 ${getAlertIconColor(alert.type)}`} />
             </div>
             {alert.userAvatar !== undefined && (
@@ -95,14 +96,10 @@ export function UrgentAlertCard({ alert, onDismiss }: UrgentAlertCardProps) {
                 </div>
               )}
             </div>
-            <Button
-              variant="ghost"
-              size="icon"
+            <CloseButton
               className="shrink-0"
               onClick={() => onDismiss(alert.id)}
-            >
-              <X className="w-4 h-4" />
-            </Button>
+            />
           </div>
         </CardContent>
       </Card>
@@ -137,14 +134,11 @@ export function CompactAlertCard({ alert, onDismiss }: CompactAlertCardProps) {
           <p className="text-sm font-medium">{alert.title}</p>
           <p className="text-xs text-muted-foreground mt-0.5">{alert.description}</p>
         </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="shrink-0 h-6 w-6"
+        <CloseButton
+          className="size-7 shrink-0"
+          iconClassName="size-4"
           onClick={() => onDismiss(alert.id)}
-        >
-          <X className="w-3 h-3" />
-        </Button>
+        />
       </div>
     </motion.div>
   );

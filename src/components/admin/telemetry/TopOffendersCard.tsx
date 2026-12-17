@@ -14,7 +14,7 @@ export function TopOffendersCard({ topOffenders }: TopOffendersCardProps) {
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
           <Database className="h-4 w-4" />
-          Tabelas Mais Problemáticas
+          Tabelas mais problemáticas
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -26,7 +26,7 @@ export function TopOffendersCard({ topOffenders }: TopOffendersCardProps) {
                 <span className="text-xs text-muted-foreground">{stats.count}× alertas</span>
                 <span className="text-xs text-destructive">max {formatDuration(stats.maxMs)}</span>
               </div>
-              <p className="text-[10px] text-muted-foreground mt-0.5">
+              <p className="text-caption text-muted-foreground mt-0.5">
                 média: {formatDuration(Math.round(stats.totalMs / stats.count))}
               </p>
             </div>

@@ -62,7 +62,7 @@ function buildScenario(seed: number) {
   return { departments, contributions, config, rand };
 }
 
-describe("Guerra de Departamentos - simulacao massiva", () => {
+describe("Guerra de departamentos - simulacao massiva", () => {
   it("mantem invariantes em 400 cenarios aleatorios", () => {
     for (let seed = 1; seed <= 400; seed += 1) {
       const { departments, contributions, config } = buildScenario(seed);
@@ -138,7 +138,7 @@ describe("Guerra de Departamentos - simulacao massiva", () => {
   });
 });
 
-describe("Guerra de Departamentos - justica entre tamanhos", () => {
+describe("Guerra de departamentos - justica entre tamanhos", () => {
   const big: WarDepartmentInput = { department_id: "big", name: "Big", headcount: 100 };
   const small: WarDepartmentInput = { department_id: "small", name: "Small", headcount: 4 };
 
@@ -185,7 +185,7 @@ describe("Guerra de Departamentos - justica entre tamanhos", () => {
   });
 });
 
-describe("Guerra de Departamentos - anti-fraude e bordas", () => {
+describe("Guerra de departamentos - anti-fraude e bordas", () => {
   const dept: WarDepartmentInput = { department_id: "d1", name: "D1", headcount: 10 };
 
   it("aplica teto por colaborador e registra o excedente", () => {

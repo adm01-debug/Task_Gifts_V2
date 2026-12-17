@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Table,
@@ -33,17 +34,20 @@ import {
   X,
   Clock,
   AlertCircle,
-  Loader2,
   User,
   Calendar,
   MessageSquare,
   Bell,
+  Copy,
+  Link2,
 } from "lucide-react";
 import { formatDistanceToNow, format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { passwordResetService, type PasswordResetRequest } from "@/services/passwordResetService";
 import { toast } from "sonner";
 import { usePasswordResetRealtime } from "@/hooks/usePasswordResetRealtime";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 
 export function PasswordResetApprovalPanel() {
   // Enable realtime notifications
@@ -52,6 +56,8 @@ export function PasswordResetApprovalPanel() {
   const [selectedRequest, setSelectedRequest] = useState<PasswordResetRequest | null>(null);
   const [notes, setNotes] = useState("");
   const [dialogAction, setDialogAction] = useState<"approve" | "reject" | null>(null);
+  const [approvedLink, setApprovedLink] = useState<string | null>(null);
+  const [linkDialog, setLinkDialog] = useState<string | null>(null);
   const queryClient = useQueryClient();
 
   const { data: pendingRequests = [], isLoading: pendingLoading } = useQuery({
@@ -70,8 +76,13 @@ export function PasswordResetApprovalPanel() {
     onSuccess: (result) => {
       if (result.success) {
         queryClient.invalidateQueries({ queryKey: ["password-reset-requests"] });
-        toast.success("Solicitação aprovada!");
-        closeDialog();
+        if (result.reset_token) {
+          setApprovedLink(`${window.location.origin}/reset-password?token=${result.reset_token}`);
+          toast.success("Solicitação aprovada! Entregue o link ao colaborador.");
+        } else {
+          toast.success("Solicitação aprovada!");
+          closeDialog();
+        }
       } else {
         toast.error(result.error || "Erro ao aprovar");
       }
@@ -104,6 +115,7 @@ export function PasswordResetApprovalPanel() {
     setSelectedRequest(null);
     setDialogAction(null);
     setNotes("");
+    setApprovedLink(null);
   };
 
   const handleConfirm = () => {
@@ -145,8 +157,8 @@ export function PasswordResetApprovalPanel() {
       <TableBody>
         {requests.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={showActions ? 5 : 5} className="text-center py-8 text-muted-foreground">
-              Nenhuma solicitação encontrada
+            <TableCell colSpan={showActions ? 5 : 5} className="p-0">
+              <EmptyState compact title="Nenhuma solicitação de troca de senha" description="Pedidos de redefinição aparecem aqui para o seu perfil." />
             </TableCell>
           </TableRow>
         ) : (
@@ -180,7 +192,23 @@ export function PasswordResetApprovalPanel() {
               </TableCell>
               {!showActions && (
                 <TableCell>
-                  {request.reviewer?.display_name || "-"}
+                  <div className="flex items-center justify-between gap-2">
+                    <span>{request.reviewer?.display_name || "-"}</span>
+                    {request.status === "approved" && request.reset_token && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          setLinkDialog(
+                            `${window.location.origin}/reset-password?token=${request.reset_token}`,
+                          )
+                        }
+                      >
+                        <Link2 className="h-4 w-4 mr-1" />
+                        Link
+                      </Button>
+                    )}
+                  </div>
                 </TableCell>
               )}
               {showActions && (
@@ -251,7 +279,7 @@ export function PasswordResetApprovalPanel() {
             <TabsContent value="pending">
               {pendingLoading ? (
                 <div className="flex items-center justify-center py-8">
-                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                  <Spinner className="h-6 w-6 text-muted-foreground" />
                 </div>
               ) : (
                 <ScrollArea className="h-[400px]">
@@ -263,7 +291,7 @@ export function PasswordResetApprovalPanel() {
             <TabsContent value="history">
               {allLoading ? (
                 <div className="flex items-center justify-center py-8">
-                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                  <Spinner className="h-6 w-6 text-muted-foreground" />
                 </div>
               ) : (
                 <ScrollArea className="h-[400px]">
@@ -307,6 +335,31 @@ export function PasswordResetApprovalPanel() {
                 onChange={(e) => setNotes(e.target.value)}
               />
             </div>
+
+            {approvedLink && (
+              <div className="space-y-2">
+                <label className="text-sm font-medium flex items-center gap-2">
+                  <Link2 className="h-4 w-4" />
+                  Link para o colaborador (válido por 1 hora)
+                </label>
+                <div className="flex gap-2">
+                  <Input readOnly value={approvedLink} className="text-xs" />
+                  <Button
+                    variant="outline"
+                    aria-label="Copiar link aprovado"
+                    onClick={() => {
+                      navigator.clipboard.writeText(approvedLink);
+                      toast.success("Link copiado!");
+                    }}
+                  >
+                    <Copy className="h-4 w-4" />
+                  </Button>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Envie este link para o colaborador definir a nova senha dele.
+                </p>
+              </div>
+            )}
           </div>
 
           <DialogFooter>
@@ -319,11 +372,37 @@ export function PasswordResetApprovalPanel() {
               disabled={approveMutation.isPending || rejectMutation.isPending}
             >
               {(approveMutation.isPending || rejectMutation.isPending) && (
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                <Spinner className="h-4 w-4" />
               )}
               {dialogAction === "approve" ? "Aprovar" : "Rejeitar"}
             </Button>
           </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!linkDialog} onOpenChange={() => setLinkDialog(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Link de redefinição</DialogTitle>
+            <DialogDescription>
+              Link aprovado para este pedido. Ele continua válido até uma hora depois
+              da aprovação — reenvie ao colaborador que ainda não definiu a nova senha.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex gap-2">
+            <Input readOnly value={linkDialog || ""} className="text-xs" />
+            <Button
+              variant="outline"
+              aria-label="Copiar link"
+              onClick={() => {
+                navigator.clipboard.writeText(linkDialog || "");
+                toast.success("Link copiado!");
+              }}
+            >
+              <Copy className="h-4 w-4" />
+            </Button>
+          </div>
         </DialogContent>
       </Dialog>
     </>

@@ -26,7 +26,7 @@ describe("buildRevocationBroadcast — simulação combinatória", () => {
             const x = b!;
             expect(x.type).toBe("security_device_revoked");
             expect(x.exclude_subscription_id).toBe(id.trim());
-            expect(x.url).toBe("/security?tab=devices");
+            expect(x.url).toBe("/profile#dispositivos");
             expect(x.title.length).toBeGreaterThan(0);
             expect(x.message.length).toBeLessThanOrEqual(400);
             expect(x.data.revoked_at).toBe(now.toISOString());

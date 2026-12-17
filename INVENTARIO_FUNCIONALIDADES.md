@@ -1,6 +1,13 @@
 # 📋 INVENTÁRIO COMPLETO DE FUNCIONALIDADES E FERRAMENTAS
 ## Sistema TaskGifts - Plataforma de Gamificação Corporativa
 
+> ### ⚠️ STATUS ATUAL (2026-12-11) — leia antes do restante do documento
+> As edge functions `bitrix24-api`, `bitrix24-oauth`, `bitrix24-webhook`, `external-api` e
+> `external-webhook` listadas abaixo **foram removidas na PR #54** (2026-11-13, código morto ou
+> risco de segurança — sem autenticação). Não existem mais em `supabase/functions/`; não as
+> reconstrua achando que é trabalho parcial pendente. Ver `docs/prod-readiness.md` e
+> `docs/agentes/edge-functions.md` (inventário vivo).
+
 ---
 
 ## 🏗️ ARQUITETURA E STACK TECNOLÓGICO
@@ -161,7 +168,7 @@
 | Leaderboard Live | `src/components/LiveLeaderboard.tsx` | Supabase Realtime |
 | Rankings por Departamento | `src/components/DepartmentRankings.tsx` | React |
 | Badge de Ranking | `src/components/RankingBadge.tsx` | React |
-| Hook de Leaderboard | `src/hooks/useLeaderboard.ts` | React Query |
+| Hook de Leaderboard | `src/hooks/useProfiles.ts:54` | React Query |
 | Listener de Mudanças | `src/hooks/useListenToRankChanges.ts` | Supabase Realtime |
 
 ### 7. Sistema de Ligas
@@ -318,10 +325,10 @@
 | Funcionalidade | Arquivo | Ferramentas |
 |----------------|---------|-------------|
 | Página | `src/pages/Feedback.tsx` | React |
-| Dashboard | `src/components/feedback/Feedback360Dashboard.tsx` | React |
-| Painel | `src/components/feedback/FeedbackPanel.tsx` | React |
+| Solicitar pedido | `src/components/feedback/FeedbackRequestForm.tsx` | React |
+| Meu resumo | `src/components/feedback/FeedbackSummaryCard.tsx` | React |
 | Ciclos Admin | `src/components/admin/FeedbackCycleManager.tsx` | React |
-| Serviço | `src/services/feedback360Service.ts` | Supabase |
+| Serviço | `src/services/feedbackService.ts` | Supabase |
 | Hook | `src/hooks/useFeedback360.ts` | React Query |
 
 ### 4. Competências

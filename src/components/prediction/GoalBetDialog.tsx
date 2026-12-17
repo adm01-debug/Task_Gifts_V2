@@ -171,7 +171,7 @@ export function GoalBetDialog({ open, onOpenChange }: GoalBetDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Target className="h-5 w-5" aria-hidden />
@@ -210,7 +210,7 @@ export function GoalBetDialog({ open, onOpenChange }: GoalBetDialogProps) {
 
           {campaignId ? (
             <div className="space-y-2">
-              <Label>Participantes ({selected.length} selecionados)</Label>
+              <span className="text-sm font-medium leading-none">Participantes ({selected.length} selecionados)</span>
               {loadingParticipants ? (
                 <Skeleton className="h-28 w-full rounded-md" />
               ) : candidates.length === 0 ? (
@@ -326,7 +326,7 @@ export function GoalBetDialog({ open, onOpenChange }: GoalBetDialogProps) {
             Cancelar
           </Button>
           <Button onClick={handleSubmit} disabled={blocked}>
-            {createMarket.isPending ? "Criando..." : "Criar aposta de meta"}
+            {createMarket.isPending ? "Criando…" : "Criar aposta de meta"}
           </Button>
         </DialogFooter>
       </DialogContent>

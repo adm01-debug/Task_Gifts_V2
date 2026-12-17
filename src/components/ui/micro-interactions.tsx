@@ -1,7 +1,8 @@
 import { memo, useCallback, useState, useEffect } from "react";
-import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useHaptics } from "@/hooks/useHaptics";
+import { formatNumber } from "@/lib/format";
 
 // Tipos de microinterações
 type MicroInteractionType = 
@@ -98,9 +99,9 @@ export const PressableButton = memo(function PressableButton({
     <motion.button
       className={cn(
         "relative overflow-hidden px-4 py-2 rounded-lg font-medium transition-all active:shadow-inner",
-        variant === "default" && "bg-primary text-primary-foreground hover:bg-primary/90 shadow-md hover:shadow-lg",
-        variant === "success" && "bg-emerald-500 text-white hover:bg-emerald-600 shadow-md hover:shadow-lg",
-        variant === "error" && "bg-red-500 text-white hover:bg-red-600 shadow-md hover:shadow-lg",
+        variant === "default" && "bg-primary text-primary-foreground dark:text-background hover:bg-primary/90 shadow-md hover:shadow-lg",
+        variant === "success" && "bg-success/10 text-white hover:bg-success/10 shadow-md hover:shadow-lg",
+        variant === "error" && "bg-destructive/10 text-white hover:bg-destructive/10 shadow-md hover:shadow-lg",
         variant === "ghost" && "bg-transparent hover:bg-muted text-foreground",
         variant === "outline" && "bg-transparent border-2 border-primary text-primary hover:bg-primary/5",
         className
@@ -148,7 +149,7 @@ export const HeartLike = memo(function HeartLike({
     <motion.button
       onClick={handleClick}
       whileTap={{ scale: 0.8 }}
-      className="relative p-2 rounded-full hover:bg-red-50 transition-colors"
+      className="relative p-2 rounded-full hover:bg-destructive/10 transition-colors"
       aria-label={isLiked ? "Remover curtida" : "Curtir"}
     >
       <motion.svg
@@ -180,7 +181,7 @@ export const HeartLike = memo(function HeartLike({
                 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.4 }}
-                className="absolute top-1/2 left-1/2 w-1.5 h-1.5 rounded-full bg-red-500"
+                className="absolute top-1/2 left-1/2 w-1.5 h-1.5 rounded-full bg-destructive/10"
                 style={{ marginLeft: -3, marginTop: -3 }}
               />
             ))}
@@ -207,22 +208,16 @@ export const AnimatedNumber = memo(function AnimatedNumber({
   className,
   duration = 0.5,
 }: AnimatedNumberProps) {
-  const motionValue = useMotionValue(0);
-  const rounded = useTransform(motionValue, (latest) => Math.round(latest));
-  
-  useState(() => {
-    const controls = motionValue.set(value);
-  });
-
   return (
     <span className={className}>
       {prefix}
       <motion.span
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
+        transition={{ duration }}
         key={value}
       >
-        {value.toLocaleString()}
+        {formatNumber(value)}
       </motion.span>
       {suffix}
     </span>
@@ -252,8 +247,8 @@ export const FloatingReward = memo(function FloatingReward({
   }, [vibrate]);
 
   const colors = {
-    xp: "text-amber-500",
-    coins: "text-yellow-500",
+    xp: "text-warning-strong",
+    coins: "text-warning-strong",
     badge: "text-purple-500",
   };
 
@@ -326,8 +321,8 @@ export const AnimatedProgress = memo(function AnimatedProgress({
 
       {showValue && (
         <div className="flex justify-between text-xs text-muted-foreground mt-1">
-          <span>{value.toLocaleString()}</span>
-          <span>{max.toLocaleString()}</span>
+          <span>{formatNumber(value)}</span>
+          <span>{formatNumber(max)}</span>
         </div>
       )}
     </div>

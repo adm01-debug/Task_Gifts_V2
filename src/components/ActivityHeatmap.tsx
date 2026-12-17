@@ -1,4 +1,7 @@
 import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 import { motion } from "framer-motion";
 import { Flame, Calendar } from "lucide-react";
 import {
@@ -125,7 +128,10 @@ export function ActivityHeatmap({
     let checkDate = today;
     while (true) {
       const dateKey = format(checkDate, "yyyy-MM-dd");
-      if (calendarData.activityMap.get(dateKey) || 0 > 0) {
+      // Parenteses explicitos: sem eles "|| 0 > 0" era lido como
+      // "get(dateKey) || (0 > 0)" — o resultado coincidia com o esperado
+      // porque get() so retorna inteiros >= 0, mas a leitura era enganosa.
+      if ((calendarData.activityMap.get(dateKey) || 0) > 0) {
         streak++;
         checkDate = subDays(checkDate, 1);
       } else {
@@ -218,7 +224,7 @@ export function ActivityHeatmap({
                   className="h-3 flex items-center justify-end pr-1"
                   style={{ visibility: i % 2 === 1 ? "visible" : "hidden" }}
                 >
-                  <span className="text-[10px] text-muted-foreground">
+                  <span className="text-caption text-muted-foreground">
                     {day}
                   </span>
                 </div>
@@ -315,27 +321,31 @@ export function ActivityHeatmap({
   );
 }
 
-// Hook to generate mock data for demo purposes
-export function useActivityHeatmapData() {
-  return useMemo(() => {
-    const data: ActivityData[] = [];
-    const today = new Date();
-
-    for (let i = 0; i < 365; i++) {
-      const date = subDays(today, i);
-      // Random activity with higher probability for recent days
-      const recentBonus = i < 30 ? 0.3 : i < 90 ? 0.15 : 0;
-      const hasActivity = Math.random() < 0.4 + recentBonus;
-
-      if (hasActivity) {
-        const count = Math.floor(Math.random() * 12) + 1;
-        data.push({
-          date: format(date, "yyyy-MM-dd"),
-          count,
-        });
+// Hook that fetches real activity data from audit_logs
+export function useActivityHeatmapData(): ActivityData[] {
+  const { user } = useAuth();
+  const { data = [] } = useQuery({
+    queryKey: ["activity-heatmap", user?.id],
+    enabled: !!user?.id,
+    staleTime: 5 * 60 * 1000,
+    queryFn: async () => {
+      const since = subDays(new Date(), 364).toISOString();
+      const { data, error } = await supabase
+        .from("audit_logs")
+        .select("created_at")
+        .eq("user_id", user!.id)
+        .gte("created_at", since)
+        // O PostgREST corta em 1000 linhas: sem ordem, o recorte do ano podia
+        // vir de meses aleatórios. Ordenado, o que sobra são os dias recentes.
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      const counts: Record<string, number> = {};
+      for (const row of data ?? []) {
+        const day = format(new Date(row.created_at), "yyyy-MM-dd");
+        counts[day] = (counts[day] ?? 0) + 1;
       }
-    }
-
-    return data;
-  }, []);
+      return Object.entries(counts).map(([date, count]) => ({ date, count }));
+    },
+  });
+  return data as ActivityData[];
 }
