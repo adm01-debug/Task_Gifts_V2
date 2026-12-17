@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "07e1ec20d7fd3e1bd731b6a9b0195465e6a7d049",
+  "sha": "abe4c684db419ae0eb5ead49fbb0e1c26756c676",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-17 05:27 UTC",
+  "generated_at": "2026-12-17 06:26 UTC",
   "files_total": 2425,
   "code_files": 2281,
   "code_lines": 387569
@@ -214476,10 +214476,19 @@
   }
  },
  "git": {
-  "sha": "07e1ec20d7fd3e1bd731b6a9b0195465e6a7d049",
+  "sha": "abe4c684db419ae0eb5ead49fbb0e1c26756c676",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "abe4c68",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore(pendencias): auditoria das branches restantes de dezembro e limpeza do arquivo morto (#947)",
+    "files": [
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "07e1ec2",
     "date": "2026-12-17",
@@ -214840,16 +214849,6 @@
      "supabase/functions/tarefa-eventos/index_test.ts",
      "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
     ]
-   },
-   {
-    "sha": "1a897a8",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(deps): bump 37 dependencias em minor/patch (#918)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -214863,7 +214862,7 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    5
+    6
    ],
    [
     "src/components/admin/MensagensColaboradores.tsx",
