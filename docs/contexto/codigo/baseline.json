@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b938b848043d5ae345895f1f814b063a818ae35a",
+  "commit": "c645cde92a3fc523736426baf405b05c74d8bacd",
   "branch": "main",
-  "data_commit": "2026-12-16T21:37:46-03:00",
+  "data_commit": "2026-12-16T21:57:48-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c645cde",
+    "data": "2026-12-16",
+    "assunto": "fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)"
+   },
    {
     "sha": "b938b84",
     "data": "2026-12-16",
@@ -126,11 +131,6 @@
     "sha": "1a897a8",
     "data": "2026-12-15",
     "assunto": "chore(deps): bump 37 dependencias em minor/patch (#918)"
-   },
-   {
-    "sha": "2d3dc71",
-    "data": "2026-12-15",
-    "assunto": "docs(zapp): registra o caminho do aviso aos colaboradores e o bloqueio de telefone (#916)"
    }
   ],
   "arquivos_mudados_7d": 575,
@@ -157,14 +157,14 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 33
-   },
-   {
-    "pasta": "src/test/unit-legado",
-    "mudancas": 28
+    "mudancas": 34
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
+    "mudancas": 30
+   },
+   {
+    "pasta": "src/test/unit-legado",
     "mudancas": 28
    },
    {
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -222,15 +222,15 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 14
-   },
-   {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     "mudancas": 14
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2400,
   "arquivos_codigo": 1836,
-  "linhas_codigo": 325533,
+  "linhas_codigo": 325601,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 21949
+   "linhas": 22017
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -482,7 +482,7 @@
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 1381
+   "linhas": 1408
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -498,7 +498,7 @@
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-   "linhas": 1112
+   "linhas": 1153
   },
   {
    "arquivo": "src/pages/Postmortems.tsx",

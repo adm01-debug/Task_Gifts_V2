@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1797460456187,
+        "updated_at": 1797469928368,
         "verify_jwt": "[REDACTED]",
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1785958694074,
@@ -575,9 +575,9 @@
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1797460456187,
+        "updated_at": 1797469928368,
         "verify_jwt": "[REDACTED]",
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1797355501702,

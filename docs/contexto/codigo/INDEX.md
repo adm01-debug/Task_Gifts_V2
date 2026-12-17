@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b938b848043d5ae345895f1f814b063a818ae35a` (2026-12-16T21:37:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c645cde92a3fc523736426baf405b05c74d8bacd` (2026-12-16T21:57:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2400 |
 | arquivos_codigo | 1836 |
-| linhas_codigo | 325533 |
+| linhas_codigo | 325601 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,21 +312,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15666 nós · 40798 arestas · 1139 comunidades · grafo do commit `b938b848`
-- comunidades maiores: lucide-react (387), button.tsx (317), badge.tsx (267), vitest (203), react (197), Mentoria.tsx (147), @testing-library/react (130), AdminPanel.tsx (114), NotificationCenter.tsx (112), react-router-dom (109), contracts/index.ts (107), App.tsx (106)
+- 15668 nós · 40801 arestas · 1140 comunidades · grafo do commit `c645cde9`
+- comunidades maiores: button.tsx (454), cn (398), lucide-react (308), badge.tsx (270), react (245), vitest (201), @testing-library/react (170), @tanstack/react-query (163), contracts/index.ts (141), MobileBottomNav.tsx (128), App.tsx (110), profilesService.ts (109)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (66)
 - docs/estado/03-hooks-services-lib.md (50)
-- docs/pendencias/_ordem.md (33)
+- docs/pendencias/_ordem.md (34)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (21)
 - scripts/db-audit/migration-pendentes.json (16)
+- supabase/functions/zapp-mensagens/index.ts (15)
+- supabase/functions/zapp-mensagens/index_test.ts (15)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
-- supabase/functions/zapp-mensagens/index.ts (14)
-- supabase/functions/zapp-mensagens/index_test.ts (14)
 - docs/estado/06-integracoes.md (11)
 - docs/estado/05-edge-functions.md (10)
 - docs/estado/08-migrations.md (10)
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-16 `c645cde` fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)
 - 2026-12-16 `b938b84` fix(desafios): tela nao fica vazia quando ja existe desafio vivo (#940)
 - 2026-12-16 `82ac75f` docs(desafios): registra a causa real do premio que nao creditava (#939)
 - 2026-12-16 `8327b51` fix(economia): premio do desafio semanal volta a creditar (#938)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `258dc11` fix(zapp): aviso sem registro não é enviado e migration nasce sem pessoas (#926)
 - 2026-12-16 `d446e96` infra(cron): declara teto de 60 s nos cinco jobs internos (#929)
 - 2026-12-15 `d0edb4f` fix(aviso): tira da fila o usuario apagado e usa o telefone da notificacao (#928)
-- 2026-12-15 `3e6ae68` chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
