@@ -20,7 +20,6 @@ import {
 } from "@/hooks/usePositions";
 import { useAuth } from "@/hooks/useAuth";
 import type { TaskScore } from "@/services/positionsService";
-import { useMinhasTarefasDoKit } from "@/hooks/useExternalTasksBloco";
 
 type StatusConclusao = "on_time" | "late";
 
@@ -137,7 +136,6 @@ export default function MinhasTarefas() {
   const { user } = useAuth();
   const { data: tarefas = [], isLoading, isError, refetch } = useMyTaskScores();
   const { data: resumo } = useUserTaskStats(user?.id ?? "");
-  const kit = useMinhasTarefasDoKit();
 
   const pendentes = tarefas.filter((t) => t.status === "pending");
   const concluidas = tarefas.filter((t) => t.status !== "pending");
@@ -165,7 +163,7 @@ export default function MinhasTarefas() {
         action={{ label: "Tentar novamente", onClick: () => void refetch() }}
       />
     </Card>
-  ) : tarefas.length === 0 && !kit.carregando && !kit.temTarefas ? (
+  ) : tarefas.length === 0 ? (
     <Card>
       <EmptyState
         icon={ListTodo}
@@ -198,8 +196,6 @@ export default function MinhasTarefas() {
           </div>
         </section>
       )}
-
-      {kit.bloco}
 
       <SecaoPenalidades userId={user?.id} />
 

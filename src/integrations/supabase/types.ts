@@ -11711,22 +11711,6 @@ export type Database = {
         Args: { p_pair_id: string; p_mission_id: string }
         Returns: Json
       }
-      minhas_tarefas_externas: {
-        Args: never
-        Returns: {
-          atraso_horas_uteis: number
-          coin_reward: number
-          completed_at: string
-          deadline_at: string
-          external_system: string
-          id: string
-          is_late: boolean
-          status: string
-          tarefa_dono_id: string
-          title: string
-          xp_reward: number
-        }[]
-      }
       unlock_achievement_secure: {
         Args: { p_key: string }
         Returns: Json
