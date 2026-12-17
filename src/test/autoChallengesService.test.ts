@@ -9,7 +9,14 @@ const db = vi.hoisted(() => {
    */
   const resposta = (tabela: string, op: string) => {
     const mapa = state.porTabela.get(tabela);
-    if (mapa && Object.prototype.hasOwnProperty.call(mapa, op)) return mapa[op];
+    if (mapa && Object.prototype.hasOwnProperty.call(mapa, op)) {
+      const valor = mapa[op];
+      // Lista = fila: cada leitura consome um item (a ultima se repete).
+      if (Array.isArray(valor) && valor.length > 0) {
+        return valor.length > 1 ? valor.shift() : valor[0];
+      }
+      return valor;
+    }
     return mapa ?? { data: [], error: null };
   };
   const make = (tabela: string) => {
@@ -170,8 +177,25 @@ describe("autoChallengesService.getCurrentChallenges", () => {
     expect(chamadas("insert")).toEqual([]);
   });
 
-  it("banco sem a RPC cai no fallback em memória", async () => {
-    db.definir("user_challenges", { data: [], error: null });
+  it("already_active: relê o banco em vez de devolver lista vazia", async () => {
+    // Primeira leitura vazia; a RPC diz "ja existe desafio vivo" (corrida com o
+    // gatilho) e a segunda leitura acha o desafio criado no meio do caminho —
+    // mesmo comportamento que o banco tem de verdade.
+    db.definir("user_challenges", {
+      select: [
+        { data: [], error: null },
+        { data: [modelo({ id: "criado-pelo-gatilho" })], error: null },
+      ],
+    });
+    db.definirRpc({ data: { success: true, created: 0, reason: "already_active" }, error: null });
+
+    const r = await autoChallengesService.getCurrentChallenges("u1");
+
+    expect(r).toEqual([modelo({ id: "criado-pelo-gatilho" })]);
+    expect(chamadas("insert")).toEqual([]);
+  });
+
+  it("banco sem a RPC cai no fallback em memória", async () => {    db.definir("user_challenges", { data: [], error: null });
     db.definirRpc({ data: null, error: { message: "boom" } });
 
     const r = await autoChallengesService.getCurrentChallenges("u1");
