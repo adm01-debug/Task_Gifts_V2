@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c645cde92a3fc523736426baf405b05c74d8bacd",
+  "commit": "11807d96f4e62fdcf4722f040b8425f7fe003a86",
   "branch": "main",
-  "data_commit": "2026-12-16T21:57:48-03:00",
+  "data_commit": "2026-12-16T22:42:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "11807d9",
+    "data": "2026-12-16",
+    "assunto": "fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)"
+   },
    {
     "sha": "c645cde",
     "data": "2026-12-16",
@@ -126,11 +131,6 @@
     "sha": "5abd705",
     "data": "2026-12-15",
     "assunto": "feat(tarefas): receptor dos eventos tarefa.* do kit promo-tarefas (#917)"
-   },
-   {
-    "sha": "1a897a8",
-    "data": "2026-12-15",
-    "assunto": "chore(deps): bump 37 dependencias em minor/patch (#918)"
    }
   ],
   "arquivos_mudados_7d": 575,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
-    "mudancas": 30
+    "mudancas": 32
    },
    {
     "pasta": "src/test/unit-legado",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "pasta": "src/integrations/supabase",
@@ -223,11 +223,11 @@
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2400,
   "arquivos_codigo": 1836,
-  "linhas_codigo": 325601,
+  "linhas_codigo": 325648,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 22017
+   "linhas": 22064
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -482,7 +482,7 @@
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 1408
+   "linhas": 1426
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -498,7 +498,7 @@
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-   "linhas": 1153
+   "linhas": 1182
   },
   {
    "arquivo": "src/pages/Postmortems.tsx",

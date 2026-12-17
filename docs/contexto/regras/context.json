@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c645cde92a3fc523736426baf405b05c74d8bacd",
+  "sha": "11807d96f4e62fdcf4722f040b8425f7fe003a86",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-17 01:32 UTC",
+  "generated_at": "2026-12-17 02:05 UTC",
   "files_total": 2413,
   "code_files": 2270,
-  "code_lines": 386853
+  "code_lines": 386900
  },
  "version": "1.3.2",
- "facts_hash": "230aa484bc7575a6",
+ "facts_hash": "7de31383d107a0a8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -63746,7 +63746,7 @@
   {
    "module": "supabase/functions",
    "files": 117,
-   "lines": 22017,
+   "lines": 22064,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -97552,6 +97552,12 @@
    {
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
     "value": "falhou",
     "kind": "escreve"
    },
@@ -97775,6 +97781,12 @@
     "file": "supabase/functions/zapp-mensagens/index_test.ts",
     "field": "status",
     "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "field": "status",
+    "value": "failed",
     "kind": "escreve"
    },
    {
@@ -142662,6 +142674,7 @@
       "escreve:supabase/functions/push-outbox-dispatcher/index.ts",
       "escreve:supabase/functions/send-campaign-push/index.ts",
       "escreve:supabase/functions/zapp-mensagens-canal/index.ts",
+      "escreve:supabase/functions/zapp-mensagens/index.ts",
       "escreve:supabase/functions/zapp-mensagens/index_test.ts"
      ],
      "processing": [
@@ -210117,7 +210130,7 @@
   },
   "supabase/functions/zapp-mensagens/index.ts": {
    "path": "supabase/functions/zapp-mensagens/index.ts",
-   "lines": 1408,
+   "lines": 1426,
    "exports": [
     "interface Perfil",
     "interface Grupo",
@@ -210332,6 +210345,11 @@
     },
     {
      "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
      "value": "falhou",
      "kind": "escreve"
     },
@@ -210531,7 +210549,7 @@
   },
   "supabase/functions/zapp-mensagens/index_test.ts": {
    "path": "supabase/functions/zapp-mensagens/index_test.ts",
-   "lines": 1153,
+   "lines": 1182,
    "errors": [
     "email invalido",
     "nenhum destinatario resolvido"
@@ -210540,6 +210558,11 @@
     {
      "field": "status",
      "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
      "kind": "escreve"
     },
     {
@@ -214089,10 +214112,21 @@
   }
  },
  "git": {
-  "sha": "c645cde92a3fc523736426baf405b05c74d8bacd",
+  "sha": "11807d96f4e62fdcf4722f040b8425f7fe003a86",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "11807d9",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "supabase/functions/zapp-mensagens/index.ts",
+     "supabase/functions/zapp-mensagens/index_test.ts"
+    ]
+   },
    {
     "sha": "c645cde",
     "date": "2026-12-16",
@@ -214439,25 +214473,16 @@
      "supabase/functions/zapp-mensagens/index.ts",
      "supabase/functions/zapp-mensagens/index_test.ts"
     ]
-   },
-   {
-    "sha": "960b8a2",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(banco): consultas do erro e dos jobs do Zapp (#912)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    13
+    14
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    13
+    14
    ],
    [
     "src/components/admin/MensagensColaboradores.tsx",
@@ -214473,7 +214498,7 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    2
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -214504,10 +214529,6 @@
     2
    ],
    [
-    "scripts/db-audit/consultas.sql",
-    2
-   ],
-   [
     "src/services/autoChallengesService.ts",
     1
    ],
@@ -214529,6 +214550,10 @@
    ],
    [
     "supabase/migrations/20261300100000_ledger_das_aplicacoes_manuais.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261300000000_funcoes_antigas_do_aviso_fechadas_para_anon.sql",
     1
    ]
   ]

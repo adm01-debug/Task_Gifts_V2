@@ -575,9 +575,9 @@
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1797469928368,
+        "updated_at": 1797473198673,
         "verify_jwt": "[REDACTED]",
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1797355501702,
