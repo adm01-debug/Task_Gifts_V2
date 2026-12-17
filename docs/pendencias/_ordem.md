@@ -319,6 +319,20 @@ devolve tres nomes fora de `origin-arquivo/**` e `prchk/*`, e todos estao resolv
 - `origin/contexto` — 1122 arquivos, 1121 deles `docs/contexto/**` + `README.md` gerados; o unico outro
   arquivo, `vercel.json`, e um **stub de 1 linha** (`{}`), nao a configuracao de producao da `main`.
 
+## Varredura de orfaos por importador, refeita com grep de nome (2026-12-17)
+
+As varreduras anteriores procuravam o caminho (`@/components/X`) e por isso davam falso orfao quando o
+modulo era reexportado por um `index.ts` de pasta. Refiz pelo **nome do modulo**, com segunda passada no
+identificador exportado:
+
+| Tipo | Arquivos | Sem referencia |
+| --- | --- | --- |
+| `src/services/**` | 115 nomes | 0 (os 3 "orfaos" eram `behavioralBadges/{index,badges,types}`, reexportados por `behavioralBadgesService.ts` e usados por `useBehavioralBadges` -> `BehavioralBadgesWidget` -> `pages/Achievements.tsx:192`) |
+| `src/hooks/**` | 158 nomes | 0 (`use-mobile` importado em `App.tsx:25`; `useAdminUsers.utils` em `useAdminUsers.ts:3`) |
+| `src/components/**` | 482 nomes | 0 |
+| `src/pages/**` | 92 nomes | 0 (`SalesCampaigns` carregada por string em `App.tsx:139`; rota `/campanhas` em `App.tsx:352`) |
+
+**Nenhum componente, hook, servico ou pagina ficou escrito e nao ligado.**
 ## Sondas de teste removidas de `zapp_mensagens` (2026-12-17)
 
 Tres registros criados durante a investigacao do motivo das recusas do Zapp (`probe motivo 941`,
