@@ -323,7 +323,22 @@ function motivoDoZapp(corpo: string): string | null {
     const valor = dados[chave];
     if (typeof valor === "string" && valor.trim()) return valor.trim().slice(0, 160);
   }
-  return null;
+  // Recusa por destinatario: `{ ok: false, results: [{ ref, status: "failed", error_code }] }`.
+  // Medido em 2026-12-17: o envio por telefone voltou 400 com `error_code` dentro
+  // de `results`, sem nenhuma chave de topo, e o registro ficou "Zapp respondeu 400."
+  // com o motivo cortado no meio do JSON.
+  const linhas = Array.isArray(dados.results) ? dados.results : [];
+  for (const linha of linhas) {
+    if (!linha || typeof linha !== "object") continue;
+    const item = linha as Record<string, unknown>;
+    for (const chave of ["error_code", "error", "message", "detail"]) {
+      const valor = item[chave];
+      if (typeof valor === "string" && valor.trim()) return valor.trim().slice(0, 160);
+    }
+  }
+  // Resposta longa sem nenhuma chave conhecida: uma frase curta ainda aponta o
+  // caminho, e o registro nao guarda o JSON inteiro cortado no meio.
+  return corpo.replace(/\s+/g, " ").trim().slice(0, 160);
 }
 
 /** Status por destinatario devolvido por `external-send-message`. */
@@ -645,8 +660,11 @@ export async function enviarMensagem(
       // O corpo explica a recusa ("nenhum destinatario resolvido", chave
       // errada); sem ele o registro so dizia "400" e ninguem sabia a causa.
       const detalhe = await resposta.text().catch(() => "");
+      // O motivo vale mais que o JSON cru: `error_code` dentro de `results`
+      // explica a recusa, e 200 caracteres do corpo cortavam a frase no meio.
+      const motivo = motivoDoZapp(detalhe);
       const erro = `${erroDoZapp(resposta.status)}${
-        detalhe ? ` ${detalhe.replace(/\s+/g, " ").trim().slice(0, 200)}` : ""
+        motivo ? ` ${motivo}` : ""
       }`.trim();
       if (mensagemId) {
         await deps.repo.atualizarMensagem(mensagemId, {
