@@ -479,6 +479,30 @@ Correcao: `motivoDoZapp` tambem le `results[].error_code`, e o erro passa a ser
 registro dessa prova (`7074aadc-1891-4be3-8df3-14673d56b933`) fica como historico
 do diagnostico.
 
+### O que a medicao de 2026-12-17 mostrou sobre o cadastro e os grupos
+
+Duas provas a mais, ambas com a edge ja publicada (v38):
+
+1. **Cadastro por e-mail** (`ana.silva@promobrindes.com.br`): a edge responde
+   `Zapp nao cadastrou o colaborador (HTTP 400)` **com `saiu_do_servidor: false`**
+   — a recusa vem do `upsert_collaborator`, antes de qualquer envio.
+2. **Envio por telefone do cadastro do DP** (`sem_conta_id`): o Zapp aceita o
+   pedido e responde `400` com `results[0].status = "failed"` — o destinatario
+   existe no espelho, mas o WhatsApp recusa o número.
+3. **Envio por grupo piloto** (`group_key` novo apontando para o JID do
+   `Grupo Teste Zapp`): o Zapp recusa com `results[0].ref = <group_key>` e
+   `status = "failed"` — a `group_key` precisa existir primeiro no Zapp.
+   **`upsert_group` responde 400 "Integracao do Zapp sem permissao para este
+   projeto"**: o token desta edge (o `ZAPP_ENVIO_TOKEN`) entrega, mas **nao
+   administra** grupos nem cadastros no Zapp. Criar grupo novo so pelo painel do
+   Zapp, com a conta que administra o projeto `promo_gifts`.
+
+Os quatro grupos piloto criados para o teste (Administrativo, Financeiro,
+Produção e Recursos Humanos apontando para o mesmo JID) foram **removidos** no
+mesmo minuto: sem `group_key` valida no Zapp, eles fariam o aviso desses quatro
+departamentos falhar em vez de cair no silencio (`sem_destino`), o que e pior para
+quem procura o problema.
+
 ## RPCs de servidor sem chamador: inventario (2026-12-14)
 
 Varredura das **128 funcoes de `public` com EXECUTE restrito a `service_role`**
