@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 55,
+ "total": 57,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -237,6 +237,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-tests/esquema-fora-bitrix24.sql",
+   "descricao": null,
+   "linhas": 49,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-tests/esquema-forjas-criticas.sql",
    "descricao": null,
    "linhas": 197,
@@ -339,6 +348,15 @@
    "arquivo": "scripts/db-tests/esquema-segunda-leva.sql",
    "descricao": null,
    "linhas": 446,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/fora-bitrix24.sql",
+   "descricao": null,
+   "linhas": 66,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

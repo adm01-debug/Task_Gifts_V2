@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `17c2c96f11` · branch `main` · 2026-12-21 18:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `da154efdf2` · branch `main` · 2026-12-21 18:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -42,9 +42,6 @@
 | `bingo_boards` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (is_active OR has_role(auth.uid(), 'admin'::app_role)) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `bingo_cards` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) |
 | `bingo_marks` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) |
-| `bitrix24_sync_mappings` | enabled | public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'ma<br>public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role)))) | public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role)))) | public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role)))) | public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role)))) |
-| `bitrix24_tokens` | enabled | public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role)))) | public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role)))) | public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role)))) | public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role)))) |
-| `bitrix24_webhook_logs` | enabled | public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role)))) | authenticated: (auth.uid() IS NOT NULL) | — | — |
 | `blocked_ips` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `board_moves` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `board_player_states` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: has_role(auth.uid(), 'manager'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) |
@@ -279,7 +276,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 219 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 220 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -431,7 +428,7 @@
 - `supabase/migrations/20260728180133_93c53b2d-f159-4f4c-8fad-deb269e6a600.sql`
 - `supabase/migrations/20260728180730_1d09218b-0f91-4b02-9127-2009c4de7589.sql`
 - `supabase/migrations/20260728180820_c545a26e-bdfe-4f9e-9720-5faeddf7bf87.sql`
-- … +69 (lista completa em `context.json`)
+- … +70 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -995,9 +992,6 @@ Middleware matcher (Next.js): nenhum
 | `quiz_options` | `created_at` |
 | `quiz_answers` | `created_at` |
 | `ai_coach_messages` | `created_at` |
-| `bitrix24_tokens` | `created_at`, `updated_at` |
-| `bitrix24_sync_mappings` | `created_at`, `updated_at` |
-| `bitrix24_webhook_logs` | `created_at` |
 | `goals` | `created_at`, `updated_at` |
 | `key_results` | `created_at`, `updated_at` |
 | `goal_updates` | `created_at` |

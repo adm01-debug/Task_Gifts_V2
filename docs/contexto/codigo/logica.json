@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13761,
+   "linhas": 13653,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7835,7 +7835,7 @@
     "positionsService"
    ],
    "export_default": null,
-   "linhas": 500,
+   "linhas": 459,
    "tabelas": [
     "penalty_rules",
     "position_task_templates",

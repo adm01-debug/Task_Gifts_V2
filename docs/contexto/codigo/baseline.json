@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "17c2c96f1105ba223297104e2fc379dcb6f5ba0d",
+  "commit": "da154efdf229544d45e2c7e390bd8cb481eb1f81",
   "branch": "main",
-  "data_commit": "2026-12-21T15:05:01-03:00",
+  "data_commit": "2026-12-21T15:34:37-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "da154ef",
+    "data": "2026-12-21",
+    "assunto": "fix(bitrix): remove residuo do Bitrix24 no codigo, banco e docs (RB-190) (#949)"
+   },
    {
     "sha": "17c2c96",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "d446e96",
     "data": "2026-12-16",
     "assunto": "infra(cron): declara teto de 60 s nos cinco jobs internos (#929)"
-   },
-   {
-    "sha": "d0edb4f",
-    "data": "2026-12-15",
-    "assunto": "fix(aviso): tira da fila o usuario apagado e usa o telefone da notificacao (#928)"
    }
   ],
-  "arquivos_mudados_7d": 138,
+  "arquivos_mudados_7d": 149,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -188,11 +188,11 @@
     "mudancas": 24
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 23
+    "pasta": "src/integrations/supabase",
+    "mudancas": 24
    },
    {
-    "pasta": "src/integrations/supabase",
+    "pasta": "src/components/mobile",
     "mudancas": 23
    }
   ],
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
@@ -266,11 +266,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/estado/04-dados-e-runtime.md",
-    "mudancas": 6
+    "arquivo": "docs/pendencias/15-backend-sem-ui.md",
+    "mudancas": 7
    },
    {
-    "arquivo": "docs/pendencias/15-backend-sem-ui.md",
+    "arquivo": "docs/estado/04-dados-e-runtime.md",
     "mudancas": 6
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2412,
+  "arquivos_total": 2415,
   "arquivos_codigo": 1841,
-  "linhas_codigo": 326206,
+  "linhas_codigo": 326008,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -321,12 +321,12 @@
   "componentes": 572,
   "hooks": 186,
   "edge_functions": 25,
-  "tabelas": 259,
-  "migrations": 399,
+  "tabelas": 256,
+  "migrations": 400,
   "cron_jobs": 46,
   "testes": 630,
   "workflows": 7,
-  "scripts": 55,
+  "scripts": 57,
   "docs_md": 82
  },
  "por_pasta": {
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13817
+   "linhas": 13709
   },
   "src/lib": {
    "arquivos": 151,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 117,
-   "linhas": 25442
+   "linhas": 25401
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,11 +432,11 @@
   },
   "src/test": {
    "arquivos": 600,
-   "linhas": 74997
+   "linhas": 74993
   },
   "src/types": {
    "arquivos": 2,
-   "linhas": 222
+   "linhas": 177
   },
   "src/utils": {
    "arquivos": 3,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13761
+   "linhas": 13653
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

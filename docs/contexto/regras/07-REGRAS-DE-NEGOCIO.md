@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `17c2c96f11` · branch `main` · 2026-12-21 18:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `da154efdf2` · branch `main` · 2026-12-21 18:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +1995 linhas — lista completa em `context.json` | | |
+| … +1972 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -922,7 +922,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `submit_engagement_answer` | not authenticated | `supabase/migrations/20261227120000_engagement_integridade_e_anon.sql` |
 | `submit_engagement_answer` | pergunta nao atribuida ao usuario neste ciclo | `supabase/migrations/20261227120000_engagement_integridade_e_anon.sql` |
 | `guard_engagement_answer_assignment` | resposta sem atribuicao no ciclo | `supabase/migrations/20261227120000_engagement_integridade_e_anon.sql` |
-| `cleanup_old_security_logs` | p_days_to_keep deve ser >= 1 | `supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql` |
 | `generate_certificate_code` | Não foi possível gerar um código de certificado único | `supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql` |
 | `get_boss_battle_leaderboard` | not authenticated | `supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql` |
 | `get_lucky_wheel_status` | Não autenticado | `supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql` |
@@ -1065,6 +1064,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefa_pontuacao_salvar` | somente admin ou manager altera a pontuacao de tarefas | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `colaborador_vinculo_salvar` | somente admin ou manager vincula colaborador | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `colaborador_vinculo_salvar` | nenhum perfil com o e-mail % | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
+| `aplicar_evento_tarefa` | envelope sem ids.tarefa_dono_id ou dados.versao_dono | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | … +8 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
@@ -1085,7 +1085,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `mentorship_requests` | `status` | `accepted`, `expired`, `pending`, `rejected` | `pending` |
 | `direct_duels` | `status` | `accepted`, `active`, `cancelled`, `completed`, `declined`, `pending` | `pending` |
 | `user_certifications` | `status` | **livre (sem enum/CHECK)** | `active` |
-| `bitrix24_sync_mappings` | `sync_status` | **livre (sem enum/CHECK)** | `synced` |
 | `goals` | `status` | `active`, `cancelled`, `completed`, `draft` | `active` |
 | `checkins` | `status` | `cancelled`, `completed`, `in_progress`, `scheduled` | `scheduled` |
 | `pulse_surveys` | `status` | `active`, `closed`, `draft` | `draft` |

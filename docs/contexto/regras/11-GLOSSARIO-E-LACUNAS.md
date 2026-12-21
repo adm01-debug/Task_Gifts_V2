@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `17c2c96f11` · branch `main` · 2026-12-21 18:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `da154efdf2` · branch `main` · 2026-12-21 18:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -33,9 +33,6 @@
 | `bingo_boards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `bingo_cards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `bingo_marks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `bitrix24_sync_mappings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `bitrix24_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `bitrix24_webhook_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `blocked_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `board_moves` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `board_player_states` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
@@ -222,7 +219,7 @@
 | `tarefa_penalidade_aplicada` | Uma linha por tarefa e dia util: garante que a penalidade de atraso nao seja cobrada duas vezes no mesmo dia (reentrega ou evento repetido). | 7 colunas | migration |
 | `tarefa_pontuacao_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `task_penalties` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `task_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
+| `task_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `team_members` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `tournament_matches` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `tournament_participants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -307,7 +304,10 @@
 | `AuctionAdminStatus` (TS) | draft \| active \| closed \| cancelled |  | `src/lib/auctionAdmin.ts` |
 | `IssueLevel` (TS) | error \| warning |  | `src/lib/auctionAdmin.ts` |
 | `AdminAction` (TS) | publish \| close \| cancel |  | `src/lib/auctionAdmin.ts` |
-| … +169 linhas — lista completa em `context.json` | | | |
+| `AuctionNotificationOutcome` (TS) | won \| refunded \| stock_unavailable |  | `src/lib/auctionAdmin.ts` |
+| `BidRejection` (TS) | invalid_amount \| below_minimum \| insufficient_coins |  | `src/lib/auctionEngine.ts` |
+| `ChallengeDifficulty` (TS) | sem-dados \| muito-facil \| equilibrado \| dificil \| critico |  | `src/lib/boardStats.ts` |
+| … +166 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -439,7 +439,6 @@ _nenhum item encontrado_
 - `shop_purchases.approval_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `onboarding_progress.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `user_certifications.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `bitrix24_sync_mappings.sync_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `api_request_logs.response_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `webhook_subscriptions.last_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `webhook_delivery_logs.response_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -455,7 +454,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 243/260 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 240/257 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (1809)",
-   "SQL (434)",
+   "SQL (437)",
    "Markdown (82)",
    "JavaScript (28)",
    "JSON (18)",
@@ -401,7 +401,7 @@
   {
    "arquivo": "ESTADO_ATUAL.md",
    "titulo": "Estado Atual do Sistema — TaskGifts v2",
-   "linhas": 512
+   "linhas": 529
   },
   {
    "arquivo": "GAMIFICATION_AUDIT_REPORT.md",
@@ -411,7 +411,7 @@
   {
    "arquivo": "INVENTARIO_FUNCIONALIDADES.md",
    "titulo": "📋 INVENTÁRIO COMPLETO DE FUNCIONALIDADES E FERRAMENTAS",
-   "linhas": 1072
+   "linhas": 1074
   },
   {
    "arquivo": "PADROES_LAYOUT_UX.md",

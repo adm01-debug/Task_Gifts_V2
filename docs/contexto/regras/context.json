@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "17c2c96f1105ba223297104e2fc379dcb6f5ba0d",
+  "sha": "da154efdf229544d45e2c7e390bd8cb481eb1f81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-21 18:21 UTC",
-  "files_total": 2425,
-  "code_files": 2281,
-  "code_lines": 387721
+  "generated_at": "2026-12-21 18:36 UTC",
+  "files_total": 2428,
+  "code_files": 2284,
+  "code_lines": 387750
  },
  "version": "1.3.2",
- "facts_hash": "e54ea29c9dcb5d2b",
+ "facts_hash": "fb1438e855d25df3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 942,
    ".tsx": 869,
-   ".sql": 434,
+   ".sql": 437,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -4200,209 +4200,6 @@
     "comment": "",
     "origin": "migration"
    },
-   "bitrix24_tokens": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "user_id",
-      "type": "UUID NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "domain",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "access_token",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "refresh_token",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "expires_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "member_id",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     }
-    ],
-    "constraints": [
-     "UNIQUE(user_id)"
-    ],
-    "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "bitrix24_sync_mappings": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "entity_type",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "local_id",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "bitrix_id",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "bitrix_entity_type",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "sync_status",
-      "type": "TEXT NOT NULL DEFAULT 'synced'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "last_synced_at",
-      "type": "TIMESTAMP WITH TIME ZONE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "metadata",
-      "type": "JSONB",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     }
-    ],
-    "constraints": [
-     "UNIQUE(entity_type, local_id, bitrix_entity_type)"
-    ],
-    "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "bitrix24_webhook_logs": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "event_type",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "payload",
-      "type": "JSONB NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "processed",
-      "type": "BOOLEAN NOT NULL DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "error_message",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql",
-    "comment": "",
-    "origin": "migration"
-   },
    "goals": {
     "columns": [
      {
@@ -6721,13 +6518,6 @@
       "src": "supabase/migrations/20251223002456_a5001762-a7bf-4e65-a1be-b366060925b7.sql"
      },
      {
-      "name": "bitrix_task_id",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251223002456_a5001762-a7bf-4e65-a1be-b366060925b7.sql"
-     },
-     {
       "name": "title",
       "type": "TEXT NOT NULL",
       "fk": "",
@@ -6821,13 +6611,6 @@
      {
       "name": "rework_count",
       "type": "INTEGER NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251223002456_a5001762-a7bf-4e65-a1be-b366060925b7.sql"
-     },
-     {
-      "name": "bitrix_metadata",
-      "type": "JSONB",
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20251223002456_a5001762-a7bf-4e65-a1be-b366060925b7.sql"
@@ -32474,15 +32257,14 @@
     "args": "p_days_to_keep integer DEFAULT 90",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql",
+    "src": "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_rate_limit_deleted INTEGER; v_login_attempts_deleted INTEGER; v_session_logs_deleted INTEGER; v_expired_blocks_deleted INTEGER; v_webhook_logs_deleted INTEGER; BEGIN IF auth.uid() IS NOT NULL THEN PERFORM public._require_admin(); END IF; IF p_days_to_keep IS NULL OR p_days_to_keep < 1 THEN RAISE EXCEPTION 'p_days_to_keep deve ser >= 1'; END IF; DELETE FROM public.rate_limit_logs WHERE created_at < now() - (p_days_to_keep * INTERVAL '1 day'); GET DIAGNOSTICS v_rate_limit_deleted = ROW_COUNT; DELETE FROM public.login_attempts WHERE created_at < now() - (p_days_to_keep * INTERVAL '1 day'); GET DIAGNOSTICS v_login_attempts_deleted = ROW_COUNT; DELETE FROM public.session_logs WHERE is_a …",
+    "body": "DECLARE v_rate_limit_deleted INTEGER; v_login_attempts_deleted INTEGER; v_session_logs_deleted INTEGER; v_expired_blocks_deleted INTEGER; BEGIN IF auth.uid() IS NOT NULL THEN PERFORM public._require_admin(); END IF; IF p_days_to_keep IS NULL OR p_days_to_keep < 1 THEN RAISE EXCEPTION 'p_days_to_keep deve ser >= 1'; END IF; DELETE FROM public.rate_limit_logs WHERE created_at < now() - (p_days_to_keep * INTERVAL '1 day'); GET DIAGNOSTICS v_rate_limit_deleted = ROW_COUNT; DELETE FROM public.login_attempts WHERE created_at < now() - (p_days_to_keep * INTERVAL '1 day'); GET DIAGNOSTICS v_login_attempts_deleted = ROW_COUNT; DELETE FROM public.session_logs WHERE is_active = false AND logout_at < no …",
     "raises": [
      "p_days_to_keep deve ser >= 1"
     ],
     "tables": [
-     "bitrix24_webhook_logs",
      "blocked_ips",
      "login_attempts",
      "rate_limit_logs",
@@ -40560,6 +40342,7 @@
    "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
    "supabase/migrations/20261300500000_guarda_do_add_coins.sql",
    "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql",
+   "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -53986,11 +53769,6 @@
     "src": "supabase/migrations/20261227120000_engagement_integridade_e_anon.sql"
    },
    {
-    "function": "cleanup_old_security_logs",
-    "msg": "p_days_to_keep deve ser >= 1",
-    "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
-   },
-   {
     "function": "generate_certificate_code",
     "msg": "Não foi possível gerar um código de certificado único",
     "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
@@ -54739,6 +54517,11 @@
     "function": "add_coins",
     "msg": "add_coins so credita na propria economia",
     "src": "supabase/migrations/20261300500000_guarda_do_add_coins.sql"
+   },
+   {
+    "function": "cleanup_old_security_logs",
+    "msg": "p_days_to_keep deve ser >= 1",
+    "src": "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql"
    }
   ],
   "seed": [],
@@ -54790,7 +54573,8 @@
    "column:zapp_mensagens.colaborador_sem_conta_id": "Preenchido quando o aviso foi para alguem que ainda nao tem conta no Task Gifts.",
    "table:_internal.migration_log": "Quais migrations foram aplicadas fora do fluxo automatico, com data e origem.",
    "column:zapp_mensagens.saiu_do_servidor": "true: a requisicao chegou ao Zapp (envio aceito ou recusado por ele). false: parou antes (cadastro/validacao) e nao volta sozinho na fila. NULL: linha anterior a 20261300300000.",
-   "column:user_challenges.completed_by": "Quem fechou o desafio. Nulo quando o fechamento veio de trigger (conclusao de aula, checkin, kudos) sem sessao ativa."
+   "column:user_challenges.completed_by": "Quem fechou o desafio. Nulo quando o fechamento veio de trigger (conclusao de aula, checkin, kudos) sem sessao ativa.",
+   "column:task_scores.source": "internal = tarefa atribuida pelo gestor no Task Gifts; outro valor = sistema dono que gerou a linha. Tarefa externa do kit promo-tarefas mora em external_tasks (external_system + tarefa_dono_id). Bitrix24 removido (RB-190, DEC-15; migration 20261300700000)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -62244,8 +62028,8 @@
   },
   {
    "module": "scripts",
-   "files": 65,
-   "lines": 21070,
+   "files": 67,
+   "lines": 21185,
    "tables": [
     "a",
     "contacts",
@@ -62359,6 +62143,7 @@
     "scripts/db-tests/esquema-auditoria-ator.sql",
     "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
     "scripts/db-tests/esquema-campanha-e-mentoria.sql",
+    "scripts/db-tests/esquema-fora-bitrix24.sql",
     "scripts/db-tests/esquema-forjas-criticas.sql",
     "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
     "scripts/db-tests/esquema-kit-legado.sql",
@@ -62371,6 +62156,7 @@
     "scripts/db-tests/esquema-ponto-no-servidor.sql",
     "scripts/db-tests/esquema-privilegios.sql",
     "scripts/db-tests/esquema-segunda-leva.sql",
+    "scripts/db-tests/fora-bitrix24.sql",
     "scripts/db-tests/forjas-criticas.sql",
     "scripts/db-tests/funcoes-antigas-do-kit.sql",
     "scripts/db-tests/guarda-do-add-coins.sql",
@@ -62861,7 +62647,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13817,
+   "lines": 13709,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -63219,7 +63005,7 @@
   {
    "module": "src/services",
    "files": 117,
-   "lines": 25442,
+   "lines": 25401,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -63624,7 +63410,7 @@
   {
    "module": "src/test",
    "files": 600,
-   "lines": 74997,
+   "lines": 74993,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63759,10 +63545,10 @@
   {
    "module": "src/types",
    "files": 2,
-   "lines": 222,
+   "lines": 177,
    "tables": [],
    "exports": [
-    "charts.ts: RechartsTooltipPayloadItem, RechartsTooltipProps, TrendData, DepartmentData, WeeklyEngagementData, BitrixTimemanSettings",
+    "charts.ts: RechartsTooltipPayloadItem, RechartsTooltipProps, TrendData, DepartmentData, WeeklyEngagementData, ShopPurchaseRow",
     "goals.ts: KeyResult, Goal, GoalUpdate"
    ],
    "docs": [
@@ -64014,8 +63800,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 399,
-   "lines": 55330,
+   "files": 400,
+   "lines": 55442,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -67326,7 +67112,6 @@
     "id"
    ],
    "task_scores": [
-    "bitrix_task_id",
     "coins_earned",
     "is_late",
     "status",
@@ -69173,9 +68958,6 @@
    "bingo_board_tasks",
    "bingo_boards",
    "bingo_cards",
-   "bitrix24_sync_mappings",
-   "bitrix24_tokens",
-   "bitrix24_webhook_logs",
    "board_moves",
    "board_tiles",
    "boss_battle_rewards",
@@ -79173,121 +78955,6 @@
    },
    {
     "table": "ai_coach_messages",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "user_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "domain",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "access_token",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "refresh_token",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "expires_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "(tabela)",
-    "rule": "UNIQUE(user_id)"
-   },
-   {
-    "table": "bitrix24_sync_mappings",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "bitrix24_sync_mappings",
-    "column": "entity_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_sync_mappings",
-    "column": "local_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_sync_mappings",
-    "column": "bitrix_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_sync_mappings",
-    "column": "bitrix_entity_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_sync_mappings",
-    "column": "sync_status",
-    "rule": "default 'synced'"
-   },
-   {
-    "table": "bitrix24_sync_mappings",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "bitrix24_sync_mappings",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "bitrix24_sync_mappings",
-    "column": "(tabela)",
-    "rule": "UNIQUE(entity_type, local_id, bitrix_entity_type)"
-   },
-   {
-    "table": "bitrix24_webhook_logs",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "bitrix24_webhook_logs",
-    "column": "event_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_webhook_logs",
-    "column": "payload",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_webhook_logs",
-    "column": "processed",
-    "rule": "default false"
-   },
-   {
-    "table": "bitrix24_webhook_logs",
     "column": "created_at",
     "rule": "default now()"
    },
@@ -136449,15 +136116,14 @@
     "args": "p_days_to_keep integer DEFAULT 90",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql",
+    "src": "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_rate_limit_deleted INTEGER; v_login_attempts_deleted INTEGER; v_session_logs_deleted INTEGER; v_expired_blocks_deleted INTEGER; v_webhook_logs_deleted INTEGER; BEGIN IF auth.uid() IS NOT NULL THEN PERFORM public._require_admin(); END IF; IF p_days_to_keep IS NULL OR p_days_to_keep < 1 THEN RAISE EXCEPTION 'p_days_to_keep deve ser >= 1'; END IF; DELETE FROM public.rate_limit_logs WHERE created_at < now() - (p_days_to_keep * INTERVAL '1 day'); GET DIAGNOSTICS v_rate_limit_deleted = ROW_COUNT; DELETE FROM public.login_attempts WHERE created_at < now() - (p_days_to_keep * INTERVAL '1 day'); GET DIAGNOSTICS v_login_attempts_deleted = ROW_COUNT; DELETE FROM public.session_logs WHERE is_a …",
+    "body": "DECLARE v_rate_limit_deleted INTEGER; v_login_attempts_deleted INTEGER; v_session_logs_deleted INTEGER; v_expired_blocks_deleted INTEGER; BEGIN IF auth.uid() IS NOT NULL THEN PERFORM public._require_admin(); END IF; IF p_days_to_keep IS NULL OR p_days_to_keep < 1 THEN RAISE EXCEPTION 'p_days_to_keep deve ser >= 1'; END IF; DELETE FROM public.rate_limit_logs WHERE created_at < now() - (p_days_to_keep * INTERVAL '1 day'); GET DIAGNOSTICS v_rate_limit_deleted = ROW_COUNT; DELETE FROM public.login_attempts WHERE created_at < now() - (p_days_to_keep * INTERVAL '1 day'); GET DIAGNOSTICS v_login_attempts_deleted = ROW_COUNT; DELETE FROM public.session_logs WHERE is_active = false AND logout_at < no …",
     "raises": [
      "p_days_to_keep deve ser >= 1"
     ],
     "tables": [
-     "bitrix24_webhook_logs",
      "blocked_ips",
      "login_attempts",
      "rate_limit_logs",
@@ -140068,11 +139734,6 @@
     "src": "supabase/migrations/20261227120000_engagement_integridade_e_anon.sql"
    },
    {
-    "function": "cleanup_old_security_logs",
-    "msg": "p_days_to_keep deve ser >= 1",
-    "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
-   },
-   {
     "function": "generate_certificate_code",
     "msg": "Não foi possível gerar um código de certificado único",
     "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
@@ -140821,6 +140482,11 @@
     "function": "add_coins",
     "msg": "add_coins so credita na propria economia",
     "src": "supabase/migrations/20261300500000_guarda_do_add_coins.sql"
+   },
+   {
+    "function": "cleanup_old_security_logs",
+    "msg": "p_days_to_keep deve ser >= 1",
+    "src": "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql"
    }
   ],
   "db_generated": [
@@ -141226,14 +140892,6 @@
      "allowed": [],
      "default": "active",
      "type": "TEXT NOT NULL DEFAULT 'active'"
-    },
-    {
-     "table": "bitrix24_sync_mappings",
-     "column": "sync_status",
-     "enum": "",
-     "allowed": [],
-     "default": "synced",
-     "type": "TEXT NOT NULL DEFAULT 'synced'"
     },
     {
      "table": "goals",
@@ -143732,48 +143390,6 @@
     "DELETE": [
      "authenticated: (user_id = auth.uid())"
     ]
-   },
-   "bitrix24_sync_mappings": {
-    "rls": "enabled",
-    "SELECT": [
-     "public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'ma",
-     "public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))"
-    ],
-    "INSERT": [
-     "public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))"
-    ],
-    "UPDATE": [
-     "public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))"
-    ],
-    "DELETE": [
-     "public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))"
-    ]
-   },
-   "bitrix24_tokens": {
-    "rls": "enabled",
-    "SELECT": [
-     "public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))"
-    ],
-    "INSERT": [
-     "public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))"
-    ],
-    "UPDATE": [
-     "public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))"
-    ],
-    "DELETE": [
-     "public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))"
-    ]
-   },
-   "bitrix24_webhook_logs": {
-    "rls": "enabled",
-    "SELECT": [
-     "public: (EXISTS ( SELECT 1 FROM user_roles WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))"
-    ],
-    "INSERT": [
-     "authenticated: (auth.uid() IS NOT NULL)"
-    ],
-    "UPDATE": [],
-    "DELETE": []
    },
    "blocked_ips": {
     "rls": "enabled",
@@ -147385,7 +147001,8 @@
    "supabase/migrations/20261300200000_departamento_do_colaborador_na_tela_do_aviso.sql",
    "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
    "supabase/migrations/20261300500000_guarda_do_add_coins.sql",
-   "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
+   "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql",
+   "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -160592,17 +160209,6 @@
    "ai_coach_messages": [
     "created_at"
    ],
-   "bitrix24_tokens": [
-    "created_at",
-    "updated_at"
-   ],
-   "bitrix24_sync_mappings": [
-    "created_at",
-    "updated_at"
-   ],
-   "bitrix24_webhook_logs": [
-    "created_at"
-   ],
    "goals": [
     "created_at",
     "updated_at"
@@ -162365,7 +161971,6 @@
    "`shop_purchases.approval_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`onboarding_progress.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`user_certifications.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`bitrix24_sync_mappings.sync_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`api_request_logs.response_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`webhook_subscriptions.last_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`webhook_delivery_logs.response_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -162381,7 +161986,7 @@
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "243/260 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "240/257 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -163328,6 +162933,16 @@
    "lines": 153,
    "uses_service_role": true
   },
+  "scripts/db-tests/esquema-fora-bitrix24.sql": {
+   "path": "scripts/db-tests/esquema-fora-bitrix24.sql",
+   "lines": 49,
+   "temporal": [
+    "INSERT INTO public.blocked_ips (is_permanent, expires_at) VALUES (false, now() - interval '10 days'), (false, now() + interval '10 days');",
+    "INSERT INTO public.login_attempts (created_at) VALUES (now() - interval '40 days'), (now());",
+    "INSERT INTO public.rate_limit_logs (created_at) VALUES (now() - interval '40 days'), (now());",
+    "INSERT INTO public.session_logs (is_active, logout_at) VALUES (false, now() - interval '40 days'), (false, now());"
+   ]
+  },
   "scripts/db-tests/esquema-forjas-criticas.sql": {
    "path": "scripts/db-tests/esquema-forjas-criticas.sql",
    "lines": 197,
@@ -163388,6 +163003,10 @@
     "where user_id = v_user_id and created_at > now() - interval '1 hour';"
    ],
    "uses_service_role": true
+  },
+  "scripts/db-tests/fora-bitrix24.sql": {
+   "path": "scripts/db-tests/fora-bitrix24.sql",
+   "lines": 66
   },
   "scripts/db-tests/forjas-criticas.sql": {
    "path": "scripts/db-tests/forjas-criticas.sql",
@@ -177330,7 +176949,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13761,
+   "lines": 13653,
    "exports": [
     "type Json",
     "type Database",
@@ -191342,7 +190961,7 @@
   },
   "src/services/positionsService.ts": {
    "path": "src/services/positionsService.ts",
-   "lines": 500,
+   "lines": 459,
    "exports": [
     "interface Position",
     "interface PositionTaskTemplate",
@@ -191432,14 +191051,6 @@
     {
      "table": "task_scores",
      "op": "select"
-    },
-    {
-     "table": "task_scores",
-     "op": "insert,select"
-    },
-    {
-     "table": "task_scores",
-     "op": "select"
     }
    ],
    "table_cols": {
@@ -191459,7 +191070,6 @@
      "id"
     ],
     "task_scores": [
-     "bitrix_task_id",
      "coins_earned",
      "status",
      "user_id",
@@ -204503,7 +204113,7 @@
   },
   "src/test/tarefasDoCargoTela.test.tsx": {
    "path": "src/test/tarefasDoCargoTela.test.tsx",
-   "lines": 193,
+   "lines": 189,
    "is_test": true,
    "tests": [
     "execução das tarefas do cargo",
@@ -206496,18 +206106,13 @@
   },
   "src/types/charts.ts": {
    "path": "src/types/charts.ts",
-   "lines": 120,
+   "lines": 75,
    "exports": [
     "type RechartsTooltipPayloadItem",
     "type RechartsTooltipProps",
     "interface TrendData",
     "interface DepartmentData",
     "interface WeeklyEngagementData",
-    "interface BitrixTimemanSettings",
-    "interface BitrixTimemanReport",
-    "interface BitrixUnreadCounters",
-    "interface BitrixChatInfo",
-    "interface BitrixUserStatus",
     "interface ShopPurchaseRow",
     "interface AchievementRecord",
     "interface ProfileBasic"
@@ -214425,6 +214030,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql": {
+   "path": "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql",
+   "lines": 112,
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -214542,10 +214152,35 @@
   }
  },
  "git": {
-  "sha": "17c2c96f1105ba223297104e2fc379dcb6f5ba0d",
+  "sha": "da154efdf229544d45e2c7e390bd8cb481eb1f81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "da154ef",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(bitrix): remove residuo do Bitrix24 no codigo, banco e docs (RB-190) (#949)",
+    "files": [
+     ".claude/prompts/deploy-edge-functions.md",
+     "ESTADO_ATUAL.md",
+     "INVENTARIO_FUNCIONALIDADES.md",
+     "docs/agentes/regras-dominio.md",
+     "docs/agentes/vercel-deploy.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "docs/estado/06-integracoes.md",
+     "docs/pendencias/15-backend-sem-ui.md",
+     "docs/pendencias/_ordem.md",
+     "scripts/db-audit/migration-baseline.json",
+     "scripts/db-tests/esquema-fora-bitrix24.sql",
+     "scripts/db-tests/fora-bitrix24.sql",
+     "src/integrations/supabase/types.ts",
+     "src/services/positionsService.ts",
+     "src/test/tarefasDoCargoTela.test.tsx",
+     "src/types/charts.ts",
+     "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql"
+    ]
+   },
    {
     "sha": "17c2c96",
     "date": "2026-12-21",
@@ -214862,50 +214497,36 @@
      "src/test/mensagensColaboradoresZapp.test.tsx",
      "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql"
     ]
-   },
-   {
-    "sha": "6b6d68f",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(zapp): aviso sem telefone cai no grupo do departamento (#919)",
-    "files": [
-     "scripts/db-audit/migration-pendentes.json",
-     "src/components/admin/MensagensColaboradores.tsx",
-     "src/services/zappMensagensService.ts",
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts",
-     "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    13
+    12
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    13
+    12
    ],
    [
     "docs/pendencias/_ordem.md",
-    6
-   ],
-   [
-    "scripts/db-audit/migration-pendentes.json",
-    4
-   ],
-   [
-    "src/components/admin/MensagensColaboradores.tsx",
-    4
-   ],
-   [
-    "src/services/zappMensagensService.ts",
-    4
+    7
    ],
    [
     "src/integrations/supabase/types.ts",
-    2
+    3
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
+    3
+   ],
+   [
+    "src/components/admin/MensagensColaboradores.tsx",
+    3
+   ],
+   [
+    "src/services/zappMensagensService.ts",
+    3
    ],
    [
     "src/test/mensagensColaboradoresZapp.test.tsx",
@@ -214916,47 +214537,47 @@
     2
    ],
    [
-    "docs/porta-canal.md",
+    ".claude/prompts/deploy-edge-functions.md",
     1
    ],
    [
-    "docs/zapp-aviso-colaboradores.md",
+    "ESTADO_ATUAL.md",
     1
    ],
    [
-    "docs/agentes/edge-functions.md",
+    "INVENTARIO_FUNCIONALIDADES.md",
     1
    ],
    [
-    "supabase/functions/_shared/apiMetrics.ts",
+    "docs/agentes/regras-dominio.md",
     1
    ],
    [
-    "supabase/functions/_shared/apiMetrics_test.ts",
+    "docs/agentes/vercel-deploy.md",
     1
    ],
    [
-    "supabase/functions/ai-coach/index.ts",
+    "docs/estado/03-hooks-services-lib.md",
     1
    ],
    [
-    "supabase/functions/ai-course-builder/index.ts",
+    "docs/estado/06-integracoes.md",
     1
    ],
    [
-    "supabase/functions/churn-prediction/index.ts",
+    "docs/pendencias/15-backend-sem-ui.md",
     1
    ],
    [
-    "supabase/functions/generate-quiz-questions/index.ts",
+    "scripts/db-audit/migration-baseline.json",
     1
    ],
    [
-    "supabase/functions/reward-approval-review/index.ts",
+    "scripts/db-tests/esquema-fora-bitrix24.sql",
     1
    ],
    [
-    "supabase/functions/trail-recommendations/index.ts",
+    "scripts/db-tests/fora-bitrix24.sql",
     1
    ]
   ]

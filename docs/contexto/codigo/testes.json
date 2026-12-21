@@ -4779,7 +4779,7 @@
   {
    "arquivo": "src/test/tarefasDoCargoTela.test.tsx",
    "tipo": "unit",
-   "linhas": 193,
+   "linhas": 189,
    "testa": [
     "src/components/admin/positions/TaskExecutionTab.tsx",
     "src/services/positionsService.ts"

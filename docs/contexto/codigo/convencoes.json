@@ -29,7 +29,7 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-tests (32)",
+   "scripts/db-tests (34)",
    "scripts/ci (7)",
    "scripts/db-audit (4)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(bitrix): remove residuo do Bitrix24 no codigo, banco e docs (RB-190) (#949)",
    "docs(zapp): atualiza aviso aos colaboradores para a v45 e bloqueios reais (#953)",
    "feat(ia): funções de IA passam a usar o DeepSeek Flash (#952)",
    "fix(aviso): porta do Zapp so aceita x-cron-secret e entrega pelo grupo do departamento (#950)",
-   "fix(guardas): residuo do Bitrix24 sai do drift e pendencia nao depende do cwd (#951)",
-   "chore(pendencias): auditoria das branches restantes de dezembro e limpeza do arquivo morto (#947)"
+   "fix(guardas): residuo do Bitrix24 sai do drift e pendencia nao depende do cwd (#951)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
