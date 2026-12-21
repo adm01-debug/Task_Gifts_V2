@@ -487,6 +487,20 @@ export function caminhoDasPendentes(baseline = BASELINE_PATH) {
 }
 const PENDENTES_PATH = caminhoDasPendentes();
 
+/** Tabelas com DROP TABLE em migration, mesmo as que nunca apareceram num CREATE. */
+export function tabelasDropadas(arquivosOrdenados) {
+  const dropadas = new Set();
+  const dropRe = new RegExp(`drop\\s+table\\s+(?:if\\s+exists\\s+)?(${ALVO})`, 'gi');
+  for (const { sql, faixas } of arquivosOrdenados) {
+    for (const m of sql.matchAll(dropRe)) {
+      if (!analisavel(faixas, m.index)) continue;
+      const nome = nomeObjeto(m[1]);
+      dropadas.add(nome.includes('.') ? nome : `public.${nome}`);
+    }
+  }
+  return dropadas;
+}
+
 /** Chaves de `tabelas` em migration-pendentes.json; arquivo ausente = lista vazia. */
 export function lerPendentes(arquivo = PENDENTES_PATH) {
   if (!fs.existsSync(arquivo)) return new Map();
@@ -504,7 +518,7 @@ export function lerPendentes(arquivo = PENDENTES_PATH) {
 }
 
 /** Fase 2: migrations x catalogo real do snapshot (formato 2). */
-export function compararComSnapshot(declaradas, snapshotDir, pendentes = new Map()) {
+export function compararComSnapshot(declaradas, snapshotDir, pendentes = new Map(), dropadas = new Set()) {
   const arquivo = path.join(snapshotDir, 'snapshot.json');
   if (!fs.existsSync(arquivo)) {
     return { pulado: true, motivo: `${arquivo} nao existe (snapshot do banco nao foi gerado)` };
