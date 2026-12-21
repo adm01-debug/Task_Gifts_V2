@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e60396c14251aa7e3e0ba0c586a316c199f5d6b4",
+  "commit": "17c2c96f1105ba223297104e2fc379dcb6f5ba0d",
   "branch": "main",
-  "data_commit": "2026-12-21T14:28:59-03:00",
+  "data_commit": "2026-12-21T15:05:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "17c2c96",
+    "data": "2026-12-21",
+    "assunto": "docs(zapp): atualiza aviso aos colaboradores para a v45 e bloqueios reais (#953)"
+   },
    {
     "sha": "e60396c",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "d0edb4f",
     "data": "2026-12-15",
     "assunto": "fix(aviso): tira da fila o usuario apagado e usa o telefone da notificacao (#928)"
-   },
-   {
-    "sha": "3e6ae68",
-    "data": "2026-12-15",
-    "assunto": "chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)"
    }
   ],
-  "arquivos_mudados_7d": 142,
+  "arquivos_mudados_7d": 138,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",

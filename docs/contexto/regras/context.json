@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e60396c14251aa7e3e0ba0c586a316c199f5d6b4",
+  "sha": "17c2c96f1105ba223297104e2fc379dcb6f5ba0d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-21 17:31 UTC",
+  "generated_at": "2026-12-21 18:21 UTC",
   "files_total": 2425,
   "code_files": 2281,
   "code_lines": 387721
@@ -214542,10 +214542,20 @@
   }
  },
  "git": {
-  "sha": "e60396c14251aa7e3e0ba0c586a316c199f5d6b4",
+  "sha": "17c2c96f1105ba223297104e2fc379dcb6f5ba0d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "17c2c96",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(zapp): atualiza aviso aos colaboradores para a v45 e bloqueios reais (#953)",
+    "files": [
+     "docs/porta-canal.md",
+     "docs/zapp-aviso-colaboradores.md"
+    ]
+   },
    {
     "sha": "e60396c",
     "date": "2026-12-21",
@@ -214866,43 +214876,31 @@
      "supabase/functions/zapp-mensagens/index_test.ts",
      "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
     ]
-   },
-   {
-    "sha": "87b3852",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(zapp): envia pelo projeto e pela credencial que o Zapp aceita (#922)",
-    "files": [
-     "src/components/admin/MensagensColaboradores.tsx",
-     "src/services/zappMensagensService.ts",
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    14
+    13
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    14
+    13
    ],
    [
     "docs/pendencias/_ordem.md",
     6
    ],
    [
+    "scripts/db-audit/migration-pendentes.json",
+    4
+   ],
+   [
     "src/components/admin/MensagensColaboradores.tsx",
-    5
+    4
    ],
    [
     "src/services/zappMensagensService.ts",
-    5
-   ],
-   [
-    "scripts/db-audit/migration-pendentes.json",
     4
    ],
    [
@@ -214916,6 +214914,14 @@
    [
     "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
     2
+   ],
+   [
+    "docs/porta-canal.md",
+    1
+   ],
+   [
+    "docs/zapp-aviso-colaboradores.md",
+    1
    ],
    [
     "docs/agentes/edge-functions.md",
@@ -214951,14 +214957,6 @@
    ],
    [
     "supabase/functions/trail-recommendations/index.ts",
-    1
-   ],
-   [
-    "scripts/ci/check-migration-drift.unit.mjs",
-    1
-   ],
-   [
-    "scripts/db-audit/README.md",
     1
    ]
   ]

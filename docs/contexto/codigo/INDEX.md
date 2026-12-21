@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e60396c14251aa7e3e0ba0c586a316c199f5d6b4` (2026-12-21T14:28:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `17c2c96f1105ba223297104e2fc379dcb6f5ba0d` (2026-12-21T15:05:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15717 nós · 40889 arestas · 1121 comunidades · grafo do commit `e60396c1`
-- comunidades maiores: lucide-react (344), button.tsx (296), @testing-library/react (224), vitest (213), cn (188), empty-state.tsx (184), framer-motion (177), react (171), supabase (155), PageShell.tsx (140), react-router-dom (138), App.tsx (123)
+- 15718 nós · 40897 arestas · 1111 comunidades · grafo do commit `17c2c96f`
+- comunidades maiores: button.tsx (306), card.tsx (277), select.tsx (276), react (241), cn (224), vitest (208), lucide-react (202), ref_node_fs (146), AdminPanel.tsx (145), Mentoria.tsx (119), @tanstack/react-query (117), App.tsx (113)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -400,13 +400,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Task_Gifts_V2 (81 linhas)
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (99 linhas)
-- `docs/porta-canal.md` — Porta `zapp-mensagens-canal` (15 linhas)
+- `docs/porta-canal.md` — Porta `zapp-mensagens-canal` (25 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
-- `docs/zapp-aviso-colaboradores.md` — Aviso aos colaboradores pelo Zapp Web V2 (74 linhas)
+- `docs/zapp-aviso-colaboradores.md` — Aviso aos colaboradores pelo Zapp Web V2 (130 linhas)
 - subpastas de docs/: docs/pendencias (22), docs/estado (12), docs/agentes (8), docs/ux (3), docs/contexto (2), docs/planos (2)
 
 
 ## Últimos commits
+- 2026-12-21 `17c2c96` docs(zapp): atualiza aviso aos colaboradores para a v45 e bloqueios reais (#953)
 - 2026-12-21 `e60396c` feat(ia): funções de IA passam a usar o DeepSeek Flash (#952)
 - 2026-12-21 `8f4a504` fix(aviso): porta do Zapp so aceita x-cron-secret e entrega pelo grupo do departamento (#950)
 - 2026-12-21 `8f9a9ce` fix(guardas): residuo do Bitrix24 sai do drift e pendencia nao depende do cwd (#951)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `82ac75f` docs(desafios): registra a causa real do premio que nao creditava (#939)
 - 2026-12-16 `8327b51` fix(economia): premio do desafio semanal volta a creditar (#938)
 - 2026-12-16 `eb60dfd` fix(aviso): aviso sem destinatario para de voltar em toda rodada (#937)
-- 2026-12-16 `24ceffb` fix(aviso): linha reaproveitada nao trava o aviso para sempre (#936)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

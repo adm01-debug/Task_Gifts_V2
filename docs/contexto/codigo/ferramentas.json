@@ -466,7 +466,7 @@
   {
    "arquivo": "docs/porta-canal.md",
    "titulo": "Porta `zapp-mensagens-canal`",
-   "linhas": 15
+   "linhas": 25
   },
   {
    "arquivo": "docs/prod-readiness.md",
@@ -476,7 +476,7 @@
   {
    "arquivo": "docs/zapp-aviso-colaboradores.md",
    "titulo": "Aviso aos colaboradores pelo Zapp Web V2",
-   "linhas": 74
+   "linhas": 130
   }
  ],
  "docs_em_subpastas": [

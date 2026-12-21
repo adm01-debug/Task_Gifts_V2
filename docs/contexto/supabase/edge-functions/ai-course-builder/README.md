@@ -4,7 +4,7 @@
 |---|---|
 | nome | ai-course-builder |
 | status | ACTIVE |
-| versão | 37 |
+| versão | 38 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/ai-course-builder/index.ts |
 | import_map |  |
