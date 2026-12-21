@@ -534,6 +534,7 @@
   "usadas_nas_edges": [
    "ALLOWED_ORIGINS",
    "CRON_SECRET",
+   "DEEPSEEK_API_KEY",
    "EVOLUTION_API_FLAVOR",
    "EVOLUTION_API_KEY",
    "EVOLUTION_API_URL",
@@ -542,7 +543,6 @@
    "EXTERNAL_SEND_SECRET",
    "INTERNAL_FUNCTION_SECRET",
    "MESSAGING_MEDIA_MAX_BYTES",
-   "OPENROUTER_API_KEY",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "RESEND_API_KEY",
    "SENTRY_DSN",
@@ -644,7 +644,7 @@
   ],
   "hosts_externos": [
    {
-    "host": "openrouter.ai",
+    "host": "api.deepseek.com",
     "arquivos": 7
    },
    {
@@ -846,6 +846,7 @@
   ],
   "env_de_integracao": [
    "CRON_SECRET",
+   "DEEPSEEK_API_KEY",
    "EVOLUTION_API_FLAVOR",
    "EVOLUTION_API_KEY",
    "EVOLUTION_API_URL",
@@ -853,7 +854,6 @@
    "EVOLUTION_INSTANCE_TOKEN",
    "EXTERNAL_SEND_SECRET",
    "INTERNAL_FUNCTION_SECRET",
-   "OPENROUTER_API_KEY",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "RESEND_API_KEY",
    "SENTRY_DSN",

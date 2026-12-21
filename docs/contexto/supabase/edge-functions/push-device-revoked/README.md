@@ -4,7 +4,7 @@
 |---|---|
 | nome | push-device-revoked |
 | status | ACTIVE |
-| versão | 27 |
+| versão | 28 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-device-revoked/index.ts |
 | import_map |  |

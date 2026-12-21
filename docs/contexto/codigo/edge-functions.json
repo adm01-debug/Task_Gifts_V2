@@ -123,7 +123,7 @@
    "nome": "ai-coach",
    "entrada": "supabase/functions/ai-coach/index.ts",
    "arquivos": 1,
-   "linhas": 203,
+   "linhas": 205,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -131,12 +131,12 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY"
+    "DEEPSEEK_API_KEY"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "openrouter.ai"
+    "api.deepseek.com"
    ],
    "usa_shared": [
     "ai-coach.ts",
@@ -158,7 +158,7 @@
    "nome": "ai-course-builder",
    "entrada": "supabase/functions/ai-course-builder/index.ts",
    "arquivos": 1,
-   "linhas": 323,
+   "linhas": 324,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -173,7 +173,7 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -181,7 +181,7 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "openrouter.ai"
+    "api.deepseek.com"
    ],
    "usa_shared": [
     "ai-course-builder.ts",
@@ -235,7 +235,7 @@
    "nome": "churn-prediction",
    "entrada": "supabase/functions/churn-prediction/index.ts",
    "arquivos": 1,
-   "linhas": 290,
+   "linhas": 291,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -251,14 +251,14 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "openrouter.ai"
+    "api.deepseek.com"
    ],
    "usa_shared": [
     "apiMetrics.ts",
@@ -432,7 +432,7 @@
    "nome": "generate-quiz-questions",
    "entrada": "supabase/functions/generate-quiz-questions/index.ts",
    "arquivos": 1,
-   "linhas": 219,
+   "linhas": 220,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -443,14 +443,14 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "openrouter.ai"
+    "api.deepseek.com"
    ],
    "usa_shared": [
     "apiMetrics.ts",
@@ -616,7 +616,7 @@
    "nome": "reward-approval-review",
    "entrada": "supabase/functions/reward-approval-review/index.ts",
    "arquivos": 2,
-   "linhas": 535,
+   "linhas": 536,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -630,7 +630,7 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -638,7 +638,7 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "openrouter.ai"
+    "api.deepseek.com"
    ],
    "usa_shared": [
     "apiMetrics.ts",
@@ -790,14 +790,14 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "openrouter.ai"
+    "api.deepseek.com"
    ],
    "usa_shared": [
     "rate-limiter.ts",

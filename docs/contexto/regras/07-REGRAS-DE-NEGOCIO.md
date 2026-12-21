@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8f4a504492` · branch `main` · 2026-12-21 17:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e60396c142` · branch `main` · 2026-12-21 17:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1190,6 +1190,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `competency_gap` | escreve, filtra | `src/services/notificationsService.ts`<br>`supabase/functions/competency-alerts/index.ts` |
 | `type` | `decline` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/pages/Duels.tsx` |
 | `type` | `development_tip` | escreve | `src/services/notificationsService.ts`<br>`supabase/functions/competency-alerts/index.ts` |
+| `type` | `disabled` | escreve | `supabase/functions/ai-coach/index.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>`supabase/functions/generate-quiz-questions/index.ts`<br>`supabase/functions/reward-approval-review/index.ts`<br>… +1 |
 | `type` | `document` | compara | `supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts` |
 | `type` | `epic` | escreve | `src/components/CelebrationEffect.tsx`<br>`src/pages/Shop.tsx` |
 | `type` | `error` | compara | `src/components/GlobalMessageProvider.tsx`<br>`src/components/mobile/HapticWrapper.tsx`<br>`src/hooks/useFeedback.ts` |
@@ -3495,7 +3496,7 @@ _nenhum item encontrado_
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
 | `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
 | `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
-| … +72 linhas — lista completa em `context.json` | | |
+| … +73 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

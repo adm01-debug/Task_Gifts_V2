@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f4a504492dcca61911c80c00c40a36dbed98e28",
+  "commit": "e60396c14251aa7e3e0ba0c586a316c199f5d6b4",
   "branch": "main",
-  "data_commit": "2026-12-21T14:05:45-03:00",
+  "data_commit": "2026-12-21T14:28:59-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e60396c",
+    "data": "2026-12-21",
+    "assunto": "feat(ia): funções de IA passam a usar o DeepSeek Flash (#952)"
+   },
    {
     "sha": "8f4a504",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "3e6ae68",
     "data": "2026-12-15",
     "assunto": "chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)"
-   },
-   {
-    "sha": "30362e3",
-    "data": "2026-12-15",
-    "assunto": "feat(zapp): aviso chega ao colaborador do DP sem conta, cron deixa de morrer em 5 s (#924)"
    }
   ],
-  "arquivos_mudados_7d": 134,
+  "arquivos_mudados_7d": 142,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 75
+    "mudancas": 77
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -263,7 +263,7 @@
    },
    {
     "arquivo": "supabase/functions/trail-recommendations/index.ts",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
@@ -294,8 +294,8 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/db-tests/README.md",
-    "mudancas": 5
+    "arquivo": "supabase/functions/ai-course-builder/index.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2412,
   "arquivos_codigo": 1841,
-  "linhas_codigo": 326200,
+  "linhas_codigo": 326206,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 22239
+   "linhas": 22245
   },
   "tailwind.config.ts": {
    "arquivos": 1,
