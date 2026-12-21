@@ -57,7 +57,6 @@ export interface TaskScore {
   id: string;
   user_id: string;
   task_template_id: string | null;
-  bitrix_task_id: string | null;
   title: string;
   description: string | null;
   status: 'pending' | 'on_time' | 'late' | 'rejected' | 'rework';
@@ -72,7 +71,6 @@ export interface TaskScore {
   is_late: boolean;
   late_hours: number | null;
   rework_count: number;
-  bitrix_metadata: Record<string, unknown> | null;
   created_at: string;
   updated_at: string;
   position_task_templates?: { title: string; position_id: string } | null;
@@ -308,7 +306,6 @@ export const positionsService = {
     const insertData: TaskScoreInsert = {
       user_id: taskScore.user_id || "",
       task_template_id: taskScore.task_template_id,
-      bitrix_task_id: taskScore.bitrix_task_id,
       title: taskScore.title || "",
       description: taskScore.description,
       deadline_at: taskScore.deadline_at,
@@ -458,42 +455,4 @@ export const positionsService = {
     };
   },
 
-  // === BITRIX24 INTEGRATION ===
-  async createBitrixTaskScore(
-    userId: string,
-    bitrixTaskId: string,
-    title: string,
-    description: string | null,
-    deadlineAt: string | null,
-    metadata: Record<string, unknown>
-  ): Promise<TaskScore> {
-    const insertData: TaskScoreInsert = {
-      user_id: userId,
-      bitrix_task_id: bitrixTaskId,
-      title,
-      description,
-      deadline_at: deadlineAt,
-      source: 'bitrix24',
-      bitrix_metadata: metadata as unknown as Database["public"]["Tables"]["task_scores"]["Insert"]["bitrix_metadata"]
-    };
-    const { data, error } = await supabase
-      .from("task_scores")
-      .insert(insertData)
-      .select()
-      .single();
-    
-    if (error) throw error;
-    return data as TaskScore;
-  },
-
-  async getBitrixTaskScore(bitrixTaskId: string): Promise<TaskScore | null> {
-    const { data, error } = await supabase
-      .from("task_scores")
-      .select("*")
-      .eq("bitrix_task_id", bitrixTaskId)
-      .maybeSingle();
-    
-    if (error) throw error;
-    return data as TaskScore | null;
-  }
 };
