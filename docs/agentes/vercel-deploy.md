@@ -64,6 +64,6 @@ A CSP permite `script-src 'self' 'unsafe-inline' https://*.supabase.co https://*
    resíduo de template Next.js — este projeto é Vite. Remoção é **decisão do dono** (quebra a integração
    se algo depender dela): não apague por conta própria.
 
-Outras vars existentes (production+preview), sem leitor em `src/`: `VITE_BITRIX_WEBHOOK_URL`,
+Outras vars existentes (production+preview), sem leitor em `src/`:
 `VITE_APP_NAME`, `VITE_APP_ENV`, `VITE_ENABLE_ANALYTICS`, `VITE_ENABLE_DEBUG` — vêm do `.env.example`,
 que está desatualizado em relação ao código.

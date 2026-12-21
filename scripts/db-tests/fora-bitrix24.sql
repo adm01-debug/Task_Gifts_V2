@@ -23,7 +23,7 @@ begin
                   where table_schema = 'public' and table_name = 'task_scores' and column_name = 'source') then
     raise exception 'task_scores perdeu a coluna source';
   end if;
-  if position('RB-190' in coalesce(col_description('public.task_scores'::regclass, 'source'::name), '')) = 0 then
+  if position('RB-190' in coalesce(col_description('public.task_scores'::regclass, (select attnum from pg_attribute where attrelid = 'public.task_scores'::regclass and attname = 'source')), '')) = 0 then
     raise exception 'task_scores.source ficou sem o comment do RB-190';
   end if;
 end $$;
