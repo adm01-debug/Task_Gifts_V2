@@ -4,7 +4,7 @@
 |---|---|
 | nome | webhook-health-monitor |
 | status | ACTIVE |
-| versão | 85 |
+| versão | 87 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/webhook-health-monitor/index.ts |
 | import_map |  |

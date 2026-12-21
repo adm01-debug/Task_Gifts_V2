@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 15:25 UTC
+
+- **edge functions** alterado (25): `admin-alerts`, `ai-coach`, `ai-course-builder`, `burn-rate-monitor`, `churn-prediction`, `competency-alerts`, `detect-new-device`, `dispatch-critical-alert`, `error-budget-monitor`, `generate-quiz-questions`, `passkey-auth`, `push-device-revoked`, `push-outbox-dispatcher`, `push-public-key`, `reward-approval-review`, `security-weekly-digest`, `send-campaign-push`, `tarefa-eventos`, `trail-recommendations`, `verify-ip`, `webhook-dispatcher`, `webhook-health-monitor`, `webhook-ping`, `zapp-mensagens`, `zapp-mensagens-canal`
+
 ## 2026-12-21 11:13 UTC
 
 - **colunas** removido (27): `public.bitrix24_sync_mappings.bitrix_entity_type`, `public.bitrix24_sync_mappings.bitrix_id`, `public.bitrix24_sync_mappings.created_at`, `public.bitrix24_sync_mappings.entity_type`, `public.bitrix24_sync_mappings.id`, `public.bitrix24_sync_mappings.last_synced_at`, `public.bitrix24_sync_mappings.local_id`, `public.bitrix24_sync_mappings.metadata`, `public.bitrix24_sync_mappings.sync_status`, `public.bitrix24_sync_mappings.updated_at`, `public.bitrix24_tokens.access_token`, `public.bitrix24_tokens.created_at`, `public.bitrix24_tokens.domain`, `public.bitrix24_tokens.expires_at`, `public.bitrix24_tokens.id`, `public.bitrix24_tokens.member_id`, `public.bitrix24_tokens.refresh_token`, `public.bitrix24_tokens.updated_at`, `public.bitrix24_tokens.user_id`, `public.bitrix24_webhook_logs.created_at`, `public.bitrix24_webhook_logs.error_message`, `public.bitrix24_webhook_logs.event_type`, `public.bitrix24_webhook_logs.id`, `public.bitrix24_webhook_logs.payload`, `public.bitrix24_webhook_logs.processed`, `public.task_scores.bitrix_metadata`, `public.task_scores.bitrix_task_id`
