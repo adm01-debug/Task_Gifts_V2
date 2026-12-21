@@ -499,7 +499,7 @@ export function tabelasDropadas(arquivosOrdenados) {
   for (const { sql, faixas } of arquivosOrdenados) {
     for (const m of sql.matchAll(dropRe)) {
       if (!analisavel(faixas, m.index)) continue;
-      const nome = nomeObjeto(m[1]);
+      const nome = nomeObjeto(m[1]).toLowerCase();
       dropadas.add(nome.includes('.') ? nome : `public.${nome}`);
     }
   }

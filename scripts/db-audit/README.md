@@ -63,6 +63,7 @@ tabelas nesse estado, com **prova de vida nos dois sentidos**:
 | ausente do banco e **não** listada | falha (drift de verdade) |
 | já existe no banco e ainda listada | **falha** — remova a linha (a pendência morreu) |
 | nenhuma migration declara e ainda listada | **falha** — entrada órfã (erro de digitação?) |
+| nenhuma migration declara e a tabela foi **DROPada** por migration (resíduo consertado) | não falha — imprime `::notice::` pedindo para remover a linha (a pendência morreu com o conserto do ledger) |
 
 Portanto a lista **só encolhe**: sai na mesma PR que aplica a migration. Env: `MIGRATION_PENDENTES`.
 Registre ali a branch/PR no motivo, para quem aplicar saber que precisa remover a linha.
@@ -173,7 +174,8 @@ Bitrix24 saiu e `bitrix24_tokens`, `bitrix24_sync_mappings` e `bitrix24_webhook_
 ledger das migrations continua declarando essas tabelas e a fase 2 reprova com
 `declarada em migration e AUSENTE no banco`. Não é drift: é resíduo. A entrada vai em
 `migration-pendentes.json` com o mesmo formato, citando a **PR que remove o ledger**, e a prova de vida
-continua valendo — a entrada morre junto com a migration que conserta o ledger.
+continua valendo — quando a migration que conserta o ledger mergeia, a tabela deixa de ser declarada e a
+entrada vira `pendentesResolvidas` (aviso `::notice::` pedindo para tirar a linha, sem reprovar o CI).
 
 O arquivo de pendências é lido de `dirname(MIGRATION_BASELINE)`, não do cwd: quem roda a guarda de outro
 diretório (fora da raiz do repo) continua enxergando a lista. `MIGRATION_PENDENTES` ainda sobrepõe.
