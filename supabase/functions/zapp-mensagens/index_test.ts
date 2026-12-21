@@ -89,9 +89,8 @@ function depsCom(
   repo: Repositorio,
   fetcher: (url: string, init: RequestInit) => Promise<Response>,
   envioSecret: string | null = "segredo-externo-de-teste-1234",
-  envioToken: string | null = null,
 ): ZappDeps {
-  return { repo, fetcher, envioUrl: ENVIO_URL, envioSecret, envioToken };
+  return { repo, fetcher, envioUrl: ENVIO_URL, envioSecret };
 }
 
 function aceito(ref = "ref-1"): Response {
@@ -198,7 +197,7 @@ Deno.test("enviarMensagem: colaborador sem telefone nem e-mail vira sem_destino 
   assertEquals(registro.chamadas.length, 0);
 });
 
-Deno.test("enviarMensagem: telefone mascarado do RH vira DDI + DDD + numero", async () => {
+Deno.test("enviarMensagem: perfil sem cadastro no DP envia pelo e-mail do perfil", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(
@@ -208,14 +207,18 @@ Deno.test("enviarMensagem: telefone mascarado do RH vira DDI + DDD + numero", as
     }),
     { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
   );
-  assertEquals(resultado.destino, "5511912345678");
   assertEquals(resultado.status, "enviado");
+  assertEquals(resultado.destino, "ana@promo.test");
+  // Telefone de perfil nunca esta no espelho do Zapp e a porta recusa telefone
+  // avulso (`telefone_nao_aceito`); o destino individual e o e-mail.
+  assertEquals(registro.chamadas.length, 1);
   const corpo = JSON.parse(String(registro.chamadas[0].init.body));
   assertEquals(corpo.audience, "collaborator");
-  assertEquals(corpo.recipients, [{ phone: "5511912345678" }]);
+  assertEquals(corpo.recipients, [{ email: "ana@promo.test" }]);
+  assertEquals(registro.linhas[0].destino, "ana@promo.test");
 });
 
-Deno.test("enviarMensagem: sem telefone cadastra o e-mail no Zapp antes de enviar", async () => {
+Deno.test("enviarMensagem: e-mail do perfil vai direto no send, sem upsert no Zapp", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilSoEmail], registro });
   const resultado = await enviarMensagem(
@@ -226,45 +229,32 @@ Deno.test("enviarMensagem: sem telefone cadastra o e-mail no Zapp antes de envia
     { canal: "contato", texto: "Oi", usuarioId: "perfil-3" },
   );
   assertEquals(resultado.status, "enviado");
-  // O Zapp so entrega para e-mail que existe em `external_collaborators`: sem o
-  // cadastro a porta responde 400 e o colaborador nunca recebe.
-  assertEquals(registro.chamadas.length, 2);
-  const cadastro = JSON.parse(String(registro.chamadas[0].init.body));
-  assertEquals(cadastro.action, "upsert_collaborator");
-  assertEquals(cadastro.email, "carla@promo.test");
-  assertEquals(cadastro.full_name, "Carla");
-  const corpo = JSON.parse(String(registro.chamadas[1].init.body));
+  // A porta publicada nao tem `upsert_collaborator` (respondia
+  // `action desconhecida`); o unico envio e o `send`.
+  assertEquals(registro.chamadas.length, 1);
+  const corpo = JSON.parse(String(registro.chamadas[0].init.body));
   assertEquals(corpo.action, "send");
   assertEquals(corpo.recipients, [{ email: "carla@promo.test" }]);
 });
 
-Deno.test("enviarMensagem: recusa do Zapp no cadastro guarda o motivo", async () => {
+Deno.test("enviarMensagem: recusa do Zapp guarda o motivo e marca saiu_do_servidor", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilSoEmail], registro });
-  let chamada = 0;
   const resultado = await enviarMensagem(
     depsCom(repo, (url, init) => {
       registro.chamadas.push({ url, init });
-      chamada++;
-      // Primeira chamada e' o `upsert_collaborator`: recusado com motivo.
       return Promise.resolve(
-        chamada === 1
-          ? new Response(
-            JSON.stringify({ error: "email pertence a outro projeto" }),
-            { status: 400 },
-          )
-          : aceito(),
+        new Response(
+          JSON.stringify({ error: "email pertence a outro projeto" }),
+          { status: 400 },
+        ),
       );
     }),
     { canal: "contato", texto: "Oi", usuarioId: "perfil-3" },
   );
   assertEquals(resultado.status, "falhou");
-  // So o numero do HTTP nao dizia qual dos varios 400 do Zapp aconteceu.
-  assertEquals(
-    resultado.erro,
-    "Zapp nao cadastrou o colaborador (HTTP 400): email pertence a outro projeto.",
-  );
-  assertEquals(registro.atualizacoes[0].patch.saiu_do_servidor, false);
+  assertEquals(resultado.erro, "Zapp respondeu 400. email pertence a outro projeto");
+  assertEquals(registro.atualizacoes[0].patch.saiu_do_servidor, true);
   assertEquals(registro.chamadas.length, 1);
 });
 
@@ -276,26 +266,27 @@ Deno.test("enviarMensagem: recusa sem corpo do Zapp continua dizendo so o HTTP",
     { canal: "contato", texto: "Oi", usuarioId: "perfil-3" },
   );
   assertEquals(resultado.status, "falhou");
-  assertEquals(resultado.erro, "Zapp nao cadastrou o colaborador (HTTP 400).");
+  assertEquals(resultado.erro, "Zapp respondeu 400.");
 });
 
-Deno.test("enviarMensagem: sem segredo o token do Zapp cobre a credencial", async () => {
+Deno.test("enviarMensagem: sem segredo de cron nao envia nem manda Authorization", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, (url, init) => {
       registro.chamadas.push({ url, init });
       return Promise.resolve(aceito());
-    }, null, "token-do-zapp-de-teste"),
+    }, null),
     { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
   );
-  assertEquals(resultado.status, "enviado");
-  const cabecalhos = registro.chamadas[0].init.headers as Record<string, string>;
-  assertEquals(cabecalhos["Authorization"], "Bearer token-do-zapp-de-teste");
-  assertEquals("x-cron-secret" in cabecalhos, false);
+  // A porta publicada (lida em 2026-12-21) tem UM gate, `x-cron-secret`;
+  // `Authorization: Bearer` nao existe nela, entao sem o segredo nao ha envio.
+  assertEquals(resultado.status, "zapp_indisponivel");
+  assertEquals(registro.chamadas.length, 0);
+  assertEquals(registro.atualizacoes[0].patch.status, "zapp_indisponivel");
 });
 
-Deno.test("enviarMensagem: Zapp recusando o cadastro do colaborador vira falhou sem envio", async () => {
+Deno.test("enviarMensagem: Zapp recusando o e-mail do perfil vira falhou com motivo", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilSoEmail], registro });
   const resultado = await enviarMensagem(
@@ -306,9 +297,66 @@ Deno.test("enviarMensagem: Zapp recusando o cadastro do colaborador vira falhou 
     { canal: "contato", texto: "Oi", usuarioId: "perfil-3" },
   );
   assertEquals(resultado.status, "falhou");
-  assertEquals(resultado.erro?.includes("HTTP 400"), true);
+  assertEquals(resultado.erro?.includes("email invalido"), true);
   assertEquals(registro.chamadas.length, 1);
   assertEquals(registro.atualizacoes[0].patch.status, "falhou");
+  assertEquals(registro.atualizacoes[0].patch.saiu_do_servidor, true);
+});
+
+Deno.test("enviarMensagem: recusa do individual cai no grupo do departamento e registra como grupo", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
+  const perfilDaMaria: Perfil = {
+    id: "perfil-3",
+    display_name: "Maria (conta)",
+    phone: null,
+    email: semConta.email,
+  };
+  const repo = stubRepo({
+    perfis: [perfilDaMaria],
+    colaboradoresSemConta: [{ ...semConta, telefone_e164: "+5511990001001" }],
+    grupoDoDepartamento: grupoAtivo,
+    registro,
+  });
+  let chamada = 0;
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      chamada++;
+      if (chamada === 1) {
+        // Espelho de producao sem `dp_colaborador_id`: a porta nao acha o id.
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              ok: false,
+              delivered: 0,
+              results: [{ ref: "x", status: "failed", error_code: "colaborador_desconhecido" }],
+            }),
+            { status: 400 },
+          ),
+        );
+      }
+      return Promise.resolve(aceito("comercial"));
+    }),
+    { canal: "contato", texto: "Aviso", usuarioId: "perfil-3" },
+  );
+  assertEquals(resultado.status, "enviado");
+  assertEquals(resultado.viaGrupo, true);
+  assertEquals(resultado.destino, grupoAtivo.jid);
+  assertEquals(registro.chamadas.length, 2);
+  const primeiro = JSON.parse(String(registro.chamadas[0].init.body));
+  assertEquals(primeiro.audience, "collaborator");
+  assertEquals(primeiro.recipients, [{ collaborator_id: semConta.id }]);
+  assertEquals(primeiro.request_id, "msg-1");
+  const segundo = JSON.parse(String(registro.chamadas[1].init.body));
+  assertEquals(segundo.audience, "group");
+  assertEquals(segundo.group_keys, [grupoAtivo.group_key]);
+  assertEquals(segundo.request_id, "msg-1");
+  // A linha nasce contato (CHECK de coerencia) e e trocada para grupo junto
+  // com destino/grupo_id; o status final e' enviado.
+  assertEquals(registro.atualizacoes[0].patch.canal, "grupo");
+  assertEquals(registro.atualizacoes[0].patch.destino, grupoAtivo.jid);
+  assertEquals(registro.atualizacoes[0].patch.grupo_id, grupoAtivo.id);
+  assertEquals(registro.atualizacoes[1].patch.status, "enviado");
 });
 
 Deno.test("enviarMensagem: sem secret do Zapp nao envia e registra zapp_indisponivel", async () => {
@@ -683,7 +731,7 @@ Deno.test("diagnosticar: catalogo do Zapp prova credencial e conta destinos", as
   assertEquals(enviado.project, "promo_gifts");
 });
 
-Deno.test("chamarEnvio: usa o slug do projeto configurado e manda as duas credenciais", async () => {
+Deno.test("chamarEnvio: usa o slug do projeto configurado e manda so o x-cron-secret", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   await enviarMensagem(
@@ -691,7 +739,7 @@ Deno.test("chamarEnvio: usa o slug do projeto configurado e manda as duas creden
       ...depsCom(repo, (url, init) => {
         registro.chamadas.push({ url, init });
         return Promise.resolve(aceito());
-      }, "segredo-externo-de-teste-1234", "service-role-do-zapp"),
+      }, "segredo-externo-de-teste-1234"),
       envioProjeto: "promo_champions",
     },
     {
@@ -705,7 +753,8 @@ Deno.test("chamarEnvio: usa o slug do projeto configurado e manda as duas creden
   const corpo = JSON.parse(String(chamada.init.body));
   const headers = chamada.init.headers as Record<string, string>;
   assertEquals(corpo.project, "promo_champions");
-  assertEquals(headers["Authorization"], "Bearer service-role-do-zapp");
+  // A porta publicada nao le Authorization (Bearer ignorado); so o segredo.
+  assertEquals("Authorization" in headers, false);
   assertEquals(headers["x-cron-secret"], "segredo-externo-de-teste-1234");
 });
 
@@ -1126,7 +1175,7 @@ Deno.test("enviarMensagem: colaborador sem conta e sem telefone vai ao grupo do 
   assertEquals(registro.linhas[0].colaborador_sem_conta_id, semConta.id);
 });
 
-Deno.test("enviarMensagem: colaborador sem conta que recusou o grupo nao recebe nada", async () => {
+Deno.test("enviarMensagem: colaborador sem conta que recusou o grupo recebe pelo id do cadastro", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({
     colaboradoresSemConta: [{ ...semConta, telefone_e164: null, opt_out_grupo: true }],
@@ -1134,19 +1183,24 @@ Deno.test("enviarMensagem: colaborador sem conta que recusou o grupo nao recebe 
     registro,
   });
   const resultado = await enviarMensagem(
-    depsCom(repo, () => {
-      registro.chamadas.push({ url: "", init: {} });
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
       return Promise.resolve(aceito());
     }),
     { canal: "contato", texto: "Aviso", semContaId: semConta.id },
   );
-  assertEquals(resultado.status, "sem_destino");
-  assertEquals(registro.chamadas.length, 0);
-  assertEquals(registro.linhas[0].status, "sem_destino");
-  assertEquals(registro.linhas[0].colaborador_sem_conta_id, semConta.id);
+  // Opt-out so do grupo: o individual pelo id do cadastro continua valendo.
+  assertEquals(resultado.status, "enviado");
+  assertEquals(resultado.viaGrupo, undefined);
+  assertEquals(registro.chamadas.length, 1);
+  const corpo = JSON.parse(String(registro.chamadas[0].init.body));
+  assertEquals(corpo.audience, "collaborator");
+  assertEquals(corpo.recipients, [{ collaborator_id: semConta.id }]);
+  assertEquals(registro.linhas[0].canal, "contato");
+  assertEquals(registro.linhas[0].destino, semConta.email);
 });
 
-Deno.test("enviarMensagem: telefone continua na frente do grupo do departamento", async () => {
+Deno.test("enviarMensagem: perfil sem cadastro no DP vai ao grupo do colaborador", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({
     perfis: [perfilComTelefone],
@@ -1156,13 +1210,18 @@ Deno.test("enviarMensagem: telefone continua na frente do grupo do departamento"
   const resultado = await enviarMensagem(
     depsCom(repo, (url, init) => {
       registro.chamadas.push({ url, init });
-      return Promise.resolve(aceito());
+      return Promise.resolve(aceito("comercial"));
     }),
     { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
   );
-  assertEquals(resultado.destino, "5511912345678");
-  assertEquals(resultado.viaGrupo, undefined);
-  assertEquals(registro.linhas[0].grupo_id, null);
+  assertEquals(resultado.status, "enviado");
+  assertEquals(resultado.viaGrupo, true);
+  assertEquals(resultado.destino, grupoAtivo.jid);
+  assertEquals(registro.linhas[0].canal, "grupo");
+  assertEquals(registro.linhas[0].grupo_id, grupoAtivo.id);
+  const corpo = JSON.parse(String(registro.chamadas[0].init.body));
+  assertEquals(corpo.audience, "group");
+  assertEquals(corpo.group_keys, [grupoAtivo.group_key]);
 });
 
 Deno.test("enviarMensagem: sem telefone e sem grupo o aviso continua sem_destino", async () => {

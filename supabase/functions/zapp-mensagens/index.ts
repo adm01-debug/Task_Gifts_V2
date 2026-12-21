@@ -179,6 +179,10 @@ export interface Repositorio {
        * parecia recusa do canal e voltava a fila, batendo no Zapp de novo.
        */
       saiu_do_servidor?: boolean;
+      /** Troca o destino da linha quando o individual caiu e o grupo entregou. */
+      canal?: CanalZapp;
+      destino?: string;
+      grupo_id?: string | null;
     },
   ) => Promise<void>;
   notificacoesSemEnvio: (limite: number, horas?: number) => Promise<NotificacaoPendente[]>;
@@ -204,12 +208,9 @@ export interface ZappDeps {
   fetcher: (url: string, init: RequestInit) => Promise<Response>;
   /** URL completa de `external-send-message` no Zapp. */
   envioUrl: string;
-  /** `EXTERNAL_SEND_SECRET` do Zapp (header `x-cron-secret`). */
+  /** Chave do projeto `promo_gifts` no Zapp (header `x-cron-secret`, hash em
+   *  `external_project_keys`). Unica credencial que a porta publicada aceita. */
   envioSecret: string | null;
-  /** Token da porta do Zapp (header `Authorization: Bearer`). A porta aceita as duas
-   *  credenciais; o token cobre o caso em que o segredo de cron do Zapp nao esta
-   *  disponivel para este projeto. */
-  envioToken: string | null;
   /** Slug do projeto no Zapp (`external_projects` / `external_groups.project`).
    *  A porta resolve grupo e colaboradores por este nome; errado = sem destino. */
   envioProjeto?: string | null;
@@ -217,7 +218,7 @@ export interface ZappDeps {
 
 /** Ha credencial para falar com a porta do Zapp? Sem nenhuma, nunca se finge envio. */
 function temCredencialDeEnvio(deps: ZappDeps): boolean {
-  return Boolean(deps.envioSecret || deps.envioToken);
+  return Boolean(deps.envioSecret);
 }
 
 export interface PedidoEnvio {
@@ -274,13 +275,11 @@ function erroDoZapp(status: number): string {
 }
 
 /**
- * Chama `external-send-message` com o corpo da acao. A porta fala JSON e, na
- * versao publicada no Zapp, so aceita `Authorization: Bearer <service_role do
- * Zapp>`: a chave por sistema (`external_project_keys`) nasceu na #4148, que
- * ainda nao esta na main em publicada, e o segredo compartilhado
- * `EXTERNAL_SEND_SECRET` foi recusado (401 medido em 2026-12-16).
- *
- * `x-cron-secret` continua enviado quando existir, para quando a #4148 subir.
+ * Chama `external-send-message` com o corpo da acao. A porta (versao publicada,
+ * lida do bundle em 2026-12-21) tem UM gate: `x-cron-secret` com o hash em
+ * `external_project_keys` ou o `EXTERNAL_SEND_SECRET` do Zapp. O
+ * `Authorization: Bearer` nao existe nela - manter esse cabecalho junto de um
+ * `x-cron-secret` invalido so servia para o 401 parecer falta de token.
  */
 function chamarEnvio(
   deps: ZappDeps,
@@ -288,7 +287,6 @@ function chamarEnvio(
 ): Promise<Response> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (deps.envioSecret) headers["x-cron-secret"] = deps.envioSecret;
-  if (deps.envioToken) headers["Authorization"] = `Bearer ${deps.envioToken}`;
   return deps.fetcher(deps.envioUrl, {
     method: "POST",
     headers,
@@ -297,26 +295,73 @@ function chamarEnvio(
 }
 
 /**
- * O Zapp so entrega para e-mail que existe em `external_collaborators` do projeto:
- * e-mail desconhecido volta "nenhum destinatario resolvido" (HTTP 400) e o aviso
- * nunca chega. Cadastrar antes do envio e' idempotente (chave `project,email`), entao
- * repetir a varredura do cron nao duplica colaborador nem mensagem.
+ * Recusas da porta Zapp para um destinatario individual. Medido em 2026-12-21:
+ * o espelho `external_collaborators` de producao nao tem numero nenhum do
+ * projeto `promo_gifts` e a busca por `dp_colaborador_id` quebra (coluna ainda
+ * nao existe la); o telefone avulso e recusado por desenho. Quando isso
+ * acontece, o grupo do departamento e o destino que entrega.
  */
-async function garantirColaboradorNoZapp(
-  deps: ZappDeps,
-  colaborador: { email: string; nome: string | null },
-): Promise<{ ok: boolean; status: number; motivo: string | null }> {
-  const resposta = await chamarEnvio(deps, {
-    action: "upsert_collaborator",
-    email: colaborador.email,
-    full_name: colaborador.nome,
-  });
-  if (resposta.ok) return { ok: true, status: resposta.status, motivo: null };
-  // O Zapp diz por que recusou (e-mail de outro projeto, cadastro incompleto,
-  // projeto sem permissao). Gravar so o numero do HTTP deixava "HTTP 400" para
-  // diagnosticar, e a causa real ficava invisivel na tabela.
-  const detalhe = await resposta.text().catch(() => "");
-  return { ok: false, status: resposta.status, motivo: motivoDoZapp(detalhe) };
+const RECUSAS_DE_DESTINATARIO = new Set([
+  "colaborador_desconhecido",
+  "colaborador_sem_whatsapp",
+  "telefone_nao_aceito",
+  "destinatario_invalido",
+]);
+
+function recusaDeDestinatario(motivo: string | null): boolean {
+  if (!motivo) return false;
+  const texto = motivo.toLowerCase();
+  for (const codigo of RECUSAS_DE_DESTINATARIO) {
+    if (texto.includes(codigo)) return true;
+  }
+  return texto.includes("nenhum destinatario resolvido");
+}
+
+interface RespostaEnvio {
+  ok: boolean;
+  status: number;
+  motivo: string | null;
+  erro: string | null;
+  idExterno: string | null;
+}
+
+/** Interpreta a resposta de `send` sem repassar o corpo cru. */
+async function interpretarRespostaEnvio(resposta: Response): Promise<RespostaEnvio> {
+  if (!resposta.ok) {
+    const detalhe = await resposta.text().catch(() => "");
+    const motivo = motivoDoZapp(detalhe);
+    return {
+      ok: false,
+      status: resposta.status,
+      motivo,
+      erro: `${erroDoZapp(resposta.status)}${motivo ? ` ${motivo}` : ""}`.trim(),
+      idExterno: null,
+    };
+  }
+  const body = await resposta.json().catch(() => ({})) as {
+    results?: ResultadoDestino[];
+  };
+  const linha = Array.isArray(body?.results) ? body.results[0] : undefined;
+  const aceito = linha?.status === "sent" || linha?.status === "duplicate";
+  if (aceito) {
+    return {
+      ok: true,
+      status: resposta.status,
+      motivo: null,
+      erro: null,
+      idExterno: typeof linha?.ref === "string" ? linha.ref : null,
+    };
+  }
+  const motivo = linha?.error_code ?? null;
+  return {
+    ok: false,
+    status: resposta.status,
+    motivo,
+    erro: motivo
+      ? `Zapp recusou o envio (${motivo}).`
+      : "Zapp nao entregou a mensagem para este destino.",
+    idExterno: null,
+  };
 }
 
 /**
@@ -375,10 +420,9 @@ export async function enviarMensagem(
   let destinoNome: string | null = null;
   let perfil: Perfil | null = null;
   let grupo: Grupo | null = null;
-  /** O `email` normalizado de quem tem conta, para achar o cadastro do DP. */
-  let emailDoPerfil: string | null = null;
-  /** Telefone do cadastro do DP: a porta do Zapp nao aceita telefone avulso. */
-  let telefoneDoDepartamento: string | null = null;
+  /** Grupo que entrega quando a porta recusa o destinatario individual. */
+  let grupoFallback: Grupo | null = null;
+  let chaveGrupoFallback: string | null = null;
 
   if (!texto) {
     return {
@@ -410,26 +454,41 @@ export async function enviarMensagem(
     }
     colaboradorSemContaId = semConta.id;
     destinoNome = semConta.nome;
+    // A porta do Zapp so entrega para quem esta no espelho do DP: o envio
+    // individual vai pelo id do cadastro (`collaborator_id`). O grupo do
+    // departamento e o que entrega hoje (o espelho de producao nao tem numero
+    // nenhum) e cobre a recusa do individual.
+    const email = (semConta.email ?? "").trim().toLowerCase();
     const telefone = resolverDestino("contato", semConta.telefone_e164);
-    if (telefone) {
-      destinoFinal = telefone.destino;
-    } else if (!semConta.opt_out_grupo) {
+    if (!semConta.opt_out_grupo) {
       const grupoDoDepto = await deps.repo.grupoDoDepartamento(semConta.departamento_id);
       const chave = grupoDoDepto
         ? resolverDestino("grupo", grupoDoDepto.jid)
         : null;
       if (grupoDoDepto && chave && grupoDoDepto.group_key) {
-        grupo = grupoDoDepto;
-        chaveGrupo = grupoDoDepto.group_key;
+        grupoFallback = grupoDoDepto;
+        chaveGrupoFallback = grupoDoDepto.group_key;
+      }
+    }
+    // Com telefone no cadastro do DP tenta o individual; sem ele o grupo do
+    // departamento entrega direto; sem grupo resta o individual pelo id/e-mail.
+    if (telefone) {
+      destinoFinal = telefone.destino;
+    } else if (grupoFallback !== null && chaveGrupoFallback !== null) {
+      const chave = resolverDestino("grupo", grupoFallback.jid);
+      if (chave) {
+        grupo = grupoFallback;
+        chaveGrupo = chaveGrupoFallback;
         destinoFinal = chave.destino;
         viaGrupo = true;
       }
     }
+    if (!destinoFinal && email) destinoFinal = email;
 
     if (!destinoFinal) {
       const motivo = semConta.opt_out_grupo
-        ? "Colaborador sem telefone e pediu para nao receber no grupo do departamento."
-        : "Colaborador sem telefone e departamento sem grupo de trabalho ativo no Zapp.";
+        ? "Colaborador pediu para nao receber no grupo do departamento e nao tem telefone nem e-mail no cadastro."
+        : "Colaborador sem telefone e sem e-mail no cadastro e departamento sem grupo de trabalho ativo no Zapp.";
       await deps.repo.registrarMensagem({
         canal: "contato",
         destino: "-",
@@ -481,71 +540,58 @@ export async function enviarMensagem(
       };
     }
     destinoNome = perfil.display_name;
-    const telefone = resolverDestino(
-      "contato",
-      perfil.phone ?? pedido.destinoBruto,
-    );
-    // Sem telefone o Zapp ainda pode entregar pelo e-mail cadastrado em
-    // `external_collaborators`; so quando nao ha nenhum dos dois o colaborador
-    // fica marcado como sem destino, em vez de falhar em silencio.
     const email = perfil.email?.trim().toLowerCase() ?? null;
-    emailDoPerfil = email;
-    if (telefone) {
-      destinoFinal = telefone.destino;
-    } else {
-      // Sem telefone (medido em producao: todos os colaboradores do projeto
-      // `promo_gifts` estao com `phone_e164: null`) o e-mail nao entrega: o
-      // WhatsApp do Zapp nao fala com e-mail. O canal que existe e' o grupo de
-      // trabalho do departamento - ordem do dono, 14/12/2026.
-      //
-      // O cadastro do DP e' quem guarda departamento e telefone: `team_members`
-      // so existe para quem tem conta, entao o perfil sozinho nao alcanca o
-      // grupo do departamento de quem chegou agora.
-      const doDepartamento = email
-        ? await deps.repo.colaboradorSemContaPorEmail(email)
+    // O cadastro do DP e quem guarda departamento e e-mail: `team_members` so
+    // existe para quem tem conta, entao o perfil sozinho nao alcanca o grupo
+    // do departamento de quem chegou agora.
+    const doDepartamento = email
+      ? await deps.repo.colaboradorSemContaPorEmail(email).catch(() => null)
+      : null;
+    const cadastro = doDepartamento && doDepartamento.ativo ? doDepartamento : null;
+    if (cadastro) colaboradorSemContaId = cadastro.id;
+    // Grupo do departamento (pelo cadastro do DP) ou grupo do proprio
+    // colaborador: entrega hoje e fallback do destino individual.
+    if (cadastro && !cadastro.opt_out_grupo) {
+      const doCadastro = await deps.repo.grupoDoDepartamento(cadastro.departamento_id);
+      const chaveCadastro = doCadastro
+        ? resolverDestino("grupo", doCadastro.jid)
         : null;
-      const cadastro = doDepartamento && doDepartamento.ativo ? doDepartamento : null;
-      if (cadastro) colaboradorSemContaId = cadastro.id;
-      // O numero do cadastro do DP e' o mesmo que alimenta o espelho do Zapp;
-      // telefone digitado no perfil nao esta la e volta `telefone_nao_aceito`.
-      const doCadastroTelefone = cadastro
-        ? resolverDestino("contato", cadastro.telefone_e164)
-        : null;
-      if (doCadastroTelefone) {
-        destinoFinal = doCadastroTelefone.destino;
-        telefoneDoDepartamento = doCadastroTelefone.destino;
-      }
-      if (!destinoFinal && cadastro && !cadastro.opt_out_grupo) {
-        const doCadastro = await deps.repo.grupoDoDepartamento(cadastro.departamento_id);
-        const chaveCadastro = doCadastro
-          ? resolverDestino("grupo", doCadastro.jid)
-          : null;
-        if (doCadastro && chaveCadastro && doCadastro.group_key) {
-          grupo = doCadastro;
-          chaveGrupo = doCadastro.group_key;
-          destinoFinal = chaveCadastro.destino;
-          viaGrupo = true;
-        }
-      }
-      const grupoDoDepto = grupo ? null : await deps.repo.grupoDoColaborador(perfil.id);
-      if (grupoDoDepto) {
-        const chave = resolverDestino("grupo", grupoDoDepto.jid);
-        if (chave) {
-          grupo = grupoDoDepto;
-          chaveGrupo = grupoDoDepto.group_key;
-          // O grupo e' um destino comum do WhatsApp: nao precisa do cadastro de
-          // colaborador no Zapp, entao o e-mail deixa de ser obrigatorio.
-          destinoFinal = chave.destino;
-          viaGrupo = true;
-        }
+      if (doCadastro && chaveCadastro && doCadastro.group_key) {
+        grupoFallback = doCadastro;
+        chaveGrupoFallback = doCadastro.group_key;
       }
     }
-
-    if (!destinoFinal && email && email.includes("@")) {
-      destinoFinal = email;
+    if (grupoFallback === null) {
+      const doColaborador = await deps.repo.grupoDoColaborador(perfil.id);
+      const chave = doColaborador ? resolverDestino("grupo", doColaborador.jid) : null;
+      if (doColaborador && chave && doColaborador.group_key) {
+        grupoFallback = doColaborador;
+        chaveGrupoFallback = doColaborador.group_key;
+      }
     }
+    // Com telefone no cadastro do DP tenta o individual pelo id do cadastro;
+    // sem ele o grupo do departamento/colaborador entrega direto; sem grupo
+    // resta o individual pelo e-mail do perfil (a porta busca no espelho por
+    // e-mail ou id do DP). Telefone de perfil nunca esta no espelho do Zapp e
+    // volta `telefone_nao_aceito` - nao e tentado.
+    const telefoneCadastro = cadastro
+      ? resolverDestino("contato", cadastro.telefone_e164)
+      : null;
+    if (telefoneCadastro) {
+      destinoFinal = telefoneCadastro.destino;
+    } else if (grupoFallback !== null && chaveGrupoFallback !== null) {
+      const chave = resolverDestino("grupo", grupoFallback.jid);
+      if (chave) {
+        grupo = grupoFallback;
+        chaveGrupo = chaveGrupoFallback;
+        destinoFinal = chave.destino;
+        viaGrupo = true;
+      }
+    }
+    if (!destinoFinal && email && email.includes("@")) destinoFinal = email;
 
     if (!destinoFinal) {
+      const motivo = "Colaborador sem telefone, sem e-mail e sem grupo de trabalho no departamento.";
       await deps.repo.registrarMensagem({
         canal: "contato",
         destino: "-",
@@ -556,16 +602,14 @@ export async function enviarMensagem(
         solicitante_id: pedido.solicitanteId ?? null,
         notificacao_id: pedido.notificacaoId ?? null,
         status: "sem_destino",
-        erro:
-          "Colaborador sem telefone, sem e-mail e sem grupo de trabalho no departamento.",
+        erro: motivo,
         saiu_do_servidor: false,
       }).catch(() => null);
       return {
         status: "sem_destino",
         mensagemId: null,
         destino: null,
-        erro:
-          "Colaborador sem telefone, sem e-mail e sem grupo de trabalho no departamento.",
+        erro: motivo,
       };
     }
   }
@@ -614,71 +658,75 @@ export async function enviarMensagem(
   }
 
   try {
-    const destino = destinoFinal as string;
-    // O espelho do Zapp so conhece quem veio do cadastro do DP: o id dele e' o
-    // destino que entrega sem depender de telefone no perfil.
-    if (!colaboradorSemContaId && emailDoPerfil) {
-      const doEmail = await deps.repo.colaboradorSemContaPorEmail(emailDoPerfil)
-        .catch(() => null);
-      if (doEmail && doEmail.ativo) colaboradorSemContaId = doEmail.id;
-    }
+    const requestId = mensagemId ?? crypto.randomUUID();
     const corpo: Record<string, unknown> = {
       action: "send",
       audience: pedido.canal === "grupo" || viaGrupo ? "group" : "collaborator",
       text: texto,
       // Idempotencia no Zapp: o mesmo pedido nao vira duas mensagens.
-      request_id: mensagemId ?? crypto.randomUUID(),
+      request_id: requestId,
     };
     if (pedido.canal === "grupo" || viaGrupo) {
       corpo.group_keys = [chaveGrupo];
     } else if (colaboradorSemContaId) {
-      // A porta do Zapp e' fechada: so entrega para quem esta no espelho dele.
-      // Telefone avulso volta `telefone_nao_aceito`. O id do colaborador no
-      // espelho (o mesmo id do cadastro do DP) e' o destino que funciona.
+      // A porta do Zapp so entrega para quem esta no espelho do DP. Telefone
+      // avulso volta `telefone_nao_aceito` e e-mail fora do espelho volta
+      // `colaborador_desconhecido`; o id do cadastro do DP e o destino
+      // individual, e o grupo do departamento cobre a recusa.
       corpo.recipients = [{ collaborator_id: colaboradorSemContaId }];
-    } else if (telefoneDoDepartamento) {
-      corpo.recipients = [{ phone: telefoneDoDepartamento }];
-    } else if (!destino.includes("@")) {
-      corpo.recipients = [{ phone: destino }];
     } else {
-      // O Zapp precisa conhecer o e-mail antes de entregar; sem isso a resposta e'
-      // 400 "nenhum destinatario resolvido" e o colaborador nunca recebe.
-      const cadastro = await garantirColaboradorNoZapp(deps, {
-        email: destino,
-        nome: destinoNome,
-      });
-      if (!cadastro.ok) {
-        const erro = cadastro.status === 401 || cadastro.status === 403
-          ? erroDoZapp(cadastro.status)
-          : `Zapp nao cadastrou o colaborador (HTTP ${cadastro.status})${
-            cadastro.motivo ? `: ${cadastro.motivo}` : ""
-          }.`;
-        if (mensagemId) {
-          await deps.repo.atualizarMensagem(mensagemId, {
-            status: "falhou",
-            erro,
-            // O cadastro no Zapp falhou: nenhuma mensagem saiu daqui, entao
-            // repetir a cada hora so repete o mesmo erro.
-            saiu_do_servidor: false,
-          })
-            .catch(() => null);
-        }
-        return { status: "falhou", mensagemId, destino: destinoFinal, erro };
-      }
-      corpo.recipients = [{ email: destino }];
+      corpo.recipients = [{ email: destinoFinal }];
     }
 
-    const resposta = await chamarEnvio(deps, corpo);
-    if (!resposta.ok) {
-      // O corpo explica a recusa ("nenhum destinatario resolvido", chave
-      // errada); sem ele o registro so dizia "400" e ninguem sabia a causa.
-      const detalhe = await resposta.text().catch(() => "");
-      // O motivo vale mais que o JSON cru: `error_code` dentro de `results`
-      // explica a recusa, e 200 caracteres do corpo cortavam a frase no meio.
-      const motivo = motivoDoZapp(detalhe);
-      const erro = `${erroDoZapp(resposta.status)}${
-        motivo ? ` ${motivo}` : ""
-      }`.trim();
+    let resultado = await interpretarRespostaEnvio(await chamarEnvio(deps, corpo));
+    let destinoEntregue = destinoFinal as string;
+
+    // O espelho de producao nao tem numero nenhum e a busca por
+    // `dp_colaborador_id` falha (coluna ausente): a recusa do individual nao
+    // pode esconder o grupo do departamento, que a porta entrega.
+    if (
+      !resultado.ok && !viaGrupo && pedido.canal !== "grupo" &&
+      recusaDeDestinatario(resultado.motivo) &&
+      grupoFallback !== null && chaveGrupoFallback !== null
+    ) {
+      const chave = resolverDestino("grupo", grupoFallback.jid);
+      if (chave) {
+        const recusaIndividual = resultado.erro ?? "Zapp recusou o destinatario.";
+        const peloGrupo = await interpretarRespostaEnvio(
+          await chamarEnvio(deps, {
+            action: "send",
+            audience: "group",
+            text: texto,
+            request_id: requestId,
+            group_keys: [chaveGrupoFallback],
+          }),
+        );
+        if (peloGrupo.ok) {
+          resultado = peloGrupo;
+          destinoEntregue = chave.destino;
+          viaGrupo = true;
+          if (mensagemId) {
+            // A linha passa a ser do grupo: o CHECK de coerencia recusa JID em
+            // linha `contato`, entao canal, destino e grupo mudam juntos.
+            await deps.repo.atualizarMensagem(mensagemId, {
+              status: "pendente",
+              canal: "grupo",
+              destino: chave.destino,
+              grupo_id: grupoFallback.id,
+            }).catch(() => null);
+          }
+        } else {
+          resultado = {
+            ...peloGrupo,
+            erro:
+              `${recusaIndividual} Nao entregue pelo grupo: ${peloGrupo.erro ?? "sem motivo"}`.slice(0, 300),
+          };
+        }
+      }
+    }
+
+    if (!resultado.ok) {
+      const erro = (resultado.erro ?? "Zapp recusou o envio.").slice(0, 300);
       if (mensagemId) {
         await deps.repo.atualizarMensagem(mensagemId, {
           status: "falhou",
@@ -689,42 +737,18 @@ export async function enviarMensagem(
       return { status: "falhou", mensagemId, destino: destinoFinal, erro };
     }
 
-    const body = await resposta.json().catch(() => ({})) as {
-      results?: ResultadoDestino[];
-      delivered?: number;
-    };
-    const linha = Array.isArray(body?.results) ? body.results[0] : undefined;
-    const aceito = linha?.status === "sent" || linha?.status === "duplicate";
-    if (!aceito) {
-      const motivo = linha?.error_code
-        ? `Zapp recusou o envio (${linha.error_code}).`
-        : "Zapp nao entregou a mensagem para este destino.";
-      if (mensagemId) {
-        await deps.repo.atualizarMensagem(mensagemId, {
-          status: "falhou",
-          erro: motivo.slice(0, 300),
-          saiu_do_servidor: true,
-        }).catch(() => null);
-      }
-      return {
-        status: "falhou",
-        mensagemId,
-        destino: destinoFinal,
-        erro: motivo,
-      };
-    }
     if (mensagemId) {
       await deps.repo.atualizarMensagem(mensagemId, {
         status: "enviado",
         erro: null,
         saiu_do_servidor: true,
-        id_externo: typeof linha?.ref === "string" ? linha.ref : null,
+        id_externo: resultado.idExterno,
       }).catch(() => null);
     }
     return {
       status: "enviado",
       mensagemId,
-      destino: destinoFinal,
+      destino: destinoEntregue,
       erro: null,
       ...(viaGrupo ? { viaGrupo: true } : {}),
     };
@@ -1109,10 +1133,13 @@ export function criarRepositorio(entrada: unknown): Repositorio {
           .update({
             destino: linha.destino,
             destino_nome: linha.destino_nome,
+            canal: linha.canal,
+            grupo_id: linha.grupo_id,
             texto: linha.texto,
             status: linha.status,
             erro: linha.erro ?? null,
-            saiu_do_servidor: linha.saiu_do_servidor ?? null,            created_at: new Date().toISOString(),
+            saiu_do_servidor: linha.saiu_do_servidor ?? null,
+            created_at: new Date().toISOString(),
           })
           .eq("notificacao_id", linha.notificacao_id)
           .select("id").maybeSingle();
@@ -1312,9 +1339,6 @@ function depsDoAmbiente(): ZappDeps {
     fetcher: (url, init) => fetch(url, init),
     envioUrl: Deno.env.get("ZAPP_ENVIO_URL") ?? ZAPP_ENVIO_PADRAO,
     envioSecret: Deno.env.get("EXTERNAL_SEND_SECRET") ?? null,
-    // A porta do Zapp aceita `Authorization: Bearer` alem do `x-cron-secret`; e' o
-    // caminho quando o segredo de cron do Zapp nao esta disponivel para este projeto.
-    envioToken: Deno.env.get("ZAPP_ENVIO_TOKEN") ?? null,
     // Projeto do Task Gifts no Zapp: os grupos e colaboradores ficam sob este
     // slug. Antes o envio mandava "promo" fixo e o Zapp nao conhece esse projeto,
     // entao nenhum destino era resolvido (400 medido em 2026-12-15).
