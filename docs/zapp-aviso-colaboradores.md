@@ -2,7 +2,8 @@
 
 Regra de negocio: **toda mensagem aos colaboradores da Promo Brindes sai pelo Zapp Web V2**, para
 contato individual e para grupos de trabalho. Nenhuma rota Bitrix24. Este documento registra o
-caminho real, a evidencia de cada peca e o unico bloqueio que restou.
+caminho real (codigo da v45 publicada em 21/12/2026), a evidencia de cada peca e os bloqueios que
+restam.
 
 ## O caminho
 
@@ -16,58 +17,113 @@ pg_cron  zapp-mensagens-pendentes-5min  (*/5)
 
 ## Peca 1 — o job do cron: funcionando
 
-`jobs_do_zapp` (scripts/db-audit/consultas.sql): job unico
-`jobid=71 | zapp-mensagens-pendentes-5min | */5 * * * * | active=true | execucoes_ultima_hora=12`.
+`cron.job` (medido no banco do Gifts em 21/12/2026): job unico
+`jobid=78 | zapp-mensagens-pendentes-5min | */5 * * * * | active=true`.
+Dispara `net.http_post` para `/functions/v1/zapp-mensagens` com o cabecalho
+`x-internal-secret` (`_internal.dispatch_config.cron_secret`) e o corpo
+`{"acao":"notificar_pendentes"}`.
 
 Antes do #911 o job tomava `401` do gateway do Supabase, porque a edge exigia JWT. O #911 ligou
-`verify_jwt = false` em `supabase/config.toml` e o deploy foi forçado por `workflow_dispatch`
-(run 49472968043, log `Deploying Function: zapp-mensagens (script size: 187 kB)`). Depois disso o
-cron passou a **gravar** linhas em `zapp_mensagens`.
+`verify_jwt = false` em `supabase/config.toml`; desde entao o cron grava e responde.
+Ultimas respostas em `net._http_response` (17:30 a 17:50 UTC de 21/12/2026, HTTP 200):
+`{"tentadas":0,"enviadas":0,"semDestino":0,"emEspera":0}`. O zero e explicado na Peca 3.
 
-`execucoes_ultima_hora=12` para um passo de 5 min nao foi explicado; nao ha segundo job.
+## Peca 2 — a edge: credencial unica (`x-cron-secret`)
 
-## Peca 2 — a edge: credencial
+Desde a v45 (#950) a edge fala com a porta **somente** com o cabecalho
+`x-cron-secret: EXTERNAL_SEND_SECRET`; nao existe mais `Authorization: Bearer` nem
+`ZAPP_ENVIO_TOKEN` no fluxo de envio. O comentario de `chamarEnvio` registra o motivo: a porta
+publicada tem um unico gate, e manter o Bearer junto de um segredo invalido so fazia o `401` parecer
+falta de token.
 
-Sintoma medido: `saude_do_zapp` mostrava `mensagens=24 | por_status=zapp_indisponivel=24`, e a
-chamada `{"acao":"diagnosticar"}` respondia
-`{"ok":false,"motivo":"EXTERNAL_SEND_SECRET ausente nesta edge.","conexao":"desconhecida"}`.
+Evidencia no bundle publicado (Management API, 21/12/2026): `upsert_collaborator` = 0 ocorrencias;
+15 marcadores do codigo novo (`RECUSAS_DE_DESTINATARIO`, `colaborador_sem_whatsapp`, `viaGrupo`).
 
-- O `EXTERNAL_SEND_SECRET` guardado no cofre do Zapp esta invalido: a porta responde
-  `401 {"error":"nao autorizado"}`.
-- O #913 fez a edge aceitar `ZAPP_ENVIO_TOKEN` (`Authorization: Bearer`, service role do Zapp) alem
-  do `x-cron-secret`, e mandar so o cabecalho que existe. `ZAPP_ENVIO_TOKEN` foi setado nos secrets
-  do projeto no Supabase.
-- Prova: `diagnosticar` passou a responder
-  `{"ok":true,"conexao":"conectada","provedor":"zapp","colaboradores":7,"grupos":0}`.
+`diagnosticar` chama `action: "list"` na porta e respondeu
+`{"ok":false,"motivo":"Zapp recusou o envio.","conexao":"desconhecida"}`. Em `erroDoZapp` essa
+mensagem e o status **>= 500** (401 seria "Credencial ... recusada", 403 "sem permissao", 503 "canal
+nao configurado") — ou seja, a credencial passou e a **porta do Zapp** falhou ao listar.
+`listIdentities` do Zapp (main `ee14dea66e1`) faz select em `external_collaborators` e
+`external_groups`; o 500 e do lado do Zapp, nao da edge. O diagnostico so fica `ok:true` quando o
+Zapp corrigir o `list`.
 
-## Peca 3 — a fila do cron
+## Peca 3 — a fila do cron (regras da v45)
 
-Com credencial o status mudou de `zapp_indisponivel` para `falhou` (`Zapp respondeu 400`), mas
-`notificar_pendentes` continuava `{"tentadas":25,"enviadas":0,"semDestino":0}`: as 25 notificacoes
-mais recentes, todas em `falhou`, ocupavam todas as rodadas e o aviso novo nunca era tentado. O #915
-limita a janela a 7 dias e poe na frente quem nunca foi tentado.
+Constantes em `supabase/functions/zapp-mensagens/index.ts`: `LIMITE_NOTIFICACOES = 3`,
+`JANELA_DAS_NOTIFICACOES_HORAS = 24 * 7`, `INTERVALO_REPETICAO_MINUTOS = 60`,
+`TENTATIVAS_ANTES_DE_ESGOTAR = 3`, `AVISOS_POR_DESTINATARIO = 3`.
 
-## Peca 4 — o destino: o bloqueio que resta
+- `enviado` e o unico status que encerra o aviso.
+- **Novas na frente das repetidas**: aviso que nunca chegou ao Zapp nao espera fila antiga.
+- **Repeticao**: so volta aviso com status fora de `sem_destino`, `telefone_ausente` e
+  `email_ausente`, com `saiu_do_servidor !== false` e cuja ultima tentativa (`updated_at` ou
+  `created_at`) tenha mais de 60 min.
+- `falhou` com `saiu_do_servidor = false` **nao volta a fila**: e falha que nem chegou ao canal,
+  o cadastro nao muda sozinho e a correcao chega como aviso novo.
+- Teto de 3 avisos em `falhou` por destino; do quarto em diante o aviso fica fora da fila.
+- `notificarPendentes`: aviso tentado nos ultimos 60 min conta em `emEspera` sem ocupar vaga;
+  notificacao sem perfil (usuario apagado) e descartada de uma vez.
+- Janela do cron: 7 dias.
 
-Medido direto na porta `external-send-message` (project `promo_gifts`):
+**Estado medido em 21/12/2026** no banco do Gifts: na janela de 7 dias ha 7 notificacoes
+(6 "Pesquisa de engajamento" de 11:00 UTC e 1 aviso de digest de seguranca (semana 2026-W52) de 13:00 UTC).
+Em `zapp_mensagens`:
 
-| destinatario | resposta da porta |
-|---|---|
-| `{"email": "<colaborador ja cadastrado>"}` | `400 {"error":"nenhum destinatario resolvido"}` |
-| `{"email": "<e-mail novo, apos upsert>"}` | `400 {"error":"nenhum destinatario resolvido"}` |
-| `{"phone": "5511..."}` | aceito, instancia `PRINCIPAL`, `failed` com `error_code: HTTP 500` |
-| `action: "upsert_collaborator"` | `200`, e o e-mail aparece no `action: "list"` |
+| status | linhas | quando | observacao |
+|---|---|---|---|
+| `enviado` | 2 | 11:05 e 13:05 UTC | `saiu_do_servidor=true`, entregues pelo grupo de teste |
+| `falhou` | 5 | 11:00 a 11:05 UTC | `saiu_do_servidor=false`, erro `Zapp nao cadastrou o colaborador (HTTP 400): action desconhecida: upsert_collaborator.` |
 
-`resolveCollaborators` da porta monta o destino com `wa_jid` ou `phone_e164` do colaborador; e-mail
-sozinho nao e canal. Em producao os 7 colaboradores do projeto `promo_gifts` estao **todos com
-`phone_e164: null`**, e `saude_do_zapp` mostra `perfis_sem_telefone=8`.
+As 5 falhas sao da versao anterior a #950 (a porta nao conhece `upsert_collaborator`). Pela regra
+acima elas nao voltam a fila, por isso o cron responde `tentadas:0` — nao ha aviso novo nem
+repetivel. Elas tambem nao viram `sem_destino`; ficam visiveis na tabela com o erro.
 
-Ou seja: **sem telefone cadastrado nao existe entrega**, nem por e-mail nem por WhatsApp. O cadastro
-do colaborador com telefone e o dado que destrava a regra; ele pertence ao Departamento Pessoal.
+## Peca 4 — o destino (v45, sem `upsert_collaborator`)
 
-## O que fazer quando o telefone existir
+A edge nao cadastra mais ninguem no Zapp. O destino e decidido nesta ordem:
 
-1. `profiles.phone` preenchido (dono do dado: Departamento Pessoal).
-2. A edge ja cadastra o colaborador no Zapp sozinha no proximo envio (`upsert_collaborator`).
-3. Conferir com `alcance_dos_colaboradores` que o perfil tem telefone e com `mensagens_do_zapp_por_erro`
-   que o `falhou` deixa de aparecer; o esperado e `enviado`.
+1. **Quem tem perfil** (`notifications.user_id`): procura o cadastro do Departamento Pessoal em
+   `colaboradores_sem_conta` pelo e-mail do perfil. Se o cadastro estiver ativo:
+   - com telefone no cadastro e sem `opt_out_grupo` -> individual pelo `collaborator_id` (o id do
+     cadastro do DP);
+   - sem telefone -> **grupo do departamento** do cadastro (ou grupo do proprio colaborador), se
+     ativo no Zapp; a linha em `zapp_mensagens` e gravada como `canal: grupo`, `destino: <JID>`,
+     `grupo_id` (o CHECK `zapp_mensagens_destino_coerente` recusa JID em linha `contato`, por isso
+     os tres campos mudam juntos);
+   - sem grupo -> individual pelo e-mail do perfil (`recipients: [{ email }]`);
+   - sem nada disso -> `sem_destino` sem chamar o Zapp.
+2. **Quem nao tem conta** (`colaborador_sem_conta_id`): mesma ordem — telefone do cadastro ->
+   individual pelo `collaborator_id`; sem telefone -> grupo do departamento (se nao houver
+   `opt_out_grupo`); sem grupo -> e-mail do cadastro; sem nada -> `sem_destino`.
+3. **Recusa do destinatario individual** (`recusaDeDestinatario`) com grupo de fallback disponivel:
+   a edge tenta o grupo na mesma hora; a linha so vira `falhou` se o grupo tambem recusar.
+4. Telefone de `profiles.phone` nunca e usado: ele nao esta no espelho do Zapp e volta
+   `telefone_nao_aceito`.
+
+## Os bloqueios que restam (medidos em 21/12/2026)
+
+1. **Escrita administrativa da porta e do Departamento Pessoal.** `adminGate` do
+   `external-send-message` (Zapp, `ee14dea66e1`) recusa `upsert_group`/`sync_collaborators` para a
+   chave do projeto `promo_gifts` (403); so `departamento_pessoal` ou a chave legada passam. Um
+   grupo cadastrado so no Gifts nao existe para a porta do Zapp. Pedido de cadastro ja registrado
+   no mural.
+2. **Espelho do Zapp sem telefone.** `external_collaborators` do projeto `promo_gifts`: 8 linhas,
+   **todas com `phone_e164` e `wa_jid` nulos**. O individual so existe com o espelho preenchido
+   pelo DP. Enquanto isso, a entrega possivel e pelo grupo do departamento.
+3. **`action:"list"` da porta devolve 500**, o que mantem `diagnosticar` em `ok:false` (Peca 2).
+4. **4 dos 8 departamentos sem grupo de trabalho ativo** no Gifts (`zapp_grupos_trabalho`):
+   Comercial, Marketing, Operacoes e Tecnologia tem grupo; **Administrativo, Financeiro,
+   Producao e Recursos Humanos nao tem**. Dos 12 colaboradores em `colaboradores_sem_conta`, 7
+   estao nesses 4 departamentos sem grupo — sem telefone no espelho e sem grupo, esses 7 nao
+   recebem nada.
+
+## O que destrava a entrega
+
+1. Os grupos dos 4 departamentos sem grupo (Administrativo, Financeiro, Producao, Recursos
+   Humanos) cadastrados no Zapp pelo Departamento Pessoal (`upsert_group`) e espelhados em
+   `zapp_grupos_trabalho` (com `departamento_id`, `group_key`, `jid` e `ativo`).
+2. Telefones dos colaboradores no espelho do Zapp (`sync_collaborators`, dono: Departamento
+   Pessoal), para o envio individual.
+3. Conferir com `alcance_dos_colaboradores`, `mensagens_do_zapp_por_erro` e as respostas do cron:
+   o esperado e aviso novo sair pelo grupo do departamento (`canal=grupo`, `status=enviado`) e
+   `diagnosticar` passa a `ok:true` quando o `list` do Zapp voltar.
