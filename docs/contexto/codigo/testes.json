@@ -52,11 +52,11 @@
   {
    "arquivo": "scripts/ci/check-migration-drift.unit.mjs",
    "tipo": "unit",
-   "linhas": 514,
+   "linhas": 545,
    "testa": [
     "scripts/db-audit/check-migration-drift.mjs"
    ],
-   "casos": 58
+   "casos": 61
   },
   {
    "arquivo": "scripts/ci/check-supabase-env.unit.mjs",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `abe4c684db419ae0eb5ead49fbb0e1c26756c676` (2026-12-17T02:16:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8f9a9ce6328de42449944caea69040bc89310492` (2026-12-21T13:43:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2412 |
 | arquivos_codigo | 1841 |
-| linhas_codigo | 326054 |
+| linhas_codigo | 326117 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15710 nós · 40877 arestas · 1142 comunidades · grafo do commit `abe4c684`
-- comunidades maiores: button.tsx (381), cn (288), card.tsx (273), badge.tsx (257), react (202), vitest (190), @testing-library/react (173), trackEventos.ts (146), client.ts (133), ManagerDashboard.tsx (127), react-router-dom (113), App.tsx (110)
+- 15714 nós · 40886 arestas · 1161 comunidades · grafo do commit `8f9a9ce6`
+- comunidades maiores: lucide-react (392), button.tsx (299), @tanstack/react-query (281), skeleton.tsx (243), client.ts (242), cn (217), vitest (202), framer-motion (194), react (152), profilesService.ts (130), useAuth (120), react-router-dom (120)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -325,8 +325,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (22)
 - supabase/functions/zapp-mensagens/index.ts (17)
 - supabase/functions/zapp-mensagens/index_test.ts (17)
+- scripts/db-audit/migration-pendentes.json (15)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
-- scripts/db-audit/migration-pendentes.json (14)
 - docs/estado/06-integracoes.md (11)
 - docs/estado/05-edge-functions.md (10)
 - docs/estado/08-migrations.md (10)
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-21 `8f9a9ce` fix(guardas): residuo do Bitrix24 sai do drift e pendencia nao depende do cwd (#951)
 - 2026-12-17 `abe4c68` chore(pendencias): auditoria das branches restantes de dezembro e limpeza do arquivo morto (#947)
 - 2026-12-17 `07e1ec2` docs(pendencias): registra a regra de pontuacao duplicada e o fechamento das funcoes antigas do kit (#946)
 - 2026-12-17 `9b6409c` feat(minhas-tarefas): tarefas do kit promo-tarefas na tela, com entrega (#945)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `24ceffb` fix(aviso): linha reaproveitada nao trava o aviso para sempre (#936)
 - 2026-12-16 `eab157e` fix(aviso): fila nao repete aviso que nem chegou ao Zapp (#935)
 - 2026-12-16 `a33fcee` feat(aviso): tela denuncia grupo de trabalho sem ninguem no departamento (#934)
-- 2026-12-16 `c830319` fix(aviso): cron nao repesca o mesmo aviso a cada cinco minutos (#933)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

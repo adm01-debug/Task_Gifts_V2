@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "abe4c684db419ae0eb5ead49fbb0e1c26756c676",
+  "sha": "8f9a9ce6328de42449944caea69040bc89310492",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-17 06:26 UTC",
+  "generated_at": "2026-12-21 16:57 UTC",
   "files_total": 2425,
   "code_files": 2281,
-  "code_lines": 387569
+  "code_lines": 387632
  },
  "version": "1.3.2",
- "facts_hash": "261221ece740e25e",
+ "facts_hash": "00900817f6573c70",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62246,7 +62246,7 @@
   {
    "module": "scripts",
    "files": 65,
-   "lines": 21007,
+   "lines": 21070,
    "tables": [
     "a",
     "contacts",
@@ -163031,7 +163031,7 @@
   },
   "scripts/ci/check-migration-drift.unit.mjs": {
    "path": "scripts/ci/check-migration-drift.unit.mjs",
-   "lines": 514,
+   "lines": 545,
    "rule_comments": [
     "Consertar METADE do problema nao pode reprovar (era o bug: a chave tinha (Nx))."
    ],
@@ -163170,7 +163170,7 @@
   },
   "scripts/db-audit/check-migration-drift.mjs": {
    "path": "scripts/db-audit/check-migration-drift.mjs",
-   "lines": 735,
+   "lines": 767,
    "exports": [
     "const TIPOS",
     "function limparCorpo",
@@ -163181,6 +163181,8 @@
     "function ledgerDeTabelas",
     "function lerMigrations",
     "function auditar",
+    "function caminhoDasPendentes",
+    "function tabelasDropadas",
     "function lerPendentes",
     "function compararComSnapshot",
     "function contar",
@@ -214476,10 +214478,22 @@
   }
  },
  "git": {
-  "sha": "abe4c684db419ae0eb5ead49fbb0e1c26756c676",
+  "sha": "8f9a9ce6328de42449944caea69040bc89310492",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8f9a9ce",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(guardas): residuo do Bitrix24 sai do drift e pendencia nao depende do cwd (#951)",
+    "files": [
+     "scripts/ci/check-migration-drift.unit.mjs",
+     "scripts/db-audit/README.md",
+     "scripts/db-audit/check-migration-drift.mjs",
+     "scripts/db-audit/migration-pendentes.json"
+    ]
+   },
    {
     "sha": "abe4c68",
     "date": "2026-12-17",
@@ -214823,32 +214837,6 @@
     "files": [
      "scripts/db-audit/migration-pendentes.json"
     ]
-   },
-   {
-    "sha": "5abd705",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(tarefas): receptor dos eventos tarefa.* do kit promo-tarefas (#917)",
-    "files": [
-     "scripts/db-audit/migration-pendentes.json",
-     "src/components/admin/AdminTabsList.tsx",
-     "src/components/admin/TarefaPontuacaoManager.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/pages/AdminPanel.tsx",
-     "src/services/tarefaPontuacaoService.ts",
-     "src/test/adminLazyPorAba129.test.ts",
-     "src/test/barraAbasRolagemA23.test.tsx",
-     "src/test/tarefaPontuacaoManager.test.tsx",
-     "supabase/config.toml",
-     "supabase/functions/_shared/contracts/_fixtures/index.ts",
-     "supabase/functions/_shared/contracts/_fixtures/responses.ts",
-     "supabase/functions/_shared/contracts/_fixtures/types.ts",
-     "supabase/functions/_shared/contracts/index.ts",
-     "supabase/functions/_shared/contracts/tarefa-eventos.ts",
-     "supabase/functions/tarefa-eventos/index.ts",
-     "supabase/functions/tarefa-eventos/index_test.ts",
-     "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -214865,6 +214853,10 @@
     6
    ],
    [
+    "scripts/db-audit/migration-pendentes.json",
+    5
+   ],
+   [
     "src/components/admin/MensagensColaboradores.tsx",
     5
    ],
@@ -214873,12 +214865,8 @@
     5
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
-    5
-   ],
-   [
     "src/integrations/supabase/types.ts",
-    3
+    2
    ],
    [
     "src/test/mensagensColaboradoresZapp.test.tsx",
@@ -214889,20 +214877,16 @@
     2
    ],
    [
-    "supabase/config.toml",
-    2
+    "scripts/ci/check-migration-drift.unit.mjs",
+    1
    ],
    [
-    "supabase/functions/_shared/contracts/_fixtures/index.ts",
-    2
+    "scripts/db-audit/README.md",
+    1
    ],
    [
-    "supabase/functions/_shared/contracts/_fixtures/responses.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/contracts/index.ts",
-    2
+    "scripts/db-audit/check-migration-drift.mjs",
+    1
    ],
    [
     "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
@@ -214930,6 +214914,10 @@
    ],
    [
     "src/hooks/useExternalTasksBloco.tsx",
+    1
+   ],
+   [
+    "src/pages/MinhasTarefas.tsx",
     1
    ]
   ]

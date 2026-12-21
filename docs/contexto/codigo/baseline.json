@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "abe4c684db419ae0eb5ead49fbb0e1c26756c676",
+  "commit": "8f9a9ce6328de42449944caea69040bc89310492",
   "branch": "main",
-  "data_commit": "2026-12-17T02:16:34-03:00",
+  "data_commit": "2026-12-21T13:43:00-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8f9a9ce",
+    "data": "2026-12-21",
+    "assunto": "fix(guardas): residuo do Bitrix24 sai do drift e pendencia nao depende do cwd (#951)"
+   },
    {
     "sha": "abe4c68",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "7c2cbe2",
     "data": "2026-12-15",
     "assunto": "fix(zapp): entrega do aviso deixa de ficar presa em falha e de usar slug congelado (#925)"
-   },
-   {
-    "sha": "a286c89",
-    "data": "2026-12-15",
-    "assunto": "feat(zapp): colaborador pode sair do aviso no grupo do departamento (#923)"
    }
   ],
-  "arquivos_mudados_7d": 587,
+  "arquivos_mudados_7d": 140,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -226,11 +226,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 14
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "mudancas": 15
    },
    {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     "mudancas": 14
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2412,
   "arquivos_codigo": 1841,
-  "linhas_codigo": 326054,
+  "linhas_codigo": 326117,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -356,11 +356,11 @@
   },
   "scripts/ci": {
    "arquivos": 14,
-   "linhas": 2160
+   "linhas": 2191
   },
   "scripts/db-audit": {
    "arquivos": 3,
-   "linhas": 1132
+   "linhas": 1164
   },
   "scripts/graphify-local.mjs": {
    "arquivos": 1,
@@ -533,12 +533,12 @@
    "linhas": 789
   },
   {
-   "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
-   "linhas": 754
+   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
+   "linhas": 767
   },
   {
-   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-   "linhas": 735
+   "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
+   "linhas": 754
   },
   {
    "arquivo": "src/components/admin/MensagensColaboradores.tsx",
@@ -571,7 +571,7 @@
  ],
  "qualidade": {
   "any": 1476,
-  "console_log": 88,
+  "console_log": 89,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 5,
