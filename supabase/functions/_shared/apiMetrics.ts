@@ -3,7 +3,7 @@
  *
  * A tabela existia sem produtor: `get_error_budget_30d` le `api_request_logs` para o
  * card "API externa" do painel Error Budget, mas nenhuma camada gravava — o card
- * ficava em "Sem dados" para sempre, mesmo com as Edge Functions chamando OpenRouter
+ * ficava em "Sem dados" para sempre, mesmo com as Edge Functions chamando DeepSeek
  * e Resend de verdade.
  *
  * Este helper registra cada chamada de saida com endpoint, metodo, status e duracao.
