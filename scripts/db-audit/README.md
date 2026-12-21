@@ -165,3 +165,15 @@ Consultas ja prontas:
 | janela_de_silencio | quantos usuarios tem silencio ligado e quantos tem a janela padrao 22h-08h |
 | usuarios_sem_preferencia | quem nao tem linha em notification_preferences (sem silencio nem filtro de tipo) |
 | lembrete_semanal_cron | ultimas execucoes do cron do lembrete semanal |
+
+### Resíduo de integração removida no banco (`migration-pendentes.json` também serve)
+
+Quando uma integração sai do sistema e as tabelas dela **já foram removidas em produção** (RB-190: o
+Bitrix24 saiu e `bitrix24_tokens`, `bitrix24_sync_mappings` e `bitrix24_webhook_logs` não existem mais), o
+ledger das migrations continua declarando essas tabelas e a fase 2 reprova com
+`declarada em migration e AUSENTE no banco`. Não é drift: é resíduo. A entrada vai em
+`migration-pendentes.json` com o mesmo formato, citando a **PR que remove o ledger**, e a prova de vida
+continua valendo — a entrada morre junto com a migration que conserta o ledger.
+
+O arquivo de pendências é lido de `dirname(MIGRATION_BASELINE)`, não do cwd: quem roda a guarda de outro
+diretório (fora da raiz do repo) continua enxergando a lista. `MIGRATION_PENDENTES` ainda sobrepõe.
