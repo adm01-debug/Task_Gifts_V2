@@ -470,7 +470,12 @@ export function auditar(dir) {
     }
     ordenados.push(tokenizar(texto));
   }
-  return { arquivos, achados, declaradas: ledgerDeTabelas(ordenados) };
+  return {
+    arquivos,
+    achados,
+    declaradas: ledgerDeTabelas(ordenados),
+    dropadas: tabelasDropadas(ordenados),
+  };
 }
 
 /**
@@ -482,7 +487,24 @@ export function auditar(dir) {
  * cria tabela, que e' o funcionamento normal do repo, e o vermelho deixa de
  * significar algo.
  */
-const PENDENTES_PATH = process.env.MIGRATION_PENDENTES || 'scripts/db-audit/migration-pendentes.json';
+export function caminhoDasPendentes(baseline = BASELINE_PATH) {
+  return process.env.MIGRATION_PENDENTES || path.join(path.dirname(baseline), 'migration-pendentes.json');
+}
+const PENDENTES_PATH = caminhoDasPendentes();
+
+/** Tabelas com DROP TABLE em migration, mesmo as que nunca apareceram num CREATE. */
+export function tabelasDropadas(arquivosOrdenados) {
+  const dropadas = new Set();
+  const dropRe = new RegExp(`drop\\s+table\\s+(?:if\\s+exists\\s+)?(${ALVO})`, 'gi');
+  for (const { sql, faixas } of arquivosOrdenados) {
+    for (const m of sql.matchAll(dropRe)) {
+      if (!analisavel(faixas, m.index)) continue;
+      const nome = nomeObjeto(m[1]).toLowerCase();
+      dropadas.add(nome.includes('.') ? nome : `public.${nome}`);
+    }
+  }
+  return dropadas;
+}
 
 /** Chaves de `tabelas` em migration-pendentes.json; arquivo ausente = lista vazia. */
 export function lerPendentes(arquivo = PENDENTES_PATH) {
@@ -501,7 +523,7 @@ export function lerPendentes(arquivo = PENDENTES_PATH) {
 }
 
 /** Fase 2: migrations x catalogo real do snapshot (formato 2). */
-export function compararComSnapshot(declaradas, snapshotDir, pendentes = new Map()) {
+export function compararComSnapshot(declaradas, snapshotDir, pendentes = new Map(), dropadas = new Set()) {
   const arquivo = path.join(snapshotDir, 'snapshot.json');
   if (!fs.existsSync(arquivo)) {
     return { pulado: true, motivo: `${arquivo} nao existe (snapshot do banco nao foi gerado)` };
@@ -554,10 +576,16 @@ export function compararComSnapshot(declaradas, snapshotDir, pendentes = new Map
   //  - tabela que nenhuma migration declara => entrada orfa, idem.
   const pendentesVivas = [...pendentes.keys()].filter((k) => declaradas.has(k) && !existe.has(k)).sort();
   const pendentesJaAplicadas = [...pendentes.keys()].filter((k) => existe.has(k)).sort();
-  const pendentesOrfas = [...pendentes.keys()].filter((k) => !declaradas.has(k) && !existe.has(k)).sort();
+  // Pendencia de tabela que uma migration DROPOU depois (ex.: residuo de
+  // integracao removida): a tabela sumiu do ledger porque o conserto chegou,
+  // nao porque a linha foi digitada errada. Morreu; so' pede para tirar a linha.
+  const pendentesResolvidas = [...pendentes.keys()]
+    .filter((k) => !declaradas.has(k) && !existe.has(k) && dropadas.has(k)).sort();
+  const pendentesOrfas = [...pendentes.keys()]
+    .filter((k) => !declaradas.has(k) && !existe.has(k) && !dropadas.has(k)).sort();
   return {
     pulado: false, reais: existe.size, semNoBanco, soNoBanco, deFerramenta, foraDoSnapshot,
-    pendentesVivas, pendentesJaAplicadas, pendentesOrfas,
+    pendentesVivas, pendentesJaAplicadas, pendentesResolvidas, pendentesOrfas,
   };
 }
 
@@ -625,6 +653,7 @@ function main(argv) {
     return 2;
   }
   const { arquivos, achados, declaradas } = auditoria;
+  const dropadas = auditoria.dropadas ?? new Set();
   let pendentes;
   try {
     pendentes = lerPendentes();
@@ -684,7 +713,7 @@ function main(argv) {
   }
 
   if (snapshotDir) {
-    const drift = compararComSnapshot(declaradas, snapshotDir, pendentes);
+    const drift = compararComSnapshot(declaradas, snapshotDir, pendentes, dropadas);
     if (drift.invalido) {
       console.error(`::error::fase 2: ${drift.motivo}`);
       return 2;
@@ -709,6 +738,9 @@ function main(argv) {
       if (drift.pendentesJaAplicadas.length) {
         console.error(`::error::ja existe(m) no banco, remova de ${PENDENTES_PATH}: ${drift.pendentesJaAplicadas.join(', ')}`);
         falhou = true;
+      }
+      if (drift.pendentesResolvidas.length) {
+        console.log(`::notice::ja resolvida(s) por DROP TABLE em migration, remova de ${PENDENTES_PATH}: ${drift.pendentesResolvidas.join(', ')}`);
       }
       if (drift.pendentesOrfas.length) {
         console.error(`::error::nenhuma migration declara, remova de ${PENDENTES_PATH}: ${drift.pendentesOrfas.join(', ')}`);

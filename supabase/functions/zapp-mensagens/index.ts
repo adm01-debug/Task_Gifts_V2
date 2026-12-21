@@ -420,7 +420,6 @@ export async function enviarMensagem(
   let destinoNome: string | null = null;
   let perfil: Perfil | null = null;
   let grupo: Grupo | null = null;
-  /** O `email` normalizado de quem tem conta, para achar o cadastro do DP. */
   /** Grupo que entrega quando a porta recusa o destinatario individual. */
   let grupoFallback: Grupo | null = null;
   let chaveGrupoFallback: string | null = null;
@@ -455,12 +454,12 @@ export async function enviarMensagem(
     }
     colaboradorSemContaId = semConta.id;
     destinoNome = semConta.nome;
-    // A porta do Zapp recusa telefone avulso (`telefone_nao_aceito`) e o
-    // espelho de producao nao tem numero nenhum: o destino individual e o
-    // e-mail do cadastro (o envio vai pelo id do colaborador) e o grupo do
-    // departamento e o que entrega quando a porta recusa.
+    // A porta do Zapp so entrega para quem esta no espelho do DP: o envio
+    // individual vai pelo id do cadastro (`collaborator_id`). O grupo do
+    // departamento e o que entrega hoje (o espelho de producao nao tem numero
+    // nenhum) e cobre a recusa do individual.
     const email = (semConta.email ?? "").trim().toLowerCase();
-    destinoFinal = email || null;
+    const telefone = resolverDestino("contato", semConta.telefone_e164);
     if (!semConta.opt_out_grupo) {
       const grupoDoDepto = await deps.repo.grupoDoDepartamento(semConta.departamento_id);
       const chave = grupoDoDepto
@@ -471,7 +470,11 @@ export async function enviarMensagem(
         chaveGrupoFallback = grupoDoDepto.group_key;
       }
     }
-    if (!destinoFinal && grupoFallback !== null && chaveGrupoFallback !== null) {
+    // Com telefone no cadastro do DP tenta o individual; sem ele o grupo do
+    // departamento entrega direto; sem grupo resta o individual pelo id/e-mail.
+    if (telefone) {
+      destinoFinal = telefone.destino;
+    } else if (grupoFallback !== null && chaveGrupoFallback !== null) {
       const chave = resolverDestino("grupo", grupoFallback.jid);
       if (chave) {
         grupo = grupoFallback;
@@ -480,11 +483,12 @@ export async function enviarMensagem(
         viaGrupo = true;
       }
     }
+    if (!destinoFinal && email) destinoFinal = email;
 
     if (!destinoFinal) {
       const motivo = semConta.opt_out_grupo
-        ? "Colaborador pediu para nao receber no grupo do departamento e nao tem e-mail no cadastro."
-        : "Colaborador sem e-mail no cadastro e departamento sem grupo de trabalho ativo no Zapp.";
+        ? "Colaborador pediu para nao receber no grupo do departamento e nao tem telefone nem e-mail no cadastro."
+        : "Colaborador sem telefone e sem e-mail no cadastro e departamento sem grupo de trabalho ativo no Zapp.";
       await deps.repo.registrarMensagem({
         canal: "contato",
         destino: "-",
@@ -565,11 +569,17 @@ export async function enviarMensagem(
         chaveGrupoFallback = doColaborador.group_key;
       }
     }
-    // Destino individual: o e-mail do perfil (a porta busca no espelho por
+    // Com telefone no cadastro do DP tenta o individual pelo id do cadastro;
+    // sem ele o grupo do departamento/colaborador entrega direto; sem grupo
+    // resta o individual pelo e-mail do perfil (a porta busca no espelho por
     // e-mail ou id do DP). Telefone de perfil nunca esta no espelho do Zapp e
     // volta `telefone_nao_aceito` - nao e tentado.
-    if (email && email.includes("@")) destinoFinal = email;
-    if (!destinoFinal && grupoFallback !== null && chaveGrupoFallback !== null) {
+    const telefoneCadastro = cadastro
+      ? resolverDestino("contato", cadastro.telefone_e164)
+      : null;
+    if (telefoneCadastro) {
+      destinoFinal = telefoneCadastro.destino;
+    } else if (grupoFallback !== null && chaveGrupoFallback !== null) {
       const chave = resolverDestino("grupo", grupoFallback.jid);
       if (chave) {
         grupo = grupoFallback;
@@ -578,9 +588,10 @@ export async function enviarMensagem(
         viaGrupo = true;
       }
     }
+    if (!destinoFinal && email && email.includes("@")) destinoFinal = email;
 
     if (!destinoFinal) {
-      const motivo = "Colaborador sem e-mail no perfil e sem grupo de trabalho no departamento.";
+      const motivo = "Colaborador sem telefone, sem e-mail e sem grupo de trabalho no departamento.";
       await deps.repo.registrarMensagem({
         canal: "contato",
         destino: "-",
