@@ -47,8 +47,8 @@ function drenarSegundoPlano(): Array<Promise<unknown>> {
 
 Deno.test("endpointDeUrl mantem host e caminho e descarta a query string", () => {
   assertEquals(
-    endpointDeUrl("https://openrouter.ai/api/v1/chat/completions?x=1"),
-    "openrouter.ai/api/v1/chat/completions",
+    endpointDeUrl("https://api.deepseek.com/chat/completions?x=1"),
+    "api.deepseek.com/chat/completions",
   );
   assertEquals(endpointDeUrl("https://api.resend.com/emails/"), "api.resend.com/emails");
 });
@@ -66,7 +66,7 @@ Deno.test(
     stubFetch(captura);
 
     const ok = await registrarChamadaApi({
-      url: "https://openrouter.ai/api/v1/chat/completions",
+      url: "https://api.deepseek.com/chat/completions",
       metodo: "post",
       status: 429,
       durationMs: 812.4,
@@ -75,7 +75,7 @@ Deno.test(
     assertEquals(ok, true);
     assertEquals(captura.inserts.length, 1);
     assertEquals(captura.inserts[0], {
-      endpoint: "openrouter.ai/api/v1/chat/completions",
+      endpoint: "api.deepseek.com/chat/completions",
       method: "POST",
       response_status: 429,
       duration_ms: 812,
@@ -89,7 +89,7 @@ Deno.test(
     const captura: Captura = { inserts: [], urlsChamadas: [] };
     stubFetch(captura);
 
-    await registrarChamadaApi({ url: "https://openrouter.ai/api/v1/chat/completions", status: 0, durationMs: 30 });
+    await registrarChamadaApi({ url: "https://api.deepseek.com/chat/completions", status: 0, durationMs: 30 });
 
     assertEquals(captura.inserts[0].response_status, 0);
     assertEquals(captura.inserts[0].method, "GET");
@@ -102,7 +102,7 @@ Deno.test("registrarChamadaApi nao grava sem service role configurada", async ()
   const captura: Captura = { inserts: [], urlsChamadas: [] };
   stubFetch(captura);
 
-  const ok = await registrarChamadaApi({ url: "https://openrouter.ai/api/v1/chat/completions", status: 200, durationMs: 1 });
+  const ok = await registrarChamadaApi({ url: "https://api.deepseek.com/chat/completions", status: 200, durationMs: 1 });
 
   assertEquals(ok, false);
   assertEquals(captura.urlsChamadas.length, 0);
@@ -142,7 +142,7 @@ Deno.test(
 
     let erro: unknown = null;
     try {
-      await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", { method: "POST" });
+      await fetchComMetrica("https://api.deepseek.com/chat/completions", { method: "POST" });
     } catch (e) {
       erro = e;
     }

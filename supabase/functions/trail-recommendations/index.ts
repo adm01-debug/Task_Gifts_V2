@@ -22,8 +22,8 @@ import type { TrilhaDisponivel } from "./recomendacoes.ts";
 /** Falha do provedor de IA (nao do nosso banco): o produto responde com heuristica. */
 class ErroDoProvedor extends HttpError {}
 
-const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
-const OPENROUTER_MODEL = "google/gemini-2.5-flash-lite";
+const DEEPSEEK_URL = "https://api.deepseek.com/chat/completions";
+const DEEPSEEK_MODEL = "deepseek-flash";
 
 // Type definitions for query results
 interface TeamMemberWithDept {
@@ -93,7 +93,7 @@ serve(withSentry("trail-recommendations", async (req, { requestId }) => {
     }
 
 
-    const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
+    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -249,22 +249,22 @@ Com base nessas informações, quais trilhas você recomenda e por quê?`;
       // Chave lida aqui, e não antes da coleta: com ela ausente o fallback
       // heurístico precisa das trilhas já carregadas. Sem isto o throw caía no
       // catch como erro comum e o colaborador via 500 em vez da reserva local.
-      if (!OPENROUTER_API_KEY) {
+      if (!DEEPSEEK_API_KEY) {
         throw new ErroDoProvedor(
           503,
-          "OPENROUTER_API_KEY is not configured",
+          "DEEPSEEK_API_KEY is not configured",
           "O assistente de recomendações está temporariamente indisponível.",
         );
       }
       let response: Response;
       try {
-        response = await fetch(OPENROUTER_URL, {
+        response = await fetch(DEEPSEEK_URL, {
           method: "POST",
           headers: {
-            Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ model: OPENROUTER_MODEL, messages }),
+          body: JSON.stringify({ model: DEEPSEEK_MODEL, thinking: { type: "disabled" }, messages }),
           // Sem prazo o fetch herda o timeout da edge: o botao gira por minutos
           // antes de o usuario ver qualquer mensagem.
           signal: AbortSignal.timeout(25_000),
@@ -276,7 +276,7 @@ Com base nessas informações, quais trilhas você recomenda e por quê?`;
         console.error("trail-recommendations: provedor inacessivel", erroDeRede, "requestId:", requestId);
         throw new ErroDoProvedor(
           504,
-          `OpenRouter inacessivel: ${String(erroDeRede).slice(0, 300)}`,
+          `DeepSeek inacessivel: ${String(erroDeRede).slice(0, 300)}`,
           "O assistente está sobrecarregado agora. Tente novamente em alguns minutos.",
         );
       }
@@ -284,7 +284,7 @@ Com base nessas informações, quais trilhas você recomenda e por quê?`;
       if (!response.ok) {
         const errorText = await response.text();
         console.error("AI gateway error:", response.status, errorText, "requestId:", requestId);
-        addBreadcrumb("trail-recommendations:openrouter", { status: response.status, requestId }, "error");
+        addBreadcrumb("trail-recommendations:deepseek", { status: response.status, requestId }, "error");
         // 429/402 são do provedor, não do nosso banco: repassar o status exato
         // permite ao cliente diferenciar "sem créditos hoje" de "sistema fora".
         const mensagem = response.status === 429
@@ -292,7 +292,7 @@ Com base nessas informações, quais trilhas você recomenda e por quê?`;
           : response.status === 402
           ? "O assistente de recomendações está temporariamente indisponível."
           : "Falha ao consultar o assistente de recomendações.";
-        throw new ErroDoProvedor(response.status, `OpenRouter ${response.status}: ${errorText.slice(0, 500)}`, mensagem);
+        throw new ErroDoProvedor(response.status, `DeepSeek ${response.status}: ${errorText.slice(0, 500)}`, mensagem);
       }
 
       let data: { choices?: { message?: { content?: string } }[] };
@@ -301,11 +301,11 @@ Com base nessas informações, quais trilhas você recomenda e por quê?`;
       } catch {
         // 200 com corpo nao-JSON (HTML de gateway, por exemplo) tambem e' falha
         // do provedor: sem isto o SyntaxError virava 500.
-        throw new ErroDoProvedor(502, "OpenRouter nao devolveu JSON", "O assistente devolveu uma resposta inválida. Tente novamente.");
+        throw new ErroDoProvedor(502, "DeepSeek nao devolveu JSON", "O assistente devolveu uma resposta inválida. Tente novamente.");
       }
       const content: string | undefined = data.choices?.[0]?.message?.content;
       if (!content) {
-        throw new ErroDoProvedor(502, "OpenRouter sem conteudo na resposta", "O assistente não devolveu recomendações.");
+        throw new ErroDoProvedor(502, "DeepSeek sem conteudo na resposta", "O assistente não devolveu recomendações.");
       }
       return content;
     };

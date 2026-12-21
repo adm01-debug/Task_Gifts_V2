@@ -68,22 +68,23 @@ serve(withSentry("ai-coach", async (req, { requestId }) => {
     const parsed = await parseJsonBody(req, AiCoachRequestSchema, { headers: corsHeaders, requestId });
     if (!parsed.ok) return parsed.response;
     const { messages, userContext, generateSuggestions } = parsed.data;
-        const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
+        const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
     
-        if (!OPENROUTER_API_KEY) {
-          throw new Error("OPENROUTER_API_KEY is not configured");
+        if (!DEEPSEEK_API_KEY) {
+          throw new Error("DEEPSEEK_API_KEY is not configured");
     }
 
     // If this is a suggestions request
     if (generateSuggestions) {
-      const suggestionsResponse = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
+      const suggestionsResponse = await fetchComMetrica("https://api.deepseek.com/chat/completions", {
         method: "POST",
         headers: {
-                Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+                Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "google/gemini-2.5-flash-lite",
+          model: "deepseek-flash",
+          thinking: { type: "disabled" },
           messages: [
             { role: "system", content: SUGGESTIONS_PROMPT },
             ...messages.slice(-4), // Last 4 messages for context
@@ -155,14 +156,15 @@ serve(withSentry("ai-coach", async (req, { requestId }) => {
       }
     }
 
-    const response = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
+    const response = await fetchComMetrica("https://api.deepseek.com/chat/completions", {
       method: "POST",
       headers: {
-            Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash-lite",
+        model: "deepseek-flash",
+        thinking: { type: "disabled" },
         messages: [
           { role: "system", content: enhancedSystemPrompt },
           ...messages,
