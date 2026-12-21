@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8f9a9ce6328de42449944caea69040bc89310492",
+  "sha": "8f4a504492dcca61911c80c00c40a36dbed98e28",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-21 16:57 UTC",
+  "generated_at": "2026-12-21 17:18 UTC",
   "files_total": 2425,
   "code_files": 2281,
-  "code_lines": 387632
+  "code_lines": 387715
  },
  "version": "1.3.2",
- "facts_hash": "00900817f6573c70",
+ "facts_hash": "cb4865077765dfd3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -58261,7 +58261,6 @@
      "INTERNAL_FUNCTION_SECRET",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL",
-     "ZAPP_ENVIO_TOKEN",
      "ZAPP_ENVIO_URL",
      "ZAPP_MENSAGENS_CRON_SECRET",
      "ZAPP_PROJETO"
@@ -63817,7 +63816,7 @@
   {
    "module": "supabase/functions",
    "files": 117,
-   "lines": 22156,
+   "lines": 22239,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -67948,9 +67947,6 @@
    ],
    "XDG_STATE_HOME": [
     "scripts/maintenance/run.mjs"
-   ],
-   "ZAPP_ENVIO_TOKEN": [
-    "supabase/functions/zapp-mensagens/index.ts"
    ],
    "ZAPP_ENVIO_URL": [
     "supabase/functions/zapp-mensagens/index.ts"
@@ -76534,10 +76530,6 @@
    {
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "text": "* Intervalo minimo entre duas tentativas do mesmo aviso. Falha do canal"
-   },
-   {
-    "file": "supabase/functions/zapp-mensagens/index.ts",
-    "text": "projeto sem permissao). Gravar so o numero do HTTP deixava \"HTTP 400\" para"
    },
    {
     "file": "supabase/functions/zapp-mensagens/index.ts",
@@ -97754,25 +97746,7 @@
    {
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "field": "status",
-    "value": "falhou",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/zapp-mensagens/index.ts",
-    "field": "status",
-    "value": "falhou",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/zapp-mensagens/index.ts",
-    "field": "status",
-    "value": "falhou",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/zapp-mensagens/index.ts",
-    "field": "status",
-    "value": "falhou",
+    "value": "pendente",
     "kind": "escreve"
    },
    {
@@ -97911,6 +97885,12 @@
     "file": "supabase/functions/zapp-mensagens/index_test.ts",
     "field": "status",
     "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "field": "status",
+    "value": "failed",
     "kind": "escreve"
    },
    {
@@ -210458,7 +210438,7 @@
   },
   "supabase/functions/zapp-mensagens/index.ts": {
    "path": "supabase/functions/zapp-mensagens/index.ts",
-   "lines": 1461,
+   "lines": 1485,
    "exports": [
     "interface Perfil",
     "interface Grupo",
@@ -210630,7 +210610,6 @@
     "INTERNAL_FUNCTION_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL",
-    "ZAPP_ENVIO_TOKEN",
     "ZAPP_ENVIO_URL",
     "ZAPP_MENSAGENS_CRON_SECRET",
     "ZAPP_PROJETO"
@@ -210752,22 +210731,7 @@
     },
     {
      "field": "status",
-     "value": "falhou",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "falhou",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "falhou",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "falhou",
+     "value": "pendente",
      "kind": "escreve"
     },
     {
@@ -210884,7 +210848,6 @@
    "rule_comments": [
     "* Regra de negocio (dono, 14/12/2026): mensagens aos colaboradores - contato",
     "* Intervalo minimo entre duas tentativas do mesmo aviso. Falha do canal",
-    "projeto sem permissao). Gravar so o numero do HTTP deixava \"HTTP 400\" para",
     "status para mostrar ao administrador - falha de WhatsApp nao pode derrubar a",
     "Uma tentativa so e' repetida depois do intervalo minimo: sem isso os",
     "`notificacao_id`, entao cada aviso tem no maximo uma linha).",
@@ -210897,7 +210860,7 @@
   },
   "supabase/functions/zapp-mensagens/index_test.ts": {
    "path": "supabase/functions/zapp-mensagens/index_test.ts",
-   "lines": 1239,
+   "lines": 1298,
    "errors": [
     "email invalido",
     "nenhum destinatario resolvido"
@@ -210906,6 +210869,11 @@
     {
      "field": "status",
      "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
      "kind": "escreve"
     },
     {
@@ -214478,10 +214446,20 @@
   }
  },
  "git": {
-  "sha": "8f9a9ce6328de42449944caea69040bc89310492",
+  "sha": "8f4a504492dcca61911c80c00c40a36dbed98e28",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8f4a504",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(aviso): porta do Zapp so aceita x-cron-secret e entrega pelo grupo do departamento (#950)",
+    "files": [
+     "supabase/functions/zapp-mensagens/index.ts",
+     "supabase/functions/zapp-mensagens/index_test.ts"
+    ]
+   },
    {
     "sha": "8f9a9ce",
     "date": "2026-12-21",
@@ -214828,33 +214806,20 @@
      "supabase/functions/zapp-mensagens-canal/talkx-window.ts",
      "supabase/functions/zapp-mensagens-canal/validation.ts"
     ]
-   },
-   {
-    "sha": "65c3041",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(ci): remove da lista de pendentes as tabelas ja aplicadas (#921)",
-    "files": [
-     "scripts/db-audit/migration-pendentes.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    13
+    14
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    13
+    14
    ],
    [
     "docs/pendencias/_ordem.md",
     6
-   ],
-   [
-    "scripts/db-audit/migration-pendentes.json",
-    5
    ],
    [
     "src/components/admin/MensagensColaboradores.tsx",
@@ -214863,6 +214828,10 @@
    [
     "src/services/zappMensagensService.ts",
     5
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
+    4
    ],
    [
     "src/integrations/supabase/types.ts",

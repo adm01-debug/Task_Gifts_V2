@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(aviso): porta do Zapp so aceita x-cron-secret e entrega pelo grupo do departamento (#950)",
    "fix(guardas): residuo do Bitrix24 sai do drift e pendencia nao depende do cwd (#951)",
    "chore(pendencias): auditoria das branches restantes de dezembro e limpeza do arquivo morto (#947)",
    "docs(pendencias): registra a regra de pontuacao duplicada e o fechamento das funcoes antigas do kit (#946)",
-   "feat(minhas-tarefas): tarefas do kit promo-tarefas na tela, com entrega (#945)",
-   "chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)"
+   "feat(minhas-tarefas): tarefas do kit promo-tarefas na tela, com entrega (#945)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

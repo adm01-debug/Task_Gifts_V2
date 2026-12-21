@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f9a9ce6328de42449944caea69040bc89310492",
+  "commit": "8f4a504492dcca61911c80c00c40a36dbed98e28",
   "branch": "main",
-  "data_commit": "2026-12-21T13:43:00-03:00",
+  "data_commit": "2026-12-21T14:05:45-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8f4a504",
+    "data": "2026-12-21",
+    "assunto": "fix(aviso): porta do Zapp so aceita x-cron-secret e entrega pelo grupo do departamento (#950)"
+   },
    {
     "sha": "8f9a9ce",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "30362e3",
     "data": "2026-12-15",
     "assunto": "feat(zapp): aviso chega ao colaborador do DP sem conta, cron deixa de morrer em 5 s (#924)"
-   },
-   {
-    "sha": "7c2cbe2",
-    "data": "2026-12-15",
-    "assunto": "fix(zapp): entrega do aviso deixa de ficar presa em falha e de usar slug congelado (#925)"
    }
   ],
-  "arquivos_mudados_7d": 140,
+  "arquivos_mudados_7d": 134,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
-    "mudancas": 34
+    "mudancas": 36
    },
    {
     "pasta": "src/test/unit-legado",
@@ -219,11 +219,11 @@
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2412,
   "arquivos_codigo": 1841,
-  "linhas_codigo": 326117,
+  "linhas_codigo": 326200,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 22156
+   "linhas": 22239
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -482,7 +482,11 @@
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 1461
+   "linhas": 1485
+  },
+  {
+   "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+   "linhas": 1298
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -491,10 +495,6 @@
   {
    "arquivo": "supabase/functions/zapp-mensagens-canal/index.ts",
    "linhas": 1269
-  },
-  {
-   "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-   "linhas": 1239
   },
   {
    "arquivo": "scripts/automation.mjs",
