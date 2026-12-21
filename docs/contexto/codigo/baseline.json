@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "da154efdf229544d45e2c7e390bd8cb481eb1f81",
+  "commit": "99426dfc18f952af6a8dd806f4785a36cf9c381b",
   "branch": "main",
-  "data_commit": "2026-12-21T15:34:37-03:00",
+  "data_commit": "2026-12-21T17:31:06-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "99426df",
+    "data": "2026-12-21",
+    "assunto": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#955)"
+   },
    {
     "sha": "da154ef",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "258dc11",
     "data": "2026-12-16",
     "assunto": "fix(zapp): aviso sem registro não é enviado e migration nasce sem pessoas (#926)"
-   },
-   {
-    "sha": "d446e96",
-    "data": "2026-12-16",
-    "assunto": "infra(cron): declara teto de 60 s nos cinco jobs internos (#929)"
    }
   ],
-  "arquivos_mudados_7d": 149,
+  "arquivos_mudados_7d": 128,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `da154efdf229544d45e2c7e390bd8cb481eb1f81` (2026-12-21T15:34:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `99426dfc18f952af6a8dd806f4785a36cf9c381b` (2026-12-21T17:31:06-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15729 nós · 40906 arestas · 1128 comunidades · grafo do commit `da154efd`
+- 15729 nós · 40906 arestas · 1128 comunidades · grafo do commit `99426dfc`
 - comunidades maiores: lucide-react (342), Button (284), cn (199), vitest (197), react (158), empty-state.tsx (150), react-router-dom (145), useRBAC (132), date-fns (130), @testing-library/react (128), client.ts (121), GlobalSearch.tsx (119)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-21 `99426df` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#955)
 - 2026-12-21 `da154ef` fix(bitrix): remove residuo do Bitrix24 no codigo, banco e docs (RB-190) (#949)
 - 2026-12-21 `17c2c96` docs(zapp): atualiza aviso aos colaboradores para a v45 e bloqueios reais (#953)
 - 2026-12-21 `e60396c` feat(ia): funções de IA passam a usar o DeepSeek Flash (#952)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `c645cde` fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)
 - 2026-12-16 `b938b84` fix(desafios): tela nao fica vazia quando ja existe desafio vivo (#940)
 - 2026-12-16 `82ac75f` docs(desafios): registra a causa real do premio que nao creditava (#939)
-- 2026-12-16 `8327b51` fix(economia): premio do desafio semanal volta a creditar (#938)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

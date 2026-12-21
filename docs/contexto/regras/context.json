@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "da154efdf229544d45e2c7e390bd8cb481eb1f81",
+  "sha": "99426dfc18f952af6a8dd806f4785a36cf9c381b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-21 18:36 UTC",
-  "files_total": 2428,
+  "generated_at": "2026-12-21 21:15 UTC",
+  "files_total": 2430,
   "code_files": 2284,
   "code_lines": 387750
  },
@@ -214152,10 +214152,23 @@
   }
  },
  "git": {
-  "sha": "da154efdf229544d45e2c7e390bd8cb481eb1f81",
+  "sha": "99426dfc18f952af6a8dd806f4785a36cf9c381b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "99426df",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#955)",
+    "files": [
+     ".gitignore",
+     "docs/agentes/mapa-repo.md",
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json",
+     "scripts/graphify/README.md"
+    ]
+   },
    {
     "sha": "da154ef",
     "date": "2026-12-21",
@@ -214482,21 +214495,6 @@
      "supabase/functions/zapp-mensagens/index.ts",
      "supabase/functions/zapp-mensagens/index_test.ts"
     ]
-   },
-   {
-    "sha": "a286c89",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(zapp): colaborador pode sair do aviso no grupo do departamento (#923)",
-    "files": [
-     "src/components/admin/MensagensColaboradores.tsx",
-     "src/components/notifications/AvisoNoGrupoCard.tsx",
-     "src/pages/Notifications.tsx",
-     "src/services/zappMensagensService.ts",
-     "src/test/avisoNoGrupoCard.test.tsx",
-     "src/test/mensagensColaboradoresZapp.test.tsx",
-     "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -214522,19 +214520,35 @@
    ],
    [
     "src/components/admin/MensagensColaboradores.tsx",
-    3
+    2
    ],
    [
     "src/services/zappMensagensService.ts",
-    3
-   ],
-   [
-    "src/test/mensagensColaboradoresZapp.test.tsx",
     2
    ],
    [
     "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
     2
+   ],
+   [
+    ".gitignore",
+    1
+   ],
+   [
+    "docs/agentes/mapa-repo.md",
+    1
+   ],
+   [
+    "graphify-out/GRAPH_REPORT.md",
+    1
+   ],
+   [
+    "graphify-out/manifest.json",
+    1
+   ],
+   [
+    "scripts/graphify/README.md",
+    1
    ],
    [
     ".claude/prompts/deploy-edge-functions.md",
@@ -214562,22 +214576,6 @@
    ],
    [
     "docs/estado/06-integracoes.md",
-    1
-   ],
-   [
-    "docs/pendencias/15-backend-sem-ui.md",
-    1
-   ],
-   [
-    "scripts/db-audit/migration-baseline.json",
-    1
-   ],
-   [
-    "scripts/db-tests/esquema-fora-bitrix24.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/fora-bitrix24.sql",
     1
    ]
   ]
