@@ -482,7 +482,10 @@ export function auditar(dir) {
  * cria tabela, que e' o funcionamento normal do repo, e o vermelho deixa de
  * significar algo.
  */
-const PENDENTES_PATH = process.env.MIGRATION_PENDENTES || 'scripts/db-audit/migration-pendentes.json';
+export function caminhoDasPendentes(baseline = BASELINE_PATH) {
+  return process.env.MIGRATION_PENDENTES || path.join(path.dirname(baseline), 'migration-pendentes.json');
+}
+const PENDENTES_PATH = caminhoDasPendentes();
 
 /** Chaves de `tabelas` em migration-pendentes.json; arquivo ausente = lista vazia. */
 export function lerPendentes(arquivo = PENDENTES_PATH) {

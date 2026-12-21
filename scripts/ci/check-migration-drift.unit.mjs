@@ -13,6 +13,7 @@ import {
   auditar,
   chave,
   comparar,
+  caminhoDasPendentes,
   compararComSnapshot,
   contar,
   faixaDe,
@@ -428,6 +429,16 @@ test('PROVA DE VIDA: pendencia que nenhuma migration declara e orfa', (t) => {
   const r = compararComSnapshot(new Set(['public.a']), dir, pend);
   assert.deepEqual(r.pendentesOrfas, ['public.typo_qualquer']);
   assert.deepEqual(r.pendentesVivas, []);
+});
+
+test('REGRESSAO: pendencia roda ao lado do baseline, mesmo fora da raiz do repo', () => {
+  // Sem o padrao o caminho vira relativo ao cwd: a guarda rodada de outro
+  // diretorio leria lista vazia e o drift do bitrix24 voltava a reprovar.
+  const dir = path.join(os.tmpdir(), 'outro-lugar', 'db-audit');
+  assert.equal(
+    caminhoDasPendentes(path.join(dir, 'migration-baseline.json')),
+    path.join(dir, 'migration-pendentes.json'),
+  );
 });
 
 test('lerPendentes: ausente e vazio dao lista vazia, com tabelas invalido estoura', (t) => {
