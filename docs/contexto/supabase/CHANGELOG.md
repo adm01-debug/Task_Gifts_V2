@@ -2,6 +2,20 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 11:13 UTC
+
+- **colunas** removido (27): `public.bitrix24_sync_mappings.bitrix_entity_type`, `public.bitrix24_sync_mappings.bitrix_id`, `public.bitrix24_sync_mappings.created_at`, `public.bitrix24_sync_mappings.entity_type`, `public.bitrix24_sync_mappings.id`, `public.bitrix24_sync_mappings.last_synced_at`, `public.bitrix24_sync_mappings.local_id`, `public.bitrix24_sync_mappings.metadata`, `public.bitrix24_sync_mappings.sync_status`, `public.bitrix24_sync_mappings.updated_at`, `public.bitrix24_tokens.access_token`, `public.bitrix24_tokens.created_at`, `public.bitrix24_tokens.domain`, `public.bitrix24_tokens.expires_at`, `public.bitrix24_tokens.id`, `public.bitrix24_tokens.member_id`, `public.bitrix24_tokens.refresh_token`, `public.bitrix24_tokens.updated_at`, `public.bitrix24_tokens.user_id`, `public.bitrix24_webhook_logs.created_at`, `public.bitrix24_webhook_logs.error_message`, `public.bitrix24_webhook_logs.event_type`, `public.bitrix24_webhook_logs.id`, `public.bitrix24_webhook_logs.payload`, `public.bitrix24_webhook_logs.processed`, `public.task_scores.bitrix_metadata`, `public.task_scores.bitrix_task_id`
+- **colunas** alterado (1): `public.task_scores.source`
+- **constraints** removido (5): `public.bitrix24_sync_mappings.bitrix24_sync_mappings_entity_type_local_id_bitrix_entity_t_key`, `public.bitrix24_sync_mappings.bitrix24_sync_mappings_pkey`, `public.bitrix24_tokens.bitrix24_tokens_pkey`, `public.bitrix24_tokens.bitrix24_tokens_user_id_key`, `public.bitrix24_webhook_logs.bitrix24_webhook_logs_pkey`
+- **functions** alterado (2): `public.cleanup_old_security_logs(p_days_to_keep integer)`, `public.update_updated_at_column()`
+- **grants** removido (6): `public.bitrix24_sync_mappings:authenticated`, `public.bitrix24_sync_mappings:service_role`, `public.bitrix24_tokens:authenticated`, `public.bitrix24_tokens:service_role`, `public.bitrix24_webhook_logs:authenticated`, `public.bitrix24_webhook_logs:service_role`
+- **indexes** removido (8): `public.bitrix24_sync_mappings_entity_type_local_id_bitrix_entity_t_key`, `public.bitrix24_sync_mappings_pkey`, `public.bitrix24_tokens_pkey`, `public.bitrix24_tokens_user_id_key`, `public.bitrix24_webhook_logs_pkey`, `public.idx_bitrix24_sync_bitrix_id`, `public.idx_bitrix24_sync_status`, `public.idx_bitrix24_webhook_logs_processed_created`
+- **lints** removido (5): `policy_auth_fn_not_wrapped:public.bitrix24_sync_mappings.Admins and managers can view sync mappings`, `policy_auth_fn_not_wrapped:public.bitrix24_sync_mappings.Admins can manage sync mappings`, `policy_auth_fn_not_wrapped:public.bitrix24_tokens.Admins can manage bitrix tokens`, `policy_auth_fn_not_wrapped:public.bitrix24_webhook_logs.Admins can view webhook logs`, `policy_auth_fn_not_wrapped:public.bitrix24_webhook_logs.Authenticated insert webhook logs`
+- **migrations** adicionado (1): `20261300700000_fora_bitrix24_kit_assume_tarefas`
+- **policies (RLS)** removido (5): `public.bitrix24_sync_mappings.Admins and managers can view sync mappings`, `public.bitrix24_sync_mappings.Admins can manage sync mappings`, `public.bitrix24_tokens.Admins can manage bitrix tokens`, `public.bitrix24_webhook_logs.Admins can view webhook logs`, `public.bitrix24_webhook_logs.Authenticated insert webhook logs`
+- **tabelas** removido (3): `public.bitrix24_sync_mappings`, `public.bitrix24_tokens`, `public.bitrix24_webhook_logs`
+- **triggers** removido (2): `public.bitrix24_sync_mappings.update_bitrix24_sync_mappings_updated_at`, `public.bitrix24_tokens.update_bitrix24_tokens_updated_at`
+
 ## 2026-12-17 04:59 UTC
 
 - **edge functions** alterado (11): `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `tarefa-eventos`, `webhook-health-monitor`, `zapp-mensagens`, `zapp-mensagens-canal`

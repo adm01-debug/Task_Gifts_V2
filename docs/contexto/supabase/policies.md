@@ -62,11 +62,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.bingo_cards | bingo_cards_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.bingo_marks | bingo_marks_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.bingo_marks | bingo_marks_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
-| public.bitrix24_sync_mappings | Admins and managers can view sync mappings | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'manager'::app_role])))))` |  |
-| public.bitrix24_sync_mappings | Admins can manage sync mappings | ALL | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))` |  |
-| public.bitrix24_tokens | Admins can manage bitrix tokens | ALL | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))` |  |
-| public.bitrix24_webhook_logs | Admins can view webhook logs | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))` |  |
-| public.bitrix24_webhook_logs | Authenticated insert webhook logs | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() IS NOT NULL)` |
 | public.blocked_ips | Admins can manage blocked_ips | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.board_moves | board_moves_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.board_moves | board_moves_user_select | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |

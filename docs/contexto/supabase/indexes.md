@@ -78,14 +78,6 @@ Uso e tamanho em `stats.md`.
 | public.bingo_marks | bingo_marks_pkey | btree | id | sim | sim |  |
 | public.bingo_marks | bingo_marks_unique_cell | btree | card_id, position | sim | sim |  |
 | public.bingo_marks | idx_bingo_marks_card | btree | card_id | não | sim |  |
-| public.bitrix24_sync_mappings | bitrix24_sync_mappings_entity_type_local_id_bitrix_entity_t_key | btree | entity_type, local_id, bitrix_entity_type | sim | sim |  |
-| public.bitrix24_sync_mappings | bitrix24_sync_mappings_pkey | btree | id | sim | sim |  |
-| public.bitrix24_sync_mappings | idx_bitrix24_sync_bitrix_id | btree | bitrix_id | não | sim |  |
-| public.bitrix24_sync_mappings | idx_bitrix24_sync_status | btree | sync_status | não | sim |  |
-| public.bitrix24_tokens | bitrix24_tokens_pkey | btree | id | sim | sim |  |
-| public.bitrix24_tokens | bitrix24_tokens_user_id_key | btree | user_id | sim | sim |  |
-| public.bitrix24_webhook_logs | bitrix24_webhook_logs_pkey | btree | id | sim | sim |  |
-| public.bitrix24_webhook_logs | idx_bitrix24_webhook_logs_processed_created | btree | processed, created_at | não | sim | `(processed = true)` |
 | public.blocked_ips | blocked_ips_ip_address_key | btree | ip_address | sim | sim |  |
 | public.blocked_ips | blocked_ips_pkey | btree | id | sim | sim |  |
 | public.blocked_ips | idx_blocked_ips_blocked_by | btree | blocked_by | não | sim |  |

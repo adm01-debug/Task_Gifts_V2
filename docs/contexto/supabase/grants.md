@@ -60,12 +60,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.bingo_cards | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.bingo_marks | authenticated | SELECT |
 | public.bingo_marks | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.bitrix24_sync_mappings | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.bitrix24_sync_mappings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.bitrix24_tokens | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.bitrix24_tokens | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.bitrix24_webhook_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.bitrix24_webhook_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.blocked_ips | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.blocked_ips | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.board_moves | authenticated | DELETE, INSERT, SELECT, UPDATE |

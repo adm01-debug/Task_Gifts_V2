@@ -9,7 +9,6 @@ DECLARE
     v_login_attempts_deleted INTEGER;
     v_session_logs_deleted INTEGER;
     v_expired_blocks_deleted INTEGER;
-    v_webhook_logs_deleted INTEGER;
 BEGIN
     -- auth.uid() é NULL quando executada pelo cron/service_role: nesse caso não exige papel.
     IF auth.uid() IS NOT NULL THEN
@@ -38,18 +37,12 @@ BEGIN
       AND expires_at < now() - INTERVAL '7 days';
     GET DIAGNOSTICS v_expired_blocks_deleted = ROW_COUNT;
 
-    DELETE FROM public.bitrix24_webhook_logs
-    WHERE processed = true
-      AND created_at < now() - INTERVAL '30 days';
-    GET DIAGNOSTICS v_webhook_logs_deleted = ROW_COUNT;
-
     RETURN jsonb_build_object(
         'days_kept', p_days_to_keep,
         'rate_limit_logs_deleted', v_rate_limit_deleted,
         'login_attempts_deleted', v_login_attempts_deleted,
         'session_logs_deleted', v_session_logs_deleted,
         'expired_blocks_deleted', v_expired_blocks_deleted,
-        'bitrix24_webhook_logs_deleted', v_webhook_logs_deleted,
         'cleaned_at', now()
     );
 END;

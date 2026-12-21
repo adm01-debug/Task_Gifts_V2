@@ -403,3 +403,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261300400000 | [](migrations/20261300400000.sql) | 0 |
 | 20261300500000 | [](migrations/20261300500000.sql) | 0 |
 | 20261300600000 | [](migrations/20261300600000.sql) | 0 |
+| 20261300700000 | [fora_bitrix24_kit_assume_tarefas](migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql) | 0 |

@@ -22,11 +22,10 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `user_id` | `uuid` | não |  |  |  |
 | 3 | `task_template_id` | `uuid` | sim |  |  |  |
-| 4 | `bitrix_task_id` | `text` | sim |  |  |  |
 | 5 | `title` | `text` | não |  |  |  |
 | 6 | `description` | `text` | sim |  |  |  |
 | 7 | `status` | `task_completion_status` | não | `'pending'::task_completion_status` |  | Enum task_completion_status: pending/on_time/late/rejected/rework |
-| 8 | `source` | `text` | não | `'internal'::text` |  |  |
+| 8 | `source` | `text` | não | `'internal'::text` |  | internal = tarefa atribuida pelo gestor no Task Gifts; outro valor = sistema dono que gerou a linha. Tarefa externa do kit promo-tarefas mora em external_tasks (external_system + tarefa_dono_id). Bitrix24 removido (RB-190, DEC-15; migration 20261300700000). |
 | 9 | `assigned_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 10 | `deadline_at` | `timestamp with time zone` | sim |  |  | Prazo da task — indexado para queries de tarefas próximas do vencimento |
 | 11 | `started_at` | `timestamp with time zone` | sim |  |  |  |
@@ -37,7 +36,6 @@
 | 16 | `is_late` | `boolean` | não | `false` |  |  |
 | 17 | `late_hours` | `integer` | sim | `0` |  |  |
 | 18 | `rework_count` | `integer` | não | `0` |  |  |
-| 19 | `bitrix_metadata` | `jsonb` | sim |  |  |  |
 | 20 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 21 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 

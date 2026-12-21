@@ -31,9 +31,6 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.bingo_boards](tables/public/bingo_boards.md) | table | sim | 2 | 12 | não |  |
 | [public.bingo_cards](tables/public/bingo_cards.md) | table | sim | 2 | 11 | não |  |
 | [public.bingo_marks](tables/public/bingo_marks.md) | table | sim | 2 | 7 | não |  |
-| [public.bitrix24_sync_mappings](tables/public/bitrix24_sync_mappings.md) | table | sim | 2 | 10 | não |  |
-| [public.bitrix24_tokens](tables/public/bitrix24_tokens.md) | table | sim | 1 | 9 | não |  |
-| [public.bitrix24_webhook_logs](tables/public/bitrix24_webhook_logs.md) | table | sim | 2 | 6 | não |  |
 | [public.blocked_ips](tables/public/blocked_ips.md) | table | sim | 1 | 12 | não |  |
 | [public.board_moves](tables/public/board_moves.md) | table | sim | 2 | 14 | não |  |
 | [public.board_player_states](tables/public/board_player_states.md) | table | sim | 3 | 14 | não |  |
@@ -218,7 +215,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.tarefa_penalidade_aplicada](tables/public/tarefa_penalidade_aplicada.md) | table | sim | 0 | 7 | não | Uma linha por tarefa e dia util: garante que a penalidade de atraso nao seja cobrada duas vezes no mesmo dia (reentrega ou evento repetido). |
 | [public.tarefa_pontuacao_config](tables/public/tarefa_pontuacao_config.md) | table | sim | 1 | 9 | não |  |
 | [public.task_penalties](tables/public/task_penalties.md) | table | sim | 3 | 9 | não |  |
-| [public.task_scores](tables/public/task_scores.md) | table | sim | 5 | 21 | não | Pontuacoes de tasks completadas pelos usuarios — core da mecanica de gamificacao com XP e deadlines. |
+| [public.task_scores](tables/public/task_scores.md) | table | sim | 5 | 19 | não | Pontuacoes de tasks completadas pelos usuarios — core da mecanica de gamificacao com XP e deadlines. |
 | [public.team_members](tables/public/team_members.md) | table | sim | 3 | 5 | não |  |
 | [public.tournament_matches](tables/public/tournament_matches.md) | table | sim | 2 | 13 | não |  |
 | [public.tournament_participants](tables/public/tournament_participants.md) | table | sim | 2 | 12 | não |  |
