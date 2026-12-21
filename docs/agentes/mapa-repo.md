@@ -71,7 +71,8 @@ O repo usa **bun** (`bun.lock`); `package-lock.json` também está versionado, m
 ## Grafo de código (graphify) — detalhes
 
 `bun run graph:setup` → `scripts/graphify/setup.sh`; precisa de `uv` ou `pipx` (cai para
-`pip install --user`). `graphify-out/` está no `.gitignore`: cada clone gera o seu. Frescura: compare
+`pip install --user`). Em `graphify-out/` só `GRAPH_REPORT.md` e `manifest.json`
+vão para o Git; `graph.json`/`graph.html` ficam no `.gitignore` e cada clone gera o seu. Frescura: compare
 `git rev-parse --short HEAD` com a linha "Built from commit" de `graphify-out/GRAPH_REPORT.md`; se
 divergir, `graphify update .` (só AST, sem custo de API).
 

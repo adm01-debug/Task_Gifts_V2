@@ -29,8 +29,11 @@ coverage/
 # Secrets locais (nunca commitar)
 .env
 
-# Grafo de codigo (gerado por scripts/graphify/setup.sh; ~14 MB)
-graphify-out/
+# Graphify: só o relatório legível e o manifest vão para o Git (padrão do ecossistema).
+# graph.json/graph.html são regeneráveis: graphify update .
+graphify-out/*
+!graphify-out/GRAPH_REPORT.md
+!graphify-out/manifest.json
 
 # Contexto para agentes de IA: gerado pelo contexto.yml e publicado na branch `contexto`,
 # nunca em main. Só `regras/manual/` (texto humano) é versionado aqui.

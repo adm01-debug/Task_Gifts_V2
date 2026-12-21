@@ -16,7 +16,7 @@ nuvem — mudou aqui, muda lá sem editar nada.
 
 ## Saída
 
-`graphify-out/` (no `.gitignore`, cada clone gera o seu):
+`graphify-out/` (só `GRAPH_REPORT.md` e `manifest.json` vão para o Git; o resto fica no `.gitignore` e cada clone gera o seu):
 
 - `graph.json` — grafo completo (~14 MB neste repo);
 - `graph.html` — visão agregada por comunidade;
