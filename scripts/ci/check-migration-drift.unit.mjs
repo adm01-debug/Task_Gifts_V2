@@ -23,6 +23,7 @@ import {
   limparCorpo,
   nomeObjeto,
   registrar,
+  tabelasDropadas,
   tokenizar,
 } from '../db-audit/check-migration-drift.mjs';
 
@@ -429,6 +430,25 @@ test('PROVA DE VIDA: pendencia que nenhuma migration declara e orfa', (t) => {
   const r = compararComSnapshot(new Set(['public.a']), dir, pend);
   assert.deepEqual(r.pendentesOrfas, ['public.typo_qualquer']);
   assert.deepEqual(r.pendentesVivas, []);
+});
+
+test('REGRESSAO: pendencia de tabela que uma migration DROPOU morreu (nao e orfa)', (t) => {
+  // Caso real: as tres tabelas do Bitrix24 saem do ledger quando a migration
+  // que as dropa (#949) mergeia. Sem isto a entrada em migration-pendentes.json
+  // virava orfa e o quality quebrava de novo, agora por causa do proprio conserto.
+  const dir = snap(t, { tables: [{ schema: 'public', name: 'a', kind: 'table' }] });
+  const pend = new Map([['public.bitrix24_tokens', 'aguardando a migration que tira do ledger']]);
+  const r = compararComSnapshot(new Set(['public.a']), dir, pend, new Set(['public.bitrix24_tokens']));
+  assert.deepEqual(r.pendentesOrfas, []);
+  assert.deepEqual(r.pendentesResolvidas, ['public.bitrix24_tokens']);
+  assert.deepEqual(r.pendentesVivas, []);
+});
+
+test('tabelasDropadas enxerga DROP TABLE IF EXISTS e ignora o que esta em comentario', () => {
+  const a = tokenizar('drop table if exists public.x; -- drop table public.y\n');
+  assert.deepEqual([...tabelasDropadas([a])], ['public.x']);
+  const b = tokenizar('do $$ begin raise notice \'drop table public.z\'; end $$; drop table "App"."Y";');
+  assert.deepEqual([...tabelasDropadas([b])].sort(), ['app.y']);
 });
 
 test('REGRESSAO: pendencia roda ao lado do baseline, mesmo fora da raiz do repo', () => {
