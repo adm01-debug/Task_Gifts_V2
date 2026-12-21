@@ -8,7 +8,7 @@ import { fetchComMetrica } from "../_shared/apiMetrics.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY")!;
+const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY")!;
 
 const AI_TOOL_SCHEMA = {
   type: "function",
@@ -61,14 +61,15 @@ async function callAI(
   heuristic: ReturnType<typeof assessPurchaseRisk>,
 ): Promise<{ score_adjustment: number; summary: string; recommendation: string } | null> {
   try {
-    const res = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
+    const res = await fetchComMetrica("https://api.deepseek.com/chat/completions", {
       method: "POST",
       headers: {
-            Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash-lite",
+        model: "deepseek-flash",
+        thinking: { type: "disabled" },
         messages: [
           {
             role: "system",

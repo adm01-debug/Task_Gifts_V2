@@ -7,7 +7,7 @@ import { aplicarLimiteDeTaxa, RATE_LIMITS } from "../_shared/rate-limiter.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY")!;
+const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY")!;
 
 interface AICourseSchema {
   trail_title: string;
@@ -126,14 +126,15 @@ CONTEÚDO:
 ${sourceText}
 """`;
 
-  const res = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
+  const res = await fetchComMetrica("https://api.deepseek.com/chat/completions", {
     method: "POST",
     headers: {
-        Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: "google/gemini-2.5-flash-lite",
+      model: "deepseek-flash",
+      thinking: { type: "disabled" },
       messages: [
         { role: "system", content: systemMsg },
         { role: "user", content: userMsg },
@@ -146,7 +147,7 @@ ${sourceText}
   if (!res.ok) {
     const body = await res.text();
     if (res.status === 429) throw new Error("Limite de uso da IA atingido, tente em instantes.");
-    if (res.status === 402) throw new Error("Créditos da OpenRouter esgotados. Adicione créditos na sua conta OpenRouter.");
+    if (res.status === 402) throw new Error("Créditos do DeepSeek esgotados. Adicione créditos na sua conta DeepSeek.");
     throw new Error(`Falha da IA [${res.status}]: ${body}`);
   }
   const data = await res.json();
@@ -188,7 +189,7 @@ Deno.serve(async (req) => {
     const userId = userRes.user.id;
 
     // Somente admins e gestores podem criar trilhas via IA (evita consumo
-    // arbitrário de créditos OpenRouter por qualquer usuário autenticado).
+    // arbitrário de créditos DeepSeek por qualquer usuário autenticado).
     const { data: roleRows } = await admin
       .from("user_roles")
       .select("role")
