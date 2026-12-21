@@ -42,9 +42,6 @@ Liste as tabelas/views/RPCs que cada função precisa. Quero saber **o status de
 **`ai-coach` + `ai-course-builder`**
 - Env vars: `OPENAI_API_KEY` ou `ANTHROPIC_API_KEY`
 
-**`bitrix24-webhook` + `bitrix24-oauth` + `bitrix24-api`**
-- Env vars: `BITRIX24_CLIENT_ID`, `BITRIX24_CLIENT_SECRET`, `BITRIX24_WEBHOOK_URL`
-
 **`admin-alerts`**
 - Lê/escreve: `admin_alerts`
 
@@ -170,7 +167,6 @@ Me devolva um relatório com:
 - Secrets que eu preciso configurar no painel do Supabase (lista de nomes, sem valores):
   - [ ] `RESEND_API_KEY`
   - [ ] `OPENAI_API_KEY`
-  - [ ] `BITRIX24_CLIENT_ID` / `BITRIX24_CLIENT_SECRET`
   - [ ] `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY`
   - [ ] `SENTRY_DSN` (se aplicável)
   - [ ] outros

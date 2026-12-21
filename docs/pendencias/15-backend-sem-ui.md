@@ -31,8 +31,6 @@ sem UI** de **estrutura planejada que nunca foi ligada**.
 | `custom_badges` | 0 | badges configuraveis por tema de gamificacao |
 | `user_titles` | 0 | titulos conquistados pelo usuario |
 | `department_rankings` | 0 | ranking por departamento (snapshot) |
-| `bitrix24_tokens` | 0 | credenciais OAuth do Bitrix24 |
-| `bitrix24_sync_mappings` | 0 | mapa de ids Bitrix24 ? Task Gifts |
 | `entity_versions` | 0 | historico de versoes por entidade |
 | `feedback_questions` | 0 | perguntas de feedback |
 | `feedback_evaluations` | 0 | avaliacoes de feedback |
@@ -115,6 +113,8 @@ de integracao e as unicas mencoes a "bitrix" em `src/` sao exemplos em `runbooks
 `WebhookSubscriptionNew.tsx`, `charts.ts` e um comentario em `positionsService.ts`.
 Nenhuma credencial foi gravada (0 linhas).
 
+**Removidas em 2026-12-21 (RB-190).** A migration `20261300700000` apagou as tres tabelas (0 linhas), as colunas `bitrix_task_id`/`bitrix_metadata` de `task_scores` e o trecho de `cleanup_old_security_logs` que limpava `bitrix24_webhook_logs`. No codigo sairam `createBitrixTaskScore`/`getBitrixTaskScore` (`positionsService.ts`), os 5 tipos `Bitrix*` (`charts.ts`) e as 3 tabelas de `integrations/supabase/types.ts`. Nenhum dado foi perdido: 0 linhas. A tarefa externa pontuada agora e do kit `promo-tarefas` (`external_tasks`).
+
 ## O que ficou de fora
 
 Tabelas com funcao servidora e sem tela direta continuam funcionando normalmente:
@@ -124,7 +124,7 @@ Tabelas com funcao servidora e sem tela direta continuam funcionando normalmente
 `engagement_answers` (8 funcoes), `boss_battle_rewards`, `department_war_results`,
 `lightning_quiz_answers`, `card_set_claims`, `climate_question_answers`, `external_tasks`,
 `opinion_supports` e `engagement_action_playbooks`. Logs internos (`api_request_logs`, `push_outbox_health_snapshots`,
-`rate_limit_logs`, `bitrix24_webhook_logs`) nao precisam de tela; o painel que os consome
+`rate_limit_logs`) nao precisam de tela; o painel que os consome
 usa RPC ou view.
 
 ## Funções recuperadas sem chamador (2026-12-13)

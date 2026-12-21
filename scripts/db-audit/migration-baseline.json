@@ -1,12 +1,12 @@
 {
   "aviso": "GERADO por scripts/db-audit/check-migration-drift.mjs --atualizar-baseline. Contagem por chave; deve apenas CAIR.",
-  "gerado_de": "326 arquivos",
+  "gerado_de": "400 arquivos",
   "contagem": {
     "nome_invalido": 0,
     "versao_duplicada": 0,
     "codificacao": 0,
     "nao_idempotente": 1052,
-    "ddl_destrutivo": 37
+    "ddl_destrutivo": 46
   },
   "achados": {
     "nome_invalido": {},
@@ -337,7 +337,10 @@
       "20260806230000_lightning_relampago_rpcs_only.sql :: delete from": 1,
       "20261226195000_reset_senha_consistencia.sql :: delete from": 2,
       "20261227120000_engagement_integridade_e_anon.sql :: drop table": 1,
-      "20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql :: delete from": 5
+      "20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql :: delete from": 5,
+      "20261300700000_fora_bitrix24_kit_assume_tarefas.sql :: drop table": 3,
+      "20261300700000_fora_bitrix24_kit_assume_tarefas.sql :: drop column": 2,
+      "20261300700000_fora_bitrix24_kit_assume_tarefas.sql :: delete from": 4
     }
   }
 }

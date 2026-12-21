@@ -729,3 +729,54 @@ Conteudo preservado nas tags `arquivo/20261227/*` enviadas ao GitHub antes de ap
 e `correcao-teste-945` (804a6410).
 
 `contexto` **nao foi apagada**: e regerada pelo bot a cada push e apagar nao preserva nada.
+
+---
+
+## 2026-12-21 — RB-190: Bitrix24 sai do Task Gifts (código, banco, env)
+
+**Causa.** RB-190 / DEC-15 do manual do ecossistema: o Bitrix24 é substituído por sistemas próprios; só se
+desliga depois que o substituto existe. Neste repo o substituto já estava no ar: o kit `promo-tarefas`
+(`tarefa-eventos` → `aplicar_evento_tarefa` → `external_tasks.external_system` + `tarefa_dono_id`, lido por
+`minhas_tarefas_externas` e pela tela `MinhasTarefas`) e o `zapp-mensagens-canal` para mensagem entre
+sistemas. As edges `bitrix24-oauth`/`bitrix24-api`/`bitrix24-webhook` já tinham saído na PR #54.
+
+**Conferido antes de remover (produção, 2026-12-21).** `bitrix24_tokens` = 0, `bitrix24_sync_mappings` = 0,
+`bitrix24_webhook_logs` = 0, `task_scores` = 0 (nenhuma linha com `bitrix_task_id`/`bitrix_metadata`),
+`external_tasks` = 0, `evento_inbox` = 0. Nada a migrar. As 21 linhas de `position_task_templates` continuam
+válidas (definem o modelo por cargo para o sistema dono emitir `tarefa.criada`).
+
+**O que saiu.**
+- Migration `supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql` (**aplicada em
+  produção** e registrada em `supabase_migrations.schema_migrations` e `_internal.migration_log`):
+  - `DO $$` aborta se alguma `bitrix24_*` tiver linha ou se `task_scores` tiver `bitrix_task_id`/`bitrix_metadata` preenchido;
+  - `ALTER TABLE task_scores DROP COLUMN IF EXISTS bitrix_task_id / bitrix_metadata`;
+  - `COMMENT ON COLUMN task_scores.source` (internal = gestor no Task Gifts; demais = sistema dono);
+  - `DROP TABLE ... CASCADE` em `bitrix24_webhook_logs`, `bitrix24_sync_mappings`, `bitrix24_tokens`;
+  - `cleanup_old_security_logs(p_days_to_keep)` reescrita sem o `DELETE FROM bitrix24_webhook_logs` e sem a chave
+    `bitrix24_webhook_logs_deleted` no retorno; ACL preservada (anon false; authenticated e service_role true).
+- `src/services/positionsService.ts`: campos `bitrix_task_id`/`bitrix_metadata` fora do tipo `TaskScore` e do
+  `createTaskScore`, e remoção da seção `// === BITRIX24 INTEGRATION ===`
+  (`createBitrixTaskScore`/`getBitrixTaskScore`, zero chamadores fora do próprio arquivo).
+- `src/types/charts.ts`: 5 interfaces `Bitrix*` órfãs.
+- `src/integrations/supabase/types.ts`: 3 tabelas `bitrix24_*` e colunas bitrix de `task_scores` (108 linhas).
+- `src/test/tarefasDoCargoTela.test.tsx`: 4 linhas de fixture.
+- Vercel (projeto `task-gifts-v2`): `VITE_BITRIX_WEBHOOK_URL` removida (0 chaves BITRIX restantes, 27 envs).
+- Docs: `docs/estado/06-integracoes.md`, `docs/estado/03-hooks-services-lib.md`,
+  `docs/agentes/regras-dominio.md`, `docs/agentes/vercel-deploy.md`,
+  `docs/pendencias/15-backend-sem-ui.md`, `.claude/prompts/deploy-edge-functions.md`,
+  `INVENTARIO_FUNCIONALIDADES.md`, `ESTADO_ATUAL.md` (nota histórica).
+
+**O que ficou no lugar.** Tarefa externa pontuada = `external_tasks` (kit `promo-tarefas`); mensagem entre
+sistemas = `zapp-mensagens-canal`. Menções restantes a "Bitrix" em `src/` são texto de placeholder, runbook,
+fixture ou comentário (`WebhookSubscriptionNew.tsx:182`, `SecurityRunbook.tsx:48`, `runbooks.ts:89`, teste de
+webhook e fixtures de contrato), não dependência.
+
+**Verificação.** Teste de banco em Postgres descartável
+(`sudo -n bash scripts/db-tests/rodar.sh supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql fora-bitrix24.sql esquema-fora-bitrix24.sql`)
+→ `fora-bitrix24: kit promo-tarefas assume, limpeza preservada` (tarefa interna preservada; colunas e
+tabelas bitrix ausentes; função de limpeza sem menção a bitrix, sem a chave no retorno, apagou 1 linha antiga
+de cada tipo e manteve a recente). Produção conferida depois da migration: `tabelas_bitrix` null,
+`cols_bitrix_task_scores` null, `funcs_bitrix` null, `cleanup_cita_bitrix` false, `cleanup_volta_chave` false,
+privilégios da função preservados, `task_scores` = 0. Typecheck/lint/testes: ver a PR.
+
+**PR:** `claude/fix-fora-bitrix24-kit-211226-0800` — aberta como **regra 8** (DDL em produção), aguardando o dono.

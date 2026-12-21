@@ -408,7 +408,7 @@ Consolidado a partir dos 129 hooks + toda a cadeia de serviços que eles importa
 | `src/utils/formatters.ts` (49L) | ⬛ MORTO_OU_ABANDONADO | **0** | `grep -rn "@/utils/formatters" src/` → 0 resultados | Arquivo inteiro morto: `formatCurrency:8`, `formatNumber:18`, `formatDate:25`, `formatRelativeTime:33`. Duplica `formatNumber/formatDate/formatRelativeTime` que estão vivos dentro de `src/hooks/useI18n.ts:88-121`. |
 | `src/utils/validators.ts` (18L) | ⬛ MORTO_OU_ABANDONADO | **0** | `grep -rn "@/utils/validators" src/` → 0 resultados | `isValidEmail:8` e `isStrongPassword:17` nunca chamados. **Não há validação de força de senha em nenhum ponto do app.** |
 | `src/constants/texts.ts` (60L) | ⬛ MORTO_OU_ABANDONADO | **0** | `grep -rn "@/constants" src/` → 0 resultados | `DASHBOARD_TEXTS:5`, `COMMON_TEXTS:33`, `GAMIFICATION_TEXTS:51` — catálogo de strings criado e nunca adotado; textos ficaram hardcoded nos componentes. |
-| `src/types/charts.ts` (128L) | 🟨 IMPLEMENTADO_PARCIAL | 4 arquivos | `src/pages/BIDashboard.tsx:18`, `src/components/AnalyticsWidget.tsx:7` | 6 dos 13 tipos têm 0 importadores: `BitrixTimemanSettings:42`, `BitrixTimemanReport:50`, `BitrixUnreadCounters:60`, `BitrixChatInfo:67`, `BitrixUserStatus:78`, `ShopPurchaseRow:87`, `ProfileBasic:122`. Os 5 tipos `Bitrix*` sugerem integração Bitrix24 abandonada no front (as edge functions `bitrix24-api`, `bitrix24-oauth`, `bitrix24-webhook` foram removidas na PR #54 — ver `docs/prod-readiness.md`). |
+| `src/types/charts.ts` (128L) | 🟨 IMPLEMENTADO_PARCIAL | 4 arquivos | `src/pages/BIDashboard.tsx:18`, `src/components/AnalyticsWidget.tsx:7` | 2 dos 13 tipos têm 0 importadores: `ShopPurchaseRow:87` e `ProfileBasic:122`. Os 5 tipos `Bitrix*` (e a integração Bitrix24 abandonada no front, edges removidas na PR #54) saíram em 2026-12-21 (RB-190). |
 | `src/types/goals.ts` (101L) | 🟨 IMPLEMENTADO_PARCIAL | 1 | `src/components/goals/GoalCard.tsx:12` importa `Goal`, `KeyResult` | `GoalUpdate:84` não é importado deste módulo — existe um `GoalUpdate` **concorrente** em `src/services/goalsService.ts:38`, que é o realmente usado (`goalsService.ts:261`). Dois tipos com o mesmo nome e definições separadas. |
 | `src/styles/accessibility.css` (134L) | ✅ IMPLEMENTADO_TOTAL | 1 | `src/index.css:2` → `@import './styles/accessibility.css'` | — |
 
@@ -555,12 +555,12 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 | LLM — OpenRouter (`google/gemini-2.5-flash`) | `churnPredictionService.getPredictions()` → Edge `churn-prediction` (`src/services/churnPredictionService.ts:34`) e `aiCourseBuilderService.triggerBuild()` → Edge `ai-course-builder` (`src/services/aiCourseBuilderService.ts:57`) | `https://openrouter.ai/api/v1/chat/completions` (`supabase/functions/churn-prediction/index.ts:176`, `supabase/functions/ai-course-builder/index.ts:130`) | `OPENROUTER_API_KEY` (secret de Edge Function: `churn-prediction/index.ts:49`, `ai-course-builder/index.ts:7`) | ❌ **não** — segredo de servidor, não é `VITE_*`; nenhuma menção no `.env.example` |
 | LLM — mesma gateway, via `fetch` cru | Chamador do `aiCoachService` (fora do lote, mas é o par do serviço): `src/hooks/useAICoach.ts:15,54,133` monta `${VITE_SUPABASE_URL}/functions/v1/ai-coach` com `fetch` direto | idem (via Edge `ai-coach`) | idem | ❌ |
 | Sentry | `src/lib/requestId.ts:19,34,61` (usado indiretamente por `churnPredictionService` e `aiCourseBuilderService` via `invokeEdgeSafe`) | `sentry.io` (DSN em `VITE_SENTRY_DSN`) | `VITE_SENTRY_DSN` | ❌ **ausente do `.env.example`** |
-| Bitrix24 | **nenhum serviço do lote A toca Bitrix** | — | `VITE_BITRIX_WEBHOOK_URL` está em `.env.example:11` mas **`grep -rn "VITE_BITRIX" src` = 0 resultados** | ⚠️ variável declarada e não usada |
+| Bitrix24 | removido (RB-190, 2026-12-21) | — | — | — |
 
 ### Divergências `.env.example` × código (medido)
 
 - Usadas no código e **ausentes** do `.env.example`: `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SENTRY_DSN`, `VITE_APP_VERSION`.
-- Declaradas no `.env.example` e **não usadas** em `src/`: `VITE_SUPABASE_ANON_KEY` (só em `src/test/rls.test.ts:9`), `VITE_BITRIX_WEBHOOK_URL`, `VITE_APP_NAME`, `VITE_APP_ENV`, `VITE_ENABLE_ANALYTICS`, `VITE_ENABLE_DEBUG`.
+- Declaradas no `.env.example` e **não usadas** em `src/`: `VITE_SUPABASE_ANON_KEY` (só em `src/test/rls.test.ts:9`), `VITE_APP_NAME`, `VITE_APP_ENV`, `VITE_ENABLE_ANALYTICS`, `VITE_ENABLE_DEBUG`.
 
 ### Verificação de existência (não confiei na documentação)
 
@@ -815,7 +815,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 | pdiGeneratorService.ts | ✅ | `components/admin/ninebox/BoxDetailView.tsx` → `NineBoxMatrix.tsx` | tab: `development_plans`, `development_plan_actions` | pdiGeneratorService.ts:129,158 | Plano e ações inseridos em duas chamadas sem transação (pdiGeneratorService.ts:128-162): falha na 2ª deixa plano órfão sem ações. Templates hardcoded são de projeto, não stub. |
 | pdiService.ts | ✅ | `hooks/usePDI.ts` → `pages/Pdi.tsx` | tab: `pdi_templates`, `pdi_mentors`, `pdi_checkins`, `development_plan_actions` | pdiService.ts:43,64,82,108 | `getTemplateById` devolve `null` em erro (pdiService.ts:52), e `applyTemplate` traduz isso em "Template not found" (pdiService.ts:96) — mascara falha de rede como dado ausente. |
 | permissionsService.ts | 🟨 | `hooks/usePermissions.ts` → `PermissionsManager.tsx`, `RolePermissionsManager.tsx`, `pages/PermissionsAdmin.tsx` | tab: `permissions`, `roles`, `role_permissions`, `user_roles` | permissionsService.ts:41,53,59,70,86,95-135 | **Autorização computada no cliente**: `checkUserPermission`/`getUserPermissions` montam a decisão no navegador com N+1 (`getRolePermissions` por papel, permissionsService.ts:103-108, 123-132) — só serve como UI hint. `assignRoleToUser`/`removeRoleFromUser` fazem INSERT/DELETE direto em `user_roles` (permissionsService.ts:86,91): escalonamento de privilégio se a RLS não barrar. **Duplicação integral com `rbacService.ts`** (mesmas tabelas, mesmas funções, semânticas divergentes). |
-| positionsService.ts | ✅ | 3 arquivos (hooks/páginas de cargos e tarefas) | tab: `positions`, `position_task_templates`, `user_positions`, `task_scores`, `task_penalties`, `penalty_rules`; rpc: `complete_task_score`, `apply_task_penalty` | positionsService.ts:112,172,234,279,322,358,375 | Pontuação e penalidade passam por RPC (bom). `assignUserPosition` faz UPDATE de `is_primary` + INSERT sem transação (positionsService.ts:249-261). Bloco "BITRIX24 INTEGRATION" (positionsService.ts:451-488) só grava `source:'bitrix24'` e `bitrix_task_id` — **não há chamada HTTP a Bitrix24 nesta camada**. |
+| positionsService.ts | ✅ | 3 arquivos (hooks/páginas de cargos e tarefas) | tab: `positions`, `position_task_templates`, `user_positions`, `task_scores`, `task_penalties`, `penalty_rules`; rpc: `complete_task_score`, `apply_task_penalty` | positionsService.ts:112,172,234,279,322,358,375 | Pontuação e penalidade passam por RPC (bom). `assignUserPosition` faz UPDATE de `is_primary` + INSERT sem transação (positionsService.ts:249-261). O bloco `BITRIX24 INTEGRATION` (positionsService.ts:451-488) foi **removido** em 2026-12-21 (RB-190); nada aqui chama Bitrix24. |
 | predictionMarketService.ts | ✅ | 30 arquivos (o mais consumido do lote) | tab: `prediction_markets`, `prediction_options`, `prediction_stakes`, `prediction_admin_events`; rpc: `place_prediction_stake`, `settle_prediction_market`, `create_prediction_market`, `transition_prediction_market`, `get_prediction_odds_history`, `get_prediction_oracle_aggregates` | predictionMarketService.ts:109,123,140,154,167,189,203,231,258 | Nenhum. Toda a economia é server-side via RPC; conversão explícita de `bigint`/`numeric` string→number (predictionMarketService.ts:263-274). Referência de qualidade do lote. |
 | predictiveFeedbackService.ts | ✅ IMPLEMENTADO_TOTAL (revalidado 2026-12-13) | `pages/PersonalStats.tsx:28` (`predictEngagement`), `components/stats/SinalDeEngajamento.tsx:4` | nenhum I/O (módulo puro) | predictiveFeedbackService.ts:1-127 | O motor determinístico ganhou consumo real: `predictEngagement` alimenta o card de sinal de engajamento em Estatísticas Pessoais. Não é mais órfão. |
 | profilesService.ts | 🟨 | 19 arquivos (`questsService`, `shopService`, `trailsService`, `missionsService`, `salesCampaignsService`, hooks) | tab: `profiles`, `profiles_public`; rpc: `get_my_profile_private` | profilesService.ts:54,64,74,87,98,106,120,129-161 | ~~**Núcleo do problema de economia**: `addXp` e `addCoins` fazem read-modify-write no cliente — duas ações concorrentes perdem XP; e um UPDATE arbitrário de `xp`/`coins` sai do navegador. Fórmula de nível hardcoded `floor(xp/1000)+1`.~~ **Corrigido (medido 2026-12-12):** `addXp` (`:204-245`) e `addCoins` (`:248-257`) chamam `supabase.rpc("add_xp")`/`("add_coins")` — crédito, bônus de combo, nível e idempotência por evento são do servidor (`20261232060000_combo_e_kudos_tudo_no_servidor.sql:156`, `20261230000000_economia_valor_no_servidor.sql:317`); a RPC devolve `amount`/`already`/`level` e o cliente não recalcula. O `floor(xp/1000)+1` e o TODO de XP decay não existem mais no arquivo. Continua valendo `getById` engolir erro e devolver `null` (`:64-70`), o que ainda produz "Perfil não encontrado" em falha de rede — só que agora dentro de `addXp`. |
@@ -869,11 +869,7 @@ Domínio único de saída em runtime: **`https://eidsaqymojyuhprobfpn.supabase.c
 importado por `src/lib/requestId.ts:19` e acionado em toda invocação de edge
 (`requestId.ts:33-40, 47-60`); nenhuma variável `VITE_SENTRY_DSN` existe em `.env.example` nem em `.env`.
 
-**Bitrix24**: `.env.example:11` declara `VITE_BITRIX_WEBHOOK_URL=https://promobrindes.bitrix24.com.br/rest/1/seu-webhook/`,
-mas **essa variável não existe em `.env`** e **nenhum arquivo deste lote a lê**. `positionsService.ts:451-488`
-apenas persiste `bitrix_task_id`/`source:'bitrix24'` em `task_scores`; a integração HTTP real
-estava nas edge functions `bitrix24-api` / `bitrix24-oauth` / `bitrix24-webhook`, **removidas na PR #54**
-(sem autenticação). Essas duas funções de `positionsService.ts` continuam órfãs e sem depender delas.
+**Bitrix24** (removido em 2026-12-21, RB-190): `VITE_BITRIX_WEBHOOK_URL` saiu da Vercel (e não existe no `.env.example` atual); `positionsService.ts` não tem mais o bloco Bitrix; `task_scores` não tem mais `bitrix_task_id`/`bitrix_metadata`. A tarefa externa pontuada é do kit `promo-tarefas`.
 
 ---
 
@@ -1252,9 +1248,6 @@ ambas computando autorização no cliente com N+1.
 22. `bingo_boards`
 23. `bingo_cards`
 24. `bingo_marks`
-25. `bitrix24_sync_mappings`
-26. `bitrix24_tokens`
-27. `bitrix24_webhook_logs`
 28. `blocked_ips`
 29. `board_moves`
 30. `board_player_states`

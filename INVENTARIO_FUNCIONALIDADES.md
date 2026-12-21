@@ -7,6 +7,8 @@
 > risco de segurança — sem autenticação). Não existem mais em `supabase/functions/`; não as
 > reconstrua achando que é trabalho parcial pendente. Ver `docs/prod-readiness.md` e
 > `docs/agentes/edge-functions.md` (inventário vivo).
+>
+> **2026-12-21 (RB-190):** o resíduo de código e schema do Bitrix24 que ainda existia neste repo também foi removido (migration `20261300700000`, ver `docs/pendencias/_ordem.md`). As menções a Bitrix24 abaixo são históricas.
 
 ---
 
