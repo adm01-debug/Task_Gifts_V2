@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "99426dfc18f952af6a8dd806f4785a36cf9c381b",
+  "commit": "c028665a0166fcd825fc832c23b0fc05639dddbe",
   "branch": "main",
-  "data_commit": "2026-12-21T17:31:06-03:00",
+  "data_commit": "2026-12-21T18:29:19-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c028665",
+    "data": "2026-12-21",
+    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#954)"
+   },
    {
     "sha": "99426df",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "c36344a",
     "data": "2026-12-16",
     "assunto": "chore(ci): lista de pendentes reflete colaboradores_sem_conta ja no banco (#930)"
-   },
-   {
-    "sha": "258dc11",
-    "data": "2026-12-16",
-    "assunto": "fix(zapp): aviso sem registro não é enviado e migration nasce sem pessoas (#926)"
    }
   ],
-  "arquivos_mudados_7d": 128,
+  "arquivos_mudados_7d": 131,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -246,16 +246,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/estado/01-paginas-e-rotas.md",
     "mudancas": 9
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 8
+    "arquivo": "package.json",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/estado/07-infra-ci-testes.md",
@@ -264,6 +260,10 @@
    {
     "arquivo": "supabase/functions/trail-recommendations/index.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/pendencias/15-backend-sem-ui.md",
@@ -301,16 +301,16 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 298
+    "commits": 299
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 2
+    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2415,
+  "arquivos_total": 2418,
   "arquivos_codigo": 1841,
   "linhas_codigo": 326008,
   "rotas": 95,
@@ -327,7 +327,7 @@
   "testes": 630,
   "workflows": 7,
   "scripts": 57,
-  "docs_md": 82
+  "docs_md": 83
  },
  "por_pasta": {
   "eslint.config.js": {

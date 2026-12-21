@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "99426dfc18f952af6a8dd806f4785a36cf9c381b",
+  "sha": "c028665a0166fcd825fc832c23b0fc05639dddbe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-21 21:15 UTC",
-  "files_total": 2430,
-  "code_files": 2284,
-  "code_lines": 387750
+  "generated_at": "2026-12-21 22:26 UTC",
+  "files_total": 2433,
+  "code_files": 2286,
+  "code_lines": 387770
  },
  "version": "1.3.2",
- "facts_hash": "fb1438e855d25df3",
+ "facts_hash": "6c685d9838093d31",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 942,
    ".tsx": 869,
-   ".sql": 437,
+   ".sql": 439,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -62009,6 +62009,20 @@
    "file_list": [
     ".storybook/main.ts",
     ".storybook/preview.ts"
+   ]
+  },
+  {
+   "module": "docs",
+   "files": 2,
+   "lines": 20,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "docs/resgate-bd-docker/bc52c50e0ad5.sql",
+    "docs/resgate-bd-docker/c87c60e1ccac.sql"
    ]
   },
   {
@@ -162062,6 +162076,14 @@
     "default preview"
    ]
   },
+  "docs/resgate-bd-docker/bc52c50e0ad5.sql": {
+   "path": "docs/resgate-bd-docker/bc52c50e0ad5.sql",
+   "lines": 9
+  },
+  "docs/resgate-bd-docker/c87c60e1ccac.sql": {
+   "path": "docs/resgate-bd-docker/c87c60e1ccac.sql",
+   "lines": 11
+  },
   "public/push-handlers.js": {
    "path": "public/push-handlers.js",
    "lines": 42,
@@ -214152,10 +214174,21 @@
   }
  },
  "git": {
-  "sha": "99426dfc18f952af6a8dd806f4785a36cf9c381b",
+  "sha": "c028665a0166fcd825fc832c23b0fc05639dddbe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c028665",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#954)",
+    "files": [
+     "docs/resgate-bd-docker/README.md",
+     "docs/resgate-bd-docker/bc52c50e0ad5.sql",
+     "docs/resgate-bd-docker/c87c60e1ccac.sql"
+    ]
+   },
    {
     "sha": "99426df",
     "date": "2026-12-21",
@@ -214485,26 +214518,16 @@
      "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
      "supabase/migrations/20261298000000_cron_do_aviso_com_timeout_declarado.sql"
     ]
-   },
-   {
-    "sha": "7c2cbe2",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(zapp): entrega do aviso deixa de ficar presa em falha e de usar slug congelado (#925)",
-    "files": [
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    12
+    11
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    12
+    11
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -214529,6 +214552,18 @@
    [
     "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
     2
+   ],
+   [
+    "docs/resgate-bd-docker/README.md",
+    1
+   ],
+   [
+    "docs/resgate-bd-docker/bc52c50e0ad5.sql",
+    1
+   ],
+   [
+    "docs/resgate-bd-docker/c87c60e1ccac.sql",
+    1
    ],
    [
     ".gitignore",
@@ -214564,18 +214599,6 @@
    ],
    [
     "docs/agentes/regras-dominio.md",
-    1
-   ],
-   [
-    "docs/agentes/vercel-deploy.md",
-    1
-   ],
-   [
-    "docs/estado/03-hooks-services-lib.md",
-    1
-   ],
-   [
-    "docs/estado/06-integracoes.md",
     1
    ]
   ]

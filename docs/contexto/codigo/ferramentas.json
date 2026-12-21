@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (1809)",
-   "SQL (437)",
-   "Markdown (82)",
+   "SQL (439)",
+   "Markdown (83)",
    "JavaScript (28)",
    "JSON (18)",
    "YAML (9)",
@@ -503,6 +503,10 @@
   {
    "pasta": "docs/planos",
    "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/resgate-bd-docker",
+   "arquivos_md": 1
   }
  ],
  "changelog_topo": null,
