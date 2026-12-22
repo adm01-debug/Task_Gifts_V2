@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5665fcc7cd2014527ba5f75698330b3f019e0673` (2026-12-22T13:07:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `aea5fa4efeaa09b6c7e666d8a14191f0339f8874` (2026-12-22T19:07:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1809), SQL (439), Markdown (84), JavaScript (28), JSON (18), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1809), SQL (439), Markdown (85), JavaScript (28), JSON (18), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2420 |
+| arquivos_total | 2421 |
 | arquivos_codigo | 1841 |
 | linhas_codigo | 326008 |
 | rotas | 95 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 630 |
 | workflows | 8 |
 | scripts | 57 |
-| docs_md | 84 |
+| docs_md | 85 |
 
 ## Onde ficam as coisas
 - telas: src/pages (84), src/components (2)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (34), scripts/ci (7), scripts/db-audit (4)
-- docs: (raiz) (15), docs (7), .github (1)
+- docs: (raiz) (15), docs (8), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -312,13 +312,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15741 nós · 40916 arestas · 1141 comunidades · grafo do commit `5665fcc7`
-- comunidades maiores: lucide-react (381), button.tsx (348), react (212), vitest (188), Checkins.tsx (173), @testing-library/react (165), date-fns (153), client.ts (146), react-router-dom (145), cn (125), App.tsx (123), mobile/index.ts (122)
+- 15746 nós · 40920 arestas · 1147 comunidades · grafo do commit `aea5fa4e`
+- comunidades maiores: card.tsx (356), react (344), cn (296), badge.tsx (291), sonner (255), @tanstack/react-query (224), vitest (204), react-router-dom (130), mobile/index.ts (114), GlobalSearch.tsx (111), Mentoria.tsx (111), contracts/index.ts (104)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (66)
+- docs/estado/02-componentes.md (65)
 - docs/estado/03-hooks-services-lib.md (51)
 - docs/pendencias/_ordem.md (37)
 - docs/estado/09-validacao-e-errata.md (26)
@@ -330,8 +330,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/06-integracoes.md (12)
 - docs/estado/05-edge-functions.md (10)
 - docs/estado/08-migrations.md (10)
-- package.json (9)
-- docs/estado/01-paginas-e-rotas.md (8)
+- package.json (10)
+- bun.lock (8)
 - supabase/functions/trail-recommendations/index.ts (8)
 
 ## Workflows
@@ -400,6 +400,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `audit_report.md` — 📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema (81 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Task_Gifts_V2 (81 linhas)
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
+- `docs/fora-bitrix-textos-residuais.md` — Bitrix24 nos textos da interface (fechamento do RB-190) (35 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (99 linhas)
 - `docs/plano-dados-reais-colaboradores.md` — Trocar a massa de teste pelos colaboradores reais (36 linhas)
 - `docs/porta-canal.md` — Porta `zapp-mensagens-canal` (25 linhas)
@@ -409,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-22 `aea5fa4` chore(bitrix): remove o Bitrix24 dos textos de runbook e de webhook (#962)
 - 2026-12-22 `5665fcc` ci(contexto): limpa sobras da branch contexto antes de publicar (#959)
 - 2026-12-22 `a88fa0d` docs(zapp): plano para trocar a massa sintetica pelos colaboradores reais (#958)
 - 2026-12-22 `8ab2ddd` docs(zapp): registra grupos financeiro e rh e a causa do list 500 (#957)
@@ -423,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `abe4c68` chore(pendencias): auditoria das branches restantes de dezembro e limpeza do arquivo morto (#947)
 - 2026-12-17 `07e1ec2` docs(pendencias): registra a regra de pontuacao duplicada e o fechamento das funcoes antigas do kit (#946)
 - 2026-12-17 `9b6409c` feat(minhas-tarefas): tarefas do kit promo-tarefas na tela, com entrega (#945)
-- 2026-12-17 `b008558` chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

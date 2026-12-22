@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1809)",
    "SQL (439)",
-   "Markdown (84)",
+   "Markdown (85)",
    "JavaScript (28)",
    "JSON (18)",
    "YAML (10)",
@@ -481,6 +481,11 @@
    "arquivo": "docs/auditoria-rpc-2811.md",
    "titulo": "Auditoria das RPCs do front contra o banco vivo",
    "linhas": 82
+  },
+  {
+   "arquivo": "docs/fora-bitrix-textos-residuais.md",
+   "titulo": "Bitrix24 nos textos da interface (fechamento do RB-190)",
+   "linhas": 35
   },
   {
    "arquivo": "docs/incidente-migrate-helper.md",

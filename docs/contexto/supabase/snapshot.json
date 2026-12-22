@@ -383,9 +383,9 @@
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1797878122272,
+        "updated_at": 1797977279712,
         "verify_jwt": "[REDACTED]",
-        "version": 130
+        "version": 131
       },
       {
         "created_at": 1795376894026,

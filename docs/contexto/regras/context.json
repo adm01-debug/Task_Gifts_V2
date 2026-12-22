@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "5665fcc7cd2014527ba5f75698330b3f019e0673",
+  "sha": "aea5fa4efeaa09b6c7e666d8a14191f0339f8874",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-22 16:09 UTC",
-  "files_total": 2435,
+  "generated_at": "2026-12-22 22:07 UTC",
+  "files_total": 2436,
   "code_files": 2286,
   "code_lines": 387770
  },
@@ -214187,10 +214187,25 @@
   }
  },
  "git": {
-  "sha": "5665fcc7cd2014527ba5f75698330b3f019e0673",
+  "sha": "aea5fa4efeaa09b6c7e666d8a14191f0339f8874",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "aea5fa4",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(bitrix): remove o Bitrix24 dos textos de runbook e de webhook (#962)",
+    "files": [
+     "bun.lock",
+     "docs/fora-bitrix-textos-residuais.md",
+     "package.json",
+     "src/lib/runbooks.ts",
+     "src/pages/SecurityRunbook.tsx",
+     "src/pages/WebhookSubscriptionNew.tsx",
+     "src/test/webhookNovaAssinaturaDescarte.test.tsx"
+    ]
+   },
    {
     "sha": "5665fcc",
     "date": "2026-12-22",
@@ -214515,27 +214530,16 @@
     "files": [
      "scripts/db-audit/migration-pendentes.json"
     ]
-   },
-   {
-    "sha": "258dc11",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(zapp): aviso sem registro não é enviado e migration nasce sem pessoas (#926)",
-    "files": [
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts",
-     "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    9
+    8
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    9
+    8
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -214552,6 +214556,34 @@
    [
     "scripts/db-audit/migration-pendentes.json",
     2
+   ],
+   [
+    "bun.lock",
+    1
+   ],
+   [
+    "docs/fora-bitrix-textos-residuais.md",
+    1
+   ],
+   [
+    "package.json",
+    1
+   ],
+   [
+    "src/lib/runbooks.ts",
+    1
+   ],
+   [
+    "src/pages/SecurityRunbook.tsx",
+    1
+   ],
+   [
+    "src/pages/WebhookSubscriptionNew.tsx",
+    1
+   ],
+   [
+    "src/test/webhookNovaAssinaturaDescarte.test.tsx",
+    1
    ],
    [
     ".github/workflows/contexto.yml",
@@ -214579,34 +214611,6 @@
    ],
    [
     ".gitignore",
-    1
-   ],
-   [
-    "docs/agentes/mapa-repo.md",
-    1
-   ],
-   [
-    "graphify-out/GRAPH_REPORT.md",
-    1
-   ],
-   [
-    "graphify-out/manifest.json",
-    1
-   ],
-   [
-    "scripts/graphify/README.md",
-    1
-   ],
-   [
-    ".claude/prompts/deploy-edge-functions.md",
-    1
-   ],
-   [
-    "ESTADO_ATUAL.md",
-    1
-   ],
-   [
-    "INVENTARIO_FUNCIONALIDADES.md",
     1
    ]
   ]
