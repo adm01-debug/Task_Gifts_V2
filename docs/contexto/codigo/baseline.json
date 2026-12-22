@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "084b2aa602627fccde76d2146b35b89dbb171d14",
+  "commit": "8ab2ddd2b8da8039ac540d36bdb072f7c50756a5",
   "branch": "main",
-  "data_commit": "2026-12-22T06:40:24-03:00",
+  "data_commit": "2026-12-22T07:57:19-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8ab2ddd",
+    "data": "2026-12-22",
+    "assunto": "docs(zapp): registra grupos financeiro e rh e a causa do list 500 (#957)"
+   },
    {
     "sha": "084b2aa",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "a682942",
     "data": "2026-12-16",
     "assunto": "infra(banco): ledger das migrations aplicadas a mao vira objeto declarado (#932)"
-   },
-   {
-    "sha": "4010c2c",
-    "data": "2026-12-16",
-    "assunto": "fix(banco): fecha para anon as duas funcoes do aviso que nasceram abertas (#931)"
    }
   ],
-  "arquivos_mudados_7d": 121,
+  "arquivos_mudados_7d": 119,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -254,15 +254,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/estado/07-infra-ci-testes.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/trail-recommendations/index.ts",
     "mudancas": 8
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/estado/07-infra-ci-testes.md",
     "mudancas": 7
    },
    {

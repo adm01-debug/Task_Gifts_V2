@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `084b2aa602627fccde76d2146b35b89dbb171d14` (2026-12-22T06:40:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8ab2ddd2b8da8039ac540d36bdb072f7c50756a5` (2026-12-22T07:57:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15735 nós · 40909 arestas · 1140 comunidades · grafo do commit `084b2aa6`
-- comunidades maiores: lucide-react (414), button.tsx (336), react (227), cn (189), vitest (187), useProfiles.ts (161), client.ts (154), empty-state.tsx (147), MobileDrawer.tsx (136), Mentoria.tsx (125), App.tsx (112), contracts/index.ts (104)
+- 15736 nós · 40911 arestas · 1137 comunidades · grafo do commit `8ab2ddd2`
+- comunidades maiores: button.tsx (367), cn (311), react (244), CardHeader (237), badge.tsx (222), lucide-react (221), vitest (198), @testing-library/react (176), useAuth (142), MobileDrawer.tsx (128), client.ts (116), @tanstack/react-query (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -332,7 +332,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/08-migrations.md (10)
 - docs/estado/01-paginas-e-rotas.md (9)
 - package.json (9)
-- docs/estado/07-infra-ci-testes.md (8)
+- supabase/functions/trail-recommendations/index.ts (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -403,11 +403,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (99 linhas)
 - `docs/porta-canal.md` — Porta `zapp-mensagens-canal` (25 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
-- `docs/zapp-aviso-colaboradores.md` — Aviso aos colaboradores pelo Zapp Web V2 (130 linhas)
+- `docs/zapp-aviso-colaboradores.md` — Aviso aos colaboradores pelo Zapp Web V2 (148 linhas)
 - subpastas de docs/: docs/pendencias (22), docs/estado (12), docs/agentes (8), docs/ux (3), docs/contexto (2), docs/planos (2), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-22 `8ab2ddd` docs(zapp): registra grupos financeiro e rh e a causa do list 500 (#957)
 - 2026-12-22 `084b2aa` infra: regera o grafo do Graphify todo dia e entrega por PR (#956)
 - 2026-12-21 `c028665` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#954)
 - 2026-12-21 `99426df` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#955)
@@ -422,7 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `b008558` chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)
 - 2026-12-16 `9024e9f` fix(aviso): destinatario quebrado para de ocupar o lote do cron (#943)
 - 2026-12-16 `11807d9` fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)
-- 2026-12-16 `c645cde` fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

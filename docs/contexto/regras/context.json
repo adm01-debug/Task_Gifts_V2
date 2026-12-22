@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "084b2aa602627fccde76d2146b35b89dbb171d14",
+  "sha": "8ab2ddd2b8da8039ac540d36bdb072f7c50756a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-22 09:52 UTC",
+  "generated_at": "2026-12-22 11:25 UTC",
   "files_total": 2434,
   "code_files": 2286,
   "code_lines": 387770
@@ -214187,10 +214187,19 @@
   }
  },
  "git": {
-  "sha": "084b2aa602627fccde76d2146b35b89dbb171d14",
+  "sha": "8ab2ddd2b8da8039ac540d36bdb072f7c50756a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8ab2ddd",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(zapp): registra grupos financeiro e rh e a causa do list 500 (#957)",
+    "files": [
+     "docs/zapp-aviso-colaboradores.md"
+    ]
+   },
    {
     "sha": "084b2aa",
     "date": "2026-12-22",
@@ -214518,13 +214527,6 @@
      "supabase/functions/zapp-mensagens/index.ts",
      "supabase/functions/zapp-mensagens/index_test.ts"
     ]
-   },
-   {
-    "sha": "3e6ae68",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -214543,6 +214545,10 @@
    [
     "src/integrations/supabase/types.ts",
     3
+   ],
+   [
+    "docs/zapp-aviso-colaboradores.md",
+    2
    ],
    [
     "scripts/db-audit/migration-pendentes.json",
@@ -214602,10 +214608,6 @@
    ],
    [
     "docs/agentes/vercel-deploy.md",
-    1
-   ],
-   [
-    "docs/estado/03-hooks-services-lib.md",
     1
    ]
   ]
