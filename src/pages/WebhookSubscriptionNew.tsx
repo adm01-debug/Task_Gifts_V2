@@ -179,7 +179,7 @@ export default function WebhookSubscriptionNew() {
         <CardContent className="space-y-4">
           <div>
             <Label htmlFor="name">Nome</Label>
-            <Input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex.: Bitrix24 · Produção" />
+            <Input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex.: Zapp · Produção" />
           </div>
           <div>
             <Label htmlFor="url">URL de destino</Label>
