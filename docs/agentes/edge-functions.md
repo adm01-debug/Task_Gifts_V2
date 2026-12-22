@@ -49,7 +49,7 @@ camadas, nesta ordem:
 - **Notificação (Web Push):** `send-campaign-push`, `push-device-revoked` (JWT), `push-outbox-dispatcher`
   (segredo interno, chamada pelo `pg_cron`), `push-public-key` (pública, `verify_jwt=false`); secrets
   `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`; `RESEND_API_KEY` só em `detect-new-device`.
-- **IA (OpenRouter, secret `OPENROUTER_API_KEY`):** `ai-coach`, `ai-course-builder`,
+- **IA (DeepSeek, secret `DEEPSEEK_API_KEY`):** `ai-coach`, `ai-course-builder`,
   `generate-quiz-questions`, `trail-recommendations`, `churn-prediction`, `reward-approval-review`.
 - **Integração externa:** `webhook-dispatcher` (service role; entrega assinada por HMAC aos assinantes de
   `webhook_subscriptions`; contrato versionado v1/v2 — ver abaixo).

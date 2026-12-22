@@ -86,10 +86,10 @@ serve(async (req) => {
 
     // Content context built from trail and modules
 
-    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
-        if (!OPENROUTER_API_KEY) {
+    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+        if (!DEEPSEEK_API_KEY) {
       return new Response(
-            JSON.stringify({ error: 'OPENROUTER_API_KEY not configured' }),
+            JSON.stringify({ error: 'DEEPSEEK_API_KEY not configured' }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -133,14 +133,15 @@ Retorne APENAS um JSON válido no seguinte formato:
   ]
 }`;
 
-    const response = await fetchComMetrica('https://openrouter.ai/api/v1/chat/completions', {
+    const response = await fetchComMetrica('https://api.deepseek.com/chat/completions', {
       method: 'POST',
       headers: {
-            'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
+            'Authorization': `Bearer ${DEEPSEEK_API_KEY}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash-lite',
+        model: 'deepseek-flash',
+        thinking: { type: 'disabled' },
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt }

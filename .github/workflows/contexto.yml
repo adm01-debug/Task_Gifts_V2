@@ -437,6 +437,15 @@ jobs:
           { "ignoreCommand": "exit 0", "git": { "deploymentEnabled": { "contexto": false } } }
           EOF
           cd "$PUB"
+          # A branch e gerada: fora de docs/contexto/ so ficam CLAUDE.md/AGENTS.md, o README e o vercel.json
+          # escritos acima. Qualquer outra sobra (.env do CLI da Vercel, dist/, coverage/, deno.lock) e
+          # apagada aqui, senao um push antigo a mantem para sempre e ela reaparece a cada regeracao.
+          git ls-files -z | while IFS= read -r -d '' path; do
+            case "$path" in
+              "$CONTEXTO_DIR"/*|CLAUDE.md|AGENTS.md|README.md|vercel.json) ;;
+              *) rm -f -- "$path" ;;
+            esac
+          done
           git config user.name 'contexto[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A

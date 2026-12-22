@@ -53,9 +53,9 @@ serve(async (req) => {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 403 });
     }
 
-    const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY');
-        if (!OPENROUTER_API_KEY) {
-          throw new Error('OPENROUTER_API_KEY is not configured');
+    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
+        if (!DEEPSEEK_API_KEY) {
+          throw new Error('DEEPSEEK_API_KEY is not configured');
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -180,14 +180,15 @@ ${JSON.stringify(userMetrics, null, 2)}
 
 Retorne apenas colaboradores com risco médio ou alto no formato JSON.`;
 
-    const aiResponse = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
+    const aiResponse = await fetchComMetrica("https://api.deepseek.com/chat/completions", {
       method: "POST",
       headers: {
-            Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash-lite",
+        model: "deepseek-flash",
+        thinking: { type: "disabled" },
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt }
@@ -258,7 +259,7 @@ Retorne apenas colaboradores com risco médio ou alto no formato JSON.`;
         });
       }
       if (aiResponse.status === 402) {
-        return new Response(JSON.stringify({ error: "Payment required, please add funds to your OpenRouter account." }), {
+        return new Response(JSON.stringify({ error: "Payment required, please add funds to your DeepSeek account." }), {
           status: 402,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });

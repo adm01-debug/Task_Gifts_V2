@@ -509,3 +509,21 @@ resultado afirmado sem execução; trabalho em branch própria.
 (`.ts`, `.tsx`, `.sql`, `.js`, `.css`) em `src/`, `supabase/`, `scripts/` e `tests/`, base do
 dimensionamento. *828 unidades* = os 934 arquivos dos escopos dos lotes, menos 106 por agrupamento e
 leitura em altitude. Os percentuais da tabela de contagem são **% de unidades**, não de arquivos.
+
+---
+
+## Atualização 2026-12-21 — RB-190: Bitrix24 removido do Task Gifts
+
+O resíduo órfão de Bitrix24 registrado neste documento e em `docs/estado/` foi removido após conferir que o
+substituto próprio já existia (kit `promo-tarefas`: `tarefa-eventos` → `aplicar_evento_tarefa` → `external_tasks`,
+e `zapp-mensagens-canal` para mensagem entre sistemas) e que todas as tabelas/colunas envolvidas tinham 0 linhas:
+
+- migration `supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql` aplicada em produção:
+  DROP de `bitrix24_tokens`, `bitrix24_sync_mappings`, `bitrix24_webhook_logs`, colunas
+  `task_scores.bitrix_task_id`/`bitrix_metadata`, e `cleanup_old_security_logs` sem o trecho de bitrix;
+- removidos `createBitrixTaskScore`/`getBitrixTaskScore` (`src/services/positionsService.ts`) e os 5 tipos
+  `Bitrix*` (`src/types/charts.ts`), além das entradas correspondentes em `src/integrations/supabase/types.ts`;
+- `VITE_BITRIX_WEBHOOK_URL` removida da Vercel.
+
+O restante deste documento permanece como retrato da auditoria de 2026-12-13. Registro completo em
+`docs/pendencias/_ordem.md` (seção RB-190).
