@@ -8,7 +8,7 @@
    "Markdown (83)",
    "JavaScript (28)",
    "JSON (18)",
-   "YAML (9)",
+   "YAML (10)",
    "Shell (6)",
    "Python (5)"
   ],
@@ -350,6 +350,30 @@
    "actions": [
     "actions/checkout",
     "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/graphify-diario.yml",
+   "nome": "Grafo do Graphify (diario)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "17 6 * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "regerar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout"
    ]
   }
  ],

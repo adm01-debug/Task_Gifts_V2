@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c028665a0166fcd825fc832c23b0fc05639dddbe` (2026-12-21T18:29:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `084b2aa602627fccde76d2146b35b89dbb171d14` (2026-12-22T06:40:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1809), SQL (439), Markdown (83), JavaScript (28), JSON (18), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1809), SQL (439), Markdown (83), JavaScript (28), JSON (18), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2418 |
+| arquivos_total | 2419 |
 | arquivos_codigo | 1841 |
 | linhas_codigo | 326008 |
 | rotas | 95 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 400 |
 | cron_jobs | 46 |
 | testes | 630 |
-| workflows | 7 |
+| workflows | 8 |
 | scripts | 57 |
 | docs_md | 83 |
 
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15735 nós · 40909 arestas · 1140 comunidades · grafo do commit `c028665a`
+- 15735 nós · 40909 arestas · 1140 comunidades · grafo do commit `084b2aa6`
 - comunidades maiores: lucide-react (414), button.tsx (336), react (227), cn (189), vitest (187), useProfiles.ts (161), client.ts (154), empty-state.tsx (147), MobileDrawer.tsx (136), Mentoria.tsx (125), App.tsx (112), contracts/index.ts (104)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -342,6 +342,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `deno.yml` — Edge Functions (Deno) (pull_request, push, workflow_dispatch)
 - `dependency-review.yml` — Dependency Review (pull_request)
 - `deploy-edge-functions.yml` — Deploy Edge Functions (workflow_dispatch, workflow_run)
+- `graphify-diario.yml` — Grafo do Graphify (diario) (schedule, workflow_dispatch; cron 17 6 * * *)
 
 ## Scripts npm
 - `maintenance:doctor`: `sh scripts/maintenance/run.sh doctor --root .`
@@ -407,6 +408,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-22 `084b2aa` infra: regera o grafo do Graphify todo dia e entrega por PR (#956)
 - 2026-12-21 `c028665` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#954)
 - 2026-12-21 `99426df` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#955)
 - 2026-12-21 `da154ef` fix(bitrix): remove residuo do Bitrix24 no codigo, banco e docs (RB-190) (#949)
@@ -421,7 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `9024e9f` fix(aviso): destinatario quebrado para de ocupar o lote do cron (#943)
 - 2026-12-16 `11807d9` fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)
 - 2026-12-16 `c645cde` fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)
-- 2026-12-16 `b938b84` fix(desafios): tela nao fica vazia quando ja existe desafio vivo (#940)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

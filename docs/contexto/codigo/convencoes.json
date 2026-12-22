@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra: regera o grafo do Graphify todo dia e entrega por PR (#956)",
    "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#954)",
    "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#955)",
    "fix(bitrix): remove residuo do Bitrix24 no codigo, banco e docs (RB-190) (#949)",
-   "docs(zapp): atualiza aviso aos colaboradores para a v45 e bloqueios reais (#953)",
-   "feat(ia): funções de IA passam a usar o DeepSeek Flash (#952)"
+   "docs(zapp): atualiza aviso aos colaboradores para a v45 e bloqueios reais (#953)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

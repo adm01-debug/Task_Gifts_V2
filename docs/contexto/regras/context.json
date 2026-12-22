@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c028665a0166fcd825fc832c23b0fc05639dddbe",
+  "sha": "084b2aa602627fccde76d2146b35b89dbb171d14",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-21 22:26 UTC",
-  "files_total": 2433,
+  "generated_at": "2026-12-22 09:52 UTC",
+  "files_total": 2434,
   "code_files": 2286,
   "code_lines": 387770
  },
  "version": "1.3.2",
- "facts_hash": "6c685d9838093d31",
+ "facts_hash": "5de26e51dd1864c8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -197,6 +197,14 @@
     "file": ".github/workflows/deploy-edge-functions.yml",
     "name": "Deploy Edge Functions",
     "triggers": [
+     "workflow_dispatch"
+    ]
+   },
+   {
+    "file": ".github/workflows/graphify-diario.yml",
+    "name": "Grafo do Graphify (diario)",
+    "triggers": [
+     "schedule",
      "workflow_dispatch"
     ]
    }
@@ -59468,6 +59476,11 @@
     "kind": "GitHub Actions cron",
     "detail": "3 * * * *",
     "file": ".github/workflows/contexto.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
+    "detail": "17 6 * * *",
+    "file": ".github/workflows/graphify-diario.yml"
    }
   ],
   "components_count": 516,
@@ -214174,10 +214187,19 @@
   }
  },
  "git": {
-  "sha": "c028665a0166fcd825fc832c23b0fc05639dddbe",
+  "sha": "084b2aa602627fccde76d2146b35b89dbb171d14",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "084b2aa",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "infra: regera o grafo do Graphify todo dia e entrega por PR (#956)",
+    "files": [
+     ".github/workflows/graphify-diario.yml"
+    ]
+   },
    {
     "sha": "c028665",
     "date": "2026-12-21",
@@ -214503,31 +214525,16 @@
     "author": "adm01-debug",
     "subject": "chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)",
     "files": []
-   },
-   {
-    "sha": "30362e3",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(zapp): aviso chega ao colaborador do DP sem conta, cron deixa de morrer em 5 s (#924)",
-    "files": [
-     "scripts/db-audit/migration-pendentes.json",
-     "src/components/admin/MensagensColaboradores.tsx",
-     "src/services/zappMensagensService.ts",
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts",
-     "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
-     "supabase/migrations/20261298000000_cron_do_aviso_com_timeout_declarado.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    11
+    10
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    11
+    10
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -214539,19 +214546,11 @@
    ],
    [
     "scripts/db-audit/migration-pendentes.json",
-    3
-   ],
-   [
-    "src/components/admin/MensagensColaboradores.tsx",
     2
    ],
    [
-    "src/services/zappMensagensService.ts",
-    2
-   ],
-   [
-    "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
-    2
+    ".github/workflows/graphify-diario.yml",
+    1
    ],
    [
     "docs/resgate-bd-docker/README.md",
@@ -214599,6 +214598,14 @@
    ],
    [
     "docs/agentes/regras-dominio.md",
+    1
+   ],
+   [
+    "docs/agentes/vercel-deploy.md",
+    1
+   ],
+   [
+    "docs/estado/03-hooks-services-lib.md",
     1
    ]
   ]
