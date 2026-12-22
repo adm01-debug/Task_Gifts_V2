@@ -100,30 +100,48 @@ A edge nao cadastra mais ninguem no Zapp. O destino e decidido nesta ordem:
 4. Telefone de `profiles.phone` nunca e usado: ele nao esta no espelho do Zapp e volta
    `telefone_nao_aceito`.
 
-## Os bloqueios que restam (medidos em 21/12/2026)
+## Os bloqueios que restam (medidos em 21 e 22/12/2026)
 
-1. **Escrita administrativa da porta e do Departamento Pessoal.** `adminGate` do
-   `external-send-message` (Zapp, `ee14dea66e1`) recusa `upsert_group`/`sync_collaborators` para a
-   chave do projeto `promo_gifts` (403); so `departamento_pessoal` ou a chave legada passam. Um
-   grupo cadastrado so no Gifts nao existe para a porta do Zapp. Pedido de cadastro ja registrado
-   no mural.
-2. **Espelho do Zapp sem telefone.** `external_collaborators` do projeto `promo_gifts`: 8 linhas,
+1. **Espelho do Zapp sem telefone.** `external_collaborators` do projeto `promo_gifts`: 8 linhas,
    **todas com `phone_e164` e `wa_jid` nulos**. O individual so existe com o espelho preenchido
    pelo DP. Enquanto isso, a entrega possivel e pelo grupo do departamento.
-3. **`action:"list"` da porta devolve 500**, o que mantem `diagnosticar` em `ok:false` (Peca 2).
-4. **4 dos 8 departamentos sem grupo de trabalho ativo** no Gifts (`zapp_grupos_trabalho`):
-   Comercial, Marketing, Operacoes e Tecnologia tem grupo; **Administrativo, Financeiro,
-   Producao e Recursos Humanos nao tem**. Dos 12 colaboradores em `colaboradores_sem_conta`, 7
-   estao nesses 4 departamentos sem grupo — sem telefone no espelho e sem grupo, esses 7 nao
-   recebem nada.
+2. **`action:"list"` da porta devolve 500**, o que mantem `diagnosticar` em `ok:false` (Peca 2).
+   Causa medida em 22/12/2026: o Zapp em producao **nao tem `dp_colaborador_id`** em
+   `external_collaborators`. `listIdentities` seleciona essa coluna, o PostgREST responde
+   `42703 column external_collaborators.dp_colaborador_id does not exist` e a porta transforma em
+   500. A coluna nasce na migration `20261219160300_eventos_inbox_colaborador.sql` do Zapp, que
+   **nao esta aplicada em producao**; `evento_inbox` esta vazia. Ate a migration ser aplicada,
+   `resolveCollaborators` tambem nao acha ninguem (consulta por `dp_colaborador_id`), entao o
+   individual por id do cadastro volta `colaborador_desconhecido` e o aviso cai no grupo de
+   fallback.
+3. **2 dos 8 departamentos sem grupo de trabalho ativo** no Gifts (`zapp_grupos_trabalho`):
+   Comercial, Marketing, Operacoes, Tecnologia, **Financeiro** e **Recursos Humanos** tem grupo;
+   **Administrativo e Producao nao tem**, e nao existe grupo com esse nome no WhatsApp conectado
+   (221 grupos lidos em `whatsapp_groups` do Zapp). Sao 4 dos 12 colaboradores de
+   `colaboradores_sem_conta` sem destino nenhum.
+
+### Grupos cadastrados em 22/12/2026
+
+| Departamento | `group_key` | JID | Como foi conferido |
+| --- | --- | --- | --- |
+| Financeiro | `financeiro` | `120363042207660099@g.us` | `whatsapp_groups` do Zapp: "Financeiro Sao Paulo", 4 membros |
+| Recursos Humanos | `rh` | `120363242759173976@g.us` | `whatsapp_groups` do Zapp: "RECURSOS HUMANOS - SAO PAULO", **1 membro** |
+
+Os dois JIDs foram gravados nos dois lados: em `external_groups` do Zapp (projeto `promo_gifts`),
+com o mesmo `wa_jid`, e em `zapp_grupos_trabalho`, ligados ao `departamento_id` certo. O grupo de
+RH tem 1 membro: conferir se os colaboradores de RH estao nele antes de contar com esse destino.
 
 ## O que destrava a entrega
 
-1. Os grupos dos 4 departamentos sem grupo (Administrativo, Financeiro, Producao, Recursos
-   Humanos) cadastrados no Zapp pelo Departamento Pessoal (`upsert_group`) e espelhados em
-   `zapp_grupos_trabalho` (com `departamento_id`, `group_key`, `jid` e `ativo`).
-2. Telefones dos colaboradores no espelho do Zapp (`sync_collaborators`, dono: Departamento
+1. Os grupos de **Administrativo** e **Producao**: hoje nao existe nenhum grupo com esse nome no
+   WhatsApp conectado. Precisa o dono criar o grupo (ou dizer qual dos 221 grupos existentes e o
+   certo) e informar o JID; depois o cadastro em `external_groups` + `zapp_grupos_trabalho` e
+   imediato e o aviso sai pelo grupo.
+2. **Zapp**: aplicar `20261219160300_eventos_inbox_colaborador.sql` (colunas `dp_colaborador_id`,
+   `source` e `synced_at`) e republicar `external-send-message`. Isso conserta o `list`
+   (`diagnosticar` volta a `ok:true`) e habilita o individual por id do cadastro.
+3. Telefones dos colaboradores no espelho do Zapp (`sync_collaborators`, dono: Departamento
    Pessoal), para o envio individual.
-3. Conferir com `alcance_dos_colaboradores`, `mensagens_do_zapp_por_erro` e as respostas do cron:
+4. Conferir com `alcance_dos_colaboradores`, `mensagens_do_zapp_por_erro` e as respostas do cron:
    o esperado e aviso novo sair pelo grupo do departamento (`canal=grupo`, `status=enviado`) e
    `diagnosticar` passa a `ok:true` quando o `list` do Zapp voltar.
