@@ -162,6 +162,13 @@ jobs:
         # env do job e do build — antes este step lia VITE_SUPABASE_ANON_KEY, um
         # segundo nome para a mesma chave (duas verdades; o setup dos testes ainda
         # desviava para test.supabase.co quando so o outro nome existia).
+        #
+        # Etapa 174: Dependabot nao herda secrets, entao neste job o env real nunca
+        # chega e RLS_TESTS_REQUIRED=1 fazia o quality ficar vermelho em toda PR do
+        # bot. No job de Dependabot o step inteiro e pulado (nao vira pulo silencioso
+        # do vitest: o step nem executa). Em pull_request normal e push na main o
+        # step continua obrigatorio e falha se o env faltar.
+        if: github.actor != 'dependabot[bot]'
         run: bun vitest run src/test/rls.test.ts src/test/rpcAccess.test.ts
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || '' }}
