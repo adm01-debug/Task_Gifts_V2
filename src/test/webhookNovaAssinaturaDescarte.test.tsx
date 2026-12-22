@@ -58,7 +58,7 @@ function montar() {
 describe("WebhookSubscriptionNew - alteracoes nao salvas", () => {
   it("Cancelar com formulario preenchido pede confirmacao", async () => {
     montar();
-    fireEvent.change(await screen.findByLabelText("Nome"), { target: { value: "Bitrix24" } });
+    fireEvent.change(await screen.findByLabelText("Nome"), { target: { value: "Zapp Mensagens" } });
 
     fireEvent.click(screen.getByRole("button", { name: /cancelar/i }));
 
@@ -81,14 +81,14 @@ describe("WebhookSubscriptionNew - alteracoes nao salvas", () => {
 
   it("continuar editando mantem o que foi digitado", async () => {
     montar();
-    fireEvent.change(await screen.findByLabelText("Nome"), { target: { value: "Bitrix24" } });
+    fireEvent.change(await screen.findByLabelText("Nome"), { target: { value: "Zapp Mensagens" } });
     fireEvent.click(screen.getByRole("button", { name: /cancelar/i }));
     await screen.findByText("Descartar alterações?");
 
     fireEvent.click(screen.getByRole("button", { name: /continuar editando/i }));
 
     await waitFor(() => expect(screen.queryByText("Descartar alterações?")).toBeNull());
-    expect((screen.getByLabelText("Nome") as HTMLInputElement).value).toBe("Bitrix24");
+    expect((screen.getByLabelText("Nome") as HTMLInputElement).value).toBe("Zapp Mensagens");
     expect(screen.queryByText("lista de webhooks")).toBeNull();
   });
 });
