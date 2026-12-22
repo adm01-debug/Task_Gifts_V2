@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8ab2ddd2b8da8039ac540d36bdb072f7c50756a5` (2026-12-22T07:57:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a88fa0d40690475ec99e13f1810843961bf27f69` (2026-12-22T12:11:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1809), SQL (439), Markdown (83), JavaScript (28), JSON (18), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1809), SQL (439), Markdown (84), JavaScript (28), JSON (18), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2419 |
+| arquivos_total | 2420 |
 | arquivos_codigo | 1841 |
 | linhas_codigo | 326008 |
 | rotas | 95 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 630 |
 | workflows | 8 |
 | scripts | 57 |
-| docs_md | 83 |
+| docs_md | 84 |
 
 ## Onde ficam as coisas
 - telas: src/pages (84), src/components (2)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (34), scripts/ci (7), scripts/db-audit (4)
-- docs: (raiz) (15), docs (6), .github (1)
+- docs: (raiz) (15), docs (7), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -312,15 +312,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15736 nós · 40911 arestas · 1137 comunidades · grafo do commit `8ab2ddd2`
-- comunidades maiores: button.tsx (367), cn (311), react (244), CardHeader (237), badge.tsx (222), lucide-react (221), vitest (198), @testing-library/react (176), useAuth (142), MobileDrawer.tsx (128), client.ts (116), @tanstack/react-query (112)
+- 15741 nós · 40916 arestas · 1141 comunidades · grafo do commit `a88fa0d4`
+- comunidades maiores: lucide-react (381), button.tsx (348), react (212), vitest (188), Checkins.tsx (173), @testing-library/react (165), date-fns (153), client.ts (146), react-router-dom (145), cn (125), App.tsx (123), mobile/index.ts (122)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (66)
 - docs/estado/03-hooks-services-lib.md (51)
-- docs/pendencias/_ordem.md (38)
+- docs/pendencias/_ordem.md (37)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (23)
 - supabase/functions/zapp-mensagens/index.ts (18)
@@ -401,6 +401,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Task_Gifts_V2 (81 linhas)
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (99 linhas)
+- `docs/plano-dados-reais-colaboradores.md` — Trocar a massa de teste pelos colaboradores reais (36 linhas)
 - `docs/porta-canal.md` — Porta `zapp-mensagens-canal` (25 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
 - `docs/zapp-aviso-colaboradores.md` — Aviso aos colaboradores pelo Zapp Web V2 (148 linhas)
@@ -408,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-22 `a88fa0d` docs(zapp): plano para trocar a massa sintetica pelos colaboradores reais (#958)
 - 2026-12-22 `8ab2ddd` docs(zapp): registra grupos financeiro e rh e a causa do list 500 (#957)
 - 2026-12-22 `084b2aa` infra: regera o grafo do Graphify todo dia e entrega por PR (#956)
 - 2026-12-21 `c028665` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#954)
@@ -422,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `9b6409c` feat(minhas-tarefas): tarefas do kit promo-tarefas na tela, com entrega (#945)
 - 2026-12-17 `b008558` chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)
 - 2026-12-16 `9024e9f` fix(aviso): destinatario quebrado para de ocupar o lote do cron (#943)
-- 2026-12-16 `11807d9` fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

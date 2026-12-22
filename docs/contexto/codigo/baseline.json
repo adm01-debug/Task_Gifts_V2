@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8ab2ddd2b8da8039ac540d36bdb072f7c50756a5",
+  "commit": "a88fa0d40690475ec99e13f1810843961bf27f69",
   "branch": "main",
-  "data_commit": "2026-12-22T07:57:19-03:00",
+  "data_commit": "2026-12-22T12:11:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a88fa0d",
+    "data": "2026-12-22",
+    "assunto": "docs(zapp): plano para trocar a massa sintetica pelos colaboradores reais (#958)"
+   },
    {
     "sha": "8ab2ddd",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "c830319",
     "data": "2026-12-16",
     "assunto": "fix(aviso): cron nao repesca o mesmo aviso a cada cinco minutos (#933)"
-   },
-   {
-    "sha": "a682942",
-    "data": "2026-12-16",
-    "assunto": "infra(banco): ledger das migrations aplicadas a mao vira objeto declarado (#932)"
    }
   ],
-  "arquivos_mudados_7d": 119,
+  "arquivos_mudados_7d": 120,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -306,7 +306,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2419,
+  "arquivos_total": 2420,
   "arquivos_codigo": 1841,
   "linhas_codigo": 326008,
   "rotas": 95,
@@ -323,7 +323,7 @@
   "testes": 630,
   "workflows": 8,
   "scripts": 57,
-  "docs_md": 83
+  "docs_md": 84
  },
  "por_pasta": {
   "eslint.config.js": {

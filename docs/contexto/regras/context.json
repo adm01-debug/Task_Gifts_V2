@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "8ab2ddd2b8da8039ac540d36bdb072f7c50756a5",
+  "sha": "a88fa0d40690475ec99e13f1810843961bf27f69",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-22 11:25 UTC",
-  "files_total": 2434,
+  "generated_at": "2026-12-22 15:12 UTC",
+  "files_total": 2435,
   "code_files": 2286,
   "code_lines": 387770
  },
@@ -214187,10 +214187,19 @@
   }
  },
  "git": {
-  "sha": "8ab2ddd2b8da8039ac540d36bdb072f7c50756a5",
+  "sha": "a88fa0d40690475ec99e13f1810843961bf27f69",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "a88fa0d",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(zapp): plano para trocar a massa sintetica pelos colaboradores reais (#958)",
+    "files": [
+     "docs/plano-dados-reais-colaboradores.md"
+    ]
+   },
    {
     "sha": "8ab2ddd",
     "date": "2026-12-22",
@@ -214517,26 +214526,16 @@
     "files": [
      "supabase/migrations/20261299000000_timeout_declarado_dos_jobs_internos.sql"
     ]
-   },
-   {
-    "sha": "d0edb4f",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(aviso): tira da fila o usuario apagado e usa o telefone da notificacao (#928)",
-    "files": [
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    10
+    9
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    10
+    9
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -214553,6 +214552,10 @@
    [
     "scripts/db-audit/migration-pendentes.json",
     2
+   ],
+   [
+    "docs/plano-dados-reais-colaboradores.md",
+    1
    ],
    [
     ".github/workflows/graphify-diario.yml",
@@ -214604,10 +214607,6 @@
    ],
    [
     "docs/agentes/regras-dominio.md",
-    1
-   ],
-   [
-    "docs/agentes/vercel-deploy.md",
     1
    ]
   ]

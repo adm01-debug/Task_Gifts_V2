@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1809)",
    "SQL (439)",
-   "Markdown (83)",
+   "Markdown (84)",
    "JavaScript (28)",
    "JSON (18)",
    "YAML (10)",
@@ -486,6 +486,11 @@
    "arquivo": "docs/incidente-migrate-helper.md",
    "titulo": "Incidente: `migrate-helper` vaza credenciais administrativas",
    "linhas": 99
+  },
+  {
+   "arquivo": "docs/plano-dados-reais-colaboradores.md",
+   "titulo": "Trocar a massa de teste pelos colaboradores reais",
+   "linhas": 36
   },
   {
    "arquivo": "docs/porta-canal.md",
