@@ -45,7 +45,7 @@ const RUNBOOK: RunbookEntry[] = [
       "O monitor identificou que a taxa de sucesso das entregas de integração caiu abaixo de 95% nas últimas 24h.",
     triage: [
       "Confirme os endpoints ofensivos no dashboard executivo.",
-      "Verifique se há incidente conhecido no destinatário (Bitrix24, sistemas externos).",
+      "Verifique se há incidente conhecido no destinatário (WhatsApp via Zapp, sistemas externos).",
       "Cheque se houve rotação recente de secret HMAC sem promoção.",
     ],
     steps: [
