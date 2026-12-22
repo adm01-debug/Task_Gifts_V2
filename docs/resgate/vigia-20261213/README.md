@@ -20,7 +20,7 @@ Comparação byte a byte das árvores contra a `main` (`5665fcc7`):
 | `.env.local` de `tgv2-guard` (URL + chave publicável + anon key do Supabase) | **não preservado** — a anon key é pública por desenho e já está coberta por RLS; valores idênticos ao `.env.example`/bundle |
 | `.env.local` de `tg_work` (1.239 bytes, `VERCEL_OIDC_TOKEN` de curta duração) | **não preservado** — token efêmero do Vercel CLI, expirado; preservar não tem valor |
 | `supabase/functions/migrate-helper/` | preservado em `migrate-helper/` **com a `ACCESS_KEY` removida**; ver `docs/incidente-migrate-helper.md` |
-| `docs/api/openapi.yaml` | preservado em `api/openapi.yaml` — nunca existiu na `main` |
+| `docs/api/openapi.yaml` | preservado em `api/openapi.yaml` ? ausente do snapshot comparado; na `main` ele existiu e foi **removido no PR #754** por nao descrever a API real (`docs/estado/09-validacao-e-errata.md`, item 3.3) |
 | `.mcp.json` | preservado em `mcp/mcp.json` **com o token do Worker MCP removido** |
 | 17 arquivos `.husky/_/*` | ignorados — gerados por `husky install` |
 | ~1.400 arquivos que também existem na `main` | ignorados — a `main` tem a versão mais nova (a foto é de 29/11) |

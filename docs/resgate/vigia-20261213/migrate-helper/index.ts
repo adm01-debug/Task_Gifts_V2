@@ -2,6 +2,10 @@
 // Cole em: Cloud > Edge Functions > migrate-helper > View code
 // Após a migração, remova esta função.
 
+// ARQUIVO HISTORICO. A action "credentials", que devolvia
+// SUPABASE_SERVICE_ROLE_KEY e SUPABASE_DB_URL, foi REMOVIDA deste arquivo
+// antes do commit. Ver docs/incidente-migrate-helper.md.
+
 const ACCESS_KEY = "<CHAVE-REMOVIDA>";
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -20,13 +24,6 @@ Deno.serve(async (req) => {
   try {
     if (action === "ping") {
       return new Response(JSON.stringify({ ok: true, project_ref: Deno.env.get("SUPABASE_URL") }), { headers: { ...cors, "Content-Type": "application/json" } });
-    }
-    if (action === "credentials") {
-      return new Response(JSON.stringify({
-        url: Deno.env.get("SUPABASE_URL"),
-        service_role: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),
-        db_url: Deno.env.get("SUPABASE_DB_URL"),
-      }), { headers: { ...cors, "Content-Type": "application/json" } });
     }
     return new Response(JSON.stringify({ error: "unknown_action" }), { status: 400, headers: { ...cors, "Content-Type": "application/json" } });
   } catch (e) {

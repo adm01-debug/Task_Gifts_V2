@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "supabase": {
-      "url": "https://supabase-eidsaqymo-mcp.adm01.workers.dev/<TOKEN-REMOVIDO>/mcp"
+      "url": "https://<GATEWAY-MCP-REMOVIDO>/<TOKEN-REMOVIDO>/mcp"
     }
   }
 }
