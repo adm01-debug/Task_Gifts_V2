@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a88fa0d40690475ec99e13f1810843961bf27f69",
+  "sha": "5665fcc7cd2014527ba5f75698330b3f019e0673",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-22 15:12 UTC",
+  "generated_at": "2026-12-22 16:09 UTC",
   "files_total": 2435,
   "code_files": 2286,
   "code_lines": 387770
@@ -214187,10 +214187,19 @@
   }
  },
  "git": {
-  "sha": "a88fa0d40690475ec99e13f1810843961bf27f69",
+  "sha": "5665fcc7cd2014527ba5f75698330b3f019e0673",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5665fcc",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "ci(contexto): limpa sobras da branch contexto antes de publicar (#959)",
+    "files": [
+     ".github/workflows/contexto.yml"
+    ]
+   },
    {
     "sha": "a88fa0d",
     "date": "2026-12-22",
@@ -214517,15 +214526,6 @@
      "supabase/functions/zapp-mensagens/index_test.ts",
      "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
     ]
-   },
-   {
-    "sha": "d446e96",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "infra(cron): declara teto de 60 s nos cinco jobs internos (#929)",
-    "files": [
-     "supabase/migrations/20261299000000_timeout_declarado_dos_jobs_internos.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -214552,6 +214552,10 @@
    [
     "scripts/db-audit/migration-pendentes.json",
     2
+   ],
+   [
+    ".github/workflows/contexto.yml",
+    1
    ],
    [
     "docs/plano-dados-reais-colaboradores.md",
@@ -214603,10 +214607,6 @@
    ],
    [
     "INVENTARIO_FUNCIONALIDADES.md",
-    1
-   ],
-   [
-    "docs/agentes/regras-dominio.md",
     1
    ]
   ]

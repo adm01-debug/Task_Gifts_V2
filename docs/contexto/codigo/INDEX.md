@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a88fa0d40690475ec99e13f1810843961bf27f69` (2026-12-22T12:11:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5665fcc7cd2014527ba5f75698330b3f019e0673` (2026-12-22T13:07:38-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15741 nós · 40916 arestas · 1141 comunidades · grafo do commit `a88fa0d4`
+- 15741 nós · 40916 arestas · 1141 comunidades · grafo do commit `5665fcc7`
 - comunidades maiores: lucide-react (381), button.tsx (348), react (212), vitest (188), Checkins.tsx (173), @testing-library/react (165), date-fns (153), client.ts (146), react-router-dom (145), cn (125), App.tsx (123), mobile/index.ts (122)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -330,8 +330,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/06-integracoes.md (12)
 - docs/estado/05-edge-functions.md (10)
 - docs/estado/08-migrations.md (10)
-- docs/estado/01-paginas-e-rotas.md (9)
 - package.json (9)
+- docs/estado/01-paginas-e-rotas.md (8)
 - supabase/functions/trail-recommendations/index.ts (8)
 
 ## Workflows
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-22 `5665fcc` ci(contexto): limpa sobras da branch contexto antes de publicar (#959)
 - 2026-12-22 `a88fa0d` docs(zapp): plano para trocar a massa sintetica pelos colaboradores reais (#958)
 - 2026-12-22 `8ab2ddd` docs(zapp): registra grupos financeiro e rh e a causa do list 500 (#957)
 - 2026-12-22 `084b2aa` infra: regera o grafo do Graphify todo dia e entrega por PR (#956)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `07e1ec2` docs(pendencias): registra a regra de pontuacao duplicada e o fechamento das funcoes antigas do kit (#946)
 - 2026-12-17 `9b6409c` feat(minhas-tarefas): tarefas do kit promo-tarefas na tela, com entrega (#945)
 - 2026-12-17 `b008558` chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)
-- 2026-12-16 `9024e9f` fix(aviso): destinatario quebrado para de ocupar o lote do cron (#943)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

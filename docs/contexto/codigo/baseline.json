@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a88fa0d40690475ec99e13f1810843961bf27f69",
+  "commit": "5665fcc7cd2014527ba5f75698330b3f019e0673",
   "branch": "main",
-  "data_commit": "2026-12-22T12:11:05-03:00",
+  "data_commit": "2026-12-22T13:07:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5665fcc",
+    "data": "2026-12-22",
+    "assunto": "ci(contexto): limpa sobras da branch contexto antes de publicar (#959)"
+   },
    {
     "sha": "a88fa0d",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "a33fcee",
     "data": "2026-12-16",
     "assunto": "feat(aviso): tela denuncia grupo de trabalho sem ninguem no departamento (#934)"
-   },
-   {
-    "sha": "c830319",
-    "data": "2026-12-16",
-    "assunto": "fix(aviso): cron nao repesca o mesmo aviso a cada cinco minutos (#933)"
    }
   ],
-  "arquivos_mudados_7d": 120,
+  "arquivos_mudados_7d": 109,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -246,12 +246,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/estado/01-paginas-e-rotas.md",
+    "arquivo": "package.json",
     "mudancas": 9
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 9
+    "arquivo": "docs/estado/01-paginas-e-rotas.md",
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/trail-recommendations/index.ts",

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci(contexto): limpa sobras da branch contexto antes de publicar (#959)",
    "docs(zapp): plano para trocar a massa sintetica pelos colaboradores reais (#958)",
    "docs(zapp): registra grupos financeiro e rh e a causa do list 500 (#957)",
    "infra: regera o grafo do Graphify todo dia e entrega por PR (#956)",
-   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#954)",
-   "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#955)"
+   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#954)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
