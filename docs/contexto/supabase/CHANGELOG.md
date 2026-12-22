@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 23:12 UTC
+
+- **edge functions** alterado (1): `dispatch-critical-alert`
+
 ## 2026-12-22 22:08 UTC
 
 - **edge functions** alterado (1): `dispatch-critical-alert`

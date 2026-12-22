@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1809)",
+   "TypeScript (1810)",
    "SQL (439)",
-   "Markdown (85)",
+   "Markdown (86)",
    "JavaScript (28)",
-   "JSON (18)",
-   "YAML (10)",
+   "JSON (19)",
+   "YAML (11)",
    "Shell (6)",
    "Python (5)"
   ],
@@ -537,6 +537,10 @@
   {
    "pasta": "docs/planos",
    "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/resgate",
+   "arquivos_md": 1
   },
   {
    "pasta": "docs/resgate-bd-docker",

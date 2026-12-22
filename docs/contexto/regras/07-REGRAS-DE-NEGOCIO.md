@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aea5fa4efe` · branch `main` · 2026-12-22 22:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bdb58dcc25` · branch `main` · 2026-12-22 23:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3816,6 +3816,8 @@ _nenhum item encontrado_
 
 | Mensagem | Arquivo |
 |---|---|
+| unauthorized | `docs/resgate/vigia-20261213/migrate-helper/index.ts` |
+| unknown_action | `docs/resgate/vigia-20261213/migrate-helper/index.ts` |
 | falha fixture | `scripts/automation.unit.mjs` |
 | ${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)} | `scripts/ai-context/cenarios.mjs` |
 | ENOENT | `scripts/ci/check-mcp-secret.unit.mjs` |
@@ -4114,9 +4116,7 @@ _nenhum item encontrado_
 | Erro ao atualizar liga | `src/hooks/useLeagues.ts` |
 | Erro ao criar liga | `src/hooks/useLeagues.ts` |
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
-| Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
-| Erro ao atualizar: ${error.message} | `src/hooks/useNineBox.ts` |
-| … +290 linhas — lista completa em `context.json` | |
+| … +292 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

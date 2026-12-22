@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aea5fa4efeaa09b6c7e666d8a14191f0339f8874",
+  "commit": "bdb58dcc25b70ac5affafc03663b6700f38dab0a",
   "branch": "main",
-  "data_commit": "2026-12-22T19:07:19-03:00",
+  "data_commit": "2026-12-22T20:01:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "bdb58dc",
+    "data": "2026-12-22",
+    "assunto": "fix(docs): corrige os tres achados do review no resgate do vigia (#960) (#965)"
+   },
    {
     "sha": "aea5fa4",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "24ceffb",
     "data": "2026-12-16",
     "assunto": "fix(aviso): linha reaproveitada nao trava o aviso para sempre (#936)"
-   },
-   {
-    "sha": "eab157e",
-    "data": "2026-12-16",
-    "assunto": "fix(aviso): fila nao repete aviso que nem chegou ao Zapp (#935)"
    }
   ],
-  "arquivos_mudados_7d": 79,
+  "arquivos_mudados_7d": 83,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -180,16 +180,16 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 25
-   },
-   {
     "pasta": "src/components/engagement",
     "mudancas": 24
    },
    {
     "pasta": "src/integrations/supabase",
     "mudancas": 24
+   },
+   {
+    "pasta": "src/components/manager",
+    "mudancas": 23
    },
    {
     "pasta": "src/components/mobile",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2421,
-  "arquivos_codigo": 1841,
-  "linhas_codigo": 326008,
+  "arquivos_total": 2425,
+  "arquivos_codigo": 1842,
+  "linhas_codigo": 326040,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -323,9 +323,13 @@
   "testes": 630,
   "workflows": 8,
   "scripts": 57,
-  "docs_md": 85
+  "docs_md": 86
  },
  "por_pasta": {
+  "docs/resgate": {
+   "arquivos": 1,
+   "linhas": 32
+  },
   "eslint.config.js": {
    "arquivos": 1,
    "linhas": 91

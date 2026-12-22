@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(docs): corrige os tres achados do review no resgate do vigia (#960) (#965)",
    "chore(bitrix): remove o Bitrix24 dos textos de runbook e de webhook (#962)",
    "ci(contexto): limpa sobras da branch contexto antes de publicar (#959)",
    "docs(zapp): plano para trocar a massa sintetica pelos colaboradores reais (#958)",
-   "docs(zapp): registra grupos financeiro e rh e a causa do list 500 (#957)",
-   "infra: regera o grafo do Graphify todo dia e entrega por PR (#956)"
+   "docs(zapp): registra grupos financeiro e rh e a causa do list 500 (#957)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

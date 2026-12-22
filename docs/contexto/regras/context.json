@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aea5fa4efeaa09b6c7e666d8a14191f0339f8874",
+  "sha": "bdb58dcc25b70ac5affafc03663b6700f38dab0a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-22 22:07 UTC",
-  "files_total": 2436,
-  "code_files": 2286,
-  "code_lines": 387770
+  "generated_at": "2026-12-22 23:12 UTC",
+  "files_total": 2440,
+  "code_files": 2287,
+  "code_lines": 387802
  },
  "version": "1.3.2",
- "facts_hash": "5de26e51dd1864c8",
+ "facts_hash": "99d4e60c140cc693",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 942,
+   ".ts": 943,
    ".tsx": 869,
    ".sql": 439,
    ".mjs": 28,
@@ -62026,14 +62026,17 @@
   },
   {
    "module": "docs",
-   "files": 2,
-   "lines": 20,
+   "files": 3,
+   "lines": 52,
    "tables": [],
    "exports": [],
-   "docs": [],
+   "docs": [
+    "index.ts: Edge function temporária para migração de banco. Cole em: Cloud > Edge Functions > migrate-helper > View code Após a migração, remova esta função."
+   ],
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "docs/resgate/vigia-20261213/migrate-helper/index.ts",
     "docs/resgate-bd-docker/bc52c50e0ad5.sql",
     "docs/resgate-bd-docker/c87c60e1ccac.sql"
    ]
@@ -67623,6 +67626,7 @@
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "SUPABASE_URL": [
+    "docs/resgate/vigia-20261213/migrate-helper/index.ts",
     "scripts/ai-context/cenarios.mjs",
     "supabase/functions/_shared/apiMetrics.ts",
     "supabase/functions/_shared/rate-limiter.ts",
@@ -71652,6 +71656,14 @@
    }
   ],
   "error_messages": [
+   {
+    "file": "docs/resgate/vigia-20261213/migrate-helper/index.ts",
+    "msg": "unauthorized"
+   },
+   {
+    "file": "docs/resgate/vigia-20261213/migrate-helper/index.ts",
+    "msg": "unknown_action"
+   },
    {
     "file": "scripts/automation.unit.mjs",
     "msg": "falha fixture"
@@ -146810,6 +146822,7 @@
    }
   ],
   "service_role_files": [
+   "docs/resgate/vigia-20261213/migrate-helper/index.ts",
    "scripts/ai-context/cenarios.mjs",
    "scripts/ai-context/gerar.unit.mjs",
    "scripts/db-tests/esquema-campanha-e-mentoria.sql",
@@ -162088,6 +162101,19 @@
    "exports": [
     "default preview"
    ]
+  },
+  "docs/resgate/vigia-20261213/migrate-helper/index.ts": {
+   "path": "docs/resgate/vigia-20261213/migrate-helper/index.ts",
+   "lines": 32,
+   "env": [
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "unauthorized",
+    "unknown_action"
+   ],
+   "doc": "Edge function temporária para migração de banco. Cole em: Cloud > Edge Functions > migrate-helper > View code Após a migração, remova esta função.",
+   "uses_service_role": true
   },
   "docs/resgate-bd-docker/bc52c50e0ad5.sql": {
    "path": "docs/resgate-bd-docker/bc52c50e0ad5.sql",
@@ -214187,10 +214213,22 @@
   }
  },
  "git": {
-  "sha": "aea5fa4efeaa09b6c7e666d8a14191f0339f8874",
+  "sha": "bdb58dcc25b70ac5affafc03663b6700f38dab0a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "bdb58dc",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(docs): corrige os tres achados do review no resgate do vigia (#960) (#965)",
+    "files": [
+     "docs/resgate/vigia-20261213/README.md",
+     "docs/resgate/vigia-20261213/api/openapi.yaml",
+     "docs/resgate/vigia-20261213/mcp/mcp.json",
+     "docs/resgate/vigia-20261213/migrate-helper/index.ts"
+    ]
+   },
    {
     "sha": "aea5fa4",
     "date": "2026-12-22",
@@ -214521,15 +214559,6 @@
     "files": [
      "supabase/migrations/20261300000000_funcoes_antigas_do_aviso_fechadas_para_anon.sql"
     ]
-   },
-   {
-    "sha": "c36344a",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(ci): lista de pendentes reflete colaboradores_sem_conta ja no banco (#930)",
-    "files": [
-     "scripts/db-audit/migration-pendentes.json"
-    ]
    }
   ],
   "hot_files": [
@@ -214554,8 +214583,20 @@
     2
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
-    2
+    "docs/resgate/vigia-20261213/README.md",
+    1
+   ],
+   [
+    "docs/resgate/vigia-20261213/api/openapi.yaml",
+    1
+   ],
+   [
+    "docs/resgate/vigia-20261213/mcp/mcp.json",
+    1
+   ],
+   [
+    "docs/resgate/vigia-20261213/migrate-helper/index.ts",
+    1
    ],
    [
     "bun.lock",
@@ -214599,18 +214640,6 @@
    ],
    [
     "docs/resgate-bd-docker/README.md",
-    1
-   ],
-   [
-    "docs/resgate-bd-docker/bc52c50e0ad5.sql",
-    1
-   ],
-   [
-    "docs/resgate-bd-docker/c87c60e1ccac.sql",
-    1
-   ],
-   [
-    ".gitignore",
     1
    ]
   ]
