@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "438fc39e5d3977d1f77f10bac9bae69dbec17e63",
+  "commit": "b0c7532285564c650f18aac78a2eb5e18f76ce1d",
   "branch": "main",
-  "data_commit": "2026-12-23T08:16:42-03:00",
+  "data_commit": "2026-12-23T08:44:06-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b0c7532",
+    "data": "2026-12-23",
+    "assunto": "chore(deps): bump the dependencies group across 1 directory with 44 updates (#963)"
+   },
    {
     "sha": "438fc39",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "82ac75f",
     "data": "2026-12-16",
     "assunto": "docs(desafios): registra a causa real do premio que nao creditava (#939)"
-   },
-   {
-    "sha": "8327b51",
-    "data": "2026-12-16",
-    "assunto": "fix(economia): premio do desafio semanal volta a creditar (#938)"
    }
   ],
-  "arquivos_mudados_7d": 83,
+  "arquivos_mudados_7d": 82,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -238,6 +238,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 10
    },
@@ -246,12 +250,8 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "bun.lock",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/trail-recommendations/index.ts",
@@ -301,7 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 300
+    "commits": 299
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 1
    }
   ]
  },
