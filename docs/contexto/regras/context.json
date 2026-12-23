@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "03f00b19c15206e7438c617659a84aa882c11699",
+  "sha": "bf38c906b05bcc558d8258127e55135f921de8e5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-23 14:16 UTC",
-  "files_total": 2446,
+  "generated_at": "2026-12-23 15:59 UTC",
+  "files_total": 2447,
   "code_files": 2287,
   "code_lines": 387806
  },
@@ -214218,10 +214218,29 @@
   }
  },
  "git": {
-  "sha": "03f00b19c15206e7438c617659a84aa882c11699",
+  "sha": "bf38c906b05bcc558d8258127e55135f921de8e5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "bf38c90",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(deps): zera os avisos do bun audit com overrides pontuais (#971)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "7a2791d",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(design): reconcilia as metricas da auditoria com o codigo atual (#972)",
+    "files": [
+     "docs/auditoria-design/RECONCILIACAO-METRICAS.md"
+    ]
+   },
    {
     "sha": "03f00b1",
     "date": "2026-12-23",
@@ -214544,26 +214563,6 @@
     "files": [
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "8327b51",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(economia): premio do desafio semanal volta a creditar (#938)",
-    "files": [
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql"
-    ]
-   },
-   {
-    "sha": "eb60dfd",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(aviso): aviso sem destinatario para de voltar em toda rodada (#937)",
-    "files": [
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -214573,23 +214572,19 @@
    ],
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    5
+    4
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    5
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    3
+    4
    ],
    [
     "bun.lock",
-    2
+    3
    ],
    [
     "package.json",
-    2
+    3
    ],
    [
     "scripts/db-audit/migration-pendentes.json",
@@ -214598,6 +214593,14 @@
    [
     "docs/zapp-aviso-colaboradores.md",
     2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "docs/auditoria-design/RECONCILIACAO-METRICAS.md",
+    1
    ],
    [
     "docs/auditoria-design/AUDITORIA-E-PLANO-COMPLETO.md",
@@ -214641,10 +214644,6 @@
    ],
    [
     "docs/resgate/vigia-20261213/api/openapi.yaml",
-    1
-   ],
-   [
-    "docs/resgate/vigia-20261213/mcp/mcp.json",
     1
    ]
   ]

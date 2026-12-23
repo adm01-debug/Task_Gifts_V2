@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `03f00b19c15206e7438c617659a84aa882c11699` (2026-12-23T11:00:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bf38c906b05bcc558d8258127e55135f921de8e5` (2026-12-23T12:41:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1810), SQL (439), Markdown (92), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1810), SQL (439), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2431 |
+| arquivos_total | 2432 |
 | arquivos_codigo | 1842 |
 | linhas_codigo | 326044 |
 | rotas | 95 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 630 |
 | workflows | 8 |
 | scripts | 57 |
-| docs_md | 92 |
+| docs_md | 93 |
 
 ## Onde ficam as coisas
 - telas: src/pages (84), src/components (2)
@@ -312,14 +312,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16205 nós · 41397 arestas · 1164 comunidades · grafo do commit `03f00b19`
-- comunidades maiores: lucide-react (441), react (314), cn (268), Mentoria.tsx (234), vitest (186), date-fns (172), trackEventos.ts (118), loggingService.ts (118), @testing-library/react (116), App.tsx (109), contracts/index.ts (108), NotificationCenter.tsx (108)
+- 16215 nós · 41406 arestas · 1192 comunidades · grafo do commit `bf38c906`
+- comunidades maiores: lucide-react (451), react (337), cn (207), Mentoria.tsx (189), vitest (188), @testing-library/react (175), pages/SocialFeed.tsx (148), client.ts (133), PageShell.tsx (120), App.tsx (117), SecurityDashboard.tsx (113), ManagerDashboard.tsx (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (62)
-- docs/estado/03-hooks-services-lib.md (47)
+- docs/estado/03-hooks-services-lib.md (45)
 - docs/pendencias/_ordem.md (38)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (23)
@@ -328,10 +328,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/db-audit/migration-pendentes.json (16)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
 - docs/estado/06-integracoes.md (12)
-- package.json (11)
+- package.json (12)
+- bun.lock (10)
 - docs/estado/05-edge-functions.md (10)
 - docs/estado/08-migrations.md (10)
-- bun.lock (9)
 - supabase/functions/trail-recommendations/index.ts (8)
 
 ## Workflows
@@ -407,10 +407,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
 - `docs/resgate-limpeza-segredo-20261222.md` — Resgate das fotos do vigia e do Estoki (2026-12-22) (95 linhas)
 - `docs/zapp-aviso-colaboradores.md` — Aviso aos colaboradores pelo Zapp Web V2 (148 linhas)
-- subpastas de docs/: docs/pendencias (22), docs/estado (12), docs/agentes (8), docs/auditoria-design (5), docs/ux (3), docs/contexto (2), docs/planos (2), docs/resgate (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (22), docs/estado (12), docs/agentes (8), docs/auditoria-design (6), docs/ux (3), docs/contexto (2), docs/planos (2), docs/resgate (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-23 `bf38c90` fix(deps): zera os avisos do bun audit com overrides pontuais (#971)
+- 2026-12-23 `7a2791d` docs(design): reconcilia as metricas da auditoria com o codigo atual (#972)
 - 2026-12-23 `03f00b1` docs(design): registra auditoria visual e plano de 150 etapas (#969)
 - 2026-12-23 `0e4d781` chore(docs): incorpora o registro da limpeza de segredo de 22/12 (#968)
 - 2026-12-23 `08dea1f` fix(build): volta o typecheck a zero depois do bump de dependencias (#967)
@@ -424,8 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `8ab2ddd` docs(zapp): registra grupos financeiro e rh e a causa do list 500 (#957)
 - 2026-12-22 `084b2aa` infra: regera o grafo do Graphify todo dia e entrega por PR (#956)
 - 2026-12-21 `c028665` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#954)
-- 2026-12-21 `99426df` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#955)
-- 2026-12-21 `da154ef` fix(bitrix): remove residuo do Bitrix24 no codigo, banco e docs (RB-190) (#949)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

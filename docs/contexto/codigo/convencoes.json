@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(deps): zera os avisos do bun audit com overrides pontuais (#971)",
+   "docs(design): reconcilia as metricas da auditoria com o codigo atual (#972)",
    "docs(design): registra auditoria visual e plano de 150 etapas (#969)",
    "chore(docs): incorpora o registro da limpeza de segredo de 22/12 (#968)",
-   "fix(build): volta o typecheck a zero depois do bump de dependencias (#967)",
-   "chore(deps): bump the dependencies group across 1 directory with 44 updates (#963)",
-   "fix(ci): pula os testes de RLS so nas PRs do Dependabot (#964)"
+   "fix(build): volta o typecheck a zero depois do bump de dependencias (#967)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
