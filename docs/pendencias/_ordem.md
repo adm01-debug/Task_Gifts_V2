@@ -780,3 +780,13 @@ de cada tipo e manteve a recente). Produção conferida depois da migration: `ta
 privilégios da função preservados, `task_scores` = 0. Typecheck/lint/testes: ver a PR.
 
 **PR:** `claude/fix-fora-bitrix24-kit-211226-0800` — aberta como **regra 8** (DDL em produção), aguardando o dono.
+
+**Fechamento do ledger (2026-12-23).** A #949 mergeou como `da154efd`, mas `scripts/db-audit/migration-pendentes.json`
+continuou com as tres chaves `public.bitrix24_*`. A guarda de drift passou a classifica-las como
+`pendentesResolvidas` (aviso, nao erro), entao o CI ficava verde e a lista nunca encolhia. As tres chaves foram
+removidas: a `tabelas` do arquivo agora esta vazia. Verificado com `node --test scripts/ci/check-migration-drift.unit.mjs`
+(61/61) e `node scripts/db-audit/check-migration-drift.mjs` (rc=0, "nenhum caso novo em relacao ao baseline").
+
+**Estado final do Bitrix24 no Task Gifts:** nenhum codigo, integracao, webhook, chamada de API, campo de tela,
+variavel de ambiente ou tabela depende do Bitrix24. Substituicao: tarefas pelo kit `promo-tarefas`
+(`external_tasks` + edge `tarefa-eventos`), mensagens pelo Zapp (`zapp-mensagens-canal`).

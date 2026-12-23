@@ -86,7 +86,7 @@ export const RUNBOOKS: Record<string, Runbook> = {
     diagnose: [
       { title: "Identificar padrão", detail: "Erros são constantes ou em picos? Um endpoint específico ou todos?" },
       { title: "Comparar com baseline", detail: "Ver taxa de erro dos últimos 7 dias no dashboard de Reliability.", cmd: "/admin/reliability" },
-      { title: "Verificar dependências", detail: "Latência/erros nos provedores externos (Bitrix, gateways) via logs." },
+      { title: "Verificar dependências", detail: "Latência/erros nos provedores externos (WhatsApp via Zapp, gateways) via logs." },
     ],
     mitigate: [
       { title: "Aumentar retries com backoff", detail: "Se falhas são transientes, ajustar política de retry no worker." },
