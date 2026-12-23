@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bf38c906b05bcc558d8258127e55135f921de8e5",
+  "commit": "8a502400786384aab1613c5725c8acd0c59d7ee8",
   "branch": "main",
-  "data_commit": "2026-12-23T12:41:52-03:00",
+  "data_commit": "2026-12-23T13:49:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8a50240",
+    "data": "2026-12-23",
+    "assunto": "fix(design): devolve o conteudo da home para o lado do menu (E001) (#973)"
+   },
    {
     "sha": "bf38c90",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "9b6409c",
     "data": "2026-12-17",
     "assunto": "feat(minhas-tarefas): tarefas do kit promo-tarefas na tela, com entrega (#945)"
-   },
-   {
-    "sha": "b008558",
-    "data": "2026-12-17",
-    "assunto": "chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)"
    }
   ],
-  "arquivos_mudados_7d": 88,
+  "arquivos_mudados_7d": 89,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2432,
   "arquivos_codigo": 1842,
-  "linhas_codigo": 326044,
+  "linhas_codigo": 326050,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28309
+   "linhas": 28315
   },
   "src/services": {
    "arquivos": 117,
