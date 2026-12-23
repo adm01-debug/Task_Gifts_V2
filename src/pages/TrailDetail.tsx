@@ -270,8 +270,8 @@ export default function TrailDetail() {
         <div className="container max-w-7xl mx-auto px-4 py-8 md:py-12 pb-24 space-y-8">
           <Skeleton className="h-10 w-64" />
           <Skeleton className="h-48 w-full" />
-          <div className="grid lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-8 space-y-4">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-8 space-y-4">
               {[0, 1, 2].map((i) => (
                 <Skeleton key={i} className="h-24 w-full" />
               ))}
