@@ -161,9 +161,9 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       </div>
 
       {/* Header */}
-      <div className="p-6 border-b border-border flex items-center justify-between bg-muted/40 relative z-10">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow ring-1 ring-warning/40">
+      <div className="p-6 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-muted/40 relative z-10">
+        <div className="flex min-w-0 items-center gap-4">
+          <div className="w-12 h-12 shrink-0 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow ring-1 ring-warning/40">
             <Trophy className="w-6 h-6 text-warning-strong" />
           </div>
           <div>
@@ -256,7 +256,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       )}
 
       {/* Rest of players */}
-      <div className="divide-y divide-white/5 bg-black/10 relative z-10">
+      <div className="divide-y divide-border bg-card relative z-10">
         {restOfPlayers.map((player, i) => (
           <motion.div
             key={player.rank}
@@ -268,10 +268,10 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               player.isCurrentUser ? "bg-primary/15 border-l-4 border-primary" : ""
             }`}
           >
-            <span className="w-8 text-center font-black italic tracking-tighter text-muted-foreground group-hover:text-primary">
+            <span className="w-8 shrink-0 text-center font-black italic tracking-tighter text-muted-foreground group-hover:text-primary">
               #{player.rank}
             </span>
-            <div className={`w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center font-black text-sm shadow-xl ${
+            <div className={`w-12 h-12 shrink-0 rounded-2xl bg-muted border border-border flex items-center justify-center font-black text-sm shadow-xl ${
               player.isCurrentUser ? "ring-2 ring-primary bg-primary/20" : ""
             }`}>
               {player.avatar}
@@ -281,8 +281,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                 {player.isCurrentUser ? "You" : player.name}
               </p>
               <div className="flex items-center gap-2">
-                <Badge variant="outline" className="px-1.5 h-4 text-caption border-white/10 text-muted-foreground font-black">LVL {player.level}</Badge>
-                <span className="text-caption text-muted-foreground font-bold tracking-widest uppercase">Operative</span>
+                <Badge variant="outline" className="shrink-0 whitespace-nowrap px-1.5 h-4 text-caption border-border text-muted-foreground font-black">LVL {player.level}</Badge>
               </div>
             </div>
             <div className="text-right">
@@ -291,7 +290,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                 <p className="font-black italic tracking-tighter text-sm text-foreground">{formatNumber(player.xp)}</p>
               </div>
               <div className="flex items-center justify-end gap-2">
-                <div className="px-2 py-0.5 rounded-full bg-black/40 border border-white/5 flex items-center gap-1.5">
+                <div className="px-2 py-0.5 rounded-full bg-muted border border-border flex items-center gap-1.5">
                   <span className="text-caption font-black text-warning-strong">{player.streak}D</span>
                   <div className="w-1.5 h-1.5 rounded-full bg-warning/10 shadow-[0_0_8px_#f97316]" />
                 </div>

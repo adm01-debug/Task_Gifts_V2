@@ -105,7 +105,7 @@ function RankingCard({
         <CardContent className="p-4">
           <div className="flex min-w-0 items-center gap-3">
             {/* Rank */}
-            <div className="w-10 h-10 rounded-full bg-background/50 flex items-center justify-center">
+            <div className="w-10 h-10 shrink-0 rounded-full bg-background/50 flex items-center justify-center">
               {getRankIcon(rank)}
             </div>
 
@@ -139,7 +139,6 @@ function RankingCard({
                 </span>
               </div>
             </div>
-
           </div>
 
           {/* Score Bar */}
