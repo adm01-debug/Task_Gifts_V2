@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "08dea1f39621f771410f435057bf886c49c86edf",
+  "sha": "03f00b19c15206e7438c617659a84aa882c11699",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-23 13:09 UTC",
-  "files_total": 2440,
+  "generated_at": "2026-12-23 14:16 UTC",
+  "files_total": 2446,
   "code_files": 2287,
   "code_lines": 387806
  },
@@ -214218,10 +214218,32 @@
   }
  },
  "git": {
-  "sha": "08dea1f39621f771410f435057bf886c49c86edf",
+  "sha": "03f00b19c15206e7438c617659a84aa882c11699",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "03f00b1",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(design): registra auditoria visual e plano de 150 etapas (#969)",
+    "files": [
+     "docs/auditoria-design/AUDITORIA-E-PLANO-COMPLETO.md",
+     "docs/auditoria-design/AUDITORIA.md",
+     "docs/auditoria-design/BRIEFING.md",
+     "docs/auditoria-design/PADRAO-ALVO.md",
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
+   {
+    "sha": "0e4d781",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore(docs): incorpora o registro da limpeza de segredo de 22/12 (#968)",
+    "files": [
+     "docs/resgate-limpeza-segredo-20261222.md"
+    ]
+   },
    {
     "sha": "08dea1f",
     "date": "2026-12-23",
@@ -214542,27 +214564,6 @@
      "supabase/functions/zapp-mensagens/index.ts",
      "supabase/functions/zapp-mensagens/index_test.ts"
     ]
-   },
-   {
-    "sha": "24ceffb",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(aviso): linha reaproveitada nao trava o aviso para sempre (#936)",
-    "files": [
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts"
-    ]
-   },
-   {
-    "sha": "eab157e",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(aviso): fila nao repete aviso que nem chegou ao Zapp (#935)",
-    "files": [
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts",
-     "supabase/migrations/20261300300000_motivo_da_falha_do_envio.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -214572,11 +214573,11 @@
    ],
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    7
+    5
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    7
+    5
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -214597,6 +214598,30 @@
    [
     "docs/zapp-aviso-colaboradores.md",
     2
+   ],
+   [
+    "docs/auditoria-design/AUDITORIA-E-PLANO-COMPLETO.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/AUDITORIA.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/BRIEFING.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/PADRAO-ALVO.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    1
+   ],
+   [
+    "docs/resgate-limpeza-segredo-20261222.md",
+    1
    ],
    [
     "src/components/ui/dialog.tsx",
@@ -214620,30 +214645,6 @@
    ],
    [
     "docs/resgate/vigia-20261213/mcp/mcp.json",
-    1
-   ],
-   [
-    "docs/resgate/vigia-20261213/migrate-helper/index.ts",
-    1
-   ],
-   [
-    "docs/fora-bitrix-textos-residuais.md",
-    1
-   ],
-   [
-    "src/lib/runbooks.ts",
-    1
-   ],
-   [
-    "src/pages/SecurityRunbook.tsx",
-    1
-   ],
-   [
-    "src/pages/WebhookSubscriptionNew.tsx",
-    1
-   ],
-   [
-    "src/test/webhookNovaAssinaturaDescarte.test.tsx",
     1
    ]
   ]

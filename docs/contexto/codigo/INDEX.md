@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `08dea1f39621f771410f435057bf886c49c86edf` (2026-12-23T10:01:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `03f00b19c15206e7438c617659a84aa882c11699` (2026-12-23T11:00:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1810), SQL (439), Markdown (86), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1810), SQL (439), Markdown (92), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2425 |
+| arquivos_total | 2431 |
 | arquivos_codigo | 1842 |
 | linhas_codigo | 326044 |
 | rotas | 95 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 630 |
 | workflows | 8 |
 | scripts | 57 |
-| docs_md | 86 |
+| docs_md | 92 |
 
 ## Onde ficam as coisas
 - telas: src/pages (84), src/components (2)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (34), scripts/ci (7), scripts/db-audit (4)
-- docs: (raiz) (15), docs (8), .github (1)
+- docs: (raiz) (15), docs (9), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -312,14 +312,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15755 nós · 40927 arestas · 1141 comunidades · grafo do commit `08dea1f3`
-- comunidades maiores: lucide-react (319), Button (317), badge.tsx (223), vitest (211), react (149), ref_node_fs (137), AdminPanel.tsx (136), UsersManager.tsx (133), supabase (129), cn (126), @tanstack/react-query (117), App.tsx (112)
+- 16205 nós · 41397 arestas · 1164 comunidades · grafo do commit `03f00b19`
+- comunidades maiores: lucide-react (441), react (314), cn (268), Mentoria.tsx (234), vitest (186), date-fns (172), trackEventos.ts (118), loggingService.ts (118), @testing-library/react (116), App.tsx (109), contracts/index.ts (108), NotificationCenter.tsx (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (62)
-- docs/estado/03-hooks-services-lib.md (49)
+- docs/estado/03-hooks-services-lib.md (47)
 - docs/pendencias/_ordem.md (38)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (23)
@@ -405,11 +405,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/plano-dados-reais-colaboradores.md` — Trocar a massa de teste pelos colaboradores reais (36 linhas)
 - `docs/porta-canal.md` — Porta `zapp-mensagens-canal` (25 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
+- `docs/resgate-limpeza-segredo-20261222.md` — Resgate das fotos do vigia e do Estoki (2026-12-22) (95 linhas)
 - `docs/zapp-aviso-colaboradores.md` — Aviso aos colaboradores pelo Zapp Web V2 (148 linhas)
-- subpastas de docs/: docs/pendencias (22), docs/estado (12), docs/agentes (8), docs/ux (3), docs/contexto (2), docs/planos (2), docs/resgate (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (22), docs/estado (12), docs/agentes (8), docs/auditoria-design (5), docs/ux (3), docs/contexto (2), docs/planos (2), docs/resgate (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-23 `03f00b1` docs(design): registra auditoria visual e plano de 150 etapas (#969)
+- 2026-12-23 `0e4d781` chore(docs): incorpora o registro da limpeza de segredo de 22/12 (#968)
 - 2026-12-23 `08dea1f` fix(build): volta o typecheck a zero depois do bump de dependencias (#967)
 - 2026-12-23 `b0c7532` chore(deps): bump the dependencies group across 1 directory with 44 updates (#963)
 - 2026-12-23 `438fc39` fix(ci): pula os testes de RLS so nas PRs do Dependabot (#964)
@@ -423,8 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `c028665` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#954)
 - 2026-12-21 `99426df` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#955)
 - 2026-12-21 `da154ef` fix(bitrix): remove residuo do Bitrix24 no codigo, banco e docs (RB-190) (#949)
-- 2026-12-21 `17c2c96` docs(zapp): atualiza aviso aos colaboradores para a v45 e bloqueios reais (#953)
-- 2026-12-21 `e60396c` feat(ia): funções de IA passam a usar o DeepSeek Flash (#952)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

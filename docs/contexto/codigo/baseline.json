@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "08dea1f39621f771410f435057bf886c49c86edf",
+  "commit": "03f00b19c15206e7438c617659a84aa882c11699",
   "branch": "main",
-  "data_commit": "2026-12-23T10:01:16-03:00",
+  "data_commit": "2026-12-23T11:00:25-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "03f00b1",
+    "data": "2026-12-23",
+    "assunto": "docs(design): registra auditoria visual e plano de 150 etapas (#969)"
+   },
+   {
+    "sha": "0e4d781",
+    "data": "2026-12-23",
+    "assunto": "chore(docs): incorpora o registro da limpeza de segredo de 22/12 (#968)"
+   },
    {
     "sha": "08dea1f",
     "data": "2026-12-23",
@@ -121,19 +131,9 @@
     "sha": "11807d9",
     "data": "2026-12-16",
     "assunto": "fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)"
-   },
-   {
-    "sha": "c645cde",
-    "data": "2026-12-16",
-    "assunto": "fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)"
-   },
-   {
-    "sha": "b938b84",
-    "data": "2026-12-16",
-    "assunto": "fix(desafios): tela nao fica vazia quando ja existe desafio vivo (#940)"
    }
   ],
-  "arquivos_mudados_7d": 81,
+  "arquivos_mudados_7d": 87,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 49
+    "mudancas": 47
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 49
+    "mudancas": 47
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2425,
+  "arquivos_total": 2431,
   "arquivos_codigo": 1842,
   "linhas_codigo": 326044,
   "rotas": 95,
@@ -327,7 +327,7 @@
   "testes": 630,
   "workflows": 8,
   "scripts": 57,
-  "docs_md": 86
+  "docs_md": 92
  },
  "por_pasta": {
   "docs/resgate": {
