@@ -146,14 +146,14 @@ export const PageShell = memo(function PageShell({
           )}>
             <PageContainer>
               <div className={cn(
-                "flex flex-col lg:flex-row items-start lg:items-center justify-between",
+                "flex min-w-0 w-full flex-col lg:flex-row items-start lg:items-center justify-between",
                 !isMobile && compacto ? "gap-2" : "gap-6",
               )}>
-                <div className="flex items-center gap-4 min-w-0">
+                <div className="flex min-w-0 flex-1 items-center gap-4">
                   {!isMobile && !hideBackButton && !compacto && (
                     <BackLink to={backPath || backFallback} compacto onBack={onBack} />
                   )}
-                  <div className="flex flex-col">
+                  <div className="flex min-w-0 flex-1 flex-col">
                     {!isMobile && !hideBreadcrumbs && !compacto && <GlobalBreadcrumbs className="mb-3" />}
                     {/* Celular: a trilha vira um link compacto para o nivel de cima,
                         acima do titulo. Alvo de toque do BackLink e >= 44px.
@@ -191,7 +191,7 @@ export const PageShell = memo(function PageShell({
                         className={cn(
                           "text-muted-foreground max-w-3xl font-medium",
                           isMobile
-                            ? "mt-0 truncate text-sm leading-snug"
+                            ? "mt-0 line-clamp-2 text-sm leading-snug"
                             : density === "compact"
                               ? "mt-1 text-sm leading-snug"
                               : "mt-3 text-lg leading-relaxed",
