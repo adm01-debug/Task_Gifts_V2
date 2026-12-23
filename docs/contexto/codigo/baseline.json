@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "037db137a6f8aa21b1487142654ef05ad3ca42f6",
+  "commit": "1c890f8f5a772a566f01becdc751d4a18a39b7f5",
   "branch": "main",
-  "data_commit": "2026-12-23T14:39:11-03:00",
+  "data_commit": "2026-12-23T14:52:50-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1c890f8",
+    "data": "2026-12-23",
+    "assunto": "fix(design): aviso global de erro, sucesso e alerta com fundo solido (E010) (#978)"
+   },
    {
     "sha": "037db13",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "e60396c",
     "data": "2026-12-21",
     "assunto": "feat(ia): funções de IA passam a usar o DeepSeek Flash (#952)"
-   },
-   {
-    "sha": "8f4a504",
-    "data": "2026-12-21",
-    "assunto": "fix(aviso): porta do Zapp so aceita x-cron-secret e entrega pelo grupo do departamento (#950)"
    }
   ],
-  "arquivos_mudados_7d": 104,
+  "arquivos_mudados_7d": 105,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2432,
   "arquivos_codigo": 1842,
-  "linhas_codigo": 326065,
+  "linhas_codigo": 326073,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90356
+   "linhas": 90364
   },
   "src/constants": {
    "arquivos": 1,

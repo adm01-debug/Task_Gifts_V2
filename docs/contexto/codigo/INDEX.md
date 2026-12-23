@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `037db137a6f8aa21b1487142654ef05ad3ca42f6` (2026-12-23T14:39:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1c890f8f5a772a566f01becdc751d4a18a39b7f5` (2026-12-23T14:52:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2432 |
 | arquivos_codigo | 1842 |
-| linhas_codigo | 326065 |
+| linhas_codigo | 326073 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,14 +312,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16215 nós · 41408 arestas · 1192 comunidades · grafo do commit `037db137`
+- 16215 nós · 41408 arestas · 1192 comunidades · grafo do commit `1c890f8f`
 - comunidades maiores: lucide-react (451), react (337), cn (207), Mentoria.tsx (189), vitest (188), @testing-library/react (175), pages/SocialFeed.tsx (148), client.ts (133), PageShell.tsx (120), App.tsx (117), SecurityDashboard.tsx (113), ManagerDashboard.tsx (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (62)
-- docs/estado/03-hooks-services-lib.md (40)
+- docs/estado/03-hooks-services-lib.md (39)
 - docs/pendencias/_ordem.md (38)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (23)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `1c890f8` fix(design): aviso global de erro, sucesso e alerta com fundo solido (E010) (#978)
 - 2026-12-23 `037db13` fix(design): devolve a forma do interruptor, da caixa e do controle deslizante no toque (E009) (#977)
 - 2026-12-23 `5f3d44d` fix(design): textos invisiveis no tema claro e selo com cor escura no escuro (E002, E003) (#974)
 - 2026-12-23 `4058235` fix(design): alinha a barra de abas a esquerda quando ela nao cabe (E008) (#976)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `438fc39` fix(ci): pula os testes de RLS so nas PRs do Dependabot (#964)
 - 2026-12-23 `0956a93` chore(db-audit): tira as tabelas bitrix24 do ledger de pendencias (#966)
 - 2026-12-22 `bdb58dc` fix(docs): corrige os tres achados do review no resgate do vigia (#960) (#965)
-- 2026-12-22 `aea5fa4` chore(bitrix): remove o Bitrix24 dos textos de runbook e de webhook (#962)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
