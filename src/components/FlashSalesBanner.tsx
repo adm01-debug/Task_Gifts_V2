@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { shopKeys, useActivePromotions } from "@/hooks/useShop";
 import { useQueryClient } from "@tanstack/react-query";
 import { shopService, type ShopPromotion } from "@/services/shopService";
+import { formatNumber } from "@/lib/format";
 
 interface TimeLeft {
   days: number;
@@ -104,7 +105,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
         </div>
 
         <CardContent className="p-4">
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             {/* Product icon */}
             <div
               className={`w-16 h-16 rounded-xl flex items-center justify-center text-3xl shrink-0 ${
@@ -121,9 +122,9 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
             </div>
 
             {/* Details */}
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
-                <h3 className="font-bold truncate">{promotion.reward.name}</h3>
+            <div className="min-w-0 flex-1 basis-48">
+              <div className="flex flex-wrap items-center gap-2 mb-1">
+                <h3 className="text-base font-semibold line-clamp-2 break-words">{promotion.reward.name}</h3>
                 <Badge
                   variant={promotion.reward.rarity === "legendary" ? "warning" : undefined}
                   className={
@@ -143,13 +144,13 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
               )}
 
               {/* Price */}
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-muted-foreground line-through text-sm">
-                    🪙 {originalPrice}
+                    🪙 {formatNumber(originalPrice)}
                   </span>
                   <span className="text-xl font-bold text-warning-strong">
-                    🪙 {discountedPrice}
+                    🪙 {formatNumber(discountedPrice)}
                   </span>
                 </div>
                 {promotion.discount_percent && (
@@ -160,7 +161,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
                 )}
                 {savings > 0 && (
                   <span className="text-sm text-success font-medium">
-                    Economize {savings}!
+                    Economize {formatNumber(savings)}!
                   </span>
                 )}
               </div>
@@ -185,7 +186,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
             </div>
 
             {/* Action */}
-            <div className="shrink-0 flex items-center">
+            <div className="flex w-full items-center">
               <Button
                 onClick={() => onPurchase(promotion.reward_id)}
                 disabled={isSoldOut}

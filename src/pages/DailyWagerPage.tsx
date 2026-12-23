@@ -97,8 +97,8 @@ export default function DailyWagerPage() {
         description="Responda a pergunta diária apostando moedas e multiplique seus ganhos."
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 space-y-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="min-w-0 lg:col-span-2 space-y-6">
           {isLoading ? (
             <Card>
               <CardHeader>
@@ -136,7 +136,7 @@ export default function DailyWagerPage() {
                     {question.multiplier.toFixed(2)}x
                   </Badge>
                 </div>
-                <CardTitle className="text-xl leading-snug">{question.question}</CardTitle>
+                <CardTitle className="text-xl leading-snug break-words">{question.question}</CardTitle>
               </CardHeader>
 
               <CardContent className="space-y-6">
@@ -165,7 +165,7 @@ export default function DailyWagerPage() {
                           alreadyPlayed && !isChosen && !isCorrect && "opacity-60",
                         )}
                       >
-                        <span className="text-sm text-foreground">{option.label}</span>
+                        <span className="text-sm text-foreground break-words">{option.label}</span>
                         {question.correctOption !== null &&
                           (isCorrect ? (
                             <Check className="h-4 w-4 text-success shrink-0" />
@@ -262,7 +262,7 @@ export default function DailyWagerPage() {
           )}
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
