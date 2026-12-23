@@ -1,4 +1,4 @@
-import { defineConfig, type UserConfig } from "vite";
+import { defineConfig, type UserConfig, type PluginOption } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import { readdirSync } from "node:fs";
 import path from "path";
@@ -210,7 +210,7 @@ export default defineConfig((): UserConfig => ({
         ],
       },
     }),
-  ].filter(Boolean),
+  ] as PluginOption[],
   resolve: {
     alias: {
       "@": path.join(import.meta.dirname, "src"),
