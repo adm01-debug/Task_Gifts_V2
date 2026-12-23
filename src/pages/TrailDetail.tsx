@@ -83,7 +83,7 @@ function ModuleCard({
           }
         }}
       >
-        <CardContent className="p-4 flex items-center gap-4">
+        <CardContent className="p-4 flex items-center gap-4 min-w-0">
           <div className={`p-3 rounded-xl ${
             isCompleted 
               ? "bg-success/10" 
@@ -109,9 +109,9 @@ function ModuleCard({
                 {module.duration_minutes} min
               </span>
             </div>
-            <h4 className="font-medium truncate">{module.title}</h4>
+            <h4 className="break-words font-medium truncate">{module.title}</h4>
             {module.description && (
-              <p className="text-sm text-muted-foreground line-clamp-1">
+              <p className="break-words text-sm text-muted-foreground line-clamp-1">
                 {module.description}
               </p>
             )}
@@ -270,7 +270,7 @@ export default function TrailDetail() {
         <div className="container max-w-7xl mx-auto px-4 py-8 md:py-12 pb-24 space-y-8">
           <Skeleton className="h-10 w-64" />
           <Skeleton className="h-48 w-full" />
-          <div className="grid lg:grid-cols-12 gap-10">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-4">
               {[0, 1, 2].map((i) => (
                 <Skeleton key={i} className="h-24 w-full" />
@@ -310,7 +310,7 @@ export default function TrailDetail() {
       <div className="absolute top-0 left-0 w-full h-[350px] bg-gradient-to-b from-primary/10 via-primary/5 to-transparent pointer-events-none" />
       
       <div className="container max-w-7xl mx-auto px-4 py-8 md:py-12 pb-24 relative">
-        <div className="grid lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Main Content (Left Column) */}
           <div className="lg:col-span-8 space-y-8">
             {/* Trail Header Card */}
@@ -411,7 +411,7 @@ export default function TrailDetail() {
 
             {/* Modules Section */}
             <div className="space-y-6">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-2xl font-black tracking-tight flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                     <BookOpen className="h-5 w-5 text-primary" />
@@ -419,13 +419,13 @@ export default function TrailDetail() {
                   Conteúdo do programa
                 </h2>
                 {isEnrolled && (
-                   <Badge variant="secondary" className="font-bold">
-                     Próximo: {trail.modules[completedModules]?.title || "Concluído"}
+                   <Badge variant="secondary" className="max-w-full font-bold">
+                     <span className="truncate">Próximo: {trail.modules[completedModules]?.title || "Concluído"}</span>
                    </Badge>
                 )}
               </div>
 
-              <div className="grid gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 {trail.modules.map((module, index) => {
                   const progress = progressMap.get(module.id);
                   const prevCompleted = index === 0 || progressMap.get(trail.modules[index - 1].id)?.completed_at;
