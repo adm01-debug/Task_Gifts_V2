@@ -126,7 +126,12 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
               <div className="flex flex-wrap items-center gap-2 mb-1">
                 <h3 className="text-base font-semibold line-clamp-2 break-words">{promotion.reward.name}</h3>
                 <Badge
-                  className={`${rarityConfig.color} text-white text-xs shrink-0`}
+                  variant={promotion.reward.rarity === "legendary" ? "warning" : undefined}
+                  className={
+                    promotion.reward.rarity === "legendary"
+                      ? "text-xs shrink-0"
+                      : `${rarityConfig.color} text-white text-xs shrink-0`
+                  }
                 >
                   {rarityConfig.label}
                 </Badge>
@@ -149,7 +154,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
                   </span>
                 </div>
                 {promotion.discount_percent && (
-                  <Badge className="bg-destructive/10 text-destructive">
+                  <Badge variant="danger">
                     <Percent className="w-3 h-3 mr-1" />
                     -{promotion.discount_percent}%
                   </Badge>
@@ -185,7 +190,6 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
               <Button
                 onClick={() => onPurchase(promotion.reward_id)}
                 disabled={isSoldOut}
-                className="w-full bg-gradient-to-r from-warning/10 to-destructive/10 hover:from-warning/10 hover:to-destructive/10"
               >
                 <Zap className="w-4 h-4 mr-1" />
                 {isSoldOut ? "Esgotado" : "Resgatar"}
