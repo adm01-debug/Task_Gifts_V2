@@ -138,7 +138,7 @@ export default function Goals() {
                   <Plus className="h-4 w-4 mr-2" /> Novo objetivo
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[500px] bg-popover border-border rounded-2xl p-8">
+              <DialogContent className="sm:max-w-[500px] bg-popover border-border rounded-2xl">
                 <DialogHeader className="mb-6">
                   <DialogTitle className="text-3xl font-black italic uppercase tracking-tighter text-foreground">Criar nova diretriz</DialogTitle>
                   <p className="text-caption font-black uppercase tracking-widest text-muted-foreground mt-1">Autorização de protocolo tático nível 1</p>

@@ -817,7 +817,9 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
        aria-modal="true"
        aria-labelledby="module-viewer-title"
        data-no-swipe-back
-       className="fixed inset-0 z-[100] bg-background/98 backdrop-blur-xl overflow-y-auto"
+       // z-40: o visualizador fica acima do conteudo e do menu, mas abaixo dos
+       // overlays (z-50) — sem isso a confirmacao "Sair e retomar depois?" abria atras.
+       className="fixed inset-0 z-40 bg-background/98 backdrop-blur-xl overflow-y-auto"
      >
        <div className="container max-w-4xl mx-auto px-4 py-8 md:py-12">
          {/* Top Navigation */}
