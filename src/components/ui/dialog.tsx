@@ -79,7 +79,9 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(({ cl
         </DialogPrimitive.Close>
       )}
       <div
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-6"
+        // pb-6 devolve o respiro de baixo quando o modal nao tem rodape; com
+        // rodape o proprio rodape ja cuida do espaco (data-dialog-footer).
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-6 pb-6 has-[[data-dialog-footer]]:pb-0"
         style={{ scrollPaddingBlock: "1.5rem" }}
         // Etapa 162: com o teclado virtual aberto o campo focado pode ficar atras
         // do rodape; trazer para a area visivel evita digitar as cegas.
@@ -93,7 +95,7 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(({ cl
           }
         }}
       >
-        <FocusTrap initialFocus="[data-autofocus],input:not([type='hidden']),textarea,select">{children}</FocusTrap>
+        <FocusTrap className="space-y-4" initialFocus="[data-autofocus],input:not([type='hidden']),textarea,select">{children}</FocusTrap>
       </div>
     </DialogPrimitive.Content>
   </DialogPortal>
@@ -113,7 +115,7 @@ const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
       // saiam da tela e o formulario "nao tinha" botao. `env(safe-area-inset-bottom)`
       // cobre o indicador de gesto do aparelho. Sem margem negativa: o corpo rola
       // na vertical, e margem negativa na horizontal criaria rolagem lateral.
-      "sticky bottom-0 z-[1] mt-4 flex flex-col-reverse gap-2 border-t bg-background pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end sm:space-x-2",
+      "sticky bottom-0 z-[1] mt-4 flex flex-col-reverse gap-2 border-t bg-background pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end",
       className,
     )}
     {...props}
