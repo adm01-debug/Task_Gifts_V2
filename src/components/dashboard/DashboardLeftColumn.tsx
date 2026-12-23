@@ -96,7 +96,7 @@ export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
       </StaggeredItemLeft>
 
       <StaggeredItemLeft>
-        <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 [&>*]:min-w-0">
           <div id="reconhecimento" tabIndex={-1} className="scroll-mt-24">
             <LazyWidget fallbackHeight="200px" variant="card">
               <SectionErrorBoundary sectionName="Reconhecimento">

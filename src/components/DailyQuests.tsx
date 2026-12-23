@@ -179,14 +179,14 @@ const DailyQuestsComponent = () => {
                     </div>
 
                     <div className="flex-1 min-w-0 space-y-1.5">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-start justify-between gap-2">
                         <h4 className={cn(
-                          "text-sm font-semibold truncate",
+                          "min-w-0 text-sm font-semibold line-clamp-2",
                           isClaimed ? "text-muted-foreground" : "text-foreground"
                         )}>
                           {mission.title}
                         </h4>
-                        <div className="flex items-center gap-2">
+                        <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
                           <span className="text-caption font-semibold text-primary">+{mission.xp_reward} XP</span>
                           {mission.coin_reward > 0 && (
                             <span className="inline-flex items-center gap-0.5 text-caption font-semibold text-muted-foreground">
