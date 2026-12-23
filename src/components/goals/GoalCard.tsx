@@ -11,6 +11,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import type { Goal, KeyResult } from "@/types/goals";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/format";
 
 interface GoalCardProps {
   goal: Goal;
@@ -104,21 +105,21 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
         <CardHeader className="pb-4 relative z-10">
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-2 min-w-0">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <div className={cn("p-1.5 rounded-lg", status.bgColor)}>
                   {status.icon}
                 </div>
                 <span className={cn("text-caption font-black uppercase tracking-[0.2em]", status.color)}>
                   {status.label}
                 </span>
+                <Badge variant={priority.variant} className="ml-auto shrink-0 whitespace-nowrap rounded-sm px-2 py-0.5 text-caption font-black uppercase tracking-widest">
+                  {priority.label}
+                </Badge>
               </div>
-              <CardTitle className="text-xl font-black italic uppercase tracking-tighter truncate text-foreground group-hover:text-primary transition-colors">
+              <CardTitle title={goal.title} className="text-xl font-bold uppercase text-foreground group-hover:text-primary transition-colors line-clamp-2 break-words">
                 {goal.title}
               </CardTitle>
             </div>
-            <Badge variant={priority.variant} className="text-caption font-black tracking-widest uppercase py-0.5 px-2 rounded-sm whitespace-nowrap">
-              {priority.label}
-            </Badge>
           </div>
           {goal.description && (
             <p className="text-caption text-muted-foreground font-medium leading-relaxed mt-2 line-clamp-2 uppercase tracking-wide">
@@ -150,7 +151,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
             {goal.due_date && (
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-muted/20 border border-border/50">
                 <Calendar className="h-4 w-4 text-primary" />
@@ -162,10 +163,12 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             )}
             <div className="flex items-center gap-2.5 p-3 rounded-xl bg-muted/20 border border-border/50">
               <TrendingUp className="h-4 w-4 text-warning-strong" />
-              <div className="flex flex-col">
+              <div className="flex min-w-0 flex-col">
                 <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Incentivos</span>
-                <span className="text-caption font-bold text-foreground uppercase flex items-center gap-1">
-                  +{goal.xp_reward} <span className="text-primary">XP</span> | +{goal.coin_reward} <span className="text-warning-strong">TOKENS</span>
+                <span className="flex flex-wrap items-center gap-x-1 text-caption font-bold text-foreground uppercase">
+                  +{formatNumber(goal.xp_reward)} <span className="text-primary">XP</span>
+                  <span aria-hidden="true">|</span>
+                  +{formatNumber(goal.coin_reward)} <span className="text-warning-strong">TOKENS</span>
                 </span>
               </div>
             </div>
