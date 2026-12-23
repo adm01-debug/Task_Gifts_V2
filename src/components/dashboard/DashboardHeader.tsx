@@ -99,9 +99,9 @@ export const DashboardHeader = memo(function DashboardHeader({
         )}
         role="banner"
       >
-        <div className="flex items-center justify-between px-5 py-4">
+        <div className="flex min-w-0 items-center justify-between gap-3 px-5 py-4">
           {/* Left: Menu + Greeting */}
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={onMenuClick}
@@ -113,7 +113,7 @@ export const DashboardHeader = memo(function DashboardHeader({
               <Menu className="w-5 h-5" />
             </motion.button>
             
-             <div className="flex flex-col -space-y-0.5">
+             <div className="flex min-w-0 flex-col -space-y-0.5">
                <div className="flex items-center gap-2 mb-1">
                   <div className="flex items-center gap-1.5">
                     <Badge variant="outline" className="text-caption h-4 px-1.5 py-0 border-primary/30 text-primary font-black uppercase tracking-tighter bg-primary/5">
@@ -139,7 +139,7 @@ export const DashboardHeader = memo(function DashboardHeader({
           </div>
 
           {/* Right: Essential actions only */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <ComboIndicator variant="compact" />
             <NotificationCenter />
             
@@ -174,8 +174,8 @@ export const DashboardHeader = memo(function DashboardHeader({
       )}
       role="banner"
     >
-      <div className="max-w-[1920px] mx-auto flex items-center justify-between px-8 md:px-12">
-        <div className="flex items-center gap-8">
+      <div className="max-w-[1920px] mx-auto flex min-w-0 items-center justify-between gap-6 px-8 md:px-12">
+        <div className="flex min-w-0 flex-1 items-center gap-8">
           <motion.button
             whileHover={{ scale: 1.05, backgroundColor: "hsl(var(--muted))", borderColor: "hsl(var(--primary)/0.3)" }}
             whileTap={{ scale: 0.95 }}
@@ -188,7 +188,7 @@ export const DashboardHeader = memo(function DashboardHeader({
             <Menu className="w-6 h-6" aria-hidden="true" />
           </motion.button>
           
-            <div className="flex flex-col relative">
+            <div className="flex min-w-0 flex-col relative">
               <motion.div 
                 initial={{ x: -20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
@@ -199,7 +199,7 @@ export const DashboardHeader = memo(function DashboardHeader({
                 </span>
                 <div className="h-px w-12 bg-gradient-to-r from-primary/50 to-transparent" />
               </motion.div>
-            <h2 className="text-2xl md:text-4xl font-black tracking-tighter flex items-center gap-4 italic">
+            <h2 className="text-2xl font-bold flex items-center gap-2 truncate">
               <span className="text-muted-foreground">SYSTEM://</span>
               {displayName.toUpperCase()}
               <span className="text-primary animate-pulse">_</span>
@@ -215,7 +215,7 @@ export const DashboardHeader = memo(function DashboardHeader({
           </div>
         </div>
 
-        <div className="flex items-center gap-3 md:gap-4 bg-muted/30 backdrop-blur-md p-1.5 rounded-3xl border border-border/40">
+        <div className="flex shrink-0 items-center gap-3 md:gap-4 bg-muted/30 backdrop-blur-md p-1.5 rounded-3xl border border-border/40">
           <div className="hidden xl:flex items-center gap-2 px-2 border-r border-border/50">
             <MiniStreakTracker streak={perfilAtual?.streak ?? 0} />
           </div>
@@ -234,7 +234,7 @@ export const DashboardHeader = memo(function DashboardHeader({
 
           {/* User Menu with Click Outside */}
           <div className="relative flex items-center gap-3 pr-1" ref={userMenuRef} data-tour="user-menu">
-            <div className="hidden lg:flex flex-col items-end mr-1">
+            <div className="hidden 2xl:flex flex-col items-end mr-1">
               <span className="text-caption font-black uppercase tracking-widest text-muted-foreground leading-none mb-1">Status</span>
               <span className="text-xs font-bold text-success flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Online
