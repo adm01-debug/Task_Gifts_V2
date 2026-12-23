@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): cabecalho da home cabe em 1366 e em 375 (E018) (#984)",
+   "fix(design): titulo do topo encolhe no celular e rolagem nao corta a direita (E016, E017) (#983)",
    "fix(design): recuo no corpo do modal e confirmacao da aula na frente (E014, E015) (#982)",
    "fix(design): respiro e variante destrutiva na caixa de confirmacao (E013) (#981)",
-   "fix(design): devolve o respiro interno do modal (E012) (#980)",
-   "fix(design): texto de estado legivel sobre fundo a 10% (E011) (#979)",
-   "fix(design): aviso global de erro, sucesso e alerta com fundo solido (E010) (#978)"
+   "fix(design): devolve o respiro interno do modal (E012) (#980)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

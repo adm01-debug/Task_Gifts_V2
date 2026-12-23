@@ -231,9 +231,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-23 19:53:00 | succeeded | 0.03 | 1 row |
+| 2026-12-23 19:52:00 | succeeded | 0.02 | 1 row |
 | 2026-12-23 19:51:00 | succeeded | 0.06 | 1 row |
-| 2026-12-23 19:50:00 | succeeded | 0.02 | 1 row |
-| 2026-12-23 19:49:00 | succeeded | 0.03 | 1 row |
 
 
 ## 31 · burn-rate-monitor-5min

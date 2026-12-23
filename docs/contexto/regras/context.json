@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d6f2ab9e5ec9effb398f21b7d95d7ab8c3fe1fe6",
+  "sha": "51afa13754a45d58a58afb75e119fa183794e537",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-23 19:51 UTC",
+  "generated_at": "2026-12-23 19:55 UTC",
   "files_total": 2447,
   "code_files": 2287,
   "code_lines": 387855
@@ -214262,10 +214262,31 @@
   }
  },
  "git": {
-  "sha": "d6f2ab9e5ec9effb398f21b7d95d7ab8c3fe1fe6",
+  "sha": "51afa13754a45d58a58afb75e119fa183794e537",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "51afa13",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(design): cabecalho da home cabe em 1366 e em 375 (E018) (#984)",
+    "files": [
+     "src/components/ComboIndicator.tsx",
+     "src/components/dashboard/DashboardHeader.tsx"
+    ]
+   },
+   {
+    "sha": "308aec0",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(design): titulo do topo encolhe no celular e rolagem nao corta a direita (E016, E017) (#983)",
+    "files": [
+     "src/components/AnnouncementsBoard.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/ui/scroll-area.tsx"
+    ]
+   },
    {
     "sha": "d6f2ab9",
     "date": "2026-12-23",
@@ -214597,33 +214618,6 @@
      "docs/porta-canal.md",
      "docs/zapp-aviso-colaboradores.md"
     ]
-   },
-   {
-    "sha": "e60396c",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(ia): funções de IA passam a usar o DeepSeek Flash (#952)",
-    "files": [
-     "docs/agentes/edge-functions.md",
-     "supabase/functions/_shared/apiMetrics.ts",
-     "supabase/functions/_shared/apiMetrics_test.ts",
-     "supabase/functions/ai-coach/index.ts",
-     "supabase/functions/ai-course-builder/index.ts",
-     "supabase/functions/churn-prediction/index.ts",
-     "supabase/functions/generate-quiz-questions/index.ts",
-     "supabase/functions/reward-approval-review/index.ts",
-     "supabase/functions/trail-recommendations/index.ts"
-    ]
-   },
-   {
-    "sha": "8f4a504",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(aviso): porta do Zapp so aceita x-cron-secret e entrega pelo grupo do departamento (#950)",
-    "files": [
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -214676,6 +214670,26 @@
     2
    ],
    [
+    "src/components/ComboIndicator.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/DashboardHeader.tsx",
+    1
+   ],
+   [
+    "src/components/AnnouncementsBoard.tsx",
+    1
+   ],
+   [
+    "src/components/navigation/PageShell.tsx",
+    1
+   ],
+   [
+    "src/components/ui/scroll-area.tsx",
+    1
+   ],
+   [
     "src/components/AICoachDialog.tsx",
     1
    ],
@@ -214685,26 +214699,6 @@
    ],
    [
     "src/components/ConfirmDialog.tsx",
-    1
-   ],
-   [
-    "src/components/admin/IpWhitelistManager.tsx",
-    1
-   ],
-   [
-    "src/components/admin/departments/DepartmentDialogs.tsx",
-    1
-   ],
-   [
-    "src/components/admin/users/UserDialogs.tsx",
-    1
-   ],
-   [
-    "src/components/push/PushDeviceList.tsx",
-    1
-   ],
-   [
-    "src/components/security/PasskeysPanel.tsx",
     1
    ]
   ]

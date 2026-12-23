@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d6f2ab9e5ec9effb398f21b7d95d7ab8c3fe1fe6",
+  "commit": "51afa13754a45d58a58afb75e119fa183794e537",
   "branch": "main",
-  "data_commit": "2026-12-23T16:25:02-03:00",
+  "data_commit": "2026-12-23T16:25:12-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "51afa13",
+    "data": "2026-12-23",
+    "assunto": "fix(design): cabecalho da home cabe em 1366 e em 375 (E018) (#984)"
+   },
+   {
+    "sha": "308aec0",
+    "data": "2026-12-23",
+    "assunto": "fix(design): titulo do topo encolhe no celular e rolagem nao corta a direita (E016, E017) (#983)"
+   },
    {
     "sha": "d6f2ab9",
     "data": "2026-12-23",
@@ -121,23 +131,13 @@
     "sha": "8ab2ddd",
     "data": "2026-12-22",
     "assunto": "docs(zapp): registra grupos financeiro e rh e a causa do list 500 (#957)"
-   },
-   {
-    "sha": "084b2aa",
-    "data": "2026-12-22",
-    "assunto": "infra: regera o grafo do Graphify todo dia e entrega por PR (#956)"
-   },
-   {
-    "sha": "c028665",
-    "data": "2026-12-21",
-    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#954)"
    }
   ],
-  "arquivos_mudados_7d": 125,
+  "arquivos_mudados_7d": 130,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 112
+    "mudancas": 113
    },
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 59
+    "mudancas": 57
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 35
+    "mudancas": 33
    },
    {
     "pasta": "src/components/security",
@@ -189,17 +189,17 @@
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 23
+    "mudancas": 22
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 59
+    "mudancas": 57
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 35
+    "mudancas": 33
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
