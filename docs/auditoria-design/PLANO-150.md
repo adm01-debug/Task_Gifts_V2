@@ -77,7 +77,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em 1366×768 o topo do contêiner `[data-scroll-container]` fica em y=0 e x=280; em 375 px `document.documentElement.scrollWidth` é 375 e nenhum filho de `#main-content` passa de 375 px
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #973
 
 ### E002 — Remover o texto escuro que o selo padrão impõe no tema escuro
 
@@ -91,7 +91,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -c 'dark:text-background' src/components/ui/badge.tsx` retorna 0; em /minhas-missoes no tema escuro, "Concluída" com contraste ≥ 4,5:1
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #974
 
 ### E003 — Devolver os textos invisíveis da tela de Metas no tema claro
 
@@ -105,7 +105,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -oN '(text|bg|border|via|from|to)-(white|slate-[0-9]+)' src/pages/Goals.tsx src/components/goals/GoalCard.tsx | wc -l` retorna 0 (hoje: 44); no tema claro, 1366 px, nome e porcentagem da meta com 4,5:1 ou mais
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #974
 
 ### E004 — Tornar visível o texto branco da tela de Conquistas no tema claro
 
@@ -119,7 +119,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'text-white|text-slate-|(border|bg)-white/' src/pages/Achievements.tsx src/components/achievements/AchievementGrid.tsx src/components/BehavioralBadgesWidget.tsx` retorna 0 linhas; em 1366 claro e escuro todo texto da tela tem contraste de 4,5 ou mais.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #975
 
 ### E005 — Tornar visível o saldo de moedas da loja no tema claro
 
@@ -133,7 +133,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -c 'text-5xl md:text-7xl' src/pages/Shop.tsx` retorna 0; contraste do saldo ≥ 4,5:1 no claro e no escuro; saldo 987.654.321 inteiro em 375 px.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #975
 
 ### E006 — Mostrar o botão "Jogar Show do milhão" e os marcadores da lista
 
@@ -147,7 +147,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -cE 'hover:bg-warning/10|w-2 h-2 rounded-full bg-warning/10' src/pages/DailyQuiz.tsx` retorna 0; texto do botão com contraste ≥ 4,5:1 nos dois temas.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #975
 
 ### E007 — Mostrar mensagem em Pesquisas quando não há nenhuma pendente
 
@@ -161,7 +161,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -N '^\s*<PulseSurveyWidget />' src/pages/Surveys.tsx | wc -l` retorna 0 (hoje: 1); com zero pesquisas, em 375 e 1366 px aparecem o título "Pesquisas" e a frase de orientação
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #975
 
 ### E008 — Alinhar à esquerda a barra de abas quando ela não cabe na tela (Painel administrativo)
 
@@ -175,7 +175,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'sm:justify-center' src/components/ui/tabs.tsx | wc -l` retorna 0; em 1366 e 1920, /admin abre com “Visão geral” inteira como primeira aba visível.
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #976
 
 ### E009 — Devolver a forma do interruptor, da caixa de seleção e do controle deslizante no toque
 
@@ -189,7 +189,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: Em 375 px com toque, /admin/webhooks/new: getBoundingClientRect() do interruptor = 44×24 e da caixa de seleção = 16×16 (hoje 44×44 nos dois); toque 10 px acima do interruptor ainda alterna.
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #977
 
 ### E010 — Dar fundo sólido ao aviso global de erro, sucesso e alerta
 
@@ -203,7 +203,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n "bg-(destructive|success|warning|primary)/10|opacity-90" src/components/GlobalMessageProvider.tsx | wc -l` retorna 0 (hoje: 5). Com o aviso sobre uma lista, em 1366 px, nada do conteúdo de trás aparece através dele e o texto passa de 4,5:1 nos dois temas.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #978
 
 ### E011 — Corrigir texto branco sobre fundo de estado a 10%
 
@@ -217,7 +217,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -rnE 'bg-(success|warning|destructive)/10[^"]* text-(white|black)\b' src --include=*.tsx | grep -v GoalCard | wc -l` retorna 0
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #979
 
 ### E012 — Devolver o respiro interno do modal: 24px embaixo e 16px entre título e conteúdo
 
@@ -231,7 +231,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -c 'overscroll-contain px-6 pt-6"' src/components/ui/dialog.tsx` retorna 0 (hoje 1). Em 1366 e 375 px, no modal "Criar nova meta" da Home: 16px ou mais entre título e campo e 24px entre botão e borda (hoje 0 e 1).
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #980
 
 ### E013 — Dar respiro e variante destrutiva à caixa de confirmação
 
@@ -245,7 +245,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -PU --count-matches --no-filename '<AlertDialogAction\b(?:[^<>]|=>)*?className="[^"]*bg-destructive' -g '!**/ui/**' -g '!*.test.tsx' -g '!*.stories.tsx' src/components src/pages | awk '{s+=$1} END{print s+0}'` retorna 0 (hoje 10). Em 1366 px a distância entre a descrição e os botões é 24px (hoje 0).
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #981
 
 ### E014 — Criar controle de recuo no Dialog e corrigir os 5 modais que pedem p-0 ou p-8 sem efeito
 
@@ -259,7 +259,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -N --no-filename '^\s*(<DialogContent )?className="[^"]*(max-w-|overflow-hidden )[^"]*\bp-[08]\b' src/components/AICoachDialog.tsx src/components/onboarding/OnboardingModal.tsx src/pages/Shop.tsx src/components/ui/command.tsx src/pages/Goals.tsx | wc -l` retorna 0 (hoje 5). Com 20 mensagens no AI Coach em 1366 e 375 px, o título "AI coach" continua visível no topo e só a lista rola.
 * Impacto: A · Esforço: M · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #982
 
 ### E015 — Fazer a pergunta "Sair e retomar depois?" aparecer na frente da aula
 
@@ -273,7 +273,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -c 'fixed inset-0 z-\[100\]' src/components/lms/ModuleViewer.tsx` retorna 0 (hoje 1). Em /trails/:id?modulo=ID de um quiz com ao menos 1 resposta, clicar em Voltar mostra a pergunta inteira na frente, em 1366 e 375 px.
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #982
 
 ### E016 — Impedir que o subtítulo estoure o cabeçalho no celular
 
@@ -287,7 +287,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em 375 px, nas rotas /pdi, /chefao, /roleta e /missoes/admin, a borda direita de `header p` é menor ou igual a 375
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #983
 
 ### E017 — Impedir que a área de rolagem corte o conteúdo na direita
 
@@ -301,7 +301,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'Viewport className="h-full w-full rounded-\[inherit\]"' src/components/ui/scroll-area.tsx` retorna 0 linhas; em 375 e 1366 com texto longo, scrollWidth da área é igual ao clientWidth (hoje 906 contra 277 e 782); conferir que rolagens horizontais existentes continuam rolando.
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #983
 
 ### E018 — Fazer o cabeçalho da home caber em 1366 e em 375
 
@@ -315,7 +315,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'md:text-4xl font-black tracking-tighter' src/components/dashboard/DashboardHeader.tsx` retorna 0 linhas; em 1366 com o menu aberto e em 375, o avatar termina antes da borda da tela e o nome ocupa 1 linha.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #984
 
 ### E019 — Tornar legível a faixa de evento da home no tema claro
 
@@ -343,7 +343,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'className="w-24"|sm:w-\[180px\]|gap-4 h-32' src/components/DepartmentRankings.tsx` retorna 0 linhas; em 1366 e 375 nome, XP e pontos aparecem sem sobreposição nas 10 linhas e as duas abas cabem no card.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #985
 
 ### E021 — Corrigir o ranking da equipe sobreposto na home
 
@@ -357,7 +357,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n '>Operative<|bg-black/10|px-2 py-0.5 rounded-full bg-black/40' src/components/LiveLeaderboard.tsx` retorna 0 linhas; em 1366 e 375 nenhuma linha tem texto sobreposto e nada passa da borda do card.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x] PR #985
 
 ### E022 — Fazer o card da liga caber na coluna da home
 
