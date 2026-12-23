@@ -112,7 +112,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                   {status.label}
                 </span>
               </div>
-              <CardTitle className="text-xl font-black italic uppercase tracking-tighter truncate text-white group-hover:text-primary transition-colors">
+              <CardTitle className="text-xl font-black italic uppercase tracking-tighter truncate text-foreground group-hover:text-primary transition-colors">
                 {goal.title}
               </CardTitle>
             </div>
@@ -134,7 +134,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
               <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-1.5">
                 <Layers className="w-3 h-3" /> Sincronização
               </span>
-              <span className="text-lg font-black italic tracking-tighter text-white">{goal.progress_percent}%</span>
+              <span className="text-lg font-black italic tracking-tighter text-foreground">{goal.progress_percent}%</span>
             </div>
             <div className="relative h-2 w-full bg-muted/50 rounded-full overflow-hidden">
               <motion.div 
@@ -143,7 +143,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                 transition={{ duration: 1, ease: "circOut" }}
                 className={cn(
                   "absolute inset-y-0 left-0 rounded-full",
-                  isCompleted ? "bg-success/10 shadow-[0_0_10px_rgba(16,185,129,0.5)]" : "bg-primary"
+                  isCompleted ? "bg-success shadow-[0_0_10px_rgba(16,185,129,0.5)]" : "bg-primary"
                 )}
               />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-foreground/10 to-transparent animate-shimmer" />
@@ -156,7 +156,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                 <Calendar className="h-4 w-4 text-primary" />
                 <div className="flex flex-col">
                   <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Protocolo prazo</span>
-                  <span className="text-caption font-bold text-white uppercase">{format(new Date(goal.due_date), "dd MMM yyyy", { locale: ptBR })}</span>
+                  <span className="text-caption font-bold text-foreground uppercase">{format(new Date(goal.due_date), "dd MMM yyyy", { locale: ptBR })}</span>
                 </div>
               </div>
             )}
@@ -164,7 +164,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
               <TrendingUp className="h-4 w-4 text-warning-strong" />
               <div className="flex flex-col">
                 <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Incentivos</span>
-                <span className="text-caption font-bold text-white uppercase flex items-center gap-1">
+                <span className="text-caption font-bold text-foreground uppercase flex items-center gap-1">
                   +{goal.xp_reward} <span className="text-primary">XP</span> | +{goal.coin_reward} <span className="text-warning-strong">TOKENS</span>
                 </span>
               </div>
@@ -184,7 +184,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                 </DialogTrigger>
                 <DialogContent className="bg-card border-border/60 rounded-2xl">
                   <DialogHeader>
-                    <DialogTitle className="text-2xl font-black italic uppercase tracking-tighter text-white">Novo Key Result</DialogTitle>
+                    <DialogTitle className="text-2xl font-black italic uppercase tracking-tighter text-foreground">Novo Key Result</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-4 pt-4">
                     <div className="space-y-2">
@@ -231,7 +231,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                   return (
                     <div key={kr.id} className="p-3 rounded-xl bg-muted/20 border border-border/50 group/kr">
                       <div className="flex justify-between items-start gap-3 mb-2">
-                        <span className="text-caption font-bold text-white uppercase tracking-tight group-hover/kr:text-primary transition-colors truncate">
+                        <span className="text-caption font-bold text-foreground uppercase tracking-tight group-hover/kr:text-primary transition-colors truncate">
                           {kr.title}
                         </span>
                         <span className="text-caption font-black italic text-muted-foreground whitespace-nowrap">
@@ -261,7 +261,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             {!isCompleted && (
               <Button 
                 variant="outline" 
-                className="flex-1 h-12 rounded-xl border-success/40 bg-success/10 text-success font-black uppercase tracking-widest text-caption hover:bg-success/10 hover:text-white transition-all shadow-lg hover:shadow-success/20" 
+                className="flex-1 h-12 rounded-xl border-success/40 bg-success/10 text-success font-black uppercase tracking-widest text-caption hover:bg-success/20 transition-all shadow-lg hover:shadow-success/20" 
                 onClick={() => onUpdateGoal({ goalId: goal.id, updates: { status: "completed", progress_percent: 100 } })}
               >
                 <CheckCircle2 className="h-3.5 w-3.5 mr-2" /> Finalizar missão
