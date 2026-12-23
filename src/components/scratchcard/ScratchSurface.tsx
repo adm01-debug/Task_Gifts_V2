@@ -42,6 +42,13 @@ export function ScratchSurface({
     gradient.addColorStop(1, "hsl(220 14% 58%)");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, rect.width, rect.height);
+
+    // Instrucao desenhada na mascara: some junto com a raspagem.
+    ctx.font = '600 16px Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'hsl(220 30% 15%)';
+    ctx.fillText('Raspe aqui', rect.width / 2, rect.height / 2);
   }, []);
 
   useEffect(() => {
