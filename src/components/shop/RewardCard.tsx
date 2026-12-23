@@ -71,26 +71,22 @@ interface RewardCardProps {
              <div className="flex flex-col gap-1">
                {reward.stock !== null && (
                  <Badge variant="secondary" className={cn(
-                   "bg-on-media/70 backdrop-blur-md text-xs font-black uppercase tracking-wider border-none text-on-media px-2 py-0.5",
-                   reward.stock === 0 && "text-destructive"
+                   "border border-border bg-background text-xs font-black uppercase tracking-wider text-foreground px-2 py-0.5",
+                   reward.stock === 0 && "border-destructive/40 text-destructive"
                  )}>
-                   {reward.stock > 0 ? `${reward.stock} UNID.` : "ESGOTADO"}
+                   {reward.stock > 0 ? `${reward.stock} unid.` : "Esgotado"}
                  </Badge>
                )}
                {reward.stock !== null && reward.stock <= 5 && reward.stock > 0 && (
-                 <motion.div 
-                   animate={{ opacity: [1, 0.5, 1] }}
-                   transition={{ duration: 1, repeat: Infinity }}
-                   className="text-xs font-black text-warning-strong uppercase tracking-wide"
-                 >
+                 <div className="text-xs font-black text-warning-strong uppercase tracking-wide">
                    Estoque crítico
-                 </motion.div>
+                 </div>
                )}
              </div>
  
              <Badge className={cn(
                "px-2 py-0.5 text-xs font-black uppercase tracking-wider border-none shadow-lg",
-               reward.rarity === "legendary" ? "bg-warning/10 text-warning-strong" : 
+               reward.rarity === "legendary" ? "bg-warning text-warning-foreground" : 
                reward.rarity === "epic" ? "bg-purple-600 text-on-media" : 
                reward.rarity === "rare" ? "bg-blue-600 text-on-media" : "bg-muted text-muted-foreground"
              )}>
