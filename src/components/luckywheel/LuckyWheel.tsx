@@ -40,14 +40,17 @@ export function LuckyWheel({ prizes, targetIndex, spinning, onSpinEnd, className
   const lastTargetRef = useRef<number | null>(null);
 
   const sliceAngle = prizes.length > 0 ? 360 / prizes.length : 360;
+  // Acima de 24 fatias o arco é estreito demais para texto legível.
+  const showLabels = prizes.length <= 24;
 
   const sectors = useMemo(
     () =>
       prizes.map((prize, index) => {
         const start = index * sliceAngle;
         const end = start + sliceAngle;
-        const labelPos = polarToCartesian(start + sliceAngle / 2, RADIUS * 0.62);
-        return { prize, start, end, labelPos, path: sectorPath(start, end) };
+        const mid = start + sliceAngle / 2;
+        const labelPos = polarToCartesian(mid, RADIUS * 0.6);
+        return { prize, start, end, mid, labelPos, path: sectorPath(start, end) };
       }),
     [prizes, sliceAngle],
   );
@@ -90,22 +93,24 @@ export function LuckyWheel({ prizes, targetIndex, spinning, onSpinEnd, className
         className="aspect-square w-full rounded-full shadow-2xl ring-4 ring-primary/30"
       >
         <svg width="100%" height="100%" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label="Roleta da sorte">
-          {sectors.map(({ prize, path, labelPos, start }) => (
+          {sectors.map(({ prize, path, labelPos, mid }) => (
             <g key={prize.id}>
               <path d={path} fill={prize.color} stroke="hsl(var(--background))" strokeWidth={2} />
-              <text
-                x={labelPos.x}
-                y={labelPos.y}
-                fill="#fff"
-                fontSize="11"
-                fontWeight="700"
-                textAnchor="middle"
-                dominantBaseline="middle"
-                transform={`rotate(${start + sliceAngle / 2} ${labelPos.x} ${labelPos.y})`}
-                style={{ paintOrder: "stroke", pointerEvents: "none" }}
-              >
-                {prize.label.length > 18 ? `${prize.label.slice(0, 17)}…` : prize.label}
-              </text>
+              {showLabels && (
+                <text
+                  x={labelPos.x}
+                  y={labelPos.y}
+                  fill="#fff"
+                  fontSize="12"
+                  fontWeight="700"
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  transform={`rotate(${mid <= 180 ? mid - 90 : mid + 90} ${labelPos.x} ${labelPos.y})`}
+                  style={{ paintOrder: "stroke", pointerEvents: "none" }}
+                >
+                  {prize.label.length > 14 ? `${prize.label.slice(0, 13)}…` : prize.label}
+                </text>
+              )}
             </g>
           ))}
           <circle cx={RADIUS} cy={RADIUS} r={34} fill="hsl(var(--card))" stroke="hsl(var(--primary))" strokeWidth={3} />
@@ -120,6 +125,21 @@ export function LuckyWheel({ prizes, targetIndex, spinning, onSpinEnd, className
           <span className="text-2xl" aria-hidden>🎯</span>
         )}
       </div>
+
+      {!showLabels && (
+        <ul className="mt-4 flex flex-wrap justify-center gap-x-3 gap-y-1 text-caption text-muted-foreground">
+          {prizes.map((prize) => (
+            <li key={prize.id} className="flex items-center gap-1">
+              <span
+                className="inline-block h-2 w-2 shrink-0 rounded-full"
+                style={{ backgroundColor: prize.color }}
+                aria-hidden
+              />
+              {prize.label}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
