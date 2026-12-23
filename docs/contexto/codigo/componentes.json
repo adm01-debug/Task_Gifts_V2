@@ -3673,7 +3673,7 @@
     "LiveLeaderboard"
    ],
    "export_default": null,
-   "linhas": 319,
+   "linhas": 318,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",

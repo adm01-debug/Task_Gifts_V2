@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `51afa13754` · branch `main` · 2026-12-23 19:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a1e9b1eb7c` · branch `main` · 2026-12-23 20:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2267,7 +2267,7 @@ _nenhum item encontrado_
 
 - **RankingCard({ user, rank, maxScore }: { user: RankingUser; rank: number; maxScore: number; })** — `src/components/DepartmentRankings.tsx`
   ```
-  const scorePercent = (user.score / maxScore) * 100; const initials = user.name.split(" ").map(n => n[0]).join("").slice(0, 2); return ( <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: rank * 0.1 }} whileHover={{ scale: 1.01 }} > <Card className={`overflow-hidden transition-all duration-300 ${getRankStyles(rank)}`}> <CardContent className="p-4"> <div className="flex items-center gap-4"> {/* Rank */} <div className="w-10 h-10 rounded-full bg-backgro …
+  const scorePercent = (user.score / maxScore) * 100; const initials = user.name.split(" ").map(n => n[0]).join("").slice(0, 2); return ( <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: rank * 0.1 }} whileHover={{ scale: 1.01 }} > <Card className={`overflow-hidden transition-all duration-300 ${getRankStyles(rank)}`}> <CardContent className="p-4"> <div className="flex min-w-0 items-center gap-3"> {/* Rank */} <div className="w-10 h-10 shrink-0 rounde …
   ```
 - **calculateTimeLeft(endDate: string)** — `src/components/FlashSalesBanner.tsx`
   ```

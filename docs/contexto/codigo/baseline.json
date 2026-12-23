@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "51afa13754a45d58a58afb75e119fa183794e537",
+  "commit": "a1e9b1eb7cc52c42d8b350be4d1cd1f499c8f3fa",
   "branch": "main",
-  "data_commit": "2026-12-23T16:25:12-03:00",
+  "data_commit": "2026-12-23T17:03:10-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a1e9b1e",
+    "data": "2026-12-23",
+    "assunto": "fix(design): rankings da home sem texto sobreposto (E020, E021) (#985)"
+   },
    {
     "sha": "51afa13",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "a88fa0d",
     "data": "2026-12-22",
     "assunto": "docs(zapp): plano para trocar a massa sintetica pelos colaboradores reais (#958)"
-   },
-   {
-    "sha": "8ab2ddd",
-    "data": "2026-12-22",
-    "assunto": "docs(zapp): registra grupos financeiro e rh e a causa do list 500 (#957)"
    }
   ],
-  "arquivos_mudados_7d": 130,
+  "arquivos_mudados_7d": 132,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 57
+    "mudancas": 56
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "pasta": "src/components/security",
@@ -192,14 +192,14 @@
     "mudancas": 22
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 22
+    "pasta": "src/components/prediction",
+    "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 57
+    "mudancas": 56
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -262,10 +262,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/estado/01-paginas-e-rotas.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/estado/07-infra-ci-testes.md",
     "mudancas": 7
    },
@@ -274,15 +270,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/estado/01-paginas-e-rotas.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
     "mudancas": 6
    },
    {
     "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 6
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/services/zappMensagensService.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/ai-course-builder/index.ts",
     "mudancas": 6
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2432,
   "arquivos_codigo": 1842,
-  "linhas_codigo": 326093,
+  "linhas_codigo": 326092,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90383
+   "linhas": 90382
   },
   "src/constants": {
    "arquivos": 1,
