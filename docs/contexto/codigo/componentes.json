@@ -5185,7 +5185,7 @@
     "PulseSurveyWidget"
    ],
    "export_default": null,
-   "linhas": 266,
+   "linhas": 268,
    "dominio": "components",
    "hooks_locais": [
     "useFormTelemetry",
@@ -5432,7 +5432,7 @@
     "MillionaireQuiz"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 168,
    "dominio": "components/quiz",
    "hooks_locais": [],
    "tabelas": [],
@@ -7007,7 +7007,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 71,
+   "usado_por": 72,
    "orfao": false
   },
   {
@@ -8625,7 +8625,7 @@
     "DailyQuiz"
    ],
    "export_default": "DailyQuiz",
-   "linhas": 333,
+   "linhas": 334,
    "dominio": "pages",
    "hooks_locais": [
     "useQuizPlaySet",
@@ -9701,7 +9701,7 @@
     "Surveys"
    ],
    "export_default": "Surveys",
-   "linhas": 37,
+   "linhas": 46,
    "dominio": "pages",
    "hooks_locais": [
     "useIsMobile",

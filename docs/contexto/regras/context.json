@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8a502400786384aab1613c5725c8acd0c59d7ee8",
+  "sha": "95857264ea307a43afb79042ac3a03ae601753bb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-23 16:52 UTC",
+  "generated_at": "2026-12-23 17:34 UTC",
   "files_total": 2447,
   "code_files": 2287,
-  "code_lines": 387812
+  "code_lines": 387827
  },
  "version": "1.3.2",
- "facts_hash": "ae26e6bd0080b53d",
+ "facts_hash": "08522ae82df00721",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -57080,7 +57080,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -62247,7 +62247,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 90351,
+   "lines": 90356,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62862,7 +62862,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28315,
+   "lines": 28325,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -165490,7 +165490,7 @@
   },
   "src/components/PulseSurveyWidget.tsx": {
    "path": "src/components/PulseSurveyWidget.tsx",
-   "lines": 266,
+   "lines": 268,
    "exports": [
     "function PulseSurveyWidget"
    ],
@@ -170767,7 +170767,7 @@
   },
   "src/components/quiz/MillionaireQuiz.tsx": {
    "path": "src/components/quiz/MillionaireQuiz.tsx",
-   "lines": 165,
+   "lines": 168,
    "exports": [
     "interface MillionaireQuestion",
     "function MillionaireQuiz"
@@ -183614,7 +183614,7 @@
   },
   "src/pages/DailyQuiz.tsx": {
    "path": "src/pages/DailyQuiz.tsx",
-   "lines": 333,
+   "lines": 334,
    "exports": [
     "function DailyQuiz"
    ],
@@ -185117,7 +185117,7 @@
   },
   "src/pages/Surveys.tsx": {
    "path": "src/pages/Surveys.tsx",
-   "lines": 37,
+   "lines": 46,
    "exports": [
     "function Surveys"
    ]
@@ -214218,10 +214218,26 @@
   }
  },
  "git": {
-  "sha": "8a502400786384aab1613c5725c8acd0c59d7ee8",
+  "sha": "95857264ea307a43afb79042ac3a03ae601753bb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9585726",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(design): conquistas, saldo da loja, botao do Show do milhao e Pesquisas (E004-E007) (#975)",
+    "files": [
+     "src/components/BehavioralBadgesWidget.tsx",
+     "src/components/PulseSurveyWidget.tsx",
+     "src/components/achievements/AchievementGrid.tsx",
+     "src/components/quiz/MillionaireQuiz.tsx",
+     "src/pages/Achievements.tsx",
+     "src/pages/DailyQuiz.tsx",
+     "src/pages/Shop.tsx",
+     "src/pages/Surveys.tsx"
+    ]
+   },
    {
     "sha": "8a50240",
     "date": "2026-12-23",
@@ -214553,16 +214569,6 @@
      "supabase/functions/zapp-mensagens/index.ts",
      "supabase/functions/zapp-mensagens/index_test.ts"
     ]
-   },
-   {
-    "sha": "b938b84",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(desafios): tela nao fica vazia quando ja existe desafio vivo (#940)",
-    "files": [
-     "src/services/autoChallengesService.ts",
-     "src/test/autoChallengesService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -214599,6 +214605,38 @@
     2
    ],
    [
+    "src/components/BehavioralBadgesWidget.tsx",
+    1
+   ],
+   [
+    "src/components/PulseSurveyWidget.tsx",
+    1
+   ],
+   [
+    "src/components/achievements/AchievementGrid.tsx",
+    1
+   ],
+   [
+    "src/components/quiz/MillionaireQuiz.tsx",
+    1
+   ],
+   [
+    "src/pages/Achievements.tsx",
+    1
+   ],
+   [
+    "src/pages/DailyQuiz.tsx",
+    1
+   ],
+   [
+    "src/pages/Shop.tsx",
+    1
+   ],
+   [
+    "src/pages/Surveys.tsx",
+    1
+   ],
+   [
     "src/pages/Index.tsx",
     1
    ],
@@ -214612,38 +214650,6 @@
    ],
    [
     "docs/auditoria-design/AUDITORIA.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/BRIEFING.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/PADRAO-ALVO.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/PLANO-150.md",
-    1
-   ],
-   [
-    "docs/resgate-limpeza-segredo-20261222.md",
-    1
-   ],
-   [
-    "src/components/ui/dialog.tsx",
-    1
-   ],
-   [
-    "vite.config.ts",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "docs/resgate/vigia-20261213/README.md",
     1
    ]
   ]

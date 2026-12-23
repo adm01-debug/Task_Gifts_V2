@@ -6453,6 +6453,7 @@
    "src/components/SEOHead.tsx",
    "src/components/mobile/index.ts",
    "src/components/navigation/index.ts",
+   "src/components/ui/empty-state.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useSEO.ts",
    "src/lib/routes.ts"
