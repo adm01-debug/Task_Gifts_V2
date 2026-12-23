@@ -8,7 +8,7 @@ const TILE_STYLES: Record<BoardTileType, string> = {
   neutral: "bg-card text-card-foreground border-border",
   bonus: "bg-primary/15 text-primary border-primary/40",
   penalty: "bg-destructive/15 text-destructive border-destructive/40",
-  challenge: "bg-accent/20 text-accent-foreground border-accent/50",
+  challenge: "bg-accent/20 text-foreground border-accent/50",
   checkpoint: "bg-secondary/30 text-secondary-foreground border-secondary",
   finish: "bg-primary/25 text-primary border-primary",
 };
@@ -58,20 +58,20 @@ export function BoardPath({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, delay: Math.min(tile.position, 12) * 0.02 }}
             className={cn(
-              "relative flex min-h-[88px] flex-col justify-between rounded-xl border p-2 text-xs backdrop-blur-sm",
+              "relative flex min-w-0 min-h-[88px] flex-col justify-between gap-1 rounded-xl border p-2 text-xs backdrop-blur-sm",
               TILE_STYLES[tile.type] ?? TILE_STYLES.neutral,
               isCurrent && "ring-2 ring-primary ring-offset-2 ring-offset-background",
             )}
           >
             <div className="flex items-center justify-between gap-1">
               <Icon className="h-4 w-4 shrink-0" aria-hidden />
-              <span className="font-mono text-caption opacity-70">{tile.position}</span>
+              <span className="font-mono text-caption text-muted-foreground">{tile.position}</span>
             </div>
-            <span className="line-clamp-2 font-medium leading-tight">{tile.label}</span>
-            <div className="flex items-center gap-2 text-caption opacity-80">
-              {tile.coins ? <span>{tile.coins} moedas</span> : null}
-              {tile.xp ? <span>{tile.xp} XP</span> : null}
-              {tile.moveBy ? <span>{tile.moveBy > 0 ? "+" : ""}{tile.moveBy} casas</span> : null}
+            <span className="line-clamp-2 break-words font-medium leading-tight text-foreground">{tile.label}</span>
+            <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-caption text-muted-foreground">
+              {tile.coins ? <span className="whitespace-nowrap">{tile.coins} moedas</span> : null}
+              {tile.xp ? <span className="whitespace-nowrap">{tile.xp} XP</span> : null}
+              {tile.moveBy ? <span className="whitespace-nowrap">{tile.moveBy > 0 ? "+" : ""}{tile.moveBy} casas</span> : null}
             </div>
             {reached && !isCurrent ? (
               <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-primary" aria-hidden />
