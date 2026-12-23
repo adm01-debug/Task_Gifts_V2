@@ -55,10 +55,11 @@ const DialogOverlay = React.forwardRef<
 ));
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
-const DialogContent = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Content>,
-  DialogContentProps
->(({ className, children, showClose = true, ...props }, ref) => (
+// Radix 1.3 nao expoe RefAttributes em ComponentPropsWithRef, entao
+// React.ElementRef cai em `never` e qualquer ref repassado por
+// forwardRef quebra o typecheck. O Content renderiza um div, entao o
+// tipo concreto e HTMLDivElement.
+const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(({ className, children, showClose = true, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
