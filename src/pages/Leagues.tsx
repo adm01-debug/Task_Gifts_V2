@@ -95,7 +95,7 @@ const CLASSES_DOS_PERKS = [
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: 0.4 + i * 0.1 }}
                               whileHover={{ y: -8, scale: 1.02 }}
-                              className="p-8 rounded-[2rem] bg-white/5 backdrop-blur-2xl border border-white/5 flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-white/[0.08] transition-all shadow-2xl group relative overflow-hidden"
+                              className="p-8 rounded-[2rem] bg-card backdrop-blur-2xl border border-border flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-card/80 transition-all shadow-2xl group relative overflow-hidden"
                             >
                               <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                                 <Icone className="w-16 h-16" />
@@ -115,14 +115,14 @@ const CLASSES_DOS_PERKS = [
                  
                  {/* Sidebar: History & Rewards */}
                  <div className="lg:col-span-4 space-y-8">
-                    <Card className="border-none bg-white/5 backdrop-blur-3xl ring-1 ring-white/10 overflow-hidden rounded-[2.5rem] shadow-2xl">
-                      <CardHeader className="bg-white/5 py-6 px-8 border-b border-white/5">
+                    <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-[2.5rem] shadow-2xl">
+                      <CardHeader className="bg-card py-6 px-8 border-b border-border">
                         <div className="flex items-center justify-between">
                           <CardTitle className="text-xs font-black uppercase tracking-[0.3em] flex items-center gap-3 text-primary">
                             <History className="h-4 w-4" />
                             Field reports
                           </CardTitle>
-                          <Badge variant="outline" className="border-primary/20 text-caption font-black uppercase tracking-widest text-primary/60">Archive v2.0</Badge>
+                          <Badge variant="outline" className="border-primary/20 text-caption font-black uppercase tracking-widest text-muted-foreground">Archive v2.0</Badge>
                         </div>
                       </CardHeader>
                       <CardContent className="p-8">
@@ -152,7 +152,7 @@ const CLASSES_DOS_PERKS = [
                                       <Badge variant="secondary" className="text-caption font-black bg-primary/20 text-primary border-primary/30 py-1 px-3 italic">{entry.weekly_xp} INTEL</Badge>
                                       <span className="text-caption text-muted-foreground font-black uppercase tracking-tighter">Elite performance</span>
                                    </div>
-                                    <div className="relative h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                                    <div className="relative h-1.5 w-full bg-card rounded-full overflow-hidden">
                                       <motion.div 
                                         initial={{ width: 0 }}
                                         animate={{ width: `${percentoDoCiclo(entry.weekly_xp, metaDoCiclo(entry, leagues, history))}%` }}
@@ -176,19 +176,19 @@ const CLASSES_DOS_PERKS = [
                          </div>
                           <div className="space-y-1">
                             <h4 className="font-black uppercase text-sm tracking-[0.2em] text-foreground">Sua divisão</h4>
-                            <p className="text-caption text-primary/70 font-black uppercase tracking-widest">
+                            <p className="text-caption text-muted-foreground font-black uppercase tracking-widest">
                               {myLeague?.league?.name ?? "Sem divisão ativa"}
                             </p>
                          </div>
                        </div>
                         <div className="space-y-3">
-                          <div className="flex items-center justify-between p-4 rounded-2xl bg-black/20 border border-white/10 backdrop-blur-md">
+                          <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/40 border border-border backdrop-blur-md">
                             <span className="text-caption font-black uppercase tracking-widest">Bônus de XP</span>
                             <Badge className="bg-success/10 font-black">
                               {myLeague?.league ? `+${myLeague.league.xp_bonus_percent}%` : "—"}
                             </Badge>
                           </div>
-                          <div className="flex items-center justify-between p-4 rounded-2xl bg-black/20 border border-white/10 backdrop-blur-md">
+                          <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/40 border border-border backdrop-blur-md">
                             <span className="text-caption font-black uppercase tracking-widest">Vagas de promoção</span>
                             <Badge className="bg-primary font-black">
                               {myLeague?.league ? myLeague.league.promotion_slots : "—"}
@@ -244,7 +244,7 @@ const CLASSES_DOS_PERKS = [
                               ) : (
                                 <ol className="space-y-2">
                                   {leaderboard.slice(0, 10).map((entrada, indice) => (
-                                    <li key={entrada.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm">
+                                    <li key={entrada.id} className="flex items-center justify-between rounded-xl border border-border bg-white/5 px-4 py-2 text-sm">
                                       <span className="flex items-center gap-3 min-w-0">
                                         <span className="w-6 text-caption font-black text-muted-foreground">#{indice + 1}</span>
                                         <span className="truncate">{entrada.profile?.display_name ?? "Participante"}</span>
@@ -273,7 +273,7 @@ const CLASSES_DOS_PERKS = [
                                     </thead>
                                     <tbody>
                                       {[...leagues].sort((a, b) => a.tier - b.tier).map(liga => (
-                                        <tr key={liga.id} className="border-t border-white/10">
+                                        <tr key={liga.id} className="border-t border-border">
                                           <td className="py-2 pr-3 font-medium">{liga.name}</td>
                                           <td className="py-2 px-3 text-right">{liga.min_xp_weekly}</td>
                                           <td className="py-2 px-3 text-right">{liga.xp_bonus_percent}%</td>
