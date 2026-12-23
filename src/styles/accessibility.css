@@ -181,6 +181,45 @@
     min-height: 44px;
     min-width: 44px;
   }
+
+  /* Controles com forma propria (interruptor, caixa de selecao, opcao,
+     controle deslizante) nao podem crescer: o desenho voltaria a ser um
+     quadrado de 44x44 e nao daria mais para ler o estado. A area de toque
+     minima continua garantida por um ::after invisivel de 44px. */
+  button[role="switch"],
+  button[role="checkbox"],
+  button[role="radio"],
+  span[role="slider"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"] {
+    position: relative;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  button[role="switch"]::after,
+  button[role="checkbox"]::after,
+  button[role="radio"]::after,
+  input[type="checkbox"]::after,
+  input[type="radio"]::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+  }
+
+  /* O interruptor tem 24 de altura: -10 em cima e embaixo ja fecha 44. */
+  button[role="switch"]::after {
+    inset: -10px 0;
+  }
+
+  /* O controle deslizante e uma span sem caixa propria: o alvo de toque
+     cresce pelo preenchimento vertical, sem mexer na altura do desenho. */
+  span[role="slider"]::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+  }
 }
 
 /* Focus trap styles */
