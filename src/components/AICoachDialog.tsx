@@ -267,7 +267,11 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
           </motion.button>
         )}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[500px] h-[600px] flex flex-col p-0 gap-0">
+      <DialogContent
+        className="sm:max-w-[500px] h-[600px] flex flex-col gap-0"
+        bodyClassName="p-0"
+        trapClassName="flex min-h-0 flex-1 flex-col"
+      >
         <DialogHeader className="px-4 py-3 border-b border-border flex-shrink-0">
           <div className="flex items-center justify-between">
             <DialogTitle className="flex items-center gap-2">

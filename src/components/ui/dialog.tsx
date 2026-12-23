@@ -9,6 +9,10 @@ import { FocusTrap } from "@/components/accessibility/FocusTrap";
 interface DialogContentProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
   /** Esconde o X quando a saida esta bloqueada por uma acao em andamento. */
   showClose?: boolean;
+  /** Recuo do corpo rolavel. O `className` fica na moldura; usar p-0 aqui quando o conteudo pinta o proprio fundo. */
+  bodyClassName?: string;
+  /** Classes do FocusTrap — layout de coluna com o corpo rolando (ex.: AI Coach). */
+  trapClassName?: string;
 }
 
 interface DialogRaizProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root> {
@@ -59,7 +63,8 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 // React.ElementRef cai em `never` e qualquer ref repassado por
 // forwardRef quebra o typecheck. O Content renderiza um div, entao o
 // tipo concreto e HTMLDivElement.
-const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(({ className, children, showClose = true, ...props }, ref) => (
+const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
+  ({ className, children, showClose = true, bodyClassName, trapClassName, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
@@ -81,7 +86,10 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(({ cl
       <div
         // pb-6 devolve o respiro de baixo quando o modal nao tem rodape; com
         // rodape o proprio rodape ja cuida do espaco (data-dialog-footer).
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-6 pb-6 has-[[data-dialog-footer]]:pb-0"
+        className={cn(
+          "min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-6 pb-6 has-[[data-dialog-footer]]:pb-0",
+          bodyClassName,
+        )}
         style={{ scrollPaddingBlock: "1.5rem" }}
         // Etapa 162: com o teclado virtual aberto o campo focado pode ficar atras
         // do rodape; trazer para a area visivel evita digitar as cegas.
@@ -95,7 +103,7 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(({ cl
           }
         }}
       >
-        <FocusTrap className="space-y-4" initialFocus="[data-autofocus],input:not([type='hidden']),textarea,select">{children}</FocusTrap>
+        <FocusTrap className={cn("space-y-4", trapClassName)} initialFocus="[data-autofocus],input:not([type='hidden']),textarea,select">{children}</FocusTrap>
       </div>
     </DialogPrimitive.Content>
   </DialogPortal>

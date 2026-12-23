@@ -439,7 +439,8 @@ export default function Shop() {
           <DialogContent
             aria-busy={purchaseMutation.isPending}
             showClose={!travadoPeloEnvio}
-            className="max-w-md bg-card border-border p-0 rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+            className="max-w-md bg-card border-border rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+            bodyClassName="p-0"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
             
