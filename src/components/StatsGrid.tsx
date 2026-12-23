@@ -98,7 +98,7 @@ const pulseClasses = {
 
 import { Card, CardContent } from "@/components/ui/card";
 
-const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", color, delay = 0, isLoading, pulse, helpText }: StatCardProps) => {
+const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", color, delay = 0, isLoading, pulse, xpParticles, helpText }: StatCardProps) => {
   const colors = colorClasses[color];
 
   if (isLoading) {
