@@ -135,8 +135,8 @@ export default function DailyQuiz() {
            )}
          </header>
           {isLoading ? (
-          <div className="grid lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 grid md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="min-w-0 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
               {[1, 2].map((i) => (
                 <Card key={i} className="p-6 space-y-4">
                   <div className="flex items-center justify-between">
@@ -173,11 +173,11 @@ export default function DailyQuiz() {
           </div>
         ) : !activeQuiz ? (
           /* Quiz Selection + Ranking */
-          <div className="grid lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="lg:col-span-2 grid md:grid-cols-2 gap-6"
+              className="min-w-0 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6"
             >
               {/* Magic Cards Quiz */}
               <Card 
