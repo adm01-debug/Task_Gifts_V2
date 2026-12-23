@@ -2223,11 +2223,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "usado_por_modulos": [
     "components",
     "components/admin",
     "components/duels",
+    "components/goals",
     "components/manager",
     "components/profile",
     "components/quiz",

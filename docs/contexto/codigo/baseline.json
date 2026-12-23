@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "584acb8be84c84e4cbd080fcdceed81ef965af1a",
+  "commit": "9c578ad5858278078293a177e7f21aaa0d3ae910",
   "branch": "main",
-  "data_commit": "2026-12-23T18:32:30-03:00",
+  "data_commit": "2026-12-23T18:32:36-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9c578ad",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E025-E027 - perfil, janela de meta e card de meta no mobile (#990)"
+   },
    {
     "sha": "584acb8",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "438fc39",
     "data": "2026-12-23",
     "assunto": "fix(ci): pula os testes de RLS so nas PRs do Dependabot (#964)"
-   },
-   {
-    "sha": "0956a93",
-    "data": "2026-12-23",
-    "assunto": "chore(db-audit): tira as tabelas bitrix24 do ledger de pendencias (#966)"
    }
   ],
-  "arquivos_mudados_7d": 137,
+  "arquivos_mudados_7d": 138,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -164,12 +164,12 @@
     "mudancas": 30
    },
    {
-    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "pasta": "src/test/unit-legado",
     "mudancas": 28
    },
    {
-    "pasta": "src/test/unit-legado",
-    "mudancas": 28
+    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 27
    },
    {
     "pasta": "supabase/functions/zapp-mensagens-canal",
@@ -184,11 +184,11 @@
     "mudancas": 24
    },
    {
-    "pasta": "src/integrations/supabase",
-    "mudancas": 23
+    "pasta": "src/components/engagement",
+    "mudancas": 22
    },
    {
-    "pasta": "src/components/engagement",
+    "pasta": "src/integrations/supabase",
     "mudancas": 22
    },
    {
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -255,7 +255,7 @@
    },
    {
     "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/trail-recommendations/index.ts",
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90318
+   "linhas": 90319
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28326
+   "linhas": 28325
   },
   "src/services": {
    "arquivos": 117,

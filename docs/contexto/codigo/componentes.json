@@ -3529,7 +3529,7 @@
     "GoalCard"
    ],
    "export_default": null,
-   "linhas": 283,
+   "linhas": 286,
    "dominio": "components/goals",
    "hooks_locais": [],
    "tabelas": [],
@@ -5130,7 +5130,7 @@
     "ProfileAvatarSection"
    ],
    "export_default": null,
-   "linhas": 334,
+   "linhas": 332,
    "dominio": "components",
    "hooks_locais": [
     "useAvatarItems"
@@ -8834,7 +8834,7 @@
     "Goals"
    ],
    "export_default": "Goals",
-   "linhas": 225,
+   "linhas": 224,
    "dominio": "pages",
    "hooks_locais": [
     "useGoals",
