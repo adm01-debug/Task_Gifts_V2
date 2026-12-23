@@ -2630,7 +2630,7 @@
     "ConfirmVariant"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 160,
    "dominio": "components",
    "hooks_locais": [
     "useConfirm"
@@ -6656,7 +6656,7 @@
     "AlertDialogTrigger"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 136,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"

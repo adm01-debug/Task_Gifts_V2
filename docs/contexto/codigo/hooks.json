@@ -103,7 +103,7 @@
    "hooks_exportados": [
     "useConfirm"
    ],
-   "linhas": 163,
+   "linhas": 160,
    "dominio": "components",
    "tabelas": [],
    "rpcs": [],
