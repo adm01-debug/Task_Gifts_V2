@@ -93,7 +93,7 @@ function Index() {
         hideBackButton
         hideBreadcrumbs
         hideHeader
-        className="flex bg-background min-h-dvh relative overflow-hidden"
+        className="bg-background min-h-dvh relative overflow-hidden"
       >
         <h1 className="sr-only">Dashboard</h1>
         {/* Premium Ambient Background */}
@@ -124,6 +124,11 @@ function Index() {
        {/* Mobile Drawer */}
        <MobileDrawer open={mobileDrawerOpen} onClose={handleCloseMobileDrawer} />
  
+       {/* Etapa E001: o `flex` fica aqui, envolvendo menu + conteudo. Antes
+           ele ia no className do PageShell, que embrulha tudo num unico
+           elemento: o menu virava irmao do cabecalho e o conteudo descia
+           para baixo da dobra. */}
+       <div className="flex min-h-dvh">
        {/* Desktop Sidebar - Skeleton placeholder prevents layout shift during hydration */}
        {!isMobile && (
          isHydrated ? (
@@ -150,7 +155,7 @@ function Index() {
           // conteudo inteiro pulava (etapa 55). A area segura do aparelho entra
           // como padding extra: 6rem (a altura real da barra, h-24) + a area
           // segura. Tudo em CSS, entao ja vale no primeiro paint do celular.
-          className="flex-1 overflow-auto relative z-10 [padding-bottom:calc(6rem+env(safe-area-inset-bottom,0px))] md:[padding-bottom:0px]"
+          className="flex-1 min-w-0 overflow-auto relative z-10 [padding-bottom:calc(6rem+env(safe-area-inset-bottom,0px))] md:[padding-bottom:0px]"
         >
          {/* Top Header */}
          <DashboardHeader
@@ -205,6 +210,7 @@ function Index() {
          {/* Footer */}
          <DashboardFooter />
          </div>
+       </div>
        </div>
  
        {/* A barra inferior vem de MobileGlobalComponents (src/App.tsx:201),
