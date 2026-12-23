@@ -3707,7 +3707,7 @@
     "LuckyWheelProps"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 145,
    "dominio": "components/luckywheel",
    "hooks_locais": [],
    "tabelas": [],
@@ -5678,7 +5678,7 @@
     "ScratchSurfaceProps"
    ],
    "export_default": null,
-   "linhas": 137,
+   "linhas": 144,
    "dominio": "components/scratchcard",
    "hooks_locais": [],
    "tabelas": [],

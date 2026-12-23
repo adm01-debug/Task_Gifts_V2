@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): E031 rotulos da roleta legiveis e lista quando ha muitos premios (#994)",
+   "fix(design): E032 escreve \"Raspe aqui\" na superficie da raspadinha (#995)",
+   "fix(design): E033 carta epica legivel e sem opacidade em codigo e raridade (#996)",
    "fix(design): E030 - quiz e pergunta do dia nao passam da largura do celular (#993)",
-   "fix(design): E028 - card de oferta relampago reorganizado no celular (#991)",
-   "fix(design): E025-E027 - perfil, janela de meta e card de meta no mobile (#990)",
-   "fix(design): E024 - blocos duplos sem esmagar titulo e recompensa (#989)",
-   "fix(design): cards de numero da home com valor inteiro e altura igual (E023) (#988)"
+   "fix(design): E028 - card de oferta relampago reorganizado no celular (#991)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

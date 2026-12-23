@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2d74d8c3e6d4037ceb807abd628e3db9349d80e5",
+  "commit": "f3602070bdab3825eb5c321e3d28d2a5bfd8ae13",
   "branch": "main",
-  "data_commit": "2026-12-23T19:31:53-03:00",
+  "data_commit": "2026-12-23T19:32:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f360207",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E031 rotulos da roleta legiveis e lista quando ha muitos premios (#994)"
+   },
+   {
+    "sha": "aacae0b",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E032 escreve \"Raspe aqui\" na superficie da raspadinha (#995)"
+   },
+   {
+    "sha": "b78ac0f",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E033 carta epica legivel e sem opacidade em codigo e raridade (#996)"
+   },
    {
     "sha": "2d74d8c",
     "data": "2026-12-23",
@@ -116,28 +131,13 @@
     "sha": "7a2791d",
     "data": "2026-12-23",
     "assunto": "docs(design): reconcilia as metricas da auditoria com o codigo atual (#972)"
-   },
-   {
-    "sha": "03f00b1",
-    "data": "2026-12-23",
-    "assunto": "docs(design): registra auditoria visual e plano de 150 etapas (#969)"
-   },
-   {
-    "sha": "0e4d781",
-    "data": "2026-12-23",
-    "assunto": "chore(docs): incorpora o registro da limpeza de segredo de 22/12 (#968)"
-   },
-   {
-    "sha": "08dea1f",
-    "data": "2026-12-23",
-    "assunto": "fix(build): volta o typecheck a zero depois do bump de dependencias (#967)"
    }
   ],
-  "arquivos_mudados_7d": 139,
+  "arquivos_mudados_7d": 142,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 113
+    "mudancas": 105
    },
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 51
+    "mudancas": 49
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 51
+    "mudancas": 49
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -246,12 +246,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/estado/05-edge-functions.md",
+    "arquivo": "docs/estado/08-migrations.md",
     "mudancas": 10
    },
    {
-    "arquivo": "docs/estado/08-migrations.md",
-    "mudancas": 10
+    "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/Goals.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2432,
   "arquivos_codigo": 1842,
-  "linhas_codigo": 326029,
+  "linhas_codigo": 326056,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90320
+   "linhas": 90347
   },
   "src/constants": {
    "arquivos": 1,

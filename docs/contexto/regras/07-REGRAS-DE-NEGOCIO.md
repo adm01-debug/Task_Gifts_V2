@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2d74d8c3e6` · branch `main` · 2026-12-23 22:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3602070bd` · branch `main` · 2026-12-23 23:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3068,7 +3068,7 @@ _nenhum item encontrado_
 | `delay: i * 0.15,` | `src/components/effects/MiniConfetti.tsx` |
 | `duration: 1.8 + (i % 5) * 0.1,` | `src/components/effects/MiniConfetti.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/components/lms/ModuleViewer.tsx` |
-| `const labelPos = polarToCartesian(start + sliceAngle / 2, RADIUS * 0.62);` | `src/components/luckywheel/LuckyWheel.tsx` |
+| `const labelPos = polarToCartesian(mid, RADIUS * 0.6);` | `src/components/luckywheel/LuckyWheel.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/manager/HighPotentialsPanel.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/manager/QuestCard.tsx` |
 | `transition={{ delay: Math.min(index * 0.02, 0.3) }}` | `src/components/memory/MemoryBoard.tsx` |
