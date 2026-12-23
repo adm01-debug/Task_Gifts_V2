@@ -172,7 +172,7 @@ export default function Goals() {
                     <Input id="goals-5" type="date" value={newGoal.due_date} onChange={(e) => setNewGoal({ ...newGoal, due_date: e.target.value })} className="bg-background border-input rounded-lg h-10" />
                   </div>
                   <Button onClick={handleCreateGoal} className="w-full h-10" disabled={isCreating}>
-                    {isCreating ? "Salvando..." : "Salvar meta"}
+                    {isCreating ? "Salvando…" : "Salvar meta"}
                   </Button>
                 </div>
               </DialogContent>
