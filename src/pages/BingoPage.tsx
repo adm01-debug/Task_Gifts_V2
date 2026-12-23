@@ -11,7 +11,6 @@ import {
   Trophy,
 } from "lucide-react";
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -269,7 +268,7 @@ export default function BingoPage() {
               <BingoGridSkeleton />
             ) : (
             <div
-              className="grid grid-cols-5 gap-1.5 sm:gap-2"
+              className="mx-auto grid w-full max-w-md grid-cols-5 gap-1.5 sm:gap-2"
               role="grid"
               aria-label="Cartela de bingo 5 por 5"
             >
@@ -286,17 +285,17 @@ export default function BingoPage() {
                     role="gridcell"
                     aria-label={`${cell.label}. ${isMarked ? "Conquistado" : `Progresso ${observed} de ${cell.target}`}`}
                     className={cn(
-                      "flex min-h-[86px] flex-col justify-between rounded-lg border p-2 text-left transition-colors sm:min-h-[104px]",
+                      "flex min-w-0 min-h-[86px] flex-col justify-between rounded-lg border p-1.5 text-left transition-colors sm:min-h-[104px] sm:p-2",
                       isMarked ? "border-primary/50 bg-primary/10" : "border-border bg-card",
                       isHighlighted && "ring-2 ring-primary",
                     )}
                   >
-                    <p className="text-caption font-medium leading-tight text-foreground sm:text-xs">
+                    <p className="text-caption font-medium leading-tight text-foreground hyphens-auto break-words [overflow-wrap:anywhere] line-clamp-4 sm:text-xs">
                       {cell.label}
                     </p>
                     <div className="flex items-center justify-between gap-1">
                       {cell.free ? (
-                        <Badge variant="secondary" className="text-caption">Livre</Badge>
+                        <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                       ) : (
                         <span className="text-caption text-muted-foreground">
                           {Math.min(observed, cell.target)}/{cell.target}
