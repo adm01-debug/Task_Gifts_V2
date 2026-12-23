@@ -109,6 +109,7 @@ DialogHeader.displayName = "DialogHeader";
 
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
+    data-dialog-footer
     className={cn(
       // Etapa 162: o rodape do formulario fica preso na base do corpo rolavel.
       // Sem isto, em celular baixo (ou com o teclado aberto) Salvar/Cancelar
