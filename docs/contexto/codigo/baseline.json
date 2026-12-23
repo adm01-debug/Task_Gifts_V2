@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a1e9b1eb7cc52c42d8b350be4d1cd1f499c8f3fa",
+  "commit": "b71f91359ffa580377dc05cb93c768d5c473d76e",
   "branch": "main",
-  "data_commit": "2026-12-23T17:03:10-03:00",
+  "data_commit": "2026-12-23T17:03:20-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b71f913",
+    "data": "2026-12-23",
+    "assunto": "fix(design): faixa do evento legivel nos dois temas (E019) (#987)"
+   },
+   {
+    "sha": "ba991fd",
+    "data": "2026-12-23",
+    "assunto": "docs(design): marca as etapas E001 a E018, E020 e E021 como feitas (#986)"
+   },
    {
     "sha": "a1e9b1e",
     "data": "2026-12-23",
@@ -121,19 +131,9 @@
     "sha": "aea5fa4",
     "data": "2026-12-22",
     "assunto": "chore(bitrix): remove o Bitrix24 dos textos de runbook e de webhook (#962)"
-   },
-   {
-    "sha": "5665fcc",
-    "data": "2026-12-22",
-    "assunto": "ci(contexto): limpa sobras da branch contexto antes de publicar (#959)"
-   },
-   {
-    "sha": "a88fa0d",
-    "data": "2026-12-22",
-    "assunto": "docs(zapp): plano para trocar a massa sintetica pelos colaboradores reais (#958)"
    }
   ],
-  "arquivos_mudados_7d": 132,
+  "arquivos_mudados_7d": 133,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 100
+    "mudancas": 96
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 56
+    "mudancas": 54
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 32
+    "mudancas": 30
    },
    {
     "pasta": "src/components/security",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 56
+    "mudancas": 54
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 32
+    "mudancas": 30
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2432,
   "arquivos_codigo": 1842,
-  "linhas_codigo": 326092,
+  "linhas_codigo": 326060,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90382
+   "linhas": 90350
   },
   "src/constants": {
    "arquivos": 1,

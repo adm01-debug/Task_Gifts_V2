@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a1e9b1eb7c` · branch `main` · 2026-12-23 20:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b71f91359f` · branch `main` · 2026-12-23 20:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3001,6 +3001,7 @@ _nenhum item encontrado_
 | `transition={{ delay: i * 0.1 }}` | `src/components/ProfileAvatarSection.tsx` |
 | `transition={{ delay: index * 0.03 }}` | `src/components/ProfileKudosSection.tsx` |
 | `transition={{ delay: 0.4 + i * 0.1 }}` | `src/components/RewardsShop.tsx` |
+| `{/* Matiz do evento: 15% basta para nao competir com o texto */}` | `src/components/SeasonalEventBanner.tsx` |
 | `delay: index * 0.05,` | `src/components/SocialFeed.tsx` |
 | `transition={{ delay: index * 0.05 + 0.1 }}` | `src/components/SocialFeed.tsx` |
 | `transition={{ delay: index * 0.05 + 0.2, type: "spring" }}` | `src/components/SocialFeed.tsx` |

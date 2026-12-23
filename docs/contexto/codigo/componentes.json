@@ -5722,7 +5722,7 @@
     "SeasonalEventBanner"
    ],
    "export_default": null,
-   "linhas": 134,
+   "linhas": 102,
    "dominio": "components",
    "hooks_locais": [
     "useActiveSeasonalEvents"

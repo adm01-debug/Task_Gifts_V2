@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a1e9b1eb7cc52c42d8b350be4d1cd1f499c8f3fa",
+  "sha": "b71f91359ffa580377dc05cb93c768d5c473d76e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-23 20:07 UTC",
+  "generated_at": "2026-12-23 20:20 UTC",
   "files_total": 2447,
   "code_files": 2287,
-  "code_lines": 387854
+  "code_lines": 387822
  },
  "version": "1.3.2",
- "facts_hash": "3f702ab947837290",
+ "facts_hash": "17996b1e868e891c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62247,7 +62247,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 90382,
+   "lines": 90350,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -100153,6 +100153,10 @@
    {
     "file": "src/components/RewardsShop.tsx",
     "line": "transition={{ delay: 0.4 + i * 0.1 }}"
+   },
+   {
+    "file": "src/components/SeasonalEventBanner.tsx",
+    "line": "{/* Matiz do evento: 15% basta para nao competir com o texto */}"
    },
    {
     "file": "src/components/SocialFeed.tsx",
@@ -165694,12 +165698,15 @@
   },
   "src/components/SeasonalEventBanner.tsx": {
    "path": "src/components/SeasonalEventBanner.tsx",
-   "lines": 134,
+   "lines": 102,
    "exports": [
     "function SeasonalEventBanner"
    ],
    "navigates": [
     "/eventos/"
+   ],
+   "percents": [
+    "{/* Matiz do evento: 15% basta para nao competir com o texto */}"
    ]
   },
   "src/components/SectionErrorBoundary.tsx": {
@@ -214262,10 +214269,28 @@
   }
  },
  "git": {
-  "sha": "a1e9b1eb7cc52c42d8b350be4d1cd1f499c8f3fa",
+  "sha": "b71f91359ffa580377dc05cb93c768d5c473d76e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b71f913",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(design): faixa do evento legivel nos dois temas (E019) (#987)",
+    "files": [
+     "src/components/SeasonalEventBanner.tsx"
+    ]
+   },
+   {
+    "sha": "ba991fd",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(design): marca as etapas E001 a E018, E020 e E021 como feitas (#986)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "a1e9b1e",
     "date": "2026-12-23",
@@ -214580,44 +214605,6 @@
      "docs/resgate-bd-docker/bc52c50e0ad5.sql",
      "docs/resgate-bd-docker/c87c60e1ccac.sql"
     ]
-   },
-   {
-    "sha": "99426df",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#955)",
-    "files": [
-     ".gitignore",
-     "docs/agentes/mapa-repo.md",
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json",
-     "scripts/graphify/README.md"
-    ]
-   },
-   {
-    "sha": "da154ef",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(bitrix): remove residuo do Bitrix24 no codigo, banco e docs (RB-190) (#949)",
-    "files": [
-     ".claude/prompts/deploy-edge-functions.md",
-     "ESTADO_ATUAL.md",
-     "INVENTARIO_FUNCIONALIDADES.md",
-     "docs/agentes/regras-dominio.md",
-     "docs/agentes/vercel-deploy.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "docs/estado/06-integracoes.md",
-     "docs/pendencias/15-backend-sem-ui.md",
-     "docs/pendencias/_ordem.md",
-     "scripts/db-audit/migration-baseline.json",
-     "scripts/db-tests/esquema-fora-bitrix24.sql",
-     "scripts/db-tests/fora-bitrix24.sql",
-     "src/integrations/supabase/types.ts",
-     "src/services/positionsService.ts",
-     "src/test/tarefasDoCargoTela.test.tsx",
-     "src/types/charts.ts",
-     "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -214632,6 +214619,10 @@
    [
     "package.json",
     3
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    2
    ],
    [
     "src/components/lms/ModuleViewer.tsx",
@@ -214662,8 +214653,8 @@
     2
    ],
    [
-    "docs/pendencias/_ordem.md",
-    2
+    "src/components/SeasonalEventBanner.tsx",
+    1
    ],
    [
     "src/components/DepartmentRankings.tsx",
@@ -214695,10 +214686,6 @@
    ],
    [
     "src/components/AICoachDialog.tsx",
-    1
-   ],
-   [
-    "src/components/ui/command.tsx",
     1
    ]
   ]

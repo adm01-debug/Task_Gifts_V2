@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): faixa do evento legivel nos dois temas (E019) (#987)",
+   "docs(design): marca as etapas E001 a E018, E020 e E021 como feitas (#986)",
    "fix(design): rankings da home sem texto sobreposto (E020, E021) (#985)",
    "fix(design): cabecalho da home cabe em 1366 e em 375 (E018) (#984)",
-   "fix(design): titulo do topo encolhe no celular e rolagem nao corta a direita (E016, E017) (#983)",
-   "fix(design): recuo no corpo do modal e confirmacao da aula na frente (E014, E015) (#982)",
-   "fix(design): respiro e variante destrutiva na caixa de confirmacao (E013) (#981)"
+   "fix(design): titulo do topo encolhe no celular e rolagem nao corta a direita (E016, E017) (#983)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
