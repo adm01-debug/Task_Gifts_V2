@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "95857264ea307a43afb79042ac3a03ae601753bb",
+  "commit": "037db137a6f8aa21b1487142654ef05ad3ca42f6",
   "branch": "main",
-  "data_commit": "2026-12-23T14:14:05-03:00",
+  "data_commit": "2026-12-23T14:39:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "037db13",
+    "data": "2026-12-23",
+    "assunto": "fix(design): devolve a forma do interruptor, da caixa e do controle deslizante no toque (E009) (#977)"
+   },
+   {
+    "sha": "5f3d44d",
+    "data": "2026-12-23",
+    "assunto": "fix(design): textos invisiveis no tema claro e selo com cor escura no escuro (E002, E003) (#974)"
+   },
+   {
+    "sha": "4058235",
+    "data": "2026-12-23",
+    "assunto": "fix(design): alinha a barra de abas a esquerda quando ela nao cabe (E008) (#976)"
+   },
    {
     "sha": "9585726",
     "data": "2026-12-23",
@@ -116,28 +131,13 @@
     "sha": "8f4a504",
     "data": "2026-12-21",
     "assunto": "fix(aviso): porta do Zapp so aceita x-cron-secret e entrega pelo grupo do departamento (#950)"
-   },
-   {
-    "sha": "8f9a9ce",
-    "data": "2026-12-21",
-    "assunto": "fix(guardas): residuo do Bitrix24 sai do drift e pendencia nao depende do cwd (#951)"
-   },
-   {
-    "sha": "abe4c68",
-    "data": "2026-12-17",
-    "assunto": "chore(pendencias): auditoria das branches restantes de dezembro e limpeza do arquivo morto (#947)"
-   },
-   {
-    "sha": "07e1ec2",
-    "data": "2026-12-17",
-    "assunto": "docs(pendencias): registra a regra de pontuacao duplicada e o fechamento das funcoes antigas do kit (#946)"
    }
   ],
-  "arquivos_mudados_7d": 97,
+  "arquivos_mudados_7d": 104,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 104
+    "mudancas": 107
    },
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 43
+    "mudancas": 40
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 43
+    "mudancas": 40
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/Goals.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
     "mudancas": 6
    },
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "src/components/admin/MensagensColaboradores.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 6
    },
    {

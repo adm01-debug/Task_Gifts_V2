@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95857264ea307a43afb79042ac3a03ae601753bb",
+  "sha": "037db137a6f8aa21b1487142654ef05ad3ca42f6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-23 17:34 UTC",
+  "generated_at": "2026-12-23 17:52 UTC",
   "files_total": 2447,
   "code_files": 2287,
   "code_lines": 387827
  },
  "version": "1.3.2",
- "facts_hash": "08522ae82df00721",
+ "facts_hash": "cb72a3ab8848259c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -103030,7 +103030,7 @@
    },
    {
     "file": "src/test/barraAbasRolagemA23.test.tsx",
-    "name": "a barra comeca alinhada a esquerda no celular e centralizada no desktop"
+    "name": "a barra comeca alinhada a esquerda no celular e, quando sobra espaco, centraliza no desktop"
    },
    {
     "file": "src/test/barraAbasRolagemA23.test.tsx",
@@ -195727,7 +195727,7 @@
    "tests": [
     "barra de abas com rolagem (A23)",
     "a barra rola na horizontal em vez de estourar a pagina",
-    "a barra comeca alinhada a esquerda no celular e centralizada no desktop",
+    "a barra comeca alinhada a esquerda no celular e, quando sobra espaco, centraliza no desktop",
     "as abas nao encolhem: a barra e que rola",
     "barra curta usa exatamente o mesmo componente base"
    ]
@@ -214218,10 +214218,41 @@
   }
  },
  "git": {
-  "sha": "95857264ea307a43afb79042ac3a03ae601753bb",
+  "sha": "037db137a6f8aa21b1487142654ef05ad3ca42f6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "037db13",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(design): devolve a forma do interruptor, da caixa e do controle deslizante no toque (E009) (#977)",
+    "files": [
+     "src/components/ui/switch.tsx",
+     "src/styles/accessibility.css"
+    ]
+   },
+   {
+    "sha": "5f3d44d",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(design): textos invisiveis no tema claro e selo com cor escura no escuro (E002, E003) (#974)",
+    "files": [
+     "src/components/goals/GoalCard.tsx",
+     "src/components/ui/badge.tsx",
+     "src/pages/Goals.tsx"
+    ]
+   },
+   {
+    "sha": "4058235",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(design): alinha a barra de abas a esquerda quando ela nao cabe (E008) (#976)",
+    "files": [
+     "src/components/ui/tabs.tsx",
+     "src/test/barraAbasRolagemA23.test.tsx"
+    ]
+   },
    {
     "sha": "9585726",
     "date": "2026-12-23",
@@ -214537,52 +214568,12 @@
      "docs/pendencias/_ordem.md",
      "docs/pendencias/registro-sondas-20261217.json"
     ]
-   },
-   {
-    "sha": "9024e9f",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(aviso): destinatario quebrado para de ocupar o lote do cron (#943)",
-    "files": [
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts"
-    ]
-   },
-   {
-    "sha": "11807d9",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts"
-    ]
-   },
-   {
-    "sha": "c645cde",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    7
-   ],
-   [
-    "supabase/functions/zapp-mensagens/index.ts",
-    4
-   ],
-   [
-    "supabase/functions/zapp-mensagens/index_test.ts",
-    4
+    5
    ],
    [
     "bun.lock",
@@ -214603,6 +214594,34 @@
    [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "src/components/ui/switch.tsx",
+    1
+   ],
+   [
+    "src/styles/accessibility.css",
+    1
+   ],
+   [
+    "src/components/goals/GoalCard.tsx",
+    1
+   ],
+   [
+    "src/components/ui/badge.tsx",
+    1
+   ],
+   [
+    "src/pages/Goals.tsx",
+    1
+   ],
+   [
+    "src/components/ui/tabs.tsx",
+    1
+   ],
+   [
+    "src/test/barraAbasRolagemA23.test.tsx",
+    1
    ],
    [
     "src/components/BehavioralBadgesWidget.tsx",
@@ -214630,26 +214649,6 @@
    ],
    [
     "src/pages/Shop.tsx",
-    1
-   ],
-   [
-    "src/pages/Surveys.tsx",
-    1
-   ],
-   [
-    "src/pages/Index.tsx",
-    1
-   ],
-   [
-    "docs/auditoria-design/RECONCILIACAO-METRICAS.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/AUDITORIA-E-PLANO-COMPLETO.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/AUDITORIA.md",
     1
    ]
   ]

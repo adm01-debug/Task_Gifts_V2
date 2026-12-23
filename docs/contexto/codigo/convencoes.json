@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): devolve a forma do interruptor, da caixa e do controle deslizante no toque (E009) (#977)",
+   "fix(design): textos invisiveis no tema claro e selo com cor escura no escuro (E002, E003) (#974)",
+   "fix(design): alinha a barra de abas a esquerda quando ela nao cabe (E008) (#976)",
    "fix(design): conquistas, saldo da loja, botao do Show do milhao e Pesquisas (E004-E007) (#975)",
-   "fix(design): devolve o conteudo da home para o lado do menu (E001) (#973)",
-   "fix(deps): zera os avisos do bun audit com overrides pontuais (#971)",
-   "docs(design): reconcilia as metricas da auditoria com o codigo atual (#972)",
-   "docs(design): registra auditoria visual e plano de 150 etapas (#969)"
+   "fix(design): devolve o conteudo da home para o lado do menu (E001) (#973)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
