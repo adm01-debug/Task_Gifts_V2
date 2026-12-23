@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, type UserConfig, type PluginOption } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import { readdirSync } from "node:fs";
 import path from "path";
@@ -40,7 +40,10 @@ const PACOTES_PDF = new Set(["jspdf", "jspdf-autotable", "html2canvas", "canvg",
 const PACOTES_EXCEL = new Set(["exceljs", "jszip", "fast-csv", "archiver", "unzipper", "saxes", "tmp"]);
 const PACOTES_REACT = new Set(["react", "react-dom", "scheduler"]);
 
-export default defineConfig(() => ({
+// O retorno inline do objeto estourava o limite de profundidade de tipos do
+// tsc depois do bump do Vite (TS2321/TS2769). Anotar o retorno como
+// UserConfig fixa o tipo e o check volta a passar sem mudar a config.
+export default defineConfig((): UserConfig => ({
   define: {
     "import.meta.env.VITE_APP_VERSION": JSON.stringify(VERSAO_DO_APP),
     __EDGES_DEPLOYADAS__: JSON.stringify(funcoesNoRepositorio()),
@@ -207,7 +210,7 @@ export default defineConfig(() => ({
         ],
       },
     }),
-  ].filter(Boolean),
+  ] as PluginOption[],
   resolve: {
     alias: {
       "@": path.join(import.meta.dirname, "src"),
