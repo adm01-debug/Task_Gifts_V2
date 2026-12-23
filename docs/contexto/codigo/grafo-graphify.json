@@ -4,10 +4,10 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "f3602070bdab3825eb5c321e3d28d2a5bfd8ae13",
+ "commit_do_grafo": "5fa180212edb743b70e39100fb25bd6faec8f2d5",
  "grafo_atual": true,
  "nos": 16215,
- "arestas": 41409,
+ "arestas": 41407,
  "comunidades_total": 1162,
  "relacoes": {
   "calls": 4816,
@@ -16,8 +16,8 @@
   "defines": 10,
   "dynamic_import": 211,
   "extends": 1,
-  "imports": 11101,
-  "imports_from": 9706,
+  "imports": 11100,
+  "imports_from": 9705,
   "indexes": 558,
   "indirect_call": 199,
   "inherits": 36,
@@ -29,7 +29,7 @@
   "triggers": 148
  },
  "origem": {
-  "EXTRACTED": 40692,
+  "EXTRACTED": 40690,
   "INFERRED": 717
  },
  "comunidades": [
@@ -1367,14 +1367,14 @@
    "id": "src_components_ui_badge",
    "rotulo": "badge.tsx",
    "arquivo": "src/components/ui/badge.tsx",
-   "grau": 273,
+   "grau": 272,
    "comunidade": "badge.tsx"
   },
   {
    "id": "src_components_ui_badge_badge",
    "rotulo": "Badge",
    "arquivo": "src/components/ui/badge.tsx",
-   "grau": 268,
+   "grau": 267,
    "comunidade": "badge.tsx"
   },
   {

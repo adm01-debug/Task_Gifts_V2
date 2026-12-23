@@ -3426,7 +3426,7 @@
     "FlashSalesBanner"
    ],
    "export_default": null,
-   "linhas": 242,
+   "linhas": 246,
    "dominio": "components",
    "hooks_locais": [
     "useActivePromotions"
@@ -6160,7 +6160,7 @@
     "RewardCard"
    ],
    "export_default": null,
-   "linhas": 244,
+   "linhas": 240,
    "dominio": "components/shop",
    "hooks_locais": [
     "useOnlineStatus"
@@ -6724,7 +6724,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 265,
+   "usado_por": 264,
    "orfao": false
   },
   {
@@ -8304,7 +8304,7 @@
     "BingoPage"
    ],
    "export_default": "BingoPage",
-   "linhas": 329,
+   "linhas": 328,
    "dominio": "pages",
    "hooks_locais": [
     "useBingoCard",

@@ -1,17 +1,17 @@
 # Graph Report - Task_Gifts_V2  (2026-12-23)
 
 ## Corpus Check
-- 2400 files · ~1,893,236 words
+- 2400 files · ~1,893,240 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: .toml 5, (none) 5, .css 2)
 
 ## Summary
-- 16215 nodes · 41409 edges · 1162 communities (724 shown, 438 thin omitted)
+- 16215 nodes · 41407 edges · 1162 communities (724 shown, 438 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 717 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f3602070`
+- Built from commit: `5fa18021`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -975,7 +975,7 @@
 7. `Card` - 322 edges
 8. `CardContent` - 297 edges
 9. `@tanstack/react-query` - 274 edges
-10. `Badge` - 268 edges
+10. `Badge` - 267 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Comandos` --references--> `doctor()`  [INFERRED]

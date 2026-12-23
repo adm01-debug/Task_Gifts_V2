@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): E029 - contraste dos selos de desconto, estoque e raridade (#992)",
+   "fix(design): E034 palavras das casas do bingo contidas no celular (#997)",
    "fix(design): E031 rotulos da roleta legiveis e lista quando ha muitos premios (#994)",
    "fix(design): E032 escreve \"Raspe aqui\" na superficie da raspadinha (#995)",
-   "fix(design): E033 carta epica legivel e sem opacidade em codigo e raridade (#996)",
-   "fix(design): E030 - quiz e pergunta do dia nao passam da largura do celular (#993)",
-   "fix(design): E028 - card de oferta relampago reorganizado no celular (#991)"
+   "fix(design): E033 carta epica legivel e sem opacidade em codigo e raridade (#996)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

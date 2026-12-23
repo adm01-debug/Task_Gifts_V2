@@ -5224,7 +5224,6 @@
    "src/components/SEOHead.tsx",
    "src/components/SectionErrorBoundary.tsx",
    "src/components/navigation/index.ts",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3602070bdab3825eb5c321e3d28d2a5bfd8ae13",
+  "commit": "5fa180212edb743b70e39100fb25bd6faec8f2d5",
   "branch": "main",
-  "data_commit": "2026-12-23T19:32:11-03:00",
+  "data_commit": "2026-12-23T20:04:26-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5fa1802",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E029 - contraste dos selos de desconto, estoque e raridade (#992)"
+   },
+   {
+    "sha": "3388019",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E034 palavras das casas do bingo contidas no celular (#997)"
+   },
    {
     "sha": "f360207",
     "data": "2026-12-23",
@@ -121,19 +131,9 @@
     "sha": "8a50240",
     "data": "2026-12-23",
     "assunto": "fix(design): devolve o conteudo da home para o lado do menu (E001) (#973)"
-   },
-   {
-    "sha": "bf38c90",
-    "data": "2026-12-23",
-    "assunto": "fix(deps): zera os avisos do bun audit com overrides pontuais (#971)"
-   },
-   {
-    "sha": "7a2791d",
-    "data": "2026-12-23",
-    "assunto": "docs(design): reconcilia as metricas da auditoria com o codigo atual (#972)"
    }
   ],
-  "arquivos_mudados_7d": 142,
+  "arquivos_mudados_7d": 143,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -239,15 +239,15 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "docs/estado/08-migrations.md",
     "mudancas": 10
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
@@ -262,15 +262,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/estado/07-infra-ci-testes.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/pendencias/15-backend-sem-ui.md",
     "mudancas": 7
    },
    {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/estado/07-infra-ci-testes.md",
     "mudancas": 6
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2432,
   "arquivos_codigo": 1842,
-  "linhas_codigo": 326056,
+  "linhas_codigo": 326055,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28325
+   "linhas": 28324
   },
   "src/services": {
    "arquivos": 117,

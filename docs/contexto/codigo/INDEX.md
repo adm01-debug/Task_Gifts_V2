@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f3602070bdab3825eb5c321e3d28d2a5bfd8ae13` (2026-12-23T19:32:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5fa180212edb743b70e39100fb25bd6faec8f2d5` (2026-12-23T20:04:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2432 |
 | arquivos_codigo | 1842 |
-| linhas_codigo | 326056 |
+| linhas_codigo | 326055 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,13 +312,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16215 nós · 41409 arestas · 1162 comunidades · grafo do commit `f3602070`
+- 16215 nós · 41407 arestas · 1162 comunidades · grafo do commit `5fa18021`
 - comunidades maiores: lucide-react (384), react (298), badge.tsx (269), @tanstack/react-query (238), select.tsx (233), spinner.tsx (227), vitest (184), cn (166), MobileDrawer.tsx (139), Shop.tsx (134), GlobalSearch.tsx (131), trackEventos.ts (131)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (49)
+- docs/estado/02-componentes.md (48)
 - docs/pendencias/_ordem.md (38)
 - docs/estado/03-hooks-services-lib.md (26)
 - docs/estado/09-validacao-e-errata.md (26)
@@ -328,9 +328,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/db-audit/migration-pendentes.json (16)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (13)
 - docs/estado/06-integracoes.md (12)
-- package.json (12)
-- bun.lock (10)
+- package.json (11)
 - docs/estado/08-migrations.md (10)
+- bun.lock (9)
 - docs/estado/05-edge-functions.md (9)
 - src/pages/Goals.tsx (8)
 
@@ -411,6 +411,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `5fa1802` fix(design): E029 - contraste dos selos de desconto, estoque e raridade (#992)
+- 2026-12-23 `3388019` fix(design): E034 palavras das casas do bingo contidas no celular (#997)
 - 2026-12-23 `f360207` fix(design): E031 rotulos da roleta legiveis e lista quando ha muitos premios (#994)
 - 2026-12-23 `aacae0b` fix(design): E032 escreve "Raspe aqui" na superficie da raspadinha (#995)
 - 2026-12-23 `b78ac0f` fix(design): E033 carta epica legivel e sem opacidade em codigo e raridade (#996)
@@ -424,8 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `a1e9b1e` fix(design): rankings da home sem texto sobreposto (E020, E021) (#985)
 - 2026-12-23 `51afa13` fix(design): cabecalho da home cabe em 1366 e em 375 (E018) (#984)
 - 2026-12-23 `308aec0` fix(design): titulo do topo encolhe no celular e rolagem nao corta a direita (E016, E017) (#983)
-- 2026-12-23 `d6f2ab9` fix(design): recuo no corpo do modal e confirmacao da aula na frente (E014, E015) (#982)
-- 2026-12-23 `25bf4fe` fix(design): respiro e variante destrutiva na caixa de confirmacao (E013) (#981)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
