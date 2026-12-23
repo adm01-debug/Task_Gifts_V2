@@ -47,9 +47,9 @@ export function AlertHeatmap() {
   const cellColor = (total: number) => {
     if (total === 0 || max === 0) return "bg-muted/40";
     const intensity = total / max;
-    if (intensity > 0.75) return "bg-destructive/10 text-white";
-    if (intensity > 0.5) return "bg-warning/10 text-white";
-    if (intensity > 0.25) return "bg-warning/10 text-black";
+    if (intensity > 0.75) return "bg-destructive/10 text-destructive";
+    if (intensity > 0.5) return "bg-warning/10 text-warning-strong";
+    if (intensity > 0.25) return "bg-warning/10 text-warning-strong";
     return "bg-blue-500/60 text-white";
   };
 

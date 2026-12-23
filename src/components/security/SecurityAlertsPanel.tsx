@@ -124,9 +124,9 @@ export function SecurityAlertsPanel() {
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case "critical": return "bg-destructive/10 text-white";
-      case "high": return "bg-warning/10 text-white";
-      case "medium": return "bg-warning/10 text-black";
+      case "critical": return "bg-destructive/10 text-destructive";
+      case "high": return "bg-warning/10 text-warning-strong";
+      case "medium": return "bg-warning/10 text-warning-strong";
       case "low": return "bg-blue-500 text-white";
       default: return "bg-gray-500 text-white";
     }

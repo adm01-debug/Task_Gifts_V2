@@ -148,7 +148,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
                   </span>
                 </div>
                 {promotion.discount_percent && (
-                  <Badge className="bg-destructive/10 text-white">
+                  <Badge className="bg-destructive/10 text-destructive">
                     <Percent className="w-3 h-3 mr-1" />
                     -{promotion.discount_percent}%
                   </Badge>
