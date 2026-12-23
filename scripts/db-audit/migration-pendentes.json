@@ -2,9 +2,5 @@
   "_aviso": "Tabelas DECLARADAS em migration e ainda NAO aplicadas no banco vivo. A guarda de drift (check-migration-drift.mjs --snapshot) ignora estas chaves, mas cobra prova de vida: cada chave aqui precisa continuar ausente do banco E declarada em migration; quando a tabela aparecer no snapshot, a guarda FALHA mandando remover a linha. Portanto a lista so pode encolher, nunca virar desculpa permanente.",
   "_quando_adicionar": "Ao abrir PR com CREATE TABLE nova (DDL de producao, regra 8) cujo merge ainda depende de autorizacao do dono. A tabela entra aqui para o CI medir o resto do drift, e sai na mesma PR que aplica a migration.",
   "_formato": "chave = schema.tabela (minusculo, como no catalogo); valor = motivo legivel + referencia da branch/PR",
-  "tabelas": {
-    "public.bitrix24_sync_mappings": "Tabela do Bitrix24 removida em producao em 2026-12-21 (RB-190, DEC-15: Bitrix24 sai do Task Gifts); as migrations antigas ainda a declaram e a remocao do ledger vai na branch claude/fix-fora-bitrix24-kit-211226-0800 (#949). Sair daqui quando a #949 mergear.",
-    "public.bitrix24_tokens": "Tabela do Bitrix24 removida em producao em 2026-12-21 (RB-190, DEC-15: Bitrix24 sai do Task Gifts); as migrations antigas ainda a declaram e a remocao do ledger vai na branch claude/fix-fora-bitrix24-kit-211226-0800 (#949). Sair daqui quando a #949 mergear.",
-    "public.bitrix24_webhook_logs": "Tabela do Bitrix24 removida em producao em 2026-12-21 (RB-190, DEC-15: Bitrix24 sai do Task Gifts); as migrations antigas ainda a declaram e a remocao do ledger vai na branch claude/fix-fora-bitrix24-kit-211226-0800 (#949). Sair daqui quando a #949 mergear."
-  }
+  "tabelas": {}
 }
