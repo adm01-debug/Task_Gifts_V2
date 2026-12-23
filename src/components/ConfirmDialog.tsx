@@ -33,19 +33,16 @@ const variantConfig = {
     icon: Trash2,
     iconBg: "bg-destructive/10",
     iconColor: "text-destructive",
-    confirmClass: "",
   },
   warning: {
     icon: AlertTriangle,
     iconBg: "bg-warning/10",
     iconColor: "text-warning-strong",
-    confirmClass: "",
   },
   default: {
     icon: Ban,
     iconBg: "bg-muted",
     iconColor: "text-muted-foreground",
-    confirmClass: "",
   },
 };
 
@@ -100,7 +97,6 @@ export function ConfirmDialog({
           <AlertDialogAction
             onClick={handleConfirm}
             variant={variant === "danger" ? "destructive" : variant === "warning" ? "warning" : "default"}
-            className={cn(config.confirmClass)}
             disabled={loading}
           >
             {/* Anexo A9: o botao diz o que esta acontecendo, e nao um
