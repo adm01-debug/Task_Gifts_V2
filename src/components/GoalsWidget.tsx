@@ -107,10 +107,10 @@ export function GoalsWidget() {
 
   return (
     <Card>
-      <CardHeader className="flex-row items-center justify-between pb-2">
-        <div className="flex items-center gap-2">
-          <Target className="h-5 w-5 text-primary" />
-          <CardTitle className="text-lg">Metas & oKRs</CardTitle>
+      <CardHeader className="flex-row flex-wrap items-center justify-between gap-2 pb-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <Target className="h-5 w-5 shrink-0 text-primary" />
+          <CardTitle className="text-lg">Metas e OKRs</CardTitle>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
@@ -218,9 +218,9 @@ export function GoalsWidget() {
                 <div className="flex items-start gap-3">
                   <div className={`w-2 h-2 rounded-full mt-2 ${priorityConfig.color}`} />
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="font-medium truncate">{goal.title}</span>
-                      <Badge variant="outline" className="text-xs shrink-0">
+                    <div className="flex items-start justify-between gap-2 mb-1">
+                      <span className="font-medium line-clamp-2">{goal.title}</span>
+                      <Badge variant="outline" className="text-xs shrink-0 whitespace-nowrap">
                         {typeConfig.icon} {typeConfig.label}
                       </Badge>
                     </div>
