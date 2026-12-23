@@ -705,9 +705,6 @@
   ],
   "src/components/StatsGrid.tsx": [
    "src/components/HelpTooltip.tsx",
-   "src/components/effects/AnimatedCoinsIndicator.tsx",
-   "src/components/effects/AnimatedFireIndicator.tsx",
-   "src/components/effects/AnimatedLevelIndicator.tsx",
    "src/components/effects/AnimatedTrophyIndicator.tsx",
    "src/components/effects/AnimatedXPParticles.tsx",
    "src/components/effects/MiniConfetti.tsx",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b71f91359ffa580377dc05cb93c768d5c473d76e` (2026-12-23T17:03:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b1aa452e1b4e9908292e04f0d86243f970268086` (2026-12-23T17:33:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2432 |
 | arquivos_codigo | 1842 |
-| linhas_codigo | 326060 |
+| linhas_codigo | 326028 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -304,7 +304,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 12 — ex.: avatars, contacts, external_channel_routing
 - tabelas_com_drift_migration_vs_types: 17 — ex.: achievements, economy_grants, engagement_factors
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
-- componentes_orfaos: 4 — ex.: src/components/ui/daily-challenges.tsx, src/components/ui/micro-quest-card.tsx, src/components/ui/toast.tsx
+- componentes_orfaos: 7 — ex.: src/components/effects/AnimatedCoinsIndicator.tsx, src/components/effects/AnimatedFireIndicator.tsx, src/components/effects/AnimatedLevelIndicator.tsx
 - componentes_com_nome_duplicado: 4 — ex.: LevelUpCelebration, SkeletonList, StatCard
 - scripts_orfaos: 10 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
@@ -312,15 +312,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16215 nós · 41409 arestas · 1192 comunidades · grafo do commit `b71f9135`
-- comunidades maiores: lucide-react (451), react (337), cn (207), Mentoria.tsx (189), vitest (188), @testing-library/react (175), pages/SocialFeed.tsx (148), client.ts (133), PageShell.tsx (120), App.tsx (117), SecurityDashboard.tsx (113), ManagerDashboard.tsx (112)
+- 16215 nós · 41403 arestas · 1168 comunidades · grafo do commit `b1aa452e`
+- comunidades maiores: lucide-react (384), react (298), badge.tsx (269), @tanstack/react-query (238), select.tsx (233), spinner.tsx (227), vitest (184), cn (166), MobileDrawer.tsx (139), Shop.tsx (134), GlobalSearch.tsx (131), trackEventos.ts (131)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (54)
 - docs/pendencias/_ordem.md (38)
-- docs/estado/03-hooks-services-lib.md (30)
+- docs/estado/03-hooks-services-lib.md (29)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (23)
 - supabase/functions/zapp-mensagens/index.ts (18)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `b1aa452` fix(design): cards de numero da home com valor inteiro e altura igual (E023) (#988)
 - 2026-12-23 `b71f913` fix(design): faixa do evento legivel nos dois temas (E019) (#987)
 - 2026-12-23 `ba991fd` docs(design): marca as etapas E001 a E018, E020 e E021 como feitas (#986)
 - 2026-12-23 `a1e9b1e` fix(design): rankings da home sem texto sobreposto (E020, E021) (#985)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `5f3d44d` fix(design): textos invisiveis no tema claro e selo com cor escura no escuro (E002, E003) (#974)
 - 2026-12-23 `4058235` fix(design): alinha a barra de abas a esquerda quando ela nao cabe (E008) (#976)
 - 2026-12-23 `9585726` fix(design): conquistas, saldo da loja, botao do Show do milhao e Pesquisas (E004-E007) (#975)
-- 2026-12-23 `8a50240` fix(design): devolve o conteudo da home para o lado do menu (E001) (#973)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

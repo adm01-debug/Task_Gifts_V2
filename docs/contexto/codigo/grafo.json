@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1214,
- "arestas": 5602,
+ "arestas": 5599,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -220,6 +220,9 @@
  "orfaos": [
   "docs/resgate/vigia-20261213/migrate-helper/index.ts",
   "public/push-handlers.js",
+  "src/components/effects/AnimatedCoinsIndicator.tsx",
+  "src/components/effects/AnimatedFireIndicator.tsx",
+  "src/components/effects/AnimatedLevelIndicator.tsx",
   "src/components/security/index.ts",
   "src/components/shop-admin/index.ts",
   "src/components/ui/daily-challenges.tsx",

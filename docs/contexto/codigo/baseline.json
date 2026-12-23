@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b71f91359ffa580377dc05cb93c768d5c473d76e",
+  "commit": "b1aa452e1b4e9908292e04f0d86243f970268086",
   "branch": "main",
-  "data_commit": "2026-12-23T17:03:20-03:00",
+  "data_commit": "2026-12-23T17:33:42-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b1aa452",
+    "data": "2026-12-23",
+    "assunto": "fix(design): cards de numero da home com valor inteiro e altura igual (E023) (#988)"
+   },
    {
     "sha": "b71f913",
     "data": "2026-12-23",
@@ -126,11 +131,6 @@
     "sha": "bdb58dc",
     "data": "2026-12-22",
     "assunto": "fix(docs): corrige os tres achados do review no resgate do vigia (#960) (#965)"
-   },
-   {
-    "sha": "aea5fa4",
-    "data": "2026-12-22",
-    "assunto": "chore(bitrix): remove o Bitrix24 dos textos de runbook e de webhook (#962)"
    }
   ],
   "arquivos_mudados_7d": 133,
@@ -160,12 +160,12 @@
     "mudancas": 36
    },
    {
-    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "pasta": "src/components/security",
     "mudancas": 30
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 30
+    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 29
    },
    {
     "pasta": "src/test/unit-legado",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2432,
   "arquivos_codigo": 1842,
-  "linhas_codigo": 326060,
+  "linhas_codigo": 326028,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90350
+   "linhas": 90318
   },
   "src/constants": {
    "arquivos": 1,
@@ -685,6 +685,9 @@
    "resolve_network_policy"
   ],
   "componentes_orfaos": [
+   "src/components/effects/AnimatedCoinsIndicator.tsx",
+   "src/components/effects/AnimatedFireIndicator.tsx",
+   "src/components/effects/AnimatedLevelIndicator.tsx",
    "src/components/ui/daily-challenges.tsx",
    "src/components/ui/micro-quest-card.tsx",
    "src/components/ui/toast.tsx",
