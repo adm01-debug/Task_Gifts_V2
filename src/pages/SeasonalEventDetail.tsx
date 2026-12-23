@@ -146,12 +146,12 @@ export default function SeasonalEventDetail() {
                 {event.icon}
               </motion.div>
 
-              <div className="flex-1">
-                <div className="flex items-center gap-3 mb-2">
-                  <h1 className="text-2xl md:text-3xl font-bold">{event.title}</h1>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-3 mb-2">
+                  <h1 className="break-words text-2xl md:text-3xl font-bold">{event.title}</h1>
                   <Badge
                     variant="secondary"
-                    className="text-sm"
+                    className="shrink-0 whitespace-nowrap text-sm"
                     style={{
                       backgroundColor: `${event.banner_color}20`,
                       color: event.banner_color,
@@ -241,7 +241,7 @@ export default function SeasonalEventDetail() {
                   className={cn(
                     "transition-all",
                     isCompleted && !isClaimed && "ring-2",
-                    isClaimed && "opacity-60"
+                    isClaimed && "bg-muted/40"
                   )}
                   style={{
                     borderColor: isCompleted ? event.banner_color : undefined,
@@ -249,7 +249,7 @@ export default function SeasonalEventDetail() {
                   }}
                 >
                   <CardContent className="p-4">
-                    <div className="flex items-start gap-4">
+                    <div className="flex flex-wrap items-start gap-3 sm:flex-nowrap sm:gap-4">
                       <div
                         className="text-3xl p-2 rounded-lg"
                         style={{ backgroundColor: `${event.banner_color}15` }}
@@ -259,9 +259,9 @@ export default function SeasonalEventDetail() {
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-semibold">{challenge.title}</h3>
+                          <h3 className="min-w-0 break-words font-semibold">{challenge.title}</h3>
                           {challenge.badge_name && (
-                            <Badge variant="outline" className="text-xs">
+                            <Badge variant="outline" className="shrink-0 whitespace-nowrap text-xs">
                               {challenge.badge_icon} {challenge.badge_name}
                             </Badge>
                           )}
@@ -308,7 +308,7 @@ export default function SeasonalEventDetail() {
                       </div>
 
                       {/* Action Button */}
-                      <div className="flex-shrink-0">
+                      <div className="w-full sm:w-auto sm:shrink-0">
                         {isClaimed ? (
                           <Badge variant="secondary" className="bg-success/10 text-success">
                             <Check className="h-3 w-3 mr-1" />
