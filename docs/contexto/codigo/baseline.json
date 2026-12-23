@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9c578ad5858278078293a177e7f21aaa0d3ae910",
+  "commit": "49752efa1a63823e2fee16d3c2af53712a0cd0b7",
   "branch": "main",
-  "data_commit": "2026-12-23T18:32:36-03:00",
+  "data_commit": "2026-12-23T18:51:28-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "49752ef",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E028 - card de oferta relampago reorganizado no celular (#991)"
+   },
    {
     "sha": "9c578ad",
     "data": "2026-12-23",
@@ -126,11 +131,6 @@
     "sha": "b0c7532",
     "data": "2026-12-23",
     "assunto": "chore(deps): bump the dependencies group across 1 directory with 44 updates (#963)"
-   },
-   {
-    "sha": "438fc39",
-    "data": "2026-12-23",
-    "assunto": "fix(ci): pula os testes de RLS so nas PRs do Dependabot (#964)"
    }
   ],
   "arquivos_mudados_7d": 138,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 53
+    "mudancas": 52
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -161,19 +161,19 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 30
+    "mudancas": 28
    },
    {
     "pasta": "src/test/unit-legado",
     "mudancas": 28
    },
    {
-    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "pasta": "supabase/functions/zapp-mensagens-canal",
     "mudancas": 27
    },
    {
-    "pasta": "supabase/functions/zapp-mensagens-canal",
-    "mudancas": 27
+    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 26
    },
    {
     "pasta": "docs/estado/09-validacao-e-errata.md",
@@ -184,12 +184,12 @@
     "mudancas": 24
    },
    {
-    "pasta": "src/components/engagement",
+    "pasta": "src/integrations/supabase",
     "mudancas": 22
    },
    {
-    "pasta": "src/integrations/supabase",
-    "mudancas": 22
+    "pasta": "src/components/engagement",
+    "mudancas": 21
    },
    {
     "pasta": "src/components/prediction",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 53
+    "mudancas": 52
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -255,7 +255,7 @@
    },
    {
     "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/trail-recommendations/index.ts",
@@ -268,10 +268,6 @@
    {
     "arquivo": "docs/pendencias/15-backend-sem-ui.md",
     "mudancas": 7
-   },
-   {
-    "arquivo": "docs/estado/01-paginas-e-rotas.md",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/ai-course-builder/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "ESTADO_ATUAL.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2432,
   "arquivos_codigo": 1842,
-  "linhas_codigo": 326028,
+  "linhas_codigo": 326029,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90319
+   "linhas": 90320
   },
   "src/constants": {
    "arquivos": 1,

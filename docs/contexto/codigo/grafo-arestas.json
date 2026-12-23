@@ -321,6 +321,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useShop.ts",
+   "src/lib/format.ts",
    "src/services/shopService.ts"
   ],
   "src/components/FloatingActionButton.tsx": [
