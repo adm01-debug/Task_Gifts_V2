@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5fa180212edb743b70e39100fb25bd6faec8f2d5` (2026-12-23T20:04:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ae8ff376254e921deab977a6d3150c16d9ba260b` (2026-12-23T20:28:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16215 nós · 41407 arestas · 1162 comunidades · grafo do commit `5fa18021`
+- 16215 nós · 41407 arestas · 1162 comunidades · grafo do commit `ae8ff376`
 - comunidades maiores: lucide-react (384), react (298), badge.tsx (269), @tanstack/react-query (238), select.tsx (233), spinner.tsx (227), vitest (184), cn (166), MobileDrawer.tsx (139), Shop.tsx (134), GlobalSearch.tsx (131), trackEventos.ts (131)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `ae8ff37` fix(design): E035 duelos nao vazam o card e botao Aceitar legivel (#998)
 - 2026-12-23 `5fa1802` fix(design): E029 - contraste dos selos de desconto, estoque e raridade (#992)
 - 2026-12-23 `3388019` fix(design): E034 palavras das casas do bingo contidas no celular (#997)
 - 2026-12-23 `f360207` fix(design): E031 rotulos da roleta legiveis e lista quando ha muitos premios (#994)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `ba991fd` docs(design): marca as etapas E001 a E018, E020 e E021 como feitas (#986)
 - 2026-12-23 `a1e9b1e` fix(design): rankings da home sem texto sobreposto (E020, E021) (#985)
 - 2026-12-23 `51afa13` fix(design): cabecalho da home cabe em 1366 e em 375 (E018) (#984)
-- 2026-12-23 `308aec0` fix(design): titulo do topo encolhe no celular e rolagem nao corta a direita (E016, E017) (#983)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

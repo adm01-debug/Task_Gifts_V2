@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5fa180212edb743b70e39100fb25bd6faec8f2d5",
+  "commit": "ae8ff376254e921deab977a6d3150c16d9ba260b",
   "branch": "main",
-  "data_commit": "2026-12-23T20:04:26-03:00",
+  "data_commit": "2026-12-23T20:28:25-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ae8ff37",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E035 duelos nao vazam o card e botao Aceitar legivel (#998)"
+   },
    {
     "sha": "5fa1802",
     "data": "2026-12-23",
@@ -126,11 +131,6 @@
     "sha": "9585726",
     "data": "2026-12-23",
     "assunto": "fix(design): conquistas, saldo da loja, botao do Show do milhao e Pesquisas (E004-E007) (#975)"
-   },
-   {
-    "sha": "8a50240",
-    "data": "2026-12-23",
-    "assunto": "fix(design): devolve o conteudo da home para o lado do menu (E001) (#973)"
    }
   ],
   "arquivos_mudados_7d": 143,
@@ -270,10 +270,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/estado/07-infra-ci-testes.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/db-audit/consultas.sql",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "ESTADO_ATUAL.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 5
    }
   ],
