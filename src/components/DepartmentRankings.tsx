@@ -103,14 +103,14 @@ function RankingCard({
     >
       <Card className={`overflow-hidden transition-all duration-300 ${getRankStyles(rank)}`}>
         <CardContent className="p-4">
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 items-center gap-3">
             {/* Rank */}
             <div className="w-10 h-10 rounded-full bg-background/50 flex items-center justify-center">
               {getRankIcon(rank)}
             </div>
 
             {/* Avatar */}
-            <Avatar className="h-12 w-12 border-2 border-background">
+            <Avatar className="h-10 w-10 shrink-0 border-2 border-background">
               <AvatarImage src={user.avatar || undefined} />
               <AvatarFallback className="bg-primary/20 text-primary font-semibold">
                 {initials}
@@ -119,32 +119,33 @@ function RankingCard({
 
             {/* Info */}
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex min-w-0 items-center gap-2 mb-1">
                 <h4 className="font-semibold truncate">{user.name}</h4>
                 {rank <= 3 && (
-                  <Badge variant="secondary" className="text-xs">
+                  <Badge variant="secondary" className="shrink-0 whitespace-nowrap text-xs">
                     Top {rank}
                   </Badge>
                 )}
               </div>
               
-              <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1">
-                  <Star className="h-3 w-3 text-warning-strong" />
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+                <span className="flex shrink-0 items-center gap-1 whitespace-nowrap">
+                  <Star className="h-3 w-3 shrink-0 text-warning-strong" />
                   {formatNumber(user.xp)} XP
                 </span>
-                <span className="flex items-center gap-1">
-                  <Trophy className="h-3 w-3 text-primary" />
+                <span className="flex shrink-0 items-center gap-1 whitespace-nowrap">
+                  <Trophy className="h-3 w-3 shrink-0 text-primary" />
                   {user.score} pts
                 </span>
               </div>
             </div>
 
-            {/* Score Bar */}
-            <div className="w-24">
-              <Progress
+          </div>
+
+          {/* Score Bar */}
+          <div className="w-full mt-2">
+            <Progress
             aria-label="Score do setor no ranking" value={scorePercent} className="h-2" />
-            </div>
           </div>
         </CardContent>
       </Card>
@@ -258,9 +259,9 @@ export default function DepartmentRankings() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2">
             <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-              <SelectTrigger className="w-full sm:w-[180px]">
+              <SelectTrigger className="min-w-0 flex-1">
                 <SelectValue placeholder="Departamento" />
               </SelectTrigger>
               <SelectContent>
@@ -331,7 +332,7 @@ export default function DepartmentRankings() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="mt-6 flex items-end justify-center gap-4 h-32"
+            className="mt-6 flex min-h-44 items-end justify-center gap-4"
           >
             {/* 2nd Place */}
             <div className="flex flex-col items-center">
