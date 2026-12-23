@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0956a9317dfb0a2e6375b2916ed04553c95d3309",
+  "sha": "438fc39e5d3977d1f77f10bac9bae69dbec17e63",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-23 11:12 UTC",
+  "generated_at": "2026-12-23 11:21 UTC",
   "files_total": 2440,
   "code_files": 2287,
   "code_lines": 387802
@@ -214213,10 +214213,19 @@
   }
  },
  "git": {
-  "sha": "0956a9317dfb0a2e6375b2916ed04553c95d3309",
+  "sha": "438fc39e5d3977d1f77f10bac9bae69dbec17e63",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "438fc39",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(ci): pula os testes de RLS so nas PRs do Dependabot (#964)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "0956a93",
     "date": "2026-12-23",
@@ -214551,15 +214560,6 @@
      "supabase/functions/zapp-mensagens/index.ts",
      "supabase/functions/zapp-mensagens/index_test.ts"
     ]
-   },
-   {
-    "sha": "a682942",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "infra(banco): ledger das migrations aplicadas a mao vira objeto declarado (#932)",
-    "files": [
-     "supabase/migrations/20261300100000_ledger_das_aplicacoes_manuais.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -214586,6 +214586,10 @@
    [
     "docs/zapp-aviso-colaboradores.md",
     2
+   ],
+   [
+    ".github/workflows/ci.yml",
+    1
    ],
    [
     "docs/resgate/vigia-20261213/README.md",
@@ -214637,10 +214641,6 @@
    ],
    [
     "docs/plano-dados-reais-colaboradores.md",
-    1
-   ],
-   [
-    ".github/workflows/graphify-diario.yml",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0956a9317dfb0a2e6375b2916ed04553c95d3309",
+  "commit": "438fc39e5d3977d1f77f10bac9bae69dbec17e63",
   "branch": "main",
-  "data_commit": "2026-12-23T08:00:50-03:00",
+  "data_commit": "2026-12-23T08:16:42-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "438fc39",
+    "data": "2026-12-23",
+    "assunto": "fix(ci): pula os testes de RLS so nas PRs do Dependabot (#964)"
+   },
    {
     "sha": "0956a93",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "8327b51",
     "data": "2026-12-16",
     "assunto": "fix(economia): premio do desafio semanal volta a creditar (#938)"
-   },
-   {
-    "sha": "eb60dfd",
-    "data": "2026-12-16",
-    "assunto": "fix(aviso): aviso sem destinatario para de voltar em toda rodada (#937)"
    }
   ],
-  "arquivos_mudados_7d": 82,
+  "arquivos_mudados_7d": 83,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -180,12 +180,12 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/engagement",
+    "pasta": "src/integrations/supabase",
     "mudancas": 24
    },
    {
-    "pasta": "src/integrations/supabase",
-    "mudancas": 24
+    "pasta": "src/components/engagement",
+    "mudancas": 23
    },
    {
     "pasta": "src/components/manager",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
