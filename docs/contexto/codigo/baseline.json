@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ae8ff376254e921deab977a6d3150c16d9ba260b",
+  "commit": "82ab53077bee32050e7552426e9d2d65717abbbd",
   "branch": "main",
-  "data_commit": "2026-12-23T20:28:25-03:00",
+  "data_commit": "2026-12-23T20:28:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "82ab530",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E037 premios das casas do tabuleiro dentro da casa (#1000)"
+   },
+   {
+    "sha": "33b70b1",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E036 detalhe do evento sem selo sobre o texto no celular (#999)"
+   },
    {
     "sha": "ae8ff37",
     "data": "2026-12-23",
@@ -121,23 +131,13 @@
     "sha": "5f3d44d",
     "data": "2026-12-23",
     "assunto": "fix(design): textos invisiveis no tema claro e selo com cor escura no escuro (E002, E003) (#974)"
-   },
-   {
-    "sha": "4058235",
-    "data": "2026-12-23",
-    "assunto": "fix(design): alinha a barra de abas a esquerda quando ela nao cabe (E008) (#976)"
-   },
-   {
-    "sha": "9585726",
-    "data": "2026-12-23",
-    "assunto": "fix(design): conquistas, saldo da loja, botao do Show do milhao e Pesquisas (E004-E007) (#975)"
    }
   ],
-  "arquivos_mudados_7d": 143,
+  "arquivos_mudados_7d": 145,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 105
+    "mudancas": 104
    },
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -172,23 +172,23 @@
     "mudancas": 27
    },
    {
-    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "pasta": "docs/estado/09-validacao-e-errata.md",
     "mudancas": 26
    },
    {
-    "pasta": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 26
+    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 25
    },
    {
     "pasta": "src/components/mobile",
     "mudancas": 24
    },
    {
-    "pasta": "src/integrations/supabase",
-    "mudancas": 22
+    "pasta": "src/components/engagement",
+    "mudancas": 21
    },
    {
-    "pasta": "src/components/engagement",
+    "pasta": "src/integrations/supabase",
     "mudancas": 21
    },
    {
@@ -199,23 +199,23 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 38
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 26
-   },
-   {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
     "mudancas": 26
    },
    {
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 25
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -227,14 +227,14 @@
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 13
+    "mudancas": 15
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     "mudancas": 12
    },
    {

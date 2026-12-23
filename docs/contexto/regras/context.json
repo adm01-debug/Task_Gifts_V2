@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ae8ff376254e921deab977a6d3150c16d9ba260b",
+  "sha": "82ab53077bee32050e7552426e9d2d65717abbbd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-23 23:44 UTC",
+  "generated_at": "2026-12-23 23:52 UTC",
   "files_total": 2447,
   "code_files": 2287,
   "code_lines": 387817
@@ -214269,10 +214269,28 @@
   }
  },
  "git": {
-  "sha": "ae8ff376254e921deab977a6d3150c16d9ba260b",
+  "sha": "82ab53077bee32050e7552426e9d2d65717abbbd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "82ab530",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(design): E037 premios das casas do tabuleiro dentro da casa (#1000)",
+    "files": [
+     "src/components/board/BoardPath.tsx"
+    ]
+   },
+   {
+    "sha": "33b70b1",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(design): E036 detalhe do evento sem selo sobre o texto no celular (#999)",
+    "files": [
+     "src/pages/SeasonalEventDetail.tsx"
+    ]
+   },
    {
     "sha": "ae8ff37",
     "date": "2026-12-23",
@@ -214576,28 +214594,6 @@
     "files": [
      "docs/auditoria-design/RECONCILIACAO-METRICAS.md"
     ]
-   },
-   {
-    "sha": "03f00b1",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(design): registra auditoria visual e plano de 150 etapas (#969)",
-    "files": [
-     "docs/auditoria-design/AUDITORIA-E-PLANO-COMPLETO.md",
-     "docs/auditoria-design/AUDITORIA.md",
-     "docs/auditoria-design/BRIEFING.md",
-     "docs/auditoria-design/PADRAO-ALVO.md",
-     "docs/auditoria-design/PLANO-150.md"
-    ]
-   },
-   {
-    "sha": "0e4d781",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "chore(docs): incorpora o registro da limpeza de segredo de 22/12 (#968)",
-    "files": [
-     "docs/resgate-limpeza-segredo-20261222.md"
-    ]
    }
   ],
   "hot_files": [
@@ -214619,10 +214615,6 @@
    ],
    [
     "src/components/goals/GoalCard.tsx",
-    2
-   ],
-   [
-    "docs/auditoria-design/PLANO-150.md",
     2
    ],
    [
@@ -214650,6 +214642,14 @@
     2
    ],
    [
+    "src/components/board/BoardPath.tsx",
+    1
+   ],
+   [
+    "src/pages/SeasonalEventDetail.tsx",
+    1
+   ],
+   [
     "src/components/duels/DuelCard.tsx",
     1
    ],
@@ -214675,10 +214675,6 @@
    ],
    [
     "src/components/ProfileAvatarSection.tsx",
-    1
-   ],
-   [
-    "src/components/DailyQuests.tsx",
     1
    ]
   ]
