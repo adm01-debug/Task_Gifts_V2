@@ -25,7 +25,7 @@ describe("barra de abas com rolagem (A23)", () => {
     expect(lista?.className).toContain("overscroll-x-contain");
   });
 
-  it("a barra comeca alinhada a esquerda no celular e centralizada no desktop", () => {
+  it("a barra comeca alinhada a esquerda no celular e, quando sobra espaco, centraliza no desktop", () => {
     render(
       <Tabs value="overview">
         <AdminTabsList />
@@ -34,7 +34,7 @@ describe("barra de abas com rolagem (A23)", () => {
 
     const lista = listaDeAbas();
     expect(lista?.className).toContain("justify-start");
-    expect(lista?.className).toContain("sm:justify-center");
+    expect(lista?.className).toContain("sm:[justify-content:safe_center]");
   });
 
   it("as abas nao encolhem: a barra e que rola", () => {
