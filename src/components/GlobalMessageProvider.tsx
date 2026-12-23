@@ -61,14 +61,22 @@ export function GlobalMessageProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 20, scale: 0.95 }}
               className={cn(
-                "pointer-events-auto relative p-4 rounded-xl border shadow-lg flex gap-3 overflow-hidden",
-                msg.type === "error" && "bg-destructive/10 border-destructive/20 text-destructive",
-                msg.type === "success" && "bg-success/10 border-success/40 text-success",
-                msg.type === "warning" && "bg-warning/10 border-warning/40 text-warning-strong",
-                msg.type === "info" && "bg-primary/10 border-primary/20 text-primary"
+                "pointer-events-auto relative p-4 rounded-xl border shadow-lg flex gap-3 overflow-hidden bg-card text-card-foreground",
+                msg.type === "error" && "border-destructive",
+                msg.type === "success" && "border-success",
+                msg.type === "warning" && "border-warning",
+                msg.type === "info" && "border-primary"
               )}
             >
-              <div className="flex-shrink-0 mt-0.5">
+              <div
+                className={cn(
+                  "flex-shrink-0 mt-0.5",
+                  msg.type === "error" && "text-destructive",
+                  msg.type === "success" && "text-success",
+                  msg.type === "warning" && "text-warning-strong",
+                  msg.type === "info" && "text-primary",
+                )}
+              >
                 {msg.type === "error" && <AlertCircle className="w-5 h-5" />}
                 {msg.type === "success" && <CheckCircle2 className="w-5 h-5" />}
                 {msg.type === "warning" && <AlertCircle className="w-5 h-5" />}
@@ -76,9 +84,9 @@ export function GlobalMessageProvider({ children }: { children: ReactNode }) {
               </div>
               <div className="flex-1 min-w-0">
                 {msg.title && <h4 className="font-bold text-sm mb-1">{msg.title}</h4>}
-                <p className="text-sm leading-relaxed opacity-90">{msg.text}</p>
+                <p className="text-sm leading-relaxed">{msg.text}</p>
               </div>
-              <CloseButton onClick={() => hideMessage(msg.id)} className="shrink-0 opacity-70" />
+              <CloseButton onClick={() => hideMessage(msg.id)} className="shrink-0" />
               
               {msg.duration && msg.duration > 0 && (
                 <motion.div 
