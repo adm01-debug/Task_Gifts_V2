@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `49752efa1a63823e2fee16d3c2af53712a0cd0b7` (2026-12-23T18:51:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2d74d8c3e6d4037ceb807abd628e3db9349d80e5` (2026-12-23T19:31:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,13 +312,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16215 nós · 41409 arestas · 1162 comunidades · grafo do commit `49752efa`
+- 16215 nós · 41409 arestas · 1162 comunidades · grafo do commit `2d74d8c3`
 - comunidades maiores: lucide-react (384), react (298), badge.tsx (269), @tanstack/react-query (238), select.tsx (233), spinner.tsx (227), vitest (184), cn (166), MobileDrawer.tsx (139), Shop.tsx (134), GlobalSearch.tsx (131), trackEventos.ts (131)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (52)
+- docs/estado/02-componentes.md (51)
 - docs/pendencias/_ordem.md (38)
 - docs/estado/03-hooks-services-lib.md (26)
 - docs/estado/09-validacao-e-errata.md (26)
@@ -326,7 +326,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/zapp-mensagens/index.ts (18)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
 - scripts/db-audit/migration-pendentes.json (16)
-- docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
+- docs/pendencias/06-orfaos-frontend-etapa-164.md (13)
 - docs/estado/06-integracoes.md (12)
 - package.json (12)
 - bun.lock (10)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `2d74d8c` fix(design): E030 - quiz e pergunta do dia nao passam da largura do celular (#993)
 - 2026-12-23 `49752ef` fix(design): E028 - card de oferta relampago reorganizado no celular (#991)
 - 2026-12-23 `9c578ad` fix(design): E025-E027 - perfil, janela de meta e card de meta no mobile (#990)
 - 2026-12-23 `584acb8` fix(design): E024 - blocos duplos sem esmagar titulo e recompensa (#989)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `618af48` fix(design): devolve o respiro interno do modal (E012) (#980)
 - 2026-12-23 `ad8427f` fix(design): texto de estado legivel sobre fundo a 10% (E011) (#979)
 - 2026-12-23 `1c890f8` fix(design): aviso global de erro, sucesso e alerta com fundo solido (E010) (#978)
-- 2026-12-23 `037db13` fix(design): devolve a forma do interruptor, da caixa e do controle deslizante no toque (E009) (#977)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

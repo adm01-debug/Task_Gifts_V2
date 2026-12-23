@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "49752efa1a63823e2fee16d3c2af53712a0cd0b7",
+  "commit": "2d74d8c3e6d4037ceb807abd628e3db9349d80e5",
   "branch": "main",
-  "data_commit": "2026-12-23T18:51:28-03:00",
+  "data_commit": "2026-12-23T19:31:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2d74d8c",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E030 - quiz e pergunta do dia nao passam da largura do celular (#993)"
+   },
    {
     "sha": "49752ef",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "08dea1f",
     "data": "2026-12-23",
     "assunto": "fix(build): volta o typecheck a zero depois do bump de dependencias (#967)"
-   },
-   {
-    "sha": "b0c7532",
-    "data": "2026-12-23",
-    "assunto": "chore(deps): bump the dependencies group across 1 directory with 44 updates (#963)"
    }
   ],
-  "arquivos_mudados_7d": 138,
+  "arquivos_mudados_7d": 139,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): E030 - quiz e pergunta do dia nao passam da largura do celular (#993)",
    "fix(design): E028 - card de oferta relampago reorganizado no celular (#991)",
    "fix(design): E025-E027 - perfil, janela de meta e card de meta no mobile (#990)",
    "fix(design): E024 - blocos duplos sem esmagar titulo e recompensa (#989)",
-   "fix(design): cards de numero da home com valor inteiro e altura igual (E023) (#988)",
-   "fix(design): faixa do evento legivel nos dois temas (E019) (#987)"
+   "fix(design): cards de numero da home com valor inteiro e altura igual (E023) (#988)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
