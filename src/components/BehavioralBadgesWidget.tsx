@@ -69,7 +69,7 @@ const categoryLabels: Record<string, string> = {
 };
 
 const rarityColors: Record<string, string> = {
-  common: "text-slate-400 bg-slate-500/10 border-slate-500/20",
+  common: "text-muted-foreground bg-slate-500/10 border-slate-500/20",
   rare: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
   epic: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
   legendary: "text-warning-strong bg-warning/10 border-warning/40",
@@ -95,7 +95,7 @@ export function BehavioralBadgesWidget() {
 
   if (isLoadingMetrics || isLoadingAchievements) {
     return (
-      <Card className="border border-white/5 bg-card shadow-xl">
+      <Card className="border border-border bg-card shadow-xl">
         <CardHeader>
           <Skeleton className="h-6 w-48" />
         </CardHeader>
@@ -113,14 +113,14 @@ export function BehavioralBadgesWidget() {
   const categories = Object.keys(badgesByCategory);
 
   return (
-    <Card className="border border-white/5 bg-card shadow-2xl relative overflow-hidden group">
+    <Card className="border border-border bg-card shadow-2xl relative overflow-hidden group">
       <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-[80px] rounded-full -mr-32 -mt-32 pointer-events-none transition-all group-hover:bg-primary/10" />
       
       <CardHeader className="pb-4 relative z-10">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
             <p className="text-caption font-black uppercase tracking-[0.3em] text-primary">Protocolos ativos</p>
-            <CardTitle className="flex items-center gap-2 text-xl font-black italic uppercase tracking-tighter text-white">
+            <CardTitle className="flex items-center gap-2 text-xl font-black italic uppercase tracking-tighter text-foreground">
               <ShieldCheck className="h-5 w-5 text-primary" />
               Badges de conduta
             </CardTitle>
@@ -131,7 +131,7 @@ export function BehavioralBadgesWidget() {
             onClick={triggerCheck}
             aria-label="Verificar selos novamente"
             disabled={isChecking}
-            className="hover:bg-white/5 text-slate-400 hover:text-white transition-all rounded-xl"
+            className="hover:bg-muted text-muted-foreground hover:text-foreground transition-all rounded-xl"
           >
             <RefreshCw className={cn("h-4 w-4", isChecking && "animate-spin")} />
           </Button>
@@ -140,7 +140,7 @@ export function BehavioralBadgesWidget() {
 
       <CardContent className="relative z-10">
         <Tabs defaultValue="progress" className="space-y-6">
-          <TabsList className="grid grid-cols-2 w-full bg-white/[0.03] border border-white/5 p-1 rounded-xl h-11">
+          <TabsList className="grid grid-cols-2 w-full bg-muted border border-border p-1 rounded-xl h-11">
             <TabsTrigger 
               value="progress" 
               className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase tracking-widest text-caption"
@@ -162,8 +162,8 @@ export function BehavioralBadgesWidget() {
                   <Trophy className="h-8 w-8 text-primary" />
                 </div>
                 <div className="space-y-1">
-                  <p className="font-black uppercase tracking-widest text-white italic">Protocolo completo</p>
-                  <p className="text-xs text-slate-500 uppercase tracking-wide">Todos os badges de conduta foram sincronizados.</p>
+                  <p className="font-black uppercase tracking-widest text-foreground italic">Protocolo completo</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide">Todos os badges de conduta foram sincronizados.</p>
                 </div>
               </div>
             ) : (
@@ -176,7 +176,7 @@ export function BehavioralBadgesWidget() {
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.1 }}
-                      className="p-4 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] transition-all group/item"
+                      className="p-4 rounded-xl border border-border bg-muted hover:bg-muted transition-all group/item"
                     >
                       <div className="flex items-start gap-4">
                         <div className={cn(
@@ -188,10 +188,10 @@ export function BehavioralBadgesWidget() {
                         <div className="flex-1 min-w-0 space-y-3">
                           <div className="flex items-center justify-between">
                             <div className="space-y-0.5">
-                              <h5 className="font-black text-white italic uppercase tracking-tighter truncate text-sm">
+                              <h5 className="font-black text-foreground italic uppercase tracking-tighter truncate text-sm">
                                 {badge.name}
                               </h5>
-                              <p className="text-caption text-slate-500 uppercase font-bold tracking-wide line-clamp-1">
+                              <p className="text-caption text-muted-foreground uppercase font-bold tracking-wide line-clamp-1">
                                 {badge.description}
                               </p>
                             </div>
@@ -206,9 +206,9 @@ export function BehavioralBadgesWidget() {
                           <div className="space-y-1.5">
                             <div className="flex justify-between items-end mb-1">
                               <span className="text-caption font-black text-primary uppercase tracking-widest">Progresso: {Math.round(progress)}%</span>
-                              <span className="text-caption font-bold text-slate-500 uppercase tracking-widest">{remaining} restantes</span>
+                              <span className="text-caption font-bold text-muted-foreground uppercase tracking-widest">{remaining} restantes</span>
                             </div>
-                            <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                            <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
                               <motion.div 
                                 initial={{ width: 0 }}
                                 animate={{ width: `${progress}%` }}
@@ -220,11 +220,11 @@ export function BehavioralBadgesWidget() {
                           <div className="flex gap-4 pt-1">
                             <div className="flex items-center gap-1.5">
                               <Zap className="h-3 w-3 text-primary" />
-                              <span className="text-caption font-black text-white">+{badge.xpReward} XP</span>
+                              <span className="text-caption font-black text-foreground">+{badge.xpReward} XP</span>
                             </div>
                             <div className="flex items-center gap-1.5">
                               <Star className="h-3 w-3 text-warning-strong" />
-                              <span className="text-caption font-black text-white">+{badge.coinReward} TOKENS</span>
+                              <span className="text-caption font-black text-foreground">+{badge.coinReward} TOKENS</span>
                             </div>
                           </div>
                         </div>
@@ -241,11 +241,11 @@ export function BehavioralBadgesWidget() {
               const badges = badgesByCategory[category];
               return (
                 <div key={category} className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-white/5 pb-2">
-                    <h4 className="text-caption font-black text-slate-400 uppercase tracking-[0.3em]">
+                  <div className="flex items-center justify-between border-b border-border pb-2">
+                    <h4 className="text-caption font-black text-muted-foreground uppercase tracking-[0.3em]">
                       {categoryLabels[category] || category}
                     </h4>
-                    <Badge variant="secondary" className="bg-white/5 text-white text-caption font-black px-2 py-0.5 border border-white/5">
+                    <Badge variant="secondary" className="bg-muted text-foreground text-caption font-black px-2 py-0.5 border border-border">
                       {badges.filter(b => unlockedKeys.has(b.key)).length}/{badges.length}
                     </Badge>
                   </div>
@@ -261,22 +261,22 @@ export function BehavioralBadgesWidget() {
                           className={cn(
                             "p-4 rounded-xl border text-center relative transition-all duration-300",
                             isUnlocked 
-                              ? cn(rarityColors[badge.rarity], "bg-white/[0.03]") 
-                              : "bg-black/40 border-white/5 opacity-40"
+                              ? cn(rarityColors[badge.rarity], "bg-muted") 
+                              : "bg-black/40 border-border opacity-40"
                           )}
                         >
                           {!isUnlocked && (
                             <div className="absolute top-2 right-2">
-                              <Lock className="h-3 w-3 text-slate-600" />
+                              <Lock className="h-3 w-3 text-muted-foreground" />
                             </div>
                           )}
                           <div className={cn(
                             "w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-3 border",
-                            isUnlocked ? "bg-white/5 border-white/10" : "bg-black/20 border-white/5"
+                            isUnlocked ? "bg-muted border-border" : "bg-black/20 border-border"
                           )}>
                             <IconComponent className={cn("h-6 w-6", !isUnlocked && 'opacity-30')} />
                           </div>
-                          <p className="text-caption font-black uppercase tracking-tighter italic text-white truncate px-1">
+                          <p className="text-caption font-black uppercase tracking-tighter italic text-foreground truncate px-1">
                             {badge.name}
                           </p>
                           {isUnlocked && (

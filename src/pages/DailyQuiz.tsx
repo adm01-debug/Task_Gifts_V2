@@ -267,21 +267,22 @@ export default function DailyQuiz() {
                   </p>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-warning/10" />
+                      <span className="w-2 h-2 rounded-full bg-warning" />
                       Escada de prêmios progressiva
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-warning/10" />
+                      <span className="w-2 h-2 rounded-full bg-warning" />
                       3 ajudas: 50/50, Plateia, Telefone
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-warning/10" />
+                      <span className="w-2 h-2 rounded-full bg-warning" />
                       Timer e checkpoints de segurança
                     </li>
                   </ul>
                   <div className="mt-6">
-                    <Button 
-                      className="w-full gap-2 bg-warning/10 hover:bg-warning/10" 
+                    <Button
+                      variant="warning"
+                      className="w-full gap-2"
                       disabled={!hasMillionaireQuestions}
                     >
                       <Trophy className="w-4 h-4" />
