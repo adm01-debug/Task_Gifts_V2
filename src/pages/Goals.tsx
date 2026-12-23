@@ -108,7 +108,7 @@ export default function Goals() {
                       <div className={cn("p-2 rounded-lg", stat.bg)}>
                         <stat.icon className={cn("h-5 w-5", stat.color)} />
                       </div>
-                      <Shield className="h-4 w-4 text-muted-foreground/20 group-hover:text-primary/20 transition-colors" />
+                      <Shield className="h-4 w-4 text-muted-foreground group-hover:text-primary/20 transition-colors" />
                     </div>
                     <div className="space-y-1">
                       <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground">{stat.label}</p>
