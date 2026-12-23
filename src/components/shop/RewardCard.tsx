@@ -90,7 +90,7 @@ interface RewardCardProps {
  
              <Badge className={cn(
                "px-2 py-0.5 text-xs font-black uppercase tracking-wider border-none shadow-lg",
-               reward.rarity === "legendary" ? "bg-warning/10 text-black" : 
+               reward.rarity === "legendary" ? "bg-warning/10 text-warning-strong" : 
                reward.rarity === "epic" ? "bg-purple-600 text-on-media" : 
                reward.rarity === "rare" ? "bg-blue-600 text-on-media" : "bg-muted text-muted-foreground"
              )}>

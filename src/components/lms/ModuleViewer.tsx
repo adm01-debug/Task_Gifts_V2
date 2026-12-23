@@ -890,7 +890,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
              role="status"
              className="mb-8 rounded-2xl border border-success/40 bg-success/10 p-6 md:p-8 text-center"
            >
-             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-success/10 text-white">
+             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-success/10 text-success">
                <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
              </div>
              <h3
@@ -974,7 +974,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
 
              <div className="rounded-2xl bg-success/10 border border-success/40 p-6">
                <div className="flex items-center gap-3 mb-4">
-                 <div className="w-8 h-8 rounded-full bg-success/10 text-white flex items-center justify-center">
+                 <div className="w-8 h-8 rounded-full bg-success/10 text-success flex items-center justify-center">
                    <CheckCircle2 className="h-5 w-5" />
                  </div>
                  <span className="font-bold text-success">Foco total</span>

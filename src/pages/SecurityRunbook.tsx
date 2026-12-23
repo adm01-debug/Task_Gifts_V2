@@ -243,9 +243,9 @@ const RUNBOOK: RunbookEntry[] = [
 ];
 
 const SEVERITY_BADGE: Record<string, string> = {
-  critical: "bg-destructive/10 text-white",
-  high: "bg-warning/10 text-white",
-  medium: "bg-warning/10 text-black",
+  critical: "bg-destructive/10 text-destructive",
+  high: "bg-warning/10 text-warning-strong",
+  medium: "bg-warning/10 text-warning-strong",
   low: "bg-blue-500 text-white",
 };
 
