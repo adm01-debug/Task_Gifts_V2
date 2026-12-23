@@ -102,8 +102,8 @@ export function ProfileAvatarSection({
         <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full blur-[80px] -mr-16 -mt-16 animate-pulse" />
         <div className="absolute bottom-0 left-0 w-24 h-24 bg-secondary/20 rounded-full blur-[60px] -ml-12 -mb-12" />
 
-        <div className="flex items-center justify-between mb-8 relative z-10">
-          <div className="flex flex-col">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6 relative z-10">
+          <div className="flex min-w-0 flex-col">
             <h3 className="text-xl font-black italic uppercase tracking-tight flex items-center gap-3">
               <div className="p-2 rounded-xl bg-primary/20 border border-primary/30">
                 <Wand2 className="w-5 h-5 text-primary" />
@@ -112,15 +112,13 @@ export function ProfileAvatarSection({
             </h3>
             <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground mt-1">Configuração de identidade visual tática</p>
           </div>
-          <motion.button
-            whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(var(--primary), 0.3)" }}
-            whileTap={{ scale: 0.95 }}
+          <Button
             onClick={openCustomizer}
-            className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-primary text-primary-foreground dark:text-background shadow-lg shadow-primary/20 transition-all text-xs font-black uppercase tracking-widest group"
+            className="w-full shrink-0 gap-2 whitespace-nowrap sm:w-auto"
           >
-            <Sparkles className="w-4 h-4 transition-transform group-hover:rotate-12" />
-            Customizar arsenal
-          </motion.button>
+            <Sparkles className="w-4 h-4" aria-hidden="true" />
+            Personalizar avatar
+          </Button>
         </div>
 
         {/* Main Preview Area */}
