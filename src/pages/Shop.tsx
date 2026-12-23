@@ -303,17 +303,17 @@ export default function Shop() {
                     className="absolute -inset-4 bg-gradient-to-r from-warning/10 to-warning/10 rounded-full opacity-20 blur-xl"
                   />
                   <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-3xl bg-gradient-to-br from-warning/10 to-warning/10 flex items-center justify-center shadow-[0_0_40px_rgba(245,158,11,0.3)] ring-1 ring-border">
-                    <Coins className="w-10 w-10 h-10 md:w-12 md:h-12 text-on-media fill-current animate-pulse" />
+                    <Coins className="h-6 w-6 text-warning-strong" />
                   </div>
                 </div>
                 
                 <div className="text-center md:text-left">
-                  <p className="text-caption md:text-xs font-black uppercase tracking-[0.4em] text-warning-strong/80 mb-2">Seu saldo de moedas</p>
+                  <p className="text-caption text-muted-foreground mb-1">Seu saldo de moedas</p>
                   <div className="flex items-baseline gap-2">
-                    <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-on-media drop-shadow-2xl">
+                    <p className="text-2xl font-bold tabular-nums text-foreground">
                       {formatNumber(userCoins)}
-                    </h2>
-                    <span className="text-lg md:text-2xl font-black text-warning-strong uppercase tracking-tighter italic">Moedas</span>
+                    </p>
+                    <span className="text-sm text-muted-foreground">Moedas</span>
                   </div>
                 </div>
               </div>

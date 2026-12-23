@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,7 @@ import { ClipboardList, ChevronRight, ChevronLeft, Send } from "lucide-react";
 import { differenceInDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
-export function PulseSurveyWidget() {
+export function PulseSurveyWidget({ vazio }: { vazio?: ReactNode } = {}) {
   const { activeSurveys, submitResponse, isSubmitting, isLoading } = usePulseSurveys();
   const [activeSurveyId, setActiveSurveyId] = useState<string | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -164,7 +164,9 @@ export function PulseSurveyWidget() {
   }
 
   if (pendingSurveys.length === 0) {
-    return null;
+    // Etapa E007: na Home o widget some (vazio ausente); na tela Pesquisas a
+    // pagina passa uma mensagem e deixa de abrir em branco.
+    return vazio ?? null;
   }
 
   if (!activeSurveyId) {
