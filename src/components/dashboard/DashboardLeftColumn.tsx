@@ -56,7 +56,7 @@ export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
       </StaggeredItemLeft>
 
       <StaggeredItemLeft>
-        <div className="grid md:grid-cols-2 gap-4 md:gap-6" data-tour="quests">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 [&>*]:min-w-0" data-tour="quests">
           <SectionErrorBoundary sectionName="Quests Diárias">
             <DailyQuestsLazy />
           </SectionErrorBoundary>
@@ -79,7 +79,7 @@ export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
       </StaggeredItemLeft>
 
       <StaggeredItemLeft>
-        <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 [&>*]:min-w-0 md:[&>:only-child]:col-span-2">
           <SectionErrorBoundary sectionName="Metas & OKRs">
             <GoalsWidget />
           </SectionErrorBoundary>

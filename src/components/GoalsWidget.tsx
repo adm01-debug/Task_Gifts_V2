@@ -107,10 +107,10 @@ export function GoalsWidget() {
 
   return (
     <Card>
-      <CardHeader className="flex-row items-center justify-between pb-2">
-        <div className="flex items-center gap-2">
-          <Target className="h-5 w-5 text-primary" />
-          <CardTitle className="text-lg">Metas & oKRs</CardTitle>
+      <CardHeader className="flex-row flex-wrap items-center justify-between gap-2 pb-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <Target className="h-5 w-5 shrink-0 text-primary" />
+          <CardTitle className="text-lg">Metas e OKRs</CardTitle>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
