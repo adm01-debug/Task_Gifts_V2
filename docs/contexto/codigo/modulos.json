@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 19770,
+   "linhas": 19774,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -4424,7 +4424,7 @@
    "modulo": "components/lms",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 1017,
+   "linhas": 1019,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10058,7 +10058,7 @@
    "modulo": "components/ui",
    "arquivos": 64,
    "testes": 0,
-   "linhas": 8732,
+   "linhas": 8740,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13656,7 +13656,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 28138,
+   "linhas": 28139,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",

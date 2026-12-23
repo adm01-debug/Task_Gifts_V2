@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "25bf4feb4ba0a3ede17ca9c36f6cd68bd522767c",
+  "commit": "d6f2ab9e5ec9effb398f21b7d95d7ab8c3fe1fe6",
   "branch": "main",
-  "data_commit": "2026-12-23T15:35:36-03:00",
+  "data_commit": "2026-12-23T16:25:02-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d6f2ab9",
+    "data": "2026-12-23",
+    "assunto": "fix(design): recuo no corpo do modal e confirmacao da aula na frente (E014, E015) (#982)"
+   },
    {
     "sha": "25bf4fe",
     "data": "2026-12-23",
@@ -126,18 +131,13 @@
     "sha": "c028665",
     "data": "2026-12-21",
     "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#954)"
-   },
-   {
-    "sha": "99426df",
-    "data": "2026-12-21",
-    "assunto": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#955)"
    }
   ],
-  "arquivos_mudados_7d": 127,
+  "arquivos_mudados_7d": 125,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 110
+    "mudancas": 112
    },
    {
     "pasta": "src/components/admin",
@@ -149,19 +149,19 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
     "mudancas": 38
    },
    {
-    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "pasta": "supabase/functions/zapp-mensagens",
     "mudancas": 36
    },
    {
-    "pasta": "supabase/functions/zapp-mensagens",
-    "mudancas": 36
+    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 35
    },
    {
     "pasta": "src/components/security",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -254,6 +254,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/Goals.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/functions/trail-recommendations/index.ts",
     "mudancas": 8
    },
@@ -267,10 +271,6 @@
    },
    {
     "arquivo": "docs/pendencias/15-backend-sem-ui.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 7
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/services/zappMensagensService.ts",
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/ai-course-builder/index.ts",
+    "arquivo": "src/services/zappMensagensService.ts",
     "mudancas": 6
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2432,
   "arquivos_codigo": 1842,
-  "linhas_codigo": 326078,
+  "linhas_codigo": 326093,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90369
+   "linhas": 90383
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28325
+   "linhas": 28326
   },
   "src/services": {
    "arquivos": 117,
@@ -510,7 +510,7 @@
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",
-   "linhas": 1017
+   "linhas": 1019
   },
   {
    "arquivo": "src/pages/Mentoria.tsx",

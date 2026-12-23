@@ -1173,7 +1173,7 @@
     "AICoachDialog"
    ],
    "export_default": null,
-   "linhas": 517,
+   "linhas": 521,
    "dominio": "components",
    "hooks_locais": [
     "useAICoach",
@@ -3690,7 +3690,7 @@
     "ModuleViewer"
    ],
    "export_default": "ModuleViewer",
-   "linhas": 1017,
+   "linhas": 1019,
    "dominio": "components/lms",
    "hooks_locais": [
     "useAuth"
@@ -6932,7 +6932,7 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 167,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
@@ -9638,7 +9638,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 606,
+   "linhas": 607,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",

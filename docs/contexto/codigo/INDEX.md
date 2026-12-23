@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `25bf4feb4ba0a3ede17ca9c36f6cd68bd522767c` (2026-12-23T15:35:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d6f2ab9e5ec9effb398f21b7d95d7ab8c3fe1fe6` (2026-12-23T16:25:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2432 |
 | arquivos_codigo | 1842 |
-| linhas_codigo | 326078 |
+| linhas_codigo | 326093 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,15 +312,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16215 nós · 41409 arestas · 1192 comunidades · grafo do commit `25bf4feb`
+- 16215 nós · 41409 arestas · 1192 comunidades · grafo do commit `d6f2ab9e`
 - comunidades maiores: lucide-react (451), react (337), cn (207), Mentoria.tsx (189), vitest (188), @testing-library/react (175), pages/SocialFeed.tsx (148), client.ts (133), PageShell.tsx (120), App.tsx (117), SecurityDashboard.tsx (113), ManagerDashboard.tsx (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (60)
+- docs/estado/02-componentes.md (59)
 - docs/pendencias/_ordem.md (38)
-- docs/estado/03-hooks-services-lib.md (36)
+- docs/estado/03-hooks-services-lib.md (35)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (23)
 - supabase/functions/zapp-mensagens/index.ts (18)
@@ -332,7 +332,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (10)
 - docs/estado/05-edge-functions.md (10)
 - docs/estado/08-migrations.md (10)
-- supabase/functions/trail-recommendations/index.ts (8)
+- src/pages/Goals.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `d6f2ab9` fix(design): recuo no corpo do modal e confirmacao da aula na frente (E014, E015) (#982)
 - 2026-12-23 `25bf4fe` fix(design): respiro e variante destrutiva na caixa de confirmacao (E013) (#981)
 - 2026-12-23 `618af48` fix(design): devolve o respiro interno do modal (E012) (#980)
 - 2026-12-23 `ad8427f` fix(design): texto de estado legivel sobre fundo a 10% (E011) (#979)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `03f00b1` docs(design): registra auditoria visual e plano de 150 etapas (#969)
 - 2026-12-23 `0e4d781` chore(docs): incorpora o registro da limpeza de segredo de 22/12 (#968)
 - 2026-12-23 `08dea1f` fix(build): volta o typecheck a zero depois do bump de dependencias (#967)
-- 2026-12-23 `b0c7532` chore(deps): bump the dependencies group across 1 directory with 44 updates (#963)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
