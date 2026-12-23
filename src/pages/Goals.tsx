@@ -45,11 +45,11 @@ export default function Goals() {
   const renderGoalList = (list: typeof goals, emptyMessage: string) => (
     list.length === 0 ? (
       <div className="py-20 flex flex-col items-center justify-center text-center">
-        <div className="w-24 h-24 rounded-full bg-white/5 flex items-center justify-center mb-6 border border-white/10">
-          <Target className="h-10 w-10 text-slate-700 opacity-50" />
+        <div className="w-24 h-24 rounded-full bg-muted flex items-center justify-center mb-6 border border-border">
+          <Target className="h-10 w-10 text-muted-foreground opacity-50" />
         </div>
-        <h3 className="text-2xl font-black italic uppercase tracking-tighter text-white mb-2">{emptyMessage}</h3>
-        <p className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-8 max-w-xs">
+        <h3 className="text-2xl font-black italic uppercase tracking-tighter text-foreground mb-2">{emptyMessage}</h3>
+        <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest mb-8 max-w-xs">
           O sistema de diretrizes táticas está vazio. Inicie um novo protocolo de objetivos para monitorar sua evolução.
         </p>
         <Button onClick={() => setIsDialogOpen(true)} className="h-12 px-8 rounded-xl font-black uppercase tracking-widest gap-2">
@@ -102,20 +102,20 @@ export default function Goals() {
                 animate={{ opacity: 1, y: 0 }} 
                 transition={{ delay: i * 0.1 }}
               >
-                <Card className="relative overflow-hidden border border-white/5 bg-card group">
+                <Card className="relative overflow-hidden border border-border bg-card group">
                   <CardContent className="p-6 relative z-10">
                     <div className="flex items-center justify-between mb-4">
                       <div className={cn("p-2 rounded-lg", stat.bg)}>
                         <stat.icon className={cn("h-5 w-5", stat.color)} />
                       </div>
-                      <Shield className="h-4 w-4 text-white/5 group-hover:text-primary/20 transition-colors" />
+                      <Shield className="h-4 w-4 text-muted-foreground/20 group-hover:text-primary/20 transition-colors" />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-caption font-black uppercase tracking-[0.2em] text-slate-500">{stat.label}</p>
-                      <p className="text-3xl font-black italic tracking-tighter text-white">{stat.value}</p>
+                      <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground">{stat.label}</p>
+                      <p className="text-3xl font-black italic tracking-tighter text-foreground">{stat.value}</p>
                     </div>
                   </CardContent>
-                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-white/5 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-border to-transparent" />
                 </Card>
               </motion.div>
             ))}
@@ -124,11 +124,11 @@ export default function Goals() {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6" data-tour="goals-header">
             <div className="flex items-center gap-3">
               <div className="p-3 rounded-2xl bg-primary shadow-[0_0_20px_rgba(var(--primary),0.3)]">
-                <Target className="h-6 w-6 text-white" />
+                <Target className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <h2 className="text-2xl font-black italic uppercase tracking-tighter text-white">Centro de operações</h2>
-                <p className="text-caption font-black uppercase tracking-[0.2em] text-slate-500">Sistema de alinhamento estratégico</p>
+                <h2 className="text-2xl font-black italic uppercase tracking-tighter text-foreground">Centro de operações</h2>
+                <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground">Sistema de alinhamento estratégico</p>
               </div>
             </div>
 
@@ -138,39 +138,39 @@ export default function Goals() {
                   <Plus className="h-4 w-4 mr-2" /> Novo objetivo
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[500px] bg-popover border-white/10 rounded-2xl p-8">
+              <DialogContent className="sm:max-w-[500px] bg-popover border-border rounded-2xl p-8">
                 <DialogHeader className="mb-6">
-                  <DialogTitle className="text-3xl font-black italic uppercase tracking-tighter text-white">Criar nova diretriz</DialogTitle>
-                  <p className="text-caption font-black uppercase tracking-widest text-slate-500 mt-1">Autorização de protocolo tático nível 1</p>
+                  <DialogTitle className="text-3xl font-black italic uppercase tracking-tighter text-foreground">Criar nova diretriz</DialogTitle>
+                  <p className="text-caption font-black uppercase tracking-widest text-muted-foreground mt-1">Autorização de protocolo tático nível 1</p>
                 </DialogHeader>
                 <div className="space-y-6">
                   <div className="space-y-2">
-                    <Label htmlFor="goals-1" className="text-caption font-black uppercase tracking-widest text-slate-500">Título da Operação *</Label>
-                    <Input id="goals-1" value={newGoal.title} onChange={(e) => setNewGoal({ ...newGoal, title: e.target.value })} placeholder="Ex: dominação de Mercado Q3" className="bg-white/5 border-white/10 rounded-xl h-12" />
+                    <Label htmlFor="goals-1" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Título da Operação *</Label>
+                    <Input id="goals-1" value={newGoal.title} onChange={(e) => setNewGoal({ ...newGoal, title: e.target.value })} placeholder="Ex: dominação de Mercado Q3" className="bg-muted border-border rounded-xl h-12" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="goals-2" className="text-caption font-black uppercase tracking-widest text-slate-500">Briefing técnico</Label>
-                    <Textarea id="goals-2" value={newGoal.description} onChange={(e) => setNewGoal({ ...newGoal, description: e.target.value })} placeholder="Detalhes táticos da missão..." className="bg-white/5 border-white/10 rounded-xl min-h-[100px]" />
+                    <Label htmlFor="goals-2" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Briefing técnico</Label>
+                    <Textarea id="goals-2" value={newGoal.description} onChange={(e) => setNewGoal({ ...newGoal, description: e.target.value })} placeholder="Detalhes táticos da missão..." className="bg-muted border-border rounded-xl min-h-[100px]" />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="goals-3" className="text-caption font-black uppercase tracking-widest text-slate-500">Nível de alcance</Label>
+                      <Label htmlFor="goals-3" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Nível de alcance</Label>
                       <Select value={newGoal.goal_type} onValueChange={(v) => setNewGoal({ ...newGoal, goal_type: v })}>
-                        <SelectTrigger id="goals-3" className="bg-white/5 border-white/10 rounded-xl h-12"><SelectValue /></SelectTrigger>
-                        <SelectContent className="bg-popover border-white/10"><SelectItem value="personal">Pessoal</SelectItem><SelectItem value="team">Time</SelectItem><SelectItem value="company">Empresa</SelectItem></SelectContent>
+                        <SelectTrigger id="goals-3" className="bg-muted border-border rounded-xl h-12"><SelectValue /></SelectTrigger>
+                        <SelectContent className="bg-popover border-border"><SelectItem value="personal">Pessoal</SelectItem><SelectItem value="team">Time</SelectItem><SelectItem value="company">Empresa</SelectItem></SelectContent>
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="goals-4" className="text-caption font-black uppercase tracking-widest text-slate-500">Prioridade de campo</Label>
+                      <Label htmlFor="goals-4" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Prioridade de campo</Label>
                       <Select value={newGoal.priority} onValueChange={(v) => setNewGoal({ ...newGoal, priority: v })}>
-                        <SelectTrigger id="goals-4" className="bg-white/5 border-white/10 rounded-xl h-12"><SelectValue /></SelectTrigger>
-                        <SelectContent className="bg-popover border-white/10"><SelectItem value="low">Baixa</SelectItem><SelectItem value="medium">Média</SelectItem><SelectItem value="high">Alta</SelectItem></SelectContent>
+                        <SelectTrigger id="goals-4" className="bg-muted border-border rounded-xl h-12"><SelectValue /></SelectTrigger>
+                        <SelectContent className="bg-popover border-border"><SelectItem value="low">Baixa</SelectItem><SelectItem value="medium">Média</SelectItem><SelectItem value="high">Alta</SelectItem></SelectContent>
                       </Select>
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="goals-5" className="text-caption font-black uppercase tracking-widest text-slate-500">Data limite de sincronização</Label>
-                    <Input id="goals-5" type="date" value={newGoal.due_date} onChange={(e) => setNewGoal({ ...newGoal, due_date: e.target.value })} className="bg-white/5 border-white/10 rounded-xl h-12" />
+                    <Label htmlFor="goals-5" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Data limite de sincronização</Label>
+                    <Input id="goals-5" type="date" value={newGoal.due_date} onChange={(e) => setNewGoal({ ...newGoal, due_date: e.target.value })} className="bg-muted border-border rounded-xl h-12" />
                   </div>
                   <Button onClick={handleCreateGoal} className="w-full h-14 rounded-xl font-black uppercase tracking-widest shadow-2xl" disabled={isCreating}>
                     {isCreating ? "PROCESSANDO..." : "AUTORIZAR DIRETRIZ"}
@@ -181,7 +181,7 @@ export default function Goals() {
           </div>
 
           <Tabs defaultValue="personal" className="space-y-8">
-            <div className="flex items-center justify-between border-b border-white/5 pb-4 overflow-x-auto no-scrollbar">
+            <div className="flex items-center justify-between border-b border-border pb-4 overflow-x-auto no-scrollbar">
               <TabsList className="bg-transparent h-auto p-0 flex gap-8">
                 {[
                   { id: "personal", label: "Meus goals", count: goals.length, icon: Shield },
@@ -195,7 +195,7 @@ export default function Goals() {
                   >
                     <tab.icon className="w-4 h-4" />
                     {tab.label}
-                    <Badge variant="outline" className="bg-white/5 border-white/10 text-caption font-black px-1.5 py-0">
+                    <Badge variant="outline" className="bg-muted border-border text-caption font-black px-1.5 py-0">
                       {tab.count}
                     </Badge>
                   </TabsTrigger>
@@ -206,7 +206,7 @@ export default function Goals() {
             <div className="min-h-[400px]" data-tour="goal-progress">
               {isLoading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {[1, 2, 3].map((i) => <div key={i} className="h-[400px] rounded-2xl bg-white/5 animate-pulse" />)}
+                  {[1, 2, 3].map((i) => <div key={i} className="h-[400px] rounded-2xl bg-muted animate-pulse" />)}
                 </div>
               ) : (
                 <>
