@@ -277,9 +277,9 @@ export function IpWhitelistManager() {
                               </AlertDialogHeader>
                               <AlertDialogFooter>
                                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                                <AlertDialogAction 
+                                <AlertDialogAction variant="destructive" 
                                   onClick={() => deleteIp(entry.id)}
-                                  className="bg-destructive hover:bg-destructive/90"
+                                  
                                 >
                                   Remover
                                 </AlertDialogAction>

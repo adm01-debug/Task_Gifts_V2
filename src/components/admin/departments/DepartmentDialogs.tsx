@@ -86,7 +86,7 @@ export function DeleteConfirmDialog({ department, onClose, onDelete }: DeleteCon
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction onClick={onDelete} className="bg-destructive text-destructive-foreground">Excluir</AlertDialogAction>
+          <AlertDialogAction variant="destructive" onClick={onDelete} >Excluir</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

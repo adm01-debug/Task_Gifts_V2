@@ -33,13 +33,13 @@ const variantConfig = {
     icon: Trash2,
     iconBg: "bg-destructive/10",
     iconColor: "text-destructive",
-    confirmClass: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+    confirmClass: "",
   },
   warning: {
     icon: AlertTriangle,
     iconBg: "bg-warning/10",
     iconColor: "text-warning-strong",
-    confirmClass: "bg-warning text-warning-foreground hover:bg-warning/90",
+    confirmClass: "",
   },
   default: {
     icon: Ban,
@@ -93,12 +93,13 @@ export function ConfirmDialog({
             </div>
           </div>
         </AlertDialogHeader>
-        <AlertDialogFooter className="gap-2 sm:gap-0">
+        <AlertDialogFooter>
           <AlertDialogCancel onClick={handleCancel} disabled={loading}>
             {cancelText}
           </AlertDialogCancel>
           <AlertDialogAction
             onClick={handleConfirm}
+            variant={variant === "danger" ? "destructive" : variant === "warning" ? "warning" : "default"}
             className={cn(config.confirmClass)}
             disabled={loading}
           >
