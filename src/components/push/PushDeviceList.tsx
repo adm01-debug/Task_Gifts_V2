@@ -162,8 +162,8 @@ export function PushDeviceList({ className }: PushDeviceListProps) {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            <AlertDialogAction variant="destructive"
+              
               onClick={() => {
                 if (pending) revoke(pending);
                 setPending(null);
