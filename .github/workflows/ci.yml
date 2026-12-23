@@ -58,6 +58,14 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Typecheck (app, node, tests)
+        # O tsc so rodava no pre-commit do husky. Por isso a #963 (44 bumps de
+        # dependencia) entrou com a main vermelha: o CI ficou verde e qualquer
+        # commit seguinte era barrado localmente por TS2322 em ui/dialog.tsx e
+        # TS2321/TS2322 em vite.config.ts (corrigido na #967). Aqui o erro
+        # aparece na PR, antes do merge.
+        run: bun run typecheck
+
       - name: Security Audit
         # O gate anterior usava `grep -qE '^(critical|high)'` na saída de texto do
         # bun, que imprime a severidade INDENTADA ("  high: ws: ..."). A âncora ^
