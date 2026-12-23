@@ -60,11 +60,11 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
         </div>
         
         <div className="flex-1 min-w-0 space-y-2">
-          <div className="flex items-center justify-between">
-            <h4 className="font-black text-caption uppercase tracking-widest text-muted-foreground truncate">
+          <div className="flex items-start justify-between gap-2">
+            <h4 className="min-w-0 font-black text-caption uppercase tracking-widest text-muted-foreground line-clamp-2">
               {mission.title}
             </h4>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
               <span className="text-caption font-black text-primary italic">+{mission.xp_reward}XP</span>
               {mission.coin_reward > 0 && <span className="text-caption font-black text-warning-strong italic">+{mission.coin_reward}🪙</span>}
             </div>
