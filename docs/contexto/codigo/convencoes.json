@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): devolve o respiro interno do modal (E012) (#980)",
+   "fix(design): texto de estado legivel sobre fundo a 10% (E011) (#979)",
    "fix(design): aviso global de erro, sucesso e alerta com fundo solido (E010) (#978)",
    "fix(design): devolve a forma do interruptor, da caixa e do controle deslizante no toque (E009) (#977)",
-   "fix(design): textos invisiveis no tema claro e selo com cor escura no escuro (E002, E003) (#974)",
-   "fix(design): alinha a barra de abas a esquerda quando ela nao cabe (E008) (#976)",
-   "fix(design): conquistas, saldo da loja, botao do Show do milhao e Pesquisas (E004-E007) (#975)"
+   "fix(design): textos invisiveis no tema claro e selo com cor escura no escuro (E002, E003) (#974)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
