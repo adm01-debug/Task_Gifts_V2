@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(build): volta o typecheck a zero depois do bump de dependencias (#967)",
    "chore(deps): bump the dependencies group across 1 directory with 44 updates (#963)",
    "fix(ci): pula os testes de RLS so nas PRs do Dependabot (#964)",
    "chore(db-audit): tira as tabelas bitrix24 do ledger de pendencias (#966)",
-   "fix(docs): corrige os tres achados do review no resgate do vigia (#960) (#965)",
-   "chore(bitrix): remove o Bitrix24 dos textos de runbook e de webhook (#962)"
+   "fix(docs): corrige os tres achados do review no resgate do vigia (#960) (#965)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

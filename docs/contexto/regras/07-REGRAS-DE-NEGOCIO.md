@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b0c7532285` · branch `main` · 2026-12-23 11:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `08dea1f396` · branch `main` · 2026-12-23 13:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4568,6 +4568,7 @@ _nenhum item encontrado_
 | Comentário | Arquivo |
 |---|---|
 | `eslint-suppressions.json` (baseline por arquivo e por regra). O script | `eslint.config.js` |
+| O retorno inline do objeto estourava o limite de profundidade de tipos do | `vite.config.ts` |
 | Anexo A19: o "vendor" catch-all juntava toda lib sem regra propria | `vite.config.ts` |
 | key do pathname no RotasBase, por isso o PageTransition não pode ter key própria. | `src/App.tsx` |
 | - Em dev/preview: sem replays de sessão contínua (apenas em erro), traces amostrados. | `src/main.tsx` |
@@ -4866,5 +4867,4 @@ _nenhum item encontrado_
 | * Mínimo de apostas para avaliar acurácia estatisticamente. */ | `src/lib/wagerIntegrity.ts` |
 | apenas que o payload chegue tipado, íntegro e sem valores impossíveis. | `src/lib/wagerLeaderboard.ts` |
 | * Prêmio líquido máximo de uma pergunta para N participantes. | `src/lib/wagerMonthlyExposure.ts` |
-| * Premissa central: o arquivo gerado aqui DEVE ser reimportável por | `src/lib/wagerScheduleExport.ts` |
-| … +325 linhas — lista completa em `context.json` | |
+| … +326 linhas — lista completa em `context.json` | |

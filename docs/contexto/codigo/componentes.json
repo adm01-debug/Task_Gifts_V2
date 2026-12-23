@@ -6932,7 +6932,7 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 155,
+   "linhas": 156,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
