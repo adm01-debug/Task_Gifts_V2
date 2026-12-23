@@ -133,7 +133,7 @@ export function ProfileAchievements() {
                           <motion.div 
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
-                            className="absolute -bottom-1 -right-1 w-6 h-6 bg-success/10 rounded-lg flex items-center justify-center text-caption text-white shadow-lg border border-white/20 z-20"
+                            className="absolute -bottom-1 -right-1 w-6 h-6 bg-success/10 rounded-lg flex items-center justify-center text-caption text-success shadow-lg border border-border z-20"
                           >
                             <Sparkles className="w-3 h-3" />
                           </motion.div>

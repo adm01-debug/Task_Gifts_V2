@@ -110,9 +110,9 @@ export function PulseSurveyWidget({ vazio }: { vazio?: ReactNode } = {}) {
                   onClick={() => handleAnswer(question.id, i)}
                   className={`w-8 h-10 rounded text-sm font-medium transition-colors ${
                     currentAnswer === i
-                      ? i <= 6 ? 'bg-destructive/10 text-white' 
-                        : i <= 8 ? 'bg-warning/10 text-white'
-                        : 'bg-success/10 text-white'
+                      ? i <= 6 ? 'bg-destructive/10 text-destructive' 
+                        : i <= 8 ? 'bg-warning/10 text-warning-strong'
+                        : 'bg-success/10 text-success'
                       : 'bg-muted hover:bg-muted/80'
                   }`}
                 >

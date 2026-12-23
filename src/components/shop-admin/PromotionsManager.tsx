@@ -89,8 +89,8 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
 
     if (!promo.is_active) return { label: "Inativa", color: "bg-muted text-muted-foreground" };
     if (now < start) return { label: "Agendada", color: "bg-blue-500 text-white" };
-    if (now > end) return { label: "Expirada", color: "bg-destructive/10 text-white" };
-    return { label: "Ativa", color: "bg-success/10 text-white" };
+    if (now > end) return { label: "Expirada", color: "bg-destructive/10 text-destructive" };
+    return { label: "Ativa", color: "bg-success/10 text-success" };
   }, []);
 
   if (isLoading) {

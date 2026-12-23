@@ -167,7 +167,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
               initial={{ opacity: 0, y: 10, x: 0 }}
               animate={{ opacity: 1, y: -20, x: 20 }}
               exit={{ opacity: 0, y: -30 }}
-              className="absolute right-0 top-0 flex items-center gap-1 px-2 py-0.5 rounded-full bg-success/10 text-white text-xs font-bold shadow-lg"
+              className="absolute right-0 top-0 flex items-center gap-1 px-2 py-0.5 rounded-full bg-success/10 text-success text-xs font-bold shadow-lg"
             >
               <TrendingUp className="w-3 h-3" />
               +{xpDiff} XP

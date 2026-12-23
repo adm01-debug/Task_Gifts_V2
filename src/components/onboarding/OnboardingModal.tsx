@@ -243,7 +243,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                         <div
                           className={`w-10 h-10 rounded-full flex items-center justify-center text-xl ${
                             isCompleted
-                              ? "bg-success/10 text-white"
+                              ? "bg-success/10 text-success"
                               : "bg-muted"
                           }`}
                         >
