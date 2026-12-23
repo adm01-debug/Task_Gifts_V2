@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bdb58dcc25b70ac5affafc03663b6700f38dab0a",
+  "commit": "0956a9317dfb0a2e6375b2916ed04553c95d3309",
   "branch": "main",
-  "data_commit": "2026-12-22T20:01:38-03:00",
+  "data_commit": "2026-12-23T08:00:50-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0956a93",
+    "data": "2026-12-23",
+    "assunto": "chore(db-audit): tira as tabelas bitrix24 do ledger de pendencias (#966)"
+   },
    {
     "sha": "bdb58dc",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "eb60dfd",
     "data": "2026-12-16",
     "assunto": "fix(aviso): aviso sem destinatario para de voltar em toda rodada (#937)"
-   },
-   {
-    "sha": "24ceffb",
-    "data": "2026-12-16",
-    "assunto": "fix(aviso): linha reaproveitada nao trava o aviso para sempre (#936)"
    }
   ],
-  "arquivos_mudados_7d": 83,
+  "arquivos_mudados_7d": 82,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",

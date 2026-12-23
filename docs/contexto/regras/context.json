@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "bdb58dcc25b70ac5affafc03663b6700f38dab0a",
+  "sha": "0956a9317dfb0a2e6375b2916ed04553c95d3309",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-22 23:12 UTC",
+  "generated_at": "2026-12-23 11:12 UTC",
   "files_total": 2440,
   "code_files": 2287,
   "code_lines": 387802
@@ -214213,10 +214213,20 @@
   }
  },
  "git": {
-  "sha": "bdb58dcc25b70ac5affafc03663b6700f38dab0a",
+  "sha": "0956a9317dfb0a2e6375b2916ed04553c95d3309",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "0956a93",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore(db-audit): tira as tabelas bitrix24 do ledger de pendencias (#966)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "scripts/db-audit/migration-pendentes.json"
+    ]
+   },
    {
     "sha": "bdb58dc",
     "date": "2026-12-22",
@@ -214550,18 +214560,13 @@
     "files": [
      "supabase/migrations/20261300100000_ledger_das_aplicacoes_manuais.sql"
     ]
-   },
-   {
-    "sha": "4010c2c",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(banco): fecha para anon as duas funcoes do aviso que nasceram abertas (#931)",
-    "files": [
-     "supabase/migrations/20261300000000_funcoes_antigas_do_aviso_fechadas_para_anon.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/pendencias/_ordem.md",
+    8
+   ],
    [
     "supabase/functions/zapp-mensagens/index.ts",
     8
@@ -214571,12 +214576,12 @@
     8
    ],
    [
-    "docs/pendencias/_ordem.md",
-    7
-   ],
-   [
     "src/integrations/supabase/types.ts",
     3
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
+    2
    ],
    [
     "docs/zapp-aviso-colaboradores.md",
@@ -214636,10 +214641,6 @@
    ],
    [
     ".github/workflows/graphify-diario.yml",
-    1
-   ],
-   [
-    "docs/resgate-bd-docker/README.md",
     1
    ]
   ]

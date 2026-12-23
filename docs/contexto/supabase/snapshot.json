@@ -383,9 +383,9 @@
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1797980539346,
+        "updated_at": 1798023691405,
         "verify_jwt": "[REDACTED]",
-        "version": 132
+        "version": 133
       },
       {
         "created_at": 1795376894026,
@@ -503,9 +503,9 @@
         "name": "tarefa-eventos",
         "slug": "tarefa-eventos",
         "status": "ACTIVE",
-        "updated_at": 1797878122272,
+        "updated_at": 1798023691405,
         "verify_jwt": "[REDACTED]",
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1794660104303,
@@ -575,9 +575,9 @@
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1797878122272,
+        "updated_at": 1798023691405,
         "verify_jwt": "[REDACTED]",
-        "version": 47
+        "version": 48
       },
       {
         "created_at": 1797355501702,

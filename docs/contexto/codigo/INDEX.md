@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bdb58dcc25b70ac5affafc03663b6700f38dab0a` (2026-12-22T20:01:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0956a9317dfb0a2e6375b2916ed04553c95d3309` (2026-12-23T08:00:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,20 +312,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15755 nós · 40927 arestas · 1141 comunidades · grafo do commit `bdb58dcc`
+- 15755 nós · 40927 arestas · 1141 comunidades · grafo do commit `0956a931`
 - comunidades maiores: lucide-react (319), Button (317), badge.tsx (223), vitest (211), react (149), ref_node_fs (137), AdminPanel.tsx (136), UsersManager.tsx (133), supabase (129), cn (126), @tanstack/react-query (117), App.tsx (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (64)
+- docs/estado/02-componentes.md (63)
 - docs/estado/03-hooks-services-lib.md (51)
-- docs/pendencias/_ordem.md (37)
+- docs/pendencias/_ordem.md (38)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (23)
 - supabase/functions/zapp-mensagens/index.ts (18)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
-- scripts/db-audit/migration-pendentes.json (15)
+- scripts/db-audit/migration-pendentes.json (16)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
 - docs/estado/06-integracoes.md (12)
 - docs/estado/05-edge-functions.md (10)
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `0956a93` chore(db-audit): tira as tabelas bitrix24 do ledger de pendencias (#966)
 - 2026-12-22 `bdb58dc` fix(docs): corrige os tres achados do review no resgate do vigia (#960) (#965)
 - 2026-12-22 `aea5fa4` chore(bitrix): remove o Bitrix24 dos textos de runbook e de webhook (#962)
 - 2026-12-22 `5665fcc` ci(contexto): limpa sobras da branch contexto antes de publicar (#959)
@@ -424,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `8f4a504` fix(aviso): porta do Zapp so aceita x-cron-secret e entrega pelo grupo do departamento (#950)
 - 2026-12-21 `8f9a9ce` fix(guardas): residuo do Bitrix24 sai do drift e pendencia nao depende do cwd (#951)
 - 2026-12-17 `abe4c68` chore(pendencias): auditoria das branches restantes de dezembro e limpeza do arquivo morto (#947)
-- 2026-12-17 `07e1ec2` docs(pendencias): registra a regra de pontuacao duplicada e o fechamento das funcoes antigas do kit (#946)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
