@@ -140,40 +140,39 @@ export default function Goals() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-[500px] bg-popover border-border rounded-2xl">
                 <DialogHeader className="mb-6">
-                  <DialogTitle className="text-3xl font-black italic uppercase tracking-tighter text-foreground">Criar nova diretriz</DialogTitle>
-                  <p className="text-caption font-black uppercase tracking-widest text-muted-foreground mt-1">Autorização de protocolo tático nível 1</p>
+                  <DialogTitle className="text-lg font-semibold">Nova meta</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-6">
                   <div className="space-y-2">
-                    <Label htmlFor="goals-1" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Título da Operação *</Label>
-                    <Input id="goals-1" value={newGoal.title} onChange={(e) => setNewGoal({ ...newGoal, title: e.target.value })} placeholder="Ex: dominação de Mercado Q3" className="bg-muted border-border rounded-xl h-12" />
+                    <Label htmlFor="goals-1" className="text-sm">Título *</Label>
+                    <Input id="goals-1" value={newGoal.title} onChange={(e) => setNewGoal({ ...newGoal, title: e.target.value })} placeholder="Ex: Aumentar conversão do time" className="bg-background border-input rounded-lg h-10" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="goals-2" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Briefing técnico</Label>
-                    <Textarea id="goals-2" value={newGoal.description} onChange={(e) => setNewGoal({ ...newGoal, description: e.target.value })} placeholder="Detalhes táticos da missão..." className="bg-muted border-border rounded-xl min-h-[100px]" />
+                    <Label htmlFor="goals-2" className="text-sm">Descrição</Label>
+                    <Textarea id="goals-2" value={newGoal.description} onChange={(e) => setNewGoal({ ...newGoal, description: e.target.value })} placeholder="Como essa meta será medida..." className="bg-background border-input rounded-lg min-h-[80px]" />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="goals-3" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Nível de alcance</Label>
+                      <Label htmlFor="goals-3" className="text-sm">Alcance</Label>
                       <Select value={newGoal.goal_type} onValueChange={(v) => setNewGoal({ ...newGoal, goal_type: v })}>
-                        <SelectTrigger id="goals-3" className="bg-muted border-border rounded-xl h-12"><SelectValue /></SelectTrigger>
+                        <SelectTrigger id="goals-3" className="bg-background border-input rounded-lg h-10"><SelectValue /></SelectTrigger>
                         <SelectContent className="bg-popover border-border"><SelectItem value="personal">Pessoal</SelectItem><SelectItem value="team">Time</SelectItem><SelectItem value="company">Empresa</SelectItem></SelectContent>
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="goals-4" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Prioridade de campo</Label>
+                      <Label htmlFor="goals-4" className="text-sm">Prioridade</Label>
                       <Select value={newGoal.priority} onValueChange={(v) => setNewGoal({ ...newGoal, priority: v })}>
-                        <SelectTrigger id="goals-4" className="bg-muted border-border rounded-xl h-12"><SelectValue /></SelectTrigger>
+                        <SelectTrigger id="goals-4" className="bg-background border-input rounded-lg h-10"><SelectValue /></SelectTrigger>
                         <SelectContent className="bg-popover border-border"><SelectItem value="low">Baixa</SelectItem><SelectItem value="medium">Média</SelectItem><SelectItem value="high">Alta</SelectItem></SelectContent>
                       </Select>
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="goals-5" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Data limite de sincronização</Label>
-                    <Input id="goals-5" type="date" value={newGoal.due_date} onChange={(e) => setNewGoal({ ...newGoal, due_date: e.target.value })} className="bg-muted border-border rounded-xl h-12" />
+                    <Label htmlFor="goals-5" className="text-sm">Prazo</Label>
+                    <Input id="goals-5" type="date" value={newGoal.due_date} onChange={(e) => setNewGoal({ ...newGoal, due_date: e.target.value })} className="bg-background border-input rounded-lg h-10" />
                   </div>
-                  <Button onClick={handleCreateGoal} className="w-full h-14 rounded-xl font-black uppercase tracking-widest shadow-2xl" disabled={isCreating}>
-                    {isCreating ? "PROCESSANDO..." : "AUTORIZAR DIRETRIZ"}
+                  <Button onClick={handleCreateGoal} className="w-full h-10" disabled={isCreating}>
+                    {isCreating ? "Salvando..." : "Salvar meta"}
                   </Button>
                 </div>
               </DialogContent>
