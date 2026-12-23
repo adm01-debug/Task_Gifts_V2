@@ -163,7 +163,7 @@ export function RemoveRoleConfirm({ open, onClose, role, onConfirm }: RemoveRole
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} className="bg-destructive text-destructive-foreground">
+          <AlertDialogAction variant="destructive" onClick={onConfirm} >
             Remover
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -282,7 +282,7 @@ export function BulkRemoveRoleConfirm({ open, onClose, role, selectedCount, onCo
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} className="bg-destructive text-destructive-foreground">
+          <AlertDialogAction variant="destructive" onClick={onConfirm} >
             Remover
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -312,7 +312,7 @@ export function BulkRemoveDeptsConfirm({ open, onClose, selectedCount, onConfirm
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} className="bg-destructive text-destructive-foreground">
+          <AlertDialogAction variant="destructive" onClick={onConfirm} >
             Remover
           </AlertDialogAction>
         </AlertDialogFooter>

@@ -207,10 +207,10 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
+            <AlertDialogAction variant="destructive"
               onClick={handleDelete}
               disabled={deletingPromoIds.has(deleteConfirm?.id || '')}
-              className="bg-destructive text-destructive-foreground"
+              
             >
               {deletingPromoIds.has(deleteConfirm?.id || '') ? "Excluindo…" : "Excluir"}
             </AlertDialogAction>
