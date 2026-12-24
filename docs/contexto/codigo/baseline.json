@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "328f8e4a2a1036a220c9386de6c2740495318e6b",
+  "commit": "d0b7de93169f4e397cd6937c4be6ccb6e536f59b",
   "branch": "main",
-  "data_commit": "2026-12-24T12:26:13-03:00",
+  "data_commit": "2026-12-24T13:10:02-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d0b7de9",
+    "data": "2026-12-24",
+    "assunto": "fix(design): calendario de ponto do tamanho do que ele mostra (#1057)"
+   },
    {
     "sha": "328f8e4",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "457a4d7",
     "data": "2026-12-24",
     "assunto": "chore(design): marca no PLANO-150 as 39 etapas ja entregues (#1032)"
-   },
-   {
-    "sha": "8cb65bb",
-    "data": "2026-12-24",
-    "assunto": "fix(design): cria a cor semantica de informacao (E072) (#1031)"
    }
   ],
-  "arquivos_mudados_7d": 344,
+  "arquivos_mudados_7d": 345,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "pasta": "src/components/security",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -274,10 +274,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/estado/05-edge-functions.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/LiveLeaderboard.tsx",
     "mudancas": 8
    },
@@ -288,6 +284,10 @@
    {
     "arquivo": "src/index.css",
     "mudancas": 8
+   },
+   {
+    "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/pendencias/15-backend-sem-ui.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2445,
-  "arquivos_codigo": 1855,
-  "linhas_codigo": 327276,
+  "arquivos_total": 2446,
+  "arquivos_codigo": 1856,
+  "linhas_codigo": 327303,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 642,
+  "testes": 643,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 612,
-   "linhas": 76029
+   "arquivos": 613,
+   "linhas": 76056
   },
   "src/types": {
    "arquivos": 2,
