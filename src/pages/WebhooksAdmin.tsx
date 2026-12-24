@@ -17,6 +17,7 @@ import { Link } from "react-router-dom";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend, BarChart, Bar } from "recharts";
 import { EditWebhookDialog } from "@/components/webhooks/EditWebhookDialog";
 import { BulkRotateDialog } from "@/components/webhooks/BulkRotateDialog";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 interface WebhookStat {
   subscription_id: string;
@@ -169,10 +170,10 @@ export default function WebhooksAdmin() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-6">
-      <header className="flex items-center justify-between gap-3">
+    <PageContainer className="px-4 py-8 space-y-6">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+          <div className="w-11 h-11 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
             <Webhook className="w-5 h-5 text-primary" />
           </div>
           <div>
@@ -180,7 +181,7 @@ export default function WebhooksAdmin() {
             <p className="text-sm text-muted-foreground">Métricas de entrega das últimas 24 horas — atualiza a cada 60s.</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button asChild size="sm" variant="outline">
             <Link to="/admin/webhooks/executive"><LineChartIcon className="w-4 h-4 mr-1.5" />Saúde executiva 7d</Link>
           </Button>
@@ -273,9 +274,9 @@ export default function WebhooksAdmin() {
       </section>
 
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between gap-3">
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
           <CardTitle>Detalhamento por assinatura</CardTitle>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {selected.size > 0 && (
               <Button size="sm" variant="outline" onClick={() => setBulkOpen(true)}>
                 <KeyRound className="w-4 h-4 mr-1.5" />Rotacionar {selected.size}
@@ -422,6 +423,6 @@ export default function WebhooksAdmin() {
         onOpenChange={(o) => { setBulkOpen(o); if (!o) setSelected(new Set()); }}
         selected={filteredData.filter((r) => selected.has(r.subscription_id)).map((r) => ({ id: r.subscription_id, name: r.subscription_name }))}
       />
-    </div>
+    </PageContainer>
   );
 }

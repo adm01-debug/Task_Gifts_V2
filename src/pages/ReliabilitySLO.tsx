@@ -100,7 +100,7 @@ export default function ReliabilitySLO() {
     <div className="p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col items-start gap-1">
             <BackLink to="/admin/security-runbook" label="Runbook" />
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
@@ -112,7 +112,7 @@ export default function ReliabilitySLO() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {[1, 6, 24, 72].map((h) => (
               <Button
                 key={h}
