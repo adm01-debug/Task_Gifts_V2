@@ -130,7 +130,7 @@ export function FloatingActionButton({
           aria-label={isOpen ? "Fechar menu de ações" : "Abrir menu de ações"}
           aria-expanded={isOpen}
           className={cn(
-            "w-14 h-14 rounded-full flex items-center justify-center shadow-lg",
+            "w-14 h-14 rounded-full flex items-center justify-center shadow-xl",
             "bg-primary text-primary-foreground dark:text-background",
             "transition-transform duration-200"
           )}

@@ -109,7 +109,7 @@ export function WeeklyChallengeCard() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
     >
-      <Card variant="ultra" className="overflow-hidden relative border-border bg-black/40 backdrop-blur-3xl shadow-lg rounded-[2.5rem]">
+      <Card variant="ultra" className="overflow-hidden relative border-border bg-black/40 backdrop-blur-3xl shadow-2xl rounded-3xl">
         {/* Advanced Tactical Overlay */}
         <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-[0.03] pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 pointer-events-none" />
@@ -128,11 +128,11 @@ export function WeeklyChallengeCard() {
                 <Swords className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Weekly duel</CardTitle>
+                <CardTitle className="text-xs font-semibold uppercase tracking-widest leading-none mb-1">Weekly duel</CardTitle>
                 <p className="text-caption text-muted-foreground font-semibold">Domínio do setor</p>
               </div>
             </div>
-            <Badge variant="outline" className="h-8 px-4 rounded-xl border-border bg-background/60 text-caption font-black uppercase tracking-widest text-foreground italic shadow-glow-sm">
+            <Badge variant="outline" className="h-8 px-4 rounded-xl border-border bg-background/60 text-caption font-semibold uppercase tracking-widest text-foreground italic shadow-glow-sm">
               <Clock className="h-3 w-3 mr-2 text-primary" />
               {daysLeft > 0 ? `${daysLeft}D ${hoursLeft}H REMAINING` : `${hoursLeft}H REMAINING`}
             </Badge>
@@ -151,7 +151,7 @@ export function WeeklyChallengeCard() {
                 <div className={`relative p-1 rounded-full transition-all duration-500 ${isWinning ? "bg-gradient-to-tr from-success/10 to-primary p-[2px] shadow-glow-success" : "bg-muted/60"}`}>
                   <Avatar className="h-20 w-20 border-4 border-background ring-2 ring-border">
                     <AvatarImage src={myProfile?.avatar_url || undefined} className="object-cover" />
-                    <AvatarFallback className="bg-primary/20 text-primary font-black text-2xl italic">
+                    <AvatarFallback className="bg-primary/20 text-primary font-bold text-2xl italic">
                       {myProfile?.display_name?.charAt(0) || "?"}
                     </AvatarFallback>
                   </Avatar>
@@ -171,11 +171,11 @@ export function WeeklyChallengeCard() {
               </div>
               
               <div className="text-center space-y-1">
-                <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground block">OPERATIVE_ID</span>
-                <h4 className="font-black text-xs text-foreground truncate max-w-[100px] italic">{myProfile?.display_name?.toUpperCase() || "YOU"}</h4>
+                <span className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground block">OPERATIVE_ID</span>
+                <h4 className="font-semibold text-xs text-foreground truncate max-w-[100px] italic">{myProfile?.display_name?.toUpperCase() || "YOU"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 border border-primary/30">
                   <div className="w-1 h-1 rounded-full bg-primary animate-pulse" />
-                  <span className="text-caption font-black text-primary italic">+{myXpGained} XP</span>
+                  <span className="text-caption font-semibold text-primary italic">+{myXpGained} XP</span>
                 </div>
               </div>
             </motion.div>
@@ -194,7 +194,7 @@ export function WeeklyChallengeCard() {
                 <div className="relative w-14 h-14 rounded-full bg-black/60 border border-border flex items-center justify-center overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-t from-warning/10 to-transparent" />
                   <Flame className="h-7 w-7 text-warning-strong z-10" />
-                  <span className="absolute text-caption font-black text-on-media italic z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 tracking-tighter">VS</span>
+                  <span className="absolute text-caption font-semibold text-on-media italic z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 tracking-tighter">VS</span>
                 </div>
               </div>
               <div className="h-12 w-[1px] bg-gradient-to-b from-border to-transparent" />
@@ -209,7 +209,7 @@ export function WeeklyChallengeCard() {
                 <div className={`relative p-1 rounded-full transition-all duration-500 ${!isWinning && !isTie ? "bg-gradient-to-tr from-warning/10 to-accent p-[2px] shadow-glow-warning" : "bg-muted/60"}`}>
                   <Avatar className="h-20 w-20 border-4 border-background ring-2 ring-border grayscale-[0.3]">
                     <AvatarImage src={opponentProfile?.avatar_url || undefined} className="object-cover" />
-                    <AvatarFallback className="bg-accent/20 text-accent font-black text-2xl italic">
+                    <AvatarFallback className="bg-accent/20 text-accent font-bold text-2xl italic">
                       {opponentProfile?.display_name?.charAt(0) || "?"}
                     </AvatarFallback>
                   </Avatar>
@@ -229,18 +229,18 @@ export function WeeklyChallengeCard() {
               </div>
 
               <div className="text-center space-y-1">
-                <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground block">TARGET_ID</span>
-                <h4 className="font-black text-xs text-foreground truncate max-w-[100px] italic">{opponentProfile?.display_name?.toUpperCase() || "ENEMY"}</h4>
+                <span className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground block">TARGET_ID</span>
+                <h4 className="font-semibold text-xs text-foreground truncate max-w-[100px] italic">{opponentProfile?.display_name?.toUpperCase() || "ENEMY"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 border border-accent/30">
                   <div className="w-1 h-1 rounded-full bg-accent animate-pulse" />
-                  <span className="text-caption font-black text-accent italic">+{opponentXpGained} XP</span>
+                  <span className="text-caption font-semibold text-accent italic">+{opponentXpGained} XP</span>
                 </div>
               </div>
             </motion.div>
           </div>
 
           {/* Dynamic Progress Engine */}
-          <div className="space-y-4 bg-muted/50 p-5 rounded-[2rem] border border-border">
+          <div className="space-y-4 bg-muted/50 p-5 rounded-3xl border border-border">
             <div className="flex justify-between items-end">
               <div className="space-y-1">
                 <span className="text-caption text-muted-foreground">Quem está na frente</span>

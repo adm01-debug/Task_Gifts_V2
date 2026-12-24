@@ -75,7 +75,7 @@ export function PowerUps({
                </div>
              </div>
            </div>
-           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-muted/60 border border-border">
+           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-muted/60 border border-border shadow-inner">
              <Star className="w-3.5 h-3.5 text-warning-strong fill-warning animate-bounce" />
              <span className="text-xs font-semibold text-foreground">
                {formatNumber(userCoins)}
@@ -128,7 +128,7 @@ export function PowerUps({
                  </div>
 
                  {/* Info */}
-                 <h4 className="font-black text-sm text-white uppercase tracking-tighter mb-1 italic group-hover/btn:text-primary transition-colors">
+                 <h4 className="font-semibold text-sm text-white uppercase tracking-tighter mb-1 italic group-hover/btn:text-primary transition-colors">
                    {powerUp.name}
                  </h4>
                  <p className="text-caption text-muted-foreground font-medium leading-tight line-clamp-2 mb-3 h-8">
@@ -137,12 +137,12 @@ export function PowerUps({
 
                  {/* Duration & Cost */}
                  <div className="flex items-center justify-between mt-auto">
-                   <div className="flex items-center gap-1 text-caption font-black text-muted-foreground uppercase tracking-widest italic">
+                   <div className="flex items-center gap-1 text-caption font-semibold text-muted-foreground uppercase tracking-widest italic">
                      <Clock className="w-3 h-3 text-primary" />
                      <span>{powerUp.duration > 0 ? `${powerUp.duration}M` : "RECOMPENSA"}</span>
                    </div>
                    <div className={cn(
-                     "flex items-center gap-1 px-2 py-1 rounded-lg text-caption font-black italic",
+                     "flex items-center gap-1 px-2 py-1 rounded-lg text-caption font-semibold italic shadow-inner",
                      canAfford 
                        ? "bg-warning/10 text-warning-strong border border-warning/40" 
                        : "bg-destructive/20 text-destructive border border-destructive/30"
@@ -154,7 +154,7 @@ export function PowerUps({
 
                  {/* Multiplier badge */}
                  {powerUp.multiplier > 1 && (
-                   <div className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-caption font-black text-white italic tracking-tighter shadow-glow-sm animate-pulse">
+                   <div className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-caption font-semibold text-white italic tracking-tighter shadow-glow-sm animate-pulse">
                      MOD_{powerUp.multiplier}X
                    </div>
                  )}
@@ -185,10 +185,10 @@ export function PowerUps({
                        <selectedPowerUp.icon className="w-6 h-6 text-white" />
                      </div>
                      <div>
-                       <p className="font-black text-sm text-white uppercase italic tracking-wider leading-tight">
+                       <p className="font-semibold text-sm text-white uppercase italic tracking-wider leading-tight">
                          {selectedPowerUp.name}
                        </p>
-                       <p className="text-caption text-primary font-black uppercase tracking-tighter italic opacity-80">
+                       <p className="text-caption text-primary font-semibold uppercase tracking-tighter italic opacity-80">
                          DEPLOYMENT_READY // DUR: {selectedPowerUp.duration > 0 ? `${selectedPowerUp.duration}M` : "RECOMPENSA"}
                        </p>
                      </div>
@@ -199,7 +199,7 @@ export function PowerUps({
                    <Button
                      size="sm"
                      variant="glass"
-                     className="flex-1 border-white/10 hover:bg-white/5 uppercase font-black text-caption italic tracking-widest"
+                     className="flex-1 border-white/10 hover:bg-white/5 uppercase font-semibold text-caption italic tracking-widest"
                      onClick={() => setSelectedPowerUp(null)}
                    >
                      ABORT_MISSION
@@ -207,7 +207,7 @@ export function PowerUps({
                    <Button
                      size="sm"
                      variant="hero"
-                     className="flex-1 uppercase font-black text-caption italic tracking-widest shadow-glow-primary"
+                     className="flex-1 uppercase font-semibold text-caption italic tracking-widest shadow-glow-primary"
                      onClick={() => handleActivate(selectedPowerUp)}
                    >
                      <Sparkles className="w-3 h-3 mr-1" />

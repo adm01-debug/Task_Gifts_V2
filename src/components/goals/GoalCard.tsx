@@ -87,7 +87,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
     >
       <Card className={cn(
         "relative overflow-hidden border border-border/60 bg-card transition-all duration-500",
-        isCompleted ? "glow-success ring-1 ring-success/20" : "shadow-lg ring-1 ring-border/60",
+        isCompleted ? "glow-success ring-1 ring-success/20" : "shadow-2xl ring-1 ring-border/60",
         priority.glow
       )}>
         {/* Animated Scanline Effect */}
@@ -109,10 +109,10 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                 <div className={cn("p-1.5 rounded-lg", status.bgColor)}>
                   {status.icon}
                 </div>
-                <span className={cn("text-caption font-black uppercase tracking-[0.2em]", status.color)}>
+                <span className={cn("text-caption font-semibold uppercase tracking-[0.2em]", status.color)}>
                   {status.label}
                 </span>
-                <Badge variant={priority.variant} className="ml-auto shrink-0 whitespace-nowrap rounded-sm px-2 py-0.5 text-caption font-black uppercase tracking-widest">
+                <Badge variant={priority.variant} className="ml-auto shrink-0 whitespace-nowrap rounded-sm px-2 py-0.5 text-caption font-semibold uppercase tracking-widest">
                   {priority.label}
                 </Badge>
               </div>
@@ -132,10 +132,10 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
           {/* Tactical Progress Bar */}
           <div className="space-y-3">
             <div className="flex justify-between items-end">
-              <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-1.5">
+              <span className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-1.5">
                 <Layers className="w-3 h-3" /> Sincronização
               </span>
-              <span className="text-lg font-black italic tracking-tighter text-foreground">{goal.progress_percent}%</span>
+              <span className="text-lg font-bold italic tracking-tighter text-foreground">{goal.progress_percent}%</span>
             </div>
             <div className="relative h-2 w-full bg-muted/50 rounded-full overflow-hidden">
               <motion.div 
@@ -156,7 +156,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-muted/20 border border-border/50">
                 <Calendar className="h-4 w-4 text-primary" />
                 <div className="flex flex-col">
-                  <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Protocolo prazo</span>
+                  <span className="text-caption font-semibold text-muted-foreground uppercase tracking-widest">Protocolo prazo</span>
                   <span className="text-caption font-bold text-foreground uppercase">{format(new Date(goal.due_date), "dd MMM yyyy", { locale: ptBR })}</span>
                 </div>
               </div>
@@ -164,7 +164,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             <div className="flex items-center gap-2.5 p-3 rounded-xl bg-muted/20 border border-border/50">
               <TrendingUp className="h-4 w-4 text-warning-strong" />
               <div className="flex min-w-0 flex-col">
-                <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Incentivos</span>
+                <span className="text-caption font-semibold text-muted-foreground uppercase tracking-widest">Incentivos</span>
                 <span className="flex flex-wrap items-center gap-x-1 text-caption font-bold text-foreground uppercase">
                   +{formatNumber(goal.xp_reward)} <span className="text-primary">XP</span>
                   <span aria-hidden="true">|</span>
@@ -176,22 +176,22 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
 
           <div className="pt-4 border-t border-border/50 space-y-4">
             <div className="flex items-center justify-between">
-              <h4 className="text-caption font-black uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-2">
+              <h4 className="text-caption font-semibold uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-2">
                 <Target className="w-3 h-3" /> Key results
               </h4>
               <Dialog open={selectedGoal === goal.id} onOpenChange={(open) => setSelectedGoal(open ? goal.id : null)}>
                 <DialogTrigger asChild>
-                  <Button variant="ghost" size="sm" className="h-7 text-caption font-black uppercase tracking-widest hover:bg-muted/50 text-primary">
+                  <Button variant="ghost" size="sm" className="h-7 text-caption font-semibold uppercase tracking-widest hover:bg-muted/50 text-primary">
                     <Plus className="h-3 w-3 mr-1" /> Anexar KR
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="bg-card border-border/60 rounded-2xl">
                   <DialogHeader>
-                    <DialogTitle className="text-2xl font-black italic uppercase tracking-tighter text-foreground">Novo Key Result</DialogTitle>
+                    <DialogTitle className="text-2xl font-bold italic uppercase tracking-tighter text-foreground">Novo Key Result</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-4 pt-4">
                     <div className="space-y-2">
-                      <Label htmlFor="goal-card-1" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Objetivo mensurável</Label>
+                      <Label htmlFor="goal-card-1" className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">Objetivo mensurável</Label>
                       <Input id="goal-card-1" 
                         value={newKeyResult.title} 
                         onChange={(e) => setNewKeyResult({ ...newKeyResult, title: e.target.value } as typeof newKeyResult)} 
@@ -201,7 +201,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="goal-card-2" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Meta</Label>
+                        <Label htmlFor="goal-card-2" className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">Meta</Label>
                         <Input id="goal-card-2" 
                           type="number" 
                           value={newKeyResult.target_value} 
@@ -210,7 +210,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="goal-card-3" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Unidade</Label>
+                        <Label htmlFor="goal-card-3" className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">Unidade</Label>
                         <Input id="goal-card-3" 
                           value={newKeyResult.unit} 
                           onChange={(e) => setNewKeyResult({ ...newKeyResult, unit: e.target.value } as typeof newKeyResult)} 
@@ -219,7 +219,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                         />
                       </div>
                     </div>
-                    <Button onClick={() => onAddKeyResult(goal.id)} className="w-full h-12 rounded-xl font-black uppercase tracking-widest">
+                    <Button onClick={() => onAddKeyResult(goal.id)} className="w-full h-12 rounded-xl font-bold uppercase tracking-widest">
                       Autorizar registro
                     </Button>
                   </div>
@@ -237,7 +237,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                         <span className="text-caption font-bold text-foreground uppercase tracking-tight group-hover/kr:text-primary transition-colors truncate">
                           {kr.title}
                         </span>
-                        <span className="text-caption font-black italic text-muted-foreground whitespace-nowrap">
+                        <span className="text-caption font-semibold italic text-muted-foreground whitespace-nowrap">
                           {kr.current_value}<span className="text-caption mx-0.5 text-muted-foreground">/</span>{kr.target_value} {kr.unit}
                         </span>
                       </div>
@@ -255,7 +255,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             ) : (
               <div className="py-6 flex flex-col items-center justify-center border-2 border-dashed border-border/50 rounded-2xl">
                 <Target className="w-8 h-8 text-muted-foreground mb-2 opacity-30" />
-                <p className="text-caption font-black text-muted-foreground uppercase tracking-widest">Nenhum key result vinculado</p>
+                <p className="text-caption font-semibold text-muted-foreground uppercase tracking-widest">Nenhum key result vinculado</p>
               </div>
             )}
           </div>
@@ -264,7 +264,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             {!isCompleted && (
               <Button 
                 variant="outline" 
-                className="flex-1 h-12 rounded-xl border-success/40 bg-success/10 text-success font-black uppercase tracking-widest text-caption hover:bg-success/20 transition-all shadow-lg hover:shadow-success/20" 
+                className="flex-1 h-12 rounded-xl border-success/40 bg-success/10 text-success font-semibold uppercase tracking-widest text-caption hover:bg-success/20 transition-all shadow-lg hover:shadow-success/20" 
                 onClick={() => onUpdateGoal({ goalId: goal.id, updates: { status: "completed", progress_percent: 100 } })}
               >
                 <CheckCircle2 className="h-3.5 w-3.5 mr-2" /> Finalizar missão
@@ -272,7 +272,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             )}
             <Button 
               variant="ghost" 
-              className="h-12 px-4 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 font-black uppercase tracking-widest text-caption transition-all" 
+              className="h-12 px-4 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 font-semibold uppercase tracking-widest text-caption transition-all" 
               onClick={() => onDeleteGoal(goal.id)}
             >
               Cancelar

@@ -98,7 +98,7 @@ export function DailyLoginBonus({
                   disabled={!isToday || isClaiming}
                    className={cn(
                      "w-full aspect-square rounded-2xl flex flex-col items-center justify-center gap-1 transition-all duration-300 border relative overflow-hidden group",
-                     isClaimed && "bg-success/10 border-success/40 text-success",
+                     isClaimed && "bg-success/10 border-success/40 text-success shadow-inner",
                      isToday && "bg-primary/20 border-primary ring-2 ring-primary/20 animate-pulse cursor-pointer",
                      isLocked && "bg-muted/60 border-border text-muted-foreground",
                      reward.isMilestone && !isClaimed && "bg-gradient-to-br from-warning/10 to-warning/10 border-warning/40 shadow-glow-sm"

@@ -81,7 +81,7 @@ interface AchievementToastProps {
          exit={{ x: 400, opacity: 0, scale: 0.9 }}
          transition={{ type: "spring", stiffness: 400, damping: 25 }}
          className={cn(
-           "relative overflow-hidden rounded-2xl border border-border bg-card shadow-lg",
+           "relative overflow-hidden rounded-2xl border border-border bg-card shadow-2xl",
            achievement.rarity === "legendary" && "border-gold/50 shadow-gold/20"
          )}
        >
@@ -282,14 +282,14 @@ interface LevelUpProps {
           transition={{ duration: 1.5, repeat: Infinity }}
           className="inline-flex items-center justify-center w-32 h-32 rounded-full bg-gradient-to-br from-primary via-secondary to-accent mb-6"
         >
-          <span className="text-5xl font-black text-primary-foreground">{newLevel}</span>
+          <span className="text-5xl font-bold text-primary-foreground">{newLevel}</span>
         </motion.div>
 
         <motion.h2
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="text-3xl font-black gradient-text mb-2"
+          className="text-3xl font-bold gradient-text mb-2"
         >
           LEVEL UP!
         </motion.h2>

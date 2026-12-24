@@ -110,7 +110,7 @@ export function PWAInstallPrompt() {
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             className="fixed bottom-4 left-4 right-4 z-50 md:left-auto md:right-4 md:w-[380px]"
           >
-            <div className="relative overflow-hidden bg-card border border-border rounded-2xl shadow-lg">
+            <div className="relative overflow-hidden bg-card border border-border rounded-2xl shadow-2xl">
               {/* Animated gradient background */}
               <motion.div
                 className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10"
@@ -264,7 +264,7 @@ export function PWAInstallPrompt() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 100, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm bg-card border border-border rounded-2xl shadow-lg overflow-hidden"
+              className="w-full max-w-sm bg-card border border-border rounded-2xl shadow-2xl overflow-hidden"
             >
               <div className="p-5">
                 <div className="flex items-center justify-between mb-4">

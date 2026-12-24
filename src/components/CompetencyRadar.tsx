@@ -52,7 +52,7 @@ const renderCustomTooltip = ({ active, payload }: TooltipContentProps) => {
         : { label: "Gap identificado", color: "text-destructive" };
 
     return (
-      <div className="bg-popover/95 backdrop-blur-sm border border-border rounded-lg p-3 shadow-lg">
+      <div className="bg-popover/95 backdrop-blur-sm border border-border rounded-lg p-3 shadow-xl">
         <div className="flex items-center gap-2 mb-2">
           <span className="text-lg">{data.icon}</span>
           <span className="font-semibold text-foreground">{data.area}</span>

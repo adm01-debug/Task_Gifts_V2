@@ -347,7 +347,7 @@ export default function MissoesDepartamentoAdmin() {
           <div className="space-y-6">
             {porDepartamento.map(([chave, lista]) => (
               <div key={chave} className="space-y-2">
-                <h3 className="text-caption font-black uppercase tracking-widest text-muted-foreground">
+                <h3 className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">
                   {nomeDepartamento(lista[0]?.department_id ?? null)}
                 </h3>
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -358,7 +358,7 @@ export default function MissoesDepartamentoAdmin() {
                           {missao.icon}
                         </span>
                         <div className="min-w-0 flex-1 basis-48 space-y-1.5">
-                          <p className="line-clamp-2 text-body font-black">{missao.title}</p>
+                          <p className="line-clamp-2 text-body font-bold">{missao.title}</p>
                           {missao.description && (
                             <p className="line-clamp-2 text-caption text-muted-foreground">{missao.description}</p>
                           )}

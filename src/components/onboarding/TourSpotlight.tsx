@@ -259,7 +259,7 @@ export const TourSpotlight = memo(function TourSpotlight() {
               animate={{ opacity: 1, scale: 1 }}
               exit={reduzirMovimento ? {} : { opacity: 0, scale: 0.9 }}
               transition={reduzirMovimento ? { duration: 0 } : { type: "spring", damping: 20, stiffness: 300 }}
-              className="fixed z-[9999] w-80 bg-card border border-border rounded-xl shadow-lg p-4 pointer-events-auto"
+              className="fixed z-[9999] w-80 bg-card border border-border rounded-xl shadow-2xl p-4 pointer-events-auto"
               style={{
                 top: tooltipPos.top,
                 left: tooltipPos.left,

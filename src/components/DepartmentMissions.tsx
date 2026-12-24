@@ -53,7 +53,7 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
     >
       <div className="flex items-center gap-4">
         <div className={cn(
-          "w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-background/50 border border-border group-hover:scale-110 transition-transform duration-500",
+          "w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner bg-background/50 border border-border group-hover:scale-110 transition-transform duration-500",
           isCompleted && !isClaimed && "animate-bounce"
         )}>
           {mission.icon}
@@ -61,12 +61,12 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
         
         <div className="flex-1 min-w-0 space-y-2">
           <div className="flex items-start justify-between gap-2">
-            <h4 className="min-w-0 font-black text-caption uppercase tracking-widest text-muted-foreground line-clamp-2">
+            <h4 className="min-w-0 font-semibold text-caption uppercase tracking-widest text-muted-foreground line-clamp-2">
               {mission.title}
             </h4>
             <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-              <span className="text-caption font-black text-primary italic">+{mission.xp_reward}XP</span>
-              {mission.coin_reward > 0 && <span className="text-caption font-black text-warning-strong italic">+{mission.coin_reward}🪙</span>}
+              <span className="text-caption font-semibold text-primary italic">+{mission.xp_reward}XP</span>
+              {mission.coin_reward > 0 && <span className="text-caption font-semibold text-warning-strong italic">+{mission.coin_reward}🪙</span>}
             </div>
           </div>
           
@@ -185,13 +185,13 @@ function DepartmentMissions() {
               <Target className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Tactical ops</CardTitle>
+              <CardTitle className="text-xs font-semibold uppercase tracking-widest leading-none mb-1">Tactical ops</CardTitle>
               <p className="text-caption text-muted-foreground font-semibold">Missões do departamento</p>
             </div>
           </div>
           
           <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-            <SelectTrigger className="h-9 text-caption w-32 font-black uppercase tracking-widest border-border bg-black/20 rounded-xl">
+            <SelectTrigger className="h-9 text-caption w-32 font-semibold uppercase tracking-widest border-border bg-black/20 rounded-xl">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-card/95 backdrop-blur-xl border-border">
@@ -209,9 +209,9 @@ function DepartmentMissions() {
       <CardContent className="p-4 pt-0 flex-1 flex flex-col space-y-4">
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="flex-1 flex flex-col">
           <TabsList className="grid grid-cols-3 h-10 mb-4 p-1 bg-black/20 rounded-2xl border border-border">
-            <TabsTrigger value="daily" className="text-caption font-black uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">DIÁRIO</TabsTrigger>
-            <TabsTrigger value="weekly" className="text-caption font-black uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">SEMANAL</TabsTrigger>
-            <TabsTrigger value="monthly" className="text-caption font-black uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">MENSAL</TabsTrigger>
+            <TabsTrigger value="daily" className="text-caption font-semibold uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">DIÁRIO</TabsTrigger>
+            <TabsTrigger value="weekly" className="text-caption font-semibold uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">SEMANAL</TabsTrigger>
+            <TabsTrigger value="monthly" className="text-caption font-semibold uppercase tracking-widest transition-all data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-xl">MENSAL</TabsTrigger>
           </TabsList>
           
           <div className="flex-1 overflow-y-auto pr-1 space-y-3 custom-scrollbar min-h-[300px]">

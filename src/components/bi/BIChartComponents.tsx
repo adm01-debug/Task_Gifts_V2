@@ -67,7 +67,7 @@ export const CustomTooltip = ({ active, payload, label }: {
 }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-popover/95 backdrop-blur-sm border border-border rounded-lg p-3 shadow-lg">
+      <div className="bg-popover/95 backdrop-blur-sm border border-border rounded-lg p-3 shadow-xl">
         <p className="font-medium text-foreground mb-1">{label}</p>
         {payload.map((entry, index: number) => (
           <div key={index} className="flex items-center gap-2 text-sm">

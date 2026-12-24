@@ -90,7 +90,7 @@ export function LuckyWheel({ prizes, targetIndex, spinning, onSpinEnd, className
       <motion.div
         animate={controls}
         style={{ marginTop: 12 }}
-        className="aspect-square w-full rounded-full shadow-lg ring-4 ring-primary/30"
+        className="aspect-square w-full rounded-full shadow-2xl ring-4 ring-primary/30"
       >
         <svg width="100%" height="100%" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label="Roleta da sorte">
           {sectors.map(({ prize, path, labelPos, mid }) => (

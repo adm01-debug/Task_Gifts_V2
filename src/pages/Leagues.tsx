@@ -59,7 +59,7 @@ const CLASSES_DOS_PERKS = [
                </div>
              ) : error ? (
                <div className="rounded-3xl border border-destructive/30 bg-destructive/5 p-8">
-                 <h3 className="text-lg font-black uppercase tracking-wider text-destructive">
+                 <h3 className="text-lg font-bold uppercase tracking-wider text-destructive">
                    Não foi possível carregar as ligas
                  </h3>
                  <p className="mt-2 text-sm text-muted-foreground">
@@ -82,7 +82,7 @@ const CLASSES_DOS_PERKS = [
                     <div className="space-y-6">
                       <div className="flex items-center gap-3 px-2">
                         <Shield className="w-5 h-5 text-primary" />
-                        <h3 className="text-sm font-black uppercase tracking-[0.3em] text-foreground">Perks da divisão</h3>
+                        <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-foreground">Perks da divisão</h3>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {perksDaDivisao(myLeague?.league, leagues).map((benefit, i) => {
@@ -95,7 +95,7 @@ const CLASSES_DOS_PERKS = [
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: 0.4 + i * 0.1 }}
                               whileHover={{ y: -8, scale: 1.02 }}
-                              className="p-8 rounded-[2rem] bg-card backdrop-blur-2xl border border-border flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-card/80 transition-all shadow-lg group relative overflow-hidden"
+                              className="p-8 rounded-3xl bg-card backdrop-blur-2xl border border-border flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-card/80 transition-all shadow-2xl group relative overflow-hidden"
                             >
                               <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                                 <Icone className="w-16 h-16" />
@@ -103,8 +103,8 @@ const CLASSES_DOS_PERKS = [
                               <div className={`w-16 h-16 rounded-2xl ${caixa} flex items-center justify-center shadow-glow-sm transform group-hover:rotate-6 transition-transform border ${borda}`}>
                                 <Icone className={`w-8 h-8 ${icone}`} />
                               </div>
-                              <h4 className="font-black uppercase text-xs tracking-[0.25em] text-foreground group-hover:text-primary transition-colors">{benefit.titulo}</h4>
-                              <p className="text-2xl font-black text-foreground">{benefit.valor}</p>
+                              <h4 className="font-semibold uppercase text-xs tracking-[0.25em] text-foreground group-hover:text-primary transition-colors">{benefit.titulo}</h4>
+                              <p className="text-2xl font-bold text-foreground">{benefit.valor}</p>
                               <p className="text-caption text-muted-foreground leading-relaxed font-medium uppercase tracking-wider">{benefit.descricao}</p>
                             </motion.div>
                           );
@@ -115,14 +115,14 @@ const CLASSES_DOS_PERKS = [
                  
                  {/* Sidebar: History & Rewards */}
                  <div className="lg:col-span-4 space-y-8">
-                    <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-[2.5rem] shadow-lg">
+                    <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-3xl shadow-2xl">
                       <CardHeader className="bg-card py-6 px-8 border-b border-border">
                         <div className="flex items-center justify-between">
-                          <CardTitle className="text-xs font-black uppercase tracking-[0.3em] flex items-center gap-3 text-primary">
+                          <CardTitle className="text-xs font-semibold uppercase tracking-[0.3em] flex items-center gap-3 text-primary">
                             <History className="h-4 w-4" />
                             Field reports
                           </CardTitle>
-                          <Badge variant="outline" className="border-primary/20 text-caption font-black uppercase tracking-widest text-muted-foreground">Archive v2.0</Badge>
+                          <Badge variant="outline" className="border-primary/20 text-caption font-semibold uppercase tracking-widest text-muted-foreground">Archive v2.0</Badge>
                         </div>
                       </CardHeader>
                       <CardContent className="p-8">
@@ -142,15 +142,15 @@ const CLASSES_DOS_PERKS = [
                                </div>
                                 <div className="flex flex-col gap-3">
                                  <div className="flex items-center justify-between">
-                                    <span className={`text-caption font-black uppercase tracking-[0.15em] italic ${entry.change_type === 'promotion' ? 'text-success' : 'text-destructive'}`}>
+                                    <span className={`text-caption font-semibold uppercase tracking-[0.15em] italic ${entry.change_type === 'promotion' ? 'text-success' : 'text-destructive'}`}>
                                       {entry.change_type === "promotion" ? "PROMOTION" : entry.change_type === "demotion" ? "REASSIGNED" : "MAINTAINED"}
                                    </span>
-                                    <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Ciclo anterior</span>
+                                    <span className="text-caption font-semibold text-muted-foreground uppercase tracking-widest">Ciclo anterior</span>
                                  </div>
                                   <div className="flex flex-col gap-3">
                                     <div className="flex items-center justify-between">
-                                      <Badge variant="secondary" className="text-caption font-black bg-primary/20 text-primary border-primary/30 py-1 px-3 italic">{entry.weekly_xp} INTEL</Badge>
-                                      <span className="text-caption text-muted-foreground font-black uppercase tracking-tighter">Elite performance</span>
+                                      <Badge variant="secondary" className="text-caption font-semibold bg-primary/20 text-primary border-primary/30 py-1 px-3 italic">{entry.weekly_xp} INTEL</Badge>
+                                      <span className="text-caption text-muted-foreground font-semibold uppercase tracking-tighter">Elite performance</span>
                                    </div>
                                     <div className="relative h-1.5 w-full bg-card rounded-full overflow-hidden">
                                       <motion.div 
@@ -168,29 +168,29 @@ const CLASSES_DOS_PERKS = [
                      </CardContent>
                    </Card>
  
-                    <Card className="border-none bg-gradient-to-br from-primary/30 to-primary/5 ring-1 ring-primary/40 overflow-hidden rounded-[2.5rem] shadow-[0_0_50px_rgba(var(--primary-rgb),0.1)]">
+                    <Card className="border-none bg-gradient-to-br from-primary/30 to-primary/5 ring-1 ring-primary/40 overflow-hidden rounded-3xl shadow-[0_0_50px_rgba(var(--primary-rgb),0.1)]">
                       <CardContent className="p-8 space-y-6">
                         <div className="flex items-center gap-4">
                           <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shadow-glow">
                             <Crown className="w-6 h-6 text-white" />
                          </div>
                           <div className="space-y-1">
-                            <h4 className="font-black uppercase text-sm tracking-[0.2em] text-foreground">Sua divisão</h4>
-                            <p className="text-caption text-muted-foreground font-black uppercase tracking-widest">
+                            <h4 className="font-semibold uppercase text-sm tracking-[0.2em] text-foreground">Sua divisão</h4>
+                            <p className="text-caption text-muted-foreground font-semibold uppercase tracking-widest">
                               {myLeague?.league?.name ?? "Sem divisão ativa"}
                             </p>
                          </div>
                        </div>
                         <div className="space-y-3">
                           <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/40 border border-border backdrop-blur-md">
-                            <span className="text-caption font-black uppercase tracking-widest">Bônus de XP</span>
-                            <Badge className="bg-success/10 font-black">
+                            <span className="text-caption font-semibold uppercase tracking-widest">Bônus de XP</span>
+                            <Badge className="bg-success/10 font-bold">
                               {myLeague?.league ? `+${myLeague.league.xp_bonus_percent}%` : "—"}
                             </Badge>
                           </div>
                           <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/40 border border-border backdrop-blur-md">
-                            <span className="text-caption font-black uppercase tracking-widest">Vagas de promoção</span>
-                            <Badge className="bg-primary font-black">
+                            <span className="text-caption font-semibold uppercase tracking-widest">Vagas de promoção</span>
+                            <Badge className="bg-primary font-bold">
                               {myLeague?.league ? myLeague.league.promotion_slots : "—"}
                             </Badge>
                           </div>
@@ -202,7 +202,7 @@ const CLASSES_DOS_PERKS = [
                               whileTap={{ scale: 0.98 }}
                               type="button"
                               aria-label="Analisar todas as divisões"
-                              className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-black uppercase text-caption tracking-[0.3em] shadow-glow flex items-center justify-center gap-2 transition-all"
+                              className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-semibold uppercase text-caption tracking-[0.3em] shadow-glow flex items-center justify-center gap-2 transition-all"
                             >
                               Analyze All Divisions <ChevronRight className="w-4 h-4" />
                             </motion.button>
@@ -219,7 +219,7 @@ const CLASSES_DOS_PERKS = [
                             </DialogHeader>
 
                             <section className="space-y-3">
-                              <h3 className="text-xs font-black uppercase tracking-[0.25em] text-primary">Sua posição</h3>
+                              <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">Sua posição</h3>
                               {myLeague ? (
                                 <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4 space-y-3">
                                   <div className="flex items-center justify-between gap-3">
@@ -238,7 +238,7 @@ const CLASSES_DOS_PERKS = [
                             </section>
 
                             <section className="space-y-3">
-                              <h3 className="text-xs font-black uppercase tracking-[0.25em] text-primary">Placar da divisão</h3>
+                              <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">Placar da divisão</h3>
                               {leaderboard.length === 0 ? (
                                 <EmptyState icon={Trophy} title="Sem placar" description="Sem placar disponível para a sua divisão." compact />
                               ) : (
@@ -246,10 +246,10 @@ const CLASSES_DOS_PERKS = [
                                   {leaderboard.slice(0, 10).map((entrada, indice) => (
                                     <li key={entrada.id} className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-2 text-sm">
                                       <span className="flex items-center gap-3 min-w-0">
-                                        <span className="w-6 text-caption font-black text-muted-foreground">#{indice + 1}</span>
+                                        <span className="w-6 text-caption font-semibold text-muted-foreground">#{indice + 1}</span>
                                         <span className="truncate">{entrada.profile?.display_name ?? "Participante"}</span>
                                       </span>
-                                      <span className="text-caption font-black text-primary shrink-0">{entrada.weekly_xp} XP</span>
+                                      <span className="text-caption font-semibold text-primary shrink-0">{entrada.weekly_xp} XP</span>
                                     </li>
                                   ))}
                                 </ol>
@@ -257,7 +257,7 @@ const CLASSES_DOS_PERKS = [
                             </section>
 
                             <section className="space-y-3">
-                              <h3 className="text-xs font-black uppercase tracking-[0.25em] text-primary">Todas as divisões</h3>
+                              <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">Todas as divisões</h3>
                               {leagues.length === 0 ? (
                                 <EmptyState icon={Shield} title="Nenhuma divisão" description="Nenhuma divisão cadastrada." compact />
                               ) : (

@@ -34,13 +34,13 @@ export function TrailStatsCards({ totalTrails, inProgressCount, completedCount, 
             <div className="absolute top-0 right-0 w-16 h-16 bg-white/5 rotate-45 translate-x-8 -translate-y-8 group-hover:translate-x-6 group-hover:-translate-y-6 transition-transform duration-500" />
             <CardContent className="p-5 flex flex-col justify-between h-full gap-4">
               <div className="flex items-center justify-between w-full">
-                <div className={`p-2.5 rounded-xl ${stat.iconBg}`}>
+                <div className={`p-2.5 rounded-xl ${stat.iconBg} shadow-inner`}>
                   <stat.icon className={`h-5 w-5 ${stat.iconColor}`} />
                 </div>
-                <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">{stat.label}</span>
+                <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">{stat.label}</span>
               </div>
               <div>
-                <p className="text-3xl font-black tracking-tighter">{stat.value}</p>
+                <p className="text-3xl font-bold tracking-tighter">{stat.value}</p>
                 <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest mt-1">{stat.subtitle}</p>
               </div>
             </CardContent>

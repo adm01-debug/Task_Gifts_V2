@@ -110,7 +110,7 @@ export function LevelUpCelebration({
             <div className="absolute inset-0 bg-gradient-to-r from-warning/10 via-warning/10 to-warning/10 rounded-3xl blur-xl animate-pulse" />
 
             {/* Main card */}
-            <div className="relative bg-gradient-to-br from-background via-background to-muted rounded-3xl border-2 border-warning/40 p-8 shadow-lg overflow-hidden">
+            <div className="relative bg-gradient-to-br from-background via-background to-muted rounded-3xl border-2 border-warning/40 p-8 shadow-2xl overflow-hidden">
               {/* Background particles */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 {[...Array(20)].map((_, i) => (

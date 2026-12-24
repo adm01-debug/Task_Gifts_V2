@@ -128,12 +128,12 @@ export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNa
           <div className="flex items-center gap-2 mb-0.5">
              <h4 className={cn(
                "text-xs uppercase tracking-tight truncate leading-none",
-               notification.read ? "font-medium text-muted-foreground" : "font-black text-foreground"
+               notification.read ? "font-medium text-muted-foreground" : "font-bold text-foreground"
              )}>
               {notification.title}
             </h4>
             {!notification.read && (
-              <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-caption font-black uppercase tracking-widest text-primary">
+              <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-caption font-semibold uppercase tracking-widest text-primary">
                 Nova
               </span>
             )}
@@ -148,7 +148,7 @@ export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNa
            )}
            <div className="flex items-center gap-2 mt-2">
              <div className="w-1 h-1 rounded-full bg-primary/30" />
-             <p className="text-caption font-black uppercase tracking-widest text-muted-foreground">
+             <p className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">
                {timeAgo}
              </p>
            </div>
@@ -448,7 +448,7 @@ export const NotificationCenter = ({ trigger }: NotificationCenterProps = {}) =>
       <PopoverTrigger asChild>{gatilho}</PopoverTrigger>
 
        <PopoverContent 
-         className="w-96 p-0 bg-card/60 backdrop-blur-2xl border-white/10 shadow-lg rounded-3xl overflow-hidden" data-clip="anel" 
+         className="w-96 p-0 bg-card/60 backdrop-blur-2xl border-white/10 shadow-2xl rounded-3xl overflow-hidden" data-clip="anel" 
          align="end"
          sideOffset={12}
          collisionPadding={12}

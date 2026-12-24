@@ -246,7 +246,7 @@ export default function LearningTrails() {
                     <Link2 className="w-5 h-5 text-primary" />
                     <h2 className="text-xl font-bold tracking-tight">Mapa de carreira</h2>
                   </div>
-                  <div className="rounded-3xl border border-border/50 bg-card/30 backdrop-blur-md overflow-hidden p-1 shadow-lg">
+                  <div className="rounded-3xl border border-border/50 bg-card/30 backdrop-blur-md overflow-hidden p-1 shadow-2xl">
                     <TrailDependencyTree />
                   </div>
                   
