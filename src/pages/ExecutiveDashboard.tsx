@@ -88,19 +88,19 @@ const ExecutiveDashboard = () => {
       <div className="space-y-6">
         <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
           <div className="container mx-auto px-4 py-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-4">
                 <BackLink compacto />
                 <div>
-                  <h1 className="text-2xl font-bold">Dashboard executivo</h1>
-                  <p className="text-sm text-muted-foreground">Visão C-Level • {format(new Date(), "MMMM yyyy", { locale: ptBR })}</p>
+                  <h1 className="text-xl font-bold sm:text-2xl">Dashboard executivo</h1>
+                  <p className="text-sm text-muted-foreground">Visão da diretoria • {format(new Date(), "MMMM yyyy", { locale: ptBR })}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <Button variant="outline" size="sm" onClick={handleRefresh} disabled={metricsLoading}>
                   {metricsLoading ? <Spinner className="w-4 h-4" /> : <RefreshCw className="w-4 h-4 mr-2" />}Atualizar
                 </Button>
-                <Badge variant="outline" className="text-xs">{format(new Date(), "dd/MM HH:mm")}</Badge>
+                <Badge variant="outline" className="shrink-0 whitespace-nowrap text-xs">{format(new Date(), "dd/MM HH:mm")}</Badge>
               </div>
             </div>
           </div>
@@ -116,10 +116,10 @@ const ExecutiveDashboard = () => {
 
           <Tabs defaultValue="financial" className="space-y-6">
             <TabsList className="flex w-full gap-1 overflow-x-auto lg:w-auto lg:inline-grid lg:grid lg:grid-cols-4">
-              <TabsTrigger value="financial" className="shrink-0 gap-2"><DollarSign className="w-4 h-4" /><span className="hidden sm:inline">Financeiro</span></TabsTrigger>
-              <TabsTrigger value="people" className="shrink-0 gap-2"><Users className="w-4 h-4" /><span className="hidden sm:inline">Pessoas</span></TabsTrigger>
-              <TabsTrigger value="operational" className="shrink-0 gap-2"><Activity className="w-4 h-4" /><span className="hidden sm:inline">Operacional</span></TabsTrigger>
-              <TabsTrigger value="learning" className="shrink-0 gap-2"><BookOpen className="w-4 h-4" /><span className="hidden sm:inline">Aprendizado</span></TabsTrigger>
+              <TabsTrigger value="financial" className="shrink-0 gap-2"><DollarSign className="w-4 h-4" />Financeiro</TabsTrigger>
+              <TabsTrigger value="people" className="shrink-0 gap-2"><Users className="w-4 h-4" />Pessoas</TabsTrigger>
+              <TabsTrigger value="operational" className="shrink-0 gap-2"><Activity className="w-4 h-4" />Operacional</TabsTrigger>
+              <TabsTrigger value="learning" className="shrink-0 gap-2"><BookOpen className="w-4 h-4" />Aprendizado</TabsTrigger>
             </TabsList>
 
             <TabsContent value="financial" className="space-y-6">
