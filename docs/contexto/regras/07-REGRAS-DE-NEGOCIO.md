@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c11b282b6c` · branch `main` · 2026-12-24 19:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8de7046524` · branch `main` · 2026-12-24 19:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3204,6 +3204,7 @@ _nenhum item encontrado_
 | `CHECAGEM_DO_SW_MS` | `60` | `src/components/AtualizacaoDoApp.tsx` |
 | `CANAL_VERSAO_NOVA` | `"ta[REDACTED]"` | `src/components/AtualizacaoDoApp.tsx` |
 | `AVISO_VERSAO_NOVA` | `"versao-nova"` | `src/components/AtualizacaoDoApp.tsx` |
+| `CELEBRACOES_VISIVEIS` | `2` | `src/components/CelebrationsBanner.tsx` |
 | `EXECUTIVE_REPORT_TYPE` | `"executive_report"` | `src/components/ExecutiveReportPreferenceToggle.tsx` |
 | `OFERTAS_VISIVEIS` | `6` | `src/components/FlashSalesBanner.tsx` |
 | `PADRAO_INICIO` | `"22:00"` | `src/components/NotificationQuietHoursCard.tsx` |
@@ -3496,8 +3497,7 @@ _nenhum item encontrado_
 | `LIMITE_DE_LISTAGEM` | `1000` | `src/services/profilesService.ts` |
 | `COLUNAS_OPTION` | `'id, question_id, text, order_index'` | `src/services/quizQuestionsService.ts` |
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
-| `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
-| … +74 linhas — lista completa em `context.json` | | |
+| … +75 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4198,7 +4198,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6231 testes em 635 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6237 testes em 636 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4491,6 +4491,7 @@ _nenhum item encontrado_
 | `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
 | `src/test/bundleHomeAdiada124.test.ts` | 6 | Chunk de entrada não puxa o dashboard (etapa 124) · a home é carregada sob demanda, com o mesmo loader das outras rotas · o login continua estático: é a primeira tela de quem não tem sessão · Heatmap só consulta quando aparece na tela (etapa 126, fase 1) … |
 | `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
+| `src/test/celebracoesTopo105.test.ts` | 6 | E105 — celebrações não empurram o resto da home · só duas celebrações aparecem fechadas, com botão para ver o resto · a faixa colorida dá lugar a um cartão neutro · nenhum texto branco sobra no componente … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
 | `src/test/chunkComRetry.test.tsx` | 6 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
 | `src/test/destaqueNotificacao174.test.tsx` | 6 | etapa 174 - deep link de notificação com contexto · lê o parâmetro destacado · destaca a conquista apontada pela notificação · não destaca itens que não são o alvo … |
@@ -4501,8 +4502,7 @@ _nenhum item encontrado_
 | `src/test/formatacaoPtBr.test.tsx` | 6 | formatacao unica em pt-BR (etapa 75) · usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US · formatCoins concorda singular e plural · formatDate cobre curta, longa, data e hora … |
 | `src/test/geoBlockingAdmin.test.tsx` | 6 | GeoBlockingManager · com o recurso desligado, avisa que nenhum país é bloqueado · ligar a chave grava is_enabled no servidor · lista os países com a quantidade de permitidos … |
 | `src/test/hooksDados178.test.tsx` | 6 | Hooks de dados do dia a dia (etapa 178) · useQuests repassa o status para o servico · useDepartmentMissions casa o progresso de cada missao com a missao certa · useUpdateMissionProgress invalida as missoes depois de atualizar … |
-| `src/test/indicadorAtrasado.test.tsx` | 6 | fallback atrasado (etapa 70) · nada vai para o DOM antes de 150 ms · rota em cache (conteudo em 80 ms) nunca mostra o indicador · useMinimoVisivel segura o indicador por 400 ms … |
-| … +335 linhas — lista completa em `context.json` | | |
+| … +336 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

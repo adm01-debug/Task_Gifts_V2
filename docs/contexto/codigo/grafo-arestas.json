@@ -192,7 +192,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/close-button.tsx",
    "src/hooks/useAuth.tsx",
-   "src/hooks/useCelebrations.ts"
+   "src/hooks/useCelebrations.ts",
+   "src/lib/format.ts"
   ],
   "src/components/CertificationsPanel.tsx": [
    "src/components/certifications/CertificateActions.tsx",

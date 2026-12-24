@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c11b282b6cc7f8f29ac93cbbfeb75aac9fedcc3c",
+  "commit": "8de70465240aff8451dabad1b3467fb1b00a6858",
   "branch": "main",
-  "data_commit": "2026-12-24T16:17:18-03:00",
+  "data_commit": "2026-12-24T16:44:25-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8de7046",
+    "data": "2026-12-24",
+    "assunto": "fix(design): celebracoes do topo da home param de empurrar o resto (#1067)"
+   },
    {
     "sha": "c11b282",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "95d2d29",
     "data": "2026-12-24",
     "assunto": "perf(design): so os pesos de fonte que a interface usa (PLANO-150 E081) (#1042)"
-   },
-   {
-    "sha": "5035441",
-    "data": "2026-12-24",
-    "assunto": "feat(design): E076 - camadas de sobreposicao com nome (#1036)"
    }
   ],
-  "arquivos_mudados_7d": 356,
+  "arquivos_mudados_7d": 358,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -152,11 +152,11 @@
     "mudancas": 36
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 32
+    "pasta": "docs/pendencias/_ordem.md",
+    "mudancas": 31
    },
    {
-    "pasta": "docs/pendencias/_ordem.md",
+    "pasta": "src/components/security",
     "mudancas": 31
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2455,
-  "arquivos_codigo": 1865,
-  "linhas_codigo": 327609,
+  "arquivos_total": 2456,
+  "arquivos_codigo": 1866,
+  "linhas_codigo": 327629,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 652,
+  "testes": 653,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90475
+   "linhas": 90457
   },
   "src/constants": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 622,
-   "linhas": 76375
+   "arquivos": 623,
+   "linhas": 76413
   },
   "src/types": {
    "arquivos": 2,

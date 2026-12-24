@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c11b282b6cc7f8f29ac93cbbfeb75aac9fedcc3c` (2026-12-24T16:17:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8de70465240aff8451dabad1b3467fb1b00a6858` (2026-12-24T16:44:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1833), SQL (439), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1834), SQL (439), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2455 |
-| arquivos_codigo | 1865 |
-| linhas_codigo | 327609 |
+| arquivos_total | 2456 |
+| arquivos_codigo | 1866 |
+| linhas_codigo | 327629 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 256 |
 | migrations | 400 |
 | cron_jobs | 46 |
-| testes | 652 |
+| testes | 653 |
 | workflows | 8 |
 | scripts | 57 |
 | docs_md | 93 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (472), src/pages (92), src/contexts (6)
 - hooks: src/hooks (160), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (151), src/services (116), src/integrations (3)
-- testes: co-localizado (*.test) (625), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (626), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (34), scripts/ci (7), scripts/db-audit (4)
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16303 nós · 41628 arestas · 1179 comunidades · grafo do commit `c11b282b`
-- comunidades maiores: card.tsx (338), Button (288), lucide-react (265), vitest (243), @tanstack/react-query (243), cn (236), badge.tsx (186), trackEventos.ts (137), Shop.tsx (135), ManagerDashboard.tsx (128), profilesService.ts (122), AdminPanel.tsx (120)
+- 16304 nós · 41634 arestas · 1212 comunidades · grafo do commit `8de70465`
+- comunidades maiores: button.tsx (381), lucide-react (369), utils.ts (327), cn (219), vitest (206), useAuth (185), formatNumber (175), framer-motion (164), @testing-library/react (138), App.tsx (122), client.ts (121), mobile/index.ts (119)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `8de7046` fix(design): celebracoes do topo da home param de empurrar o resto (#1067)
 - 2026-12-24 `c11b282` fix(design): numeros e enfeites da coluna direita da home ficam menores (#1066)
 - 2026-12-24 `06ed747` fix(design): pergunta do dia ganha prioridade e o botao diz o que falta (#1065)
 - 2026-12-24 `726488a` fix(design): quiz diario ganha titulo e jogos do tamanho do conteudo (#1064)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `a6955e3` fix(design): a primeira tarefa aparece mais cedo no celular (#1055)
 - 2026-12-24 `9fee6c4` feat(design): um unico cartao de indicador no lugar de 16 copias (#1054)
 - 2026-12-24 `06d07ac` fix(design): paginacao fala portugues e a lista de usuarios usa a mesma (PLANO-150 E091) (#1053)
-- 2026-12-24 `d415f34` feat(design): modal com tres larguras so (PLANO-150 E090) (#1052)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
