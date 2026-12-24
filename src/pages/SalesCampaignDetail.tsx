@@ -197,7 +197,7 @@ export default function SalesCampaignDetail() {
                   </div>
                 </div>
                 <div className={cn(
-                  "text-3xl font-black",
+                  "text-3xl font-bold",
                   myPct >= 100 ? "text-success" : "text-primary",
                 )}>
                   {myPct}%
@@ -297,7 +297,7 @@ export default function SalesCampaignDetail() {
             return (
               <div className="mb-4 rounded-xl border border-primary/30 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent p-4 flex items-center justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center font-black">
+                  <div className="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold">
                     #{me.rank_position}
                   </div>
                   <div>
@@ -312,7 +312,7 @@ export default function SalesCampaignDetail() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-2xl font-black text-primary">{me.progress_percent}%</div>
+                  <div className="text-2xl font-bold text-primary">{me.progress_percent}%</div>
                   <div className="text-xs text-muted-foreground">
                     {me.progress.toLocaleString("pt-BR")} / {me.target_adjusted.toLocaleString("pt-BR")}
                   </div>

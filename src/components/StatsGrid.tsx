@@ -175,7 +175,7 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: delay + 0.3 }}
                   className={cn(
-                    "flex shrink-0 items-center gap-0.5 whitespace-nowrap text-caption font-black uppercase tracking-wider px-2 py-1 rounded-lg border border-border/50",
+                    "flex shrink-0 items-center gap-0.5 whitespace-nowrap text-caption font-semibold uppercase tracking-wider px-2 py-1 rounded-lg border border-border/50",
                     changeType === "positive" && "bg-success/10 text-success border-success/20",
                     changeType === "negative" && "bg-destructive/10 text-destructive border-destructive/20",
                     changeType === "neutral" && "bg-muted/50 text-muted-foreground"
@@ -189,7 +189,7 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
 
             <div className="mt-auto space-y-2">
               <div className="flex items-center gap-1.5">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
                 {helpText && <HelpTooltip content={helpText} side="right" />}
               </div>
               <motion.p
