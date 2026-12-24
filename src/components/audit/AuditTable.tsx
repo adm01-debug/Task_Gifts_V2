@@ -183,11 +183,11 @@ export function AuditTable({ logs, isLoading, atualizando = false, getUserName }
             description="Ajuste o período, o usuário ou a ação para ver os registros de auditoria."
           />
         ) : (
-          <ScrollArea className="h-[500px]">
+          <ScrollArea className="h-[560px]">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-[180px]">Data/Hora</TableHead>
+                  <TableHead className="w-[190px]">Data/Hora</TableHead>
                   <TableHead className="w-[180px]">Usuário</TableHead>
                   <TableHead className="w-[180px]">Ação</TableHead>
                   <TableHead className="w-[120px]">Entidade</TableHead>
@@ -198,12 +198,12 @@ export function AuditTable({ logs, isLoading, atualizando = false, getUserName }
               <TableBody>
                 {logs.map((log, index) => (
                   <motion.tr key={log.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.02 }} className="border-b border-border/50 hover:bg-muted/50 transition-colors">
-                    <TableCell className="font-mono text-sm">{format(new Date(log.created_at), "dd/MM/yyyy HH:mm:ss", { locale: ptBR })}</TableCell>
-                    <TableCell><span className="text-sm font-medium">{getUserName(log.user_id)}</span></TableCell>
-                    <TableCell><Badge variant="outline" className={`text-xs ${actionColors[log.action] || ""}`}>{actionLabels[log.action] || log.action}</Badge></TableCell>
-                    <TableCell><span className="text-sm text-muted-foreground">{log.entity_type}</span></TableCell>
-                    <TableCell className="text-xs text-muted-foreground max-w-[200px] truncate">{log.entity_id || "-"}</TableCell>
-                    <TableCell>
+                    <TableCell className="whitespace-nowrap py-2 text-sm tabular-nums">{format(new Date(log.created_at), "dd/MM/yyyy HH:mm:ss", { locale: ptBR })}</TableCell>
+                    <TableCell className="py-2"><span className="block max-w-[180px] truncate text-sm font-medium" title={getUserName(log.user_id)}>{getUserName(log.user_id)}</span></TableCell>
+                    <TableCell className="py-2"><Badge variant="outline" className={`text-xs ${actionColors[log.action] || ""}`}>{actionLabels[log.action] || log.action}</Badge></TableCell>
+                    <TableCell className="py-2"><span className="text-sm text-muted-foreground">{log.entity_type}</span></TableCell>
+                    <TableCell className="max-w-[200px] truncate py-2 text-xs text-muted-foreground">{log.entity_id || "-"}</TableCell>
+                    <TableCell className="py-2">
                       {log.entity_id ? (
                         <Button
                           variant="ghost"
