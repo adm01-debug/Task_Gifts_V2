@@ -1246,6 +1246,7 @@
    "src/components/ui/checkbox.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/pagination.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAdminUsers.ts",

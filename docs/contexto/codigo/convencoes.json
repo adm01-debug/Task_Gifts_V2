@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (611)",
+   "co-localizado (*.test) (612)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): paginacao fala portugues e a lista de usuarios usa a mesma (PLANO-150 E091) (#1053)",
    "feat(design): modal com tres larguras so (PLANO-150 E090) (#1052)",
    "refactor(design): selo de estado usa a variante do Badge, nao cor na mao (PLANO-150 E086) (#1047)",
    "fix(test): espera a lista do cmdk voltar antes de clicar na busca global (#1051)",
-   "fix(design): dias do calendario medem o mesmo que o botao que os preenche (PLANO-150 E089) (#1050)",
-   "fix(design): campo com erro fica marcado pela borda (PLANO-150 E088) (#1049)"
+   "fix(design): dias do calendario medem o mesmo que o botao que os preenche (PLANO-150 E089) (#1050)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
