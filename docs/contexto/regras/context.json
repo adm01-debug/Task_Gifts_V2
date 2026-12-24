@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "15e3d6c5369b2ecba8725ad5f85fafe0010eea93",
+  "sha": "c05115700741a3b1b8a5a71b954322135d798de5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 09:42 UTC",
+  "generated_at": "2026-12-24 09:47 UTC",
   "files_total": 2448,
   "code_files": 2288,
-  "code_lines": 388028
+  "code_lines": 388063
  },
  "version": "1.3.2",
- "facts_hash": "8bb5692d31456d60",
+ "facts_hash": "0ae9862d6a64bd2f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -61966,7 +61966,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 814,
+   "lines": 818,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -62247,7 +62247,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 90352,
+   "lines": 90360,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62862,7 +62862,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28328,
+   "lines": 28330,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63440,7 +63440,7 @@
   {
    "module": "src/test",
    "files": 601,
-   "lines": 75130,
+   "lines": 75151,
    "tables": [
     "enps_responses",
     "kudos",
@@ -107058,6 +107058,18 @@
     "name": "o cabecalho do PageShell usa o mesmo container"
    },
    {
+    "file": "src/test/containerUnicoA22.test.tsx",
+    "name": "E078: o conteudo da tela tambem passa pelo PageContainer"
+   },
+   {
+    "file": "src/test/containerUnicoA22.test.tsx",
+    "name": "PageShell envolve o main, entao nenhuma tela comeca no pixel 0"
+   },
+   {
+    "file": "src/test/containerUnicoA22.test.tsx",
+    "name": "a largura larga existe e tem teto de 1536px"
+   },
+   {
     "file": "src/test/continuousEngagement.simulation.test.ts",
     "name": "Simulação — invariantes de normalização"
    },
@@ -107428,6 +107440,10 @@
    {
     "file": "src/test/coresDeTextoPorTema.test.ts",
     "name": "text-primary, text-secondary e text-destructive leem a variante -text, e não a cor de fundo"
+   },
+   {
+    "file": "src/test/coresDeTextoPorTema.test.ts",
+    "name": "E074: os cantos do tailwind caem em 8, 12 e 16 px"
    },
    {
     "file": "src/test/coresSemanticas91.test.ts",
@@ -162135,7 +162151,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 318
+   "lines": 322
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -170138,7 +170154,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 232,
+   "lines": 240,
    "exports": [
     "const PageShell"
    ],
@@ -183121,7 +183137,7 @@
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 296,
+   "lines": 297,
    "exports": [
     "function AdminPanel"
    ],
@@ -183641,7 +183657,7 @@
   },
   "src/pages/ClimateDiagnostics.tsx": {
    "path": "src/pages/ClimateDiagnostics.tsx",
-   "lines": 349,
+   "lines": 350,
    "exports": [
     "function ClimateDiagnostics"
    ],
@@ -197513,7 +197529,7 @@
   },
   "src/test/containerUnicoA22.test.tsx": {
    "path": "src/test/containerUnicoA22.test.tsx",
-   "lines": 67,
+   "lines": 78,
    "is_test": true,
    "tests": [
     "container unico de pagina (A22)",
@@ -197521,7 +197537,10 @@
     "renderiza o conteudo na largura padrao",
     "aceita a largura de leitura e classes da tela",
     "nenhuma tela usa largura 5xl ou 6xl para o container",
-    "o cabecalho do PageShell usa o mesmo container"
+    "o cabecalho do PageShell usa o mesmo container",
+    "E078: o conteudo da tela tambem passa pelo PageContainer",
+    "PageShell envolve o main, entao nenhuma tela comeca no pixel 0",
+    "a largura larga existe e tem teto de 1536px"
    ]
   },
   "src/test/continuousEngagement.simulation.test.ts": {
@@ -197687,7 +197706,7 @@
   },
   "src/test/coresDeTextoPorTema.test.ts": {
    "path": "src/test/coresDeTextoPorTema.test.ts",
-   "lines": 111,
+   "lines": 121,
    "is_test": true,
    "tests": [
     "cores de texto por tema (E065/E067 do PLANO-150)",
@@ -197696,7 +197715,8 @@
     "vermelho como texto passa 4,5:1 sobre card e muted nos dois temas",
     "verde de sucesso passa 4,5:1 no tema claro, inclusive sobre o fundo suave",
     "declara todas as cores usadas pelo codigo, nos dois temas (E069/E070)",
-    "text-primary, text-secondary e text-destructive leem a variante -text, e não a cor de fundo"
+    "text-primary, text-secondary e text-destructive leem a variante -text, e não a cor de fundo",
+    "E074: os cantos do tailwind caem em 8, 12 e 16 px"
    ]
   },
   "src/test/coresSemanticas91.test.ts": {
@@ -214333,10 +214353,51 @@
   }
  },
  "git": {
-  "sha": "15e3d6c5369b2ecba8725ad5f85fafe0010eea93",
+  "sha": "c05115700741a3b1b8a5a71b954322135d798de5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c051157",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): conteudo das telas entra no container unico (PLANO-150 E078) (#1038)",
+    "files": [
+     "src/components/navigation/PageShell.tsx",
+     "src/lib/larguraDaPagina.ts",
+     "src/pages/AdminPanel.tsx",
+     "src/pages/ClimateDiagnostics.tsx",
+     "src/test/containerUnicoA22.test.tsx"
+    ]
+   },
+   {
+    "sha": "a6cf488",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(design): E074 - quatro cantos arredondados (#1034)",
+    "files": [
+     "src/components/DailyQuests.tsx",
+     "src/components/GoalsWidget.tsx",
+     "src/components/LeagueCard.tsx",
+     "src/components/LiveLeaderboard.tsx",
+     "src/components/ProfileAvatarSection.tsx",
+     "src/components/WeeklyChallengeCard.tsx",
+     "src/components/dashboard/DashboardHeader.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/profile/ProfileAchievements.tsx",
+     "src/components/profile/ProfileActivityTimeline.tsx",
+     "src/components/shop/RewardCard.tsx",
+     "src/components/ui/card.tsx",
+     "src/components/ui/chart.tsx",
+     "src/components/ui/skeleton.tsx",
+     "src/components/ui/skeletons/catalogo.tsx",
+     "src/index.css",
+     "src/pages/Leagues.tsx",
+     "src/pages/Shop.tsx",
+     "src/test/coresDeTextoPorTema.test.ts",
+     "tailwind.config.ts"
+    ]
+   },
    {
     "sha": "15e3d6c",
     "date": "2026-12-24",
@@ -214627,46 +214688,43 @@
      "src/components/stats/PersonalStatsCharts.tsx",
      "src/pages/PersonalStats.tsx"
     ]
-   },
-   {
-    "sha": "d2d1b7f",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(design): E043 conter textos longos em Missoes, PDI, Mentoria, Clima e Feedback (#1005)",
-    "files": [
-     "src/pages/ClimateSurveys.tsx",
-     "src/pages/Feedback.tsx",
-     "src/pages/Mentoria.tsx",
-     "src/pages/MinhasMissoes.tsx",
-     "src/pages/Pdi.tsx"
-    ]
-   },
-   {
-    "sha": "257eba7",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(design): E042 calendario de ponto e numeros do streak no celular (#1004)",
-    "files": [
-     "src/components/AttendanceCalendar.tsx",
-     "src/pages/Attendance.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "tailwind.config.ts",
-    5
+    "src/index.css",
+    6
    ],
    [
-    "src/index.css",
-    5
+    "tailwind.config.ts",
+    6
    ],
    [
     "src/test/coresDeTextoPorTema.test.ts",
-    3
+    4
    ],
    [
     "src/components/navigation/PageShell.tsx",
+    3
+   ],
+   [
+    "src/lib/larguraDaPagina.ts",
+    2
+   ],
+   [
+    "src/pages/AdminPanel.tsx",
+    2
+   ],
+   [
+    "src/test/containerUnicoA22.test.tsx",
+    2
+   ],
+   [
+    "src/components/profile/ProfileAchievements.tsx",
+    2
+   ],
+   [
+    "src/pages/Shop.tsx",
     2
    ],
    [
@@ -214682,55 +214740,35 @@
     2
    ],
    [
-    "src/test/tituloMobileUnico.test.tsx",
+    "src/pages/ClimateDiagnostics.tsx",
     1
    ],
    [
-    "src/components/navigation/PageContainer.tsx",
+    "src/components/DailyQuests.tsx",
     1
    ],
    [
-    "src/lib/larguraDaPagina.ts",
+    "src/components/GoalsWidget.tsx",
     1
    ],
    [
-    "src/test/containerUnicoA22.test.tsx",
+    "src/components/LeagueCard.tsx",
     1
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
+    "src/components/LiveLeaderboard.tsx",
     1
    ],
    [
-    "src/components/AppSidebar.tsx",
+    "src/components/ProfileAvatarSection.tsx",
     1
    ],
    [
-    "src/pages/WebhookSubscriptionDetail.tsx",
+    "src/components/WeeklyChallengeCard.tsx",
     1
    ],
    [
-    "src/components/shop-admin/PurchasesManager.tsx",
-    1
-   ],
-   [
-    "src/components/analytics/FlowFunnelCard.tsx",
-    1
-   ],
-   [
-    "src/pages/BIDashboard.tsx",
-    1
-   ],
-   [
-    "src/pages/EngagementReports.tsx",
-    1
-   ],
-   [
-    "src/lib/utils.ts",
-    1
-   ],
-   [
-    "src/test/escalaTipografica.test.ts",
+    "src/components/dashboard/DashboardHeader.tsx",
     1
    ]
   ]

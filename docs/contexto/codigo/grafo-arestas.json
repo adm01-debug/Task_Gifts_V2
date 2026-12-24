@@ -2718,6 +2718,7 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
    "src/lib/anuncioDeRota.ts",
+   "src/lib/larguraDaPagina.ts",
    "src/lib/pageTitle.ts",
    "src/lib/routes.ts",
    "src/lib/utils.ts"

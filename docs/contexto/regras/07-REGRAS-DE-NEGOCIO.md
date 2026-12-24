@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15e3d6c536` · branch `main` · 2026-12-24 09:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c051157007` · branch `main` · 2026-12-24 09:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4197,7 +4197,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6119 testes em 614 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6123 testes em 614 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4406,6 +4406,7 @@ _nenhum item encontrado_
 | `src/test/aiCoachService.test.ts` | 9 | aiCoachService — leitura · getMessages ordena do mais antigo e aplica o limite · getMessages aceita limite customizado e devolve [] sem dado · getMessages engole o erro, avisa e devolve [] … |
 | `src/test/auctionDelivery.simulation.test.ts` | 9 | resolveAuctionDelivery — casos determinísticos · não entrega nada quando ninguém deu lance · leilão simbólico não mexe em estoque · estoque ilimitado sempre reserva … |
 | `src/test/cabecalhoMobile.test.ts` | 9 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
+| `src/test/containerUnicoA22.test.tsx` | 9 | container unico de pagina (A22) · declara a largura padrao num lugar so · renderiza o conteudo na largura padrao · aceita a largura de leitura e classes da tela … |
 | `src/test/contrasteEFrustracaoA6A15.test.tsx` | 9 | A6 contraste do texto sobre gradiente claro · nao usa texto branco sobre tinta de 10% do token warning · o selo do primeiro lugar usa texto escuro sobre o dourado · o banner de oferta relampago usa texto de primeiro plano … |
 | `src/test/errorState.test.tsx` | 9 | estado de erro unico · mostra titulo, causa e as duas saidas · sem acesso nunca se disfarca de pagina inexistente · tela quebrada e anunciada como alerta, o resto como status … |
 | `src/test/goalBetExposure.test.ts` | 9 | computeGoalBetExposure · sem aportes não há exposição · ignora mercados já apurados ou anulados · classifica exposição segura … |
@@ -4428,6 +4429,7 @@ _nenhum item encontrado_
 | `src/test/codigoSuporte192.test.tsx` | 8 | codigo de suporte (etapa 192) · reporta o erro uma unica vez mesmo sob StrictMode e mostra o codigo na tela · sem DSN nao promete notificacao e nao mostra codigo · Tentar novamente reenvia so porque houve crash novo … |
 | `src/test/colorContrastRoundTrip.test.ts` | 8 | toHexColor - normaliza cor do banco para o input type=color · converte uma tripla HSL gravada pelo save de volta para hex (tolerando arredondamento de h/s/l) · mantem um hex ja valido inalterado · usa o fallback quando o valor e nulo ou irreconhecivel … |
 | `src/test/competenciasAdmin.test.ts` | 8 | developmentPlanService — administração de competências · lista para o admin sem filtrar is_active (inclui as desativadas) · erro na lista do admin propaga · atualiza pela chave primária … |
+| `src/test/coresDeTextoPorTema.test.ts` | 8 | cores de texto por tema (E065/E067 do PLANO-150) · laranja como texto passa 4,5:1 sobre card e muted nos dois temas · azul como texto passa 4,5:1 sobre card e muted nos dois temas · vermelho como texto passa 4,5:1 sobre card e muted nos dois temas … |
 | `src/test/erroDeMutation194.test.ts` | 8 | etapa 194 - erro de mutation por rota · mutation que rejeita gera exatamente um evento, com a rota de window.location · o onError local continua rodando junto do global (toast preservado) · mutation sem chave vira  … |
 | `src/test/exportReports.test.ts` | 8 | exportReports · gera CSV com cabeçalho, título das seções e colunas declaradas · formata percentual e marca valores ausentes com - · infere colunas da primeira linha quando não declaradas … |
 | `src/test/formTelemetry195.test.tsx` | 8 | useFormTelemetry (etapa 195) · digitar sem enviar e desmontar gera um form_abandon com o ultimo campo · submit ok gera form_submit_ok e nenhum abandon · erro de validacao registra o nome do campo, nunca o valor … |
@@ -4454,7 +4456,6 @@ _nenhum item encontrado_
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
 | `src/test/cardsEconomiaEEngajamento.test.tsx` | 7 | SinalDeEngajamento · mostra pontuacao, tendencia e sugestoes do motor puro · nao renderiza lista vazia quando nao ha sugestao · SaudeDaEconomia … |
 | `src/test/celebracoesBannerDismissPersistente.test.tsx` | 7 | CelebrationsBanner - dismiss persistente · some apos o X e nao reaparece num novo mount (reload simulado) · volta a aparecer quando o registro persistido e de outro dia · CelebrationsBanner - resgate do premio … |
-| `src/test/coresDeTextoPorTema.test.ts` | 7 | cores de texto por tema (E065/E067 do PLANO-150) · laranja como texto passa 4,5:1 sobre card e muted nos dois temas · azul como texto passa 4,5:1 sobre card e muted nos dois temas · vermelho como texto passa 4,5:1 sobre card e muted nos dois temas … |
 | `src/test/escalaTipografica.test.ts` | 7 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · nao mistura caixa-alta, italico e peso black no card da loja (etapa 110) · missao diaria em texto normal, sem caixa-alta de maquina (etapa 110) … |
 | `src/test/executiveService.test.ts` | 7 | executiveService · getMetrics devolve o objeto da RPC · getMetrics propaga e registra erro · getMonthlyTrends devolve a lista e tolera data null … |
 | `src/test/feedAcoes93.test.ts` | 7 | Ações do feed alcançáveis no toque e no teclado (etapa 93) · o item do feed usa as reações persistidas, não botões decorativos · comentar abre os comentários da atividade, com a contagem real · não sobrou botão de curtir com estado local que não gravava nada … |
@@ -4488,7 +4489,6 @@ _nenhum item encontrado_
 | `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
 | `src/test/chunkComRetry.test.tsx` | 6 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
-| `src/test/containerUnicoA22.test.tsx` | 6 | container unico de pagina (A22) · declara a largura padrao num lugar so · renderiza o conteudo na largura padrao · aceita a largura de leitura e classes da tela … |
 | `src/test/destaqueNotificacao174.test.tsx` | 6 | etapa 174 - deep link de notificação com contexto · lê o parâmetro destacado · destaca a conquista apontada pela notificação · não destaca itens que não são o alvo … |
 | `src/test/destinoRedefinirSenha.test.tsx` | 6 | Destino depois da redefinição de senha (etapa 31) · quem está logado só é expulso de /reset-password quando não há token · link do e-mail de recuperação não expulsa para o dashboard (etapa 166) · helper aceita só destino interno e descarta URL externa … |
 | `src/test/dueloDesfazer.test.ts` | 6 | duelsService.restoreDuel · restaura quando o duelo ainda está recusado e dentro da janela · avisa que o duelo mudou quando o adversário já agiu, sem gravar nada · avisa que o duelo mudou quando a gravação não encontra mais o status esperado … |

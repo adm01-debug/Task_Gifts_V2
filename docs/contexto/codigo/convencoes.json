@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): conteudo das telas entra no container unico (PLANO-150 E078) (#1038)",
+   "feat(design): E074 - quatro cantos arredondados (#1034)",
    "feat(design): E077 - cabecalho de pagina 40% mais baixo (#1037)",
    "feat(design): E073 - margem lateral so no PageContainer e largura larga (#1033)",
-   "chore(design): marca no PLANO-150 as 39 etapas ja entregues (#1032)",
-   "fix(design): cria a cor semantica de informacao (E072) (#1031)",
-   "fix(design): menu lateral e cartao elevado ganham cor de verdade (E071) (#1027)"
+   "chore(design): marca no PLANO-150 as 39 etapas ja entregues (#1032)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

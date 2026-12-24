@@ -4436,7 +4436,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 232,
+   "linhas": 240,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -8103,7 +8103,7 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 296,
+   "linhas": 297,
    "dominio": "pages",
    "hooks_locais": [
     "useContadoresAdmin",
@@ -8512,7 +8512,7 @@
     "ClimateDiagnostics"
    ],
    "export_default": "ClimateDiagnostics",
-   "linhas": 349,
+   "linhas": 350,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartments",

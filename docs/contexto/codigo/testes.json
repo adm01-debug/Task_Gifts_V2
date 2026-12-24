@@ -1495,12 +1495,12 @@
   {
    "arquivo": "src/test/containerUnicoA22.test.tsx",
    "tipo": "unit",
-   "linhas": 67,
+   "linhas": 78,
    "testa": [
     "src/components/navigation/PageContainer.tsx",
     "src/lib/larguraDaPagina.ts"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "src/test/continuousEngagement.simulation.test.ts",
@@ -1577,9 +1577,9 @@
   {
    "arquivo": "src/test/coresDeTextoPorTema.test.ts",
    "tipo": "unit",
-   "linhas": 111,
+   "linhas": 121,
    "testa": [],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/test/coresSemanticas91.test.ts",

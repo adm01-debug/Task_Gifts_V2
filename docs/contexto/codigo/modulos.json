@@ -5980,7 +5980,7 @@
    "modulo": "components/navigation",
    "arquivos": 14,
    "testes": 0,
-   "linhas": 1181,
+   "linhas": 1189,
    "itens_menu": [],
    "telas": [
     "/*",
@@ -13656,7 +13656,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 28141,
+   "linhas": 28143,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
