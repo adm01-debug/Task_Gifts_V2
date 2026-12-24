@@ -3656,7 +3656,7 @@
     "LeagueCard"
    ],
    "export_default": null,
-   "linhas": 364,
+   "linhas": 361,
    "dominio": "components",
    "hooks_locais": [
     "useLeagues",

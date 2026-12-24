@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): E039-E040 placar e escada de divisoes inteiros e legiveis (#1002)",
    "fix(design): E038 detalhe da trilha nao passa da largura do celular (#1001)",
    "fix(design): E037 premios das casas do tabuleiro dentro da casa (#1000)",
    "fix(design): E036 detalhe do evento sem selo sobre o texto no celular (#999)",
-   "fix(design): E035 duelos nao vazam o card e botao Aceitar legivel (#998)",
-   "fix(design): E029 - contraste dos selos de desconto, estoque e raridade (#992)"
+   "fix(design): E035 duelos nao vazam o card e botao Aceitar legivel (#998)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
