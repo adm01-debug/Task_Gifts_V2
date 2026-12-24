@@ -115,7 +115,7 @@ export const PageShell = memo(function PageShell({
  
    const content = (
      <div className={cn("min-h-dvh", className)}>
-       {!isMobile && !hideHeader && <div ref={setaRef} aria-hidden="true" className="h-16" />}
+       {!isMobile && !hideHeader && <div ref={setaRef} aria-hidden="true" className="h-px" />}
        
        {isMobile && !hideHeader && (
         <MobileHeader
@@ -126,13 +126,13 @@ export const PageShell = memo(function PageShell({
         />
       )}
  
-         {!hideHeader && (
+        {!hideHeader && (
           <header
             data-fixo={!isMobile && compacto ? "true" : undefined}
             data-compacto={!isMobile && compacto ? "true" : undefined}
             style={!isMobile && compacto ? { position: "sticky", top: 0, zIndex: 20 } : undefined}
             className={cn(
-            "border-b border-border/30 shadow-xl shadow-black/5",
+            "border-b border-border/30",
             // No celular o MobileHeader ja e o unico elemento fixo do topo; o titulo rola com o conteudo.
             isMobile
               ? "py-4 mb-4"
@@ -140,8 +140,8 @@ export const PageShell = memo(function PageShell({
                   // `sticky` entra por estilo em runtime (o observador so roda no
                   // desktop): no celular o titulo continua rolando.
                   "bg-background/60 backdrop-blur-2xl duration-500 motion-reduce:transition-none",
-                  density === "compact" ? "mb-4" : "mb-8",
-                  compacto ? "py-2 shadow-lg" : density === "compact" ? "py-4" : "pt-8 pb-8",
+                  density === "compact" ? "mb-4" : "mb-6",
+                  compacto ? "py-2" : density === "compact" ? "py-4" : "py-4",
                 )
           )}>
             <PageContainer>
@@ -168,7 +168,7 @@ export const PageShell = memo(function PageShell({
                         <div
                           className={cn(
                             "bg-primary/10 text-primary shadow-glow-sm ring-1 ring-primary/30 backdrop-blur-md",
-                            isMobile ? "hidden" : density === "compact" ? "p-2 rounded-xl" : "p-3 rounded-2xl",
+                            isMobile ? "hidden" : density === "compact" ? "p-2 rounded-md" : "p-2 rounded-md",
                           )}
                         >
                           {icon}
@@ -180,7 +180,7 @@ export const PageShell = memo(function PageShell({
                       <h1
                         className={cn(
                           "font-bold tracking-tight text-foreground leading-tight",
-                          isMobile ? "sr-only" : compacto ? "text-xl truncate" : density === "compact" ? "text-2xl" : "text-3xl",
+                          isMobile ? "sr-only" : compacto ? "text-xl truncate" : density === "compact" ? "text-2xl" : "text-titulo",
                         )}
                       >
                         {title}
@@ -191,10 +191,10 @@ export const PageShell = memo(function PageShell({
                         className={cn(
                           "text-muted-foreground max-w-3xl font-medium",
                           isMobile
-                            ? "mt-0 line-clamp-2 text-sm leading-snug"
+                            ? "mt-0 line-clamp-2 text-corpo"
                             : density === "compact"
                               ? "mt-1 text-sm leading-snug"
-                              : "mt-3 text-lg leading-relaxed",
+                              : "mt-1 text-corpo",
                         )}
                       >
                         {subtitle}
