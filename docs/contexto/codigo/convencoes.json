@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (606)",
+   "co-localizado (*.test) (607)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): texto branco sobre o laranja no tema escuro (PLANO-150 E087) (#1048)",
    "fix(design): titulo de card desce para 16 px (PLANO-150 E084) (#1045)",
    "fix(design): tabela base mais densa e com cabecalho fixo (PLANO-150 E085) (#1046)",
    "fix(design): altura de botao 40/32 px no desktop e 44 px no toque (PLANO-150 E083) (#1044)",
-   "perf(design): so os pesos de fonte que a interface usa (PLANO-150 E081) (#1042)",
-   "feat(design): E076 - camadas de sobreposicao com nome (#1036)"
+   "perf(design): so os pesos de fonte que a interface usa (PLANO-150 E081) (#1042)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

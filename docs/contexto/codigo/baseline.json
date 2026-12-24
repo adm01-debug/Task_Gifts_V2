@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f66f5396af59dea4455774db222f08bb463a5b0d",
+  "commit": "a8901e54929f09b7cdbc366db5556d80d16788f0",
   "branch": "main",
-  "data_commit": "2026-12-24T09:25:53-03:00",
+  "data_commit": "2026-12-24T10:04:31-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a8901e5",
+    "data": "2026-12-24",
+    "assunto": "fix(design): texto branco sobre o laranja no tema escuro (PLANO-150 E087) (#1048)"
+   },
    {
     "sha": "f66f539",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "9671a7e",
     "data": "2026-12-24",
     "assunto": "fix(design): laranja e azul como texto passam a ter variante por tema (E065/E067) (#1026)"
-   },
-   {
-    "sha": "1418c66",
-    "data": "2026-12-24",
-    "assunto": "feat(design): cria os 7 papeis de texto como token e registra no tailwind-merge (#1024)"
    }
   ],
-  "arquivos_mudados_7d": 249,
+  "arquivos_mudados_7d": 258,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 142
+    "mudancas": 146
    },
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -164,15 +164,15 @@
     "mudancas": 29
    },
    {
+    "pasta": "src/components/mobile",
+    "mudancas": 27
+   },
+   {
     "pasta": "supabase/functions/zapp-mensagens-canal",
     "mudancas": 27
    },
    {
     "pasta": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 25
-   },
-   {
-    "pasta": "src/components/mobile",
     "mudancas": 25
    },
    {
@@ -188,7 +188,7 @@
     "mudancas": 24
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "src/components/shop",
     "mudancas": 21
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -246,15 +246,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/shop/RewardCard.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "tailwind.config.ts",
     "mudancas": 11
    },
    {
     "arquivo": "docs/estado/08-migrations.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 10
    },
    {
@@ -266,15 +266,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 8
    },
    {
     "arquivo": "src/components/LiveLeaderboard.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 8
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2435,
-  "arquivos_codigo": 1845,
-  "linhas_codigo": 326411,
+  "arquivos_total": 2436,
+  "arquivos_codigo": 1846,
+  "linhas_codigo": 326457,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 633,
+  "testes": 634,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 603,
-   "linhas": 75327
+   "arquivos": 604,
+   "linhas": 75373
   },
   "src/types": {
    "arquivos": 2,
