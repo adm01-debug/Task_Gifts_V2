@@ -110,7 +110,7 @@ export const LeagueCard = memo(function LeagueCard() {
             </div>
             <Skeleton variant="subtle" shape="pill" className="h-8 w-24" />
           </div>
-          <div className="flex items-center justify-between px-4 py-6 relative bg-muted/60 rounded-2xl border border-border">
+          <div className="flex gap-3 overflow-x-auto px-4 py-3 relative bg-muted/60 rounded-2xl border border-border">
             {[1, 2, 3, 4, 5].map(i => (
               <Skeleton key={i} variant="shimmer" shape="card" className="w-10 h-10 rounded-xl" />
             ))}
@@ -121,7 +121,7 @@ export const LeagueCard = memo(function LeagueCard() {
             <Skeleton variant="glow" className="h-20 rounded-3xl" />
             <Skeleton variant="glow" className="h-20 rounded-3xl" />
           </div>
-          <div className="space-y-3 p-4 bg-black/20 rounded-[2.5rem]">
+          <div className="space-y-3 p-4 bg-muted/40 rounded-[2.5rem]">
             <Skeleton variant="shimmer" className="h-4 w-1/2 mb-4" />
             {[1, 2, 3].map(i => (
               <div key={i} className="flex items-center gap-4 p-4">
@@ -142,7 +142,7 @@ export const LeagueCard = memo(function LeagueCard() {
       <Card className="border-none bg-card/50 backdrop-blur-xl ring-1 ring-border">
         <CardContent className="p-12 text-center">
           <div className="w-20 h-20 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-6">
-            <Trophy className="h-10 w-10 text-muted-foreground opacity-50" />
+            <Trophy className="h-10 w-10 text-muted-foreground" />
           </div>
           <h3 className="text-xl font-black uppercase tracking-tight mb-2">Sem divisão</h3>
           <p className="text-muted-foreground text-sm max-w-xs mx-auto">
@@ -171,8 +171,8 @@ export const LeagueCard = memo(function LeagueCard() {
       />
       
       <CardHeader className="pb-4 relative z-10">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
+          <div className="flex min-w-0 items-center gap-4">
             <motion.div 
               whileHover={{ scale: 1.1, rotate: 5 }}
               className="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl shadow-glow ring-2 ring-border"
@@ -212,14 +212,14 @@ export const LeagueCard = memo(function LeagueCard() {
           </div>
         </div>
         
-        <div className="flex items-center justify-between px-4 py-6 relative bg-muted/60 rounded-2xl border border-border shadow-inner">
+        <div className="flex gap-3 overflow-x-auto px-4 py-3 relative bg-muted/60 rounded-2xl border border-border shadow-inner">
           <div className="absolute top-1/2 left-8 right-8 h-[2px] bg-muted -translate-y-1/2 z-0" />
           {leagues.map((league, idx) => {
             const isPast = idx < leagues.findIndex(l => l.id === myLeague.league_id);
             const isCurrent = league.id === myLeague.league_id;
             
             return (
-              <div key={league.id} className="relative z-10 group cursor-help">
+              <div key={league.id} className="relative z-10 shrink-0 group cursor-help">
                 <motion.div 
                   whileHover={{ scale: 1.3, rotate: 10 }}
                   className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg transition-all shadow-xl ${
@@ -297,7 +297,7 @@ export const LeagueCard = memo(function LeagueCard() {
           </div>
         </div>
 
-        <div className="bg-black/20 backdrop-blur-md rounded-[2.5rem] p-3 border border-border relative z-10">
+        <div className="bg-muted/40 backdrop-blur-md rounded-[2.5rem] p-3 border border-border relative z-10">
           <div className="px-6 py-4 flex items-center justify-between border-b border-border mb-3">
             <span className="text-caption font-black uppercase tracking-[0.3em] text-primary flex items-center gap-3">
               <Trophy className="w-4 h-4" /> Global operatives
@@ -308,7 +308,7 @@ export const LeagueCard = memo(function LeagueCard() {
             </div>
           </div>
           
-          <ScrollArea className="h-[280px] px-3">
+          <ScrollArea className="h-[420px] px-1 [&>[data-radix-scroll-area-viewport]>div]:!block">
             <div className="space-y-1 pb-2">
               {leaderboard.slice(0, 15).map((u, index) => {
                 const position = index + 1;
@@ -321,7 +321,7 @@ export const LeagueCard = memo(function LeagueCard() {
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.03 }}
-                    className={`flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 ${
+                    className={`flex items-center gap-3 p-2 rounded-2xl transition-all duration-300 ${
                       isCurrentUser ? 'bg-primary/25 ring-2 ring-primary/50 shadow-glow mx-1' : 'hover:bg-muted/60 border border-transparent hover:border-border'
                     }`}
                   >
@@ -336,14 +336,14 @@ export const LeagueCard = memo(function LeagueCard() {
                         {typedUser.profile?.display_name?.charAt(0) || '?'}
                       </AvatarFallback>
                     </Avatar>
-                    <span className={`flex-1 truncate text-sm tracking-tight ${isCurrentUser ? 'font-black uppercase' : 'font-bold'}`}>
+                    <span title={typedUser.profile?.display_name || 'Usuário'} className={`min-w-0 flex-1 truncate text-sm tracking-tight ${isCurrentUser ? 'font-black uppercase' : 'font-bold'}`}>
                       {typedUser.profile?.display_name || 'Usuário'}
                     </span>
-                    <div className="flex flex-col items-end">
+                    <div className="flex shrink-0 flex-col items-end">
                       <span className={`text-sm font-black italic ${isCurrentUser ? 'text-primary' : 'text-foreground'}`}>
                         {formatNumber(u.weekly_xp)}
                       </span>
-                      <span className="text-caption uppercase font-black text-muted-foreground opacity-50 tracking-tighter">XP</span>
+                      <span className="text-caption uppercase font-black text-muted-foreground tracking-tighter">XP</span>
                     </div>
                   </motion.div>
                 );
@@ -354,9 +354,6 @@ export const LeagueCard = memo(function LeagueCard() {
       </CardContent>
       
       <div className="p-4 bg-muted/60 border-t border-border text-center">
-        <div className="text-caption font-black text-primary/40 tracking-[0.4em] uppercase">
-          Victory is the only acceptable outcome
-        </div>
       </div>
     </Card>
   );
