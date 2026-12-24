@@ -4429,7 +4429,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -8386,7 +8386,7 @@
     "BossBattlePage"
    ],
    "export_default": "BossBattlePage",
-   "linhas": 315,
+   "linhas": 381,
    "dominio": "pages",
    "hooks_locais": [
     "useBossBattles",
@@ -8699,7 +8699,7 @@
     "DepartmentWarPage"
    ],
    "export_default": "DepartmentWarPage",
-   "linhas": 458,
+   "linhas": 525,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartmentWarBoard",

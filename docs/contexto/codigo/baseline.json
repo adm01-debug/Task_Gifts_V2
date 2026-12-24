@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c83355fe398ff2bef7b49c150eb2aaa1630ca968",
+  "commit": "745bf350ced2875ecbb947b32bc6bd400cadcd5a",
   "branch": "main",
-  "data_commit": "2026-12-24T19:41:43-03:00",
+  "data_commit": "2026-12-24T20:38:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "745bf35",
+    "data": "2026-12-24",
+    "assunto": "fix(design): placar da guerra e batalha do chefão sobem para o topo (#1076)"
+   },
    {
     "sha": "c83355f",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "f27d363",
     "data": "2026-12-24",
     "assunto": "refactor(design): selo de estado usa a variante do Badge, nao cor na mao (PLANO-150 E086) (#1047)"
-   },
-   {
-    "sha": "d73a10d",
-    "data": "2026-12-24",
-    "assunto": "fix(test): espera a lista do cmdk voltar antes de clicar na busca global (#1051)"
    }
   ],
-  "arquivos_mudados_7d": 375,
+  "arquivos_mudados_7d": 378,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2463,
-  "arquivos_codigo": 1873,
-  "linhas_codigo": 327951,
+  "arquivos_total": 2464,
+  "arquivos_codigo": 1874,
+  "linhas_codigo": 328141,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 660,
+  "testes": 661,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28288
+   "linhas": 28421
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 630,
-   "linhas": 76711
+   "arquivos": 631,
+   "linhas": 76768
   },
   "src/types": {
    "arquivos": 2,
@@ -579,7 +579,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 5,
-  "arquivos_acima_500_linhas": 43
+  "arquivos_acima_500_linhas": 44
  },
  "todos": [
   {

@@ -5302,6 +5302,7 @@
    "src/components/boss/BossExecutiveSummaryCard.tsx",
    "src/components/boss/BossHistoryCard.tsx",
    "src/components/boss/BossWinRateGoalsCard.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -5546,6 +5547,7 @@
   "src/pages/DepartmentWarPage.tsx": [
    "src/components/SEOHead.tsx",
    "src/components/SectionErrorBoundary.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c83355fe39` · branch `main` · 2026-12-24 22:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `745bf350ce` · branch `main` · 2026-12-24 23:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3150,7 +3150,7 @@ _nenhum item encontrado_
 | `transition={{ delay: idx * 0.04 }}` | `src/pages/CampaignHistory.tsx` |
 | `// Aposta inicial sugerida: 25% do teto (ou o mínimo possível).` | `src/pages/DailyWagerPage.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/DailyWagerPage.tsx` |
-| `transition={{ delay: Math.min(index * 0.04, 0.4) }}` | `src/pages/DepartmentWarPage.tsx` |
+| `delay: Math.min(index * 0.04, 0.4),` | `src/pages/DepartmentWarPage.tsx` |
 | `Queima do orçamento de erros vs SLO. Alertas em 50% / 75% / 90%.` | `src/pages/ErrorBudget.tsx` |
 | `const departmentChartData = departments?.map(d => ({ name: d.name, score: d.score \|\| Math.round(d.avgLevel * 10 + d.punctualityRate * 0.5), employees: d.employe …` | `src/pages/ExecutiveDashboard.tsx` |
 | `// - Countable/duration metrics (lowerIsBetter): relative regression ≥ 30%.` | `src/pages/ExecutiveMonthlyReport.tsx` |
@@ -4198,7 +4198,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6282 testes em 643 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6290 testes em 644 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4436,6 +4436,7 @@ _nenhum item encontrado_
 | `src/test/exportReports.test.ts` | 8 | exportReports · gera CSV com cabeçalho, título das seções e colunas declaradas · formata percentual e marca valores ausentes com - · infere colunas da primeira linha quando não declaradas … |
 | `src/test/formTelemetry195.test.tsx` | 8 | useFormTelemetry (etapa 195) · digitar sem enviar e desmontar gera um form_abandon com o ultimo campo · submit ok gera form_submit_ok e nenhum abandon · erro de validacao registra o nome do campo, nunca o valor … |
 | `src/test/goalsService.test.ts` | 8 | goalsService.recalculateGoalProgress · média ponderada dos resultados-chave vira o percentual da meta · marca a meta como concluída ao chegar a 100% · não passa de 100% quando o resultado-chave estoura a meta … |
+| `src/test/guerraChefao114.test.ts` | 8 | E114 — guerra e chefão no topo · as duas páginas usam o contêiner de largura cheia · as métricas cabem em duas colunas no celular · os números das métricas usam o token de bloco … |
 | `src/test/loggingRedacao.test.ts` | 8 | logger: redação de PII e envio ao Sentry · não guarda e-mail, senha nem token no buffer em memória · reporta o erro ao Sentry com o contexto como tag · envolve mensagem sem Error num Error, para o Sentry ter stack … |
 | `src/test/lojaDialogoResgateClaro.test.tsx` | 8 | diálogo de confirmação de resgate · diz quantas moedas serão gastas e o saldo que sobra · não usa jargão nem texto de 10px · botões falam Cancelar e Confirmar resgate … |
 | `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
@@ -4501,8 +4502,7 @@ _nenhum item encontrado_
 | `src/test/chunkComRetry.test.tsx` | 6 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
 | `src/test/destaqueNotificacao174.test.tsx` | 6 | etapa 174 - deep link de notificação com contexto · lê o parâmetro destacado · destaca a conquista apontada pela notificação · não destaca itens que não são o alvo … |
 | `src/test/destinoRedefinirSenha.test.tsx` | 6 | Destino depois da redefinição de senha (etapa 31) · quem está logado só é expulso de /reset-password quando não há token · link do e-mail de recuperação não expulsa para o dashboard (etapa 166) · helper aceita só destino interno e descarta URL externa … |
-| `src/test/dueloDesfazer.test.ts` | 6 | duelsService.restoreDuel · restaura quando o duelo ainda está recusado e dentro da janela · avisa que o duelo mudou quando o adversário já agiu, sem gravar nada · avisa que o duelo mudou quando a gravação não encontra mais o status esperado … |
-| … +343 linhas — lista completa em `context.json` | | |
+| … +344 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
