@@ -155,7 +155,7 @@ export default function LearningTrails() {
                     initial={{ opacity: 0, y: 20 }} 
                     animate={{ opacity: 1, y: 0 }} 
                     transition={{ delay: 0.2 }} 
-                    className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-card/30 backdrop-blur-md border border-border/50"
+                    className="flex flex-wrap items-center gap-3 p-4 rounded-2xl bg-card/30 backdrop-blur-md border border-border/50"
                   >
                     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full sm:w-auto">
                       <TabsList className="bg-muted/50 p-1.5 rounded-xl border border-border/50 h-auto flex flex-wrap sm:flex-nowrap">
@@ -202,7 +202,7 @@ export default function LearningTrails() {
                         initial={{ opacity: 0 }} 
                         animate={{ opacity: 1 }} 
                         exit={{ opacity: 0 }} 
-                        className="grid gap-6 sm:grid-cols-2"
+                        className="grid grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:min-w-0"
                         data-tour="trails-grid"
                       >
                         {filteredTrails.map((trail, index) => {
