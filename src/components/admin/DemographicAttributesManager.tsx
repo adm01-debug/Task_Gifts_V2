@@ -319,7 +319,7 @@ export function DemographicAttributesManager({ podeEditar }: { podeEditar: boole
           {atributos.map((atributo, indice) => (
             <Card key={atributo.id} className="border-border/50">
               <CardContent className="flex flex-wrap items-center gap-3 p-4">
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="truncate font-medium">{atributo.name}</span>
                     <Badge variant="secondary">{rotuloTipo(atributo.attribute_type)}</Badge>
@@ -340,7 +340,7 @@ export function DemographicAttributesManager({ podeEditar }: { podeEditar: boole
                 </div>
 
                 {podeEditar && (
-                  <div className="flex items-center gap-1">
+                  <div className="ml-auto flex shrink-0 items-center gap-1">
                     <Button
                       type="button"
                       variant="ghost"

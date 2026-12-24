@@ -40,6 +40,27 @@ describe("escala tipografica", () => {
     expect(missoes).not.toMatch(/DAILY_OBJECTIVES_ACTIVE|_REMAINING|Sync Status|COMPLETED/);
   });
 
+  it("declara os 7 papeis de texto como token (E063 do PLANO-150)", () => {
+    const config = fs.readFileSync(path.join(RAIZ, "tailwind.config.ts"), "utf-8");
+    // tamanho / entrelinha / peso, conforme a secao 2 do PADRAO
+    expect(config).toMatch(/titulo:\s*\["1\.5rem",\s*\{\s*lineHeight:\s*"2rem",\s*fontWeight:\s*"700"/);
+    expect(config).toMatch(/secao:\s*\["1\.125rem",\s*\{\s*lineHeight:\s*"1\.5rem",\s*fontWeight:\s*"600"/);
+    expect(config).toMatch(/bloco:\s*\["1rem",\s*\{\s*lineHeight:\s*"1\.5rem",\s*fontWeight:\s*"600"/);
+    expect(config).toMatch(/corpo:\s*\["0\.875rem",\s*\{\s*lineHeight:\s*"1\.25rem"/);
+    expect(config).toMatch(/metrica:\s*\["1\.75rem",\s*\{\s*lineHeight:\s*"2rem",\s*fontWeight:\s*"700"/);
+    expect(config).toMatch(/leitura:\s*\["1rem",\s*\{\s*lineHeight:\s*"1\.625rem"/);
+    expect(config).toMatch(/vitrine:\s*\["2\.25rem",\s*\{\s*lineHeight:\s*"2\.5rem",\s*fontWeight:\s*"700"/);
+  });
+
+  it("cn nao descarta a cor quando um papel de texto vem antes", async () => {
+    const { cn } = await import("@/lib/utils");
+    // Sem registrar o papel no tailwind-merge, `text-corpo` e `text-primary`
+    // seriam lidos como dois tamanhos de texto e a cor sumiria.
+    for (const papel of ["titulo", "secao", "bloco", "corpo", "metrica", "leitura", "vitrine"]) {
+      expect(cn(`text-${papel}`, "text-primary")).toBe(`text-${papel} text-primary`);
+    }
+  });
+
   it("declara os tokens text-caption e text-label em rem", () => {
     const config = fs.readFileSync(path.join(RAIZ, "tailwind.config.ts"), "utf-8");
     expect(config).toMatch(/caption:\s*\[\s*"0\.75rem"/);

@@ -8,7 +8,22 @@ import { extendTailwindMerge } from "tailwind-merge";
  * Etapa 87.
  */
 const twMerge = extendTailwindMerge({
-  extend: { theme: { text: ["caption", "label"] } },
+  extend: {
+    theme: {
+      text: [
+        "caption",
+        "label",
+        // Papeis de texto (etapa E063 do PLANO-150)
+        "titulo",
+        "secao",
+        "bloco",
+        "corpo",
+        "metrica",
+        "leitura",
+        "vitrine",
+      ],
+    },
+  },
 });
 
 export function cn(...inputs: ClassValue[]) {
