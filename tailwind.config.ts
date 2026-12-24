@@ -262,6 +262,14 @@ export default {
       },
       // Escala tipografica em rem (etapa 87): cresce junto com .font-large/.font-larger.
       fontSize: {
+        // Papeis de texto (etapa E063 do PLANO-150) — secao 2 do PADRAO.
+        titulo: ["1.5rem", { lineHeight: "2rem", fontWeight: "700" }],
+        secao: ["1.125rem", { lineHeight: "1.5rem", fontWeight: "600" }],
+        bloco: ["1rem", { lineHeight: "1.5rem", fontWeight: "600" }],
+        corpo: ["0.875rem", { lineHeight: "1.25rem" }],
+        metrica: ["1.75rem", { lineHeight: "2rem", fontWeight: "700" }],
+        leitura: ["1rem", { lineHeight: "1.625rem" }],
+        vitrine: ["2.25rem", { lineHeight: "2.5rem", fontWeight: "700" }],
         caption: ["0.75rem", { lineHeight: "1.125rem" }],
         label: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.05em" }],
         // Piso legivel de micro-rotulo: cresce junto com o ajuste de fonte
@@ -275,7 +283,7 @@ export default {
       },
       // E065/E066/E067 do PLANO-150: quando laranja, vermelho e azul sao TEXTO,
       // usam a variante -text, mais clara no tema escuro. Fundo, borda e
-      // gradiente continuam lendo --primary/--destructive/--secondary.
+      // gradiente continuam lendo --primary/--destructive/--secondary de colors.
       textColor: {
         primary: "hsl(var(--primary-text))",
         secondary: "hsl(var(--secondary-text))",
