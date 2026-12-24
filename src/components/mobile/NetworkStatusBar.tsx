@@ -39,9 +39,9 @@ export const NetworkStatusBar = memo(function NetworkStatusBar({
           exit={{ opacity: 0, y: position === "top" ? -20 : 20 }}
           className={cn(
             "fixed top-0 left-0 right-0 flex justify-center pointer-events-none",
-            // Abaixo da faixa offline (z-[100]): as duas ficam no topo e hoje a
+            // Abaixo da faixa offline (z-toast): as duas ficam no topo e hoje a
             // pilula cobria o texto do aviso.
-            "z-[95]",
+            "z-toast",
             position === "top" ? "top-0 pt-safe-top" : "bottom-0 pb-safe-bottom",
             className
           )}
