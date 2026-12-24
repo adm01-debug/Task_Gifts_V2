@@ -177,7 +177,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
         <motion.div
           animate={{ opacity: [0.6, 1, 0.6] }}
           transition={{ duration: 1.5, repeat: Infinity }}
-          className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-success/10 border border-success/40 text-success text-caption font-semibold uppercase tracking-[0.25em] shadow-[0_0_15px_rgba(16,185,129,0.1)]"
+          className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-success/10 border border-success/40 text-success text-caption font-semibold uppercase tracking-wider shadow-[0_0_15px_rgba(16,185,129,0.1)]"
         >
           <span className="w-2 h-2 rounded-full bg-success/10 shadow-[0_0_10px_#10b981]" />
           Realtime
@@ -222,12 +222,12 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     </motion.div>
                   </div>
                   <div className="text-center space-y-1 mb-4">
-                    <p className={`font-semibold uppercase tracking-tighter text-sm truncate max-w-[90px] ${player.isCurrentUser ? 'text-primary' : ''}`}>
+                    <p className={`font-semibold uppercase tracking-wider text-sm truncate max-w-[90px] ${player.isCurrentUser ? 'text-primary' : ''}`}>
                       {player.isCurrentUser ? "Operative" : player.name}
                     </p>
                     <div className="flex items-center justify-center gap-1">
                       <Zap className="w-3 h-3 text-warning-strong fill-warning" />
-                      <p className="text-xs font-semibold italic tracking-tighter">{formatNumber(player.xp)}</p>
+                      <p className="text-xs font-semibold italic tracking-wider">{formatNumber(player.xp)}</p>
                     </div>
                   </div>
                   
@@ -267,7 +267,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               player.isCurrentUser ? "bg-primary/15 border-l-4 border-primary" : ""
             }`}
           >
-            <span className="w-8 shrink-0 text-center font-bold italic tracking-tighter text-muted-foreground group-hover:text-primary">
+            <span className="w-8 shrink-0 text-center font-bold italic tracking-wide text-muted-foreground group-hover:text-primary">
               #{player.rank}
             </span>
             <div className={`w-12 h-12 shrink-0 rounded-2xl bg-muted border border-border flex items-center justify-center font-semibold text-sm shadow-lg ${              player.isCurrentUser ? "ring-2 ring-primary bg-primary/20" : ""
@@ -275,7 +275,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               {player.avatar}
             </div>
             <div className="flex-1 min-w-0">
-              <p className={`font-semibold uppercase tracking-tighter text-sm truncate ${player.isCurrentUser ? 'text-primary' : ''}`}>
+              <p className={`font-semibold uppercase tracking-wider text-sm truncate ${player.isCurrentUser ? 'text-primary' : ''}`}>
                 {player.isCurrentUser ? "You" : player.name}
               </p>
               <div className="flex items-center gap-2">
@@ -285,7 +285,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
             <div className="text-right">
               <div className="flex items-center justify-end gap-1.5 mb-1">
                 <Zap className="w-3.5 h-3.5 text-warning-strong fill-warning shadow-glow-sm" />
-                <p className="font-semibold italic tracking-tighter text-sm text-foreground">{formatNumber(player.xp)}</p>
+                <p className="font-semibold italic tracking-wider text-sm text-foreground">{formatNumber(player.xp)}</p>
               </div>
               <div className="flex items-center justify-end gap-2">
                 <div className="px-2 py-0.5 rounded-full bg-muted border border-border flex items-center gap-1.5">
@@ -305,7 +305,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
           whileHover={{ scale: 1.02, boxShadow: "0 0 24px rgba(var(--primary-rgb), 0.45)" }}
           whileTap={{ scale: 0.98 }}
           onClick={handleViewRanking}
-          className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-caption font-semibold uppercase tracking-[0.4em] text-primary transition-all duration-300 shadow-glow-sm"
+          className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-caption font-semibold uppercase tracking-wider text-primary transition-all duration-300 shadow-glow-sm"
         >
           Access Full Archives
         </motion.button>

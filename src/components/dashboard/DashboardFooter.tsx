@@ -40,7 +40,7 @@ export const DashboardFooter = memo(function DashboardFooter() {
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2">
             <Activity className={cn("w-3.5 h-3.5", online ? "text-success animate-pulse" : "text-destructive")} />
-            <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">
+            <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">
               {online ? "Conectado" : "Sem conexao"}
             </span>
           </div>
@@ -50,7 +50,7 @@ export const DashboardFooter = memo(function DashboardFooter() {
         <motion.p 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="text-caption font-bold text-muted-foreground tracking-[0.3em] uppercase hidden lg:block"
+          className="text-caption font-bold text-muted-foreground tracking-wider uppercase hidden lg:block"
         >
           Operando em <span className="text-primary">Modo elite</span> • Rumo ao 10/10
         </motion.p>
@@ -59,11 +59,11 @@ export const DashboardFooter = memo(function DashboardFooter() {
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2 group cursor-help">
             <Cpu className="w-3.5 h-3.5 text-accent transition-transform group-hover:rotate-45" />
-            <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">Versao {versao}</span>
+            <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Versao {versao}</span>
           </div>
           <div className="flex items-center gap-3 px-3 py-1 bg-primary/5 rounded-lg border border-primary/20">
             <Clock className="w-3.5 h-3.5 text-primary" />
-            <span className="text-caption font-semibold tracking-tighter text-primary font-mono tabular-nums">
+            <span className="text-caption font-semibold tracking-wider text-primary font-mono tabular-nums">
               {formattedTime}
             </span>
           </div>

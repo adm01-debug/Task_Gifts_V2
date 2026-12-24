@@ -110,7 +110,7 @@ export function ProfileAvatarSection({
               </div>
               Laboratório de avatar
             </h3>
-            <p className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground mt-1">Configuração de identidade visual tática</p>
+            <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground mt-1">Configuração de identidade visual tática</p>
           </div>
           <Button
             onClick={openCustomizer}
@@ -165,8 +165,8 @@ export function ProfileAvatarSection({
             <div className="space-y-3">
               <div className="flex justify-between items-end">
                 <div className="flex flex-col">
-                  <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground mb-1">Domínio de coleção</span>
-                  <span className="text-2xl font-bold italic tracking-tighter text-foreground">{collectionPercent}% Sincronizado</span>
+                  <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground mb-1">Domínio de coleção</span>
+                  <span className="text-2xl font-bold italic tracking-wide text-foreground">{collectionPercent}% Sincronizado</span>
                 </div>
                 <div className="text-right">
                   <span className="text-sm font-bold text-primary">{ownedItems}</span>
@@ -198,7 +198,7 @@ export function ProfileAvatarSection({
                     <Crown className="w-5 h-5 text-warning-strong" />
                   </div>
                   <div>
-                    <p className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">Lendários</p>
+                    <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Lendários</p>
                     <p className="text-lg font-bold italic text-warning-strong">{legendaryOwned}</p>
                   </div>
                 </div>
@@ -210,7 +210,7 @@ export function ProfileAvatarSection({
                     <Sparkles className="w-5 h-5 text-purple-500" />
                   </div>
                   <div>
-                    <p className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">Épicos</p>
+                    <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Épicos</p>
                     <p className="text-lg font-bold italic text-purple-500">{epicOwned}</p>
                   </div>
                 </div>
@@ -230,7 +230,7 @@ export function ProfileAvatarSection({
       {/* Categories Grid with Improved Hover Effects */}
       <div className="p-8">
         <div className="flex items-center justify-between mb-6">
-          <h4 className="text-caption font-semibold uppercase tracking-[0.3em] text-muted-foreground">Módulos de customização</h4>
+          <h4 className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Módulos de customização</h4>
           <div className="flex gap-1">
             {[1, 2, 3].map(i => <div key={i} className="w-1 h-1 rounded-full bg-primary/40" />)}
           </div>
@@ -262,8 +262,8 @@ export function ProfileAvatarSection({
       {/* Footer Unlocks with Modern Cards */}
       <div className="p-8 border-t border-white/5 bg-white/5">
         <div className="flex items-center justify-between mb-6">
-          <h4 className="text-caption font-semibold uppercase tracking-[0.3em] text-muted-foreground">Próximos alvos de desbloqueio</h4>
-          <Button variant="ghost" size="sm" className="text-caption font-semibold uppercase tracking-widest hover:bg-white/5" onClick={openCustomizer}>
+          <h4 className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Próximos alvos de desbloqueio</h4>
+          <Button variant="ghost" size="sm" className="text-caption font-semibold uppercase tracking-wider hover:bg-white/5" onClick={openCustomizer}>
             Ver roadmap <ChevronRight className="w-3 h-3 ml-1" />
           </Button>
         </div>
@@ -299,10 +299,10 @@ export function ProfileAvatarSection({
                 </div>
                 
                 <div className="text-left">
-                  <p className="text-sm font-semibold italic uppercase tracking-tighter leading-none mb-1 group-hover/item:text-primary transition-colors">
+                  <p className="text-sm font-semibold italic uppercase tracking-wider leading-none mb-1 group-hover/item:text-primary transition-colors">
                     {item.name}
                   </p>
-                  <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest leading-tight">
+                  <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider leading-tight">
                     {item.unlockReason}
                   </p>
                 </div>
@@ -312,7 +312,7 @@ export function ProfileAvatarSection({
           {(!items || items.filter(i => !i.owned && i.canUnlock).length === 0) && (
             <div className="col-span-full py-4 flex flex-col items-center justify-center text-center opacity-40">
               <Target className="w-6 h-6 mb-2" />
-              <p className="text-xs font-semibold uppercase tracking-[0.2em]">Sincronização máxima atingida</p>
+              <p className="text-xs font-semibold uppercase tracking-wider">Sincronização máxima atingida</p>
             </div>
           )}
         </div>
