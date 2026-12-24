@@ -21,6 +21,7 @@ import {
   wagerReasonMessage,
 } from "@/lib/dailyWager";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/format";
 
 const DIFFICULTY_LABEL: Record<string, string> = {
   easy: "Fácil",
@@ -59,6 +60,11 @@ export default function DailyWagerPage() {
   }, [question, entry, balance, presets]);
 
   const alreadyPlayed = !!entry;
+  const motivoBloqueio = !optionId
+    ? "Escolha uma resposta para apostar"
+    : preview.stake <= 0
+      ? "A aposta precisa ser de pelo menos 1 moeda"
+      : "Confirme a aposta abaixo";
   const canSubmit =
     !!question && !alreadyPlayed && !!optionId && preview.stake > 0 && !submitMutation.isPending;
 
@@ -133,7 +139,7 @@ export default function DailyWagerPage() {
                   </Badge>
                   <Badge variant="neutral">
                     <TrendingUp className="h-3 w-3 mr-1" />
-                    {question.multiplier.toFixed(2)}x
+                    {question.multiplier.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}x
                   </Badge>
                 </div>
                 <CardTitle className="text-xl leading-snug break-words">{question.question}</CardTitle>
@@ -186,15 +192,15 @@ export default function DailyWagerPage() {
                       )}
                     >
                       {entry.isCorrect
-                        ? `Você acertou e ganhou ${entry.coinsDelta} moedas!`
-                        : `Você errou e perdeu ${Math.abs(entry.coinsDelta)} moedas.`}
+                        ? `Você acertou e ganhou ${formatNumber(entry.coinsDelta)} moedas!`
+                        : `Você errou e perdeu ${formatNumber(Math.abs(entry.coinsDelta))} moedas.`}
                     </p>
                     {question.explanation && (
                       <p className="text-sm text-muted-foreground">{question.explanation}</p>
                     )}
                     <p className="text-xs text-muted-foreground">
-                      Nova pergunta amanhã. Aposta de hoje: {entry.stakeCoins} moedas ·{" "}
-                      {entry.multiplier.toFixed(2)}x
+                      Nova pergunta amanhã. Aposta de hoje: {formatNumber(entry.stakeCoins)} moedas ·{" "}
+                      {entry.multiplier.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}x
                     </p>
                   </div>
                 ) : (
@@ -221,7 +227,7 @@ export default function DailyWagerPage() {
                           variant={preview.stake === value ? "default" : "outline"}
                           onClick={() => setStake(value)}
                         >
-                          {value}
+                          {formatNumber(value)}
                         </Button>
                       ))}
                     </div>
@@ -234,17 +240,22 @@ export default function DailyWagerPage() {
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div className="rounded-lg border border-success/30 bg-success/5 p-3">
                           <p className="text-xs text-muted-foreground">Se acertar</p>
-                          <p className="text-lg font-bold text-success">+{preview.gain} moedas</p>
+                          <p className="text-lg font-bold text-success">+{formatNumber(preview.gain)} moedas</p>
                         </div>
                         <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-3">
                           <p className="text-xs text-muted-foreground">Se errar</p>
                           <p className="text-lg font-bold text-destructive">
-                            -{preview.loss} moedas
+                            -{formatNumber(preview.loss)} moedas
                           </p>
                         </div>
                       </div>
                     )}
 
+                    {!canSubmit && !alreadyPlayed && !submitMutation.isPending && (
+                      <p className="text-caption text-muted-foreground text-center">
+                        {motivoBloqueio}
+                      </p>
+                    )}
                     <Button
                       className="w-full"
                       disabled={!canSubmit}
@@ -271,9 +282,9 @@ export default function DailyWagerPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-foreground">{balance}</p>
+              <p className="text-secao tabular-nums">{formatNumber(balance)}</p>
               <p className="text-xs text-muted-foreground">
-                Limite por aposta: {question ? question.maxStake : 0} moedas
+                Limite por aposta: {formatNumber(question ? question.maxStake : 0)} moedas
               </p>
             </CardContent>
           </Card>
@@ -299,7 +310,7 @@ export default function DailyWagerPage() {
                           {row.wager_questions?.question ?? "Pergunta removida"}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          Aposta: {row.stake_coins} moedas
+                          Aposta: {formatNumber(row.stake_coins)} moedas
                         </p>
                       </div>
                       <span
