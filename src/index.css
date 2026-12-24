@@ -107,6 +107,9 @@
     --background: 40 20% 97%;    --foreground: 225 35% 10%;
     --card: 0 0% 100%;
     --card-foreground: 225 35% 8%;
+    /* E071 do PLANO-150: o cartao "elevated" usa --elevated, que nunca existia. */
+    --elevated: 0 0% 100%;
+    --elevated-hover: 40 20% 97%;
     --popover: 0 0% 100%;
     --popover-foreground: 225 35% 8%;
     /* 34%: branco por cima dá 5,88:1, como texto sobre o fundo claro/card
