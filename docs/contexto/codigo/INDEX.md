@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6b395dd1752ab0dfd03a635d406ff0803668e484` (2026-12-24T03:18:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b9f5773616e3cc127853ab346a9e33ad6fde1936` (2026-12-24T05:38:06-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2433 |
 | arquivos_codigo | 1843 |
-| linhas_codigo | 326217 |
+| linhas_codigo | 326215 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,19 +312,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16223 nós · 41429 arestas · 1179 comunidades · grafo do commit `6b395dd1`
+- 16223 nós · 41429 arestas · 1179 comunidades · grafo do commit `b9f57736`
 - comunidades maiores: lucide-react (405), Button (343), skeleton.tsx (246), vitest (208), react (206), cn (171), client.ts (155), @testing-library/react (151), trackEventos.ts (138), useAuth (135), ManagerDashboard.tsx (131), mobile/index.ts (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (47)
-- docs/pendencias/_ordem.md (34)
+- docs/pendencias/_ordem.md (33)
 - docs/estado/09-validacao-e-errata.md (26)
 - docs/estado/03-hooks-services-lib.md (22)
 - supabase/functions/zapp-mensagens/index.ts (18)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
-- src/integrations/supabase/types.ts (17)
+- src/integrations/supabase/types.ts (16)
 - scripts/db-audit/migration-pendentes.json (14)
 - docs/estado/06-integracoes.md (12)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (12)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `b9f5773` fix(design): selos de estado do quiz, dos pedidos e das promocoes ficam legiveis (#1018)
 - 2026-12-24 `6b395dd` fix(design): E053 seletores de periodo largos o bastante para nao cortar o valor (#1013)
 - 2026-12-24 `3606923` fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1025)
 - 2026-12-24 `15ae324` fix(design): declara XP, moedas, sequencia, prata e bronze (E069/E070) (#1030)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `03cd459` fix(design): corrige contadores e cabecalho da Central de seguranca (#1014)
 - 2026-12-23 `3fa434b` fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1012)
 - 2026-12-23 `c388278` fix(design): E050-E051 abas do painel do gestor e selos dos logs de auditoria (#1011)
-- 2026-12-23 `f6f909d` fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1010)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -6035,7 +6035,7 @@
     "PromotionsManager"
    ],
    "export_default": null,
-   "linhas": 223,
+   "linhas": 222,
    "dominio": "components/shop-admin",
    "hooks_locais": [
     "useAdminPromotions",
@@ -9386,7 +9386,7 @@
     "QuizAdmin"
    ],
    "export_default": "QuizAdmin",
-   "linhas": 176,
+   "linhas": 175,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateQuizQuestion",

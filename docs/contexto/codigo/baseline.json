@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6b395dd1752ab0dfd03a635d406ff0803668e484",
+  "commit": "b9f5773616e3cc127853ab346a9e33ad6fde1936",
   "branch": "main",
-  "data_commit": "2026-12-24T03:18:08-03:00",
+  "data_commit": "2026-12-24T05:38:06-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b9f5773",
+    "data": "2026-12-24",
+    "assunto": "fix(design): selos de estado do quiz, dos pedidos e das promocoes ficam legiveis (#1018)"
+   },
    {
     "sha": "6b395dd",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "d75ef70",
     "data": "2026-12-23",
     "assunto": "fix(design): E038 detalhe da trilha nao passa da largura do celular (#1001)"
-   },
-   {
-    "sha": "82ab530",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E037 premios das casas do tabuleiro dentro da casa (#1000)"
    }
   ],
-  "arquivos_mudados_7d": 179,
+  "arquivos_mudados_7d": 180,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -157,15 +157,11 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "pasta": "src/components/security",
     "mudancas": 29
-   },
-   {
-    "pasta": "src/test/unit-legado",
-    "mudancas": 27
    },
    {
     "pasta": "supabase/functions/zapp-mensagens-canal",
@@ -173,6 +169,10 @@
    },
    {
     "pasta": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 26
+   },
+   {
+    "pasta": "src/test/unit-legado",
     "mudancas": 26
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2433,
   "arquivos_codigo": 1843,
-  "linhas_codigo": 326217,
+  "linhas_codigo": 326215,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90345
+   "linhas": 90344
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28329
+   "linhas": 28328
   },
   "src/services": {
    "arquivos": 117,
