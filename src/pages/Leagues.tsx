@@ -34,7 +34,6 @@ const CLASSES_DOS_PERKS = [
        title="Ligas & divisões" 
        subtitle="Suba nas divisões e prove sua maestria competindo com outros usuários"
        icon={<Shield className="w-6 h-6 text-primary" />}
-       hideHeader
      >
        <PageWrapper pageName="Ligas">
          <SEOHead
@@ -42,7 +41,7 @@ const CLASSES_DOS_PERKS = [
            description="Participe das ligas semanais e avance nas divisões competindo com outros usuários."
          />
          
-            <div className="container max-w-7xl mx-auto p-4 md:p-10 space-y-12 pb-32 relative">
+            <div className="container max-w-7xl mx-auto p-4 md:p-6 space-y-6 pb-32 relative">
               {/* Ambient background elements */}
               <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 blur-[150px] pointer-events-none" />
               <div className="absolute bottom-1/4 right-0 w-80 h-80 bg-primary/5 blur-[120px] pointer-events-none" />
@@ -95,11 +94,11 @@ const CLASSES_DOS_PERKS = [
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: 0.4 + i * 0.1 }}
                               whileHover={{ y: -8, scale: 1.02 }}
-                              className="p-8 rounded-3xl bg-card backdrop-blur-2xl border border-border flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-card/80 transition-all shadow-lg group relative overflow-hidden"                            >                              <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                              className="rounded-lg border border-border bg-card p-4 flex items-start gap-3 hover:border-primary/40 transition-colors group relative overflow-hidden"                            >                              <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                                 <Icone className="w-16 h-16" />
                               </div>
-                              <div className={`w-16 h-16 rounded-2xl ${caixa} flex items-center justify-center shadow-glow-sm transform group-hover:rotate-6 transition-transform border ${borda}`}>
-                                <Icone className={`w-8 h-8 ${icone}`} />
+                              <div className={`w-10 h-10 shrink-0 rounded-lg ${caixa} flex items-center justify-center border ${borda}`}>
+                                <Icone className={`w-5 h-5 ${icone}`} />
                               </div>
                               <h4 className="font-semibold uppercase text-xs tracking-wider text-foreground group-hover:text-primary transition-colors">{benefit.titulo}</h4>
                               <p className="text-2xl font-bold text-foreground">{benefit.valor}</p>
@@ -132,7 +131,7 @@ const CLASSES_DOS_PERKS = [
                        ) : (
                          <div className="space-y-4">
                            {history.map((entry: LeagueHistory) => (
-                              <div key={entry.id} className="relative pl-8 pb-8 border-l border-primary/20 last:border-0 last:pb-0">
+                              <div key={entry.id} className="relative pl-8 pb-4 border-l border-primary/20 last:border-0 last:pb-0">
                                 <div className="absolute left-[-5px] top-0 w-2.5 h-2.5 rounded-full bg-background ring-2 ring-primary flex items-center justify-center">
                                   <div className="w-1 h-1 rounded-full bg-primary animate-pulse shadow-glow" />
                                </div>
