@@ -13,28 +13,28 @@ interface FeedStatsBarProps {
 
 const items = [
   { key: "total", icon: Activity, color: "text-primary", label: "Total" },
-  { key: "xpGained", icon: Zap, color: "text-warning-strong", label: "XP ganho" },
-  { key: "levelUps", icon: Trophy, color: "text-purple-500", label: "Level ups" },
+  { key: "xpGained", icon: Zap, color: "text-warning-strong", label: "Ganhos de XP" },
+  { key: "levelUps", icon: Trophy, color: "text-primary", label: "Subidas de nível" },
   { key: "kudos", icon: Star, color: "text-warning-strong", label: "Kudos" },
-  { key: "quests", icon: CheckCircle, color: "text-success", label: "Quests" },
+  { key: "quests", icon: CheckCircle, color: "text-success", label: "Missões" },
 ] as const;
 
 export function FeedStatsBar({ stats }: FeedStatsBarProps) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+    <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
       {items.map((item, i) => (
-        <motion.div
+        <motion.li
           key={item.key}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: i * 0.1 }}
-          className="bg-card border border-border rounded-xl p-4 text-center"
+          transition={{ delay: i * 0.05 }}
+          className="flex items-center gap-1.5"
         >
-          <item.icon className={`w-5 h-5 mx-auto mb-2 ${item.color}`} />
-          <p className="text-2xl font-bold">{stats[item.key]}</p>
-          <p className="text-xs text-muted-foreground">{item.label}</p>
-        </motion.div>
+          <item.icon className={`h-4 w-4 shrink-0 ${item.color}`} aria-hidden="true" />
+          <span className="text-bloco tabular-nums">{stats[item.key]}</span>
+          <span className="text-caption text-muted-foreground">{item.label}</span>
+        </motion.li>
       ))}
-    </div>
+    </ul>
   );
 }
