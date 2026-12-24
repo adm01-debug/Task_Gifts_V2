@@ -102,7 +102,7 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
 
   return (
     <div ref={ref} className="space-y-4">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">
           Recompensas ({rewards?.length || 0})
         </h2>
@@ -112,7 +112,7 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
         </Button>
       </div>
 
-      <div className="grid gap-3">
+      <div className="grid grid-cols-1 gap-3">
         <AnimatePresence mode="popLayout">
           {rewards?.map((reward, index) => {
             const rarityConfig = shopService.getRarityConfig(reward.rarity);
@@ -132,8 +132,8 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
                   } border-l-4 ${rarityConfig.borderColor}`}
                 >
                   <CardContent className="py-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex min-w-0 flex-1 basis-60 items-center gap-3">
                         <div
                           className={`w-10 h-10 rounded-lg flex items-center justify-center text-xl ${
                             reward.rarity === "legendary"
@@ -147,9 +147,9 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
                         >
                           {categoryConfig.icon}
                         </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-medium">{reward.name}</span>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="line-clamp-2 font-medium">{reward.name}</span>
                             <Badge
                               variant="outline"
                               className={`text-xs ${rarityConfig.textColor}`}
@@ -176,7 +176,7 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="ml-auto flex shrink-0 items-center gap-1">
                         <Button
                           variant="ghost"
                           size="sm"

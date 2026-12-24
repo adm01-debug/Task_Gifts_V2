@@ -99,7 +99,7 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
 
   return (
     <div ref={ref} className="space-y-4">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">Promoções ({promotions?.length || 0})</h2>
         <Button onClick={handleCreate}>
           <Plus className="w-4 h-4 mr-2" />
@@ -115,7 +115,7 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
           </CardContent>
         </Card>
       ) : (
-        <div className="grid gap-3">
+        <div className="grid grid-cols-1 gap-3">
           <AnimatePresence mode="popLayout">
             {promotions?.map((promo, index) => {
               const status = getPromoStatus(promo);
@@ -131,14 +131,14 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
                 >
                   <Card className="border-l-4 border-l-warning">
                     <CardContent className="py-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex min-w-0 flex-1 basis-60 items-center gap-3">
                           <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-warning/10 to-destructive/10 flex items-center justify-center text-warning-strong">
                             <Zap className="w-5 h-5" />
                           </div>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <span className="font-medium">{promo.title}</span>
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="line-clamp-2 font-medium">{promo.title}</span>
                               <Badge className={status.color}>{status.label}</Badge>
                             </div>
                             <div className="text-sm text-muted-foreground">
@@ -163,7 +163,7 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="ml-auto flex shrink-0 items-center gap-1">
                           <Button variant="ghost" size="sm" aria-label="Editar promoção" onClick={() => handleEdit(promo)}>
                             <Pencil className="w-4 h-4" />
                           </Button>
