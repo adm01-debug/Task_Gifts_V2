@@ -48,6 +48,8 @@ describe("titulo unico por pagina", () => {
   });
 
   it("paginas com MobilePageLayout nao empilham o header do shell", () => {
+    // E112: hideHeader={isMobile} tambem esconde o header onde o MobilePageLayout
+    // ja mostra o titulo, sem perder o titulo no computador.
     const semFlag = paginas().filter((arquivo) => {
       const conteudo = readFileSync(arquivo, "utf8");
       return conteudo.includes("<MobilePageLayout") && conteudo.includes("<PageShell") && !conteudo.includes("hideHeader");

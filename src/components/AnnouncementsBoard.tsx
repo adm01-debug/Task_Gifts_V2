@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,7 +17,12 @@ import { EmptyState } from "@/components/ui/empty-state";
 
 const REACTION_EMOJIS = ['👍', '❤️', '🎉', '🚀', '👀'];
 
-export function AnnouncementsBoard() {
+interface AnnouncementsBoardProps {
+  /** Modo compacto da home: altura fixa e texto cortado em 2 linhas. */
+  compacto?: boolean;
+}
+
+export function AnnouncementsBoard({ compacto = false }: AnnouncementsBoardProps) {
   const { 
     announcements, 
     pinnedAnnouncements, 
@@ -63,9 +67,9 @@ export function AnnouncementsBoard() {
         onClick={() => !announcement.is_read && markAsRead(announcement.id)}
       >
         <div className="flex items-start gap-3">
-          <div className={`p-2 rounded-full ${config.color} text-white shrink-0`}>
+          <span className={`flex shrink-0 items-center justify-center rounded-full bg-muted p-2 ${config.color}`}>
             {config.icon}
-          </div>
+          </span>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
               <h4 className="font-semibold truncate">{announcement.title}</h4>
@@ -73,10 +77,14 @@ export function AnnouncementsBoard() {
                 <Pin className="h-3 w-3 text-primary shrink-0" />
               )}
               {!announcement.is_read && (
-                <Badge variant="secondary" className="text-xs shrink-0">Novo</Badge>
+                <Badge variant="secondary" className="text-xs shrink-0">Não lido</Badge>
               )}
             </div>
-            <p className="text-sm text-muted-foreground line-clamp-2 mb-2">
+            <p
+              className={`mb-2 whitespace-pre-line text-sm text-muted-foreground ${
+                compacto ? "line-clamp-2" : ""
+              }`}
+            >
               {announcement.content}
             </p>
             <div className="flex items-center gap-4 text-xs text-muted-foreground">
@@ -210,7 +218,7 @@ export function AnnouncementsBoard() {
         </Dialog>
       </CardHeader>
       <CardContent>
-        <ScrollArea className="h-[400px] pr-4">
+        <div className={compacto ? "h-[400px] overflow-y-auto pr-4" : ""}>
           <div className="space-y-3">
             {pinnedAnnouncements.map(renderAnnouncement)}
             {announcements
@@ -226,7 +234,7 @@ export function AnnouncementsBoard() {
               />
             )}
           </div>
-        </ScrollArea>
+        </div>
       </CardContent>
     </Card>
   );
