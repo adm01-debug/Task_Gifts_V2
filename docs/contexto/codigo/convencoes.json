@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(design): E045-E046 recuperar letras perdidas na criacao de missao e no leitor de modulo (#1007)",
-   "fix(design): E044 graficos e numeros de Estatisticas caberem no card (#1006)",
-   "fix(design): E043 conter textos longos em Missoes, PDI, Mentoria, Clima e Feedback (#1005)",
-   "fix(design): E042 calendario de ponto e numeros do streak no celular (#1004)",
-   "fix(design): E041 barra de filtros de Trilhas nao cobre o mapa de carreira (#1003)"
+   "fix(design): corrige contadores e cabecalho da Central de seguranca (#1014)",
+   "fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1012)",
+   "fix(design): E050-E051 abas do painel do gestor e selos dos logs de auditoria (#1011)",
+   "fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1010)",
+   "fix(design): E048 grades das telas de admin param de estourar o celular (#1009)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

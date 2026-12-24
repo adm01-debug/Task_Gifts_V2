@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0d1907f3fff1a11aaa05c386a83fdbf6eeb5cbd0",
+  "commit": "03cd4596d016cdb02602299fd18caa3ea4a20cbc",
   "branch": "main",
-  "data_commit": "2026-12-23T23:29:05-03:00",
+  "data_commit": "2026-12-23T23:30:23-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "03cd459",
+    "data": "2026-12-23",
+    "assunto": "fix(design): corrige contadores e cabecalho da Central de seguranca (#1014)"
+   },
+   {
+    "sha": "3fa434b",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1012)"
+   },
+   {
+    "sha": "c388278",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E050-E051 abas do painel do gestor e selos dos logs de auditoria (#1011)"
+   },
+   {
+    "sha": "f6f909d",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1010)"
+   },
+   {
+    "sha": "25246b6",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E048 grades das telas de admin param de estourar o celular (#1009)"
+   },
+   {
+    "sha": "8e824d7",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E047 corrigir textos do recibo de resgate na Loja (#1008)"
+   },
    {
     "sha": "0d1907f",
     "data": "2026-12-23",
@@ -101,39 +131,9 @@
     "sha": "584acb8",
     "data": "2026-12-23",
     "assunto": "fix(design): E024 - blocos duplos sem esmagar titulo e recompensa (#989)"
-   },
-   {
-    "sha": "b1aa452",
-    "data": "2026-12-23",
-    "assunto": "fix(design): cards de numero da home com valor inteiro e altura igual (E023) (#988)"
-   },
-   {
-    "sha": "b71f913",
-    "data": "2026-12-23",
-    "assunto": "fix(design): faixa do evento legivel nos dois temas (E019) (#987)"
-   },
-   {
-    "sha": "ba991fd",
-    "data": "2026-12-23",
-    "assunto": "docs(design): marca as etapas E001 a E018, E020 e E021 como feitas (#986)"
-   },
-   {
-    "sha": "a1e9b1e",
-    "data": "2026-12-23",
-    "assunto": "fix(design): rankings da home sem texto sobreposto (E020, E021) (#985)"
-   },
-   {
-    "sha": "51afa13",
-    "data": "2026-12-23",
-    "assunto": "fix(design): cabecalho da home cabe em 1366 e em 375 (E018) (#984)"
-   },
-   {
-    "sha": "308aec0",
-    "data": "2026-12-23",
-    "assunto": "fix(design): titulo do topo encolhe no celular e rolagem nao corta a direita (E016, E017) (#983)"
    }
   ],
-  "arquivos_mudados_7d": 159,
+  "arquivos_mudados_7d": 171,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "src/test/unit-legado",
@@ -188,12 +188,12 @@
     "mudancas": 21
    },
    {
-    "pasta": "src/components/prediction",
+    "pasta": "src/components/manager",
     "mudancas": 20
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 19
+    "pasta": "src/components/prediction",
+    "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -258,11 +258,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/trail-recommendations/index.ts",
-    "mudancas": 8
+    "arquivo": "docs/pendencias/15-backend-sem-ui.md",
+    "mudancas": 7
    },
    {
-    "arquivo": "docs/pendencias/15-backend-sem-ui.md",
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 7
    },
    {
@@ -270,15 +270,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/admin/MensagensColaboradores.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 6
    },
    {
@@ -290,11 +282,19 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/trail-recommendations/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "ESTADO_ATUAL.md",
     "mudancas": 5
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/estado/01-paginas-e-rotas.md",
     "mudancas": 5
    }
   ],
