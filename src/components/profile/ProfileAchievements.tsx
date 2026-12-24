@@ -64,8 +64,7 @@ export function ProfileAchievements() {
           </div>
         </div>
   
-        <div className="bg-card/30 backdrop-blur-xl rounded-3xl p-8 border border-white/5 shadow-lg relative overflow-hidden group">
-          {/* Background Decoration */}
+        <div className="bg-card/30 backdrop-blur-xl rounded-3xl p-8 border border-white/5 shadow-lg relative overflow-hidden group">          {/* Background Decoration */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32 group-hover:bg-primary/10 transition-colors duration-700" />
           
           {isLoading ? (
@@ -115,8 +114,7 @@ export function ProfileAchievements() {
                         {/* Rarity Tag (only for elite items) */}
                         {isUnlocked && (rarity === 'epic' || rarity === 'legendary') && (
                           <div className={cn(
-                            "absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-caption font-semibold uppercase tracking-wider z-10 whitespace-nowrap",
-                            rarity === 'legendary' ? "bg-warning/10 text-warning-strong" : "bg-purple-500 text-purple-950"
+                            "absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-caption font-semibold uppercase tracking-wider z-10 whitespace-nowrap",                            rarity === 'legendary' ? "bg-warning/10 text-warning-strong" : "bg-purple-500 text-purple-950"
                           )}>
                             {config.label}
                           </div>

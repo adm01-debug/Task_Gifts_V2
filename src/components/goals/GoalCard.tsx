@@ -219,8 +219,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                         />
                       </div>
                     </div>
-                    <Button onClick={() => onAddKeyResult(goal.id)} className="w-full h-12 rounded-xl font-bold uppercase tracking-wide">
-                      Autorizar registro
+                    <Button onClick={() => onAddKeyResult(goal.id)} className="w-full h-12 rounded-xl font-bold uppercase tracking-wide">                      Autorizar registro
                     </Button>
                   </div>
                 </DialogContent>

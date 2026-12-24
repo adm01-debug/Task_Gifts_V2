@@ -117,8 +117,7 @@ export default function Achievements() {
                   <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
                     <div className="text-center lg:text-left space-y-4">
                       <div className="space-y-1">
-                        <p className="text-caption font-semibold uppercase tracking-wider text-primary">Sincronização de dados</p>
-                        <h3 className="text-5xl font-bold tracking-wide italic uppercase text-foreground flex items-baseline gap-3">
+                        <p className="text-caption font-semibold uppercase tracking-wider text-primary">Sincronização de dados</p>                        <h3 className="text-5xl font-bold tracking-wide italic uppercase text-foreground flex items-baseline gap-3">
                           {unlockedCount} <span className="text-xl font-bold text-muted-foreground not-italic tracking-normal">/ {totalCount}</span>
                         </h3>
                       </div>
@@ -150,8 +149,7 @@ export default function Achievements() {
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
                         <span className="text-4xl font-bold text-foreground italic tracking-wide">{progressPercent.toFixed(0)}%</span>
-                        <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground mt-1">Concluído</span>
-                      </div>
+                        <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground mt-1">Concluído</span>                      </div>
                     </div>
 
                     {/* Rarity breakdown */}

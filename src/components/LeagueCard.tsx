@@ -325,8 +325,7 @@ export const LeagueCard = memo(function LeagueCard() {
                       isCurrentUser ? 'bg-primary/25 ring-2 ring-primary/50 shadow-glow mx-1' : 'hover:bg-muted/60 border border-transparent hover:border-border'
                     }`}
                   >
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-semibold italic tracking-wider shadow-lg ${
-                      getPositionStyle(position)
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-semibold italic tracking-wider shadow-lg ${                      getPositionStyle(position)
                     }`}>
                       {position}
                     </div>
@@ -343,8 +342,7 @@ export const LeagueCard = memo(function LeagueCard() {
                       <span className={`text-sm font-semibold italic ${isCurrentUser ? 'text-primary' : 'text-foreground'}`}>
                         {formatNumber(u.weekly_xp)}
                       </span>
-                      <span className="text-caption uppercase font-semibold text-muted-foreground tracking-wider">XP</span>
-                    </div>
+                      <span className="text-caption uppercase font-semibold text-muted-foreground tracking-wider">XP</span>                    </div>
                   </motion.div>
                 );
               })}

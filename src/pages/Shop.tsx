@@ -290,8 +290,7 @@ export default function Shop() {
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-10 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1a1c2c] to-[#0d0e14] p-1 shadow-lg ring-1 ring-border"
-          >
+            className="mb-10 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1a1c2c] to-[#0d0e14] p-1 shadow-lg ring-1 ring-border"          >
             <div className="absolute inset-0 bg-gradient-to-br from-warning/10 via-transparent to-primary/20 opacity-50" />
             
             <div className="relative bg-card/90 backdrop-blur-3xl rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
