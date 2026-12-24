@@ -33,7 +33,7 @@ describe("cabecalho no celular", () => {
 
   it("toda pagina que usa MobilePageLayout esconde o header do PageShell", () => {
     const paginas = ["ActionPlans", "Announcements", "Attendance", "Checkins", "ClimateDiagnostics",
-      "ClimateSurveyAdmin", "ClimateSurveys", "ContinuousEngagement", "DailyQuiz", "Leagues", "Nr1Risks",
+      "ClimateSurveyAdmin", "ClimateSurveys", "ContinuousEngagement", "Leagues", "Nr1Risks",
       "OpinionChannel", "PersonalStats", "Profile", "SocialFeed", "Surveys"];
     // E097 devolveu o titulo a Leagues, que nunca usou MobilePageLayout.
     const semFlag = paginas

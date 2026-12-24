@@ -15,7 +15,6 @@ import { toast } from "sonner";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
 import { PageContainer } from "@/components/navigation/PageContainer";
- import { MobilePageLayout } from "@/components/mobile";
  import { PageShell } from "@/components/navigation";
 
 // Transform database questions to MagicCardQuiz format (sem gabarito no cliente)
@@ -123,17 +122,17 @@ export default function DailyQuiz() {
   const hasMillionaireQuestions = millionaireQuestions.length >= 5;
 
    return (
-     <PageShell title="Quiz diário" subtitle="Aprenda jogando e ganhe XP" icon={<Gamepad2 className="h-6 w-6" />} hideHeader>
+     <PageShell title="Quiz diário" subtitle="Aprenda jogando e ganhe XP" icon={<Gamepad2 className="h-6 w-6" />}>
        <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
        <PageContainer className="px-4 pb-24">
-         <header className="py-6 border-b border-border/50 mb-6 flex items-center justify-end">
-           {activeQuiz && (
+         {activeQuiz && (
+           <div className="mb-4 flex items-center justify-end">
              <Button variant="outline" size="sm" onClick={() => setActiveQuiz(null)} className="gap-2">
                <X className="w-4 h-4" aria-hidden="true" />
                Cancelar quiz
              </Button>
-           )}
-         </header>
+           </div>
+         )}
           {isLoading ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="min-w-0 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -177,21 +176,21 @@ export default function DailyQuiz() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="min-w-0 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6"
+              className="min-w-0 lg:col-span-2 grid grid-cols-1 items-start content-start md:grid-cols-2 gap-6"
             >
               {/* Magic Cards Quiz */}
               <Card 
-                className={`overflow-hidden border-2 transition-all ${
+                className={`overflow-hidden border transition-all ${
                   hasMagicQuestions 
-                    ? "border-primary/20 bg-gradient-to-br from-primary/10 to-purple-500/10 hover:border-primary/40 cursor-pointer group"
+                    ? "border-primary/20 bg-card hover:border-primary/40 cursor-pointer group"
                     : "border-muted bg-muted/30 opacity-60"
                 }`}
                 onClick={() => hasMagicQuestions && setActiveQuiz("magic")}
               >
                 <CardHeader className="pb-4">
                   <div className="flex items-center justify-between">
-                    <div className={`p-3 rounded-xl ${hasMagicQuestions ? 'bg-primary/20 group-hover:scale-110' : 'bg-muted'} transition-transform`}>
-                      <Sparkles className={`w-8 h-8 ${hasMagicQuestions ? 'text-primary' : 'text-muted-foreground'}`} />
+                    <div className={`flex h-10 w-10 items-center justify-center rounded-md ${hasMagicQuestions ? 'bg-primary/15' : 'bg-muted'}`}>
+                      <Sparkles className={`h-5 w-5 ${hasMagicQuestions ? 'text-primary' : 'text-muted-foreground'}`} />
                     </div>
                     {completedToday.magic && (
                       <span className="text-xs text-success font-medium">✓ Concluído hoje</span>
@@ -203,7 +202,7 @@ export default function DailyQuiz() {
                       </span>
                     )}
                   </div>
-                  <CardTitle className="text-2xl mt-4">Cartas mágicas</CardTitle>
+                  <CardTitle className="text-secao mt-3">Cartas mágicas</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
@@ -237,17 +236,17 @@ export default function DailyQuiz() {
 
               {/* Millionaire Quiz */}
               <Card 
-                className={`overflow-hidden border-2 transition-all ${
+                className={`overflow-hidden border transition-all ${
                   hasMillionaireQuestions 
-                    ? "border-warning/40 bg-gradient-to-br from-warning/10 to-warning/10 hover:border-warning/40 cursor-pointer group"
+                    ? "border-warning/40 bg-card hover:border-warning/40 cursor-pointer group"
                     : "border-muted bg-muted/30 opacity-60"
                 }`}
                 onClick={() => hasMillionaireQuestions && setActiveQuiz("millionaire")}
               >
                 <CardHeader className="pb-4">
                   <div className="flex items-center justify-between">
-                    <div className={`p-3 rounded-xl ${hasMillionaireQuestions ? 'bg-warning/10 group-hover:scale-110' : 'bg-muted'} transition-transform`}>
-                      <Trophy className={`w-8 h-8 ${hasMillionaireQuestions ? 'text-warning-strong' : 'text-muted-foreground'}`} />
+                    <div className={`flex h-10 w-10 items-center justify-center rounded-md ${hasMillionaireQuestions ? 'bg-warning/15' : 'bg-muted'}`}>
+                      <Trophy className={`h-5 w-5 ${hasMillionaireQuestions ? 'text-warning-strong' : 'text-muted-foreground'}`} />
                     </div>
                     {completedToday.millionaire && (
                       <span className="text-xs text-success font-medium">✓ Concluído hoje</span>
@@ -259,7 +258,7 @@ export default function DailyQuiz() {
                       </span>
                     )}
                   </div>
-                  <CardTitle className="text-2xl mt-4">Show do milhão</CardTitle>
+                  <CardTitle className="text-secao mt-3">Show do milhão</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
