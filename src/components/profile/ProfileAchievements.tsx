@@ -53,7 +53,7 @@ export function ProfileAchievements() {
               <Trophy className="w-6 h-6 text-warning-strong drop-shadow-glow-sm" />
               Arsenal de conquistas
             </h3>
-            <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest opacity-70">Sua coleção de feitos táticos de elite.</p>
+            <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest">Sua coleção de feitos táticos de elite.</p>
           </div>
           <div className="flex flex-col items-end">
             <div className="flex items-baseline gap-1">

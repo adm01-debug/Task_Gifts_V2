@@ -261,7 +261,7 @@ export default function CompetenciasAdmin() {
                 <h3 className="text-caption font-black uppercase tracking-widest text-muted-foreground">
                   {nomeDepartamento(lista[0]?.department_id ?? null)}
                 </h3>
-                <div className="grid gap-3 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {lista.map((competencia) => (
                     <Card key={competencia.id} className={competencia.is_active ? "" : "opacity-60"}>
                       <CardContent className="flex items-start gap-3 p-4">

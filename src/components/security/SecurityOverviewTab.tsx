@@ -111,10 +111,10 @@ export function SecurityOverviewTab({
                 <Button size="sm" variant="outline" onClick={() => setActiveTab("devices")}>Revisar</Button>
               </div>
             )}
-            {stats?.unresolved_alerts && stats.unresolved_alerts > 0 && (
+            {(stats?.unresolved_alerts ?? 0) > 0 && (
               <div className="flex items-center gap-3 p-3 rounded-lg bg-destructive/10 border border-destructive/40">
                 <AlertTriangle className="w-5 h-5 text-destructive" />
-                <div className="flex-1"><p className="text-sm font-medium">Alertas de segurança pendentes</p><p className="text-xs text-muted-foreground">Você tem {stats.unresolved_alerts} alerta(s) que precisam de atenção</p></div>
+                <div className="flex-1"><p className="text-sm font-medium">Alertas de segurança pendentes</p><p className="text-xs text-muted-foreground">Você tem {stats?.unresolved_alerts ?? 0} alerta(s) que precisam de atenção</p></div>
                 <Button size="sm" variant="outline" onClick={() => setActiveTab("alerts")}>Ver alertas</Button>
               </div>
             )}
