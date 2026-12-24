@@ -179,11 +179,11 @@
     /* E069/E070 do PLANO-150: usados pelo codigo e nunca declarados, entao a
        barra de XP (hsl(var(--xp))) saia sem cor e prata/bronze sem valor. */
     --xp: 215 90% 42%;
-    --xp-foreground: 215 90% 42%;
+    --xp-foreground: 0 0% 100%;
     --coins: 38 92% 28%;
-    --coins-foreground: 38 92% 28%;
+    --coins-foreground: 0 0% 100%;
     --streak: 24 95% 34%;
-    --streak-foreground: 24 95% 34%;
+    --streak-foreground: 0 0% 100%;
     --silver: 220 12% 40%;
     --silver-foreground: 0 0% 100%;
     --bronze: 25 60% 35%;
@@ -231,11 +231,11 @@
     --warning-text: 45 100% 62%;
     /* E069/E070 do PLANO-150, tema escuro. */
     --xp: 210 100% 60%;
-    --xp-foreground: 210 100% 60%;
+    --xp-foreground: 228 35% 6%;
     --coins: 45 100% 62%;
-    --coins-foreground: 45 100% 62%;
+    --coins-foreground: 228 35% 6%;
     --streak: 24 90% 53%;
-    --streak-foreground: 24 90% 53%;
+    --streak-foreground: 0 0% 100%;
     --silver: 220 15% 75%;
     --silver-foreground: 220 18% 12%;
     --bronze: 28 65% 62%;

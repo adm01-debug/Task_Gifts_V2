@@ -87,7 +87,7 @@ describe("cores de texto por tema (E065/E067 do PLANO-150)", () => {
         }
       }
       // prata e bronze sao fundo do podio: o texto por cima precisa passar.
-      for (const token of ["silver", "bronze"]) {
+      for (const token of ["silver", "bronze", "xp", "coins", "streak"]) {
         expect(tema[token], token).toBeTruthy();
         expect(contraste(tema[`${token}-foreground`], tema[token]), token).toBeGreaterThanOrEqual(4.5);
       }
