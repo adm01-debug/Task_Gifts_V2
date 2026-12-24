@@ -177,7 +177,7 @@ export function DepartmentWarConfigDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl">
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle>
             {baseDraftId ? "Nova edição da guerra" : "Nova guerra de departamentos"}

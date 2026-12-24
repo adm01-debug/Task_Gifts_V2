@@ -77,7 +77,7 @@ export function CreateApiKeyDialog({ onIssued }: CreateApiKeyDialogProps) {
           Nova chave
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-lg">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Nova chave de API</DialogTitle>
           <DialogDescription>

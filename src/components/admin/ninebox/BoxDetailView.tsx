@@ -169,7 +169,7 @@ function EvaluationCard({
       </CardContent>
 
       <Dialog open={isEditing} onOpenChange={setIsEditing}>
-        <DialogContent className="max-w-md">
+        <DialogContent size="md">
           <EditEvaluationDialog
             evaluation={evaluation}
             personName={profile?.display_name ?? "Colaborador"}

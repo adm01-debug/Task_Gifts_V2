@@ -199,7 +199,7 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
           Importar resultados
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-3xl">
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle>Importar resultados de vendas</DialogTitle>
           <DialogDescription>

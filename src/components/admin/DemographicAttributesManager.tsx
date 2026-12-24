@@ -393,7 +393,7 @@ export function DemographicAttributesManager({ podeEditar }: { podeEditar: boole
       )}
 
       <Dialog open={formOpen} onOpenChange={setFormOpen}>
-        <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl">
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>{editando ? "Editar atributo" : "Novo atributo demográfico"}</DialogTitle>
             <DialogDescription>

@@ -112,7 +112,7 @@ export function RewardFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>
             {editingReward ? "Editar Recompensa" : duplicando ? "Duplicar recompensa" : "Nova recompensa"}
