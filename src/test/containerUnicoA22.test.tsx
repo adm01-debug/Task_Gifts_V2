@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { PageContainer } from "@/components/navigation/PageContainer";
-import { LARGURAS_DA_PAGINA } from "@/lib/larguraDaPagina";
+import { LARGURAS_DA_PAGINA, MARGEM_LATERAL } from "@/lib/larguraDaPagina";
 
 /**
  * Anexo A22: uma largura de pagina so. Telas de loja, quiz, mentoria e feed
@@ -37,7 +37,7 @@ describe("container unico de pagina (A22)", () => {
     expect(caixa.className).toContain("mx-auto");
     expect(caixa.className).toContain("w-full");
     // E073: a margem lateral mora no container, nao em cada tela.
-    expect(caixa.className).toContain("px-sitio");
+    expect(caixa.className).toContain(MARGEM_LATERAL);
   });
 
   it("aceita a largura de leitura e classes da tela", () => {

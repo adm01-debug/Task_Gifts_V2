@@ -15,13 +15,6 @@ export default {
       },
     },
     extend: {
-      // E073: margem lateral padrao da pagina. Vem de `spacing` nas quatro
-      // bordas (nao de `padding`), porque `p-*` e `px-*` tem a mesma
-      // especificidade - utilidades de `padding` ficariam atras do `px-*` do
-      // container e o override por tela pararia de funcionar.
-      spacing: {
-        sitio: "var(--margem-lateral)",
-      },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
         display: ['Outfit', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
