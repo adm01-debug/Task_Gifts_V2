@@ -3504,6 +3504,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/skeleton.tsx",
    "src/hooks/useShop.ts",
    "src/services/shopService.ts"
   ],
@@ -6432,6 +6434,7 @@
    "src/services/shopService.ts"
   ],
   "src/pages/ShopAdmin.tsx": [
+   "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/components/shop-admin/PromotionsManager.tsx",
    "src/components/shop-admin/PurchasesManager.tsx",

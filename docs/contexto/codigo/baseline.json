@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a4ebd8c6e51e955bf72ef11b4a771c8edcaf7b39",
+  "commit": "c0b1369d30bd9a4d33e9d6e064040c7304511f8b",
   "branch": "main",
-  "data_commit": "2026-12-24T18:39:33-03:00",
+  "data_commit": "2026-12-24T18:40:09-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c0b1369",
+    "data": "2026-12-24",
+    "assunto": "fix(design): lista de recompensas da loja com vazio, preco e cores do tema (E110) (#1072)"
+   },
+   {
+    "sha": "e3b7423",
+    "data": "2026-12-24",
+    "assunto": "fix(design): tabela de auditoria cabe na primeira tela (E109) (#1071)"
+   },
    {
     "sha": "a4ebd8c",
     "data": "2026-12-24",
@@ -121,19 +131,9 @@
     "sha": "44dff98",
     "data": "2026-12-24",
     "assunto": "fix(design): campo com erro fica marcado pela borda (PLANO-150 E088) (#1049)"
-   },
-   {
-    "sha": "a8901e5",
-    "data": "2026-12-24",
-    "assunto": "fix(design): texto branco sobre o laranja no tema escuro (PLANO-150 E087) (#1048)"
-   },
-   {
-    "sha": "f66f539",
-    "data": "2026-12-24",
-    "assunto": "fix(design): titulo de card desce para 16 px (PLANO-150 E084) (#1045)"
    }
   ],
-  "arquivos_mudados_7d": 366,
+  "arquivos_mudados_7d": 371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "pasta": "src/components/campaigns",
@@ -184,15 +184,15 @@
     "mudancas": 25
    },
    {
-    "pasta": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 24
-   },
-   {
     "pasta": "src/components/navigation",
     "mudancas": 24
    },
    {
     "pasta": "src/components/prediction",
+    "mudancas": 24
+   },
+   {
+    "pasta": "src/test/unit-legado",
     "mudancas": 24
    }
   ],
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2459,
-  "arquivos_codigo": 1869,
-  "linhas_codigo": 327731,
+  "arquivos_total": 2461,
+  "arquivos_codigo": 1871,
+  "linhas_codigo": 327841,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 656,
+  "testes": 658,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90461
+   "linhas": 90481
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28280
+   "linhas": 28282
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 626,
-   "linhas": 76527
+   "arquivos": 628,
+   "linhas": 76615
   },
   "src/types": {
    "arquivos": 2,

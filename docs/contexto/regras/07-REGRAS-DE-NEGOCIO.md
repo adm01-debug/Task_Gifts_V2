@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a4ebd8c6e5` · branch `main` · 2026-12-24 21:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c0b1369d30` · branch `main` · 2026-12-24 21:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4198,7 +4198,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6255 testes em 639 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6268 testes em 641 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4476,6 +4476,7 @@ _nenhum item encontrado_
 | `src/test/progressoAcessivel.test.tsx` | 7 | Progress acessível (etapa 99) · repassa value ao Radix e expõe aria-valuenow · limita valor fora do intervalo entre 0 e 100 · sem valor fica indeterminado e não inventa número … |
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
+| `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
 | `src/test/telasDiarias177.test.tsx` | 7 | Telas diárias renderizam com dados vazios (etapa 177) · Checkins renderiza as seções de check-in mesmo sem dados · Leagues renderiza a página de ligas · Attendance renderiza registro de hoje e recentes … |
@@ -4486,6 +4487,7 @@ _nenhum item encontrado_
 | `src/test/alertasGestor108.test.ts` | 6 | Alertas do painel do gestor sem rolagem interna fixa (E108) · não há mais área de rolagem com 280 px fixos · cada listagem cresce com o conteúdo até 480 px · os dois cartões alinham no topo, então o menor não estica … |
 | `src/test/alturaBotoes83.test.ts` | 6 | E083: altura do botao por tipo de ponteiro · desktop: padrao 40 px e sm 32 px · icones: 40 px no padrao e 32 px nos pequenos · toque: todo tamanho sobe para 44 px … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
+| `src/test/auditoriaLinhas109.test.ts` | 6 | Tabela de auditoria cabe na primeira tela (E109) · a data não quebra em duas linhas · nome longo é cortado em 180 px e mantém o nome inteiro no title · as linhas ficam compactas e a área útil cresceu … |
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
 | `src/test/botaoAtualizarA10.test.tsx` | 6 | botao de atualizar (A10) · atualiza e confirma, com o rotulo acessivel · trava o botao enquanto atualiza, sem disparar duas vezes · falha mostra o erro com nova tentativa que refaz a atualizacao … |
@@ -4500,9 +4502,7 @@ _nenhum item encontrado_
 | `src/test/dueloDesfazer.test.ts` | 6 | duelsService.restoreDuel · restaura quando o duelo ainda está recusado e dentro da janela · avisa que o duelo mudou quando o adversário já agiu, sem gravar nada · avisa que o duelo mudou quando a gravação não encontra mais o status esperado … |
 | `src/test/feedTitulo106.test.ts` | 6 | Feed social mostra o título e sobe a primeira publicação (E106) · não usa mais o cabeçalho falso da PageShell · não cria uma faixa vazia só com o botão Atualizar · a lista de atividades ficou sem card aninhado … |
 | `src/test/flowService199.test.ts` | 6 | funil de fluxos (etapa 199) · calcula conclusao e taxa de erro sobre os iniciados · mediana de tempo usa o primeiro start e o primeiro done da mesma sessao · amostra pequena vira null em vez de porcentagem enganosa … |
-| `src/test/fonteUnicaRotulos.test.ts` | 6 | fonte única de nomes de tela (etapa 79) · todo rótulo de menu sai do manifesto · a barra inferior é derivada do manifesto · barra inferior tem no máximo 5 itens e nunca duplica rota … |
-| `src/test/formatacaoPtBr.test.tsx` | 6 | formatacao unica em pt-BR (etapa 75) · usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US · formatCoins concorda singular e plural · formatDate cobre curta, longa, data e hora … |
-| … +339 linhas — lista completa em `context.json` | | |
+| … +341 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

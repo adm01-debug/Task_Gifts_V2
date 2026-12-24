@@ -4429,7 +4429,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -6109,7 +6109,7 @@
     "RewardsManager"
    ],
    "export_default": null,
-   "linhas": 251,
+   "linhas": 271,
    "dominio": "components/shop-admin",
    "hooks_locais": [
     "useAdminRewards",
@@ -7009,7 +7009,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 72,
+   "usado_por": 73,
    "orfao": false
   },
   {
@@ -7437,7 +7437,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 195,
+   "usado_por": 196,
    "orfao": false
   },
   {
@@ -8265,7 +8265,7 @@
     "AuditLogs"
    ],
    "export_default": "AuditLogs",
-   "linhas": 211,
+   "linhas": 212,
    "dominio": "pages",
    "hooks_locais": [
     "useAuditLogsByActionComAtualizacao",
@@ -9686,7 +9686,7 @@
     "ShopAdmin"
    ],
    "export_default": "ShopAdmin",
-   "linhas": 51,
+   "linhas": 52,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
