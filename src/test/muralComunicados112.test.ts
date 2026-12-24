@@ -39,7 +39,8 @@ describe("E112 · mural de comunicados usa a tela toda", () => {
   it("a pagina usa o container de leitura no lugar da largura amarrada a mao", () => {
     expect(pagina).not.toMatch(/max-w-4xl/);
     expect(pagina).toMatch(/<PageContainer largura="leitura"/);
-    expect(pagina).toMatch(/<PageShell title="Mural de anúncios">/);
-    expect(pagina).not.toMatch(/hideHeader/);
+    // hideHeader so no celular: no computador o cabecalho do PageShell e o
+    // unico titulo da tela (antes a pagina nao tinha titulo nenhum no desktop).
+    expect(pagina).toMatch(/<PageShell title="Mural de anúncios" hideHeader=\{isMobile\}>/);
   });
 });
