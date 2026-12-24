@@ -58,11 +58,22 @@ describe("cores de texto por tema (E065/E067 do PLANO-150)", () => {
     }
   });
 
-  it("text-primary e text-secondary leem a variante -text, e não a cor de fundo", () => {
+  it("vermelho como texto passa 4,5:1 sobre card e muted nos dois temas", () => {
+    for (const tema of [claro, escuro]) {
+      expect(tema["destructive-text"]).toBeTruthy();
+      for (const fundo of ["card", "muted"]) {
+        expect(contraste(tema["destructive-text"], tema[fundo])).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("text-primary, text-secondary e text-destructive leem a variante -text, e não a cor de fundo", () => {
     const textColor = tailwind.slice(tailwind.indexOf("textColor: {"));
     expect(textColor).toMatch(/textColor:\s*\{[\s\S]*?primary:\s*"hsl\(var\(--primary-text\)\)"/);
     expect(textColor).toMatch(/textColor:\s*\{[\s\S]*?secondary:\s*"hsl\(var\(--secondary-text\)\)"/);
+    expect(textColor).toMatch(/textColor:\s*\{[\s\S]*?destructive:\s*"hsl\(var\(--destructive-text\)\)"/);
     expect(tailwind).toMatch(/primary:\s*\{\s*DEFAULT:\s*"hsl\(var\(--primary\)\)"/);
     expect(tailwind).toMatch(/secondary:\s*\{\s*DEFAULT:\s*"hsl\(var\(--secondary\)\)"/);
+    expect(tailwind).toMatch(/destructive:\s*\{\s*DEFAULT:\s*"hsl\(var\(--destructive\)\)"/);
   });
 });

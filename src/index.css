@@ -136,6 +136,8 @@
     --accent: 275 70% 45%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 70% 45%;
+    /* Mesma cor no claro; no escuro o vermelho como TEXTO usa --destructive-text. */
+    --destructive-text: 0 70% 45%;
     --destructive-foreground: 0 0% 100%;
     --border: 225 20% 85%;
     /* Controle (Input/Select/Textarea), não decoração: precisa 3:1 sobre
@@ -217,6 +219,8 @@
     --accent: 20 90% 42%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 42%;
+    /* Texto de erro no escuro: o vermelho de acao da 2,81:1 sobre o card (E066). */
+    --destructive-text: 0 85% 68%;
     --destructive-foreground: 0 0% 100%;
     --border: 228 22% 18%;
     /* 48% passa 3:1 também sobre popover e muted, onde ficam os formulários */

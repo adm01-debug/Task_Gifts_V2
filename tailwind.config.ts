@@ -261,12 +261,13 @@ export default {
         // que a etapa 145 ja havia superado.
         "caption-xs": ["0.75rem", { lineHeight: "1rem" }],
       },
-      // E065/E067 do PLANO-150: quando laranja e azul sao TEXTO, usam a
-      // variante -text, mais clara no tema escuro. Fundo, borda e gradiente
-      // continuam lendo --primary/--secondary de colors.
+      // E065/E066/E067 do PLANO-150: quando laranja, vermelho e azul sao TEXTO,
+      // usam a variante -text, mais clara no tema escuro. Fundo, borda e
+      // gradiente continuam lendo --primary/--destructive/--secondary.
       textColor: {
         primary: "hsl(var(--primary-text))",
         secondary: "hsl(var(--secondary-text))",
+        destructive: "hsl(var(--destructive-text))",
       },
       transitionDuration: {
         '150': '150ms',
