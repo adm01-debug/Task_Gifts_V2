@@ -67,3 +67,23 @@ describe("escala tipografica", () => {
     expect(config).toMatch(/label:\s*\[\s*"0\.75rem"/);
   });
 });
+
+describe("E079: nenhum texto em peso 900", () => {
+  it("font-black nao volta as telas", () => {
+    const raiz = path.resolve(__dirname, "..", "..", "src");
+    const sobras: string[] = [];
+    const andar = (dir: string) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) {
+          if (["stories", "test", "__tests__", "node_modules"].includes(e.name)) continue;
+          andar(p);
+        } else if (e.name.endsWith(".tsx") && fs.readFileSync(p, "utf8").includes("font-black")) {
+          sobras.push(path.relative(raiz, p));
+        }
+      }
+    };
+    andar(raiz);
+    expect(sobras).toEqual([]);
+  });
+});
