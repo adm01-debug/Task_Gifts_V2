@@ -25,6 +25,7 @@ import {
 } from "@/lib/lightningQuizScoring";
 import type { LightningQuestion } from "@/services/lightningQuizService";
 import { cn } from "@/lib/utils";
+import { StatCard } from "@/components/ui/stat-card";
 
 type Phase = "idle" | "playing" | "result";
 
