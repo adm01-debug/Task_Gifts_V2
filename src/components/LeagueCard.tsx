@@ -121,7 +121,7 @@ export const LeagueCard = memo(function LeagueCard() {
             <Skeleton variant="glow" className="h-20 rounded-3xl" />
             <Skeleton variant="glow" className="h-20 rounded-3xl" />
           </div>
-          <div className="space-y-3 p-4 bg-muted/40 rounded-[2.5rem]">
+          <div className="space-y-3 p-4 bg-muted/40 rounded-3xl">
             <Skeleton variant="shimmer" className="h-4 w-1/2 mb-4" />
             {[1, 2, 3].map(i => (
               <div key={i} className="flex items-center gap-4 p-4">
@@ -297,7 +297,7 @@ export const LeagueCard = memo(function LeagueCard() {
           </div>
         </div>
 
-        <div className="bg-muted/40 backdrop-blur-md rounded-[2.5rem] p-3 border border-border relative z-10">
+        <div className="bg-muted/40 backdrop-blur-md rounded-3xl p-3 border border-border relative z-10">
           <div className="px-6 py-4 flex items-center justify-between border-b border-border mb-3">
             <span className="text-caption font-black uppercase tracking-[0.3em] text-primary flex items-center gap-3">
               <Trophy className="w-4 h-4" /> Global operatives
