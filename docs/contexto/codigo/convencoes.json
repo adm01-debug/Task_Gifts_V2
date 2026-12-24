@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(design): selos de estado do quiz, dos pedidos e das promocoes ficam legiveis (#1018)",
-   "fix(design): E053 seletores de periodo largos o bastante para nao cortar o valor (#1013)",
-   "fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1025)",
-   "fix(design): declara XP, moedas, sequencia, prata e bronze (E069/E070) (#1030)",
-   "fix(design): laranja e azul como texto passam a ter variante por tema (E065/E067) (#1026)"
+   "feat(design): E077 - cabecalho de pagina 40% mais baixo (#1037)",
+   "feat(design): E073 - margem lateral so no PageContainer e largura larga (#1033)",
+   "chore(design): marca no PLANO-150 as 39 etapas ja entregues (#1032)",
+   "fix(design): cria a cor semantica de informacao (E072) (#1031)",
+   "fix(design): menu lateral e cartao elevado ganham cor de verdade (E071) (#1027)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

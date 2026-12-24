@@ -1495,7 +1495,7 @@
   {
    "arquivo": "src/test/containerUnicoA22.test.tsx",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 67,
    "testa": [
     "src/components/navigation/PageContainer.tsx",
     "src/lib/larguraDaPagina.ts"
@@ -1577,7 +1577,7 @@
   {
    "arquivo": "src/test/coresDeTextoPorTema.test.ts",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 111,
    "testa": [],
    "casos": 6
   },
@@ -4925,7 +4925,7 @@
   {
    "arquivo": "src/test/tituloMobileUnico.test.tsx",
    "tipo": "unit",
-   "linhas": 82,
+   "linhas": 83,
    "testa": [
     "src/components/navigation/PageShell.tsx"
    ],

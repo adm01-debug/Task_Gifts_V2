@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b9f5773616` · branch `main` · 2026-12-24 09:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15e3d6c536` · branch `main` · 2026-12-24 09:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3345,6 +3345,7 @@ _nenhum item encontrado_
 | `GOAL_BET_FILTER_PARAM` | `"f"` | `src/lib/goalBetUrlState.ts` |
 | `NO_WINNER_LABEL` | `"Ninguém bate a meta"` | `src/lib/goalBetting.ts` |
 | `LOCK_BUFFER_MS` | `24` | `src/lib/goalBetting.ts` |
+| `MARGEM_LATERAL` | `"px-4 md:px-6 xl:px-8"` | `src/lib/larguraDaPagina.ts` |
 | `CHAVE_RECARGA` | `"recarga-por-chunk"` | `src/lib/lazyWithRetry.ts` |
 | `ESPERA_RETRY_MS` | `800` | `src/lib/lazyWithRetry.ts` |
 | `XP_PER_LEVEL` | `1000` | `src/lib/levels.ts` |
@@ -3495,8 +3496,7 @@ _nenhum item encontrado_
 | `COLUNAS_OPTION` | `'id, question_id, text, order_index'` | `src/services/quizQuestionsService.ts` |
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
 | `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
-| `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
-| … +73 linhas — lista completa em `context.json` | | |
+| … +74 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

@@ -2,11 +2,51 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b9f5773616e3cc127853ab346a9e33ad6fde1936",
+  "commit": "15e3d6c5369b2ecba8725ad5f85fafe0010eea93",
   "branch": "main",
-  "data_commit": "2026-12-24T05:38:06-03:00",
+  "data_commit": "2026-12-24T05:57:43-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "15e3d6c",
+    "data": "2026-12-24",
+    "assunto": "feat(design): E077 - cabecalho de pagina 40% mais baixo (#1037)"
+   },
+   {
+    "sha": "5ea242d",
+    "data": "2026-12-24",
+    "assunto": "feat(design): E073 - margem lateral so no PageContainer e largura larga (#1033)"
+   },
+   {
+    "sha": "457a4d7",
+    "data": "2026-12-24",
+    "assunto": "chore(design): marca no PLANO-150 as 39 etapas ja entregues (#1032)"
+   },
+   {
+    "sha": "8cb65bb",
+    "data": "2026-12-24",
+    "assunto": "fix(design): cria a cor semantica de informacao (E072) (#1031)"
+   },
+   {
+    "sha": "2c5634e",
+    "data": "2026-12-24",
+    "assunto": "fix(design): menu lateral e cartao elevado ganham cor de verdade (E071) (#1027)"
+   },
+   {
+    "sha": "1d014ae",
+    "data": "2026-12-24",
+    "assunto": "fix(design): verde de sucesso legivel sobre o proprio fundo suave (E068) (#1029)"
+   },
+   {
+    "sha": "151555c",
+    "data": "2026-12-24",
+    "assunto": "fix(design): vermelho de erro legivel como texto no tema escuro (E066) (#1028)"
+   },
+   {
+    "sha": "d034b85",
+    "data": "2026-12-24",
+    "assunto": "fix(design): mensagem de resposta da entrega fica legivel no detalhe da assinatura (#1022)"
+   },
    {
     "sha": "b9f5773",
     "data": "2026-12-24",
@@ -91,49 +131,9 @@
     "sha": "25246b6",
     "data": "2026-12-23",
     "assunto": "fix(design): E048 grades das telas de admin param de estourar o celular (#1009)"
-   },
-   {
-    "sha": "8e824d7",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E047 corrigir textos do recibo de resgate na Loja (#1008)"
-   },
-   {
-    "sha": "0d1907f",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E045-E046 recuperar letras perdidas na criacao de missao e no leitor de modulo (#1007)"
-   },
-   {
-    "sha": "c681ab5",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E044 graficos e numeros de Estatisticas caberem no card (#1006)"
-   },
-   {
-    "sha": "d2d1b7f",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E043 conter textos longos em Missoes, PDI, Mentoria, Clima e Feedback (#1005)"
-   },
-   {
-    "sha": "257eba7",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E042 calendario de ponto e numeros do streak no celular (#1004)"
-   },
-   {
-    "sha": "068e3f3",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E041 barra de filtros de Trilhas nao cobre o mapa de carreira (#1003)"
-   },
-   {
-    "sha": "7a870e3",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E039-E040 placar e escada de divisoes inteiros e legiveis (#1002)"
-   },
-   {
-    "sha": "d75ef70",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E038 detalhe da trilha nao passa da largura do celular (#1001)"
    }
   ],
-  "arquivos_mudados_7d": 180,
+  "arquivos_mudados_7d": 186,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 33
+    "mudancas": 31
    },
    {
     "pasta": "src/components/security",
@@ -173,10 +173,6 @@
    },
    {
     "pasta": "src/test/unit-legado",
-    "mudancas": 26
-   },
-   {
-    "pasta": "src/components/mobile",
     "mudancas": 24
    },
    {
@@ -188,12 +184,16 @@
     "mudancas": 22
    },
    {
-    "pasta": "src/components/prediction",
+    "pasta": "src/components/mobile",
+    "mudancas": 22
+   },
+   {
+    "pasta": "src/components/navigation",
     "mudancas": 20
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 18
+    "pasta": "src/components/prediction",
+    "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 33
+    "mudancas": 31
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -266,11 +266,19 @@
     "mudancas": 7
    },
    {
+    "arquivo": "tailwind.config.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
     "mudancas": 6
    },
    {
     "arquivo": "src/components/admin/MensagensColaboradores.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/index.css",
     "mudancas": 6
    },
    {
@@ -288,14 +296,6 @@
    {
     "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 5
-   },
-   {
-    "arquivo": "docs/estado/01-paginas-e-rotas.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/estado/07-infra-ci-testes.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2433,
   "arquivos_codigo": 1843,
-  "linhas_codigo": 326215,
+  "linhas_codigo": 326266,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90344
+   "linhas": 90352
   },
   "src/constants": {
    "arquivos": 1,
@@ -416,7 +416,7 @@
   },
   "src/lib": {
    "arquivos": 151,
-   "linhas": 25750
+   "linhas": 25763
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 601,
-   "linhas": 75121
+   "linhas": 75130
   },
   "src/types": {
    "arquivos": 2,
@@ -452,7 +452,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 297
+   "linhas": 318
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,
