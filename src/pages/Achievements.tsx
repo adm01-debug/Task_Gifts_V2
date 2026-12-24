@@ -117,8 +117,12 @@ export default function Achievements() {
                   <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
                     <div className="text-center lg:text-left space-y-4">
                       <div className="space-y-1">
-                        <p className="text-caption font-semibold uppercase tracking-wider text-primary">Sincronização de dados</p>                        <h3 className="text-5xl font-bold tracking-wide italic uppercase text-foreground flex items-baseline gap-3">
-                          {unlockedCount} <span className="text-xl font-bold text-muted-foreground not-italic tracking-normal">/ {totalCount}</span>
+                        <p className="text-caption font-semibold uppercase tracking-wider text-primary">
+                          Sincronização de dados
+                        </p>
+                        <h3 className="flex items-baseline gap-2 text-metrica text-foreground">
+                          {unlockedCount}
+                          <span className="text-bloco font-normal text-muted-foreground">/ {totalCount}</span>
                         </h3>
                       </div>
                       <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Registros de elite desbloqueados</p>

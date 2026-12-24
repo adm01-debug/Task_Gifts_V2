@@ -130,7 +130,7 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
             
             <Card className={cn(
               "relative h-full overflow-hidden border border-border bg-card transition-all duration-500 group",
-              isUnlocked ? config.glow : "opacity-40 grayscale"
+              isUnlocked ? config.glow : ""
             )}>
               {/* Scanner/Shimmer Effect */}
               <motion.div 
@@ -143,8 +143,8 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
               <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
                    style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '16px 16px' }} />
 
-              <CardContent className="p-6 relative z-10">
-                <div className="flex items-start gap-5">
+              <CardContent className="relative z-10 p-4">
+                <div className="flex items-start gap-4">
                   <div className="relative shrink-0">
                     {/* Icon Container with Tactical Frame */}
                     <div className="relative">
@@ -159,14 +159,14 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
                         } : {}}
                         transition={{ duration: 3, repeat: Infinity }}
                         className={cn(
-                          "w-20 h-20 rounded-xl flex items-center justify-center text-4xl transition-all duration-500 border-2",
-                          isUnlocked ? "bg-muted" : "bg-black/40 border-border"
+                          "flex h-12 w-12 items-center justify-center rounded-lg border-2 text-2xl transition-all duration-500",
+                          isUnlocked ? "bg-muted" : "bg-muted grayscale"
                         )}
                       >
                         {isUnlocked ? (
                           <span className="drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">{achievement.icon}</span>
                         ) : (
-                          <Lock className="w-8 h-8 text-muted-foreground" />
+                          <Lock className="h-5 w-5 text-muted-foreground" />
                         )}
                       </motion.div>
                     </div>
@@ -184,12 +184,6 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <Badge className={cn(
-                        "text-caption font-semibold tracking-wider uppercase py-0.5 px-2 rounded-sm border-none shadow-sm",
-                        isUnlocked ? "bg-muted text-foreground" : "bg-slate-800 text-muted-foreground"
-                      )}>
-                        ID: {achievement.id.slice(0, 8)}
-                      </Badge>
                       <Badge variant="outline" className={cn(
                         "text-caption font-semibold tracking-wider uppercase py-0.5 px-2 border",
                         config.color, config.borderColor, config.bgColor
@@ -234,7 +228,7 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
                           type="button"
                           onClick={compartilhar}
                           aria-label={`Compartilhar a conquista ${achievement.name}`}
-                          className="text-muted-foreground hover:text-foreground transition-colors p-1 hover:bg-muted rounded"
+                          className="flex h-8 w-8 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                         >
                           {compartilhada ? <CheckCircle2 className="w-3.5 h-3.5 text-primary" /> : <Share2 className="w-3.5 h-3.5" />}
                         </button>
@@ -273,7 +267,7 @@ export function AchievementGrid({ achievements, unlockedIds, getUnlockDate }: Ac
   });
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
       <AnimatePresence>
         {sorted.map((achievement, index) => {
           const isUnlocked = unlockedIds.has(achievement.id);
