@@ -254,7 +254,7 @@ export function TrailModuleEditor({
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>Editor de módulos</DialogTitle>
             <DialogDescription>
@@ -393,7 +393,7 @@ export function TrailModuleEditor({
           }
         }}
       >
-        <DialogContent className="max-w-2xl">
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>
               {editing.mode === "edit" ? "Editar módulo" : "Novo módulo"}

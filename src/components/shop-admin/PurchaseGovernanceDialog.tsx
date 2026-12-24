@@ -118,7 +118,7 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
     return (
       <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent ref={ref} className="max-w-2xl overflow-y-auto">
+        <DialogContent size="lg" ref={ref}>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <ShieldAlert className="w-5 h-5 text-primary" />

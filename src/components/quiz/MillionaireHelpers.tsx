@@ -41,7 +41,7 @@ export function AudienceHelp({ question, onClose }: { question: MillionaireQuest
 
   return (
     <Dialog open onOpenChange={() => onClose()}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent size="md" className="sm:">
         <DialogHeader><DialogTitle className="flex items-center gap-2"><Users className="w-5 h-5 text-primary" />Ajuda da plateia</DialogTitle></DialogHeader>
         <div className="space-y-4 py-4">
           {question.options.map((option, idx) => (
@@ -98,7 +98,7 @@ export function PhoneHelp({ question, onClose }: { question: MillionaireQuestion
 
   return (
     <Dialog open onOpenChange={() => onClose()}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent size="md" className="sm:">
         <DialogHeader><DialogTitle className="flex items-center gap-2"><Phone className="w-5 h-5 text-success" />Ligação para um Amigo</DialogTitle></DialogHeader>
         <div className="py-6">
           <div className="flex items-start gap-3">

@@ -140,7 +140,7 @@ export const PenaltyRulesManager = () => {
                   Nova regra
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-2xl">
+              <DialogContent size="lg">
                 <DialogHeader>
                   <DialogTitle>{editingRule ? "Editar Regra" : "Nova regra de Penalidade"}</DialogTitle>
                   <DialogDescription>

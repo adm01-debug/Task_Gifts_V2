@@ -68,7 +68,7 @@ export function SlaTargetEditor({
           Editar SLA
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent size="md" className="sm:">
         <DialogHeader>
           <DialogTitle>Metas de SLA — {title}</DialogTitle>
           <DialogDescription>

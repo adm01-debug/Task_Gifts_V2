@@ -70,7 +70,7 @@ export function SettleMarketDialog({ market, open, onOpenChange }: SettleMarketD
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent size="md" className="sm:">
         <DialogHeader>
           <DialogTitle>Apurar “{market.title}”</DialogTitle>
           <DialogDescription>

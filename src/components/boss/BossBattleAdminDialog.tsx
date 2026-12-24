@@ -152,7 +152,7 @@ export function BossBattleAdminDialog() {
           Convocar chefão
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl">
+      <DialogContent size="lg" className="sm:">
         <DialogHeader>
           <DialogTitle>Convocar um novo chefão</DialogTitle>
           <DialogDescription>

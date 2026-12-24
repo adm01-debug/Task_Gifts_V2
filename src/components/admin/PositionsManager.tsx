@@ -287,7 +287,7 @@ export const PositionsManager = () => {
                       Nova tarefa
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="max-w-2xl">
+                  <DialogContent size="lg">
                     <DialogHeader>
                       <DialogTitle>{editingTemplate ? "Editar Tarefa" : "Nova tarefa"}</DialogTitle>
                       <DialogDescription>Configure a tarefa e suas recompensas/penalidades</DialogDescription>

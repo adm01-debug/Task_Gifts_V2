@@ -117,7 +117,7 @@ export function SuccessionPanel() {
       </Card>
 
       <Dialog open={isDialogOpen} onOpenChange={handleCloseDialog}>
-        <DialogContent className="max-w-4xl">
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2"><Target className="h-5 w-5 text-primary" />Plano de sucessão</DialogTitle>
           </DialogHeader>
