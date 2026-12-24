@@ -136,7 +136,7 @@ export function CreateMarketDialog({ open, onOpenChange, duplicandoDe }: CreateM
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="md" className="sm:">
+      <DialogContent size="md" >
         <DialogHeader>
           <DialogTitle>Novo mercado de previsão</DialogTitle>
           <DialogDescription>

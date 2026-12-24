@@ -96,7 +96,7 @@ export function ENPSDashboard() {
             <DialogTrigger asChild>
               <Button><Plus className="w-4 h-4 mr-2" />Nova pesquisa</Button>
             </DialogTrigger>
-            <DialogContent size="md">
+            <DialogContent size="md" >
               <CreateSurveyForm departments={departments || []} onClose={() => setShowCreateDialog(false)} />
             </DialogContent>
           </Dialog>
@@ -217,7 +217,7 @@ export function ENPSDashboard() {
       </Tabs>
 
       <Dialog open={selectedSurvey !== null} onOpenChange={() => setSelectedSurvey(null)}>
-        <DialogContent size="lg">
+        <DialogContent size="lg" >
           {selectedSurvey && <SurveyDetailView surveyId={selectedSurvey} />}
         </DialogContent>
       </Dialog>

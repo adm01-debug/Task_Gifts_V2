@@ -187,7 +187,7 @@ export function ReauthProvider({ children }: ReauthProviderProps) {
       {children}
       
       <Dialog open={isOpen} onOpenChange={handleClose}>
-        <DialogContent size="md">
+        <DialogContent size="md" >
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Shield className="w-5 h-5 text-primary" />

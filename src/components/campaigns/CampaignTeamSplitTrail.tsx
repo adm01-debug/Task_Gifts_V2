@@ -195,7 +195,7 @@ export function CampaignTeamSplitTrail({ campaignId }: Props) {
           <FileClock className="h-4 w-4" /> Auditoria do rateio
         </Button>
       </DialogTrigger>
-      <DialogContent size="lg">
+      <DialogContent size="lg" >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-primary" />

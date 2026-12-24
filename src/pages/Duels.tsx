@@ -90,7 +90,7 @@ const Duels = () => {
           <header className="px-4 py-6 border-b border-border/50 mb-6 flex items-center justify-end">
             <Dialog open={dialogOpen} onOpenChange={alterarDialogo}>
               <DialogTrigger asChild><Button className="gap-2"><Target className="w-4 h-4" />Novo duelo</Button></DialogTrigger>
-              <DialogContent size="md"><DialogHeader><DialogTitle className="flex items-center gap-2"><Swords className="w-5 h-5 text-destructive" />Criar desafio</DialogTitle></DialogHeader>{user && <CreateDuelDialog userId={user.id} onClose={() => alterarDialogo(false)} oponenteInicial={oponenteDoLink} />}</DialogContent>
+              <DialogContent size="md" ><DialogHeader><DialogTitle className="flex items-center gap-2"><Swords className="w-5 h-5 text-destructive" />Criar desafio</DialogTitle></DialogHeader>{user && <CreateDuelDialog userId={user.id} onClose={() => alterarDialogo(false)} oponenteInicial={oponenteDoLink} />}</DialogContent>
             </Dialog>
           </header>
            <div className="container max-w-4xl mx-auto px-6 py-8 space-y-8">

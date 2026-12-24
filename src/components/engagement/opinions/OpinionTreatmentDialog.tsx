@@ -80,7 +80,7 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
 
   return (
     <Dialog open={entry !== null} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent size="md" className="sm:">
+      <DialogContent size="md" >
         <DialogHeader>
           <DialogTitle>{entry?.subject ?? "Manifestação"}</DialogTitle>
           <DialogDescription>

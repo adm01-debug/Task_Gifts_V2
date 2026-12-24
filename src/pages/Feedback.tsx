@@ -157,7 +157,7 @@ export default function Feedback() {
       </div>
 
       <Dialog open={!!activeRequest} onOpenChange={(open) => !open && setActiveRequest(null)}>
-        <DialogContent size="md" className="sm:">
+        <DialogContent size="md" >
           <DialogHeader>
             <DialogTitle>Responder feedback</DialogTitle>
             <DialogDescription>

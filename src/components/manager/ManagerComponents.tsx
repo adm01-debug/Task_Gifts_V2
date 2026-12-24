@@ -131,7 +131,7 @@ export const AtRiskAlert = ({ members }: { members: TeamMember[] }) => {
       </Card>
 
       <Dialog open={detalhesAbertos} onOpenChange={setDetalhesAbertos}>
-        <DialogContent size="lg">
+        <DialogContent size="lg" >
           <DialogHeader>
             <DialogTitle>Membros em risco alto</DialogTitle>
             <DialogDescription>

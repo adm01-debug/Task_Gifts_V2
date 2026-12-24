@@ -33,7 +33,7 @@ export function QuestStatsModal({ quest, open, onClose }: QuestStatsModalProps) 
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent size="md" className="sm:">
+      <DialogContent size="md" >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-3">
             <span className="text-3xl">{quest.icon}</span>

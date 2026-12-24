@@ -112,7 +112,7 @@ export function RewardFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="md">
+      <DialogContent size="md" >
         <DialogHeader>
           <DialogTitle>
             {editingReward ? "Editar Recompensa" : duplicando ? "Duplicar recompensa" : "Nova recompensa"}

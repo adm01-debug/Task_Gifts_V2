@@ -37,7 +37,7 @@ export function IssuedCredentialDialog({ credential, onClose }: IssuedCredential
 
   return (
     <Dialog open={!!credential} onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent size="md">
+      <DialogContent size="md" >
         <DialogHeader>
           <DialogTitle>Credencial emitida</DialogTitle>
           <DialogDescription>

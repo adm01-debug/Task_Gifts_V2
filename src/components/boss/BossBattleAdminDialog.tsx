@@ -152,7 +152,7 @@ export function BossBattleAdminDialog() {
           Convocar chefão
         </Button>
       </DialogTrigger>
-      <DialogContent size="lg" className="sm:">
+      <DialogContent size="lg" >
         <DialogHeader>
           <DialogTitle>Convocar um novo chefão</DialogTitle>
           <DialogDescription>

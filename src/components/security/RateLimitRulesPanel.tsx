@@ -126,7 +126,7 @@ export function RateLimitRulesPanel() {
                 Nova regra
               </Button>
             </DialogTrigger>
-            <DialogContent size="md">
+            <DialogContent size="md" >
               <DialogHeader>
                 <DialogTitle>{editingRule ? "Editar Regra" : "Nova regra"}</DialogTitle>
                 <DialogDescription>

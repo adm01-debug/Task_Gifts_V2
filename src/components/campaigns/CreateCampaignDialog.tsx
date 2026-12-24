@@ -62,7 +62,7 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent size="lg">
+      <DialogContent size="lg" >
         <DialogHeader>
           <DialogTitle>Nova campanha de vendas</DialogTitle>
         </DialogHeader>

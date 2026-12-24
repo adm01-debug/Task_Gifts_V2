@@ -68,7 +68,7 @@ export function SlaTargetEditor({
           Editar SLA
         </Button>
       </DialogTrigger>
-      <DialogContent size="md" className="sm:">
+      <DialogContent size="md" >
         <DialogHeader>
           <DialogTitle>Metas de SLA — {title}</DialogTitle>
           <DialogDescription>

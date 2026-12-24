@@ -76,7 +76,7 @@ export function BulkRotateDialog({ open, onOpenChange, selected }: BulkRotateDia
 
   return (
     <Dialog open={open} onOpenChange={handleOpen}>
-      <DialogContent size="lg">
+      <DialogContent size="lg" >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2"><KeyRound className="w-5 h-5" />Rotação em lote de secrets HMAC</DialogTitle>
           <DialogDescription>

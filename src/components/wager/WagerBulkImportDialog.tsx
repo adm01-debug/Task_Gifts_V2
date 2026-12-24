@@ -174,7 +174,7 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
           Importar CSV
         </Button>
       </DialogTrigger>
-      <DialogContent size="lg">
+      <DialogContent size="lg" >
         <DialogHeader>
           <DialogTitle>Agendamento em lote</DialogTitle>
           <DialogDescription>

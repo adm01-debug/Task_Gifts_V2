@@ -110,7 +110,7 @@ export function AvatarCustomizer({
 
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <DialogContent size="lg">
+      <DialogContent size="lg" >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Wand2 className="w-5 h-5 text-secondary" />
