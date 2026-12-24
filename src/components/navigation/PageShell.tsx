@@ -222,7 +222,7 @@ export const PageShell = memo(function PageShell({
  
        {/* Content */}
        <main id="main-content" aria-label={title} className="focus:outline-none" tabIndex={-1}>
-         {children}
+         <PageContainer largura={largura}>{children}</PageContainer>
        </main>
        {/* Etapa 196: CES por rota, discreto e no rodape. */}
        <ScreenFeedback key={location.pathname} />
