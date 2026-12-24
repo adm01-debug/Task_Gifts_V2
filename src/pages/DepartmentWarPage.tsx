@@ -270,53 +270,6 @@ export default function DepartmentWarPage() {
             aria-label="Progresso da temporada" value={progress * 100} />
                     </div>
 
-                    {isAdmin ? (
-                      <div className="flex flex-wrap gap-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="min-h-[44px]"
-                          disabled={syncMutation.isPending}
-                          onClick={() => handleSync(war.id)}
-                        >
-                          <Users className="mr-2 h-4 w-4" />
-                          Sincronizar efetivo
-                        </Button>
-                        {war.status === "draft" ? (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="min-h-[44px]"
-                            disabled={statusMutation.isPending}
-                            onClick={() => handleStatus(war.id, "running")}
-                          >
-                            <PlayCircle className="mr-2 h-4 w-4" />
-                            Iniciar guerra
-                          </Button>
-                        ) : null}
-                        {war.status === "draft" || war.status === "running" ? (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="min-h-[44px]"
-                            disabled={statusMutation.isPending}
-                            onClick={() => handleStatus(war.id, "cancelled")}
-                          >
-                            <Ban className="mr-2 h-4 w-4" />
-                            Cancelar
-                          </Button>
-                        ) : null}
-                        <Button
-                          size="sm"
-                          className="min-h-[44px]"
-                          disabled={settleMutation.isPending || !!war.settled_at || war.status !== "running"}
-                          onClick={() => handleSettle(war.id)}
-                        >
-                          <Sparkles className="mr-2 h-4 w-4" />
-                          {war.settled_at ? "Prêmios já creditados" : "Encerrar e premiar"}
-                        </Button>
-                      </div>
-                    ) : null}
                   </CardContent>
                 </Card>
 
@@ -381,6 +334,60 @@ export default function DepartmentWarPage() {
                         );
                       })
                     )}
+                  </CardContent>
+                </Card>
+
+
+                <Card>
+                  <CardContent className="space-y-3">
+                    {isAdmin ? (
+                      <div className="flex flex-wrap gap-2 border-t border-border/60 pt-3">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="min-h-[44px]"
+                          disabled={syncMutation.isPending}
+                          onClick={() => handleSync(war.id)}
+                        >
+                          <Users className="mr-2 h-4 w-4" />
+                          Sincronizar efetivo
+                        </Button>
+                        {war.status === "draft" ? (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="min-h-[44px]"
+                            disabled={statusMutation.isPending}
+                            onClick={() => handleStatus(war.id, "running")}
+                          >
+                            <PlayCircle className="mr-2 h-4 w-4" />
+                            Iniciar guerra
+                          </Button>
+                        ) : null}
+                        {war.status === "draft" || war.status === "running" ? (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="min-h-[44px]"
+                            disabled={statusMutation.isPending}
+                            onClick={() => handleStatus(war.id, "cancelled")}
+                          >
+                            <Ban className="mr-2 h-4 w-4" />
+                            Cancelar
+                          </Button>
+                        ) : null}
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="min-h-[44px]"
+                          disabled={settleMutation.isPending || !!war.settled_at || war.status !== "running"}
+                          onClick={() => handleSettle(war.id)}
+                        >
+                          <Sparkles className="mr-2 h-4 w-4" />
+                          {war.settled_at ? "Prêmios já creditados" : "Encerrar e premiar"}
+                        </Button>
+                      </div>
+                    ) : null}
                   </CardContent>
                 </Card>
 
