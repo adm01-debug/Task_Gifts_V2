@@ -136,18 +136,10 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
                           <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-warning/10 to-destructive/10 flex items-center justify-center text-warning-strong">
                             <Zap className="w-5 h-5" />
                           </div>
-<<<<<<< HEAD
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <span className="font-medium">{promo.title}</span>
-                              <Badge variant={status.variant}>{status.label}</Badge>
-=======
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="line-clamp-2 font-medium">{promo.title}</span>
-                              <Badge className={status.color}>{status.label}</Badge>
->>>>>>> origin/main
-                            </div>
+                              <Badge variant={status.variant}>{status.label}</Badge>                            </div>
                             <div className="text-sm text-muted-foreground">
                               {reward?.name || "Recompensa removida"}
                               {" • "}
