@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `503544115a` · branch `main` · 2026-12-24 11:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95d2d295ae` · branch `main` · 2026-12-24 11:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4197,7 +4197,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6128 testes em 614 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6130 testes em 614 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4344,6 +4344,7 @@ _nenhum item encontrado_
 | `src/test/adminService.test.ts` | 13 | adminService — presença · getAttendanceStats usa 30 dias por padrão · getAttendanceStats respeita a janela informada · getAttendanceStats registra e propaga erro … |
 | `src/test/bingo.simulation.test.ts` | 13 | Bingo — geometria da cartela · possui exatamente 12 linhas de 5 casas, sem índices fora do intervalo · cada casa participa de pelo menos duas linhas (linha + coluna) · Bingo — detecção de linhas (cenários exaustivos por linha) … |
 | `src/test/boardTrail.simulation.test.ts` | 13 | boardTrail — normalização · ordena, deduplica posições e sanea valores · rejeita tabuleiros curtos ou sem chegada · boardTrail — dado determinístico … |
+| `src/test/escalaTipografica.test.ts` | 13 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · nao mistura caixa-alta, italico e peso black no card da loja (etapa 110) · missao diaria em texto normal, sem caixa-alta de maquina (etapa 110) … |
 | `src/test/feedback360Flow.test.tsx` | 13 | aggregateFeedbackSummary · ranks repeated comments by real frequency, ignoring case and extra spaces · caps the ranking at the 5 most cited comments · computes average and breakdown by relationship … |
 | `src/test/goalBetStakePreview.test.ts` | 13 | computeGoalBetStakePreview · bloqueia sem mercado · bloqueia opção inexistente · bloqueia mercado fora de  … |
 | `src/test/memoryGame.simulation.test.ts` | 13 | buildMemoryBoard · gera duas cartas por par e limita o tamanho do tabuleiro · é determinístico para o mesmo seed e varia entre seeds · descarta pares com texto vazio e tolera baralhos menores que o limite … |
@@ -4371,7 +4372,6 @@ _nenhum item encontrado_
 | `src/test/announcementsService.test.ts` | 11 | announcementsService · marca como lida a que o usuário já leu e junta as reações por aviso · sem sessão não consulta leituras e retorna tudo como não lido · propaga a falha ao listar avisos … |
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
-| `src/test/escalaTipografica.test.ts` | 11 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · nao mistura caixa-alta, italico e peso black no card da loja (etapa 110) · missao diaria em texto normal, sem caixa-alta de maquina (etapa 110) … |
 | `src/test/experimentoAB24.test.tsx` | 11 | sorteio do experimento (A24) · o mesmo sujeito cai sempre na mesma variante · chaves diferentes sorteiam de forma independente · divide a base perto de meio a meio … |
 | `src/test/ipWhitelistService.test.ts` | 11 | ipWhitelistService · lista vazia quando nenhum IP foi liberado · registra quem liberou o IP · erro ao liberar propaga … |
 | `src/test/mensagensColaboradoresZapp.test.tsx` | 11 | MensagensColaboradores — envio pelo Zapp Web V2 · envia ao colaborador escolhido e limpa o texto · avisa que o colaborador sem telefone nao recebe · diz para qual grupo vai o aviso do colaborador sem telefone … |

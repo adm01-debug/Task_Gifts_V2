@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "perf(design): so os pesos de fonte que a interface usa (PLANO-150 E081) (#1042)",
    "feat(design): E076 - camadas de sobreposicao com nome (#1036)",
    "fix(design): espacamento entre letras contido em 0.05em (PLANO-150 E080) (#1041)",
    "feat(design): E075 - sombras em tres niveis (#1039)",
-   "fix(design): acoes do cabecalho sobem para a linha do titulo no celular (E082) (#1043)",
-   "fix(design): rotulo pequeno deixa de gritar em peso 900 (PLANO-150 E079) (#1040)"
+   "fix(design): acoes do cabecalho sobem para a linha do titulo no celular (E082) (#1043)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

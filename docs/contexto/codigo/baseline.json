@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "503544115aafd0e537ad3735bb4c54c61437b600",
+  "commit": "95d2d295ae7a86f216cadafa34cdbaf7ad0dba73",
   "branch": "main",
-  "data_commit": "2026-12-24T08:44:01-03:00",
+  "data_commit": "2026-12-24T08:56:35-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "95d2d29",
+    "data": "2026-12-24",
+    "assunto": "perf(design): so os pesos de fonte que a interface usa (PLANO-150 E081) (#1042)"
+   },
    {
     "sha": "5035441",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "8adc5dc",
     "data": "2026-12-24",
     "assunto": "fix(design): linhas de pergunta do quiz e de atributos ganham largura no celular (#1020)"
-   },
-   {
-    "sha": "8c3c2a2",
-    "data": "2026-12-24",
-    "assunto": "fix(design): cartao de missao cabe no celular e nao corta os botoes (#1019)"
    }
   ],
-  "arquivos_mudados_7d": 237,
+  "arquivos_mudados_7d": 238,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 138
+    "mudancas": 139
    },
    {
     "pasta": "src/components/admin",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2433,
   "arquivos_codigo": 1843,
-  "linhas_codigo": 326256,
+  "linhas_codigo": 326268,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 601,
-   "linhas": 75193
+   "linhas": 75205
   },
   "src/types": {
    "arquivos": 2,

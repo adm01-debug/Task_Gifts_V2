@@ -1938,11 +1938,11 @@
   {
    "arquivo": "src/test/escalaTipografica.test.ts",
    "tipo": "unit",
-   "linhas": 110,
+   "linhas": 122,
    "testa": [
     "src/lib/utils.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "src/test/escopoDaBuscaA20.test.ts",
