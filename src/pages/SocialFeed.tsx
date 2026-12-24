@@ -9,7 +9,6 @@ import { formatDate } from "@/lib/format";
     Calendar,
    Filter,
    RefreshCw,
-   Users,
    Zap,
    Trophy,
    Star,
