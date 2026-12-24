@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (632)",
+   "co-localizado (*.test) (633)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): mural de comunicados usa a tela toda e mostra o titulo no computador (#1074)",
    "fix(design): lista de missoes usa a largura toda e mostra mais missoes (#1073)",
    "fix(design): lista de recompensas da loja com vazio, preco e cores do tema (E110) (#1072)",
    "fix(design): tabela de auditoria cabe na primeira tela (E109) (#1071)",
-   "fix(design): alertas do painel do gestor sem rolagem interna fixa (E108) (#1070)",
-   "fix(design): hierarquia na lista de notificacoes (E107) (#1069)"
+   "fix(design): alertas do painel do gestor sem rolagem interna fixa (E108) (#1070)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

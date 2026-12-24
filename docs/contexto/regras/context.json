@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "11b10d43956aa1bf60a65781f01a9ffdcc23e5b8",
+  "sha": "c83355fe398ff2bef7b49c150eb2aaa1630ca968",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 22:29 UTC",
-  "files_total": 2477,
-  "code_files": 2317,
-  "code_lines": 389651
+  "generated_at": "2026-12-24 22:57 UTC",
+  "files_total": 2478,
+  "code_files": 2318,
+  "code_lines": 389713
  },
  "version": "1.3.2",
- "facts_hash": "f2696a533ab4ff7a",
+ "facts_hash": "6fb98c2422d13b24",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 962,
+   ".ts": 963,
    ".tsx": 880,
    ".sql": 439,
    ".mjs": 28,
@@ -54736,7 +54736,7 @@
      "increment_announcement_views",
      "registrar_meu_acesso"
     ],
-    "deps_count": 107
+    "deps_count": 106
    },
    {
     "path": "",
@@ -62246,7 +62246,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90481,
+   "lines": 90489,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62861,7 +62861,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28287,
+   "lines": 28288,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63438,8 +63438,8 @@
   },
   {
    "module": "src/test",
-   "files": 629,
-   "lines": 76658,
+   "files": 630,
+   "lines": 76711,
    "tables": [
     "enps_responses",
     "kudos",
@@ -114348,6 +114348,34 @@
     "name": "PageLoader nao pulsa em laco com reduzir movimento"
    },
    {
+    "file": "src/test/muralComunicados112.test.ts",
+    "name": "E112 · mural de comunicados usa a tela toda"
+   },
+   {
+    "file": "src/test/muralComunicados112.test.ts",
+    "name": "a lista da pagina nao fica presa em 400 px nem dentro de ScrollArea"
+   },
+   {
+    "file": "src/test/muralComunicados112.test.ts",
+    "name": "a home mantem a altura fixa de 400 px pelo modo compacto"
+   },
+   {
+    "file": "src/test/muralComunicados112.test.ts",
+    "name": "so o modo compacto corta o texto em duas linhas"
+   },
+   {
+    "file": "src/test/muralComunicados112.test.ts",
+    "name": "o selo diz Nao lido e o botao continua Novo"
+   },
+   {
+    "file": "src/test/muralComunicados112.test.ts",
+    "name": "o circulo do emoji usa o fundo neutro do tema"
+   },
+   {
+    "file": "src/test/muralComunicados112.test.ts",
+    "name": "a pagina usa o container de leitura no lugar da largura amarrada a mao"
+   },
+   {
     "file": "src/test/navegacaoAtiva.test.ts",
     "name": "navegacaoAtiva"
    },
@@ -165074,7 +165102,7 @@
   },
   "src/components/AnnouncementsBoard.tsx": {
    "path": "src/components/AnnouncementsBoard.tsx",
-   "lines": 234,
+   "lines": 242,
    "exports": [
     "function AnnouncementsBoard"
    ]
@@ -183869,7 +183897,7 @@
   },
   "src/pages/Announcements.tsx": {
    "path": "src/pages/Announcements.tsx",
-   "lines": 38,
+   "lines": 39,
    "exports": [
     "function Announcements"
    ]
@@ -197336,7 +197364,7 @@
   },
   "src/test/cabecalhoMobile.test.ts": {
    "path": "src/test/cabecalhoMobile.test.ts",
-   "lines": 70,
+   "lines": 75,
    "is_test": true,
    "tests": [
     "cabecalho no celular",
@@ -201657,6 +201685,20 @@
     "PageLoader nao pulsa em laco com reduzir movimento"
    ]
   },
+  "src/test/muralComunicados112.test.ts": {
+   "path": "src/test/muralComunicados112.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "E112 · mural de comunicados usa a tela toda",
+    "a lista da pagina nao fica presa em 400 px nem dentro de ScrollArea",
+    "a home mantem a altura fixa de 400 px pelo modo compacto",
+    "so o modo compacto corta o texto em duas linhas",
+    "o selo diz Nao lido e o botao continua Novo",
+    "o circulo do emoji usa o fundo neutro do tema",
+    "a pagina usa o container de leitura no lugar da largura amarrada a mao"
+   ]
+  },
   "src/test/navegacaoAtiva.test.ts": {
    "path": "src/test/navegacaoAtiva.test.ts",
    "lines": 65,
@@ -205613,7 +205655,7 @@
   },
   "src/test/tituloUnico.test.tsx": {
    "path": "src/test/tituloUnico.test.tsx",
-   "lines": 58,
+   "lines": 60,
    "is_test": true,
    "tests": [
     "titulo unico por pagina",
@@ -215381,10 +215423,25 @@
   }
  },
  "git": {
-  "sha": "11b10d43956aa1bf60a65781f01a9ffdcc23e5b8",
+  "sha": "c83355fe398ff2bef7b49c150eb2aaa1630ca968",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c83355f",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): mural de comunicados usa a tela toda e mostra o titulo no computador (#1074)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/components/AnnouncementsBoard.tsx",
+     "src/components/dashboard/DashboardLeftColumn.tsx",
+     "src/pages/Announcements.tsx",
+     "src/test/cabecalhoMobile.test.ts",
+     "src/test/muralComunicados112.test.ts",
+     "src/test/tituloUnico.test.tsx"
+    ]
+   },
    {
     "sha": "11b10d4",
     "date": "2026-12-24",
@@ -215814,36 +215871,15 @@
      "src/components/ui/table.tsx",
      "src/test/tabelaDensa85.test.tsx"
     ]
-   },
-   {
-    "sha": "ac2e0d8",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): altura de botao 40/32 px no desktop e 44 px no toque (PLANO-150 E083) (#1044)",
-    "files": [
-     "src/components/NotificationCenter.tsx",
-     "src/components/auction/AuctionAdminForm.tsx",
-     "src/components/auction/AuctionCard.tsx",
-     "src/components/cards/PackList.tsx",
-     "src/components/luckywheel/LuckyWheelAuditTrail.tsx",
-     "src/components/ui/button.tsx",
-     "src/pages/DailyWagerPage.tsx",
-     "src/pages/MemoryDeckAdminPage.tsx",
-     "src/pages/SequenceProcedureAdminPage.tsx",
-     "src/test/acoesRapidas.test.tsx",
-     "src/test/alturaBotoes83.test.ts",
-     "src/test/notificacoesLidasNoToque.test.tsx",
-     "tailwind.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".impeccable/hook.cache.json",
-    5
+    6
    ],
    [
-    "src/pages/DailyWagerPage.tsx",
+    "src/test/cabecalhoMobile.test.ts",
     3
    ],
    [
@@ -215851,15 +215887,11 @@
     3
    ],
    [
-    "src/components/NotificationCenter.tsx",
-    2
-   ],
-   [
     "src/components/ui/streak-tracker.tsx",
     2
    ],
    [
-    "src/test/cabecalhoMobile.test.ts",
+    "src/pages/DailyWagerPage.tsx",
     2
    ],
    [
@@ -215916,6 +215948,10 @@
    ],
    [
     "src/components/webhooks/EditWebhookDialog.tsx",
+    2
+   ],
+   [
+    "src/components/campaigns/CampaignCard.tsx",
     2
    ]
   ]

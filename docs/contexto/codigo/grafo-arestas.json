@@ -108,7 +108,6 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
-   "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/textarea.tsx",
@@ -5126,6 +5125,7 @@
    "src/components/PageWrapper.tsx",
    "src/components/SEOHead.tsx",
    "src/components/mobile/index.ts",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useSEO.ts"

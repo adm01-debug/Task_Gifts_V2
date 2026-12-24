@@ -117,12 +117,12 @@
    "importado_por": 33
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
+   "arquivo": "src/components/ui/sonner.tsx",
    "importado_por": 32
   },
   {
-   "arquivo": "src/components/ui/sonner.tsx",
-   "importado_por": 32
+   "arquivo": "src/components/ui/scroll-area.tsx",
+   "importado_por": 31
   },
   {
    "arquivo": "src/hooks/useDepartments.ts",

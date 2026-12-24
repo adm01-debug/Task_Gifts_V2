@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 659,
+ "total": 660,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 647
+  "unit": 648
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 632
+   "arquivos": 633
   },
   {
    "padrao": "outro",
@@ -1123,7 +1123,7 @@
   {
    "arquivo": "src/test/cabecalhoMobile.test.ts",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 75,
    "testa": [],
    "casos": 9
   },
@@ -3175,6 +3175,13 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/muralComunicados112.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [],
+   "casos": 6
+  },
+  {
    "arquivo": "src/test/navegacaoAtiva.test.ts",
    "tipo": "unit",
    "linhas": 65,
@@ -5147,7 +5154,7 @@
   {
    "arquivo": "src/test/tituloUnico.test.tsx",
    "tipo": "unit",
-   "linhas": 58,
+   "linhas": 60,
    "testa": [],
    "casos": 5
   },

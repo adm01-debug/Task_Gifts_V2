@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11b10d4395` · branch `main` · 2026-12-24 22:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c83355fe39` · branch `main` · 2026-12-24 22:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4198,7 +4198,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6275 testes em 642 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6282 testes em 643 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4469,6 +4469,7 @@ _nenhum item encontrado_
 | `src/test/manifestoRotas.test.ts` | 7 | manifesto unico de rotas · toda rota de App.tsx tem entrada no manifesto · toda entrada do manifesto corresponde a uma rota registrada · todo pai declarado existe no manifesto e nao forma ciclo … |
 | `src/test/missoesLargura111.test.ts` | 7 | E111 · lista de missoes de departamento usa a largura toda · nao mantem a grade de duas colunas que deixava metade da tela vazia · nao usa mais o titulo em caixa alta espacada nem o peso black · o conteudo fica dentro do PageContainer, com respiro lateral de 16/24/32 px … |
 | `src/test/moduleViewerVoltar.test.tsx` | 7 | ModuleViewer - Voltar a trilha · o botao de fechar tem nome acessivel e atalho Esc declarado · concluir mostra a tela final com Proximo e nao fecha sozinho · sem proximo modulo a tela final so oferece voltar a trilha … |
+| `src/test/muralComunicados112.test.ts` | 7 | E112 · mural de comunicados usa a tela toda · a lista da pagina nao fica presa em 400 px nem dentro de ScrollArea · a home mantem a altura fixa de 400 px pelo modo compacto · so o modo compacto corta o texto em duas linhas … |
 | `src/test/navegacaoAtiva.test.ts` | 7 | navegacaoAtiva · casa por segmento, sem confundir prefixo de palavra · ignora query, hash e barra final · so o item de caminho mais longo fica ativo … |
 | `src/test/notificacoesAgrupadas175.test.tsx` | 7 | agrupamento de notificações (etapa 175) · separa Hoje, Ontem, Esta semana e Mais antigas · colapsa itens seguidos do mesmo tipo e título · painel e lista de notificações (etapa 175) … |
 | `src/test/pendingTwoFactor.test.ts` | 7 | login aguardando segundo fator · começa limpo · segura o redirecionamento desde ANTES de saber se há 2FA · sem 2FA, limpar libera o redirecionamento … |
@@ -4501,8 +4502,7 @@ _nenhum item encontrado_
 | `src/test/destaqueNotificacao174.test.tsx` | 6 | etapa 174 - deep link de notificação com contexto · lê o parâmetro destacado · destaca a conquista apontada pela notificação · não destaca itens que não são o alvo … |
 | `src/test/destinoRedefinirSenha.test.tsx` | 6 | Destino depois da redefinição de senha (etapa 31) · quem está logado só é expulso de /reset-password quando não há token · link do e-mail de recuperação não expulsa para o dashboard (etapa 166) · helper aceita só destino interno e descarta URL externa … |
 | `src/test/dueloDesfazer.test.ts` | 6 | duelsService.restoreDuel · restaura quando o duelo ainda está recusado e dentro da janela · avisa que o duelo mudou quando o adversário já agiu, sem gravar nada · avisa que o duelo mudou quando a gravação não encontra mais o status esperado … |
-| `src/test/feedTitulo106.test.ts` | 6 | Feed social mostra o título e sobe a primeira publicação (E106) · não usa mais o cabeçalho falso da PageShell · não cria uma faixa vazia só com o botão Atualizar · a lista de atividades ficou sem card aninhado … |
-| … +342 linhas — lista completa em `context.json` | | |
+| … +343 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

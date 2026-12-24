@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "11b10d43956aa1bf60a65781f01a9ffdcc23e5b8",
+  "commit": "c83355fe398ff2bef7b49c150eb2aaa1630ca968",
   "branch": "main",
-  "data_commit": "2026-12-24T19:11:23-03:00",
+  "data_commit": "2026-12-24T19:41:43-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c83355f",
+    "data": "2026-12-24",
+    "assunto": "fix(design): mural de comunicados usa a tela toda e mostra o titulo no computador (#1074)"
+   },
    {
     "sha": "11b10d4",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "d73a10d",
     "data": "2026-12-24",
     "assunto": "fix(test): espera a lista do cmdk voltar antes de clicar na busca global (#1051)"
-   },
-   {
-    "sha": "7da7b64",
-    "data": "2026-12-24",
-    "assunto": "fix(design): dias do calendario medem o mesmo que o botao que os preenche (PLANO-150 E089) (#1050)"
    }
   ],
-  "arquivos_mudados_7d": 372,
+  "arquivos_mudados_7d": 375,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/pages/Goals.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2462,
-  "arquivos_codigo": 1872,
-  "linhas_codigo": 327889,
+  "arquivos_total": 2463,
+  "arquivos_codigo": 1873,
+  "linhas_codigo": 327951,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 659,
+  "testes": 660,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90481
+   "linhas": 90489
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28287
+   "linhas": 28288
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 629,
-   "linhas": 76658
+   "arquivos": 630,
+   "linhas": 76711
   },
   "src/types": {
    "arquivos": 2,

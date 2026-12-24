@@ -1282,7 +1282,7 @@
     "AnnouncementsBoard"
    ],
    "export_default": null,
-   "linhas": 234,
+   "linhas": 242,
    "dominio": "components",
    "hooks_locais": [
     "useAnnouncements"
@@ -4429,7 +4429,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "orfao": false
   },
   {
@@ -7353,7 +7353,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 32,
+   "usado_por": 31,
    "orfao": false
   },
   {
@@ -8175,7 +8175,7 @@
     "Announcements"
    ],
    "export_default": "Announcements",
-   "linhas": 38,
+   "linhas": 39,
    "dominio": "pages",
    "hooks_locais": [
     "useIsMobile",
