@@ -101,7 +101,7 @@ export const LeagueCard = memo(function LeagueCard() {
         <CardHeader className="pb-4 relative z-10">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
-              <Skeleton variant="glow" shape="card" className="w-16 h-16 rounded-2xl" />
+              <Skeleton variant="glow" shape="card" className="w-12 h-12 rounded-2xl" />
               <div className="space-y-2">
                 <Skeleton variant="shimmer" className="h-3 w-24" />
                 <Skeleton variant="shimmer" className="h-6 w-48" />
