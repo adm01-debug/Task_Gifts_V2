@@ -75,6 +75,25 @@ describe("cores de texto por tema (E065/E067 do PLANO-150)", () => {
     }
   });
 
+  it("declara todas as cores usadas pelo codigo, nos dois temas (E069/E070)", () => {
+    // xp/coins/streak sao usados so como icone e texto direto sobre o fundo da
+    // pagina, nunca como fundo solido — por isso o contraste e medido contra o
+    // card e o muted, nao contra eles mesmos.
+    for (const tema of [claro, escuro]) {
+      for (const token of ["xp", "coins", "streak"]) {
+        expect(tema[token], token).toBeTruthy();
+        for (const fundo of [tema["card"], tema["muted"]]) {
+          expect(contraste(tema[token], fundo), token).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+      // prata e bronze sao fundo do podio: o texto por cima precisa passar.
+      for (const token of ["silver", "bronze", "xp", "coins", "streak"]) {
+        expect(tema[token], token).toBeTruthy();
+        expect(contraste(tema[`${token}-foreground`], tema[token]), token).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
   it("text-primary, text-secondary e text-destructive leem a variante -text, e não a cor de fundo", () => {
     const textColor = tailwind.slice(tailwind.indexOf("textColor: {"));
     expect(textColor).toMatch(/textColor:\s*\{[\s\S]*?primary:\s*"hsl\(var\(--primary-text\)\)"/);
