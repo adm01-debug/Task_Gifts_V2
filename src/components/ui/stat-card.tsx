@@ -57,6 +57,11 @@ export interface StatCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   tone?: TomDoIndicador;
   /** Animacao de entrada; as telas em lista passam o indice. */
   delay?: number;
+  /**
+   * `cartao` (padrao) e' o indicador em destaque; `plano` e' o mesmo dado
+   * dentro de um bloco compacto (listas, dialogos e relatorios densos).
+   */
+  variant?: "cartao" | "plano";
 }
 
 const MOLDURA_POR_TOM: Record<TomDoIndicador, string> = {
@@ -133,10 +138,11 @@ const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(function StatCa
   return (
     <Card
       ref={ref}
-      variant="subtle"
+      variant={variant === "plano" ? "ghost" : "subtle"}
       data-indicador
       className={cn(
-        "relative overflow-hidden p-4",
+        "relative overflow-hidden",
+        variant === "plano" ? "border border-border/60 bg-background/60 p-3" : "p-4",
         delay !== undefined && "animate-in fade-in-0 slide-in-from-bottom-2 duration-300 fill-mode-both",
         MOLDURA_POR_TOM[tone],
         className,
