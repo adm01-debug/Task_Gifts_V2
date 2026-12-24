@@ -100,23 +100,27 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
       ref={ref}
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="relative"
+      className="relative h-full"
     >
-      <Card className="overflow-hidden border-2 border-warning/40 bg-gradient-to-br from-warning/10 via-destructive/10 to-pink-500/10">
+      <Card className="flex h-full flex-col overflow-hidden border border-warning/40 bg-gradient-to-br from-warning/10 via-destructive/10 to-pink-500/10 shadow-sm">
         {/* Flash sale banner */}
         <div className="bg-gradient-to-r from-warning/20 via-destructive/20 to-pink-500/20 text-foreground px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Flame className="w-5 h-5 animate-pulse" />
-            <span className="font-bold text-sm">{promotion.title}</span>
+            <span className="truncate text-sm font-semibold">
+              {promotion.title && promotion.title !== promotion.reward.name
+                ? promotion.title
+                : "Oferta relâmpago"}
+            </span>
           </div>
           <CountdownTimer endDate={promotion.ends_at} />
         </div>
 
-        <CardContent className="p-4">
-          <div className="flex flex-wrap gap-4">
+        <CardContent className="flex flex-1 flex-col p-4">
+          <div className="flex flex-1 flex-col gap-3">
             {/* Product icon */}
             <div
-              className={`w-16 h-16 rounded-xl flex items-center justify-center text-3xl shrink-0 ${
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-xl ${
                 promotion.reward.rarity === "legendary"
                   ? "bg-gradient-to-br from-warning/10 to-warning/10"
                   : promotion.reward.rarity === "epic"
@@ -132,7 +136,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
             {/* Details */}
             <div className="min-w-0 flex-1 basis-48">
               <div className="flex flex-wrap items-center gap-2 mb-1">
-                <h3 className="text-base font-semibold line-clamp-2 break-words">{promotion.reward.name}</h3>
+                <h3 className="text-bloco line-clamp-2 break-words">{promotion.reward.name}</h3>
                 <Badge variant={variant} className="text-xs shrink-0">
                   {rarityConfig.label}
                 </Badge>
@@ -187,7 +191,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
             </div>
 
             {/* Action */}
-            <div className="flex w-full items-center">
+            <div className="mt-auto flex w-full items-center pt-1">
               <Button
                 onClick={() => onPurchase(promotion.reward_id)}
                 disabled={isSoldOut}
@@ -203,6 +207,8 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
   );
 });
 
+const OFERTAS_VISIVEIS = 6;
+
 interface FlashSalesBannerProps {
   onPurchase: (rewardId: string) => void;
 }
@@ -210,6 +216,11 @@ interface FlashSalesBannerProps {
 export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
   const { data: promotions, isLoading } = useActivePromotions();
   const queryClient = useQueryClient();
+  const [expandido, setExpandido] = useState(false);
+  const promotionsVisiveis = useMemo(
+    () => (expandido ? promotions ?? [] : (promotions ?? []).slice(0, OFERTAS_VISIVEIS)),
+    [promotions, expandido]
+  );
 
   // O contador de resgates e o estoque são decididos no servidor; se a compra
   // falhar (esgotou, moedas), a promoção em tela pode estar desatualizada.
@@ -232,8 +243,8 @@ export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
         </Badge>
       </div>
 
-      <div className="space-y-3">
-        {promotions.map((promo) => (
+      <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {promotionsVisiveis.map((promo) => (
           <PromotionCard
             key={promo.id}
             promotion={promo}
@@ -241,6 +252,20 @@ export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
           />
         ))}
       </div>
+
+      {promotions.length > OFERTAS_VISIVEIS && (
+        <Button
+          variant="outline"
+          size="sm"
+          className="w-full"
+          onClick={() => setExpandido((atual) => !atual)}
+          aria-expanded={expandido}
+        >
+          {expandido
+            ? "Mostrar menos ofertas"
+            : `Ver todas as ofertas (${promotions.length})`}
+        </Button>
+      )}
     </div>
   );
 }
