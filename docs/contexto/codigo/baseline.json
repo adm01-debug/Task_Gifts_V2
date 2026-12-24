@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c0b1369d30bd9a4d33e9d6e064040c7304511f8b",
+  "commit": "11b10d43956aa1bf60a65781f01a9ffdcc23e5b8",
   "branch": "main",
-  "data_commit": "2026-12-24T18:40:09-03:00",
+  "data_commit": "2026-12-24T19:11:23-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "11b10d4",
+    "data": "2026-12-24",
+    "assunto": "fix(design): lista de missoes usa a largura toda e mostra mais missoes (#1073)"
+   },
    {
     "sha": "c0b1369",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "7da7b64",
     "data": "2026-12-24",
     "assunto": "fix(design): dias do calendario medem o mesmo que o botao que os preenche (PLANO-150 E089) (#1050)"
-   },
-   {
-    "sha": "44dff98",
-    "data": "2026-12-24",
-    "assunto": "fix(design): campo com erro fica marcado pela borda (PLANO-150 E088) (#1049)"
    }
   ],
-  "arquivos_mudados_7d": 371,
+  "arquivos_mudados_7d": 372,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -192,8 +192,8 @@
     "mudancas": 24
    },
    {
-    "pasta": "src/test/unit-legado",
-    "mudancas": 24
+    "pasta": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -222,11 +222,11 @@
     "mudancas": 18
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "mudancas": 14
    },
    {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2461,
-  "arquivos_codigo": 1871,
-  "linhas_codigo": 327841,
+  "arquivos_total": 2462,
+  "arquivos_codigo": 1872,
+  "linhas_codigo": 327889,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 658,
+  "testes": 659,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28282
+   "linhas": 28287
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 628,
-   "linhas": 76615
+   "arquivos": 629,
+   "linhas": 76658
   },
   "src/types": {
    "arquivos": 2,

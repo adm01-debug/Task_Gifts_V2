@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c0b1369d30` · branch `main` · 2026-12-24 21:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11b10d4395` · branch `main` · 2026-12-24 22:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4198,7 +4198,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6268 testes em 641 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6275 testes em 642 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4467,6 +4467,7 @@ _nenhum item encontrado_
 | `src/test/goalBetting.test.ts` | 7 | goalBetting · ordena por percentual e ignora quem recusou a meta · gera rótulos únicos para homônimos (B1) · respeita o teto de opções do servidor (B2) … |
 | `src/test/historicoBuscaPorUsuario168.test.ts` | 7 | etapa 168 — historico de busca por usuario · dois usuarios no mesmo navegador nao veem o historico um do outro · logout limpa a chave da pessoa e a chave global antiga · nao lanca quando o localStorage esta bloqueado … |
 | `src/test/manifestoRotas.test.ts` | 7 | manifesto unico de rotas · toda rota de App.tsx tem entrada no manifesto · toda entrada do manifesto corresponde a uma rota registrada · todo pai declarado existe no manifesto e nao forma ciclo … |
+| `src/test/missoesLargura111.test.ts` | 7 | E111 · lista de missoes de departamento usa a largura toda · nao mantem a grade de duas colunas que deixava metade da tela vazia · nao usa mais o titulo em caixa alta espacada nem o peso black · o conteudo fica dentro do PageContainer, com respiro lateral de 16/24/32 px … |
 | `src/test/moduleViewerVoltar.test.tsx` | 7 | ModuleViewer - Voltar a trilha · o botao de fechar tem nome acessivel e atalho Esc declarado · concluir mostra a tela final com Proximo e nao fecha sozinho · sem proximo modulo a tela final so oferece voltar a trilha … |
 | `src/test/navegacaoAtiva.test.ts` | 7 | navegacaoAtiva · casa por segmento, sem confundir prefixo de palavra · ignora query, hash e barra final · so o item de caminho mais longo fica ativo … |
 | `src/test/notificacoesAgrupadas175.test.tsx` | 7 | agrupamento de notificações (etapa 175) · separa Hoje, Ontem, Esta semana e Mais antigas · colapsa itens seguidos do mesmo tipo e título · painel e lista de notificações (etapa 175) … |
@@ -4501,8 +4502,7 @@ _nenhum item encontrado_
 | `src/test/destinoRedefinirSenha.test.tsx` | 6 | Destino depois da redefinição de senha (etapa 31) · quem está logado só é expulso de /reset-password quando não há token · link do e-mail de recuperação não expulsa para o dashboard (etapa 166) · helper aceita só destino interno e descarta URL externa … |
 | `src/test/dueloDesfazer.test.ts` | 6 | duelsService.restoreDuel · restaura quando o duelo ainda está recusado e dentro da janela · avisa que o duelo mudou quando o adversário já agiu, sem gravar nada · avisa que o duelo mudou quando a gravação não encontra mais o status esperado … |
 | `src/test/feedTitulo106.test.ts` | 6 | Feed social mostra o título e sobe a primeira publicação (E106) · não usa mais o cabeçalho falso da PageShell · não cria uma faixa vazia só com o botão Atualizar · a lista de atividades ficou sem card aninhado … |
-| `src/test/flowService199.test.ts` | 6 | funil de fluxos (etapa 199) · calcula conclusao e taxa de erro sobre os iniciados · mediana de tempo usa o primeiro start e o primeiro done da mesma sessao · amostra pequena vira null em vez de porcentagem enganosa … |
-| … +341 linhas — lista completa em `context.json` | | |
+| … +342 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

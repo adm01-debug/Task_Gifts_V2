@@ -5938,6 +5938,7 @@
   "src/pages/MissoesDepartamentoAdmin.tsx": [
    "src/components/ConfirmDialog.tsx",
    "src/components/SEOHead.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
