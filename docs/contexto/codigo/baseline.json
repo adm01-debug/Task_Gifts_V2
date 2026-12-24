@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "06d07ac0c23f08cef256613ac85da7c8d53822cb",
+  "commit": "9fee6c4c89444451937c2499dbbf2575c2e7bee0",
   "branch": "main",
-  "data_commit": "2026-12-24T11:53:33-03:00",
+  "data_commit": "2026-12-24T11:53:45-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9fee6c4",
+    "data": "2026-12-24",
+    "assunto": "feat(design): um unico cartao de indicador no lugar de 16 copias (#1054)"
+   },
    {
     "sha": "06d07ac",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "1d014ae",
     "data": "2026-12-24",
     "assunto": "fix(design): verde de sucesso legivel sobre o proprio fundo suave (E068) (#1029)"
-   },
-   {
-    "sha": "151555c",
-    "data": "2026-12-24",
-    "assunto": "fix(design): vermelho de erro legivel como texto no tema escuro (E066) (#1028)"
    }
   ],
-  "arquivos_mudados_7d": 330,
+  "arquivos_mudados_7d": 342,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 152
+    "mudancas": 153
    },
    {
     "pasta": "src/components/admin",
@@ -164,6 +164,14 @@
     "mudancas": 31
    },
    {
+    "pasta": "src/components/campaigns",
+    "mudancas": 27
+   },
+   {
+    "pasta": "src/components/engagement",
+    "mudancas": 27
+   },
+   {
     "pasta": "src/components/mobile",
     "mudancas": 27
    },
@@ -172,19 +180,11 @@
     "mudancas": 27
    },
    {
-    "pasta": "src/components/campaigns",
+    "pasta": "src/components/manager",
     "mudancas": 26
    },
    {
     "pasta": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 25
-   },
-   {
-    "pasta": "src/components/engagement",
-    "mudancas": 25
-   },
-   {
-    "pasta": "src/components/manager",
     "mudancas": 25
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2441,
-  "arquivos_codigo": 1851,
-  "linhas_codigo": 326869,
+  "arquivos_total": 2443,
+  "arquivos_codigo": 1853,
+  "linhas_codigo": 327049,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 76,
-  "componentes": 572,
+  "componentes": 573,
   "hooks": 186,
   "edge_functions": 25,
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 639,
+  "testes": 640,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -391,8 +391,8 @@
    "linhas": 469
   },
   "src/components": {
-   "arquivos": 510,
-   "linhas": 90350
+   "arquivos": 511,
+   "linhas": 90466
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28318
+   "linhas": 28296
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 609,
-   "linhas": 75738
+   "arquivos": 610,
+   "linhas": 75824
   },
   "src/types": {
    "arquivos": 2,
@@ -542,7 +542,7 @@
   },
   {
    "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
-   "linhas": 754
+   "linhas": 755
   },
   {
    "arquivo": "src/components/admin/MensagensColaboradores.tsx",

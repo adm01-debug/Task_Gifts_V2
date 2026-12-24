@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 572,
+ "total": 573,
  "orfaos": 7,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -14,7 +14,8 @@
   ],
   "StatCard": [
    "src/components/engagement/EngagementCharts.tsx",
-   "src/components/manager/ManagerComponents.tsx"
+   "src/components/manager/ManagerComponents.tsx",
+   "src/components/ui/stat-card.tsx"
   ],
   "TeamChallenges": [
    "src/components/TeamChallenges.tsx",
@@ -1734,10 +1735,11 @@
    "exports": [
     "CHART_COLORS",
     "CustomTooltip",
-    "KPICard"
+    "KPICard",
+    "KPICardProps"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 73,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
@@ -1992,7 +1994,7 @@
     "BossExecutiveSummaryCardProps"
    ],
    "export_default": null,
-   "linhas": 280,
+   "linhas": 272,
    "dominio": "components/boss",
    "hooks_locais": [
     "useBossWinRateGoals",
@@ -2011,7 +2013,7 @@
     "BossHistoryCardProps"
    ],
    "export_default": null,
-   "linhas": 216,
+   "linhas": 212,
    "dominio": "components/boss",
    "hooks_locais": [
     "useDepartments"
@@ -2113,7 +2115,7 @@
     "CampaignImportDialogProps"
    ],
    "export_default": null,
-   "linhas": 406,
+   "linhas": 403,
    "dominio": "components/campaigns",
    "hooks_locais": [],
    "tabelas": [],
@@ -3167,7 +3169,7 @@
     "StrugglingAreasSection"
    ],
    "export_default": null,
-   "linhas": 162,
+   "linhas": 151,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -3182,7 +3184,7 @@
     "Nr1RiskMatrixProps"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 104,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -3341,7 +3343,7 @@
     "MetricCard"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 68,
    "dominio": "components/executive",
    "hooks_locais": [],
    "tabelas": [],
@@ -3754,7 +3756,7 @@
     "LuckyWheelPayoutPanel"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 254,
    "dominio": "components/luckywheel",
    "hooks_locais": [
     "useLuckyWheelAdminPrizes",
@@ -3771,7 +3773,7 @@
     "LuckyWheelPayoutTrend"
    ],
    "export_default": null,
-   "linhas": 297,
+   "linhas": 289,
    "dominio": "components/luckywheel",
    "hooks_locais": [
     "useLuckyWheelPayoutSnapshots"
@@ -3878,7 +3880,7 @@
     "TeamMemberRow"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 202,
    "dominio": "components/manager",
    "hooks_locais": [],
    "tabelas": [],
@@ -5987,7 +5989,7 @@
     "SequenceProcedureStatsCardProps"
    ],
    "export_default": "SequenceProcedureStatsCard",
-   "linhas": 301,
+   "linhas": 294,
    "dominio": "components/sequence",
    "hooks_locais": [
     "useSequenceProcedureStats"
@@ -6724,7 +6726,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 264,
+   "usado_por": 263,
    "orfao": false
   },
   {
@@ -6796,7 +6798,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 319,
+   "usado_por": 318,
    "orfao": false
   },
   {
@@ -7282,7 +7284,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 94,
+   "usado_por": 93,
    "orfao": false
   },
   {
@@ -7435,7 +7437,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 196,
+   "usado_por": 195,
    "orfao": false
   },
   {
@@ -7534,6 +7536,24 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 64,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ui/stat-card.tsx",
+   "exports": [
+    "ProgressoDoIndicador",
+    "StatCard",
+    "StatCardProps",
+    "TomDoIndicador",
+    "VariacaoDoIndicador"
+   ],
+   "export_default": null,
+   "linhas": 207,
+   "dominio": "components/ui",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -8122,7 +8142,7 @@
     "AdminSaudeNavegacao"
    ],
    "export_default": "AdminSaudeNavegacao",
-   "linhas": 199,
+   "linhas": 188,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -8438,7 +8458,7 @@
     "CampaignTeamsDashboard"
    ],
    "export_default": "CampaignTeamsDashboard",
-   "linhas": 300,
+   "linhas": 292,
    "dominio": "pages",
    "hooks_locais": [
     "useCampaignTeamsDashboard"
@@ -8782,7 +8802,7 @@
     "ExecutiveMonthlyReport"
    ],
    "export_default": "ExecutiveMonthlyReport",
-   "linhas": 754,
+   "linhas": 755,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -8930,7 +8950,7 @@
     "LightningQuizPage"
    ],
    "export_default": "LightningQuizPage",
-   "linhas": 386,
+   "linhas": 382,
    "dominio": "pages",
    "hooks_locais": [
     "useAnswerLightningQuestion",

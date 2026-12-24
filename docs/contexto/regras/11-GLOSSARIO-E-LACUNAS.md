@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `06d07ac0c2` · branch `main` · 2026-12-24 14:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9fee6c4c89` · branch `main` · 2026-12-24 15:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -297,6 +297,7 @@
 | `PeriodType` (TS) | today \| week \| month \| all \| custom |  | `src/components/social/FeedFilters.tsx` |
 | `ErrorStateVariant` (TS) | error \| not-found \| forbidden \| offline \| crash |  | `src/components/ui/error-state.tsx` |
 | `ToastTone` (TS) | success \| error \| warning \| info |  | `src/components/ui/sonner.tsx` |
+| `TomDoIndicador` (TS) | neutral \| primary \| success \| warning \| danger |  | `src/components/ui/stat-card.tsx` |
 | `HapticStyle` (TS) | light \| medium \| heavy \| success \| warning \| error \| selection \| none |  | `src/hooks/useHaptics.ts` |
 | `MetodoDeVoltar` (TS) | button \| swipe \| browser |  | `src/hooks/useNavigationHelpers.ts` |
 | `AppRole` (TS) | admin \| manager \| employee |  | `src/hooks/useRBAC.ts` |
@@ -306,8 +307,7 @@
 | `AdminAction` (TS) | publish \| close \| cancel |  | `src/lib/auctionAdmin.ts` |
 | `AuctionNotificationOutcome` (TS) | won \| refunded \| stock_unavailable |  | `src/lib/auctionAdmin.ts` |
 | `BidRejection` (TS) | invalid_amount \| below_minimum \| insufficient_coins |  | `src/lib/auctionEngine.ts` |
-| `ChallengeDifficulty` (TS) | sem-dados \| muito-facil \| equilibrado \| dificil \| critico |  | `src/lib/boardStats.ts` |
-| … +166 linhas — lista completa em `context.json` | | | |
+| … +167 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

@@ -7,7 +7,7 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (471)",
+   "src/components (472)",
    "src/pages (92)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (612)",
+   "co-localizado (*.test) (613)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 20,
  "extensao_componentes": [
-  ".tsx (572)"
+  ".tsx (573)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(design): um unico cartao de indicador no lugar de 16 copias (#1054)",
    "fix(design): paginacao fala portugues e a lista de usuarios usa a mesma (PLANO-150 E091) (#1053)",
    "feat(design): modal com tres larguras so (PLANO-150 E090) (#1052)",
    "refactor(design): selo de estado usa a variante do Badge, nao cor na mao (PLANO-150 E086) (#1047)",
-   "fix(test): espera a lista do cmdk voltar antes de clicar na busca global (#1051)",
-   "fix(design): dias do calendario medem o mesmo que o botao que os preenche (PLANO-150 E089) (#1050)"
+   "fix(test): espera a lista do cmdk voltar antes de clicar na busca global (#1051)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

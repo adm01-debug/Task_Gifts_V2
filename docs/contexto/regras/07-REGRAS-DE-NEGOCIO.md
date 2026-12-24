@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `06d07ac0c2` · branch `main` · 2026-12-24 14:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9fee6c4c89` · branch `main` · 2026-12-24 15:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1489,6 +1489,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PeriodType | today \| week \| month \| all \| custom | `src/components/social/FeedFilters.tsx` |
 | ErrorStateVariant | error \| not-found \| forbidden \| offline \| crash | `src/components/ui/error-state.tsx` |
 | ToastTone | success \| error \| warning \| info | `src/components/ui/sonner.tsx` |
+| TomDoIndicador | neutral \| primary \| success \| warning \| danger | `src/components/ui/stat-card.tsx` |
 | HapticStyle | light \| medium \| heavy \| success \| warning \| error \| selection \| none | `src/hooks/useHaptics.ts` |
 | MetodoDeVoltar | button \| swipe \| browser | `src/hooks/useNavigationHelpers.ts` |
 | AppRole | admin \| manager \| employee | `src/hooks/useRBAC.ts` |
@@ -4197,7 +4198,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6166 testes em 622 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6173 testes em 623 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4456,6 +4457,7 @@ _nenhum item encontrado_
 | `src/test/botoesDeIconeNomeados.test.tsx` | 7 | fechar de dialogs e sheets · Dialog expõe botão com nome  · Sheet expõe botão com nome  · sem  … |
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
 | `src/test/cardsEconomiaEEngajamento.test.tsx` | 7 | SinalDeEngajamento · mostra pontuacao, tendencia e sugestoes do motor puro · nao renderiza lista vazia quando nao ha sugestao · SaudeDaEconomia … |
+| `src/test/cartaoIndicador92.test.tsx` | 7 | E092 cartao de indicador · mostra rotulo, valor e dica no mesmo bloco · pinta a variacao pelo tom pedido · nao deixa a barra de meta passar de 0 a 100 … |
 | `src/test/celebracoesBannerDismissPersistente.test.tsx` | 7 | CelebrationsBanner - dismiss persistente · some apos o X e nao reaparece num novo mount (reload simulado) · volta a aparecer quando o registro persistido e de outro dia · CelebrationsBanner - resgate do premio … |
 | `src/test/executiveService.test.ts` | 7 | executiveService · getMetrics devolve o objeto da RPC · getMetrics propaga e registra erro · getMonthlyTrends devolve a lista e tolera data null … |
 | `src/test/feedAcoes93.test.ts` | 7 | Ações do feed alcançáveis no toque e no teclado (etapa 93) · o item do feed usa as reações persistidas, não botões decorativos · comentar abre os comentários da atividade, com a contagem real · não sobrou botão de curtir com estado local que não gravava nada … |
@@ -4500,8 +4502,7 @@ _nenhum item encontrado_
 | `src/test/hooksDados178.test.tsx` | 6 | Hooks de dados do dia a dia (etapa 178) · useQuests repassa o status para o servico · useDepartmentMissions casa o progresso de cada missao com a missao certa · useUpdateMissionProgress invalida as missoes depois de atualizar … |
 | `src/test/indicadorAtrasado.test.tsx` | 6 | fallback atrasado (etapa 70) · nada vai para o DOM antes de 150 ms · rota em cache (conteudo em 80 ms) nunca mostra o indicador · useMinimoVisivel segura o indicador por 400 ms … |
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
-| `src/test/levels.test.ts` | 6 | levelProgress · começa zerado no nível 1 · conta XP dentro do nível atual · vira o nível exatamente em 1000 XP … |
-| … +322 linhas — lista completa em `context.json` | | |
+| … +323 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4606,6 +4607,8 @@ _nenhum item encontrado_
 | Passou do prazo e ainda está `active`: falta encerrar e pagar o prêmio. | `src/components/duels/DuelCard.tsx` |
 | * Exibido quando o recorte não atinge o mínimo de respondentes. */ | `src/components/engagement/diagnostics/AnonymityGuardNotice.tsx` |
 | * Grau máximo teórico da matriz (probabilidade 10 x severidade 3). */ | `src/components/engagement/nr1/Nr1RiskMatrix.tsx` |
+| `ui/stat-card`; a regra de "bateu a meta" continua aqui, porque e' de | `src/components/executive/ExecutiveMetricCard.tsx` |
+| negocio, nao de desenho. Quando a metrica e' inversa (quanto menor melhor), | `src/components/executive/ExecutiveMetricCard.tsx` |
 | e' a regra documentada na coluna `is_default`. Depois disso a pagina nao e' | `src/components/filters/SavedFiltersBar.tsx` |
 | `split("/").pop()` ou de `searchParams.get("v")` sem validação nenhuma — | `src/components/lms/ModuleViewer.tsx` |
 | * Exposto para teste: a validação não tem outro acesso. */ | `src/components/lms/ModuleViewer.tsx` |
@@ -4866,6 +4869,4 @@ _nenhum item encontrado_
 | * Erros estruturais (arquivo vazio, cabeçalho ausente, limite excedido). */ | `src/lib/wagerBulkImport.ts` |
 | apenas observado, nunca sinalizado por acurácia. | `src/lib/wagerIntegrity.ts` |
 | * Mínimo de apostas para avaliar acurácia estatisticamente. */ | `src/lib/wagerIntegrity.ts` |
-| apenas que o payload chegue tipado, íntegro e sem valores impossíveis. | `src/lib/wagerLeaderboard.ts` |
-| * Prêmio líquido máximo de uma pergunta para N participantes. | `src/lib/wagerMonthlyExposure.ts` |
-| … +326 linhas — lista completa em `context.json` | |
+| … +328 linhas — lista completa em `context.json` | |
