@@ -140,8 +140,8 @@ export default function ClimateSurveyAdmin() {
                 type="button"
                 onClick={() => setSelectedId(survey.id)}
                 aria-current={survey.id === selected?.id}
-                className={`w-full rounded-lg border p-3 text-left transition-colors hover:bg-accent ${
-                  survey.id === selected?.id ? "border-primary bg-accent" : ""
+                className={`w-full rounded-lg border p-3 text-left transition-colors hover:bg-muted ${
+                  survey.id === selected?.id ? "border-primary bg-primary/10" : ""
                 }`}
               >
                 <span className="block truncate text-sm font-medium">{survey.title}</span>
