@@ -5505,7 +5505,6 @@
   ],
   "src/pages/DailyQuiz.tsx": [
    "src/components/SEOHead.tsx",
-   "src/components/mobile/index.ts",
    "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/components/quiz/MagicCardQuiz.tsx",

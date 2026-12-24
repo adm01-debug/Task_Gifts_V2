@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d0e1c535b76dd7cfbde2a9203fece311ae361a6a",
+  "commit": "726488a3312ea0c1c0f67cd2b9e4f1d5a6696a1c",
   "branch": "main",
-  "data_commit": "2026-12-24T14:53:15-03:00",
+  "data_commit": "2026-12-24T15:26:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "726488a",
+    "data": "2026-12-24",
+    "assunto": "fix(design): quiz diario ganha titulo e jogos do tamanho do conteudo (#1064)"
+   },
    {
     "sha": "d0e1c53",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "cdbf9d3",
     "data": "2026-12-24",
     "assunto": "feat(design): E075 - sombras em tres niveis (#1039)"
-   },
-   {
-    "sha": "24fca08",
-    "data": "2026-12-24",
-    "assunto": "fix(design): acoes do cabecalho sobem para a linha do titulo no celular (E082) (#1043)"
    }
   ],
-  "arquivos_mudados_7d": 352,
+  "arquivos_mudados_7d": 353,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2452,
-  "arquivos_codigo": 1862,
-  "linhas_codigo": 327489,
+  "arquivos_total": 2453,
+  "arquivos_codigo": 1863,
+  "linhas_codigo": 327527,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 649,
+  "testes": 650,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28286
+   "linhas": 28285
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 619,
-   "linhas": 76263
+   "arquivos": 620,
+   "linhas": 76302
   },
   "src/types": {
    "arquivos": 2,

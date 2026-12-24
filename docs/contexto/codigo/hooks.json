@@ -229,7 +229,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 15,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/navigation/ScrollToTopFABDaRota.tsx",
@@ -241,7 +241,6 @@
     "src/pages/ClimateSurveyAdmin.tsx",
     "src/pages/ClimateSurveys.tsx",
     "src/pages/ContinuousEngagement.tsx",
-    "src/pages/DailyQuiz.tsx",
     "src/pages/Nr1Risks.tsx",
     "src/pages/OpinionChannel.tsx",
     "src/pages/PersonalStats.tsx",

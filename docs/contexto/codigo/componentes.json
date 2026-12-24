@@ -8645,7 +8645,7 @@
     "DailyQuiz"
    ],
    "export_default": "DailyQuiz",
-   "linhas": 334,
+   "linhas": 333,
    "dominio": "pages",
    "hooks_locais": [
     "useQuizPlaySet",

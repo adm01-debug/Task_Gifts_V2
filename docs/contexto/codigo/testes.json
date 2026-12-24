@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 649,
+ "total": 650,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 637
+  "unit": 638
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 622
+   "arquivos": 623
   },
   {
    "padrao": "outro",
@@ -4111,6 +4111,13 @@
     "src/services/quizStatsService.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/test/quizTitulo102.test.ts",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "src/test/rankingDepartamentalPorPeriodo.test.tsx",
