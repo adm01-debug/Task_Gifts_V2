@@ -58,7 +58,7 @@ export function MyCampaignBadgeCard() {
         className={cn(
           "w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 relative",
           isChampion
-            ? "bg-gradient-to-br from-medal-ouro via-warning/10 to-warning/10 text-warning-strong shadow-xl shadow-medal-brilho/50"
+            ? "bg-gradient-to-br from-medal-ouro via-warning/10 to-warning/10 text-warning-strong shadow-lg shadow-medal-brilho/50"
             : hasBadge
             ? "bg-gradient-to-br from-warning/10 to-warning/10 text-warning-strong shadow-lg shadow-medal-brilho/30"
             : "bg-muted text-muted-foreground",

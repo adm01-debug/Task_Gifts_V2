@@ -60,7 +60,7 @@ export function SkeletonWidgetHeader({ className, ...props }: SkeletonProps) {
 
 export function SkeletonShopCard({ className, ...props }: SkeletonProps) {
   return (
-    <div className={cn("h-[400px] rounded-3xl bg-card border border-white/5 p-6 flex flex-col relative overflow-hidden", className)} {...props}>
+    <div className={cn("h-[400px] rounded-[2.5rem] bg-card border border-white/5 p-6 flex flex-col relative overflow-hidden", className)} {...props}>
       <div className="absolute top-4 left-4 right-4 flex justify-between">
         <Skeleton variant="subtle" className="h-5 w-16 rounded-full" />
         <Skeleton variant="subtle" className="h-5 w-20 rounded-full" />
