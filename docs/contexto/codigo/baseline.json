@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9354cb14a87ea549264387c9e50314913ce840cc",
+  "commit": "18f000cae855bd8792bb16f3157549ccbf9ca8ac",
   "branch": "main",
-  "data_commit": "2026-12-24T14:01:56-03:00",
+  "data_commit": "2026-12-24T14:11:49-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "18f000c",
+    "data": "2026-12-24",
+    "assunto": "fix(design): faixa de saldo e controles do topo da loja encolhem (#1062)"
+   },
    {
     "sha": "9354cb1",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "f52396d",
     "data": "2026-12-24",
     "assunto": "fix(design): rotulo pequeno deixa de gritar em peso 900 (PLANO-150 E079) (#1040)"
-   },
-   {
-    "sha": "c051157",
-    "data": "2026-12-24",
-    "assunto": "fix(design): conteudo das telas entra no container unico (PLANO-150 E078) (#1038)"
    }
   ],
-  "arquivos_mudados_7d": 350,
+  "arquivos_mudados_7d": 351,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -152,12 +152,12 @@
     "mudancas": 36
    },
    {
-    "pasta": "docs/estado/02-componentes.md",
+    "pasta": "src/components/security",
     "mudancas": 32
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 32
+    "pasta": "docs/estado/02-componentes.md",
+    "mudancas": 31
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -234,11 +234,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 12
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 13
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     "mudancas": 12
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2450,
-  "arquivos_codigo": 1860,
-  "linhas_codigo": 327410,
+  "arquivos_total": 2451,
+  "arquivos_codigo": 1861,
+  "linhas_codigo": 327426,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 647,
+  "testes": 648,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28299
+   "linhas": 28286
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 617,
-   "linhas": 76196
+   "arquivos": 618,
+   "linhas": 76225
   },
   "src/types": {
    "arquivos": 2,

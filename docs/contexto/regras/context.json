@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9354cb14a87ea549264387c9e50314913ce840cc",
+  "sha": "18f000cae855bd8792bb16f3157549ccbf9ca8ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 17:08 UTC",
-  "files_total": 2465,
-  "code_files": 2305,
-  "code_lines": 389172
+  "generated_at": "2026-12-24 17:22 UTC",
+  "files_total": 2466,
+  "code_files": 2306,
+  "code_lines": 389188
  },
  "version": "1.3.2",
- "facts_hash": "7df243fafa893a1c",
+ "facts_hash": "63b79c0e60096b93",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 950,
+   ".ts": 951,
    ".tsx": 880,
    ".sql": 439,
    ".mjs": 28,
@@ -62862,7 +62862,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28299,
+   "lines": 28286,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63439,8 +63439,8 @@
   },
   {
    "module": "src/test",
-   "files": 617,
-   "lines": 76196,
+   "files": 618,
+   "lines": 76225,
    "tables": [
     "enps_responses",
     "kudos",
@@ -112385,6 +112385,22 @@
    {
     "file": "src/test/lojaRewardNaUrl176.test.tsx",
     "name": "link com recompensa inexistente avisa e limpa a URL"
+   },
+   {
+    "file": "src/test/lojaTopo100.test.ts",
+    "name": "topo da loja compacto (E100)"
+   },
+   {
+    "file": "src/test/lojaTopo100.test.ts",
+    "name": "a faixa de saldo perde a moldura escura e o brilho giratório"
+   },
+   {
+    "file": "src/test/lojaTopo100.test.ts",
+    "name": "o ícone da moeda cabe em 40 px e o botão não tem altura própria"
+   },
+   {
+    "file": "src/test/lojaTopo100.test.ts",
+    "name": "abas em 40 px, sem o selo de filtro que não fazia nada"
    },
    {
     "file": "src/test/loteUsuarios152.test.tsx",
@@ -185473,7 +185489,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 606,
+   "lines": 593,
    "exports": [
     "function Shop"
    ],
@@ -200333,6 +200349,17 @@
     "link com recompensa inexistente avisa e limpa a URL"
    ]
   },
+  "src/test/lojaTopo100.test.ts": {
+   "path": "src/test/lojaTopo100.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "topo da loja compacto (E100)",
+    "a faixa de saldo perde a moldura escura e o brilho giratório",
+    "o ícone da moeda cabe em 40 px e o botão não tem altura própria",
+    "abas em 40 px, sem o selo de filtro que não fazia nada"
+   ]
+  },
   "src/test/loteUsuarios152.test.tsx": {
    "path": "src/test/loteUsuarios152.test.tsx",
    "lines": 101,
@@ -214904,10 +214931,21 @@
   }
  },
  "git": {
-  "sha": "9354cb14a87ea549264387c9e50314913ce840cc",
+  "sha": "18f000cae855bd8792bb16f3157549ccbf9ca8ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "18f000c",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): faixa de saldo e controles do topo da loja encolhem (#1062)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/pages/Shop.tsx",
+     "src/test/lojaTopo100.test.ts"
+    ]
+   },
    {
     "sha": "9354cb1",
     "date": "2026-12-24",
@@ -215536,22 +215574,16 @@
     "files": [
      "docs/auditoria-design/PLANO-150.md"
     ]
-   },
-   {
-    "sha": "8cb65bb",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): cria a cor semantica de informacao (E072) (#1031)",
-    "files": [
-     "src/test/coresDeTextoPorTema.test.ts",
-     "tailwind.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Leagues.tsx",
     8
+   ],
+   [
+    "src/pages/Shop.tsx",
+    7
    ],
    [
     "src/components/LeagueCard.tsx",
@@ -215562,12 +215594,12 @@
     6
    ],
    [
-    "src/pages/Shop.tsx",
+    "src/components/shop/RewardCard.tsx",
     6
    ],
    [
-    "src/components/shop/RewardCard.tsx",
-    6
+    ".impeccable/hook.cache.json",
+    5
    ],
    [
     "src/pages/TrailDetail.tsx",
@@ -215587,10 +215619,6 @@
    ],
    [
     "src/components/ui/card.tsx",
-    5
-   ],
-   [
-    "tailwind.config.ts",
     5
    ],
    [
@@ -215618,15 +215646,15 @@
     5
    ],
    [
-    ".impeccable/hook.cache.json",
-    4
-   ],
-   [
     "src/components/trails/TrailStatsCards.tsx",
     4
    ],
    [
     "src/components/NotificationCenter.tsx",
+    4
+   ],
+   [
+    "tailwind.config.ts",
     4
    ]
   ]
