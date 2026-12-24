@@ -448,7 +448,7 @@ export const NotificationCenter = ({ trigger }: NotificationCenterProps = {}) =>
       <PopoverTrigger asChild>{gatilho}</PopoverTrigger>
 
        <PopoverContent 
-         className="w-96 p-0 bg-card/60 backdrop-blur-2xl border-white/10 shadow-2xl rounded-3xl overflow-hidden" data-clip="anel" 
+         className="w-96 p-0 bg-card/60 backdrop-blur-2xl border-white/10 shadow-lg rounded-3xl overflow-hidden" data-clip="anel" 
          align="end"
          sideOffset={12}
          collisionPadding={12}
