@@ -89,11 +89,13 @@ describe("Central de notificações: lida/não lida sem depender de cor", () => 
   it("ações ficam visíveis sem hover e com alvo de toque de 44px no mobile", async () => {
     await abrirPainel();
     const [excluir] = screen.getAllByRole("button", { name: /Excluir notifica/ });
-    expect(excluir.className).toContain("min-h-[44px]");
     expect(excluir.parentElement?.className).toContain("opacity-100");
     expect(excluir.parentElement?.className).toContain("md:opacity-0");
-    expect(excluir.className).toContain("h-11");
-    expect(excluir.className).toContain("w-11");
+    // E083 do PLANO-150: o piso de 44 px virou `pointer-coarse:h-11` dentro do
+    // <Button size="icon">; a tela so precisa compactar no desktop.
+    expect(excluir.className).toContain("md:h-8");
+    expect(excluir.className).toContain("md:w-8");
+    expect(excluir.className).toContain("pointer-coarse:h-11");
   });
 
   it("marcar como lida chama a mutação sem navegar", async () => {
