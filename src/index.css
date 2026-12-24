@@ -104,6 +104,9 @@
      Enhanced depth, better contrast, refined shadows
      ======================================== */
   :root {
+    /* E073: margem lateral unica da pagina (PageContainer) e do cabecalho. */
+    --margem-lateral: 1rem;
+
     color-scheme: light;
     --background: 40 20% 97%;    --foreground: 225 35% 10%;
     --card: 0 0% 100%;
