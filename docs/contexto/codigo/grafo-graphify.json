@@ -4,20 +4,20 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "068e3f3f088afed9ad03dd182c316adfae0919de",
+ "commit_do_grafo": "c681ab595c22a6d75ae62a8c8f34f18f62d96eec",
  "grafo_atual": true,
  "nos": 16215,
- "arestas": 41407,
+ "arestas": 41410,
  "comunidades_total": 1162,
  "relacoes": {
-  "calls": 4816,
+  "calls": 4817,
   "cites": 13,
   "contains": 12360,
   "defines": 10,
   "dynamic_import": 211,
   "extends": 1,
-  "imports": 11100,
-  "imports_from": 9705,
+  "imports": 11101,
+  "imports_from": 9706,
   "indexes": 558,
   "indirect_call": 199,
   "inherits": 36,
@@ -29,7 +29,7 @@
   "triggers": 148
  },
  "origem": {
-  "EXTRACTED": 40690,
+  "EXTRACTED": 40693,
   "INFERRED": 717
  },
  "comunidades": [
@@ -1722,7 +1722,7 @@
   },
   {
    "simbolo": "formatNumber() (src/lib/format.ts)",
-   "chamadas": 37
+   "chamadas": 38
   },
   {
    "simbolo": "useIsMobile() (src/hooks/use-mobile.tsx)",

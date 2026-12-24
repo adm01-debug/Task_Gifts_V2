@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): E044 graficos e numeros de Estatisticas caberem no card (#1006)",
+   "fix(design): E043 conter textos longos em Missoes, PDI, Mentoria, Clima e Feedback (#1005)",
+   "fix(design): E042 calendario de ponto e numeros do streak no celular (#1004)",
    "fix(design): E041 barra de filtros de Trilhas nao cobre o mapa de carreira (#1003)",
-   "fix(design): E039-E040 placar e escada de divisoes inteiros e legiveis (#1002)",
-   "fix(design): E038 detalhe da trilha nao passa da largura do celular (#1001)",
-   "fix(design): E037 premios das casas do tabuleiro dentro da casa (#1000)",
-   "fix(design): E036 detalhe do evento sem selo sobre o texto no celular (#999)"
+   "fix(design): E039-E040 placar e escada de divisoes inteiros e legiveis (#1002)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

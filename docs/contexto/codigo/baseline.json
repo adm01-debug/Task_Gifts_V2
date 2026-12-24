@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "068e3f3f088afed9ad03dd182c316adfae0919de",
+  "commit": "c681ab595c22a6d75ae62a8c8f34f18f62d96eec",
   "branch": "main",
-  "data_commit": "2026-12-23T21:25:34-03:00",
+  "data_commit": "2026-12-23T21:52:04-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c681ab5",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E044 graficos e numeros de Estatisticas caberem no card (#1006)"
+   },
+   {
+    "sha": "d2d1b7f",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E043 conter textos longos em Missoes, PDI, Mentoria, Clima e Feedback (#1005)"
+   },
+   {
+    "sha": "257eba7",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E042 calendario de ponto e numeros do streak no celular (#1004)"
+   },
    {
     "sha": "068e3f3",
     "data": "2026-12-23",
@@ -116,24 +131,9 @@
     "sha": "d6f2ab9",
     "data": "2026-12-23",
     "assunto": "fix(design): recuo no corpo do modal e confirmacao da aula na frente (E014, E015) (#982)"
-   },
-   {
-    "sha": "25bf4fe",
-    "data": "2026-12-23",
-    "assunto": "fix(design): respiro e variante destrutiva na caixa de confirmacao (E013) (#981)"
-   },
-   {
-    "sha": "618af48",
-    "data": "2026-12-23",
-    "assunto": "fix(design): devolve o respiro interno do modal (E012) (#980)"
-   },
-   {
-    "sha": "ad8427f",
-    "data": "2026-12-23",
-    "assunto": "fix(design): texto de estado legivel sobre fundo a 10% (E011) (#979)"
    }
   ],
-  "arquivos_mudados_7d": 147,
+  "arquivos_mudados_7d": 157,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "pasta": "src/components/engagement",
@@ -211,11 +211,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 23
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 22
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -226,8 +222,12 @@
     "mudancas": 18
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 17
+   },
+   {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2432,
   "arquivos_codigo": 1842,
-  "linhas_codigo": 326052,
+  "linhas_codigo": 326055,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90344
+   "linhas": 90345
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28324
+   "linhas": 28326
   },
   "src/services": {
    "arquivos": 117,
@@ -534,7 +534,7 @@
   },
   {
    "arquivo": "src/pages/Pdi.tsx",
-   "linhas": 789
+   "linhas": 791
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",

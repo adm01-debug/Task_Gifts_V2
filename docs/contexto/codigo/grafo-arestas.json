@@ -223,6 +223,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useCombo.ts",
    "src/lib/diaLocal.ts",
+   "src/lib/format.ts",
    "src/services/comboService.ts"
   ],
   "src/components/ComboIndicator.tsx": [
