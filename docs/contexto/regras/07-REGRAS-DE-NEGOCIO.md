@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cdbf9d34e2` · branch `main` · 2026-12-24 11:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `45a8759b17` · branch `main` · 2026-12-24 11:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4197,7 +4197,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6125 testes em 614 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6127 testes em 614 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4371,6 +4371,7 @@ _nenhum item encontrado_
 | `src/test/announcementsService.test.ts` | 11 | announcementsService · marca como lida a que o usuário já leu e junta as reações por aviso · sem sessão não consulta leituras e retorna tudo como não lido · propaga a falha ao listar avisos … |
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
+| `src/test/escalaTipografica.test.ts` | 11 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · nao mistura caixa-alta, italico e peso black no card da loja (etapa 110) · missao diaria em texto normal, sem caixa-alta de maquina (etapa 110) … |
 | `src/test/experimentoAB24.test.tsx` | 11 | sorteio do experimento (A24) · o mesmo sujeito cai sempre na mesma variante · chaves diferentes sorteiam de forma independente · divide a base perto de meio a meio … |
 | `src/test/ipWhitelistService.test.ts` | 11 | ipWhitelistService · lista vazia quando nenhum IP foi liberado · registra quem liberou o IP · erro ao liberar propaga … |
 | `src/test/mensagensColaboradoresZapp.test.tsx` | 11 | MensagensColaboradores — envio pelo Zapp Web V2 · envia ao colaborador escolhido e limpa o texto · avisa que o colaborador sem telefone nao recebe · diz para qual grupo vai o aviso do colaborador sem telefone … |
@@ -4409,7 +4410,6 @@ _nenhum item encontrado_
 | `src/test/containerUnicoA22.test.tsx` | 9 | container unico de pagina (A22) · declara a largura padrao num lugar so · renderiza o conteudo na largura padrao · aceita a largura de leitura e classes da tela … |
 | `src/test/contrasteEFrustracaoA6A15.test.tsx` | 9 | A6 contraste do texto sobre gradiente claro · nao usa texto branco sobre tinta de 10% do token warning · o selo do primeiro lugar usa texto escuro sobre o dourado · o banner de oferta relampago usa texto de primeiro plano … |
 | `src/test/errorState.test.tsx` | 9 | estado de erro unico · mostra titulo, causa e as duas saidas · sem acesso nunca se disfarca de pagina inexistente · tela quebrada e anunciada como alerta, o resto como status … |
-| `src/test/escalaTipografica.test.ts` | 9 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · nao mistura caixa-alta, italico e peso black no card da loja (etapa 110) · missao diaria em texto normal, sem caixa-alta de maquina (etapa 110) … |
 | `src/test/goalBetExposure.test.ts` | 9 | computeGoalBetExposure · sem aportes não há exposição · ignora mercados já apurados ou anulados · classifica exposição segura … |
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
 | `src/test/i18nMenu165.test.tsx` | 9 | Traducao do menu (etapa 165) · troca para en-US os rotulos de Sidebar, Painel e Loja · es-ES traduz e mantem a mesma quantidade de itens · rota sem chave no dicionario mantem o rotulo do manifesto … |
