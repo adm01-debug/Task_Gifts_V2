@@ -1,6 +1,7 @@
+import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, test } from "vitest";
 
 const css = readFileSync(path.resolve(process.cwd(), "src/index.css"), "utf8");
 const tailwind = readFileSync(path.resolve(process.cwd(), "tailwind.config.ts"), "utf8");
