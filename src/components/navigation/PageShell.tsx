@@ -191,7 +191,7 @@ export const PageShell = memo(function PageShell({
                         className={cn(
                           "text-muted-foreground max-w-3xl font-medium",
                           isMobile
-                            ? "mt-0 line-clamp-2 text-sm leading-snug"
+                            ? "mt-0 line-clamp-2 text-corpo"
                             : density === "compact"
                               ? "mt-1 text-sm leading-snug"
                               : "mt-1 text-corpo",
