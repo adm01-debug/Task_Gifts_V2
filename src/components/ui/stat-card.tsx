@@ -116,6 +116,7 @@ const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(function StatCa
     footer,
     tone = "neutral",
     delay,
+    variant = "cartao",
     className,
     style,
     ...props

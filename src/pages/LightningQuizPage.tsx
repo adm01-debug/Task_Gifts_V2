@@ -377,10 +377,5 @@ export default function LightningQuizPage() {
 }
 
 function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-lg border border-border/60 bg-background/50 p-3">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="text-lg font-semibold text-foreground">{value}</p>
-    </div>
-  );
+  return <StatCard label={label} value={value} variant="plano" />;
 }
