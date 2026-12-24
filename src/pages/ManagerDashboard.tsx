@@ -221,7 +221,7 @@ export default function ManagerDashboard() {
             <StatCard icon={AlertTriangle} label="Precisam atenção" value={atRiskCount.toString()} change={atRiskCount > 0 ? "Agir" : "OK"} changeType={atRiskCount > 0 ? "negative" : "neutral"} color="#ef4444" delay={0.3} />
           </div>
           <Tabs defaultValue={abrirNaAbaDeQuests ? "quests" : "copilot"} className="space-y-6">
-            <TabsList className="bg-muted/50 flex-wrap">
+            <TabsList className="bg-muted/50">
               <TabsTrigger value="copilot" className="gap-2"><Brain className="h-4 w-4" />IA copilot</TabsTrigger>
               <TabsTrigger value="consolidated" className="gap-2"><BarChart3 className="h-4 w-4" />Consolidado</TabsTrigger>
               <TabsTrigger value="team" className="gap-2"><Users className="h-4 w-4" />Equipe</TabsTrigger>
