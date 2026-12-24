@@ -290,11 +290,11 @@ export default function Shop() {
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-10 relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#1a1c2c] to-[#0d0e14] p-1 shadow-2xl ring-1 ring-border"
+            className="mb-10 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1a1c2c] to-[#0d0e14] p-1 shadow-lg ring-1 ring-border"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-warning/10 via-transparent to-primary/20 opacity-50" />
             
-            <div className="relative bg-card/90 backdrop-blur-3xl rounded-[2.4rem] p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="relative bg-card/90 backdrop-blur-3xl rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="flex items-center gap-6">
                 <div className="relative">
                   <motion.div 
@@ -439,7 +439,7 @@ export default function Shop() {
           <DialogContent
             aria-busy={purchaseMutation.isPending}
             showClose={!travadoPeloEnvio}
-            className="max-w-md bg-card border-border rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+            className="max-w-md bg-card border-border rounded-3xl shadow-[0_0_50px_rgba(0,0,0,0.8)]"
             bodyClassName="p-0"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
@@ -509,7 +509,7 @@ export default function Shop() {
                 <div className="space-y-6">
                   <div className="flex items-center gap-6 p-4 rounded-2xl bg-muted/60 border border-border ring-1 ring-border">
                     <div className={cn(
-                      "w-20 h-20 rounded-2xl flex items-center justify-center text-3xl shadow-2xl relative overflow-hidden",
+                      "w-20 h-20 rounded-2xl flex items-center justify-center text-3xl shadow-lg relative overflow-hidden",
                       selectedReward.rarity === "legendary" ? "bg-gradient-to-br from-warning/10 to-warning/10" : 
                       selectedReward.rarity === "epic" ? "bg-gradient-to-br from-purple-500 to-pink-600" : 
                       selectedReward.rarity === "rare" ? "bg-gradient-to-br from-blue-500 to-cyan-600" : "bg-muted"

@@ -94,7 +94,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
              {initials}
            </motion.div>
            <motion.div 
-             className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-xl bg-gradient-to-br from-primary to-accent border-2 border-white/30 flex items-center justify-center shadow-xl z-10"
+             className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-xl bg-gradient-to-br from-primary to-accent border-2 border-white/30 flex items-center justify-center shadow-lg z-10"
              animate={xpDiff ? { 
                scale: [1, 1.4, 1],
                boxShadow: ["0 0 0px var(--primary)", "0 0 20px var(--primary)", "0 0 0px var(--primary)"]

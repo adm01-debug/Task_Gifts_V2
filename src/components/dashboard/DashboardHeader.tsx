@@ -169,7 +169,7 @@ export const DashboardHeader = memo(function DashboardHeader({
       className={cn(
         "sticky top-0 z-40 transition-all duration-500",
         isScrolled 
-          ? "bg-background/70 backdrop-blur-2xl border-b border-border/40 py-2 shadow-xl shadow-black/5" 
+          ? "bg-background/70 backdrop-blur-2xl border-b border-border/40 py-2 shadow-lg shadow-black/5" 
           : "bg-transparent py-4"
       )}
       role="banner"
@@ -180,7 +180,7 @@ export const DashboardHeader = memo(function DashboardHeader({
             whileHover={{ scale: 1.05, backgroundColor: "hsl(var(--muted))", borderColor: "hsl(var(--primary)/0.3)" }}
             whileTap={{ scale: 0.95 }}
             onClick={onMenuClick}
-            className="flex items-center justify-center w-12 h-12 rounded-[1.25rem] bg-card/40 backdrop-blur-md border border-border/40 transition-all shadow-sm"
+            className="flex items-center justify-center w-12 h-12 rounded-2xl bg-card/40 backdrop-blur-md border border-border/40 transition-all shadow-sm"
             aria-label={rotuloMenu}
             aria-expanded={menuExpanded}
             aria-controls={menuDesktop ? "main-nav" : undefined}
@@ -258,7 +258,7 @@ export const DashboardHeader = memo(function DashboardHeader({
                   initial={{ opacity: 0, y: 15, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 15, scale: 0.95 }}
-                  className="absolute right-0 top-[120%] w-64 bg-card/90 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl overflow-hidden z-50 p-2"
+                  className="absolute right-0 top-[120%] w-64 bg-card/90 backdrop-blur-xl border border-border/50 rounded-2xl shadow-lg overflow-hidden z-50 p-2"
                   role="menu"
                 >
                   <div className="p-4 mb-2 bg-muted/50 rounded-xl border border-border/30">

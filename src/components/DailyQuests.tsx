@@ -51,7 +51,7 @@ const DailyQuestsComponent = () => {
 
   if (isLoading) {
     return (
-      <div className="bg-card/40 backdrop-blur-xl rounded-[2.5rem] border border-border overflow-hidden shadow-2xl h-full flex flex-col relative" data-clip="anel">
+      <div className="bg-card/40 backdrop-blur-xl rounded-3xl border border-border overflow-hidden shadow-lg h-full flex flex-col relative" data-clip="anel">
         <div className="p-8 border-b border-border bg-muted/60 relative">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
@@ -93,7 +93,7 @@ const DailyQuestsComponent = () => {
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="bg-card/40 backdrop-blur-xl rounded-3xl border border-border overflow-hidden shadow-2xl h-full flex flex-col" data-clip="anel"
+      className="bg-card/40 backdrop-blur-xl rounded-3xl border border-border overflow-hidden shadow-lg h-full flex flex-col" data-clip="anel"
     >
       <div className="p-6 border-b border-border bg-muted/60">
         <div className="flex items-center justify-between mb-4">
@@ -172,7 +172,7 @@ const DailyQuestsComponent = () => {
                 >
                   <div className="flex items-start gap-4">
                     <div className={cn(
-                      "w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-muted border border-border shadow-inner transition-transform group-hover:scale-110",
+                      "w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-muted border border-border transition-transform group-hover:scale-110",
                       isCompleted && !isClaimed && "animate-bounce"
                     )}>
                       {mission.icon}

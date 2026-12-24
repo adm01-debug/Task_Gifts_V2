@@ -134,9 +134,7 @@ export default function Goals() {
 
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <Button data-tour="create-goal-btn" className="h-14 px-8 rounded-2xl font-semibold uppercase tracking-wider text-caption bg-primary text-primary-foreground hover:bg-primary/90 shadow-2xl transition-all hover:scale-105 active:scale-95">
-                  <Plus className="h-4 w-4 mr-2" /> Novo objetivo
-                </Button>
+                <Button data-tour="create-goal-btn" className="h-14 px-8 rounded-2xl font-semibold uppercase tracking-[0.3em] text-caption bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg transition-all hover:scale-105 active:scale-95">                  <Plus className="h-4 w-4 mr-2" /> Novo objetivo                </Button>
               </DialogTrigger>
               <DialogContent className="sm:max-w-[500px] bg-popover border-border rounded-2xl">
                 <DialogHeader className="mb-6">
