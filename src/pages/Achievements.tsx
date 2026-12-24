@@ -113,8 +113,8 @@ export default function Achievements() {
                 <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full -mr-32 -mt-32 pointer-events-none" />
                 <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 blur-[100px] rounded-full -ml-20 -mb-20 pointer-events-none" />
                 
-                <CardContent className="p-8 relative">
-                  <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
+                <CardContent className="relative p-4 md:p-6">
+                  <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
                     <div className="text-center lg:text-left space-y-4">
                       <div className="space-y-1">
                         <p className="text-caption font-semibold uppercase tracking-wider text-primary">
