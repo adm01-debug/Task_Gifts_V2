@@ -48,7 +48,7 @@ function MonthRow({
   return (
     <div className="rounded-lg border border-border p-3">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-semibold capitalize">{month.label}</span>
+        <span className="text-sm font-semibold">{month.label}</span>
         <Badge variant="outline">
           {month.activeQuestions}/{month.questions} ativa(s)
         </Badge>
@@ -166,12 +166,14 @@ export function WagerMonthlyExposureCard({
             {peakUsage !== null && peakUsage >= 1 && summary.peakMonth && (
               <p className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                <span className="capitalize">
-                  {summary.peakMonth.label}
-                </span>{" "}
-                pode estourar o orçamento:{" "}
-                {NUMBER.format(summary.peakMonth.worstCase)} moedas no pior
-                caso.
+                <span className="text-foreground">
+                  <span className="inline-block first-letter:uppercase">
+                    {summary.peakMonth.label}
+                  </span>{" "}
+                  pode estourar o orçamento:{" "}
+                  {NUMBER.format(summary.peakMonth.worstCase)} moedas no pior
+                  caso.
+                </span>
               </p>
             )}
 
