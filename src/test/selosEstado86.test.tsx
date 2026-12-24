@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
  * uma classe específica por arquivo.
  */
 
-const RAIZ = path.resolve(__dirname, "..");
+const RAIZ = path.resolve(__dirname, "..", "..");
 
 function ler(rel: string) {
   return fs.readFileSync(path.join(RAIZ, rel), "utf8");
