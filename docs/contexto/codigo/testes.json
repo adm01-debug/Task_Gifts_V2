@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 644,
+ "total": 645,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 632
+  "unit": 633
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 617
+   "arquivos": 618
   },
   {
    "padrao": "outro",
@@ -1102,7 +1102,7 @@
   {
    "arquivo": "src/test/cabecalhoMobile.test.ts",
    "tipo": "unit",
-   "linhas": 67,
+   "linhas": 70,
    "testa": [],
    "casos": 9
   },
@@ -3584,6 +3584,13 @@
    "linhas": 40,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/placarLiga97.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/test/playerResume.simulation.test.ts",

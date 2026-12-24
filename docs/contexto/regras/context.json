@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e84feac241729f08f5e25121bafadf5af61275d2",
+  "sha": "8061fbf0f9a242a5b9a39c307f324211e802cfdd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 16:31 UTC",
-  "files_total": 2462,
-  "code_files": 2302,
-  "code_lines": 389095
+  "generated_at": "2026-12-24 16:46 UTC",
+  "files_total": 2463,
+  "code_files": 2303,
+  "code_lines": 389127
  },
  "version": "1.3.2",
- "facts_hash": "d4c810734afadd24",
+ "facts_hash": "8b8878dd02402830",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 947,
+   ".ts": 948,
    ".tsx": 880,
    ".sql": 439,
    ".mjs": 28,
@@ -62247,7 +62247,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90466,
+   "lines": 90454,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62862,7 +62862,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28309,
+   "lines": 28308,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63439,8 +63439,8 @@
   },
   {
    "module": "src/test",
-   "files": 614,
-   "lines": 76095,
+   "files": 615,
+   "lines": 76140,
    "tables": [
     "enps_responses",
     "kudos",
@@ -116271,6 +116271,26 @@
     "name": "escala tipográfica é em rem e cresce com a fonte maior"
    },
    {
+    "file": "src/test/placarLiga97.test.ts",
+    "name": "placar da liga com espaço útil (E097)"
+   },
+   {
+    "file": "src/test/placarLiga97.test.ts",
+    "name": "não usa emblema, quadros e cards de benefício superdimensionados"
+   },
+   {
+    "file": "src/test/placarLiga97.test.ts",
+    "name": "rótulo e número da posição e do XP ficam na mesma linha"
+   },
+   {
+    "file": "src/test/placarLiga97.test.ts",
+    "name": "sai a linha animada e o emblema encolhe"
+   },
+   {
+    "file": "src/test/placarLiga97.test.ts",
+    "name": "a página tem título e espaçamento enxuto"
+   },
+   {
     "file": "src/test/playerResume.simulation.test.ts",
     "name": "retomada do player — simulação"
    },
@@ -165561,7 +165581,7 @@
   },
   "src/components/LeagueCard.tsx": {
    "path": "src/components/LeagueCard.tsx",
-   "lines": 359,
+   "lines": 347,
    "exports": [
     "const LeagueCard"
    ],
@@ -184490,7 +184510,7 @@
   },
   "src/pages/Leagues.tsx": {
    "path": "src/pages/Leagues.tsx",
-   "lines": 295,
+   "lines": 294,
    "percents": [
     "transition={{ delay: 0.4 + i * 0.1 }}"
    ]
@@ -196937,7 +196957,7 @@
   },
   "src/test/cabecalhoMobile.test.ts": {
    "path": "src/test/cabecalhoMobile.test.ts",
-   "lines": 67,
+   "lines": 70,
    "is_test": true,
    "tests": [
     "cabecalho no celular",
@@ -202172,6 +202192,18 @@
     "piso de fonte de 12px (etapa 109)",
     "nenhum arquivo usa text-[Npx] abaixo de 12px",
     "escala tipográfica é em rem e cresce com a fonte maior"
+   ]
+  },
+  "src/test/placarLiga97.test.ts": {
+   "path": "src/test/placarLiga97.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "placar da liga com espaço útil (E097)",
+    "não usa emblema, quadros e cards de benefício superdimensionados",
+    "rótulo e número da posição e do XP ficam na mesma linha",
+    "sai a linha animada e o emblema encolhe",
+    "a página tem título e espaçamento enxuto"
    ]
   },
   "src/test/playerResume.simulation.test.ts": {
@@ -214818,10 +214850,22 @@
   }
  },
  "git": {
-  "sha": "e84feac241729f08f5e25121bafadf5af61275d2",
+  "sha": "8061fbf0f9a242a5b9a39c307f324211e802cfdd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8061fbf",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): placar da liga ocupa o espaco que ia para enfeites (#1059)",
+    "files": [
+     "src/components/LeagueCard.tsx",
+     "src/pages/Leagues.tsx",
+     "src/test/cabecalhoMobile.test.ts",
+     "src/test/placarLiga97.test.ts"
+    ]
+   },
    {
     "sha": "e84feac",
     "date": "2026-12-24",
@@ -215443,19 +215487,16 @@
     "author": "adm01-debug",
     "subject": "fix(design): verde de sucesso legivel sobre o proprio fundo suave (E068) (#1029)",
     "files": []
-   },
-   {
-    "sha": "151555c",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): vermelho de erro legivel como texto no tema escuro (E066) (#1028)",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "src/pages/Leagues.tsx",
-    7
+    8
+   ],
+   [
+    "src/components/LeagueCard.tsx",
+    6
    ],
    [
     "src/pages/Goals.tsx",
@@ -215487,10 +215528,6 @@
    ],
    [
     "src/components/ui/card.tsx",
-    5
-   ],
-   [
-    "src/components/LeagueCard.tsx",
     5
    ],
    [

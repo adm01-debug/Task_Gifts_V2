@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e84feac241729f08f5e25121bafadf5af61275d2",
+  "commit": "8061fbf0f9a242a5b9a39c307f324211e802cfdd",
   "branch": "main",
-  "data_commit": "2026-12-24T13:10:23-03:00",
+  "data_commit": "2026-12-24T13:41:32-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8061fbf",
+    "data": "2026-12-24",
+    "assunto": "fix(design): placar da liga ocupa o espaco que ia para enfeites (#1059)"
+   },
    {
     "sha": "e84feac",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "15e3d6c",
     "data": "2026-12-24",
     "assunto": "feat(design): E077 - cabecalho de pagina 40% mais baixo (#1037)"
-   },
-   {
-    "sha": "5ea242d",
-    "data": "2026-12-24",
-    "assunto": "feat(design): E073 - margem lateral so no PageContainer e largura larga (#1033)"
    }
   ],
-  "arquivos_mudados_7d": 347,
+  "arquivos_mudados_7d": 348,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 153
+    "mudancas": 152
    },
    {
     "pasta": "src/components/admin",
@@ -172,19 +172,19 @@
     "mudancas": 27
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 27
-   },
-   {
     "pasta": "supabase/functions/zapp-mensagens-canal",
     "mudancas": 27
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 26
+    "pasta": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 25
    },
    {
-    "pasta": "docs/estado/09-validacao-e-errata.md",
+    "pasta": "src/components/manager",
+    "mudancas": 25
+   },
+   {
+    "pasta": "src/components/mobile",
     "mudancas": 25
    },
    {
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
@@ -243,6 +243,10 @@
    },
    {
     "arquivo": "package.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/Leagues.tsx",
     "mudancas": 11
    },
    {
@@ -258,10 +262,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/Leagues.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "bun.lock",
     "mudancas": 9
    },
@@ -272,6 +272,10 @@
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/LeagueCard.tsx",
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/LiveLeaderboard.tsx",
@@ -292,10 +296,6 @@
    {
     "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 7
-   },
-   {
-    "arquivo": "docs/pendencias/15-backend-sem-ui.md",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2447,
-  "arquivos_codigo": 1857,
-  "linhas_codigo": 327333,
+  "arquivos_total": 2448,
+  "arquivos_codigo": 1858,
+  "linhas_codigo": 327365,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 644,
+  "testes": 645,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90466
+   "linhas": 90454
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28309
+   "linhas": 28308
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 614,
-   "linhas": 76095
+   "arquivos": 615,
+   "linhas": 76140
   },
   "src/types": {
    "arquivos": 2,
