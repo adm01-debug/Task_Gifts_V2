@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "82ab53077bee32050e7552426e9d2d65717abbbd",
+  "sha": "d75ef70c2198b40c655c92472a775d817dc8c3c6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-23 23:52 UTC",
+  "generated_at": "2026-12-24 00:00 UTC",
   "files_total": 2447,
   "code_files": 2287,
   "code_lines": 387817
@@ -214269,10 +214269,19 @@
   }
  },
  "git": {
-  "sha": "82ab53077bee32050e7552426e9d2d65717abbbd",
+  "sha": "d75ef70c2198b40c655c92472a775d817dc8c3c6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d75ef70",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(design): E038 detalhe da trilha nao passa da largura do celular (#1001)",
+    "files": [
+     "src/pages/TrailDetail.tsx"
+    ]
+   },
    {
     "sha": "82ab530",
     "date": "2026-12-23",
@@ -214585,15 +214594,6 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "7a2791d",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(design): reconcilia as metricas da auditoria com o codigo atual (#972)",
-    "files": [
-     "docs/auditoria-design/RECONCILIACAO-METRICAS.md"
-    ]
    }
   ],
   "hot_files": [
@@ -214642,6 +214642,10 @@
     2
    ],
    [
+    "src/pages/TrailDetail.tsx",
+    1
+   ],
+   [
     "src/components/board/BoardPath.tsx",
     1
    ],
@@ -214671,10 +214675,6 @@
    ],
    [
     "src/pages/DailyWagerPage.tsx",
-    1
-   ],
-   [
-    "src/components/ProfileAvatarSection.tsx",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "82ab53077bee32050e7552426e9d2d65717abbbd",
+  "commit": "d75ef70c2198b40c655c92472a775d817dc8c3c6",
   "branch": "main",
-  "data_commit": "2026-12-23T20:28:38-03:00",
+  "data_commit": "2026-12-23T20:57:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d75ef70",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E038 detalhe da trilha nao passa da largura do celular (#1001)"
+   },
    {
     "sha": "82ab530",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "037db13",
     "data": "2026-12-23",
     "assunto": "fix(design): devolve a forma do interruptor, da caixa e do controle deslizante no toque (E009) (#977)"
-   },
-   {
-    "sha": "5f3d44d",
-    "data": "2026-12-23",
-    "assunto": "fix(design): textos invisiveis no tema claro e selo com cor escura no escuro (E002, E003) (#974)"
    }
   ],
-  "arquivos_mudados_7d": 145,
+  "arquivos_mudados_7d": 146,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "pasta": "src/components/mobile",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
