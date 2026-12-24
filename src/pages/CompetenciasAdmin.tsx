@@ -258,7 +258,7 @@ export default function CompetenciasAdmin() {
           <div className="space-y-6">
             {porDepartamento.map(([chave, lista]) => (
               <div key={chave} className="space-y-2">
-                <h3 className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">
+                <h3 className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">
                   {nomeDepartamento(lista[0]?.department_id ?? null)}
                 </h3>
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">

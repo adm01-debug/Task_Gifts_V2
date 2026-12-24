@@ -189,7 +189,7 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
 
             <div className="mt-auto space-y-2">
               <div className="flex items-center gap-1.5">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
                 {helpText && <HelpTooltip content={helpText} side="right" />}
               </div>
               <motion.p
