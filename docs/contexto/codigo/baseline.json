@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a6955e312302cbd6757e15c494b67389d68dc597",
+  "commit": "328f8e4a2a1036a220c9386de6c2740495318e6b",
   "branch": "main",
-  "data_commit": "2026-12-24T12:25:47-03:00",
+  "data_commit": "2026-12-24T12:26:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "328f8e4",
+    "data": "2026-12-24",
+    "assunto": "fix(design): missao concluida deixa de repetir todas as etapas (#1056)"
+   },
    {
     "sha": "a6955e3",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "8cb65bb",
     "data": "2026-12-24",
     "assunto": "fix(design): cria a cor semantica de informacao (E072) (#1031)"
-   },
-   {
-    "sha": "2c5634e",
-    "data": "2026-12-24",
-    "assunto": "fix(design): menu lateral e cartao elevado ganham cor de verdade (E071) (#1027)"
    }
   ],
-  "arquivos_mudados_7d": 343,
+  "arquivos_mudados_7d": 344,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2444,
-  "arquivos_codigo": 1854,
-  "linhas_codigo": 327170,
+  "arquivos_total": 2445,
+  "arquivos_codigo": 1855,
+  "linhas_codigo": 327276,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 641,
+  "testes": 642,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28310
+   "linhas": 28318
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 611,
-   "linhas": 75931
+   "arquivos": 612,
+   "linhas": 76029
   },
   "src/types": {
    "arquivos": 2,
