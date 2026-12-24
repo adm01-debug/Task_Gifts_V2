@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { GlobalSearch } from "@/components/GlobalSearch";
@@ -69,9 +69,15 @@ describe("busca global leva ao resultado certo", () => {
     expect(navigate).toHaveBeenCalledWith("/profile?user=u-marina");
   });
 
+  // O painel filtra pelo texto JA debounced (300 ms, GlobalSearch.tsx:54) e o
+  // cmdk some com a lista enquanto a busca esta ativa. Sem esperar a lista
+  // voltar, o clique as vezes cai num no' que nao tem handler — foi assim que
+  // este caso ficou vermelho na CI com a suite inteira.
   it("quest abre o painel com a quest escolhida", async () => {
     const user = await buscar("Seguranca");
-    await user.click(await screen.findByText("Seguranca no trabalho", {}, { timeout: 2000 }));
+    const item = await screen.findByText("Seguranca no trabalho", {}, { timeout: 2000 });
+    await waitFor(() => expect(item.closest("[cmdk-item]")).not.toBeNull(), { timeout: 2000 });
+    await user.click(item);
     expect(navigate).toHaveBeenCalledWith("/manager?quest=q1");
   });
 
