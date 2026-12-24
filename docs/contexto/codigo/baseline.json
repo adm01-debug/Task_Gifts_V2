@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "03cd4596d016cdb02602299fd18caa3ea4a20cbc",
+  "commit": "468d940bb0d64cd9a558280a452d77e8873c1923",
   "branch": "main",
-  "data_commit": "2026-12-23T23:30:23-03:00",
+  "data_commit": "2026-12-24T00:17:18-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "468d940",
+    "data": "2026-12-24",
+    "assunto": "fix(design): torna legiveis textos apagados, pesquisa escolhida e medalhas do ranking (#1015)"
+   },
    {
     "sha": "03cd459",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "9c578ad",
     "data": "2026-12-23",
     "assunto": "fix(design): E025-E027 - perfil, janela de meta e card de meta no mobile (#990)"
-   },
-   {
-    "sha": "584acb8",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E024 - blocos duplos sem esmagar titulo e recompensa (#989)"
    }
   ],
-  "arquivos_mudados_7d": 171,
+  "arquivos_mudados_7d": 175,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -152,12 +152,12 @@
     "mudancas": 47
    },
    {
-    "pasta": "docs/pendencias/_ordem.md",
+    "pasta": "supabase/functions/zapp-mensagens",
     "mudancas": 36
    },
    {
-    "pasta": "supabase/functions/zapp-mensagens",
-    "mudancas": 36
+    "pasta": "docs/pendencias/_ordem.md",
+    "mudancas": 35
    },
    {
     "pasta": "src/components/security",
@@ -180,12 +180,12 @@
     "mudancas": 24
    },
    {
-    "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 22
+    "pasta": "src/components/engagement",
+    "mudancas": 23
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 21
+    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 22
    },
    {
     "pasta": "src/components/manager",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",

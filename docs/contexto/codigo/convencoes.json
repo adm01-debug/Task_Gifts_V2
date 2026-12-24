@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): torna legiveis textos apagados, pesquisa escolhida e medalhas do ranking (#1015)",
    "fix(design): corrige contadores e cabecalho da Central de seguranca (#1014)",
    "fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1012)",
    "fix(design): E050-E051 abas do painel do gestor e selos dos logs de auditoria (#1011)",
-   "fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1010)",
-   "fix(design): E048 grades das telas de admin param de estourar o celular (#1009)"
+   "fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1010)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

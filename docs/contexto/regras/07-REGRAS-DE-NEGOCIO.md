@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `03cd4596d0` · branch `main` · 2026-12-24 02:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `468d940bb0` · branch `main` · 2026-12-24 04:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2315,7 +2315,7 @@ _nenhum item encontrado_
   ```
 - **ScoreBadge({ score, showLabel = true, className, ...props }: ScoreBadgeProps)** — `src/components/engagement/diagnostics/ScoreBadge.tsx`
   ```
-  const zone = scoreZone(score); const value = typeof score === "number" && Number.isFinite(score) ? score.toFixed(1) : "—"; return ( <span className={cn( "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold", ZONE_CLASS[zone], className, )} {...props} > {value} {showLabel && <span className="font-normal opacity-80">{ZONE_LABEL[zone]}</span>} </span> );
+  const zone = scoreZone(score); const value = typeof score === "number" && Number.isFinite(score) ? score.toFixed(1) : "—"; return ( <span className={cn( "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold", ZONE_CLASS[zone], className, )} {...props} > {value} {showLabel && <span className="font-normal">{ZONE_LABEL[zone]}</span>} </span> );
   ```
 - **FeedbackRequestForm({ open, onOpenChange, cycles }: FeedbackRequestFormProps)** — `src/components/feedback/FeedbackRequestForm.tsx`
   ```
