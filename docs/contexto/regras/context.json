@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f27d3630408c169459ded940ec77f30ce515d280",
+  "sha": "d415f34971e063af6fb681dd5077f0359a779bc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 13:46 UTC",
-  "files_total": 2454,
-  "code_files": 2294,
-  "code_lines": 388425
+  "generated_at": "2026-12-24 13:54 UTC",
+  "files_total": 2455,
+  "code_files": 2295,
+  "code_lines": 388542
  },
  "version": "1.3.2",
- "facts_hash": "2a166c0f18979a3e",
+ "facts_hash": "2b72a512571727fa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 945,
-   ".tsx": 874,
+   ".tsx": 875,
    ".sql": 439,
    ".mjs": 28,
    ".py": 5,
@@ -62247,7 +62247,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 90315,
+   "lines": 90331,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62862,7 +62862,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28317,
+   "lines": 28318,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63439,8 +63439,8 @@
   },
   {
    "module": "src/test",
-   "files": 607,
-   "lines": 75568,
+   "files": 608,
+   "lines": 75668,
    "tables": [
     "enps_responses",
     "kudos",
@@ -111748,6 +111748,26 @@
    {
     "file": "src/test/landmarkPrincipalUnico.test.ts",
     "name": "o <main> de cada pagina tem id=main-content"
+   },
+   {
+    "file": "src/test/larguraModal90.test.tsx",
+    "name": "E090 largura de modal"
+   },
+   {
+    "file": "src/test/larguraModal90.test.tsx",
+    "name": "sem size o modal abre no tamanho de formulario"
+   },
+   {
+    "file": "src/test/larguraModal90.test.tsx",
+    "name": "cada tamanho tem a sua largura"
+   },
+   {
+    "file": "src/test/larguraModal90.test.tsx",
+    "name": "nenhuma tela volta a pedir largura de modal a mao"
+   },
+   {
+    "file": "src/test/larguraModal90.test.tsx",
+    "name": "DialogContent nao aceita mais overflow-y-auto nem max-h pelo className das telas"
    },
    {
     "file": "src/test/leaguesService.test.ts",
@@ -164387,7 +164407,7 @@
   },
   "src/components/AICoachDialog.tsx": {
    "path": "src/components/AICoachDialog.tsx",
-   "lines": 521,
+   "lines": 522,
    "exports": [
     "function AICoachDialog"
    ],
@@ -172553,7 +172573,7 @@
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
-   "lines": 167
+   "lines": 182
   },
   "src/components/ui/drawer.tsx": {
    "path": "src/components/ui/drawer.tsx",
@@ -185259,7 +185279,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 605,
+   "lines": 606,
    "exports": [
     "function Shop"
    ],
@@ -199827,6 +199847,21 @@
     "pagina que usa PageShell nao abre <main> proprio",
     "nenhuma pagina abre mais de um <main>",
     "o <main> de cada pagina tem id=main-content"
+   ]
+  },
+  "src/test/larguraModal90.test.tsx": {
+   "path": "src/test/larguraModal90.test.tsx",
+   "lines": 100,
+   "is_test": true,
+   "rule_comments": [
+    "com [^<>] — mesma regra do comando de aceite do plano."
+   ],
+   "tests": [
+    "E090 largura de modal",
+    "sem size o modal abre no tamanho de formulario",
+    "cada tamanho tem a sua largura",
+    "nenhuma tela volta a pedir largura de modal a mao",
+    "DialogContent nao aceita mais overflow-y-auto nem max-h pelo className das telas"
    ]
   },
   "src/test/leaguesService.test.ts": {
@@ -214566,10 +214601,83 @@
   }
  },
  "git": {
-  "sha": "f27d3630408c169459ded940ec77f30ce515d280",
+  "sha": "d415f34971e063af6fb681dd5077f0359a779bc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d415f34",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(design): modal com tres larguras so (PLANO-150 E090) (#1052)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/components/AICoachDialog.tsx",
+     "src/components/AvatarCustomizer.tsx",
+     "src/components/KeyboardShortcutsHelp.tsx",
+     "src/components/TrailDependencyTree.tsx",
+     "src/components/admin/CreateApiKeyDialog.tsx",
+     "src/components/admin/DemographicAttributesManager.tsx",
+     "src/components/admin/DevelopmentPlanManager.tsx",
+     "src/components/admin/ENPSDashboard.tsx",
+     "src/components/admin/GoalsManager.tsx",
+     "src/components/admin/IssuedCredentialDialog.tsx",
+     "src/components/admin/NineBoxMatrix.tsx",
+     "src/components/admin/NotificationTemplatesAdmin.tsx",
+     "src/components/admin/PenaltyRulesManager.tsx",
+     "src/components/admin/PositionsManager.tsx",
+     "src/components/admin/SurveyCreator.tsx",
+     "src/components/admin/ninebox/BoxDetailView.tsx",
+     "src/components/auction/BidDialog.tsx",
+     "src/components/audit/AuditEntityHistoryDialog.tsx",
+     "src/components/board/BoardChallengeDialog.tsx",
+     "src/components/boss/BossBattleAdminDialog.tsx",
+     "src/components/campaigns/CampaignImportDialog.tsx",
+     "src/components/campaigns/CampaignImportErrorsDialog.tsx",
+     "src/components/campaigns/CampaignTeamSplitTrail.tsx",
+     "src/components/campaigns/CampaignTeamsPanel.tsx",
+     "src/components/campaigns/CreateCampaignDialog.tsx",
+     "src/components/certifications/EmitirCertificacaoDialog.tsx",
+     "src/components/engagement/opinions/OpinionTreatmentDialog.tsx",
+     "src/components/feedback/FeedbackRequestForm.tsx",
+     "src/components/filters/SavedFiltersBar.tsx",
+     "src/components/manager/AtribuirQuestDialog.tsx",
+     "src/components/manager/CompetencyRecommendationsDialog.tsx",
+     "src/components/manager/ManagerComponents.tsx",
+     "src/components/manager/QuestStatsModal.tsx",
+     "src/components/manager/SuccessionPanel.tsx",
+     "src/components/onboarding/OnboardingModal.tsx",
+     "src/components/positions/TaskTemplateFormDialog.tsx",
+     "src/components/prediction/CreateMarketDialog.tsx",
+     "src/components/prediction/GoalBetDialog.tsx",
+     "src/components/prediction/SettleMarketDialog.tsx",
+     "src/components/prediction/StakeDialog.tsx",
+     "src/components/quiz/MillionaireHelpers.tsx",
+     "src/components/quiz/QuestionFormDialog.tsx",
+     "src/components/rbac/RolesTab.tsx",
+     "src/components/security/RateLimitRulesPanel.tsx",
+     "src/components/security/ReauthProvider.tsx",
+     "src/components/security/SlaTargetEditor.tsx",
+     "src/components/shop-admin/PromotionFormDialog.tsx",
+     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
+     "src/components/shop-admin/RewardFormDialog.tsx",
+     "src/components/trails/AICourseBuilderDialog.tsx",
+     "src/components/trails/TrailModuleEditor.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/wager/WagerBulkImportDialog.tsx",
+     "src/components/war/DepartmentWarConfigDialog.tsx",
+     "src/components/webhooks/BulkRotateDialog.tsx",
+     "src/components/webhooks/EditWebhookDialog.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/Duels.tsx",
+     "src/pages/Feedback.tsx",
+     "src/pages/Goals.tsx",
+     "src/pages/Leagues.tsx",
+     "src/pages/Pdi.tsx",
+     "src/pages/Shop.tsx",
+     "src/test/larguraModal90.test.tsx"
+    ]
+   },
    {
     "sha": "f27d363",
     "date": "2026-12-24",
@@ -215107,26 +215215,19 @@
      "src/test/coresDeTextoPorTema.test.ts",
      "tailwind.config.ts"
     ]
-   },
-   {
-    "sha": "1418c66",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(design): cria os 7 papeis de texto como token e registra no tailwind-merge (#1024)",
-    "files": [
-     "src/lib/utils.ts",
-     "src/test/escalaTipografica.test.ts",
-     "tailwind.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "tailwind.config.ts",
-    9
+    8
    ],
    [
     "src/pages/Leagues.tsx",
+    7
+   ],
+   [
+    "src/pages/Shop.tsx",
     6
    ],
    [
@@ -215140,6 +215241,10 @@
    [
     "src/index.css",
     6
+   ],
+   [
+    "src/pages/Goals.tsx",
+    5
    ],
    [
     "src/components/lms/ModuleViewer.tsx",
@@ -215182,15 +215287,7 @@
     5
    ],
    [
-    "src/pages/Shop.tsx",
-    5
-   ],
-   [
     "src/components/NotificationCenter.tsx",
-    4
-   ],
-   [
-    "src/test/escalaTipografica.test.ts",
     4
    ],
    [

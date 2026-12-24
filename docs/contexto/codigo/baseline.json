@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f27d3630408c169459ded940ec77f30ce515d280",
+  "commit": "d415f34971e063af6fb681dd5077f0359a779bc7",
   "branch": "main",
-  "data_commit": "2026-12-24T10:33:07-03:00",
+  "data_commit": "2026-12-24T10:45:54-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d415f34",
+    "data": "2026-12-24",
+    "assunto": "feat(design): modal com tres larguras so (PLANO-150 E090) (#1052)"
+   },
    {
     "sha": "f27d363",
     "data": "2026-12-24",
@@ -126,22 +131,17 @@
     "sha": "d034b85",
     "data": "2026-12-24",
     "assunto": "fix(design): mensagem de resposta da entrega fica legivel no detalhe da assinatura (#1022)"
-   },
-   {
-    "sha": "b9f5773",
-    "data": "2026-12-24",
-    "assunto": "fix(design): selos de estado do quiz, dos pedidos e das promocoes ficam legiveis (#1018)"
    }
   ],
-  "arquivos_mudados_7d": 276,
+  "arquivos_mudados_7d": 327,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 150
+    "mudancas": 151
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 97
+    "mudancas": 109
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,15 +153,15 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 35
+    "mudancas": 34
+   },
+   {
+    "pasta": "src/components/security",
+    "mudancas": 32
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
     "mudancas": 31
-   },
-   {
-    "pasta": "src/components/security",
-    "mudancas": 30
    },
    {
     "pasta": "src/components/mobile",
@@ -172,34 +172,34 @@
     "mudancas": 27
    },
    {
+    "pasta": "src/components/campaigns",
+    "mudancas": 26
+   },
+   {
     "pasta": "docs/estado/09-validacao-e-errata.md",
     "mudancas": 25
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 24
+    "mudancas": 25
+   },
+   {
+    "pasta": "src/components/manager",
+    "mudancas": 25
    },
    {
     "pasta": "src/components/navigation",
     "mudancas": 24
    },
    {
-    "pasta": "src/test/unit-legado",
+    "pasta": "src/components/prediction",
     "mudancas": 24
-   },
-   {
-    "pasta": "src/components/campaigns",
-    "mudancas": 21
-   },
-   {
-    "pasta": "src/components/shop",
-    "mudancas": 21
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -230,15 +230,15 @@
     "mudancas": 14
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     "mudancas": 12
    },
    {
@@ -258,6 +258,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/Leagues.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "bun.lock",
     "mudancas": 9
    },
@@ -267,10 +271,6 @@
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/Leagues.tsx",
     "mudancas": 9
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2439,
-  "arquivos_codigo": 1849,
-  "linhas_codigo": 326663,
+  "arquivos_total": 2440,
+  "arquivos_codigo": 1850,
+  "linhas_codigo": 326780,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 637,
+  "testes": 638,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90315
+   "linhas": 90331
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28317
+   "linhas": 28318
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 607,
-   "linhas": 75568
+   "arquivos": 608,
+   "linhas": 75668
   },
   "src/types": {
    "arquivos": 2,
