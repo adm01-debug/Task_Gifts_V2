@@ -131,7 +131,7 @@ function idDoYoutube(url: string): string | null {
 
    if (videoId) {
     return (
-      <div className="group relative aspect-video rounded-2xl overflow-hidden bg-black shadow-2xl ring-1 ring-white/10">
+      <div className="group relative aspect-video rounded-2xl overflow-hidden bg-black shadow-lg ring-1 ring-white/10">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`}
           className="w-full h-full"
@@ -146,7 +146,7 @@ function idDoYoutube(url: string): string | null {
   }
 
   return (
-    <div className="relative group aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-2xl ring-1 ring-white/10">
+    <div className="relative group aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-lg ring-1 ring-white/10">
       {!isPlaying ? (
         <div className="absolute inset-0 flex items-center justify-center bg-black/60 backdrop-blur-md z-10 transition-all group-hover:bg-black/40">
           <div className="relative">
@@ -455,7 +455,7 @@ function FlashcardsContent({
         }}
       >
         <motion.div
-          className="absolute inset-0 rounded-3xl border-2 border-primary/20 bg-gradient-to-br from-card via-card to-primary/5 p-8 flex flex-col items-center justify-center text-center shadow-2xl backface-hidden preserve-3d"
+          className="absolute inset-0 rounded-3xl border-2 border-primary/20 bg-gradient-to-br from-card via-card to-primary/5 p-8 flex flex-col items-center justify-center text-center shadow-lg backface-hidden preserve-3d"
           animate={{ 
             rotateY: isFlipped ? 180 : 0,
             z: isFlipped ? 0 : 50
@@ -485,7 +485,7 @@ function FlashcardsContent({
         </motion.div>
 
         <motion.div
-          className="absolute inset-0 rounded-3xl border-2 border-success/40 bg-gradient-to-br from-success/10 via-background to-success/10 p-8 flex flex-col items-center justify-center text-center shadow-2xl preserve-3d"
+          className="absolute inset-0 rounded-3xl border-2 border-success/40 bg-gradient-to-br from-success/10 via-background to-success/10 p-8 flex flex-col items-center justify-center text-center shadow-lg preserve-3d"
           initial={{ rotateY: 180 }}
           animate={{ 
             rotateY: isFlipped ? 0 : -180,
@@ -825,7 +825,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
          {/* Top Navigation */}
          <div className="flex items-center justify-between mb-8">
            <div className="flex items-center gap-4">
-             <div className="p-3 rounded-2xl bg-primary/10 text-primary shadow-inner">
+             <div className="p-3 rounded-2xl bg-primary/10 text-primary">
                <Layers className="h-6 w-6" />
              </div>
              <div>
@@ -924,7 +924,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
            {/* Main Content Area */}
            <div className="lg:col-span-8 space-y-6">
-             <Card className="border-none bg-card/50 shadow-2xl shadow-primary/5 ring-1 ring-white/10 overflow-hidden">
+             <Card className="border-none bg-card/50 shadow-lg shadow-primary/5 ring-1 ring-white/10 overflow-hidden">
                <CardContent className="p-0">
                  {/* A chave força a remontagem ao aplicar a retomada,
                      garantindo que os estados iniciais sejam reaplicados. */}
