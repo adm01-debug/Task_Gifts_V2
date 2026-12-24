@@ -70,7 +70,7 @@ export const TourLauncher = memo(function TourLauncher({
               "fixed bottom-24 right-4 z-50 w-12 h-12 rounded-full",
               "bg-primary text-primary-foreground dark:text-background shadow-lg",
               "flex items-center justify-center",
-              "hover:shadow-xl transition-shadow",
+              "hover:shadow-lg transition-shadow",
               className
             )}
           >

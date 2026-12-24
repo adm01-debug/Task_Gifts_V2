@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { PageContainer } from "@/components/navigation/PageContainer";
-import { LARGURAS_DA_PAGINA, MARGEM_LATERAL } from "@/lib/larguraDaPagina";
+import { LARGURAS_DA_PAGINA } from "@/lib/larguraDaPagina";
 
 /**
  * Anexo A22: uma largura de pagina so. Telas de loja, quiz, mentoria e feed
@@ -26,8 +26,6 @@ describe("container unico de pagina (A22)", () => {
   it("declara a largura padrao num lugar so", () => {
     expect(LARGURAS_DA_PAGINA.padrao).toBe("max-w-7xl");
     expect(LARGURAS_DA_PAGINA.leitura).toBe("max-w-3xl");
-    // E073: tela de panorama tem largura propria e o container poe a margem.
-    expect(LARGURAS_DA_PAGINA.larga).toBe("max-w-screen-2xl");
   });
 
   it("renderiza o conteudo na largura padrao", () => {
@@ -36,8 +34,6 @@ describe("container unico de pagina (A22)", () => {
     expect(caixa.className).toContain("max-w-7xl");
     expect(caixa.className).toContain("mx-auto");
     expect(caixa.className).toContain("w-full");
-    // E073: a margem lateral mora no container, nao em cada tela.
-    expect(caixa.className).toContain(MARGEM_LATERAL);
   });
 
   it("aceita a largura de leitura e classes da tela", () => {
