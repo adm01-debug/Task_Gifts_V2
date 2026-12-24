@@ -152,9 +152,8 @@ export default function AuditLogs() {
       subtitle="Histórico completo de ações do sistema"
       icon={<Settings className="h-6 w-6" />}
       backFallback="/admin"
-      density="compact"
     >
-      <div className="max-w-7xl mx-auto space-y-4 p-4 md:px-6 pb-24">
+      <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
@@ -164,7 +163,7 @@ export default function AuditLogs() {
             { label: "Última ação", value: auditLogs[0] ? format(new Date(auditLogs[0].created_at), "HH:mm") : "--:--", icon: Clock, bg: "bg-warning/10", color: "text-warning-strong" },
           ].map((stat) => (
             <Card key={stat.label} className="border-border/50">
-              <CardContent className="px-4 py-3">
+              <CardContent className="p-4">
                 <div className="flex items-center gap-3">
                   <div className={`w-10 h-10 rounded-lg ${stat.bg} flex items-center justify-center`}><stat.icon className={`w-5 h-5 ${stat.color}`} /></div>
                   <div><p className="text-2xl font-bold">{stat.value}</p><p className="text-xs text-muted-foreground">{stat.label}</p></div>
