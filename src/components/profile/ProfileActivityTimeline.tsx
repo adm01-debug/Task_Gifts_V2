@@ -41,7 +41,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
     <motion.div 
       initial={{ opacity: 0, y: 20 }} 
       animate={{ opacity: 1, y: 0 }} 
-      className="bg-card/30 backdrop-blur-2xl rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl relative group"
+      className="bg-card/30 backdrop-blur-2xl rounded-[2.5rem] border border-white/5 overflow-hidden shadow-lg relative group"
     >
       {/* Decorative Grid Background */}
       <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-[0.02] pointer-events-none" />
@@ -132,7 +132,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
               className="flex items-start gap-6 group relative z-10"
             >
               <div className={cn(
-                "w-14 h-14 rounded-[1.25rem] flex items-center justify-center shadow-xl border-2 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6",
+                "w-14 h-14 rounded-[1.25rem] flex items-center justify-center shadow-lg border-2 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6",
                 colorClasses[config.color] || colorClasses.muted,
                 config.glow
               )}>

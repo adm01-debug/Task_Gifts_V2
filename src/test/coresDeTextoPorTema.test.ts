@@ -104,3 +104,10 @@ describe("cores de texto por tema (E065/E067 do PLANO-150)", () => {
     expect(tailwind).toMatch(/destructive:\s*\{\s*DEFAULT:\s*"hsl\(var\(--destructive\)\)"/);
   });
 });
+
+test("E075: nao sobrou sombra fora dos tres niveis", async () => {
+  const fontes = execSync(
+    "grep -rlE 'shadow-(xl|2xl|3xl|inner)' src --include=*.tsx || true",
+  ).toString();
+  expect(fontes.trim()).toBe("");
+});

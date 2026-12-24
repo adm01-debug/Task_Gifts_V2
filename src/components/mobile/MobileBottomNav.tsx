@@ -163,7 +163,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                   primeiro.focus();
                 }
               }}
-              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-[28px] shadow-2xl max-h-[85dvh] overflow-y-auto overscroll-contain"
+              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-[28px] shadow-lg max-h-[85dvh] overflow-y-auto overscroll-contain"
               style={{ paddingBottom: "max(env(safe-area-inset-bottom), 20px)" }}
             >
               {/* Alca visual do sheet (nao e mais arrastavel) */}

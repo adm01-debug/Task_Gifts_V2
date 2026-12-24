@@ -97,7 +97,7 @@ export const LeagueCard = memo(function LeagueCard() {
 
   if (isLoading) {
     return (
-      <Card variant="ultra" className="overflow-hidden relative bg-gradient-to-br from-card/80 via-card/50 to-primary/10 border-border ring-1 ring-border shadow-2xl">
+      <Card variant="ultra" className="overflow-hidden relative bg-gradient-to-br from-card/80 via-card/50 to-primary/10 border-border ring-1 ring-border shadow-lg">
         <CardHeader className="pb-4 relative z-10">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
@@ -154,7 +154,7 @@ export const LeagueCard = memo(function LeagueCard() {
   }
 
   return (
-    <Card variant="ultra" className="overflow-hidden relative bg-gradient-to-br from-card/80 via-card/50 to-primary/10 border-border ring-1 ring-border shadow-2xl">
+    <Card variant="ultra" className="overflow-hidden relative bg-gradient-to-br from-card/80 via-card/50 to-primary/10 border-border ring-1 ring-border shadow-lg">
       {/* Scanning Line Animation */}
       <div className="absolute inset-0 pointer-events-none z-0">
         <motion.div 
@@ -212,7 +212,7 @@ export const LeagueCard = memo(function LeagueCard() {
           </div>
         </div>
         
-        <div className="flex gap-3 overflow-x-auto px-4 py-3 relative bg-muted/60 rounded-2xl border border-border shadow-inner">
+        <div className="flex gap-3 overflow-x-auto px-4 py-3 relative bg-muted/60 rounded-2xl border border-border">
           <div className="absolute top-1/2 left-8 right-8 h-[2px] bg-muted -translate-y-1/2 z-0" />
           {leagues.map((league, idx) => {
             const isPast = idx < leagues.findIndex(l => l.id === myLeague.league_id);
@@ -222,7 +222,7 @@ export const LeagueCard = memo(function LeagueCard() {
               <div key={league.id} className="relative z-10 shrink-0 group cursor-help">
                 <motion.div 
                   whileHover={{ scale: 1.3, rotate: 10 }}
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg transition-all shadow-xl ${
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg transition-all shadow-lg ${
                     isCurrent ? 'ring-2 ring-primary ring-offset-4 ring-offset-background scale-125' : 
                     isPast ? 'bg-primary/20 text-primary border border-primary/30' : 'bg-muted/30 text-muted-foreground border border-border'
                   }`}
@@ -243,7 +243,7 @@ export const LeagueCard = memo(function LeagueCard() {
         <div className="grid grid-cols-2 gap-4 relative z-10">
           <motion.div 
             whileHover={{ y: -5 }}
-            className="p-5 rounded-3xl bg-muted/60 border border-border flex flex-col items-center justify-center space-y-2 group shadow-xl"
+            className="p-5 rounded-3xl bg-muted/60 border border-border flex flex-col items-center justify-center space-y-2 group shadow-lg"
           >
             <span className="text-caption font-black text-muted-foreground uppercase tracking-[0.2em] group-hover:text-primary transition-colors">Combat rank</span>
             <div className="flex items-center gap-3">
@@ -260,7 +260,7 @@ export const LeagueCard = memo(function LeagueCard() {
           </motion.div>
           <motion.div 
             whileHover={{ y: -5 }}
-            className="p-5 rounded-3xl bg-muted/60 border border-border flex flex-col items-center justify-center space-y-2 group shadow-xl"
+            className="p-5 rounded-3xl bg-muted/60 border border-border flex flex-col items-center justify-center space-y-2 group shadow-lg"
           >
             <span className="text-caption font-black text-muted-foreground uppercase tracking-[0.2em] group-hover:text-warning-strong transition-colors">Weekly intel</span>
             <div className="flex items-center gap-3">
@@ -330,7 +330,7 @@ export const LeagueCard = memo(function LeagueCard() {
                     }`}>
                       {position}
                     </div>
-                    <Avatar className="h-11 w-11 border-2 border-border shadow-2xl ring-2 ring-black/20">
+                    <Avatar className="h-11 w-11 border-2 border-border shadow-lg ring-2 ring-black/20">
                       <AvatarImage src={typedUser.profile?.avatar_url || undefined} />
                       <AvatarFallback className="bg-muted/50 text-xs font-black">
                         {typedUser.profile?.display_name?.charAt(0) || '?'}
