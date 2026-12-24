@@ -104,7 +104,7 @@ const ToastContent = ({
       animate={{ x: 0, opacity: 1 }}
       exit={{ x: 50, opacity: 0 }}
        className={cn(
-         "flex items-center gap-4 p-5 rounded-3xl border border-white/10 shadow-2xl",
+         "flex items-center gap-4 p-5 rounded-3xl border border-white/10 shadow-lg",
          "bg-card/60 backdrop-blur-2xl relative overflow-hidden group",
        )}
     >
