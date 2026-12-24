@@ -67,6 +67,18 @@ export default {
           DEFAULT: "hsl(var(--elevated))",
           hover: "hsl(var(--elevated-hover))",
         },
+        // E071 do PLANO-150: 20 classes bg-sidebar*/border-sidebar*/text-sidebar*
+        // existiam sem token e o menu lateral ficava sem fundo. Apontam para os
+        // tokens ja declarados, entao tem valor nos dois temas.
+        sidebar: {
+          DEFAULT: "hsl(var(--card))",
+          border: "hsl(var(--border))",
+          foreground: "hsl(var(--card-foreground))",
+          accent: "hsl(var(--muted))",
+          "accent-foreground": "hsl(var(--foreground))",
+          primary: "hsl(var(--primary))",
+          ring: "hsl(var(--ring))",
+        },
         xp: {
           DEFAULT: "hsl(var(--xp))",
           foreground: "hsl(var(--xp-foreground))",
