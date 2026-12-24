@@ -1,4 +1,4 @@
-import { Activity, Filter, Zap, Trophy, Star, Gift, Flame, CheckCircle, Calendar } from "lucide-react";
+import { Activity, Filter, Zap, Trophy, Star, Gift, Flame, CheckCircle, Calendar, RefreshCw } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -38,9 +38,11 @@ interface FeedFiltersProps {
   customDateRange: { from: Date | undefined; to: Date | undefined };
   setCustomDateRange: (range: { from: Date | undefined; to: Date | undefined }) => void;
   filteredCount: number;
+  onRefresh?: () => void;
+  isRefreshing?: boolean;
 }
 
-export function FeedFilters({ activityType, setActivityType, period, setPeriod, customDateRange, setCustomDateRange, filteredCount }: FeedFiltersProps) {
+export function FeedFilters({ activityType, setActivityType, period, setPeriod, customDateRange, setCustomDateRange, filteredCount, onRefresh, isRefreshing = false }: FeedFiltersProps) {
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -51,6 +53,12 @@ export function FeedFilters({ activityType, setActivityType, period, setPeriod, 
       </CardHeader>
       <CardContent>
         <div className="flex flex-wrap gap-3">
+          {onRefresh && (
+            <Button onClick={onRefresh} variant="outline" size="sm" className="gap-2">
+              <RefreshCw className={cn("h-4 w-4", isRefreshing && "animate-spin")} />
+              <span className="hidden sm:inline">Atualizar</span>
+            </Button>
+          )}
           <div className="flex-1 min-w-[200px]">
             <Select value={activityType} onValueChange={(v) => setActivityType(v as ActivityType)}>
               <SelectTrigger><SelectValue placeholder="Tipo de atividade" /></SelectTrigger>

@@ -8,8 +8,6 @@ import { formatDate } from "@/lib/format";
    Activity,
     Calendar,
    Filter,
-   RefreshCw,
-   Users,
    Zap,
    Trophy,
    Star,
@@ -20,7 +18,6 @@ import { formatDate } from "@/lib/format";
  } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -37,7 +34,6 @@ import {
 } from "@/components/ui/popover";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
- import { MobilePageLayout } from "@/components/mobile/MobilePageLayout";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
@@ -133,16 +129,9 @@ export default function SocialFeedPage() {
    }
 
    return (
-     <PageShell title="Feed social" subtitle="Acompanhe o progresso de todos" icon={<Activity className="h-6 w-6" />} hideHeader>
+     <PageShell title="Feed social" subtitle="Acompanhe o progresso de todos" icon={<Activity className="h-6 w-6" />}>
        <SEOHead {...seoData} />
-       <header className="px-4 py-6 border-b border-border/50 mb-6 flex items-center justify-end">
-         <Button onClick={() => refetch()} variant="outline" size="sm" className="gap-2">
-           <RefreshCw className={cn("w-4 h-4", isLoading && "animate-spin")} />
-           <span className="hidden sm:inline">Atualizar</span>
-         </Button>
-       </header>
- 
-       <PageContainer className="p-4 md:p-6 space-y-6 pb-24">
+       <PageContainer className="p-4 md:p-6 space-y-4 pb-24">
         <FeedFilters
           activityType={activityType}
           setActivityType={setActivityType}
@@ -151,20 +140,15 @@ export default function SocialFeedPage() {
           customDateRange={customDateRange}
           setCustomDateRange={setCustomDateRange}
           filteredCount={filteredActivities.length}
+          onRefresh={() => refetch()}
+          isRefreshing={isLoading}
         />
 
         {/* Stats */}
         <FeedStatsBar stats={stats} />
 
         {/* Feed */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2">
-              <Users className="w-5 h-5 text-primary" />
-              Timeline de atividades
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
+        <section aria-label="Atividades do time">
             {isLoading ? (
               <div className="space-y-4">
                 {[1, 2, 3, 4, 5].map((i) => (
@@ -266,8 +250,7 @@ export default function SocialFeedPage() {
                 </AnimatePresence>
               </div>
             )}
-          </CardContent>
-        </Card>
+        </section>
        </PageContainer>
      </PageShell>
    );
