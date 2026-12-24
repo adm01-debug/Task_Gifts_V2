@@ -112,7 +112,7 @@ export default function Feedback() {
                       <h3 className="font-medium">{cycle.name}</h3>
                       <Badge>{cycle.status}</Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground mt-1">{cycle.description}</p>
+                    <p className="text-sm text-muted-foreground mt-1 break-words">{cycle.description}</p>
                   </div>
                 ))}
               </div>

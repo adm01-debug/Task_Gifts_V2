@@ -306,17 +306,19 @@ export default function Pdi() {
                   <Card key={template.id}>
                     <CardHeader className="pb-3">
                       <div className="flex items-start justify-between gap-3">
-                        <div>
+                        <div className="min-w-0 flex-1 break-words">
                           <CardTitle className="text-base">{template.name}</CardTitle>
                           <CardDescription>{template.description || "Sem descrição"}</CardDescription>
                         </div>
-                        <Badge variant="secondary">{template.category}</Badge>
+                        <Badge variant="secondary" className="shrink-0">
+                          {template.category}
+                        </Badge>
                       </div>
                     </CardHeader>
                     <CardContent className="pt-0 space-y-3">
                       <div className="flex flex-wrap gap-1">
                         {(template.actions_template ?? []).slice(0, 4).map((action, index) => (
-                          <Badge key={index} variant="outline" className="text-xs">
+                          <Badge key={index} variant="outline" className="text-xs max-w-full break-words">
                             {action.title}
                           </Badge>
                         ))}
