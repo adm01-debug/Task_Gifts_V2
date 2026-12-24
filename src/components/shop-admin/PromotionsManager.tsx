@@ -87,10 +87,10 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
     const start = new Date(promo.starts_at);
     const end = new Date(promo.ends_at);
 
-    if (!promo.is_active) return { label: "Inativa", color: "bg-muted text-muted-foreground" };
-    if (now < start) return { label: "Agendada", color: "bg-blue-500 text-white" };
-    if (now > end) return { label: "Expirada", color: "bg-destructive/10 text-destructive" };
-    return { label: "Ativa", color: "bg-success/10 text-success" };
+    if (!promo.is_active) return { label: "Inativa", variant: "neutral" as const };
+    if (now < start) return { label: "Agendada", variant: "info" as const };
+    if (now > end) return { label: "Expirada", variant: "danger" as const };
+    return { label: "Ativa", variant: "success" as const };
   }, []);
 
   if (isLoading) {
@@ -139,8 +139,7 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="line-clamp-2 font-medium">{promo.title}</span>
-                              <Badge className={status.color}>{status.label}</Badge>
-                            </div>
+                              <Badge variant={status.variant}>{status.label}</Badge>                            </div>
                             <div className="text-sm text-muted-foreground">
                               {reward?.name || "Recompensa removida"}
                               {" • "}
