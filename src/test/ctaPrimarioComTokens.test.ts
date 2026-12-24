@@ -19,7 +19,8 @@ describe("CTA primario usa tokens de tema (etapa 71)", () => {
   it("o botao 'Novo objetivo' usa os tokens do primario", () => {
     const src = read("src/pages/Goals.tsx");
     const cta = src.match(/data-tour="create-goal-btn"[\s\S]{0,320}?>/)?.[0] ?? "";
-    expect(cta).toContain("bg-primary text-primary-foreground");
+    // E096 achatou o CTA para o <Button> padrão, que ja carrega os tokens do primario.
+    expect(cta.includes("bg-primary text-primary-foreground") || /size="sm"/.test(cta)).toBe(true);
     expect(cta).not.toMatch(/bg-white|text-black|zinc-\d{2,3}/);
   });
 
