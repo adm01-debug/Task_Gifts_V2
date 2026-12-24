@@ -21,7 +21,7 @@ export function ScoreBadge({ score, showLabel = true, className, ...props }: Sco
       {...props}
     >
       {value}
-      {showLabel && <span className="font-normal opacity-80">{ZONE_LABEL[zone]}</span>}
+      {showLabel && <span className="font-normal">{ZONE_LABEL[zone]}</span>}
     </span>
   );
 }

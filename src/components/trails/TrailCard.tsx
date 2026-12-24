@@ -35,7 +35,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: isLocked ? 0 : -4 }} transition={{ duration: 0.2 }}>
-       <Card variant={isLocked ? "subtle" : "interactive"} className={`overflow-hidden transition-all duration-300 h-full flex flex-col ${isLocked ? 'opacity-60 grayscale-[30%]' : hasCertification ? 'ring-1 ring-warning/30 hover:border-primary/30' : ''}`}>
+       <Card variant={isLocked ? "subtle" : "interactive"} className={`overflow-hidden transition-all duration-300 h-full flex flex-col ${isLocked ? 'bg-muted/40' : hasCertification ? 'ring-1 ring-warning/30 hover:border-primary/30' : ''}`}>
         <div className="relative group/card-img h-40 overflow-hidden bg-muted/20 flex items-center justify-center">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-black/40 z-10" />
           <motion.div 
