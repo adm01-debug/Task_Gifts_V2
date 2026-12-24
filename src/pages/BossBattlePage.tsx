@@ -96,6 +96,7 @@ export default function BossBattlePage() {
         description="Batalha coletiva em que cada entrega do time reduz a vida do chefão antes do prazo."
       />
 
+      <PageContainer>
       <SectionErrorBoundary>
         {isAdmin && (
           <div className="mb-4 flex justify-end">
@@ -292,6 +293,7 @@ export default function BossBattlePage() {
           </div>
         )}
       </SectionErrorBoundary>
+      </PageContainer>
     </PageShell>
   );
 }
