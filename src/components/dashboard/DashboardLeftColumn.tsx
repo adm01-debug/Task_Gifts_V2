@@ -74,7 +74,7 @@ export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
 
       <StaggeredItemLeft>
         <SectionErrorBoundary sectionName="Anúncios">
-          <AnnouncementsBoard />
+          <AnnouncementsBoard compacto />
         </SectionErrorBoundary>
       </StaggeredItemLeft>
 

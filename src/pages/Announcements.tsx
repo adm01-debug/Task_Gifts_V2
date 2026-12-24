@@ -6,6 +6,7 @@ import { AnnouncementsBoard } from "@/components/AnnouncementsBoard";
  import { useIsMobile } from "@/hooks/use-mobile";
  import { MobilePageLayout } from "@/components/mobile";
  import { PageShell } from "@/components/navigation";
+ import { PageContainer } from "@/components/navigation/PageContainer";
 
 export default function Announcements() {
   const seoData = useSEO();
@@ -14,23 +15,23 @@ export default function Announcements() {
   const pageContent = (
     <>
       <SEOHead {...seoData} />
-      <div className="p-4 md:p-6 max-w-4xl mx-auto pb-24">
+      <PageContainer largura="leitura" className="pb-24 pt-4 md:pt-6">
         <AnnouncementsBoard />
-      </div>
+      </PageContainer>
     </>
   );
 
+   // hideHeader so existe no celular, onde o MobilePageLayout ja mostra o
+   // titulo; no computador o cabecalho do PageShell e o unico titulo da tela (E112).
    return (
-     <PageShell title="Mural de anúncios" hideHeader>
+     <PageShell title="Mural de anúncios" hideHeader={isMobile}>
        <PageWrapper pageName="Anúncios" className="bg-background">
          {isMobile ? (
            <MobilePageLayout title="Mural de anúncios" icon={Megaphone} backPath="/">
              {pageContent}
            </MobilePageLayout>
          ) : (
-           <>
-             {pageContent}
-           </>
+           pageContent
          )}
        </PageWrapper>
      </PageShell>
