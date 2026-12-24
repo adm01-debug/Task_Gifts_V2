@@ -3,6 +3,7 @@ import { AlertTriangle, Coins, Download, Info, ShieldCheck, TrendingUp, Users } 
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { StatCard } from "@/components/ui/stat-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -45,16 +46,7 @@ interface MetricProps {
 }
 
 function Metric({ icon, label, value, hint }: MetricProps) {
-  return (
-    <div className="rounded-xl border border-border/60 bg-card/60 p-4 backdrop-blur">
-      <div className="flex items-center gap-2 text-muted-foreground">
-        {icon}
-        <span className="text-xs font-medium uppercase tracking-wide">{label}</span>
-      </div>
-      <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">{value}</p>
-      {hint ? <p className="mt-1 text-xs text-muted-foreground">{hint}</p> : null}
-    </div>
-  );
+  return <StatCard icon={icon} label={label} value={value} hint={hint} />;
 }
 
 function SectorRow({ row }: { row: PrizeReconciliation }) {

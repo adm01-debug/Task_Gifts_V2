@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { PageShell } from "@/components/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { StatCard } from "@/components/ui/stat-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
@@ -41,19 +42,7 @@ function Kpi({
   valor: string | null;
   detalhe: string;
 }) {
-  return (
-    <Card>
-      <CardHeader className="pb-2">
-        <CardDescription>{titulo}</CardDescription>
-        <CardTitle className="text-2xl">
-          {valor ?? <span className="text-base font-medium text-muted-foreground">dados insuficientes</span>}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className="text-xs text-muted-foreground">{detalhe}</p>
-      </CardContent>
-    </Card>
-  );
+  return <StatCard label={titulo} value={valor ?? "dados insuficientes"} hint={detalhe} variant="plano" />;
 }
 
 function TabelaProblematicas({ linhas }: { linhas: LinhaDeNavegacao[] }) {

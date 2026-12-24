@@ -24,6 +24,7 @@ import {
 } from "@/lib/campaignImport";
 import { CampaignReconciliationPanel } from "./CampaignReconciliationPanel";
 import { cn } from "@/lib/utils";
+import { StatCard } from "@/components/ui/stat-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -391,15 +392,11 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
 
 function StatBox({ label, value, tone = "default" }: { label: string; value: string; tone?: "default" | "success" | "danger" | "muted" }) {
   return (
-    <div
-      className={cn(
-        "rounded-lg border border-border bg-card p-3",
-        tone === "success" && "border-primary/40",
-        tone === "danger" && "border-destructive/50",
-      )}
-    >
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className={cn("text-lg font-bold", tone === "danger" && "text-destructive")}>{value}</p>
-    </div>
+    <StatCard
+      label={label}
+      value={value}
+      variant="plano"
+      tone={tone === "success" ? "success" : tone === "danger" ? "danger" : "neutral"}
+    />
   );
 }
