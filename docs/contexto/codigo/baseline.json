@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8665c7de99fcfbf416ae021321b6faca3e446361",
+  "commit": "1418c66da61a2ae241c3c82e9d56f8f6e593602e",
   "branch": "main",
-  "data_commit": "2026-12-24T00:17:22-03:00",
+  "data_commit": "2026-12-24T01:31:33-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1418c66",
+    "data": "2026-12-24",
+    "assunto": "feat(design): cria os 7 papeis de texto como token e registra no tailwind-merge (#1024)"
+   },
+   {
+    "sha": "5f8d8e8",
+    "data": "2026-12-24",
+    "assunto": "fix(design): cabecalho das telas tecnicas quebra linha no celular (#1023)"
+   },
+   {
+    "sha": "c0bba29",
+    "data": "2026-12-24",
+    "assunto": "fix(design): icone de calendario visivel no tema escuro via color-scheme (#1021)"
+   },
+   {
+    "sha": "8adc5dc",
+    "data": "2026-12-24",
+    "assunto": "fix(design): linhas de pergunta do quiz e de atributos ganham largura no celular (#1020)"
+   },
+   {
+    "sha": "8c3c2a2",
+    "data": "2026-12-24",
+    "assunto": "fix(design): cartao de missao cabe no celular e nao corta os botoes (#1019)"
+   },
    {
     "sha": "8665c7d",
     "data": "2026-12-24",
@@ -106,34 +131,9 @@
     "sha": "3388019",
     "data": "2026-12-23",
     "assunto": "fix(design): E034 palavras das casas do bingo contidas no celular (#997)"
-   },
-   {
-    "sha": "f360207",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E031 rotulos da roleta legiveis e lista quando ha muitos premios (#994)"
-   },
-   {
-    "sha": "aacae0b",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E032 escreve \"Raspe aqui\" na superficie da raspadinha (#995)"
-   },
-   {
-    "sha": "b78ac0f",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E033 carta epica legivel e sem opacidade em codigo e raridade (#996)"
-   },
-   {
-    "sha": "2d74d8c",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E030 - quiz e pergunta do dia nao passam da largura do celular (#993)"
-   },
-   {
-    "sha": "49752ef",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E028 - card de oferta relampago reorganizado no celular (#991)"
    }
   ],
-  "arquivos_mudados_7d": 162,
+  "arquivos_mudados_7d": 175,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 96
+    "mudancas": 97
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 77
+    "mudancas": 76
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "pasta": "src/components/security",
@@ -188,12 +188,12 @@
     "mudancas": 22
    },
    {
-    "pasta": "src/components/manager",
+    "pasta": "src/components/prediction",
     "mudancas": 20
    },
    {
-    "pasta": "src/components/prediction",
-    "mudancas": 20
+    "pasta": "src/components/manager",
+    "mudancas": 18
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -274,6 +274,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/ErrorBudget.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/services/zappMensagensService.ts",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "docs/estado/07-infra-ci-testes.md",
     "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2432,
   "arquivos_codigo": 1842,
-  "linhas_codigo": 326055,
+  "linhas_codigo": 326102,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -416,7 +416,7 @@
   },
   "src/lib": {
    "arquivos": 151,
-   "linhas": 25735
+   "linhas": 25750
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28326
+   "linhas": 28329
   },
   "src/services": {
    "arquivos": 117,
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 600,
-   "linhas": 74993
+   "linhas": 75014
   },
   "src/types": {
    "arquivos": 2,
@@ -452,7 +452,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 281
+   "linhas": 289
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,

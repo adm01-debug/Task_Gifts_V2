@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(design): traz Duplicar e Excluir das recompensas de volta para a tela no celular (#1016)",
-   "fix(design): torna legiveis textos apagados, pesquisa escolhida e medalhas do ranking (#1015)",
-   "fix(design): corrige contadores e cabecalho da Central de seguranca (#1014)",
-   "fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1012)",
-   "fix(design): E050-E051 abas do painel do gestor e selos dos logs de auditoria (#1011)"
+   "feat(design): cria os 7 papeis de texto como token e registra no tailwind-merge (#1024)",
+   "fix(design): cabecalho das telas tecnicas quebra linha no celular (#1023)",
+   "fix(design): icone de calendario visivel no tema escuro via color-scheme (#1021)",
+   "fix(design): linhas de pergunta do quiz e de atributos ganham largura no celular (#1020)",
+   "fix(design): cartao de missao cabe no celular e nao corta os botoes (#1019)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

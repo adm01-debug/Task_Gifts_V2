@@ -6336,6 +6336,7 @@
    "src/lib/csvExport.ts"
   ],
   "src/pages/SecurityRunbook.tsx": [
+   "src/components/navigation/PageContainer.tsx",
    "src/components/security/AlertHeatmap.tsx",
    "src/components/security/SlaTargetEditor.tsx",
    "src/components/ui/badge.tsx",
@@ -6545,6 +6546,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/WebhooksAdmin.tsx": [
+   "src/components/navigation/PageContainer.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -6561,6 +6563,7 @@
   ],
   "src/pages/WebhooksExecutive.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

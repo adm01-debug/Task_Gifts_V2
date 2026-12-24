@@ -4,20 +4,20 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "8665c7de99fcfbf416ae021321b6faca3e446361",
+ "commit_do_grafo": "1418c66da61a2ae241c3c82e9d56f8f6e593602e",
  "grafo_atual": true,
  "nos": 16215,
- "arestas": 41410,
+ "arestas": 41418,
  "comunidades_total": 1162,
  "relacoes": {
-  "calls": 4817,
+  "calls": 4818,
   "cites": 13,
   "contains": 12360,
   "defines": 10,
   "dynamic_import": 211,
   "extends": 1,
-  "imports": 11101,
-  "imports_from": 9706,
+  "imports": 11104,
+  "imports_from": 9710,
   "indexes": 558,
   "indirect_call": 199,
   "inherits": 36,
@@ -29,7 +29,7 @@
   "triggers": 148
  },
  "origem": {
-  "EXTRACTED": 40693,
+  "EXTRACTED": 40701,
   "INFERRED": 717
  },
  "comunidades": [
@@ -1304,7 +1304,7 @@
    "id": "src_lib_utils_cn",
    "rotulo": "cn()",
    "arquivo": "src/lib/utils.ts",
-   "grau": 581,
+   "grau": 582,
    "comunidade": "cn"
   },
   {
@@ -1416,7 +1416,7 @@
    "id": "src_lib_utils",
    "rotulo": "utils.ts",
    "arquivo": "src/lib/utils.ts",
-   "grau": 221,
+   "grau": 222,
    "comunidade": "badge.tsx"
   },
   {
@@ -1710,7 +1710,7 @@
  "mais_chamados": [
   {
    "simbolo": "cn() (src/lib/utils.ts)",
-   "chamadas": 360
+   "chamadas": 361
   },
   {
    "simbolo": "useAuth() (src/hooks/useAuth.tsx)",

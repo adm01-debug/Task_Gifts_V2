@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8665c7de99fcfbf416ae021321b6faca3e446361` (2026-12-24T00:17:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1418c66da61a2ae241c3c82e9d56f8f6e593602e` (2026-12-24T01:31:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2432 |
 | arquivos_codigo | 1842 |
-| linhas_codigo | 326055 |
+| linhas_codigo | 326102 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,14 +312,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16215 nós · 41410 arestas · 1162 comunidades · grafo do commit `8665c7de`
+- 16215 nós · 41418 arestas · 1162 comunidades · grafo do commit `1418c66d`
 - comunidades maiores: lucide-react (384), react (298), badge.tsx (269), @tanstack/react-query (238), select.tsx (233), spinner.tsx (227), vitest (184), cn (166), MobileDrawer.tsx (139), Shop.tsx (134), GlobalSearch.tsx (131), trackEventos.ts (131)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (47)
-- docs/pendencias/_ordem.md (35)
+- docs/pendencias/_ordem.md (34)
 - docs/estado/09-validacao-e-errata.md (26)
 - docs/estado/03-hooks-services-lib.md (22)
 - supabase/functions/zapp-mensagens/index.ts (18)
@@ -411,6 +411,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `1418c66` feat(design): cria os 7 papeis de texto como token e registra no tailwind-merge (#1024)
+- 2026-12-24 `5f8d8e8` fix(design): cabecalho das telas tecnicas quebra linha no celular (#1023)
+- 2026-12-24 `c0bba29` fix(design): icone de calendario visivel no tema escuro via color-scheme (#1021)
+- 2026-12-24 `8adc5dc` fix(design): linhas de pergunta do quiz e de atributos ganham largura no celular (#1020)
+- 2026-12-24 `8c3c2a2` fix(design): cartao de missao cabe no celular e nao corta os botoes (#1019)
 - 2026-12-24 `8665c7d` fix(design): traz Duplicar e Excluir das recompensas de volta para a tela no celular (#1016)
 - 2026-12-24 `468d940` fix(design): torna legiveis textos apagados, pesquisa escolhida e medalhas do ranking (#1015)
 - 2026-12-23 `03cd459` fix(design): corrige contadores e cabecalho da Central de seguranca (#1014)
@@ -421,11 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `8e824d7` fix(design): E047 corrigir textos do recibo de resgate na Loja (#1008)
 - 2026-12-23 `0d1907f` fix(design): E045-E046 recuperar letras perdidas na criacao de missao e no leitor de modulo (#1007)
 - 2026-12-23 `c681ab5` fix(design): E044 graficos e numeros de Estatisticas caberem no card (#1006)
-- 2026-12-23 `d2d1b7f` fix(design): E043 conter textos longos em Missoes, PDI, Mentoria, Clima e Feedback (#1005)
-- 2026-12-23 `257eba7` fix(design): E042 calendario de ponto e numeros do streak no celular (#1004)
-- 2026-12-23 `068e3f3` fix(design): E041 barra de filtros de Trilhas nao cobre o mapa de carreira (#1003)
-- 2026-12-23 `7a870e3` fix(design): E039-E040 placar e escada de divisoes inteiros e legiveis (#1002)
-- 2026-12-23 `d75ef70` fix(design): E038 detalhe da trilha nao passa da largura do celular (#1001)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

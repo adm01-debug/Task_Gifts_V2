@@ -8999,7 +8999,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 38
   },
   {
    "protegida": true,
@@ -9086,7 +9086,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -9222,7 +9222,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,

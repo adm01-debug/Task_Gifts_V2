@@ -4759,7 +4759,7 @@
     "proximoQuadro"
    ],
    "export_default": null,
-   "linhas": 34,
+   "linhas": 49,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4809,7 +4809,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

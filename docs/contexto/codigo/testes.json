@@ -1931,9 +1931,11 @@
   {
    "arquivo": "src/test/escalaTipografica.test.ts",
    "tipo": "unit",
-   "linhas": 49,
-   "testa": [],
-   "casos": 6
+   "linhas": 70,
+   "testa": [
+    "src/lib/utils.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/test/escopoDaBuscaA20.test.ts",
@@ -6191,6 +6193,7 @@
   "src/lib/tournamentBracket.ts": 1,
   "src/lib/trackEventos.ts": 8,
   "src/lib/tradingCards.ts": 2,
+  "src/lib/utils.ts": 1,
   "src/lib/validations.ts": 3,
   "src/lib/voltarPara.ts": 1,
   "src/lib/wagerAuthoring.ts": 2,
