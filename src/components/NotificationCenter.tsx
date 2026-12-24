@@ -127,8 +127,8 @@ export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNa
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
              <h4 className={cn(
-               "text-corpo truncate leading-snug",
-               notification.read ? "font-medium text-foreground" : "font-semibold text-foreground"
+               "text-xs uppercase tracking-tight truncate leading-none",
+               notification.read ? "font-medium text-muted-foreground" : "font-bold text-foreground"
              )}>
               {notification.title}
             </h4>
@@ -139,13 +139,16 @@ export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNa
             )}
           </div>
            {notification.message && (
-             <p className="text-corpo line-clamp-2 mt-1 leading-relaxed text-muted-foreground">
+             <p className={cn(
+               "text-xs line-clamp-2 mt-1 font-medium leading-relaxed",
+               "text-muted-foreground"
+             )}>
                {notification.message}
              </p>
            )}
            <div className="flex items-center gap-2 mt-2">
              <div className="w-1 h-1 rounded-full bg-primary/30" />
-             <p className="text-caption text-muted-foreground">
+             <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">
                {timeAgo}
              </p>
            </div>

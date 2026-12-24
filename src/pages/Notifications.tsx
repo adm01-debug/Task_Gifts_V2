@@ -2,7 +2,6 @@ import { useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Bell, Trash2 } from "lucide-react";
 import { PageShell } from "@/components/navigation";
-import { PageContainer } from "@/components/navigation/PageContainer";
 import { PageWrapper } from "@/components/PageWrapper";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
@@ -64,19 +63,12 @@ const Notifications = () => {
         subtitle="Avisos de reconhecimento, missões e resgates"
         icon={<Bell className="h-6 w-6" />}
       >
-        <PageContainer largura="leitura" className="space-y-3">
-          <div className="rounded-2xl border border-border bg-card">
-          <ListaDeNotificacoes
-            onMarkRead={(id) => markAsRead.mutate(id)}
-            onDelete={(id) => deleteNotification.mutate(id)}
-            onNavigate={handleNavigate}
-          />
-          </div>
+        <div className="mx-auto w-full max-w-2xl space-y-3">
           {notifications.length > 0 && (
             <div className="flex justify-end">
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground">
+                  <Button variant="outline" size="sm" className="gap-2 text-destructive">
                     <Trash2 className="h-4 w-4" />
                     Limpar todas
                   </Button>
@@ -98,8 +90,15 @@ const Notifications = () => {
               </AlertDialog>
             </div>
           )}
+          <div className="rounded-2xl border border-border bg-card">
+          <ListaDeNotificacoes
+            onMarkRead={(id) => markAsRead.mutate(id)}
+            onDelete={(id) => deleteNotification.mutate(id)}
+            onNavigate={handleNavigate}
+          />
+          </div>
           <AvisoNoGrupoCard />
-        </PageContainer>
+        </div>
       </PageShell>
     </PageWrapper>
   );
