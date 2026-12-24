@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "468d940bb0d64cd9a558280a452d77e8873c1923",
+  "commit": "8665c7de99fcfbf416ae021321b6faca3e446361",
   "branch": "main",
-  "data_commit": "2026-12-24T00:17:18-03:00",
+  "data_commit": "2026-12-24T00:17:22-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8665c7d",
+    "data": "2026-12-24",
+    "assunto": "fix(design): traz Duplicar e Excluir das recompensas de volta para a tela no celular (#1016)"
+   },
    {
     "sha": "468d940",
     "data": "2026-12-24",
@@ -126,11 +131,6 @@
     "sha": "49752ef",
     "data": "2026-12-23",
     "assunto": "fix(design): E028 - card de oferta relampago reorganizado no celular (#991)"
-   },
-   {
-    "sha": "9c578ad",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E025-E027 - perfil, janela de meta e card de meta no mobile (#990)"
    }
   ],
   "arquivos_mudados_7d": 175,
@@ -278,14 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/ai-course-builder/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/trail-recommendations/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "ESTADO_ATUAL.md",
     "mudancas": 5
    },
@@ -295,6 +287,14 @@
    },
    {
     "arquivo": "docs/estado/01-paginas-e-rotas.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/estado/07-infra-ci-testes.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/db-audit/consultas.sql",
     "mudancas": 5
    }
   ],
