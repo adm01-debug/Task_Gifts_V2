@@ -33,6 +33,7 @@ import {
 
 import { useCampaignTeamsDashboard } from "@/hooks/useCampaignTeamsDashboard";
 import { PERIOD_OPTIONS } from "@/lib/campaignTeamMetrics";
+import { StatCard } from "@/components/ui/stat-card";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
 
@@ -56,16 +57,7 @@ interface MetricCardProps {
 }
 
 function MetricCard({ label, value, hint, icon }: MetricCardProps) {
-  return (
-    <Card className="p-4">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs uppercase tracking-wide text-muted-foreground">{label}</span>
-        <span className="text-muted-foreground">{icon}</span>
-      </div>
-      <div className="mt-1 text-2xl font-bold">{value}</div>
-      {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
-    </Card>
-  );
+  return <StatCard label={label} value={value} hint={hint} icon={icon} />;
 }
 
 /**

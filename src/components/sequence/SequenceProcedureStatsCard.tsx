@@ -31,6 +31,7 @@ import {
   sequenceStatsFileName,
 } from "@/lib/sequenceProcedureStatsExport";
 import { downloadCSV } from "@/lib/csvExport";
+import { StatCard } from "@/components/ui/stat-card";
 import { logger } from "@/services/loggingService";
 
 export interface SequenceProcedureStatsCardProps {
@@ -54,15 +55,7 @@ function Metric({
   label: string;
   value: string;
 }) {
-  return (
-    <div className="rounded-lg border border-border/50 bg-background/40 p-3">
-      <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Icon className="h-3.5 w-3.5" aria-hidden />
-        {label}
-      </p>
-      <p className="mt-1 text-lg font-semibold tabular-nums text-foreground">{value}</p>
-    </div>
-  );
+  return <StatCard icon={<Icon />} label={label} value={value} variant="plano" />;
 }
 
 /** Ranking, diagnóstico por etapa e histórico do procedimento selecionado. */

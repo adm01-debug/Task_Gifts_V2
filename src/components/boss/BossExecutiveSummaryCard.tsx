@@ -10,6 +10,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { StatCard } from "@/components/ui/stat-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import {
@@ -244,16 +245,7 @@ interface KpiProps {
 }
 
 function Kpi({ label, value, hint, icon: Icon }: KpiProps) {
-  return (
-    <div className="rounded-lg border border-border/60 bg-background/60 p-3">
-      <p className="text-caption text-muted-foreground">{label}</p>
-      <p className="mt-0.5 text-xl font-semibold tabular-nums">{value}</p>
-      <p className="mt-0.5 flex items-center gap-1 text-caption text-muted-foreground">
-        {Icon && <Icon className="h-3 w-3" />}
-        {hint}
-      </p>
-    </div>
-  );
+  return <StatCard label={label} value={value} hint={hint} icon={Icon ? <Icon /> : undefined} />;
 }
 
 interface AlertRowProps {

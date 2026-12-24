@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { Download, History, Timer, Trophy, AlertTriangle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { StatCard } from "@/components/ui/stat-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -206,11 +207,5 @@ interface MiniStatProps {
 }
 
 function MiniStat({ label, value, hint }: MiniStatProps) {
-  return (
-    <div className="rounded-lg border border-border/60 bg-background/60 p-3">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="mt-0.5 text-lg font-semibold tabular-nums">{value}</p>
-      {hint && <p className="text-caption text-muted-foreground">{hint}</p>}
-    </div>
-  );
+  return <StatCard label={label} value={value} hint={hint} />;
 }
