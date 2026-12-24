@@ -26,6 +26,8 @@ describe("container unico de pagina (A22)", () => {
   it("declara a largura padrao num lugar so", () => {
     expect(LARGURAS_DA_PAGINA.padrao).toBe("max-w-7xl");
     expect(LARGURAS_DA_PAGINA.leitura).toBe("max-w-3xl");
+    // E073: tela de panorama tem largura propria e o container poe a margem.
+    expect(LARGURAS_DA_PAGINA.larga).toBe("max-w-screen-2xl");
   });
 
   it("renderiza o conteudo na largura padrao", () => {

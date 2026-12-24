@@ -208,6 +208,15 @@
     --on-media: 0 0% 100%;
   }
 
+  /* E073: a margem lateral cresce com a tela (16/24/32px), num so lugar. */
+  @media (min-width: 768px) {
+    :root { --margem-lateral: 1.5rem; }
+  }
+
+  @media (min-width: 1280px) {
+    :root { --margem-lateral: 2rem; }
+  }
+
   .dark {
     color-scheme: dark;
     --background: 228 35% 6%;
