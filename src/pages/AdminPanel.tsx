@@ -213,6 +213,7 @@ function AdminPanelContent() {
        title="Painel administrativo"
        subtitle="Gerenciamento centralizado da plataforma"
        icon={<Settings className="h-6 w-6" />}
+       largura="larga"
      >
        <PageWrapper pageName="Painel administrativo">
          <SEOHead {...seo} />

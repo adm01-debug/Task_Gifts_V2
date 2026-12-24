@@ -12,6 +12,7 @@ import { MobileHeader } from "../MobileHeader";
 import { cn } from "@/lib/utils";
 import { mainNavItems } from "../mobile/MobileBottomNav";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { LARGURAS_DA_PAGINA } from "@/lib/larguraDaPagina";
 import { ScreenFeedback } from "./ScreenFeedback";
  import { PullToRefresh } from "../mobile/PullToRefresh";
 import { BotaoAtualizar } from "./BotaoAtualizar";
@@ -45,6 +46,11 @@ interface PageShellProps {
    * (tabelas e logs de admin) verem mais linhas.
    */
   density?: "default" | "compact";
+  /**
+   * Largura maxima do conteudo (E078). `larga` para telas de trabalho
+   * (painel de admin, diagnostico); `padrao` (7xl, 1280px) para o resto.
+   */
+  largura?: keyof typeof LARGURAS_DA_PAGINA;
 }
 
 /**
@@ -69,7 +75,9 @@ export const PageShell = memo(function PageShell({
    hideBreadcrumbs = false,
    hideHeader = false,
    density = "default",
+   largura = "padrao",
  }: PageShellProps) {
+
   // Desktop: ao rolar, o cabecalho encolhe para uma faixa de 56px com titulo e
   // acoes; no topo volta ao tamanho cheio. A tabela ganha ~150px em 768px de
   // altura. O observador acompanha uma seta invisivel de 64px no topo.
@@ -214,7 +222,7 @@ export const PageShell = memo(function PageShell({
  
        {/* Content */}
        <main id="main-content" aria-label={title} className="focus:outline-none" tabIndex={-1}>
-         {children}
+         <PageContainer largura={largura}>{children}</PageContainer>
        </main>
        {/* Etapa 196: CES por rota, discreto e no rodape. */}
        <ScreenFeedback key={location.pathname} />
