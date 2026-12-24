@@ -167,8 +167,8 @@ export default function PersonalStats() {
        )}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {stats.map((stat, index) => (
-            <motion.div key={stat.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }}>
-              <Card className="relative overflow-hidden"><div className={`absolute inset-0 bg-gradient-to-br ${stat.color} opacity-10`} /><CardContent className="p-4 relative"><div className="flex items-center gap-2 mb-2"><stat.icon className="h-4 w-4 text-muted-foreground" /><span className="text-xs text-muted-foreground">{stat.label}</span></div><div className="text-2xl font-bold">{stat.value}</div></CardContent></Card>
+            <motion.div key={stat.label} className="min-w-0" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }}>
+              <Card className="relative overflow-hidden"><div className={`absolute inset-0 bg-gradient-to-br ${stat.color} opacity-10`} /><CardContent className="p-4 relative"><div className="flex items-center gap-2 mb-2"><stat.icon className="h-4 w-4 text-muted-foreground" /><span className="text-xs text-muted-foreground">{stat.label}</span></div><div className="truncate text-xl font-bold tabular-nums md:text-2xl" title={String(stat.value)}>{stat.value}</div></CardContent></Card>
             </motion.div>
           ))}
         </div>
@@ -182,7 +182,7 @@ export default function PersonalStats() {
             <CardHeader><CardTitle className="flex items-center gap-2"><Zap className="h-5 w-5 text-warning-strong" />Evolução de XP - Últimos 30 Dias</CardTitle></CardHeader>
             <CardContent>
               {xpLoading ? <Skeleton className="h-64 w-full" /> : (
-                <ChartContainer config={{ xp: { label: "XP", color: "hsl(var(--primary))" } }} className="h-64">
+                <ChartContainer config={{ xp: { label: "XP", color: "hsl(var(--primary))" } }} className="aspect-auto h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart accessibilityLayer data={xpHistory}>
                       <defs><linearGradient id="xpGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4} /><stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} /></linearGradient></defs>
