@@ -37,7 +37,13 @@ function usageTone(usage: number | null): string {
   return "text-muted-foreground";
 }
 
-function MonthRow({ month, budget }: { month: WagerMonthExposure; budget: number }) {
+function MonthRow({
+  month,
+  budget,
+}: {
+  month: WagerMonthExposure;
+  budget: number;
+}) {
   const usage = budgetUsage(month.worstCase, budget);
   return (
     <div className="rounded-lg border border-border p-3">
@@ -64,7 +70,10 @@ function MonthRow({ month, budget }: { month: WagerMonthExposure; budget: number
       {usage !== null && (
         <div className="mt-2 space-y-1">
           <Progress
-            aria-label="Exposição usada no mês" value={Math.min(100, usage * 100)} className="h-1.5" />
+            aria-label="Exposição usada no mês"
+            value={Math.min(100, usage * 100)}
+            className="h-1.5"
+          />
           <p className={cn("text-caption", usageTone(usage))}>
             {(usage * 100).toFixed(0)}% do orçamento mensal
             {usage >= 1 && " — acima do limite definido"}
@@ -91,7 +100,10 @@ export function WagerMonthlyExposureCard({
     [questions, expectedPlayers],
   );
 
-  const peakUsage = budgetUsage(summary.peakMonth?.worstCase ?? 0, monthlyBudget);
+  const peakUsage = budgetUsage(
+    summary.peakMonth?.worstCase ?? 0,
+    monthlyBudget,
+  );
 
   return (
     <Card className={className}>
@@ -102,7 +114,9 @@ export function WagerMonthlyExposureCard({
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="space-y-2">
-          <Label htmlFor="wager-monthly-budget">Orçamento mensal de moedas</Label>
+          <Label htmlFor="wager-monthly-budget">
+            Orçamento mensal de moedas
+          </Label>
           <Input
             id="wager-monthly-budget"
             type="number"
@@ -110,12 +124,14 @@ export function WagerMonthlyExposureCard({
             step={100}
             value={monthlyBudget}
             onChange={(e) =>
-              onMonthlyBudgetChange(Math.max(0, Math.trunc(Number(e.target.value) || 0)))
+              onMonthlyBudgetChange(
+                Math.max(0, Math.trunc(Number(e.target.value) || 0)),
+              )
             }
           />
           <p className="text-xs text-muted-foreground">
-            Pior caso considera {NUMBER.format(Math.max(0, expectedPlayers))} participante(s)
-            apostando o teto e acertando.
+            Pior caso considera {NUMBER.format(Math.max(0, expectedPlayers))}{" "}
+            participante(s) apostando o teto e acertando.
           </p>
           {onPersist && (
             <div className="flex flex-wrap items-center gap-2">
@@ -150,22 +166,30 @@ export function WagerMonthlyExposureCard({
             {peakUsage !== null && peakUsage >= 1 && summary.peakMonth && (
               <p className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                <span className="capitalize">{summary.peakMonth.label}</span> pode estourar o
-                orçamento: {NUMBER.format(summary.peakMonth.worstCase)} moedas no pior caso.
+                <span className="capitalize">
+                  {summary.peakMonth.label}
+                </span>{" "}
+                pode estourar o orçamento:{" "}
+                {NUMBER.format(summary.peakMonth.worstCase)} moedas no pior
+                caso.
               </p>
             )}
 
             <div className="space-y-2">
               {summary.months.map((month) => (
-                <MonthRow key={month.month} month={month} budget={monthlyBudget} />
+                <MonthRow
+                  key={month.month}
+                  month={month}
+                  budget={monthlyBudget}
+                />
               ))}
             </div>
 
             <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
               <TrendingUp className="h-4 w-4 shrink-0" />
-              Total: {NUMBER.format(summary.totals.worstCase)} moedas de pior caso em{" "}
-              {NUMBER.format(summary.totals.questions)} pergunta(s) · liquidado{" "}
-              {NUMBER.format(summary.totals.settled)}.
+              Total: {NUMBER.format(summary.totals.worstCase)} moedas de pior
+              caso em {NUMBER.format(summary.totals.questions)} pergunta(s) ·
+              liquidado {NUMBER.format(summary.totals.settled)}.
             </div>
           </>
         )}

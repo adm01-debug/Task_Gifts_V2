@@ -1,5 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, CalendarDays, Coins, Dices, Download, Lock, Plus, Save, Trash2 } from "lucide-react";
+import {
+  AlertTriangle,
+  CalendarDays,
+  Coins,
+  Dices,
+  Download,
+  Lock,
+  Plus,
+  Save,
+  Trash2,
+} from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
@@ -41,7 +51,10 @@ import {
   type WagerQuestionDraft,
 } from "@/lib/wagerAuthoring";
 import { cn } from "@/lib/utils";
-import { buildWagerScheduleCsv, wagerScheduleFileName } from "@/lib/wagerScheduleExport";
+import {
+  buildWagerScheduleCsv,
+  wagerScheduleFileName,
+} from "@/lib/wagerScheduleExport";
 
 const DIFFICULTY_LABEL: Record<string, string> = {
   easy: "Fácil",
@@ -89,7 +102,11 @@ function toDraft(question: AdminWagerQuestion): WagerQuestionDraft {
 function formatDate(value: string): string {
   const date = new Date(`${value}T12:00:00`);
   if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
+  return date.toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
 }
 
 export default function WagerQuestionAdminPage() {
@@ -117,14 +134,21 @@ export default function WagerQuestionAdminPage() {
 
   // Orcamento editado e nao salvo: sair pela sidebar, pelo Voltar ou pelo
   // navegador passa pela guarda e pede confirmacao.
-  const { registrarInterceptador, continuarNavegacao, cancelarNavegacao, registrarSaidaPendente } =
-    useNavigationGuardContext();
+  const {
+    registrarInterceptador,
+    continuarNavegacao,
+    cancelarNavegacao,
+    registrarSaidaPendente,
+  } = useNavigationGuardContext();
   const [dialogoDescarteAberto, setDialogoDescarteAberto] = useState(false);
 
-  const fecharDialogoDescarte = useCallback((aberto: boolean) => {
-    setDialogoDescarteAberto(aberto);
-    if (!aberto) cancelarNavegacao();
-  }, [cancelarNavegacao]);
+  const fecharDialogoDescarte = useCallback(
+    (aberto: boolean) => {
+      setDialogoDescarteAberto(aberto);
+      if (!aberto) cancelarNavegacao();
+    },
+    [cancelarNavegacao],
+  );
 
   useEffect(() => {
     if (!budgetDirty) return;
@@ -154,7 +178,9 @@ export default function WagerQuestionAdminPage() {
       toast.success("Parâmetros de orçamento salvos.");
     } catch (err: unknown) {
       toast.error(
-        err instanceof Error ? err.message : "Falha ao salvar os parâmetros de orçamento.",
+        err instanceof Error
+          ? err.message
+          : "Falha ao salvar os parâmetros de orçamento.",
       );
     }
   };
@@ -185,7 +211,9 @@ export default function WagerQuestionAdminPage() {
   const updateOption = (index: number, label: string) =>
     setDraft((current) => ({
       ...current,
-      options: current.options.map((option, i) => (i === index ? { ...option, label } : option)),
+      options: current.options.map((option, i) =>
+        i === index ? { ...option, label } : option,
+      ),
     }));
 
   const addOption = () =>
@@ -210,13 +238,17 @@ export default function WagerQuestionAdminPage() {
         ...current,
         options,
         correctOption:
-          current.correctOption === removed?.id ? (options[0]?.id ?? "") : current.correctOption,
+          current.correctOption === removed?.id
+            ? (options[0]?.id ?? "")
+            : current.correctOption,
       };
     });
 
   const handleSave = async () => {
     if (!isLocked && !validation.valid) {
-      toast.error(validation.issues[0]?.message ?? "Revise os campos destacados.");
+      toast.error(
+        validation.issues[0]?.message ?? "Revise os campos destacados.",
+      );
       return;
     }
     try {
@@ -232,7 +264,9 @@ export default function WagerQuestionAdminPage() {
       );
       setDraft(emptyDraft());
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Falha ao salvar a pergunta.");
+      toast.error(
+        err instanceof Error ? err.message : "Falha ao salvar a pergunta.",
+      );
     }
   };
 
@@ -265,7 +299,9 @@ export default function WagerQuestionAdminPage() {
       if (draft.id === question.id) setDraft(emptyDraft());
       toast.success("Pergunta removida.");
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Falha ao remover a pergunta.");
+      toast.error(
+        err instanceof Error ? err.message : "Falha ao remover a pergunta.",
+      );
     }
   };
 
@@ -310,8 +346,9 @@ export default function WagerQuestionAdminPage() {
               {isLocked && (
                 <p className="flex items-start gap-2 rounded-lg border border-border bg-muted/50 p-3 text-sm text-muted-foreground">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning-strong" />
-                  Esta pergunta já recebeu apostas liquidadas. Para preservar a integridade das
-                  moedas, só a explicação e a ativação podem ser alteradas.
+                  Esta pergunta já recebeu apostas liquidadas. Para preservar a
+                  integridade das moedas, só a explicação e a ativação podem ser
+                  alteradas.
                 </p>
               )}
 
@@ -326,18 +363,24 @@ export default function WagerQuestionAdminPage() {
                   placeholder="Qual é o prazo padrão para responder um orçamento?"
                 />
                 {issueFor("question") && (
-                  <p className="text-xs text-destructive">{issueFor("question")}</p>
+                  <p className="text-xs text-destructive">
+                    {issueFor("question")}
+                  </p>
                 )}
               </div>
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium leading-none">Alternativas</span>
+                  <span className="text-sm font-medium leading-none">
+                    Alternativas
+                  </span>
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
-                    disabled={isLocked || draft.options.length >= WAGER_MAX_OPTIONS}
+                    disabled={
+                      isLocked || draft.options.length >= WAGER_MAX_OPTIONS
+                    }
                     onClick={addOption}
                   >
                     <Plus className="mr-1 h-4 w-4" /> Adicionar
@@ -379,18 +422,24 @@ export default function WagerQuestionAdminPage() {
                     </div>
                   );
                 })}
-                {draft.options.map((_, index) => issueFor(`option:${index}`)).map(
-                  (message, index) =>
+                {draft.options
+                  .map((_, index) => issueFor(`option:${index}`))
+                  .map((message, index) =>
                     message ? (
-                      <p key={`issue-${index}`} className="text-xs text-destructive">
+                      <p
+                        key={`issue-${index}`}
+                        className="text-xs text-destructive"
+                      >
                         {message}
                       </p>
                     ) : null,
-                )}
+                  )}
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="wager-explanation">Explicação (exibida após a aposta)</Label>
+                <Label htmlFor="wager-explanation">
+                  Explicação (exibida após a aposta)
+                </Label>
                 <Textarea
                   id="wager-explanation"
                   rows={2}
@@ -417,7 +466,9 @@ export default function WagerQuestionAdminPage() {
                     value={draft.difficulty}
                     disabled={isLocked}
                     onValueChange={(value) =>
-                      patch({ difficulty: value as WagerQuestionDraft["difficulty"] })
+                      patch({
+                        difficulty: value as WagerQuestionDraft["difficulty"],
+                      })
                     }
                   >
                     <SelectTrigger id="wager-difficulty">
@@ -431,7 +482,9 @@ export default function WagerQuestionAdminPage() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="wager-multiplier">Multiplicador (1.1x – 5x)</Label>
+                  <Label htmlFor="wager-multiplier">
+                    Multiplicador (1.1x – 5x)
+                  </Label>
                   <Input
                     id="wager-multiplier"
                     type="number"
@@ -440,11 +493,15 @@ export default function WagerQuestionAdminPage() {
                     max={5}
                     value={draft.multiplier}
                     disabled={isLocked}
-                    onChange={(e) => patch({ multiplier: Number(e.target.value) })}
+                    onChange={(e) =>
+                      patch({ multiplier: Number(e.target.value) })
+                    }
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="wager-max-stake">Teto de aposta (10 – 1000)</Label>
+                  <Label htmlFor="wager-max-stake">
+                    Teto de aposta (10 – 1000)
+                  </Label>
                   <Input
                     id="wager-max-stake"
                     type="number"
@@ -453,19 +510,24 @@ export default function WagerQuestionAdminPage() {
                     max={1000}
                     value={draft.maxStake}
                     disabled={isLocked}
-                    onChange={(e) => patch({ maxStake: Math.trunc(Number(e.target.value)) })}
+                    onChange={(e) =>
+                      patch({ maxStake: Math.trunc(Number(e.target.value)) })
+                    }
                   />
                 </div>
               </div>
               {issueFor("schedule") && (
-                <p className="text-xs text-destructive">{issueFor("schedule")}</p>
+                <p className="text-xs text-destructive">
+                  {issueFor("schedule")}
+                </p>
               )}
 
               <div className="flex items-center justify-between rounded-lg border border-border p-3">
                 <div>
                   <p className="text-sm font-medium">Pergunta ativa</p>
                   <p className="text-xs text-muted-foreground">
-                    Ativar substitui automaticamente outra pergunta agendada para a mesma data.
+                    Ativar substitui automaticamente outra pergunta agendada
+                    para a mesma data.
                   </p>
                 </div>
                 <Switch
@@ -481,7 +543,10 @@ export default function WagerQuestionAdminPage() {
                   {saveMutation.isPending ? "Salvando…" : "Salvar pergunta"}
                 </Button>
                 {draft.id && (
-                  <Button variant="outline" onClick={() => setDraft(emptyDraft())}>
+                  <Button
+                    variant="outline"
+                    onClick={() => setDraft(emptyDraft())}
+                  >
                     Cancelar edição
                   </Button>
                 )}
@@ -504,11 +569,16 @@ export default function WagerQuestionAdminPage() {
                     type="number"
                     min={0}
                     value={expectedPlayers}
-                    onChange={(e) => setExpectedPlayers(Math.max(0, Math.trunc(Number(e.target.value))))}
+                    onChange={(e) =>
+                      setExpectedPlayers(
+                        Math.max(0, Math.trunc(Number(e.target.value))),
+                      )
+                    }
                   />
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Se todos apostarem o teto e acertarem, a distribuição máxima será de{" "}
+                  Se todos apostarem o teto e acertarem, a distribuição máxima
+                  será de{" "}
                   <span className="font-semibold text-foreground">
                     {exposure.toLocaleString("pt-BR")}
                   </span>{" "}
@@ -565,18 +635,25 @@ export default function WagerQuestionAdminPage() {
                         {formatDate(question.scheduledDate)}
                       </span>
                       <div className="flex items-center gap-1">
-                        <Badge variant={question.isActive ? "default" : "outline"}>
+                        <Badge
+                          variant={question.isActive ? "default" : "outline"}
+                        >
                           {question.isActive ? "Ativa" : "Inativa"}
                         </Badge>
                         <Badge variant="outline">
-                          {DIFFICULTY_LABEL[question.difficulty] ?? question.difficulty}
+                          {DIFFICULTY_LABEL[question.difficulty] ??
+                            question.difficulty}
                         </Badge>
                       </div>
                     </div>
-                    <p className="mt-1 line-clamp-2 text-sm font-medium">{question.question}</p>
+                    <p className="mt-1 line-clamp-2 text-sm font-medium">
+                      {question.question}
+                    </p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {question.totalEntries} aposta(s) · {question.correctEntries} acerto(s) ·{" "}
-                      {question.totalStaked.toLocaleString("pt-BR")} moedas apostadas
+                      {question.totalEntries} aposta(s) ·{" "}
+                      {question.correctEntries} acerto(s) ·{" "}
+                      {question.totalStaked.toLocaleString("pt-BR")} moedas
+                      apostadas
                     </p>
                     {question.totalEntries === 0 && (
                       <span
