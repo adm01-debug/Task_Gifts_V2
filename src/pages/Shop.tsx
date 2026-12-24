@@ -290,19 +290,12 @@ export default function Shop() {
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-10 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1a1c2c] to-[#0d0e14] p-1 shadow-lg ring-1 ring-border"          >            <div className="absolute inset-0 bg-gradient-to-br from-warning/10 via-transparent to-primary/20 opacity-50" />
-            
-            <div className="relative bg-card/90 backdrop-blur-3xl rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
-              <div className="flex items-center gap-6">
-                <div className="relative">
-                  <motion.div 
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                    className="absolute -inset-4 bg-gradient-to-r from-warning/10 to-warning/10 rounded-full opacity-20 blur-xl"
-                  />
-                  <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-3xl bg-gradient-to-br from-warning/10 to-warning/10 flex items-center justify-center shadow-[0_0_40px_rgba(245,158,11,0.3)] ring-1 ring-border">
-                    <Coins className="h-6 w-6 text-warning-strong" />
-                  </div>
+            className="mb-6 relative overflow-hidden rounded-lg border border-border bg-card shadow-sm"
+          >
+            <div className="relative flex flex-col md:flex-row items-center justify-between gap-4 p-4 md:p-6">
+              <div className="flex items-center gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-warning/15">
+                  <Coins className="h-5 w-5 text-warning-strong" />
                 </div>
                 
                 <div className="text-center md:text-left">
@@ -324,10 +317,10 @@ export default function Shop() {
                     {userLevel >= 10 ? "NÍVEL ELITE" : `NÍVEL ${userLevel}`}
                   </p>
                 </div>
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   onClick={() => navigate('/estatisticas')}
-                  className="w-full sm:w-auto h-14 px-8 rounded-2xl border-border hover:bg-muted/60 font-semibold uppercase tracking-wider text-xs transition-all hover:scale-105 active:scale-95"
+                  className="w-full sm:w-auto"
                 >
                   Histórico de ganhos
                 </Button>
@@ -339,24 +332,18 @@ export default function Shop() {
            
            <Tabs value={aba} onValueChange={setAba} className="space-y-8">
              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-               <TabsList className="h-16 p-2 bg-card/80 backdrop-blur-md rounded-2xl border border-border w-fit">
-                 <TabsTrigger value="shop" className="px-8 h-12 rounded-xl data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-bold text-xs gap-3 transition-all">
+               <TabsList className="h-10 p-1">
+                 <TabsTrigger value="shop" className="h-8 min-h-11 px-4 gap-2">
                    <ShoppingBag className="w-4 h-4" /> Recursos disponíveis
                  </TabsTrigger>
-                 <TabsTrigger value="powerups" className="px-8 h-12 rounded-xl data-[state=active]:bg-muted data-[state=active]:text-foreground font-bold text-xs gap-3 transition-all">
+                 <TabsTrigger value="powerups" className="h-8 min-h-11 px-4 gap-2">
                    <Zap className="w-4 h-4" /> Power-Ups
                  </TabsTrigger>
-                 <TabsTrigger value="history" className="px-8 h-12 rounded-xl data-[state=active]:bg-muted data-[state=active]:text-foreground font-bold text-xs gap-3 transition-all">
+                 <TabsTrigger value="history" className="h-8 min-h-11 px-4 gap-2">
                    <History className="w-4 h-4" /> Histórico de resgates
                  </TabsTrigger>
                </TabsList>
 
-               <div className="flex items-center gap-3">
-                 <div className="hidden sm:flex items-center gap-2 px-4 py-3 rounded-xl bg-card border border-border">
-                   <Filter className="w-3.5 h-3.5 text-muted-foreground" />
-                   <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Filtro ativo</span>
-                 </div>
-               </div>
              </div>
 
              <TabsContent value="shop" className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
