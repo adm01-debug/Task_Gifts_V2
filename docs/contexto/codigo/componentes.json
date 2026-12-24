@@ -4125,7 +4125,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6243,7 +6243,7 @@
     "PeriodType"
    ],
    "export_default": null,
-   "linhas": 116,
+   "linhas": 124,
    "dominio": "components/social",
    "hooks_locais": [],
    "tabelas": [],
@@ -6798,7 +6798,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 318,
+   "usado_por": 317,
    "orfao": false
   },
   {
@@ -9700,7 +9700,7 @@
     "SocialFeedPage"
    ],
    "export_default": "SocialFeedPage",
-   "linhas": 292,
+   "linhas": 275,
    "dominio": "pages",
    "hooks_locais": [
     "useActivityReactions",

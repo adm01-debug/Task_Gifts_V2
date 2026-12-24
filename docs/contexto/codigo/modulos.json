@@ -9564,7 +9564,7 @@
    "modulo": "components/social",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 157,
+   "linhas": 165,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13655,7 +13655,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 28109,
+   "linhas": 28092,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -16960,7 +16960,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 623,
+   "testes": 624,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

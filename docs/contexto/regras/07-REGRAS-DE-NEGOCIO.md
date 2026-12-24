@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8de7046524` · branch `main` · 2026-12-24 19:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4126b55ec8` · branch `main` · 2026-12-24 21:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2350,13 +2350,13 @@ _nenhum item encontrado_
   ```
   if (!valor) return { ...RASCUNHO_VAZIO }; const preferNotAnswer = ehPreferNotAnswer(valor.values_array); return { value: valor.value ?? "", valuesArray: !preferNotAnswer && Array.isArray(valor.values_array) ? valor.values_array.filter((v): v is string => typeof v === "string") : [], numberValue: valor.number_value === null || valor.number_value === undefined ? "" : String(valor.number_value), dateValue: valor.date_value ?? "", preferNotAnswer, };
   ```
-- **FeedFilters({ activityType, setActivityType, period, setPeriod, customDateRange, setCustomDateRange, filteredCount }: FeedFiltersPro)** — `src/components/social/FeedFilters.tsx`
+- **FeedFilters({ activityType, setActivityType, period, setPeriod, customDateRange, setCustomDateRange, filteredCount, onRefresh, isRef)** — `src/components/social/FeedFilters.tsx`
   ```
-  return ( <Card> <CardHeader className="pb-3"> <CardTitle className="flex items-center gap-2 text-base"> <Filter className="w-4 h-4" /> Filtros </CardTitle> </CardHeader> <CardContent> <div className="flex flex-wrap gap-3"> <div className="flex-1 min-w-[200px]"> <Select value={activityType} onValueChange={(v) => setActivityType(v as ActivityType)}> <SelectTrigger><SelectValue placeholder="Tipo de atividade" /></SelectTrigger> <SelectContent> {Object.entries(activityTypeConfig).map(([key, config]) …
+  return ( <Card> <CardHeader className="pb-3"> <CardTitle className="flex items-center gap-2 text-base"> <Filter className="w-4 h-4" /> Filtros </CardTitle> </CardHeader> <CardContent> <div className="flex flex-wrap gap-3"> {onRefresh && ( <Button onClick={onRefresh} variant="outline" size="sm" className="gap-2"> <RefreshCw className={cn("h-4 w-4", isRefreshing && "animate-spin")} /> <span className="hidden sm:inline">Atualizar</span> </Button> )} <div className="flex-1 min-w-[200px]"> <Select va …
   ```
 - **FeedStatsBar({ stats }: FeedStatsBarProps)** — `src/components/social/FeedStatsBar.tsx`
   ```
-  return ( <div className="grid grid-cols-2 md:grid-cols-5 gap-3"> {items.map((item, i) => ( <motion.div key={item.key} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }} className="bg-card border border-border rounded-xl p-4 text-center" > <item.icon className={`w-5 h-5 mx-auto mb-2 ${item.color}`} /> <p className="text-2xl font-bold">{stats[item.key]}</p> <p className="text-xs text-muted-foreground">{item.label}</p> </motion.div> ))} </div> );
+  return ( <ul className="flex flex-wrap items-center gap-x-6 gap-y-2"> {items.map((item, i) => ( <motion.li key={item.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className="flex items-center gap-1.5" > <item.icon className={`h-4 w-4 shrink-0 ${item.color}`} aria-hidden="true" /> <span className="text-bloco tabular-nums">{stats[item.key]}</span> <span className="text-caption text-muted-foreground">{item.label}</span> </motion.li> ))} </ul> );
   ```
 - **apply(varName: string, value: string | null)** — `src/components/theme/ThemeInjector.tsx`
   ```
@@ -3091,7 +3091,7 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.02 }}` | `src/components/shop-admin/PromotionsManager.tsx` |
 | `transition={{ delay: index * 0.02 }}` | `src/components/shop-admin/PurchasesManager.tsx` |
 | `transition={{ delay: index * 0.02 }}` | `src/components/shop-admin/RewardsManager.tsx` |
-| `transition={{ delay: i * 0.1 }}` | `src/components/social/FeedStatsBar.tsx` |
+| `transition={{ delay: i * 0.05 }}` | `src/components/social/FeedStatsBar.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/ui/daily-login-bonus.tsx` |
 | `transition={{ duration: 1, delay: i * 0.02 }}` | `src/components/ui/daily-login-bonus.tsx` |
 | `delay: i * 0.1,` | `src/components/ui/gamified-toast.tsx` |
@@ -4198,7 +4198,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6237 testes em 636 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6243 testes em 637 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4497,12 +4497,12 @@ _nenhum item encontrado_
 | `src/test/destaqueNotificacao174.test.tsx` | 6 | etapa 174 - deep link de notificação com contexto · lê o parâmetro destacado · destaca a conquista apontada pela notificação · não destaca itens que não são o alvo … |
 | `src/test/destinoRedefinirSenha.test.tsx` | 6 | Destino depois da redefinição de senha (etapa 31) · quem está logado só é expulso de /reset-password quando não há token · link do e-mail de recuperação não expulsa para o dashboard (etapa 166) · helper aceita só destino interno e descarta URL externa … |
 | `src/test/dueloDesfazer.test.ts` | 6 | duelsService.restoreDuel · restaura quando o duelo ainda está recusado e dentro da janela · avisa que o duelo mudou quando o adversário já agiu, sem gravar nada · avisa que o duelo mudou quando a gravação não encontra mais o status esperado … |
+| `src/test/feedTitulo106.test.ts` | 6 | Feed social mostra o título e sobe a primeira publicação (E106) · não usa mais o cabeçalho falso da PageShell · não cria uma faixa vazia só com o botão Atualizar · a lista de atividades ficou sem card aninhado … |
 | `src/test/flowService199.test.ts` | 6 | funil de fluxos (etapa 199) · calcula conclusao e taxa de erro sobre os iniciados · mediana de tempo usa o primeiro start e o primeiro done da mesma sessao · amostra pequena vira null em vez de porcentagem enganosa … |
 | `src/test/fonteUnicaRotulos.test.ts` | 6 | fonte única de nomes de tela (etapa 79) · todo rótulo de menu sai do manifesto · a barra inferior é derivada do manifesto · barra inferior tem no máximo 5 itens e nunca duplica rota … |
 | `src/test/formatacaoPtBr.test.tsx` | 6 | formatacao unica em pt-BR (etapa 75) · usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US · formatCoins concorda singular e plural · formatDate cobre curta, longa, data e hora … |
 | `src/test/geoBlockingAdmin.test.tsx` | 6 | GeoBlockingManager · com o recurso desligado, avisa que nenhum país é bloqueado · ligar a chave grava is_enabled no servidor · lista os países com a quantidade de permitidos … |
-| `src/test/hooksDados178.test.tsx` | 6 | Hooks de dados do dia a dia (etapa 178) · useQuests repassa o status para o servico · useDepartmentMissions casa o progresso de cada missao com a missao certa · useUpdateMissionProgress invalida as missoes depois de atualizar … |
-| … +336 linhas — lista completa em `context.json` | | |
+| … +337 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
