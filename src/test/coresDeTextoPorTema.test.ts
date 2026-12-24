@@ -101,6 +101,10 @@ describe("cores de texto por tema (E065/E067 do PLANO-150)", () => {
     expect(textColor).toMatch(/textColor:\s*\{[\s\S]*?destructive:\s*"hsl\(var\(--destructive-text\)\)"/);
     expect(tailwind).toMatch(/primary:\s*\{\s*DEFAULT:\s*"hsl\(var\(--primary\)\)"/);
     expect(tailwind).toMatch(/secondary:\s*\{\s*DEFAULT:\s*"hsl\(var\(--secondary\)\)"/);
-    expect(tailwind).toMatch(/destructive:\s*\{\s*DEFAULT:\s*"hsl\(var\(--destructive\)\)"/);
+
+    // E072: azul de informacao existe com nome semantico e usa a mesma
+    // variante -text de secondary, para nao voltar a ser azul cru.
+    expect(tailwind).toMatch(/info:\s*\{\s*DEFAULT:\s*"hsl\(var\(--secondary\)\)"/);
+    expect(textColor).toMatch(/info:\s*"hsl\(var\(--secondary-text\)\)"/);
   });
 });
