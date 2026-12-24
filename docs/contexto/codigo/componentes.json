@@ -9760,7 +9760,7 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 642,
+   "linhas": 637,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (619)",
+   "co-localizado (*.test) (620)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): topo do detalhe da trilha encolhe e o primeiro modulo aparece (#1061)",
    "fix(design): trilhas sobem para o comeco da pagina (#1060)",
    "fix(design): placar da liga ocupa o espaco que ia para enfeites (#1059)",
    "fix(design): lista de metas sobe para a primeira tela (#1058)",
-   "fix(design): calendario de ponto do tamanho do que ele mostra (#1057)",
-   "fix(design): missao concluida deixa de repetir todas as etapas (#1056)"
+   "fix(design): calendario de ponto do tamanho do que ele mostra (#1057)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

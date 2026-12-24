@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1058c86af94f2f49eeca6adabb59fffb9f8cdcf6",
+  "commit": "9354cb14a87ea549264387c9e50314913ce840cc",
   "branch": "main",
-  "data_commit": "2026-12-24T13:41:53-03:00",
+  "data_commit": "2026-12-24T14:01:56-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9354cb1",
+    "data": "2026-12-24",
+    "assunto": "fix(design): topo do detalhe da trilha encolhe e o primeiro modulo aparece (#1061)"
+   },
    {
     "sha": "1058c86",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "c051157",
     "data": "2026-12-24",
     "assunto": "fix(design): conteudo das telas entra no container unico (PLANO-150 E078) (#1038)"
-   },
-   {
-    "sha": "a6cf488",
-    "data": "2026-12-24",
-    "assunto": "feat(design): E074 - quatro cantos arredondados (#1034)"
    }
   ],
-  "arquivos_mudados_7d": 349,
+  "arquivos_mudados_7d": 350,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -294,8 +294,8 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/estado/05-edge-functions.md",
-    "mudancas": 7
+    "arquivo": "src/pages/TrailDetail.tsx",
+    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2449,
-  "arquivos_codigo": 1859,
-  "linhas_codigo": 327389,
+  "arquivos_total": 2450,
+  "arquivos_codigo": 1860,
+  "linhas_codigo": 327410,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 646,
+  "testes": 647,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28304
+   "linhas": 28299
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 616,
-   "linhas": 76170
+   "arquivos": 617,
+   "linhas": 76196
   },
   "src/types": {
    "arquivos": 2,
@@ -561,11 +561,11 @@
    "linhas": 659
   },
   {
-   "arquivo": "src/pages/TrailDetail.tsx",
-   "linhas": 642
+   "arquivo": "src/components/admin/SurveyCreator.tsx",
+   "linhas": 637
   },
   {
-   "arquivo": "src/components/admin/SurveyCreator.tsx",
+   "arquivo": "src/pages/TrailDetail.tsx",
    "linhas": 637
   },
   {
