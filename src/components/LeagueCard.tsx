@@ -101,7 +101,7 @@ export const LeagueCard = memo(function LeagueCard() {
         <CardHeader className="pb-4 relative z-10">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
-              <Skeleton variant="glow" shape="card" className="w-16 h-16 rounded-2xl" />
+              <Skeleton variant="glow" shape="card" className="w-12 h-12 rounded-2xl" />
               <div className="space-y-2">
                 <Skeleton variant="shimmer" className="h-3 w-24" />
                 <Skeleton variant="shimmer" className="h-6 w-48" />
@@ -155,16 +155,6 @@ export const LeagueCard = memo(function LeagueCard() {
 
   return (
     <Card variant="ultra" className="overflow-hidden relative bg-gradient-to-br from-card/80 via-card/50 to-primary/10 border-border ring-1 ring-border shadow-lg">
-      {/* Scanning Line Animation */}
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <motion.div 
-          className="w-full h-[2px] bg-primary/20 shadow-[0_0_20px_rgba(var(--primary-rgb),0.5)]"
-          animate={{ top: ['0%', '100%', '0%'] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-          style={{ position: 'absolute' }}
-        />
-      </div>
-
       <div 
         className="absolute -top-32 -right-32 w-80 h-80 blur-[120px] opacity-20 pointer-events-none rounded-full"
         style={{ backgroundColor: currentLeague?.color || 'var(--primary)' }}
@@ -175,7 +165,7 @@ export const LeagueCard = memo(function LeagueCard() {
           <div className="flex min-w-0 items-center gap-4">
             <motion.div 
               whileHover={{ scale: 1.1, rotate: 5 }}
-              className="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl shadow-glow ring-2 ring-border"
+              className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-glow ring-2 ring-border"
               style={{ backgroundColor: `${currentLeague?.color}30`, border: `2px solid ${currentLeague?.color}60` }}
             >
               {currentLeague?.icon}
@@ -243,32 +233,30 @@ export const LeagueCard = memo(function LeagueCard() {
         <div className="grid grid-cols-2 gap-4 relative z-10">
           <motion.div 
             whileHover={{ y: -5 }}
-            className="p-5 rounded-3xl bg-muted/60 border border-border flex flex-col items-center justify-center space-y-2 group shadow-lg"
+            className="rounded-lg bg-muted/60 border border-border p-3 flex items-center gap-3 group"
           >
-            <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider group-hover:text-primary transition-colors">Combat rank</span>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                {getPositionIcon(userPosition)}
-              </div>
-              <span className="text-3xl font-bold italic tracking-wide text-shadow-glow">
-                {userPosition === null ? "—" : `#${userPosition}`}
-              </span>
+            <div className="w-8 h-8 shrink-0 rounded-full bg-primary/10 flex items-center justify-center">
+              {getPositionIcon(userPosition)}
             </div>
-            {userPosition === null && (
-              <span className="text-caption font-bold uppercase tracking-wider text-muted-foreground">Fora do top {leaderboard.length}</span>
-            )}
+            <div className="min-w-0 flex-1">
+              <span className="block truncate text-caption text-muted-foreground group-hover:text-primary transition-colors">Sua posição</span>
+              {userPosition === null && (
+                <span className="block text-caption text-muted-foreground">Fora do top {leaderboard.length}</span>
+              )}
+            </div>
+            <span className="text-metrica shrink-0">
+              {userPosition === null ? "—" : `#${userPosition}`}
+            </span>
           </motion.div>
           <motion.div 
             whileHover={{ y: -5 }}
-            className="p-5 rounded-3xl bg-muted/60 border border-border flex flex-col items-center justify-center space-y-2 group shadow-lg"
+            className="rounded-lg bg-muted/60 border border-border p-3 flex items-center gap-3 group"
           >
-            <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider group-hover:text-warning-strong transition-colors">Weekly intel</span>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
-                <Zap className="h-5 w-5 text-warning-strong fill-warning shadow-glow-sm" />
-              </div>
-              <span className="text-3xl font-bold italic tracking-wide text-shadow-glow"><AnimatedNumber value={myLeague.weekly_xp} /></span>
+            <div className="w-8 h-8 shrink-0 rounded-full bg-warning/10 flex items-center justify-center">
+              <Zap className="h-4 w-4 text-warning-strong fill-warning" />
             </div>
+            <span className="min-w-0 flex-1 truncate text-caption text-muted-foreground group-hover:text-warning-strong transition-colors">XP da semana</span>
+            <span className="text-metrica shrink-0"><AnimatedNumber value={myLeague.weekly_xp} /></span>
           </motion.div>
         </div>
 
