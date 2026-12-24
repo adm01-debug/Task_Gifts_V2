@@ -171,7 +171,7 @@ export function GoalBetDialog({ open, onOpenChange }: GoalBetDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="md" >
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Target className="h-5 w-5" aria-hidden />

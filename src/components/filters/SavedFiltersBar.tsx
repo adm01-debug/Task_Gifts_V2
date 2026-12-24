@@ -280,7 +280,7 @@ export function SavedFiltersBar({
       </Button>
 
       <Dialog open={saveOpen} onOpenChange={setSaveOpen}>
-        <DialogContent size="md" >
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>Salvar filtro</DialogTitle>
             <DialogDescription>

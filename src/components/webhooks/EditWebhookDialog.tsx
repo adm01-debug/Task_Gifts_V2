@@ -178,7 +178,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent size="md" >
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>Editar assinatura</DialogTitle>
             <DialogDescription>

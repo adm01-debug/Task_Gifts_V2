@@ -46,7 +46,7 @@ export function AtribuirQuestDialog({ quest, open, onOpenChange }: AtribuirQuest
         onOpenChange(aberto);
       }}
     >
-      <DialogContent size="md" >
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <UserPlus className="h-5 w-5" aria-hidden />

@@ -83,7 +83,7 @@ export function QuestionFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="lg" >
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle>{editingId ? 'Editar Pergunta' : 'Nova Pergunta'}</DialogTitle>
           <DialogDescription>Preencha os campos abaixo para {editingId ? 'atualizar' : 'criar'} a pergunta</DialogDescription>

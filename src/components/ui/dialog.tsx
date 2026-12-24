@@ -13,7 +13,21 @@ interface DialogContentProps extends React.ComponentPropsWithoutRef<typeof Dialo
   bodyClassName?: string;
   /** Classes do FocusTrap — layout de coluna com o corpo rolando (ex.: AI Coach). */
   trapClassName?: string;
+  /**
+   * Etapa 90: tres larguras e so. `sm` = confirmacao curta, `md` = formulario
+   * comum (padrao), `lg` = conteudo denso (tabela, painel, editor).
+   */
+  size?: LarguraDeModal;
 }
+
+/** Unicas larguras de modal — ver `docs/auditoria-design/PLANO-150.md` (E090). */
+const LARGURAS_DE_MODAL = {
+  sm: "max-w-[400px]",
+  md: "max-w-lg",
+  lg: "max-w-3xl",
+} as const;
+
+type LarguraDeModal = keyof typeof LARGURAS_DE_MODAL;
 
 interface DialogRaizProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root> {
   /** Desliga o Voltar do sistema fechando o dialogo (fluxo que nao e overlay de pagina). */
@@ -64,7 +78,7 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 // forwardRef quebra o typecheck. O Content renderiza um div, entao o
 // tipo concreto e HTMLDivElement.
 const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
-  ({ className, children, showClose = true, bodyClassName, trapClassName, ...props }, ref) => (
+  ({ className, children, showClose = true, bodyClassName, trapClassName, size = "md", ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
@@ -73,7 +87,8 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
         // Etapa 76: o teto fica no proprio no (overflow-hidden) e so o corpo rola —
         // se o no rolasse, o X (absolute) sairia da tela em modal longo. Header e
         // footer ficam fixos no topo/base; `min-h-0` deixa o corpo encolher.
-        "fixed left-[50%] top-[50%] z-50 flex max-h-[calc(100dvh-2rem)] w-full max-w-lg translate-x-[-50%] translate-y-[-50%] flex-col overflow-hidden overscroll-contain border bg-background shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg",
+        "fixed left-[50%] top-[50%] z-50 flex max-h-[calc(100dvh-2rem)] w-full translate-x-[-50%] translate-y-[-50%] flex-col overflow-hidden overscroll-contain border bg-background shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg",
+        LARGURAS_DE_MODAL[size],
         className,
       )}
       {...props}

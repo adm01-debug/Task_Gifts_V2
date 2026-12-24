@@ -58,7 +58,7 @@ export const EmitirCertificacaoDialog = ({
         onOpenChange(aberto);
       }}
     >
-      <DialogContent size="md" >
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Award className="w-5 h-5 text-primary" />

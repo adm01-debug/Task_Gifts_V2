@@ -140,7 +140,7 @@ export const PenaltyRulesManager = () => {
                   Nova regra
                 </Button>
               </DialogTrigger>
-              <DialogContent size="lg" >
+              <DialogContent size="lg">
                 <DialogHeader>
                   <DialogTitle>{editingRule ? "Editar Regra" : "Nova regra de Penalidade"}</DialogTitle>
                   <DialogDescription>

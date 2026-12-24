@@ -201,7 +201,7 @@ const CLASSES_DOS_PERKS = [
                               Analyze All Divisions <ChevronRight className="w-4 h-4" />
                             </motion.button>
                           </DialogTrigger>
-                          <DialogContent size="lg" >
+                          <DialogContent size="lg">
                             <DialogHeader>
                               <DialogTitle className="flex items-center gap-2">
                                 <Trophy className="h-5 w-5 text-primary" />

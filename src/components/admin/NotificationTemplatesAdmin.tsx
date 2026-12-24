@@ -195,7 +195,7 @@ export function NotificationTemplatesAdmin() {
       )}
 
       <Dialog open={Boolean(editando)} onOpenChange={(aberto) => { if (!aberto) fecharEdicao(); }}>
-        <DialogContent size="lg" >
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>{editando?.name}</DialogTitle>
             <DialogDescription>

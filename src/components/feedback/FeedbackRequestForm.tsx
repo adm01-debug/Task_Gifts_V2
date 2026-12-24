@@ -149,7 +149,7 @@ export function FeedbackRequestForm({ open, onOpenChange, cycles }: FeedbackRequ
 
   return (
     <Dialog open={open} onOpenChange={(next) => { if (!next) reset(); onOpenChange(next); }}>
-      <DialogContent size="md" >
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Solicitar feedback 360</DialogTitle>
           <DialogDescription>

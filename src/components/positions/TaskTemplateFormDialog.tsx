@@ -35,7 +35,7 @@ interface TaskTemplateFormDialogProps {
 export function TaskTemplateFormDialog({ open, onOpenChange, form, onFormChange, onSave, isEditing, isSaving, positions }: TaskTemplateFormDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="lg" >
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle>{isEditing ? "Editar Tarefa" : "Nova tarefa"}</DialogTitle>
           <DialogDescription>Configure a tarefa e suas recompensas/penalidades</DialogDescription>

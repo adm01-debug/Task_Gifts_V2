@@ -614,7 +614,7 @@ function AddMentorDialog({
           <Users className="w-3 h-3" /> Adicionar mentor
         </Button>
       </DialogTrigger>
-      <DialogContent size="md" >
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Adicionar mentor</DialogTitle>
           <DialogDescription>Escolha quem vai acompanhar este plano de desenvolvimento.</DialogDescription>
@@ -720,7 +720,7 @@ function AddCheckinDialog({
           <Plus className="w-3 h-3" /> Registrar check-in
         </Button>
       </DialogTrigger>
-      <DialogContent size="md" >
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Novo check-in</DialogTitle>
           <DialogDescription>Registre progresso, bloqueios e próximos passos deste PDI.</DialogDescription>

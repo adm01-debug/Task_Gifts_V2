@@ -496,7 +496,7 @@ export function SurveyCreator() {
           }
         }}
       >
-        <DialogContent size="lg" >
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>Resultados · {analyticsSurvey?.title}</DialogTitle>
           </DialogHeader>
