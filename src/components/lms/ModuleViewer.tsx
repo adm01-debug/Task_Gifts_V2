@@ -470,8 +470,7 @@ function FlashcardsContent({
         >
           <div className="absolute top-6 left-6 flex items-center gap-2 opacity-50">
              <Layers className="h-4 w-4 text-primary" />
-             <span className="text-caption font-semibold uppercase tracking-wider">Flashcard</span>
-          </div>
+             <span className="text-caption font-semibold uppercase tracking-wider">Flashcard</span>          </div>
           <div className="space-y-6 translate-z-20">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider border border-primary/20">
               Pergunta

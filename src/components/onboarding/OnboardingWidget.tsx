@@ -74,8 +74,7 @@ export function OnboardingWidget() {
                     {nextStep.icon}
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-caption font-semibold text-violet-500/70 uppercase tracking-wider">Próxima missão</span>
-                    <span className="text-sm font-bold tracking-tight">{nextStep.title}</span>
+                    <span className="text-caption font-semibold text-violet-500/70 uppercase tracking-wider">Próxima missão</span>                    <span className="text-sm font-bold tracking-tight">{nextStep.title}</span>
                   </div>
                 </div>
                 <Button 

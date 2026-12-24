@@ -52,8 +52,7 @@ export default function Goals() {
         <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider mb-8 max-w-xs">
           O sistema de diretrizes táticas está vazio. Inicie um novo protocolo de objetivos para monitorar sua evolução.
         </p>
-        <Button onClick={() => setIsDialogOpen(true)} className="h-12 px-8 rounded-xl font-bold uppercase tracking-wide gap-2">
-          <Plus className="h-4 w-4" /> Iniciar protocolo
+        <Button onClick={() => setIsDialogOpen(true)} className="h-12 px-8 rounded-xl font-bold uppercase tracking-wide gap-2">          <Plus className="h-4 w-4" /> Iniciar protocolo
         </Button>
       </div>
     ) : (
@@ -111,8 +110,7 @@ export default function Goals() {
                       <Shield className="h-4 w-4 text-muted-foreground group-hover:text-primary/20 transition-colors" />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">{stat.label}</p>
-                      <p className="text-3xl font-bold italic tracking-wide text-foreground">{stat.value}</p>
+                      <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">{stat.label}</p>                      <p className="text-3xl font-bold italic tracking-wide text-foreground">{stat.value}</p>
                     </div>
                   </CardContent>
                   <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-border to-transparent" />
@@ -128,8 +126,7 @@ export default function Goals() {
               </div>
               <div>
                 <h2 className="text-2xl font-bold italic uppercase tracking-wide text-foreground">Centro de operações</h2>
-                <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Sistema de alinhamento estratégico</p>
-              </div>
+                <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Sistema de alinhamento estratégico</p>              </div>
             </div>
 
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>

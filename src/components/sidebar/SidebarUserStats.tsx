@@ -119,8 +119,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
                >
                  <Flame className="w-3.5 h-3.5 text-warning-strong fill-warning/20" />
                </motion.div>
-               <span className="text-caption font-semibold text-warning-strong uppercase tracking-wider">{streak} DAYS STREAK</span>
-             </div>
+               <span className="text-caption font-semibold text-warning-strong uppercase tracking-wider">{streak} DAYS STREAK</span>             </div>
            </div>
          </div>
       </div>

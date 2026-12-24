@@ -103,9 +103,7 @@ interface RewardCardProps {
                 whileHover={{ scale: 1.1 }}
                 transition={{ duration: 0.5 }}
                 className={cn(
-                  "w-24 h-24 rounded-3xl flex items-center justify-center text-4xl relative z-10 shadow-lg ring-2 ring-border",
-                  reward.rarity === "legendary" ? "bg-gradient-to-br from-warning/10 to-warning/10" : 
-                  reward.rarity === "epic" ? "bg-gradient-to-br from-purple-500 to-pink-600" : 
+                  "w-24 h-24 rounded-3xl flex items-center justify-center text-4xl relative z-10 shadow-lg ring-2 ring-border",                  reward.rarity === "legendary" ? "bg-gradient-to-br from-warning/10 to-warning/10" :                   reward.rarity === "epic" ? "bg-gradient-to-br from-purple-500 to-pink-600" : 
                   reward.rarity === "rare" ? "bg-gradient-to-br from-blue-500 to-cyan-600" : "bg-muted"
                 )}
              >
