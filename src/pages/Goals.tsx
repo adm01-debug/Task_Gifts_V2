@@ -48,11 +48,11 @@ export default function Goals() {
         <div className="w-24 h-24 rounded-full bg-muted flex items-center justify-center mb-6 border border-border">
           <Target className="h-10 w-10 text-muted-foreground opacity-50" />
         </div>
-        <h3 className="text-2xl font-bold italic uppercase tracking-tighter text-foreground mb-2">{emptyMessage}</h3>
-        <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest mb-8 max-w-xs">
+        <h3 className="text-2xl font-bold italic uppercase tracking-wide text-foreground mb-2">{emptyMessage}</h3>
+        <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider mb-8 max-w-xs">
           O sistema de diretrizes táticas está vazio. Inicie um novo protocolo de objetivos para monitorar sua evolução.
         </p>
-        <Button onClick={() => setIsDialogOpen(true)} className="h-12 px-8 rounded-xl font-bold uppercase tracking-widest gap-2">
+        <Button onClick={() => setIsDialogOpen(true)} className="h-12 px-8 rounded-xl font-bold uppercase tracking-wider gap-2">
           <Plus className="h-4 w-4" /> Iniciar protocolo
         </Button>
       </div>
@@ -112,7 +112,7 @@ export default function Goals() {
                     </div>
                     <div className="space-y-1">
                       <p className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground">{stat.label}</p>
-                      <p className="text-3xl font-bold italic tracking-tighter text-foreground">{stat.value}</p>
+                      <p className="text-3xl font-bold italic tracking-wide text-foreground">{stat.value}</p>
                     </div>
                   </CardContent>
                   <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-border to-transparent" />
@@ -127,7 +127,7 @@ export default function Goals() {
                 <Target className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold italic uppercase tracking-tighter text-foreground">Centro de operações</h2>
+                <h2 className="text-2xl font-bold italic uppercase tracking-wide text-foreground">Centro de operações</h2>
                 <p className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground">Sistema de alinhamento estratégico</p>
               </div>
             </div>

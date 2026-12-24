@@ -191,14 +191,14 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
                         ID: {achievement.id.slice(0, 8)}
                       </Badge>
                       <Badge variant="outline" className={cn(
-                        "text-caption font-semibold tracking-widest uppercase py-0.5 px-2 border",
+                        "text-caption font-semibold tracking-wider uppercase py-0.5 px-2 border",
                         config.color, config.borderColor, config.bgColor
                       )}>
                         {config.label}
                       </Badge>
                     </div>
                     
-                    <h4 className="text-lg font-bold italic uppercase tracking-tighter text-foreground mb-1 group-hover:text-primary transition-colors flex items-center gap-2">
+                    <h4 className="text-lg font-bold italic uppercase tracking-wide text-foreground mb-1 group-hover:text-primary transition-colors flex items-center gap-2">
                       {achievement.name}
                       {isUnlocked && <Award className="w-4 h-4 text-primary" />}
                     </h4>

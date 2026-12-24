@@ -290,8 +290,7 @@ export default function Shop() {
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-10 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1a1c2c] to-[#0d0e14] p-1 shadow-lg ring-1 ring-border"
-          >
+            className="mb-10 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1a1c2c] to-[#0d0e14] p-1 shadow-lg ring-1 ring-border"          >
             <div className="absolute inset-0 bg-gradient-to-br from-warning/10 via-transparent to-primary/20 opacity-50" />
             
             <div className="relative bg-card/90 backdrop-blur-3xl rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
@@ -320,7 +319,7 @@ export default function Shop() {
               
               <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
                 <div className="px-6 py-3 rounded-2xl bg-muted/60 border border-border backdrop-blur-md hidden lg:block">
-                  <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest mb-1">Status da carteira</p>
+                  <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider mb-1">Status da carteira</p>
                   <p className="text-sm font-semibold text-success flex items-center gap-2">
                     <Star className="w-3 h-3 fill-success" />
                     {userLevel >= 10 ? "NÍVEL ELITE" : `NÍVEL ${userLevel}`}
@@ -329,7 +328,7 @@ export default function Shop() {
                 <Button 
                   variant="outline" 
                   onClick={() => navigate('/estatisticas')}
-                  className="w-full sm:w-auto h-14 px-8 rounded-2xl border-border hover:bg-muted/60 font-semibold uppercase tracking-widest text-xs transition-all hover:scale-105 active:scale-95"
+                  className="w-full sm:w-auto h-14 px-8 rounded-2xl border-border hover:bg-muted/60 font-semibold uppercase tracking-wider text-xs transition-all hover:scale-105 active:scale-95"
                 >
                   Histórico de ganhos
                 </Button>
@@ -356,7 +355,7 @@ export default function Shop() {
                <div className="flex items-center gap-3">
                  <div className="hidden sm:flex items-center gap-2 px-4 py-3 rounded-xl bg-card border border-border">
                    <Filter className="w-3.5 h-3.5 text-muted-foreground" />
-                   <span className="text-caption font-semibold text-muted-foreground uppercase tracking-widest">Filtro ativo</span>
+                   <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Filtro ativo</span>
                  </div>
                </div>
              </div>
@@ -452,27 +451,27 @@ export default function Shop() {
                     <span className="text-xs font-semibold text-success uppercase tracking-[0.4em]">Resgate registrado</span>
                   </div>
                   <DialogTitle className="text-secao text-foreground">Resgate enviado</DialogTitle>
-                  <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                  <DialogDescription className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     {recibo.nome} · código {recibo.id.slice(0, 8)}
                   </DialogDescription>
                 </DialogHeader>
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
-                    <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Status</span>
-                    <span className="text-sm font-semibold uppercase tracking-widest text-success">
+                    <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Status</span>
+                    <span className="text-sm font-semibold uppercase tracking-wider text-success">
                       {recibo.aprovacao ? "Aguardando aprovação" : "Confirmado"}
                     </span>
                   </div>
                   <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
-                    <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Saldo atual</span>
+                    <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Saldo atual</span>
                     <div className="flex items-center gap-2">
                       <Coins className="w-4 h-4 text-warning-strong" />
-                      <span className="text-xl font-bold italic tracking-tighter text-foreground">{formatNumber(recibo.saldo)}</span>
+                      <span className="text-xl font-bold italic tracking-wide text-foreground">{formatNumber(recibo.saldo)}</span>
                     </div>
                   </div>
                   {recibo.aprovacao && (
-                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Próximo passo: a equipe de RH avalia o pedido e você acompanha em Meus resgates.
                     </p>
                   )}
@@ -482,7 +481,7 @@ export default function Shop() {
                   <Button
                     variant="ghost"
                     onClick={fecharRecibo}
-                    className="h-14 rounded-2xl font-semibold uppercase text-xs tracking-widest text-muted-foreground hover:text-foreground hover:bg-muted"
+                    className="h-14 rounded-2xl font-semibold uppercase text-xs tracking-wider text-muted-foreground hover:text-foreground hover:bg-muted"
                   >
                     Continuar na loja
                   </Button>
@@ -518,17 +517,17 @@ export default function Shop() {
                       {shopService.getCategoryConfig(selectedReward.category).icon}
                     </div>
                     <div className="flex-1 space-y-1">
-                      <h3 className="font-bold uppercase italic tracking-tighter text-xl text-foreground">{selectedReward.name}</h3>
+                      <h3 className="font-bold uppercase italic tracking-wide text-xl text-foreground">{selectedReward.name}</h3>
                       <p className="text-caption font-bold text-muted-foreground uppercase tracking-tight line-clamp-2">{selectedReward.description}</p>
                     </div>
                   </div>
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
-                      <span className="text-caption font-semibold text-muted-foreground uppercase tracking-widest">Custo operacional</span>
+                      <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Custo operacional</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-warning-strong" />
-                        <span className="text-xl font-bold italic tracking-tighter text-foreground">
+                        <span className="text-xl font-bold italic tracking-wide text-foreground">
                           {selectedPromotion && selectedPromotion.discount_coins == null && selectedPromotion.discount_percent != null && (
                             <span className="text-sm text-muted-foreground line-through mr-2">{formatNumber(selectedReward.price_coins)}</span>
                           )}
@@ -538,10 +537,10 @@ export default function Shop() {
                     </div>
 
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
-                      <span className="text-caption font-semibold text-muted-foreground uppercase tracking-widest">Saldo remanescente</span>
+                      <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Saldo remanescente</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-muted-foreground" />
-                        <span className={cn("text-xl font-bold italic tracking-tighter", saldoInsuficiente ? "text-destructive" : "text-foreground")}>{formatNumber(userCoins - selectedPrice)}</span>
+                        <span className={cn("text-xl font-bold italic tracking-wide", saldoInsuficiente ? "text-destructive" : "text-foreground")}>{formatNumber(userCoins - selectedPrice)}</span>
                       </div>
                     </div>
                   </div>

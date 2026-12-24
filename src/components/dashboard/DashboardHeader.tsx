@@ -116,7 +116,7 @@ export const DashboardHeader = memo(function DashboardHeader({
              <div className="flex min-w-0 flex-col -space-y-0.5">
                <div className="flex items-center gap-2 mb-1">
                   <div className="flex items-center gap-1.5">
-                    <Badge variant="outline" className="text-caption h-4 px-1.5 py-0 border-primary/30 text-primary font-semibold uppercase tracking-tighter bg-primary/5">
+                    <Badge variant="outline" className="text-caption h-4 px-1.5 py-0 border-primary/30 text-primary font-semibold uppercase tracking-wide bg-primary/5">
                       Elite
                     </Badge>
                     <div className="flex gap-0.5">
@@ -180,8 +180,7 @@ export const DashboardHeader = memo(function DashboardHeader({
             whileHover={{ scale: 1.05, backgroundColor: "hsl(var(--muted))", borderColor: "hsl(var(--primary)/0.3)" }}
             whileTap={{ scale: 0.95 }}
             onClick={onMenuClick}
-            className="flex items-center justify-center w-12 h-12 rounded-2xl bg-card/40 backdrop-blur-md border border-border/40 transition-all shadow-sm"
-            aria-label={rotuloMenu}
+            className="flex items-center justify-center w-12 h-12 rounded-2xl bg-card/40 backdrop-blur-md border border-border/40 transition-all shadow-sm"            aria-label={rotuloMenu}
             aria-expanded={menuExpanded}
             aria-controls={menuDesktop ? "main-nav" : undefined}
           >
@@ -235,7 +234,7 @@ export const DashboardHeader = memo(function DashboardHeader({
           {/* User Menu with Click Outside */}
           <div className="relative flex items-center gap-3 pr-1" ref={userMenuRef} data-tour="user-menu">
             <div className="hidden 2xl:flex flex-col items-end mr-1">
-              <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground leading-none mb-1">Status</span>
+              <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground leading-none mb-1">Status</span>
               <span className="text-xs font-bold text-success flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Online
               </span>

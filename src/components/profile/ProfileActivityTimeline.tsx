@@ -41,8 +41,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
     <motion.div 
       initial={{ opacity: 0, y: 20 }} 
       animate={{ opacity: 1, y: 0 }} 
-      className="bg-card/30 backdrop-blur-2xl rounded-3xl border border-white/5 overflow-hidden shadow-lg relative group"
-    >
+      className="bg-card/30 backdrop-blur-2xl rounded-3xl border border-white/5 overflow-hidden shadow-lg relative group"    >
       {/* Decorative Grid Background */}
       <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-[0.02] pointer-events-none" />
       
@@ -55,7 +54,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
           <p className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground">Log de operações em tempo real</p>
         </div>
         <div className="flex items-center gap-2">
-          <Badge variant="outline" className="text-caption font-semibold uppercase tracking-widest bg-white/5 border-white/10 px-3 py-1">Histórico de elite</Badge>
+          <Badge variant="outline" className="text-caption font-semibold uppercase tracking-wider bg-white/5 border-white/10 px-3 py-1">Histórico de elite</Badge>
           <div className="w-2 h-2 rounded-full bg-success/10 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
         </div>
       </div>
@@ -72,8 +71,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
           <div className="absolute left-[27px] top-2 bottom-2 w-px bg-white/5 z-0" />
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="flex items-start gap-6 relative z-10">
-              <Skeleton variant="glow" shape="card" className="w-14 h-14 rounded-2xl bg-black/40 border border-white/5" />
-              <div className="flex-1 pt-1 space-y-3">
+              <Skeleton variant="glow" shape="card" className="w-14 h-14 rounded-2xl bg-black/40 border border-white/5" />              <div className="flex-1 pt-1 space-y-3">
                 <div className="flex justify-between items-center">
                   <Skeleton variant="shimmer" className="h-4 w-48 rounded-lg" />
                   <Skeleton variant="shimmer" className="h-6 w-20 rounded-full bg-black/40" />
@@ -98,7 +96,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
             <Shield className="w-10 h-10 text-muted-foreground" />
           </div>
           <h4 className="font-bold italic uppercase text-muted-foreground text-lg mb-2">Sem registros detectados</h4>
-          <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest max-w-xs mx-auto leading-relaxed">
+          <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider max-w-xs mx-auto leading-relaxed">
             Inicie operações táticas para popular seu log de atividade de elite.
           </p>
         </div>
@@ -132,8 +130,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
               className="flex items-start gap-6 group relative z-10"
             >
               <div className={cn(
-                "w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg border-2 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6",
-                colorClasses[config.color] || colorClasses.muted,
+                "w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg border-2 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6",                colorClasses[config.color] || colorClasses.muted,
                 config.glow
               )}>
                 <Icon className="w-7 h-7" />
@@ -147,7 +144,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
                   {xpAmount > 0 && (
                     <motion.div
                       whileHover={{ scale: 1.1 }}
-                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/10 text-success border border-success/40 font-semibold italic text-caption tracking-tighter"
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/10 text-success border border-success/40 font-semibold italic text-caption tracking-wide"
                     >
                       <Zap className="w-3 h-3 fill-current" />
                       +{xpAmount} XP
@@ -157,7 +154,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
                 
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <Clock className="w-3 h-3" />
-                  <p className="text-caption font-semibold uppercase tracking-widest">
+                  <p className="text-caption font-semibold uppercase tracking-wider">
                     {formatDistanceToNow(new Date(log.created_at), { addSuffix: true, locale: ptBR })}
                   </p>
                 </div>

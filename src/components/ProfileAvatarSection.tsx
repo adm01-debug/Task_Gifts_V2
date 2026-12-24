@@ -49,8 +49,7 @@ export function ProfileAvatarSection({
 
   if (!items) {
     return (
-      <div className="bg-card/40 backdrop-blur-3xl rounded-3xl border border-white/5 overflow-hidden shadow-lg group">
-        <div className="p-8 border-b border-white/5 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 relative overflow-hidden">
+      <div className="bg-card/40 backdrop-blur-3xl rounded-3xl border border-white/5 overflow-hidden shadow-lg group">        <div className="p-8 border-b border-white/5 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 relative overflow-hidden">
           <div className="flex items-center justify-between mb-8 relative z-10">
             <div className="flex flex-col space-y-2">
               <Skeleton variant="shimmer" className="h-8 w-48 rounded-xl" />
@@ -94,8 +93,7 @@ export function ProfileAvatarSection({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-card/40 backdrop-blur-3xl rounded-3xl border border-white/5 overflow-hidden shadow-lg group"
-    >
+      className="bg-card/40 backdrop-blur-3xl rounded-3xl border border-white/5 overflow-hidden shadow-lg group"    >
       {/* Header with Glassmorphism */}
       <div className="p-8 border-b border-white/5 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 relative overflow-hidden">
         {/* Decorative elements */}
@@ -165,8 +163,8 @@ export function ProfileAvatarSection({
             <div className="space-y-3">
               <div className="flex justify-between items-end">
                 <div className="flex flex-col">
-                  <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground mb-1">Domínio de coleção</span>
-                  <span className="text-2xl font-bold italic tracking-tighter text-foreground">{collectionPercent}% Sincronizado</span>
+                  <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground mb-1">Domínio de coleção</span>
+                  <span className="text-2xl font-bold italic tracking-wide text-foreground">{collectionPercent}% Sincronizado</span>
                 </div>
                 <div className="text-right">
                   <span className="text-sm font-bold text-primary">{ownedItems}</span>
@@ -198,7 +196,7 @@ export function ProfileAvatarSection({
                     <Crown className="w-5 h-5 text-warning-strong" />
                   </div>
                   <div>
-                    <p className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">Lendários</p>
+                    <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Lendários</p>
                     <p className="text-lg font-bold italic text-warning-strong">{legendaryOwned}</p>
                   </div>
                 </div>
@@ -210,7 +208,7 @@ export function ProfileAvatarSection({
                     <Sparkles className="w-5 h-5 text-purple-500" />
                   </div>
                   <div>
-                    <p className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">Épicos</p>
+                    <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Épicos</p>
                     <p className="text-lg font-bold italic text-purple-500">{epicOwned}</p>
                   </div>
                 </div>
@@ -263,7 +261,7 @@ export function ProfileAvatarSection({
       <div className="p-8 border-t border-white/5 bg-white/5">
         <div className="flex items-center justify-between mb-6">
           <h4 className="text-caption font-semibold uppercase tracking-[0.3em] text-muted-foreground">Próximos alvos de desbloqueio</h4>
-          <Button variant="ghost" size="sm" className="text-caption font-semibold uppercase tracking-widest hover:bg-white/5" onClick={openCustomizer}>
+          <Button variant="ghost" size="sm" className="text-caption font-semibold uppercase tracking-wider hover:bg-white/5" onClick={openCustomizer}>
             Ver roadmap <ChevronRight className="w-3 h-3 ml-1" />
           </Button>
         </div>
@@ -299,10 +297,10 @@ export function ProfileAvatarSection({
                 </div>
                 
                 <div className="text-left">
-                  <p className="text-sm font-semibold italic uppercase tracking-tighter leading-none mb-1 group-hover/item:text-primary transition-colors">
+                  <p className="text-sm font-semibold italic uppercase tracking-wide leading-none mb-1 group-hover/item:text-primary transition-colors">
                     {item.name}
                   </p>
-                  <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest leading-tight">
+                  <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider leading-tight">
                     {item.unlockReason}
                   </p>
                 </div>

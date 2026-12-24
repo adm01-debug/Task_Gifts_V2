@@ -106,8 +106,8 @@ export const SidebarUserStats = memo(function SidebarUserStats({
          </div>
          
          <div className="flex-1 min-w-0">
-           <p className="font-semibold text-xs uppercase tracking-widest text-muted-foreground leading-none mb-1">Elite member</p>
-           <p className="font-bold text-lg tracking-tighter truncate italic">{displayName.toUpperCase()}</p>
+           <p className="font-semibold text-xs uppercase tracking-wider text-muted-foreground leading-none mb-1">Elite member</p>
+           <p className="font-bold text-lg tracking-wide truncate italic">{displayName.toUpperCase()}</p>
            <div className="flex items-center gap-2 mt-1">
              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-warning/10 border border-warning/40">
                <motion.div
@@ -119,7 +119,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
                >
                  <Flame className="w-3.5 h-3.5 text-warning-strong fill-warning/20" />
                </motion.div>
-               <span className="text-caption font-semibold text-warning-strong uppercase tracking-tighter">{streak} DAYS STREAK</span>
+               <span className="text-caption font-semibold text-warning-strong uppercase tracking-wide">{streak} DAYS STREAK</span>
              </div>
            </div>
          </div>

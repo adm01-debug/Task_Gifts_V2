@@ -47,7 +47,7 @@ export function OnboardingWidget() {
                 </div>
                 <div>
                   <h3 className="font-bold text-lg tracking-tight">Progresso de recruta</h3>
-                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
+                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                     {completedCount} DE {totalSteps} OBJETIVOS COMPLETOS
                   </p>
                 </div>
@@ -74,7 +74,7 @@ export function OnboardingWidget() {
                     {nextStep.icon}
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-caption font-semibold text-violet-500/70 uppercase tracking-tighter">Próxima missão</span>
+                    <span className="text-caption font-semibold text-violet-500/70 uppercase tracking-wide">Próxima missão</span>
                     <span className="text-sm font-bold tracking-tight">{nextStep.title}</span>
                   </div>
                 </div>

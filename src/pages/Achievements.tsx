@@ -118,17 +118,17 @@ export default function Achievements() {
                     <div className="text-center lg:text-left space-y-4">
                       <div className="space-y-1">
                         <p className="text-caption font-semibold uppercase tracking-[0.4em] text-primary">Sincronização de dados</p>
-                        <h3 className="text-5xl font-bold tracking-tighter italic uppercase text-foreground flex items-baseline gap-3">
+                        <h3 className="text-5xl font-bold tracking-wide italic uppercase text-foreground flex items-baseline gap-3">
                           {unlockedCount} <span className="text-xl font-bold text-muted-foreground not-italic tracking-normal">/ {totalCount}</span>
                         </h3>
                       </div>
-                      <p className="text-sm text-muted-foreground font-medium uppercase tracking-widest">Registros de elite desbloqueados</p>
+                      <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Registros de elite desbloqueados</p>
                       
                       <div className="flex flex-wrap gap-2 pt-2 justify-center lg:justify-start">
-                        <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary font-semibold uppercase tracking-widest text-caption py-1 px-3">
+                        <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary font-semibold uppercase tracking-wider text-caption py-1 px-3">
                           Operador Nível {Math.floor(progressPercent / 10)}
                         </Badge>
-                        <Badge variant="outline" className="bg-muted border-border text-foreground font-semibold uppercase tracking-widest text-caption py-1 px-3">
+                        <Badge variant="outline" className="bg-muted border-border text-foreground font-semibold uppercase tracking-wider text-caption py-1 px-3">
                           Taxa de conclusão: {progressPercent.toFixed(1)}%
                         </Badge>
                       </div>
@@ -149,7 +149,7 @@ export default function Achievements() {
                         />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="text-4xl font-bold text-foreground italic tracking-tighter">{progressPercent.toFixed(0)}%</span>
+                        <span className="text-4xl font-bold text-foreground italic tracking-wide">{progressPercent.toFixed(0)}%</span>
                         <span className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground mt-1">Concluído</span>
                       </div>
                     </div>
@@ -164,7 +164,7 @@ export default function Achievements() {
                         return (
                           <div key={rarity} className="min-w-[120px] p-4 rounded-xl border border-border bg-muted space-y-3">
                             <div className="flex justify-between items-center">
-                              <span className={cn("text-caption font-semibold uppercase tracking-widest", config.color)}>{config.label}</span>
+                              <span className={cn("text-caption font-semibold uppercase tracking-wider", config.color)}>{config.label}</span>
                               <span className="text-caption font-semibold text-foreground">{unlocked}/{total}</span>
                             </div>
                             <div className="w-full h-1 bg-muted rounded-full overflow-hidden">
