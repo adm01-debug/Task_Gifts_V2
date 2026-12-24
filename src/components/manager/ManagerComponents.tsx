@@ -111,17 +111,17 @@ export const AtRiskAlert = ({ members }: { members: TeamMember[] }) => {
   return (
     <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
       <Card className="p-4 bg-destructive/10 border-destructive/40 backdrop-blur-sm">
-        <div className="flex items-start gap-3">
+        <div className="flex flex-wrap items-start gap-3">
           <div className="p-2 rounded-lg bg-destructive/10"><AlertTriangle className="w-5 h-5 text-destructive" /></div>
-          <div className="flex-1">
+          <div className="min-w-0 flex-1 basis-56">
             <h4 className="font-semibold text-destructive">Atenção necessária</h4>
             <p className="text-sm text-muted-foreground mt-1">{atRiskMembers.length} membro{atRiskMembers.length > 1 ? "s" : ""} com baixo engajamento nos últimos 7 dias</p>
-            <div className="flex flex-wrap gap-2 mt-2">{atRiskMembers.map(member => <Badge key={member.id} variant="outline" className="border-destructive/40 text-destructive">{member.name}</Badge>)}</div>
+            <div className="flex flex-wrap gap-2 mt-2">{atRiskMembers.slice(0, 5).map(member => <Badge key={member.id} variant="outline" className="max-w-[12rem] truncate border-destructive/40 text-destructive" title={member.name}>{member.name}</Badge>)}{atRiskMembers.length > 5 && <Badge variant="outline" className="border-destructive/40 text-destructive">+{atRiskMembers.length - 5} pessoas</Badge>}</div>
           </div>
           <Button
             size="sm"
             variant="outline"
-            className="border-destructive/40 text-destructive hover:bg-destructive/10"
+            className="w-full border-destructive/40 text-destructive hover:bg-destructive/10 sm:w-auto"
             onClick={() => setDetalhesAbertos(true)}
             aria-label="Ver detalhes dos membros em risco"
           >
