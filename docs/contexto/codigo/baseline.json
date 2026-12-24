@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8901e54929f09b7cdbc366db5556d80d16788f0",
+  "commit": "7da7b64ed8742955f752032ecd0206048e11547b",
   "branch": "main",
-  "data_commit": "2026-12-24T10:04:31-03:00",
+  "data_commit": "2026-12-24T10:04:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7da7b64",
+    "data": "2026-12-24",
+    "assunto": "fix(design): dias do calendario medem o mesmo que o botao que os preenche (PLANO-150 E089) (#1050)"
+   },
+   {
+    "sha": "44dff98",
+    "data": "2026-12-24",
+    "assunto": "fix(design): campo com erro fica marcado pela borda (PLANO-150 E088) (#1049)"
+   },
    {
     "sha": "a8901e5",
     "data": "2026-12-24",
@@ -121,27 +131,17 @@
     "sha": "3606923",
     "data": "2026-12-24",
     "assunto": "fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1025)"
-   },
-   {
-    "sha": "15ae324",
-    "data": "2026-12-24",
-    "assunto": "fix(design): declara XP, moedas, sequencia, prata e bronze (E069/E070) (#1030)"
-   },
-   {
-    "sha": "9671a7e",
-    "data": "2026-12-24",
-    "assunto": "fix(design): laranja e azul como texto passam a ter variante por tema (E065/E067) (#1026)"
    }
   ],
-  "arquivos_mudados_7d": 258,
+  "arquivos_mudados_7d": 263,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 146
+    "mudancas": 150
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 97
+    "mudancas": 95
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 39
+    "mudancas": 37
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 39
+    "mudancas": 37
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2436,
-  "arquivos_codigo": 1846,
-  "linhas_codigo": 326457,
+  "arquivos_total": 2438,
+  "arquivos_codigo": 1848,
+  "linhas_codigo": 326565,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 634,
+  "testes": 636,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 604,
-   "linhas": 75373
+   "arquivos": 606,
+   "linhas": 75481
   },
   "src/types": {
    "arquivos": 2,

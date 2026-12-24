@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1814)",
+   "TypeScript (1816)",
    "SQL (439)",
    "Markdown (93)",
    "JavaScript (28)",
@@ -1003,6 +1003,10 @@
     "ocorrencias": 4
    },
    {
+    "papel": "combobox",
+    "ocorrencias": 3
+   },
+   {
     "papel": "employee",
     "ocorrencias": 3
    },
@@ -1029,10 +1033,6 @@
    {
     "papel": "tooltip",
     "ocorrencias": 3
-   },
-   {
-    "papel": "combobox",
-    "ocorrencias": 2
    },
    {
     "papel": "grid",
