@@ -104,6 +104,7 @@
      Enhanced depth, better contrast, refined shadows
      ======================================== */
   :root {
+    color-scheme: light;
     --background: 40 20% 97%;    --foreground: 225 35% 10%;
     --card: 0 0% 100%;
     --card-foreground: 225 35% 8%;
@@ -183,6 +184,7 @@
   }
 
   .dark {
+    color-scheme: dark;
     --background: 228 35% 6%;
     --foreground: 220 25% 95%;
     --card: 228 30% 10%;
