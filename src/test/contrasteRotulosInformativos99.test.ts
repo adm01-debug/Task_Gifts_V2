@@ -14,6 +14,6 @@ describe("Rótulos informativos com contraste suficiente (etapa 99)", () => {
   it("os rótulos das métricas do dashboard usam muted-foreground cheio, em 12px", () => {
     const stats = fonte("src/components/StatsGrid.tsx");
     expect(stats).not.toContain("text-muted-foreground/60");
-    expect(stats).toMatch(/text-xs font-black uppercase[^"]*text-muted-foreground\b(?!\/)/);
+    expect(stats).toMatch(/text-xs font-semibold uppercase[^"]*text-muted-foreground\b(?!\/)/);
   });
 });

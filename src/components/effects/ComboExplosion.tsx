@@ -148,7 +148,7 @@ export function ComboExplosion({ trigger, tier, onComplete }: ComboExplosionProp
             <motion.div
               animate={{ scale: [1, 1.1, 1] }}
               transition={{ duration: 0.3, repeat: 3 }}
-              className="text-4xl font-black drop-shadow-lg"
+              className="text-4xl font-bold drop-shadow-lg"
               style={{ color: TIER_COLORS[Math.min(tier, TIER_COLORS.length - 1)][0] }}
             >
               x{(1 + tier * 0.5).toFixed(1)}

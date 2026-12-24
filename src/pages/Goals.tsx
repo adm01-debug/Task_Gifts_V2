@@ -48,11 +48,11 @@ export default function Goals() {
         <div className="w-24 h-24 rounded-full bg-muted flex items-center justify-center mb-6 border border-border">
           <Target className="h-10 w-10 text-muted-foreground opacity-50" />
         </div>
-        <h3 className="text-2xl font-black italic uppercase tracking-tighter text-foreground mb-2">{emptyMessage}</h3>
+        <h3 className="text-2xl font-bold italic uppercase tracking-tighter text-foreground mb-2">{emptyMessage}</h3>
         <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest mb-8 max-w-xs">
           O sistema de diretrizes táticas está vazio. Inicie um novo protocolo de objetivos para monitorar sua evolução.
         </p>
-        <Button onClick={() => setIsDialogOpen(true)} className="h-12 px-8 rounded-xl font-black uppercase tracking-widest gap-2">
+        <Button onClick={() => setIsDialogOpen(true)} className="h-12 px-8 rounded-xl font-bold uppercase tracking-widest gap-2">
           <Plus className="h-4 w-4" /> Iniciar protocolo
         </Button>
       </div>
@@ -111,8 +111,8 @@ export default function Goals() {
                       <Shield className="h-4 w-4 text-muted-foreground group-hover:text-primary/20 transition-colors" />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground">{stat.label}</p>
-                      <p className="text-3xl font-black italic tracking-tighter text-foreground">{stat.value}</p>
+                      <p className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground">{stat.label}</p>
+                      <p className="text-3xl font-bold italic tracking-tighter text-foreground">{stat.value}</p>
                     </div>
                   </CardContent>
                   <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-border to-transparent" />
@@ -127,15 +127,14 @@ export default function Goals() {
                 <Target className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <h2 className="text-2xl font-black italic uppercase tracking-tighter text-foreground">Centro de operações</h2>
-                <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground">Sistema de alinhamento estratégico</p>
+                <h2 className="text-2xl font-bold italic uppercase tracking-tighter text-foreground">Centro de operações</h2>
+                <p className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground">Sistema de alinhamento estratégico</p>
               </div>
             </div>
 
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <Button data-tour="create-goal-btn" className="h-14 px-8 rounded-2xl font-black uppercase tracking-[0.3em] text-caption bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg transition-all hover:scale-105 active:scale-95">
-                  <Plus className="h-4 w-4 mr-2" /> Novo objetivo
+                <Button data-tour="create-goal-btn" className="h-14 px-8 rounded-2xl font-semibold uppercase tracking-[0.3em] text-caption bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg transition-all hover:scale-105 active:scale-95">                  <Plus className="h-4 w-4 mr-2" /> Novo objetivo
                 </Button>
               </DialogTrigger>
               <DialogContent className="sm:max-w-[500px] bg-popover border-border rounded-2xl">
@@ -190,11 +189,11 @@ export default function Goals() {
                   <TabsTrigger 
                     key={tab.id}
                     value={tab.id} 
-                    className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-4 h-auto text-caption font-black uppercase tracking-[0.2em] flex items-center gap-3 transition-all"
+                    className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-4 h-auto text-caption font-semibold uppercase tracking-[0.2em] flex items-center gap-3 transition-all"
                   >
                     <tab.icon className="w-4 h-4" />
                     {tab.label}
-                    <Badge variant="outline" className="bg-muted border-border text-caption font-black px-1.5 py-0">
+                    <Badge variant="outline" className="bg-muted border-border text-caption font-semibold px-1.5 py-0">
                       {tab.count}
                     </Badge>
                   </TabsTrigger>

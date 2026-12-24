@@ -71,21 +71,21 @@ interface RewardCardProps {
              <div className="flex flex-col gap-1">
                {reward.stock !== null && (
                  <Badge variant="secondary" className={cn(
-                   "border border-border bg-background text-xs font-black uppercase tracking-wider text-foreground px-2 py-0.5",
+                   "border border-border bg-background text-xs font-semibold uppercase tracking-wider text-foreground px-2 py-0.5",
                    reward.stock === 0 && "border-destructive/40 text-destructive"
                  )}>
                    {reward.stock > 0 ? `${reward.stock} unid.` : "Esgotado"}
                  </Badge>
                )}
                {reward.stock !== null && reward.stock <= 5 && reward.stock > 0 && (
-                 <div className="text-xs font-black text-warning-strong uppercase tracking-wide">
+                 <div className="text-xs font-semibold text-warning-strong uppercase tracking-wide">
                    Estoque crítico
                  </div>
                )}
              </div>
  
              <Badge className={cn(
-               "px-2 py-0.5 text-xs font-black uppercase tracking-wider border-none shadow-lg",
+               "px-2 py-0.5 text-xs font-semibold uppercase tracking-wider border-none shadow-lg",
                reward.rarity === "legendary" ? "bg-warning text-warning-foreground" : 
                reward.rarity === "epic" ? "bg-purple-600 text-on-media" : 
                reward.rarity === "rare" ? "bg-blue-600 text-on-media" : "bg-muted text-muted-foreground"

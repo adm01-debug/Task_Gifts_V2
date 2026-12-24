@@ -34,6 +34,13 @@ export default {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
         },
+        // E072 do PLANO-150: azul de informacao e o mesmo azul de acao
+        // (secondary), declarado com nome semantico. `text-info` le a variante
+        // -text pelo bloco textColor, como laranja e vermelho.
+        info: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
         success: {
           DEFAULT: "hsl(var(--success))",
           foreground: "hsl(var(--success-foreground))",
@@ -66,6 +73,18 @@ export default {
         elevated: {
           DEFAULT: "hsl(var(--elevated))",
           hover: "hsl(var(--elevated-hover))",
+        },
+        // E071 do PLANO-150: 20 classes bg-sidebar*/border-sidebar*/text-sidebar*
+        // existiam sem token e o menu lateral ficava sem fundo. Apontam para os
+        // tokens ja declarados, entao tem valor nos dois temas.
+        sidebar: {
+          DEFAULT: "hsl(var(--card))",
+          border: "hsl(var(--border))",
+          foreground: "hsl(var(--card-foreground))",
+          accent: "hsl(var(--muted))",
+          "accent-foreground": "hsl(var(--foreground))",
+          primary: "hsl(var(--primary))",
+          ring: "hsl(var(--ring))",
         },
         xp: {
           DEFAULT: "hsl(var(--xp))",
@@ -288,6 +307,8 @@ export default {
         primary: "hsl(var(--primary-text))",
         secondary: "hsl(var(--secondary-text))",
         destructive: "hsl(var(--destructive-text))",
+        // E072: mesma variante -text do bloco colors, para o azul funcionar como texto.
+        info: "hsl(var(--secondary-text))",
       },
       transitionDuration: {
         '150': '150ms',

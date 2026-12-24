@@ -46,14 +46,14 @@ export function OnboardingWidget() {
                   <Sparkles className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-black text-lg tracking-tight">Progresso de recruta</h3>
+                  <h3 className="font-bold text-lg tracking-tight">Progresso de recruta</h3>
                   <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
                     {completedCount} DE {totalSteps} OBJETIVOS COMPLETOS
                   </p>
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-2xl font-black text-violet-500 leading-none">{Math.round(completionPercentage)}%</span>
+                <span className="text-2xl font-bold text-violet-500 leading-none">{Math.round(completionPercentage)}%</span>
               </div>
             </div>
 
@@ -74,14 +74,14 @@ export function OnboardingWidget() {
                     {nextStep.icon}
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-caption font-black text-violet-500/70 uppercase tracking-tighter">Próxima missão</span>
+                    <span className="text-caption font-semibold text-violet-500/70 uppercase tracking-tighter">Próxima missão</span>
                     <span className="text-sm font-bold tracking-tight">{nextStep.title}</span>
                   </div>
                 </div>
                 <Button 
                   size="sm" 
                   onClick={() => setModalOpen(true)}
-                  className="bg-violet-600 hover:bg-violet-700 text-white font-black px-5 rounded-lg h-9"
+                  className="bg-violet-600 hover:bg-violet-700 text-white font-bold px-5 rounded-lg h-9"
                 >
                   DETALHES
                   <ChevronRight className="w-4 h-4 ml-1.5" />
