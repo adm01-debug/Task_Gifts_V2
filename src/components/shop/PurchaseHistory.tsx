@@ -125,7 +125,7 @@ export function PurchaseHistory() {
                          
                          <div className="space-y-1">
                            <h4 className="font-black uppercase tracking-tight text-lg italic text-foreground leading-none">
-                             {purchase.reward?.name || "RECOMPENSA_NÃO_IDENTIFICADA"}
+                             {purchase.reward?.name || "Recompensa sem nome"}
                            </h4>
                            <div className="flex items-center gap-3">
                              <div className="flex items-center gap-1.5 text-caption font-black text-muted-foreground uppercase tracking-widest">

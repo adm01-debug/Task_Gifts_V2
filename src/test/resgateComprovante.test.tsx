@@ -69,7 +69,7 @@ describe("comprovante do resgate", () => {
     expect(screen.getByText("Resgate enviado")).toBeTruthy();
     expect(screen.getByText(/compra-1/)).toBeTruthy();
     expect(screen.getByText("450")).toBeTruthy();
-    expect(screen.getByText(/Aguardando aprovacao/i)).toBeTruthy();
+    expect(screen.getByText(/Aguardando aprovação/i)).toBeTruthy();
   });
 
   it("continuar na loja fecha o comprovante", () => {
