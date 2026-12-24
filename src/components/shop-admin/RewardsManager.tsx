@@ -1,6 +1,6 @@
 import { useState, useCallback, forwardRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Pencil, Copy, Trash2 } from "lucide-react";
+import { Plus, Pencil, Copy, Trash2, Package } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -21,8 +21,24 @@ import {
   useDeleteReward,
 } from "@/hooks/useShop";
 import { shopService, type ShopReward } from "@/services/shopService";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Skeleton } from "@/components/ui/skeleton";
 import { RewardFormDialog, type RewardFormData } from "./RewardFormDialog";
 import { toast } from "sonner";
+
+/**
+ * Etapa E110: raridade com as cores do tema. Antes as cores vinham da paleta crua
+ * do Tailwind e o texto da raridade ficava em 3,68:1.
+ */
+const RARITY_CONFIG: Record<
+  string,
+  { label: string; badge: "neutral" | "info" | "outline" | "warning"; border: string; fundo: string }
+> = {
+  common: { label: "Comum", badge: "neutral", border: "border-l-muted-foreground", fundo: "bg-muted" },
+  rare: { label: "Raro", badge: "info", border: "border-l-secondary", fundo: "bg-secondary/10" },
+  epic: { label: "Épico", badge: "outline", border: "border-l-accent", fundo: "bg-accent/10" },
+  legendary: { label: "Lendário", badge: "warning", border: "border-l-warning", fundo: "bg-warning/10" },
+};
 
 export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager(_, ref) {
   const { data: rewards, isLoading } = useAdminRewards();
@@ -97,7 +113,13 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
   }, [deleteConfirm, deleteMutation]);
 
   if (isLoading) {
-    return <div ref={ref} className="text-center py-8">Carregando recompensas...</div>;
+    return (
+      <div ref={ref} className="space-y-3" aria-busy="true" aria-label="Carregando as recompensas da loja">
+        {[1, 2, 3, 4].map((i) => (
+          <Skeleton key={i} className="h-16 w-full" />
+        ))}
+      </div>
+    );
   }
 
   return (
@@ -112,10 +134,19 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
         </Button>
       </div>
 
+      {rewards?.length === 0 && (
+        <EmptyState
+          icon={Package}
+          title="Nenhuma recompensa cadastrada"
+          description="Cadastre o primeiro brinde para o time trocar moedas."
+          action={{ label: "Nova recompensa", onClick: handleCreate }}
+        />
+      )}
+
       <div className="grid grid-cols-1 gap-3">
         <AnimatePresence mode="popLayout">
           {rewards?.map((reward, index) => {
-            const rarityConfig = shopService.getRarityConfig(reward.rarity);
+            const rarityConfig = RARITY_CONFIG[reward.rarity] ?? RARITY_CONFIG.common;
             const categoryConfig = shopService.getCategoryConfig(reward.category);
 
             return (
@@ -129,31 +160,20 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
                 <Card
                   className={`${
                     !reward.is_active ? "opacity-60" : ""
-                  } border-l-4 ${rarityConfig.borderColor}`}
+                  } border-l-4 ${rarityConfig.border}`}
                 >
                   <CardContent className="py-3">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex min-w-0 flex-1 basis-60 items-center gap-3">
                         <div
-                          className={`w-10 h-10 rounded-lg flex items-center justify-center text-xl ${
-                            reward.rarity === "legendary"
-                              ? "bg-warning/10"
-                              : reward.rarity === "epic"
-                              ? "bg-purple-100 dark:bg-purple-900/30"
-                              : reward.rarity === "rare"
-                              ? "bg-blue-100 dark:bg-blue-900/30"
-                              : "bg-muted"
-                          }`}
+                          className={`flex h-10 w-10 items-center justify-center rounded-lg ${rarityConfig.fundo}`}
                         >
                           {categoryConfig.icon}
                         </div>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="line-clamp-2 font-medium">{reward.name}</span>
-                            <Badge
-                              variant="outline"
-                              className={`text-xs ${rarityConfig.textColor}`}
-                            >
+                            <Badge variant={rarityConfig.badge}>
                               {rarityConfig.label}
                             </Badge>
                             {!reward.is_active && (
@@ -163,12 +183,12 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
                             )}
                           </div>
                           <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                            <span className="flex items-center gap-1">
-                              🪙 {reward.price_coins}
+                            <span className="tabular-nums">
+                              {reward.price_coins.toLocaleString("pt-BR")} moedas
                             </span>
                             <span>
                               {reward.stock === null
-                                ? "∞ estoque"
+                                ? "Estoque ilimitado"
                                 : `${reward.stock} restantes`}
                             </span>
                             <span>{categoryConfig.label}</span>
