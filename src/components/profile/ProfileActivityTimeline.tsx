@@ -41,8 +41,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
     <motion.div 
       initial={{ opacity: 0, y: 20 }} 
       animate={{ opacity: 1, y: 0 }} 
-      className="bg-card/30 backdrop-blur-2xl rounded-3xl border border-white/5 overflow-hidden shadow-lg relative group"    >
-      {/* Decorative Grid Background */}
+      className="bg-card/30 backdrop-blur-2xl rounded-3xl border border-white/5 overflow-hidden shadow-lg relative group"    >      {/* Decorative Grid Background */}
       <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-[0.02] pointer-events-none" />
       
       <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between relative z-10">
@@ -71,8 +70,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
           <div className="absolute left-[27px] top-2 bottom-2 w-px bg-white/5 z-0" />
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="flex items-start gap-6 relative z-10">
-              <Skeleton variant="glow" shape="card" className="w-14 h-14 rounded-2xl bg-black/40 border border-white/5" />              <div className="flex-1 pt-1 space-y-3">
-                <div className="flex justify-between items-center">
+              <Skeleton variant="glow" shape="card" className="w-14 h-14 rounded-2xl bg-black/40 border border-white/5" />              <div className="flex-1 pt-1 space-y-3">                <div className="flex justify-between items-center">
                   <Skeleton variant="shimmer" className="h-4 w-48 rounded-lg" />
                   <Skeleton variant="shimmer" className="h-6 w-20 rounded-full bg-black/40" />
                 </div>
@@ -130,8 +128,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
               className="flex items-start gap-6 group relative z-10"
             >
               <div className={cn(
-                "w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg border-2 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6",                colorClasses[config.color] || colorClasses.muted,
-                config.glow
+                "w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg border-2 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6",                colorClasses[config.color] || colorClasses.muted,                config.glow
               )}>
                 <Icon className="w-7 h-7" />
               </div>
