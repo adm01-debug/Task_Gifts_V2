@@ -182,14 +182,14 @@ export const LeagueCard = memo(function LeagueCard() {
             </motion.div>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <Badge variant="outline" className="text-caption font-semibold uppercase tracking-[0.2em] border-primary/30 text-primary bg-primary/5">
+                <Badge variant="outline" className="text-caption font-semibold uppercase tracking-wider border-primary/30 text-primary bg-primary/5">
                   Operational level
                 </Badge>
               </div>
-              <CardTitle className="text-2xl font-bold tracking-tighter uppercase italic text-shadow-glow">
+              <CardTitle className="text-2xl font-bold tracking-wide uppercase italic text-shadow-glow">
                 Divisão {currentLeague?.name}
               </CardTitle>
-              <div className="flex items-center gap-2 text-caption text-muted-foreground font-semibold uppercase tracking-widest">
+              <div className="flex items-center gap-2 text-caption text-muted-foreground font-semibold uppercase tracking-wider">
                 <Timer className="w-3 h-3 text-primary" />
                 {tempoCiclo ? (
                   <>Cycle reset in <span className="text-foreground">{tempoCiclo}</span></>
@@ -201,7 +201,7 @@ export const LeagueCard = memo(function LeagueCard() {
           </div>
           <div className="flex flex-col items-end gap-2">
             <div className="text-right">
-              <div className="text-caption font-semibold text-muted-foreground uppercase tracking-widest mb-1">Xp protocol</div>
+              <div className="text-caption font-semibold text-muted-foreground uppercase tracking-wider mb-1">Xp protocol</div>
               <Badge 
                 className="px-4 py-1.5 font-semibold text-xs shadow-glow border-none"
                 style={{ backgroundColor: currentLeague?.color, color: 'white' }}
@@ -230,7 +230,7 @@ export const LeagueCard = memo(function LeagueCard() {
                 >
                   {isPast ? <ChevronRight className="w-5 h-5" /> : league.icon}
                 </motion.div>
-                <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 text-caption font-semibold opacity-0 group-hover:opacity-100 transition-all transform translate-y-1 group-hover:translate-y-0 whitespace-nowrap uppercase tracking-[0.2em] text-primary">
+                <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 text-caption font-semibold opacity-0 group-hover:opacity-100 transition-all transform translate-y-1 group-hover:translate-y-0 whitespace-nowrap uppercase tracking-wider text-primary">
                   {league.name}
                 </div>
               </div>
@@ -245,35 +245,35 @@ export const LeagueCard = memo(function LeagueCard() {
             whileHover={{ y: -5 }}
             className="p-5 rounded-3xl bg-muted/60 border border-border flex flex-col items-center justify-center space-y-2 group shadow-lg"
           >
-            <span className="text-caption font-semibold text-muted-foreground uppercase tracking-[0.2em] group-hover:text-primary transition-colors">Combat rank</span>
+            <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider group-hover:text-primary transition-colors">Combat rank</span>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
                 {getPositionIcon(userPosition)}
               </div>
-              <span className="text-3xl font-bold italic tracking-tighter text-shadow-glow">
+              <span className="text-3xl font-bold italic tracking-wide text-shadow-glow">
                 {userPosition === null ? "—" : `#${userPosition}`}
               </span>
             </div>
             {userPosition === null && (
-              <span className="text-caption font-bold uppercase tracking-widest text-muted-foreground">Fora do top {leaderboard.length}</span>
+              <span className="text-caption font-bold uppercase tracking-wider text-muted-foreground">Fora do top {leaderboard.length}</span>
             )}
           </motion.div>
           <motion.div 
             whileHover={{ y: -5 }}
             className="p-5 rounded-3xl bg-muted/60 border border-border flex flex-col items-center justify-center space-y-2 group shadow-lg"
           >
-            <span className="text-caption font-semibold text-muted-foreground uppercase tracking-[0.2em] group-hover:text-warning-strong transition-colors">Weekly intel</span>
+            <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider group-hover:text-warning-strong transition-colors">Weekly intel</span>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
                 <Zap className="h-5 w-5 text-warning-strong fill-warning shadow-glow-sm" />
               </div>
-              <span className="text-3xl font-bold italic tracking-tighter text-shadow-glow"><AnimatedNumber value={myLeague.weekly_xp} /></span>
+              <span className="text-3xl font-bold italic tracking-wide text-shadow-glow"><AnimatedNumber value={myLeague.weekly_xp} /></span>
             </div>
           </motion.div>
         </div>
 
         <div className="space-y-2 px-2">
-          <div className="flex justify-between text-caption font-semibold uppercase tracking-widest mb-1">
+          <div className="flex justify-between text-caption font-semibold uppercase tracking-wider mb-1">
             {promotionSlots > 0 ? (
               <span className="text-success flex items-center gap-1">
                 <Star className="w-3 h-3 fill-success" /> PROMOÇÃO (TOP {promotionSlots})
@@ -299,12 +299,12 @@ export const LeagueCard = memo(function LeagueCard() {
 
         <div className="bg-muted/40 backdrop-blur-md rounded-3xl p-3 border border-border relative z-10">
           <div className="px-6 py-4 flex items-center justify-between border-b border-border mb-3">
-            <span className="text-caption font-semibold uppercase tracking-[0.3em] text-primary flex items-center gap-3">
+            <span className="text-caption font-semibold uppercase tracking-wider text-primary flex items-center gap-3">
               <Trophy className="w-4 h-4" /> Global operatives
             </span>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-destructive/10 animate-pulse shadow-[0_0_8px_#ef4444]" />
-              <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">Live feed</span>
+              <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Live feed</span>
             </div>
           </div>
           
@@ -325,7 +325,7 @@ export const LeagueCard = memo(function LeagueCard() {
                       isCurrentUser ? 'bg-primary/25 ring-2 ring-primary/50 shadow-glow mx-1' : 'hover:bg-muted/60 border border-transparent hover:border-border'
                     }`}
                   >
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-semibold italic tracking-tighter shadow-lg ${
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-semibold italic tracking-wider shadow-lg ${
                       getPositionStyle(position)
                     }`}>
                       {position}
@@ -343,7 +343,7 @@ export const LeagueCard = memo(function LeagueCard() {
                       <span className={`text-sm font-semibold italic ${isCurrentUser ? 'text-primary' : 'text-foreground'}`}>
                         {formatNumber(u.weekly_xp)}
                       </span>
-                      <span className="text-caption uppercase font-semibold text-muted-foreground tracking-tighter">XP</span>
+                      <span className="text-caption uppercase font-semibold text-muted-foreground tracking-wider">XP</span>
                     </div>
                   </motion.div>
                 );

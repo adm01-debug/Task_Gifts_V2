@@ -49,13 +49,13 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
             {isLocked && (
               <div className="px-2 py-1 bg-black/60 backdrop-blur-md rounded-lg border border-white/10 flex items-center gap-1.5">
                 <Lock className="w-3 h-3 text-warning-strong" />
-                <span className="text-caption font-semibold uppercase text-white tracking-widest">Bloqueado</span>
+                <span className="text-caption font-semibold uppercase text-white tracking-wider">Bloqueado</span>
               </div>
             )}
             {hasCertification && !isLocked && (
               <div className="px-2 py-1 bg-warning/10 backdrop-blur-md rounded-lg border border-warning/40 flex items-center gap-1.5">
                 <Award className="w-3 h-3 text-warning-strong" />
-                <span className="text-caption font-semibold uppercase text-warning-strong tracking-widest">Elite</span>
+                <span className="text-caption font-semibold uppercase text-warning-strong tracking-wider">Elite</span>
               </div>
             )}
           </div>
@@ -96,7 +96,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
           )}
           {enrollment && (
             <div className="space-y-2 py-1">
-              <div className="flex justify-between text-caption font-semibold uppercase tracking-widest"><span className="text-muted-foreground">Sync progress</span><span className="text-primary">{progress}%</span></div>
+              <div className="flex justify-between text-caption font-semibold uppercase tracking-wider"><span className="text-muted-foreground">Sync progress</span><span className="text-primary">{progress}%</span></div>
               <div className="h-1.5 w-full bg-muted/30 rounded-full overflow-hidden">
                 <motion.div 
                   initial={{ width: 0 }}
@@ -109,7 +109,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
 
           <TooltipProvider><Tooltip><TooltipTrigger asChild><div className="pt-2">
             <Button 
-              className={`w-full h-11 font-semibold uppercase tracking-widest text-xs gap-3 group/btn ${
+              className={`w-full h-11 font-semibold uppercase tracking-wider text-xs gap-3 group/btn ${
                 status === "completed" 
                   ? "bg-success/10 text-success border border-success/40 hover:bg-success/10" 
                   : status === "locked" 
