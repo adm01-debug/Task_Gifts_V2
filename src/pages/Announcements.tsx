@@ -21,17 +21,17 @@ export default function Announcements() {
     </>
   );
 
+   // hideHeader so existe no celular, onde o MobilePageLayout ja mostra o
+   // titulo; no computador o cabecalho do PageShell e o unico titulo da tela (E112).
    return (
-     <PageShell title="Mural de anúncios">
+     <PageShell title="Mural de anúncios" hideHeader={isMobile}>
        <PageWrapper pageName="Anúncios" className="bg-background">
          {isMobile ? (
            <MobilePageLayout title="Mural de anúncios" icon={Megaphone} backPath="/">
              {pageContent}
            </MobilePageLayout>
          ) : (
-           <>
-             {pageContent}
-           </>
+           pageContent
          )}
        </PageWrapper>
      </PageShell>
