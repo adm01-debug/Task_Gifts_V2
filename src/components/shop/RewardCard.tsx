@@ -47,7 +47,7 @@ interface RewardCardProps {
         className="h-full group"
      >
         <Card className={cn(
-          "relative overflow-hidden h-full border-none transition-all duration-500 bg-card shadow-2xl ring-1 ring-border",
+          "relative overflow-hidden h-full border-none transition-all duration-500 bg-card shadow-lg ring-1 ring-border",
           // group-hover em vez de estado React: reage igual ao toque no mobile.
           "group-hover:ring-border group-hover:shadow-[0_0_30px_rgba(0,0,0,0.5)]"
         )}>
@@ -103,7 +103,7 @@ interface RewardCardProps {
                 whileHover={{ scale: 1.1 }}
                 transition={{ duration: 0.5 }}
                 className={cn(
-                  "w-24 h-24 rounded-3xl flex items-center justify-center text-4xl relative z-10 shadow-2xl ring-2 ring-border",
+                  "w-24 h-24 rounded-3xl flex items-center justify-center text-4xl relative z-10 shadow-lg ring-2 ring-border",
                   reward.rarity === "legendary" ? "bg-gradient-to-br from-warning/10 to-warning/10" : 
                   reward.rarity === "epic" ? "bg-gradient-to-br from-purple-500 to-pink-600" : 
                   reward.rarity === "rare" ? "bg-gradient-to-br from-blue-500 to-cyan-600" : "bg-muted"
@@ -216,7 +216,7 @@ interface RewardCardProps {
                   loadingText="Resgatando…"
                   aria-describedby={isOffline || !inStock || bloqueadoSemSaldo || coinsLoading ? motivoId : undefined}
                   className={cn(
-                    "w-full h-14 rounded-2xl font-semibold uppercase tracking-wide text-xs shadow-2xl transition-all duration-300 relative overflow-hidden",
+                    "w-full h-14 rounded-2xl font-semibold uppercase tracking-wide text-xs shadow-lg transition-all duration-300 relative overflow-hidden",
                     !inStock ? "bg-muted text-muted-foreground cursor-not-allowed" :
                     !canAfford ? "bg-muted text-muted-foreground border border-border" :
                     reward.rarity === "legendary" ? "bg-foreground text-background hover:bg-foreground/90" :
