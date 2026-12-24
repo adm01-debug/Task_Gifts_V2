@@ -167,7 +167,7 @@ export function LuckyWheelAuditTrail({ className }: LuckyWheelAuditTrailProps) {
               <Button
                 variant="outline"
                 size="sm"
-                className="min-h-[44px] w-full"
+                className="w-full"
                 onClick={() => setExpanded((prev) => !prev)}
               >
                 {expanded ? "Mostrar menos" : `Ver todas as ${timeline.length} alterações`}

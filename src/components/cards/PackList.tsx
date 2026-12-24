@@ -77,7 +77,7 @@ export function PackList({ packs, cardNames }: PackListProps) {
             <Button
               onClick={() => void handleOpen(pack.id)}
               disabled={openPack.isPending}
-              className="min-h-[44px] shrink-0"
+              className="shrink-0"
             >
               <PackageOpen className="mr-2 h-4 w-4" aria-hidden="true" />
               Abrir pacote

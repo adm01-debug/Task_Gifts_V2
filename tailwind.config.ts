@@ -15,6 +15,11 @@ export default {
       },
     },
     extend: {
+      // E083 do PLANO-150: alvo de 44 px so em tela de toque. `pointer-coarse:h-11`
+      // nao pesa no desktop, onde vizinho de campo de 40 px ficava desalinhado.
+      screens: {
+        "pointer-coarse": { raw: "(pointer: coarse)" },
+      },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
         display: ['Outfit', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],

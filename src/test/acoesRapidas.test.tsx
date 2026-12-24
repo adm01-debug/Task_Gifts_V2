@@ -63,6 +63,9 @@ describe("Ações rápidas do dashboard (etapa 97)", () => {
     const caixa = container.querySelector('[data-tour="quick-actions"]');
     expect(caixa?.className).toContain("flex-wrap");
     const botao = screen.getAllByRole("button")[0];
+    // E083 do PLANO-150 mexeu so no <Button>: estas acoes sao motion.button
+    // proprios e continuam com alvo de toque fixo, nao com o h-10 do desktop.
     expect(botao.className).toContain("min-h-[44px]");
+    expect(botao.className).not.toContain("pointer-coarse");
   });
 });

@@ -159,7 +159,7 @@ export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNa
             <Button
               variant="ghost"
               size="icon"
-              className="h-11 w-11 md:h-8 md:w-8"
+              className="md:h-8 md:w-8"
               onClick={(e) => {
                 e.stopPropagation();
                 onMarkRead(notification.id);
@@ -172,7 +172,7 @@ export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNa
           <Button
             variant="ghost"
             size="icon"
-            className="h-11 w-11 md:h-8 md:w-8 text-destructive hover:text-destructive"
+            className="md:h-8 md:w-8 text-destructive hover:text-destructive"
             onClick={(e) => {
               e.stopPropagation();
               onDelete(notification.id);
