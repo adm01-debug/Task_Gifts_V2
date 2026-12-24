@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9fee6c4c89444451937c2499dbbf2575c2e7bee0",
+  "sha": "a6955e312302cbd6757e15c494b67389d68dc597",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 15:08 UTC",
-  "files_total": 2458,
-  "code_files": 2298,
-  "code_lines": 388811
+  "generated_at": "2026-12-24 15:41 UTC",
+  "files_total": 2459,
+  "code_files": 2299,
+  "code_lines": 388932
  },
  "version": "1.3.2",
- "facts_hash": "50aafe2b4f6c3563",
+ "facts_hash": "9c0516ba436f2270",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 945,
-   ".tsx": 878,
+   ".tsx": 879,
    ".sql": 439,
    ".mjs": 28,
    ".py": 5,
@@ -62862,7 +62862,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28296,
+   "lines": 28310,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63439,8 +63439,8 @@
   },
   {
    "module": "src/test",
-   "files": 610,
-   "lines": 75824,
+   "files": 611,
+   "lines": 75931,
    "tables": [
     "enps_responses",
     "kudos",
@@ -117173,6 +117173,22 @@
    {
     "file": "src/test/prefetchPorIntencao.test.ts",
     "name": "com saveData ligado nada e baixado"
+   },
+   {
+    "file": "src/test/primeiraTarefa93.test.tsx",
+    "name": "E093 primeira tarefa mais cedo"
+   },
+   {
+    "file": "src/test/primeiraTarefa93.test.tsx",
+    "name": "faz o plural de devolucao conforme a quantidade"
+   },
+   {
+    "file": "src/test/primeiraTarefa93.test.tsx",
+    "name": "separa ganho e perda de XP com ponto medio e formato brasileiro"
+   },
+   {
+    "file": "src/test/primeiraTarefa93.test.tsx",
+    "name": "o resumo abre em duas colunas no celular e o esqueleto acompanha"
    },
    {
     "file": "src/test/profilesService.test.ts",
@@ -184686,7 +184702,7 @@
   },
   "src/pages/MinhasTarefas.tsx": {
    "path": "src/pages/MinhasTarefas.tsx",
-   "lines": 233,
+   "lines": 247,
    "exports": [
     "function MinhasTarefas"
    ],
@@ -202504,6 +202520,20 @@
     "com saveData ligado nada e baixado"
    ]
   },
+  "src/test/primeiraTarefa93.test.tsx": {
+   "path": "src/test/primeiraTarefa93.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "rule_comments": [
+    "de resumo, o relogio do prazo caia sozinho em uma linha e \"+250 XP -250 XP\""
+   ],
+   "tests": [
+    "E093 primeira tarefa mais cedo",
+    "faz o plural de devolucao conforme a quantidade",
+    "separa ganho e perda de XP com ponto medio e formato brasileiro",
+    "o resumo abre em duas colunas no celular e o esqueleto acompanha"
+   ]
+  },
   "src/test/profilesService.test.ts": {
    "path": "src/test/profilesService.test.ts",
    "lines": 481,
@@ -214702,10 +214732,20 @@
   }
  },
  "git": {
-  "sha": "9fee6c4c89444451937c2499dbbf2575c2e7bee0",
+  "sha": "a6955e312302cbd6757e15c494b67389d68dc597",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "a6955e3",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): a primeira tarefa aparece mais cedo no celular (#1055)",
+    "files": [
+     "src/pages/MinhasTarefas.tsx",
+     "src/test/primeiraTarefa93.test.tsx"
+    ]
+   },
    {
     "sha": "9fee6c4",
     "date": "2026-12-24",
@@ -215321,15 +215361,6 @@
      "src/components/analytics/FlowFunnelCard.tsx",
      "src/pages/BIDashboard.tsx",
      "src/pages/EngagementReports.tsx"
-    ]
-   },
-   {
-    "sha": "3606923",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1025)",
-    "files": [
-     "src/index.css"
     ]
    }
   ],

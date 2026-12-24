@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9fee6c4c89444451937c2499dbbf2575c2e7bee0",
+  "commit": "a6955e312302cbd6757e15c494b67389d68dc597",
   "branch": "main",
-  "data_commit": "2026-12-24T11:53:45-03:00",
+  "data_commit": "2026-12-24T12:25:47-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a6955e3",
+    "data": "2026-12-24",
+    "assunto": "fix(design): a primeira tarefa aparece mais cedo no celular (#1055)"
+   },
    {
     "sha": "9fee6c4",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "2c5634e",
     "data": "2026-12-24",
     "assunto": "fix(design): menu lateral e cartao elevado ganham cor de verdade (E071) (#1027)"
-   },
-   {
-    "sha": "1d014ae",
-    "data": "2026-12-24",
-    "assunto": "fix(design): verde de sucesso legivel sobre o proprio fundo suave (E068) (#1029)"
    }
   ],
-  "arquivos_mudados_7d": 342,
+  "arquivos_mudados_7d": 343,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -286,15 +286,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/sidebar/SidebarUserStats.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/index.css",
     "mudancas": 8
    },
    {
     "arquivo": "docs/pendencias/15-backend-sem-ui.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
     "mudancas": 7
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2443,
-  "arquivos_codigo": 1853,
-  "linhas_codigo": 327049,
+  "arquivos_total": 2444,
+  "arquivos_codigo": 1854,
+  "linhas_codigo": 327170,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 640,
+  "testes": 641,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28296
+   "linhas": 28310
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 610,
-   "linhas": 75824
+   "arquivos": 611,
+   "linhas": 75931
   },
   "src/types": {
    "arquivos": 2,
