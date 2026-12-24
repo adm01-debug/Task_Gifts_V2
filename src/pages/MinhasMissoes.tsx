@@ -1,10 +1,11 @@
-import { ArrowRight, CheckCircle2, Target } from "lucide-react";
+import { ArrowRight, CheckCircle2, Circle, Target } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
+import { PageContainer } from "@/components/navigation/PageContainer";
 import { PageShell } from "@/components/navigation";
 import { cn } from "@/lib/utils";
 import {
@@ -32,7 +33,7 @@ function CartaoDaMissao({ atribuicao }: { atribuicao: QuestAssignment }) {
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 flex-1 items-start gap-3">
-            <span className="text-2xl" aria-hidden>
+            <span className="text-xl" aria-hidden>
               {quest?.icon ?? "📚"}
             </span>
             <div className="min-w-0 flex-1 space-y-1 break-words">
@@ -68,20 +69,27 @@ function CartaoDaMissao({ atribuicao }: { atribuicao: QuestAssignment }) {
           />
         </div>
 
-        {total > 0 && (
-          <ol className="space-y-2">
+        {!concluida && total > 0 && (
+          <ol className="space-y-1">
             {etapas.map((etapa, indice) => {
               const feita = concluida || indice < atribuicao.current_step;
               const atual = !concluida && indice === atribuicao.current_step;
               return (
                 <li key={etapa.id} className="flex items-start gap-2 text-sm">
-                  <CheckCircle2
-                    aria-hidden
-                    className={cn(
-                      "mt-0.5 h-4 w-4 shrink-0",
-                      feita ? "text-success" : atual ? "text-primary" : "text-muted-foreground",
-                    )}
-                  />
+                  {feita ? (
+                    <CheckCircle2
+                      aria-hidden
+                      className="mt-0.5 h-4 w-4 shrink-0 text-success"
+                    />
+                  ) : (
+                    <Circle
+                      aria-hidden
+                      className={cn(
+                        "mt-0.5 h-4 w-4 shrink-0",
+                        atual ? "text-primary" : "text-muted-foreground",
+                      )}
+                    />
+                  )}
                   <span className={cn(feita && "line-through text-muted-foreground", atual && "font-medium text-foreground")}>
                     {etapa.title}
                   </span>
@@ -193,7 +201,7 @@ export default function MinhasMissoes() {
       subtitle="Missões que o gestor atribuiu a você"
       icon={<Target className="h-6 w-6" />}
     >
-      {conteudo}
+      <PageContainer largura="padrao">{conteudo}</PageContainer>
     </PageShell>
   );
 }
