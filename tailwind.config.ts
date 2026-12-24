@@ -143,13 +143,17 @@ export default {
         'card': 'var(--spacing-card)',
         'section': 'var(--spacing-section)',
       },
+      // E074: quatro cantos, e so quatro. xl/2xl/3xl viram apelido de 16px para
+      // nao exigir troca em massa nesta etapa; quem usa valor arbitrario
+      // (`rounded-[2.5rem]`) perde o raio e cai no degrau da classe.
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-        xl: "calc(var(--radius) + 4px)",
-        "2xl": "calc(var(--radius) + 8px)",
-        "3xl": "calc(var(--radius) + 12px)",
+        sm: "8px",
+        DEFAULT: "12px",
+        md: "12px",
+        lg: "16px",
+        xl: "16px",
+        "2xl": "16px",
+        "3xl": "16px",
       },
       boxShadow: {
         'xs': 'var(--shadow-xs)',

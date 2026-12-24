@@ -5,8 +5,8 @@
 export const LARGURAS_DA_PAGINA = {
   padrao: "max-w-7xl",
   leitura: "max-w-3xl",
-  // E073: telas de panorama (webhooks, runbook, feed) precisam de mais coluna
-  // sem encostar na borda do monitor.
+  // E073/E078: telas de panorama e de trabalho (webhooks, runbook, feed, painel
+  // de admin, diagnostico) precisam de mais coluna sem encostar na borda.
   larga: "max-w-screen-2xl",
 } as const;
 

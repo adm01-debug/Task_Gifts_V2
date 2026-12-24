@@ -328,6 +328,7 @@ export default function ClimateDiagnostics() {
       subtitle="Resultados agregados e anônimos da pesquisa contínua de engajamento."
       icon={<Gauge className="h-6 w-6" />}
       hideHeader
+      largura="larga"
     >
       {isMobile ? (
         <MobilePageLayout

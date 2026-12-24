@@ -76,6 +76,7 @@ describe("Titulo da pagina no celular (etapa 98)", () => {
     const { container } = renderizar();
     const h1 = container.querySelector("h1");
     expect(h1?.className).not.toContain("sr-only");
-    expect(h1?.className).toContain("text-3xl");
+    // E077: o titulo do cabecalho passou de text-3xl (30px) para text-titulo (24px).
+    expect(h1?.className).toContain("text-titulo");
   });
 });

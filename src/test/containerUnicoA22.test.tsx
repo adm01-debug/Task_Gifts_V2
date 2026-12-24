@@ -64,3 +64,14 @@ describe("container unico de pagina (A22)", () => {
     expect(shell).not.toMatch(/className="max-w-7xl mx-auto w-full"/);
   });
 });
+
+describe("E078: o conteudo da tela tambem passa pelo PageContainer", () => {
+  it("PageShell envolve o main, entao nenhuma tela comeca no pixel 0", () => {
+    const fonte = fs.readFileSync(path.join(RAIZ, "src/components/navigation/PageShell.tsx"), "utf8");
+    expect(fonte).toMatch(/<main id="main-content"[\s\S]*?<PageContainer largura=\{largura\}>\{children\}<\/PageContainer>[\s\S]*?<\/main>/);
+  });
+
+  it("a largura larga existe e tem teto de 1536px", () => {
+    expect(LARGURAS_DA_PAGINA.larga).toBe("max-w-screen-2xl");
+  });
+});
