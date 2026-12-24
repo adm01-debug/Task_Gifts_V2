@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c681ab595c22a6d75ae62a8c8f34f18f62d96eec",
+  "commit": "0d1907f3fff1a11aaa05c386a83fdbf6eeb5cbd0",
   "branch": "main",
-  "data_commit": "2026-12-23T21:52:04-03:00",
+  "data_commit": "2026-12-23T23:29:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0d1907f",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E045-E046 recuperar letras perdidas na criacao de missao e no leitor de modulo (#1007)"
+   },
    {
     "sha": "c681ab5",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "308aec0",
     "data": "2026-12-23",
     "assunto": "fix(design): titulo do topo encolhe no celular e rolagem nao corta a direita (E016, E017) (#983)"
-   },
-   {
-    "sha": "d6f2ab9",
-    "data": "2026-12-23",
-    "assunto": "fix(design): recuo no corpo do modal e confirmacao da aula na frente (E014, E015) (#982)"
    }
   ],
-  "arquivos_mudados_7d": 157,
+  "arquivos_mudados_7d": 159,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
