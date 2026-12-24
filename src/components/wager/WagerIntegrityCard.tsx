@@ -320,7 +320,11 @@ export function WagerIntegrityCard({
                     demais ({report.anomalies.length} no período).
                   </p>
                 ) : (
-                  <ul className="space-y-2">
+                  <ul
+                    className="max-h-[32rem] space-y-2 overflow-y-auto"
+                    tabIndex={0}
+                    aria-label="Suspeitas do período"
+                  >
                     {visibleAnomalies.map((anomaly, index) => (
                       <li
                         key={`${anomaly.code}-${anomaly.userId}-${index}`}
@@ -384,7 +388,7 @@ export function WagerIntegrityCard({
                             placeholder="Observações da apuração (evidências, contexto, decisão)"
                             aria-label={`Observações da apuração de ${anomaly.displayName}`}
                             rows={2}
-                            className="mt-2 min-h-[56px] resize-y bg-background/70 text-xs"
+                            className="mt-2 min-h-[56px] resize-y bg-background/70 text-xs text-foreground"
                           />
                           <div className="flex flex-wrap gap-2 pt-1">
                             {(
