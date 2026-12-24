@@ -112,3 +112,10 @@ test("E075: nao sobrou sombra fora dos tres niveis", async () => {
   ).toString();
   expect(fontes.trim()).toBe("");
 });
+
+test("E076: nao ha camada numerica solta", async () => {
+  const fontes = execSync(
+    "grep -rnE 'z-\\[[0-9]+\\]|zIndex: [0-9]{2,}' src --include=*.tsx || true",
+  ).toString();
+  expect(fontes.trim()).toBe("");
+});
