@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7da7b64ed8` · branch `main` · 2026-12-24 13:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f27d363040` · branch `main` · 2026-12-24 13:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4197,7 +4197,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6153 testes em 619 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6158 testes em 620 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4501,7 +4501,7 @@ _nenhum item encontrado_
 | `src/test/indicadorAtrasado.test.tsx` | 6 | fallback atrasado (etapa 70) · nada vai para o DOM antes de 150 ms · rota em cache (conteudo em 80 ms) nunca mostra o indicador · useMinimoVisivel segura o indicador por 400 ms … |
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
 | `src/test/levels.test.ts` | 6 | levelProgress · começa zerado no nível 1 · conta XP dentro do nível atual · vira o nível exatamente em 1000 XP … |
-| … +319 linhas — lista completa em `context.json` | | |
+| … +320 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

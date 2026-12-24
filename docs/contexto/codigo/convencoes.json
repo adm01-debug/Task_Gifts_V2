@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (609)",
+   "co-localizado (*.test) (610)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(design): selo de estado usa a variante do Badge, nao cor na mao (PLANO-150 E086) (#1047)",
+   "fix(test): espera a lista do cmdk voltar antes de clicar na busca global (#1051)",
    "fix(design): dias do calendario medem o mesmo que o botao que os preenche (PLANO-150 E089) (#1050)",
    "fix(design): campo com erro fica marcado pela borda (PLANO-150 E088) (#1049)",
-   "fix(design): texto branco sobre o laranja no tema escuro (PLANO-150 E087) (#1048)",
-   "fix(design): titulo de card desce para 16 px (PLANO-150 E084) (#1045)",
-   "fix(design): tabela base mais densa e com cabecalho fixo (PLANO-150 E085) (#1046)"
+   "fix(design): texto branco sobre o laranja no tema escuro (PLANO-150 E087) (#1048)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7da7b64ed8742955f752032ecd0206048e11547b",
+  "commit": "f27d3630408c169459ded940ec77f30ce515d280",
   "branch": "main",
-  "data_commit": "2026-12-24T10:04:41-03:00",
+  "data_commit": "2026-12-24T10:33:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f27d363",
+    "data": "2026-12-24",
+    "assunto": "refactor(design): selo de estado usa a variante do Badge, nao cor na mao (PLANO-150 E086) (#1047)"
+   },
+   {
+    "sha": "d73a10d",
+    "data": "2026-12-24",
+    "assunto": "fix(test): espera a lista do cmdk voltar antes de clicar na busca global (#1051)"
+   },
    {
     "sha": "7da7b64",
     "data": "2026-12-24",
@@ -121,19 +131,9 @@
     "sha": "b9f5773",
     "data": "2026-12-24",
     "assunto": "fix(design): selos de estado do quiz, dos pedidos e das promocoes ficam legiveis (#1018)"
-   },
-   {
-    "sha": "6b395dd",
-    "data": "2026-12-24",
-    "assunto": "fix(design): E053 seletores de periodo largos o bastante para nao cortar o valor (#1013)"
-   },
-   {
-    "sha": "3606923",
-    "data": "2026-12-24",
-    "assunto": "fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1025)"
    }
   ],
-  "arquivos_mudados_7d": 263,
+  "arquivos_mudados_7d": 276,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,19 +141,19 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 95
+    "mudancas": 97
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 76
    },
    {
-    "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 37
-   },
-   {
     "pasta": "supabase/functions/zapp-mensagens",
     "mudancas": 36
+   },
+   {
+    "pasta": "docs/estado/02-componentes.md",
+    "mudancas": 35
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "src/components/mobile",
@@ -188,18 +188,18 @@
     "mudancas": 24
    },
    {
-    "pasta": "src/components/shop",
+    "pasta": "src/components/campaigns",
     "mudancas": 21
    },
    {
-    "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 20
+    "pasta": "src/components/shop",
+    "mudancas": 21
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 37
+    "mudancas": 35
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -270,6 +270,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/Leagues.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 8
    },
@@ -290,10 +294,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/Leagues.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/pendencias/15-backend-sem-ui.md",
     "mudancas": 7
    }
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2438,
-  "arquivos_codigo": 1848,
-  "linhas_codigo": 326565,
+  "arquivos_total": 2439,
+  "arquivos_codigo": 1849,
+  "linhas_codigo": 326663,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 636,
+  "testes": 637,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90308
+   "linhas": 90315
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28313
+   "linhas": 28317
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 606,
-   "linhas": 75481
+   "arquivos": 607,
+   "linhas": 75568
   },
   "src/types": {
    "arquivos": 2,

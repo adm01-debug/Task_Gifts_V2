@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7da7b64ed8742955f752032ecd0206048e11547b",
+  "sha": "f27d3630408c169459ded940ec77f30ce515d280",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 13:42 UTC",
-  "files_total": 2453,
-  "code_files": 2293,
-  "code_lines": 388327
+  "generated_at": "2026-12-24 13:46 UTC",
+  "files_total": 2454,
+  "code_files": 2294,
+  "code_lines": 388425
  },
  "version": "1.3.2",
- "facts_hash": "ca554b03186e322a",
+ "facts_hash": "2a166c0f18979a3e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 945,
-   ".tsx": 873,
+   ".tsx": 874,
    ".sql": 439,
    ".mjs": 28,
    ".py": 5,
@@ -62247,7 +62247,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 90308,
+   "lines": 90315,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62862,7 +62862,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28313,
+   "lines": 28317,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63439,8 +63439,8 @@
   },
   {
    "module": "src/test",
-   "files": 606,
-   "lines": 75481,
+   "files": 607,
+   "lines": 75568,
    "tables": [
     "enps_responses",
     "kudos",
@@ -119938,6 +119938,26 @@
     "name": "codigo errado mantem a sessao barrada"
    },
    {
+    "file": "src/test/selosEstado86.test.tsx",
+    "name": "E086 selos de estado"
+   },
+   {
+    "file": "src/test/selosEstado86.test.tsx",
+    "name": "nenhum Badge sem variante pinta o proprio fundo de estado"
+   },
+   {
+    "file": "src/test/selosEstado86.test.tsx",
+    "name": "a variante define fundo, borda e texto — nao a tela"
+   },
+   {
+    "file": "src/test/selosEstado86.test.tsx",
+    "name": "os mapas de status das tarefas entregam variante, nao classe"
+   },
+   {
+    "file": "src/test/selosEstado86.test.tsx",
+    "name": "o mapa de ErrorBudget guarda a variante e a tela a repassa"
+   },
+   {
     "file": "src/test/semanaLiga.test.ts",
     "name": "semanaLiga"
    },
@@ -165052,7 +165072,7 @@
   },
   "src/components/FlashSalesBanner.tsx": {
    "path": "src/components/FlashSalesBanner.tsx",
-   "lines": 246,
+   "lines": 247,
    "exports": [
     "function FlashSalesBanner"
    ],
@@ -167271,7 +167291,7 @@
   },
   "src/components/admin/positions/TaskExecutionTab.tsx": {
    "path": "src/components/admin/positions/TaskExecutionTab.tsx",
-   "lines": 467,
+   "lines": 469,
    "exports": [
     "function TaskExecutionTab"
    ],
@@ -168075,7 +168095,7 @@
   },
   "src/components/campaigns/CampaignCard.tsx": {
    "path": "src/components/campaigns/CampaignCard.tsx",
-   "lines": 108,
+   "lines": 110,
    "exports": [
     "function CampaignCard"
    ],
@@ -172102,7 +172122,7 @@
   },
   "src/components/tasks/TarefasDoKit.tsx": {
    "path": "src/components/tasks/TarefasDoKit.tsx",
-   "lines": 59,
+   "lines": 61,
    "exports": [
     "function CartaoDoKit"
    ],
@@ -184012,7 +184032,7 @@
   },
   "src/pages/ErrorBudget.tsx": {
    "path": "src/pages/ErrorBudget.tsx",
-   "lines": 293,
+   "lines": 295,
    "exports": [
     "function ErrorBudget"
    ],
@@ -184572,7 +184592,7 @@
   },
   "src/pages/MinhasTarefas.tsx": {
    "path": "src/pages/MinhasTarefas.tsx",
-   "lines": 231,
+   "lines": 233,
    "exports": [
     "function MinhasTarefas"
    ],
@@ -196670,13 +196690,14 @@
   },
   "src/test/buscaGlobalDestino.test.tsx": {
    "path": "src/test/buscaGlobalDestino.test.tsx",
-   "lines": 100,
+   "lines": 106,
    "is_test": true,
    "temporal": [
     "await user.click((await screen.findAllByText(rotulo, {}, { timeout: 2000 }))[0]);",
     "await user.click(await screen.findByText(\"Historico loja\", {}, { timeout: 2000 }));",
     "await user.click(await screen.findByText(\"Marina\", {}, { timeout: 2000 }));",
-    "await user.click(await screen.findByText(\"Seguranca no trabalho\", {}, { timeout: 2000 }));"
+    "await waitFor(() => expect(item.closest(\"[cmdk-item]\")).not.toBeNull(), { timeout: 2000 });",
+    "const item = await screen.findByText(\"Seguranca no trabalho\", {}, { timeout: 2000 });"
    ],
    "tests": [
     "busca global leva ao resultado certo",
@@ -203873,6 +203894,18 @@
     "sessao sem o codigo mostra o pedido e esconde o conteudo",
     "codigo correto libera com padrao negar",
     "codigo errado mantem a sessao barrada"
+   ]
+  },
+  "src/test/selosEstado86.test.tsx": {
+   "path": "src/test/selosEstado86.test.tsx",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "E086 selos de estado",
+    "nenhum Badge sem variante pinta o proprio fundo de estado",
+    "a variante define fundo, borda e texto — nao a tela",
+    "os mapas de status das tarefas entregam variante, nao classe",
+    "o mapa de ErrorBudget guarda a variante e a tela a repassa"
    ]
   },
   "src/test/semanaLiga.test.ts": {
@@ -214533,10 +214566,53 @@
   }
  },
  "git": {
-  "sha": "7da7b64ed8742955f752032ecd0206048e11547b",
+  "sha": "f27d3630408c169459ded940ec77f30ce515d280",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f27d363",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "refactor(design): selo de estado usa a variante do Badge, nao cor na mao (PLANO-150 E086) (#1047)",
+    "files": [
+     "src/components/AttendanceCalendar.tsx",
+     "src/components/CertificationsPanel.tsx",
+     "src/components/FlashSalesBanner.tsx",
+     "src/components/TeamCertificationsPanel.tsx",
+     "src/components/admin/IpWhitelistManager.tsx",
+     "src/components/admin/departments/DepartmentMembersList.tsx",
+     "src/components/admin/positions/TaskExecutionTab.tsx",
+     "src/components/campaigns/CampaignCard.tsx",
+     "src/components/checkins/CheckinCard.tsx",
+     "src/components/manager/AtribuirQuestDialog.tsx",
+     "src/components/onboarding/OnboardingModal.tsx",
+     "src/components/quiz/MagicCardQuiz.tsx",
+     "src/components/quiz/MillionaireQuiz.tsx",
+     "src/components/security/SessionsPanel.tsx",
+     "src/components/tasks/TarefasDoKit.tsx",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/DailyWagerPage.tsx",
+     "src/pages/ErrorBudget.tsx",
+     "src/pages/Leagues.tsx",
+     "src/pages/Mentoria.tsx",
+     "src/pages/MinhasMissoes.tsx",
+     "src/pages/MinhasTarefas.tsx",
+     "src/pages/ReliabilitySLO.tsx",
+     "src/pages/SecurityDigests.tsx",
+     "src/stories/components/Badge.stories.tsx",
+     "src/test/selosEstado86.test.tsx"
+    ]
+   },
+   {
+    "sha": "d73a10d",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(test): espera a lista do cmdk voltar antes de clicar na busca global (#1051)",
+    "files": [
+     "src/test/buscaGlobalDestino.test.tsx"
+    ]
+   },
    {
     "sha": "7da7b64",
     "date": "2026-12-24",
@@ -215042,31 +215118,6 @@
      "src/test/escalaTipografica.test.ts",
      "tailwind.config.ts"
     ]
-   },
-   {
-    "sha": "5f8d8e8",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): cabecalho das telas tecnicas quebra linha no celular (#1023)",
-    "files": [
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/ErrorBudget.tsx",
-     "src/pages/IncidentMetrics.tsx",
-     "src/pages/ReliabilitySLO.tsx",
-     "src/pages/SecurityDigests.tsx",
-     "src/pages/SecurityRunbook.tsx",
-     "src/pages/WebhooksAdmin.tsx",
-     "src/pages/WebhooksExecutive.tsx"
-    ]
-   },
-   {
-    "sha": "c0bba29",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): icone de calendario visivel no tema escuro via color-scheme (#1021)",
-    "files": [
-     "src/index.css"
-    ]
    }
   ],
   "hot_files": [
@@ -215075,8 +215126,8 @@
     9
    ],
    [
-    "src/index.css",
-    7
+    "src/pages/Leagues.tsx",
+    6
    ],
    [
     "src/components/shop/RewardCard.tsx",
@@ -215084,6 +215135,10 @@
    ],
    [
     "src/test/coresDeTextoPorTema.test.ts",
+    6
+   ],
+   [
+    "src/index.css",
     6
    ],
    [
@@ -215124,10 +215179,6 @@
    ],
    [
     "src/components/profile/ProfileActivityTimeline.tsx",
-    5
-   ],
-   [
-    "src/pages/Leagues.tsx",
     5
    ],
    [

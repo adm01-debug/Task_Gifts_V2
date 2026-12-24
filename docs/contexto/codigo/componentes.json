@@ -911,7 +911,7 @@
     "TaskExecutionTab"
    ],
    "export_default": null,
-   "linhas": 467,
+   "linhas": 469,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -2080,7 +2080,7 @@
     "CampaignCard"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 110,
    "dominio": "components/campaigns",
    "hooks_locais": [],
    "tabelas": [],
@@ -3426,7 +3426,7 @@
     "FlashSalesBanner"
    ],
    "export_default": null,
-   "linhas": 246,
+   "linhas": 247,
    "dominio": "components",
    "hooks_locais": [
     "useActivePromotions"
@@ -6415,7 +6415,7 @@
     "CartaoDoKit"
    ],
    "export_default": null,
-   "linhas": 59,
+   "linhas": 61,
    "dominio": "components/tasks",
    "hooks_locais": [
     "useConcluirTarefaExterna"
@@ -8749,7 +8749,7 @@
     "ErrorBudget"
    ],
    "export_default": "ErrorBudget",
-   "linhas": 293,
+   "linhas": 295,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -9108,7 +9108,7 @@
     "MinhasTarefas"
    ],
    "export_default": "MinhasTarefas",
-   "linhas": 231,
+   "linhas": 233,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
