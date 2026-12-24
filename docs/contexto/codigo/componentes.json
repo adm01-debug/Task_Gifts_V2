@@ -3805,7 +3805,7 @@
     "AICopilotDashboard"
    ],
    "export_default": null,
-   "linhas": 276,
+   "linhas": 275,
    "dominio": "components/manager",
    "hooks_locais": [
     "useChurnPrediction",
@@ -7353,7 +7353,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 33,
+   "usado_por": 32,
    "orfao": false
   },
   {

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1215,
- "arestas": 5620,
+ "arestas": 5619,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -109,16 +109,16 @@
    "importado_por": 34
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 33
-  },
-  {
    "arquivo": "src/lib/authSessao.ts",
    "importado_por": 33
   },
   {
    "arquivo": "src/services/predictionMarketService.ts",
    "importado_por": 33
+  },
+  {
+   "arquivo": "src/components/ui/scroll-area.tsx",
+   "importado_por": 32
   },
   {
    "arquivo": "src/components/ui/sonner.tsx",

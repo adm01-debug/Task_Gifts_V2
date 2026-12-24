@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6626401c8ff496b0f42fa98915e9e1b717b5a37e",
+  "commit": "a4ebd8c6e51e955bf72ef11b4a771c8edcaf7b39",
   "branch": "main",
-  "data_commit": "2026-12-24T18:11:37-03:00",
+  "data_commit": "2026-12-24T18:39:33-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a4ebd8c",
+    "data": "2026-12-24",
+    "assunto": "fix(design): alertas do painel do gestor sem rolagem interna fixa (E108) (#1070)"
+   },
    {
     "sha": "6626401",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "f66f539",
     "data": "2026-12-24",
     "assunto": "fix(design): titulo de card desce para 16 px (PLANO-150 E084) (#1045)"
-   },
-   {
-    "sha": "884cc9a",
-    "data": "2026-12-24",
-    "assunto": "fix(design): tabela base mais densa e com cabecalho fixo (PLANO-150 E085) (#1046)"
    }
   ],
-  "arquivos_mudados_7d": 364,
+  "arquivos_mudados_7d": 366,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "pasta": "src/components/campaigns",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "src/components/mobile",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2458,
-  "arquivos_codigo": 1868,
-  "linhas_codigo": 327697,
+  "arquivos_total": 2459,
+  "arquivos_codigo": 1869,
+  "linhas_codigo": 327731,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 655,
+  "testes": 656,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90462
+   "linhas": 90461
   },
   "src/constants": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 625,
-   "linhas": 76492
+   "arquivos": 626,
+   "linhas": 76527
   },
   "src/types": {
    "arquivos": 2,
