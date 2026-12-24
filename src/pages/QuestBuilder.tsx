@@ -391,7 +391,7 @@ export default function QuestBuilder() {
       <PageShell title="Editar quest" backFallback="/manager">
         <div className="mx-auto max-w-lg px-4 py-16 text-center">
           <AlertTriangle className="mx-auto mb-4 h-10 w-10 text-destructive" />
-          <h1 className="text-xl font-semibold">Quest n\u00e3o encontrada</h1>
+          <h1 className="text-xl font-semibold">Missão não encontrada</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             {questError ? "N\u00e3o foi poss\u00edvel carregar a quest." : "Ela pode ter sido exclu\u00edda ou voc\u00ea n\u00e3o tem permiss\u00e3o para edit\u00e1-la."}
           </p>
@@ -467,7 +467,7 @@ export default function QuestBuilder() {
           >
             <AlertTriangle className="h-4 w-4 shrink-0 text-warning-strong" aria-hidden="true" />
             <span>
-              Rascunho de {rascunho.quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })} encontrado. Retomar o que voc\u00ea digitou?
+              Rascunho de {rascunho.quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })} encontrado. Retomar o que você digitou?
             </span>
             <div className="ml-auto flex gap-2">
               <Button size="sm" onClick={retomarRascunho}>Retomar</Button>
