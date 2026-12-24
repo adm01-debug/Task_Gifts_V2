@@ -143,7 +143,7 @@ export const PageShell = memo(function PageShell({
             "border-b border-border/30",
             // No celular o MobileHeader ja e o unico elemento fixo do topo; o titulo rola com o conteudo.
             isMobile
-              ? "py-4 mb-4"
+              ? "py-2 mb-2"
               : cn(
                   // `sticky` entra por estilo em runtime (o observador so roda no
                   // desktop): no celular o titulo continua rolando.
@@ -154,8 +154,8 @@ export const PageShell = memo(function PageShell({
           )}>
             <PageContainer>
               <div className={cn(
-                "flex min-w-0 w-full flex-col lg:flex-row items-start lg:items-center justify-between",
-                !isMobile && compacto ? "gap-2" : "gap-6",
+                "flex min-w-0 w-full flex-row items-start lg:items-center justify-between",
+                isMobile ? "gap-2" : compacto ? "gap-2" : "gap-6",
               )}>
                 <div className="flex min-w-0 flex-1 items-center gap-4">
                   {!isMobile && !hideBackButton && !compacto && (
@@ -211,7 +211,7 @@ export const PageShell = memo(function PageShell({
                   </div>
                 </div>
                 {/* Link da tela com o estado atual na URL (aba, filtros, item aberto). */}
-                <div className="shrink-0 self-end lg:self-center flex items-center gap-2">
+                <div className="shrink-0 self-start lg:self-center flex items-center gap-2">
                   <BotaoAtualizar onAtualizar={handleRefresh} />
                   <CopiarLink />
                 </div>
