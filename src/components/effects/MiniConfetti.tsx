@@ -129,7 +129,7 @@ export function MiniConfetti({ isActive, type, originX, originY, onComplete }: M
           >
             <div className={`text-lg font-bold px-4 py-2 rounded-full shadow-lg ${
               type === "level" ? "bg-success text-success-foreground" :
-              type === "streak" ? "bg-primary text-primary-foreground dark:text-background" :
+              type === "streak" ? "bg-primary text-primary-foreground" :
               "bg-warning text-warning-foreground"
             }`}>
               {type === "level" && "🎉 Primeiro Nível!"}

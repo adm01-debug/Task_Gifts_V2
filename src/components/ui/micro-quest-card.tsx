@@ -246,7 +246,7 @@ export function MicroQuestsList({
             <Zap className="w-3 h-3 text-primary animate-pulse" />
           </div>
           Tactical Operations
-          <span className="text-caption bg-primary text-primary-foreground dark:text-background font-semibold px-2 py-0.5 rounded-md animate-pulse">
+          <span className="text-caption bg-primary text-primary-foreground font-semibold px-2 py-0.5 rounded-md animate-pulse">
             HOT_TASKS
           </span>
         </h3>
