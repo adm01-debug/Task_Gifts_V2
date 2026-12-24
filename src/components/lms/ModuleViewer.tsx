@@ -845,18 +845,18 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                  ref={closeButtonRef}
                  variant="ghost"
                  onClick={sair}
-                 aria-label="Fechar m?dulo e voltar a trilha"
+                 aria-label="Fechar módulo e voltar à trilha"
                  aria-keyshortcuts="Escape"
                  className="h-12 gap-2 rounded-full px-3 sm:px-4 hover:bg-destructive/10 hover:text-destructive transition-colors"
                >
                  <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                  <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline">
-                   Voltar a trilha
+                   Voltar à trilha
                  </span>
                  <X className="h-4 w-4 opacity-40 hidden sm:block" aria-hidden="true" />
                </Button>
              </TooltipTrigger>
-             <TooltipContent>Fechar m?dulo (Esc)</TooltipContent>
+             <TooltipContent>Fechar módulo (Esc)</TooltipContent>
            </Tooltip>
            </TooltipProvider>
          </div>
@@ -900,22 +900,22 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                tabIndex={-1}
                className="text-2xl font-black tracking-tight outline-none"
              >
-               M?dulo conclu?do
+               Módulo concluído
              </h3>
              <p className="mt-2 text-sm font-semibold text-muted-foreground">
                +{module.xp_reward} XP
-               {typeof done.score === "number" ? ` ? nota ${done.score}%` : ""}
+               {typeof done.score === "number" ? ` · nota ${done.score}%` : ""}
                {" "}na trilha. Seu progresso foi salvo.
              </p>
              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
                {nextModuleTitle && onNext && (
                  <Button onClick={onNext} className="h-12 gap-2 font-bold">
-                   Pr?ximo: {nextModuleTitle}
+                   Próximo: {nextModuleTitle}
                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                  </Button>
                )}
                <Button variant="outline" onClick={onClose} className="h-12 gap-2 font-bold">
-                 Voltar a trilha
+                 Voltar à trilha
                </Button>
              </div>
            </div>
@@ -957,7 +957,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                      <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
                        <Star className="h-5 w-5 text-warning-strong fill-warning" />
                      </div>
-                     <span className="text-sm font-bold">XP bonus</span>
+                     <span className="text-sm font-bold">XP bônus</span>
                    </div>
                    <span className="text-xl font-black text-warning-strong">+{module.xp_reward}</span>
                  </div>
@@ -1000,8 +1000,8 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
            <AlertDialogHeader>
              <AlertDialogTitle>Sair e retomar depois?</AlertDialogTitle>
              <AlertDialogDescription>
-               Suas respostas j? marcadas ficam guardadas neste dispositivo e o
-               m?dulo continua dispon?vel na trilha para voc? terminar quando quiser.
+               Suas respostas já marcadas ficam guardadas neste dispositivo e o
+               módulo continua disponível na trilha para você terminar quando quiser.
              </AlertDialogDescription>
            </AlertDialogHeader>
            <AlertDialogFooter>
