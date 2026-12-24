@@ -115,11 +115,16 @@
        Sempre use a variante -foreground por cima: branco sobre laranja vivo
        reprova (3,52:1), então texto solto não vai sobre --primary-vivid. */
     --primary: 24 95% 34%;
+    /* Variante usada quando o laranja e TEXTO (E065 do PLANO-150): em fundo
+       escuro o laranja de acao fica em 3,09:1. Decoração continua com --primary. */
+    --primary-text: 24 95% 34%;
     --primary-foreground: 0 0% 100%;
     /* Sempre com branco por cima: só a partir de 30% o branco passa 4,5:1. */
     --success: 150 70% 30%;
     --success-foreground: 0 0% 100%;
     --secondary: 215 90% 42%;
+    /* Variante usada quando o azul e TEXTO (E067 do PLANO-150). */
+    --secondary-text: 215 90% 42%;
     --secondary-foreground: 0 0% 100%;
     --warning: 42 95% 48%;
     --warning-foreground: 30 100% 8%;
@@ -192,8 +197,12 @@
     /* Mesmo laranja de ação do tema claro: branco por cima dá 5,88:1. Como
        texto sobre o fundo escuro fica abaixo do minimo, texto de link usa --link. */
     --primary: 24 95% 34%;
+    /* Texto em laranja no escuro: 53% passa 4,5:1 sobre card e muted (E065). */
+    --primary-text: 24 90% 53%;
     --primary-foreground: 0 0% 100%;
     --secondary: 210 100% 45%;
+    /* Texto em azul no escuro: o azul de acao fica em 3,98:1 (E067). */
+    --secondary-text: 210 100% 60%;
     --secondary-foreground: 0 0% 100%;
     --success: 145 75% 50%;
     /* Branco sobre este verde dá 1,77:1 — ilegível. Com a cor do fundo escuro
