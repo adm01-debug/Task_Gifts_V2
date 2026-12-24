@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "884cc9aead87a2763e14c1ccdd708b8df1d0146e",
+  "commit": "f66f5396af59dea4455774db222f08bb463a5b0d",
   "branch": "main",
-  "data_commit": "2026-12-24T09:08:47-03:00",
+  "data_commit": "2026-12-24T09:25:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f66f539",
+    "data": "2026-12-24",
+    "assunto": "fix(design): titulo de card desce para 16 px (PLANO-150 E084) (#1045)"
+   },
    {
     "sha": "884cc9a",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "1418c66",
     "data": "2026-12-24",
     "assunto": "feat(design): cria os 7 papeis de texto como token e registra no tailwind-merge (#1024)"
-   },
-   {
-    "sha": "5f8d8e8",
-    "data": "2026-12-24",
-    "assunto": "fix(design): cabecalho das telas tecnicas quebra linha no celular (#1023)"
    }
   ],
   "arquivos_mudados_7d": 249,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 141
+    "mudancas": 142
    },
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",

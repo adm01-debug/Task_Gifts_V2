@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `884cc9aead87a2763e14c1ccdd708b8df1d0146e` (2026-12-24T09:08:47-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f66f5396af59dea4455774db222f08bb463a5b0d` (2026-12-24T09:25:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,13 +312,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16228 nós · 41448 arestas · 1180 comunidades · grafo do commit `884cc9ae`
+- 16228 nós · 41448 arestas · 1180 comunidades · grafo do commit `f66f5396`
 - comunidades maiores: button.tsx (350), card.tsx (325), cn (251), react (234), ManagerDashboard.tsx (209), vitest (195), badge.tsx (187), client.ts (168), lucide-react (132), App.tsx (109), contracts/index.ts (108), useQuests.ts (100)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (41)
+- docs/estado/02-componentes.md (40)
 - docs/pendencias/_ordem.md (31)
 - docs/estado/09-validacao-e-errata.md (25)
 - docs/estado/03-hooks-services-lib.md (20)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `f66f539` fix(design): titulo de card desce para 16 px (PLANO-150 E084) (#1045)
 - 2026-12-24 `884cc9a` fix(design): tabela base mais densa e com cabecalho fixo (PLANO-150 E085) (#1046)
 - 2026-12-24 `ac2e0d8` fix(design): altura de botao 40/32 px no desktop e 44 px no toque (PLANO-150 E083) (#1044)
 - 2026-12-24 `95d2d29` perf(design): so os pesos de fonte que a interface usa (PLANO-150 E081) (#1042)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `5ea242d` feat(design): E073 - margem lateral so no PageContainer e largura larga (#1033)
 - 2026-12-24 `457a4d7` chore(design): marca no PLANO-150 as 39 etapas ja entregues (#1032)
 - 2026-12-24 `8cb65bb` fix(design): cria a cor semantica de informacao (E072) (#1031)
-- 2026-12-24 `2c5634e` fix(design): menu lateral e cartao elevado ganham cor de verdade (E071) (#1027)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
