@@ -82,7 +82,7 @@ const CardTitle = React.forwardRef<
   <Tag
     ref={ref}
     className={cn(
-      "font-display text-xl font-bold leading-none tracking-tight text-card-foreground",
+      "text-xl font-bold leading-none tracking-tight text-card-foreground",
       className
     )}
     {...props}

@@ -107,3 +107,15 @@ describe("E080: espacamento entre letras contido", () => {
     expect(sobras).toEqual([]);
   });
 });
+
+describe("E081: so os pesos de fonte que a interface usa", () => {
+  it("o index.html nao pede 800 nem 900 e o card usa a fonte de texto", () => {
+    const raiz = path.resolve(__dirname, "..", "..");
+    const html = fs.readFileSync(path.join(raiz, "index.html"), "utf8");
+    expect(html).toContain("Outfit:wght@600;700");
+    expect(html).not.toMatch(/Outfit:[^"&]*wght@[^"&]*(800|900)/);
+    expect(html).not.toMatch(/Jakarta\+Sans[^"&]*;800/);
+    const card = fs.readFileSync(path.join(raiz, "src/components/ui/card.tsx"), "utf8");
+    expect(card).not.toContain("font-display");
+  });
+});
