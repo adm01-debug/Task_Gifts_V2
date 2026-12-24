@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import fs from "node:fs";
-import path from "node:path";
+import { readFileSync } from "node:fs";
+import path, { join } from "node:path";
 import { PageContainer } from "@/components/navigation/PageContainer";
 import { LARGURAS_DA_PAGINA } from "@/lib/larguraDaPagina";
 
@@ -58,5 +58,16 @@ describe("container unico de pagina (A22)", () => {
     const shell = fs.readFileSync(path.join(RAIZ, "src/components/navigation/PageShell.tsx"), "utf-8");
     expect(shell).toContain('import { PageContainer }');
     expect(shell).not.toMatch(/className="max-w-7xl mx-auto w-full"/);
+  });
+});
+
+describe("E078: o conteudo da tela tambem passa pelo PageContainer", () => {
+  it("PageShell envolve o main, entao nenhuma tela comeca no pixel 0", () => {
+    const fonte = readFileSync(join(process.cwd(), "src/components/navigation/PageShell.tsx"), "utf8");
+    expect(fonte).toMatch(/<main id="main-content"[\s\S]*?<PageContainer largura=\{largura\}>\{children\}<\/PageContainer>[\s\S]*?<\/main>/);
+  });
+
+  it("a largura larga existe e tem teto de 1536px", () => {
+    expect(LARGURAS_DA_PAGINA.larga).toBe("max-w-screen-2xl");
   });
 });
