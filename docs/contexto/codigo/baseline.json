@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7a870e316a0da4cc01c4a5f9ba4e1b237ff49d24",
+  "commit": "068e3f3f088afed9ad03dd182c316adfae0919de",
   "branch": "main",
-  "data_commit": "2026-12-23T21:25:26-03:00",
+  "data_commit": "2026-12-23T21:25:34-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "068e3f3",
+    "data": "2026-12-23",
+    "assunto": "fix(design): E041 barra de filtros de Trilhas nao cobre o mapa de carreira (#1003)"
+   },
    {
     "sha": "7a870e3",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "ad8427f",
     "data": "2026-12-23",
     "assunto": "fix(design): texto de estado legivel sobre fundo a 10% (E011) (#979)"
-   },
-   {
-    "sha": "1c890f8",
-    "data": "2026-12-23",
-    "assunto": "fix(design): aviso global de erro, sucesso e alerta com fundo solido (E010) (#978)"
    }
   ],
-  "arquivos_mudados_7d": 146,
+  "arquivos_mudados_7d": 147,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/test/unit-legado",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "pasta": "supabase/functions/zapp-mensagens-canal",
@@ -192,8 +192,8 @@
     "mudancas": 20
    },
    {
-    "pasta": "src/integrations/supabase",
-    "mudancas": 20
+    "pasta": "src/components/manager",
+    "mudancas": 19
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",

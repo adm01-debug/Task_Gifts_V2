@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7a870e316a0da4cc01c4a5f9ba4e1b237ff49d24` (2026-12-23T21:25:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `068e3f3f088afed9ad03dd182c316adfae0919de` (2026-12-23T21:25:34-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16215 nós · 41407 arestas · 1162 comunidades · grafo do commit `7a870e31`
+- 16215 nós · 41407 arestas · 1162 comunidades · grafo do commit `068e3f3f`
 - comunidades maiores: lucide-react (384), react (298), badge.tsx (269), @tanstack/react-query (238), select.tsx (233), spinner.tsx (227), vitest (184), cn (166), MobileDrawer.tsx (139), Shop.tsx (134), GlobalSearch.tsx (131), trackEventos.ts (131)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -322,7 +322,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_ordem.md (37)
 - docs/estado/09-validacao-e-errata.md (26)
 - docs/estado/03-hooks-services-lib.md (23)
-- src/integrations/supabase/types.ts (19)
+- src/integrations/supabase/types.ts (18)
 - supabase/functions/zapp-mensagens/index.ts (18)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
 - scripts/db-audit/migration-pendentes.json (15)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `068e3f3` fix(design): E041 barra de filtros de Trilhas nao cobre o mapa de carreira (#1003)
 - 2026-12-23 `7a870e3` fix(design): E039-E040 placar e escada de divisoes inteiros e legiveis (#1002)
 - 2026-12-23 `d75ef70` fix(design): E038 detalhe da trilha nao passa da largura do celular (#1001)
 - 2026-12-23 `82ab530` fix(design): E037 premios das casas do tabuleiro dentro da casa (#1000)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `49752ef` fix(design): E028 - card de oferta relampago reorganizado no celular (#991)
 - 2026-12-23 `9c578ad` fix(design): E025-E027 - perfil, janela de meta e card de meta no mobile (#990)
 - 2026-12-23 `584acb8` fix(design): E024 - blocos duplos sem esmagar titulo e recompensa (#989)
-- 2026-12-23 `b1aa452` fix(design): cards de numero da home com valor inteiro e altura igual (E023) (#988)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

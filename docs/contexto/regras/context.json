@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7a870e316a0da4cc01c4a5f9ba4e1b237ff49d24",
+  "sha": "068e3f3f088afed9ad03dd182c316adfae0919de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 00:49 UTC",
+  "generated_at": "2026-12-24 00:52 UTC",
   "files_total": 2447,
   "code_files": 2287,
   "code_lines": 387814
@@ -214269,10 +214269,19 @@
   }
  },
  "git": {
-  "sha": "7a870e316a0da4cc01c4a5f9ba4e1b237ff49d24",
+  "sha": "068e3f3f088afed9ad03dd182c316adfae0919de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "068e3f3",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(design): E041 barra de filtros de Trilhas nao cobre o mapa de carreira (#1003)",
+    "files": [
+     "src/pages/LearningTrails.tsx"
+    ]
+   },
    {
     "sha": "7a870e3",
     "date": "2026-12-23",
@@ -214585,15 +214594,6 @@
      "src/pages/Shop.tsx",
      "src/pages/Surveys.tsx"
     ]
-   },
-   {
-    "sha": "8a50240",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(design): devolve o conteudo da home para o lado do menu (E001) (#973)",
-    "files": [
-     "src/pages/Index.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -214642,6 +214642,10 @@
     2
    ],
    [
+    "src/pages/LearningTrails.tsx",
+    1
+   ],
+   [
     "src/components/LeagueCard.tsx",
     1
    ],
@@ -214671,10 +214675,6 @@
    ],
    [
     "src/components/luckywheel/LuckyWheel.tsx",
-    1
-   ],
-   [
-    "src/components/scratchcard/ScratchSurface.tsx",
     1
    ]
   ]
