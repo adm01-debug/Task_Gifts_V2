@@ -108,12 +108,12 @@ function initials(person: MentorshipPerson | null): string {
 
 function PersonChip({ person }: { person: MentorshipPerson | null }) {
   return (
-    <div className="flex items-center gap-3">
-      <Avatar className="h-9 w-9">
+    <div className="flex min-w-0 items-center gap-3">
+      <Avatar className="h-9 w-9 shrink-0">
         <AvatarImage src={person?.avatar_url ?? undefined} alt={person?.display_name ?? "Pessoa"} />
         <AvatarFallback>{initials(person)}</AvatarFallback>
       </Avatar>
-      <span className="text-sm font-semibold truncate">{person?.display_name ?? "Pessoa"}</span>
+      <span className="min-w-0 truncate text-sm font-semibold">{person?.display_name ?? "Pessoa"}</span>
     </div>
   );
 }
@@ -154,7 +154,7 @@ function PairCard({
     >
       <CardContent className="p-5 space-y-4">
         <div className="flex items-start justify-between gap-3">
-          <div className="space-y-1">
+          <div className="min-w-0 flex-1 space-y-1">
             <p className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground">
               {role === "mentor" ? "Seu mentorado" : "Seu mentor"}
             </p>
@@ -277,7 +277,7 @@ function MissionCard({
               )}
             </div>
             {mission.description && (
-              <p className="text-sm text-muted-foreground">{mission.description}</p>
+              <p className="text-sm text-muted-foreground break-words">{mission.description}</p>
             )}
           </div>
         </div>
