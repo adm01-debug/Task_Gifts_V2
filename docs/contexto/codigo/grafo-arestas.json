@@ -5531,6 +5531,7 @@
    "src/hooks/useDailyWager.ts",
    "src/hooks/useHaptics.ts",
    "src/lib/dailyWager.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/DemographicAttributesAdmin.tsx": [

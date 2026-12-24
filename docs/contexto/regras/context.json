@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "726488a3312ea0c1c0f67cd2b9e4f1d5a6696a1c",
+  "sha": "06ed747258af59eadb6a521f52ea4d517789ef55",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 18:47 UTC",
-  "files_total": 2468,
-  "code_files": 2308,
-  "code_lines": 389289
+  "generated_at": "2026-12-24 18:56 UTC",
+  "files_total": 2469,
+  "code_files": 2309,
+  "code_lines": 389333
  },
  "version": "1.3.2",
- "facts_hash": "87161f1325c3ec53",
+ "facts_hash": "c27ceace507017be",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 953,
+   ".ts": 954,
    ".tsx": 880,
    ".sql": 439,
    ".mjs": 28,
@@ -55434,7 +55434,7 @@
      "registrar_meu_acesso",
      "submit_daily_wager"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -62861,7 +62861,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28285,
+   "lines": 28296,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63438,8 +63438,8 @@
   },
   {
    "module": "src/test",
-   "files": 620,
-   "lines": 76302,
+   "files": 621,
+   "lines": 76335,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63512,6 +63512,7 @@
     "src/test/announcementsService.test.ts",
     "src/test/anuncioDeRotaEFoco.test.tsx",
     "src/test/apiKeysService.test.ts",
+    "src/test/apostaPerguntaPrimeiro103.test.ts",
     "src/test/appAriaPwa.test.ts",
     "src/test/atalhoCtrlKUnico.test.tsx",
     "src/test/atalhosPorPapelA18.test.tsx",
@@ -63568,8 +63569,7 @@
     "src/test/bossDepartmentComparisonExport.simulation.test.ts",
     "src/test/bossHistory.simulation.test.ts",
     "src/test/bossHistoryExport.simulation.test.ts",
-    "src/test/bossHistoryTrend.simulation.test.ts",
-    "src/test/bossLeaderboard.simulation.test.ts"
+    "src/test/bossHistoryTrend.simulation.test.ts"
    ]
   },
   {
@@ -101929,6 +101929,26 @@
    {
     "file": "src/test/apiKeysService.test.ts",
     "name": "devolve [] para lista vazia"
+   },
+   {
+    "file": "src/test/apostaPerguntaPrimeiro103.test.ts",
+    "name": "E103 — a pergunta tem prioridade e o botão diz o que falta"
+   },
+   {
+    "file": "src/test/apostaPerguntaPrimeiro103.test.ts",
+    "name": "o saldo deixou de ser maior que a pergunta"
+   },
+   {
+    "file": "src/test/apostaPerguntaPrimeiro103.test.ts",
+    "name": "o multiplicador usa o separador brasileiro"
+   },
+   {
+    "file": "src/test/apostaPerguntaPrimeiro103.test.ts",
+    "name": "o botão desabilitado explica o motivo logo acima"
+   },
+   {
+    "file": "src/test/apostaPerguntaPrimeiro103.test.ts",
+    "name": "os valores de aposta saem formatados"
    },
    {
     "file": "src/test/appAriaPwa.test.ts",
@@ -184160,7 +184180,7 @@
   },
   "src/pages/DailyWagerPage.tsx": {
    "path": "src/pages/DailyWagerPage.tsx",
-   "lines": 327,
+   "lines": 338,
    "exports": [
     "function DailyWagerPage"
    ],
@@ -195613,6 +195633,18 @@
     "ignora chaves inativas e recentes",
     "filtra só as vencidas da lista",
     "devolve [] para lista vazia"
+   ]
+  },
+  "src/test/apostaPerguntaPrimeiro103.test.ts": {
+   "path": "src/test/apostaPerguntaPrimeiro103.test.ts",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "E103 — a pergunta tem prioridade e o botão diz o que falta",
+    "o saldo deixou de ser maior que a pergunta",
+    "o multiplicador usa o separador brasileiro",
+    "o botão desabilitado explica o motivo logo acima",
+    "os valores de aposta saem formatados"
    ]
   },
   "src/test/appAriaPwa.test.ts": {
@@ -215026,10 +215058,20 @@
   }
  },
  "git": {
-  "sha": "726488a3312ea0c1c0f67cd2b9e4f1d5a6696a1c",
+  "sha": "06ed747258af59eadb6a521f52ea4d517789ef55",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "06ed747",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): pergunta do dia ganha prioridade e o botao diz o que falta (#1065)",
+    "files": [
+     "src/pages/DailyWagerPage.tsx",
+     "src/test/apostaPerguntaPrimeiro103.test.ts"
+    ]
+   },
    {
     "sha": "726488a",
     "date": "2026-12-24",
@@ -215658,16 +215700,6 @@
      "src/pages/Shop.tsx",
      "src/test/coresDeTextoPorTema.test.ts",
      "tailwind.config.ts"
-    ]
-   },
-   {
-    "sha": "15e3d6c",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(design): E077 - cabecalho de pagina 40% mais baixo (#1037)",
-    "files": [
-     "src/components/navigation/PageShell.tsx",
-     "src/test/tituloMobileUnico.test.tsx"
     ]
    }
   ],

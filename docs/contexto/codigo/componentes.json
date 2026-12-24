@@ -8664,7 +8664,7 @@
     "DailyWagerPage"
    ],
    "export_default": "DailyWagerPage",
-   "linhas": 327,
+   "linhas": 338,
    "dominio": "pages",
    "hooks_locais": [
     "useDailyWager",

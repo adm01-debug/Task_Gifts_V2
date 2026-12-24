@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `726488a331` · branch `main` · 2026-12-24 18:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `06ed747258` · branch `main` · 2026-12-24 18:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4198,7 +4198,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6220 testes em 633 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6225 testes em 634 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4502,7 +4502,7 @@ _nenhum item encontrado_
 | `src/test/geoBlockingAdmin.test.tsx` | 6 | GeoBlockingManager · com o recurso desligado, avisa que nenhum país é bloqueado · ligar a chave grava is_enabled no servidor · lista os países com a quantidade de permitidos … |
 | `src/test/hooksDados178.test.tsx` | 6 | Hooks de dados do dia a dia (etapa 178) · useQuests repassa o status para o servico · useDepartmentMissions casa o progresso de cada missao com a missao certa · useUpdateMissionProgress invalida as missoes depois de atualizar … |
 | `src/test/indicadorAtrasado.test.tsx` | 6 | fallback atrasado (etapa 70) · nada vai para o DOM antes de 150 ms · rota em cache (conteudo em 80 ms) nunca mostra o indicador · useMinimoVisivel segura o indicador por 400 ms … |
-| … +333 linhas — lista completa em `context.json` | | |
+| … +334 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

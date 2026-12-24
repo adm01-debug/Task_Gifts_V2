@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "726488a3312ea0c1c0f67cd2b9e4f1d5a6696a1c",
+  "commit": "06ed747258af59eadb6a521f52ea4d517789ef55",
   "branch": "main",
-  "data_commit": "2026-12-24T15:26:39-03:00",
+  "data_commit": "2026-12-24T15:48:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "06ed747",
+    "data": "2026-12-24",
+    "assunto": "fix(design): pergunta do dia ganha prioridade e o botao diz o que falta (#1065)"
+   },
    {
     "sha": "726488a",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "45a8759",
     "data": "2026-12-24",
     "assunto": "fix(design): espacamento entre letras contido em 0.05em (PLANO-150 E080) (#1041)"
-   },
-   {
-    "sha": "cdbf9d3",
-    "data": "2026-12-24",
-    "assunto": "feat(design): E075 - sombras em tres niveis (#1039)"
    }
   ],
-  "arquivos_mudados_7d": 353,
+  "arquivos_mudados_7d": 354,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "pasta": "src/components/campaigns",
@@ -176,16 +176,16 @@
     "mudancas": 27
    },
    {
-    "pasta": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 25
-   },
-   {
     "pasta": "src/components/manager",
     "mudancas": 25
    },
    {
     "pasta": "src/components/mobile",
     "mudancas": 25
+   },
+   {
+    "pasta": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 24
    },
    {
     "pasta": "src/components/navigation",
@@ -203,15 +203,15 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -254,10 +254,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/estado/08-migrations.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 10
    },
@@ -266,12 +262,16 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/estado/06-integracoes.md",
+    "arquivo": "docs/estado/08-migrations.md",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": "docs/estado/06-integracoes.md",
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/LeagueCard.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2453,
-  "arquivos_codigo": 1863,
-  "linhas_codigo": 327527,
+  "arquivos_total": 2454,
+  "arquivos_codigo": 1864,
+  "linhas_codigo": 327571,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 650,
+  "testes": 651,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28285
+   "linhas": 28296
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 620,
-   "linhas": 76302
+   "arquivos": 621,
+   "linhas": 76335
   },
   "src/types": {
    "arquivos": 2,

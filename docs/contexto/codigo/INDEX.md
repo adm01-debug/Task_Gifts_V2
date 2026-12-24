@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `726488a3312ea0c1c0f67cd2b9e4f1d5a6696a1c` (2026-12-24T15:26:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `06ed747258af59eadb6a521f52ea4d517789ef55` (2026-12-24T15:48:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1831), SQL (439), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1832), SQL (439), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2453 |
-| arquivos_codigo | 1863 |
-| linhas_codigo | 327527 |
+| arquivos_total | 2454 |
+| arquivos_codigo | 1864 |
+| linhas_codigo | 327571 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 256 |
 | migrations | 400 |
 | cron_jobs | 46 |
-| testes | 650 |
+| testes | 651 |
 | workflows | 8 |
 | scripts | 57 |
 | docs_md | 93 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (472), src/pages (92), src/contexts (6)
 - hooks: src/hooks (160), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (151), src/services (116), src/integrations (3)
-- testes: co-localizado (*.test) (623), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (624), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (34), scripts/ci (7), scripts/db-audit (4)
@@ -312,16 +312,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16299 nós · 41617 arestas · 1208 comunidades · grafo do commit `726488a3`
-- comunidades maiores: lucide-react (455), button.tsx (415), react (283), cn (259), useAuth (231), vitest (225), Shop.tsx (183), spinner.tsx (132), AdminTelemetria.tsx (123), @tanstack/react-query (122), profilesService.ts (121), App.tsx (110)
+- 16301 nós · 41624 arestas · 1175 comunidades · grafo do commit `06ed7472`
+- comunidades maiores: lucide-react (397), button.tsx (303), @tanstack/react-query (273), vitest (251), cn (228), react (189), Mentoria.tsx (167), AdminPanel.tsx (165), loggingService.ts (143), Shop.tsx (126), useAuth (125), UsersManager.tsx (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_ordem.md (31)
-- docs/estado/02-componentes.md (30)
-- docs/estado/09-validacao-e-errata.md (25)
-- docs/estado/03-hooks-services-lib.md (20)
+- docs/estado/02-componentes.md (29)
+- docs/estado/09-validacao-e-errata.md (24)
+- docs/estado/03-hooks-services-lib.md (19)
 - supabase/functions/zapp-mensagens/index.ts (18)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
 - src/integrations/supabase/types.ts (15)
@@ -332,7 +332,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (11)
 - src/pages/Leagues.tsx (11)
 - tailwind.config.ts (11)
-- docs/estado/08-migrations.md (10)
+- src/components/shop/RewardCard.tsx (10)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `06ed747` fix(design): pergunta do dia ganha prioridade e o botao diz o que falta (#1065)
 - 2026-12-24 `726488a` fix(design): quiz diario ganha titulo e jogos do tamanho do conteudo (#1064)
 - 2026-12-24 `d0e1c53` fix(design): ofertas relampago em grade para o catalogo aparecer antes (#1063)
 - 2026-12-24 `18f000c` fix(design): faixa de saldo e controles do topo da loja encolhem (#1062)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `06d07ac` fix(design): paginacao fala portugues e a lista de usuarios usa a mesma (PLANO-150 E091) (#1053)
 - 2026-12-24 `d415f34` feat(design): modal com tres larguras so (PLANO-150 E090) (#1052)
 - 2026-12-24 `f27d363` refactor(design): selo de estado usa a variante do Badge, nao cor na mao (PLANO-150 E086) (#1047)
-- 2026-12-24 `d73a10d` fix(test): espera a lista do cmdk voltar antes de clicar na busca global (#1051)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
