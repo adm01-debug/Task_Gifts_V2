@@ -316,11 +316,7 @@ export default function TrailDetail() {
             {/* Trail Header Card */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
               <Card variant="premium" className="overflow-hidden border-none shadow-lg">
-                <div className="relative p-8 md:p-10">
-                  <div className="absolute top-0 right-0 p-4">
-                    <div className="text-8xl opacity-10 blur-[2px]">{trail.icon}</div>
-                  </div>
-                  
+                <div className="relative p-6">
                   <div className="relative z-10">
                     <div className="flex items-center gap-2 mb-4">
                       <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 font-semibold uppercase tracking-wider text-caption">
@@ -341,8 +337,7 @@ export default function TrailDetail() {
                       </div>
                     )}
                     
-                     <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2 text-foreground">{trail.title}</h2>
-                    <p className="text-lg text-muted-foreground max-w-2xl mb-8 leading-relaxed">
+                    <p className="text-corpo text-muted-foreground max-w-2xl mb-4 leading-relaxed">
                       {trail.description}
                     </p>
                     
@@ -460,10 +455,10 @@ export default function TrailDetail() {
               {!isEnrolled ? (
                 <Card variant="premium" className="overflow-hidden border-primary/20 group">
                   <CardContent className="p-8 text-center space-y-6">
-                    <div className="relative mx-auto w-24 h-24">
+                    <div className="relative mx-auto w-12 h-12">
                        <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping" />
-                       <div className="relative w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center">
-                         <Sparkles className="h-10 w-10 text-primary" />
+                       <div className="relative w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                         <Sparkles className="h-6 w-6 text-primary" />
                        </div>
                     </div>
                     <div className="space-y-2">
@@ -473,7 +468,8 @@ export default function TrailDetail() {
                       </p>
                     </div>
                     <Button 
-                      className="w-full h-14 text-lg font-bold tracking-wide uppercase gap-3 shadow-[0_10px_30px_rgba(var(--primary),0.3)] hover:shadow-[0_15px_40px_rgba(var(--primary),0.4)] transition-all hover:-translate-y-1"                       onClick={handleEnroll}
+                      className="w-full gap-2"
+                      onClick={handleEnroll}
                       disabled={enrollMutation.isPending}
                     >
                       {enrollMutation.isPending ? (
@@ -490,12 +486,12 @@ export default function TrailDetail() {
               ) : progressPercent >= 100 ? (
                 <Card className="border-success/40 bg-gradient-to-br from-success/10 via-background to-success/10 overflow-hidden">
                   <CardContent className="p-8 text-center space-y-6">
-                    <div className="relative mx-auto w-24 h-24">
+                    <div className="relative mx-auto w-12 h-12">
                        <motion.div 
                         animate={{ rotate: [0, 10, -10, 10, 0] }}
                         transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 3 }}
                        >
-                         <Award className="h-24 w-24 text-success" />
+                         <Award className="h-12 w-12 text-success" />
                        </motion.div>
                     </div>
                     <div className="space-y-2">
@@ -521,9 +517,8 @@ export default function TrailDetail() {
                     <div className="flex justify-between items-end border-b border-border/50 pb-4">
                       <div className="space-y-1">
                         <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Concluídos</p>
-                        <p className="text-3xl font-bold">{completedModules}/{totalModules}</p>
+                        <p className="text-metrica">{completedModules}/{totalModules}</p>
                       </div>
-                      <Badge variant="outline" className="mb-1">{Math.round((completedModules/totalModules)*100)}%</Badge>
                     </div>
                     
                     <div className="flex items-center gap-4">
