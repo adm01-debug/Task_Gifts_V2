@@ -36,9 +36,14 @@ describe("cabecalho no celular", () => {
       "ClimateSurveyAdmin", "ClimateSurveys", "ContinuousEngagement", "Leagues", "Nr1Risks",
       "OpinionChannel", "PersonalStats", "Profile", "SocialFeed", "Surveys"];
     // E097 devolveu o titulo a Leagues, que nunca usou MobilePageLayout.
+    // E112 aceita a flag condicional (hideHeader={isMobile}): no celular o
+    // titulo vem do MobilePageLayout e, no computador, do PageShell.
     const semFlag = paginas
       .filter((nome) => src(`pages/${nome}.tsx`).includes("MobilePageLayout"))
-      .filter((nome) => !/<PageShell[\s\S]{0,400}?hideHeader/.test(src(`pages/${nome}.tsx`)));
+      .filter(
+        (nome) =>
+          !/<PageShell[\s\S]{0,400}?hideHeader(?:=\{?isMobile\}?|\s|>)/.test(src(`pages/${nome}.tsx`))
+      );
     expect(semFlag, "pagina com MobilePageLayout empilhando dois titulos").toEqual([]);
   });
 
