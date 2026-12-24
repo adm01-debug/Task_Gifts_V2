@@ -167,17 +167,17 @@ export default function BIDashboard() {
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div className="flex items-center gap-3">
                 <Select value={selectedPeriod} onValueChange={(valor) => setSelectedPeriod(valor as keyof typeof PERIODOS_TREND)}>
-                  <SelectTrigger className="w-full sm:w-[140px]"><Calendar className="h-4 w-4 mr-2" /><SelectValue /></SelectTrigger>
+                  <SelectTrigger className="min-w-0 flex-1 sm:w-48 sm:flex-none"><Calendar className="h-4 w-4 mr-2" /><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="3m">Últimos 3 meses</SelectItem>
                     <SelectItem value="6m">Últimos 6 meses</SelectItem>
                     <SelectItem value="12m">Últimos 12 meses</SelectItem>
                   </SelectContent>
                 </Select>
-                <Button variant="outline" size="icon" onClick={handleRefresh} aria-label="Atualizar indicadores" disabled={isRefreshing}>
+                <Button variant="outline" size="icon" onClick={handleRefresh} aria-label="Atualizar indicadores" disabled={isRefreshing} className="shrink-0">
                   <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleExport} aria-label="Exportar indicadores de BI em CSV">
+                <Button variant="outline" size="sm" onClick={handleExport} aria-label="Exportar indicadores de BI em CSV" className="shrink-0">
                   <Download className="h-4 w-4 mr-2" />Exportar
                 </Button>
               </div>
