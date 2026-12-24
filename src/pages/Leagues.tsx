@@ -178,7 +178,7 @@ const CLASSES_DOS_PERKS = [
                         <div className="space-y-3">
                           <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/40 border border-border backdrop-blur-md">
                             <span className="text-caption font-semibold uppercase tracking-wider">Bônus de XP</span>
-                            <Badge className="bg-success/10 font-bold">
+                            <Badge variant="success" className="font-bold">
                               {myLeague?.league ? `+${myLeague.league.xp_bonus_percent}%` : "—"}
                             </Badge>
                           </div>

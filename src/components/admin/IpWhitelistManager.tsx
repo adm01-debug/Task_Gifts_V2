@@ -75,7 +75,7 @@ export function IpWhitelistManager() {
     if (entry.expires_at && new Date(entry.expires_at) < new Date()) {
       return <Badge variant="destructive">Expirado</Badge>;
     }
-    return <Badge className="bg-success/10 text-success border-success/40">Ativo</Badge>;
+    return <Badge variant="success">Ativo</Badge>;
   };
 
   return (

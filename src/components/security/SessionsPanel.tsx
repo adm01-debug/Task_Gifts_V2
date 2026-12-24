@@ -232,7 +232,7 @@ export function SessionsPanel() {
                     <TableRow key={session.id}>
                       <TableCell>
                         {session.is_active ? (
-                          <Badge className="bg-success/10">Ativa</Badge>
+                          <Badge variant="success">Ativa</Badge>
                         ) : (
                           <Badge variant="secondary">Encerrada</Badge>
                         )}

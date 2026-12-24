@@ -289,7 +289,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                               {claimingStepIds.has(step.id) ? "..." : "Resgatar"}
                             </Button>
                           ) : isClaimed ? (
-                            <Badge className="bg-success/10">
+                            <Badge variant="success">
                               <Check className="w-3 h-3 mr-1" />
                               Resgatado
                             </Badge>
