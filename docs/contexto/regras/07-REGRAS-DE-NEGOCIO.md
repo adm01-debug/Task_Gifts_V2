@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c051157007` · branch `main` · 2026-12-24 09:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f52396d516` · branch `main` · 2026-12-24 10:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4197,7 +4197,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6123 testes em 614 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6125 testes em 614 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4409,6 +4409,7 @@ _nenhum item encontrado_
 | `src/test/containerUnicoA22.test.tsx` | 9 | container unico de pagina (A22) · declara a largura padrao num lugar so · renderiza o conteudo na largura padrao · aceita a largura de leitura e classes da tela … |
 | `src/test/contrasteEFrustracaoA6A15.test.tsx` | 9 | A6 contraste do texto sobre gradiente claro · nao usa texto branco sobre tinta de 10% do token warning · o selo do primeiro lugar usa texto escuro sobre o dourado · o banner de oferta relampago usa texto de primeiro plano … |
 | `src/test/errorState.test.tsx` | 9 | estado de erro unico · mostra titulo, causa e as duas saidas · sem acesso nunca se disfarca de pagina inexistente · tela quebrada e anunciada como alerta, o resto como status … |
+| `src/test/escalaTipografica.test.ts` | 9 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · nao mistura caixa-alta, italico e peso black no card da loja (etapa 110) · missao diaria em texto normal, sem caixa-alta de maquina (etapa 110) … |
 | `src/test/goalBetExposure.test.ts` | 9 | computeGoalBetExposure · sem aportes não há exposição · ignora mercados já apurados ou anulados · classifica exposição segura … |
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
 | `src/test/i18nMenu165.test.tsx` | 9 | Traducao do menu (etapa 165) · troca para en-US os rotulos de Sidebar, Painel e Loja · es-ES traduz e mantem a mesma quantidade de itens · rota sem chave no dicionario mantem o rotulo do manifesto … |
@@ -4456,7 +4457,6 @@ _nenhum item encontrado_
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
 | `src/test/cardsEconomiaEEngajamento.test.tsx` | 7 | SinalDeEngajamento · mostra pontuacao, tendencia e sugestoes do motor puro · nao renderiza lista vazia quando nao ha sugestao · SaudeDaEconomia … |
 | `src/test/celebracoesBannerDismissPersistente.test.tsx` | 7 | CelebrationsBanner - dismiss persistente · some apos o X e nao reaparece num novo mount (reload simulado) · volta a aparecer quando o registro persistido e de outro dia · CelebrationsBanner - resgate do premio … |
-| `src/test/escalaTipografica.test.ts` | 7 | escala tipografica · nao usa fontes de 8 a 11px em nenhum componente · nao mistura caixa-alta, italico e peso black no card da loja (etapa 110) · missao diaria em texto normal, sem caixa-alta de maquina (etapa 110) … |
 | `src/test/executiveService.test.ts` | 7 | executiveService · getMetrics devolve o objeto da RPC · getMetrics propaga e registra erro · getMonthlyTrends devolve a lista e tolera data null … |
 | `src/test/feedAcoes93.test.ts` | 7 | Ações do feed alcançáveis no toque e no teclado (etapa 93) · o item do feed usa as reações persistidas, não botões decorativos · comentar abre os comentários da atividade, com a contagem real · não sobrou botão de curtir com estado local que não gravava nada … |
 | `src/test/goalBetCountdown.test.ts` | 7 | computeGoalBetCountdown · ignora mercados que não estão abertos · marca como fechado quando o prazo já passou · classifica urgência por faixas … |

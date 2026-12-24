@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c05115700741a3b1b8a5a71b954322135d798de5",
+  "commit": "f52396d516a35619bfcc6915f8adb804036240dd",
   "branch": "main",
-  "data_commit": "2026-12-24T06:35:06-03:00",
+  "data_commit": "2026-12-24T07:03:03-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f52396d",
+    "data": "2026-12-24",
+    "assunto": "fix(design): rotulo pequeno deixa de gritar em peso 900 (PLANO-150 E079) (#1040)"
+   },
    {
     "sha": "c051157",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "3fa434b",
     "data": "2026-12-23",
     "assunto": "fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1012)"
-   },
-   {
-    "sha": "c388278",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E050-E051 abas do painel do gestor e selos dos logs de auditoria (#1011)"
    }
   ],
-  "arquivos_mudados_7d": 194,
+  "arquivos_mudados_7d": 210,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 108
+    "mudancas": 112
    },
    {
     "pasta": "src/components/admin",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "pasta": "src/components/navigation",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -255,11 +255,11 @@
    },
    {
     "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "tailwind.config.ts",
@@ -267,6 +267,10 @@
    },
    {
     "arquivo": "docs/pendencias/15-backend-sem-ui.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 7
    },
    {
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "src/components/admin/MensagensColaboradores.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 6
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2433,
   "arquivos_codigo": 1843,
-  "linhas_codigo": 326301,
+  "linhas_codigo": 326321,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 601,
-   "linhas": 75151
+   "linhas": 75171
   },
   "src/types": {
    "arquivos": 2,
