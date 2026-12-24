@@ -48,7 +48,7 @@ export default function Goals() {
         <div className="w-24 h-24 rounded-full bg-muted flex items-center justify-center mb-6 border border-border">
           <Target className="h-10 w-10 text-muted-foreground opacity-50" />
         </div>
-        <h3 className="text-2xl font-bold italic uppercase tracking-wide text-foreground mb-2">{emptyMessage}</h3>
+        <h3 className="text-lg font-semibold text-foreground mb-2">{emptyMessage}</h3>
         <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider mb-8 max-w-xs">
           O sistema de diretrizes táticas está vazio. Inicie um novo protocolo de objetivos para monitorar sua evolução.
         </p>
@@ -86,7 +86,7 @@ export default function Goals() {
       <PageWrapper pageName="Goals" className="container max-w-7xl px-4 pb-24 mx-auto">
         <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
         
-        <div className="space-y-10 pt-6">
+        <div className="space-y-6 pt-6">
           {/* Tactical Analytics Dashboard */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
@@ -102,15 +102,13 @@ export default function Goals() {
                 transition={{ delay: i * 0.1 }}
               >
                 <Card className="relative overflow-hidden border border-border bg-card group">
-                  <CardContent className="p-6 relative z-10">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className={cn("p-2 rounded-lg", stat.bg)}>
-                        <stat.icon className={cn("h-5 w-5", stat.color)} />
+                  <CardContent className="p-4 relative z-10">
+                    <div className="flex items-center gap-3">
+                      <div className={cn("shrink-0 rounded-lg p-2", stat.bg)}>
+                        <stat.icon className={cn("h-4 w-4", stat.color)} />
                       </div>
-                      <Shield className="h-4 w-4 text-muted-foreground group-hover:text-primary/20 transition-colors" />
-                    </div>
-                    <div className="space-y-1">
-                      <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">{stat.label}</p>                      <p className="text-3xl font-bold italic tracking-wide text-foreground">{stat.value}</p>
+                      <p className="min-w-0 flex-1 truncate text-caption text-muted-foreground">{stat.label}</p>
+                      <p className="text-metrica shrink-0 text-foreground">{stat.value}</p>
                     </div>
                   </CardContent>
                   <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-border to-transparent" />
@@ -119,19 +117,12 @@ export default function Goals() {
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6" data-tour="goals-header">
-            <div className="flex items-center gap-3">
-              <div className="p-3 rounded-2xl bg-primary shadow-[0_0_20px_rgba(var(--primary),0.3)]">
-                <Target className="h-6 w-6 text-primary-foreground" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-bold italic uppercase tracking-wide text-foreground">Centro de operações</h2>
-                <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Sistema de alinhamento estratégico</p>              </div>
-            </div>
-
+          <div className="flex justify-end" data-tour="goals-header">
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <Button data-tour="create-goal-btn" className="h-14 px-8 rounded-2xl font-semibold uppercase tracking-wider text-caption bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg transition-all hover:scale-105 active:scale-95">                  <Plus className="h-4 w-4 mr-2" /> Novo objetivo                </Button>
+                <Button data-tour="create-goal-btn" size="sm">
+                  <Plus className="mr-2 h-4 w-4" /> Novo objetivo
+                </Button>
               </DialogTrigger>
               <DialogContent size="md" className="bg-popover border-border rounded-2xl">
                 <DialogHeader className="mb-6">

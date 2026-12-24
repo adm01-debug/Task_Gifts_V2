@@ -109,20 +109,20 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                 <div className={cn("p-1.5 rounded-lg", status.bgColor)}>
                   {status.icon}
                 </div>
-                <span className={cn("text-caption font-semibold uppercase tracking-wider", status.color)}>
+                <span className={cn("text-caption font-semibold", status.color)}>
                   {status.label}
                 </span>
-                <Badge variant={priority.variant} className="ml-auto shrink-0 whitespace-nowrap rounded-sm px-2 py-0.5 text-caption font-semibold uppercase tracking-wider">
+                <Badge variant={priority.variant} className="ml-auto shrink-0 whitespace-nowrap rounded-sm px-2 py-0.5 text-caption font-semibold">
                   {priority.label}
                 </Badge>
               </div>
-              <CardTitle title={goal.title} className="text-xl font-bold uppercase text-foreground group-hover:text-primary transition-colors line-clamp-2 break-words">
+              <CardTitle title={goal.title} className="text-bloco text-foreground group-hover:text-primary transition-colors line-clamp-2 break-words">
                 {goal.title}
               </CardTitle>
             </div>
           </div>
           {goal.description && (
-            <p className="text-caption text-muted-foreground font-medium leading-relaxed mt-2 line-clamp-2 uppercase tracking-wide">
+            <p className="text-caption text-muted-foreground leading-relaxed mt-2 line-clamp-2">
               {goal.description}
             </p>
           )}
@@ -135,7 +135,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
               <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                 <Layers className="w-3 h-3" /> Sincronização
               </span>
-              <span className="text-lg font-bold italic tracking-wide text-foreground">{goal.progress_percent}%</span>
+              <span className="text-lg font-semibold text-foreground">{goal.progress_percent}%</span>
             </div>
             <div className="relative h-2 w-full bg-muted/50 rounded-full overflow-hidden">
               <motion.div 
@@ -187,7 +187,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                 </DialogTrigger>
                 <DialogContent className="bg-card border-border/60 rounded-2xl">
                   <DialogHeader>
-                    <DialogTitle className="text-2xl font-bold italic uppercase tracking-wide text-foreground">Novo Key Result</DialogTitle>
+                    <DialogTitle className="text-lg font-semibold text-foreground">Novo Key Result</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-4 pt-4">
                     <div className="space-y-2">
@@ -236,7 +236,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                         <span className="text-caption font-bold text-foreground uppercase tracking-tight group-hover/kr:text-primary transition-colors truncate">
                           {kr.title}
                         </span>
-                        <span className="text-caption font-semibold italic text-muted-foreground whitespace-nowrap">
+                        <span className="text-caption text-muted-foreground whitespace-nowrap">
                           {kr.current_value}<span className="text-caption mx-0.5 text-muted-foreground">/</span>{kr.target_value} {kr.unit}
                         </span>
                       </div>
