@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "95d2d295ae7a86f216cadafa34cdbaf7ad0dba73",
+  "commit": "ac2e0d81cb6748d7d977ffd53a30e445969c0613",
   "branch": "main",
-  "data_commit": "2026-12-24T08:56:35-03:00",
+  "data_commit": "2026-12-24T08:56:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ac2e0d8",
+    "data": "2026-12-24",
+    "assunto": "fix(design): altura de botao 40/32 px no desktop e 44 px no toque (PLANO-150 E083) (#1044)"
+   },
    {
     "sha": "95d2d29",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "c0bba29",
     "data": "2026-12-24",
     "assunto": "fix(design): icone de calendario visivel no tema escuro via color-scheme (#1021)"
-   },
-   {
-    "sha": "8adc5dc",
-    "data": "2026-12-24",
-    "assunto": "fix(design): linhas de pergunta do quiz e de atributos ganham largura no celular (#1020)"
    }
   ],
-  "arquivos_mudados_7d": 238,
+  "arquivos_mudados_7d": 247,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 139
+    "mudancas": 140
    },
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -246,15 +246,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "tailwind.config.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/estado/08-migrations.md",
     "mudancas": 10
    },
    {
     "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "tailwind.config.ts",
     "mudancas": 10
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2433,
-  "arquivos_codigo": 1843,
-  "linhas_codigo": 326268,
+  "arquivos_total": 2434,
+  "arquivos_codigo": 1844,
+  "linhas_codigo": 326334,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 631,
+  "testes": 632,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 601,
-   "linhas": 75205
+   "arquivos": 602,
+   "linhas": 75266
   },
   "src/types": {
    "arquivos": 2,
@@ -452,7 +452,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 330
+   "linhas": 335
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,

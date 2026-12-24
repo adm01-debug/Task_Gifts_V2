@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95d2d295ae7a86f216cadafa34cdbaf7ad0dba73",
+  "sha": "ac2e0d81cb6748d7d977ffd53a30e445969c0613",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 11:59 UTC",
-  "files_total": 2448,
-  "code_files": 2288,
-  "code_lines": 388030
+  "generated_at": "2026-12-24 12:03 UTC",
+  "files_total": 2449,
+  "code_files": 2289,
+  "code_lines": 388096
  },
  "version": "1.3.2",
- "facts_hash": "dbd3b84ad17c254a",
+ "facts_hash": "5b391baaba1a305b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 944,
+   ".ts": 945,
    ".tsx": 869,
    ".sql": 439,
    ".mjs": 28,
@@ -61966,7 +61966,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 826,
+   "lines": 831,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -63439,8 +63439,8 @@
   },
   {
    "module": "src/test",
-   "files": 601,
-   "lines": 75205,
+   "files": 602,
+   "lines": 75266,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63508,6 +63508,7 @@
     "src/test/aiCourseBuilderHistorico.test.tsx",
     "src/test/aiCourseBuilderService.test.ts",
     "src/test/altoContrastePorTokens.test.ts",
+    "src/test/alturaBotoes83.test.ts",
     "src/test/animacoesDeterministicas261214.test.tsx",
     "src/test/announcementsService.test.ts",
     "src/test/anuncioDeRotaEFoco.test.tsx",
@@ -63569,8 +63570,7 @@
     "src/test/bossHistory.simulation.test.ts",
     "src/test/bossHistoryExport.simulation.test.ts",
     "src/test/bossHistoryTrend.simulation.test.ts",
-    "src/test/bossLeaderboard.simulation.test.ts",
-    "src/test/bossReport.edgecases.test.ts"
+    "src/test/bossLeaderboard.simulation.test.ts"
    ]
   },
   {
@@ -101724,6 +101724,30 @@
    {
     "file": "src/test/altoContrastePorTokens.test.ts",
     "name": "texto principal, apoio e controles passam de 7:1 no tema %s"
+   },
+   {
+    "file": "src/test/alturaBotoes83.test.ts",
+    "name": "E083: altura do botao por tipo de ponteiro"
+   },
+   {
+    "file": "src/test/alturaBotoes83.test.ts",
+    "name": "desktop: padrao 40 px e sm 32 px"
+   },
+   {
+    "file": "src/test/alturaBotoes83.test.ts",
+    "name": "icones: 40 px no padrao e 32 px nos pequenos"
+   },
+   {
+    "file": "src/test/alturaBotoes83.test.ts",
+    "name": "toque: todo tamanho sobe para 44 px"
+   },
+   {
+    "file": "src/test/alturaBotoes83.test.ts",
+    "name": "o piso de 44 px saiu do desktop"
+   },
+   {
+    "file": "src/test/alturaBotoes83.test.ts",
+    "name": "a variante pointer-coarse existe no Tailwind e vira media de ponteiro"
    },
    {
     "file": "src/test/animacoesDeterministicas261214.test.tsx",
@@ -162175,7 +162199,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 330
+   "lines": 335
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -194901,7 +194925,7 @@
   },
   "src/test/acoesRapidas.test.tsx": {
    "path": "src/test/acoesRapidas.test.tsx",
-   "lines": 69,
+   "lines": 72,
    "is_test": true,
    "tests": [
     "Ações rápidas do dashboard (etapa 97)",
@@ -195113,6 +195137,19 @@
     "alto contraste por tokens (etapa 105)",
     "não usa filter nem !important em bordas",
     "texto principal, apoio e controles passam de 7:1 no tema %s"
+   ]
+  },
+  "src/test/alturaBotoes83.test.ts": {
+   "path": "src/test/alturaBotoes83.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "E083: altura do botao por tipo de ponteiro",
+    "desktop: padrao 40 px e sm 32 px",
+    "icones: 40 px no padrao e 32 px nos pequenos",
+    "toque: todo tamanho sobe para 44 px",
+    "o piso de 44 px saiu do desktop",
+    "a variante pointer-coarse existe no Tailwind e vira media de ponteiro"
    ]
   },
   "src/test/animacoesDeterministicas261214.test.tsx": {
@@ -201035,7 +201072,7 @@
   },
   "src/test/notificacoesLidasNoToque.test.tsx": {
    "path": "src/test/notificacoesLidasNoToque.test.tsx",
-   "lines": 104,
+   "lines": 106,
    "is_test": true,
    "tests": [
     "Central de notificações: lida/não lida sem depender de cor",
@@ -214377,10 +214414,31 @@
   }
  },
  "git": {
-  "sha": "95d2d295ae7a86f216cadafa34cdbaf7ad0dba73",
+  "sha": "ac2e0d81cb6748d7d977ffd53a30e445969c0613",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ac2e0d8",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): altura de botao 40/32 px no desktop e 44 px no toque (PLANO-150 E083) (#1044)",
+    "files": [
+     "src/components/NotificationCenter.tsx",
+     "src/components/auction/AuctionAdminForm.tsx",
+     "src/components/auction/AuctionCard.tsx",
+     "src/components/cards/PackList.tsx",
+     "src/components/luckywheel/LuckyWheelAuditTrail.tsx",
+     "src/components/ui/button.tsx",
+     "src/pages/DailyWagerPage.tsx",
+     "src/pages/MemoryDeckAdminPage.tsx",
+     "src/pages/SequenceProcedureAdminPage.tsx",
+     "src/test/acoesRapidas.test.tsx",
+     "src/test/alturaBotoes83.test.ts",
+     "src/test/notificacoesLidasNoToque.test.tsx",
+     "tailwind.config.ts"
+    ]
+   },
    {
     "sha": "95d2d29",
     "date": "2026-12-24",
@@ -214876,21 +214934,12 @@
      "src/components/security/SecurityOverviewTab.tsx",
      "src/pages/SecurityDashboard.tsx"
     ]
-   },
-   {
-    "sha": "3fa434b",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1012)",
-    "files": [
-     "src/pages/ExecutiveDashboard.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "tailwind.config.ts",
-    8
+    9
    ],
    [
     "src/index.css",
@@ -214941,6 +214990,10 @@
     5
    ],
    [
+    "src/components/NotificationCenter.tsx",
+    4
+   ],
+   [
     "src/components/ui/card.tsx",
     4
    ],
@@ -214962,10 +215015,6 @@
    ],
    [
     "src/components/onboarding/OnboardingWidget.tsx",
-    4
-   ],
-   [
-    "src/components/sidebar/SidebarUserStats.tsx",
     4
    ]
   ]
