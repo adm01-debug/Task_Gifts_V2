@@ -152,10 +152,10 @@ const Attendance = () => {
           <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
             <CardHeader><CardTitle className="flex items-center gap-2"><Flame className="w-5 h-5 text-streak" />Streak de pontualidade</CardTitle></CardHeader>
             <CardContent>
-              <div className="grid grid-cols-3 gap-4 text-center">
-                <div><motion.p className="text-4xl font-bold text-streak" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.1 }}>{streak?.current_streak || 0}</motion.p><p className="text-sm text-muted-foreground">Atual</p></div>
-                <div><motion.p className="text-4xl font-bold text-primary" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.2 }}>{streak?.best_streak || 0}</motion.p><p className="text-sm text-muted-foreground">Recorde</p></div>
-                <div><motion.p className="text-4xl font-bold text-success" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.3 }}>{streak?.total_punctual_days || 0}</motion.p><p className="text-sm text-muted-foreground">Total pontuais</p></div>
+              <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="min-w-0"><motion.p className="text-metrica font-bold text-streak tabular-nums" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.1 }}>{streak?.current_streak || 0}</motion.p><p className="text-sm text-muted-foreground">Atual</p></div>
+                <div className="min-w-0"><motion.p className="text-metrica font-bold text-primary tabular-nums" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.2 }}>{streak?.best_streak || 0}</motion.p><p className="text-sm text-muted-foreground">Recorde</p></div>
+                <div className="min-w-0"><motion.p className="text-metrica font-bold text-success tabular-nums" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.3 }}>{streak?.total_punctual_days || 0}</motion.p><p className="text-sm text-muted-foreground">Total pontuais</p></div>
               </div>
               {settings && streak && (
                 <div className="mt-4 pt-4 border-t border-border">
