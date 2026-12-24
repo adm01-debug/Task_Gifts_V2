@@ -52,7 +52,7 @@ export function GlobalMessageProvider({ children }: { children: ReactNode }) {
   return (
     <GlobalMessageContext.Provider value={valorDoContexto}>
       {children}
-      <div className="fixed bottom-4 right-4 z-toast flex flex-col gap-2 w-full max-w-sm pointer-events-none">
+      <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 w-full max-w-sm pointer-events-none">
         <AnimatePresence>
           {messages.map((msg) => (
             <motion.div

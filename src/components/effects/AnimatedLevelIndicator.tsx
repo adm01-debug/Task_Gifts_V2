@@ -148,7 +148,7 @@ export const AnimatedLevelIndicator = ({ level, className = "", playSound = fals
 
         {/* Level number */}
         <motion.span
-          className="relative z-10 text-sm font-black text-white drop-shadow-lg"
+          className="relative z-10 text-sm font-semibold text-white drop-shadow-lg"
           style={{ textShadow: "0 2px 4px rgba(0,0,0,0.3)" }}
           animate={{
             scale: [1, 1.1, 1],

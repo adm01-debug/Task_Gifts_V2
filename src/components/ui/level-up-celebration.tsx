@@ -35,8 +35,7 @@ export function LevelUpCelebration({
     const count = 200;
     const defaults = {
       origin: { y: 0.7 },
-      // E076: o confete e um aviso, nao um modal - mesma camada dos avisos.
-      zIndex: 60,
+      zIndex: 9999,
     };
 
     function fire(particleRatio: number, opts: confetti.Options) {

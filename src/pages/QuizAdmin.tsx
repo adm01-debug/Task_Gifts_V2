@@ -36,9 +36,9 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { PageContainer } from "@/components/navigation/PageContainer";
 
 const difficultyConfig = {
-  easy: { label: 'Fácil', color: 'bg-success/10 text-success' },
-  medium: { label: 'Médio', color: 'bg-warning/10 text-warning-strong' },
-  hard: { label: 'Difícil', color: 'bg-destructive/10 text-destructive' },
+  easy: { label: 'Fácil', variant: 'success' as const },
+  medium: { label: 'Médio', variant: 'warning' as const },
+  hard: { label: 'Difícil', variant: 'danger' as const },
 };
 
 const quizTypeConfig = {
@@ -147,9 +147,8 @@ function QuizAdminContent() {
             <motion.div key={q.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ delay: index * 0.03 }}>
               <Card className={`transition-all ${!q.is_active ? 'opacity-60' : ''}`}><CardContent className="p-4"><div className="flex flex-wrap items-start gap-3 sm:flex-nowrap sm:gap-4">
                 <div className={`p-2 rounded-lg bg-muted ${typeColor}`}><TypeIcon className="w-5 h-5" /></div>
-                <div className="min-w-0 flex-1 basis-[calc(100%-4rem)] sm:basis-0"><p className="font-medium line-clamp-2">{q.question}</p><div className="flex flex-wrap items-center gap-2 mt-2"><Badge variant="outline" className="text-xs">{quizTypeConfig[q.quiz_type as keyof typeof quizTypeConfig]?.label || q.quiz_type}</Badge><Badge className={`text-xs ${diffConfig?.color || ''}`}>{diffConfig?.label || q.difficulty}</Badge><Badge variant="secondary" className="text-xs">{q.points} pts</Badge>{q.category && <Badge variant="outline" className="text-xs">{q.category}</Badge>}<div className="ml-auto"><QuestionStatsInline questionId={q.id} /></div></div></div>
-                <div className="ml-auto flex shrink-0 items-center gap-1">
-                  <Button variant="ghost" size="icon" onClick={() => handleToggleActive(q.id, q.is_active)} aria-label={q.is_active ? 'Desativar' : 'Ativar'}>{q.is_active ? <Eye className="w-4 h-4 text-success" /> : <EyeOff className="w-4 h-4 text-muted-foreground" />}</Button>
+                <div className="min-w-0 flex-1 basis-[calc(100%-4rem)] sm:basis-0"><p className="font-medium line-clamp-2">{q.question}</p><div className="flex flex-wrap items-center gap-2 mt-2"><Badge variant="outline" className="text-xs">{quizTypeConfig[q.quiz_type as keyof typeof quizTypeConfig]?.label || q.quiz_type}</Badge><Badge variant={diffConfig?.variant ?? "neutral"} className="text-xs">{diffConfig?.label || q.difficulty}</Badge><Badge variant="secondary" className="text-xs">{q.points} pts</Badge>{q.category && <Badge variant="outline" className="text-xs">{q.category}</Badge>}<div className="ml-auto"><QuestionStatsInline questionId={q.id} /></div></div></div>
+                <div className="ml-auto flex shrink-0 items-center gap-1">                  <Button variant="ghost" size="icon" onClick={() => handleToggleActive(q.id, q.is_active)} aria-label={q.is_active ? 'Desativar' : 'Ativar'}>{q.is_active ? <Eye className="w-4 h-4 text-success" /> : <EyeOff className="w-4 h-4 text-muted-foreground" />}</Button>
                   <Button variant="ghost" size="icon" onClick={() => handleOpenEdit(q.id)} aria-label="Editar"><Edit2 className="w-4 h-4" /></Button>
                   <Button variant="ghost" size="icon" onClick={() => setDeleteId(q.id)} aria-label="Excluir"><Trash2 className="w-4 h-4 text-destructive" /></Button>
                 </div>

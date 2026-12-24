@@ -329,7 +329,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'bg-black/40|text-6xl|opacity-40|animate-bounce' src/components/SeasonalEventBanner.tsx` retorna 0 linhas; em 375 o título aparece e a faixa tem no máximo 160 px; contraste de 4,5 ou mais nos dois temas.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E020 — Corrigir o ranking por departamento sobreposto na home
 
@@ -385,7 +385,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'text-4xl font-black|<Animated(Level|Fire|Coins)Indicator' src/components/StatsGrid.tsx` retorna 0 linhas; em 375 com 123.456.789 o valor não passa do card, os 2 cards de cada linha têm a mesma altura e nenhum selo é coberto.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E024 — Ajustar os blocos em dupla da home (missões e metas)
 
@@ -399,7 +399,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'className="grid md:grid-cols-2|Metas & oKRs' src/components/dashboard/DashboardLeftColumn.tsx src/components/GoalsWidget.tsx` retorna 0 linhas; em 375 nenhum card passa da tela; em 1366 o nome Campanha de Natal aparece inteiro e Metas ocupa a linha toda quando está só.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E025 — Corrigir o botão espremido do bloco de avatar no celular
 
@@ -413,7 +413,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'Customizar arsenal|px-6 py-3 rounded-2xl bg-primary' src/components/ProfileAvatarSection.tsx` retorna 0 linhas; em 375 o texto fica inteiro dentro do botão, em 1 linha.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E026 — Tornar legível a janela "Nova meta" no tema claro
 
@@ -441,7 +441,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -N 'tracking-tighter truncate|<div className="grid grid-cols-2 gap-4">' src/components/goals/GoalCard.tsx | wc -l` retorna 0 (hoje: 3); em 375 e 1366 px nenhum texto do prêmio ultrapassa a borda do quadro
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E028 — Reorganizar o card de oferta relâmpago no celular
 
@@ -455,7 +455,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -c 'shrink-0 flex items-center"' src/components/FlashSalesBanner.tsx` retorna 0; em 375 px nenhum texto do card fica atrás do botão e o nome aparece em até 2 linhas.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E029 — Dar contraste aos selos de desconto, estoque e raridade da loja
 
@@ -469,7 +469,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -hcE 'bg-destructive/10 text-white|bg-on-media/70|bg-warning/10 text-black' src/components/FlashSalesBanner.tsx src/components/shop/RewardCard.tsx | paste -sd+ | bc` retorna 0; os selos têm contraste ≥ 4,5:1 nos dois temas.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E030 — Impedir que quiz e pergunta do dia passem da largura do celular
 
@@ -483,7 +483,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -hcE 'grid lg:grid-cols-3|"grid gap-6 lg:grid-cols-3' src/pages/DailyQuiz.tsx src/pages/DailyWagerPage.tsx | paste -sd+ | bc` retorna 0; em 375 px a página não tem rolagem lateral com dado normal nem extremo.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E031 — Separar os rótulos dos prêmios na roleta
 
@@ -497,7 +497,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -c 'rotate(${start + sliceAngle / 2}' src/components/luckywheel/LuckyWheel.tsx` retorna 0; com 12 prêmios nenhum rótulo cruza a linha da fatia, em 375 e 1366 px.
 * Impacto: A · Esforço: M · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E032 — Escrever "Raspe aqui" na superfície da raspadinha
 
@@ -511,7 +511,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -c 'fillText' src/components/scratchcard/ScratchSurface.tsx | grep -c '^0$'` retorna 0; em 375, 1366 e no escuro cada carta não raspada mostra "Raspe aqui" com contraste ≥ 4,5:1.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E033 — Tornar legível a carta Épica do álbum
 
@@ -525,7 +525,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -cE 'opacity-(70|80)|text-accent-foreground' src/components/cards/CardTile.tsx` retorna 0; código e raridade com contraste ≥ 4,5:1 nas 4 raridades, nos dois temas.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E034 — Conter as palavras nas casas do bingo no celular
 
@@ -539,7 +539,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -c 'text-caption">Livre</Badge>' src/pages/BingoPage.tsx` retorna 0; em 375 px nenhum texto passa da borda da casa, com dado normal e extremo.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E035 — Impedir que textos longos dos duelos saiam do card e corrigir o contraste
 
@@ -553,7 +553,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -cE '"flex-1 text-center"|flex-1 bg-success|from-accent to-secondary' src/components/duels/DuelCard.tsx` retorna 0; com nome de 60 letras os dois lados ficam inteiros em 375 e 1366 px; "Aceitar" ≥ 4,5:1 no escuro.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E036 — Corrigir cortes e sobreposição no detalhe do evento
 
@@ -567,7 +567,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -c 'isClaimed && "opacity-60"' src/pages/SeasonalEventDetail.tsx` retorna 0; em 375 px nenhum selo cobre texto e com título longo a página não corta nada em 1366 px.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E037 — Organizar o conteúdo das casas do tabuleiro
 
@@ -581,7 +581,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -cE 'opacity-(70|80)|text-accent-foreground' src/components/board/BoardPath.tsx` retorna 0; em 375 px nenhum prêmio passa da borda da casa; textos ≥ 4,5:1 nos dois temas.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E038 — Impedir que o detalhe da trilha saia da tela no celular
 
@@ -595,7 +595,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -N 'className="(grid lg:grid-cols-12 gap-10|lg:col-span-[48] space-y-8|grid gap-4)"' src/pages/TrailDetail.tsx | wc -l` retorna 0 (hoje: 5); em 375 px, `document.documentElement.scrollWidth` = 375 e nenhum número do card cortado
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E039 — Mostrar o placar e a escada de divisões inteiros no celular em Ligas
 
@@ -609,7 +609,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -N 'ScrollArea className="h-\[280px\] px-3"|items-center justify-between px-4 py-6 relative' src/components/LeagueCard.tsx | wc -l` retorna 0 (hoje: 3); em 375 px o XP de cada linha aparece inteiro e nenhum ícone de divisão encosta em outro
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E040 — Corrigir textos apagados e selo invisível em Ligas no tema claro
 
@@ -623,7 +623,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -oN 'bg-black/20|text-primary/(40|60|70)|text-muted-foreground opacity-50|(bg|border|ring)-white/[0-9]+' src/components/LeagueCard.tsx src/pages/Leagues.tsx | wc -l` retorna 0 (hoje: 21); no claro, posição, nome e XP do placar com 4,5:1 ou mais
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E041 — Acomodar a barra de filtros de Trilhas sem cobrir o mapa de carreira
 
@@ -637,7 +637,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -N 'flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4|className="grid gap-6 sm:grid-cols-2"' src/pages/LearningTrails.tsx | wc -l` retorna 0 (hoje: 2); em 1366 e 1920 px nenhum botão ultrapassa a borda da barra
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E042 — Recolocar na tela a seta do calendário e os números da sequência do ponto no celular
 
@@ -651,7 +651,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -oN 'min-w-\[140px\]|text-4xl' src/components/AttendanceCalendar.tsx src/pages/Attendance.tsx | wc -l` retorna 0 (hoje: 4); em 375 px a seta "Próximo mês" aparece inteira e é clicável
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E043 — Conter textos longos em Minhas missões, PDI, Mentoria, Clima e Feedback
 
@@ -665,7 +665,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -N '^          <div className="flex items-start gap-3">|<p className="text-sm text-muted-foreground">\{mission.description\}|<CardDescription>\{survey.description\}|mt-1">\{cycle.description\}|<Badge variant="secondary">\{template.category\}' src/pages/MinhasMissoes.tsx src/pages/Pdi.tsx src/pages/Mentoria.tsx src/pages/ClimateSurveys.tsx src/pages/Feedback.tsx | wc -l` retorna 0 (hoje: 5); com conteúdo extremo, sem rolagem lateral em 375 e 1366 px nas 5 telas
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E044 — Fazer gráficos e números de Estatísticas caberem no card
 
@@ -679,7 +679,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'className="h-64">$' src/pages/PersonalStats.tsx src/components/stats/PersonalStatsCharts.tsx | rg ChartContainer` retorna 0 linhas; em 1366 o gráfico mede a largura interna do card (cerca de 1102 px) e em 375 nada passa da borda, inclusive com 123.456.789.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E045 — Corrigir os textos com código \u00e3 que aparecem crus na criação de missão
 
@@ -693,7 +693,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'Quest n\\u00e3o encontrada<|que voc\\u00ea digitou' src/pages/QuestBuilder.tsx` deve sair vazio (hoje devolve 2 linhas)
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E046 — Recuperar as letras perdidas no leitor de módulo da trilha
 
@@ -707,7 +707,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'm\?dulo|M\?dulo|conclu\?do|Pr\?ximo|\? nota|j\? marcadas|dispon\?vel|Voltar a trilha|voltar a trilha|XP bonus' src/components/lms/ModuleViewer.tsx` deve sair vazio (hoje devolve 10 linhas)
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E047 — Corrigir o recibo do resgate na Loja
 
@@ -721,7 +721,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n '\? protocolo|Aguardando aprovacao|Proximo passo|RECOMPENSA_N' src/pages/Shop.tsx src/components/shop/PurchaseHistory.tsx` deve sair vazio (hoje devolve 4 linhas)
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E048 — Dar coluna mínima às grades que estouram a tela no celular
 
@@ -735,7 +735,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'className="grid (md:grid-cols-2 lg:grid-cols-3 gap-3|gap-3 md:grid-cols-2|lg:grid-cols-2 gap-6|gap-6 lg:grid-cols-\[minmax)' src/pages/AdminPanel.tsx src/pages/CompetenciasAdmin.tsx src/pages/RealTimeAnalytics.tsx src/pages/ClimateSurveyAdmin.tsx | wc -l` retorna 0; em 375 px, com nome de 80 letras, nenhum cartão dessas telas passa da borda.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E049 — Limitar a lista de nomes do alerta “Atenção necessária” no painel do gestor
 
@@ -749,7 +749,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n '\{atRiskMembers\.map\(member => <Badge' src/components/manager/ManagerComponents.tsx | wc -l` retorna 0; com 115 pessoas em risco o alerta tem no máximo 160 px em 1366 e 260 px em 375.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E050 — Mostrar as abas escondidas do painel do gestor no celular
 
@@ -763,7 +763,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'TabsList className="[^"]*flex-wrap' src/pages/ManagerDashboard.tsx | wc -l` retorna 0; em 375 px as 10 abas ficam numa linha só e são alcançadas com rolagem horizontal.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E051 — Corrigir os selos de ação apagados nos logs de auditoria
 
@@ -777,7 +777,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'bg-(secondary|accent)/20 text-(secondary|accent)-foreground' src/components/audit/AuditTable.tsx | wc -l` retorna 0; todos os selos da coluna Ação com contraste ≥ 4,5:1 nos dois temas.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E052 — Corrigir o cabeçalho e as abas do dashboard executivo no celular
 
@@ -791,7 +791,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'hidden sm:inline|className="flex items-center justify-between"' src/pages/ExecutiveDashboard.tsx | wc -l` retorna 0; em 375 px a data aparece inteira e as abas têm nome visível.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E053 — Alargar os seletores de período e soltar o botão Exportar nos painéis
 
@@ -805,7 +805,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'SelectTrigger className="(w-36|w-\[140px\]|w-full sm:w-\[140px\])"' src/pages/BIDashboard.tsx src/pages/EngagementReports.tsx src/components/analytics/FlowFunnelCard.tsx | wc -l` retorna 0; “Últimos 12 meses” e “Últimos 30 dias” aparecem inteiros em 375, 1366 e 1920.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E054 — Corrigir contadores e cabeçalho da Central de segurança
 
@@ -975,7 +975,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: teste de contraste por token (padrão de `src/test/altoContrastePorTokens.test.ts`): `--primary-text` sobre `--card` e `--muted` ≥ 4,5 nos dois temas
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E066 — Clarear o vermelho de erro quando ele é texto no tema escuro
 
@@ -989,7 +989,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: teste de contraste: `--destructive-text` sobre `--card` e `--muted` ≥ 4,5 nos dois temas
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E067 — Clarear o azul secundário quando ele é texto no tema escuro
 
@@ -1003,7 +1003,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: teste de contraste: `--secondary-text` sobre `--card` e `--muted` ≥ 4,5 nos dois temas
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E068 — Escurecer o verde de sucesso no tema claro
 
@@ -1017,7 +1017,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: teste de contraste: `--success` sobre `--card`, `--muted` e `success/10` ≥ 4,5 no tema claro
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E069 — Declarar as cores de XP, moedas e sequência
 
@@ -1031,7 +1031,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em `/`, `getComputedStyle(document.querySelector(".xp-bar")).backgroundImage` é diferente de `none`
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E070 — Declarar as cores de prata e bronze do ranking
 
@@ -1045,7 +1045,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `for v in silver silver-foreground bronze bronze-foreground; do grep -q "^ *--$v:" src/index.css || echo $v; done | wc -l` retorna 0
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E071 — Declarar as cores do menu lateral e do cartão elevado
 
@@ -1059,7 +1059,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em `/`, `getComputedStyle(document.querySelector("#main-nav")).backgroundColor` tem opacidade 1
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E072 — Criar a cor semântica de informação
 
@@ -1073,7 +1073,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em /audit o selo "user_login" tem cor de fundo diferente de transparente
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: E067
-* Status: [ ]
+* Status: [x]
 
 ### E073 — Criar a largura "larga" e a margem lateral padrão da página
 

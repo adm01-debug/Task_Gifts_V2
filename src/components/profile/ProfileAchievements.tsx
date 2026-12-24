@@ -49,7 +49,7 @@ export function ProfileAchievements() {
       >
         <div className="flex items-center justify-between">
           <div className="flex flex-col">
-            <h3 className="text-xl font-black italic flex items-center gap-2 uppercase tracking-tight">
+            <h3 className="text-xl font-bold italic flex items-center gap-2 uppercase tracking-tight">
               <Trophy className="w-6 h-6 text-warning-strong drop-shadow-glow-sm" />
               Arsenal de conquistas
             </h3>
@@ -57,14 +57,14 @@ export function ProfileAchievements() {
           </div>
           <div className="flex flex-col items-end">
             <div className="flex items-baseline gap-1">
-              <span className="text-3xl font-black italic text-primary">{userAchievements.length}</span>
+              <span className="text-3xl font-bold italic text-primary">{userAchievements.length}</span>
               <span className="text-sm font-bold text-muted-foreground">/ {allAchievements.length}</span>
             </div>
-            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">Operações concluídas</span>
+            <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">Operações concluídas</span>
           </div>
         </div>
   
-        <div className="bg-card/30 backdrop-blur-xl rounded-[2rem] p-8 border border-white/5 shadow-lg relative overflow-hidden group">
+        <div className="bg-card/30 backdrop-blur-xl rounded-3xl p-8 border border-white/5 shadow-lg relative overflow-hidden group">
           {/* Background Decoration */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32 group-hover:bg-primary/10 transition-colors duration-700" />
           
@@ -83,7 +83,7 @@ export function ProfileAchievements() {
               <div className="w-20 h-20 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-6 opacity-20">
                 <Shield className="w-10 h-10 text-muted-foreground" />
               </div>
-              <p className="font-black italic uppercase tracking-tighter text-muted-foreground">Nenhuma inteligência de conquista disponível</p>
+              <p className="font-bold italic uppercase tracking-tighter text-muted-foreground">Nenhuma inteligência de conquista disponível</p>
             </div>
           ) : (
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6">
@@ -115,7 +115,7 @@ export function ProfileAchievements() {
                         {/* Rarity Tag (only for elite items) */}
                         {isUnlocked && (rarity === 'epic' || rarity === 'legendary') && (
                           <div className={cn(
-                            "absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-caption font-black uppercase tracking-tighter z-10 whitespace-nowrap",
+                            "absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-caption font-semibold uppercase tracking-tighter z-10 whitespace-nowrap",
                             rarity === 'legendary' ? "bg-warning/10 text-warning-strong" : "bg-purple-500 text-purple-950"
                           )}>
                             {config.label}
@@ -148,9 +148,9 @@ export function ProfileAchievements() {
                     <TooltipContent side="top" className="bg-black/90 border-white/10 backdrop-blur-xl p-3 max-w-[200px] rounded-xl">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-black italic uppercase text-primary">{achievement.name}</span>
+                          <span className="text-sm font-semibold italic uppercase text-primary">{achievement.name}</span>
                           <span className={cn(
-                            "text-caption px-1.5 py-0.5 rounded font-black uppercase",
+                            "text-caption px-1.5 py-0.5 rounded font-semibold uppercase",
                             rarity === 'legendary' ? "bg-warning/10 text-warning-strong" : 
                             rarity === 'epic' ? "bg-purple-500/20 text-purple-500" : "bg-muted text-muted-foreground"
                           )}>
@@ -163,11 +163,11 @@ export function ProfileAchievements() {
                         {achievement.xp_reward && (
                           <div className="pt-1 flex items-center gap-1">
                             <Zap className="w-3 h-3 text-success" />
-                            <span className="text-caption font-black text-success">+{achievement.xp_reward} XP</span>
+                            <span className="text-caption font-semibold text-success">+{achievement.xp_reward} XP</span>
                           </div>
                         )}
                         {!isUnlocked && (
-                          <div className="pt-2 flex items-center gap-1.5 text-caption font-black uppercase text-warning-strong/60">
+                          <div className="pt-2 flex items-center gap-1.5 text-caption font-semibold uppercase text-warning-strong/60">
                             <Shield className="w-3 h-3" />
                             Bloqueado: nível de Acesso Requerido
                           </div>
@@ -185,7 +185,7 @@ export function ProfileAchievements() {
           whileHover={{ scale: 1.02, x: 5 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => navigate("/conquistas")}
-          className="w-full py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 text-caption font-black uppercase tracking-[0.3em] flex items-center justify-center gap-3 text-muted-foreground hover:text-primary group"
+          className="w-full py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 text-caption font-semibold uppercase tracking-[0.3em] flex items-center justify-center gap-3 text-muted-foreground hover:text-primary group"
         >
           Acessar arsenal completo 
           <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

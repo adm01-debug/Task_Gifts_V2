@@ -124,7 +124,7 @@ const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
       // saiam da tela e o formulario "nao tinha" botao. `env(safe-area-inset-bottom)`
       // cobre o indicador de gesto do aparelho. Sem margem negativa: o corpo rola
       // na vertical, e margem negativa na horizontal criaria rolagem lateral.
-      "sticky bottom-0 z-raised mt-4 flex flex-col-reverse gap-2 border-t bg-background pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end",
+      "sticky bottom-0 z-[1] mt-4 flex flex-col-reverse gap-2 border-t bg-background pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end",
       className,
     )}
     {...props}

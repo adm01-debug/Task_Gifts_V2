@@ -185,20 +185,20 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <Badge className={cn(
-                        "text-caption font-black tracking-[0.2em] uppercase py-0.5 px-2 rounded-sm border-none shadow-sm",
+                        "text-caption font-semibold tracking-[0.2em] uppercase py-0.5 px-2 rounded-sm border-none shadow-sm",
                         isUnlocked ? "bg-muted text-foreground" : "bg-slate-800 text-muted-foreground"
                       )}>
                         ID: {achievement.id.slice(0, 8)}
                       </Badge>
                       <Badge variant="outline" className={cn(
-                        "text-caption font-black tracking-widest uppercase py-0.5 px-2 border",
+                        "text-caption font-semibold tracking-widest uppercase py-0.5 px-2 border",
                         config.color, config.borderColor, config.bgColor
                       )}>
                         {config.label}
                       </Badge>
                     </div>
                     
-                    <h4 className="text-lg font-black italic uppercase tracking-tighter text-foreground mb-1 group-hover:text-primary transition-colors flex items-center gap-2">
+                    <h4 className="text-lg font-bold italic uppercase tracking-tighter text-foreground mb-1 group-hover:text-primary transition-colors flex items-center gap-2">
                       {achievement.name}
                       {isUnlocked && <Award className="w-4 h-4 text-primary" />}
                     </h4>
@@ -212,13 +212,13 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
                         <div className="w-5 h-5 rounded bg-primary/20 flex items-center justify-center border border-primary/30">
                           <Zap className="w-3 h-3 text-primary fill-primary" />
                         </div>
-                        <span className="text-caption font-black text-foreground">+{achievement.xp_reward} <span className="text-muted-foreground">XP</span></span>
+                        <span className="text-caption font-semibold text-foreground">+{achievement.xp_reward} <span className="text-muted-foreground">XP</span></span>
                       </div>
                       <div className="flex items-center gap-2">
                         <div className="w-5 h-5 rounded bg-warning/10 flex items-center justify-center border border-warning/40">
                           <Star className="w-3 h-3 text-warning-strong fill-warning" />
                         </div>
-                        <span className="text-caption font-black text-foreground">+{achievement.coin_reward} <span className="text-muted-foreground">TOKENS</span></span>
+                        <span className="text-caption font-semibold text-foreground">+{achievement.coin_reward} <span className="text-muted-foreground">TOKENS</span></span>
                       </div>
                     </div>
 

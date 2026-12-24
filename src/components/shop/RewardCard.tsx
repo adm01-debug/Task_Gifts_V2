@@ -71,21 +71,21 @@ interface RewardCardProps {
              <div className="flex flex-col gap-1">
                {reward.stock !== null && (
                  <Badge variant="secondary" className={cn(
-                   "border border-border bg-background text-xs font-black uppercase tracking-wider text-foreground px-2 py-0.5",
+                   "border border-border bg-background text-xs font-semibold uppercase tracking-wider text-foreground px-2 py-0.5",
                    reward.stock === 0 && "border-destructive/40 text-destructive"
                  )}>
                    {reward.stock > 0 ? `${reward.stock} unid.` : "Esgotado"}
                  </Badge>
                )}
                {reward.stock !== null && reward.stock <= 5 && reward.stock > 0 && (
-                 <div className="text-xs font-black text-warning-strong uppercase tracking-wide">
+                 <div className="text-xs font-semibold text-warning-strong uppercase tracking-wide">
                    Estoque crítico
                  </div>
                )}
              </div>
  
              <Badge className={cn(
-               "px-2 py-0.5 text-xs font-black uppercase tracking-wider border-none shadow-lg",
+               "px-2 py-0.5 text-xs font-semibold uppercase tracking-wider border-none shadow-lg",
                reward.rarity === "legendary" ? "bg-warning text-warning-foreground" : 
                reward.rarity === "epic" ? "bg-purple-600 text-on-media" : 
                reward.rarity === "rare" ? "bg-blue-600 text-on-media" : "bg-muted text-muted-foreground"
@@ -103,13 +103,13 @@ interface RewardCardProps {
                 whileHover={{ scale: 1.1 }}
                 transition={{ duration: 0.5 }}
                 className={cn(
-                  "w-24 h-24 rounded-[2rem] flex items-center justify-center text-4xl relative z-10 shadow-lg ring-2 ring-border",
+                  "w-24 h-24 rounded-3xl flex items-center justify-center text-4xl relative z-10 shadow-lg ring-2 ring-border",
                   reward.rarity === "legendary" ? "bg-gradient-to-br from-warning/10 to-warning/10" : 
                   reward.rarity === "epic" ? "bg-gradient-to-br from-purple-500 to-pink-600" : 
                   reward.rarity === "rare" ? "bg-gradient-to-br from-blue-500 to-cyan-600" : "bg-muted"
                 )}
              >
-                <div className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent pointer-events-none rounded-[2rem]" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent pointer-events-none rounded-3xl" />
                                 {reward.image_url ? (
                                   <img
                                     src={reward.image_url}
@@ -118,7 +118,7 @@ interface RewardCardProps {
                                     decoding="async"
                                     width={96}
                                     height={96}
-                                    className="absolute inset-0 w-full h-full object-cover rounded-[2rem] filter group-hover:brightness-110 transition-all"
+                                    className="absolute inset-0 w-full h-full object-cover rounded-3xl filter group-hover:brightness-110 transition-all"
                                   />
                                 ) : (
                                   <span className="drop-shadow-lg filter group-hover:brightness-110 transition-all">

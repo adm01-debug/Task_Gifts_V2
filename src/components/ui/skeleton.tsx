@@ -20,8 +20,8 @@ export const skeletonVariants = cva(
         circle: "rounded-full",
         square: "rounded-none",
         pill: "rounded-full",
-        card: "rounded-[1.25rem]",
-        module: "rounded-[2.5rem]",
+        card: "rounded-2xl",
+        module: "rounded-3xl",
       },
     },
     defaultVariants: {

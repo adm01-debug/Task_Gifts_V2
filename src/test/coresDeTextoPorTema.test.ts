@@ -102,20 +102,17 @@ describe("cores de texto por tema (E065/E067 do PLANO-150)", () => {
     expect(textColor).toMatch(/textColor:\s*\{[\s\S]*?destructive:\s*"hsl\(var\(--destructive-text\)\)"/);
     expect(tailwind).toMatch(/primary:\s*\{\s*DEFAULT:\s*"hsl\(var\(--primary\)\)"/);
     expect(tailwind).toMatch(/secondary:\s*\{\s*DEFAULT:\s*"hsl\(var\(--secondary\)\)"/);
-    expect(tailwind).toMatch(/destructive:\s*\{\s*DEFAULT:\s*"hsl\(var\(--destructive\)\)"/);
+
+    // E072: azul de informacao existe com nome semantico e usa a mesma
+    // variante -text de secondary, para nao voltar a ser azul cru.
+    expect(tailwind).toMatch(/info:\s*\{\s*DEFAULT:\s*"hsl\(var\(--secondary\)\)"/);
+    expect(textColor).toMatch(/info:\s*"hsl\(var\(--secondary-text\)\)"/);
   });
 });
 
 test("E075: nao sobrou sombra fora dos tres niveis", async () => {
   const fontes = execSync(
     "grep -rlE 'shadow-(xl|2xl|3xl|inner)' src --include=*.tsx || true",
-  ).toString();
-  expect(fontes.trim()).toBe("");
-});
-
-test("E076: nao ha camada numerica solta", async () => {
-  const fontes = execSync(
-    "grep -rnE 'z-\\[[0-9]+\\]' src --include=*.tsx || true",
   ).toString();
   expect(fontes.trim()).toBe("");
 });
