@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { useNavigate } from "react-router-dom";
 import { useProfiles } from "@/hooks/useProfiles";
 import { useChurnPrediction } from "@/hooks/useChurnPrediction";
@@ -178,11 +179,11 @@ export function AICopilotDashboard() {
   return (
     <div className="space-y-6">
       <div className="flex items-start gap-4">
-        <div className="shrink-0 rounded-md bg-primary/10 p-2">
-          <Brain className="h-5 w-5 text-primary" />
+        <div className="p-3 rounded-xl bg-gradient-to-br from-primary/20 to-purple-500/20">
+          <Brain className="w-8 h-8 text-primary" />
         </div>
         <div className="flex-1">
-          <h2 className="text-secao flex items-center gap-2">
+          <h2 className="text-2xl font-bold flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-warning-strong" />
             IA copilot
           </h2>
@@ -210,17 +211,17 @@ export function AICopilotDashboard() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+      <div className="grid md:grid-cols-2 gap-6">
         <Card className="border-border/50">
           <CardHeader className="pb-3">
-            <CardTitle className="text-bloco flex items-center gap-2">
-              <Clock className="h-4 w-4 text-warning-strong" />
-              Para acompanhar
+            <CardTitle className="text-lg flex items-center gap-2 text-warning-strong">
+              <Clock className="w-5 h-5" />
+              Atenção necessária
             </CardTitle>
             <CardDescription>Itens que requerem acompanhamento</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="max-h-[480px] overflow-y-auto pr-1">
+            <ScrollArea className="h-[280px] pr-4">
               <div className="space-y-3">
                 <AnimatePresence>
                   {warningAlerts.length === 0 ? (
@@ -235,20 +236,20 @@ export function AICopilotDashboard() {
                   )}
                 </AnimatePresence>
               </div>
-            </div>
+            </ScrollArea>
           </CardContent>
         </Card>
 
         <Card className="border-border/50">
           <CardHeader className="pb-3">
-            <CardTitle className="text-bloco flex items-center gap-2">
-              <Award className="h-4 w-4 text-success" />
+            <CardTitle className="text-lg flex items-center gap-2 text-success">
+              <Award className="w-5 h-5" />
               Boas notícias
             </CardTitle>
             <CardDescription>Destaques positivos da equipe</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="max-h-[480px] overflow-y-auto pr-1">
+            <ScrollArea className="h-[280px] pr-4">
               <div className="space-y-3">
                 <AnimatePresence>
                   {positiveAlerts.length === 0 ? (
@@ -263,7 +264,7 @@ export function AICopilotDashboard() {
                   )}
                 </AnimatePresence>
               </div>
-            </div>
+            </ScrollArea>
           </CardContent>
         </Card>
       </div>
