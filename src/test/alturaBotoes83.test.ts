@@ -11,8 +11,11 @@ const ler = (rel: string) => fs.readFileSync(path.join(RAIZ, rel), "utf8");
  */
 describe("E083: altura do botao por tipo de ponteiro", () => {
   const botao = ler("src/components/ui/button.tsx");
+  // Recorta o bloco `size` para nao casar com o `default` do bloco `variant`.
+  const inicio = botao.indexOf("size: {");
+  const bloco = botao.slice(inicio, botao.indexOf("defaultVariants", inicio));
   const tamanho = (nome: string) => {
-    const m = botao.match(new RegExp(`"?${nome}"?:\\s*"([^"]+)"`));
+    const m = bloco.match(new RegExp(`"?${nome}"?:\\s*"([^"]+)"`));
     expect(m, `tamanho ${nome} nao encontrado`).not.toBeNull();
     return m![1];
   };
