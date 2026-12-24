@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
+import { PageContainer } from "@/components/navigation/PageContainer";
 import { BossDamageSourcesCard } from "@/components/boss/BossDamageSourcesCard";
 import { BossContributorsCard } from "@/components/boss/BossContributorsCard";
 import { BossBattleAdminDialog } from "@/components/boss/BossBattleAdminDialog";
@@ -227,11 +228,7 @@ export default function BossBattlePage() {
               </Card>
             </motion.div>
 
-            <BossDamageSourcesCard
-              rules={activeBattle.damage_rules}
-              perUserCap={activeBattle.per_user_cap}
-            />
-
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
             <BossContributorsCard
               battleId={activeBattle.id}
               totalDamage={Math.max(0, activeBattle.total_hp - activeBattle.current_hp)}
@@ -266,7 +263,7 @@ export default function BossBattlePage() {
                         </div>
                         <div className="text-right">
                           <p className="font-semibold tabular-nums text-destructive">
-                            -{entry.damage.toLocaleString("pt-BR")} HP
+                            -{entry.damage.toLocaleString("pt-BR")} de vida
                           </p>
                           {entry.wasted > 0 && (
                             <p className="text-xs text-muted-foreground">
@@ -280,6 +277,12 @@ export default function BossBattlePage() {
                 )}
               </CardContent>
             </Card>
+            </div>
+
+            <BossDamageSourcesCard
+              rules={activeBattle.damage_rules}
+              perUserCap={activeBattle.per_user_cap}
+            />
           </div>
         )}
 
