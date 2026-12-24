@@ -9,6 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Activity, AlertTriangle, CheckCircle2, Timer, TrendingDown } from "lucide-react";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
 import { BackLink } from "@/components/navigation/BackLink";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 interface UnstableEndpoint {
   subscription_id: string;
@@ -64,9 +65,9 @@ export default function WebhooksExecutive() {
     : "text-destructive";
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
+    <PageContainer className="p-6 space-y-6">
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col items-start gap-1">
           <BackLink to="/admin/webhooks" />
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
@@ -222,6 +223,6 @@ export default function WebhooksExecutive() {
           )}
         </CardContent>
       </Card>
-    </div>
+    </PageContainer>
   );
 }

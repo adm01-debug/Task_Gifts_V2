@@ -31,7 +31,7 @@ import { PageContainer } from "@/components/navigation/PageContainer";
 const PODIUM = [
   "bg-gradient-to-br from-medal-ouro to-warning/10 text-warning-strong",
   "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900",
-  "bg-gradient-to-br from-warning/10 to-medal-ouro-forte text-medal-ouro-claro",
+  "bg-warning/15 text-warning-strong",
 ];
 
 const numberFormatter = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });

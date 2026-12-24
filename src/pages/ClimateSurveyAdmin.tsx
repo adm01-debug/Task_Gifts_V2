@@ -132,7 +132,7 @@ export default function ClimateSurveyAdmin() {
           </CardContent>
         </Card>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)]">
           <aside className="space-y-2" aria-label="Pesquisas de clima">
             {(surveys ?? []).map((survey) => (
               <button
@@ -140,8 +140,8 @@ export default function ClimateSurveyAdmin() {
                 type="button"
                 onClick={() => setSelectedId(survey.id)}
                 aria-current={survey.id === selected?.id}
-                className={`w-full rounded-lg border p-3 text-left transition-colors hover:bg-accent ${
-                  survey.id === selected?.id ? "border-primary bg-accent" : ""
+                className={`w-full rounded-lg border p-3 text-left transition-colors hover:bg-muted ${
+                  survey.id === selected?.id ? "border-primary bg-primary/10" : ""
                 }`}
               >
                 <span className="block truncate text-sm font-medium">{survey.title}</span>

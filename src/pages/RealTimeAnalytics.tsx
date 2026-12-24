@@ -138,7 +138,7 @@ export default function RealTimeAnalytics() {
 
            <FlowFunnelCard />
  
-           <div className="grid lg:grid-cols-2 gap-6">
+           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
              <ActivityByTypeCard activityByType={activityByType} />
              <MostActiveUsersCard users={mostActiveUsers} />
            </div>
