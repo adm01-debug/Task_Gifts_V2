@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1418c66da61a2ae241c3c82e9d56f8f6e593602e",
+  "commit": "9671a7ec44007150cc1a473f189f2b4507640d0d",
   "branch": "main",
-  "data_commit": "2026-12-24T01:31:33-03:00",
+  "data_commit": "2026-12-24T02:22:57-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9671a7e",
+    "data": "2026-12-24",
+    "assunto": "fix(design): laranja e azul como texto passam a ter variante por tema (E065/E067) (#1026)"
+   },
    {
     "sha": "1418c66",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "5fa1802",
     "data": "2026-12-23",
     "assunto": "fix(design): E029 - contraste dos selos de desconto, estoque e raridade (#992)"
-   },
-   {
-    "sha": "3388019",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E034 palavras das casas do bingo contidas no celular (#997)"
    }
   ],
-  "arquivos_mudados_7d": 175,
+  "arquivos_mudados_7d": 176,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2432,
-  "arquivos_codigo": 1842,
-  "linhas_codigo": 326102,
+  "arquivos_total": 2433,
+  "arquivos_codigo": 1843,
+  "linhas_codigo": 326178,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 630,
+  "testes": 631,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 600,
-   "linhas": 75014
+   "arquivos": 601,
+   "linhas": 75083
   },
   "src/types": {
    "arquivos": 2,
@@ -452,7 +452,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 289
+   "linhas": 296
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,
