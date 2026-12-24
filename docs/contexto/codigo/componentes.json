@@ -1718,7 +1718,7 @@
     "BehavioralBadgesWidget"
    ],
    "export_default": null,
-   "linhas": 302,
+   "linhas": 298,
    "dominio": "components",
    "hooks_locais": [
     "useBehavioralBadges",
@@ -2677,7 +2677,7 @@
     "DailyQuestsLazy"
    ],
    "export_default": null,
-   "linhas": 255,
+   "linhas": 253,
    "dominio": "components",
    "hooks_locais": [
     "useAllMissions",
@@ -2711,7 +2711,7 @@
     "DashboardFooter"
    ],
    "export_default": null,
-   "linhas": 75,
+   "linhas": 74,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -2725,7 +2725,7 @@
     "DashboardHeader"
    ],
    "export_default": null,
-   "linhas": 320,
+   "linhas": 317,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAuth",
@@ -3529,7 +3529,7 @@
     "GoalCard"
    ],
    "export_default": null,
-   "linhas": 286,
+   "linhas": 285,
    "dominio": "components/goals",
    "hooks_locais": [],
    "tabelas": [],
@@ -3543,7 +3543,7 @@
     "GoalsWidget"
    ],
    "export_default": null,
-   "linhas": 272,
+   "linhas": 270,
    "dominio": "components",
    "hooks_locais": [
     "useGoals"
@@ -3656,7 +3656,7 @@
     "LeagueCard"
    ],
    "export_default": null,
-   "linhas": 361,
+   "linhas": 359,
    "dominio": "components",
    "hooks_locais": [
     "useLeagues",
@@ -3673,7 +3673,7 @@
     "LiveLeaderboard"
    ],
    "export_default": null,
-   "linhas": 316,
+   "linhas": 308,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -3690,7 +3690,7 @@
     "ModuleViewer"
    ],
    "export_default": "ModuleViewer",
-   "linhas": 1019,
+   "linhas": 1018,
    "dominio": "components/lms",
    "hooks_locais": [
     "useAuth"
@@ -4658,7 +4658,7 @@
     "OnboardingWidget"
    ],
    "export_default": null,
-   "linhas": 99,
+   "linhas": 98,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useOnboardingProgress",
@@ -5096,7 +5096,7 @@
     "ProfileAchievements"
    ],
    "export_default": null,
-   "linhas": 197,
+   "linhas": 194,
    "dominio": "components/profile",
    "hooks_locais": [
     "useAllAchievements",
@@ -5113,7 +5113,7 @@
     "ProfileActivityTimeline"
    ],
    "export_default": null,
-   "linhas": 186,
+   "linhas": 179,
    "dominio": "components/profile",
    "hooks_locais": [
     "useAuditLogsByUser",
@@ -5130,7 +5130,7 @@
     "ProfileAvatarSection"
    ],
    "export_default": null,
-   "linhas": 332,
+   "linhas": 326,
    "dominio": "components",
    "hooks_locais": [
     "useAvatarItems"
@@ -6160,7 +6160,7 @@
     "RewardCard"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 238,
    "dominio": "components/shop",
    "hooks_locais": [
     "useOnlineStatus"
@@ -6223,7 +6223,7 @@
     "SidebarUserStats"
    ],
    "export_default": null,
-   "linhas": 205,
+   "linhas": 204,
    "dominio": "components/sidebar",
    "hooks_locais": [
     "useCurrentProfile"
@@ -6791,7 +6791,7 @@
     "CardTitle"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 131,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7113,7 +7113,7 @@
     "LevelUpCelebration"
    ],
    "export_default": null,
-   "linhas": 337,
+   "linhas": 338,
    "dominio": "components/ui",
    "hooks_locais": [
     "useLevelUpCelebration",
@@ -7210,7 +7210,7 @@
     "MicroQuestsList"
    ],
    "export_default": null,
-   "linhas": 270,
+   "linhas": 269,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7263,7 +7263,7 @@
     "PowerUps"
    ],
    "export_default": null,
-   "linhas": 321,
+   "linhas": 316,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7430,7 +7430,7 @@
     "SkeletonText"
    ],
    "export_default": null,
-   "linhas": 197,
+   "linhas": 195,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7708,7 +7708,7 @@
     "WeeklyGoalsTracker"
    ],
    "export_default": null,
-   "linhas": 293,
+   "linhas": 292,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7887,7 +7887,7 @@
     "WeeklyChallengeCard"
    ],
    "export_default": null,
-   "linhas": 333,
+   "linhas": 330,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -8062,7 +8062,7 @@
     "Achievements"
    ],
    "export_default": "Achievements",
-   "linhas": 242,
+   "linhas": 240,
    "dominio": "pages",
    "hooks_locais": [
     "useAllAchievements",
@@ -8834,7 +8834,7 @@
     "Goals"
    ],
    "export_default": "Goals",
-   "linhas": 222,
+   "linhas": 219,
    "dominio": "pages",
    "hooks_locais": [
     "useGoals",
@@ -8890,7 +8890,7 @@
     "Leagues"
    ],
    "export_default": "Leagues",
-   "linhas": 301,
+   "linhas": 295,
    "dominio": "pages",
    "hooks_locais": [
     "useLeagues"
@@ -9638,7 +9638,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 607,
+   "linhas": 605,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
@@ -9740,7 +9740,7 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 644,
+   "linhas": 642,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

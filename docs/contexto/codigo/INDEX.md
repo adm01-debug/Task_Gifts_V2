@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `45a8759b17e63a85967a8389157a20ed225296d2` (2026-12-24T08:25:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `503544115aafd0e537ad3735bb4c54c61437b600` (2026-12-24T08:44:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2433 |
 | arquivos_codigo | 1843 |
-| linhas_codigo | 326309 |
+| linhas_codigo | 326256 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,13 +312,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16223 nós · 41433 arestas · 1162 comunidades · grafo do commit `45a8759b`
+- 16223 nós · 41433 arestas · 1162 comunidades · grafo do commit `50354411`
 - comunidades maiores: lucide-react (405), Button (343), skeleton.tsx (246), client.ts (238), vitest (208), react (206), @testing-library/react (188), cn (171), toast (145), mobile/index.ts (134), ManagerDashboard.tsx (131), PageShell.tsx (129)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (44)
+- docs/estado/02-componentes.md (43)
 - docs/pendencias/_ordem.md (31)
 - docs/estado/09-validacao-e-errata.md (25)
 - docs/estado/03-hooks-services-lib.md (20)
@@ -327,12 +327,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (15)
 - scripts/db-audit/migration-pendentes.json (14)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (12)
+- src/pages/Goals.tsx (12)
+- src/pages/Shop.tsx (12)
 - package.json (11)
-- src/pages/Goals.tsx (11)
-- src/pages/Shop.tsx (11)
 - docs/estado/08-migrations.md (10)
-- bun.lock (9)
-- docs/estado/06-integracoes.md (9)
+- src/components/shop/RewardCard.tsx (10)
+- tailwind.config.ts (10)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `5035441` feat(design): E076 - camadas de sobreposicao com nome (#1036)
 - 2026-12-24 `45a8759` fix(design): espacamento entre letras contido em 0.05em (PLANO-150 E080) (#1041)
 - 2026-12-24 `cdbf9d3` feat(design): E075 - sombras em tres niveis (#1039)
 - 2026-12-24 `24fca08` fix(design): acoes do cabecalho sobem para a linha do titulo no celular (E082) (#1043)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `1d014ae` fix(design): verde de sucesso legivel sobre o proprio fundo suave (E068) (#1029)
 - 2026-12-24 `151555c` fix(design): vermelho de erro legivel como texto no tema escuro (E066) (#1028)
 - 2026-12-24 `d034b85` fix(design): mensagem de resposta da entrega fica legivel no detalhe da assinatura (#1022)
-- 2026-12-24 `b9f5773` fix(design): selos de estado do quiz, dos pedidos e das promocoes ficam legiveis (#1018)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -274,21 +274,8 @@
       "webauthn_rp_id": null,
       "webauthn_rp_origins": null
     },
-    "backups_config": {
-      "pitr_enabled": false,
-      "region": "us-east-2",
-      "walg_enabled": true
-    },
-    "branches": [
-      {
-        "git_branch": "main",
-        "id": "369c2317-0f9a-48f1-b8ec-3f53e7f71e16",
-        "is_default": true,
-        "name": "main",
-        "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
-      }
-    ],
+    "backups_config": null,
+    "branches": null,
     "custom_hostname": null,
     "edge_functions": [
       {
@@ -593,34 +580,8 @@
       }
     ],
     "enabled": true,
-    "network_restrictions": {
-      "config": {
-        "dbAllowedCidrs": [
-          "0.0.0.0/0"
-        ],
-        "dbAllowedCidrsV6": [
-          "::/0"
-        ]
-      },
-      "entitlement": "allowed",
-      "status": "applied"
-    },
-    "pooler_config": [
-      {
-        "connectionString": "postgresql://postgres.eidsaqymojyuhprobfpn:[REDACTED]@aws-0-us-east-2.pooler.supabase.com:6543/postgres",
-        "connection_string": "[REDACTED]",
-        "database_type": "PRIMARY",
-        "db_host": "aws-0-us-east-2.pooler.supabase.com",
-        "db_name": "postgres",
-        "db_port": 6543,
-        "db_user": "postgres.eidsaqymojyuhprobfpn",
-        "default_pool_size": null,
-        "identifier": "eidsaqymojyuhprobfpn",
-        "is_using_scram_auth": true,
-        "max_client_conn": null,
-        "pool_mode": "transaction"
-      }
-    ],
+    "network_restrictions": null,
+    "pooler_config": null,
     "postgres_config": {},
     "postgrest_config": {
       "db_extra_search_path": "public, extensions",
@@ -642,46 +603,8 @@
     },
     "ref": "eidsaqymojyuhprobfpn",
     "secrets_names": "[REDACTED]",
-    "ssl_enforcement": {
-      "appliedSuccessfully": true,
-      "currentConfig": {
-        "database": false
-      }
-    },
-    "storage_config": {
-      "capabilities": {
-        "iceberg_catalog": true,
-        "list_v2": true,
-        "object_versioning": true
-      },
-      "external": {
-        "upstreamTarget": "canary"
-      },
-      "features": {
-        "icebergCatalog": {
-          "enabled": true,
-          "maxCatalogs": 2,
-          "maxNamespaces": 10,
-          "maxTables": 10
-        },
-        "imageTransformation": {
-          "enabled": true
-        },
-        "purgeCache": {
-          "enabled": true
-        },
-        "s3Protocol": {
-          "enabled": true
-        },
-        "vectorBuckets": {
-          "enabled": true,
-          "maxBuckets": 10,
-          "maxIndexes": 5
-        }
-      },
-      "fileSizeLimit": 52428800,
-      "migrationVersion": "restore-storage-rls"
-    },
+    "ssl_enforcement": null,
+    "storage_config": null,
     "url": "https://eidsaqymojyuhprobfpn.supabase.co"
   },
   "carried": [],
@@ -104123,6 +104046,39 @@
     ],
     "webhooks": []
   },
-  "errors": [],
+  "errors": [
+    {
+      "error": "HTTP 502 em /projects/eidsaqymojyuhprobfpn/config/database/pooler",
+      "section": "api.pooler_config"
+    },
+    {
+      "error": "HTTP 502 em /projects/eidsaqymojyuhprobfpn/config/storage",
+      "section": "api.storage_config"
+    },
+    {
+      "error": "HTTP 502 em /projects/eidsaqymojyuhprobfpn/network-restrictions",
+      "section": "api.network_restrictions"
+    },
+    {
+      "error": "HTTP 502 em /projects/eidsaqymojyuhprobfpn/ssl-enforcement",
+      "section": "api.ssl_enforcement"
+    },
+    {
+      "error": "HTTP 502 em /projects/eidsaqymojyuhprobfpn/custom-hostname",
+      "section": "api.custom_hostname"
+    },
+    {
+      "error": "HTTP 502 em /projects/eidsaqymojyuhprobfpn/branches",
+      "section": "api.branches"
+    },
+    {
+      "error": "HTTP 502 em /projects/eidsaqymojyuhprobfpn/database/backups",
+      "section": "api.backups"
+    },
+    {
+      "error": "HTTP 502 em /projects/eidsaqymojyuhprobfpn/health?services=auth,db,pooler,realtime,rest,storage",
+      "section": "api.health"
+    }
+  ],
   "format_version": 2
 }

@@ -8,55 +8,16 @@
 | schemas expostos (PostgREST) | public,graphql_public |
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
-| PITR | não |
-| branches | 1 |
+| PITR |  |
+| branches | 0 |
 
 ```json
 {
-  "backups_config": {
-    "pitr_enabled": false,
-    "region": "us-east-2",
-    "walg_enabled": true
-  },
-  "branches": [
-    {
-      "git_branch": "main",
-      "id": "369c2317-0f9a-48f1-b8ec-3f53e7f71e16",
-      "is_default": true,
-      "name": "main",
-      "persistent": false,
-      "status": "FUNCTIONS_DEPLOYED"
-    }
-  ],
+  "backups_config": null,
+  "branches": null,
   "custom_hostname": null,
-  "network_restrictions": {
-    "config": {
-      "dbAllowedCidrs": [
-        "0.0.0.0/0"
-      ],
-      "dbAllowedCidrsV6": [
-        "::/0"
-      ]
-    },
-    "entitlement": "allowed",
-    "status": "applied"
-  },
-  "pooler_config": [
-    {
-      "connectionString": "postgresql://postgres.eidsaqymojyuhprobfpn:[REDACTED]@aws-0-us-east-2.pooler.supabase.com:6543/postgres",
-      "connection_string": "[REDACTED]",
-      "database_type": "PRIMARY",
-      "db_host": "aws-0-us-east-2.pooler.supabase.com",
-      "db_name": "postgres",
-      "db_port": 6543,
-      "db_user": "postgres.eidsaqymojyuhprobfpn",
-      "default_pool_size": null,
-      "identifier": "eidsaqymojyuhprobfpn",
-      "is_using_scram_auth": true,
-      "max_client_conn": null,
-      "pool_mode": "transaction"
-    }
-  ],
+  "network_restrictions": null,
+  "pooler_config": null,
   "postgres_config": {},
   "postgrest_config": {
     "db_extra_search_path": "public, extensions",
@@ -76,12 +37,7 @@
     "region": "us-east-2",
     "status": "ACTIVE_HEALTHY"
   },
-  "ssl_enforcement": {
-    "appliedSuccessfully": true,
-    "currentConfig": {
-      "database": false
-    }
-  },
+  "ssl_enforcement": null,
   "url": "https://eidsaqymojyuhprobfpn.supabase.co"
 }
 ```

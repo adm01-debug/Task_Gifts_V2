@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "45a8759b17e63a85967a8389157a20ed225296d2",
+  "commit": "503544115aafd0e537ad3735bb4c54c61437b600",
   "branch": "main",
-  "data_commit": "2026-12-24T08:25:56-03:00",
+  "data_commit": "2026-12-24T08:44:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5035441",
+    "data": "2026-12-24",
+    "assunto": "feat(design): E076 - camadas de sobreposicao com nome (#1036)"
+   },
    {
     "sha": "45a8759",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "8c3c2a2",
     "data": "2026-12-24",
     "assunto": "fix(design): cartao de missao cabe no celular e nao corta os botoes (#1019)"
-   },
-   {
-    "sha": "8665c7d",
-    "data": "2026-12-24",
-    "assunto": "fix(design): traz Duplicar e Excluir das recompensas de volta para a tela no celular (#1016)"
    }
   ],
-  "arquivos_mudados_7d": 227,
+  "arquivos_mudados_7d": 237,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 130
+    "mudancas": 138
    },
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -172,11 +172,15 @@
     "mudancas": 25
    },
    {
+    "pasta": "src/components/mobile",
+    "mudancas": 25
+   },
+   {
     "pasta": "src/components/engagement",
     "mudancas": 24
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "src/components/navigation",
     "mudancas": 24
    },
    {
@@ -184,22 +188,18 @@
     "mudancas": 24
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 23
+    "pasta": "src/components/dashboard",
+    "mudancas": 21
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 20
-   },
-   {
-    "pasta": "src/components/prediction",
     "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -234,19 +234,27 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/pages/Goals.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "docs/estado/08-migrations.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/shop/RewardCard.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "tailwind.config.ts",
     "mudancas": 10
    },
    {
@@ -258,15 +266,23 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "tailwind.config.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/LiveLeaderboard.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/profile/ProfileAchievements.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/sidebar/SidebarUserStats.tsx",
     "mudancas": 8
    },
    {
@@ -274,27 +290,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/pendencias/15-backend-sem-ui.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/LiveLeaderboard.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/lms/ModuleViewer.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/profile/ProfileAchievements.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/sidebar/SidebarUserStats.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/Leagues.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/pendencias/15-backend-sem-ui.md",
     "mudancas": 7
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2433,
   "arquivos_codigo": 1843,
-  "linhas_codigo": 326309,
+  "linhas_codigo": 326256,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90349
+   "linhas": 90292
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28328
+   "linhas": 28313
   },
   "src/services": {
    "arquivos": 117,
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 601,
-   "linhas": 75186
+   "linhas": 75193
   },
   "src/types": {
    "arquivos": 2,
@@ -452,7 +452,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 318
+   "linhas": 330
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,
@@ -510,7 +510,7 @@
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",
-   "linhas": 1019
+   "linhas": 1018
   },
   {
    "arquivo": "src/pages/Mentoria.tsx",
@@ -562,7 +562,7 @@
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
-   "linhas": 644
+   "linhas": 642
   },
   {
    "arquivo": "src/components/admin/SurveyCreator.tsx",

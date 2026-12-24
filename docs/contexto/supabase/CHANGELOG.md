@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 11:46 UTC
+
+- **config: network_restrictions** removido (1): `network_restrictions`
+- **config: pooler_config** removido (1): `pooler_config`
+- **config: storage_config** removido (1): `storage_config`
+
 ## 2026-12-23 11:13 UTC
 
 - **edge functions** alterado (3): `dispatch-critical-alert`, `tarefa-eventos`, `zapp-mensagens`
