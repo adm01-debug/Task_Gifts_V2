@@ -3,6 +3,7 @@ import { Pencil, Plus, Power, Target, Trash2, X } from "lucide-react";
 
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { PageShell } from "@/components/navigation";
+import { PageContainer } from "@/components/navigation/PageContainer";
 import { SEOHead } from "@/components/SEOHead";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -149,13 +150,14 @@ export default function MissoesDepartamentoAdmin() {
         icon={<Target className="h-5 w-5" />}
         backFallback="/manager"
       >
+        <PageContainer className="space-y-4 px-4 md:px-6 xl:px-8">
         <div className="flex items-center justify-between gap-3">
           <p className="text-caption text-muted-foreground">
             {missoes.length === 0
               ? "Nenhuma missao cadastrada"
               : `${missoes.length} missao(oes) · ${missoes.filter((m) => m.is_active).length} ativa(s)`}
           </p>
-          <Button onClick={abrirCriacao} size="sm">
+          <Button onClick={abrirCriacao}>
             <Plus className="mr-2 h-4 w-4" />
             Nova missao
           </Button>
@@ -344,21 +346,21 @@ export default function MissoesDepartamentoAdmin() {
             action={{ label: "Nova missao", onClick: abrirCriacao }}
           />
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-4">
             {porDepartamento.map(([chave, lista]) => (
               <div key={chave} className="space-y-2">
-                <h3 className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">
+                <h3 className="text-caption font-medium text-muted-foreground">
                   {nomeDepartamento(lista[0]?.department_id ?? null)}
                 </h3>
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2">
                   {lista.map((missao) => (
                     <Card key={missao.id} className={missao.is_active ? "min-w-0" : "min-w-0 opacity-60"}>
-                      <CardContent className="flex flex-wrap items-start gap-3 p-4 sm:flex-nowrap">
+                      <CardContent className="flex flex-wrap items-start gap-3 px-4 py-3 sm:flex-nowrap sm:items-center">
                         <span className="text-title leading-none" aria-hidden>
                           {missao.icon}
                         </span>
                         <div className="min-w-0 flex-1 basis-48 space-y-1.5">
-                          <p className="line-clamp-2 text-body font-bold">{missao.title}</p>
+                          <p className="line-clamp-2 text-bloco font-semibold">{missao.title}</p>
                           {missao.description && (
                             <p className="line-clamp-2 text-caption text-muted-foreground">{missao.description}</p>
                           )}
@@ -371,7 +373,9 @@ export default function MissoesDepartamentoAdmin() {
                             </Badge>
                             <Badge variant="outline">{rotuloMetrica(missao.metric_key)}</Badge>
                             <span className="text-caption text-muted-foreground">
-                              meta {missao.target_value} · +{missao.xp_reward} XP · +{missao.coin_reward} moedas
+                              meta {missao.target_value.toLocaleString("pt-BR")} · +
+                              {missao.xp_reward.toLocaleString("pt-BR")} XP · +
+                              {missao.coin_reward.toLocaleString("pt-BR")} moedas
                             </span>
                           </div>
                         </div>
@@ -430,6 +434,7 @@ export default function MissoesDepartamentoAdmin() {
           variant="danger"
           onConfirm={confirmarExclusao}
         />
+        </PageContainer>
       </PageShell>
     </>
   );
