@@ -315,7 +315,7 @@ export function CampaignTeamsPanel({
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="text-right">
-                        <div className={cn("text-xl font-black", hit ? "text-success" : "text-primary")}>
+                        <div className={cn("text-xl font-bold", hit ? "text-success" : "text-primary")}>
                           {team.progress_percent}%
                         </div>
                       </div>
