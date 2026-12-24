@@ -109,9 +109,7 @@ export function WeeklyChallengeCard() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
     >
-      <Card variant="ultra" className="overflow-hidden relative border-border bg-black/40 backdrop-blur-3xl shadow-lg rounded-3xl">
-        {/* Advanced Tactical Overlay */}
-        <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-[0.03] pointer-events-none" />
+      <Card variant="ultra" className="overflow-hidden relative border-border bg-black/40 backdrop-blur-3xl shadow-lg rounded-3xl">        {/* Advanced Tactical Overlay */}        <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-[0.03] pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 pointer-events-none" />
         
         {/* Animated Scanning Line */}
@@ -194,8 +192,7 @@ export function WeeklyChallengeCard() {
                 <div className="relative w-14 h-14 rounded-full bg-black/60 border border-border flex items-center justify-center overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-t from-warning/10 to-transparent" />
                   <Flame className="h-7 w-7 text-warning-strong z-10" />
-                  <span className="absolute text-caption font-semibold text-on-media italic z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 tracking-wider">VS</span>
-                </div>
+                  <span className="absolute text-caption font-semibold text-on-media italic z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 tracking-wider">VS</span>                </div>
               </div>
               <div className="h-12 w-[1px] bg-gradient-to-b from-border to-transparent" />
             </div>

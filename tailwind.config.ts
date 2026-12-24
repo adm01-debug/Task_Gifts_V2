@@ -15,6 +15,11 @@ export default {
       },
     },
     extend: {
+      // E083 do PLANO-150: alvo de 44 px so em tela de toque. `pointer-coarse:h-11`
+      // nao pesa no desktop, onde vizinho de campo de 40 px ficava desalinhado.
+      screens: {
+        "pointer-coarse": { raw: "(pointer: coarse)" },
+      },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
         display: ['Outfit', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
@@ -150,6 +155,18 @@ export default {
         xl: "calc(var(--radius) + 4px)",
         "2xl": "calc(var(--radius) + 8px)",
         "3xl": "calc(var(--radius) + 12px)",
+      },
+      // E076: nomes para as camadas. Nada novo usa numero solto; os valores
+      // ficam nos mesmos lugares de antes para nao reordenar o que ja existia.
+      zIndex: {
+        // 0-50 sao os degraus do Tailwind e seguem valendo; os nomes abaixo
+        // existem para quem precisa dizer "isto e um aviso" em vez de "60".
+        raised: "10",
+        sticky: "20",
+        nav: "40",
+        overlay: "50",
+        toast: "60",
+        skip: "70",
       },
       boxShadow: {
         'xs': 'var(--shadow-xs)',

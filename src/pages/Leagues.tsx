@@ -95,9 +95,7 @@ const CLASSES_DOS_PERKS = [
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: 0.4 + i * 0.1 }}
                               whileHover={{ y: -8, scale: 1.02 }}
-                              className="p-8 rounded-3xl bg-card backdrop-blur-2xl border border-border flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-card/80 transition-all shadow-lg group relative overflow-hidden"
-                            >
-                              <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                              className="p-8 rounded-3xl bg-card backdrop-blur-2xl border border-border flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-card/80 transition-all shadow-lg group relative overflow-hidden"                            >                              <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                                 <Icone className="w-16 h-16" />
                               </div>
                               <div className={`w-16 h-16 rounded-2xl ${caixa} flex items-center justify-center shadow-glow-sm transform group-hover:rotate-6 transition-transform border ${borda}`}>
@@ -115,11 +113,9 @@ const CLASSES_DOS_PERKS = [
                  
                  {/* Sidebar: History & Rewards */}
                  <div className="lg:col-span-4 space-y-8">
-                    <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-3xl shadow-lg">
-                      <CardHeader className="bg-card py-6 px-8 border-b border-border">
+                    <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-3xl shadow-lg">                      <CardHeader className="bg-card py-6 px-8 border-b border-border">
                         <div className="flex items-center justify-between">
-                          <CardTitle className="text-xs font-semibold uppercase tracking-wider flex items-center gap-3 text-primary">
-                            <History className="h-4 w-4" />
+                          <CardTitle className="text-xs font-semibold uppercase tracking-wider flex items-center gap-3 text-primary">                            <History className="h-4 w-4" />
                             Field reports
                           </CardTitle>
                           <Badge variant="outline" className="border-primary/20 text-caption font-semibold uppercase tracking-wider text-muted-foreground">Archive v2.0</Badge>
@@ -150,8 +146,7 @@ const CLASSES_DOS_PERKS = [
                                   <div className="flex flex-col gap-3">
                                     <div className="flex items-center justify-between">
                                       <Badge variant="secondary" className="text-caption font-semibold bg-primary/20 text-primary border-primary/30 py-1 px-3 italic">{entry.weekly_xp} INTEL</Badge>
-                                      <span className="text-caption text-muted-foreground font-semibold uppercase tracking-wider">Elite performance</span>
-                                   </div>
+                                      <span className="text-caption text-muted-foreground font-semibold uppercase tracking-wider">Elite performance</span>                                   </div>
                                     <div className="relative h-1.5 w-full bg-card rounded-full overflow-hidden">
                                       <motion.div 
                                         initial={{ width: 0 }}
@@ -175,8 +170,7 @@ const CLASSES_DOS_PERKS = [
                             <Crown className="w-6 h-6 text-white" />
                          </div>
                           <div className="space-y-1">
-                            <h4 className="font-semibold uppercase text-sm tracking-wider text-foreground">Sua divisão</h4>
-                            <p className="text-caption text-muted-foreground font-semibold uppercase tracking-wider">
+                            <h4 className="font-semibold uppercase text-sm tracking-wider text-foreground">Sua divisão</h4>                            <p className="text-caption text-muted-foreground font-semibold uppercase tracking-wider">
                               {myLeague?.league?.name ?? "Sem divisão ativa"}
                             </p>
                          </div>

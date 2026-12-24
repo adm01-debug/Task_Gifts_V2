@@ -85,9 +85,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
 
   if (isLoading) {
     return (
-      <div className="rounded-3xl overflow-hidden border border-white/10 bg-black/40 backdrop-blur-2xl relative shadow-lg">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent opacity-50" />
-        <div className="p-6 border-b border-border flex items-center justify-between bg-muted/40 relative z-10">
+      <div className="rounded-3xl overflow-hidden border border-white/10 bg-black/40 backdrop-blur-2xl relative shadow-lg">        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent opacity-50" />        <div className="p-6 border-b border-border flex items-center justify-between bg-muted/40 relative z-10">
           <div className="flex items-center gap-4">
             <Skeleton variant="elite" shape="card" className="w-12 h-12" />
             <div className="space-y-2">
@@ -148,9 +146,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
-      className="rounded-3xl overflow-hidden shadow-lg border border-white/5 bg-card/40 backdrop-blur-2xl relative ring-1 ring-white/10"
-    >
-      {/* Scanning Line Animation */}
+      className="rounded-3xl overflow-hidden shadow-lg border border-white/5 bg-card/40 backdrop-blur-2xl relative ring-1 ring-white/10"    >      {/* Scanning Line Animation */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
         <motion.div 
           className="w-full h-[1px] bg-primary/30 shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)]"
@@ -222,13 +218,11 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     </motion.div>
                   </div>
                   <div className="text-center space-y-1 mb-4">
-                    <p className={`font-semibold uppercase tracking-wider text-sm truncate max-w-[90px] ${player.isCurrentUser ? 'text-primary' : ''}`}>
-                      {player.isCurrentUser ? "Operative" : player.name}
+                    <p className={`font-semibold uppercase tracking-wider text-sm truncate max-w-[90px] ${player.isCurrentUser ? 'text-primary' : ''}`}>                      {player.isCurrentUser ? "Operative" : player.name}
                     </p>
                     <div className="flex items-center justify-center gap-1">
                       <Zap className="w-3 h-3 text-warning-strong fill-warning" />
-                      <p className="text-xs font-semibold italic tracking-wider">{formatNumber(player.xp)}</p>
-                    </div>
+                      <p className="text-xs font-semibold italic tracking-wider">{formatNumber(player.xp)}</p>                    </div>
                   </div>
                   
                   {/* Podium base */}
@@ -275,8 +269,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               {player.avatar}
             </div>
             <div className="flex-1 min-w-0">
-              <p className={`font-semibold uppercase tracking-wider text-sm truncate ${player.isCurrentUser ? 'text-primary' : ''}`}>
-                {player.isCurrentUser ? "You" : player.name}
+              <p className={`font-semibold uppercase tracking-wider text-sm truncate ${player.isCurrentUser ? 'text-primary' : ''}`}>                {player.isCurrentUser ? "You" : player.name}
               </p>
               <div className="flex items-center gap-2">
                 <Badge variant="outline" className="shrink-0 whitespace-nowrap px-1.5 h-4 text-caption border-border text-muted-foreground font-semibold">LVL {player.level}</Badge>
@@ -285,8 +278,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
             <div className="text-right">
               <div className="flex items-center justify-end gap-1.5 mb-1">
                 <Zap className="w-3.5 h-3.5 text-warning-strong fill-warning shadow-glow-sm" />
-                <p className="font-semibold italic tracking-wider text-sm text-foreground">{formatNumber(player.xp)}</p>
-              </div>
+                <p className="font-semibold italic tracking-wider text-sm text-foreground">{formatNumber(player.xp)}</p>              </div>
               <div className="flex items-center justify-end gap-2">
                 <div className="px-2 py-0.5 rounded-full bg-muted border border-border flex items-center gap-1.5">
                   <span className="text-caption font-semibold text-warning-strong">{player.streak}D</span>

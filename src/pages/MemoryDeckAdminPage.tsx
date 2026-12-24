@@ -294,7 +294,7 @@ export default function MemoryDeckAdminPage() {
                 <Button
                   onClick={handleSave}
                   disabled={!validation.valid || saveMutation.isPending}
-                  className="min-h-[44px] w-full sm:w-auto"
+                  className="w-full sm:w-auto"
                 >
                   <Save className="mr-2 h-4 w-4" aria-hidden />
                   {saveMutation.isPending ? "Salvando…" : "Salvar baralho"}

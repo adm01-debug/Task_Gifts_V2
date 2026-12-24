@@ -267,7 +267,7 @@ export function AuctionAdminForm() {
         <Button
           onClick={handleSubmit}
           disabled={blocked || createAuction.isPending}
-          className="w-full min-h-[44px]"
+          className="w-full"
         >
           {createAuction.isPending ? (
             <Spinner className="h-4 w-4" aria-hidden />

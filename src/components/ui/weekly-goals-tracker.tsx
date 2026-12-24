@@ -92,8 +92,7 @@ export function WeeklyGoalsTracker({
                <p className="text-3xl font-bold italic tracking-wide text-primary leading-none">{Math.round(totalProgress)}%</p>
                <div className="flex items-center justify-end gap-1 mt-1">
                  <Zap className="w-3 h-3 text-primary" />
-                 <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">
-                   {totalXPReward} / {potentialXP} XP SECURED
+                 <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">                   {totalXPReward} / {potentialXP} XP SECURED
                  </p>
                </div>
              </div>

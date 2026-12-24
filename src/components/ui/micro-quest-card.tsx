@@ -250,8 +250,7 @@ export function MicroQuestsList({
             HOT_TASKS
           </span>
         </h3>
-        <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider opacity-70 italic">
-          SYNC_TIME: 2-5M
+        <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider opacity-70 italic">          SYNC_TIME: 2-5M
         </span>
       </div>
       

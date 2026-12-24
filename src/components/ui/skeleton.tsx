@@ -21,9 +21,7 @@ export const skeletonVariants = cva(
         square: "rounded-none",
         pill: "rounded-full",
         card: "rounded-2xl",
-        module: "rounded-3xl",
-      },
-    },
+        module: "rounded-3xl",      },    },
     defaultVariants: {
       variant: "default",
       shape: "default",

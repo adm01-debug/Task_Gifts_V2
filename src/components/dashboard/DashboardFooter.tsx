@@ -63,8 +63,7 @@ export const DashboardFooter = memo(function DashboardFooter() {
           </div>
           <div className="flex items-center gap-3 px-3 py-1 bg-primary/5 rounded-lg border border-primary/20">
             <Clock className="w-3.5 h-3.5 text-primary" />
-            <span className="text-caption font-semibold tracking-wider text-primary font-mono tabular-nums">
-              {formattedTime}
+            <span className="text-caption font-semibold tracking-wider text-primary font-mono tabular-nums">              {formattedTime}
             </span>
           </div>
         </div>

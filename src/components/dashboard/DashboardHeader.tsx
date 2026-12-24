@@ -116,8 +116,7 @@ export const DashboardHeader = memo(function DashboardHeader({
              <div className="flex min-w-0 flex-col -space-y-0.5">
                <div className="flex items-center gap-2 mb-1">
                   <div className="flex items-center gap-1.5">
-                    <Badge variant="outline" className="text-caption h-4 px-1.5 py-0 border-primary/30 text-primary font-semibold uppercase tracking-wider bg-primary/5">
-                      Elite
+                    <Badge variant="outline" className="text-caption h-4 px-1.5 py-0 border-primary/30 text-primary font-semibold uppercase tracking-wider bg-primary/5">                      Elite
                     </Badge>
                     <div className="flex gap-0.5">
                       {[1, 2, 3].map(i => (
@@ -180,9 +179,7 @@ export const DashboardHeader = memo(function DashboardHeader({
             whileHover={{ scale: 1.05, backgroundColor: "hsl(var(--muted))", borderColor: "hsl(var(--primary)/0.3)" }}
             whileTap={{ scale: 0.95 }}
             onClick={onMenuClick}
-            className="flex items-center justify-center w-12 h-12 rounded-2xl bg-card/40 backdrop-blur-md border border-border/40 transition-all shadow-sm"
-            aria-label={rotuloMenu}
-            aria-expanded={menuExpanded}
+            className="flex items-center justify-center w-12 h-12 rounded-2xl bg-card/40 backdrop-blur-md border border-border/40 transition-all shadow-sm"            aria-label={rotuloMenu}            aria-expanded={menuExpanded}
             aria-controls={menuDesktop ? "main-nav" : undefined}
           >
             <Menu className="w-6 h-6" aria-hidden="true" />

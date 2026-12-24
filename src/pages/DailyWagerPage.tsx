@@ -246,7 +246,7 @@ export default function DailyWagerPage() {
                     )}
 
                     <Button
-                      className="w-full min-h-[44px]"
+                      className="w-full"
                       disabled={!canSubmit}
                       onClick={handleSubmit}
                     >
