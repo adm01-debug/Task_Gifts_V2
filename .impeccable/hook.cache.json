@@ -2,7 +2,11 @@
   "version": 1,
   "sessions": {
     "de4e73be-5076-4bed-9040-78993396b4e2": {
+<<<<<<< HEAD
       "updatedAt": 1798118478476,
+=======
+      "updatedAt": 1798119556224,
+>>>>>>> 8c4cd695 (fix(design): paginacao fala portugues e a lista de usuarios usa a mesma (PLANO-150 E091))
       "files": {
         "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Task_Gifts_V2\\trilha\\src\\App.tsx": {
           "editCount": 2,
@@ -73,6 +77,7 @@
           "editCount": 1,
           "findings": ["border-accent-on-rounded:194"]
         },
+<<<<<<< HEAD
         "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\Task_Gifts_V2\\src\\components\\AICoachDialog.tsx": {
           "editCount": 1,
           "findings": [],
@@ -83,6 +88,14 @@
           "findings": ["ai-color-palette:513"]
         },
         "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\Task_Gifts_V2\\src\\components\\ui\\dialog.tsx": {
+=======
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\Task_Gifts_V2\\src\\components\\ui\\pagination.tsx": {
+          "editCount": 4,
+          "findings": [],
+          "cleanAcked": true
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\Task_Gifts_V2\\src\\components\\admin\\UsersManager.tsx": {
+>>>>>>> 8c4cd695 (fix(design): paginacao fala portugues e a lista de usuarios usa a mesma (PLANO-150 E091))
           "editCount": 3,
           "findings": [],
           "cleanAcked": true
