@@ -128,11 +128,11 @@ export function WeeklyChallengeCard() {
                 <Swords className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <CardTitle className="text-xs font-semibold uppercase tracking-widest leading-none mb-1">Weekly duel</CardTitle>
+                <CardTitle className="text-xs font-semibold uppercase tracking-wider leading-none mb-1">Weekly duel</CardTitle>
                 <p className="text-caption text-muted-foreground font-semibold">Domínio do setor</p>
               </div>
             </div>
-            <Badge variant="outline" className="h-8 px-4 rounded-xl border-border bg-background/60 text-caption font-semibold uppercase tracking-widest text-foreground italic shadow-glow-sm">
+            <Badge variant="outline" className="h-8 px-4 rounded-xl border-border bg-background/60 text-caption font-semibold uppercase tracking-wider text-foreground italic shadow-glow-sm">
               <Clock className="h-3 w-3 mr-2 text-primary" />
               {daysLeft > 0 ? `${daysLeft}D ${hoursLeft}H REMAINING` : `${hoursLeft}H REMAINING`}
             </Badge>
@@ -171,7 +171,7 @@ export function WeeklyChallengeCard() {
               </div>
               
               <div className="text-center space-y-1">
-                <span className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground block">OPERATIVE_ID</span>
+                <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground block">OPERATIVE_ID</span>
                 <h4 className="font-semibold text-xs text-foreground truncate max-w-[100px] italic">{myProfile?.display_name?.toUpperCase() || "YOU"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 border border-primary/30">
                   <div className="w-1 h-1 rounded-full bg-primary animate-pulse" />
@@ -194,7 +194,7 @@ export function WeeklyChallengeCard() {
                 <div className="relative w-14 h-14 rounded-full bg-black/60 border border-border flex items-center justify-center overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-t from-warning/10 to-transparent" />
                   <Flame className="h-7 w-7 text-warning-strong z-10" />
-                  <span className="absolute text-caption font-semibold text-on-media italic z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 tracking-tighter">VS</span>
+                  <span className="absolute text-caption font-semibold text-on-media italic z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 tracking-wider">VS</span>
                 </div>
               </div>
               <div className="h-12 w-[1px] bg-gradient-to-b from-border to-transparent" />
@@ -229,7 +229,7 @@ export function WeeklyChallengeCard() {
               </div>
 
               <div className="text-center space-y-1">
-                <span className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground block">TARGET_ID</span>
+                <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground block">TARGET_ID</span>
                 <h4 className="font-semibold text-xs text-foreground truncate max-w-[100px] italic">{opponentProfile?.display_name?.toUpperCase() || "ENEMY"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 border border-accent/30">
                   <div className="w-1 h-1 rounded-full bg-accent animate-pulse" />

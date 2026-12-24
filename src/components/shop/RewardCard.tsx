@@ -141,7 +141,7 @@ interface RewardCardProps {
                 <div className="flex items-center justify-center gap-2">
                   {/* Etapa 110: caixa-alta e tracking ficam so neste eyebrow curto; o resto
                     do card usa a escala normal. */}
-                  <span className="text-caption font-semibold text-primary uppercase tracking-[0.2em]">{categoryConfig.label}</span>
+                  <span className="text-caption font-semibold text-primary uppercase tracking-wider">{categoryConfig.label}</span>
                 </div>
                 <h3 className="text-lg font-semibold leading-snug text-center text-foreground group-hover:text-primary transition-colors line-clamp-2" title={reward.name}>
                   {reward.name}
