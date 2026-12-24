@@ -103,7 +103,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
           {/* Icon with futuristic container */}
           <div className={`
             p-3 rounded-xl relative overflow-hidden transition-transform duration-500 group-hover:scale-110
-            ${categoryBg[quest.category]} border border-border shadow-inner
+            ${categoryBg[quest.category]} border border-border
           `}>
             {/* Pulsing glow background */}
             <div className={`absolute inset-0 opacity-20 bg-gradient-to-br ${categoryColors[quest.category]} animate-pulse`} />

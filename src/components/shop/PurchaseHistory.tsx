@@ -50,7 +50,7 @@ export function PurchaseHistory() {
 
   if (isError) {
     return (
-      <Card className="bg-card border-border shadow-2xl">
+      <Card className="bg-card border-border shadow-lg">
         <CardContent className="p-0">
           <ErrorState
             variant="error"
@@ -66,7 +66,7 @@ export function PurchaseHistory() {
 
   if (!purchases || purchases.length === 0) {
     return (
-       <Card className="bg-card border-border shadow-2xl">
+       <Card className="bg-card border-border shadow-lg">
          <CardContent className="py-20 text-center space-y-4">
            <div className="w-20 h-20 rounded-3xl bg-muted/60 flex items-center justify-center mx-auto ring-1 ring-border">
              <ShoppingBag className="w-10 h-10 text-muted-foreground" />
@@ -115,7 +115,7 @@ export function PurchaseHistory() {
                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                        <div className="flex items-center gap-5">
                          <div className="relative">
-                           <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center text-2xl shadow-inner border border-border">
+                           <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center text-2xl border border-border">
                              {categoryConfig?.icon || "🎁"}
                            </div>
                            <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg bg-black border border-border flex items-center justify-center">

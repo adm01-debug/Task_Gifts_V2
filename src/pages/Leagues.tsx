@@ -95,7 +95,7 @@ const CLASSES_DOS_PERKS = [
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: 0.4 + i * 0.1 }}
                               whileHover={{ y: -8, scale: 1.02 }}
-                              className="p-8 rounded-3xl bg-card backdrop-blur-2xl border border-border flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-card/80 transition-all shadow-2xl group relative overflow-hidden"
+                              className="p-8 rounded-3xl bg-card backdrop-blur-2xl border border-border flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-card/80 transition-all shadow-lg group relative overflow-hidden"
                             >
                               <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                                 <Icone className="w-16 h-16" />
@@ -115,7 +115,7 @@ const CLASSES_DOS_PERKS = [
                  
                  {/* Sidebar: History & Rewards */}
                  <div className="lg:col-span-4 space-y-8">
-                    <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-3xl shadow-2xl">
+                    <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-3xl shadow-lg">
                       <CardHeader className="bg-card py-6 px-8 border-b border-border">
                         <div className="flex items-center justify-between">
                           <CardTitle className="text-xs font-semibold uppercase tracking-wider flex items-center gap-3 text-primary">

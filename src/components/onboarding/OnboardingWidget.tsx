@@ -35,7 +35,7 @@ export function OnboardingWidget() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
       >
-        <Card className="bg-gradient-to-br from-violet-500/10 via-background to-purple-500/5 border-violet-500/20 relative overflow-hidden shadow-xl ring-1 ring-violet-500/10">
+        <Card className="bg-gradient-to-br from-violet-500/10 via-background to-purple-500/5 border-violet-500/20 relative overflow-hidden shadow-lg ring-1 ring-violet-500/10">
           <div className="absolute top-0 right-0 w-32 h-32 bg-violet-500/10 blur-[60px] rounded-full -mr-16 -mt-16" />
           <CloseButton className="absolute right-1 top-1" label="Pular onboarding" onClick={() => skipOnboarding.mutate()} disabled={skipOnboarding.isPending} />
 

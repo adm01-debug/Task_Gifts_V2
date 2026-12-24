@@ -315,7 +315,7 @@ export default function TrailDetail() {
           <div className="lg:col-span-8 space-y-8">
             {/* Trail Header Card */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <Card variant="premium" className="overflow-hidden border-none shadow-2xl">
+              <Card variant="premium" className="overflow-hidden border-none shadow-lg">
                 <div className="relative p-8 md:p-10">
                   <div className="absolute top-0 right-0 p-4">
                     <div className="text-8xl opacity-10 blur-[2px]">{trail.icon}</div>

@@ -17,7 +17,8 @@ describe("cabecalho no celular", () => {
       .slice(1)
       .some((trecho) => /className=[\s\S]{0,400}?"sticky top-0/.test(trecho.split("</header>")[0]));
     expect(stickyNoHeader, "header do PageShell voltou a ser sticky no celular").toBe(false);
-    expect(shell).toMatch(/isMobile\s*\?\s*"py-4/);
+    // E082: no celular o cabecalho encolheu para py-2, com as acoes na linha do titulo.
+    expect(shell).toMatch(/isMobile\s*\?\s*"py-2/);
   });
 
   it("a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro", () => {
