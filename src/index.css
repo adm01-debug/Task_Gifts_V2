@@ -327,9 +327,9 @@
     @apply font-semibold tracking-tight;
   }
 
-  h1 { @apply text-3xl md:text-4xl font-bold; }
-  h2 { @apply text-2xl md:text-3xl font-bold; }
-  h3 { @apply text-xl md:text-2xl font-semibold; }
+  h1 { @apply text-titulo; }
+  h2 { @apply text-secao; }
+  h3 { @apply text-bloco; }
 
   ::selection {
     background: hsl(var(--primary) / 0.25);
