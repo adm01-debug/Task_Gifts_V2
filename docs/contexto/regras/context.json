@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ac2e0d81cb6748d7d977ffd53a30e445969c0613",
+  "sha": "884cc9aead87a2763e14c1ccdd708b8df1d0146e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 12:03 UTC",
-  "files_total": 2449,
-  "code_files": 2289,
-  "code_lines": 388096
+  "generated_at": "2026-12-24 12:13 UTC",
+  "files_total": 2450,
+  "code_files": 2290,
+  "code_lines": 388173
  },
  "version": "1.3.2",
- "facts_hash": "5b391baaba1a305b",
+ "facts_hash": "c56828e5a05016b5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 945,
-   ".tsx": 869,
+   ".tsx": 870,
    ".sql": 439,
    ".mjs": 28,
    ".py": 5,
@@ -62247,7 +62247,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 90292,
+   "lines": 90308,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -63439,8 +63439,8 @@
   },
   {
    "module": "src/test",
-   "files": 602,
-   "lines": 75266,
+   "files": 603,
+   "lines": 75327,
    "tables": [
     "enps_responses",
     "kudos",
@@ -121050,6 +121050,26 @@
     "name": "cancelar para de escutar"
    },
    {
+    "file": "src/test/tabelaDensa85.test.tsx",
+    "name": "E085: tabela base densa e com cabecalho fixo"
+   },
+   {
+    "file": "src/test/tabelaDensa85.test.tsx",
+    "name": "cabecalho tem 40 px e fica preso no topo"
+   },
+   {
+    "file": "src/test/tabelaDensa85.test.tsx",
+    "name": "celula usa 8 px de respiro vertical (linha de 44 px ou menos)"
+   },
+   {
+    "file": "src/test/tabelaDensa85.test.tsx",
+    "name": "coluna numerica alinha a direita com largura fixa por digito"
+   },
+   {
+    "file": "src/test/tabelaDensa85.test.tsx",
+    "name": "sem a marca numeric o texto continua alinhado a esquerda"
+   },
+   {
     "file": "src/test/tabelaIncidentMetrics136.test.ts",
     "name": "etapa 136: detalhamento por semana x tipo no celular"
    },
@@ -172857,7 +172877,7 @@
   },
   "src/components/ui/table.tsx": {
    "path": "src/components/ui/table.tsx",
-   "lines": 73
+   "lines": 89
   },
   "src/components/ui/tabs.tsx": {
    "path": "src/components/ui/tabs.tsx",
@@ -204347,6 +204367,18 @@
     "cancelar para de escutar"
    ]
   },
+  "src/test/tabelaDensa85.test.tsx": {
+   "path": "src/test/tabelaDensa85.test.tsx",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "E085: tabela base densa e com cabecalho fixo",
+    "cabecalho tem 40 px e fica preso no topo",
+    "celula usa 8 px de respiro vertical (linha de 44 px ou menos)",
+    "coluna numerica alinha a direita com largura fixa por digito",
+    "sem a marca numeric o texto continua alinhado a esquerda"
+   ]
+  },
   "src/test/tabelaIncidentMetrics136.test.ts": {
    "path": "src/test/tabelaIncidentMetrics136.test.ts",
    "lines": 27,
@@ -214414,10 +214446,20 @@
   }
  },
  "git": {
-  "sha": "ac2e0d81cb6748d7d977ffd53a30e445969c0613",
+  "sha": "884cc9aead87a2763e14c1ccdd708b8df1d0146e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "884cc9a",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): tabela base mais densa e com cabecalho fixo (PLANO-150 E085) (#1046)",
+    "files": [
+     "src/components/ui/table.tsx",
+     "src/test/tabelaDensa85.test.tsx"
+    ]
+   },
    {
     "sha": "ac2e0d8",
     "date": "2026-12-24",
@@ -214923,16 +214965,6 @@
      "src/pages/CampaignTeamRanking.tsx",
      "src/pages/CampaignTeamsDashboard.tsx",
      "src/pages/ClimateSurveyAdmin.tsx"
-    ]
-   },
-   {
-    "sha": "03cd459",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(design): corrige contadores e cabecalho da Central de seguranca (#1014)",
-    "files": [
-     "src/components/security/SecurityOverviewTab.tsx",
-     "src/pages/SecurityDashboard.tsx"
     ]
    }
   ],

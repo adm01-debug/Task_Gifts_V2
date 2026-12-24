@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ac2e0d81cb6748d7d977ffd53a30e445969c0613",
+  "commit": "884cc9aead87a2763e14c1ccdd708b8df1d0146e",
   "branch": "main",
-  "data_commit": "2026-12-24T08:56:39-03:00",
+  "data_commit": "2026-12-24T09:08:47-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "884cc9a",
+    "data": "2026-12-24",
+    "assunto": "fix(design): tabela base mais densa e com cabecalho fixo (PLANO-150 E085) (#1046)"
+   },
    {
     "sha": "ac2e0d8",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "5f8d8e8",
     "data": "2026-12-24",
     "assunto": "fix(design): cabecalho das telas tecnicas quebra linha no celular (#1023)"
-   },
-   {
-    "sha": "c0bba29",
-    "data": "2026-12-24",
-    "assunto": "fix(design): icone de calendario visivel no tema escuro via color-scheme (#1021)"
    }
   ],
-  "arquivos_mudados_7d": 247,
+  "arquivos_mudados_7d": 249,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 140
+    "mudancas": 141
    },
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2434,
-  "arquivos_codigo": 1844,
-  "linhas_codigo": 326334,
+  "arquivos_total": 2435,
+  "arquivos_codigo": 1845,
+  "linhas_codigo": 326411,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 632,
+  "testes": 633,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90292
+   "linhas": 90308
   },
   "src/constants": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 602,
-   "linhas": 75266
+   "arquivos": 603,
+   "linhas": 75327
   },
   "src/types": {
    "arquivos": 2,

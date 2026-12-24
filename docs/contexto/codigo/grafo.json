@@ -149,12 +149,12 @@
    "importado_por": 26
   },
   {
-   "arquivo": "src/lib/routes.ts",
+   "arquivo": "src/components/ui/table.tsx",
    "importado_por": 25
   },
   {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 24
+   "arquivo": "src/lib/routes.ts",
+   "importado_por": 25
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
