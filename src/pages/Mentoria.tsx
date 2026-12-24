@@ -140,7 +140,7 @@ function PairCard({
       return <Badge variant="success">Ativa</Badge>;
     }
     if (pair.status === "completed") {
-      return <Badge className="bg-primary/15 text-primary border-primary/30">Concluída</Badge>;
+      return <Badge variant="neutral">Concluída</Badge>;
     }
     if (pair.status === "pending") return <Badge variant="secondary">Aguardando</Badge>;
     return <Badge variant="outline">Encerrada</Badge>;

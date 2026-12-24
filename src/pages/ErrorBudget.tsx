@@ -45,11 +45,13 @@ interface ErrorBudgetData {
   timeline: TimelineRow[];
 }
 
-const STATUS_COPY: Record<BudgetStatus, { label: string; className: string }> = {
-  healthy: { label: "Saudável", className: "bg-success/10 text-success border-success/40" },
-  warning: { label: "Atenção (50%+)", className: "bg-warning/10 text-warning-strong border-warning/40" },
-  high: { label: "Alto (75%+)", className: "bg-warning/10 text-warning-strong border-warning/40" },
-  critical: { label: "Crítico (90%+)", className: "bg-destructive/15 text-destructive border-destructive/30" },
+type VarianteDeSelo = "success" | "warning" | "danger";
+
+const STATUS_COPY: Record<BudgetStatus, { label: string; variant: VarianteDeSelo }> = {
+  healthy: { label: "Saudável", variant: "success" },
+  warning: { label: "Atenção (50%+)", variant: "warning" },
+  high: { label: "Alto (75%+)", variant: "warning" },
+  critical: { label: "Crítico (90%+)", variant: "danger" },
 };
 
 function burnBarColor(status: BudgetStatus): string {
@@ -115,7 +117,7 @@ function BudgetCard({
           {semDados ? (
             <Badge variant="outline">Sem dados</Badge>
           ) : (
-            <Badge className={badge.className}>{badge.label}</Badge>
+            <Badge variant={badge.variant}>{badge.label}</Badge>
           )}
           <span className="text-xs text-muted-foreground">
             {semDados

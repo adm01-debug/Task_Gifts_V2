@@ -14,12 +14,14 @@ interface CampaignCardProps {
   className?: string;
 }
 
-const STATUS_STYLES: Record<SalesCampaign["status"], string> = {
-  draft: "bg-muted text-muted-foreground",
-  active: "bg-primary/15 text-primary border border-primary/30",
-  paused: "bg-warning/10 text-warning-strong border border-warning/40",
-  completed: "bg-success/10 text-success border border-success/40",
-  cancelled: "bg-destructive/15 text-destructive border border-destructive/30",
+type VarianteDeSelo = "success" | "warning" | "danger" | "neutral" | "info" | "secondary" | "outline" | "default" | "destructive";
+
+const STATUS_VARIANTE: Record<SalesCampaign["status"], VarianteDeSelo> = {
+  draft: "neutral",
+  active: "success",
+  paused: "warning",
+  completed: "neutral",
+  cancelled: "danger",
 };
 
 const STATUS_LABEL: Record<SalesCampaign["status"], string> = {
@@ -67,7 +69,7 @@ export function CampaignCard({ campaign, className }: CampaignCardProps) {
                   <p className="text-sm text-muted-foreground truncate">{campaign.product_name}</p>
                 )}
               </div>
-              <Badge className={cn("shrink-0", STATUS_STYLES[campaign.status])}>
+              <Badge variant={STATUS_VARIANTE[campaign.status]} className="shrink-0">
                 {STATUS_LABEL[campaign.status]}
               </Badge>
             </div>
