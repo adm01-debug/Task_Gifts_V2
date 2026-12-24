@@ -82,7 +82,7 @@ export function ListaDeNotificacoes({
         <div className="divide-y divide-border/40">
           {grupos.map((grupo) => (
             <section key={grupo.balde} aria-label={grupo.rotulo}>
-              <h3 className="sticky top-0 z-10 bg-card/95 px-3 py-1.5 text-caption font-semibold uppercase tracking-widest text-muted-foreground backdrop-blur">
+              <h3 className="sticky top-0 z-10 bg-card/95 px-3 py-1.5 text-caption font-semibold uppercase tracking-wider text-muted-foreground backdrop-blur">
                 {grupo.rotulo}
               </h3>
               <AnimatePresence mode="popLayout">
