@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 654,
+ "total": 655,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 642
+  "unit": 643
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 627
+   "arquivos": 628
   },
   {
    "padrao": "outro",
@@ -3273,6 +3273,13 @@
     "src/services/notificationsService.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/notificacoesHierarquia107.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "src/test/notificacoesLidasNoToque.test.tsx",

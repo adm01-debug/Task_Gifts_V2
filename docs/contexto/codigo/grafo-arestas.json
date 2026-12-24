@@ -5965,6 +5965,7 @@
   "src/pages/Notifications.tsx": [
    "src/components/PageWrapper.tsx",
    "src/components/SEOHead.tsx",
+   "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
    "src/components/notifications/AvisoNoGrupoCard.tsx",
    "src/components/notifications/ListaDeNotificacoes.tsx",

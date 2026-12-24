@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4126b55ec8` · branch `main` · 2026-12-24 21:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6626401c8f` · branch `main` · 2026-12-24 21:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4198,7 +4198,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6243 testes em 637 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6249 testes em 638 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4502,7 +4502,7 @@ _nenhum item encontrado_
 | `src/test/fonteUnicaRotulos.test.ts` | 6 | fonte única de nomes de tela (etapa 79) · todo rótulo de menu sai do manifesto · a barra inferior é derivada do manifesto · barra inferior tem no máximo 5 itens e nunca duplica rota … |
 | `src/test/formatacaoPtBr.test.tsx` | 6 | formatacao unica em pt-BR (etapa 75) · usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US · formatCoins concorda singular e plural · formatDate cobre curta, longa, data e hora … |
 | `src/test/geoBlockingAdmin.test.tsx` | 6 | GeoBlockingManager · com o recurso desligado, avisa que nenhum país é bloqueado · ligar a chave grava is_enabled no servidor · lista os países com a quantidade de permitidos … |
-| … +337 linhas — lista completa em `context.json` | | |
+| … +338 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (627)",
+   "co-localizado (*.test) (628)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): hierarquia na lista de notificacoes (E107) (#1069)",
    "fix(design): feed social com titulo no cabecalho e atividades no topo (E106) (#1068)",
    "fix(design): celebracoes do topo da home param de empurrar o resto (#1067)",
    "fix(design): numeros e enfeites da coluna direita da home ficam menores (#1066)",
-   "fix(design): pergunta do dia ganha prioridade e o botao diz o que falta (#1065)",
-   "fix(design): quiz diario ganha titulo e jogos do tamanho do conteudo (#1064)"
+   "fix(design): pergunta do dia ganha prioridade e o botao diz o que falta (#1065)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

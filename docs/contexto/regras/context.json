@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4126b55ec8a12a6499c5af489f9fbc2212d9f4cf",
+  "sha": "6626401c8ff496b0f42fa98915e9e1b717b5a37e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 21:01 UTC",
-  "files_total": 2472,
-  "code_files": 2312,
-  "code_lines": 389423
+  "generated_at": "2026-12-24 21:27 UTC",
+  "files_total": 2473,
+  "code_files": 2313,
+  "code_lines": 389459
  },
  "version": "1.3.2",
- "facts_hash": "3d53fee70d130e99",
+ "facts_hash": "0e6292db6dd881a9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 957,
+   ".ts": 958,
    ".tsx": 880,
    ".sql": 439,
    ".mjs": 28,
@@ -62246,7 +62246,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90465,
+   "lines": 90462,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62861,7 +62861,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28279,
+   "lines": 28280,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63438,8 +63438,8 @@
   },
   {
    "module": "src/test",
-   "files": 624,
-   "lines": 76454,
+   "files": 625,
+   "lines": 76492,
    "tables": [
     "enps_responses",
     "kudos",
@@ -114538,6 +114538,30 @@
    {
     "file": "src/test/notificacoesDesfazer.test.tsx",
     "name": "desfazer cancela o commit e a lista volta idêntica"
+   },
+   {
+    "file": "src/test/notificacoesHierarquia107.test.ts",
+    "name": "Lista de notificações com hierarquia e ação destrutiva fora da frente (E107)"
+   },
+   {
+    "file": "src/test/notificacoesHierarquia107.test.ts",
+    "name": "o título do aviso tem 14 px e peso, não mais caixa alta de 12 px"
+   },
+   {
+    "file": "src/test/notificacoesHierarquia107.test.ts",
+    "name": "a mensagem não é mais 12 px fora de escala"
+   },
+   {
+    "file": "src/test/notificacoesHierarquia107.test.ts",
+    "name": "a data perdeu o caixa alta espaçado"
+   },
+   {
+    "file": "src/test/notificacoesHierarquia107.test.ts",
+    "name": "a página usa a largura de leitura do container único"
+   },
+   {
+    "file": "src/test/notificacoesHierarquia107.test.ts",
+    "name": "Limpar todas não é mais a primeira ação em vermelho"
    },
    {
     "file": "src/test/notificacoesLidasNoToque.test.tsx",
@@ -165907,7 +165931,7 @@
   },
   "src/components/NotificationCenter.tsx": {
    "path": "src/components/NotificationCenter.tsx",
-   "lines": 529,
+   "lines": 526,
    "exports": [
     "interface NotificationItemProps",
     "const NotificationItem",
@@ -185058,7 +185082,7 @@
   },
   "src/pages/Notifications.tsx": {
    "path": "src/pages/Notifications.tsx",
-   "lines": 108,
+   "lines": 109,
    "exports": [
     "default Notifications"
    ]
@@ -201704,6 +201728,19 @@
     "desfazer cancela o commit e a lista volta idêntica"
    ]
   },
+  "src/test/notificacoesHierarquia107.test.ts": {
+   "path": "src/test/notificacoesHierarquia107.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "Lista de notificações com hierarquia e ação destrutiva fora da frente (E107)",
+    "o título do aviso tem 14 px e peso, não mais caixa alta de 12 px",
+    "a mensagem não é mais 12 px fora de escala",
+    "a data perdeu o caixa alta espaçado",
+    "a página usa a largura de leitura do container único",
+    "Limpar todas não é mais a primeira ação em vermelho"
+   ]
+  },
   "src/test/notificacoesLidasNoToque.test.tsx": {
    "path": "src/test/notificacoesLidasNoToque.test.tsx",
    "lines": 106,
@@ -215186,10 +215223,22 @@
   }
  },
  "git": {
-  "sha": "4126b55ec8a12a6499c5af489f9fbc2212d9f4cf",
+  "sha": "6626401c8ff496b0f42fa98915e9e1b717b5a37e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6626401",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): hierarquia na lista de notificacoes (E107) (#1069)",
+    "files": [
+     "src/components/NotificationCenter.tsx",
+     "src/pages/Notifications.tsx",
+     "src/test/contrasteRotulosInformativos99.test.ts",
+     "src/test/notificacoesHierarquia107.test.ts"
+    ]
+   },
    {
     "sha": "4126b55",
     "date": "2026-12-24",
@@ -215761,16 +215810,6 @@
      "src/test/coresDeTextoPorTema.test.ts",
      "tailwind.config.ts"
     ]
-   },
-   {
-    "sha": "24fca08",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): acoes do cabecalho sobem para a linha do titulo no celular (E082) (#1043)",
-    "files": [
-     "src/components/navigation/PageShell.tsx",
-     "src/test/cabecalhoMobile.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -215789,6 +215828,10 @@
    [
     "src/pages/Goals.tsx",
     5
+   ],
+   [
+    "src/components/NotificationCenter.tsx",
+    4
    ],
    [
     "src/pages/TrailDetail.tsx",
@@ -215823,15 +215866,7 @@
     3
    ],
    [
-    "src/test/cabecalhoMobile.test.ts",
-    3
-   ],
-   [
     "src/components/trails/TrailStatsCards.tsx",
-    3
-   ],
-   [
-    "src/components/NotificationCenter.tsx",
     3
    ],
    [
@@ -215852,6 +215887,10 @@
    ],
    [
     "src/components/WeeklyChallengeCard.tsx",
+    3
+   ],
+   [
+    "src/components/dashboard/DashboardHeader.tsx",
     3
    ]
   ]

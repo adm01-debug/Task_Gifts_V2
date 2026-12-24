@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4126b55ec8a12a6499c5af489f9fbc2212d9f4cf",
+  "commit": "6626401c8ff496b0f42fa98915e9e1b717b5a37e",
   "branch": "main",
-  "data_commit": "2026-12-24T17:46:40-03:00",
+  "data_commit": "2026-12-24T18:11:37-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6626401",
+    "data": "2026-12-24",
+    "assunto": "fix(design): hierarquia na lista de notificacoes (E107) (#1069)"
+   },
    {
     "sha": "4126b55",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "884cc9a",
     "data": "2026-12-24",
     "assunto": "fix(design): tabela base mais densa e com cabecalho fixo (PLANO-150 E085) (#1046)"
-   },
-   {
-    "sha": "ac2e0d8",
-    "data": "2026-12-24",
-    "assunto": "fix(design): altura de botao 40/32 px no desktop e 44 px no toque (PLANO-150 E083) (#1044)"
    }
   ],
-  "arquivos_mudados_7d": 362,
+  "arquivos_mudados_7d": 364,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2457,
-  "arquivos_codigo": 1867,
-  "linhas_codigo": 327661,
+  "arquivos_total": 2458,
+  "arquivos_codigo": 1868,
+  "linhas_codigo": 327697,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 654,
+  "testes": 655,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90465
+   "linhas": 90462
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28279
+   "linhas": 28280
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 624,
-   "linhas": 76454
+   "arquivos": 625,
+   "linhas": 76492
   },
   "src/types": {
    "arquivos": 2,

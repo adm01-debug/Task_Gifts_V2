@@ -4429,7 +4429,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -4537,7 +4537,7 @@
     "NotificationItemProps"
    ],
    "export_default": null,
-   "linhas": 529,
+   "linhas": 526,
    "dominio": "components",
    "hooks_locais": [
     "useClearAllNotifications",
@@ -9185,7 +9185,7 @@
     "Notifications"
    ],
    "export_default": "Notifications",
-   "linhas": 108,
+   "linhas": 109,
    "dominio": "pages",
    "hooks_locais": [
     "useClearAllNotifications",
