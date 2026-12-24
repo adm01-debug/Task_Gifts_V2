@@ -233,7 +233,7 @@ function AdminTelemetriaContent() {
            </TabsContent>
            <TabsContent value="queries" className="mt-6 space-y-6">
            <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-             <div className="flex items-center gap-2">
+             <div className="flex flex-wrap items-center gap-2">
                <Button variant="outline" size="sm" onClick={() => exportTelemetryCSV(rows)} disabled={rows.length === 0}>
                  <Download className="h-3.5 w-3.5 mr-1.5" />
                  CSV
