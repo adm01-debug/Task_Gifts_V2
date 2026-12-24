@@ -132,7 +132,7 @@ export const PageShell = memo(function PageShell({
             data-compacto={!isMobile && compacto ? "true" : undefined}
             style={!isMobile && compacto ? { position: "sticky", top: 0, zIndex: 20 } : undefined}
             className={cn(
-            "px-6 md:px-12 border-b border-border/30 shadow-xl shadow-black/5",
+            "border-b border-border/30 shadow-xl shadow-black/5",
             // No celular o MobileHeader ja e o unico elemento fixo do topo; o titulo rola com o conteudo.
             isMobile
               ? "py-4 mb-4"
