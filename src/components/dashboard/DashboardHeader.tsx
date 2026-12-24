@@ -116,7 +116,7 @@ export const DashboardHeader = memo(function DashboardHeader({
              <div className="flex min-w-0 flex-col -space-y-0.5">
                <div className="flex items-center gap-2 mb-1">
                   <div className="flex items-center gap-1.5">
-                    <Badge variant="outline" className="text-caption h-4 px-1.5 py-0 border-primary/30 text-primary font-semibold uppercase tracking-tighter bg-primary/5">
+                    <Badge variant="outline" className="text-caption h-4 px-1.5 py-0 border-primary/30 text-primary font-semibold uppercase tracking-wider bg-primary/5">
                       Elite
                     </Badge>
                     <div className="flex gap-0.5">
@@ -125,7 +125,7 @@ export const DashboardHeader = memo(function DashboardHeader({
                       ))}
                     </div>
                   </div>
-                 <h2 className="text-caption uppercase tracking-[0.2em] text-muted-foreground font-semibold leading-none">
+                 <h2 className="text-caption uppercase tracking-wider text-muted-foreground font-semibold leading-none">
                    Dashboard
                  </h2>
                </div>
@@ -194,7 +194,7 @@ export const DashboardHeader = memo(function DashboardHeader({
                 animate={{ x: 0, opacity: 1 }}
                 className="flex items-center gap-3 mb-1"
               >
-                <span className="text-caption font-semibold uppercase tracking-[0.4em] text-primary bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20 shadow-glow-sm backdrop-blur-sm">
+                <span className="text-caption font-semibold uppercase tracking-wider text-primary bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20 shadow-glow-sm backdrop-blur-sm">
                   Tactical Intelligence Hub
                 </span>
                 <div className="h-px w-12 bg-gradient-to-r from-primary/50 to-transparent" />
@@ -235,7 +235,7 @@ export const DashboardHeader = memo(function DashboardHeader({
           {/* User Menu with Click Outside */}
           <div className="relative flex items-center gap-3 pr-1" ref={userMenuRef} data-tour="user-menu">
             <div className="hidden 2xl:flex flex-col items-end mr-1">
-              <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground leading-none mb-1">Status</span>
+              <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground leading-none mb-1">Status</span>
               <span className="text-xs font-bold text-success flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Online
               </span>

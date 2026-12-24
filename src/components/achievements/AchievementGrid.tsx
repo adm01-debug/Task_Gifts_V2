@@ -185,20 +185,20 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <Badge className={cn(
-                        "text-caption font-semibold tracking-[0.2em] uppercase py-0.5 px-2 rounded-sm border-none shadow-sm",
+                        "text-caption font-semibold tracking-wider uppercase py-0.5 px-2 rounded-sm border-none shadow-sm",
                         isUnlocked ? "bg-muted text-foreground" : "bg-slate-800 text-muted-foreground"
                       )}>
                         ID: {achievement.id.slice(0, 8)}
                       </Badge>
                       <Badge variant="outline" className={cn(
-                        "text-caption font-semibold tracking-widest uppercase py-0.5 px-2 border",
+                        "text-caption font-semibold tracking-wider uppercase py-0.5 px-2 border",
                         config.color, config.borderColor, config.bgColor
                       )}>
                         {config.label}
                       </Badge>
                     </div>
                     
-                    <h4 className="text-lg font-bold italic uppercase tracking-tighter text-foreground mb-1 group-hover:text-primary transition-colors flex items-center gap-2">
+                    <h4 className="text-lg font-bold italic uppercase tracking-wide text-foreground mb-1 group-hover:text-primary transition-colors flex items-center gap-2">
                       {achievement.name}
                       {isUnlocked && <Award className="w-4 h-4 text-primary" />}
                     </h4>
@@ -226,7 +226,7 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
                       <div className="mt-5 pt-4 border-t border-border flex items-center justify-between">
                         <div className="flex items-center gap-2 text-muted-foreground">
                           <Layers className="w-3 h-3" />
-                          <span className="text-caption font-bold uppercase tracking-[0.15em]">
+                          <span className="text-caption font-bold uppercase tracking-wider">
                             ARQUIVO DESBLOQUEADO: {format(new Date(unlockDate), "dd.MM.yyyy", { locale: ptBR })}
                           </span>
                         </div>
