@@ -268,7 +268,8 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
         )}
       </DialogTrigger>
       <DialogContent
-        className="sm:max-w-[500px] h-[600px] flex flex-col gap-0"
+        size="md"
+        className="h-[600px] flex flex-col gap-0"
         bodyClassName="p-0"
         trapClassName="flex min-h-0 flex-1 flex-col"
       >

@@ -457,7 +457,7 @@ export function TrailDependencyTree() {
                   <Maximize2 className="h-4 w-4" />
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-4xl">
+              <DialogContent size="lg">
                 <DialogHeader>
                   <DialogTitle className="flex items-center gap-2">
                     <GitBranch className="h-5 w-5" />

@@ -108,7 +108,7 @@ export default function Checkins() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-2" />Novo check-in</Button></DialogTrigger>
-          <DialogContent className="sm:max-w-[500px]">
+          <DialogContent size="md">
             <DialogHeader><DialogTitle>Agendar Check-in 1:1</DialogTitle></DialogHeader>
             <div className="space-y-4">
               <div><Label htmlFor="checkins-1">Colaborador *</Label><Select value={newCheckin.employee_id} onValueChange={(v) => setNewCheckin({ ...newCheckin, employee_id: v })}><SelectTrigger id="checkins-1"><SelectValue placeholder="Selecione" /></SelectTrigger><SelectContent>{profiles?.map((p) => <SelectItem key={p.id} value={p.id}>{(p as Profile).display_name || (p as Profile).email}</SelectItem>)}</SelectContent></Select></div>
@@ -161,7 +161,7 @@ export default function Checkins() {
 
       {/* Detail Dialog */}
       <Dialog open={!!selectedCheckin} onOpenChange={() => setSelectedCheckin(null)}>
-        <DialogContent className="sm:max-w-[600px] overflow-y-auto">
+        <DialogContent size="lg">
           <DialogHeader><DialogTitle>Detalhes do check-in</DialogTitle></DialogHeader>
           {selectedCheckin && (
             <div className="space-y-6">
@@ -215,7 +215,7 @@ export default function Checkins() {
       </Dialog>
 
       <Dialog open={isPreparationDialogOpen} onOpenChange={(open) => { setIsPreparationDialogOpen(open); if (!open) clearPreparation(); }}>
-        <DialogContent className="sm:max-w-[700px] overflow-y-auto">
+        <DialogContent size="lg">
           <DialogHeader><DialogTitle className="flex items-center gap-2"><Brain className="h-5 w-5 text-primary" />Preparação Inteligente para 1:1</DialogTitle></DialogHeader>
           <OneOnOnePreparationPanel preparation={preparation} isLoading={isPreparationLoading} />
         </DialogContent>

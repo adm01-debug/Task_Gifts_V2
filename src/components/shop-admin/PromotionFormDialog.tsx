@@ -102,7 +102,7 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg overflow-y-auto">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>
             {editingPromotion ? "Editar Promoção" : "Nova promoção"}

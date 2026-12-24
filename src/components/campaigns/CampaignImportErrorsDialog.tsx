@@ -27,7 +27,7 @@ export function CampaignImportErrorsDialog({ lote, onOpenChange }: CampaignImpor
 
   return (
     <Dialog open={lote !== null} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle>Linhas recusadas</DialogTitle>
           <DialogDescription>

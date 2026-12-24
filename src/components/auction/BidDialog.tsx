@@ -81,7 +81,7 @@ export function BidDialog({ auction, minNextBid, open, onOpenChange }: BidDialog
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Gavel className="h-5 w-5" aria-hidden />

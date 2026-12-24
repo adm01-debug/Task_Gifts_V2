@@ -38,7 +38,7 @@ export function KeyboardShortcutsHelp() {
 
       {/* Shortcuts help dialog */}
       <Dialog open={showHelp} onOpenChange={setShowHelp}>
-        <DialogContent className="max-w-lg">
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Keyboard className="w-5 h-5" />
