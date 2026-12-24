@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8061fbf0f9a242a5b9a39c307f324211e802cfdd",
+  "sha": "1058c86af94f2f49eeca6adabb59fffb9f8cdcf6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 16:46 UTC",
-  "files_total": 2463,
-  "code_files": 2303,
-  "code_lines": 389127
+  "generated_at": "2026-12-24 16:51 UTC",
+  "files_total": 2464,
+  "code_files": 2304,
+  "code_lines": 389151
  },
  "version": "1.3.2",
- "facts_hash": "8b8878dd02402830",
+ "facts_hash": "5d5e2a2081815d3f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 948,
+   ".ts": 949,
    ".tsx": 880,
    ".sql": 439,
    ".mjs": 28,
@@ -62247,7 +62247,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90454,
+   "lines": 90452,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62862,7 +62862,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28308,
+   "lines": 28304,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63439,8 +63439,8 @@
   },
   {
    "module": "src/test",
-   "files": 615,
-   "lines": 76140,
+   "files": 616,
+   "lines": 76170,
    "tables": [
     "enps_responses",
     "kudos",
@@ -122591,6 +122591,22 @@
     "name": "com movimento reduzido a rota nao desliza nem desfoca"
    },
    {
+    "file": "src/test/trilhasPrimeiraTela98.test.ts",
+    "name": "trilhas no começo da página (E098)"
+   },
+   {
+    "file": "src/test/trilhasPrimeiraTela98.test.ts",
+    "name": "não reserva altura fixa quando não há dependências"
+   },
+   {
+    "file": "src/test/trilhasPrimeiraTela98.test.ts",
+    "name": "indicador de trilha cabe em uma linha"
+   },
+   {
+    "file": "src/test/trilhasPrimeiraTela98.test.ts",
+    "name": "o título que repetia o do cartão sai e nada pisca fora do ícone"
+   },
+   {
     "file": "src/test/trocaConta.test.tsx",
     "name": "AuthProvider: troca de conta limpa o cache"
    },
@@ -172561,7 +172577,7 @@
   },
   "src/components/trails/TrailStatsCards.tsx": {
    "path": "src/components/trails/TrailStatsCards.tsx",
-   "lines": 53,
+   "lines": 51,
    "exports": [
     "function TrailStatsCards"
    ]
@@ -184517,7 +184533,7 @@
   },
   "src/pages/LearningTrails.tsx": {
    "path": "src/pages/LearningTrails.tsx",
-   "lines": 283,
+   "lines": 279,
    "exports": [
     "function LearningTrails"
    ],
@@ -205459,6 +205475,17 @@
     "com movimento reduzido a rota nao desliza nem desfoca"
    ]
   },
+  "src/test/trilhasPrimeiraTela98.test.ts": {
+   "path": "src/test/trilhasPrimeiraTela98.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "trilhas no começo da página (E098)",
+    "não reserva altura fixa quando não há dependências",
+    "indicador de trilha cabe em uma linha",
+    "o título que repetia o do cartão sai e nada pisca fora do ícone"
+   ]
+  },
   "src/test/trocaConta.test.tsx": {
    "path": "src/test/trocaConta.test.tsx",
    "lines": 79,
@@ -214850,10 +214877,23 @@
   }
  },
  "git": {
-  "sha": "8061fbf0f9a242a5b9a39c307f324211e802cfdd",
+  "sha": "1058c86af94f2f49eeca6adabb59fffb9f8cdcf6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "1058c86",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): trilhas sobem para o comeco da pagina (#1060)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/components/TrailDependencyTree.tsx",
+     "src/components/trails/TrailStatsCards.tsx",
+     "src/pages/LearningTrails.tsx",
+     "src/test/trilhasPrimeiraTela98.test.ts"
+    ]
+   },
    {
     "sha": "8061fbf",
     "date": "2026-12-24",
@@ -215480,13 +215520,6 @@
      "src/index.css",
      "tailwind.config.ts"
     ]
-   },
-   {
-    "sha": "1d014ae",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): verde de sucesso legivel sobre o proprio fundo suave (E068) (#1029)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -215555,19 +215588,19 @@
     5
    ],
    [
+    ".impeccable/hook.cache.json",
+    4
+   ],
+   [
+    "src/components/trails/TrailStatsCards.tsx",
+    4
+   ],
+   [
     "src/components/NotificationCenter.tsx",
     4
    ],
    [
     "src/components/BehavioralBadgesWidget.tsx",
-    4
-   ],
-   [
-    "src/components/onboarding/OnboardingWidget.tsx",
-    4
-   ],
-   [
-    "src/components/sidebar/SidebarUserStats.tsx",
     4
    ]
   ]

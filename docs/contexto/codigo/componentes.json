@@ -6617,7 +6617,7 @@
     "TrailStatsCards"
    ],
    "export_default": null,
-   "linhas": 53,
+   "linhas": 51,
    "dominio": "components/trails",
    "hooks_locais": [],
    "tabelas": [],
@@ -8926,7 +8926,7 @@
     "LearningTrails"
    ],
    "export_default": "LearningTrails",
-   "linhas": 283,
+   "linhas": 279,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

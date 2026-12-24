@@ -9894,7 +9894,7 @@
    "modulo": "components/trails",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 1474,
+   "linhas": 1472,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13655,7 +13655,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 28121,
+   "linhas": 28117,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -16960,7 +16960,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 615,
+   "testes": 616,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

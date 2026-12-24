@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8061fbf0f9a242a5b9a39c307f324211e802cfdd",
+  "commit": "1058c86af94f2f49eeca6adabb59fffb9f8cdcf6",
   "branch": "main",
-  "data_commit": "2026-12-24T13:41:32-03:00",
+  "data_commit": "2026-12-24T13:41:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1058c86",
+    "data": "2026-12-24",
+    "assunto": "fix(design): trilhas sobem para o comeco da pagina (#1060)"
+   },
    {
     "sha": "8061fbf",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "a6cf488",
     "data": "2026-12-24",
     "assunto": "feat(design): E074 - quatro cantos arredondados (#1034)"
-   },
-   {
-    "sha": "15e3d6c",
-    "data": "2026-12-24",
-    "assunto": "feat(design): E077 - cabecalho de pagina 40% mais baixo (#1037)"
    }
   ],
-  "arquivos_mudados_7d": 348,
+  "arquivos_mudados_7d": 349,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2448,
-  "arquivos_codigo": 1858,
-  "linhas_codigo": 327365,
+  "arquivos_total": 2449,
+  "arquivos_codigo": 1859,
+  "linhas_codigo": 327389,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 645,
+  "testes": 646,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90454
+   "linhas": 90452
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28308
+   "linhas": 28304
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 615,
-   "linhas": 76140
+   "arquivos": 616,
+   "linhas": 76170
   },
   "src/types": {
    "arquivos": 2,
