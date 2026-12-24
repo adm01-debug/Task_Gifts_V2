@@ -67,6 +67,14 @@ describe("cores de texto por tema (E065/E067 do PLANO-150)", () => {
     }
   });
 
+  it("verde de sucesso passa 4,5:1 no tema claro, inclusive sobre o fundo suave", () => {
+    // fundo suave = success a 10% sobre o card branco (composicao em HSL de luminosidade)
+    const suave = `150 70% ${parseFloat(claro["success"].split(" ")[2]) * 0.1 + 90}%`;
+    for (const fundo of [claro["card"], claro["muted"], suave]) {
+      expect(contraste(claro["success"], fundo)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it("text-primary, text-secondary e text-destructive leem a variante -text, e não a cor de fundo", () => {
     const textColor = tailwind.slice(tailwind.indexOf("textColor: {"));
     expect(textColor).toMatch(/textColor:\s*\{[\s\S]*?primary:\s*"hsl\(var\(--primary-text\)\)"/);
