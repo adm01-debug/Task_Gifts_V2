@@ -219,7 +219,7 @@ interface RewardCardProps {
                     !canAfford ? "bg-muted text-muted-foreground border border-border" :
                     reward.rarity === "legendary" ? "bg-foreground text-background hover:bg-foreground/90" :
                     reward.rarity === "epic" ? "bg-purple-600 text-on-media hover:bg-purple-700" :
-                    "bg-primary text-primary-foreground dark:text-background hover:scale-[1.02] active:scale-95"
+                    "bg-primary text-primary-foreground hover:scale-[1.02] active:scale-95"
                   )}
                 >
                    <div className="absolute inset-0 bg-gradient-to-r from-border to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
