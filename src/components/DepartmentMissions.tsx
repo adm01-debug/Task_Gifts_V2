@@ -53,7 +53,7 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
     >
       <div className="flex items-center gap-4">
         <div className={cn(
-          "w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner bg-background/50 border border-border group-hover:scale-110 transition-transform duration-500",
+          "w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-background/50 border border-border group-hover:scale-110 transition-transform duration-500",
           isCompleted && !isClaimed && "animate-bounce"
         )}>
           {mission.icon}
