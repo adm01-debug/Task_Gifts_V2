@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9671a7ec44007150cc1a473f189f2b4507640d0d",
+  "sha": "36069236164753d15bc94a9dcdd7f6e0776fe3a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 06:09 UTC",
+  "generated_at": "2026-12-24 06:18 UTC",
   "files_total": 2448,
   "code_files": 2288,
-  "code_lines": 387940
+  "code_lines": 387979
  },
  "version": "1.3.2",
- "facts_hash": "95bacc0b25328d7c",
+ "facts_hash": "5236361621124f6d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -61966,7 +61966,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 792,
+   "lines": 793,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -63440,7 +63440,7 @@
   {
    "module": "src/test",
    "files": 601,
-   "lines": 75083,
+   "lines": 75121,
    "tables": [
     "enps_responses",
     "kudos",
@@ -107410,7 +107410,19 @@
    },
    {
     "file": "src/test/coresDeTextoPorTema.test.ts",
-    "name": "text-primary e text-secondary leem a variante -text, e não a cor de fundo"
+    "name": "vermelho como texto passa 4,5:1 sobre card e muted nos dois temas"
+   },
+   {
+    "file": "src/test/coresDeTextoPorTema.test.ts",
+    "name": "verde de sucesso passa 4,5:1 no tema claro, inclusive sobre o fundo suave"
+   },
+   {
+    "file": "src/test/coresDeTextoPorTema.test.ts",
+    "name": "declara todas as cores usadas pelo codigo, nos dois temas (E069/E070)"
+   },
+   {
+    "file": "src/test/coresDeTextoPorTema.test.ts",
+    "name": "text-primary, text-secondary e text-destructive leem a variante -text, e não a cor de fundo"
    },
    {
     "file": "src/test/coresSemanticas91.test.ts",
@@ -162118,7 +162130,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 296
+   "lines": 297
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -197663,13 +197675,16 @@
   },
   "src/test/coresDeTextoPorTema.test.ts": {
    "path": "src/test/coresDeTextoPorTema.test.ts",
-   "lines": 69,
+   "lines": 107,
    "is_test": true,
    "tests": [
     "cores de texto por tema (E065/E067 do PLANO-150)",
     "laranja como texto passa 4,5:1 sobre card e muted nos dois temas",
     "azul como texto passa 4,5:1 sobre card e muted nos dois temas",
-    "text-primary e text-secondary leem a variante -text, e não a cor de fundo"
+    "vermelho como texto passa 4,5:1 sobre card e muted nos dois temas",
+    "verde de sucesso passa 4,5:1 no tema claro, inclusive sobre o fundo suave",
+    "declara todas as cores usadas pelo codigo, nos dois temas (E069/E070)",
+    "text-primary, text-secondary e text-destructive leem a variante -text, e não a cor de fundo"
    ]
   },
   "src/test/coresSemanticas91.test.ts": {
@@ -214306,10 +214321,30 @@
   }
  },
  "git": {
-  "sha": "9671a7ec44007150cc1a473f189f2b4507640d0d",
+  "sha": "36069236164753d15bc94a9dcdd7f6e0776fe3a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3606923",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1025)",
+    "files": [
+     "src/index.css"
+    ]
+   },
+   {
+    "sha": "15ae324",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): declara XP, moedas, sequencia, prata e bronze (E069/E070) (#1030)",
+    "files": [
+     "src/index.css",
+     "src/test/coresDeTextoPorTema.test.ts",
+     "tailwind.config.ts"
+    ]
+   },
    {
     "sha": "9671a7e",
     "date": "2026-12-24",
@@ -214598,43 +214633,24 @@
     "files": [
      "src/components/scratchcard/ScratchSurface.tsx"
     ]
-   },
-   {
-    "sha": "b78ac0f",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(design): E033 carta epica legivel e sem opacidade em codigo e raridade (#996)",
-    "files": [
-     "src/components/cards/CardTile.tsx"
-    ]
-   },
-   {
-    "sha": "2d74d8c",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(design): E030 - quiz e pergunta do dia nao passam da largura do celular (#993)",
-    "files": [
-     "src/pages/DailyQuiz.tsx",
-     "src/pages/DailyWagerPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/index.css",
-    2
+    4
    ],
    [
     "tailwind.config.ts",
+    3
+   ],
+   [
+    "src/test/coresDeTextoPorTema.test.ts",
     2
    ],
    [
     "src/pages/ClimateSurveyAdmin.tsx",
     2
-   ],
-   [
-    "src/test/coresDeTextoPorTema.test.ts",
-    1
    ],
    [
     "src/lib/utils.ts",

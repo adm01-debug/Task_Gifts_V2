@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1025)",
+   "fix(design): declara XP, moedas, sequencia, prata e bronze (E069/E070) (#1030)",
    "fix(design): laranja e azul como texto passam a ter variante por tema (E065/E067) (#1026)",
    "feat(design): cria os 7 papeis de texto como token e registra no tailwind-merge (#1024)",
-   "fix(design): cabecalho das telas tecnicas quebra linha no celular (#1023)",
-   "fix(design): icone de calendario visivel no tema escuro via color-scheme (#1021)",
-   "fix(design): linhas de pergunta do quiz e de atributos ganham largura no celular (#1020)"
+   "fix(design): cabecalho das telas tecnicas quebra linha no celular (#1023)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

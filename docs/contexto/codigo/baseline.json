@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9671a7ec44007150cc1a473f189f2b4507640d0d",
+  "commit": "36069236164753d15bc94a9dcdd7f6e0776fe3a2",
   "branch": "main",
-  "data_commit": "2026-12-24T02:22:57-03:00",
+  "data_commit": "2026-12-24T03:14:57-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3606923",
+    "data": "2026-12-24",
+    "assunto": "fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1025)"
+   },
+   {
+    "sha": "15ae324",
+    "data": "2026-12-24",
+    "assunto": "fix(design): declara XP, moedas, sequencia, prata e bronze (E069/E070) (#1030)"
+   },
    {
     "sha": "9671a7e",
     "data": "2026-12-24",
@@ -121,16 +131,6 @@
     "sha": "33b70b1",
     "data": "2026-12-23",
     "assunto": "fix(design): E036 detalhe do evento sem selo sobre o texto no celular (#999)"
-   },
-   {
-    "sha": "ae8ff37",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E035 duelos nao vazam o card e botao Aceitar legivel (#998)"
-   },
-   {
-    "sha": "5fa1802",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E029 - contraste dos selos de desconto, estoque e raridade (#992)"
    }
   ],
   "arquivos_mudados_7d": 176,
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2433,
   "arquivos_codigo": 1843,
-  "linhas_codigo": 326178,
+  "linhas_codigo": 326217,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 601,
-   "linhas": 75083
+   "linhas": 75121
   },
   "src/types": {
    "arquivos": 2,
@@ -452,7 +452,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 296
+   "linhas": 297
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,
