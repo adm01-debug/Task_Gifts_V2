@@ -186,7 +186,7 @@ export default function ErrorBudget() {
     <div className="p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col items-start gap-1">
             <BackLink to="/admin/reliability" label="Reliability" />
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
