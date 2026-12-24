@@ -141,8 +141,7 @@ export function PowerUps({
                      <span>{powerUp.duration > 0 ? `${powerUp.duration}M` : "RECOMPENSA"}</span>
                    </div>
                    <div className={cn(
-                     "flex items-center gap-1 px-2 py-1 rounded-lg text-caption font-semibold italic shadow-sm",                     canAfford                        ? "bg-warning/10 text-warning-strong border border-warning/40" 
-                       : "bg-destructive/20 text-destructive border border-destructive/30"
+                     "flex items-center gap-1 px-2 py-1 rounded-lg text-caption font-semibold italic shadow-sm",                     canAfford                        ? "bg-warning/10 text-warning-strong border border-warning/40"                        : "bg-destructive/20 text-destructive border border-destructive/30"
                    )}>
                      <Star className="w-3 h-3 fill-current" />
                      <span>{powerUp.cost}</span>
