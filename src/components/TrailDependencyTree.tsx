@@ -255,7 +255,7 @@ function TreeVisualization({
 }) {
   if (roots.length === 0) {
     return (
-      <div className="text-center py-12 text-muted-foreground">
+      <div className="text-center py-6 text-muted-foreground">
         <GitBranch className="h-12 w-12 mx-auto mb-4 opacity-50" />
         <p>Nenhuma dependência configurada ainda</p>
       </div>
@@ -394,7 +394,7 @@ export function TrailDependencyTree() {
       </div>
 
       {/* Tree */}
-      <ScrollArea className="h-[500px] pr-4">
+      <ScrollArea className={treeRoots.length === 0 ? "pr-4" : "h-[500px] pr-4"}>
         <GestureHandler onPinch={handlePinch} onPinchEnd={handlePinchEnd}>
           <TreeVisualization roots={treeRoots} zoom={zoom} />
         </GestureHandler>

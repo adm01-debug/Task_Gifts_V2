@@ -140,13 +140,9 @@ export default function LearningTrails() {
               </Card>
             </motion.div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
               <div className="lg:col-span-8 space-y-8">
                 <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 }}>
-                  <div className="flex items-center gap-2 mb-4">
-                    <Sparkles className="w-5 h-5 text-primary animate-pulse" />
-                    <h2 className="text-xl font-bold tracking-tight">Recomendações para você</h2>
-                  </div>
                   <TrailRecommendations />
                 </motion.div>
 
