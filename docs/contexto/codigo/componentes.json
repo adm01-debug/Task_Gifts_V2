@@ -8854,7 +8854,7 @@
     "Goals"
    ],
    "export_default": "Goals",
-   "linhas": 219,
+   "linhas": 210,
    "dominio": "pages",
    "hooks_locais": [
     "useGoals",

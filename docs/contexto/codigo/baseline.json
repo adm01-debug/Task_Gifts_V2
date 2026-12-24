@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d0b7de93169f4e397cd6937c4be6ccb6e536f59b",
+  "commit": "e84feac241729f08f5e25121bafadf5af61275d2",
   "branch": "main",
-  "data_commit": "2026-12-24T13:10:02-03:00",
+  "data_commit": "2026-12-24T13:10:23-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e84feac",
+    "data": "2026-12-24",
+    "assunto": "fix(design): lista de metas sobe para a primeira tela (#1058)"
+   },
    {
     "sha": "d0b7de9",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "5ea242d",
     "data": "2026-12-24",
     "assunto": "feat(design): E073 - margem lateral so no PageContainer e largura larga (#1033)"
-   },
-   {
-    "sha": "457a4d7",
-    "data": "2026-12-24",
-    "assunto": "chore(design): marca no PLANO-150 as 39 etapas ja entregues (#1032)"
    }
   ],
-  "arquivos_mudados_7d": 345,
+  "arquivos_mudados_7d": 347,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -231,22 +231,18 @@
    },
    {
     "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 12
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
+    "arquivo": "package.json",
     "mudancas": 11
    },
    {
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "docs/estado/08-migrations.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 10
    },
    {
@@ -278,6 +278,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/goals/GoalCard.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/profile/ProfileAchievements.tsx",
     "mudancas": 8
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "docs/pendencias/15-backend-sem-ui.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
     "mudancas": 7
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2446,
-  "arquivos_codigo": 1856,
-  "linhas_codigo": 327303,
+  "arquivos_total": 2447,
+  "arquivos_codigo": 1857,
+  "linhas_codigo": 327333,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 643,
+  "testes": 644,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28318
+   "linhas": 28309
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 613,
-   "linhas": 76056
+   "arquivos": 614,
+   "linhas": 76095
   },
   "src/types": {
    "arquivos": 2,

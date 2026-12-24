@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 643,
+ "total": 644,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 631
+  "unit": 632
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 616
+   "arquivos": 617
   },
   {
    "padrao": "outro",
@@ -1623,9 +1623,9 @@
   {
    "arquivo": "src/test/ctaPrimarioComTokens.test.ts",
    "tipo": "unit",
-   "linhas": 30,
+   "linhas": 31,
    "testa": [],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/test/ctrlKRespeitaModalA17.test.tsx",
@@ -2974,6 +2974,13 @@
     "src/services/predictionMarketService.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/metasPrimeiraTela96.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/test/minhasMissoes.test.tsx",
