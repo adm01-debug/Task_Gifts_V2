@@ -49,7 +49,7 @@ export function ProfileAvatarSection({
 
   if (!items) {
     return (
-      <div className="bg-card/40 backdrop-blur-3xl rounded-3xl border border-white/5 overflow-hidden shadow-2xl group">
+      <div className="bg-card/40 backdrop-blur-3xl rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl group">
         <div className="p-8 border-b border-white/5 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 relative overflow-hidden">
           <div className="flex items-center justify-between mb-8 relative z-10">
             <div className="flex flex-col space-y-2">
@@ -94,7 +94,7 @@ export function ProfileAvatarSection({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-card/40 backdrop-blur-3xl rounded-3xl border border-white/5 overflow-hidden shadow-2xl group"
+      className="bg-card/40 backdrop-blur-3xl rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl group"
     >
       {/* Header with Glassmorphism */}
       <div className="p-8 border-b border-white/5 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 relative overflow-hidden">

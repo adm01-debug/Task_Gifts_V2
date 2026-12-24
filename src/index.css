@@ -163,9 +163,7 @@
     --medal-bronze-texto: 13 81% 15%;
     /* Laranja de marca vivo, para decoração (gradiente, glow). */
     --primary-vivid: 24 95% 52%;
-    /* E074: os degraus de canto vivem no tailwind.config.ts (8/12/16px);
-       --radius continua existindo para quem le a variavel direto. */
-    --radius: 0.75rem;
+    --radius: 0.85rem;
     --gradient-primary: linear-gradient(135deg, hsl(var(--primary-vivid)) 0%, hsl(var(--accent)) 100%);
     --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(var(--accent)) 100%);
     --gradient-success: linear-gradient(135deg, hsl(var(--success)) 0%, hsl(var(--secondary)) 100%);

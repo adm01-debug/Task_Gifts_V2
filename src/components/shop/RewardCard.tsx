@@ -103,13 +103,13 @@ interface RewardCardProps {
                 whileHover={{ scale: 1.1 }}
                 transition={{ duration: 0.5 }}
                 className={cn(
-                  "w-24 h-24 rounded-3xl flex items-center justify-center text-4xl relative z-10 shadow-2xl ring-2 ring-border",
+                  "w-24 h-24 rounded-[2rem] flex items-center justify-center text-4xl relative z-10 shadow-2xl ring-2 ring-border",
                   reward.rarity === "legendary" ? "bg-gradient-to-br from-warning/10 to-warning/10" : 
                   reward.rarity === "epic" ? "bg-gradient-to-br from-purple-500 to-pink-600" : 
                   reward.rarity === "rare" ? "bg-gradient-to-br from-blue-500 to-cyan-600" : "bg-muted"
                 )}
              >
-                <div className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent pointer-events-none rounded-3xl" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent pointer-events-none rounded-[2rem]" />
                                 {reward.image_url ? (
                                   <img
                                     src={reward.image_url}
@@ -118,7 +118,7 @@ interface RewardCardProps {
                                     decoding="async"
                                     width={96}
                                     height={96}
-                                    className="absolute inset-0 w-full h-full object-cover rounded-3xl filter group-hover:brightness-110 transition-all"
+                                    className="absolute inset-0 w-full h-full object-cover rounded-[2rem] filter group-hover:brightness-110 transition-all"
                                   />
                                 ) : (
                                   <span className="drop-shadow-lg filter group-hover:brightness-110 transition-all">

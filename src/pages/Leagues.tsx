@@ -95,7 +95,7 @@ const CLASSES_DOS_PERKS = [
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: 0.4 + i * 0.1 }}
                               whileHover={{ y: -8, scale: 1.02 }}
-                              className="p-8 rounded-3xl bg-card backdrop-blur-2xl border border-border flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-card/80 transition-all shadow-2xl group relative overflow-hidden"
+                              className="p-8 rounded-[2rem] bg-card backdrop-blur-2xl border border-border flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-card/80 transition-all shadow-2xl group relative overflow-hidden"
                             >
                               <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                                 <Icone className="w-16 h-16" />
@@ -115,7 +115,7 @@ const CLASSES_DOS_PERKS = [
                  
                  {/* Sidebar: History & Rewards */}
                  <div className="lg:col-span-4 space-y-8">
-                    <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-3xl shadow-2xl">
+                    <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-[2.5rem] shadow-2xl">
                       <CardHeader className="bg-card py-6 px-8 border-b border-border">
                         <div className="flex items-center justify-between">
                           <CardTitle className="text-xs font-black uppercase tracking-[0.3em] flex items-center gap-3 text-primary">
@@ -168,7 +168,7 @@ const CLASSES_DOS_PERKS = [
                      </CardContent>
                    </Card>
  
-                    <Card className="border-none bg-gradient-to-br from-primary/30 to-primary/5 ring-1 ring-primary/40 overflow-hidden rounded-3xl shadow-[0_0_50px_rgba(var(--primary-rgb),0.1)]">
+                    <Card className="border-none bg-gradient-to-br from-primary/30 to-primary/5 ring-1 ring-primary/40 overflow-hidden rounded-[2.5rem] shadow-[0_0_50px_rgba(var(--primary-rgb),0.1)]">
                       <CardContent className="p-8 space-y-6">
                         <div className="flex items-center gap-4">
                           <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shadow-glow">
