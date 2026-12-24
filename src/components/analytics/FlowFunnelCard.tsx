@@ -43,7 +43,7 @@ export function FlowFunnelCard() {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-start justify-between gap-4">
+      <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
           <CardTitle className="flex items-center gap-2">
             <Route className="h-5 w-5 text-primary" />
@@ -54,7 +54,7 @@ export function FlowFunnelCard() {
           </CardDescription>
         </div>
         <Select value={String(dias)} onValueChange={(valor) => setDias(Number(valor))}>
-          <SelectTrigger className="w-[140px]" aria-label="Período do funil">
+          <SelectTrigger className="w-44 shrink-0" aria-label="Período do funil">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
