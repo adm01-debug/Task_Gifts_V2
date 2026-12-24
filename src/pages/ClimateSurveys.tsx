@@ -61,7 +61,7 @@ export function ClimateSurveyCard({
             {survey.is_anonymous && <Badge variant="outline">Anônima</Badge>}
           </div>
         </div>
-        {survey.description && <CardDescription>{survey.description}</CardDescription>}
+        {survey.description && <CardDescription className="break-words">{survey.description}</CardDescription>}
         <p className="text-xs text-muted-foreground">
           {new Date(survey.starts_at).toLocaleDateString("pt-BR")} até{" "}
           {new Date(survey.ends_at).toLocaleString("pt-BR", {
