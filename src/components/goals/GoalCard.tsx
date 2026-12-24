@@ -86,7 +86,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
       className="group"
     >
       <Card className={cn(
-        "relative overflow-hidden border border-border/60 bg-card transition-all duration-500",
+        "relative h-full overflow-hidden border border-border/60 bg-card transition-all duration-500",
         isCompleted ? "glow-success ring-1 ring-success/20" : "shadow-lg ring-1 ring-border/60",
         priority.glow
       )}>
