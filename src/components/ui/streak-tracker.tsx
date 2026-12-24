@@ -109,10 +109,10 @@ export function StreakTracker({
               repeat: Infinity,
               ease: "easeInOut"
             }}
-            className="relative"
+            className="flex items-center gap-3"
           >
             <div className={cn(
-              "w-24 h-24 rounded-full flex items-center justify-center",
+              "w-14 h-14 shrink-0 rounded-full flex items-center justify-center",
               currentLevel.bg
             )}>
               <motion.div
@@ -126,16 +126,16 @@ export function StreakTracker({
                 }}
               >
                 <Flame 
-                  className={cn("w-12 h-12", currentLevel.color)} 
+                  className={cn("w-6 h-6", currentLevel.color)} 
                   strokeWidth={1.5}
                 />
               </motion.div>
             </div>
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-background px-3 py-1 rounded-full border shadow-sm">
-              <span className={cn("text-2xl font-bold", currentLevel.color)}>
+            <div className="flex items-baseline gap-1">
+              <span className={cn("text-2xl font-bold tabular-nums", currentLevel.color)}>
                 {data.currentStreak}
               </span>
-              <span className="text-xs text-muted-foreground ml-1">dias</span>
+              <span className="text-xs text-muted-foreground">dias</span>
             </div>
           </motion.div>
         </div>
@@ -206,16 +206,14 @@ export function StreakTracker({
         </div>
 
         {/* Milestones */}
-        <div className="flex gap-2 overflow-x-auto pb-1">
+        <div className="flex flex-wrap gap-2">
           {data.milestones.map((milestone) => (
             <Badge
               key={milestone}
               variant={data.currentStreak >= milestone ? "default" : "outline"}
               className={cn(
                 "shrink-0 transition-all",
-                data.currentStreak >= milestone 
-                  ? "bg-primary" 
-                  : "opacity-50"
+                data.currentStreak >= milestone && "bg-primary"
               )}
             >
               {milestone}d

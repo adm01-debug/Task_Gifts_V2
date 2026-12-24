@@ -191,7 +191,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
               className="text-center"
             >
               <motion.span 
-                className={`text-4xl font-bold ${currentTier.color}`}
+                className={`text-metrica font-bold tabular-nums ${currentTier.color}`}
                 animate={isOnFire ? {
                   textShadow: [
                     "0 0 0px currentColor",
