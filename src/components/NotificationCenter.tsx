@@ -133,7 +133,7 @@ export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNa
               {notification.title}
             </h4>
             {!notification.read && (
-              <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-caption font-semibold uppercase tracking-widest text-primary">
+              <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-caption font-semibold uppercase tracking-wider text-primary">
                 Nova
               </span>
             )}
@@ -148,7 +148,7 @@ export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNa
            )}
            <div className="flex items-center gap-2 mt-2">
              <div className="w-1 h-1 rounded-full bg-primary/30" />
-             <p className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">
+             <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">
                {timeAgo}
              </p>
            </div>

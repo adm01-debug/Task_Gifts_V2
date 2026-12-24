@@ -128,7 +128,7 @@ export function PowerUps({
                  </div>
 
                  {/* Info */}
-                 <h4 className="font-semibold text-sm text-white uppercase tracking-tighter mb-1 italic group-hover/btn:text-primary transition-colors">
+                 <h4 className="font-semibold text-sm text-white uppercase tracking-wider mb-1 italic group-hover/btn:text-primary transition-colors">
                    {powerUp.name}
                  </h4>
                  <p className="text-caption text-muted-foreground font-medium leading-tight line-clamp-2 mb-3 h-8">
@@ -137,7 +137,7 @@ export function PowerUps({
 
                  {/* Duration & Cost */}
                  <div className="flex items-center justify-between mt-auto">
-                   <div className="flex items-center gap-1 text-caption font-semibold text-muted-foreground uppercase tracking-widest italic">
+                   <div className="flex items-center gap-1 text-caption font-semibold text-muted-foreground uppercase tracking-wider italic">
                      <Clock className="w-3 h-3 text-primary" />
                      <span>{powerUp.duration > 0 ? `${powerUp.duration}M` : "RECOMPENSA"}</span>
                    </div>
@@ -154,7 +154,7 @@ export function PowerUps({
 
                  {/* Multiplier badge */}
                  {powerUp.multiplier > 1 && (
-                   <div className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-caption font-semibold text-white italic tracking-tighter shadow-glow-sm animate-pulse">
+                   <div className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-caption font-semibold text-white italic tracking-wider shadow-glow-sm animate-pulse">
                      MOD_{powerUp.multiplier}X
                    </div>
                  )}
@@ -188,7 +188,7 @@ export function PowerUps({
                        <p className="font-semibold text-sm text-white uppercase italic tracking-wider leading-tight">
                          {selectedPowerUp.name}
                        </p>
-                       <p className="text-caption text-primary font-semibold uppercase tracking-tighter italic opacity-80">
+                       <p className="text-caption text-primary font-semibold uppercase tracking-wider italic opacity-80">
                          DEPLOYMENT_READY // DUR: {selectedPowerUp.duration > 0 ? `${selectedPowerUp.duration}M` : "RECOMPENSA"}
                        </p>
                      </div>
@@ -199,7 +199,7 @@ export function PowerUps({
                    <Button
                      size="sm"
                      variant="glass"
-                     className="flex-1 border-white/10 hover:bg-white/5 uppercase font-semibold text-caption italic tracking-widest"
+                     className="flex-1 border-white/10 hover:bg-white/5 uppercase font-semibold text-caption italic tracking-wider"
                      onClick={() => setSelectedPowerUp(null)}
                    >
                      ABORT_MISSION
@@ -207,7 +207,7 @@ export function PowerUps({
                    <Button
                      size="sm"
                      variant="hero"
-                     className="flex-1 uppercase font-semibold text-caption italic tracking-widest shadow-glow-primary"
+                     className="flex-1 uppercase font-semibold text-caption italic tracking-wider shadow-glow-primary"
                      onClick={() => handleActivate(selectedPowerUp)}
                    >
                      <Sparkles className="w-3 h-3 mr-1" />
