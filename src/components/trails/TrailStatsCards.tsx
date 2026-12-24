@@ -37,11 +37,11 @@ export function TrailStatsCards({ totalTrails, inProgressCount, completedCount, 
                 <div className={`p-2.5 rounded-xl ${stat.iconBg} shadow-inner`}>
                   <stat.icon className={`h-5 w-5 ${stat.iconColor}`} />
                 </div>
-                <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">{stat.label}</span>
+                <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">{stat.label}</span>
               </div>
               <div>
-                <p className="text-3xl font-bold tracking-tighter">{stat.value}</p>
-                <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest mt-1">{stat.subtitle}</p>
+                <p className="text-3xl font-bold tracking-wide">{stat.value}</p>
+                <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider mt-1">{stat.subtitle}</p>
               </div>
             </CardContent>
           </Card>

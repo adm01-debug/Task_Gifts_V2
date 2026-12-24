@@ -8,7 +8,7 @@ describe("Rótulos informativos com contraste suficiente (etapa 99)", () => {
   it("o horário da notificação não é reduzido por opacidade", () => {
     const notificacoes = fonte("src/components/NotificationCenter.tsx");
     expect(notificacoes).not.toContain("text-muted-foreground opacity-50");
-    expect(notificacoes).toMatch(/tracking-widest text-muted-foreground">/);
+    expect(notificacoes).toMatch(/tracking-wider text-muted-foreground">/);
   });
 
   it("os rótulos das métricas do dashboard usam muted-foreground cheio, em 12px", () => {

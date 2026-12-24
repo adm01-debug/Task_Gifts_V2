@@ -87,3 +87,23 @@ describe("E079: nenhum texto em peso 900", () => {
     expect(sobras).toEqual([]);
   });
 });
+
+describe("E080: espacamento entre letras contido", () => {
+  it("tracking-widest, tracking-tighter e tracking arbitrario nao voltam as telas", () => {
+    const raiz = path.resolve(__dirname, "..", "..", "src");
+    const sobras: string[] = [];
+    const andar = (dir: string) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) {
+          if (["stories", "test", "__tests__", "node_modules"].includes(e.name)) continue;
+          andar(p);
+        } else if (/\.(tsx?|css)$/.test(e.name) && /tracking-(widest|tighter|\[)/.test(fs.readFileSync(p, "utf8"))) {
+          sobras.push(path.relative(raiz, p));
+        }
+      }
+    };
+    andar(raiz);
+    expect(sobras).toEqual([]);
+  });
+});

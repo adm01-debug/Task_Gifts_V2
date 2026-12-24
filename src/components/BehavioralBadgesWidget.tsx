@@ -119,8 +119,8 @@ export function BehavioralBadgesWidget() {
       <CardHeader className="pb-4 relative z-10">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
-            <p className="text-caption font-semibold uppercase tracking-[0.3em] text-primary">Protocolos ativos</p>
-            <CardTitle className="flex items-center gap-2 text-xl font-bold italic uppercase tracking-tighter text-foreground">
+            <p className="text-caption font-semibold uppercase tracking-wider text-primary">Protocolos ativos</p>
+            <CardTitle className="flex items-center gap-2 text-xl font-bold italic uppercase tracking-wide text-foreground">
               <ShieldCheck className="h-5 w-5 text-primary" />
               Badges de conduta
             </CardTitle>
@@ -143,13 +143,13 @@ export function BehavioralBadgesWidget() {
           <TabsList className="grid grid-cols-2 w-full bg-muted border border-border p-1 rounded-xl h-11">
             <TabsTrigger 
               value="progress" 
-              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold uppercase tracking-widest text-caption"
+              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold uppercase tracking-wider text-caption"
             >
               Objetivos imediatos
             </TabsTrigger>
             <TabsTrigger 
               value="all"
-              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold uppercase tracking-widest text-caption"
+              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold uppercase tracking-wider text-caption"
             >
               Arquivos de conduta
             </TabsTrigger>
@@ -162,7 +162,7 @@ export function BehavioralBadgesWidget() {
                   <Trophy className="h-8 w-8 text-primary" />
                 </div>
                 <div className="space-y-1">
-                  <p className="font-bold uppercase tracking-widest text-foreground italic">Protocolo completo</p>
+                  <p className="font-bold uppercase tracking-wide text-foreground italic">Protocolo completo</p>
                   <p className="text-xs text-muted-foreground uppercase tracking-wide">Todos os badges de conduta foram sincronizados.</p>
                 </div>
               </div>
@@ -188,7 +188,7 @@ export function BehavioralBadgesWidget() {
                         <div className="flex-1 min-w-0 space-y-3">
                           <div className="flex items-center justify-between">
                             <div className="space-y-0.5">
-                              <h5 className="font-semibold text-foreground italic uppercase tracking-tighter truncate text-sm">
+                              <h5 className="font-semibold text-foreground italic uppercase tracking-wider truncate text-sm">
                                 {badge.name}
                               </h5>
                               <p className="text-caption text-muted-foreground uppercase font-bold tracking-wide line-clamp-1">
@@ -196,7 +196,7 @@ export function BehavioralBadgesWidget() {
                               </p>
                             </div>
                             <Badge variant="outline" className={cn(
-                              "text-caption font-semibold uppercase tracking-[0.15em] py-0 px-2 border",
+                              "text-caption font-semibold uppercase tracking-wider py-0 px-2 border",
                               rarityColors[badge.rarity]
                             )}>
                               {badge.rarity}
@@ -205,8 +205,8 @@ export function BehavioralBadgesWidget() {
                           
                           <div className="space-y-1.5">
                             <div className="flex justify-between items-end mb-1">
-                              <span className="text-caption font-semibold text-primary uppercase tracking-widest">Progresso: {Math.round(progress)}%</span>
-                              <span className="text-caption font-bold text-muted-foreground uppercase tracking-widest">{remaining} restantes</span>
+                              <span className="text-caption font-semibold text-primary uppercase tracking-wider">Progresso: {Math.round(progress)}%</span>
+                              <span className="text-caption font-bold text-muted-foreground uppercase tracking-wider">{remaining} restantes</span>
                             </div>
                             <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
                               <motion.div 
@@ -242,7 +242,7 @@ export function BehavioralBadgesWidget() {
               return (
                 <div key={category} className="space-y-4">
                   <div className="flex items-center justify-between border-b border-border pb-2">
-                    <h4 className="text-caption font-semibold text-muted-foreground uppercase tracking-[0.3em]">
+                    <h4 className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">
                       {categoryLabels[category] || category}
                     </h4>
                     <Badge variant="secondary" className="bg-muted text-foreground text-caption font-semibold px-2 py-0.5 border border-border">
@@ -276,7 +276,7 @@ export function BehavioralBadgesWidget() {
                           )}>
                             <IconComponent className={cn("h-6 w-6", !isUnlocked && 'opacity-30')} />
                           </div>
-                          <p className="text-caption font-semibold uppercase tracking-tighter italic text-foreground truncate px-1">
+                          <p className="text-caption font-semibold uppercase tracking-wider italic text-foreground truncate px-1">
                             {badge.name}
                           </p>
                           {isUnlocked && (

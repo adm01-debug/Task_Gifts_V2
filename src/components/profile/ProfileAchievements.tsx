@@ -53,14 +53,14 @@ export function ProfileAchievements() {
               <Trophy className="w-6 h-6 text-warning-strong drop-shadow-glow-sm" />
               Arsenal de conquistas
             </h3>
-            <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest">Sua coleção de feitos táticos de elite.</p>
+            <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">Sua coleção de feitos táticos de elite.</p>
           </div>
           <div className="flex flex-col items-end">
             <div className="flex items-baseline gap-1">
               <span className="text-3xl font-bold italic text-primary">{userAchievements.length}</span>
               <span className="text-sm font-bold text-muted-foreground">/ {allAchievements.length}</span>
             </div>
-            <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">Operações concluídas</span>
+            <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Operações concluídas</span>
           </div>
         </div>
   
@@ -83,7 +83,7 @@ export function ProfileAchievements() {
               <div className="w-20 h-20 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-6 opacity-20">
                 <Shield className="w-10 h-10 text-muted-foreground" />
               </div>
-              <p className="font-bold italic uppercase tracking-tighter text-muted-foreground">Nenhuma inteligência de conquista disponível</p>
+              <p className="font-bold italic uppercase tracking-wide text-muted-foreground">Nenhuma inteligência de conquista disponível</p>
             </div>
           ) : (
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6">
@@ -115,7 +115,7 @@ export function ProfileAchievements() {
                         {/* Rarity Tag (only for elite items) */}
                         {isUnlocked && (rarity === 'epic' || rarity === 'legendary') && (
                           <div className={cn(
-                            "absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-caption font-semibold uppercase tracking-tighter z-10 whitespace-nowrap",
+                            "absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full text-caption font-semibold uppercase tracking-wider z-10 whitespace-nowrap",
                             rarity === 'legendary' ? "bg-warning/10 text-warning-strong" : "bg-purple-500 text-purple-950"
                           )}>
                             {config.label}
@@ -185,7 +185,7 @@ export function ProfileAchievements() {
           whileHover={{ scale: 1.02, x: 5 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => navigate("/conquistas")}
-          className="w-full py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 text-caption font-semibold uppercase tracking-[0.3em] flex items-center justify-center gap-3 text-muted-foreground hover:text-primary group"
+          className="w-full py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 text-caption font-semibold uppercase tracking-wider flex items-center justify-center gap-3 text-muted-foreground hover:text-primary group"
         >
           Acessar arsenal completo 
           <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
