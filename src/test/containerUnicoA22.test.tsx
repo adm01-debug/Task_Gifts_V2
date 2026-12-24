@@ -36,6 +36,8 @@ describe("container unico de pagina (A22)", () => {
     expect(caixa.className).toContain("max-w-7xl");
     expect(caixa.className).toContain("mx-auto");
     expect(caixa.className).toContain("w-full");
+    // E073: a margem lateral mora no container, nao em cada tela.
+    expect(caixa.className).toContain("px-sitio");
   });
 
   it("aceita a largura de leitura e classes da tela", () => {
