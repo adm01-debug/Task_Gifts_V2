@@ -85,7 +85,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
 
   if (isLoading) {
     return (
-      <div className="rounded-3xl overflow-hidden border border-white/10 bg-black/40 backdrop-blur-2xl relative shadow-2xl">
+      <div className="rounded-[2.5rem] overflow-hidden border border-white/10 bg-black/40 backdrop-blur-2xl relative shadow-lg">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent opacity-50" />
         <div className="p-6 border-b border-border flex items-center justify-between bg-muted/40 relative z-10">
           <div className="flex items-center gap-4">
@@ -148,7 +148,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
-      className="rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-card/40 backdrop-blur-2xl relative ring-1 ring-white/10"
+      className="rounded-[2.5rem] overflow-hidden shadow-lg border border-white/5 bg-card/40 backdrop-blur-2xl relative ring-1 ring-white/10"
     >
       {/* Scanning Line Animation */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
@@ -205,7 +205,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     <motion.div
                       whileHover={{ scale: 1.15, rotate: isFirst ? 0 : index === 1 ? -5 : 5 }}
                       className={`
-                        w-16 h-16 rounded-3xl flex items-center justify-center text-xl font-black shadow-2xl transition-all duration-300
+                        w-16 h-16 rounded-[1.25rem] flex items-center justify-center text-xl font-black shadow-lg transition-all duration-300
                         ${isFirst ? "bg-gradient-to-br from-warning to-warning/85 text-warning-foreground ring-4 ring-warning/20" : 
                           index === 1 ? "bg-gradient-to-br from-slate-300 to-slate-500 text-white ring-4 ring-slate-400/20" : 
                           "bg-gradient-to-br from-medal-ouro-forte to-medal-ouro-escuro text-white ring-4 ring-medal-ouro-forte/20"}
@@ -238,7 +238,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     animate={{ height: isFirst ? 100 : index === 1 ? 70 : 50 }}
                     transition={{ delay: 0.6 + i * 0.1, duration: 0.8, type: "spring" }}
                     className={`
-                      w-20 rounded-t-3xl relative overflow-hidden shadow-2xl
+                      w-20 rounded-t-3xl relative overflow-hidden shadow-lg
                       ${isFirst ? "bg-gradient-to-t from-warning/10 via-warning/10 to-transparent border-t-2 border-warning/40" : 
                         index === 1 ? "bg-gradient-to-t from-slate-400/40 via-slate-400/10 to-transparent border-t-2 border-slate-400/50" : 
                         "bg-gradient-to-t from-medal-ouro-forte/40 via-medal-ouro-forte/10 to-transparent border-t-2 border-medal-ouro-forte/50"}
@@ -271,7 +271,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
             <span className="w-8 shrink-0 text-center font-black italic tracking-tighter text-muted-foreground group-hover:text-primary">
               #{player.rank}
             </span>
-            <div className={`w-12 h-12 shrink-0 rounded-2xl bg-muted border border-border flex items-center justify-center font-black text-sm shadow-xl ${
+            <div className={`w-12 h-12 shrink-0 rounded-2xl bg-muted border border-border flex items-center justify-center font-black text-sm shadow-lg ${
               player.isCurrentUser ? "ring-2 ring-primary bg-primary/20" : ""
             }`}>
               {player.avatar}

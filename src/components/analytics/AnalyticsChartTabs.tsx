@@ -8,7 +8,7 @@ import { RechartsTooltipProps, RechartsTooltipPayloadItem } from "@/types/charts
 const CustomTooltip = ({ active, payload, label }: RechartsTooltipProps) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-popover border border-border rounded-lg p-3 shadow-xl">
+      <div className="bg-popover border border-border rounded-lg p-3 shadow-lg">
         <p className="font-medium text-foreground mb-2">{label}</p>
         {payload.map((entry: RechartsTooltipPayloadItem, index: number) => (
           <p key={index} className="text-sm flex items-center gap-2">
