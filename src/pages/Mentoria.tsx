@@ -137,10 +137,10 @@ function PairCard({
 
   const statusBadge = useMemo(() => {
     if (pair.status === "active") {
-      return <Badge className="bg-success/10 text-success border-success/40">Ativa</Badge>;
+      return <Badge variant="success">Ativa</Badge>;
     }
     if (pair.status === "completed") {
-      return <Badge className="bg-primary/15 text-primary border-primary/30">Concluída</Badge>;
+      return <Badge variant="neutral">Concluída</Badge>;
     }
     if (pair.status === "pending") return <Badge variant="secondary">Aguardando</Badge>;
     return <Badge variant="outline">Encerrada</Badge>;
@@ -273,7 +273,7 @@ function MissionCard({
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-bold leading-tight">{mission.title}</h3>
               {settled && (
-                <Badge className="bg-success/10 text-success border-success/40">Concluída</Badge>
+                <Badge variant="success">Concluída</Badge>
               )}
             </div>
             {mission.description && (

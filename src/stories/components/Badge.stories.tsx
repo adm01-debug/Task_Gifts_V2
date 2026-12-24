@@ -74,7 +74,7 @@ export const AchievementRarity: Story = {
         <span className="text-sm text-muted-foreground">Drop rate: 50%</span>
       </div>
       <div className="flex items-center gap-4">
-        <Badge className="bg-success/20 text-success border-success/30">Incomum</Badge>
+        <Badge variant="success">Incomum</Badge>
         <span className="text-sm text-muted-foreground">Drop rate: 30%</span>
       </div>
       <div className="flex items-center gap-4">
@@ -99,10 +99,10 @@ export const AchievementRarity: Story = {
 export const StatusBadges: Story = {
   render: () => (
     <div className="flex flex-wrap gap-4">
-      <Badge className="bg-success/20 text-success border-success/30">
+      <Badge variant="success">
         Completo
       </Badge>
-      <Badge className="bg-warning/20 text-warning-strong border-warning/30">
+      <Badge variant="warning">
         Em Progresso
       </Badge>
       <Badge className="bg-muted text-muted-foreground">

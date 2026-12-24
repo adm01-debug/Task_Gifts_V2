@@ -204,11 +204,11 @@ function AdminTelemetriaContent() {
   const getSeverityBadge = (severity: string) => {
     switch (severity) {
       case "very_slow":
-        return <Badge className="bg-destructive/20 text-destructive border-destructive/30 text-caption">🔴 Muito Lenta</Badge>;
+        return <Badge variant="danger" className="text-caption">🔴 Muito Lenta</Badge>;
       case "slow":
-        return <Badge className="bg-warning/10 text-warning-strong border-warning/40 text-caption">🟡 Lenta</Badge>;
+        return <Badge variant="warning" className="text-caption">🟡 Lenta</Badge>;
       case "error":
-        return <Badge className="bg-destructive/20 text-destructive border-destructive/30 text-caption">❌ Erro</Badge>;
+        return <Badge variant="danger" className="text-caption">❌ Erro</Badge>;
       default:
         return <Badge variant="secondary" className="text-caption">{severity}</Badge>;
     }

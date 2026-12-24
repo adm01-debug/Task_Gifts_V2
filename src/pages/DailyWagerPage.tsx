@@ -131,7 +131,7 @@ export default function DailyWagerPage() {
                   <Badge variant="outline">
                     {DIFFICULTY_LABEL[question.difficulty] ?? "Média"}
                   </Badge>
-                  <Badge className="bg-primary/10 text-primary hover:bg-primary/20">
+                  <Badge variant="neutral">
                     <TrendingUp className="h-3 w-3 mr-1" />
                     {question.multiplier.toFixed(2)}x
                   </Badge>

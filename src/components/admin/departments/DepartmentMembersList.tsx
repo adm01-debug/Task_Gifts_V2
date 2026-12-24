@@ -75,7 +75,7 @@ export function DepartmentMembersList({
                   </p>
                 </div>
                 {member.isManager && (
-                  <Badge className="bg-warning/10 text-warning-strong text-xs gap-1">
+                  <Badge variant="warning" className="text-xs gap-1">
                     <Crown className="w-3 h-3" />
                     Gestor
                   </Badge>

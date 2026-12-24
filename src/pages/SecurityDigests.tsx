@@ -186,7 +186,7 @@ export default function SecurityDigests() {
                         <Users className="w-3 h-3" /> {d.ack_count} revisão{d.ack_count !== 1 ? "es" : ""}
                       </Badge>
                       {d.acknowledged_by_me ? (
-                        <Badge className="gap-1 bg-success/10 text-success hover:bg-success/10 border-success/40">
+                        <Badge variant="success" className="gap-1">
                           <CheckCircle2 className="w-3 h-3" /> Revisado por você
                         </Badge>
                       ) : (

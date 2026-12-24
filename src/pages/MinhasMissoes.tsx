@@ -43,7 +43,7 @@ function CartaoDaMissao({ atribuicao }: { atribuicao: QuestAssignment }) {
             </div>
           </div>
           {concluida ? (
-            <Badge className="shrink-0 bg-success/15 text-success">Concluída</Badge>
+            <Badge variant="success" className="shrink-0">Concluída</Badge>
           ) : (
             <Badge variant="outline" className="shrink-0">
               +{quest?.xp_reward ?? 0} XP

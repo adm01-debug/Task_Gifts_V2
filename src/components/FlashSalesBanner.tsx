@@ -6,8 +6,15 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { shopKeys, useActivePromotions } from "@/hooks/useShop";
 import { useQueryClient } from "@tanstack/react-query";
-import { shopService, type ShopPromotion } from "@/services/shopService";
+import { shopService, type ShopPromotion, type RewardRarity } from "@/services/shopService";
 import { formatNumber } from "@/lib/format";
+
+const RARIDADE_VARIANTE: Record<RewardRarity, "neutral" | "info" | "warning"> = {
+  common: "neutral",
+  rare: "info",
+  epic: "neutral",
+  legendary: "warning",
+};
 
 interface TimeLeft {
   days: number;
@@ -79,6 +86,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
   );
   const savings = originalPrice - discountedPrice;
   const rarityConfig = shopService.getRarityConfig(promotion.reward.rarity);
+  const variant=RARIDADE_VARIANTE[promotion.reward.rarity]
   const categoryConfig = shopService.getCategoryConfig(promotion.reward.category);
 
   const isLimitedQuantity = promotion.max_claims !== null;
@@ -125,14 +133,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
             <div className="min-w-0 flex-1 basis-48">
               <div className="flex flex-wrap items-center gap-2 mb-1">
                 <h3 className="text-base font-semibold line-clamp-2 break-words">{promotion.reward.name}</h3>
-                <Badge
-                  variant={promotion.reward.rarity === "legendary" ? "warning" : undefined}
-                  className={
-                    promotion.reward.rarity === "legendary"
-                      ? "text-xs shrink-0"
-                      : `${rarityConfig.color} text-white text-xs shrink-0`
-                  }
-                >
+                <Badge variant={variant} className="text-xs shrink-0">
                   {rarityConfig.label}
                 </Badge>
               </div>

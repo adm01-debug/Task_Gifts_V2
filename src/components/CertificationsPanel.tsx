@@ -78,7 +78,7 @@ function CertificationCard({
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger>
-                <Badge className="bg-destructive/10 text-destructive border-destructive/40 text-xs">
+                <Badge variant="danger" className="text-xs">
                   <Shield className="w-3 h-3 mr-1" />
                   Obrigatória
                 </Badge>
@@ -175,7 +175,7 @@ function AvailableCertificationCard({ cert }: { cert: Certification }) {
           <div className="flex items-center gap-2 flex-wrap">
             <h3 className="font-semibold text-foreground truncate">{cert.name}</h3>
             {cert.is_mandatory && (
-              <Badge className="bg-destructive/10 text-destructive border-destructive/40 text-xs">
+              <Badge variant="danger" className="text-xs">
                 <Shield className="w-3 h-3 mr-1" />
                 Obrigatória
               </Badge>
@@ -265,7 +265,7 @@ export function CertificationsPanel() {
           </CardTitle>
           
           {(expiringCerts?.length || 0) + (expiredCerts?.length || 0) > 0 && (
-            <Badge className="bg-warning/10 text-warning-strong border-warning/40">
+            <Badge variant="warning">
               <AlertTriangle className="w-3 h-3 mr-1" />
               {(expiringCerts?.length || 0) + (expiredCerts?.length || 0)} atenção
             </Badge>
