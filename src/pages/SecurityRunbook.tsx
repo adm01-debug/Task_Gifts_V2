@@ -10,6 +10,7 @@ import { AlertHeatmap } from "@/components/security/AlertHeatmap";
 import { SlaTargetEditor } from "@/components/security/SlaTargetEditor";
 import { useRBAC } from "@/hooks/useRBAC";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
+import { PageContainer } from "@/components/navigation/PageContainer";
 import {
   BookOpen, Search, ShieldAlert, Activity, Ban, KeyRound, Bug, Bell,
   ExternalLink, ArrowRight, AlertTriangle, TrendingUp, TrendingDown, Minus, Download,
@@ -347,7 +348,7 @@ export default function SecurityRunbook() {
 
   return (
     <div>
-      <div className="container mx-auto p-6 space-y-6">
+      <PageContainer className="p-6 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold flex items-center gap-2">
@@ -359,7 +360,7 @@ export default function SecurityRunbook() {
               Use como referência durante plantão e incidentes.
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button
               variant="outline"
               disabled={!mttrData || mttrData.length === 0}
@@ -563,7 +564,7 @@ export default function SecurityRunbook() {
             </Card>
           )}
         </div>
-      </div>
+      </PageContainer>
     </div>
   );
 }
