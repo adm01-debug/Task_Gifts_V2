@@ -138,9 +138,9 @@ export default function Achievements() {
                     </div>
 
                     {/* Tactical Circular Progress */}
-                    <div className="relative w-48 h-48 flex items-center justify-center">
-                      <div className="absolute inset-0 bg-primary/5 rounded-full blur-2xl animate-pulse" />
-                      <svg className="w-full h-full transform -rotate-90 drop-shadow-[0_0_15px_rgba(var(--primary),0.3)]">
+                    <div className="relative flex h-24 w-24 items-center justify-center">
+                      <div className="absolute inset-0 rounded-full bg-primary/5 blur-2xl" />
+                      <svg viewBox="0 0 192 192" aria-hidden className="h-full w-full -rotate-90 transform">
                         <circle cx="96" cy="96" r="86" stroke="currentColor" strokeWidth="4" fill="transparent" className="text-muted-foreground" />
                         <motion.circle
                           cx="96" cy="96" r="86" stroke="currentColor" strokeWidth="6" fill="transparent" strokeDasharray={540.35}
@@ -152,8 +152,10 @@ export default function Achievements() {
                         />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="text-4xl font-bold text-foreground italic tracking-wide">{progressPercent.toFixed(0)}%</span>
-                        <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground mt-1">Concluído</span>                      </div>
+                        <span className="text-bloco font-semibold tabular-nums text-foreground">
+                          {progressPercent.toFixed(0)}%
+                        </span>
+                      </div>
                     </div>
 
                     {/* Rarity breakdown */}
