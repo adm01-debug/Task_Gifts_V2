@@ -2672,11 +2672,10 @@
    "camada": "lib",
    "exports": [
     "LARGURAS_DA_PAGINA",
-    "LarguraDaPagina",
-    "MARGEM_LATERAL"
+    "LarguraDaPagina"
    ],
    "export_default": null,
-   "linhas": 24,
+   "linhas": 14,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

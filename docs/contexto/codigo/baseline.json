@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f52396d516a35619bfcc6915f8adb804036240dd",
+  "commit": "cdbf9d34e2999d11acd24ec54fef9f6e6add7a8c",
   "branch": "main",
-  "data_commit": "2026-12-24T07:03:03-03:00",
+  "data_commit": "2026-12-24T07:45:50-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "cdbf9d3",
+    "data": "2026-12-24",
+    "assunto": "feat(design): E075 - sombras em tres niveis (#1039)"
+   },
+   {
+    "sha": "24fca08",
+    "data": "2026-12-24",
+    "assunto": "fix(design): acoes do cabecalho sobem para a linha do titulo no celular (E082) (#1043)"
+   },
    {
     "sha": "f52396d",
     "data": "2026-12-24",
@@ -121,23 +131,13 @@
     "sha": "468d940",
     "data": "2026-12-24",
     "assunto": "fix(design): torna legiveis textos apagados, pesquisa escolhida e medalhas do ranking (#1015)"
-   },
-   {
-    "sha": "03cd459",
-    "data": "2026-12-23",
-    "assunto": "fix(design): corrige contadores e cabecalho da Central de seguranca (#1014)"
-   },
-   {
-    "sha": "3fa434b",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1012)"
    }
   ],
-  "arquivos_mudados_7d": 210,
+  "arquivos_mudados_7d": 226,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 112
+    "mudancas": 124
    },
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 46
+    "mudancas": 44
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -172,24 +172,24 @@
     "mudancas": 26
    },
    {
+    "pasta": "src/components/engagement",
+    "mudancas": 24
+   },
+   {
+    "pasta": "src/components/mobile",
+    "mudancas": 24
+   },
+   {
     "pasta": "src/test/unit-legado",
     "mudancas": 24
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 23
-   },
-   {
-    "pasta": "src/components/mobile",
+    "pasta": "src/components/navigation",
     "mudancas": 23
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 21
-   },
-   {
-    "pasta": "src/components/navigation",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "pasta": "src/components/prediction",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 46
+    "mudancas": 44
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -234,15 +234,23 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/estado/06-integracoes.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 11
    },
    {
+    "arquivo": "docs/estado/06-integracoes.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "docs/estado/08-migrations.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/Goals.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 10
    },
    {
@@ -250,19 +258,19 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/estado/05-edge-functions.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "tailwind.config.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/shop/RewardCard.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/index.css",
     "mudancas": 8
    },
    {
@@ -270,15 +278,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/index.css",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/DailyQuests.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/LiveLeaderboard.tsx",
     "mudancas": 6
    },
    {
@@ -286,15 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/AdminPanel.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/ErrorBudget.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/services/zappMensagensService.ts",
+    "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 6
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2433,
   "arquivos_codigo": 1843,
-  "linhas_codigo": 326321,
+  "linhas_codigo": 326290,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90360
+   "linhas": 90349
   },
   "src/constants": {
    "arquivos": 1,
@@ -416,7 +416,7 @@
   },
   "src/lib": {
    "arquivos": 151,
-   "linhas": 25763
+   "linhas": 25753
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28330
+   "linhas": 28329
   },
   "src/services": {
    "arquivos": 117,
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 601,
-   "linhas": 75171
+   "linhas": 75166
   },
   "src/types": {
    "arquivos": 2,
@@ -452,7 +452,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 322
+   "linhas": 318
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,

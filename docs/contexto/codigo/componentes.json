@@ -3673,7 +3673,7 @@
     "LiveLeaderboard"
    ],
    "export_default": null,
-   "linhas": 318,
+   "linhas": 316,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -4422,7 +4422,7 @@
     "PageContainer"
    ],
    "export_default": null,
-   "linhas": 29,
+   "linhas": 21,
    "dominio": "components/navigation",
    "hooks_locais": [],
    "tabelas": [],
@@ -7263,7 +7263,7 @@
     "PowerUps"
    ],
    "export_default": null,
-   "linhas": 322,
+   "linhas": 321,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -8834,7 +8834,7 @@
     "Goals"
    ],
    "export_default": "Goals",
-   "linhas": 224,
+   "linhas": 223,
    "dominio": "pages",
    "hooks_locais": [
     "useGoals",

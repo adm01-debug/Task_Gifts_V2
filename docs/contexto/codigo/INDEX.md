@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f52396d516a35619bfcc6915f8adb804036240dd` (2026-12-24T07:03:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cdbf9d34e2999d11acd24ec54fef9f6e6add7a8c` (2026-12-24T07:45:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2433 |
 | arquivos_codigo | 1843 |
-| linhas_codigo | 326321 |
+| linhas_codigo | 326290 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,27 +312,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16224 nós · 41435 arestas · 1167 comunidades · grafo do commit `f52396d5`
-- comunidades maiores: Card (299), react (283), lucide-react (258), card.tsx (214), vitest (203), @testing-library/react (171), cn (169), AdminPanel.tsx (142), mobile/index.ts (132), MobileBottomNav.tsx (114), App.tsx (109), PageShell.tsx (107)
+- 16223 nós · 41433 arestas · 1162 comunidades · grafo do commit `cdbf9d34`
+- comunidades maiores: lucide-react (405), Button (343), skeleton.tsx (246), client.ts (238), vitest (208), react (206), @testing-library/react (188), cn (171), toast (145), mobile/index.ts (134), ManagerDashboard.tsx (131), PageShell.tsx (129)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (46)
+- docs/estado/02-componentes.md (44)
 - docs/pendencias/_ordem.md (31)
 - docs/estado/09-validacao-e-errata.md (26)
-- docs/estado/03-hooks-services-lib.md (21)
+- docs/estado/03-hooks-services-lib.md (20)
 - supabase/functions/zapp-mensagens/index.ts (18)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
 - src/integrations/supabase/types.ts (15)
 - scripts/db-audit/migration-pendentes.json (14)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (12)
-- docs/estado/06-integracoes.md (11)
 - package.json (11)
+- docs/estado/06-integracoes.md (10)
 - docs/estado/08-migrations.md (10)
+- src/pages/Goals.tsx (10)
+- src/pages/Shop.tsx (10)
 - bun.lock (9)
-- docs/estado/05-edge-functions.md (9)
-- src/pages/Goals.tsx (9)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `cdbf9d3` feat(design): E075 - sombras em tres niveis (#1039)
+- 2026-12-24 `24fca08` fix(design): acoes do cabecalho sobem para a linha do titulo no celular (E082) (#1043)
 - 2026-12-24 `f52396d` fix(design): rotulo pequeno deixa de gritar em peso 900 (PLANO-150 E079) (#1040)
 - 2026-12-24 `c051157` fix(design): conteudo das telas entra no container unico (PLANO-150 E078) (#1038)
 - 2026-12-24 `a6cf488` feat(design): E074 - quatro cantos arredondados (#1034)
@@ -424,8 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `d034b85` fix(design): mensagem de resposta da entrega fica legivel no detalhe da assinatura (#1022)
 - 2026-12-24 `b9f5773` fix(design): selos de estado do quiz, dos pedidos e das promocoes ficam legiveis (#1018)
 - 2026-12-24 `6b395dd` fix(design): E053 seletores de periodo largos o bastante para nao cortar o valor (#1013)
-- 2026-12-24 `3606923` fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1025)
-- 2026-12-24 `15ae324` fix(design): declara XP, moedas, sequencia, prata e bronze (E069/E070) (#1030)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
