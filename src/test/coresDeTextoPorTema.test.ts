@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, test } from "vitest";
 
 const css = readFileSync(path.resolve(process.cwd(), "src/index.css"), "utf8");
 const tailwind = readFileSync(path.resolve(process.cwd(), "tailwind.config.ts"), "utf8");
@@ -107,4 +107,14 @@ describe("cores de texto por tema (E065/E067 do PLANO-150)", () => {
     expect(tailwind).toMatch(/info:\s*\{\s*DEFAULT:\s*"hsl\(var\(--secondary\)\)"/);
     expect(textColor).toMatch(/info:\s*"hsl\(var\(--secondary-text\)\)"/);
   });
+});
+
+test("E074: os cantos do tailwind caem em 8, 12 e 16 px", async () => {
+  const fonte = readFileSync(path.resolve(process.cwd(), "tailwind.config.ts"), "utf8");
+  const bloco = /borderRadius:\s*\{([\s\S]*?)\n\s{6}\}/.exec(fonte)?.[1] ?? "";
+  const valores = [...bloco.matchAll(/:\s*"([^"]+)"/g)].map((m) => m[1]);
+  expect(valores.length).toBeGreaterThanOrEqual(7);
+  for (const valor of valores) {
+    expect(["8px", "12px", "16px"]).toContain(valor);
+  }
 });
