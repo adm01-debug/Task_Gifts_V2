@@ -106,7 +106,7 @@ describe("cores de texto por tema (E065/E067 do PLANO-150)", () => {
 });
 
 test("E074: os cantos do tailwind caem em 8, 12 e 16 px", async () => {
-  const fonte = fs.readFileSync(path.resolve(process.cwd(), "tailwind.config.ts"), "utf8");
+  const fonte = readFileSync(path.resolve(process.cwd(), "tailwind.config.ts"), "utf8");
   const bloco = /borderRadius:\s*\{([\s\S]*?)\n\s{6}\}/.exec(fonte)?.[1] ?? "";
   const valores = [...bloco.matchAll(/:\s*"([^"]+)"/g)].map((m) => m[1]);
   expect(valores.length).toBeGreaterThanOrEqual(7);
