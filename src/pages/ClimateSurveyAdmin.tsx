@@ -132,7 +132,7 @@ export default function ClimateSurveyAdmin() {
           </CardContent>
         </Card>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)]">
           <aside className="space-y-2" aria-label="Pesquisas de clima">
             {(surveys ?? []).map((survey) => (
               <button
