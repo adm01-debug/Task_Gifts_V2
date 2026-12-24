@@ -451,9 +451,9 @@ export default function Shop() {
                     <div className="w-2 h-2 rounded-full bg-success" />
                     <span className="text-xs font-black text-success uppercase tracking-[0.4em]">Resgate registrado</span>
                   </div>
-                  <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Resgate enviado</DialogTitle>
+                  <DialogTitle className="text-secao text-foreground">Resgate enviado</DialogTitle>
                   <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                    {recibo.nome} ? protocolo {recibo.id.slice(0, 8)}
+                    {recibo.nome} · código {recibo.id.slice(0, 8)}
                   </DialogDescription>
                 </DialogHeader>
 
@@ -461,7 +461,7 @@ export default function Shop() {
                   <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
                     <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Status</span>
                     <span className="text-sm font-black uppercase tracking-widest text-success">
-                      {recibo.aprovacao ? "Aguardando aprovacao" : "Confirmado"}
+                      {recibo.aprovacao ? "Aguardando aprovação" : "Confirmado"}
                     </span>
                   </div>
                   <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
@@ -473,7 +473,7 @@ export default function Shop() {
                   </div>
                   {recibo.aprovacao && (
                     <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                      Proximo passo: a equipe de RH avalia o pedido e voce acompanha em Meus resgates.
+                      Próximo passo: a equipe de RH avalia o pedido e você acompanha em Meus resgates.
                     </p>
                   )}
                 </div>
