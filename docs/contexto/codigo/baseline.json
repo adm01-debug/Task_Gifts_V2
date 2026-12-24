@@ -133,7 +133,7 @@
     "assunto": "fix(design): E028 - card de oferta relampago reorganizado no celular (#991)"
    }
   ],
-  "arquivos_mudados_7d": 175,
+  "arquivos_mudados_7d": 162,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
