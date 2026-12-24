@@ -2,7 +2,7 @@ import { useState, useCallback, useMemo, useRef, useEffect, useId } from "react"
 import { motion, AnimatePresence } from "framer-motion";
 import { formatNumber } from "@/lib/format";
 import { rotuloDoMenu } from "@/lib/routes";
- import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, Filter, Zap } from "lucide-react";
+ import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, Zap } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUrlState } from "@/hooks/useUrlState";
 import { useTempoEsgotado } from "@/hooks/useTempoEsgotado";
