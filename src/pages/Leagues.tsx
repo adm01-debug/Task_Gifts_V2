@@ -95,7 +95,12 @@ const CLASSES_DOS_PERKS = [
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: 0.4 + i * 0.1 }}
                               whileHover={{ y: -8, scale: 1.02 }}
+<<<<<<< HEAD
                               className="p-8 rounded-3xl bg-card backdrop-blur-2xl border border-border flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-card/80 transition-all shadow-lg group relative overflow-hidden"                            >
+=======
+                              className="p-8 rounded-3xl bg-card backdrop-blur-2xl border border-border flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-card/80 transition-all shadow-lg group relative overflow-hidden"
+                            >
+>>>>>>> 9e610d7c (feat(design): E076 - camadas de sobreposicao com nome)
                               <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                                 <Icone className="w-16 h-16" />
                               </div>
@@ -114,7 +119,12 @@ const CLASSES_DOS_PERKS = [
                  
                  {/* Sidebar: History & Rewards */}
                  <div className="lg:col-span-4 space-y-8">
+<<<<<<< HEAD
                     <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-3xl shadow-lg">                      <CardHeader className="bg-card py-6 px-8 border-b border-border">
+=======
+                    <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-3xl shadow-lg">
+                      <CardHeader className="bg-card py-6 px-8 border-b border-border">
+>>>>>>> 9e610d7c (feat(design): E076 - camadas de sobreposicao com nome)
                         <div className="flex items-center justify-between">
                           <CardTitle className="text-xs font-semibold uppercase tracking-[0.3em] flex items-center gap-3 text-primary">
                             <History className="h-4 w-4" />

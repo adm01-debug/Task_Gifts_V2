@@ -85,7 +85,12 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
 
   if (isLoading) {
     return (
+<<<<<<< HEAD
       <div className="rounded-3xl overflow-hidden border border-white/10 bg-black/40 backdrop-blur-2xl relative shadow-lg">        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent opacity-50" />
+=======
+      <div className="rounded-3xl overflow-hidden border border-white/10 bg-black/40 backdrop-blur-2xl relative shadow-lg">
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent opacity-50" />
+>>>>>>> 9e610d7c (feat(design): E076 - camadas de sobreposicao com nome)
         <div className="p-6 border-b border-border flex items-center justify-between bg-muted/40 relative z-10">
           <div className="flex items-center gap-4">
             <Skeleton variant="elite" shape="card" className="w-12 h-12" />
@@ -147,7 +152,12 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
+<<<<<<< HEAD
       className="rounded-3xl overflow-hidden shadow-lg border border-white/5 bg-card/40 backdrop-blur-2xl relative ring-1 ring-white/10"    >
+=======
+      className="rounded-3xl overflow-hidden shadow-lg border border-white/5 bg-card/40 backdrop-blur-2xl relative ring-1 ring-white/10"
+    >
+>>>>>>> 9e610d7c (feat(design): E076 - camadas de sobreposicao com nome)
       {/* Scanning Line Animation */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
         <motion.div 

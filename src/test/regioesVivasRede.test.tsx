@@ -52,8 +52,8 @@ describe("estados de rede anunciados ao leitor de tela", () => {
     render(<NetworkStatusBar />);
     const regiao = screen.getByRole("status");
     expect(regiao).toHaveTextContent(/carregando/i);
-    // A faixa offline ocupa z-[100]; a pilula fica abaixo para nao cobrir o aviso.
-    expect(regiao.className).toContain("z-[95]");
+    // A faixa offline ocupa z-toast; a pilula fica abaixo para nao cobrir o aviso.
+    expect(regiao.className).toContain("z-toast");
   });
 
   it("sem trabalho pendente nao ha regiao viva vazia", () => {

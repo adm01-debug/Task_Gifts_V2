@@ -64,7 +64,12 @@ export function ProfileAchievements() {
           </div>
         </div>
   
+<<<<<<< HEAD
         <div className="bg-card/30 backdrop-blur-xl rounded-3xl p-8 border border-white/5 shadow-lg relative overflow-hidden group">          {/* Background Decoration */}
+=======
+        <div className="bg-card/30 backdrop-blur-xl rounded-3xl p-8 border border-white/5 shadow-lg relative overflow-hidden group">
+          {/* Background Decoration */}
+>>>>>>> 9e610d7c (feat(design): E076 - camadas de sobreposicao com nome)
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32 group-hover:bg-primary/10 transition-colors duration-700" />
           
           {isLoading ? (

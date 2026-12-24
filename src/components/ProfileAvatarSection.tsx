@@ -49,7 +49,12 @@ export function ProfileAvatarSection({
 
   if (!items) {
     return (
+<<<<<<< HEAD
       <div className="bg-card/40 backdrop-blur-3xl rounded-3xl border border-white/5 overflow-hidden shadow-lg group">        <div className="p-8 border-b border-white/5 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 relative overflow-hidden">
+=======
+      <div className="bg-card/40 backdrop-blur-3xl rounded-3xl border border-white/5 overflow-hidden shadow-lg group">
+        <div className="p-8 border-b border-white/5 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 relative overflow-hidden">
+>>>>>>> 9e610d7c (feat(design): E076 - camadas de sobreposicao com nome)
           <div className="flex items-center justify-between mb-8 relative z-10">
             <div className="flex flex-col space-y-2">
               <Skeleton variant="shimmer" className="h-8 w-48 rounded-xl" />
@@ -93,7 +98,12 @@ export function ProfileAvatarSection({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
+<<<<<<< HEAD
       className="bg-card/40 backdrop-blur-3xl rounded-3xl border border-white/5 overflow-hidden shadow-lg group"    >
+=======
+      className="bg-card/40 backdrop-blur-3xl rounded-3xl border border-white/5 overflow-hidden shadow-lg group"
+    >
+>>>>>>> 9e610d7c (feat(design): E076 - camadas de sobreposicao com nome)
       {/* Header with Glassmorphism */}
       <div className="p-8 border-b border-white/5 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 relative overflow-hidden">
         {/* Decorative elements */}

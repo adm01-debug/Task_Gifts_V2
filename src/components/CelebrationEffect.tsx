@@ -85,7 +85,7 @@ export function CelebrationEffect({ isActive, type, onComplete }: CelebrationEff
   if (!isActive && particles.length === 0) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[100] overflow-hidden">
+    <div className="fixed inset-0 pointer-events-none z-toast overflow-hidden">
       {/* Central burst glow */}
       <AnimatePresence>
         {showBurst && (

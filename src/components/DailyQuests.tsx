@@ -51,7 +51,12 @@ const DailyQuestsComponent = () => {
 
   if (isLoading) {
     return (
+<<<<<<< HEAD
       <div className="bg-card/40 backdrop-blur-xl rounded-3xl border border-border overflow-hidden shadow-lg h-full flex flex-col relative" data-clip="anel">        <div className="p-8 border-b border-border bg-muted/60 relative">
+=======
+      <div className="bg-card/40 backdrop-blur-xl rounded-3xl border border-border overflow-hidden shadow-lg h-full flex flex-col relative" data-clip="anel">
+        <div className="p-8 border-b border-border bg-muted/60 relative">
+>>>>>>> 9e610d7c (feat(design): E076 - camadas de sobreposicao com nome)
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
               <Skeleton variant="glow" shape="card" className="w-14 h-14 rounded-2xl" />

@@ -180,7 +180,12 @@ export const DashboardHeader = memo(function DashboardHeader({
             whileHover={{ scale: 1.05, backgroundColor: "hsl(var(--muted))", borderColor: "hsl(var(--primary)/0.3)" }}
             whileTap={{ scale: 0.95 }}
             onClick={onMenuClick}
+<<<<<<< HEAD
             className="flex items-center justify-center w-12 h-12 rounded-2xl bg-card/40 backdrop-blur-md border border-border/40 transition-all shadow-sm"            aria-label={rotuloMenu}
+=======
+            className="flex items-center justify-center w-12 h-12 rounded-2xl bg-card/40 backdrop-blur-md border border-border/40 transition-all shadow-sm"
+            aria-label={rotuloMenu}
+>>>>>>> 9e610d7c (feat(design): E076 - camadas de sobreposicao com nome)
             aria-expanded={menuExpanded}
             aria-controls={menuDesktop ? "main-nav" : undefined}
           >

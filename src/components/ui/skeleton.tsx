@@ -21,7 +21,12 @@ export const skeletonVariants = cva(
         square: "rounded-none",
         pill: "rounded-full",
         card: "rounded-2xl",
+<<<<<<< HEAD
         module: "rounded-3xl",      },
+=======
+        module: "rounded-3xl",
+      },
+>>>>>>> 9e610d7c (feat(design): E076 - camadas de sobreposicao com nome)
     },
     defaultVariants: {
       variant: "default",

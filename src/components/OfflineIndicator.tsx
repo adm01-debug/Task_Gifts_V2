@@ -55,7 +55,7 @@ export function OfflineIndicator() {
           // o leitor de tela não avisa que o app ficou offline.
           role="alert"
           aria-live="assertive"
-          className="fixed top-0 left-0 right-0 z-[100]"
+          className="fixed top-0 left-0 right-0 z-toast"
           style={{ paddingTop: "env(safe-area-inset-top)" }}
         >
           <div className="bg-gradient-to-r from-warning/95 via-warning to-warning/95 backdrop-blur-md border-b border-warning-foreground/20 shadow-lg">
