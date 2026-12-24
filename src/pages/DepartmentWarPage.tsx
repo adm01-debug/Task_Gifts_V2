@@ -81,20 +81,30 @@ export default function DepartmentWarPage() {
     return running?.id ?? wars?.[0]?.id ?? null;
   }, [selectedId, wars]);
 
-  const { data: board, isLoading: loadingBoard } = useDepartmentWarBoard(activeId ?? undefined);
+  const { data: board, isLoading: loadingBoard } = useDepartmentWarBoard(
+    activeId ?? undefined,
+  );
   const { data: metrics } = useDepartmentWarMetrics(activeId ?? undefined);
-  const { data: myContributions } = useMyWarContributions(activeId ?? undefined);
+  const { data: myContributions } = useMyWarContributions(
+    activeId ?? undefined,
+  );
 
   const war = board?.war;
   const standings = board?.standings ?? [];
   const progress = war ? warProgress(war.starts_at, war.ends_at) : 0;
-  const totalContributors = standings.reduce((acc, s) => acc + s.contributors, 0);
+  const totalContributors = standings.reduce(
+    (acc, s) => acc + s.contributors,
+    0,
+  );
 
   const handleSettle = async (id: string) => {
     try {
       const result = await settleMutation.mutateAsync(id);
       if (!result.success) {
-        toast.error(SETTLE_ERROR[result.reason ?? ""] ?? "Não foi possível encerrar a guerra.");
+        toast.error(
+          SETTLE_ERROR[result.reason ?? ""] ??
+            "Não foi possível encerrar a guerra.",
+        );
         return;
       }
       toast.success("Guerra encerrada e prêmios creditados.");
@@ -107,7 +117,10 @@ export default function DepartmentWarPage() {
     try {
       const result = await syncMutation.mutateAsync(id);
       if (!result.success) {
-        toast.error(SETTLE_ERROR[result.reason ?? ""] ?? "Não foi possível sincronizar o efetivo.");
+        toast.error(
+          SETTLE_ERROR[result.reason ?? ""] ??
+            "Não foi possível sincronizar o efetivo.",
+        );
         return;
       }
       toast.success("Efetivo dos departamentos sincronizado.");
@@ -120,10 +133,14 @@ export default function DepartmentWarPage() {
     try {
       const result = await statusMutation.mutateAsync({ warId: id, status });
       if (!result.success) {
-        toast.error(result.reason ?? "Não foi possível alterar a situação da guerra.");
+        toast.error(
+          result.reason ?? "Não foi possível alterar a situação da guerra.",
+        );
         return;
       }
-      toast.success(status === "running" ? "Guerra iniciada!" : "Guerra cancelada.");
+      toast.success(
+        status === "running" ? "Guerra iniciada!" : "Guerra cancelada.",
+      );
     } catch {
       toast.error("Falha ao alterar a situação da guerra.");
     }
@@ -188,8 +205,8 @@ export default function DepartmentWarPage() {
             <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
               <Swords className="h-10 w-10 text-muted-foreground" />
               <p className="text-muted-foreground">
-                Nenhuma guerra ativa no momento. Novas disputas entre departamentos são
-                abertas periodicamente.
+                Nenhuma guerra ativa no momento. Novas disputas entre
+                departamentos são abertas periodicamente.
               </p>
             </CardContent>
           </Card>
@@ -226,7 +243,9 @@ export default function DepartmentWarPage() {
                       {war.title}
                     </CardTitle>
                     {war.description ? (
-                      <p className="text-sm text-muted-foreground">{war.description}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {war.description}
+                      </p>
                     ) : null}
                   </CardHeader>
                   <CardContent className="space-y-4">
@@ -261,7 +280,9 @@ export default function DepartmentWarPage() {
                           <Gauge className="h-3.5 w-3.5" /> Fator de equilíbrio
                         </p>
                         <p className="text-bloco font-semibold tabular-nums">
-                          {war.fairness_alpha.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                          {war.fairness_alpha.toLocaleString("pt-BR", {
+                            minimumFractionDigits: 2,
+                          })}
                         </p>
                       </div>
                     </div>
@@ -272,9 +293,10 @@ export default function DepartmentWarPage() {
                         <span>{formatPercent(progress)}</span>
                       </div>
                       <Progress
-            aria-label="Progresso da temporada" value={progress * 100} />
+                        aria-label="Progresso da temporada"
+                        value={progress * 100}
+                      />
                     </div>
-
                   </CardContent>
                 </Card>
 
@@ -294,7 +316,8 @@ export default function DepartmentWarPage() {
                     ) : (
                       standings.map((standing, index) => {
                         const leader = standings[0]?.score || 1;
-                        const relative = leader > 0 ? (standing.score / leader) * 100 : 0;
+                        const relative =
+                          leader > 0 ? (standing.score / leader) * 100 : 0;
                         return (
                           <motion.div
                             key={standing.department_id}
@@ -312,10 +335,14 @@ export default function DepartmentWarPage() {
                                   {standing.position}
                                 </span>
                                 <div>
-                                  <p className="font-semibold">{standing.name}</p>
+                                  <p className="font-semibold">
+                                    {standing.name}
+                                  </p>
                                   <p className="text-xs text-muted-foreground">
-                                    {standing.contributors}/{standing.headcount} pessoas ·{" "}
-                                    {formatPercent(standing.participation_rate)} de adesão
+                                    {standing.contributors}/{standing.headcount}{" "}
+                                    pessoas ·{" "}
+                                    {formatPercent(standing.participation_rate)}{" "}
+                                    de adesão
                                   </p>
                                 </div>
                               </div>
@@ -334,14 +361,16 @@ export default function DepartmentWarPage() {
                               </div>
                             </div>
                             <Progress
-            aria-label="Progresso relativo do setor" value={relative} className="mt-3 h-2" />
+                              aria-label="Progresso relativo do setor"
+                              value={relative}
+                              className="mt-3 h-2"
+                            />
                           </motion.div>
                         );
                       })
                     )}
                   </CardContent>
                 </Card>
-
 
                 <Card>
                   <CardContent className="space-y-3">
@@ -385,11 +414,17 @@ export default function DepartmentWarPage() {
                           variant="outline"
                           size="sm"
                           className="min-h-[44px]"
-                          disabled={settleMutation.isPending || !!war.settled_at || war.status !== "running"}
+                          disabled={
+                            settleMutation.isPending ||
+                            !!war.settled_at ||
+                            war.status !== "running"
+                          }
                           onClick={() => handleSettle(war.id)}
                         >
                           <Sparkles className="mr-2 h-4 w-4" />
-                          {war.settled_at ? "Prêmios já creditados" : "Encerrar e premiar"}
+                          {war.settled_at
+                            ? "Prêmios já creditados"
+                            : "Encerrar e premiar"}
                         </Button>
                       </div>
                     ) : null}
@@ -427,8 +462,8 @@ export default function DepartmentWarPage() {
                       )}
                       {war.per_user_cap > 0 ? (
                         <p className="pt-1 text-xs text-muted-foreground">
-                          Teto de {war.per_user_cap} pontos por pessoa — o placar premia o time,
-                          não o indivíduo.
+                          Teto de {war.per_user_cap} pontos por pessoa — o
+                          placar premia o time, não o indivíduo.
                         </p>
                       ) : null}
                     </CardContent>
@@ -436,13 +471,15 @@ export default function DepartmentWarPage() {
 
                   <Card>
                     <CardHeader className="pb-3">
-                      <CardTitle className="text-base">Sua contribuição</CardTitle>
+                      <CardTitle className="text-base">
+                        Sua contribuição
+                      </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-2">
                       {!myContributions || myContributions.length === 0 ? (
                         <p className="text-sm text-muted-foreground">
-                          Você ainda não pontuou nesta guerra. Complete tarefas e missões para
-                          somar pelo seu departamento.
+                          Você ainda não pontuou nesta guerra. Complete tarefas
+                          e missões para somar pelo seu departamento.
                         </p>
                       ) : (
                         myContributions.map((item) => (
@@ -450,7 +487,9 @@ export default function DepartmentWarPage() {
                             key={item.id}
                             className="flex items-center justify-between rounded-lg border border-border/60 px-3 py-2 text-sm"
                           >
-                            <span className="text-muted-foreground">{item.metric_key}</span>
+                            <span className="text-muted-foreground">
+                              {item.metric_key}
+                            </span>
                             <span className="font-medium">
                               +{item.amount.toLocaleString("pt-BR")}
                             </span>
