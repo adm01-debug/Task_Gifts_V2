@@ -229,6 +229,17 @@
     --warning: 45 100% 55%;
     --warning-foreground: 228 35% 6%;
     --warning-text: 45 100% 62%;
+    /* E069/E070 do PLANO-150, tema escuro. */
+    --xp: 210 100% 60%;
+    --xp-foreground: 210 100% 60%;
+    --coins: 45 100% 62%;
+    --coins-foreground: 45 100% 62%;
+    --streak: 24 90% 53%;
+    --streak-foreground: 24 90% 53%;
+    --silver: 220 15% 75%;
+    --silver-foreground: 220 18% 12%;
+    --bronze: 28 65% 62%;
+    --bronze-foreground: 24 60% 12%;
     --muted: 228 22% 14%;
     --muted-foreground: 220 18% 70%;
     --accent: 20 90% 42%;
