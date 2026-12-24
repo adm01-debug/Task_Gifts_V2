@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, CheckCircle2, AlertCircle, XCircle } from "lucide-react";
+import { ChevronLeft, ChevronRight, CheckCircle2, AlertCircle, XCircle, CalendarDays } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -170,7 +170,7 @@ export const AttendanceCalendar = ({ records }: AttendanceCalendarProps) => {
       <CardHeader>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2">
-            <span className="text-xl">📅</span>
+            <CalendarDays className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
             Calendário de ponto
           </CardTitle>
           <div className="flex items-center gap-2">
@@ -221,9 +221,9 @@ export const AttendanceCalendar = ({ records }: AttendanceCalendarProps) => {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: index * 0.01 }}
                 className={cn(
-                  "aspect-square rounded-lg border flex flex-col items-center justify-center gap-0.5 transition-all",
+                  "h-11 md:h-14 rounded-lg border flex flex-col items-center justify-center gap-0.5 transition-all",
                   getStatusStyles(day.status),
-                  !isCurrentMonth && "opacity-30",
+                  !isCurrentMonth && "text-muted-foreground",
                   isToday(day.date) && "ring-2 ring-primary ring-offset-1 ring-offset-background"
                 )}
               >
@@ -291,7 +291,7 @@ export const AttendanceCalendar = ({ records }: AttendanceCalendarProps) => {
           </Badge>
           {monthStats.punctual > 0 && (
             <Badge variant="success" className="text-xs">
-              {monthStats.punctual} dias pontuais
+              {monthStats.punctual} {monthStats.punctual === 1 ? "dia pontual" : "dias pontuais"}
             </Badge>
           )}
         </div>
