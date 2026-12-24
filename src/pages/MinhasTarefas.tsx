@@ -11,7 +11,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { PageContainer, PageShell } from "@/components/navigation";
+import { PageContainer } from "@/components/navigation/PageContainer";
+import { PageShell } from "@/components/navigation";
 import {
   useCompleteTaskScore,
   useMyTaskScores,
