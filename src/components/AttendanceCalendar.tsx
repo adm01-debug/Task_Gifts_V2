@@ -168,7 +168,7 @@ export const AttendanceCalendar = ({ records }: AttendanceCalendarProps) => {
   return (
     <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
       <CardHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2">
             <span className="text-xl">📅</span>
             Calendário de ponto
@@ -177,7 +177,7 @@ export const AttendanceCalendar = ({ records }: AttendanceCalendarProps) => {
             <Button variant="ghost" size="icon" onClick={handlePrevMonth} aria-label="Mês anterior">
               <ChevronLeft className="w-4 h-4" />
             </Button>
-            <span className="text-sm font-medium min-w-[140px] text-center">
+            <span className="text-sm font-medium min-w-[120px] text-center">
               {format(currentMonth, "MMMM yyyy", { locale: ptBR })}
             </span>
             <Button 
