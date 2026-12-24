@@ -64,7 +64,7 @@ export function ProfileAchievements() {
           </div>
         </div>
   
-        <div className="bg-card/30 backdrop-blur-xl rounded-3xl p-8 border border-white/5 shadow-2xl relative overflow-hidden group">
+        <div className="bg-card/30 backdrop-blur-xl rounded-[2rem] p-8 border border-white/5 shadow-lg relative overflow-hidden group">
           {/* Background Decoration */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32 group-hover:bg-primary/10 transition-colors duration-700" />
           

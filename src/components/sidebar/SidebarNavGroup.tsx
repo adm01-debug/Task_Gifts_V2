@@ -112,7 +112,7 @@ export const SidebarNavGroup = memo(function SidebarNavGroup({
 
               {/* Tooltip label for collapsed mode */}
               {/* focus-within: quem anda de Tab na sidebar recolhida tambem ve o rotulo. */}
-              <div role="tooltip" className="absolute left-full ml-4 px-3 py-2 bg-popover text-popover-foreground text-xs font-bold rounded-lg shadow-xl opacity-0 invisible group-hover/sidebar-item:opacity-100 group-hover/sidebar-item:visible group-focus-within/sidebar-item:opacity-100 group-focus-within/sidebar-item:visible transition-all duration-300 translate-x-[-10px] group-hover/sidebar-item:translate-x-0 group-focus-within/sidebar-item:translate-x-0 z-[60] whitespace-nowrap pointer-events-none border border-border/50 backdrop-blur-md">
+              <div role="tooltip" className="absolute left-full ml-4 px-3 py-2 bg-popover text-popover-foreground text-xs font-bold rounded-lg shadow-lg opacity-0 invisible group-hover/sidebar-item:opacity-100 group-hover/sidebar-item:visible group-focus-within/sidebar-item:opacity-100 group-focus-within/sidebar-item:visible transition-all duration-300 translate-x-[-10px] group-hover/sidebar-item:translate-x-0 group-focus-within/sidebar-item:translate-x-0 z-[60] whitespace-nowrap pointer-events-none border border-border/50 backdrop-blur-md">
                 {item.label}
               </div>
             </div>
