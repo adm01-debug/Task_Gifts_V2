@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useComboHistory } from "@/hooks/useCombo";
 import { COMBO_TIERS } from "@/services/comboService";
 import { diaLocal } from "@/lib/diaLocal";
+import { formatNumber } from "@/lib/format";
 import { Area, AreaChart, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts";
 import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart";
 import { format, parseISO } from "date-fns";
@@ -129,7 +130,7 @@ export function ComboHistory() {
                 <TrendingUp className="h-3 w-3" />
                 XP bônus
               </div>
-              <p className="text-xl font-bold text-success">+{totalBonusXp}</p>
+              <p className="truncate text-xl font-bold text-success tabular-nums" title={`+${formatNumber(totalBonusXp)}`}>+{formatNumber(totalBonusXp)}</p>
             </motion.div>
           </div>
 
