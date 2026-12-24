@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
  import { PurchasesManager } from "@/components/shop-admin/PurchasesManager";
  import { PromotionsManager } from "@/components/shop-admin/PromotionsManager";
 import { PageShell } from "@/components/navigation";
+import { PageContainer } from "@/components/navigation/PageContainer";
 
 export default function ShopAdmin() {
    return (
@@ -14,7 +15,7 @@ export default function ShopAdmin() {
        icon={<Settings className="h-6 w-6" />}
        backFallback="/admin"
      >
-       <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 lg:p-8 pb-24">
+       <PageContainer className="space-y-6 px-4 pb-24 pt-4 md:px-6 md:pt-6 xl:px-8">
  
          <Tabs defaultValue="rewards" className="space-y-4">
            <TabsList className="grid w-full max-w-lg grid-cols-3 h-auto">
@@ -44,7 +45,7 @@ export default function ShopAdmin() {
             <PromotionsManager />
           </TabsContent>
         </Tabs>
-         </div>
+         </PageContainer>
      </PageShell>
    );
  }
