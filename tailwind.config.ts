@@ -34,6 +34,13 @@ export default {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
         },
+        // E072 do PLANO-150: azul de informacao e o mesmo azul de acao
+        // (secondary), declarado com nome semantico. `text-info` le a variante
+        // -text pelo bloco textColor, como laranja e vermelho.
+        info: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
         success: {
           DEFAULT: "hsl(var(--success))",
           foreground: "hsl(var(--success-foreground))",
@@ -275,6 +282,8 @@ export default {
       textColor: {
         primary: "hsl(var(--primary-text))",
         secondary: "hsl(var(--secondary-text))",
+        // E072: mesma variante -text do bloco colors, para o azul funcionar como texto.
+        info: "hsl(var(--secondary-text))",
       },
       transitionDuration: {
         '150': '150ms',
