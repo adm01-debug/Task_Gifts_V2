@@ -121,7 +121,10 @@
     --primary-text: 24 95% 34%;
     --primary-foreground: 0 0% 100%;
     /* Sempre com branco por cima: só a partir de 30% o branco passa 4,5:1. */
-    --success: 150 70% 30%;
+    /* 27% (E068 do PLANO-150): a 30% o verde como texto ficava em 4,39:1
+       sobre o proprio fundo suave (success/10) e 3,91:1 sobre o muted.
+       A 27% sao 5,18:1 e 4,63:1. */
+    --success: 150 70% 27%;
     --success-foreground: 0 0% 100%;
     --secondary: 215 90% 42%;
     /* Variante usada quando o azul e TEXTO (E067 do PLANO-150). */
@@ -174,6 +177,18 @@
     --shadow-glow-secondary: 0 0 20px hsl(var(--secondary) / 0.2);
     --shadow-glow-success: 0 0 20px hsl(var(--success) / 0.2);
     --link: 24 95% 37%;
+    /* E069/E070 do PLANO-150: usados pelo codigo e nunca declarados, entao a
+       barra de XP (hsl(var(--xp))) saia sem cor e prata/bronze sem valor. */
+    --xp: 215 90% 42%;
+    --xp-foreground: 0 0% 100%;
+    --coins: 38 92% 28%;
+    --coins-foreground: 0 0% 100%;
+    --streak: 24 95% 34%;
+    --streak-foreground: 0 0% 100%;
+    --silver: 220 12% 40%;
+    --silver-foreground: 0 0% 100%;
+    --bronze: 25 60% 35%;
+    --bronze-foreground: 0 0% 100%;
     /* Graficos (etapa 107): 8 matizes separados por mais de 60 graus, sem o
        par ambar/verde que some na deuteranopia; cada um passa de 3:1 sobre o
        card branco. Series 6-8 so aparecem em relatorios densos. */
@@ -216,6 +231,17 @@
     --warning: 45 100% 55%;
     --warning-foreground: 228 35% 6%;
     --warning-text: 45 100% 62%;
+    /* E069/E070 do PLANO-150, tema escuro. */
+    --xp: 210 100% 60%;
+    --xp-foreground: 228 35% 6%;
+    --coins: 45 100% 62%;
+    --coins-foreground: 228 35% 6%;
+    --streak: 24 90% 53%;
+    --streak-foreground: 228 35% 6%;
+    --silver: 220 15% 75%;
+    --silver-foreground: 220 18% 12%;
+    --bronze: 28 65% 62%;
+    --bronze-foreground: 24 60% 12%;
     --muted: 228 22% 14%;
     --muted-foreground: 220 18% 70%;
     --accent: 20 90% 42%;
@@ -295,9 +321,9 @@
     @apply font-semibold tracking-tight;
   }
 
-  h1 { @apply text-3xl md:text-4xl font-bold; }
-  h2 { @apply text-2xl md:text-3xl font-bold; }
-  h3 { @apply text-xl md:text-2xl font-semibold; }
+  h1 { @apply text-titulo; }
+  h2 { @apply text-secao; }
+  h3 { @apply text-bloco; }
 
   ::selection {
     background: hsl(var(--primary) / 0.25);

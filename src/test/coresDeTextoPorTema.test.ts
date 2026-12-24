@@ -58,7 +58,6 @@ describe("cores de texto por tema (E065/E067 do PLANO-150)", () => {
     }
   });
 
-<<<<<<< HEAD
   it("vermelho como texto passa 4,5:1 sobre card e muted nos dois temas", () => {
     for (const tema of [claro, escuro]) {
       expect(tema["destructive-text"]).toBeTruthy();
@@ -68,6 +67,36 @@ describe("cores de texto por tema (E065/E067 do PLANO-150)", () => {
     }
   });
 
+<<<<<<< HEAD
+=======
+  it("verde de sucesso passa 4,5:1 no tema claro, inclusive sobre o fundo suave", () => {
+    // fundo suave = success a 10% sobre o card branco (composicao em HSL de luminosidade)
+    const suave = `150 70% ${parseFloat(claro["success"].split(" ")[2]) * 0.1 + 90}%`;
+    for (const fundo of [claro["card"], claro["muted"], suave]) {
+      expect(contraste(claro["success"], fundo)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("declara todas as cores usadas pelo codigo, nos dois temas (E069/E070)", () => {
+    // xp/coins/streak sao usados so como icone e texto direto sobre o fundo da
+    // pagina, nunca como fundo solido — por isso o contraste e medido contra o
+    // card e o muted, nao contra eles mesmos.
+    for (const tema of [claro, escuro]) {
+      for (const token of ["xp", "coins", "streak"]) {
+        expect(tema[token], token).toBeTruthy();
+        for (const fundo of [tema["card"], tema["muted"]]) {
+          expect(contraste(tema[token], fundo), token).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+      // prata e bronze sao fundo do podio: o texto por cima precisa passar.
+      for (const token of ["silver", "bronze", "xp", "coins", "streak"]) {
+        expect(tema[token], token).toBeTruthy();
+        expect(contraste(tema[`${token}-foreground`], tema[token]), token).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+>>>>>>> origin/main
   it("text-primary, text-secondary e text-destructive leem a variante -text, e não a cor de fundo", () => {
     const textColor = tailwind.slice(tailwind.indexOf("textColor: {"));
     expect(textColor).toMatch(/textColor:\s*\{[\s\S]*?primary:\s*"hsl\(var\(--primary-text\)\)"/);
@@ -76,13 +105,5 @@ describe("cores de texto por tema (E065/E067 do PLANO-150)", () => {
     expect(tailwind).toMatch(/primary:\s*\{\s*DEFAULT:\s*"hsl\(var\(--primary\)\)"/);
     expect(tailwind).toMatch(/secondary:\s*\{\s*DEFAULT:\s*"hsl\(var\(--secondary\)\)"/);
     expect(tailwind).toMatch(/destructive:\s*\{\s*DEFAULT:\s*"hsl\(var\(--destructive\)\)"/);
-=======
-  it("text-primary e text-secondary leem a variante -text, e não a cor de fundo", () => {
-    const textColor = tailwind.slice(tailwind.indexOf("textColor: {"));
-    expect(textColor).toMatch(/textColor:\s*\{[\s\S]*?primary:\s*"hsl\(var\(--primary-text\)\)"/);
-    expect(textColor).toMatch(/textColor:\s*\{[\s\S]*?secondary:\s*"hsl\(var\(--secondary-text\)\)"/);
-    expect(tailwind).toMatch(/primary:\s*\{\s*DEFAULT:\s*"hsl\(var\(--primary\)\)"/);
-    expect(tailwind).toMatch(/secondary:\s*\{\s*DEFAULT:\s*"hsl\(var\(--secondary\)\)"/);
->>>>>>> origin/main
   });
 });
