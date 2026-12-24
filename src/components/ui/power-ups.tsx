@@ -142,7 +142,12 @@ export function PowerUps({
                      <span>{powerUp.duration > 0 ? `${powerUp.duration}M` : "RECOMPENSA"}</span>
                    </div>
                    <div className={cn(
-                     "flex items-center gap-1 px-2 py-1 rounded-lg text-caption font-semibold italic shadow-inner",                     canAfford 
+<<<<<<< HEAD
+                     "flex items-center gap-1 px-2 py-1 rounded-lg text-caption font-semibold italic shadow-inner",
+=======
+                     "flex items-center gap-1 px-2 py-1 rounded-lg text-caption font-black italic",
+>>>>>>> 44475ef3 (feat(design): E075 - sombras em tres niveis)
+                     canAfford 
                        ? "bg-warning/10 text-warning-strong border border-warning/40" 
                        : "bg-destructive/20 text-destructive border border-destructive/30"
                    )}>

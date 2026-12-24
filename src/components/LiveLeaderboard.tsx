@@ -205,7 +205,12 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     <motion.div
                       whileHover={{ scale: 1.15, rotate: isFirst ? 0 : index === 1 ? -5 : 5 }}
                       className={`
-                        w-16 h-16 rounded-3xl flex items-center justify-center text-xl font-bold shadow-lg transition-all duration-300                        ${isFirst ? "bg-gradient-to-br from-warning to-warning/85 text-warning-foreground ring-4 ring-warning/20" : 
+<<<<<<< HEAD
+                        w-16 h-16 rounded-3xl flex items-center justify-center text-xl font-bold shadow-2xl transition-all duration-300
+=======
+                        w-16 h-16 rounded-[1.25rem] flex items-center justify-center text-xl font-black shadow-lg transition-all duration-300
+>>>>>>> 44475ef3 (feat(design): E075 - sombras em tres niveis)
+                        ${isFirst ? "bg-gradient-to-br from-warning to-warning/85 text-warning-foreground ring-4 ring-warning/20" : 
                           index === 1 ? "bg-gradient-to-br from-slate-300 to-slate-500 text-white ring-4 ring-slate-400/20" : 
                           "bg-gradient-to-br from-medal-ouro-forte to-medal-ouro-escuro text-white ring-4 ring-medal-ouro-forte/20"}
                         ${player.isCurrentUser ? "ring-offset-4 ring-offset-background" : ""}
@@ -270,7 +275,12 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
             <span className="w-8 shrink-0 text-center font-bold italic tracking-tighter text-muted-foreground group-hover:text-primary">
               #{player.rank}
             </span>
-            <div className={`w-12 h-12 shrink-0 rounded-2xl bg-muted border border-border flex items-center justify-center font-semibold text-sm shadow-lg ${              player.isCurrentUser ? "ring-2 ring-primary bg-primary/20" : ""
+<<<<<<< HEAD
+            <div className={`w-12 h-12 shrink-0 rounded-2xl bg-muted border border-border flex items-center justify-center font-semibold text-sm shadow-xl ${
+=======
+            <div className={`w-12 h-12 shrink-0 rounded-2xl bg-muted border border-border flex items-center justify-center font-black text-sm shadow-lg ${
+>>>>>>> 44475ef3 (feat(design): E075 - sombras em tres niveis)
+              player.isCurrentUser ? "ring-2 ring-primary bg-primary/20" : ""
             }`}>
               {player.avatar}
             </div>
