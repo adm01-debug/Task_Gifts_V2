@@ -38,25 +38,25 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
   const statusConfig = useMemo(() => ({
     pending: {
       label: "Pendente",
-      color: "bg-warning/10",
+      variant: "warning" as const,
       icon: <Clock className="w-4 h-4" />,
     },
     approved: {
       label: "Aprovado",
-      color: "bg-blue-500",
+      variant: "info" as const,
       icon: <CheckCircle className="w-4 h-4" />,
     },
     delivered: {
       label: "Entregue",
-      color: "bg-success/10",
+      variant: "success" as const,
       icon: <Truck className="w-4 h-4" />,
     },
     cancelled: {
       label: "Cancelado",
-      color: "bg-destructive/10",
+      variant: "danger" as const,
       icon: <XCircle className="w-4 h-4" />,
     },
-  } as Record<PurchaseStatus, { label: string; color: string; icon: React.ReactNode }>), []);
+  } as Record<PurchaseStatus, { label: string; variant: "warning" | "info" | "success" | "danger"; icon: React.ReactNode }>), []);
 
   const selectedPurchase = useMemo(
     () => (purchases as AdminPurchase[] | undefined)?.find((p) => p.id === selectedId) ?? null,
@@ -150,7 +150,7 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <Badge className={`${config.color} text-white`}>
+                        <Badge variant={config.variant}>
                           {config.icon}
                           <span className="ml-1">{config.label}</span>
                         </Badge>

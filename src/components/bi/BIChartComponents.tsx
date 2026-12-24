@@ -1,9 +1,13 @@
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
+import { StatCard } from "@/components/ui/stat-card";
 
-interface KPICardProps {
+/**
+ * E092 do PLANO-150: o KPICard tinha desenho proprio (valor em 24 px, icone em
+ * 20 px, recuo de 16 px) enquanto o resto do sistema usava outros cinco. O
+ * desenho agora vem de `ui/stat-card`; o nome e as props ficam iguais para
+ * nao obrigar as telas a mudar.
+ */
+export interface KPICardProps {
   title: string;
   value: string | number;
   subtitle?: string;
@@ -14,48 +18,25 @@ interface KPICardProps {
 }
 
 export const KPICard = ({ title, value, subtitle, icon, trend, target, current }: KPICardProps) => {
-  const progress = target && current ? (current / target) * 100 : undefined;
-  
+  const progresso = target && current !== undefined
+    ? {
+        value: (current / target) * 100,
+        label: `Meta: ${target}`,
+        detail: `${Math.round((current / target) * 100)}%`,
+      }
+    : undefined;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-    >
-      <Card className="card-interactive h-full">
-        <CardContent className="p-4">
-          <div className="flex items-start justify-between mb-3">
-            <div className="p-2.5 rounded-xl bg-primary/10">
-              {icon}
-            </div>
-            {trend !== undefined && (
-              <Badge 
-                variant={trend >= 0 ? "default" : "destructive"}
-                className="text-xs"
-              >
-                {trend >= 0 ? "+" : ""}{trend}%
-              </Badge>
-            )}
-          </div>
-          <div className="space-y-1">
-            <p className="text-2xl font-bold text-foreground">{value}</p>
-            <p className="text-sm font-medium text-muted-foreground">{title}</p>
-            {subtitle && (
-              <p className="text-xs text-muted-foreground">{subtitle}</p>
-            )}
-          </div>
-          {progress !== undefined && (
-            <div className="mt-3 space-y-1">
-              <div className="flex justify-between text-xs">
-                <span className="text-muted-foreground">Meta: {target}</span>
-                <span className="font-medium">{Math.round(progress)}%</span>
-              </div>
-              <Progress
-            aria-label="Progresso da métrica" value={Math.min(progress, 100)} className="h-1.5" />
-            </div>
-          )}
-        </CardContent>
-      </Card>
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="h-full">
+      <StatCard
+        label={title}
+        value={value}
+        hint={subtitle}
+        icon={icon}
+        progress={progresso}
+        trend={trend === undefined ? undefined : { value: `${trend >= 0 ? "+" : ""}${trend}%`, tone: trend >= 0 ? "positive" : "negative" }}
+        className="h-full"
+      />
     </motion.div>
   );
 };
@@ -67,7 +48,7 @@ export const CustomTooltip = ({ active, payload, label }: {
 }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-popover/95 backdrop-blur-sm border border-border rounded-lg p-3 shadow-xl">
+      <div className="bg-popover/95 backdrop-blur-sm border border-border rounded-lg p-3 shadow-lg">
         <p className="font-medium text-foreground mb-1">{label}</p>
         {payload.map((entry, index: number) => (
           <div key={index} className="flex items-center gap-2 text-sm">

@@ -52,7 +52,7 @@ export function TeamCertificationsPanel() {
           
           <div className="flex items-center gap-2">
             {criticalMembers.length > 0 && (
-              <Badge className="bg-destructive/10 text-destructive border-destructive/40">
+              <Badge variant="danger">
                 <AlertTriangle className="w-3 h-3 mr-1" />
                 {criticalMembers.length} não conformes
               </Badge>
@@ -167,7 +167,7 @@ export function TeamCertificationsPanel() {
                       <div className="flex items-center gap-2 text-xs text-muted-foreground">
                         <span>{member.activeCertifications} ativas</span>
                         {member.expiredCertifications > 0 && (
-                          <Badge className="bg-destructive/10 text-destructive text-caption px-1">
+                          <Badge variant="danger" className="text-caption px-1">
                             {member.expiredCertifications} expiradas
                           </Badge>
                         )}
@@ -190,7 +190,7 @@ export function TeamCertificationsPanel() {
                       <TooltipProvider>
                         <Tooltip>
                           <TooltipTrigger>
-                            <Badge className="bg-destructive/10 text-destructive border-destructive/40">
+                            <Badge variant="danger">
                               <Shield className="w-3 h-3 mr-1" />
                               {member.mandatoryMissing} pendentes
                             </Badge>
@@ -239,7 +239,7 @@ export function TeamCertificationsPanel() {
                     </div>
                   </div>
                   
-                  <Badge className="bg-warning/10 text-warning-strong border-warning/40">
+                  <Badge variant="warning">
                     <Clock className="w-3 h-3 mr-1" />
                     {member.expiringCertifications} expirando
                   </Badge>

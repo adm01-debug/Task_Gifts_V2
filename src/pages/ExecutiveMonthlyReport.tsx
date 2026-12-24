@@ -18,6 +18,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { StatCard } from "@/components/ui/stat-card";
 
 type Report = {
   id: string;

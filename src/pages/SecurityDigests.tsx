@@ -97,7 +97,7 @@ export default function SecurityDigests() {
     <div className="p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col items-start gap-1">
             <BackLink to="/admin/security-runbook" label="Runbook" />
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
@@ -186,7 +186,7 @@ export default function SecurityDigests() {
                         <Users className="w-3 h-3" /> {d.ack_count} revisão{d.ack_count !== 1 ? "es" : ""}
                       </Badge>
                       {d.acknowledged_by_me ? (
-                        <Badge className="gap-1 bg-success/10 text-success hover:bg-success/10 border-success/40">
+                        <Badge variant="success" className="gap-1">
                           <CheckCircle2 className="w-3 h-3" /> Revisado por você
                         </Badge>
                       ) : (

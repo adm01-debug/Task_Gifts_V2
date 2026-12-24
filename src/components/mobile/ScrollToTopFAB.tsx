@@ -48,7 +48,7 @@ export const ScrollToTopFAB = memo(function ScrollToTopFAB({
           className={cn(
             "fixed right-4 z-40",
             "w-12 h-12 rounded-full",
-            "bg-primary text-primary-foreground dark:text-background",
+            "bg-primary text-primary-foreground",
             "shadow-lg shadow-primary/30",
             "flex items-center justify-center",
             "touch-manipulation",

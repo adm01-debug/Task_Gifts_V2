@@ -313,7 +313,7 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onCom
         </div>
         <div className="flex items-center gap-4">
           {streak >= 2 && (
-            <Badge className="bg-warning/10 text-warning-strong border-warning/40 animate-pulse">
+            <Badge variant="warning">
               🔥 Streak x{streak}
             </Badge>
           )}

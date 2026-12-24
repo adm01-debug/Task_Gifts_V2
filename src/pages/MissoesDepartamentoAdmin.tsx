@@ -347,18 +347,18 @@ export default function MissoesDepartamentoAdmin() {
           <div className="space-y-6">
             {porDepartamento.map(([chave, lista]) => (
               <div key={chave} className="space-y-2">
-                <h3 className="text-caption font-black uppercase tracking-widest text-muted-foreground">
+                <h3 className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">
                   {nomeDepartamento(lista[0]?.department_id ?? null)}
                 </h3>
-                <div className="grid gap-3 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {lista.map((missao) => (
-                    <Card key={missao.id} className={missao.is_active ? "" : "opacity-60"}>
-                      <CardContent className="flex items-start gap-3 p-4">
+                    <Card key={missao.id} className={missao.is_active ? "min-w-0" : "min-w-0 opacity-60"}>
+                      <CardContent className="flex flex-wrap items-start gap-3 p-4 sm:flex-nowrap">
                         <span className="text-title leading-none" aria-hidden>
                           {missao.icon}
                         </span>
-                        <div className="min-w-0 flex-1 space-y-1.5">
-                          <p className="truncate text-body font-black">{missao.title}</p>
+                        <div className="min-w-0 flex-1 basis-48 space-y-1.5">
+                          <p className="line-clamp-2 text-body font-bold">{missao.title}</p>
                           {missao.description && (
                             <p className="line-clamp-2 text-caption text-muted-foreground">{missao.description}</p>
                           )}
@@ -375,7 +375,7 @@ export default function MissoesDepartamentoAdmin() {
                             </span>
                           </div>
                         </div>
-                        <div className="flex shrink-0 items-center gap-1">
+                        <div className="ml-auto flex shrink-0 items-center gap-1">
                           <Button
                             variant="ghost"
                             size="icon"

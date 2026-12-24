@@ -15,6 +15,11 @@ export default {
       },
     },
     extend: {
+      // E083 do PLANO-150: alvo de 44 px so em tela de toque. `pointer-coarse:h-11`
+      // nao pesa no desktop, onde vizinho de campo de 40 px ficava desalinhado.
+      screens: {
+        "pointer-coarse": { raw: "(pointer: coarse)" },
+      },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
         display: ['Outfit', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
@@ -31,6 +36,13 @@ export default {
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        // E072 do PLANO-150: azul de informacao e o mesmo azul de acao
+        // (secondary), declarado com nome semantico. `text-info` le a variante
+        // -text pelo bloco textColor, como laranja e vermelho.
+        info: {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
         },
@@ -66,6 +78,18 @@ export default {
         elevated: {
           DEFAULT: "hsl(var(--elevated))",
           hover: "hsl(var(--elevated-hover))",
+        },
+        // E071 do PLANO-150: 20 classes bg-sidebar*/border-sidebar*/text-sidebar*
+        // existiam sem token e o menu lateral ficava sem fundo. Apontam para os
+        // tokens ja declarados, entao tem valor nos dois temas.
+        sidebar: {
+          DEFAULT: "hsl(var(--card))",
+          border: "hsl(var(--border))",
+          foreground: "hsl(var(--card-foreground))",
+          accent: "hsl(var(--muted))",
+          "accent-foreground": "hsl(var(--foreground))",
+          primary: "hsl(var(--primary))",
+          ring: "hsl(var(--ring))",
         },
         xp: {
           DEFAULT: "hsl(var(--xp))",
@@ -131,6 +155,18 @@ export default {
         xl: "calc(var(--radius) + 4px)",
         "2xl": "calc(var(--radius) + 8px)",
         "3xl": "calc(var(--radius) + 12px)",
+      },
+      // E076: nomes para as camadas. Nada novo usa numero solto; os valores
+      // ficam nos mesmos lugares de antes para nao reordenar o que ja existia.
+      zIndex: {
+        // 0-50 sao os degraus do Tailwind e seguem valendo; os nomes abaixo
+        // existem para quem precisa dizer "isto e um aviso" em vez de "60".
+        raised: "10",
+        sticky: "20",
+        nav: "40",
+        overlay: "50",
+        toast: "60",
+        skip: "70",
       },
       boxShadow: {
         'xs': 'var(--shadow-xs)',
@@ -250,6 +286,14 @@ export default {
       },
       // Escala tipografica em rem (etapa 87): cresce junto com .font-large/.font-larger.
       fontSize: {
+        // Papeis de texto (etapa E063 do PLANO-150) — secao 2 do PADRAO.
+        titulo: ["1.5rem", { lineHeight: "2rem", fontWeight: "700" }],
+        secao: ["1.125rem", { lineHeight: "1.5rem", fontWeight: "600" }],
+        bloco: ["1rem", { lineHeight: "1.5rem", fontWeight: "600" }],
+        corpo: ["0.875rem", { lineHeight: "1.25rem" }],
+        metrica: ["1.75rem", { lineHeight: "2rem", fontWeight: "700" }],
+        leitura: ["1rem", { lineHeight: "1.625rem" }],
+        vitrine: ["2.25rem", { lineHeight: "2.5rem", fontWeight: "700" }],
         caption: ["0.75rem", { lineHeight: "1.125rem" }],
         label: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.05em" }],
         // Piso legivel de micro-rotulo: cresce junto com o ajuste de fonte
@@ -260,6 +304,16 @@ export default {
         // interface. O alias abaixo aponta para o piso — nao para 0,6875rem,
         // que a etapa 145 ja havia superado.
         "caption-xs": ["0.75rem", { lineHeight: "1rem" }],
+      },
+      // E065/E066/E067 do PLANO-150: quando laranja, vermelho e azul sao TEXTO,
+      // usam a variante -text, mais clara no tema escuro. Fundo, borda e
+      // gradiente continuam lendo --primary/--destructive/--secondary de colors.
+      textColor: {
+        primary: "hsl(var(--primary-text))",
+        secondary: "hsl(var(--secondary-text))",
+        destructive: "hsl(var(--destructive-text))",
+        // E072: mesma variante -text do bloco colors, para o azul funcionar como texto.
+        info: "hsl(var(--secondary-text))",
       },
       transitionDuration: {
         '150': '150ms',

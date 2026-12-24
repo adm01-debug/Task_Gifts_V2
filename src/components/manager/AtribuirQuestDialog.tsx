@@ -46,7 +46,7 @@ export function AtribuirQuestDialog({ quest, open, onOpenChange }: AtribuirQuest
         onOpenChange(aberto);
       }}
     >
-      <DialogContent className="sm:max-w-md">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <UserPlus className="h-5 w-5" aria-hidden />
@@ -87,7 +87,7 @@ export function AtribuirQuestDialog({ quest, open, onOpenChange }: AtribuirQuest
                   <li key={atribuicao.id} className="flex items-center justify-between gap-2 text-sm">
                     <span className="truncate text-foreground">{nomePorId.get(atribuicao.user_id) ?? "Sem nome"}</span>
                     {atribuicao.completed_at ? (
-                      <Badge className="bg-success/15 text-success">Concluída</Badge>
+                      <Badge variant="success">Concluída</Badge>
                     ) : (
                       <Badge variant="outline">Etapa {atribuicao.current_step + 1}</Badge>
                     )}

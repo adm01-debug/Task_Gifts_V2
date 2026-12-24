@@ -17,7 +17,8 @@ describe("cabecalho no celular", () => {
       .slice(1)
       .some((trecho) => /className=[\s\S]{0,400}?"sticky top-0/.test(trecho.split("</header>")[0]));
     expect(stickyNoHeader, "header do PageShell voltou a ser sticky no celular").toBe(false);
-    expect(shell).toMatch(/isMobile\s*\?\s*"py-4/);
+    // E082: no celular o cabecalho encolheu para py-2, com as acoes na linha do titulo.
+    expect(shell).toMatch(/isMobile\s*\?\s*"py-2/);
   });
 
   it("a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro", () => {
@@ -32,9 +33,12 @@ describe("cabecalho no celular", () => {
 
   it("toda pagina que usa MobilePageLayout esconde o header do PageShell", () => {
     const paginas = ["ActionPlans", "Announcements", "Attendance", "Checkins", "ClimateDiagnostics",
-      "ClimateSurveyAdmin", "ClimateSurveys", "ContinuousEngagement", "DailyQuiz", "Leagues", "Nr1Risks",
+      "ClimateSurveyAdmin", "ClimateSurveys", "ContinuousEngagement", "Leagues", "Nr1Risks",
       "OpinionChannel", "PersonalStats", "Profile", "SocialFeed", "Surveys"];
-    const semFlag = paginas.filter((nome) => !/<PageShell[\s\S]{0,400}?hideHeader/.test(src(`pages/${nome}.tsx`)));
+    // E097 devolveu o titulo a Leagues, que nunca usou MobilePageLayout.
+    const semFlag = paginas
+      .filter((nome) => src(`pages/${nome}.tsx`).includes("MobilePageLayout"))
+      .filter((nome) => !/<PageShell[\s\S]{0,400}?hideHeader/.test(src(`pages/${nome}.tsx`)));
     expect(semFlag, "pagina com MobilePageLayout empilhando dois titulos").toEqual([]);
   });
 

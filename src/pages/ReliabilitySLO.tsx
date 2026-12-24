@@ -100,7 +100,7 @@ export default function ReliabilitySLO() {
     <div className="p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col items-start gap-1">
             <BackLink to="/admin/security-runbook" label="Runbook" />
             <div>
               <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
@@ -112,7 +112,7 @@ export default function ReliabilitySLO() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {[1, 6, 24, 72].map((h) => (
               <Button
                 key={h}
@@ -225,12 +225,12 @@ export default function ReliabilitySLO() {
                       <Badge variant="destructive">{slo.security_alerts.critical} críticos</Badge>
                     )}
                     {slo.security_alerts.high > 0 && (
-                      <Badge className="bg-warning/10 text-warning-strong border-warning/40">
+                      <Badge variant="warning">
                         {slo.security_alerts.high} altos
                       </Badge>
                     )}
                     {slo.security_alerts.pending === 0 && (
-                      <Badge className="bg-success/10 text-success border-success/40">
+                      <Badge variant="success">
                         Tudo tratado
                       </Badge>
                     )}

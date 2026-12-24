@@ -16,12 +16,14 @@ import { EmptyState } from "@/components/ui/empty-state";
 
 type StatusConclusao = "on_time" | "late" | "rejected" | "rework";
 
-const STATUS_APARENCIA: Record<string, { rotulo: string; classe: string }> = {
-  pending: { rotulo: "Pendente", classe: "bg-muted text-muted-foreground" },
-  on_time: { rotulo: "No prazo", classe: "bg-success/10 text-success" },
-  late: { rotulo: "Com atraso", classe: "bg-warning/10 text-warning-strong" },
-  rework: { rotulo: "Retrabalho", classe: "bg-warning/10 text-warning-strong" },
-  rejected: { rotulo: "Rejeitada", classe: "bg-destructive/10 text-destructive" },
+type AparenciaDeSelo = { rotulo: string; variante: "success" | "warning" | "danger" | "neutral" };
+
+const STATUS_APARENCIA: Record<string, AparenciaDeSelo> = {
+  pending: { rotulo: "Pendente", variante: "neutral" },
+  on_time: { rotulo: "No prazo", variante: "success" },
+  late: { rotulo: "Com atraso", variante: "warning" },
+  rework: { rotulo: "Retrabalho", variante: "warning" },
+  rejected: { rotulo: "Rejeitada", variante: "danger" },
 };
 
 const FILTROS = [
@@ -317,7 +319,7 @@ export function TaskExecutionTab({
                             {tarefa.xp_penalty > 0 ? ` -${tarefa.xp_penalty} XP` : ""}
                           </span>
                         )}
-                        <Badge className={aparencia.classe}>{aparencia.rotulo}</Badge>
+                        <Badge variant={aparencia.variante}>{aparencia.rotulo}</Badge>
                         {onApplyPenalty && (
                           <Button
                             size="icon"

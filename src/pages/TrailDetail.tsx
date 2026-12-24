@@ -83,7 +83,7 @@ function ModuleCard({
           }
         }}
       >
-        <CardContent className="p-4 flex items-center gap-4">
+        <CardContent className="p-4 flex items-center gap-4 min-w-0">
           <div className={`p-3 rounded-xl ${
             isCompleted 
               ? "bg-success/10" 
@@ -109,9 +109,9 @@ function ModuleCard({
                 {module.duration_minutes} min
               </span>
             </div>
-            <h4 className="font-medium truncate">{module.title}</h4>
+            <h4 className="break-words font-medium truncate">{module.title}</h4>
             {module.description && (
-              <p className="text-sm text-muted-foreground line-clamp-1">
+              <p className="break-words text-sm text-muted-foreground line-clamp-1">
                 {module.description}
               </p>
             )}
@@ -270,7 +270,7 @@ export default function TrailDetail() {
         <div className="container max-w-7xl mx-auto px-4 py-8 md:py-12 pb-24 space-y-8">
           <Skeleton className="h-10 w-64" />
           <Skeleton className="h-48 w-full" />
-          <div className="grid lg:grid-cols-12 gap-10">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-4">
               {[0, 1, 2].map((i) => (
                 <Skeleton key={i} className="h-24 w-full" />
@@ -310,20 +310,16 @@ export default function TrailDetail() {
       <div className="absolute top-0 left-0 w-full h-[350px] bg-gradient-to-b from-primary/10 via-primary/5 to-transparent pointer-events-none" />
       
       <div className="container max-w-7xl mx-auto px-4 py-8 md:py-12 pb-24 relative">
-        <div className="grid lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Main Content (Left Column) */}
           <div className="lg:col-span-8 space-y-8">
             {/* Trail Header Card */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <Card variant="premium" className="overflow-hidden border-none shadow-2xl">
-                <div className="relative p-8 md:p-10">
-                  <div className="absolute top-0 right-0 p-4">
-                    <div className="text-8xl opacity-10 blur-[2px]">{trail.icon}</div>
-                  </div>
-                  
+              <Card variant="premium" className="overflow-hidden border-none shadow-lg">
+                <div className="relative p-6">
                   <div className="relative z-10">
                     <div className="flex items-center gap-2 mb-4">
-                      <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 font-black uppercase tracking-widest text-caption">
+                      <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 font-semibold uppercase tracking-wider text-caption">
                         Trilha de especialização
                       </Badge>
                     </div>
@@ -341,8 +337,7 @@ export default function TrailDetail() {
                       </div>
                     )}
                     
-                     <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2 text-foreground">{trail.title}</h2>
-                    <p className="text-lg text-muted-foreground max-w-2xl mb-8 leading-relaxed">
+                    <p className="text-corpo text-muted-foreground max-w-2xl mb-4 leading-relaxed">
                       {trail.description}
                     </p>
                     
@@ -373,12 +368,12 @@ export default function TrailDetail() {
                             <TrendingUp className="h-5 w-5 text-primary" />
                           </div>
                           <div className="flex flex-col">
-                            <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground">Sync protocol progress</span>
+                            <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Sync protocol progress</span>
                             <span className="text-sm font-bold text-foreground">Otimização de carreira</span>
                           </div>
                         </div>
                         <div className="flex flex-col items-end">
-                          <span className="text-2xl font-black text-primary tracking-tighter">
+                          <span className="text-2xl font-bold text-primary tracking-wide">
                             {progressPercent}%
                           </span>
                         </div>
@@ -396,11 +391,11 @@ export default function TrailDetail() {
                       <div className="flex justify-between mt-4">
                         <div className="flex items-center gap-1.5">
                           <div className="w-1.5 h-1.5 rounded-full bg-success/10" />
-                          <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">{completedModules} COMPLETED</span>
+                          <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">{completedModules} COMPLETED</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground/30" />
-                          <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">{totalModules - completedModules} PENDING</span>
+                          <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">{totalModules - completedModules} PENDING</span>
                         </div>
                       </div>
                     </div>
@@ -411,21 +406,21 @@ export default function TrailDetail() {
 
             {/* Modules Section */}
             <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-black tracking-tight flex items-center gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-2xl font-bold tracking-tight flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                     <BookOpen className="h-5 w-5 text-primary" />
                   </div>
                   Conteúdo do programa
                 </h2>
                 {isEnrolled && (
-                   <Badge variant="secondary" className="font-bold">
-                     Próximo: {trail.modules[completedModules]?.title || "Concluído"}
+                   <Badge variant="secondary" className="max-w-full font-bold">
+                     <span className="truncate">Próximo: {trail.modules[completedModules]?.title || "Concluído"}</span>
                    </Badge>
                 )}
               </div>
 
-              <div className="grid gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 {trail.modules.map((module, index) => {
                   const progress = progressMap.get(module.id);
                   const prevCompleted = index === 0 || progressMap.get(trail.modules[index - 1].id)?.completed_at;
@@ -460,20 +455,20 @@ export default function TrailDetail() {
               {!isEnrolled ? (
                 <Card variant="premium" className="overflow-hidden border-primary/20 group">
                   <CardContent className="p-8 text-center space-y-6">
-                    <div className="relative mx-auto w-24 h-24">
+                    <div className="relative mx-auto w-12 h-12">
                        <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping" />
-                       <div className="relative w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center">
-                         <Sparkles className="h-10 w-10 text-primary" />
+                       <div className="relative w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                         <Sparkles className="h-6 w-6 text-primary" />
                        </div>
                     </div>
                     <div className="space-y-2">
-                      <h3 className="text-2xl font-black tracking-tight">Liberar acesso</h3>
+                      <h3 className="text-2xl font-bold tracking-tight">Liberar acesso</h3>
                       <p className="text-muted-foreground">
                         Inscreva-se agora para começar a trilha e conquistar recompensas exclusivas.
                       </p>
                     </div>
                     <Button 
-                      className="w-full h-14 text-lg font-black tracking-widest uppercase gap-3 shadow-[0_10px_30px_rgba(var(--primary),0.3)] hover:shadow-[0_15px_40px_rgba(var(--primary),0.4)] transition-all hover:-translate-y-1" 
+                      className="w-full gap-2"
                       onClick={handleEnroll}
                       disabled={enrollMutation.isPending}
                     >
@@ -491,16 +486,16 @@ export default function TrailDetail() {
               ) : progressPercent >= 100 ? (
                 <Card className="border-success/40 bg-gradient-to-br from-success/10 via-background to-success/10 overflow-hidden">
                   <CardContent className="p-8 text-center space-y-6">
-                    <div className="relative mx-auto w-24 h-24">
+                    <div className="relative mx-auto w-12 h-12">
                        <motion.div 
                         animate={{ rotate: [0, 10, -10, 10, 0] }}
                         transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 3 }}
                        >
-                         <Award className="h-24 w-24 text-success" />
+                         <Award className="h-12 w-12 text-success" />
                        </motion.div>
                     </div>
                     <div className="space-y-2">
-                      <h3 className="text-2xl font-black tracking-tight text-success">Excelência atingida</h3>
+                      <h3 className="text-2xl font-bold tracking-tight text-success">Excelência atingida</h3>
                       <p className="text-muted-foreground font-medium">
                         Você dominou todos os conceitos desta trilha com maestria!
                       </p>
@@ -508,7 +503,7 @@ export default function TrailDetail() {
                     {trail.badge_name && (
                       <div className="p-4 rounded-2xl bg-success/10 border border-success/40 flex flex-col items-center gap-2">
                         <span className="text-4xl">{trail.badge_icon}</span>
-                        <span className="font-black text-xs tracking-[0.2em] uppercase">{trail.badge_name}</span>
+                        <span className="font-semibold text-xs tracking-wider uppercase">{trail.badge_name}</span>
                       </div>
                     )}
                   </CardContent>
@@ -516,15 +511,14 @@ export default function TrailDetail() {
               ) : (
                 <Card variant="stat" className="bg-card/50 backdrop-blur-xl border-border/50">
                   <CardHeader>
-                    <CardTitle className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">Status da missão</CardTitle>
+                    <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status da missão</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <div className="flex justify-between items-end border-b border-border/50 pb-4">
                       <div className="space-y-1">
-                        <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Concluídos</p>
-                        <p className="text-3xl font-black">{completedModules}/{totalModules}</p>
+                        <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Concluídos</p>
+                        <p className="text-metrica">{completedModules}/{totalModules}</p>
                       </div>
-                      <Badge variant="outline" className="mb-1">{Math.round((completedModules/totalModules)*100)}%</Badge>
                     </div>
                     
                     <div className="flex items-center gap-4">
@@ -532,8 +526,8 @@ export default function TrailDetail() {
                         <Star className="h-5 w-5 text-warning-strong" />
                       </div>
                       <div>
-                        <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest">XP acumulado</p>
-                        <p className="font-black text-warning-strong">
+                        <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider">XP acumulado</p>
+                        <p className="font-bold text-warning-strong">
                           {moduleProgressList.filter(p => p.completed_at).reduce((acc, p) => {
                             const mod = trail.modules.find(m => m.id === p.module_id);
                             return acc + (mod?.xp_reward || 0);
@@ -543,8 +537,7 @@ export default function TrailDetail() {
                     </div>
 
                     <Button 
-                      className="w-full h-12 font-black tracking-widest uppercase"
-                      onClick={() => {
+                      className="w-full h-12 font-bold tracking-wide uppercase"                      onClick={() => {
                         const next = trail.modules[completedModules];
                         if (next) handleModuleClick(next);
                       }}
@@ -560,7 +553,7 @@ export default function TrailDetail() {
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
               <Card className="border-border/50 bg-card/30 backdrop-blur-md">
                 <CardHeader>
-                  <CardTitle className="text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2">
+                  <CardTitle className="text-xs font-semibold uppercase tracking-wider flex items-center gap-2">
                     <Trophy className="h-4 w-4 text-primary" />
                     Prêmios da trilha
                   </CardTitle>
@@ -570,8 +563,8 @@ export default function TrailDetail() {
                     <div className="flex items-center gap-3">
                       <Star className="h-6 w-6 text-warning-strong" />
                       <div>
-                        <p className="font-black text-lg">+{trail.xp_reward}</p>
-                        <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest">XP de bônus</p>
+                        <p className="font-bold text-lg">+{trail.xp_reward}</p>
+                        <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider">XP de bônus</p>
                       </div>
                     </div>
                   </div>
@@ -581,8 +574,8 @@ export default function TrailDetail() {
                       <div className="flex items-center gap-3">
                         <span className="text-2xl">🪙</span>
                         <div>
-                          <p className="font-black text-lg">+{trail.coin_reward}</p>
-                          <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest">Coins corporativos</p>
+                          <p className="font-bold text-lg">+{trail.coin_reward}</p>
+                          <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider">Coins corporativos</p>
                         </div>
                       </div>
                     </div>
@@ -593,8 +586,8 @@ export default function TrailDetail() {
                       <div className="flex items-center gap-3">
                         <span className="text-2xl">{trail.badge_icon}</span>
                         <div>
-                          <p className="font-black text-lg">{trail.badge_name}</p>
-                          <p className="text-caption font-bold text-muted-foreground uppercase tracking-widest">Badge de mestria</p>
+                          <p className="font-bold text-lg">{trail.badge_name}</p>
+                          <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider">Badge de mestria</p>
                         </div>
                       </div>
                     </div>

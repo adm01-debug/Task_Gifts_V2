@@ -80,8 +80,8 @@ export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userI
         </div>
 
         <div className="flex items-center gap-4 mb-4">
-          <div className="flex-1 text-center">
-            <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-xl font-bold mb-2">
+          <div className="min-w-0 flex-1 text-center">
+            <div className="w-14 h-14 mx-auto rounded-full bg-muted flex items-center justify-center text-base font-semibold text-foreground mb-2">
               {isChallenger ? duel.challenger?.display_name?.charAt(0).toUpperCase() : duel.opponent?.display_name?.charAt(0).toUpperCase()}
             </div>
             <p className="text-sm font-medium truncate">Você</p>
@@ -92,8 +92,8 @@ export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userI
               <Swords className="w-6 h-6 text-white" />
             </motion.div>
           </div>
-          <div className="flex-1 text-center">
-            <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-accent to-secondary flex items-center justify-center text-xl font-bold mb-2">{opponent?.display_name?.charAt(0).toUpperCase() || "?"}</div>
+          <div className="min-w-0 flex-1 text-center">
+            <div className="w-14 h-14 mx-auto rounded-full bg-muted flex items-center justify-center text-base font-semibold text-foreground mb-2">{opponent?.display_name?.charAt(0).toUpperCase() || "?"}</div>
             <p className="text-sm font-medium truncate">{opponent?.display_name || "Oponente"}</p>
             {(duel.status === 'active' || duel.status === 'completed') ? <p className="text-lg font-bold text-xp">+{opponentXpGained} XP</p> : <p className="text-xs text-muted-foreground">Nível {opponent?.level || 1}</p>}
           </div>
@@ -113,11 +113,11 @@ export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userI
           <div className="flex items-center gap-1"><span className="text-gold">🪙</span><span className="font-semibold">{duel.coin_reward}</span></div>
         </div>
 
-        {duel.message && <p className="text-sm text-muted-foreground text-center italic mb-4">"{duel.message}"</p>}
+        {duel.message && <p className="break-words line-clamp-3 text-sm text-muted-foreground text-center mb-4">"{duel.message}"</p>}
 
         {duel.status === 'pending' && !isChallenger && onAccept && onDecline && (
           <div className="flex gap-2">
-            <Button onClick={onAccept} className="flex-1 bg-success hover:bg-success/90" disabled={isAccepting || isDeclining}>
+            <Button onClick={onAccept} variant="success" className="flex-1" disabled={isAccepting || isDeclining}>
               {isAccepting ? <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }} className="w-4 h-4 border-2 border-current border-t-transparent rounded-full mr-2" /> : <Check className="w-4 h-4 mr-2" />}
               {isAccepting ? "Aceitando..." : "Aceitar"}
             </Button>

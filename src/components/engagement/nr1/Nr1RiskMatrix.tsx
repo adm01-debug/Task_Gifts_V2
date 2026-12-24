@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
+import { StatCard } from "@/components/ui/stat-card";
 import { RiskLevelBadge } from "./RiskLevelBadge";
 import {
   RISK_LEVEL_DEADLINE_DAYS,
@@ -98,10 +99,5 @@ export function Nr1RiskMatrix({ rows, onTreatRisk, isTreating = false, className
 }
 
 function Metric({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-lg border border-border bg-muted/40 p-2">
-      <p className="text-caption uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className="text-lg font-bold tabular-nums">{value}</p>
-    </div>
-  );
+  return <StatCard label={label} value={value} variant="plano" />;
 }

@@ -75,7 +75,7 @@ export function BoardChallengeDialog({
 
   return (
     <Dialog open={open} onOpenChange={(next) => !resolve.isPending && onOpenChange(next)}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <ShieldQuestion className="h-5 w-5 text-primary" aria-hidden />

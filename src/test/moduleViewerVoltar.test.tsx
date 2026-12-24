@@ -51,7 +51,7 @@ describe("ModuleViewer - Voltar a trilha", () => {
     render(
       <ModuleViewer module={modulo({ content_type: "text", content: { text: "oi" } })} onComplete={vi.fn()} onClose={vi.fn()} />,
     );
-    const botao = screen.getByRole("button", { name: /voltar a trilha/i });
+    const botao = screen.getByRole("button", { name: /voltar à trilha/i });
     expect(botao).toHaveAttribute("aria-keyshortcuts", "Escape");
   });
 
@@ -91,7 +91,7 @@ describe("ModuleViewer - Voltar a trilha", () => {
     fireEvent.click(screen.getByRole("button", { name: /confirmar leitura/i }));
     await screen.findByText((_, el) => el?.tagName === "H3" && /conclu/i.test(el.textContent ?? ""));
     expect(screen.queryByRole("button", { name: (n: string) => /ximo/i.test(n) })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: /^voltar a trilha$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^voltar à trilha$/i }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
@@ -100,7 +100,7 @@ describe("ModuleViewer - Voltar a trilha", () => {
     render(<ModuleViewer module={modulo()} onComplete={vi.fn()} onClose={onClose} />);
 
     fireEvent.click(await screen.findByRole("radio", { name: "a" }));
-    fireEvent.click(screen.getByRole("button", { name: /voltar a trilha/i }));
+    fireEvent.click(screen.getByRole("button", { name: /voltar à trilha/i }));
 
     await screen.findByRole("alertdialog");
     expect(onClose).not.toHaveBeenCalled();
@@ -112,7 +112,7 @@ describe("ModuleViewer - Voltar a trilha", () => {
     const onClose = vi.fn();
     render(<ModuleViewer module={modulo()} onComplete={vi.fn()} onClose={onClose} />);
     await screen.findByText("Q1?");
-    fireEvent.click(screen.getByRole("button", { name: /voltar a trilha/i }));
+    fireEvent.click(screen.getByRole("button", { name: /voltar à trilha/i }));
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });

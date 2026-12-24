@@ -104,7 +104,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
             <CardHeader><CardTitle className="flex items-center gap-2"><Calendar className="h-5 w-5 text-blue-500" />Conquistas ao longo do tempo</CardTitle></CardHeader>
             <CardContent>
               {achievementHistory && achievementHistory.length > 0 ? (
-                <ChartContainer config={{ count: { label: "Conquistas", color: "hsl(var(--primary))" } }} className="h-64">
+                <ChartContainer config={{ count: { label: "Conquistas", color: "hsl(var(--primary))" } }} className="aspect-auto h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart accessibilityLayer data={achievementHistory}>
                       <XAxis dataKey="displayMonth" />

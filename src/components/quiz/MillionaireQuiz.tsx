@@ -105,7 +105,7 @@ export function MillionaireQuiz({ questions, title = "Show do milhão", onComple
         <div><h2 className="text-xl font-bold flex items-center gap-2"><Trophy className="w-5 h-5 text-warning-strong" />{title}</h2><p className="text-sm text-muted-foreground">Pergunta {currentLevel + 1} de {questions.length}</p></div>
         <div className="flex items-center gap-3">
           <Badge variant="outline" className={`text-lg px-4 py-2 ${timeLeft <= 10 ? 'border-destructive/40 text-destructive animate-pulse' : ''}`}><Timer className="w-4 h-4 mr-1" />{timeLeft}s</Badge>
-          <Badge className="text-lg px-4 py-2 bg-warning/10 text-warning-strong border-warning/40"><Zap className="w-4 h-4 mr-1" />{formatPrize(currentPrize)}</Badge>
+          <Badge variant="warning" className="px-3 py-1 text-sm"><Zap className="w-4 h-4 mr-1" />{formatPrize(currentPrize)}</Badge>
         </div>
       </div>
 
@@ -150,7 +150,10 @@ export function MillionaireQuiz({ questions, title = "Show do milhão", onComple
             {!isRevealed ? (
               <>
                 <Button variant="outline" onClick={() => { const prize = currentLevel > 0 ? PRIZE_LADDER[currentLevel - 1] : 0; setIsGameOver(true); setWonPrize(prize); onComplete?.(currentLevel, prize); }}>Parar (garantir {formatPrize(currentLevel > 0 ? PRIZE_LADDER[currentLevel - 1] : 0)})</Button>
-                <Button onClick={handleConfirm} disabled={!selectedOption || isGrading} size="lg" className="gap-2 bg-gradient-to-r from-warning/10 to-warning/10"><HelpCircle className="w-4 h-4" />{isGrading ? "Validando…" : "Confirmar Resposta"}</Button>
+                <Button onClick={handleConfirm} disabled={!selectedOption || isGrading} size="lg"
+                  variant="warning"
+                  className="gap-2"
+                ><HelpCircle className="w-4 h-4" />{isGrading ? "Validando…" : "Confirmar Resposta"}</Button>
               </>
             ) : <Button onClick={handleNext} size="lg" className="gap-2"><ChevronRight className="w-4 h-4" />{selectedOption === correctOptionId ? "Próxima Pergunta" : "Ver Resultado"}</Button>}
           </div>

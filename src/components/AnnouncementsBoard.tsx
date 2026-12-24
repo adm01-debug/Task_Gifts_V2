@@ -90,7 +90,7 @@ export function AnnouncementsBoard() {
               </span>
             </div>
             
-            <div className="flex items-center gap-2 mt-3">
+            <div className="flex flex-wrap items-center gap-2 mt-3">
               {REACTION_EMOJIS.map(emoji => (
                 <button
                   key={emoji}

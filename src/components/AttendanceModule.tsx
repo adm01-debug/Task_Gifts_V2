@@ -125,7 +125,7 @@ export const AttendanceModule = () => {
               key={currentTime}
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-5xl font-bold text-foreground tabular-nums"
+              className="text-metrica font-bold text-foreground tabular-nums"
             >
               {currentTime}
             </motion.div>
@@ -258,7 +258,7 @@ export const AttendanceModule = () => {
                 animate={{ scale: 1 }}
                 className="flex items-baseline gap-1"
               >
-                <span className="text-4xl font-bold text-warning-strong">
+                <span className="text-metrica font-bold text-warning-strong tabular-nums">
                   {streak?.current_streak || 0}
                 </span>
                 <span className="text-muted-foreground text-sm">dias</span>

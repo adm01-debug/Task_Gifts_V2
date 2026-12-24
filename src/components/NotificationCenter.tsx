@@ -127,28 +127,25 @@ export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNa
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
              <h4 className={cn(
-               "text-xs uppercase tracking-tight truncate leading-none",
-               notification.read ? "font-medium text-muted-foreground" : "font-black text-foreground"
+               "text-corpo truncate leading-snug",
+               notification.read ? "font-medium text-foreground" : "font-semibold text-foreground"
              )}>
               {notification.title}
             </h4>
             {!notification.read && (
-              <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-caption font-black uppercase tracking-widest text-primary">
+              <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-caption font-semibold uppercase tracking-wider text-primary">
                 Nova
               </span>
             )}
           </div>
            {notification.message && (
-             <p className={cn(
-               "text-xs line-clamp-2 mt-1 font-medium leading-relaxed",
-               "text-muted-foreground"
-             )}>
+             <p className="text-corpo line-clamp-2 mt-1 leading-relaxed text-muted-foreground">
                {notification.message}
              </p>
            )}
            <div className="flex items-center gap-2 mt-2">
              <div className="w-1 h-1 rounded-full bg-primary/30" />
-             <p className="text-caption font-black uppercase tracking-widest text-muted-foreground">
+             <p className="text-caption text-muted-foreground">
                {timeAgo}
              </p>
            </div>
@@ -159,7 +156,7 @@ export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNa
             <Button
               variant="ghost"
               size="icon"
-              className="h-11 w-11 md:h-8 md:w-8"
+              className="md:h-8 md:w-8"
               onClick={(e) => {
                 e.stopPropagation();
                 onMarkRead(notification.id);
@@ -172,7 +169,7 @@ export const NotificationItem = memo(({ notification, onMarkRead, onDelete, onNa
           <Button
             variant="ghost"
             size="icon"
-            className="h-11 w-11 md:h-8 md:w-8 text-destructive hover:text-destructive"
+            className="md:h-8 md:w-8 text-destructive hover:text-destructive"
             onClick={(e) => {
               e.stopPropagation();
               onDelete(notification.id);
@@ -448,7 +445,7 @@ export const NotificationCenter = ({ trigger }: NotificationCenterProps = {}) =>
       <PopoverTrigger asChild>{gatilho}</PopoverTrigger>
 
        <PopoverContent 
-         className="w-96 p-0 bg-card/60 backdrop-blur-2xl border-white/10 shadow-2xl rounded-3xl overflow-hidden" data-clip="anel" 
+         className="w-96 p-0 bg-card/60 backdrop-blur-2xl border-white/10 shadow-lg rounded-3xl overflow-hidden" data-clip="anel" 
          align="end"
          sideOffset={12}
          collisionPadding={12}

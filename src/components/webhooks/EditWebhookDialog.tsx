@@ -178,7 +178,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-lg">
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>Editar assinatura</DialogTitle>
             <DialogDescription>
@@ -211,7 +211,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
                         onClick={() => toggleEvent(e)}
                         className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
                           active
-                            ? "bg-primary text-primary-foreground dark:text-background border-primary"
+                            ? "bg-primary text-primary-foreground border-primary"
                             : "bg-transparent hover:bg-muted border-border text-muted-foreground"
                         }`}
                       >

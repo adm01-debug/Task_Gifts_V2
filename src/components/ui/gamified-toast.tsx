@@ -104,7 +104,7 @@ const ToastContent = ({
       animate={{ x: 0, opacity: 1 }}
       exit={{ x: 50, opacity: 0 }}
        className={cn(
-         "flex items-center gap-4 p-5 rounded-3xl border border-white/10 shadow-2xl",
+         "flex items-center gap-4 p-5 rounded-3xl border border-white/10 shadow-lg",
          "bg-card/60 backdrop-blur-2xl relative overflow-hidden group",
        )}
     >
@@ -136,7 +136,7 @@ const ToastContent = ({
              initial={{ y: -10, opacity: 0 }}
              animate={{ y: 0, opacity: 1 }}
              transition={{ delay: 0.15 }}
-             className="font-black text-xs uppercase tracking-widest truncate flex items-center gap-2"
+             className="font-semibold text-xs uppercase tracking-wider truncate flex items-center gap-2"
            >
              {style.emoji && <span className="text-base">{style.emoji}</span>}
              {title}

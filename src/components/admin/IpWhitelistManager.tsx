@@ -75,7 +75,7 @@ export function IpWhitelistManager() {
     if (entry.expires_at && new Date(entry.expires_at) < new Date()) {
       return <Badge variant="destructive">Expirado</Badge>;
     }
-    return <Badge className="bg-success/10 text-success border-success/40">Ativo</Badge>;
+    return <Badge variant="success">Ativo</Badge>;
   };
 
   return (
@@ -277,9 +277,9 @@ export function IpWhitelistManager() {
                               </AlertDialogHeader>
                               <AlertDialogFooter>
                                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                                <AlertDialogAction 
+                                <AlertDialogAction variant="destructive" 
                                   onClick={() => deleteIp(entry.id)}
-                                  className="bg-destructive hover:bg-destructive/90"
+                                  
                                 >
                                   Remover
                                 </AlertDialogAction>

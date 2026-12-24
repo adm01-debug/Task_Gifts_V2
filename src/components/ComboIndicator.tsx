@@ -102,21 +102,21 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
              </AnimatePresence>
  
              <div className="flex flex-col -space-y-1">
-               <span className={`text-caption font-black uppercase tracking-widest ${currentTier.color} opacity-70`}>Multiplier</span>
-               <span className={`text-base font-black italic tracking-tighter ${currentTier.color}`}>
+               <span className={`hidden md:block text-caption font-semibold uppercase tracking-wider ${currentTier.color} opacity-70`}>Multiplier</span>
+               <span className={`text-base font-bold italic tracking-wide ${currentTier.color}`}>
                  x{multiplier.toFixed(1)}
                </span>
              </div>
            </div>
  
            {combo.actions_count > 0 && (
-             <div className="h-4 w-px bg-white/10 mx-1" />
+             <div className="hidden md:block h-4 w-px bg-white/10 mx-1" />
            )}
  
            {combo.actions_count > 0 && (
              <div className="flex flex-col -space-y-1">
-               <span className="text-caption font-black uppercase tracking-widest text-muted-foreground opacity-50">Actions</span>
-               <span className="text-xs font-black text-muted-foreground">
+               <span className="hidden md:block text-caption font-semibold uppercase tracking-wider text-muted-foreground opacity-50">Actions</span>
+               <span className="text-xs font-semibold text-muted-foreground">
                  {combo.actions_count}
                </span>
              </div>
@@ -191,7 +191,7 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
               className="text-center"
             >
               <motion.span 
-                className={`text-4xl font-black ${currentTier.color}`}
+                className={`text-metrica font-bold tabular-nums ${currentTier.color}`}
                 animate={isOnFire ? {
                   textShadow: [
                     "0 0 0px currentColor",

@@ -496,7 +496,7 @@ export function SurveyCreator() {
           }
         }}
       >
-        <DialogContent className="max-w-2xl overflow-y-auto">
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>Resultados · {analyticsSurvey?.title}</DialogTitle>
           </DialogHeader>

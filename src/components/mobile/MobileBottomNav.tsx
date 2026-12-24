@@ -163,7 +163,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                   primeiro.focus();
                 }
               }}
-              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-[28px] shadow-2xl max-h-[85dvh] overflow-y-auto overscroll-contain"
+              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-[28px] shadow-lg max-h-[85dvh] overflow-y-auto overscroll-contain"
               style={{ paddingBottom: "max(env(safe-area-inset-bottom), 20px)" }}
             >
               {/* Alca visual do sheet (nao e mais arrastavel) */}
@@ -207,7 +207,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                         className={cn(
                           "flex flex-col items-center justify-center gap-1.5 py-3 rounded-2xl transition-all",
                           active 
-                            ? "bg-primary text-primary-foreground dark:text-background shadow-md shadow-primary/25" 
+                            ? "bg-primary text-primary-foreground shadow-md shadow-primary/25" 
                             : "bg-muted/40 text-foreground active:bg-muted"
                         )}
                       >
@@ -259,7 +259,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
           <div className={cn(
             "flex items-center justify-around gap-1 min-h-[4.25rem] py-1 px-2",
             "bg-card/70 backdrop-blur-[32px]",
-            "rounded-[2.5rem]",
+            "rounded-3xl",
             "border border-white/20 dark:border-white/10",
             "shadow-[0_15px_40px_rgba(0,0,0,0.2)]"
           )}>

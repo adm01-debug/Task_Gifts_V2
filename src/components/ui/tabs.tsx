@@ -15,7 +15,7 @@ const TabsList = React.forwardRef<
       // Anexo A23: barra unica em todas as telas. Com muitas abas (o admin tem
       // 23) a barra passa a rolar na horizontal em vez de estourar a largura da
       // pagina; no celular alinha a esquerda para a primeira aba ficar alcancavel.
-      "inline-flex h-10 max-w-full items-center justify-start overflow-x-auto overscroll-x-contain rounded-md bg-muted p-1 text-muted-foreground [scrollbar-width:none] sm:justify-center [&::-webkit-scrollbar]:hidden",
+      "inline-flex h-10 max-w-full items-center justify-start overflow-x-auto overscroll-x-contain rounded-md bg-muted p-1 text-muted-foreground [scrollbar-width:none] sm:[justify-content:safe_center] [&::-webkit-scrollbar]:hidden",
       className,
     )}
     {...props}

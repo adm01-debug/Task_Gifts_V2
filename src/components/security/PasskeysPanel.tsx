@@ -362,9 +362,9 @@ export function PasskeysPanel() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
+            <AlertDialogAction variant="destructive"
               onClick={handleDelete}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              
             >
               {isRemoving ? "Removendo…" : "Remover"}
             </AlertDialogAction>

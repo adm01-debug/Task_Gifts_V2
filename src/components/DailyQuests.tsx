@@ -51,9 +51,7 @@ const DailyQuestsComponent = () => {
 
   if (isLoading) {
     return (
-      <div className="bg-card/40 backdrop-blur-xl rounded-[2.5rem] border border-border overflow-hidden shadow-2xl h-full flex flex-col relative" data-clip="anel">
-        <div className="p-8 border-b border-border bg-muted/60 relative">
-          <div className="flex items-center justify-between mb-6">
+      <div className="bg-card/40 backdrop-blur-xl rounded-3xl border border-border overflow-hidden shadow-lg h-full flex flex-col relative" data-clip="anel">        <div className="p-8 border-b border-border bg-muted/60 relative">          <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
               <Skeleton variant="glow" shape="card" className="w-14 h-14 rounded-2xl" />
               <div className="space-y-2">
@@ -93,7 +91,7 @@ const DailyQuestsComponent = () => {
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="bg-card/40 backdrop-blur-xl rounded-3xl border border-border overflow-hidden shadow-2xl h-full flex flex-col" data-clip="anel"
+      className="bg-card/40 backdrop-blur-xl rounded-3xl border border-border overflow-hidden shadow-lg h-full flex flex-col" data-clip="anel"
     >
       <div className="p-6 border-b border-border bg-muted/60">
         <div className="flex items-center justify-between mb-4">
@@ -172,21 +170,21 @@ const DailyQuestsComponent = () => {
                 >
                   <div className="flex items-start gap-4">
                     <div className={cn(
-                      "w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-muted border border-border shadow-inner transition-transform group-hover:scale-110",
+                      "w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-muted border border-border transition-transform group-hover:scale-110",
                       isCompleted && !isClaimed && "animate-bounce"
                     )}>
                       {mission.icon}
                     </div>
 
                     <div className="flex-1 min-w-0 space-y-1.5">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-start justify-between gap-2">
                         <h4 className={cn(
-                          "text-sm font-semibold truncate",
+                          "min-w-0 text-sm font-semibold line-clamp-2",
                           isClaimed ? "text-muted-foreground" : "text-foreground"
                         )}>
                           {mission.title}
                         </h4>
-                        <div className="flex items-center gap-2">
+                        <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
                           <span className="text-caption font-semibold text-primary">+{mission.xp_reward} XP</span>
                           {mission.coin_reward > 0 && (
                             <span className="inline-flex items-center gap-0.5 text-caption font-semibold text-muted-foreground">

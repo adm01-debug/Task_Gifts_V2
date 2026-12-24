@@ -98,10 +98,10 @@ export const PressableButton = memo(function PressableButton({
   return (
     <motion.button
       className={cn(
-        "relative overflow-hidden px-4 py-2 rounded-lg font-medium transition-all active:shadow-inner",
-        variant === "default" && "bg-primary text-primary-foreground dark:text-background hover:bg-primary/90 shadow-md hover:shadow-lg",
-        variant === "success" && "bg-success/10 text-white hover:bg-success/10 shadow-md hover:shadow-lg",
-        variant === "error" && "bg-destructive/10 text-white hover:bg-destructive/10 shadow-md hover:shadow-lg",
+        "relative overflow-hidden px-4 py-2 rounded-lg font-medium transition-all active:",
+        variant === "default" && "bg-primary text-primary-foreground hover:bg-primary/90 shadow-md hover:shadow-lg",
+        variant === "success" && "bg-success/10 text-success hover:bg-success/10 shadow-md hover:shadow-lg",
+        variant === "error" && "bg-destructive/10 text-destructive hover:bg-destructive/10 shadow-md hover:shadow-lg",
         variant === "ghost" && "bg-transparent hover:bg-muted text-foreground",
         variant === "outline" && "bg-transparent border-2 border-primary text-primary hover:bg-primary/5",
         className

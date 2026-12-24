@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { TrendingUp, TrendingDown, AlertTriangle, ChevronRight, Flame } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { StatCard as StatCardBase } from "@/components/ui/stat-card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,20 +28,23 @@ export interface TeamMember {
   department: string;
 }
 
+/**
+ * E092 do PLANO-150: ficava aqui a sexta copia de "numero com rotulo" (valor em
+ * 24 px, icone em 20 px por cor da serie). O desenho agora vem de
+ * `ui/stat-card`; a assinatura foi mantida porque a tela passa `color` e
+ * `delay` do jeito que passava antes.
+ */
 export const StatCard = ({ icon: Icon, label, value, change, changeType, color, delay }: {
   icon: React.ElementType; label: string; value: string; change?: string; changeType?: "positive" | "negative" | "neutral"; color: string; delay: number;
 }) => (
-  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, duration: 0.4 }}>
-    <Card className="p-4 bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/30 transition-all duration-300">
-      <div className="flex items-start justify-between">
-        <div className="p-2 rounded-lg" style={{ backgroundColor: `${color}20` }}><Icon className="w-5 h-5" style={{ color }} /></div>
-        {change && <div className={`flex items-center gap-1 text-xs ${changeType === "positive" ? "text-success" : changeType === "negative" ? "text-destructive" : "text-muted-foreground"}`}>
-          {changeType === "positive" ? <TrendingUp className="w-3 h-3" /> : changeType === "negative" ? <TrendingDown className="w-3 h-3" /> : null}{change}
-        </div>}
-      </div>
-      <div className="mt-3"><p className="text-2xl font-bold text-foreground">{value}</p><p className="text-xs text-muted-foreground">{label}</p></div>
-    </Card>
-  </motion.div>
+  <StatCardBase
+    icon={<Icon />}
+    iconColor={color}
+    label={label}
+    value={value}
+    trend={change ? { value: change, tone: changeType ?? "neutral" } : undefined}
+    delay={delay}
+  />
 );
 
 export const TeamMemberRow = ({ member, index }: { member: TeamMember; index: number }) => {
@@ -111,17 +115,17 @@ export const AtRiskAlert = ({ members }: { members: TeamMember[] }) => {
   return (
     <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
       <Card className="p-4 bg-destructive/10 border-destructive/40 backdrop-blur-sm">
-        <div className="flex items-start gap-3">
+        <div className="flex flex-wrap items-start gap-3">
           <div className="p-2 rounded-lg bg-destructive/10"><AlertTriangle className="w-5 h-5 text-destructive" /></div>
-          <div className="flex-1">
+          <div className="min-w-0 flex-1 basis-56">
             <h4 className="font-semibold text-destructive">Atenção necessária</h4>
             <p className="text-sm text-muted-foreground mt-1">{atRiskMembers.length} membro{atRiskMembers.length > 1 ? "s" : ""} com baixo engajamento nos últimos 7 dias</p>
-            <div className="flex flex-wrap gap-2 mt-2">{atRiskMembers.map(member => <Badge key={member.id} variant="outline" className="border-destructive/40 text-destructive">{member.name}</Badge>)}</div>
+            <div className="flex flex-wrap gap-2 mt-2">{atRiskMembers.slice(0, 5).map(member => <Badge key={member.id} variant="outline" className="max-w-[12rem] truncate border-destructive/40 text-destructive" title={member.name}>{member.name}</Badge>)}{atRiskMembers.length > 5 && <Badge variant="outline" className="border-destructive/40 text-destructive">+{atRiskMembers.length - 5} pessoas</Badge>}</div>
           </div>
           <Button
             size="sm"
             variant="outline"
-            className="border-destructive/40 text-destructive hover:bg-destructive/10"
+            className="w-full border-destructive/40 text-destructive hover:bg-destructive/10 sm:w-auto"
             onClick={() => setDetalhesAbertos(true)}
             aria-label="Ver detalhes dos membros em risco"
           >
@@ -131,7 +135,7 @@ export const AtRiskAlert = ({ members }: { members: TeamMember[] }) => {
       </Card>
 
       <Dialog open={detalhesAbertos} onOpenChange={setDetalhesAbertos}>
-        <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>Membros em risco alto</DialogTitle>
             <DialogDescription>

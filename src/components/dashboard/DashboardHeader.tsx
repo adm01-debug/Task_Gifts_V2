@@ -99,9 +99,9 @@ export const DashboardHeader = memo(function DashboardHeader({
         )}
         role="banner"
       >
-        <div className="flex items-center justify-between px-5 py-4">
+        <div className="flex min-w-0 items-center justify-between gap-3 px-5 py-4">
           {/* Left: Menu + Greeting */}
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={onMenuClick}
@@ -113,11 +113,10 @@ export const DashboardHeader = memo(function DashboardHeader({
               <Menu className="w-5 h-5" />
             </motion.button>
             
-             <div className="flex flex-col -space-y-0.5">
+             <div className="flex min-w-0 flex-col -space-y-0.5">
                <div className="flex items-center gap-2 mb-1">
                   <div className="flex items-center gap-1.5">
-                    <Badge variant="outline" className="text-caption h-4 px-1.5 py-0 border-primary/30 text-primary font-black uppercase tracking-tighter bg-primary/5">
-                      Elite
+                    <Badge variant="outline" className="text-caption h-4 px-1.5 py-0 border-primary/30 text-primary font-semibold uppercase tracking-wider bg-primary/5">                      Elite
                     </Badge>
                     <div className="flex gap-0.5">
                       {[1, 2, 3].map(i => (
@@ -125,21 +124,21 @@ export const DashboardHeader = memo(function DashboardHeader({
                       ))}
                     </div>
                   </div>
-                 <h2 className="text-caption uppercase tracking-[0.2em] text-muted-foreground font-black leading-none">
+                 <h2 className="text-caption uppercase tracking-wider text-muted-foreground font-semibold leading-none">
                    Dashboard
                  </h2>
                </div>
                 <div className="flex items-baseline gap-2">
-                  <p className="text-lg font-black tracking-tight truncate max-w-[150px] leading-tight">
+                  <p className="text-lg font-bold tracking-tight truncate max-w-[150px] leading-tight">
                     Olá, {displayName.split(" ")[0]}!
                   </p>
-                  <span className="text-caption font-black text-success animate-pulse">●</span>
+                  <span className="text-caption font-semibold text-success animate-pulse">●</span>
                 </div>
              </div>
           </div>
 
           {/* Right: Essential actions only */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <ComboIndicator variant="compact" />
             <NotificationCenter />
             
@@ -148,7 +147,7 @@ export const DashboardHeader = memo(function DashboardHeader({
                 to="/profile"
                 whileTap={{ scale: 0.9 }}
                 onClick={handleNavigateToProfile}
-                className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center font-black text-sm text-primary-foreground shadow-lg shadow-primary/20 ring-2 ring-background"
+                className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center font-semibold text-sm text-primary-foreground shadow-lg shadow-primary/20 ring-2 ring-background"
                 aria-label="Meu perfil"
               >
                 {displayName.charAt(0).toUpperCase()}
@@ -169,37 +168,35 @@ export const DashboardHeader = memo(function DashboardHeader({
       className={cn(
         "sticky top-0 z-40 transition-all duration-500",
         isScrolled 
-          ? "bg-background/70 backdrop-blur-2xl border-b border-border/40 py-2 shadow-xl shadow-black/5" 
+          ? "bg-background/70 backdrop-blur-2xl border-b border-border/40 py-2 shadow-lg shadow-black/5" 
           : "bg-transparent py-4"
       )}
       role="banner"
     >
-      <div className="max-w-[1920px] mx-auto flex items-center justify-between px-8 md:px-12">
-        <div className="flex items-center gap-8">
+      <div className="max-w-[1920px] mx-auto flex min-w-0 items-center justify-between gap-6 px-8 md:px-12">
+        <div className="flex min-w-0 flex-1 items-center gap-8">
           <motion.button
             whileHover={{ scale: 1.05, backgroundColor: "hsl(var(--muted))", borderColor: "hsl(var(--primary)/0.3)" }}
             whileTap={{ scale: 0.95 }}
             onClick={onMenuClick}
-            className="flex items-center justify-center w-12 h-12 rounded-[1.25rem] bg-card/40 backdrop-blur-md border border-border/40 transition-all shadow-sm"
-            aria-label={rotuloMenu}
-            aria-expanded={menuExpanded}
+            className="flex items-center justify-center w-12 h-12 rounded-2xl bg-card/40 backdrop-blur-md border border-border/40 transition-all shadow-sm"            aria-label={rotuloMenu}            aria-expanded={menuExpanded}
             aria-controls={menuDesktop ? "main-nav" : undefined}
           >
             <Menu className="w-6 h-6" aria-hidden="true" />
           </motion.button>
           
-            <div className="flex flex-col relative">
+            <div className="flex min-w-0 flex-col relative">
               <motion.div 
                 initial={{ x: -20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 className="flex items-center gap-3 mb-1"
               >
-                <span className="text-caption font-black uppercase tracking-[0.4em] text-primary bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20 shadow-glow-sm backdrop-blur-sm">
+                <span className="text-caption font-semibold uppercase tracking-wider text-primary bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20 shadow-glow-sm backdrop-blur-sm">
                   Tactical Intelligence Hub
                 </span>
                 <div className="h-px w-12 bg-gradient-to-r from-primary/50 to-transparent" />
               </motion.div>
-            <h2 className="text-2xl md:text-4xl font-black tracking-tighter flex items-center gap-4 italic">
+            <h2 className="text-2xl font-bold flex items-center gap-2 truncate">
               <span className="text-muted-foreground">SYSTEM://</span>
               {displayName.toUpperCase()}
               <span className="text-primary animate-pulse">_</span>
@@ -215,7 +212,7 @@ export const DashboardHeader = memo(function DashboardHeader({
           </div>
         </div>
 
-        <div className="flex items-center gap-3 md:gap-4 bg-muted/30 backdrop-blur-md p-1.5 rounded-3xl border border-border/40">
+        <div className="flex shrink-0 items-center gap-3 md:gap-4 bg-muted/30 backdrop-blur-md p-1.5 rounded-3xl border border-border/40">
           <div className="hidden xl:flex items-center gap-2 px-2 border-r border-border/50">
             <MiniStreakTracker streak={perfilAtual?.streak ?? 0} />
           </div>
@@ -234,8 +231,8 @@ export const DashboardHeader = memo(function DashboardHeader({
 
           {/* User Menu with Click Outside */}
           <div className="relative flex items-center gap-3 pr-1" ref={userMenuRef} data-tour="user-menu">
-            <div className="hidden lg:flex flex-col items-end mr-1">
-              <span className="text-caption font-black uppercase tracking-widest text-muted-foreground leading-none mb-1">Status</span>
+            <div className="hidden 2xl:flex flex-col items-end mr-1">
+              <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground leading-none mb-1">Status</span>
               <span className="text-xs font-bold text-success flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Online
               </span>
@@ -245,7 +242,7 @@ export const DashboardHeader = memo(function DashboardHeader({
               whileHover={{ scale: 1.05, boxShadow: "0 0 0 4px rgba(var(--primary), 0.1)" }}
               whileTap={{ scale: 0.95 }}
               onClick={handleToggleUserMenu}
-              className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center font-black text-sm text-primary-foreground shadow-lg shadow-primary/20 border-2 border-background"
+              className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center font-semibold text-sm text-primary-foreground shadow-lg shadow-primary/20 border-2 border-background"
               aria-label="Menu do usuário"
             >
               {displayName.charAt(0).toUpperCase()}
@@ -258,16 +255,16 @@ export const DashboardHeader = memo(function DashboardHeader({
                   initial={{ opacity: 0, y: 15, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 15, scale: 0.95 }}
-                  className="absolute right-0 top-[120%] w-64 bg-card/90 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl overflow-hidden z-50 p-2"
+                  className="absolute right-0 top-[120%] w-64 bg-card/90 backdrop-blur-xl border border-border/50 rounded-2xl shadow-lg overflow-hidden z-50 p-2"
                   role="menu"
                 >
                   <div className="p-4 mb-2 bg-muted/50 rounded-xl border border-border/30">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-black text-xl">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xl">
                         {displayName.charAt(0).toUpperCase()}
                       </div>
                       <div className="flex flex-col overflow-hidden">
-                        <p className="font-black text-sm truncate">{displayName}</p>
+                        <p className="font-semibold text-sm truncate">{displayName}</p>
                         <p className="text-caption text-muted-foreground truncate">{user?.email}</p>
                       </div>
                     </div>

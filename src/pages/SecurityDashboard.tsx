@@ -102,9 +102,9 @@ export default function SecurityDashboard() {
   return (
     <div>
       <div className="container mx-auto p-6 space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-3xl font-bold flex items-center gap-2"><Shield className="w-8 h-8 text-primary" />Central de segurança</h1>
+            <h1 className="text-xl font-bold flex items-center gap-2 sm:text-2xl"><Shield className="h-6 w-6 shrink-0 text-primary" />Central de segurança</h1>
             <p className="text-muted-foreground mt-1">Gerencie todas as configurações de segurança da sua conta</p>
           </div>
           <Button variant="outline" onClick={() => refetchStats()}><RefreshCw className="w-4 h-4 mr-2" />Atualizar</Button>
@@ -115,9 +115,9 @@ export default function SecurityDashboard() {
             <TabsTrigger value="overview" className="flex items-center gap-2"><Eye className="w-4 h-4" />Visão geral</TabsTrigger>
             <TabsTrigger value="passkeys" className="flex items-center gap-2"><Fingerprint className="w-4 h-4" />Passkeys{hasPasskeys && <CheckCircle className="w-3 h-3 text-success" />}</TabsTrigger>
             <TabsTrigger value="mfa" className="flex items-center gap-2"><Key className="w-4 h-4" />MFA{is2FAEnabled && <CheckCircle className="w-3 h-3 text-success" />}</TabsTrigger>
-            <TabsTrigger value="devices" className="flex items-center gap-2"><Smartphone className="w-4 h-4" />Dispositivos{devices?.length && <Badge variant="secondary" className="ml-1 h-5 min-w-5 p-0 flex items-center justify-center">{devices.length}</Badge>}</TabsTrigger>
+            <TabsTrigger value="devices" className="flex items-center gap-2"><Smartphone className="w-4 h-4" />Dispositivos{devices?.length ? <Badge variant="secondary" className="ml-1 h-5 min-w-5 px-1.5 py-0 flex items-center justify-center">{devices.length}</Badge> : null}</TabsTrigger>
             <TabsTrigger value="sessions" className="flex items-center gap-2"><Users className="w-4 h-4" />Sessões</TabsTrigger>
-            <TabsTrigger value="alerts" className="flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas{stats?.unresolved_alerts ? <Badge variant="destructive" className="ml-1 h-5 min-w-5 p-0 flex items-center justify-center">{stats.unresolved_alerts}</Badge> : null}</TabsTrigger>
+            <TabsTrigger value="alerts" className="flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Alertas{stats?.unresolved_alerts ? <Badge variant="destructive" className="ml-1 h-5 min-w-5 px-1.5 py-0 flex items-center justify-center">{stats.unresolved_alerts}</Badge> : null}</TabsTrigger>
             <TabsTrigger value="admin" className="flex items-center gap-2"><Settings className="w-4 h-4" />Avançado</TabsTrigger>
           </TabsList>
 

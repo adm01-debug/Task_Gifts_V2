@@ -6,7 +6,7 @@ import { RARITY_LABEL, type CardRarity } from "@/lib/tradingCards";
 const RARITY_STYLE: Record<CardRarity, string> = {
   common: "border-border bg-muted/40 text-muted-foreground",
   rare: "border-primary/40 bg-primary/10 text-primary",
-  epic: "border-accent/50 bg-accent/15 text-accent-foreground",
+  epic: "border-accent/50 bg-accent/15 text-foreground",
   legendary: "border-warning/60 bg-warning/15 text-warning-strong",
 };
 
@@ -31,9 +31,9 @@ export function CardTile({ code, name, description, rarity, quantity }: CardTile
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="font-mono text-caption uppercase tracking-wider opacity-70">{code}</span>
+        <span className="min-w-0 truncate font-mono text-caption text-muted-foreground">{code}</span>
         {quantity > 1 && (
-          <span className="rounded-full bg-background/80 px-2 py-0.5 text-caption font-bold text-foreground">
+          <span className="shrink-0 rounded-full bg-background/80 px-2 py-0.5 text-caption font-bold text-foreground">
             x{quantity}
           </span>
         )}
@@ -53,7 +53,7 @@ export function CardTile({ code, name, description, rarity, quantity }: CardTile
         </div>
       )}
 
-      <span className="mt-auto pt-1 text-caption font-medium uppercase tracking-wide opacity-80">
+      <span className="mt-auto pt-1 text-caption font-medium text-foreground">
         {RARITY_LABEL[rarity]}
       </span>
     </div>

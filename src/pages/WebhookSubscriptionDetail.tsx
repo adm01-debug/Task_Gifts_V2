@@ -503,7 +503,7 @@ function TimelineItem({ log, onResend }: { log: DeliveryLog; onResend: () => Pro
             </div>
           </div>
           {log.error_message && (
-            <p className="text-xs mt-2 text-destructive-foreground/90">{log.error_message}</p>
+            <p className="text-xs mt-2 text-foreground break-words">{log.error_message}</p>
           )}
           <CollapsibleContent className="mt-3 space-y-3">
             <details className="text-xs">

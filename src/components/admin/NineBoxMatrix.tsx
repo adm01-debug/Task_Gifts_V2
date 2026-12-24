@@ -127,7 +127,7 @@ export function NineBoxMatrix() {
           </Select>
           <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
             <DialogTrigger asChild><Button><Plus className="w-4 h-4 mr-2" />Nova avaliação</Button></DialogTrigger>
-            <DialogContent className="max-w-md">
+            <DialogContent size="md">
               <CreateEvaluationForm 
                 profiles={profiles || []} 
                 onClose={() => setShowCreateDialog(false)} 
@@ -183,7 +183,7 @@ export function NineBoxMatrix() {
       </Card>
 
       <Dialog open={selectedBox !== null} onOpenChange={() => setSelectedBox(null)}>
-        <DialogContent className="max-w-2xl overflow-y-auto">
+        <DialogContent size="lg">
           {selectedBox && <BoxDetailView box={selectedBox} evaluations={evaluationsByBox[selectedBox] || []} profiles={profiles || []} />}
         </DialogContent>
       </Dialog>

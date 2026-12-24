@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
- import { BookOpen, Dices, Sparkles, Filter, Link2, SearchX, Trophy } from "lucide-react";
+ import { BookOpen, Dices, Filter, Link2, SearchX, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
@@ -140,13 +140,9 @@ export default function LearningTrails() {
               </Card>
             </motion.div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
               <div className="lg:col-span-8 space-y-8">
                 <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 }}>
-                  <div className="flex items-center gap-2 mb-4">
-                    <Sparkles className="w-5 h-5 text-primary animate-pulse" />
-                    <h2 className="text-xl font-bold tracking-tight">Recomendações para você</h2>
-                  </div>
                   <TrailRecommendations />
                 </motion.div>
 
@@ -155,7 +151,7 @@ export default function LearningTrails() {
                     initial={{ opacity: 0, y: 20 }} 
                     animate={{ opacity: 1, y: 0 }} 
                     transition={{ delay: 0.2 }} 
-                    className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-card/30 backdrop-blur-md border border-border/50"
+                    className="flex flex-wrap items-center gap-3 p-4 rounded-2xl bg-card/30 backdrop-blur-md border border-border/50"
                   >
                     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full sm:w-auto">
                       <TabsList className="bg-muted/50 p-1.5 rounded-xl border border-border/50 h-auto flex flex-wrap sm:flex-nowrap">
@@ -202,7 +198,7 @@ export default function LearningTrails() {
                         initial={{ opacity: 0 }} 
                         animate={{ opacity: 1 }} 
                         exit={{ opacity: 0 }} 
-                        className="grid gap-6 sm:grid-cols-2"
+                        className="grid grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:min-w-0"
                         data-tour="trails-grid"
                       >
                         {filteredTrails.map((trail, index) => {
@@ -246,7 +242,7 @@ export default function LearningTrails() {
                     <Link2 className="w-5 h-5 text-primary" />
                     <h2 className="text-xl font-bold tracking-tight">Mapa de carreira</h2>
                   </div>
-                  <div className="rounded-3xl border border-border/50 bg-card/30 backdrop-blur-md overflow-hidden p-1 shadow-2xl">
+                  <div className="rounded-3xl border border-border/50 bg-card/30 backdrop-blur-md overflow-hidden p-1 shadow-lg">
                     <TrailDependencyTree />
                   </div>
                   

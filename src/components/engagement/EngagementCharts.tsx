@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
+import { StatCard as StatCardBase } from "@/components/ui/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -9,6 +10,11 @@ import { AlertTriangle, Target } from "lucide-react";
 /** Alturas (em %) do skeleton de gráfico — fixas para não piscar a cada render. */
 const ALTURAS_DO_SKELETON = [70, 45, 85, 55, 90, 60, 75];
 
+/**
+ * E092 do PLANO-150: esta era a copia com valor em 30 px e gradiente proprio.
+ * O desenho agora vem de `ui/stat-card`; `subValue`, `color` e `delay`
+ * continuam aceitos para a tela nao mudar.
+ */
 export const StatCard = ({
   icon: Icon, label, value, subValue, change, changeType, color, delay, loading = false,
 }: {
@@ -22,34 +28,17 @@ export const StatCard = ({
   delay: number;
   loading?: boolean;
 }) => (
-  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, duration: 0.4 }}>
-    <Card className="relative overflow-hidden p-5 bg-card/50 backdrop-blur-sm border-border/50">
-      <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${color}10 0%, transparent 50%)` }} />
-      <div className="relative">
-        {loading ? (
-          <div className="space-y-3"><Skeleton className="h-10 w-10 rounded-xl" /><Skeleton className="h-8 w-20" /><Skeleton className="h-4 w-24" /></div>
-        ) : (
-          <>
-            <div className="flex items-start justify-between">
-              <div className="p-2.5 rounded-xl" style={{ backgroundColor: `${color}20` }}><Icon className="w-5 h-5" style={{ color }} /></div>
-              {change && (
-                <div className={`flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full ${changeType === "positive" ? "bg-success/10 text-success" : changeType === "negative" ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground"}`}>
-                  {change}
-                </div>
-              )}
-            </div>
-            <div className="mt-4">
-              <p className="text-3xl font-bold text-foreground">{value}</p>
-              {subValue && <p className="text-sm text-muted-foreground mt-0.5">{subValue}</p>}
-              <p className="text-sm text-muted-foreground mt-1">{label}</p>
-            </div>
-          </>
-        )}
-      </div>
-    </Card>
-  </motion.div>
+  <StatCardBase
+    icon={<Icon />}
+    iconColor={color}
+    label={label}
+    value={value}
+    subValue={subValue}
+    loading={loading}
+    delay={delay}
+    trend={change ? { value: change, tone: changeType ?? "neutral" } : undefined}
+  />
 );
-
 // ChartCard wrapper
 export const ChartCard = ({
   title, subtitle, children, action, delay = 0, loading = false,
@@ -96,7 +85,7 @@ export const EngagementCustomTooltip = ({ active, payload, label }: {
 }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-popover border border-border rounded-lg p-3 shadow-xl">
+      <div className="bg-popover border border-border rounded-lg p-3 shadow-lg">
         <p className="font-medium text-foreground mb-1">{label}</p>
         {payload.map((entry, index: number) => (
           <p key={index} className="text-sm" style={{ color: entry.color }}>{entry.name}: {entry.value}</p>

@@ -35,7 +35,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: isLocked ? 0 : -4 }} transition={{ duration: 0.2 }}>
-       <Card variant={isLocked ? "subtle" : "interactive"} className={`overflow-hidden transition-all duration-300 h-full flex flex-col ${isLocked ? 'opacity-60 grayscale-[30%]' : hasCertification ? 'ring-1 ring-warning/30 hover:border-primary/30' : ''}`}>
+       <Card variant={isLocked ? "subtle" : "interactive"} className={`overflow-hidden transition-all duration-300 h-full flex flex-col ${isLocked ? 'bg-muted/40' : hasCertification ? 'ring-1 ring-warning/30 hover:border-primary/30' : ''}`}>
         <div className="relative group/card-img h-40 overflow-hidden bg-muted/20 flex items-center justify-center">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-black/40 z-10" />
           <motion.div 
@@ -49,24 +49,24 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
             {isLocked && (
               <div className="px-2 py-1 bg-black/60 backdrop-blur-md rounded-lg border border-white/10 flex items-center gap-1.5">
                 <Lock className="w-3 h-3 text-warning-strong" />
-                <span className="text-caption font-black uppercase text-white tracking-widest">Bloqueado</span>
+                <span className="text-caption font-semibold uppercase text-white tracking-wider">Bloqueado</span>
               </div>
             )}
             {hasCertification && !isLocked && (
               <div className="px-2 py-1 bg-warning/10 backdrop-blur-md rounded-lg border border-warning/40 flex items-center gap-1.5">
                 <Award className="w-3 h-3 text-warning-strong" />
-                <span className="text-caption font-black uppercase text-warning-strong tracking-widest">Elite</span>
+                <span className="text-caption font-semibold uppercase text-warning-strong tracking-wider">Elite</span>
               </div>
             )}
           </div>
           
           <div className="absolute bottom-3 right-3 z-30">
-             <Badge variant="secondary" className="font-black bg-black/40 backdrop-blur-md border-white/10">{trail.estimated_hours}H</Badge>
+             <Badge variant="secondary" className="font-bold bg-black/40 backdrop-blur-md border-white/10">{trail.estimated_hours}H</Badge>
           </div>
         </div>
 
         <CardHeader className="pb-2 pt-4">
-           <CardTitle className="text-xl font-black tracking-tight leading-tight group-hover:text-primary transition-colors">{trail.title}</CardTitle>
+           <CardTitle className="text-xl font-bold tracking-tight leading-tight group-hover:text-primary transition-colors">{trail.title}</CardTitle>
            <p className="text-sm text-muted-foreground mt-2 line-clamp-2 min-h-[40px] leading-relaxed">{trail.description}</p>
         </CardHeader>
         <CardContent className="flex-1 flex flex-col justify-between gap-4">
@@ -96,7 +96,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
           )}
           {enrollment && (
             <div className="space-y-2 py-1">
-              <div className="flex justify-between text-caption font-black uppercase tracking-widest"><span className="text-muted-foreground">Sync progress</span><span className="text-primary">{progress}%</span></div>
+              <div className="flex justify-between text-caption font-semibold uppercase tracking-wider"><span className="text-muted-foreground">Sync progress</span><span className="text-primary">{progress}%</span></div>
               <div className="h-1.5 w-full bg-muted/30 rounded-full overflow-hidden">
                 <motion.div 
                   initial={{ width: 0 }}
@@ -109,7 +109,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
 
           <TooltipProvider><Tooltip><TooltipTrigger asChild><div className="pt-2">
             <Button 
-              className={`w-full h-11 font-black uppercase tracking-widest text-xs gap-3 group/btn ${
+              className={`w-full h-11 font-semibold uppercase tracking-wider text-xs gap-3 group/btn ${
                 status === "completed" 
                   ? "bg-success/10 text-success border border-success/40 hover:bg-success/10" 
                   : status === "locked" 

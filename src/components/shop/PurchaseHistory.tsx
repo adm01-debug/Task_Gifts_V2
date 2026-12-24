@@ -50,7 +50,7 @@ export function PurchaseHistory() {
 
   if (isError) {
     return (
-      <Card className="bg-card border-border shadow-2xl">
+      <Card className="bg-card border-border shadow-lg">
         <CardContent className="p-0">
           <ErrorState
             variant="error"
@@ -66,7 +66,7 @@ export function PurchaseHistory() {
 
   if (!purchases || purchases.length === 0) {
     return (
-       <Card className="bg-card border-border shadow-2xl">
+       <Card className="bg-card border-border shadow-lg">
          <CardContent className="py-20 text-center space-y-4">
            <div className="w-20 h-20 rounded-3xl bg-muted/60 flex items-center justify-center mx-auto ring-1 ring-border">
              <ShoppingBag className="w-10 h-10 text-muted-foreground" />
@@ -88,7 +88,7 @@ export function PurchaseHistory() {
          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
          <Input 
            placeholder="Pesquisar no histórico de resgates…"
-           className="h-14 pl-12 bg-muted/50 border-border rounded-2xl font-black text-caption tracking-widest uppercase focus:ring-primary/20 transition-all"
+           className="h-14 pl-12 bg-muted/50 border-border rounded-2xl font-semibold text-caption tracking-wider uppercase focus:ring-primary/20 transition-all"
            value={searchTerm}
            onChange={(e) => setSearchTerm(e.target.value)}
          />
@@ -115,7 +115,7 @@ export function PurchaseHistory() {
                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                        <div className="flex items-center gap-5">
                          <div className="relative">
-                           <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center text-2xl shadow-inner border border-border">
+                           <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center text-2xl border border-border">
                              {categoryConfig?.icon || "🎁"}
                            </div>
                            <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg bg-black border border-border flex items-center justify-center">
@@ -124,16 +124,16 @@ export function PurchaseHistory() {
                          </div>
                          
                          <div className="space-y-1">
-                           <h4 className="font-black uppercase tracking-tight text-lg italic text-foreground leading-none">
-                             {purchase.reward?.name || "RECOMPENSA_NÃO_IDENTIFICADA"}
+                           <h4 className="font-bold uppercase tracking-tight text-lg italic text-foreground leading-none">
+                             {purchase.reward?.name || "Recompensa sem nome"}
                            </h4>
                            <div className="flex items-center gap-3">
-                             <div className="flex items-center gap-1.5 text-caption font-black text-muted-foreground uppercase tracking-widest">
+                             <div className="flex items-center gap-1.5 text-caption font-semibold text-muted-foreground uppercase tracking-wider">
                                <Calendar className="w-3 h-3" />
                                {format(new Date(purchase.created_at), "dd MMM yyyy", { locale: ptBR })}
                              </div>
                              <div className="w-1 h-1 rounded-full bg-border" />
-                             <div className="flex items-center gap-1.5 text-caption font-black text-muted-foreground uppercase tracking-widest">
+                             <div className="flex items-center gap-1.5 text-caption font-semibold text-muted-foreground uppercase tracking-wider">
                                <Clock className="w-3 h-3" />
                                {format(new Date(purchase.created_at), "HH:mm", { locale: ptBR })}
                              </div>
@@ -143,15 +143,15 @@ export function PurchaseHistory() {
  
                        <div className="flex items-center justify-between md:justify-end gap-6 border-t md:border-t-0 border-border pt-4 md:pt-0">
                          <div className="space-y-1 text-right">
-                           <p className="text-caption font-black text-muted-foreground uppercase tracking-widest">INVESTIMENTO</p>
+                           <p className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">INVESTIMENTO</p>
                            <div className="flex items-center gap-2 text-warning-strong">
                              <Coins className="w-4 h-4 fill-warning/20" />
-                             <span className="text-xl font-black italic tracking-tighter">{formatNumber(purchase.total_coins)}</span>
+                             <span className="text-xl font-bold italic tracking-wide">{formatNumber(purchase.total_coins)}</span>
                            </div>
                          </div>
  
                          <Badge variant="outline" className={cn(
-                           "h-10 px-4 rounded-xl text-caption font-black uppercase tracking-[0.2em] border-2",
+                           "h-10 px-4 rounded-xl text-caption font-semibold uppercase tracking-wider border-2",
                            statusDoPedido(purchase.status).color
                          )}>
                            {statusDoPedido(purchase.status).label}

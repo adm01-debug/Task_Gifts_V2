@@ -6,7 +6,15 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { shopKeys, useActivePromotions } from "@/hooks/useShop";
 import { useQueryClient } from "@tanstack/react-query";
-import { shopService, type ShopPromotion } from "@/services/shopService";
+import { shopService, type ShopPromotion, type RewardRarity } from "@/services/shopService";
+import { formatNumber } from "@/lib/format";
+
+const RARIDADE_VARIANTE: Record<RewardRarity, "neutral" | "info" | "warning"> = {
+  common: "neutral",
+  rare: "info",
+  epic: "neutral",
+  legendary: "warning",
+};
 
 interface TimeLeft {
   days: number;
@@ -78,6 +86,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
   );
   const savings = originalPrice - discountedPrice;
   const rarityConfig = shopService.getRarityConfig(promotion.reward.rarity);
+  const variant=RARIDADE_VARIANTE[promotion.reward.rarity]
   const categoryConfig = shopService.getCategoryConfig(promotion.reward.category);
 
   const isLimitedQuantity = promotion.max_claims !== null;
@@ -91,23 +100,27 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
       ref={ref}
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="relative"
+      className="relative h-full"
     >
-      <Card className="overflow-hidden border-2 border-warning/40 bg-gradient-to-br from-warning/10 via-destructive/10 to-pink-500/10">
+      <Card className="flex h-full flex-col overflow-hidden border border-warning/40 bg-gradient-to-br from-warning/10 via-destructive/10 to-pink-500/10 shadow-sm">
         {/* Flash sale banner */}
         <div className="bg-gradient-to-r from-warning/20 via-destructive/20 to-pink-500/20 text-foreground px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Flame className="w-5 h-5 animate-pulse" />
-            <span className="font-bold text-sm">{promotion.title}</span>
+            <span className="truncate text-sm font-semibold">
+              {promotion.title && promotion.title !== promotion.reward.name
+                ? promotion.title
+                : "Oferta relâmpago"}
+            </span>
           </div>
           <CountdownTimer endDate={promotion.ends_at} />
         </div>
 
-        <CardContent className="p-4">
-          <div className="flex gap-4">
+        <CardContent className="flex flex-1 flex-col p-4">
+          <div className="flex flex-1 flex-col gap-3">
             {/* Product icon */}
             <div
-              className={`w-16 h-16 rounded-xl flex items-center justify-center text-3xl shrink-0 ${
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-xl ${
                 promotion.reward.rarity === "legendary"
                   ? "bg-gradient-to-br from-warning/10 to-warning/10"
                   : promotion.reward.rarity === "epic"
@@ -121,12 +134,10 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
             </div>
 
             {/* Details */}
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
-                <h3 className="font-bold truncate">{promotion.reward.name}</h3>
-                <Badge
-                  className={`${rarityConfig.color} text-white text-xs shrink-0`}
-                >
+            <div className="min-w-0 flex-1 basis-48">
+              <div className="flex flex-wrap items-center gap-2 mb-1">
+                <h3 className="text-bloco line-clamp-2 break-words">{promotion.reward.name}</h3>
+                <Badge variant={variant} className="text-xs shrink-0">
                   {rarityConfig.label}
                 </Badge>
               </div>
@@ -138,24 +149,24 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
               )}
 
               {/* Price */}
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-muted-foreground line-through text-sm">
-                    🪙 {originalPrice}
+                    🪙 {formatNumber(originalPrice)}
                   </span>
                   <span className="text-xl font-bold text-warning-strong">
-                    🪙 {discountedPrice}
+                    🪙 {formatNumber(discountedPrice)}
                   </span>
                 </div>
                 {promotion.discount_percent && (
-                  <Badge className="bg-destructive/10 text-white">
+                  <Badge variant="danger">
                     <Percent className="w-3 h-3 mr-1" />
                     -{promotion.discount_percent}%
                   </Badge>
                 )}
                 {savings > 0 && (
                   <span className="text-sm text-success font-medium">
-                    Economize {savings}!
+                    Economize {formatNumber(savings)}!
                   </span>
                 )}
               </div>
@@ -180,11 +191,10 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
             </div>
 
             {/* Action */}
-            <div className="shrink-0 flex items-center">
+            <div className="mt-auto flex w-full items-center pt-1">
               <Button
                 onClick={() => onPurchase(promotion.reward_id)}
                 disabled={isSoldOut}
-                className="bg-gradient-to-r from-warning/10 to-destructive/10 hover:from-warning/10 hover:to-destructive/10"
               >
                 <Zap className="w-4 h-4 mr-1" />
                 {isSoldOut ? "Esgotado" : "Resgatar"}
@@ -197,6 +207,8 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
   );
 });
 
+const OFERTAS_VISIVEIS = 6;
+
 interface FlashSalesBannerProps {
   onPurchase: (rewardId: string) => void;
 }
@@ -204,6 +216,11 @@ interface FlashSalesBannerProps {
 export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
   const { data: promotions, isLoading } = useActivePromotions();
   const queryClient = useQueryClient();
+  const [expandido, setExpandido] = useState(false);
+  const promotionsVisiveis = useMemo(
+    () => (expandido ? promotions ?? [] : (promotions ?? []).slice(0, OFERTAS_VISIVEIS)),
+    [promotions, expandido]
+  );
 
   // O contador de resgates e o estoque são decididos no servidor; se a compra
   // falhar (esgotou, moedas), a promoção em tela pode estar desatualizada.
@@ -226,8 +243,8 @@ export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
         </Badge>
       </div>
 
-      <div className="space-y-3">
-        {promotions.map((promo) => (
+      <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {promotionsVisiveis.map((promo) => (
           <PromotionCard
             key={promo.id}
             promotion={promo}
@@ -235,6 +252,20 @@ export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
           />
         ))}
       </div>
+
+      {promotions.length > OFERTAS_VISIVEIS && (
+        <Button
+          variant="outline"
+          size="sm"
+          className="w-full"
+          onClick={() => setExpandido((atual) => !atual)}
+          aria-expanded={expandido}
+        >
+          {expandido
+            ? "Mostrar menos ofertas"
+            : `Ver todas as ofertas (${promotions.length})`}
+        </Button>
+      )}
     </div>
   );
 }

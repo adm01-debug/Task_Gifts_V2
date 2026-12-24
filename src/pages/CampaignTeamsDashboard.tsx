@@ -33,13 +33,14 @@ import {
 
 import { useCampaignTeamsDashboard } from "@/hooks/useCampaignTeamsDashboard";
 import { PERIOD_OPTIONS } from "@/lib/campaignTeamMetrics";
+import { StatCard } from "@/components/ui/stat-card";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
 
 const PODIUM = [
   "bg-gradient-to-br from-medal-ouro to-warning/10 text-warning-strong",
   "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900",
-  "bg-gradient-to-br from-warning/10 to-medal-ouro-forte text-medal-ouro-claro",
+  "bg-warning/15 text-warning-strong",
 ];
 
 const numberFormatter = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
@@ -56,16 +57,7 @@ interface MetricCardProps {
 }
 
 function MetricCard({ label, value, hint, icon }: MetricCardProps) {
-  return (
-    <Card className="p-4">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs uppercase tracking-wide text-muted-foreground">{label}</span>
-        <span className="text-muted-foreground">{icon}</span>
-      </div>
-      <div className="mt-1 text-2xl font-bold">{value}</div>
-      {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
-    </Card>
-  );
+  return <StatCard label={label} value={value} hint={hint} icon={icon} />;
 }
 
 /**

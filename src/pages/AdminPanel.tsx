@@ -213,6 +213,7 @@ function AdminPanelContent() {
        title="Painel administrativo"
        subtitle="Gerenciamento centralizado da plataforma"
        icon={<Settings className="h-6 w-6" />}
+       largura="larga"
      >
        <PageWrapper pageName="Painel administrativo">
          <SEOHead {...seo} />
@@ -244,7 +245,7 @@ function AdminPanelContent() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                     <AnimatePresence mode="popLayout">
                       {filteredLinks.map((link, index) => (
                         <motion.div key={link.href} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ delay: index * 0.03 }}>

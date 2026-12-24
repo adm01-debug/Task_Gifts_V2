@@ -84,7 +84,7 @@ export function DevelopmentPlanManager() {
           </Select>
           <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
             <DialogTrigger asChild><Button><Plus className="w-4 h-4 mr-2" />Novo PDI</Button></DialogTrigger>
-            <DialogContent className="max-w-md">
+            <DialogContent size="md">
               <CreatePlanForm 
                 profiles={profiles || []} 
                 onClose={() => setShowCreateDialog(false)} 
@@ -170,7 +170,7 @@ export function DevelopmentPlanManager() {
       </Card>
 
       <Dialog open={selectedPlan !== null} onOpenChange={() => setSelectedPlan(null)}>
-        <DialogContent className="max-w-3xl overflow-y-auto">
+        <DialogContent size="lg">
           {selectedPlan && <PlanDetailView planId={selectedPlan} profiles={profiles || []} />}
         </DialogContent>
       </Dialog>

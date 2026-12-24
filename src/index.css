@@ -104,9 +104,13 @@
      Enhanced depth, better contrast, refined shadows
      ======================================== */
   :root {
+    color-scheme: light;
     --background: 40 20% 97%;    --foreground: 225 35% 10%;
     --card: 0 0% 100%;
     --card-foreground: 225 35% 8%;
+    /* E071 do PLANO-150: o cartao "elevated" usa --elevated, que nunca existia. */
+    --elevated: 0 0% 100%;
+    --elevated-hover: 40 20% 97%;
     --popover: 0 0% 100%;
     --popover-foreground: 225 35% 8%;
     /* 34%: branco por cima dá 5,88:1, como texto sobre o fundo claro/card
@@ -115,11 +119,19 @@
        Sempre use a variante -foreground por cima: branco sobre laranja vivo
        reprova (3,52:1), então texto solto não vai sobre --primary-vivid. */
     --primary: 24 95% 34%;
+    /* Variante usada quando o laranja e TEXTO (E065 do PLANO-150): em fundo
+       escuro o laranja de acao fica em 3,09:1. Decoração continua com --primary. */
+    --primary-text: 24 95% 34%;
     --primary-foreground: 0 0% 100%;
     /* Sempre com branco por cima: só a partir de 30% o branco passa 4,5:1. */
-    --success: 150 70% 30%;
+    /* 27% (E068 do PLANO-150): a 30% o verde como texto ficava em 4,39:1
+       sobre o proprio fundo suave (success/10) e 3,91:1 sobre o muted.
+       A 27% sao 5,18:1 e 4,63:1. */
+    --success: 150 70% 27%;
     --success-foreground: 0 0% 100%;
     --secondary: 215 90% 42%;
+    /* Variante usada quando o azul e TEXTO (E067 do PLANO-150). */
+    --secondary-text: 215 90% 42%;
     --secondary-foreground: 0 0% 100%;
     --warning: 42 95% 48%;
     --warning-foreground: 30 100% 8%;
@@ -131,6 +143,8 @@
     --accent: 275 70% 45%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 70% 45%;
+    /* Mesma cor no claro; no escuro o vermelho como TEXTO usa --destructive-text. */
+    --destructive-text: 0 70% 45%;
     --destructive-foreground: 0 0% 100%;
     --border: 225 20% 85%;
     /* Controle (Input/Select/Textarea), não decoração: precisa 3:1 sobre
@@ -166,6 +180,18 @@
     --shadow-glow-secondary: 0 0 20px hsl(var(--secondary) / 0.2);
     --shadow-glow-success: 0 0 20px hsl(var(--success) / 0.2);
     --link: 24 95% 37%;
+    /* E069/E070 do PLANO-150: usados pelo codigo e nunca declarados, entao a
+       barra de XP (hsl(var(--xp))) saia sem cor e prata/bronze sem valor. */
+    --xp: 215 90% 42%;
+    --xp-foreground: 0 0% 100%;
+    --coins: 38 92% 28%;
+    --coins-foreground: 0 0% 100%;
+    --streak: 24 95% 34%;
+    --streak-foreground: 0 0% 100%;
+    --silver: 220 12% 40%;
+    --silver-foreground: 0 0% 100%;
+    --bronze: 25 60% 35%;
+    --bronze-foreground: 0 0% 100%;
     /* Graficos (etapa 107): 8 matizes separados por mais de 60 graus, sem o
        par ambar/verde que some na deuteranopia; cada um passa de 3:1 sobre o
        card branco. Series 6-8 so aparecem em relatorios densos. */
@@ -183,17 +209,25 @@
   }
 
   .dark {
+    color-scheme: dark;
     --background: 228 35% 6%;
     --foreground: 220 25% 95%;
     --card: 228 30% 10%;
+    /* E071: mesmo papel do card no escuro; o hover e o popover (um degrau acima). */
+    --elevated: 228 28% 12%;
+    --elevated-hover: 228 26% 15%;
     --card-foreground: 220 25% 95%;
     --popover: 228 28% 12%;
     --popover-foreground: 220 25% 95%;
     /* Mesmo laranja de ação do tema claro: branco por cima dá 5,88:1. Como
        texto sobre o fundo escuro fica abaixo do minimo, texto de link usa --link. */
     --primary: 24 95% 34%;
+    /* Texto em laranja no escuro: 53% passa 4,5:1 sobre card e muted (E065). */
+    --primary-text: 24 90% 53%;
     --primary-foreground: 0 0% 100%;
     --secondary: 210 100% 45%;
+    /* Texto em azul no escuro: o azul de acao fica em 3,98:1 (E067). */
+    --secondary-text: 210 100% 60%;
     --secondary-foreground: 0 0% 100%;
     --success: 145 75% 50%;
     /* Branco sobre este verde dá 1,77:1 — ilegível. Com a cor do fundo escuro
@@ -203,11 +237,24 @@
     --warning: 45 100% 55%;
     --warning-foreground: 228 35% 6%;
     --warning-text: 45 100% 62%;
+    /* E069/E070 do PLANO-150, tema escuro. */
+    --xp: 210 100% 60%;
+    --xp-foreground: 228 35% 6%;
+    --coins: 45 100% 62%;
+    --coins-foreground: 228 35% 6%;
+    --streak: 24 90% 53%;
+    --streak-foreground: 228 35% 6%;
+    --silver: 220 15% 75%;
+    --silver-foreground: 220 18% 12%;
+    --bronze: 28 65% 62%;
+    --bronze-foreground: 24 60% 12%;
     --muted: 228 22% 14%;
     --muted-foreground: 220 18% 70%;
     --accent: 20 90% 42%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 42%;
+    /* Texto de erro no escuro: o vermelho de acao da 2,81:1 sobre o card (E066). */
+    --destructive-text: 0 85% 68%;
     --destructive-foreground: 0 0% 100%;
     --border: 228 22% 18%;
     /* 48% passa 3:1 também sobre popover e muted, onde ficam os formulários */
@@ -280,9 +327,9 @@
     @apply font-semibold tracking-tight;
   }
 
-  h1 { @apply text-3xl md:text-4xl font-bold; }
-  h2 { @apply text-2xl md:text-3xl font-bold; }
-  h3 { @apply text-xl md:text-2xl font-semibold; }
+  h1 { @apply text-titulo; }
+  h2 { @apply text-secao; }
+  h3 { @apply text-bloco; }
 
   ::selection {
     background: hsl(var(--primary) / 0.25);

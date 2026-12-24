@@ -131,7 +131,7 @@ function idDoYoutube(url: string): string | null {
 
    if (videoId) {
     return (
-      <div className="group relative aspect-video rounded-2xl overflow-hidden bg-black shadow-2xl ring-1 ring-white/10">
+      <div className="group relative aspect-video rounded-2xl overflow-hidden bg-black shadow-lg ring-1 ring-white/10">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`}
           className="w-full h-full"
@@ -146,7 +146,7 @@ function idDoYoutube(url: string): string | null {
   }
 
   return (
-    <div className="relative group aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-2xl ring-1 ring-white/10">
+    <div className="relative group aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-lg ring-1 ring-white/10">
       {!isPlaying ? (
         <div className="absolute inset-0 flex items-center justify-center bg-black/60 backdrop-blur-md z-10 transition-all group-hover:bg-black/40">
           <div className="relative">
@@ -159,7 +159,7 @@ function idDoYoutube(url: string): string | null {
               whileHover={{ scale: 1.1, rotate: 5 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => setIsPlaying(true)}
-              className="relative w-24 h-24 rounded-full bg-primary text-primary-foreground dark:text-background flex items-center justify-center shadow-[0_0_50px_rgba(var(--primary),0.5)] z-20"
+              className="relative w-24 h-24 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-[0_0_50px_rgba(var(--primary),0.5)] z-20"
             >
               <Play className="h-10 w-10 ml-1 fill-current" />
             </motion.button>
@@ -167,7 +167,7 @@ function idDoYoutube(url: string): string | null {
           <motion.p 
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="absolute bottom-12 text-white font-bold tracking-widest uppercase text-xs"
+            className="absolute bottom-12 text-white font-bold tracking-wider uppercase text-xs"
           >
             Clique para iniciar
           </motion.p>
@@ -311,7 +311,7 @@ function QuizContent({
          <Button 
            onClick={() => onComplete(score)} 
            disabled={!passed}
-           className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg rounded-xl"
+           className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg rounded-xl"
          >
            <CheckCircle2 className="h-5 w-5" />
            {passed ? "Finalizar Protocolo de Quiz" : "Repetir Avaliação"}
@@ -372,7 +372,7 @@ function QuizContent({
           Anterior
         </Button>
         <Button
-          className="flex-1 h-12 font-black tracking-widest uppercase text-xs shadow-lg shadow-primary/20 rounded-xl"
+          className="flex-1 h-12 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-primary/20 rounded-xl"
           onClick={handleNext}
           disabled={answers[currentQuestion] === undefined}
         >
@@ -455,7 +455,7 @@ function FlashcardsContent({
         }}
       >
         <motion.div
-          className="absolute inset-0 rounded-3xl border-2 border-primary/20 bg-gradient-to-br from-card via-card to-primary/5 p-8 flex flex-col items-center justify-center text-center shadow-2xl backface-hidden preserve-3d"
+          className="absolute inset-0 rounded-3xl border-2 border-primary/20 bg-gradient-to-br from-card via-card to-primary/5 p-8 flex flex-col items-center justify-center text-center shadow-lg backface-hidden preserve-3d"
           animate={{ 
             rotateY: isFlipped ? 180 : 0,
             z: isFlipped ? 0 : 50
@@ -470,22 +470,21 @@ function FlashcardsContent({
         >
           <div className="absolute top-6 left-6 flex items-center gap-2 opacity-50">
              <Layers className="h-4 w-4 text-primary" />
-             <span className="text-caption font-black uppercase tracking-tighter">Flashcard</span>
-          </div>
+             <span className="text-caption font-semibold uppercase tracking-wider">Flashcard</span>          </div>
           <div className="space-y-6 translate-z-20">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-black uppercase tracking-widest border border-primary/20">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider border border-primary/20">
               Pergunta
             </div>
-            <h4 className="text-3xl font-black leading-tight text-foreground tracking-tight">{cards[currentCard].front}</h4>
+            <h4 className="text-3xl font-bold leading-tight text-foreground tracking-tight">{cards[currentCard].front}</h4>
             <div className="flex flex-col items-center gap-2 mt-8 animate-bounce">
-              <span className="text-caption text-muted-foreground font-bold uppercase tracking-widest">Toque para girar</span>
+              <span className="text-caption text-muted-foreground font-bold uppercase tracking-wider">Toque para girar</span>
               <ChevronRight className="h-4 w-4 rotate-90 text-primary" />
             </div>
           </div>
         </motion.div>
 
         <motion.div
-          className="absolute inset-0 rounded-3xl border-2 border-success/40 bg-gradient-to-br from-success/10 via-background to-success/10 p-8 flex flex-col items-center justify-center text-center shadow-2xl preserve-3d"
+          className="absolute inset-0 rounded-3xl border-2 border-success/40 bg-gradient-to-br from-success/10 via-background to-success/10 p-8 flex flex-col items-center justify-center text-center shadow-lg preserve-3d"
           initial={{ rotateY: 180 }}
           animate={{ 
             rotateY: isFlipped ? 0 : -180,
@@ -503,10 +502,10 @@ function FlashcardsContent({
              <CheckCircle2 className="h-8 w-8 text-success/40" />
           </div>
           <div className="space-y-6 translate-z-20">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-success/10 text-success text-xs font-black uppercase tracking-widest border border-success/40">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-success/10 text-success text-xs font-semibold uppercase tracking-wider border border-success/40">
               Resposta
             </div>
-            <p className="text-3xl font-black leading-tight text-foreground tracking-tight">{cards[currentCard].back}</p>
+            <p className="text-3xl font-bold leading-tight text-foreground tracking-tight">{cards[currentCard].back}</p>
           </div>
         </motion.div>
       </div>
@@ -520,7 +519,7 @@ function FlashcardsContent({
          {allReviewed ? (
            <Button 
              onClick={() => onComplete()} 
-             className="flex-1 h-12 font-black tracking-widest uppercase text-xs shadow-lg shadow-primary/20 rounded-xl gap-2"
+             className="flex-1 h-12 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-primary/20 rounded-xl gap-2"
            >
              <CheckCircle2 className="h-4 w-4" />
              Protocolo concluído
@@ -600,7 +599,7 @@ function ChecklistContent({
        <Button 
          onClick={() => onComplete()} 
          disabled={!allChecked}
-         className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
+         className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
        >
          <CheckCircle2 className="h-5 w-5" />
          Validar checklist
@@ -738,7 +737,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
             <VideoContent videoUrl={module.video_url || ""} />
              <Button 
                onClick={() => handleComplete()} 
-               className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
+               className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
                Validar visualização
@@ -754,7 +753,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
             </div>
              <Button 
                onClick={() => handleComplete()} 
-               className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
+               className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
                Confirmar leitura
@@ -817,22 +816,24 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
        aria-modal="true"
        aria-labelledby="module-viewer-title"
        data-no-swipe-back
-       className="fixed inset-0 z-[100] bg-background/98 backdrop-blur-xl overflow-y-auto"
+       // z-40: o visualizador fica acima do conteudo e do menu, mas abaixo dos
+       // overlays (z-50) — sem isso a confirmacao "Sair e retomar depois?" abria atras.
+       className="fixed inset-0 z-40 bg-background/98 backdrop-blur-xl overflow-y-auto"
      >
        <div className="container max-w-4xl mx-auto px-4 py-8 md:py-12">
          {/* Top Navigation */}
          <div className="flex items-center justify-between mb-8">
            <div className="flex items-center gap-4">
-             <div className="p-3 rounded-2xl bg-primary/10 text-primary shadow-inner">
+             <div className="p-3 rounded-2xl bg-primary/10 text-primary">
                <Layers className="h-6 w-6" />
              </div>
              <div>
                <div className="flex items-center gap-2 mb-1">
-                 <span className="text-caption font-black uppercase tracking-[0.2em] text-primary bg-primary/10 px-2 py-0.5 rounded-sm">
+                 <span className="text-caption font-semibold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded-sm">
                    Módulo em curso
                  </span>
                </div>
-               <h2 id="module-viewer-title" className="text-2xl font-black tracking-tight">{module.title}</h2>
+               <h2 id="module-viewer-title" className="text-2xl font-bold tracking-tight">{module.title}</h2>
              </div>
            </div>
            
@@ -843,18 +844,18 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                  ref={closeButtonRef}
                  variant="ghost"
                  onClick={sair}
-                 aria-label="Fechar m?dulo e voltar a trilha"
+                 aria-label="Fechar módulo e voltar à trilha"
                  aria-keyshortcuts="Escape"
                  className="h-12 gap-2 rounded-full px-3 sm:px-4 hover:bg-destructive/10 hover:text-destructive transition-colors"
                >
                  <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                  <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline">
-                   Voltar a trilha
+                   Voltar à trilha
                  </span>
                  <X className="h-4 w-4 opacity-40 hidden sm:block" aria-hidden="true" />
                </Button>
              </TooltipTrigger>
-             <TooltipContent>Fechar m?dulo (Esc)</TooltipContent>
+             <TooltipContent>Fechar módulo (Esc)</TooltipContent>
            </Tooltip>
            </TooltipProvider>
          </div>
@@ -890,30 +891,30 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
              role="status"
              className="mb-8 rounded-2xl border border-success/40 bg-success/10 p-6 md:p-8 text-center"
            >
-             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-success/10 text-white">
+             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-success/10 text-success">
                <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
              </div>
              <h3
                ref={doneHeadingRef}
                tabIndex={-1}
-               className="text-2xl font-black tracking-tight outline-none"
+               className="text-2xl font-bold tracking-tight outline-none"
              >
-               M?dulo conclu?do
+               Módulo concluído
              </h3>
              <p className="mt-2 text-sm font-semibold text-muted-foreground">
                +{module.xp_reward} XP
-               {typeof done.score === "number" ? ` ? nota ${done.score}%` : ""}
+               {typeof done.score === "number" ? ` · nota ${done.score}%` : ""}
                {" "}na trilha. Seu progresso foi salvo.
              </p>
              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
                {nextModuleTitle && onNext && (
                  <Button onClick={onNext} className="h-12 gap-2 font-bold">
-                   Pr?ximo: {nextModuleTitle}
+                   Próximo: {nextModuleTitle}
                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                  </Button>
                )}
                <Button variant="outline" onClick={onClose} className="h-12 gap-2 font-bold">
-                 Voltar a trilha
+                 Voltar à trilha
                </Button>
              </div>
            </div>
@@ -922,7 +923,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
            {/* Main Content Area */}
            <div className="lg:col-span-8 space-y-6">
-             <Card className="border-none bg-card/50 shadow-2xl shadow-primary/5 ring-1 ring-white/10 overflow-hidden">
+             <Card className="border-none bg-card/50 shadow-lg shadow-primary/5 ring-1 ring-white/10 overflow-hidden">
                <CardContent className="p-0">
                  {/* A chave força a remontagem ao aplicar a retomada,
                      garantindo que os estados iniciais sejam reaplicados. */}
@@ -944,7 +945,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
            <div className="lg:col-span-4 space-y-6">
              <Card className="bg-gradient-to-br from-primary/10 via-background to-background border-primary/20">
                <CardHeader className="pb-4">
-                 <CardTitle className="text-sm font-black uppercase tracking-widest flex items-center gap-2">
+                 <CardTitle className="text-sm font-semibold uppercase tracking-wider flex items-center gap-2">
                    <Trophy className="h-4 w-4 text-primary" />
                    Recompensas
                  </CardTitle>
@@ -955,9 +956,9 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                      <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
                        <Star className="h-5 w-5 text-warning-strong fill-warning" />
                      </div>
-                     <span className="text-sm font-bold">XP bonus</span>
+                     <span className="text-sm font-bold">XP bônus</span>
                    </div>
-                   <span className="text-xl font-black text-warning-strong">+{module.xp_reward}</span>
+                   <span className="text-xl font-bold text-warning-strong">+{module.xp_reward}</span>
                  </div>
 
                  <div className="flex items-center justify-between p-4 rounded-xl bg-background/50 border border-primary/10">
@@ -967,14 +968,14 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
                      </div>
                      <span className="text-sm font-bold">Duração</span>
                    </div>
-                   <span className="text-lg font-black">{module.duration_minutes} min</span>
+                   <span className="text-lg font-bold">{module.duration_minutes} min</span>
                  </div>
                </CardContent>
              </Card>
 
              <div className="rounded-2xl bg-success/10 border border-success/40 p-6">
                <div className="flex items-center gap-3 mb-4">
-                 <div className="w-8 h-8 rounded-full bg-success/10 text-white flex items-center justify-center">
+                 <div className="w-8 h-8 rounded-full bg-success/10 text-success flex items-center justify-center">
                    <CheckCircle2 className="h-5 w-5" />
                  </div>
                  <span className="font-bold text-success">Foco total</span>
@@ -998,8 +999,8 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
            <AlertDialogHeader>
              <AlertDialogTitle>Sair e retomar depois?</AlertDialogTitle>
              <AlertDialogDescription>
-               Suas respostas j? marcadas ficam guardadas neste dispositivo e o
-               m?dulo continua dispon?vel na trilha para voc? terminar quando quiser.
+               Suas respostas já marcadas ficam guardadas neste dispositivo e o
+               módulo continua disponível na trilha para você terminar quando quiser.
              </AlertDialogDescription>
            </AlertDialogHeader>
            <AlertDialogFooter>

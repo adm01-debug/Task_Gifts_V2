@@ -44,7 +44,7 @@ const defaultIcons: Record<SwipeAction, ReactNode> = {
 
 const defaultColors: Record<SwipeAction, string> = {
   delete: "bg-destructive text-destructive-foreground",
-  complete: "bg-success/10 text-white",
+  complete: "bg-success/10 text-success",
   archive: "bg-blue-500 text-white",
   custom: "bg-muted text-muted-foreground",
 };

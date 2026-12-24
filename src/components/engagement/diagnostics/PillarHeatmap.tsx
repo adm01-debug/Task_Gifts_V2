@@ -34,9 +34,9 @@ export function PillarHeatmap({ pillars, favorabilityMode = false }: PillarHeatm
               ZONE_CLASS[zone],
             )}
           >
-            <p className="text-xs font-medium uppercase tracking-wide opacity-80">{label}</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-foreground">{label}</p>
             <p className="mt-1 text-2xl font-bold tabular-nums">{value}</p>
-            <p className="mt-1 text-caption opacity-75">
+            <p className="mt-1 text-caption text-muted-foreground">
               {item.respondents} respondentes · {item.answer_count} respostas
             </p>
           </div>

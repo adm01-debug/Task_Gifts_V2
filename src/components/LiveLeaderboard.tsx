@@ -85,9 +85,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
 
   if (isLoading) {
     return (
-      <div className="rounded-[2.5rem] overflow-hidden border border-white/10 bg-black/40 backdrop-blur-2xl relative shadow-2xl">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent opacity-50" />
-        <div className="p-6 border-b border-border flex items-center justify-between bg-muted/40 relative z-10">
+      <div className="rounded-3xl overflow-hidden border border-white/10 bg-black/40 backdrop-blur-2xl relative shadow-lg">        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent opacity-50" />        <div className="p-6 border-b border-border flex items-center justify-between bg-muted/40 relative z-10">
           <div className="flex items-center gap-4">
             <Skeleton variant="elite" shape="card" className="w-12 h-12" />
             <div className="space-y-2">
@@ -148,9 +146,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
-      className="rounded-[2.5rem] overflow-hidden shadow-2xl border border-white/5 bg-card/40 backdrop-blur-2xl relative ring-1 ring-white/10"
-    >
-      {/* Scanning Line Animation */}
+      className="rounded-3xl overflow-hidden shadow-lg border border-white/5 bg-card/40 backdrop-blur-2xl relative ring-1 ring-white/10"    >      {/* Scanning Line Animation */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
         <motion.div 
           className="w-full h-[1px] bg-primary/30 shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)]"
@@ -161,9 +157,9 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       </div>
 
       {/* Header */}
-      <div className="p-6 border-b border-border flex items-center justify-between bg-muted/40 relative z-10">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow ring-1 ring-warning/40">
+      <div className="p-6 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-muted/40 relative z-10">
+        <div className="flex min-w-0 items-center gap-4">
+          <div className="w-12 h-12 shrink-0 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow ring-1 ring-warning/40">
             <Trophy className="w-6 h-6 text-warning-strong" />
           </div>
           <div>
@@ -177,7 +173,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
         <motion.div
           animate={{ opacity: [0.6, 1, 0.6] }}
           transition={{ duration: 1.5, repeat: Infinity }}
-          className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-success/10 border border-success/40 text-success text-caption font-black uppercase tracking-[0.25em] shadow-[0_0_15px_rgba(16,185,129,0.1)]"
+          className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-success/10 border border-success/40 text-success text-caption font-semibold uppercase tracking-wider shadow-[0_0_15px_rgba(16,185,129,0.1)]"
         >
           <span className="w-2 h-2 rounded-full bg-success/10 shadow-[0_0_10px_#10b981]" />
           Realtime
@@ -205,8 +201,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     <motion.div
                       whileHover={{ scale: 1.15, rotate: isFirst ? 0 : index === 1 ? -5 : 5 }}
                       className={`
-                        w-16 h-16 rounded-[1.25rem] flex items-center justify-center text-xl font-black shadow-2xl transition-all duration-300
-                        ${isFirst ? "bg-gradient-to-br from-warning to-warning/85 text-warning-foreground ring-4 ring-warning/20" : 
+                        w-16 h-16 rounded-3xl flex items-center justify-center text-xl font-bold shadow-lg transition-all duration-300                        ${isFirst ? "bg-gradient-to-br from-warning to-warning/85 text-warning-foreground ring-4 ring-warning/20" : 
                           index === 1 ? "bg-gradient-to-br from-slate-300 to-slate-500 text-white ring-4 ring-slate-400/20" : 
                           "bg-gradient-to-br from-medal-ouro-forte to-medal-ouro-escuro text-white ring-4 ring-medal-ouro-forte/20"}
                         ${player.isCurrentUser ? "ring-offset-4 ring-offset-background" : ""}
@@ -223,13 +218,11 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     </motion.div>
                   </div>
                   <div className="text-center space-y-1 mb-4">
-                    <p className={`font-black uppercase tracking-tighter text-sm truncate max-w-[90px] ${player.isCurrentUser ? 'text-primary' : ''}`}>
-                      {player.isCurrentUser ? "Operative" : player.name}
+                    <p className={`font-semibold uppercase tracking-wider text-sm truncate max-w-[90px] ${player.isCurrentUser ? 'text-primary' : ''}`}>                      {player.isCurrentUser ? "Operative" : player.name}
                     </p>
                     <div className="flex items-center justify-center gap-1">
                       <Zap className="w-3 h-3 text-warning-strong fill-warning" />
-                      <p className="text-xs font-black italic tracking-tighter">{formatNumber(player.xp)}</p>
-                    </div>
+                      <p className="text-xs font-semibold italic tracking-wider">{formatNumber(player.xp)}</p>                    </div>
                   </div>
                   
                   {/* Podium base */}
@@ -238,7 +231,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     animate={{ height: isFirst ? 100 : index === 1 ? 70 : 50 }}
                     transition={{ delay: 0.6 + i * 0.1, duration: 0.8, type: "spring" }}
                     className={`
-                      w-20 rounded-t-3xl relative overflow-hidden shadow-2xl
+                      w-20 rounded-t-3xl relative overflow-hidden shadow-lg
                       ${isFirst ? "bg-gradient-to-t from-warning/10 via-warning/10 to-transparent border-t-2 border-warning/40" : 
                         index === 1 ? "bg-gradient-to-t from-slate-400/40 via-slate-400/10 to-transparent border-t-2 border-slate-400/50" : 
                         "bg-gradient-to-t from-medal-ouro-forte/40 via-medal-ouro-forte/10 to-transparent border-t-2 border-medal-ouro-forte/50"}
@@ -256,7 +249,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       )}
 
       {/* Rest of players */}
-      <div className="divide-y divide-white/5 bg-black/10 relative z-10">
+      <div className="divide-y divide-border bg-card relative z-10">
         {restOfPlayers.map((player, i) => (
           <motion.div
             key={player.rank}
@@ -268,31 +261,27 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               player.isCurrentUser ? "bg-primary/15 border-l-4 border-primary" : ""
             }`}
           >
-            <span className="w-8 text-center font-black italic tracking-tighter text-muted-foreground group-hover:text-primary">
+            <span className="w-8 shrink-0 text-center font-bold italic tracking-wide text-muted-foreground group-hover:text-primary">
               #{player.rank}
             </span>
-            <div className={`w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center font-black text-sm shadow-xl ${
-              player.isCurrentUser ? "ring-2 ring-primary bg-primary/20" : ""
+            <div className={`w-12 h-12 shrink-0 rounded-2xl bg-muted border border-border flex items-center justify-center font-semibold text-sm shadow-lg ${              player.isCurrentUser ? "ring-2 ring-primary bg-primary/20" : ""
             }`}>
               {player.avatar}
             </div>
             <div className="flex-1 min-w-0">
-              <p className={`font-black uppercase tracking-tighter text-sm truncate ${player.isCurrentUser ? 'text-primary' : ''}`}>
-                {player.isCurrentUser ? "You" : player.name}
+              <p className={`font-semibold uppercase tracking-wider text-sm truncate ${player.isCurrentUser ? 'text-primary' : ''}`}>                {player.isCurrentUser ? "You" : player.name}
               </p>
               <div className="flex items-center gap-2">
-                <Badge variant="outline" className="px-1.5 h-4 text-caption border-white/10 text-muted-foreground font-black">LVL {player.level}</Badge>
-                <span className="text-caption text-muted-foreground font-bold tracking-widest uppercase">Operative</span>
+                <Badge variant="outline" className="shrink-0 whitespace-nowrap px-1.5 h-4 text-caption border-border text-muted-foreground font-semibold">LVL {player.level}</Badge>
               </div>
             </div>
             <div className="text-right">
               <div className="flex items-center justify-end gap-1.5 mb-1">
                 <Zap className="w-3.5 h-3.5 text-warning-strong fill-warning shadow-glow-sm" />
-                <p className="font-black italic tracking-tighter text-sm text-foreground">{formatNumber(player.xp)}</p>
-              </div>
+                <p className="font-semibold italic tracking-wider text-sm text-foreground">{formatNumber(player.xp)}</p>              </div>
               <div className="flex items-center justify-end gap-2">
-                <div className="px-2 py-0.5 rounded-full bg-black/40 border border-white/5 flex items-center gap-1.5">
-                  <span className="text-caption font-black text-warning-strong">{player.streak}D</span>
+                <div className="px-2 py-0.5 rounded-full bg-muted border border-border flex items-center gap-1.5">
+                  <span className="text-caption font-semibold text-warning-strong">{player.streak}D</span>
                   <div className="w-1.5 h-1.5 rounded-full bg-warning/10 shadow-[0_0_8px_#f97316]" />
                 </div>
                 {getTrendIcon(player.trend)}
@@ -308,7 +297,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
           whileHover={{ scale: 1.02, boxShadow: "0 0 24px rgba(var(--primary-rgb), 0.45)" }}
           whileTap={{ scale: 0.98 }}
           onClick={handleViewRanking}
-          className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-caption font-black uppercase tracking-[0.4em] text-primary transition-all duration-300 shadow-glow-sm"
+          className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-caption font-semibold uppercase tracking-wider text-primary transition-all duration-300 shadow-glow-sm"
         >
           Access Full Archives
         </motion.button>

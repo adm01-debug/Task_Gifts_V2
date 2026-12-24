@@ -1,16 +1,13 @@
 import { useEffect, useRef, useState, useMemo, useCallback, memo } from "react";
 import { motion, Variants } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Zap, Flame, Trophy, Target, TrendingUp, Users, Clock, ArrowUpRight, ChevronRight, Heart, ShoppingBag } from "lucide-react";
+import { Zap, Flame, Trophy, Target, TrendingUp, Users, Clock, ArrowUpRight, Heart, ShoppingBag } from "lucide-react";
 import { useRBAC } from "@/hooks/useRBAC";
 import { cn } from "@/lib/utils";
 import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useUserRank } from "@/hooks/useUserRank";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AnimatedFireIndicator } from "@/components/effects/AnimatedFireIndicator";
 import { AnimatedTrophyIndicator } from "@/components/effects/AnimatedTrophyIndicator";
-import { AnimatedLevelIndicator } from "@/components/effects/AnimatedLevelIndicator";
-import { AnimatedCoinsIndicator } from "@/components/effects/AnimatedCoinsIndicator";
 import { AnimatedXPParticles } from "@/components/effects/AnimatedXPParticles";
 import { MiniConfetti } from "@/components/effects/MiniConfetti";
 import { HelpTooltip, helpTexts } from "@/components/HelpTooltip";
@@ -101,7 +98,7 @@ const pulseClasses = {
 
 import { Card, CardContent } from "@/components/ui/card";
 
-const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", color, delay = 0, isLoading, pulse, fireIndicator, trophyIndicator, levelIndicator, coinsIndicator, xpParticles, helpText }: StatCardProps) => {
+const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", color, delay = 0, isLoading, pulse, xpParticles, helpText }: StatCardProps) => {
   const colors = colorClasses[color];
 
   if (isLoading) {
@@ -129,12 +126,12 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
     <motion.div
       variants={cardVariants}
       whileHover={{ y: -8, scale: 1.02 }}
-      className="relative"
+      className="relative flex h-full min-w-0"
     >
       <Card
         variant="ultra"
         className={cn(
-          "p-0 overflow-hidden group border-border/40",
+          "p-0 w-full min-w-0 overflow-hidden group border-border/40",
           pulse && pulseClasses[pulse]
         )}
       >
@@ -145,26 +142,6 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
           isActive={xpParticles.active} 
           xpGained={xpParticles.gained}
         />
-      )}
-
-      {/* Level indicator for XP card */}
-      {levelIndicator !== undefined && levelIndicator > 0 && (
-        <AnimatedLevelIndicator level={levelIndicator} playSound={true} />
-      )}
-
-      {/* Fire indicator for streak */}
-      {fireIndicator !== undefined && fireIndicator > 0 && (
-        <AnimatedFireIndicator streakDays={fireIndicator} playSound={true} />
-      )}
-
-      {/* Trophy indicator for top 3 ranking */}
-      {trophyIndicator !== undefined && trophyIndicator >= 1 && trophyIndicator <= 3 && (
-        <AnimatedTrophyIndicator rank={trophyIndicator} playSound={true} />
-      )}
-
-      {/* Coins indicator for quests card */}
-      {coinsIndicator !== undefined && coinsIndicator >= 100 && (
-        <AnimatedCoinsIndicator coins={coinsIndicator} playSound />
       )}
 
       {/* Advanced Glass Backdrop */}
@@ -183,11 +160,11 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ delay: delay + 0.2, type: "spring", stiffness: 260, damping: 20 }}
                   className={cn(
-                    "w-12 h-12 rounded-2xl bg-gradient-to-br flex items-center justify-center shadow-lg ring-1 ring-white/10",
+                    "w-10 h-10 rounded-xl bg-gradient-to-br flex items-center justify-center shadow-lg ring-1 ring-white/10",
                     colors.bg
                   )}
                 >
-                  <Icon className={cn("w-6 h-6", colors.icon)} />
+                  <Icon className={cn("w-5 h-5", colors.icon)} />
                 </motion.div>
                 <div className={cn("absolute -inset-2 rounded-2xl blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-500", colors.bg)} />
               </div>
@@ -198,7 +175,7 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: delay + 0.3 }}
                   className={cn(
-                    "flex items-center gap-0.5 text-caption font-black uppercase tracking-wider px-2.5 py-1 rounded-lg border border-border/50 backdrop-blur-md",
+                    "flex shrink-0 items-center gap-0.5 whitespace-nowrap text-caption font-semibold uppercase tracking-wider px-2 py-1 rounded-lg border border-border/50",
                     changeType === "positive" && "bg-success/10 text-success border-success/20",
                     changeType === "negative" && "bg-destructive/10 text-destructive border-destructive/20",
                     changeType === "neutral" && "bg-muted/50 text-muted-foreground"
@@ -212,26 +189,17 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
 
             <div className="mt-auto space-y-2">
               <div className="flex items-center gap-1.5">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
                 {helpText && <HelpTooltip content={helpText} side="right" />}
               </div>
-              <div className="flex items-end justify-between gap-2">
-                <motion.p
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: delay + 0.25, type: "spring", stiffness: 300 }}
-                  className="text-4xl font-black tracking-tighter leading-none"
-                >
-                  {value}
-                </motion.p>
-                <motion.div 
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="p-1.5 rounded-xl bg-muted/40 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-500 shadow-sm"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </motion.div>
-              </div>
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: delay + 0.25, type: "spring", stiffness: 300 }}
+                className="min-w-0 truncate text-xl md:text-2xl font-bold tabular-nums leading-tight"
+              >
+                {value}
+              </motion.p>
             </div>
           </div>
         </CardContent>

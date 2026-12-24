@@ -162,7 +162,7 @@ export function CampaignTeamsPanel({
                     <Plus className="h-4 w-4" /> Nova equipe
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-md">
+                <DialogContent size="md">
                   <DialogHeader>
                     <DialogTitle>Nova equipe da campanha</DialogTitle>
                   </DialogHeader>
@@ -315,7 +315,7 @@ export function CampaignTeamsPanel({
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="text-right">
-                        <div className={cn("text-xl font-black", hit ? "text-success" : "text-primary")}>
+                        <div className={cn("text-xl font-bold", hit ? "text-success" : "text-primary")}>
                           {team.progress_percent}%
                         </div>
                       </div>

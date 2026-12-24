@@ -75,7 +75,7 @@ export function AuctionCard({ auction, myBid, isWinner, onBid }: AuctionCardProp
 
           <div className="mt-auto pt-2">
             <Button
-              className="min-h-[44px] w-full"
+              className="w-full"
               disabled={!isOpen}
               onClick={() => onBid(auction, minNextBid)}
             >
