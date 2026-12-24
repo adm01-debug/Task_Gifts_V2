@@ -21,6 +21,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageShell } from "@/components/navigation";
+import { PageContainer } from "@/components/navigation/PageContainer";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { useRBAC } from "@/hooks/useRBAC";
@@ -194,316 +195,330 @@ export default function DepartmentWarPage() {
         onCreated={(warId) => setSelectedId(warId)}
       />
 
-      <SectionErrorBoundary sectionName="Guerra de departamentos">
-        {isLoading ? (
-          <div className="space-y-4">
-            <Skeleton className="h-28 w-full rounded-xl" />
-            <Skeleton className="h-[360px] w-full rounded-xl" />
-          </div>
-        ) : !wars || wars.length === 0 ? (
-          <Card>
-            <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
-              <Swords className="h-10 w-10 text-muted-foreground" />
-              <p className="text-muted-foreground">
-                Nenhuma guerra ativa no momento. Novas disputas entre
-                departamentos são abertas periodicamente.
-              </p>
-            </CardContent>
-          </Card>
-        ) : (
-          <div className="space-y-6">
-            {/* Seletor de guerras */}
-            <div className="flex flex-wrap gap-2">
-              {wars.map((item) => (
-                <Button
-                  key={item.id}
-                  variant={item.id === activeId ? "default" : "outline"}
-                  size="sm"
-                  className="min-h-[44px]"
-                  onClick={() => setSelectedId(item.id)}
-                >
-                  <Swords className="mr-2 h-4 w-4" />
-                  {item.title}
-                  <Badge variant="secondary" className="ml-2">
-                    {STATUS_LABEL[item.status]}
-                  </Badge>
-                </Button>
-              ))}
-            </div>
-
-            {loadingBoard || !war ? (
+      <PageContainer>
+        <SectionErrorBoundary sectionName="Guerra de departamentos">
+          {isLoading ? (
+            <div className="space-y-4">
+              <Skeleton className="h-28 w-full rounded-xl" />
               <Skeleton className="h-[360px] w-full rounded-xl" />
-            ) : (
-              <>
-                {/* Resumo */}
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="flex items-center gap-2">
-                      <Flame className="h-5 w-5 text-primary" />
-                      {war.title}
-                    </CardTitle>
-                    {war.description ? (
-                      <p className="text-sm text-muted-foreground">
-                        {war.description}
-                      </p>
-                    ) : null}
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                      <div className="rounded-lg border border-border/60 bg-card/50 p-3">
-                        <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                          <Building2 className="h-3.5 w-3.5" /> Departamentos
-                        </p>
-                        <p className="text-bloco font-semibold tabular-nums">
-                          {standings.length.toLocaleString("pt-BR")}
-                        </p>
-                      </div>
-                      <div className="rounded-lg border border-border/60 bg-card/50 p-3">
-                        <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                          <Users className="h-3.5 w-3.5" /> Participantes ativos
-                        </p>
-                        <p className="text-bloco font-semibold tabular-nums">
-                          {totalContributors.toLocaleString("pt-BR")}
-                        </p>
-                      </div>
-                      <div className="rounded-lg border border-border/60 bg-card/50 p-3">
-                        <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                          <Coins className="h-3.5 w-3.5" /> Prêmio total
-                        </p>
-                        <p className="text-bloco font-semibold tabular-nums">
-                          {war.coins_pool.toLocaleString("pt-BR")} moedas ·{" "}
-                          {war.xp_pool.toLocaleString("pt-BR")} XP
-                        </p>
-                      </div>
-                      <div className="rounded-lg border border-border/60 bg-card/50 p-3">
-                        <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                          <Gauge className="h-3.5 w-3.5" /> Fator de equilíbrio
-                        </p>
-                        <p className="text-bloco font-semibold tabular-nums">
-                          {war.fairness_alpha.toLocaleString("pt-BR", {
-                            minimumFractionDigits: 2,
-                          })}
-                        </p>
-                      </div>
-                    </div>
+            </div>
+          ) : !wars || wars.length === 0 ? (
+            <Card>
+              <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
+                <Swords className="h-10 w-10 text-muted-foreground" />
+                <p className="text-muted-foreground">
+                  Nenhuma guerra ativa no momento. Novas disputas entre
+                  departamentos são abertas periodicamente.
+                </p>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="space-y-6">
+              {/* Seletor de guerras */}
+              <div className="flex flex-wrap gap-2">
+                {wars.map((item) => (
+                  <Button
+                    key={item.id}
+                    variant={item.id === activeId ? "default" : "outline"}
+                    size="sm"
+                    className="min-h-[44px]"
+                    onClick={() => setSelectedId(item.id)}
+                  >
+                    <Swords className="mr-2 h-4 w-4" />
+                    {item.title}
+                    <Badge variant="secondary" className="ml-2">
+                      {STATUS_LABEL[item.status]}
+                    </Badge>
+                  </Button>
+                ))}
+              </div>
 
-                    <div className="space-y-1">
-                      <div className="flex justify-between text-xs text-muted-foreground">
-                        <span>Progresso da temporada</span>
-                        <span>{formatPercent(progress)}</span>
+              {loadingBoard || !war ? (
+                <Skeleton className="h-[360px] w-full rounded-xl" />
+              ) : (
+                <>
+                  {/* Resumo */}
+                  <Card>
+                    <CardHeader className="pb-3">
+                      <CardTitle className="flex items-center gap-2">
+                        <Flame className="h-5 w-5 text-primary" />
+                        {war.title}
+                      </CardTitle>
+                      {war.description ? (
+                        <p className="text-sm text-muted-foreground">
+                          {war.description}
+                        </p>
+                      ) : null}
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                        <div className="rounded-lg border border-border/60 bg-card/50 p-3">
+                          <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                            <Building2 className="h-3.5 w-3.5" /> Departamentos
+                          </p>
+                          <p className="text-bloco font-semibold tabular-nums">
+                            {standings.length.toLocaleString("pt-BR")}
+                          </p>
+                        </div>
+                        <div className="rounded-lg border border-border/60 bg-card/50 p-3">
+                          <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                            <Users className="h-3.5 w-3.5" /> Participantes
+                            ativos
+                          </p>
+                          <p className="text-bloco font-semibold tabular-nums">
+                            {totalContributors.toLocaleString("pt-BR")}
+                          </p>
+                        </div>
+                        <div className="rounded-lg border border-border/60 bg-card/50 p-3">
+                          <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                            <Coins className="h-3.5 w-3.5" /> Prêmio total
+                          </p>
+                          <p className="text-bloco font-semibold tabular-nums">
+                            {war.coins_pool.toLocaleString("pt-BR")} moedas ·{" "}
+                            {war.xp_pool.toLocaleString("pt-BR")} XP
+                          </p>
+                        </div>
+                        <div className="rounded-lg border border-border/60 bg-card/50 p-3">
+                          <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                            <Gauge className="h-3.5 w-3.5" /> Fator de
+                            equilíbrio
+                          </p>
+                          <p className="text-bloco font-semibold tabular-nums">
+                            {war.fairness_alpha.toLocaleString("pt-BR", {
+                              minimumFractionDigits: 2,
+                            })}
+                          </p>
+                        </div>
                       </div>
-                      <Progress
-                        aria-label="Progresso da temporada"
-                        value={progress * 100}
-                      />
-                    </div>
-                  </CardContent>
-                </Card>
 
-                {/* Placar */}
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="flex items-center gap-2">
-                      <Shield className="h-5 w-5 text-primary" />
-                      Placar ao vivo
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    {standings.length === 0 ? (
-                      <p className="py-6 text-center text-sm text-muted-foreground">
-                        Ainda não há pontos registrados nesta guerra.
-                      </p>
-                    ) : (
-                      standings.map((standing, index) => {
-                        const leader = standings[0]?.score || 1;
-                        const relative =
-                          leader > 0 ? (standing.score / leader) * 100 : 0;
-                        return (
-                          <motion.div
-                            key={standing.department_id}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: Math.min(index * 0.04, 0.4) }}
-                            className={cn(
-                              "rounded-xl border border-border/60 bg-card/50 p-4",
-                              PODIUM_STYLE[standing.position],
-                            )}
-                          >
-                            <div className="flex items-center justify-between gap-3">
-                              <div className="flex items-center gap-3">
-                                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
-                                  {standing.position}
-                                </span>
-                                <div>
-                                  <p className="font-semibold">
-                                    {standing.name}
+                      <div className="space-y-1">
+                        <div className="flex justify-between text-xs text-muted-foreground">
+                          <span>Progresso da temporada</span>
+                          <span>{formatPercent(progress)}</span>
+                        </div>
+                        <Progress
+                          aria-label="Progresso da temporada"
+                          value={progress * 100}
+                        />
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Placar */}
+                  <Card>
+                    <CardHeader className="pb-3">
+                      <CardTitle className="flex items-center gap-2">
+                        <Shield className="h-5 w-5 text-primary" />
+                        Placar ao vivo
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {standings.length === 0 ? (
+                        <p className="py-6 text-center text-sm text-muted-foreground">
+                          Ainda não há pontos registrados nesta guerra.
+                        </p>
+                      ) : (
+                        standings.map((standing, index) => {
+                          const leader = standings[0]?.score || 1;
+                          const relative =
+                            leader > 0 ? (standing.score / leader) * 100 : 0;
+                          return (
+                            <motion.div
+                              key={standing.department_id}
+                              initial={{ opacity: 0, y: 20 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{
+                                delay: Math.min(index * 0.04, 0.4),
+                              }}
+                              className={cn(
+                                "rounded-xl border border-border/60 bg-card/50 p-4",
+                                PODIUM_STYLE[standing.position],
+                              )}
+                            >
+                              <div className="flex items-center justify-between gap-3">
+                                <div className="flex items-center gap-3">
+                                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+                                    {standing.position}
+                                  </span>
+                                  <div>
+                                    <p className="font-semibold">
+                                      {standing.name}
+                                    </p>
+                                    <p className="text-xs text-muted-foreground">
+                                      {standing.contributors}/
+                                      {standing.headcount} pessoas ·{" "}
+                                      {formatPercent(
+                                        standing.participation_rate,
+                                      )}{" "}
+                                      de adesão
+                                    </p>
+                                  </div>
+                                </div>
+                                <div className="text-right">
+                                  <p className="text-lg font-bold">
+                                    {standing.score.toLocaleString("pt-BR", {
+                                      maximumFractionDigits: 1,
+                                    })}
                                   </p>
                                   <p className="text-xs text-muted-foreground">
-                                    {standing.contributors}/{standing.headcount}{" "}
-                                    pessoas ·{" "}
-                                    {formatPercent(standing.participation_rate)}{" "}
-                                    de adesão
+                                    {standing.raw_score.toLocaleString(
+                                      "pt-BR",
+                                      {
+                                        maximumFractionDigits: 0,
+                                      },
+                                    )}{" "}
+                                    pts brutos
                                   </p>
                                 </div>
                               </div>
-                              <div className="text-right">
-                                <p className="text-lg font-bold">
-                                  {standing.score.toLocaleString("pt-BR", {
-                                    maximumFractionDigits: 1,
-                                  })}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                  {standing.raw_score.toLocaleString("pt-BR", {
-                                    maximumFractionDigits: 0,
-                                  })}{" "}
-                                  pts brutos
-                                </p>
-                              </div>
-                            </div>
-                            <Progress
-                              aria-label="Progresso relativo do setor"
-                              value={relative}
-                              className="mt-3 h-2"
-                            />
-                          </motion.div>
-                        );
-                      })
-                    )}
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardContent className="space-y-3">
-                    {isAdmin ? (
-                      <div className="flex flex-wrap gap-2 border-t border-border/60 pt-3">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="min-h-[44px]"
-                          disabled={syncMutation.isPending}
-                          onClick={() => handleSync(war.id)}
-                        >
-                          <Users className="mr-2 h-4 w-4" />
-                          Sincronizar efetivo
-                        </Button>
-                        {war.status === "draft" ? (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="min-h-[44px]"
-                            disabled={statusMutation.isPending}
-                            onClick={() => handleStatus(war.id, "running")}
-                          >
-                            <PlayCircle className="mr-2 h-4 w-4" />
-                            Iniciar guerra
-                          </Button>
-                        ) : null}
-                        {war.status === "draft" || war.status === "running" ? (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="min-h-[44px]"
-                            disabled={statusMutation.isPending}
-                            onClick={() => handleStatus(war.id, "cancelled")}
-                          >
-                            <Ban className="mr-2 h-4 w-4" />
-                            Cancelar
-                          </Button>
-                        ) : null}
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="min-h-[44px]"
-                          disabled={
-                            settleMutation.isPending ||
-                            !!war.settled_at ||
-                            war.status !== "running"
-                          }
-                          onClick={() => handleSettle(war.id)}
-                        >
-                          <Sparkles className="mr-2 h-4 w-4" />
-                          {war.settled_at
-                            ? "Prêmios já creditados"
-                            : "Encerrar e premiar"}
-                        </Button>
-                      </div>
-                    ) : null}
-                  </CardContent>
-                </Card>
-
-                {/* Métricas e contribuições */}
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                  <div className="lg:col-span-2">
-                    <WarLeadershipAlert standings={standings} />
-                  </div>
-                  <WarLiveFeed warId={war.id} className="lg:col-span-2" />
+                              <Progress
+                                aria-label="Progresso relativo do setor"
+                                value={relative}
+                                className="mt-3 h-2"
+                              />
+                            </motion.div>
+                          );
+                        })
+                      )}
+                    </CardContent>
+                  </Card>
 
                   <Card>
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-base">Como pontuar</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-2">
-                      {!metrics || metrics.length === 0 ? (
-                        <p className="text-sm text-muted-foreground">
-                          Nenhuma métrica configurada para esta guerra.
-                        </p>
-                      ) : (
-                        metrics.map((metric) => (
-                          <div
-                            key={metric.id}
-                            className="flex items-center justify-between rounded-lg border border-border/60 px-3 py-2"
+                    <CardContent className="space-y-3">
+                      {isAdmin ? (
+                        <div className="flex flex-wrap gap-2 border-t border-border/60 pt-3">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="min-h-[44px]"
+                            disabled={syncMutation.isPending}
+                            onClick={() => handleSync(war.id)}
                           >
-                            <span className="text-sm">{metric.label}</span>
-                            <Badge variant="secondary">
-                              {metric.weight.toLocaleString("pt-BR")} pts
-                            </Badge>
-                          </div>
-                        ))
-                      )}
-                      {war.per_user_cap > 0 ? (
-                        <p className="pt-1 text-xs text-muted-foreground">
-                          Teto de {war.per_user_cap} pontos por pessoa — o
-                          placar premia o time, não o indivíduo.
-                        </p>
+                            <Users className="mr-2 h-4 w-4" />
+                            Sincronizar efetivo
+                          </Button>
+                          {war.status === "draft" ? (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="min-h-[44px]"
+                              disabled={statusMutation.isPending}
+                              onClick={() => handleStatus(war.id, "running")}
+                            >
+                              <PlayCircle className="mr-2 h-4 w-4" />
+                              Iniciar guerra
+                            </Button>
+                          ) : null}
+                          {war.status === "draft" ||
+                          war.status === "running" ? (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="min-h-[44px]"
+                              disabled={statusMutation.isPending}
+                              onClick={() => handleStatus(war.id, "cancelled")}
+                            >
+                              <Ban className="mr-2 h-4 w-4" />
+                              Cancelar
+                            </Button>
+                          ) : null}
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="min-h-[44px]"
+                            disabled={
+                              settleMutation.isPending ||
+                              !!war.settled_at ||
+                              war.status !== "running"
+                            }
+                            onClick={() => handleSettle(war.id)}
+                          >
+                            <Sparkles className="mr-2 h-4 w-4" />
+                            {war.settled_at
+                              ? "Prêmios já creditados"
+                              : "Encerrar e premiar"}
+                          </Button>
+                        </div>
                       ) : null}
                     </CardContent>
                   </Card>
 
-                  <Card>
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-base">
-                        Sua contribuição
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-2">
-                      {!myContributions || myContributions.length === 0 ? (
-                        <p className="text-sm text-muted-foreground">
-                          Você ainda não pontuou nesta guerra. Complete tarefas
-                          e missões para somar pelo seu departamento.
-                        </p>
-                      ) : (
-                        myContributions.map((item) => (
-                          <div
-                            key={item.id}
-                            className="flex items-center justify-between rounded-lg border border-border/60 px-3 py-2 text-sm"
-                          >
-                            <span className="text-muted-foreground">
-                              {item.metric_key}
-                            </span>
-                            <span className="font-medium">
-                              +{item.amount.toLocaleString("pt-BR")}
-                            </span>
-                          </div>
-                        ))
-                      )}
-                    </CardContent>
-                  </Card>
-                </div>
-              </>
-            )}
-          </div>
-        )}
-      </SectionErrorBoundary>
+                  {/* Métricas e contribuições */}
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                    <div className="lg:col-span-2">
+                      <WarLeadershipAlert standings={standings} />
+                    </div>
+                    <WarLiveFeed warId={war.id} className="lg:col-span-2" />
+
+                    <Card>
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-base">
+                          Como pontuar
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        {!metrics || metrics.length === 0 ? (
+                          <p className="text-sm text-muted-foreground">
+                            Nenhuma métrica configurada para esta guerra.
+                          </p>
+                        ) : (
+                          metrics.map((metric) => (
+                            <div
+                              key={metric.id}
+                              className="flex items-center justify-between rounded-lg border border-border/60 px-3 py-2"
+                            >
+                              <span className="text-sm">{metric.label}</span>
+                              <Badge variant="secondary">
+                                {metric.weight.toLocaleString("pt-BR")} pts
+                              </Badge>
+                            </div>
+                          ))
+                        )}
+                        {war.per_user_cap > 0 ? (
+                          <p className="pt-1 text-xs text-muted-foreground">
+                            Teto de {war.per_user_cap} pontos por pessoa — o
+                            placar premia o time, não o indivíduo.
+                          </p>
+                        ) : null}
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-base">
+                          Sua contribuição
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        {!myContributions || myContributions.length === 0 ? (
+                          <p className="text-sm text-muted-foreground">
+                            Você ainda não pontuou nesta guerra. Complete
+                            tarefas e missões para somar pelo seu departamento.
+                          </p>
+                        ) : (
+                          myContributions.map((item) => (
+                            <div
+                              key={item.id}
+                              className="flex items-center justify-between rounded-lg border border-border/60 px-3 py-2 text-sm"
+                            >
+                              <span className="text-muted-foreground">
+                                {item.metric_key}
+                              </span>
+                              <span className="font-medium">
+                                +{item.amount.toLocaleString("pt-BR")}
+                              </span>
+                            </div>
+                          ))
+                        )}
+                      </CardContent>
+                    </Card>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+        </SectionErrorBoundary>
+      </PageContainer>
     </PageShell>
   );
 }

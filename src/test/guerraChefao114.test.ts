@@ -24,7 +24,7 @@ describe("E114 — guerra e chefão no topo", () => {
   });
 
   it("os números das métricas usam o token de bloco", () => {
-    expect(guerra).toContain("text-bloco tabular-nums");
+    expect(guerra).toContain("text-bloco font-semibold tabular-nums");
     expect(chefe).toContain("text-bloco font-semibold tabular-nums");
   });
 
@@ -36,7 +36,7 @@ describe("E114 — guerra e chefão no topo", () => {
   });
 
   it("encerrar a guerra é uma ação secundária", () => {
-    const trecho = guerra.slice(Math.max(0, guerra.indexOf("Encerrar e premiar") - 400));
+    const trecho = guerra.slice(Math.max(0, guerra.indexOf("Encerrar e premiar") - 900));
     expect(trecho).toContain('variant="outline"');
   });
 
