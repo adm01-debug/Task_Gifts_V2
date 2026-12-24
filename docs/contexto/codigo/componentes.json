@@ -3428,7 +3428,7 @@
     "FlashSalesBanner"
    ],
    "export_default": null,
-   "linhas": 247,
+   "linhas": 272,
    "dominio": "components",
    "hooks_locais": [
     "useActivePromotions"
