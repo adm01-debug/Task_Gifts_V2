@@ -62,7 +62,7 @@ export function GoalsWidget() {
 
   if (isLoading) {
     return (
-      <Card className="bg-card/40 backdrop-blur-xl border-white/5 overflow-hidden shadow-2xl rounded-3xl relative">
+      <Card className="bg-card/40 backdrop-blur-xl border-white/5 overflow-hidden shadow-lg rounded-[2.5rem] relative">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent animate-pulse pointer-events-none" />
         <CardHeader className="flex-row items-center justify-between p-6 bg-white/5 relative z-10 border-b border-white/5">
           <div className="flex items-center gap-4">
