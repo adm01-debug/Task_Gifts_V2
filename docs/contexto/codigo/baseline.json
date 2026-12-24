@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "06ed747258af59eadb6a521f52ea4d517789ef55",
+  "commit": "c11b282b6cc7f8f29ac93cbbfeb75aac9fedcc3c",
   "branch": "main",
-  "data_commit": "2026-12-24T15:48:15-03:00",
+  "data_commit": "2026-12-24T16:17:18-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c11b282",
+    "data": "2026-12-24",
+    "assunto": "fix(design): numeros e enfeites da coluna direita da home ficam menores (#1066)"
+   },
    {
     "sha": "06ed747",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "5035441",
     "data": "2026-12-24",
     "assunto": "feat(design): E076 - camadas de sobreposicao com nome (#1036)"
-   },
-   {
-    "sha": "45a8759",
-    "data": "2026-12-24",
-    "assunto": "fix(design): espacamento entre letras contido em 0.05em (PLANO-150 E080) (#1041)"
    }
   ],
-  "arquivos_mudados_7d": 354,
+  "arquivos_mudados_7d": 356,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 152
+    "mudancas": 153
    },
    {
     "pasta": "src/components/admin",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2454,
-  "arquivos_codigo": 1864,
-  "linhas_codigo": 327571,
+  "arquivos_total": 2455,
+  "arquivos_codigo": 1865,
+  "linhas_codigo": 327609,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 651,
+  "testes": 652,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90477
+   "linhas": 90475
   },
   "src/constants": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 621,
-   "linhas": 76335
+   "arquivos": 622,
+   "linhas": 76375
   },
   "src/types": {
    "arquivos": 2,
