@@ -230,33 +230,38 @@ export default function DepartmentWarPage() {
                     ) : null}
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                       <div className="rounded-lg border border-border/60 bg-card/50 p-3">
                         <p className="flex items-center gap-1 text-xs text-muted-foreground">
                           <Building2 className="h-3.5 w-3.5" /> Departamentos
                         </p>
-                        <p className="text-xl font-semibold">{standings.length}</p>
+                        <p className="text-bloco font-semibold tabular-nums">
+                          {standings.length.toLocaleString("pt-BR")}
+                        </p>
                       </div>
                       <div className="rounded-lg border border-border/60 bg-card/50 p-3">
                         <p className="flex items-center gap-1 text-xs text-muted-foreground">
                           <Users className="h-3.5 w-3.5" /> Participantes ativos
                         </p>
-                        <p className="text-xl font-semibold">{totalContributors}</p>
+                        <p className="text-bloco font-semibold tabular-nums">
+                          {totalContributors.toLocaleString("pt-BR")}
+                        </p>
                       </div>
                       <div className="rounded-lg border border-border/60 bg-card/50 p-3">
                         <p className="flex items-center gap-1 text-xs text-muted-foreground">
                           <Coins className="h-3.5 w-3.5" /> Prêmio total
                         </p>
-                        <p className="text-xl font-semibold">
-                          {war.coins_pool} moedas · {war.xp_pool} XP
+                        <p className="text-bloco font-semibold tabular-nums">
+                          {war.coins_pool.toLocaleString("pt-BR")} moedas ·{" "}
+                          {war.xp_pool.toLocaleString("pt-BR")} XP
                         </p>
                       </div>
                       <div className="rounded-lg border border-border/60 bg-card/50 p-3">
                         <p className="flex items-center gap-1 text-xs text-muted-foreground">
                           <Gauge className="h-3.5 w-3.5" /> Fator de equilíbrio
                         </p>
-                        <p className="text-xl font-semibold">
-                          {war.fairness_alpha.toFixed(2)}
+                        <p className="text-bloco font-semibold tabular-nums">
+                          {war.fairness_alpha.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                         </p>
                       </div>
                     </div>
