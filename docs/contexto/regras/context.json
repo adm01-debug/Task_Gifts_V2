@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "36069236164753d15bc94a9dcdd7f6e0776fe3a2",
+  "sha": "6b395dd1752ab0dfd03a635d406ff0803668e484",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 06:18 UTC",
+  "generated_at": "2026-12-24 06:57 UTC",
   "files_total": 2448,
   "code_files": 2288,
   "code_lines": 387979
@@ -214321,10 +214321,21 @@
   }
  },
  "git": {
-  "sha": "36069236164753d15bc94a9dcdd7f6e0776fe3a2",
+  "sha": "6b395dd1752ab0dfd03a635d406ff0803668e484",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6b395dd",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): E053 seletores de periodo largos o bastante para nao cortar o valor (#1013)",
+    "files": [
+     "src/components/analytics/FlowFunnelCard.tsx",
+     "src/pages/BIDashboard.tsx",
+     "src/pages/EngagementReports.tsx"
+    ]
+   },
    {
     "sha": "3606923",
     "date": "2026-12-24",
@@ -214624,15 +214635,6 @@
     "files": [
      "src/components/luckywheel/LuckyWheel.tsx"
     ]
-   },
-   {
-    "sha": "aacae0b",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(design): E032 escreve \"Raspe aqui\" na superficie da raspadinha (#995)",
-    "files": [
-     "src/components/scratchcard/ScratchSurface.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -214651,6 +214653,18 @@
    [
     "src/pages/ClimateSurveyAdmin.tsx",
     2
+   ],
+   [
+    "src/components/analytics/FlowFunnelCard.tsx",
+    1
+   ],
+   [
+    "src/pages/BIDashboard.tsx",
+    1
+   ],
+   [
+    "src/pages/EngagementReports.tsx",
+    1
    ],
    [
     "src/lib/utils.ts",
@@ -214702,18 +214716,6 @@
    ],
    [
     "src/pages/MissoesDepartamentoAdmin.tsx",
-    1
-   ],
-   [
-    "src/components/shop-admin/PromotionsManager.tsx",
-    1
-   ],
-   [
-    "src/components/shop-admin/RewardsManager.tsx",
-    1
-   ],
-   [
-    "src/components/engagement/diagnostics/PillarHeatmap.tsx",
     1
    ]
   ]

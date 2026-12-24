@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "36069236164753d15bc94a9dcdd7f6e0776fe3a2",
+  "commit": "6b395dd1752ab0dfd03a635d406ff0803668e484",
   "branch": "main",
-  "data_commit": "2026-12-24T03:14:57-03:00",
+  "data_commit": "2026-12-24T03:18:08-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6b395dd",
+    "data": "2026-12-24",
+    "assunto": "fix(design): E053 seletores de periodo largos o bastante para nao cortar o valor (#1013)"
+   },
    {
     "sha": "3606923",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "82ab530",
     "data": "2026-12-23",
     "assunto": "fix(design): E037 premios das casas do tabuleiro dentro da casa (#1000)"
-   },
-   {
-    "sha": "33b70b1",
-    "data": "2026-12-23",
-    "assunto": "fix(design): E036 detalhe do evento sem selo sobre o texto no celular (#999)"
    }
   ],
-  "arquivos_mudados_7d": 176,
+  "arquivos_mudados_7d": 179,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
