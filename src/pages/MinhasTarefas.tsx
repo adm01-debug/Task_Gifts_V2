@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, ListTodo, TrendingUp } from "lucide-react";
+import { CheckCircle2, Clock, ListChecks, ListTodo } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,6 +11,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { PageContainer } from "@/components/navigation/PageContainer";
 import { PageShell } from "@/components/navigation";
 import {
   useCompleteTaskScore,
@@ -53,11 +54,15 @@ function CartaoDaTarefa({ tarefa }: { tarefa: TaskScore }) {
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 space-y-1">
             <CardTitle className="text-base">{tarefa.title}</CardTitle>
-            <CardDescription className="flex flex-wrap items-center gap-1">
-              <Clock className="h-3 w-3" aria-hidden />
-              {formatarPrazo(tarefa.deadline_at)}
-              {atraso ? ` · ${atraso}` : ""}
-              {tarefa.rework_count > 0 ? ` · ${tarefa.rework_count} devolução(ões)` : ""}
+            <CardDescription className="flex items-start gap-1">
+              <Clock className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
+              <span className="min-w-0">
+                {formatarPrazo(tarefa.deadline_at)}
+                {atraso ? ` · ${atraso}` : ""}
+                {tarefa.rework_count > 0
+                  ? ` · ${tarefa.rework_count} ${tarefa.rework_count === 1 ? "devolução" : "devoluções"}`
+                  : ""}
+              </span>
             </CardDescription>
           </div>
           <Badge variant={aparencia.variante}>{aparencia.rotulo}</Badge>
@@ -65,9 +70,15 @@ function CartaoDaTarefa({ tarefa }: { tarefa: TaskScore }) {
       </CardHeader>
       <CardContent className="flex items-center justify-between gap-3">
         <span className="text-xs text-muted-foreground">
-          {tarefa.xp_earned > 0 ? `+${tarefa.xp_earned} XP` : ""}
-          {tarefa.xp_penalty > 0 ? ` -${tarefa.xp_penalty} XP` : ""}
-          {tarefa.status !== "pending" && tarefa.coins_earned > 0 ? ` · +${tarefa.coins_earned} moedas` : ""}
+          {[
+            tarefa.xp_earned > 0 ? `+${tarefa.xp_earned.toLocaleString("pt-BR")} XP` : null,
+            tarefa.xp_penalty > 0 ? `-${tarefa.xp_penalty.toLocaleString("pt-BR")} XP` : null,
+            tarefa.status !== "pending" && tarefa.coins_earned > 0
+              ? `+${tarefa.coins_earned.toLocaleString("pt-BR")} moedas`
+              : null,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </span>
         {pendente ? (
           <DropdownMenu>
@@ -105,7 +116,10 @@ function SecaoPenalidades({ userId }: { userId?: string }) {
             <div key={penalidade.id} className="flex items-center justify-between gap-3 px-4 py-3">
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{penalidade.reason ?? penalidade.penalty_type}</p>
-                <p className="text-xs text-muted-foreground">
+                <p
+                  className="text-xs text-muted-foreground"
+                  title={new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeStyle: "short" }).format(new Date(penalidade.created_at))}
+                >
                   {new Intl.DateTimeFormat("pt-BR", { dateStyle: "short" }).format(new Date(penalidade.created_at))}
                   {penalidade.penalty_type ? ` · ${penalidade.penalty_type}` : ""}
                 </p>
@@ -126,10 +140,10 @@ function SecaoPenalidades({ userId }: { userId?: string }) {
 function Resumo({ rotulo, valor, detalhe }: { rotulo: string; valor: string; detalhe?: string }) {
   return (
     <Card>
-      <CardContent className="space-y-1 p-4">
-        <p className="text-xs uppercase tracking-wide text-muted-foreground">{rotulo}</p>
-        <p className="text-2xl font-semibold">{valor}</p>
-        {detalhe ? <p className="text-xs text-muted-foreground">{detalhe}</p> : null}
+      <CardContent className="space-y-0.5 p-3">
+        <p className="text-caption uppercase tracking-wide text-muted-foreground">{rotulo}</p>
+        <p className="text-xl font-semibold tabular-nums">{valor}</p>
+        {detalhe ? <p className="text-caption leading-tight text-muted-foreground">{detalhe}</p> : null}
       </CardContent>
     </Card>
   );
@@ -147,7 +161,7 @@ export default function MinhasTarefas() {
 
   const conteudo = isLoading ? (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[1, 2, 3, 4].map((i) => (
           <Skeleton key={i} className="h-24 rounded-xl" />
         ))}
@@ -177,7 +191,7 @@ export default function MinhasTarefas() {
     </Card>
   ) : (
     <div className="space-y-6">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Resumo rotulo="Pendentes" valor={String(resumo?.pending ?? pendentes.length)} detalhe="aguardando entrega" />
         <Resumo rotulo="No prazo" valor={String(resumo?.on_time ?? 0)} detalhe="entregues em dia" />
         <Resumo
@@ -224,9 +238,9 @@ export default function MinhasTarefas() {
     <PageShell
       title="Minhas tarefas"
       subtitle="Tarefas do seu cargo com prazo, entrega e pontuação"
-      icon={<TrendingUp className="h-6 w-6" />}
+      icon={<ListChecks className="h-6 w-6" />}
     >
-      {conteudo}
+      <PageContainer largura="padrao">{conteudo}</PageContainer>
     </PageShell>
   );
 }
