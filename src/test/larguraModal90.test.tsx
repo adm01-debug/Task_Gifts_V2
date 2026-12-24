@@ -9,22 +9,16 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
  * lg = 768px (max-w-3xl). Quem nao pede nada recebe md.
  */
 
-function larguraAtual(ui: React.ReactElement): string {
-  render(ui);
-  const conteudo = document.querySelector('[role="dialog"]');
-  expect(conteudo).not.toBeNull();
-  return (conteudo as HTMLElement).className;
-}
-
 describe("E090 largura de modal", () => {
   it("sem size o modal abre no tamanho de formulario", () => {
-    const classes = larguraAtual(
+    render(
       <Dialog open>
         <DialogContent>
           <DialogTitle>Sem largura declarada</DialogTitle>
         </DialogContent>
       </Dialog>,
     );
+    const classes = (document.querySelector('[role="dialog"]') as HTMLElement).className;
     expect(classes).toContain("max-w-lg");
     expect(classes).not.toContain("max-w-md");
     expect(classes).not.toContain("max-w-2xl");
@@ -32,16 +26,15 @@ describe("E090 largura de modal", () => {
 
   it("cada tamanho tem a sua largura", () => {
     const medida = (size: "sm" | "md" | "lg") => {
-      const hospede = document.createElement("div");
-      document.body.appendChild(hospede);
-      const classes = larguraAtual(
+      const { unmount } = render(
         <Dialog open>
           <DialogContent size={size}>
             <DialogTitle>{size}</DialogTitle>
           </DialogContent>
         </Dialog>,
       );
-      hospede.remove();
+      const classes = (document.querySelector('[role="dialog"]') as HTMLElement).className;
+      unmount();
       return classes;
     };
 
