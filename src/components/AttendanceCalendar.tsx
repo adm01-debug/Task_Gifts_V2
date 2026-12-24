@@ -290,7 +290,7 @@ export const AttendanceCalendar = ({ records }: AttendanceCalendarProps) => {
             }
           </Badge>
           {monthStats.punctual > 0 && (
-            <Badge className="bg-success/20 text-success border-success/40 text-xs">
+            <Badge variant="success" className="text-xs">
               {monthStats.punctual} dias pontuais
             </Badge>
           )}

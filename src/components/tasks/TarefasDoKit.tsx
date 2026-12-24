@@ -5,12 +5,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import type { ExternalTask } from "@/services/externalTaskService";
 import { useConcluirTarefaExterna } from "@/hooks/useExternalTasks";
 
-const APARENCIA: Record<string, { rotulo: string; classe: string }> = {
-  pending: { rotulo: "Pendente", classe: "bg-muted text-muted-foreground" },
-  done: { rotulo: "Entregue", classe: "bg-success/10 text-success" },
-  on_time: { rotulo: "No prazo", classe: "bg-success/10 text-success" },
-  late: { rotulo: "Com atraso", classe: "bg-warning/10 text-warning-strong" },
-  cancelled: { rotulo: "Cancelada", classe: "bg-destructive/10 text-destructive" },
+type AparenciaDeSelo = { rotulo: string; variante: "success" | "warning" | "danger" | "neutral" };
+
+const APARENCIA: Record<string, AparenciaDeSelo> = {
+  pending: { rotulo: "Pendente", variante: "neutral" },
+  done: { rotulo: "Entregue", variante: "success" },
+  on_time: { rotulo: "No prazo", variante: "success" },
+  late: { rotulo: "Com atraso", variante: "warning" },
+  cancelled: { rotulo: "Cancelada", variante: "danger" },
 };
 
 function formatarPrazo(iso: string | null): string {
@@ -37,7 +39,7 @@ export function CartaoDoKit({ tarefa }: { tarefa: ExternalTask }) {
               {tarefa.external_system ? ` · ${tarefa.external_system}` : ""}
             </CardDescription>
           </div>
-          <Badge className={aparencia.classe}>{aparencia.rotulo}</Badge>
+          <Badge variant={aparencia.variante}>{aparencia.rotulo}</Badge>
         </div>
       </CardHeader>
       <CardContent className="flex items-center justify-between gap-3">

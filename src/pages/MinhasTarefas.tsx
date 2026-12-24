@@ -24,12 +24,14 @@ import { useMinhasTarefasDoKit } from "@/hooks/useExternalTasksBloco";
 
 type StatusConclusao = "on_time" | "late";
 
-const STATUS_APARENCIA: Record<string, { rotulo: string; classe: string }> = {
-  pending: { rotulo: "Pendente", classe: "bg-muted text-muted-foreground" },
-  on_time: { rotulo: "No prazo", classe: "bg-success/10 text-success" },
-  late: { rotulo: "Com atraso", classe: "bg-warning/10 text-warning-strong" },
-  rework: { rotulo: "Retrabalho", classe: "bg-warning/10 text-warning-strong" },
-  rejected: { rotulo: "Rejeitada", classe: "bg-destructive/10 text-destructive" },
+type AparenciaDeSelo = { rotulo: string; variante: "success" | "warning" | "danger" | "neutral" };
+
+const STATUS_APARENCIA: Record<string, AparenciaDeSelo> = {
+  pending: { rotulo: "Pendente", variante: "neutral" },
+  on_time: { rotulo: "No prazo", variante: "success" },
+  late: { rotulo: "Com atraso", variante: "warning" },
+  rework: { rotulo: "Retrabalho", variante: "warning" },
+  rejected: { rotulo: "Rejeitada", variante: "danger" },
 };
 
 function formatarPrazo(iso: string | null): string {
@@ -58,7 +60,7 @@ function CartaoDaTarefa({ tarefa }: { tarefa: TaskScore }) {
               {tarefa.rework_count > 0 ? ` · ${tarefa.rework_count} devolução(ões)` : ""}
             </CardDescription>
           </div>
-          <Badge className={aparencia.classe}>{aparencia.rotulo}</Badge>
+          <Badge variant={aparencia.variante}>{aparencia.rotulo}</Badge>
         </div>
       </CardHeader>
       <CardContent className="flex items-center justify-between gap-3">
