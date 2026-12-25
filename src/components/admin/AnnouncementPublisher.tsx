@@ -141,7 +141,6 @@ export function AnnouncementPublisher() {
 
   const handleDelete = (announcement: Announcement) => {
     setExcluirAnuncio(announcement);
-    deleteAnnouncement(announcement.id);
   };
 
   const categoryColors: Record<string, string> = {
