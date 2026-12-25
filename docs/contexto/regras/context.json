@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bce38b1a099affd1335a64866cd2140d1e1282d4",
+  "sha": "18b29e1532cf1e98ae8cca5f8827aba2f62527ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-25 21:46 UTC",
-  "files_total": 2496,
-  "code_files": 2336,
-  "code_lines": 392909
+  "generated_at": "2026-12-25 22:14 UTC",
+  "files_total": 2497,
+  "code_files": 2337,
+  "code_lines": 392950
  },
  "version": "1.3.2",
- "facts_hash": "81dcb0bc6aa62e21",
+ "facts_hash": "48aef90dd6020207",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 971,
+   ".ts": 972,
    ".tsx": 889,
    ".sql": 440,
    ".mjs": 28,
@@ -63457,8 +63457,8 @@
   },
   {
    "module": "src/test",
-   "files": 647,
-   "lines": 78205,
+   "files": 648,
+   "lines": 78246,
    "tables": [
     "enps_responses",
     "kudos",
@@ -114800,6 +114800,34 @@
    {
     "file": "src/test/nivelCatalogo.test.tsx",
     "name": "o catalogo do banco substitui o embutido"
+   },
+   {
+    "file": "src/test/nomeInicio128.test.ts",
+    "name": "Tela inicial chamada de Início (etapa 128)"
+   },
+   {
+    "file": "src/test/nomeInicio128.test.ts",
+    "name": "o manifesto da rota raiz usa Início"
+   },
+   {
+    "file": "src/test/nomeInicio128.test.ts",
+    "name": "o título de SEO da raiz é Início"
+   },
+   {
+    "file": "src/test/nomeInicio128.test.ts",
+    "name": "Index usa Início no título da página e no h1 acessível"
+   },
+   {
+    "file": "src/test/nomeInicio128.test.ts",
+    "name": "os botões de voltar dizem Ir para o início"
+   },
+   {
+    "file": "src/test/nomeInicio128.test.ts",
+    "name": "o tour fala da tela inicial, sem Dashboard"
+   },
+   {
+    "file": "src/test/nomeInicio128.test.ts",
+    "name": "o cabeçalho do topo escreve Início"
    },
    {
     "file": "src/test/notFoundUtilA11.test.tsx",
@@ -202467,6 +202495,20 @@
     "o catalogo do banco substitui o embutido"
    ]
   },
+  "src/test/nomeInicio128.test.ts": {
+   "path": "src/test/nomeInicio128.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "Tela inicial chamada de Início (etapa 128)",
+    "o manifesto da rota raiz usa Início",
+    "o título de SEO da raiz é Início",
+    "Index usa Início no título da página e no h1 acessível",
+    "os botões de voltar dizem Ir para o início",
+    "o tour fala da tela inicial, sem Dashboard",
+    "o cabeçalho do topo escreve Início"
+   ]
+  },
   "src/test/notFoundUtilA11.test.tsx": {
    "path": "src/test/notFoundUtilA11.test.tsx",
    "lines": 43,
@@ -216166,10 +216208,35 @@
   }
  },
  "git": {
-  "sha": "bce38b1a099affd1335a64866cd2140d1e1282d4",
+  "sha": "18b29e1532cf1e98ae8cca5f8827aba2f62527ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "18b29e1",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix: a tela inicial se chama Início no menu, na trilha e nos botoes de voltar (etapa 128) (#1092)",
+    "files": [
+     "src/components/IpAccessGuard.tsx",
+     "src/components/dashboard/DashboardHeader.tsx",
+     "src/components/onboarding/tours/dashboardTour.ts",
+     "src/components/rbac/ProtectedRoute.tsx",
+     "src/components/ui/button.tsx",
+     "src/hooks/useSEO.ts",
+     "src/lib/routes.ts",
+     "src/pages/Index.tsx",
+     "src/pages/NotFound.tsx",
+     "src/test/acessoNegadoRecuperacao.test.tsx",
+     "src/test/botaoFeedbackNeutro.test.tsx",
+     "src/test/i18nMenu165.test.tsx",
+     "src/test/navegacaoAtiva.test.ts",
+     "src/test/nomeInicio128.test.ts",
+     "src/test/notFoundVoltaSegura.test.tsx",
+     "src/test/pagina404Recuperacao.test.tsx",
+     "src/test/telasDiarias177.test.tsx"
+    ]
+   },
    {
     "sha": "bce38b1",
     "date": "2026-12-25",
@@ -216552,17 +216619,6 @@
      "src/components/FlashSalesBanner.tsx",
      "src/test/ofertasGrade101.test.ts"
     ]
-   },
-   {
-    "sha": "18f000c",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): faixa de saldo e controles do topo da loja encolhem (#1062)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/pages/Shop.tsx",
-     "src/test/lojaTopo100.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -216631,19 +216687,19 @@
     2
    ],
    [
-    ".impeccable/hook.cache.json",
-    2
-   ],
-   [
     "src/test/cabecalhoMobile.test.ts",
     2
    ],
    [
-    "src/components/mobile/MobileBottomNav.tsx",
+    "src/components/IpAccessGuard.tsx",
     1
    ],
    [
-    "src/index.css",
+    "src/components/dashboard/DashboardHeader.tsx",
+    1
+   ],
+   [
+    "src/components/onboarding/tours/dashboardTour.ts",
     1
    ]
   ]

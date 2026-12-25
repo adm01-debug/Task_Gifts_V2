@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bce38b1a09` · branch `main` · 2026-12-25 21:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18b29e1532` · branch `main` · 2026-12-25 22:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4207,7 +4207,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6385 testes em 660 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6392 testes em 661 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4484,6 +4484,7 @@ _nenhum item encontrado_
 | `src/test/moduleViewerVoltar.test.tsx` | 7 | ModuleViewer - Voltar a trilha · o botao de fechar tem nome acessivel e atalho Esc declarado · concluir mostra a tela final com Proximo e nao fecha sozinho · sem proximo modulo a tela final so oferece voltar a trilha … |
 | `src/test/muralComunicados112.test.ts` | 7 | E112 · mural de comunicados usa a tela toda · a lista da pagina nao fica presa em 400 px nem dentro de ScrollArea · a home mantem a altura fixa de 400 px pelo modo compacto · so o modo compacto corta o texto em duas linhas … |
 | `src/test/navegacaoAtiva.test.ts` | 7 | navegacaoAtiva · casa por segmento, sem confundir prefixo de palavra · ignora query, hash e barra final · so o item de caminho mais longo fica ativo … |
+| `src/test/nomeInicio128.test.ts` | 7 | Tela inicial chamada de Início (etapa 128) · o manifesto da rota raiz usa Início · o título de SEO da raiz é Início · Index usa Início no título da página e no h1 acessível … |
 | `src/test/notificacoesAgrupadas175.test.tsx` | 7 | agrupamento de notificações (etapa 175) · separa Hoje, Ontem, Esta semana e Mais antigas · colapsa itens seguidos do mesmo tipo e título · painel e lista de notificações (etapa 175) … |
 | `src/test/pendingTwoFactor.test.ts` | 7 | login aguardando segundo fator · começa limpo · segura o redirecionamento desde ANTES de saber se há 2FA · sem 2FA, limpar libera o redirecionamento … |
 | `src/test/postmortemActionsService.test.ts` | 7 | postmortemActionsService · create aplica título e prioridade padrão · create permite sobrescrever os padrões · create propaga erro … |
@@ -4510,8 +4511,7 @@ _nenhum item encontrado_
 | `src/test/bundleHomeAdiada124.test.ts` | 6 | Chunk de entrada não puxa o dashboard (etapa 124) · a home é carregada sob demanda, com o mesmo loader das outras rotas · o login continua estático: é a primeira tela de quem não tem sessão · Heatmap só consulta quando aparece na tela (etapa 126, fase 1) … |
 | `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
 | `src/test/celebracoesTopo105.test.ts` | 6 | E105 — celebrações não empurram o resto da home · só duas celebrações aparecem fechadas, com botão para ver o resto · a faixa colorida dá lugar a um cartão neutro · nenhum texto branco sobra no componente … |
-| `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
-| … +360 linhas — lista completa em `context.json` | | |
+| … +361 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
