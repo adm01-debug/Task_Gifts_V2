@@ -164,7 +164,7 @@
     "ActivityComments"
    ],
    "export_default": null,
-   "linhas": 215,
+   "linhas": 218,
    "dominio": "components",
    "hooks_locais": [
     "useActivityComments",
@@ -849,7 +849,7 @@
     "PenaltyRulesManager"
    ],
    "export_default": null,
-   "linhas": 348,
+   "linhas": 349,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCreatePenaltyRule",
@@ -1174,7 +1174,7 @@
     "AICoachDialog"
    ],
    "export_default": null,
-   "linhas": 522,
+   "linhas": 523,
    "dominio": "components",
    "hooks_locais": [
     "useAICoach",
@@ -1282,7 +1282,7 @@
     "AnnouncementsBoard"
    ],
    "export_default": null,
-   "linhas": 242,
+   "linhas": 254,
    "dominio": "components",
    "hooks_locais": [
     "useAnnouncements"
@@ -3311,7 +3311,7 @@
     "ENPSSurveyWidget"
    ],
    "export_default": null,
-   "linhas": 253,
+   "linhas": 254,
    "dominio": "components",
    "hooks_locais": [
     "useActiveSurveyForUser",
@@ -3545,7 +3545,7 @@
     "GoalsWidget"
    ],
    "export_default": null,
-   "linhas": 270,
+   "linhas": 289,
    "dominio": "components",
    "hooks_locais": [
     "useGoals"
@@ -3692,7 +3692,7 @@
     "ModuleViewer"
    ],
    "export_default": "ModuleViewer",
-   "linhas": 1018,
+   "linhas": 1019,
    "dominio": "components/lms",
    "hooks_locais": [
     "useAuth"
@@ -4291,7 +4291,7 @@
     "MoodTrackerWidget"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 132,
    "dominio": "components",
    "hooks_locais": [
     "useMoodTracker"
@@ -4624,7 +4624,7 @@
     "OfflineIndicator"
    ],
    "export_default": null,
-   "linhas": 103,
+   "linhas": 104,
    "dominio": "components",
    "hooks_locais": [
     "useOnlineStatus"
@@ -5187,7 +5187,7 @@
     "PulseSurveyWidget"
    ],
    "export_default": null,
-   "linhas": 268,
+   "linhas": 269,
    "dominio": "components",
    "hooks_locais": [
     "useFormTelemetry",
@@ -5350,7 +5350,7 @@
     "QuestStepEditor"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 186,
    "dominio": "components/quest-builder",
    "hooks_locais": [],
    "tabelas": [],
@@ -5924,7 +5924,7 @@
     "SecurityNotificationsToggle"
    ],
    "export_default": null,
-   "linhas": 219,
+   "linhas": 223,
    "dominio": "components/security",
    "hooks_locais": [
     "useSecurityPushNotifications"
@@ -7106,7 +7106,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 105,
+   "usado_por": 107,
    "orfao": false
   },
   {
@@ -9075,7 +9075,7 @@
     "Mentoria"
    ],
    "export_default": "Mentoria",
-   "linhas": 980,
+   "linhas": 981,
    "dominio": "pages",
    "hooks_locais": [
     "useAllMentorshipMissions",
@@ -9305,7 +9305,7 @@
     "Postmortems"
    ],
    "export_default": "Postmortems",
-   "linhas": 1079,
+   "linhas": 1083,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -9495,7 +9495,7 @@
     "SalesCampaignDetail"
    ],
    "export_default": "SalesCampaignDetail",
-   "linhas": 426,
+   "linhas": 427,
    "dominio": "pages",
    "hooks_locais": [
     "useBreadcrumbLabel",
@@ -9859,7 +9859,7 @@
     "WebhookSubscriptionNew"
    ],
    "export_default": "WebhookSubscriptionNew",
-   "linhas": 314,
+   "linhas": 316,
    "dominio": "pages",
    "hooks_locais": [
     "useNavigationGuardContext",

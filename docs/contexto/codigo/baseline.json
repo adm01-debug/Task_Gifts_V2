@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dbbe6910ad5149dbfe32450e1a6cad42fd150095",
+  "commit": "76d76784c9139b4a743411dfde42324eb69167ce",
   "branch": "main",
-  "data_commit": "2026-12-25T18:58:42-03:00",
+  "data_commit": "2026-12-25T19:35:54-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "76d7678",
+    "data": "2026-12-25",
+    "assunto": "fix: abas, botões de ícone, formulários e interruptores com nome acessível (etapas 130 e 131) (#1094)"
+   },
    {
     "sha": "dbbe691",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "a4ebd8c",
     "data": "2026-12-24",
     "assunto": "fix(design): alertas do painel do gestor sem rolagem interna fixa (E108) (#1070)"
-   },
-   {
-    "sha": "6626401",
-    "data": "2026-12-24",
-    "assunto": "fix(design): hierarquia na lista de notificacoes (E107) (#1069)"
    }
   ],
-  "arquivos_mudados_7d": 454,
+  "arquivos_mudados_7d": 463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 111
+    "mudancas": 112
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "src/components/campaigns",
@@ -254,6 +254,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 10
    },
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "src/components/goals/GoalCard.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 9
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2483,
-  "arquivos_codigo": 1892,
-  "linhas_codigo": 331081,
+  "arquivos_total": 2485,
+  "arquivos_codigo": 1894,
+  "linhas_codigo": 331259,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 679,
+  "testes": 681,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90685
+   "linhas": 90735
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29421
+   "linhas": 29429
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 649,
-   "linhas": 78291
+   "arquivos": 651,
+   "linhas": 78411
   },
   "src/types": {
    "arquivos": 2,
@@ -506,11 +506,11 @@
   },
   {
    "arquivo": "src/pages/Postmortems.tsx",
-   "linhas": 1079
+   "linhas": 1083
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",
-   "linhas": 1018
+   "linhas": 1019
   },
   {
    "arquivo": "src/pages/QuestBuilder.tsx",
@@ -518,7 +518,7 @@
   },
   {
    "arquivo": "src/pages/Mentoria.tsx",
-   "linhas": 980
+   "linhas": 981
   },
   {
    "arquivo": "src/i18n/translations.ts",

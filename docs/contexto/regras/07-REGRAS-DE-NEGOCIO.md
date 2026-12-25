@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbbe6910ad` · branch `main` · 2026-12-25 22:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `76d76784c9` · branch `main` · 2026-12-25 22:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2080,6 +2080,7 @@ _nenhum item encontrado_
 
 | Campo | Restrições | Arquivo |
 |---|---|---|
+| `nova-meta-prazo` | type=date | `src/components/GoalsWidget.tsx` |
 | `quiet-hours-start` | disabled=saving \|\| !enabled | `src/components/NotificationQuietHoursCard.tsx` |
 | `quiet-hours-end` | disabled=saving \|\| !enabled | `src/components/NotificationQuietHoursCard.tsx` |
 | `device-nickname` | max, disabled=!device \|\| isSaving | `src/components/PushNotificationToggle.tsx` |
@@ -2352,7 +2353,7 @@ _nenhum item encontrado_
   ```
 - **FeedFilters({ activityType, setActivityType, period, setPeriod, customDateRange, setCustomDateRange, filteredCount, onRefresh, isRef)** — `src/components/social/FeedFilters.tsx`
   ```
-  return ( <Card> <CardHeader className="pb-3"> <CardTitle className="flex items-center gap-2 text-base"> <Filter className="w-4 h-4" /> Filtros </CardTitle> </CardHeader> <CardContent> <div className="flex flex-wrap gap-3"> {onRefresh && ( <Button onClick={onRefresh} variant="outline" size="sm" className="gap-2"> <RefreshCw className={cn("h-4 w-4", isRefreshing && "animate-spin")} /> <span className="hidden sm:inline">Atualizar</span> </Button> )} <div className="flex-1 min-w-[200px]"> <Select va …
+  return ( <Card> <CardHeader className="pb-3"> <CardTitle className="flex items-center gap-2 text-base"> <Filter className="w-4 h-4" /> Filtros </CardTitle> </CardHeader> <CardContent> <div className="flex flex-wrap gap-3"> {onRefresh && ( <Button onClick={onRefresh} variant="outline" size="sm" className="gap-2"> <RefreshCw className={cn("h-4 w-4", isRefreshing && "animate-spin")} aria-hidden /> <span>Atualizar</span> </Button> )} <div className="flex-1 min-w-[200px]"> <Select value={activityType …
   ```
 - **FeedStatsBar({ stats }: FeedStatsBarProps)** — `src/components/social/FeedStatsBar.tsx`
   ```
@@ -4207,7 +4208,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6397 testes em 662 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6410 testes em 664 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4494,6 +4495,7 @@ _nenhum item encontrado_
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
+| `src/test/rotulosFormularios131.test.tsx` | 7 | Rótulo visível nos formulários (etapa 131) · os quatro arquivos do aceite têm Label ou aria-label(ledby) · o formulário de meta não deixa nenhum campo sem nome · o anúncio novo pede título, categoria e conteúdo por rótulo … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
 | `src/test/telasDiarias177.test.tsx` | 7 | Telas diárias renderizam com dados vazios (etapa 177) · Checkins renderiza as seções de check-in mesmo sem dados · Leagues renderiza a página de ligas · Attendance renderiza registro de hoje e recentes … |
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
@@ -4510,8 +4512,7 @@ _nenhum item encontrado_
 | `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
 | `src/test/bundleHomeAdiada124.test.ts` | 6 | Chunk de entrada não puxa o dashboard (etapa 124) · a home é carregada sob demanda, com o mesmo loader das outras rotas · o login continua estático: é a primeira tela de quem não tem sessão · Heatmap só consulta quando aparece na tela (etapa 126, fase 1) … |
 | `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
-| `src/test/celebracoesTopo105.test.ts` | 6 | E105 — celebrações não empurram o resto da home · só duas celebrações aparecem fechadas, com botão para ver o resto · a faixa colorida dá lugar a um cartão neutro · nenhum texto branco sobra no componente … |
-| … +362 linhas — lista completa em `context.json` | | |
+| … +364 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
