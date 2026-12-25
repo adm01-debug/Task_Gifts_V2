@@ -51,9 +51,9 @@ export default function Goals() {
         </div>
         <h3 className="text-lg font-semibold text-foreground mb-2">{emptyMessage}</h3>
         <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider mb-8 max-w-xs">
-          O sistema de diretrizes táticas está vazio. Inicie um novo protocolo de objetivos para monitorar sua evolução.
+          Você ainda não tem metas. Crie a primeira para acompanhar sua evolução.
         </p>
-        <Button onClick={() => setIsDialogOpen(true)} className="h-12 px-8 rounded-xl font-bold uppercase tracking-wide gap-2">          <Plus className="h-4 w-4" /> Iniciar protocolo
+        <Button onClick={() => setIsDialogOpen(true)} className="h-12 px-8 rounded-xl font-bold uppercase tracking-wide gap-2">          <Plus className="h-4 w-4" /> Nova meta
         </Button>
       </div>
     ) : (
@@ -79,20 +79,20 @@ export default function Goals() {
 
   return (
     <PageShell 
-      title="Terminal de diretrizes" 
-      subtitle="Gerencie seus objetivos estratégicos e Key results de elite"
+      title="Metas"
+      subtitle="Acompanhe seus objetivos e resultados-chave"
       icon={<Target className="w-6 h-6 text-primary" />}
       backFallback="/"
     >
-      <PageWrapper pageName="Goals" className="container max-w-7xl px-4 pb-24 mx-auto">
+      <PageWrapper className="container max-w-7xl px-4 pb-24 mx-auto">
         <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
         
         <div className="space-y-6 pt-6">
           {/* Tactical Analytics Dashboard */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { label: "Diretrizes ativas", value: goals.length, icon: Target, color: "text-primary", bg: "bg-primary/10" },
-              { label: "Protocolos concluídos", value: goals.filter((g) => g.status === "completed").length, icon: CheckCircle2, color: "text-success", bg: "bg-success/10" },
+              { label: "Metas ativas", value: goals.length, icon: Target, color: "text-primary", bg: "bg-primary/10" },
+              { label: "Metas concluídas", value: goals.filter((g) => g.status === "completed").length, icon: CheckCircle2, color: "text-success", bg: "bg-success/10" },
               { label: "Em execução", value: goals.filter((g) => g.status === "active").length, icon: Clock, color: "text-warning-strong", bg: "bg-warning/10" },
               { label: "XP potencial", value: goals.reduce((acc, g) => acc + g.xp_reward, 0), icon: Zap, color: "text-blue-500", bg: "bg-blue-500/10" },
             ].map((stat, i) => (
@@ -122,7 +122,7 @@ export default function Goals() {
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
                 <Button data-tour="create-goal-btn" size="sm">
-                  <Plus className="mr-2 h-4 w-4" /> Novo objetivo
+                  <Plus className="mr-2 h-4 w-4" /> Nova meta
                 </Button>
               </DialogTrigger>
               <DialogContent size="md" className="bg-popover border-border rounded-2xl">
@@ -170,9 +170,9 @@ export default function Goals() {
             <div className="flex items-center justify-between border-b border-border pb-4 overflow-x-auto no-scrollbar">
               <TabsList className="bg-transparent h-auto p-0 flex gap-8">
                 {[
-                  { id: "personal", label: "Meus goals", count: goals.length, icon: Shield },
-                  { id: "team", label: "TIME", count: teamGoals.length, icon: LayoutGrid },
-                  { id: "company", label: "EMPRESA", count: companyGoals.length, icon: Zap },
+                  { id: "personal", label: "Minhas metas", count: goals.length, icon: Shield },
+                  { id: "team", label: "Equipe", count: teamGoals.length, icon: LayoutGrid },
+                  { id: "company", label: "Empresa", count: companyGoals.length, icon: Zap },
                 ].map((tab) => (
                   <TabsTrigger 
                     key={tab.id}
