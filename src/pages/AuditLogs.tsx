@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { User, Activity, Clock, FileText, Settings } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { ErrorState } from "@/components/ui/error-state";
 import { useAuditLogsByActionComAtualizacao, useAuditLogsByDateRangeComAtualizacao, useRecentAuditLogsComAtualizacao } from "@/hooks/useAudit";
 import { useProfiles } from "@/hooks/useProfiles";
 import { PageShell } from "@/components/navigation";
@@ -89,8 +90,10 @@ export default function AuditLogs() {
   const auditLogs = (periodoCompleto ? porPeriodo.data : acaoSelecionada ? porAcao.data : recentes.data) ?? [];
   const logsLoading = periodoCompleto ? porPeriodo.isLoading : acaoSelecionada ? porAcao.isLoading : recentes.isLoading;
   const logsAtualizando = periodoCompleto ? porPeriodo.atualizando : acaoSelecionada ? porAcao.atualizando : recentes.atualizando;
-  const logsFalhou = periodoCompleto ? porPeriodo.isError : acaoSelecionada ? porAcao.isError : recentes.isError;
-  const recarregarLogs = periodoCompleto ? porPeriodo.refetch : acaoSelecionada ? porAcao.refetch : recentes.refetch;
+  // Erro de qualquer uma das tres consultas: a tela precisa avisar em vez de
+  // parecer que nao existe registro de auditoria (etapa 124).
+  const logsFalhou = porPeriodo.isError || porAcao.isError || recentes.isError;
+  const recarregarLogs = () => Promise.all([porPeriodo.refetch(), porAcao.refetch(), recentes.refetch()]);
   const { data: profiles = [] } = useProfiles();
 
   const filteredLogs = useMemo(() => {
@@ -197,7 +200,15 @@ export default function AuditLogs() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-          <AuditTable logs={resultado.itens} isLoading={logsLoading} atualizando={logsAtualizando} getUserName={getUserName} isError={logsFalhou} onRetry={() => void recarregarLogs()} />
+          {logsFalhou && (
+            <ErrorState
+              compact
+              title="Não foi possível carregar os logs de auditoria"
+              description="Verifique a conexão e tente de novo."
+              onRetry={() => void recarregarLogs()}
+            />
+          )}
+          <AuditTable logs={resultado.itens} isLoading={logsLoading} atualizando={logsAtualizando} getUserName={getUserName} />
           {!logsLoading && filteredLogs.length > 0 && (
             <div className="mt-4 space-y-2">
               <p className="text-center text-xs text-muted-foreground">
