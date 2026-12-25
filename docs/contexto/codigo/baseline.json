@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ff7541fa24d0c0d8c5c4638ed0b6eceb5af36664",
+  "commit": "74b0a6932fc95f4899719f9adfe4c8611ab1e630",
   "branch": "main",
-  "data_commit": "2026-12-25T13:07:40-03:00",
+  "data_commit": "2026-12-25T13:39:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "74b0a69",
+    "data": "2026-12-25",
+    "assunto": "fix: nao dizer que o giro acabou quando a roleta falha ao carregar (etapa 119) (#1083)"
+   },
    {
     "sha": "ff7541f",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "8061fbf",
     "data": "2026-12-24",
     "assunto": "fix(design): placar da liga ocupa o espaco que ia para enfeites (#1059)"
-   },
-   {
-    "sha": "e84feac",
-    "data": "2026-12-24",
-    "assunto": "fix(design): lista de metas sobe para a primeira tela (#1058)"
    }
   ],
-  "arquivos_mudados_7d": 402,
+  "arquivos_mudados_7d": 404,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -176,11 +176,11 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 25
+    "pasta": "docs/estado/02-componentes.md",
+    "mudancas": 24
    },
    {
-    "pasta": "docs/estado/02-componentes.md",
+    "pasta": "src/components/mobile",
     "mudancas": 24
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2472,
-  "arquivos_codigo": 1881,
-  "linhas_codigo": 329711,
+  "arquivos_total": 2473,
+  "arquivos_codigo": 1882,
+  "linhas_codigo": 329839,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 668,
+  "testes": 669,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28965
+   "linhas": 28989
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 638,
-   "linhas": 77422
+   "arquivos": 639,
+   "linhas": 77526
   },
   "src/types": {
    "arquivos": 2,
@@ -574,7 +574,7 @@
   }
  ],
  "qualidade": {
-  "any": 1477,
+  "any": 1479,
   "console_log": 89,
   "ts_ignore": 0,
   "eslint_disable": 0,

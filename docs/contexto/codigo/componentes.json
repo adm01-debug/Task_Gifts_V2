@@ -7024,7 +7024,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "orfao": false
   },
   {
@@ -8990,7 +8990,7 @@
     "LuckyWheelPage"
    ],
    "export_default": "LuckyWheelPage",
-   "linhas": 185,
+   "linhas": 209,
    "dominio": "pages",
    "hooks_locais": [
     "useHaptics",
