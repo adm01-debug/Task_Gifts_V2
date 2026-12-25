@@ -41,10 +41,11 @@ function misturar(
   return [0, 1, 2].map((i) => cor[i] * alfa + base[i] * (1 - alfa)) as [number, number, number];
 }
 
-// Tokens de src/index.css (:root e .dark): card e muted-foreground, em hsl.
+// Tokens de src/index.css (:root e .dark): card, muted-foreground e o novo
+// --nav-label, que é a cor do rótulo inativo da barra.
 const TEMAS = {
-  claro: { card: hslParaRgb(0, 0, 100), muted: hslParaRgb(225, 22, 40) },
-  escuro: { card: hslParaRgb(228, 30, 10), muted: hslParaRgb(220, 18, 70) },
+  claro: { card: hslParaRgb(0, 0, 100), muted: hslParaRgb(225, 22, 30), legado: hslParaRgb(225, 22, 40) },
+  escuro: { card: hslParaRgb(228, 30, 10), muted: hslParaRgb(220, 18, 78), legado: hslParaRgb(220, 18, 70) },
 };
 
 describe("etapa 127 - contraste dos rótulos da barra inferior", () => {
@@ -59,6 +60,17 @@ describe("etapa 127 - contraste dos rótulos da barra inferior", () => {
     expect(nav).not.toMatch(/opacity:\s*active\s*\?\s*1\s*:\s*0\.\d+/);
   });
 
+  it("o rótulo inativo usa o token --nav-label, não muted-foreground", () => {
+    const nav = fonte("src/components/mobile/MobileBottomNav.tsx");
+    expect(nav).toContain("text-muted-foreground-nav");
+    expect(nav, "rótulo voltou ao muted-foreground (2,59:1 no claro)").not.toMatch(
+      /"text-primary[^"]*"\s*:\s*"text-muted-foreground[^"-]/,
+    );
+    const css = fonte("src/index.css");
+    expect(css).toContain("--nav-label: 225 22% 30%");
+    expect(css).toContain("--nav-label: 220 18% 78%");
+  });
+
   it.each(Object.entries(TEMAS))("o rótulo inativo chega a 4,5:1 no tema %s", (_, tema) => {
     const calculado = contraste(tema.muted, tema.card);
     expect(calculado, `contraste ${calculado.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
@@ -66,7 +78,7 @@ describe("etapa 127 - contraste dos rótulos da barra inferior", () => {
 
   it("sem a correção, o claro ficava abaixo de 4,5:1 (rótulo a 75% sobre card a 70%)", () => {
     const cardSobrePagina = misturar(TEMAS.claro.card, hslParaRgb(40, 20, 97), 0.7);
-    const rotulo = misturar(TEMAS.claro.muted, cardSobrePagina, 0.75);
-    expect(contraste(rotulo, cardSobrePagina)).toBeLessThan(4.5);
+    const rotuloAntigo = misturar(TEMAS.claro.legado, cardSobrePagina, 0.75);
+    expect(contraste(rotuloAntigo, cardSobrePagina)).toBeLessThan(4.5);
   });
 });
