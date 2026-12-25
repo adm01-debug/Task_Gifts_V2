@@ -58,6 +58,7 @@ export function useSocialFeed(limit = 50) {
   return {
     activities: query.data ?? [],
     isLoading: query.isLoading,
+    isError: query.isError,
     error: query.error,
     refetch: query.refetch,
   };

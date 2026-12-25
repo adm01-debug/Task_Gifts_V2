@@ -55,11 +55,12 @@ import {
 } from "@/components/social/FeedFilters";
 import { FeedStatsBar } from "@/components/social/FeedStatsBar";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { ErrorState } from "@/components/ui/error-state";
 
 export default function SocialFeedPage() {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
-  const { activities, isLoading, refetch } = useSocialFeed(100);
+  const { activities, isLoading, isError, refetch } = useSocialFeed(100);
   const [comentariosAbertos, setComentariosAbertos] = useState<string | null>(null);
   const seoData = useSEO();
   
@@ -161,6 +162,13 @@ export default function SocialFeedPage() {
                   </div>
                 ))}
               </div>
+            ) : isError ? (
+              <ErrorState
+                compact
+                title="Não foi possível carregar o feed"
+                description="Verifique a conexão e tente de novo."
+                onRetry={() => void refetch()}
+              />
             ) : filteredActivities.length === 0 ? (
                <EmptyState 
                  icon={SearchX}

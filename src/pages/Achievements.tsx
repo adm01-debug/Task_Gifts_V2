@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAllAchievements, useUserAchievements } from "@/hooks/useAchievements";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { BehavioralBadgesWidget } from "@/components/BehavioralBadgesWidget";
 import { PageWrapper } from "@/components/PageWrapper";
 import { LARGURAS_DA_PAGINA } from "@/lib/larguraDaPagina";
@@ -64,10 +65,11 @@ const categoryConfig: Record<string, { label: string; icon: React.ReactNode }> =
 
 export default function Achievements() {
   const seoConfig = useSEO();
-  const { data: allAchievements, isLoading: loadingAll } = useAllAchievements();
-  const { data: userAchievements, isLoading: loadingUser } = useUserAchievements();
+  const { data: allAchievements, isLoading: loadingAll, isError: erroTodas, refetch: refazerTodas } = useAllAchievements();
+  const { data: userAchievements, isLoading: loadingUser, isError: erroMinhas, refetch: refazerMinhas } = useUserAchievements();
 
   const isLoading = loadingAll || loadingUser;
+  const erroAoCarregar = erroTodas || erroMinhas;
 
   const unlockedIds = new Set(userAchievements?.map((ua) => ua.achievement_id) || []);
   const unlockedCount = unlockedIds.size;
