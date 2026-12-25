@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Check, X, Target, Trophy, TrendingUp, Users, Sparkles, Download } from "lucide-react";
 import { UserPlus } from "lucide-react";
@@ -38,6 +39,8 @@ export default function SalesCampaignDetail() {
     isLoggingProgress,
     bulkEnroll,
     isBulkEnrolling,
+    isError,
+    refetch,
   } = useSalesCampaign(id);
   const { isAdmin, hasRole } = useRBAC();
   const canManageTeams = isAdmin || hasRole("manager");
@@ -53,12 +56,40 @@ export default function SalesCampaignDetail() {
 
   useBreadcrumbLabel(campaign?.name ?? "Campanha");
 
-  if (isLoading || !campaign) {
+  if (isLoading) {
     return (
       <PageContainer className="px-4 py-8 space-y-4">
         <Skeleton className="h-8 w-64" />
         <Skeleton className="h-32" />
         <Skeleton className="h-64" />
+      </PageContainer>
+    );
+  }
+
+  if (isError) {
+    return (
+      <PageContainer className="px-4 py-8">
+        <ErrorState
+          title="Não foi possível carregar a campanha"
+          description="Tente novamente. Se o problema continuar, volte para a lista de campanhas."
+          onRetry={() => void refetch()}
+          homeTo="/campanhas"
+          homeLabel="Ver campanhas"
+        />
+      </PageContainer>
+    );
+  }
+
+  if (!campaign) {
+    return (
+      <PageContainer className="px-4 py-8">
+        <ErrorState
+          variant="not-found"
+          title="Campanha não encontrada"
+          description="O link pode estar errado ou a campanha foi removida."
+          homeTo="/campanhas"
+          homeLabel="Ver campanhas"
+        />
       </PageContainer>
     );
   }
