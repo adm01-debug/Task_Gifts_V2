@@ -710,7 +710,7 @@ export default function WagerQuestionAdminPage() {
         open={perguntaAExcluir !== null}
         onOpenChange={(open) => !open && setPerguntaAExcluir(null)}
         variant="danger"
-        title={`Excluir a pergunta "${perguntaAExcluir?.text ?? ""}"?`}
+        title={`Excluir a pergunta "${perguntaAExcluir?.question ?? ""}"?`}
         description="Ela sai da rodada do dia e as moedas reservadas para ela deixam de ser pagas."
         confirmText="Excluir pergunta"
         cancelText="Manter"

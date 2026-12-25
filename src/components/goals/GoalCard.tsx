@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Target, Plus, TrendingUp, Calendar, CheckCircle2, Clock, AlertCircle, Layers } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +13,7 @@ import { ptBR } from "date-fns/locale";
 import type { Goal, KeyResult } from "@/types/goals";
 import { cn } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 interface GoalCardProps {
   goal: Goal;
@@ -74,6 +76,7 @@ const getPriorityConfig = (priority: string) => {
 };
 
 export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, setNewKeyResult, onAddKeyResult, onUpdateGoal, onDeleteGoal }: GoalCardProps) {
+  const [confirmarCancelamento, setConfirmarCancelamento] = useState(false);
   const status = getStatusConfig(goal.status);
   const priority = getPriorityConfig(goal.priority);
   const isCompleted = goal.status === "completed";
@@ -272,13 +275,27 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             <Button 
               variant="ghost" 
               className="h-12 px-4 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 font-semibold uppercase tracking-wider text-caption transition-all" 
-              onClick={() => onDeleteGoal(goal.id)}
+              onClick={() => setConfirmarCancelamento(true)}
             >
-              Cancelar
+              Excluir meta
             </Button>
           </div>
         </CardContent>
       </Card>
+      <ConfirmDialog
+        open={confirmarCancelamento}
+        onOpenChange={setConfirmarCancelamento}
+        variant="danger"
+        title={`Excluir a meta "${goal.title}"?`}
+        description="O progresso e os resultados-chave dela somem junto para toda a equipe."
+        confirmText="Excluir meta"
+        cancelText="Manter"
+        onConfirm={() => {
+          setConfirmarCancelamento(false);
+          onDeleteGoal(goal.id);
+        }}
+        onCancel={() => setConfirmarCancelamento(false)}
+      />
     </motion.div>
   );
 }
