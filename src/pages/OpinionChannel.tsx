@@ -170,7 +170,7 @@ export default function OpinionChannel() {
       title="Canal de opiniões"
       subtitle="Sugestões, reclamações e elogios com anonimato garantido, prazo de tratativa por urgência e virada direta para plano de ação 5W2H."
       icon={<MessageSquareHeart className="h-6 w-6" />}
-      hideHeader
+      hideHeader={isMobile}
     >
       {isMobile ? (
         <MobilePageLayout
