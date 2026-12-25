@@ -3927,7 +3927,7 @@
     "QuestsList"
    ],
    "export_default": null,
-   "linhas": 166,
+   "linhas": 167,
    "dominio": "components/manager",
    "hooks_locais": [
     "useActivateQuest",
@@ -8910,7 +8910,7 @@
     "Leagues"
    ],
    "export_default": "Leagues",
-   "linhas": 294,
+   "linhas": 295,
    "dominio": "pages",
    "hooks_locais": [
     "useLeagues"
@@ -9075,7 +9075,7 @@
     "Mentoria"
    ],
    "export_default": "Mentoria",
-   "linhas": 979,
+   "linhas": 980,
    "dominio": "pages",
    "hooks_locais": [
     "useAllMentorshipMissions",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c33c2a0ff2d675324dcc3413365dcee0f9d92b57",
+  "sha": "3a93cb41e5e1f3bac28425c2dfc1325aa9b454b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-25 19:45 UTC",
-  "files_total": 2493,
-  "code_files": 2333,
-  "code_lines": 392701
+  "generated_at": "2026-12-25 20:50 UTC",
+  "files_total": 2494,
+  "code_files": 2334,
+  "code_lines": 392787
  },
  "version": "1.3.2",
- "facts_hash": "d719508ded8cca8d",
+ "facts_hash": "1c42be6f0f3ab865",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 969,
-   ".tsx": 888,
+   ".tsx": 889,
    ".sql": 440,
    ".mjs": 28,
    ".py": 5,
@@ -54852,7 +54852,7 @@
      "purchase_shop_reward",
      "registrar_meu_acesso"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -54892,7 +54892,7 @@
      "purchase_shop_reward",
      "registrar_meu_acesso"
     ],
-    "deps_count": 111
+    "deps_count": 112
    },
    {
     "path": "",
@@ -55107,7 +55107,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "",
@@ -55343,7 +55343,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -55786,7 +55786,7 @@
     "rpc_transitive": [
      "add_league_weekly_xp"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -56101,7 +56101,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 115
+    "deps_count": 116
    },
    {
     "path": "",
@@ -56226,7 +56226,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -56351,7 +56351,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -56485,7 +56485,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 143
+    "deps_count": 144
    },
    {
     "path": "",
@@ -56537,7 +56537,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 156
+    "deps_count": 157
    },
    {
     "path": "",
@@ -56626,7 +56626,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 202
+    "deps_count": 203
    },
    {
     "path": "",
@@ -56773,7 +56773,7 @@
      "registrar_meu_acesso",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -56948,7 +56948,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -56990,7 +56990,7 @@
      "review_purchase",
      "settle_duel"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -57291,7 +57291,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 117
+    "deps_count": 118
    },
    {
     "path": "/eventos/:eventId",
@@ -62265,7 +62265,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90685,
+   "lines": 90686,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62505,7 +62505,7 @@
   {
    "module": "src/hooks",
    "files": 162,
-   "lines": 18286,
+   "lines": 18292,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -62880,7 +62880,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29434,
+   "lines": 29436,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63457,8 +63457,8 @@
   },
   {
    "module": "src/test",
-   "files": 644,
-   "lines": 77993,
+   "files": 645,
+   "lines": 78070,
    "tables": [
     "enps_responses",
     "kudos",
@@ -72645,14 +72645,6 @@
     "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
-    "file": "src/hooks/useAvatar.ts",
-    "msg": "Erro ao atualizar avatar"
-   },
-   {
-    "file": "src/hooks/useAvatar.ts",
-    "msg": "Erro ao desbloquear item"
-   },
-   {
     "file": "src/hooks/useBossBattles.ts",
     "msg": "Não foi possível apurar a batalha."
    },
@@ -72749,48 +72741,8 @@
     "msg": "Não foi possível registrar sua resposta"
    },
    {
-    "file": "src/hooks/useDevelopmentPlans.ts",
-    "msg": "Erro ao atualizar: ${error.message}"
-   },
-   {
-    "file": "src/hooks/useDevelopmentPlans.ts",
-    "msg": "Erro ao criar ação: ${error.message}"
-   },
-   {
-    "file": "src/hooks/useDevelopmentPlans.ts",
-    "msg": "Erro ao criar plano: ${error.message}"
-   },
-   {
-    "file": "src/hooks/useDevelopmentPlans.ts",
-    "msg": "Erro ao criar: ${error.message}"
-   },
-   {
-    "file": "src/hooks/useDevelopmentPlans.ts",
-    "msg": "Erro ao remover: ${error.message}"
-   },
-   {
     "file": "src/hooks/useDeviceDetection.ts",
     "msg": "${error.message} (requestId=${requestId})"
-   },
-   {
-    "file": "src/hooks/useENPS.ts",
-    "msg": "Erro ao atualizar: ${error.message}"
-   },
-   {
-    "file": "src/hooks/useENPS.ts",
-    "msg": "Erro ao criar pesquisa: ${error.message}"
-   },
-   {
-    "file": "src/hooks/useENPS.ts",
-    "msg": "Erro ao enviar: ${error.message}"
-   },
-   {
-    "file": "src/hooks/useENPS.ts",
-    "msg": "Erro ao gerar snapshot: ${error.message}"
-   },
-   {
-    "file": "src/hooks/useENPS.ts",
-    "msg": "Erro ao remover: ${error.message}"
    },
    {
     "file": "src/hooks/useFeedback360.ts",
@@ -72885,14 +72837,6 @@
     "msg": "Erro ao registrar humor"
    },
    {
-    "file": "src/hooks/useNineBox.ts",
-    "msg": "Erro ao atualizar: ${error.message}"
-   },
-   {
-    "file": "src/hooks/useNineBox.ts",
-    "msg": "Erro ao criar avaliação: ${error.message}"
-   },
-   {
     "file": "src/hooks/useNotificationTemplates.ts",
     "msg": "Não foi possível alterar o modelo"
    },
@@ -72943,10 +72887,6 @@
    {
     "file": "src/hooks/usePushNotifications.ts",
     "msg": "Seu navegador não suporta notificações"
-   },
-   {
-    "file": "src/hooks/useSalesCampaigns.ts",
-    "msg": "Falha no enrollment"
    },
    {
     "file": "src/hooks/useSeasonalEvents.ts",
@@ -113900,6 +113840,18 @@
    {
     "file": "src/test/mensagensColaboradoresZapp.test.tsx",
     "name": "avisa quando o departamento tem grupo mas ninguém vinculado"
+   },
+   {
+    "file": "src/test/mensagensErro125.test.tsx",
+    "name": "etapa 125 - mensagens de erro orientativas"
+   },
+   {
+    "file": "src/test/mensagensErro125.test.tsx",
+    "name": "traduz erro de permissao e nao mostra o texto cru do banco"
+   },
+   {
+    "file": "src/test/mensagensErro125.test.tsx",
+    "name": "erro desconhecido vira frase generica orientativa"
    },
    {
     "file": "src/test/mensagensPtBr.test.ts",
@@ -170845,7 +170797,7 @@
   },
   "src/components/manager/QuestsList.tsx": {
    "path": "src/components/manager/QuestsList.tsx",
-   "lines": 166,
+   "lines": 167,
    "exports": [
     "function QuestsList"
    ],
@@ -174893,7 +174845,7 @@
   },
   "src/hooks/useAvatar.ts": {
    "path": "src/hooks/useAvatar.ts",
-   "lines": 100,
+   "lines": 101,
    "exports": [
     "const avatarKeys",
     "function useAvatarItems",
@@ -174901,10 +174853,6 @@
     "function useUnlockItem",
     "function usePurchaseItem",
     "function useUpdateAvatarConfig"
-   ],
-   "errors": [
-    "Erro ao atualizar avatar",
-    "Erro ao desbloquear item"
    ],
    "hooks": [
     "useAvatarItems",
@@ -175563,7 +175511,7 @@
   },
   "src/hooks/useDevelopmentPlans.ts": {
    "path": "src/hooks/useDevelopmentPlans.ts",
-   "lines": 187,
+   "lines": 188,
    "exports": [
     "function useDevelopmentPlans",
     "function useDevelopmentPlan",
@@ -175579,13 +175527,6 @@
     "function useCompetenciesForAdmin",
     "function useUpdateCompetency",
     "function useDeleteCompetency"
-   ],
-   "errors": [
-    "Erro ao atualizar: ${error.message}",
-    "Erro ao criar ação: ${error.message}",
-    "Erro ao criar plano: ${error.message}",
-    "Erro ao criar: ${error.message}",
-    "Erro ao remover: ${error.message}"
    ],
    "hooks": [
     "useDevelopmentPlans",
@@ -175728,7 +175669,7 @@
   },
   "src/hooks/useENPS.ts": {
    "path": "src/hooks/useENPS.ts",
-   "lines": 140,
+   "lines": 141,
    "exports": [
     "function useENPSSurveys",
     "function useENPSSurvey",
@@ -175741,13 +175682,6 @@
     "function useSubmitENPSResponse",
     "function useEngagementSnapshots",
     "function useGenerateSnapshot"
-   ],
-   "errors": [
-    "Erro ao atualizar: ${error.message}",
-    "Erro ao criar pesquisa: ${error.message}",
-    "Erro ao enviar: ${error.message}",
-    "Erro ao gerar snapshot: ${error.message}",
-    "Erro ao remover: ${error.message}"
    ],
    "hooks": [
     "useENPSSurveys",
@@ -176470,7 +176404,7 @@
   },
   "src/hooks/useMentorship.ts": {
    "path": "src/hooks/useMentorship.ts",
-   "lines": 231,
+   "lines": 232,
    "exports": [
     "const mentorshipKeys",
     "function useMentorshipMissions",
@@ -176524,7 +176458,7 @@
   },
   "src/hooks/useMissions.ts": {
    "path": "src/hooks/useMissions.ts",
-   "lines": 163,
+   "lines": 164,
    "exports": [
     "const missionKeys",
     "function useDepartmentMissions",
@@ -176660,7 +176594,7 @@
   },
   "src/hooks/useNineBox.ts": {
    "path": "src/hooks/useNineBox.ts",
-   "lines": 70,
+   "lines": 71,
    "exports": [
     "function useNineBoxEvaluations",
     "function useNineBoxDistribution",
@@ -176668,10 +176602,6 @@
     "function useLatestNineBoxEvaluation",
     "function useCreateNineBoxEvaluation",
     "function useUpdateNineBoxEvaluation"
-   ],
-   "errors": [
-    "Erro ao atualizar: ${error.message}",
-    "Erro ao criar avaliação: ${error.message}"
    ],
    "hooks": [
     "useNineBoxEvaluations",
@@ -177477,13 +177407,10 @@
   },
   "src/hooks/useSalesCampaigns.ts": {
    "path": "src/hooks/useSalesCampaigns.ts",
-   "lines": 167,
+   "lines": 166,
    "exports": [
     "function useSalesCampaigns",
     "function useSalesCampaign"
-   ],
-   "errors": [
-    "Falha no enrollment"
    ],
    "hooks": [
     "useSalesCampaigns",
@@ -177655,7 +177582,7 @@
   },
   "src/hooks/useShop.ts": {
    "path": "src/hooks/useShop.ts",
-   "lines": 271,
+   "lines": 272,
    "exports": [
     "const shopKeys",
     "function useShopRewards",
@@ -185389,7 +185316,7 @@
   },
   "src/pages/Leagues.tsx": {
    "path": "src/pages/Leagues.tsx",
-   "lines": 294,
+   "lines": 295,
    "percents": [
     "transition={{ delay: 0.4 + i * 0.1 }}"
    ]
@@ -185554,7 +185481,7 @@
   },
   "src/pages/Mentoria.tsx": {
    "path": "src/pages/Mentoria.tsx",
-   "lines": 979,
+   "lines": 980,
    "exports": [
     "function Mentoria"
    ],
@@ -201848,6 +201775,23 @@
     "avisa quando o departamento tem grupo mas ninguém vinculado"
    ]
   },
+  "src/test/mensagensErro125.test.tsx": {
+   "path": "src/test/mensagensErro125.test.tsx",
+   "lines": 77,
+   "is_test": true,
+   "errors": [
+    "Erro ao criar plano: ${error.message}"
+   ],
+   "rule_comments": [
+    "conhecido (permissao, sessao, conexao) e cai numa frase orientativa."
+   ],
+   "doc": "Etapa 125: mensagem de erro diz o que fazer, nao mostra o texto tecnico. As mutations chamavam `toast.error(`Erro ao criar plano: ${error.message}`)`, vazando string crua do banco. Agora usam `showErrorToast`, que traduz erro conhecido (permissao, sessao, conexao) e cai numa frase orientativa.",
+   "tests": [
+    "etapa 125 - mensagens de erro orientativas",
+    "traduz erro de permissao e nao mostra o texto cru do banco",
+    "erro desconhecido vira frase generica orientativa"
+   ]
+  },
   "src/test/mensagensPtBr.test.ts": {
    "path": "src/test/mensagensPtBr.test.ts",
    "lines": 41,
@@ -216160,10 +216104,30 @@
   }
  },
  "git": {
-  "sha": "c33c2a0ff2d675324dcc3413365dcee0f9d92b57",
+  "sha": "3a93cb41e5e1f3bac28425c2dfc1325aa9b454b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3a93cb4",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix: mensagens de erro dizem o que fazer em vez de mostrar o erro tecnico (etapa 125) (#1089)",
+    "files": [
+     "src/components/manager/QuestsList.tsx",
+     "src/hooks/useAvatar.ts",
+     "src/hooks/useDevelopmentPlans.ts",
+     "src/hooks/useENPS.ts",
+     "src/hooks/useMentorship.ts",
+     "src/hooks/useMissions.ts",
+     "src/hooks/useNineBox.ts",
+     "src/hooks/useSalesCampaigns.ts",
+     "src/hooks/useShop.ts",
+     "src/pages/Leagues.tsx",
+     "src/pages/Mentoria.tsx",
+     "src/test/mensagensErro125.test.tsx"
+    ]
+   },
    {
     "sha": "c33c2a0",
     "date": "2026-12-25",
@@ -216528,18 +216492,6 @@
      "src/pages/LearningTrails.tsx",
      "src/test/trilhasPrimeiraTela98.test.ts"
     ]
-   },
-   {
-    "sha": "8061fbf",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): placar da liga ocupa o espaco que ia para enfeites (#1059)",
-    "files": [
-     "src/components/LeagueCard.tsx",
-     "src/pages/Leagues.tsx",
-     "src/test/cabecalhoMobile.test.ts",
-     "src/test/placarLiga97.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -216548,8 +216500,8 @@
     3
    ],
    [
-    "src/test/cabecalhoMobile.test.ts",
-    3
+    "src/hooks/useSalesCampaigns.ts",
+    2
    ],
    [
     "src/components/audit/AuditTable.tsx",
@@ -216596,31 +216548,31 @@
     2
    ],
    [
-    "src/hooks/useAudit.ts",
+    "src/test/cabecalhoMobile.test.ts",
+    2
+   ],
+   [
+    "src/components/manager/QuestsList.tsx",
     1
    ],
    [
-    "src/pages/ActionPlans.tsx",
+    "src/hooks/useAvatar.ts",
     1
    ],
    [
-    "src/pages/BIDashboard.tsx",
+    "src/hooks/useDevelopmentPlans.ts",
     1
    ],
    [
-    "src/pages/ClimateDiagnostics.tsx",
+    "src/hooks/useENPS.ts",
     1
    ],
    [
-    "src/pages/EngagementReports.tsx",
+    "src/hooks/useMentorship.ts",
     1
    ],
    [
-    "src/pages/ExecutiveDashboard.tsx",
-    1
-   ],
-   [
-    "src/pages/ManagerDashboard.tsx",
+    "src/hooks/useMissions.ts",
     1
    ]
   ]

@@ -2539,6 +2539,7 @@
    "src/components/ui/empty-state.tsx",
    "src/components/ui/sonner.tsx",
    "src/hooks/useQuests.ts",
+   "src/lib/errorMessages.ts",
    "src/services/questsService.ts"
   ],
   "src/components/manager/SuccessionPanel.tsx": [
@@ -4152,6 +4153,7 @@
    "src/services/profilesService.ts"
   ],
   "src/hooks/useAvatar.ts": [
+   "src/lib/errorMessages.ts",
    "src/services/avatarService.ts",
    "src/services/loggingService.ts"
   ],
@@ -4259,6 +4261,7 @@
   ],
   "src/hooks/useDevelopmentPlans.ts": [
    "src/hooks/useAuth.tsx",
+   "src/lib/errorMessages.ts",
    "src/services/developmentPlanService.ts"
   ],
   "src/hooks/useDeviceDetection.ts": [
@@ -4277,6 +4280,7 @@
   ],
   "src/hooks/useENPS.ts": [
    "src/hooks/useAuth.tsx",
+   "src/lib/errorMessages.ts",
    "src/services/enpsService.ts"
   ],
   "src/hooks/useEngagementDiagnostics.ts": [
@@ -4392,6 +4396,7 @@
   ],
   "src/hooks/useMentorship.ts": [
    "src/hooks/useAuth.tsx",
+   "src/lib/errorMessages.ts",
    "src/services/mentorshipService.ts"
   ],
   "src/hooks/useMinimoVisivel.ts": [
@@ -4399,6 +4404,7 @@
   ],
   "src/hooks/useMissions.ts": [
    "src/hooks/useAuth.tsx",
+   "src/lib/errorMessages.ts",
    "src/services/missionsService.ts"
   ],
   "src/hooks/useMoodTracker.ts": [
@@ -4417,6 +4423,7 @@
   ],
   "src/hooks/useNineBox.ts": [
    "src/hooks/useAuth.tsx",
+   "src/lib/errorMessages.ts",
    "src/services/nineBoxService.ts"
   ],
   "src/hooks/useNivelCatalogo.ts": [
@@ -4550,6 +4557,7 @@
    "src/components/ui/sonner.tsx",
    "src/hooks/useHaptics.ts",
    "src/hooks/useSoundEffects.tsx",
+   "src/lib/errorMessages.ts",
    "src/services/salesCampaignsService.ts"
   ],
   "src/hooks/useSavedFilters.ts": [
@@ -4579,6 +4587,7 @@
   "src/hooks/useShop.ts": [
    "src/hooks/useAuth.tsx",
    "src/hooks/useProfiles.ts",
+   "src/lib/errorMessages.ts",
    "src/services/profilesService.ts",
    "src/services/shopService.ts"
   ],
@@ -5760,6 +5769,7 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useLeagues.ts",
+   "src/lib/errorMessages.ts",
    "src/lib/ligaBarra.ts",
    "src/lib/ligaPerks.ts",
    "src/services/leaguesService.ts"
@@ -5938,6 +5948,7 @@
    "src/hooks/useNavigationGuard.ts",
    "src/hooks/useRBAC.ts",
    "src/hooks/useUnsavedChanges.ts",
+   "src/lib/errorMessages.ts",
    "src/services/mentorshipService.ts"
   ],
   "src/pages/MinhasMissoes.tsx": [

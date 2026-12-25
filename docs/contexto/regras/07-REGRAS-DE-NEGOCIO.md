@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c33c2a0ff2` · branch `main` · 2026-12-25 19:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a93cb41e5` · branch `main` · 2026-12-25 20:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4068,8 +4068,6 @@ _nenhum item encontrado_
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useAttendance.ts` |
 | useAuth must be used within an AuthProvider | `src/hooks/useAuth.tsx` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useAutoChallenges.ts` |
-| Erro ao atualizar avatar | `src/hooks/useAvatar.ts` |
-| Erro ao desbloquear item | `src/hooks/useAvatar.ts` |
 | Não foi possível apurar a batalha. | `src/hooks/useBossBattles.ts` |
 | Não foi possível criar a batalha. | `src/hooks/useBossBattles.ts` |
 | Não foi possível encerrar a batalha. | `src/hooks/useBossBattles.ts` |
@@ -4094,17 +4092,7 @@ _nenhum item encontrado_
 | ${error.message} (requestId=${requestId}) | `src/hooks/useCompetencyAlerts.ts` |
 | Erro ao analisar competências | `src/hooks/useCompetencyAlerts.ts` |
 | Não foi possível registrar sua resposta | `src/hooks/useContinuousEngagement.ts` |
-| Erro ao atualizar: ${error.message} | `src/hooks/useDevelopmentPlans.ts` |
-| Erro ao criar ação: ${error.message} | `src/hooks/useDevelopmentPlans.ts` |
-| Erro ao criar plano: ${error.message} | `src/hooks/useDevelopmentPlans.ts` |
-| Erro ao criar: ${error.message} | `src/hooks/useDevelopmentPlans.ts` |
-| Erro ao remover: ${error.message} | `src/hooks/useDevelopmentPlans.ts` |
 | ${error.message} (requestId=${requestId}) | `src/hooks/useDeviceDetection.ts` |
-| Erro ao atualizar: ${error.message} | `src/hooks/useENPS.ts` |
-| Erro ao criar pesquisa: ${error.message} | `src/hooks/useENPS.ts` |
-| Erro ao enviar: ${error.message} | `src/hooks/useENPS.ts` |
-| Erro ao gerar snapshot: ${error.message} | `src/hooks/useENPS.ts` |
-| Erro ao remover: ${error.message} | `src/hooks/useENPS.ts` |
 | Erro ao atualizar ciclo | `src/hooks/useFeedback360.ts` |
 | Erro ao criar ciclo | `src/hooks/useFeedback360.ts` |
 | Erro ao criar pedido de feedback | `src/hooks/useFeedback360.ts` |
@@ -4127,7 +4115,19 @@ _nenhum item encontrado_
 | Erro ao atualizar liga | `src/hooks/useLeagues.ts` |
 | Erro ao criar liga | `src/hooks/useLeagues.ts` |
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
-| … +292 linhas — lista completa em `context.json` | |
+| Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
+| Não foi possível alterar o modelo | `src/hooks/useNotificationTemplates.ts` |
+| Não foi possível salvar o modelo | `src/hooks/useNotificationTemplates.ts` |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useNotifications.ts` |
+| Não foi possível gerar o plano | `src/hooks/useNr1Risk.ts` |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useOnboarding.ts` |
+| Tarefa processada com penalidade de -${result.xp_penalty} XP | `src/hooks/usePositions.ts` |
+| Erro ao criar pesquisa | `src/hooks/usePulseSurveys.ts` |
+| Erro ao enviar resposta | `src/hooks/usePulseSurveys.ts` |
+| Erro ao excluir pesquisa | `src/hooks/usePulseSurveys.ts` |
+| Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
+| Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
+| … +277 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4207,7 +4207,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6373 testes em 657 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6376 testes em 658 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4511,7 +4511,7 @@ _nenhum item encontrado_
 | `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
 | `src/test/celebracoesTopo105.test.ts` | 6 | E105 — celebrações não empurram o resto da home · só duas celebrações aparecem fechadas, com botão para ver o resto · a faixa colorida dá lugar a um cartão neutro · nenhum texto branco sobra no componente … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
-| … +357 linhas — lista completa em `context.json` | | |
+| … +358 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1222,7 +1222,7 @@
     "useUnlockItem",
     "useUpdateAvatarConfig"
    ],
-   "linhas": 100,
+   "linhas": 101,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2036,7 +2036,7 @@
     "useUpdateDevelopmentPlan",
     "useUpdatePlanAction"
    ],
-   "linhas": 187,
+   "linhas": 188,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2059,7 +2059,7 @@
     "src/pages/CompetenciasAdmin.tsx",
     "src/pages/Pdi.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useDeviceDetection.ts",
@@ -2215,7 +2215,7 @@
     "useSubmitENPSResponse",
     "useUpdateENPSSurvey"
    ],
-   "linhas": 140,
+   "linhas": 141,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3046,7 +3046,7 @@
     "useSentMentorshipRequests",
     "useSetMentorshipMissionActive"
    ],
-   "linhas": 231,
+   "linhas": 232,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3099,7 +3099,7 @@
     "useUpdateMission",
     "useUpdateMissionProgress"
    ],
-   "linhas": 163,
+   "linhas": 164,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3118,7 +3118,7 @@
     "src/components/DepartmentRankings.tsx",
     "src/pages/MissoesDepartamentoAdmin.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useMoodTracker.ts",
@@ -3249,7 +3249,7 @@
     "useNineBoxPeriods",
     "useUpdateNineBoxEvaluation"
    ],
-   "linhas": 70,
+   "linhas": 71,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4266,7 +4266,7 @@
     "useSalesCampaign",
     "useSalesCampaigns"
    ],
-   "linhas": 167,
+   "linhas": 166,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4546,7 +4546,7 @@
     "useUpdateReward",
     "useUserPurchases"
    ],
-   "linhas": 271,
+   "linhas": 272,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

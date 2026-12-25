@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c33c2a0ff2d675324dcc3413365dcee0f9d92b57",
+  "commit": "3a93cb41e5e1f3bac28425c2dfc1325aa9b454b7",
   "branch": "main",
-  "data_commit": "2026-12-25T16:39:11-03:00",
+  "data_commit": "2026-12-25T17:38:56-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3a93cb4",
+    "data": "2026-12-25",
+    "assunto": "fix: mensagens de erro dizem o que fazer em vez de mostrar o erro tecnico (etapa 125) (#1089)"
+   },
    {
     "sha": "c33c2a0",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "06ed747",
     "data": "2026-12-24",
     "assunto": "fix(design): pergunta do dia ganha prioridade e o botao diz o que falta (#1065)"
-   },
-   {
-    "sha": "726488a",
-    "data": "2026-12-24",
-    "assunto": "fix(design): quiz diario ganha titulo e jogos do tamanho do conteudo (#1064)"
    }
   ],
-  "arquivos_mudados_7d": 426,
+  "arquivos_mudados_7d": 434,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -168,12 +168,12 @@
     "mudancas": 27
    },
    {
-    "pasta": "supabase/functions/zapp-mensagens-canal",
+    "pasta": "src/components/manager",
     "mudancas": 27
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 26
+    "pasta": "supabase/functions/zapp-mensagens-canal",
+    "mudancas": 27
    },
    {
     "pasta": "src/components/mobile",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -242,11 +242,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
+    "arquivo": "src/pages/Leagues.tsx",
+    "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Leagues.tsx",
+    "arquivo": "package.json",
     "mudancas": 11
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2478,
-  "arquivos_codigo": 1887,
-  "linhas_codigo": 330787,
+  "arquivos_total": 2479,
+  "arquivos_codigo": 1888,
+  "linhas_codigo": 330873,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 674,
+  "testes": 675,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90685
+   "linhas": 90686
   },
   "src/constants": {
    "arquivos": 1,
@@ -404,7 +404,7 @@
   },
   "src/hooks": {
    "arquivos": 162,
-   "linhas": 18286
+   "linhas": 18292
   },
   "src/i18n": {
    "arquivos": 2,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29434
+   "linhas": 29436
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 644,
-   "linhas": 77993
+   "arquivos": 645,
+   "linhas": 78070
   },
   "src/types": {
    "arquivos": 2,
@@ -518,7 +518,7 @@
   },
   {
    "arquivo": "src/pages/Mentoria.tsx",
-   "linhas": 979
+   "linhas": 980
   },
   {
    "arquivo": "src/i18n/translations.ts",
