@@ -13,7 +13,7 @@ vi.mock("@/components/accessibility/AccessibilityProvider", () => ({
   useAccessibilityOpcoes: () => null,
   AccessibilityProvider: ({ children }: any) => <div>{children}</div>,
 }));
-vi.mock("../hooks/useMemoryGame", () => ({
+vi.mock("@/hooks/useMemoryGame", () => ({
   __esModule: true,
   useAdminMemoryDecks: () => ({ data: [], isLoading: false }),
   useMemoryPairs: () => ({ data: [], isLoading: false }),
@@ -24,12 +24,12 @@ vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 describe("probe", () => {
   it("shell puro", async () => {
-    const { default: PageShell } = await import("../pages/MemoryDeckAdminPage");
+    const { default: PageShell } = await import("@/hooks/useMemoryGame");
     const c = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const r = render(
       <QueryClientProvider client={c}>
         <MemoryRouter>
-          <PageShell />
+          <div>{(PageShell as any).useAdminMemoryDecks ? "ok" : "ko"}</div>
         </MemoryRouter>
       </QueryClientProvider>,
     );
