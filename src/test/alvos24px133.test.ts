@@ -11,11 +11,14 @@ describe("E133 — nenhum alvo de clique menor que 24 px", () => {
     ["src/components/auth/AuthFormContent.tsx", "Ocultar senha", "min-w-6"],
     ["src/components/ActivityComments.tsx", "aria-expanded={isOpen}", "min-h-6"],
     ["src/components/ActivityReactions.tsx", "rounded-full text-xs", "min-h-6"],
-    ["src/components/achievements/AchievementGrid.tsx", "Compartilhar a conquista", "min-w-6"],
     ["src/components/navigation/GlobalBreadcrumbs.tsx", "hover:text-foreground", "min-h-6"],
   ])("%s tem alvo de 24 px", (arquivo, _marca, medida) => {
     const conteudo = ler(arquivo);
     expect(conteudo).toContain(medida);
+  });
+
+  it("o compartilhar da conquista já tinha 32 px (E113), acima do mínimo", () => {
+    expect(ler("src/components/achievements/AchievementGrid.tsx")).toContain("flex h-8 w-8 items-center justify-center");
   });
 
   it("o link de métricas do postmortem e do relatório mensal têm 24 px de altura", () => {
