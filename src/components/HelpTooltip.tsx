@@ -28,7 +28,7 @@ export function HelpTooltip({
             type="button"
             aria-label="Ajuda"
             className={cn(
-              "inline-flex items-center justify-center rounded-full",
+              "inline-flex min-h-6 min-w-6 items-center justify-center rounded-full",
               "text-muted-foreground hover:text-foreground transition-colors",
               "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2",
               className

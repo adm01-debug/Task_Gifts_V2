@@ -1018,7 +1018,7 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
             <span>·</span>
             <span>Duração: {fmtDur(draft.duration_seconds)}</span>
             {draft.alert_id && (
-              <Link to={`/admin/incident-metrics?type=${draft.alert_type ?? ""}`} className="inline-flex items-center gap-1 hover:underline">
+              <Link to={`/admin/incident-metrics?type=${draft.alert_type ?? ""}`} className="inline-flex min-h-6 items-center gap-1 hover:underline">
                 <ExternalLink className="w-3 h-3" /> métricas
               </Link>
             )}

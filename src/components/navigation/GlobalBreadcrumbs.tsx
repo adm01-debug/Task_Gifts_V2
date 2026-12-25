@@ -145,7 +145,7 @@ export function GlobalBreadcrumbs({ className, showHome = true, showGroup = fals
                   <BreadcrumbLink asChild>
                     <Link
                       to={item.path}
-                      className="flex items-center gap-1.5 hover:text-foreground transition-colors"
+                      className="flex min-h-6 items-center gap-1.5 hover:text-foreground transition-colors"
                     >
                       {item.icon && <item.icon className="h-3.5 w-3.5" aria-hidden="true" />}
                       <span>{item.label}</span>

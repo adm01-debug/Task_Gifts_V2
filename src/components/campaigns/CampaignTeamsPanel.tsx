@@ -358,7 +358,7 @@ export function CampaignTeamsPanel({
                             <button
                               type="button"
                               aria-label={`Remover ${m.profile?.display_name ?? "membro"} da equipe`}
-                              className="text-muted-foreground hover:text-destructive transition-colors"
+                              className="inline-flex min-h-6 min-w-6 items-center justify-center text-muted-foreground hover:text-destructive transition-colors"
                               onClick={() =>
                                 removeMember(m.user_id, {
                                   onSuccess: () => {

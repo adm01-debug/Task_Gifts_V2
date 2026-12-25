@@ -654,7 +654,7 @@ export default function ExecutiveMonthlyReport() {
                           <td className="py-2 pr-3 text-right">
                             <Link
                               to={`/admin/incident-metrics?type=${encodeURIComponent(row.alert_type)}`}
-                              className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                              className="inline-flex min-h-6 items-center gap-1 text-xs text-primary hover:underline"
                             >
                               <ExternalLink className="w-3 h-3" /> métricas
                             </Link>

@@ -88,7 +88,7 @@ export const ActivityComments = forwardRef<
         aria-label="Comentários"
         aria-expanded={isOpen}
         className={cn(
-          "flex items-center gap-1 text-xs transition-colors",
+          "flex min-h-6 items-center gap-1 text-xs transition-colors",
           isOpen ? "text-primary" : "text-muted-foreground hover:text-primary",
         )}
       >
