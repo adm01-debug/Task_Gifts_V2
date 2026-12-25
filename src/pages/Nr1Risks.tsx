@@ -18,6 +18,7 @@ import { useDepartments } from "@/hooks/useDepartments";
 import { useGenerateNr1ActionPlan, useNr1RiskMatrix, useNr1Summary } from "@/hooks/useNr1Risk";
 import { Nr1RiskMatrix } from "@/components/engagement/nr1/Nr1RiskMatrix";
 import { AnonymityGuardNotice } from "@/components/engagement/diagnostics/AnonymityGuardNotice";
+import { ErrorState } from "@/components/ui/error-state";
 import { exportNr1Csv, exportNr1Pdf } from "@/lib/nr1Export";
 import { logger } from "@/services/loggingService";
 import { toast } from "sonner";
@@ -49,6 +50,8 @@ export default function Nr1Risks() {
   const summary = useNr1Summary(filters);
   const rows = matrix.data ?? [];
   const isLoading = matrix.isLoading || summary.isLoading;
+  const falhou = matrix.isError || summary.isError;
+  const recarregar = () => Promise.all([matrix.refetch(), summary.refetch()]);
   const generatePlan = useGenerateNr1ActionPlan();
 
   const handleTreatRisk = (row: { category_key: string }) => {
@@ -122,7 +125,16 @@ export default function Nr1Risks() {
         </div>
       )}
 
-      {!isLoading && rows.length === 0 && (
+      {!isLoading && falhou && (
+        <ErrorState
+          compact
+          title="Não foi possível carregar o inventário de riscos"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void recarregar()}
+        />
+      )}
+
+      {!isLoading && !falhou && rows.length === 0 && (
         <AnonymityGuardNotice context="Ainda não há respostas suficientes para inventariar os riscos psicossociais deste recorte." />
       )}
 
