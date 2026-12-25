@@ -77,34 +77,34 @@ export const routeManifest: Record<string, RotaManifesto> = {
   // Perfil e usuario
   "/profile": { label: "Perfil", parent: "/", nivel: "tab", icon: User, group: "usuario" },
   "/notificacoes": { label: "Notificações", keywords: ["avisos", "sino", "historico"], parent: "/", nivel: "section", icon: Bell, group: "usuario" },
-  "/estatisticas": { label: "Estatisticas", parent: "/", nivel: "section", icon: BarChart3, group: "usuario" },
+  "/estatisticas": { label: "Estatísticas", parent: "/", nivel: "section", icon: BarChart3, group: "usuario" },
 
   // Gamificacao
   "/conquistas": { label: "Conquistas", parent: "/", nivel: "tab", icon: Trophy, group: "gamificacao" },
   "/leagues": { label: "Ligas", bottomNav: true, parent: "/", nivel: "tab", icon: Award, group: "gamificacao" },
   "/duelos": { label: "Duelos", parent: "/", nivel: "tab", icon: Swords, group: "gamificacao" },
-  "/chefao": { label: "Chefao", parent: "/", nivel: "tab", icon: Swords, group: "gamificacao" },
+  "/chefao": { label: "Chefão", parent: "/", nivel: "tab", icon: Swords, group: "gamificacao" },
   "/pergunta-do-dia": { label: "Pergunta do dia", parent: "/", nivel: "tab", icon: HelpCircle, group: "gamificacao" },
   "/pergunta-do-dia/admin": { label: "Administrar pergunta do dia", parent: "/pergunta-do-dia", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
-  "/previsoes": { label: "Previsoes", parent: "/", nivel: "tab", icon: TrendingUp, group: "gamificacao" },
-  "/previsoes/admin": { label: "Administrar previsoes", parent: "/previsoes", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
+  "/previsoes": { label: "Previsões", parent: "/", nivel: "tab", icon: TrendingUp, group: "gamificacao" },
+  "/previsoes/admin": { label: "Administrar previsões", parent: "/previsoes", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
   "/loja": { label: "Loja", shortLabel: "Loja", keywords: ["marketplace", "recompensas", "comprar", "coins"], bottomNav: true, parent: "/", nivel: "tab", icon: Gift, group: "gamificacao" },
   "/loja/admin": { label: "Administrar loja", parent: "/loja", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
 
   // Jogos e eventos
   "/roleta": { label: "Roleta da sorte", parent: "/", nivel: "tab", icon: Dice5, group: "gamificacao" },
   "/roleta/admin": { label: "Administrar roleta", parent: "/roleta", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
-  "/missoes/admin": { label: "Missoes de departamento", parent: "/minhas-missoes", nivel: "section", icon: Target, group: "gamificacao", minRole: "admin" },
-  "/leilao": { label: "Leilao", parent: "/", nivel: "tab", icon: Gavel, group: "gamificacao" },
-  "/leilao/admin": { label: "Administrar leilao", parent: "/leilao", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
+  "/missoes/admin": { label: "Missões de departamento", parent: "/minhas-missoes", nivel: "section", icon: Target, group: "gamificacao", minRole: "admin" },
+  "/leilao": { label: "Leilão", parent: "/", nivel: "tab", icon: Gavel, group: "gamificacao" },
+  "/leilao/admin": { label: "Administrar leilão", parent: "/leilao", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
   "/raspadinha": { label: "Raspadinha", parent: "/", nivel: "tab", icon: Ticket, group: "gamificacao" },
-  "/album": { label: "Album de figurinhas", parent: "/", nivel: "tab", icon: Layers, group: "gamificacao" },
-  "/relampago": { label: "Quiz relampago", parent: "/", nivel: "tab", icon: Zap, group: "gamificacao" },
+  "/album": { label: "Álbum de figurinhas", parent: "/", nivel: "tab", icon: Layers, group: "gamificacao" },
+  "/relampago": { label: "Quiz relâmpago", parent: "/", nivel: "tab", icon: Zap, group: "gamificacao" },
   "/bingo": { label: "Bingo", parent: "/", nivel: "tab", icon: Grid3x3, group: "gamificacao" },
-  "/memoria": { label: "Jogo da memoria", parent: "/", nivel: "tab", icon: Brain, group: "gamificacao" },
-  "/memoria/admin": { label: "Administrar cartas da memoria", parent: "/memoria", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
-  "/sequencia": { label: "Jogo da sequencia", parent: "/", nivel: "tab", icon: Gamepad2, group: "gamificacao" },
-  "/sequencia/admin": { label: "Administrar sequencias", parent: "/sequencia", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
+  "/memoria": { label: "Jogo da memória", parent: "/", nivel: "tab", icon: Brain, group: "gamificacao" },
+  "/memoria/admin": { label: "Administrar cartas da memória", parent: "/memoria", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
+  "/sequencia": { label: "Jogo da sequência", parent: "/", nivel: "tab", icon: Gamepad2, group: "gamificacao" },
+  "/sequencia/admin": { label: "Administrar sequências", parent: "/sequencia", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
   "/tabuleiro": { label: "Tabuleiro", parent: "/", nivel: "tab", icon: Map, group: "gamificacao" },
   "/tabuleiro/admin": { label: "Administrar tabuleiro", parent: "/tabuleiro", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
   "/torneios": { label: "Torneios", parent: "/", nivel: "tab", icon: Trophy, group: "gamificacao" },
@@ -113,7 +113,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
 
   // Desenvolvimento
   "/goals": { label: "Metas", shortLabel: "Metas", keywords: ["okr", "objetivos"], bottomNav: true, parent: "/", nivel: "tab", icon: Target, group: "desenvolvimento" },
-  "/minhas-missoes": { label: "Minhas missoes", shortLabel: "Missoes", keywords: ["quest", "quests", "missao", "missões", "desafios", "atribuidas"], parent: "/", nivel: "tab", icon: Swords, group: "desenvolvimento" },
+  "/minhas-missoes": { label: "Minhas missões", shortLabel: "Missões", keywords: ["quest", "quests", "missao", "missões", "desafios", "atribuidas"], parent: "/", nivel: "tab", icon: Swords, group: "desenvolvimento" },
   "/minhas-tarefas": { label: "Minhas tarefas", shortLabel: "Tarefas", keywords: ["tarefa", "tarefas", "task", "tasks", "prazo", "penalidade", "penalidades"], parent: "/", nivel: "tab", icon: ListTodo, group: "desenvolvimento" },
   "/trails": { label: "Trilhas", keywords: ["cursos", "aprendizado", "learning"], parent: "/", nivel: "tab", icon: BookOpen, group: "desenvolvimento" },
   "/trails/:id": { label: "Trilha", parent: "/trails", nivel: "detail", icon: BookOpen, group: "desenvolvimento", placeholder: "Detalhes da trilha" },
@@ -133,9 +133,9 @@ export const routeManifest: Record<string, RotaManifesto> = {
   "/competencias/admin": { label: "Competencias", parent: "/pdi", nivel: "section", icon: Target, group: "desenvolvimento", minRole: "admin" },
   "/engajamento": { label: "Engajamento", parent: "/", nivel: "tab", icon: TrendingUp, group: "engajamento" },
   "/engajamento/diagnostico": { label: "Diagnostico de clima", parent: "/engajamento", nivel: "section", icon: BarChart3, group: "engajamento", minRole: "manager" },
-  "/engajamento/opinioes": { label: "Opinioes", parent: "/engajamento", nivel: "section", icon: MessageCircle, group: "engajamento" },
+  "/engajamento/opinioes": { label: "Opiniões", parent: "/engajamento", nivel: "section", icon: MessageCircle, group: "engajamento" },
   "/engajamento/nr1": { label: "Riscos psicossociais (NR-1)", parent: "/engajamento", nivel: "section", icon: BarChart3, group: "engajamento", minRole: "manager" },
-  "/planos-acao": { label: "Planos de acao", parent: "/engajamento/diagnostico", nivel: "section", icon: FileText, group: "engajamento", minRole: "manager" },
+  "/planos-acao": { label: "Planos de ação", parent: "/engajamento/diagnostico", nivel: "section", icon: FileText, group: "engajamento", minRole: "manager" },
   "/clima": { label: "Pesquisas de clima", parent: "/", nivel: "tab", icon: Sparkles, group: "engajamento" },
   "/clima/admin": { label: "Gestao do clima", parent: "/clima", nivel: "section", icon: Settings, group: "engajamento", minRole: "manager" },
 
@@ -144,7 +144,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
 
   // Analytics e BI
   "/analytics": { label: "Analytics", parent: "/", nivel: "tab", icon: TrendingUp, group: "analytics", minRole: "admin" },
-  "/reports": { label: "Relatorios", parent: "/", nivel: "tab", icon: BarChart3, group: "analytics", minRole: "manager" },
+  "/reports": { label: "Relatórios", parent: "/", nivel: "tab", icon: BarChart3, group: "analytics", minRole: "manager" },
   "/bi": { label: "Business Intelligence", parent: "/", nivel: "tab", icon: TrendingUp, group: "analytics", minRole: "manager" },
   "/executivo": { label: "Dashboard executivo", parent: "/", nivel: "tab", icon: BarChart3, group: "analytics", minRole: "admin" },
 
@@ -157,7 +157,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
 
   // Administracao
   "/admin": { label: "Painel admin", parent: "/", nivel: "tab", icon: Settings, group: "admin", minRole: "admin" },
-  "/admin/permissions": { label: "Permissoes", parent: "/admin", nivel: "section", icon: Shield, group: "admin", minRole: "admin" },
+  "/admin/permissions": { label: "Permissões", parent: "/admin", nivel: "section", icon: Shield, group: "admin", minRole: "admin" },
   "/admin/api-keys": { label: "Chaves de API", parent: "/admin", nivel: "section", icon: Shield, group: "admin", minRole: "admin" },
   "/admin/atributos-demograficos": { label: "Atributos demograficos", parent: "/admin", nivel: "section", icon: Users, group: "admin", minRole: "manager" },
   "/admin/telemetria": { label: "Telemetria", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin", minRole: "admin" },
@@ -169,8 +169,8 @@ export const routeManifest: Record<string, RotaManifesto> = {
   "/manager": { label: "Painel gestor", parent: "/", nivel: "tab", icon: Building2, group: "admin", minRole: "manager" },
   "/quest-builder": { label: "Criar missão", parent: "/manager", nivel: "section", icon: Zap, group: "admin", minRole: "manager" },
   "/audit": { label: "Logs de auditoria", parent: "/admin", nivel: "section", icon: FileText, group: "admin", minRole: "admin" },
-  "/security": { label: "Seguranca", parent: "/", nivel: "tab", icon: Shield, group: "admin", minRole: "admin" },
-  "/security-dashboard": { label: "Seguranca", parent: "/security", nivel: "detail", icon: Shield, group: "admin", minRole: "admin" },
+  "/security": { label: "Segurança", parent: "/", nivel: "tab", icon: Shield, group: "admin", minRole: "admin" },
+  "/security-dashboard": { label: "Segurança", parent: "/security", nivel: "detail", icon: Shield, group: "admin", minRole: "admin" },
   "/admin/security-runbook": { label: "Runbook de seguranca", parent: "/admin", nivel: "section", icon: BookOpen, group: "admin", minRole: "admin" },
   "/admin/runbook/:type": { label: "Runbook", parent: "/admin/security-runbook", nivel: "detail", icon: BookOpen, group: "admin", placeholder: "Runbook", minRole: "admin" },
   "/admin/burn-rate": { label: "Burn Rate", parent: "/admin", nivel: "section", icon: TrendingUp, group: "admin", minRole: "admin" },
@@ -191,10 +191,10 @@ export const routeManifest: Record<string, RotaManifesto> = {
 export const groupLabels: Record<string, string> = {
   principal: "Principal",
   usuario: "Usuario",
-  gamificacao: "Gamificacao",
+  gamificacao: "Gamificação",
   desenvolvimento: "Desenvolvimento",
   engajamento: "Engajamento",
-  operacoes: "Operacoes",
+  operacoes: "Operações",
   analytics: "Analytics",
   admin: "Administracao",
 };
@@ -278,10 +278,10 @@ export function caminhoDesconhecido(pathname: string): boolean {
 export function tituloDaRota(pathname: string, tituloRegistrado?: string | null): string {
   // Link quebrado (segmento inexistente) nunca herda rotulo nem titulo
   // registrado: o 404 diz que a tela nao existe.
-  if (caminhoDesconhecido(pathname)) return `${MARCA_APP} - Gamificacao Corporativa`;
+  if (caminhoDesconhecido(pathname)) return `${MARCA_APP} - Gamificação Corporativa`;
   const encontrada = encontrarRota(pathname);
   const registrado = tituloRegistrado?.trim();
-  if (!encontrada) return registrado ? `${registrado} | ${MARCA_APP}` : `${MARCA_APP} - Gamificacao Corporativa`;
+  if (!encontrada) return registrado ? `${registrado} | ${MARCA_APP}` : `${MARCA_APP} - Gamificação Corporativa`;
   const rotulo = registrado || encontrada.rota.label;
   return `${rotulo} | ${MARCA_APP}`;
 }
