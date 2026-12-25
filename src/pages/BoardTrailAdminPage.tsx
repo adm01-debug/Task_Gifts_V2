@@ -18,7 +18,6 @@ import {
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { BoardTileRow } from "@/components/board/BoardTileRow";
 import { BoardStuckPlayersPanel } from "@/components/board/BoardStuckPlayersPanel";
 import {
@@ -58,7 +57,6 @@ export default function BoardTrailAdminPage() {
   const { data: departments } = useDepartments();
   const { data: questions } = useQuizQuestions({ is_active: true });
   const [selectedId, setSelectedId] = useState<string>(NEW_TRAIL);
-  const [confirmarExclusaoTrilha, setConfirmarExclusaoTrilha] = useState(false);
   const { data: persisted, isLoading: loadingTrail } = useBoardTrail(
     selectedId === NEW_TRAIL ? null : selectedId,
   );
@@ -174,7 +172,6 @@ export default function BoardTrailAdminPage() {
   };
 
   const handleDelete = async () => {
-    setConfirmarExclusaoTrilha(false);
     if (selectedId === NEW_TRAIL) return;
     try {
       await deleteMutation.mutateAsync(selectedId);
@@ -349,7 +346,7 @@ export default function BoardTrailAdminPage() {
                 {selectedId !== NEW_TRAIL && (
                   <Button
                     variant="outline"
-                    onClick={() => setConfirmarExclusaoTrilha(true)}
+                    onClick={handleDelete}
                     disabled={deleteMutation.isPending}
                     aria-label="Excluir trilha"
                   >
@@ -422,19 +419,6 @@ export default function BoardTrailAdminPage() {
           />
         </div>
       </SectionErrorBoundary>
-      <ConfirmDialog
-        open={confirmarExclusaoTrilha}
-        onOpenChange={setConfirmarExclusaoTrilha}
-        variant="danger"
-        title={`Excluir a trilha "${persisted?.title ?? draft.title}"?`}
-        description="As casas, os pontos e o progresso dos jogadores nesta trilha somem junto."
-        confirmText="Excluir trilha"
-        cancelText="Manter"
-        loading={deleteMutation.isPending}
-        loadingText="Excluindo…"
-        onConfirm={() => void handleDelete()}
-        onCancel={() => setConfirmarExclusaoTrilha(false)}
-      />
     </PageShell>
   );
 }

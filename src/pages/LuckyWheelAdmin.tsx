@@ -103,7 +103,6 @@ export default function LuckyWheelAdmin() {
   const { registrarInterceptador, continuarNavegacao, cancelarNavegacao, registrarSaidaPendente } =
     useNavigationGuardContext();
   const [dialogoDescarteAberto, setDialogoDescarteAberto] = useState(false);
-  const [premioAExcluir, setPremioAExcluir] = useState<Draft | null>(null);
 
   const fecharDialogoDescarte = useCallback((aberto: boolean) => {
     setDialogoDescarteAberto(aberto);
@@ -163,7 +162,6 @@ export default function LuckyWheelAdmin() {
   };
 
   const handleDelete = async (id: string) => {
-    setPremioAExcluir(null);
     try {
       await deleteMutation.mutateAsync(id);
       setEdits((prev) => {
@@ -404,7 +402,7 @@ export default function LuckyWheelAdmin() {
                               variant="ghost"
                               size="icon"
                               aria-label={`Remover ${draft.label}`}
-                              onClick={() => setPremioAExcluir(draft)}
+                              onClick={() => handleDelete(draft.id)}
                               disabled={deleteMutation.isPending}
                             >
                               <Trash2 className="h-4 w-4 text-destructive" aria-hidden />
@@ -455,19 +453,6 @@ export default function LuckyWheelAdmin() {
         cancelText="Ficar e salvar"
         onConfirm={descartarESair}
         onCancel={() => fecharDialogoDescarte(false)}
-      />
-      <ConfirmDialog
-        open={premioAExcluir !== null}
-        onOpenChange={(open) => !open && setPremioAExcluir(null)}
-        variant="danger"
-        title={`Excluir o prêmio "${premioAExcluir?.label ?? ""}"?`}
-        description="Ele sai da roleta na hora: quem girar depois não pode mais ganhar este prêmio."
-        confirmText="Excluir prêmio"
-        cancelText="Manter"
-        onConfirm={() => {
-          if (premioAExcluir) void handleDelete(premioAExcluir.id);
-        }}
-        onCancel={() => setPremioAExcluir(null)}
       />
     </>
   );

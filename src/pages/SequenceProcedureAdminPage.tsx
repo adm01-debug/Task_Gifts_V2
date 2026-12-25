@@ -48,7 +48,6 @@ import {
   type StepDraft,
 } from "@/lib/sequenceProcedureAuthoring";
 import { EmptyState } from "@/components/ui/empty-state";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 const NO_DEPARTMENT = "__none__";
 
@@ -81,7 +80,6 @@ export default function SequenceProcedureAdminPage() {
   const { data: procedures, isLoading } = useAdminSequenceProcedures();
   const { data: departments } = useDepartments();
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [procedimentoAExcluir, setProcedimentoAExcluir] = useState<{ id: string; title: string } | null>(null);
   const { data: persisted, isLoading: loadingSteps } = useAdminSequenceProcedure(selectedId);
   const saveMutation = useSaveSequenceProcedure();
   const deleteMutation = useDeleteSequenceProcedure();
@@ -169,7 +167,6 @@ export default function SequenceProcedureAdminPage() {
   };
 
   const handleDelete = async (procedureId: string) => {
-    setProcedimentoAExcluir(null);
     try {
       await deleteMutation.mutateAsync(procedureId);
       if (selectedId === procedureId) setSelectedId(null);
@@ -238,7 +235,7 @@ export default function SequenceProcedureAdminPage() {
                         size="icon"
                         variant="ghost"
                         aria-label={`Excluir procedimento ${procedure.title}`}
-                        onClick={() => setProcedimentoAExcluir({ id: procedure.id, title: procedure.title })}
+                        onClick={() => handleDelete(procedure.id)}
                         disabled={deleteMutation.isPending}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" aria-hidden />
@@ -431,19 +428,6 @@ export default function SequenceProcedureAdminPage() {
           </SectionErrorBoundary>
         </SectionErrorBoundary>
       </PageShell>
-      <ConfirmDialog
-        open={procedimentoAExcluir !== null}
-        onOpenChange={(open) => !open && setProcedimentoAExcluir(null)}
-        variant="danger"
-        title={`Excluir o procedimento "${procedimentoAExcluir?.title ?? ""}"?`}
-        description="As etapas dele somem junto e o jogo Ordene a sequência deixa de sortear este procedimento."
-        confirmText="Excluir procedimento"
-        cancelText="Manter"
-        onConfirm={() => {
-          if (procedimentoAExcluir) void handleDelete(procedimentoAExcluir.id);
-        }}
-        onCancel={() => setProcedimentoAExcluir(null)}
-      />
     </>
   );
 }

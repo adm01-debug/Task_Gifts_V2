@@ -27,7 +27,6 @@ import {
   type PairDraft,
 } from "@/lib/memoryDeckAuthoring";
 import { EmptyState } from "@/components/ui/empty-state";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 const EMPTY_DRAFT: DeckDraft = { title: "", description: "", departmentId: null, isActive: true };
 
@@ -38,7 +37,6 @@ function blankRows(count: number): PairDraft[] {
 export default function MemoryDeckAdminPage() {
   const { data: decks, isLoading } = useAdminMemoryDecks();
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [baralhoAExcluir, setBaralhoAExcluir] = useState<{ id: string; title: string } | null>(null);
   const { data: persistedPairs, isLoading: loadingPairs } = useMemoryPairs(selectedId);
   const saveMutation = useSaveMemoryDeck();
   const deleteMutation = useDeleteMemoryDeck();
@@ -105,7 +103,6 @@ export default function MemoryDeckAdminPage() {
   };
 
   const handleDelete = async (deckId: string) => {
-    setBaralhoAExcluir(null);
     try {
       await deleteMutation.mutateAsync(deckId);
       if (selectedId === deckId) setSelectedId(null);
@@ -176,7 +173,7 @@ export default function MemoryDeckAdminPage() {
                         size="icon"
                         variant="ghost"
                         aria-label={`Excluir baralho ${deck.title}`}
-                        onClick={() => setBaralhoAExcluir({ id: deck.id, title: deck.title })}
+                        onClick={() => handleDelete(deck.id)}
                         disabled={deleteMutation.isPending}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" aria-hidden />
@@ -307,19 +304,6 @@ export default function MemoryDeckAdminPage() {
           </div>
         </SectionErrorBoundary>
       </PageShell>
-      <ConfirmDialog
-        open={baralhoAExcluir !== null}
-        onOpenChange={(open) => !open && setBaralhoAExcluir(null)}
-        variant="danger"
-        title={`Excluir o baralho "${baralhoAExcluir?.title ?? ""}"?`}
-        description="Os pares dele somem junto e o Jogo da memória deixa de abrir este baralho."
-        confirmText="Excluir baralho"
-        cancelText="Manter"
-        onConfirm={() => {
-          if (baralhoAExcluir) void handleDelete(baralhoAExcluir.id);
-        }}
-        onCancel={() => setBaralhoAExcluir(null)}
-      />
     </>
   );
 }

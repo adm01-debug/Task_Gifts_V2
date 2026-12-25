@@ -113,12 +113,16 @@ export default function Achievements() {
                 <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full -mr-32 -mt-32 pointer-events-none" />
                 <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 blur-[100px] rounded-full -ml-20 -mb-20 pointer-events-none" />
                 
-                <CardContent className="p-8 relative">
-                  <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
+                <CardContent className="relative p-4 md:p-6">
+                  <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
                     <div className="text-center lg:text-left space-y-4">
                       <div className="space-y-1">
-                        <p className="text-caption font-semibold uppercase tracking-wider text-primary">Sincronização de dados</p>                        <h3 className="text-5xl font-bold tracking-wide italic uppercase text-foreground flex items-baseline gap-3">
-                          {unlockedCount} <span className="text-xl font-bold text-muted-foreground not-italic tracking-normal">/ {totalCount}</span>
+                        <p className="text-caption font-semibold uppercase tracking-wider text-primary">
+                          Sincronização de dados
+                        </p>
+                        <h3 className="flex items-baseline gap-2 text-metrica text-foreground">
+                          {unlockedCount}
+                          <span className="text-bloco font-normal text-muted-foreground">/ {totalCount}</span>
                         </h3>
                       </div>
                       <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Registros de elite desbloqueados</p>
@@ -134,9 +138,9 @@ export default function Achievements() {
                     </div>
 
                     {/* Tactical Circular Progress */}
-                    <div className="relative w-48 h-48 flex items-center justify-center">
-                      <div className="absolute inset-0 bg-primary/5 rounded-full blur-2xl animate-pulse" />
-                      <svg className="w-full h-full transform -rotate-90 drop-shadow-[0_0_15px_rgba(var(--primary),0.3)]">
+                    <div className="relative flex h-24 w-24 items-center justify-center">
+                      <div className="absolute inset-0 rounded-full bg-primary/5 blur-2xl" />
+                      <svg viewBox="0 0 192 192" aria-hidden className="h-full w-full -rotate-90 transform">
                         <circle cx="96" cy="96" r="86" stroke="currentColor" strokeWidth="4" fill="transparent" className="text-muted-foreground" />
                         <motion.circle
                           cx="96" cy="96" r="86" stroke="currentColor" strokeWidth="6" fill="transparent" strokeDasharray={540.35}
@@ -148,8 +152,10 @@ export default function Achievements() {
                         />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="text-4xl font-bold text-foreground italic tracking-wide">{progressPercent.toFixed(0)}%</span>
-                        <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground mt-1">Concluído</span>                      </div>
+                        <span className="text-bloco font-semibold tabular-nums text-foreground">
+                          {progressPercent.toFixed(0)}%
+                        </span>
+                      </div>
                     </div>
 
                     {/* Rarity breakdown */}
