@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3766c352d4006421263d963c923817928b325b4a",
+  "commit": "73acb296e8df4cd798138e4db2a5663f4dbc5e9d",
   "branch": "main",
-  "data_commit": "2026-12-25T14:49:56-03:00",
+  "data_commit": "2026-12-25T15:28:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "73acb29",
+    "data": "2026-12-25",
+    "assunto": "fix: jogos mostram erro com tentar novamente em vez de parecer sem novidade (etapa 123) (#1087)"
+   },
    {
     "sha": "3766c35",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "d0e1c53",
     "data": "2026-12-24",
     "assunto": "fix(design): ofertas relampago em grade para o catalogo aparecer antes (#1063)"
-   },
-   {
-    "sha": "18f000c",
-    "data": "2026-12-24",
-    "assunto": "fix(design): faixa de saldo e controles do topo da loja encolhem (#1062)"
    }
   ],
-  "arquivos_mudados_7d": 412,
+  "arquivos_mudados_7d": 421,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2476,
-  "arquivos_codigo": 1885,
-  "linhas_codigo": 330324,
+  "arquivos_total": 2477,
+  "arquivos_codigo": 1886,
+  "linhas_codigo": 330525,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 672,
+  "testes": 673,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29172
+   "linhas": 29297
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 642,
-   "linhas": 77813
+   "arquivos": 643,
+   "linhas": 77889
   },
   "src/types": {
    "arquivos": 2,

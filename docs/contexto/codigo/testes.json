@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 672,
+ "total": 673,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 660
+  "unit": 661
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 645
+   "arquivos": 646
   },
   {
    "padrao": "outro",
@@ -2026,6 +2026,15 @@
     "src/lib/rotaSemelhante.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/test/errosJogos123.test.tsx",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/pages/Duels.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/errosUsoDiario122.test.tsx",
@@ -6554,6 +6563,7 @@
   "src/pages/BIDashboard.tsx": 1,
   "src/pages/Checkins.tsx": 1,
   "src/pages/ClimateSurveys.tsx": 1,
+  "src/pages/Duels.tsx": 1,
   "src/pages/ErrorBudget.tsx": 1,
   "src/pages/Index.tsx": 1,
   "src/pages/Leagues.tsx": 2,
@@ -6724,7 +6734,6 @@
    "src/pages/DailyWagerPage.tsx",
    "src/pages/DemographicAttributesAdmin.tsx",
    "src/pages/DepartmentWarPage.tsx",
-   "src/pages/Duels.tsx",
    "src/pages/EngagementReports.tsx",
    "src/pages/ExecutiveDashboard.tsx",
    "src/pages/ExecutiveMonthlyReport.tsx",

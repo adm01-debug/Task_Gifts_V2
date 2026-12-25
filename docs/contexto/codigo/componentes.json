@@ -7024,7 +7024,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 37,
    "orfao": false
   },
   {
@@ -8247,7 +8247,7 @@
     "AuctionsPage"
    ],
    "export_default": "AuctionsPage",
-   "linhas": 83,
+   "linhas": 91,
    "dominio": "pages",
    "hooks_locais": [
     "useAuctions",
@@ -8364,7 +8364,7 @@
     "BoardTrailPage"
    ],
    "export_default": "BoardTrailPage",
-   "linhas": 226,
+   "linhas": 241,
    "dominio": "pages",
    "hooks_locais": [
     "useAdvanceBoardTrail",
@@ -8386,7 +8386,7 @@
     "BossBattlePage"
    ],
    "export_default": "BossBattlePage",
-   "linhas": 381,
+   "linhas": 389,
    "dominio": "pages",
    "hooks_locais": [
     "useBossBattles",
@@ -8474,7 +8474,7 @@
     "CardAlbumPage"
    ],
    "export_default": "CardAlbumPage",
-   "linhas": 187,
+   "linhas": 197,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8645,7 +8645,7 @@
     "DailyQuiz"
    ],
    "export_default": "DailyQuiz",
-   "linhas": 333,
+   "linhas": 343,
    "dominio": "pages",
    "hooks_locais": [
     "useQuizPlaySet",
@@ -8664,7 +8664,7 @@
     "DailyWagerPage"
    ],
    "export_default": "DailyWagerPage",
-   "linhas": 338,
+   "linhas": 346,
    "dominio": "pages",
    "hooks_locais": [
     "useDailyWager",
@@ -8699,7 +8699,7 @@
     "DepartmentWarPage"
    ],
    "export_default": "DepartmentWarPage",
-   "linhas": 525,
+   "linhas": 533,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartmentWarBoard",
@@ -8722,7 +8722,7 @@
     "Duels"
    ],
    "export_default": "Duels",
-   "linhas": 130,
+   "linhas": 138,
    "dominio": "pages",
    "hooks_locais": [
     "useAcceptDuel",
@@ -8950,7 +8950,7 @@
     "LightningQuizPage"
    ],
    "export_default": "LightningQuizPage",
-   "linhas": 382,
+   "linhas": 390,
    "dominio": "pages",
    "hooks_locais": [
     "useAnswerLightningQuestion",
@@ -9053,7 +9053,7 @@
     "MemoryGamePage"
    ],
    "export_default": "MemoryGamePage",
-   "linhas": 309,
+   "linhas": 317,
    "dominio": "pages",
    "hooks_locais": [
     "useFinishMemorySession",
@@ -9339,7 +9339,7 @@
     "PredictionMarketsPage"
    ],
    "export_default": "PredictionMarketsPage",
-   "linhas": 211,
+   "linhas": 219,
    "dominio": "pages",
    "hooks_locais": [
     "useCurrentProfile",
@@ -9530,7 +9530,7 @@
     "ScratchCardPage"
    ],
    "export_default": "ScratchCardPage",
-   "linhas": 166,
+   "linhas": 174,
    "dominio": "pages",
    "hooks_locais": [
     "useHaptics",
@@ -9618,7 +9618,7 @@
     "SequenceGamePage"
    ],
    "export_default": "SequenceGamePage",
-   "linhas": 272,
+   "linhas": 282,
    "dominio": "pages",
    "hooks_locais": [
     "useHaptics",
@@ -9738,7 +9738,7 @@
     "TournamentsPage"
    ],
    "export_default": "TournamentsPage",
-   "linhas": 288,
+   "linhas": 296,
    "dominio": "pages",
    "hooks_locais": [
     "useHaptics",
