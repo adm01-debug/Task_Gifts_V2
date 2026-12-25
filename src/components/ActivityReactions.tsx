@@ -61,7 +61,7 @@ export const ActivityReactions = memo(function ActivityReactions({
             whileTap={{ scale: 0.9 }}
             onClick={() => handleReaction(reaction.emoji)}
             className={cn(
-              "flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs transition-colors",
+              "flex min-h-6 items-center gap-1 px-1.5 py-0.5 rounded-full text-xs transition-colors",
               reaction.userReacted
                 ? "bg-primary/20 border border-primary/30"
                 : "bg-muted/50 border border-transparent hover:bg-muted",

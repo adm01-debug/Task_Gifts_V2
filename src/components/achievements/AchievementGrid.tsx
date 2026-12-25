@@ -228,7 +228,7 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
                           type="button"
                           onClick={compartilhar}
                           aria-label={`Compartilhar a conquista ${achievement.name}`}
-                          className="flex h-8 w-8 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                          className="flex min-h-6 min-w-6 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                         >
                           {compartilhada ? <CheckCircle2 className="w-3.5 h-3.5 text-primary" /> : <Share2 className="w-3.5 h-3.5" />}
                         </button>
