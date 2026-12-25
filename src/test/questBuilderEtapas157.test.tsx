@@ -62,7 +62,7 @@ function montar(rota = "/quest-builder") {
 
 /** Botao do rodape da etapa 3 (o cabecalho nao publica mais). */
 function getPublicar() {
-  const botoes = screen.queryAllByRole("button", { name: /^Publicar Quest$/ });
+  const botoes = screen.queryAllByRole("button", { name: /^Publicar missão$/ });
   return botoes[botoes.length - 1];
 }
 
@@ -78,7 +78,7 @@ describe("QuestBuilder em etapas (etapa 157)", () => {
   it("mostra o passo atual e so publica na ultima etapa", async () => {
     montar();
     expect(await screen.findByRole("status", { name: /^Passo/ })).toHaveTextContent("Passo 1 de 3");
-    expect(screen.queryByRole("button", { name: /^Publicar Quest$/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Publicar missão$/ })).toBeNull();
     expect(screen.getByRole("button", { name: /Avançar/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Voltar/i })).toBeDisabled();
   });
@@ -88,8 +88,8 @@ describe("QuestBuilder em etapas (etapa 157)", () => {
     await screen.findByRole("status", { name: /^Passo/ });
     fireEvent.click(screen.getByRole("button", { name: /Avançar/i }));
 
-    expect(await screen.findByText("Informe um título para a quest.")).toBeInTheDocument();
-    expect(screen.getByText("Descreva o objetivo da quest.")).toBeInTheDocument();
+    expect(await screen.findByText("Informe um título para a missão.")).toBeInTheDocument();
+    expect(screen.getByText("Descreva o objetivo da missão.")).toBeInTheDocument();
     expect(titulo()).toHaveAttribute("aria-invalid", "true");
     expect(titulo()).toHaveAttribute("aria-describedby", "title-erro");
     expect(screen.getByRole("status", { name: /^Passo/ })).toHaveTextContent("Passo 1 de 3");
