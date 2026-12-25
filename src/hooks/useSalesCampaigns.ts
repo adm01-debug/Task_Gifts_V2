@@ -7,6 +7,7 @@ import {
 import { toast } from "@/components/ui/sonner";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { useHaptics } from "@/hooks/useHaptics";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export function useSalesCampaigns(status?: SalesCampaign["status"]) {
   const qc = useQueryClient();
@@ -24,8 +25,7 @@ export function useSalesCampaigns(status?: SalesCampaign["status"]) {
       toast({ title: "Campanha criada!" });
     },
     onError: (err: unknown) => {
-      const msg = err instanceof Error ? err.message : "Erro ao criar campanha";
-      toast({ title: "Falha", description: msg, variant: "destructive" });
+      showErrorToast(err, "criar a campanha");
     },
   });
 
@@ -144,8 +144,7 @@ export function useSalesCampaign(id: string | undefined) {
       });
     },
     onError: (err: unknown) => {
-      const msg = err instanceof Error ? err.message : "Erro ao enrollar participantes";
-      toast({ title: "Falha no enrollment", description: msg, variant: "destructive" });
+      showErrorToast(err, "inscrever os participantes");
     },
   });
 

@@ -16,6 +16,7 @@ import type { LeagueHistory } from "@/services/leaguesService";
    import { Progress } from "@/components/ui/progress";
 import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
 import { perksDaDivisao } from "@/lib/ligaPerks";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const ICONES_DOS_PERKS = [Zap, Crown, Award] as const;
 // Classes literais: Tailwind JIT nao gera `bg-${cor}`.
@@ -62,7 +63,7 @@ const CLASSES_DOS_PERKS = [
                    Não foi possível carregar as ligas
                  </h3>
                  <p className="mt-2 text-sm text-muted-foreground">
-                   {(error as Error)?.message ?? "Erro desconhecido."}
+                   {getErrorMessage(error)}
                  </p>
                </div>
              ) : (

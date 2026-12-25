@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { developmentPlanService, DevelopmentPlan, DevelopmentPlanAction } from "@/services/developmentPlanService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export function useDevelopmentPlans(userId?: string, status?: string) {
   return useQuery({
@@ -38,7 +39,7 @@ export function useCreateDevelopmentPlan() {
       toast.success("Plano de desenvolvimento criado!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao criar plano: ${error.message}`);
+      showErrorToast(error, "criar plano");
     },
   });
 }
@@ -54,7 +55,7 @@ export function useUpdateDevelopmentPlan() {
       toast.success("Plano atualizado!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao atualizar: ${error.message}`);
+      showErrorToast(error, "atualizar");
     },
   });
 }
@@ -69,7 +70,7 @@ export function useDeleteDevelopmentPlan() {
       toast.success("Plano removido!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao remover: ${error.message}`);
+      showErrorToast(error, "remover");
     },
   });
 }
@@ -84,7 +85,7 @@ export function useCreatePlanAction() {
       toast.success("Ação adicionada!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao criar ação: ${error.message}`);
+      showErrorToast(error, "criar ação");
     },
   });
 }
@@ -100,7 +101,7 @@ export function useUpdatePlanAction() {
       toast.success("Ação atualizada!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao atualizar: ${error.message}`);
+      showErrorToast(error, "atualizar");
     },
   });
 }
@@ -115,7 +116,7 @@ export function useDeletePlanAction() {
       toast.success("Ação removida!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao remover: ${error.message}`);
+      showErrorToast(error, "remover");
     },
   });
 }
@@ -137,7 +138,7 @@ export function useCreateCompetency() {
       toast.success("Competência criada!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao criar: ${error.message}`);
+      showErrorToast(error, "criar");
     },
   });
 }
@@ -165,7 +166,7 @@ export function useUpdateCompetency() {
       toast.success("Competência atualizada!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao atualizar: ${error.message}`);
+      showErrorToast(error, "atualizar");
     },
   });
 }
@@ -180,7 +181,7 @@ export function useDeleteCompetency() {
       toast.success("Competência removida!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao remover: ${error.message}`);
+      showErrorToast(error, "remover");
     },
   });
 }

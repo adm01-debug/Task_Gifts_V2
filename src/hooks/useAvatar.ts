@@ -8,6 +8,7 @@ import {
 } from "@/services/avatarService";
 import { toast } from "sonner";
 import { logger } from "@/services/loggingService";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export const avatarKeys = {
   all: ["avatar"] as const,
@@ -52,8 +53,8 @@ export function useUnlockItem() {
       queryClient.invalidateQueries({ queryKey: avatarKeys.items(variables.userId) });
       toast.success("Item desbloqueado!", { description: "Novo item adicionado à sua coleção" });
     },
-    onError: () => {
-      toast.error("Erro ao desbloquear item");
+    onError: (error: Error) => {
+      showErrorToast(error, "desbloquear item");
     },
   });
 }
@@ -70,7 +71,7 @@ export function usePurchaseItem() {
       toast.success("Item comprado!", { description: "Novo item adicionado à sua coleção" });
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao comprar item");
+      showErrorToast(error, "comprar item");
     },
   });
 }
@@ -92,8 +93,8 @@ export function useUpdateAvatarConfig() {
       queryClient.invalidateQueries({ queryKey: avatarKeys.config(variables.userId) });
       toast.success("Avatar atualizado!");
     },
-    onError: () => {
-      toast.error("Erro ao atualizar avatar");
+    onError: (error: Error) => {
+      showErrorToast(error, "atualizar avatar");
     },
   });
 }

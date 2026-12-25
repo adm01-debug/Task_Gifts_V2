@@ -13,6 +13,7 @@ import { AtribuirQuestDialog } from "./AtribuirQuestDialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { showUndoToast } from "@/components/UndoToast";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export function QuestsList() {
   const navigate = useNavigate();
@@ -56,7 +57,7 @@ export function QuestsList() {
               await ativarQuest.mutateAsync(q.id);
             },
           }),
-        onError: (error: Error) => toast({ title: "Erro", description: error.message, variant: "destructive" }),
+        onError: (error: Error) => showErrorToast(error, "salvar a quest"),
       }),
     [arquivarQuest],
   );
@@ -71,7 +72,7 @@ export function QuestsList() {
               await arquivarQuest.mutateAsync(q.id);
             },
           }),
-        onError: (error: Error) => toast({ title: "Erro", description: error.message, variant: "destructive" }),
+        onError: (error: Error) => showErrorToast(error, "salvar a quest"),
       }),
     [ativarQuest],
   );
@@ -155,7 +156,7 @@ export function QuestsList() {
           if (!excluirQuest) return;
           deleteMutation.mutate(excluirQuest.id, {
             onSuccess: () => toast({ title: "Quest excluída!" }),
-            onError: (error: Error) => toast({ title: "Erro", description: error.message, variant: "destructive" }),
+            onError: (error: Error) => showErrorToast(error, "salvar a quest"),
             onSettled: () => setExcluirQuest(null),
           });
         }}

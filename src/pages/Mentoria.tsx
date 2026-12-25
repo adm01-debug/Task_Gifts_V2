@@ -75,6 +75,7 @@ import type {
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const MISSION_TYPE_LABEL: Record<MentorshipMissionType, string> = {
   mentor_only: "Só o mentor",
@@ -391,7 +392,7 @@ export default function Mentoria() {
                 Não foi possível carregar a mentoria
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                {(error as Error)?.message ?? "Erro desconhecido."}
+                {getErrorMessage(error)}
               </p>
             </div>
           )}
