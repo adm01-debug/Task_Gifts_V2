@@ -214,6 +214,7 @@ export function ENPSSurveyWidget() {
                     <Textarea
                       value={followUpAnswer}
                       onChange={(e) => setFollowUpAnswer(e.target.value)}
+                      aria-label="Compartilhe sua opinião"
                       placeholder="Compartilhe sua opinião (opcional)..."
                       rows={2}
                       className="resize-none"

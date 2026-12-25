@@ -145,6 +145,7 @@ export function PulseSurveyWidget({ vazio }: { vazio?: ReactNode } = {}) {
           <Textarea
             value={String(currentAnswer || '')}
             onChange={(e) => handleAnswer(question.id, e.target.value)}
+            aria-label="Sua resposta"
             placeholder="Sua resposta..."
             rows={3}
           />
