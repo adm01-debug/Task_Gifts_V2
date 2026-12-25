@@ -85,6 +85,8 @@ export const ActivityComments = forwardRef<
       {/* Comment toggle button */}
       <button
         onClick={onToggle}
+        aria-label="Comentários"
+        aria-expanded={isOpen}
         className={cn(
           "flex items-center gap-1 text-xs transition-colors",
           isOpen ? "text-primary" : "text-muted-foreground hover:text-primary",
