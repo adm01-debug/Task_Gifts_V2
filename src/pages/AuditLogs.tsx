@@ -89,6 +89,8 @@ export default function AuditLogs() {
   const auditLogs = (periodoCompleto ? porPeriodo.data : acaoSelecionada ? porAcao.data : recentes.data) ?? [];
   const logsLoading = periodoCompleto ? porPeriodo.isLoading : acaoSelecionada ? porAcao.isLoading : recentes.isLoading;
   const logsAtualizando = periodoCompleto ? porPeriodo.atualizando : acaoSelecionada ? porAcao.atualizando : recentes.atualizando;
+  const logsFalhou = periodoCompleto ? porPeriodo.isError : acaoSelecionada ? porAcao.isError : recentes.isError;
+  const recarregarLogs = periodoCompleto ? porPeriodo.refetch : acaoSelecionada ? porAcao.refetch : recentes.refetch;
   const { data: profiles = [] } = useProfiles();
 
   const filteredLogs = useMemo(() => {
@@ -195,7 +197,7 @@ export default function AuditLogs() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-          <AuditTable logs={resultado.itens} isLoading={logsLoading} atualizando={logsAtualizando} getUserName={getUserName} />
+          <AuditTable logs={resultado.itens} isLoading={logsLoading} atualizando={logsAtualizando} getUserName={getUserName} isError={logsFalhou} onRetry={() => void recarregarLogs()} />
           {!logsLoading && filteredLogs.length > 0 && (
             <div className="mt-4 space-y-2">
               <p className="text-center text-xs text-muted-foreground">
