@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { aoPressionarTecla } from "@/lib/teclado";
 
 export interface WeeklyGoal {
   id: string;
@@ -135,7 +136,12 @@ export function WeeklyGoalsTracker({
                     ? "bg-success/10 border-success/40" 
                     : "bg-card border-border hover:border-primary/30"
                 )}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isExpanded}
+                aria-label={`Meta: ${goal.title}`}
                 onClick={() => setExpandedGoal(isExpanded ? null : goal.id)}
+                onKeyDown={aoPressionarTecla(() => setExpandedGoal(isExpanded ? null : goal.id))}
               >
                 <div className="flex items-center gap-3">
                   {/* Icon */}

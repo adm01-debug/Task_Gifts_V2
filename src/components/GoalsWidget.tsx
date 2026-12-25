@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Target, Plus, ChevronRight, Trophy, Calendar, TrendingUp } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { aoPressionarTecla } from "@/lib/teclado";
 
 const PRIORITY_CONFIG = {
   low: { label: "Baixa", color: "bg-success/10" },
@@ -230,7 +231,12 @@ export function GoalsWidget() {
                 key={goal.id}
                 layout
                 className="p-3 rounded-lg border bg-card hover:bg-muted/50 transition-colors cursor-pointer"
+                role="button"
+                tabIndex={0}
+                aria-expanded={isExpanded}
+                aria-label={`Meta: ${goal.title}`}
                 onClick={() => setExpandedGoalId(isExpanded ? null : goal.id)}
+                onKeyDown={aoPressionarTecla(() => setExpandedGoalId(isExpanded ? null : goal.id))}
               >
                 <div className="flex items-start gap-3">
                   <div className={`w-2 h-2 rounded-full mt-2 ${priorityConfig.color}`} />
