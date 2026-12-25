@@ -1,5 +1,12 @@
 import { useMemo, useState } from "react";
-import { AlertTriangle, ShieldCheck, ShieldAlert, Info, Download, History } from "lucide-react";
+import {
+  AlertTriangle,
+  ShieldCheck,
+  ShieldAlert,
+  Info,
+  Download,
+  History,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,7 +31,10 @@ import {
   severityLabel,
   type WagerAnomalySeverity,
 } from "@/lib/wagerIntegrity";
-import { windowLabel, type WagerLeaderboardWindow } from "@/lib/wagerLeaderboard";
+import {
+  windowLabel,
+  type WagerLeaderboardWindow,
+} from "@/lib/wagerLeaderboard";
 import {
   buildWagerIntegrityCsv,
   wagerIntegrityFileName,
@@ -53,13 +63,16 @@ const FILTERS: ReadonlyArray<{ value: ReviewFilter; label: string }> = [
 
 const SEVERITY_STYLE: Record<WagerAnomalySeverity, string> = {
   critical: "border-destructive/40 bg-destructive/10 text-destructive",
-  warning: "border-warning/40 bg-warning/10 text-warning-strong dark:text-warning-strong",
+  warning:
+    "border-warning/40 bg-warning/10 text-warning-strong dark:text-warning-strong",
   info: "border-border bg-muted/40 text-muted-foreground",
 };
 
 function SeverityIcon({ severity }: { severity: WagerAnomalySeverity }) {
-  if (severity === "critical") return <ShieldAlert className="h-4 w-4 shrink-0" />;
-  if (severity === "warning") return <AlertTriangle className="h-4 w-4 shrink-0" />;
+  if (severity === "critical")
+    return <ShieldAlert className="h-4 w-4 shrink-0" />;
+  if (severity === "warning")
+    return <AlertTriangle className="h-4 w-4 shrink-0" />;
   return <Info className="h-4 w-4 shrink-0" />;
 }
 
@@ -72,7 +85,10 @@ export interface WagerIntegrityCardProps {
  * Painel antifraude da Pergunta do dia: cruza o ranking do período com o motor
  * estatístico e lista suspeitas para revisão humana.
  */
-export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCardProps) {
+export function WagerIntegrityCard({
+  className,
+  limit = 50,
+}: WagerIntegrityCardProps) {
   const [days, setDays] = useState<WagerLeaderboardWindow>(30);
   const [filter, setFilter] = useState<ReviewFilter>("all");
   const { data, isLoading } = useWagerLeaderboard(days, limit);
@@ -92,10 +108,13 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
   const reviewIndex = useMemo(() => {
     const map = new Map<string, { status: WagerReviewStatus; notes: string }>();
     for (const review of reviews ?? []) {
-      map.set(reviewKey(review.targetUserId, review.anomalyCode, review.windowDays), {
-        status: review.status,
-        notes: review.notes ?? "",
-      });
+      map.set(
+        reviewKey(review.targetUserId, review.anomalyCode, review.windowDays),
+        {
+          status: review.status,
+          notes: review.notes ?? "",
+        },
+      );
     }
     return map;
   }, [reviews]);
@@ -105,7 +124,9 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
   const visibleAnomalies = useMemo(() => {
     if (filter === "all") return report.anomalies;
     return report.anomalies.filter((anomaly) => {
-      const status = reviewIndex.get(reviewKey(anomaly.userId, anomaly.code, days))?.status;
+      const status = reviewIndex.get(
+        reviewKey(anomaly.userId, anomaly.code, days),
+      )?.status;
       return filter === "pending" ? !status : status === filter;
     });
   }, [report.anomalies, reviewIndex, filter, days]);
@@ -114,7 +135,11 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
   const eventIndex = useMemo(() => {
     const map = new Map<string, WagerIntegrityReviewEvent[]>();
     for (const event of events ?? []) {
-      const key = reviewKey(event.targetUserId, event.anomalyCode, event.windowDays);
+      const key = reviewKey(
+        event.targetUserId,
+        event.anomalyCode,
+        event.windowDays,
+      );
       const bucket = map.get(key);
       if (bucket) bucket.push(event);
       else map.set(key, [event]);
@@ -158,7 +183,9 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
       toast.success(`Apuração registrada: ${REVIEW_LABEL[status]}.`);
     } catch (err: unknown) {
       const message =
-        err instanceof Error ? err.message : "Não foi possível registrar a apuração.";
+        err instanceof Error
+          ? err.message
+          : "Não foi possível registrar a apuração.";
       toast.error(message);
     } finally {
       setPendingKey(null);
@@ -227,20 +254,30 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
           <>
             <div className="space-y-2">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Índice de saúde do jogo</span>
-                <span className="font-semibold text-foreground">{report.healthScore}/100</span>
+                <span className="text-muted-foreground">
+                  Índice de saúde do jogo
+                </span>
+                <span className="font-semibold text-foreground">
+                  {report.healthScore}/100
+                </span>
               </div>
               <Progress
-            aria-label="Progresso: Índice de saúde do jogo" value={report.healthScore} />
+                aria-label="Progresso: Índice de saúde do jogo"
+                value={report.healthScore}
+              />
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center">
               <div className="rounded-lg border border-border bg-muted/30 p-2">
-                <p className="text-lg font-semibold text-foreground">{report.evaluated}</p>
+                <p className="text-lg font-semibold text-foreground">
+                  {report.evaluated}
+                </p>
                 <p className="text-xs text-muted-foreground">Avaliados</p>
               </div>
               <div className="rounded-lg border border-border bg-muted/30 p-2">
-                <p className="text-lg font-semibold text-foreground">{report.skipped}</p>
+                <p className="text-lg font-semibold text-foreground">
+                  {report.skipped}
+                </p>
                 <p className="text-xs text-muted-foreground">Amostra baixa</p>
               </div>
               <div className="rounded-lg border border-border bg-muted/30 p-2">
@@ -253,12 +290,16 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
 
             {report.anomalies.length === 0 ? (
               <p className="rounded-lg border border-border bg-muted/30 p-3 text-sm text-muted-foreground">
-                Nenhum sinal de anomalia neste período. O motor reavalia sempre que o
-                ranking é atualizado.
+                Nenhum sinal de anomalia neste período. O motor reavalia sempre
+                que o ranking é atualizado.
               </p>
             ) : (
               <>
-                <div className="flex flex-wrap gap-1" role="group" aria-label="Filtrar por desfecho">
+                <div
+                  className="flex flex-wrap gap-1"
+                  role="group"
+                  aria-label="Filtrar por desfecho"
+                >
                   {FILTERS.map((option) => (
                     <Button
                       key={option.value}
@@ -275,109 +316,169 @@ export function WagerIntegrityCard({ className, limit = 50 }: WagerIntegrityCard
                 </div>
                 {visibleAnomalies.length === 0 ? (
                   <p className="rounded-lg border border-border bg-muted/30 p-3 text-sm text-muted-foreground">
-                    Nenhuma anomalia neste filtro. Ajuste a triagem para ver as demais
-                    ({report.anomalies.length} no período).
+                    Nenhuma anomalia neste filtro. Ajuste a triagem para ver as
+                    demais ({report.anomalies.length} no período).
                   </p>
                 ) : (
-              <ul className="space-y-2">
-                {visibleAnomalies.map((anomaly, index) => (
-                  <li
-                    key={`${anomaly.code}-${anomaly.userId}-${index}`}
-                    className={cn(
-                      "flex items-start gap-2 rounded-lg border p-3",
-                      SEVERITY_STYLE[anomaly.severity],
-                    )}
+                  <ul
+                    className="max-h-[32rem] space-y-2 overflow-y-auto"
+                    tabIndex={0}
+                    aria-label="Suspeitas do período"
                   >
-                    <SeverityIcon severity={anomaly.severity} />
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-semibold text-foreground">
-                          {anomaly.displayName}
-                        </span>
-                        <Badge variant="outline" className="text-caption">
-                          {severityLabel(anomaly.severity)}
-                        </Badge>
-                        {reviewIndex.has(reviewKey(anomaly.userId, anomaly.code, days)) && (
-                          <Badge variant="secondary" className="text-caption">
-                            {
-                              REVIEW_LABEL[
-                                reviewIndex.get(reviewKey(anomaly.userId, anomaly.code, days))!
-                                  .status
-                              ]
-                            }
-                          </Badge>
+                    {visibleAnomalies.map((anomaly, index) => (
+                      <li
+                        key={`${anomaly.code}-${anomaly.userId}-${index}`}
+                        className={cn(
+                          "flex items-start gap-2 rounded-lg border p-3",
+                          SEVERITY_STYLE[anomaly.severity],
                         )}
-                      </div>
-                      <p className="text-sm font-medium text-foreground">{anomaly.title}</p>
-                      <p className="text-xs text-muted-foreground">{anomaly.detail}</p>
-                      <Textarea
-                        value={noteValue(reviewKey(anomaly.userId, anomaly.code, days))}
-                        onChange={(event) => {
-                          const key = reviewKey(anomaly.userId, anomaly.code, days);
-                          const value = event.target.value.slice(0, 2000);
-                          setNoteDrafts((prev) => ({ ...prev, [key]: value }));
-                        }}
-                        placeholder="Observações da apuração (evidências, contexto, decisão)"
-                        aria-label={`Observações da apuração de ${anomaly.displayName}`}
-                        rows={2}
-                        className="mt-2 min-h-[56px] resize-y bg-background/70 text-xs"
-                      />
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {(Object.keys(REVIEW_LABEL) as WagerReviewStatus[]).map((status) => (
-                          <Button
-                            key={status}
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            className="h-8"
-                            disabled={pendingKey === reviewKey(anomaly.userId, anomaly.code, days)}
-                            onClick={() => void handleReview(anomaly, status)}
-                          >
-                            {REVIEW_LABEL[status]}
-                          </Button>
-                        ))}
-                        {(eventIndex.get(reviewKey(anomaly.userId, anomaly.code, days))?.length ??
-                          0) > 0 && (
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="ghost"
-                            className="h-8 gap-1"
-                            onClick={() => {
-                              const key = reviewKey(anomaly.userId, anomaly.code, days);
-                              setOpenHistory((prev) => ({ ...prev, [key]: !prev[key] }));
+                      >
+                        <SeverityIcon severity={anomaly.severity} />
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-sm font-semibold text-foreground">
+                              {anomaly.displayName}
+                            </span>
+                            <Badge variant="outline" className="text-caption">
+                              {severityLabel(anomaly.severity)}
+                            </Badge>
+                            {reviewIndex.has(
+                              reviewKey(anomaly.userId, anomaly.code, days),
+                            ) && (
+                              <Badge
+                                variant="secondary"
+                                className="text-caption"
+                              >
+                                {
+                                  REVIEW_LABEL[
+                                    reviewIndex.get(
+                                      reviewKey(
+                                        anomaly.userId,
+                                        anomaly.code,
+                                        days,
+                                      ),
+                                    )!.status
+                                  ]
+                                }
+                              </Badge>
+                            )}
+                          </div>
+                          <p className="text-sm font-medium text-foreground">
+                            {anomaly.title}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            {anomaly.detail}
+                          </p>
+                          <Textarea
+                            value={noteValue(
+                              reviewKey(anomaly.userId, anomaly.code, days),
+                            )}
+                            onChange={(event) => {
+                              const key = reviewKey(
+                                anomaly.userId,
+                                anomaly.code,
+                                days,
+                              );
+                              const value = event.target.value.slice(0, 2000);
+                              setNoteDrafts((prev) => ({
+                                ...prev,
+                                [key]: value,
+                              }));
                             }}
-                          >
-                            <History className="h-3.5 w-3.5" />
-                            Histórico (
-                            {eventIndex.get(reviewKey(anomaly.userId, anomaly.code, days))!.length})
-                          </Button>
-                        )}
-                      </div>
-                      {openHistory[reviewKey(anomaly.userId, anomaly.code, days)] && (
-                        <ol className="mt-2 space-y-1 border-l border-border pl-3">
-                          {eventIndex
-                            .get(reviewKey(anomaly.userId, anomaly.code, days))!
-                            .map((event) => (
-                              <li key={event.id} className="text-xs text-muted-foreground">
-                                <span className="font-medium text-foreground">
-                                  {event.previousStatus
-                                    ? `${REVIEW_LABEL[event.previousStatus]} → ${REVIEW_LABEL[event.newStatus]}`
-                                    : REVIEW_LABEL[event.newStatus]}
-                                </span>{" "}
-                                · {event.changedByName ?? "Administrador"} ·{" "}
-                                {formatMoment(event.createdAt)}
-                                {event.notes ? (
-                                  <span className="block italic">"{event.notes}"</span>
-                                ) : null}
-                              </li>
+                            placeholder="Observações da apuração (evidências, contexto, decisão)"
+                            aria-label={`Observações da apuração de ${anomaly.displayName}`}
+                            rows={2}
+                            className="mt-2 min-h-[56px] resize-y bg-background/70 text-xs text-foreground"
+                          />
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            {(
+                              Object.keys(REVIEW_LABEL) as WagerReviewStatus[]
+                            ).map((status) => (
+                              <Button
+                                key={status}
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                className="h-8"
+                                disabled={
+                                  pendingKey ===
+                                  reviewKey(anomaly.userId, anomaly.code, days)
+                                }
+                                onClick={() =>
+                                  void handleReview(anomaly, status)
+                                }
+                              >
+                                {REVIEW_LABEL[status]}
+                              </Button>
                             ))}
-                        </ol>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                            {(eventIndex.get(
+                              reviewKey(anomaly.userId, anomaly.code, days),
+                            )?.length ?? 0) > 0 && (
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="ghost"
+                                className="h-8 gap-1"
+                                onClick={() => {
+                                  const key = reviewKey(
+                                    anomaly.userId,
+                                    anomaly.code,
+                                    days,
+                                  );
+                                  setOpenHistory((prev) => ({
+                                    ...prev,
+                                    [key]: !prev[key],
+                                  }));
+                                }}
+                              >
+                                <History className="h-3.5 w-3.5" />
+                                Histórico (
+                                {
+                                  eventIndex.get(
+                                    reviewKey(
+                                      anomaly.userId,
+                                      anomaly.code,
+                                      days,
+                                    ),
+                                  )!.length
+                                }
+                                )
+                              </Button>
+                            )}
+                          </div>
+                          {openHistory[
+                            reviewKey(anomaly.userId, anomaly.code, days)
+                          ] && (
+                            <ol className="mt-2 space-y-1 border-l border-border pl-3">
+                              {eventIndex
+                                .get(
+                                  reviewKey(anomaly.userId, anomaly.code, days),
+                                )!
+                                .map((event) => (
+                                  <li
+                                    key={event.id}
+                                    className="text-xs text-muted-foreground"
+                                  >
+                                    <span className="font-medium text-foreground">
+                                      {event.previousStatus
+                                        ? `${REVIEW_LABEL[event.previousStatus]} → ${REVIEW_LABEL[event.newStatus]}`
+                                        : REVIEW_LABEL[event.newStatus]}
+                                    </span>{" "}
+                                    · {event.changedByName ?? "Administrador"} ·{" "}
+                                    {formatMoment(event.createdAt)}
+                                    {event.notes ? (
+                                      <span className="block italic">
+                                        "{event.notes}"
+                                      </span>
+                                    ) : null}
+                                  </li>
+                                ))}
+                            </ol>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </>
             )}
