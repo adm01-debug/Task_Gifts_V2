@@ -234,6 +234,10 @@ describe("MensagensColaboradores — envio pelo Zapp Web V2", () => {
 
     fireEvent.click(await screen.findByRole("button", { name: "Excluir grupo Comercial" }));
 
+    // Etapa 118: a exclusão passou a pedir confirmação antes de apagar.
+    expect(espiao.excluirGrupo).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole("button", { name: "Excluir grupo" }));
+
     await waitFor(() => expect(espiao.excluirGrupo).toHaveBeenCalledWith("g1"));
   });
   it("avisa quando o departamento tem grupo mas ninguém vinculado", async () => {
