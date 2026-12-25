@@ -141,7 +141,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     if (asChild) {
       // Slot repassa as props ao filho unico; sem `children` aqui o conteudo do
-      // link (ex.: <Button asChild><Link>Ir para o Dashboard</Link></Button>) sumia.
+      // link (ex.: <Button asChild><Link>Ir para o início</Link></Button>) sumia.
       // O haptico é o mesmo do botão normal e o onClick do filho continua rodando.
       const aoClicarFilho = (e: React.MouseEvent<HTMLButtonElement>) => {
         reagirAoClique();
