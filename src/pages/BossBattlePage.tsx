@@ -143,7 +143,7 @@ export default function BossBattlePage() {
         ) : isError ? (
             <ErrorState
               compact
-              title="Não foi possível carregar os batalhas contra o chefe"
+              title="Não foi possível carregar a batalha contra o chefe"
               description="Verifique a conexão e tente de novo."
               onRetry={() => void refetch()}
             />

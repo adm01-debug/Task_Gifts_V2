@@ -130,7 +130,7 @@ export default function DailyWagerPage() {
         ) : isError ? (
             <ErrorState
               compact
-              title="Não foi possível carregar os aposta do dia"
+              title="Não foi possível carregar a aposta do dia"
               description="Verifique a conexão e tente de novo."
               onRetry={() => void refetch()}
             />
