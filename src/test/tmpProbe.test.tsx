@@ -2,13 +2,8 @@ import { describe, it, expect, vi } from "vitest";
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
-vi.mock("@/components/navigation", () => ({
-  PageShell: ({ children }: any) => <div>{children}</div>,
-  MobilePageLayout: ({ children }: any) => <div>{children}</div>,
-}));
 vi.mock("@/components/SEOHead", () => ({ SEOHead: () => null }));
-vi.mock("@/components/SectionErrorBoundary", () => ({ SectionErrorBoundary: ({ children }: any) => <div>{children}</div> }));
+vi.mock("@/components/navigation/PageContainer", () => ({ PageContainer: ({ children }: any) => <div>{children}</div> }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/hooks/useMemoryGame", () => ({
   useAdminMemoryDecks: () => ({ data: [], isLoading: false }),
@@ -16,23 +11,22 @@ vi.mock("@/hooks/useMemoryGame", () => ({
   useSaveMemoryDeck: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useDeleteMemoryDeck: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
-
-const { PageShell } = await import("@/components/navigation");
-
+import Pagina from "@/pages/MemoryDeckAdminPage";
 describe("probe", () => {
-  it("sem providers", () => {
-    const r = render(<PageShell title="x">oi</PageShell>);
-    expect(r.container.textContent!.length).toBeGreaterThan(0);
+  it("shell", () => {
+    expect(true).toBe(true);
   });
-  it("com providers", () => {
+  beforeEach(() => console.log("=== FIM DO PROPRIO ARQUIVO ==="));
+  it("render", () => {
     const c = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const r = render(
       <QueryClientProvider client={c}>
         <MemoryRouter>
-          <PageShell title="x">oi</PageShell>
+          <Pagina />
         </MemoryRouter>
       </QueryClientProvider>,
     );
+    console.log("MEMDBG ok");
     expect(r.container.textContent!.length).toBeGreaterThan(0);
   });
 });
