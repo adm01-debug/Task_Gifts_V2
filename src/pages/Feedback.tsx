@@ -27,7 +27,7 @@ import {
 import type { FeedbackCycle, FeedbackRequest } from "@/services/feedbackService";
 
 export default function Feedback() {
-  const { cycles, pendingRequests, isLoading, submitFeedback, isSubmitting } = useFeedback360();
+  const { cycles, pendingRequests, isLoading, isError, refetch, submitFeedback, isSubmitting } = useFeedback360();
   const { isAdmin, isManager } = useRBAC();
   const canManageRequests = isAdmin || isManager;
   const seoData = useSEO();
@@ -70,6 +70,20 @@ export default function Feedback() {
            {[0, 1, 2].map((i) => (
              <Skeleton key={i} className="h-28 w-full" />
            ))}
+         </div>
+       </PageShell>
+     );
+   }
+
+   if (isError) {
+     return (
+       <PageShell title="Feedback 360°">
+         <div className="container mx-auto px-4 py-8">
+           <ErrorState
+             title="Não foi possível carregar o Feedback 360°"
+             description="Verifique a conexão e tente de novo."
+             onRetry={() => void refetch()}
+           />
          </div>
        </PageShell>
      );

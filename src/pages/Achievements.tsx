@@ -102,6 +102,18 @@ export default function Achievements() {
               ))}
             </div>
           </div>
+        ) : erroAoCarregar ? (
+          <div className="pt-6">
+            <ErrorState
+              compact
+              title="Não foi possível carregar as conquistas"
+              description="Verifique a conexão e tente de novo."
+              onRetry={() => {
+                void refazerTodas();
+                void refazerMinhas();
+              }}
+            />
+          </div>
         ) : (
           <div className="space-y-8 pt-6">
             {/* Tactical Progress Overview */}
