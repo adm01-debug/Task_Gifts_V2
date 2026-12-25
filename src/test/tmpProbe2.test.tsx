@@ -12,6 +12,8 @@ vi.mock("@/hooks/useMemoryGame", () => ({
 }));
 
 import Pagina from "@/pages/MemoryDeckAdminPage";
+vi.mock("@/components/ConfirmDialog", () => ({ ConfirmDialog: () => null }));
+vi.mock("@/components/ui/empty-state", () => ({ EmptyState: () => <div>vazio</div> }));
 console.log("PROBE import ok");
 
 describe("probe2", () => {
