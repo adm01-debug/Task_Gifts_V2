@@ -258,7 +258,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
         <div className="mx-3 mb-2">
           <div className={cn(
             "flex items-center justify-around gap-1 min-h-[4.25rem] py-1 px-2",
-            "bg-card/70 backdrop-blur-[32px]",
+            "bg-card",
             "rounded-3xl",
             "border border-white/20 dark:border-white/10",
             "shadow-[0_15px_40px_rgba(0,0,0,0.2)]"
@@ -309,7 +309,6 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                       "relative z-10 text-caption mt-0.5 transition-all duration-200 truncate max-w-full px-0.5",
                       active ? "text-primary font-semibold" : "text-muted-foreground font-medium"
                     )}
-                    animate={{ opacity: active ? 1 : 0.75 }}
                   >
                     {item.label}
                   </motion.span>
