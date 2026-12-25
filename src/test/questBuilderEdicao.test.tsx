@@ -77,7 +77,7 @@ async function abrirPublicacao() {
   fireEvent.click(avancar);
   fireEvent.click(await screen.findByRole("button", { name: /Avançar/i }));
   await waitFor(() => expect(screen.getByRole("status", { name: /^Passo 3 de/ })).toBeInTheDocument());
-  return screen.getByRole("button", { name: /^Publicar Quest$/ });
+  return screen.getByRole("button", { name: /^Publicar missão$/ });
 }
 
 function campo(rotulo: RegExp | string) {
@@ -99,7 +99,7 @@ describe("QuestBuilder em modo edicao", () => {
     expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
     expect(campo(/T\u00edtulo da Quest/).value).toBe("Onboarding seguro");
 
-    fireEvent.click(screen.getByRole("button", { name: /Salvar Rascunho/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Salvar rascunho/i }));
 
     await waitFor(() => expect(mutateUpdate).toHaveBeenCalledTimes(1));
     expect(mutateCreate).not.toHaveBeenCalled();
@@ -115,7 +115,7 @@ describe("QuestBuilder em modo edicao", () => {
     montar("/quest-builder?edit=nao-existe");
 
     expect(screen.getByText(/encontrada/)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Publicar Quest/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Publicar missão/i })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("link", { name: /Voltar para quests/i }));
     expect(navigate).toHaveBeenCalledWith("/manager");
   });
@@ -140,7 +140,7 @@ describe("QuestBuilder em modo edicao", () => {
     expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
     fireEvent.change(campo(/T\u00edtulo da Quest/), { target: { value: "Nova" } });
     fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Descri\u00e7\u00e3o nova" } });
-    fireEvent.click(screen.getByRole("button", { name: /Salvar Rascunho/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Salvar rascunho/i }));
 
     await waitFor(() => expect(mutateCreate).toHaveBeenCalledTimes(1));
     expect(mutateUpdate).not.toHaveBeenCalled();
@@ -166,7 +166,7 @@ describe("QuestBuilder em modo edicao", () => {
 
     // Anexo A14: nada de redirecionamento cego; o painel oferece o proximo passo.
     const painel = await screen.findByTestId("quest-publicada");
-    expect(painel.textContent).toContain("Quest publicada");
+    expect(painel.textContent).toContain("Missão publicada");
     expect(navigate).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole("button", { name: /Ver quests/i }));

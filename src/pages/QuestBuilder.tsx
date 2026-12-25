@@ -539,7 +539,7 @@ export default function QuestBuilder() {
 
   if (editId && isLoadingQuest) {
     return (
-      <PageShell title="Editar quest" backFallback="/manager">
+      <PageShell title="Editar missão" backFallback="/manager">
         <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
           <Spinner className="h-5 w-5" />
           <span>Carregando missão...</span>
@@ -550,7 +550,7 @@ export default function QuestBuilder() {
 
   if (loadFailed) {
     return (
-      <PageShell title="Editar quest" backFallback="/manager">
+      <PageShell title="Editar missão" backFallback="/manager">
         <div className="mx-auto max-w-lg px-4 py-16 text-center">
           <AlertTriangle className="mx-auto mb-4 h-10 w-10 text-destructive" />
           <h1 className="text-xl font-semibold">Missão não encontrada</h1>
