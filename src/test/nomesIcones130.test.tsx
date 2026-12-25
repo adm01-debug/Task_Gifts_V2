@@ -4,7 +4,12 @@ import { resolve } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { ActivityComments } from "@/components/ActivityComments";
 
-vi.mock("@/hooks/useActivityComments", () => ({ useActivityComments: () => ({ comments: [], isLoading: false }) }));
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
+vi.mock("@/hooks/useActivityComments", () => ({
+  useActivityComments: () => ({ comments: [], isLoading: false }),
+  useAddComment: () => ({ mutateAsync: async () => {}, isPending: false }),
+  useDeleteComment: () => ({ mutateAsync: async () => {} }),
+}));
 
 const ler = (p: string) => readFileSync(resolve(process.cwd(), p), "utf-8");
 
