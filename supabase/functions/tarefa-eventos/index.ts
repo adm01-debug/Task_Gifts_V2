@@ -28,7 +28,11 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, errorResponse } from "../_shared/security.ts";
-import { validateBody } from "../_shared/validation.ts";
+import {
+  buildValidationError,
+  validateBody,
+  validationErrorResponse,
+} from "../_shared/validation.ts";
 import { verifySignedWebhook } from "../_shared/webhookSecurity.ts";
 import { TarefaEventoRequestSchema } from "../_shared/contracts/tarefa-eventos.ts";
 
@@ -143,7 +147,13 @@ export function criarHandler(deps: Deps) {
     try {
       bruto = JSON.parse(corpoCru);
     } catch {
-      return json({ error: "JSON invalido" }, 400);
+      // Formato unico: corpo que nao e JSON e 422 INVALID_JSON, igual a todas as
+      // outras funcoes (ver _shared/validation.ts). Devolver 400 com `{error}`
+      // cru obrigava o kit a tratar esta funcao de um jeito proprio.
+      return validationErrorResponse(
+        buildValidationError({ code: "INVALID_JSON" }),
+        JSON_HEADERS as Record<string, string>,
+      );
     }
 
     const validado = validateBody(TarefaEventoRequestSchema, bruto, {
@@ -163,7 +173,20 @@ export function criarHandler(deps: Deps) {
 
     if (error) {
       // Envelope sem tarefa/responsavel e erro do chamador, nao do servidor.
-      if (error.code === "22023") return json({ error: "envelope sem ids.tarefa_dono_id ou dados.versao_dono" }, 422);
+      // 22023 e recusa de campo do envelope: sai no MESMO formato 422 das demais
+      // validacoes (antes era `{error}` solto, que nao passa no ValidationErrorSchema).
+      if (error.code === "22023") {
+        return validationErrorResponse(
+          buildValidationError({
+            message: "envelope sem ids.tarefa_dono_id ou dados.versao_dono",
+            fields: [
+              { field: "ids.tarefa_dono_id", message: "obrigatorio", code: "custom" },
+              { field: "dados.versao_dono", message: "obrigatorio", code: "custom" },
+            ],
+          }),
+          JSON_HEADERS as Record<string, string>,
+        );
+      }
       if (error.code === "P0002" || error.message.includes("sem_responsavel")) {
         return json({ error: "sem_responsavel", detalhe: error.message }, 409);
       }

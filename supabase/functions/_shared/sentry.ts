@@ -105,6 +105,20 @@ export const timeStep = async <T>(
 };
 
 /**
+ * Headers de resposta que o navegador precisa enxergar: correlacao de request e
+ * o aviso de versao/depreciacao de contrato (RFC 8594 / RFC 9745), escrito por
+ * `_shared/contracts/webhook-dispatcher.ts`. Minusculo: e assim que o header
+ * `Access-Control-Expose-Headers` e comparado.
+ */
+export const EXPOSED_HEADERS = [
+  "x-request-id",
+  "x-contract-version",
+  "deprecation",
+  "sunset",
+  "link",
+] as const;
+
+/**
  * Wraps an edge function handler with Sentry init, request breadcrumbs,
  * requestId correlation and centralized exception capture.
  */
@@ -133,12 +147,16 @@ export const withSentry = (
       if (!res.headers.has("x-request-id")) {
         res.headers.set("x-request-id", requestId);
       }
-      // Ensure browsers/proxies expose the header to callers
+      // Ensure browsers/proxies expose the header to callers.
+      // Os headers de versao/depreciacao de contrato (webhook-dispatcher.ts:
+      // X-Contract-Version, Deprecation, Sunset, Link) entram aqui porque sem
+      // expose o navegador os filtra — o consumidor v1 nao conseguia ler o
+      // aviso de sunset nem se quisesse.
       const expose = res.headers.get("access-control-expose-headers");
-      if (!expose) {
-        res.headers.set("access-control-expose-headers", "x-request-id");
-      } else if (!/x-request-id/i.test(expose)) {
-        res.headers.set("access-control-expose-headers", `${expose}, x-request-id`);
+      const atuais = (expose ?? "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
+      const faltando = EXPOSED_HEADERS.filter((h) => !atuais.includes(h));
+      if (faltando.length > 0) {
+        res.headers.set("access-control-expose-headers", [...atuais, ...faltando].join(", "));
       }
       return res;
     } catch (err) {

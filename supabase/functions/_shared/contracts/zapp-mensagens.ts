@@ -17,12 +17,21 @@ export const ZappMensagensRequestSchema = z.object({
   canal: z.enum(["contato", "grupo"]).optional(),
   texto: texto(2000).optional(),
   usuario_id: uuid.optional(),
-  grupo_id: uuid.optional(),
+  // Colaborador cadastrado sem conta (vem do Departamento Pessoal). O handler
+  // le `corpo.sem_conta_id` (index.ts:1456) e o front o envia em
+  // `enviarParaSemConta` (src/services/zappMensagensService.ts:245); sem ele
+  // declarado, o `.strict()` abaixo recusaria o envio real com 422.
+  sem_conta_id: uuid.optional(),
+  // `null` e o que o front manda: grupo novo nao tem id e departamento e
+  // opcional (`grupo_id: grupo.id ?? null`, `departamento_id: string | null`,
+  // src/services/zappMensagensService.ts:141,146). `uuid.optional()` sozinho
+  // recusa `null` e faria "salvar grupo" responder 422.
+  grupo_id: uuid.nullable().optional(),
   destino: texto(60).optional(),
   nome: texto(80).optional(),
   group_key: texto(80).optional(),
   jid: texto(120).optional(),
-  departamento_id: uuid.optional(),
+  departamento_id: uuid.nullable().optional(),
   ativo: z.boolean().optional(),
   observacao: texto(500).nullable().optional(),
 }).strict();

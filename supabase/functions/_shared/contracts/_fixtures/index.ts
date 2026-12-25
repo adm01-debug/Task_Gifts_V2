@@ -217,6 +217,8 @@ const FIXTURES: Record<string, ContractFixtures> = {
     empty: [
       { nome: "fingerprint vazio", payload: { fingerprint: "", userAgent: "UA" }, field: "fingerprint", code: "too_small" },
       { nome: "fingerprint só espaços", payload: { fingerprint: "   ", userAgent: "UA" }, field: "fingerprint", code: "too_small" },
+      { nome: "userAgent vazio", payload: { fingerprint: "fp", userAgent: "" }, field: "userAgent", code: "too_small" },
+      { nome: "userAgent só espaços", payload: { fingerprint: "fp", userAgent: "   " }, field: "userAgent", code: "too_small" },
     ],
     notObject: [{ nome: "string", payload: "fp", field: "(body)", code: "invalid_type" }],
   },
@@ -368,6 +370,26 @@ const FIXTURES: Record<string, ContractFixtures> = {
         },
       },
       { nome: "excluir grupo de trabalho", payload: { acao: "grupo_excluir", grupo_id: UUID_B } },
+      {
+        // src/services/zappMensagensService.ts:245 (enviarParaSemConta)
+        nome: "enviar a colaborador sem conta (Departamento Pessoal)",
+        payload: { acao: "enviar", canal: "contato", sem_conta_id: UUID_A, texto: "Retire seu brinde" },
+      },
+      {
+        // src/services/zappMensagensService.ts:141 — grupo novo nao tem id e o
+        // departamento e opcional: os dois chegam como null.
+        nome: "cadastrar grupo novo sem departamento (grupo_id/departamento_id null)",
+        payload: {
+          acao: "grupo_salvar",
+          grupo_id: null,
+          nome: "Expedicao",
+          group_key: "expedicao",
+          jid: "5511888887777-1600000001@g.us",
+          departamento_id: null,
+          ativo: true,
+          observacao: null,
+        },
+      },
     ],
     missing: [
       { nome: "sem acao", payload: { texto: "oi" }, field: "acao", code: "invalid_type" },
@@ -395,7 +417,7 @@ const FIXTURES: Record<string, ContractFixtures> = {
           action: "send",
           audience: "collaborator",
           collaborators: [{ ref: UUID_A, phone: "5511999998888" }],
-          message: "Bom dia, equipe!",
+          text: "Bom dia, equipe!",
           request_id: UUID_B,
         },
       },
@@ -405,24 +427,28 @@ const FIXTURES: Record<string, ContractFixtures> = {
           action: "send",
           audience: "group",
           groups: [{ ref: "comercial", jid: "5511999999999-1600000000@g.us" }],
-          message: "Aviso do RH",
+          text: "Aviso do RH",
         },
       },
       { nome: "sincronizar colaboradores", payload: { action: "sync_collaborators", project: "promo_gifts" } },
       { nome: "listar grupos do projeto", payload: { action: "list" } },
     ],
     missing: [
-      { nome: "sem action", payload: { message: "oi" }, field: "action", code: "invalid_type" },
+      { nome: "sem action", payload: { text: "oi" }, field: "action", code: "invalid_type" },
     ],
     wrongType: [
       { nome: "action fora do enum", payload: { action: "spammar_todos" }, field: "action", code: "invalid_enum_value" },
       { nome: "audience fora do enum", payload: { action: "send", audience: "sms" }, field: "audience", code: "invalid_enum_value" },
-      { nome: "message nao-string", payload: { action: "send", message: 42 }, field: "message", code: "invalid_type" },
+      { nome: "text nao-string", payload: { action: "send", text: 42 }, field: "text", code: "invalid_type" },
       { nome: "media sem url", payload: { action: "send", media: { mimetype: "image/png" } }, field: "media.url", code: "invalid_type" },
+      { nome: "collaborators como objeto", payload: { action: "send", collaborators: {} }, field: "collaborators", code: "invalid_type" },
     ],
     empty: [
       { nome: "action vazia", payload: { action: "" }, field: "action", code: "invalid_enum_value" },
-      { nome: "collaborators como objeto", payload: { action: "send", collaborators: {} }, field: "collaborators", code: "invalid_type" },
+      { nome: "text vazio", payload: { action: "send", text: "" }, field: "text", code: "too_small" },
+      { nome: "text só espaços", payload: { action: "send", text: "   " }, field: "text", code: "too_small" },
+      { nome: "media.url vazia", payload: { action: "send", media: { url: "" } }, field: "media.url", code: "too_small" },
+      { nome: "collaborators lista vazia", payload: { action: "sync_collaborators", collaborators: [] }, field: "collaborators", code: "too_small" },
     ],
     notObject: [{ nome: "string", payload: "enviar", field: "(body)", code: "invalid_type" }],
   },

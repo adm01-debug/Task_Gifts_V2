@@ -8,6 +8,7 @@ import {
   describeEdgeError,
   normalizeRetryAfter,
   pickPayloadCode,
+  pickValidationFields,
   type EdgeErrorKind,
 } from "@/lib/edgeErrors";
 
@@ -51,7 +52,7 @@ describe("classifyEdgeError — matriz de status", () => {
     [403, "forbidden", false],
     [404, "not_found", false],
     [409, "bad_request", false],
-    [422, "bad_request", false],
+    [422, "validation", false],
     [429, "rate_limited", false],
     [500, "server_error", true],
     [502, "server_error", true],
@@ -188,13 +189,15 @@ describe("código do corpo preservado (401/429 trocam a mensagem)", () => {
     );
     expect(conflict.payloadCode).toBe("conta_diferente");
 
-    // 422 do contrato: o corpo traz prosa em `error` (não um código), mas o
-    // status precisa sobreviver para a tela dizer o que corrigir.
+    // 422 do contrato: `error` traz prosa em PT-BR e o código de máquina vem em
+    // `code` (MAIÚSCULO). Ler só `error` perdia o código, e a tela não sabia
+    // distinguir campo inválido de corpo não-JSON.
     const invalidEmail = await describeEdgeError(
       fakeInvokeError(422, { error: "A validação dos dados falhou", code: "VALIDATION_ERROR" }),
     );
     expect(invalidEmail.status).toBe(422);
-    expect(invalidEmail.payloadCode).toBeNull();
+    expect(invalidEmail.payloadCode).toBe("VALIDATION_ERROR");
+    expect(invalidEmail.kind).toBe("validation");
   });
 
   it("ignora prosa, código gigante e código ausente", () => {
@@ -218,5 +221,74 @@ describe("404 do gateway x 404 de negócio", () => {
     expect(negocio.functionMissing).toBeFalsy();
     const semCorpo = classifyEdgeError(404, null);
     expect(semCorpo.functionMissing).toBeFalsy();
+  });
+});
+
+/**
+ * Contrato do 422 (`supabase/functions/_shared/validation.ts`): payload válido e
+ * payload inválido têm de produzir resposta consistente — mesmo `kind`, mesmo
+ * `code` e a lista de campos preservada até a UI. Antes deste bloco, `fields`
+ * nunca saía de `edgeErrors.ts` e todo 422 virava "bad_request" genérico.
+ */
+describe("formato único 422 — campos inválidos chegam à UI", () => {
+  const corpo422 = (fields: unknown, code = "VALIDATION_ERROR") => ({
+    error: "A validação dos dados falhou: 2 campo(s) inválido(s)",
+    code,
+    message: "A validação dos dados falhou: 2 campo(s) inválido(s)",
+    fields,
+  });
+
+  it("expõe field/message/code de cada campo recusado", async () => {
+    const info = await describeEdgeError(
+      fakeInvokeError(
+        422,
+        corpo422([
+          { field: "texto", message: "String must contain at least 1 character(s)", code: "too_small" },
+          { field: "usuario_id", message: "Invalid uuid", code: "invalid_string" },
+        ]),
+      ),
+    );
+    expect(info.kind).toBe("validation");
+    expect(info.payloadCode).toBe("VALIDATION_ERROR");
+    expect(info.retryable).toBe(false);
+    expect(info.fields).toEqual([
+      { field: "texto", message: "String must contain at least 1 character(s)", code: "too_small" },
+      { field: "usuario_id", message: "Invalid uuid", code: "invalid_string" },
+    ]);
+  });
+
+  it("INVALID_JSON e UNSUPPORTED_VERSION mantêm o mesmo formato, sem campo a apontar", async () => {
+    for (const code of ["INVALID_JSON", "UNSUPPORTED_VERSION"] as const) {
+      const info = await describeEdgeError(fakeInvokeError(422, corpo422([], code)));
+      expect(info.kind).toBe("validation");
+      expect(info.payloadCode).toBe(code);
+      expect(info.fields).toEqual([]);
+      expect(info.message.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("corpo malformado não derruba a tela nem inventa campo", () => {
+    // Cada um destes já chegou de alguma edge: a UI não pode quebrar com eles.
+    expect(pickValidationFields(null)).toEqual([]);
+    expect(pickValidationFields({ fields: "texto" })).toEqual([]);
+    expect(pickValidationFields({ fields: [null, 42, "x"] })).toEqual([]);
+    expect(pickValidationFields({ fields: [{ message: "sem field" }] })).toEqual([]);
+    expect(pickValidationFields({ fields: [{ field: "   " }] })).toEqual([]);
+    expect(pickValidationFields({ fields: [{ field: "a.b" }] })).toEqual([
+      { field: "a.b", message: "", code: "" },
+    ]);
+  });
+
+  it("422 sem corpo JSON ainda classifica como validação, com lista vazia", () => {
+    const info = classifyEdgeError(422, null);
+    expect(info.kind).toBe("validation");
+    expect(info.fields).toEqual([]);
+    expect(info.message.length).toBeGreaterThan(0);
+  });
+
+  it("todo outro status continua com fields vazio (nenhum consumidor passa a ler lixo)", () => {
+    for (const status of [null, 200, 400, 401, 402, 403, 404, 409, 429, 500, 503]) {
+      expect(classifyEdgeError(status, { error: "Erro", fields: [{ field: "x" }] }).fields).toEqual([]);
+    }
   });
 });
