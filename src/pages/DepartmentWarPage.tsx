@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { PageContainer } from "@/components/navigation/PageContainer";
 import { SEOHead } from "@/components/SEOHead";
@@ -65,7 +66,7 @@ function formatPercent(value: number): string {
 }
 
 export default function DepartmentWarPage() {
-  const { data: wars, isLoading } = useDepartmentWars();
+  const { data: wars, isLoading } = useDepartmentWars(, isError, refetch };
   const { isAdmin } = useRBAC();
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -212,6 +213,13 @@ export default function DepartmentWarPage() {
                 </p>
               </CardContent>
             </Card>
+        ) : isError ? (
+            <ErrorState
+              compact
+              title="Não foi possível carregar os guerras de departamento"
+              description="Verifique a conexão e tente de novo."
+              onRetry={() => void refetch()}
+            />
           ) : (
             <div className="space-y-6">
               {/* Seletor de guerras */}

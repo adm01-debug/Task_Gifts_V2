@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -37,7 +38,7 @@ function formatDate(value: string | null): string {
 }
 
 export default function DailyWagerPage() {
-  const { data, isLoading } = useDailyWager();
+  const { data, isLoading } = useDailyWager(, isError, refetch };
   const { data: history } = useWagerHistory();
   const submitMutation = useSubmitWager();
   const haptics = useHaptics();
@@ -126,6 +127,13 @@ export default function DailyWagerPage() {
                 </p>
               </CardContent>
             </Card>
+        ) : isError ? (
+            <ErrorState
+              compact
+              title="Não foi possível carregar os aposta do dia"
+              description="Verifique a conexão e tente de novo."
+              onRetry={() => void refetch()}
+            />
           ) : (
             <Card className="border-primary/20">
               <CardHeader className="space-y-3">
