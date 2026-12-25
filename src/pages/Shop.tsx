@@ -314,7 +314,7 @@ export default function Shop() {
                   <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider mb-1">Status da carteira</p>
                   <p className="text-sm font-semibold text-success flex items-center gap-2">
                     <Star className="w-3 h-3 fill-success" />
-                    {userLevel >= 10 ? "NÍVEL ELITE" : `NÍVEL ${userLevel}`}
+                    Nível {userLevel}
                   </p>
                 </div>
                 <Button
@@ -334,7 +334,7 @@ export default function Shop() {
              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                <TabsList className="h-10 p-1">
                  <TabsTrigger value="shop" className="h-8 min-h-11 px-4 gap-2">
-                   <ShoppingBag className="w-4 h-4" /> Recursos disponíveis
+                   <ShoppingBag className="w-4 h-4" /> Prêmios
                  </TabsTrigger>
                  <TabsTrigger value="powerups" className="h-8 min-h-11 px-4 gap-2">
                    <Zap className="w-4 h-4" /> Power-Ups
@@ -404,9 +404,9 @@ export default function Shop() {
                   <div className="py-20">
                     <EmptyState 
                       icon={ShoppingCart}
-                      title="Módulos indisponíveis"
-                      description="O estoque desta categoria está atualmente em manutenção. Nossos agentes estão reabastecendo o sistema."
-                      action={{ label: "Voltar para o inventário completo", onClick: () => setActiveCategory("all") }}
+                      title="Nenhum prêmio nesta categoria"
+                      description="Novos prêmios chegam em breve. Enquanto isso, veja as outras categorias."
+                      action={activeCategory !== "all" ? { label: "Ver todos os prêmios", onClick: () => setActiveCategory("all") } : undefined}
                     />
                   </div>
                 )}
@@ -511,7 +511,7 @@ export default function Shop() {
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
-                      <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Custo operacional</span>
+                      <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Preço</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-warning-strong" />
                         <span className="text-xl font-bold italic tracking-wide text-foreground">
@@ -524,7 +524,7 @@ export default function Shop() {
                     </div>
 
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
-                      <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Saldo remanescente</span>
+                      <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Saldo depois do resgate</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-muted-foreground" />
                         <span className={cn("text-xl font-bold italic tracking-wide", saldoInsuficiente ? "text-destructive" : "text-foreground")}>{formatNumber(userCoins - selectedPrice)}</span>

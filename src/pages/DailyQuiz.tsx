@@ -221,11 +221,11 @@ export default function DailyQuiz() {
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-primary" />
-                      Animações de flip interativas
+                      Cartas que viram
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-primary" />
-                      Sistema de streak para bônus
+                      Sequência de acertos vale bônus
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-primary" />
@@ -238,7 +238,7 @@ export default function DailyQuiz() {
                       disabled={!hasMagicQuestions}
                     >
                       <Sparkles className="w-4 h-4" />
-                      {hasMagicQuestions ? 'Jogar Cartas mágicas' : 'Cadastre perguntas'}
+                      {hasMagicQuestions ? 'Jogar Cartas mágicas' : 'Indisponível hoje'}
                     </Button>
                   </div>
                 </CardContent>
@@ -285,7 +285,7 @@ export default function DailyQuiz() {
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-warning" />
-                      Timer e checkpoints de segurança
+                      Tempo por pergunta e pontos de segurança
                     </li>
                   </ul>
                   <div className="mt-6">
@@ -295,7 +295,7 @@ export default function DailyQuiz() {
                       disabled={!hasMillionaireQuestions}
                     >
                       <Trophy className="w-4 h-4" />
-                      {hasMillionaireQuestions ? 'Jogar Show do milhão' : 'Cadastre perguntas'}
+                      {hasMillionaireQuestions ? 'Jogar Show do milhão' : 'Indisponível hoje'}
                     </Button>
                   </div>
                 </CardContent>
