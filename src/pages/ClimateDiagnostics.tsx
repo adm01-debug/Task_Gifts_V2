@@ -339,7 +339,7 @@ export default function ClimateDiagnostics() {
       title="Diagnóstico de clima"
       subtitle="Resultados agregados e anônimos da pesquisa contínua de engajamento."
       icon={<Gauge className="h-6 w-6" />}
-      hideHeader
+      hideHeader={isMobile}
       largura="larga"
     >
       {isMobile ? (

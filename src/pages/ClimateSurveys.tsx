@@ -184,7 +184,7 @@ export default function ClimateSurveys() {
   );
 
   return (
-    <PageShell title="Pesquisa de clima" icon={<Gauge className="h-6 w-6" />} hideHeader>
+    <PageShell title="Pesquisa de clima" icon={<Gauge className="h-6 w-6" />} hideHeader={isMobile}>
       <PageWrapper pageName="Pesquisa de clima" className="bg-background">
         <SEOHead {...seoData} />
         {isMobile ? (

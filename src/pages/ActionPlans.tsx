@@ -206,7 +206,7 @@ export default function ActionPlans() {
       title="Planos de ação"
       subtitle="Ações 5W2H derivadas dos fatores críticos do diagnóstico de engajamento."
       icon={<ClipboardList className="h-6 w-6" />}
-      hideHeader
+      hideHeader={isMobile}
     >
       {isMobile ? (
         <MobilePageLayout
