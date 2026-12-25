@@ -7,6 +7,8 @@ import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { useId } from "react";
@@ -26,8 +28,18 @@ const Attendance = () => {
   const seoData = useSEO();
   const [selectedMonth] = useState(new Date());
   const { data: streak } = useUserStreak();
-  const { data: todayRecord } = useTodayAttendance();
-  const { data: recentRecords } = useRecentAttendance(30);
+  const {
+    data: todayRecord,
+    isLoading: hojeCarregando,
+    isError: hojeFalhou,
+    refetch: refazerHoje,
+  } = useTodayAttendance();
+  const {
+    data: recentRecords,
+    isLoading: recentesCarregando,
+    isError: recentesFalhou,
+    refetch: refazerRecentes,
+  } = useRecentAttendance(30);
   const { data: settings } = useAttendanceSettings();
   const checkIn = useCheckIn();
   const checkOut = useCheckOut();
@@ -84,6 +96,19 @@ const Attendance = () => {
           <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
             <CardHeader><CardTitle className="flex items-center gap-2"><Clock className="w-5 h-5 text-primary" />Registro de hoje</CardTitle></CardHeader>
             <CardContent className="space-y-4">
+              {hojeCarregando && (
+                <Skeleton className="h-40 w-full" aria-label="Carregando o ponto de hoje" />
+              )}
+              {!hojeCarregando && hojeFalhou && (
+                <ErrorState
+                  compact
+                  title="Não foi possível carregar o ponto de hoje"
+                  description="Seu registro não foi perdido."
+                  onRetry={() => void refazerHoje()}
+                />
+              )}
+              {!hojeCarregando && !hojeFalhou && (
+              <>
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center p-4 rounded-lg bg-muted/50">
                   <p className="text-sm text-muted-foreground mb-1">Entrada</p>
@@ -146,6 +171,8 @@ const Attendance = () => {
                   O check-out fica disponível depois do check-in de hoje.
                 </p>
               )}
+              </>
+              )}
             </CardContent>
           </Card>
 
@@ -200,10 +227,31 @@ const Attendance = () => {
         <Card className="border-border/50 bg-card/50">
           <CardHeader><CardTitle className="flex items-center gap-2"><Calendar className="w-5 h-5 text-primary" />Registros recentes</CardTitle></CardHeader>
           <CardContent>
+            {recentesCarregando && (
+              <div className="space-y-2">
+                <Skeleton className="h-8 w-full" />
+                <Skeleton className="h-8 w-full" />
+                <Skeleton className="h-8 w-full" />
+              </div>
+            )}
+            {!recentesCarregando && recentesFalhou && (
+              <ErrorState
+                compact
+                title="Não foi possível carregar seus registros recentes"
+                description="Seus registros não foram perdidos."
+                onRetry={() => void refazerRecentes()}
+              />
+            )}
+            {!recentesCarregando && !recentesFalhou && recentRecords?.length === 0 && (
+              <p className="text-sm text-muted-foreground">
+                Nenhum registro ainda. Faça o check-in acima para começar.
+              </p>
+            )}
+            {!recentesCarregando && !recentesFalhou && !!recentRecords?.length && (
             <Table>
               <TableHeader><TableRow><TableHead>Data</TableHead><TableHead>Entrada</TableHead><TableHead>Saída</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
               <TableBody>
-                {recentRecords?.slice(0, 10).map((record) => (
+                {recentRecords.slice(0, 10).map((record) => (
                   <TableRow key={record.id}>
                     <TableCell>{format(parseISO(record.check_in), "dd/MM/yyyy")}</TableCell>
                     <TableCell>{format(parseISO(record.check_in), "HH:mm")}</TableCell>
@@ -213,6 +261,7 @@ const Attendance = () => {
                 ))}
               </TableBody>
             </Table>
+            )}
           </CardContent>
         </Card>
        </div>
