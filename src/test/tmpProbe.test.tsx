@@ -17,11 +17,11 @@ vi.mock("@/hooks/useMemoryGame", () => ({
   useDeleteMemoryDeck: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
 
-import Pagina from "@/pages/MemoryDeckAdminPage";
+const { PageShell } = await import("@/components/navigation");
 
 describe("probe", () => {
   it("sem providers", () => {
-    const r = render(<Pagina />);
+    const r = render(<PageShell title="x">oi</PageShell>);
     expect(r.container.textContent!.length).toBeGreaterThan(0);
   });
   it("com providers", () => {
@@ -29,7 +29,7 @@ describe("probe", () => {
     const r = render(
       <QueryClientProvider client={c}>
         <MemoryRouter>
-          <Pagina />
+          <PageShell title="x">oi</PageShell>
         </MemoryRouter>
       </QueryClientProvider>,
     );
