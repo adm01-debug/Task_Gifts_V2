@@ -77,7 +77,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
 
   it("Voltar sem alteracao sai direto", async () => {
     montar();
-    expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
+    expect(await screen.findByText("Monte uma missão para sua equipe")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("link", { name: /voltar/i }));
     expect(await screen.findByText("painel do gestor")).toBeInTheDocument();
     expect(screen.queryByText("Voce tem alteracoes nao salvas")).toBeNull();
@@ -85,7 +85,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
 
   it("Voltar com titulo digitado abre o dialogo e nao navega", async () => {
     montar();
-    expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
+    expect(await screen.findByText("Monte uma missão para sua equipe")).toBeInTheDocument();
     fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
 
     fireEvent.click(screen.getByRole("link", { name: /voltar/i }));
@@ -96,7 +96,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
 
   it("Descartar navega para a origem", async () => {
     montar();
-    expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
+    expect(await screen.findByText("Monte uma missão para sua equipe")).toBeInTheDocument();
     fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
     fireEvent.click(screen.getByRole("link", { name: /voltar/i }));
 
@@ -108,7 +108,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
   it("Salvar rascunho e sair salva antes de navegar", async () => {
     mutateCreate.mockResolvedValue({ id: "nova-1" });
     montar();
-    expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
+    expect(await screen.findByText("Monte uma missão para sua equipe")).toBeInTheDocument();
     fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
     fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Quase pronta" } });
     fireEvent.click(screen.getByRole("link", { name: /voltar/i }));
@@ -122,7 +122,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
   it("Voltar do cabecalho com alteracao pendente abre o dialogo e so sai ao Descartar", async () => {
     montarComRouter();
     fireEvent.click(await screen.findByRole("link", { name: "criar quest" }));
-    await screen.findByText("Monte uma trilha de aprendizado para sua equipe");
+    await screen.findByText("Monte uma missão para sua equipe");
     fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
 
     fireEvent.click(screen.getByRole("link", { name: /voltar para painel gestor/i }));
@@ -137,7 +137,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
   it("Esc no dialogo cancela a navegacao e mantem o formulario", async () => {
     montarComRouter();
     fireEvent.click(await screen.findByRole("link", { name: "criar quest" }));
-    await screen.findByText("Monte uma trilha de aprendizado para sua equipe");
+    await screen.findByText("Monte uma missão para sua equipe");
     fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
 
     fireEvent.click(screen.getByRole("link", { name: /voltar para painel gestor/i }));
