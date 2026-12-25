@@ -84,7 +84,7 @@ export default function Goals() {
       icon={<Target className="w-6 h-6 text-primary" />}
       backFallback="/"
     >
-      <PageWrapper className="container max-w-7xl px-4 pb-24 mx-auto">
+      <PageWrapper pageName="Metas" className="container max-w-7xl px-4 pb-24 mx-auto">
         <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
         
         <div className="space-y-6 pt-6">
