@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "63252024bb278115f979d3a76fa607d378395dbd",
+  "commit": "28791ea773bdcb49f11e218df744edfae019e68a",
   "branch": "main",
-  "data_commit": "2026-12-24T21:41:39-03:00",
+  "data_commit": "2026-12-24T22:00:19-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "28791ea",
+    "data": "2026-12-24",
+    "assunto": "fix(admin): confirmacao antes de apagar anuncio (#1079)"
+   },
    {
     "sha": "6325202",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "9fee6c4",
     "data": "2026-12-24",
     "assunto": "feat(design): um unico cartao de indicador no lugar de 16 copias (#1054)"
-   },
-   {
-    "sha": "06d07ac",
-    "data": "2026-12-24",
-    "assunto": "fix(design): paginacao fala portugues e a lista de usuarios usa a mesma (PLANO-150 E091) (#1053)"
    }
   ],
-  "arquivos_mudados_7d": 386,
+  "arquivos_mudados_7d": 388,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 109
+    "mudancas": 110
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -160,10 +160,6 @@
     "mudancas": 30
    },
    {
-    "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 27
-   },
-   {
     "pasta": "src/components/campaigns",
     "mudancas": 27
    },
@@ -174,6 +170,10 @@
    {
     "pasta": "supabase/functions/zapp-mensagens-canal",
     "mudancas": 27
+   },
+   {
+    "pasta": "docs/estado/02-componentes.md",
+    "mudancas": 26
    },
    {
     "pasta": "src/components/manager",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -262,15 +262,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/estado/08-migrations.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/estado/08-migrations.md",
     "mudancas": 8
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2466,
-  "arquivos_codigo": 1876,
-  "linhas_codigo": 328813,
+  "arquivos_total": 2467,
+  "arquivos_codigo": 1877,
+  "linhas_codigo": 328877,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 663,
+  "testes": 664,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90617
+   "linhas": 90616
   },
   "src/constants": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 633,
-   "linhas": 76861
+   "arquivos": 634,
+   "linhas": 76926
   },
   "src/types": {
    "arquivos": 2,

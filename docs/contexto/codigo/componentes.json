@@ -286,7 +286,7 @@
     "AnnouncementPublisher"
    ],
    "export_default": null,
-   "linhas": 420,
+   "linhas": 419,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAnnouncements",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `63252024bb` · branch `main` · 2026-12-25 00:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `28791ea773` · branch `main` · 2026-12-25 01:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4198,7 +4198,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6304 testes em 646 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6308 testes em 647 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4502,7 +4502,7 @@ _nenhum item encontrado_
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
 | `src/test/chunkComRetry.test.tsx` | 6 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
 | `src/test/criarMissao116.test.ts` | 6 | E116 — Criar missão · não sobrou nenhum termo antigo na tela · a página fala de missão, não de quest · a prévia é um subtítulo de seção, não um segundo título da página … |
-| … +346 linhas — lista completa em `context.json` | | |
+| … +347 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

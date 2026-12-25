@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (636)",
+   "co-localizado (*.test) (637)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(admin): confirmacao antes de apagar anuncio (#1079)",
    "fix(design): Criar missão com um nome só e sem faixa alta no topo (#1078)",
    "fix(design): Perguntas do dia sem coluna vazia e sem lista sem fim (#1077)",
    "fix(design): placar da guerra e batalha do chefão sobem para o topo (#1076)",
-   "fix(design): mural de comunicados usa a tela toda e mostra o titulo no computador (#1074)",
-   "fix(design): lista de missoes usa a largura toda e mostra mais missoes (#1073)"
+   "fix(design): mural de comunicados usa a tela toda e mostra o titulo no computador (#1074)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
