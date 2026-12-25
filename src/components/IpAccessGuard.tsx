@@ -76,7 +76,7 @@ export function IpAccessGuard({ children }: IpAccessGuardProps) {
           }
           onRetry={checkIpAccess}
           homeTo="/"
-          homeLabel="Ir para o Dashboard"
+          homeLabel="Ir para o início"
           className="min-h-0 max-w-md"
         />
       </div>

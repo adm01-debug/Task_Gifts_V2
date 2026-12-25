@@ -15,7 +15,7 @@ describe("Traducao do menu (etapa 165)", () => {
     const categorias = categoriasDoMenu(colaborador, { t: en, locale: "en-US" });
     const rotulos = categorias.flatMap((c) => c.items.map((i) => i.label));
 
-    expect(rotulos).toContain("Dashboard"); // "/" era "Painel"
+    expect(rotulos).toContain("Home"); // "/" era "Painel"
     expect(rotulos).toContain("Shop"); // "/loja" era "Loja"
     expect(categorias.map((c) => c.title)).toContain("My progress");
     // nenhum item ficou com o rotulo portugues de uma rota que tem chave
@@ -44,7 +44,7 @@ describe("Traducao do menu (etapa 165)", () => {
 
   it("sem dicionario devolve os rotulos em portugues (comportamento antigo)", () => {
     const rotulos = categoriasDoMenu(colaborador).flatMap((c) => c.items.map((i) => i.label));
-    expect(rotulos).toContain("Dashboard");
+    expect(rotulos).toContain("Início");
   });
 
   it("pt-BR mantem exatamente o texto do manifesto (zero regressao visual)", () => {

@@ -72,7 +72,7 @@ export interface RotaManifesto {
 }
 
 export const routeManifest: Record<string, RotaManifesto> = {
-  "/": { label: "Dashboard", parent: null, nivel: "tab", icon: Home, group: "principal" },
+  "/": { label: "Início", parent: null, nivel: "tab", icon: Home, group: "principal" },
 
   // Perfil e usuario
   "/profile": { label: "Perfil", parent: "/", nivel: "tab", icon: User, group: "usuario" },

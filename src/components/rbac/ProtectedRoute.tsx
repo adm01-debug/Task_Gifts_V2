@@ -164,7 +164,7 @@ function AcessoNegado({ motivo, exigencia }: { motivo?: string; exigencia: strin
         onRetry={solicitarAcesso}
         retryLabel="Solicitar acesso"
         homeTo={canGoBack ? undefined : "/"}
-        homeLabel="Ir para o Dashboard"
+        homeLabel="Ir para o início"
         className="min-h-0 max-w-md"
       >
         {canGoBack && (

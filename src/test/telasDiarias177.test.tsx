@@ -180,7 +180,7 @@ describe("Telas diárias renderizam com dados vazios (etapa 177)", () => {
   it("Index renderiza o dashboard com o título acessível", async () => {
     const { default: Index } = await import("@/pages/Index");
     montar(<Index />);
-    const mains = await screen.findAllByRole("main", { name: "Dashboard" });
+    const mains = await screen.findAllByRole("main", { name: "Início" });
     expect(mains.length).toBeGreaterThan(0);
   });
 
