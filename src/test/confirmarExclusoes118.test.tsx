@@ -18,11 +18,12 @@ vi.mock("@/hooks/useMemoryGame", () => ({
     ],
     isLoading: false,
   }),
+  useMemoryPairs: () => ({ data: [], isLoading: false }),
   useSaveMemoryDeck: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useDeleteMemoryDeck: () => ({ mutateAsync: deleteDeck, isPending: false }),
 }));
 
-import { MemoryDeckAdminPage } from "@/pages/MemoryDeckAdminPage";
+import MemoryDeckAdminPage from "@/pages/MemoryDeckAdminPage";
 
 beforeEach(() => vi.clearAllMocks());
 
