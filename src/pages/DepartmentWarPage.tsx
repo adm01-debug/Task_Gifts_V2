@@ -66,7 +66,7 @@ function formatPercent(value: number): string {
 }
 
 export default function DepartmentWarPage() {
-  const { data: wars, isLoading } = useDepartmentWars(, isError, refetch };
+  const { data: wars, isLoading, isError, refetch } = useDepartmentWars();
   const { isAdmin } = useRBAC();
   const [selectedId, setSelectedId] = useState<string | null>(null);
 

@@ -38,7 +38,7 @@ function formatDate(value: string | null): string {
 }
 
 export default function DailyWagerPage() {
-  const { data, isLoading } = useDailyWager(, isError, refetch };
+  const { data, isLoading, isError, refetch } = useDailyWager();
   const { data: history } = useWagerHistory();
   const submitMutation = useSubmitWager();
   const haptics = useHaptics();

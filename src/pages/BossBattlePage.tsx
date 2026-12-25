@@ -73,7 +73,7 @@ const SOURCE_LABEL: Record<string, string> = {
 };
 
 export default function BossBattlePage() {
-  const { data: battles, isLoading } = useBossBattles(, isError, refetch };
+  const { data: battles, isLoading, isError, refetch } = useBossBattles();
   const { isAdmin } = useRBAC();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const settleMutation = useSettleBossBattle();

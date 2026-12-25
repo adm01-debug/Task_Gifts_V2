@@ -12,7 +12,7 @@ import type { Auction, AuctionBid } from "@/services/auctionService";
 
 export default function AuctionsPage() {
   const { user } = useAuth();
-  const { data: auctions, isLoading } = useAuctions(, isError, refetch };
+  const { data: auctions, isLoading, isError, refetch } = useAuctions();
   const { data: myBids } = useMyAuctionBids();
 
   const [selected, setSelected] = useState<Auction | null>(null);

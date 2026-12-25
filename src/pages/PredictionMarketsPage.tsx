@@ -33,7 +33,7 @@ import { computeGoalBetPosition } from "@/lib/goalBetPosition";
 import type { PredictionMarketRow } from "@/services/predictionMarketService";
 
 export default function PredictionMarketsPage() {
-  const { data: markets, isLoading } = usePredictionMarkets(, isError, refetch };
+  const { data: markets, isLoading, isError, refetch } = usePredictionMarkets();
   const { data: stakes } = useMyPredictionStakes();
   const { data: profile } = useCurrentProfile();
 

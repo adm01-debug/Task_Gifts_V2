@@ -48,7 +48,7 @@ const START_ERROR: Record<string, string> = {
 };
 
 export default function TournamentsPage() {
-  const { data: tournaments, isLoading } = useTournaments(, isError, refetch };
+  const { data: tournaments, isLoading, isError, refetch } = useTournaments();
   const { isAdmin } = useRBAC();
   const haptics = useHaptics();
   const [selectedId, setSelectedId] = useState<string | null>(null);

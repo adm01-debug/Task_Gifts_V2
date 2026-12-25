@@ -38,7 +38,7 @@ function prizeText(result: ScratchRevealResult | ScratchCard): string {
 }
 
 export default function ScratchCardPage() {
-  const { data: cards, isLoading } = useScratchCards(, isError, refetch };
+  const { data: cards, isLoading, isError, refetch } = useScratchCards();
   const revealMutation = useRevealScratchCard();
   const haptics = useHaptics();
   const [revealedNow, setRevealedNow] = useState<Record<string, ScratchRevealResult>>({});
