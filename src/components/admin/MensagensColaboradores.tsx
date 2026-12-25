@@ -34,6 +34,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { useDepartments } from "@/hooks/useDepartments";
 import {
   zappMensagensService,
@@ -111,6 +112,7 @@ export function MensagensColaboradores() {
   const [texto, setTexto] = useState("");
   const [ultimoResultado, setUltimoResultado] = useState<ResultadoEnvioZapp | null>(null);
   const [editandoId, setEditandoId] = useState<string | null>(null);
+  const [grupoAExcluir, setGrupoAExcluir] = useState<{ id: string; nome: string } | null>(null);
   const [novoGrupo, setNovoGrupo] = useState({
     nome: "",
     group_key: "",
@@ -627,7 +629,7 @@ export function MensagensColaboradores() {
                       variant="ghost"
                       size="icon"
                       aria-label={`Excluir grupo ${grupo.nome}`}
-                      onClick={() => excluirGrupo.mutate(grupo.id)}
+                      onClick={() => setGrupoAExcluir({ id: grupo.id, nome: grupo.nome })}
                       disabled={excluirGrupo.isPending}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -700,6 +702,24 @@ export function MensagensColaboradores() {
           )}
         </CardContent>
       </Card>
+      <ConfirmDialog
+        open={grupoAExcluir !== null}
+        onOpenChange={(open) => !open && setGrupoAExcluir(null)}
+        variant="danger"
+        title={`Excluir o grupo "${grupoAExcluir?.nome ?? ""}"?`}
+        description="O grupo sai desta lista e deixa de receber aviso coletivo no WhatsApp."
+        confirmText="Excluir grupo"
+        cancelText="Manter"
+        loading={excluirGrupo.isPending}
+        loadingText="Excluindo…"
+        onConfirm={() => {
+          if (!grupoAExcluir) return;
+          excluirGrupo.mutate(grupoAExcluir.id, {
+            onSuccess: () => setGrupoAExcluir(null),
+          });
+        }}
+        onCancel={() => setGrupoAExcluir(null)}
+      />
     </div>
   );
 }
