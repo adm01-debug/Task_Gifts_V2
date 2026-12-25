@@ -13,6 +13,7 @@ import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { ClipboardList, ChevronRight, ChevronLeft, Send } from "lucide-react";
 import { differenceInDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { aoPressionarTecla } from "@/lib/teclado";
 
 export function PulseSurveyWidget({ vazio }: { vazio?: ReactNode } = {}) {
   const { activeSurveys, submitResponse, isSubmitting, isLoading } = usePulseSurveys();
@@ -188,7 +189,11 @@ export function PulseSurveyWidget({ vazio }: { vazio?: ReactNode } = {}) {
               <div
                 key={survey.id}
                 className="p-3 rounded-lg border bg-card hover:bg-muted/50 transition-colors cursor-pointer"
+                role="button"
+                tabIndex={0}
+                aria-label={`Responder: ${survey.title}`}
                 onClick={() => setActiveSurveyId(survey.id)}
+                onKeyDown={aoPressionarTecla(() => setActiveSurveyId(survey.id))}
               >
                 <div className="flex items-center justify-between">
                   <div>

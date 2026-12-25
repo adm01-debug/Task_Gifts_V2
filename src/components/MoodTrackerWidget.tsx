@@ -95,14 +95,19 @@ export function MoodTrackerWidget() {
               </p>
               <div className="flex flex-wrap gap-2">
                 {MOOD_FACTORS.map((factor) => (
-                  <Badge
+                  <button
                     key={factor.id}
-                    variant={selectedFactors.includes(factor.id) ? "default" : "outline"}
-                    className="cursor-pointer"
+                    type="button"
+                    aria-pressed={selectedFactors.includes(factor.id)}
+                    className="cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-full"
                     onClick={() => toggleFactor(factor.id)}
                   >
-                    {factor.icon} {factor.label}
-                  </Badge>
+                    <Badge
+                      variant={selectedFactors.includes(factor.id) ? "default" : "outline"}
+                    >
+                      {factor.icon} {factor.label}
+                    </Badge>
+                  </button>
                 ))}
               </div>
 

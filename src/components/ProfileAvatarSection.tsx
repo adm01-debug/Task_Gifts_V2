@@ -7,6 +7,7 @@ import { useAvatarItems } from "@/hooks/useAvatar";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { aoPressionarTecla } from "@/lib/teclado";
 interface ProfileAvatarSectionProps {
   userId: string;
   userLevel: number;
@@ -271,7 +272,11 @@ export function ProfileAvatarSection({
               <motion.div
                 key={item.id}
                 whileHover={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.08)" }}
+                role="button"
+                tabIndex={0}
+                aria-label={`Abrir personalização: ${item.name}`}
                 onClick={openCustomizer}
+                onKeyDown={aoPressionarTecla(openCustomizer)}
                 className={cn(
                   "flex items-center gap-3 p-4 rounded-2xl border cursor-pointer transition-all duration-300 relative overflow-hidden group/item",
                   "bg-white/5 border-white/5",
