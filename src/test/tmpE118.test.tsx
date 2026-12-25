@@ -9,6 +9,16 @@ const deleteDeck = vi.hoisted(() => vi.fn());
 vi.mock("@/components/navigation", () => ({
   PageShell: ({ children }: any) => <div>{children}</div>,
 }));
+vi.mock("@/components/ConfirmDialog", () => ({
+  ConfirmDialog: ({ open, title, onConfirm, onCancel }: any) =>
+    open ? (
+      <div>
+        <p>{title}</p>
+        <button type="button" onClick={onConfirm}>confirmar</button>
+        <button type="button" onClick={onCancel}>Manter</button>
+      </div>
+    ) : null,
+}));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/hooks/useMemoryGame", () => ({
   useAdminMemoryDecks: () => ({
@@ -84,7 +94,7 @@ describe("E118 — confirmar exclusão com o nome do item", () => {
     fireEvent.click(
       screen.getByRole("button", { name: /Excluir baralho Compras essenciais/i }),
     );
-    fireEvent.click(await screen.findByRole("button", { name: "Excluir baralho" }));
+    fireEvent.click(await screen.findByRole("button", { name: "confirmar" }));
 
     await waitFor(() => expect(deleteDeck).toHaveBeenCalledTimes(1));
     expect(deleteDeck).toHaveBeenCalledWith("d1");
