@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
+import { ErrorState } from "@/components/ui/error-state";
 import { LuckyWheel, LuckyWheelHistory } from "@/components/luckywheel";
 import { useLuckyWheelPrizes, useLuckyWheelStatus, useSpinLuckyWheel } from "@/hooks/useLuckyWheel";
 import type { LuckyWheelSpinResult } from "@/services/luckyWheelService";
@@ -24,8 +25,21 @@ const RARITY_LABEL: Record<string, string> = {
 };
 
 export default function LuckyWheelPage() {
-  const { data: prizes, isLoading: loadingPrizes } = useLuckyWheelPrizes();
-  const { data: status, isLoading: loadingStatus } = useLuckyWheelStatus();
+  const {
+    data: prizes,
+    isLoading: loadingPrizes,
+    isError: prizesError,
+    refetch: refetchPrizes,
+  } = useLuckyWheelPrizes();
+  const {
+    data: status,
+    isLoading: loadingStatus,
+    isError: statusError,
+    refetch: refetchStatus,
+  } = useLuckyWheelStatus();
+  // Falha de consulta nao e "giro ja utilizado": sem o status nao da para saber
+  // se o giro do dia ainda vale, entao a tela pede para tentar de novo.
+  const carregamentoFalhou = prizesError || statusError;
   const spinMutation = useSpinLuckyWheel();
   const haptics = useHaptics();
   const { hasRole } = useRBAC();
@@ -95,7 +109,17 @@ export default function LuckyWheelPage() {
             <div className="lg:col-span-2">
               <Card className="overflow-hidden border-border/60 bg-card/70 backdrop-blur">
                 <CardContent className="flex flex-col items-center gap-6 py-8">
-                  {loadingPrizes ? (
+                  {carregamentoFalhou ? (
+                    <ErrorState
+                      compact
+                      title="Não foi possível carregar a roleta"
+                      description="Seu giro de hoje continua valendo."
+                      onRetry={() => {
+                        void refetchPrizes();
+                        void refetchStatus();
+                      }}
+                    />
+                  ) : loadingPrizes ? (
                     <Skeleton className="aspect-square w-full max-w-[320px] rounded-full" />
                   ) : (
                     <LuckyWheel
@@ -106,7 +130,7 @@ export default function LuckyWheelPage() {
                     />
                   )}
 
-                  {loadingStatus ? (
+                  {carregamentoFalhou ? null : loadingStatus ? (
                     <Skeleton className="h-12 w-56" />
                   ) : status?.can_spin || targetIndex !== null ? (
                     <Button
