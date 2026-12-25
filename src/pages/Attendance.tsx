@@ -268,7 +268,7 @@ const Attendance = () => {
    );
  
    return (
-     <PageShell title="Controle de ponto" subtitle="Registro de jornada e banco de horas" icon={<Clock className="h-6 w-6" />} hideHeader>
+     <PageShell title="Controle de ponto" subtitle="Registro de jornada e banco de horas" icon={<Clock className="h-6 w-6" />} hideHeader={isMobile}>
        <PageWrapper pageName="Ponto" className="bg-background">
          <SEOHead {...seoData} />
          {isMobile ? (

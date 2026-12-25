@@ -81,10 +81,6 @@ export default function ClimateSurveyAdmin() {
 
   const content = (
     <PageContainer className="space-y-6 p-4 pb-24 md:p-6">
-      <div className="flex justify-end">
-        <BackLink to="/clima" label="Area do colaborador" />
-      </div>
-
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">
           Crie a pesquisa, cadastre as perguntas por pilar e publique para o time responder.
@@ -241,7 +237,7 @@ export default function ClimateSurveyAdmin() {
   );
 
   return (
-    <PageShell title="Pesquisa de clima — gestão" icon={<ClipboardList className="h-6 w-6" />} hideHeader>
+    <PageShell title="Pesquisa de clima — gestão" icon={<ClipboardList className="h-6 w-6" />} hideHeader={isMobile} backFallback="/clima">
       <PageWrapper pageName="Gestão de clima" className="bg-background">
         <SEOHead {...seoData} />
         {isMobile ? (

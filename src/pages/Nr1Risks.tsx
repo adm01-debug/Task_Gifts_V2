@@ -191,7 +191,7 @@ export default function Nr1Risks() {
       title="Riscos psicossociais (NR-1)"
       subtitle="Inventário de riscos derivado da pesquisa contínua, com grau calculado por probabilidade x severidade conforme NR-1 e ISO 45003."
       icon={<ShieldAlert className="h-6 w-6" />}
-      hideHeader
+      hideHeader={isMobile}
     >
       {isMobile ? (
         <MobilePageLayout
