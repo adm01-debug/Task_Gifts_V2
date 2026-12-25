@@ -21,6 +21,14 @@ vi.mock("@/hooks/useSocialFeed", () => ({
   useActivityReactions: () => ({ reactions: {} }),
 }));
 
+vi.mock("@/hooks/useHaptics", () => ({
+  useHaptics: () => ({ trigger: vi.fn() }),
+  useHapticFeedback: () => ({ triggerHaptic: vi.fn() }),
+  triggerHaptic: vi.fn(),
+}));
+vi.mock("@/components/navigation/PageShell", () => ({
+  PageShell: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+}));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "u1" }, loading: false }) }));
 vi.mock("@/hooks/useSEO", () => ({ useSEO: () => ({}) }));
 vi.mock("@/components/SEOHead", () => ({ SEOHead: () => null }));
