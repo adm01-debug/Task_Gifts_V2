@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageWrapper } from "@/components/PageWrapper";
 import { SEOHead } from "@/components/SEOHead";
+import { ErrorState } from "@/components/ui/error-state";
 import { useSEO } from "@/hooks/useSEO";
 import { 
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -67,9 +68,11 @@ const calculateOperationalMetrics = (metrics: ExecutiveMetricsData | undefined) 
 
 const ExecutiveDashboard = () => {
   const queryClient = useQueryClient();
-  const { data: metrics, isLoading: metricsLoading } = useExecutiveMetrics();
-  const { data: trends, isLoading: trendsLoading } = useMonthlyTrends();
-  const { data: departments, isLoading: departmentsLoading } = useDepartmentMetrics();
+  const { data: metrics, isLoading: metricsLoading, isError: erroMetrics, refetch: refetchMetrics } = useExecutiveMetrics();
+  const { data: trends, isLoading: trendsLoading, isError: erroTrends, refetch: refetchTrends } = useMonthlyTrends();
+  const { data: departments, isLoading: departmentsLoading, isError: erroDepartments, refetch: refetchDepartments } = useDepartmentMetrics();
+  const painelFalhou = erroMetrics || erroTrends || erroDepartments;
+  const recarregarPainel = () => Promise.all([refetchMetrics(), refetchTrends(), refetchDepartments()]);
 
   const financialMetrics = calculateFinancialMetrics();
   const peopleMetrics = calculatePeopleMetrics(metrics);
@@ -107,6 +110,14 @@ const ExecutiveDashboard = () => {
         </header>
 
         <div className="container mx-auto px-4 py-6 space-y-6">
+          {painelFalhou && (
+            <ErrorState
+              compact
+              title="Não foi possível carregar os indicadores executivos"
+              description="Os números abaixo podem aparecer como zero. Verifique a conexão ou clique em Atualizar."
+              onRetry={() => void recarregarPainel()}
+            />
+          )}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <Card className="border-border/50 bg-primary/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Total colaboradores</p><p className="text-2xl font-bold">{metricsLoading ? '-' : peopleMetrics.totalUsers}</p></CardContent></Card>
             <Card className="border-border/50 bg-success/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Ativos hoje</p><p className="text-2xl font-bold text-success">{metricsLoading ? '-' : peopleMetrics.activeUsersToday}</p></CardContent></Card>
