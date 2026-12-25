@@ -4,6 +4,10 @@ import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AccessibilityProvider } from "@/components/accessibility/AccessibilityProvider";
 
+vi.mock("@/components/navigation", () => ({
+  PageShell: ({ children }: any) => <div>{children}</div>,
+  MobilePageLayout: ({ children }: any) => <div>{children}</div>,
+}));
 vi.mock("@/components/accessibility/AccessibilityProvider", () => ({
   AccessibilityProvider: ({ children }: any) => <div>{children}</div>,
   useAccessibility: () => ({ reducedMotion: false, highContrast: false, fontSize: "normal", setFontSize: vi.fn(), announce: vi.fn() }),
