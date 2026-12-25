@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `75e6beef312145422f23d874c0a93f8f8cd4abc0` (2026-12-25T14:16:43-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3766c352d4006421263d963c923817928b325b4a` (2026-12-25T14:49:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1852), SQL (440), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1853), SQL (440), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2475 |
-| arquivos_codigo | 1884 |
-| linhas_codigo | 330114 |
+| arquivos_total | 2476 |
+| arquivos_codigo | 1885 |
+| linhas_codigo | 330324 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 256 |
 | migrations | 401 |
 | cron_jobs | 46 |
-| testes | 671 |
+| testes | 672 |
 | workflows | 8 |
 | scripts | 57 |
 | docs_md | 93 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (472), src/pages (92), src/contexts (6)
 - hooks: src/hooks (160), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (151), src/services (116), src/integrations (3)
-- testes: co-localizado (*.test) (644), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (645), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (34), scripts/ci (7), scripts/db-audit (4)
@@ -312,23 +312,23 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16368 nós · 41794 arestas · 1201 comunidades · grafo do commit `75e6beef`
-- comunidades maiores: lucide-react (410), button.tsx (328), Mentoria.tsx (235), @tanstack/react-query (234), vitest (227), react (225), client.ts (152), App.tsx (125), UsersManager.tsx (125), MobileDrawer.tsx (124), AdminTelemetria.tsx (112), NotificationCenter.tsx (109)
+- 16373 nós · 41820 arestas · 1196 comunidades · grafo do commit `3766c352`
+- comunidades maiores: lucide-react (408), react (318), select.tsx (306), cn (250), client.ts (227), AdminPanel.tsx (201), ref_node_fs (200), @testing-library/react (175), useAuth (152), Mentoria.tsx (137), trackEventos.ts (129), mobile/index.ts (126)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_ordem.md (31)
-- docs/estado/02-componentes.md (23)
 - docs/estado/09-validacao-e-errata.md (23)
+- docs/estado/02-componentes.md (22)
 - supabase/functions/zapp-mensagens/index.ts (18)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
 - docs/estado/03-hooks-services-lib.md (17)
 - scripts/db-audit/migration-pendentes.json (14)
+- src/pages/Goals.tsx (13)
 - src/pages/Shop.tsx (13)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (12)
 - src/integrations/supabase/types.ts (12)
-- src/pages/Goals.tsx (12)
 - package.json (11)
 - src/pages/Leagues.tsx (11)
 - tailwind.config.ts (11)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `3766c35` fix: telas de uso diario mostram erro com tentar novamente em vez de parecer vazias (etapa 122) (#1086)
 - 2026-12-25 `75e6bee` fix: ponto avisa quando o registro de hoje nao carregou em vez de liberar check-in (etapa 121) (#1085)
 - 2026-12-25 `c35a213` fix: encerrar o carregamento eterno quando a campanha falha ou nao existe (etapa 120) (#1084)
 - 2026-12-25 `74b0a69` fix: nao dizer que o giro acabou quando a roleta falha ao carregar (etapa 119) (#1083)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `c83355f` fix(design): mural de comunicados usa a tela toda e mostra o titulo no computador (#1074)
 - 2026-12-24 `11b10d4` fix(design): lista de missoes usa a largura toda e mostra mais missoes (#1073)
 - 2026-12-24 `c0b1369` fix(design): lista de recompensas da loja com vazio, preco e cores do tema (E110) (#1072)
-- 2026-12-24 `e3b7423` fix(design): tabela de auditoria cabe na primeira tela (E109) (#1071)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -7024,7 +7024,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -8082,7 +8082,7 @@
     "Achievements"
    ],
    "export_default": "Achievements",
-   "linhas": 246,
+   "linhas": 260,
    "dominio": "pages",
    "hooks_locais": [
     "useAllAchievements",
@@ -8819,7 +8819,7 @@
     "Feedback"
    ],
    "export_default": "Feedback",
-   "linhas": 222,
+   "linhas": 237,
    "dominio": "pages",
    "hooks_locais": [
     "useFeedback360",
@@ -8854,7 +8854,7 @@
     "Goals"
    ],
    "export_default": "Goals",
-   "linhas": 210,
+   "linhas": 218,
    "dominio": "pages",
    "hooks_locais": [
     "useGoals",
@@ -8926,7 +8926,7 @@
     "LearningTrails"
    ],
    "export_default": "LearningTrails",
-   "linhas": 279,
+   "linhas": 290,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9282,7 +9282,7 @@
     "PersonalStats"
    ],
    "export_default": "PersonalStats",
-   "linhas": 223,
+   "linhas": 236,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9548,7 +9548,7 @@
     "SeasonalEventDetail"
    ],
    "export_default": "SeasonalEventDetail",
-   "linhas": 345,
+   "linhas": 361,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9700,7 +9700,7 @@
     "SocialFeedPage"
    ],
    "export_default": "SocialFeedPage",
-   "linhas": 275,
+   "linhas": 283,
    "dominio": "pages",
    "hooks_locais": [
     "useActivityReactions",
@@ -9760,7 +9760,7 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 637,
+   "linhas": 655,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

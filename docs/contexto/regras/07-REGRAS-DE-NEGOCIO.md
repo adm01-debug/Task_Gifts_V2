@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `75e6beef31` · branch `main` · 2026-12-25 17:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3766c352d4` · branch `main` · 2026-12-25 17:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2708,7 +2708,7 @@ _nenhum item encontrado_
   ```
 - **Feedback()** — `src/pages/Feedback.tsx`
   ```
-  const { cycles, pendingRequests, isLoading, submitFeedback, isSubmitting } = useFeedback360(); const { isAdmin, isManager } = useRBAC(); const canManageRequests = isAdmin || isManager; const seoData = useSEO(); const [activeRequest, setActiveRequest] = useState<FeedbackRequest | null>(null); const [isRequestFormOpen, setIsRequestFormOpen] = useState(false); const [strengths, setStrengths] = useState(""); const [improvements, setImprovements] = useState(""); const [overallRating, setOverallRating …
+  const { cycles, pendingRequests, isLoading, isError, refetch, submitFeedback, isSubmitting } = useFeedback360(); const { isAdmin, isManager } = useRBAC(); const canManageRequests = isAdmin || isManager; const seoData = useSEO(); const [activeRequest, setActiveRequest] = useState<FeedbackRequest | null>(null); const [isRequestFormOpen, setIsRequestFormOpen] = useState(false); const [strengths, setStrengths] = useState(""); const [improvements, setImprovements] = useState(""); const [overallRating …
   ```
 - **severityRank(sev: string | null)** — `src/pages/Postmortems.tsx`
   ```
@@ -4207,7 +4207,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6361 testes em 654 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6365 testes em 655 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4511,7 +4511,7 @@ _nenhum item encontrado_
 | `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
 | `src/test/celebracoesTopo105.test.ts` | 6 | E105 — celebrações não empurram o resto da home · só duas celebrações aparecem fechadas, com botão para ver o resto · a faixa colorida dá lugar a um cartão neutro · nenhum texto branco sobra no componente … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
-| … +354 linhas — lista completa em `context.json` | | |
+| … +355 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4878,4 +4878,4 @@ _nenhum item encontrado_
 | uma operacao longa (validacao de planilha, envio em lotes). Usa | `src/lib/utils.ts` |
 | * Centralized Zod validation schemas for the entire application | `src/lib/validations.ts` |
 | All forms should use these schemas for consistent validation | `src/lib/validations.ts` |
-| … +334 linhas — lista completa em `context.json` | |
+| … +335 linhas — lista completa em `context.json` | |

@@ -10657,7 +10657,7 @@
    "modulo": "hooks",
    "arquivos": 160,
    "testes": 0,
-   "linhas": 17924,
+   "linhas": 17937,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13658,7 +13658,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 28882,
+   "linhas": 28985,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -16963,7 +16963,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 641,
+   "testes": 642,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

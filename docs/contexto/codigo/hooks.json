@@ -2352,7 +2352,7 @@
     "useFeedback360",
     "useFeedbackSummary"
    ],
-   "linhas": 138,
+   "linhas": 143,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2600,7 +2600,7 @@
    "hooks_exportados": [
     "useGoals"
    ],
-   "linhas": 87,
+   "linhas": 93,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4399,7 +4399,7 @@
     "useClaimSeasonalReward",
     "useSeasonalEventDetail"
    ],
-   "linhas": 118,
+   "linhas": 119,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4578,7 +4578,7 @@
     "useSocialFeed",
     "useUserFeed"
    ],
-   "linhas": 74,
+   "linhas": 75,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
