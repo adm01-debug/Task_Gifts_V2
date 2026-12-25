@@ -8,6 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import { useActiveSeasonalEvents } from "@/hooks/useSeasonalEvents";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { aoPressionarTecla } from "@/lib/teclado";
 
 export function SeasonalEventBanner() {
   const { events, isLoading } = useActiveSeasonalEvents();
@@ -36,7 +37,7 @@ export function SeasonalEventBanner() {
          className="overflow-hidden cursor-pointer group relative border border-border shadow-sm bg-card rounded-lg"
          role="button"
          tabIndex={0}
-         aria-label={`Abrir evento: ${event.title ?? event.name ?? "evento da temporada"}`}
+         aria-label={`Abrir evento: ${event.title}`}
          onClick={() => navigate(`/eventos/${event.id}`)}
          onKeyDown={aoPressionarTecla(() => navigate(`/eventos/${event.id}`))}
        >

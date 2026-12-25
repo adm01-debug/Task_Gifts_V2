@@ -10,6 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { logger } from "@/services/loggingService";
 import { invokeEdgeSafe } from "@/lib/requestId";
+import { aoPressionarTecla } from "@/lib/teclado";
 
 interface TrailRecommendation {
   trailId: string;

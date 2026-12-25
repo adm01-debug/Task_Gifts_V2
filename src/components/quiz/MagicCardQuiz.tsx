@@ -9,6 +9,7 @@ import confetti from "canvas-confetti";
 import { quizPlayService } from "@/services/quizQuestionsService";
 import { logger } from "@/services/loggingService";
 import { toast } from "sonner";
+import { aoPressionarTecla } from "@/lib/teclado";
 
 export interface QuizQuestion {
   id: string;

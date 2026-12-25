@@ -20,6 +20,7 @@ import { useAutoChallenges } from "@/hooks/useAutoChallenges";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
+import { aoPressionarTecla } from "@/lib/teclado";
 
 const DIFFICULTY_VARIANTS = {
   easy: { variant: "success", Icon: CheckCircle2 },

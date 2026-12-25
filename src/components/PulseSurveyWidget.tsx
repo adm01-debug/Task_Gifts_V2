@@ -13,6 +13,7 @@ import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { ClipboardList, ChevronRight, ChevronLeft, Send } from "lucide-react";
 import { differenceInDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { aoPressionarTecla } from "@/lib/teclado";
 
 export function PulseSurveyWidget({ vazio }: { vazio?: ReactNode } = {}) {
   const { activeSurveys, submitResponse, isSubmitting, isLoading } = usePulseSurveys();

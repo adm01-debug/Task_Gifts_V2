@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Target, Plus, ChevronRight, Trophy, Calendar, TrendingUp } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { aoPressionarTecla } from "@/lib/teclado";
 
 const PRIORITY_CONFIG = {
   low: { label: "Baixa", color: "bg-success/10" },
