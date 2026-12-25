@@ -14,6 +14,7 @@ import { useSeasonalEventDetail, useClaimSeasonalReward } from "@/hooks/useSeaso
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
+import { ErrorState } from "@/components/ui/error-state";
 import confetti from "canvas-confetti";
 
 export default function SeasonalEventDetail() {
@@ -21,7 +22,7 @@ export default function SeasonalEventDetail() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
-  const { event, isLoading } = useSeasonalEventDetail(eventId || "");
+  const { event, isLoading, isError, refetch } = useSeasonalEventDetail(eventId || "");
   const claimReward = useClaimSeasonalReward();
   const [claimingIds, setClaimingIds] = useState<Set<string>>(new Set());
   // Breadcrumb mostra o nome real do evento em vez de "Evento".
@@ -86,6 +87,21 @@ export default function SeasonalEventDetail() {
             <Skeleton key={i} className="h-24 w-full" />
           ))}
         </div>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="container mx-auto px-4 py-8 max-w-4xl">
+        <ErrorState
+          compact
+          title="Não foi possível carregar o evento"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void refetch()}
+          homeTo="/conquistas"
+          homeLabel="Conquistas"
+        />
       </div>
     );
   }

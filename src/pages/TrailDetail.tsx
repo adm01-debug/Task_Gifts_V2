@@ -21,6 +21,7 @@ import { useAuth } from "@/hooks/useAuth";
 import type { TrailModule, ModuleProgress } from "@/services/trailsService";
 import { PageShell } from "@/components/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import ModuleViewer from "@/components/lms/ModuleViewer";
 import { useFlow } from "@/hooks/useFlow";
 import { Spinner } from "@/components/ui/spinner";
@@ -140,7 +141,7 @@ export default function TrailDetail() {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
 
-  const { data: trail, isLoading: trailLoading } = useTrailWithModules(id || "");
+  const { data: trail, isLoading: trailLoading, isError: trailErro, refetch: refazerTrilha } = useTrailWithModules(id || "");
   const { data: enrollments = [] } = useUserEnrollments();
   const { data: moduleProgressList = [] } = useModuleProgress(
     trail?.modules.map(m => m.id) || []
@@ -280,6 +281,23 @@ export default function TrailDetail() {
               <Skeleton className="h-72 w-full" />
             </div>
           </div>
+        </div>
+      </PageShell>
+    );
+  }
+
+  if (trailErro) {
+    return (
+      <PageShell title="Trilha" backFallback="/trails">
+        <div className="container max-w-7xl mx-auto px-4 py-12">
+          <ErrorState
+            compact
+            title="Não foi possível carregar a trilha"
+            description="Verifique a conexão e tente de novo."
+            onRetry={() => void refazerTrilha()}
+            homeTo="/trails"
+            homeLabel="Ver trilhas"
+          />
         </div>
       </PageShell>
     );

@@ -5,6 +5,7 @@ import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useUserAchievements } from "@/hooks/useAchievements";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { formatNumber } from "@/lib/format";
  import { AppSidebar } from "@/components/AppSidebar";
 import { PageShell } from "@/components/navigation";
@@ -120,7 +121,7 @@ export default function PersonalStats() {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const { user } = useAuth();
   const seoData = useSEO();
-  const { data: profile, isLoading: profileLoading } = useCurrentProfile();
+  const { data: profile, isLoading: profileLoading, isError: profileErro, refetch: refazerPerfil } = useCurrentProfile();
   const { data: xpHistory, isLoading: xpLoading } = useXpHistory(user?.id, 30);
   const { data: achievementHistory } = useAchievementHistory(user?.id);
   const { data: userAchievements } = useUserAchievements();
@@ -136,6 +137,18 @@ export default function PersonalStats() {
   );
 
   if (profileLoading) return <PageWrapper pageName="Estatísticas" className="p-4"><Skeleton className="h-96 w-full" /></PageWrapper>;
+
+  // Sem o perfil nao ha numero nenhum para mostrar: falha de rede nao pode
+  // virar estatistica zerada.
+  if (profileErro) return (
+    <PageWrapper pageName="Estatísticas" className="p-4">
+      <ErrorState
+        title="Não foi possível carregar suas estatísticas"
+        description="Verifique a conexão e tente de novo."
+        onRetry={() => void refazerPerfil()}
+      />
+    </PageWrapper>
+  );
 
   const achievementsByRarity = userAchievements?.reduce((acc, ua) => { const rarity = (ua.achievement as { rarity?: string } | null)?.rarity || "common"; acc[rarity] = (acc[rarity] || 0) + 1; return acc; }, {} as Record<string, number>) || {};
   const rarityData = Object.entries(achievementsByRarity).map(([rarity, count]) => ({ name: rarity.charAt(0).toUpperCase() + rarity.slice(1), value: count, color: RARITY_COLORS[rarity as keyof typeof RARITY_COLORS] }));
