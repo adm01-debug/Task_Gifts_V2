@@ -24,7 +24,7 @@ const rarityConfig: Record<string, {
   gradient: string 
 }> = {
   common: {
-    label: "Recruta",
+    label: "Iniciante",
     color: "text-muted-foreground",
     bgColor: "bg-slate-500/10",
     borderColor: "border-slate-500/30",
@@ -85,8 +85,8 @@ export default function Achievements() {
 
   return (
     <PageShell 
-      title="Terminal de conquistas" 
-      subtitle="Gerencie seus registros táticos e troféus de elite"
+      title="Conquistas" 
+      subtitle="Veja o que você já desbloqueou e o que falta"
       icon={<Trophy className="w-6 h-6 text-primary" />}
       backFallback="/"
     >
@@ -131,22 +131,19 @@ export default function Achievements() {
                   <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
                     <div className="text-center lg:text-left space-y-4">
                       <div className="space-y-1">
-                        <p className="text-caption font-semibold uppercase tracking-wider text-primary">
-                          Sincronização de dados
+                        <p className="text-caption font-semibold tracking-wider text-primary">
+                          Seu progresso
                         </p>
                         <h3 className="flex items-baseline gap-2 text-metrica text-foreground">
                           {unlockedCount}
                           <span className="text-bloco font-normal text-muted-foreground">/ {totalCount}</span>
                         </h3>
                       </div>
-                      <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Registros de elite desbloqueados</p>
+                      <p className="text-sm text-muted-foreground font-medium">conquistas desbloqueadas</p>
                       
                       <div className="flex flex-wrap gap-2 pt-2 justify-center lg:justify-start">
-                        <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary font-semibold uppercase tracking-wider text-caption py-1 px-3">
-                          Operador Nível {Math.floor(progressPercent / 10)}
-                        </Badge>
-                        <Badge variant="outline" className="bg-muted border-border text-foreground font-semibold uppercase tracking-wider text-caption py-1 px-3">
-                          Taxa de conclusão: {progressPercent.toFixed(1)}%
+                        <Badge variant="outline" className="bg-muted border-border text-foreground font-semibold tracking-wider text-caption py-1 px-3">
+                          Você completou {progressPercent.toFixed(1)}%
                         </Badge>
                       </div>
                     </div>
@@ -182,7 +179,7 @@ export default function Achievements() {
                         return (
                           <div key={rarity} className="min-w-[120px] p-4 rounded-xl border border-border bg-muted space-y-3">
                             <div className="flex justify-between items-center">
-                              <span className={cn("text-caption font-semibold uppercase tracking-wider", config.color)}>{config.label}</span>
+                              <span className={cn("text-caption font-semibold tracking-wider", config.color)}>{config.label}</span>
                               <span className="text-caption font-semibold text-foreground">{unlocked}/{total}</span>
                             </div>
                             <div className="w-full h-1 bg-muted rounded-full overflow-hidden">
@@ -216,15 +213,15 @@ export default function Achievements() {
                 <TabsList className="bg-transparent h-auto p-0 flex gap-6">
                   <TabsTrigger 
                     value="all" 
-                    className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-4 h-auto text-xs font-semibold uppercase tracking-wider"
+                    className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-4 h-auto text-xs font-semibold tracking-wider"
                   >
-                    Todos arquivos
+                    Todas
                   </TabsTrigger>
                   {categories.map((cat) => (
                     <TabsTrigger 
                       key={cat} 
                       value={cat} 
-                      className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-4 h-auto text-xs font-semibold uppercase tracking-wider flex items-center gap-2"
+                      className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-4 h-auto text-xs font-semibold tracking-wider flex items-center gap-2"
                     >
                       {categoryConfig[cat]?.icon}
                       {categoryConfig[cat]?.label || cat}
