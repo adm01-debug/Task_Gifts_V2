@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { AccessibilityProvider } from "@/components/accessibility/AccessibilityProvider";
 
 const deleteDeck = vi.hoisted(() => vi.fn());
 
@@ -39,7 +40,9 @@ describe("E118 — confirmar exclusão com o nome do item", () => {
     render(
       <QueryClientProvider client={clienteTeste}>
         <MemoryRouter>
-          <MemoryDeckAdminPage />
+          <AccessibilityProvider>
+            <MemoryDeckAdminPage />
+          </AccessibilityProvider>
         </MemoryRouter>
       </QueryClientProvider>,
     );
@@ -54,7 +57,9 @@ describe("E118 — confirmar exclusão com o nome do item", () => {
     render(
       <QueryClientProvider client={clienteTeste}>
         <MemoryRouter>
-          <MemoryDeckAdminPage />
+          <AccessibilityProvider>
+            <MemoryDeckAdminPage />
+          </AccessibilityProvider>
         </MemoryRouter>
       </QueryClientProvider>,
     );
@@ -70,7 +75,9 @@ describe("E118 — confirmar exclusão com o nome do item", () => {
     render(
       <QueryClientProvider client={clienteTeste}>
         <MemoryRouter>
-          <MemoryDeckAdminPage />
+          <AccessibilityProvider>
+            <MemoryDeckAdminPage />
+          </AccessibilityProvider>
         </MemoryRouter>
       </QueryClientProvider>,
     );
