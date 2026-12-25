@@ -1,0 +1,72 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+/**
+ * Etapa 127: o rótulo inativo da barra inferior tinha 3,68:1 no tema claro —
+ * `text-muted-foreground` (40% de luminância) reduzido a 75% de opacidade sobre
+ * um card translúcido de 70%. Abaixo de 4,5:1 em 12 px, que é o mínimo para
+ * texto pequeno.
+ */
+const fonte = (caminho: string) => readFileSync(resolve(process.cwd(), caminho), "utf-8");
+
+/** Luminância relativa WCAG 2.1 de um hsl em graus/porcentagem. */
+function hslParaRgb(h: number, s: number, l: number): [number, number, number] {
+  const sat = s / 100;
+  const lum = l / 100;
+  const k = (n: number) => (n + h / 30) % 12;
+  const a = sat * Math.min(lum, 1 - lum);
+  const f = (n: number) => lum - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return [f(0), f(8), f(4)];
+}
+
+function luminancia(rgb: [number, number, number]): number {
+  const [r, g, b] = rgb;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contraste(frente: [number, number, number], fundo: [number, number, number]): number {
+  const a = luminancia(frente);
+  const b = luminancia(fundo);
+  const [claro, escuro] = a > b ? [a, b] : [b, a];
+  return (claro + 0.05) / (escuro + 0.05);
+}
+
+/** Mistura `cor` sobre `base` com a opacidade informada (composição alfa). */
+function misturar(
+  cor: [number, number, number],
+  base: [number, number, number],
+  alfa: number,
+): [number, number, number] {
+  return [0, 1, 2].map((i) => cor[i] * alfa + base[i] * (1 - alfa)) as [number, number, number];
+}
+
+// Tokens de src/index.css (:root e .dark): card e muted-foreground, em hsl.
+const TEMAS = {
+  claro: { card: hslParaRgb(0, 0, 100), muted: hslParaRgb(225, 22, 40) },
+  escuro: { card: hslParaRgb(228, 30, 10), muted: hslParaRgb(220, 18, 70) },
+};
+
+describe("etapa 127 - contraste dos rótulos da barra inferior", () => {
+  it("a barra usa card opaco (sem alpha) para o rótulo não herdar o fundo da página", () => {
+    const nav = fonte("src/components/mobile/MobileBottomNav.tsx");
+    expect(nav).not.toContain("bg-card/70");
+    expect(nav).toContain('"bg-card",');
+  });
+
+  it("o rótulo inativo não é reduzido por opacidade", () => {
+    const nav = fonte("src/components/mobile/MobileBottomNav.tsx");
+    expect(nav).not.toMatch(/opacity:\s*active\s*\?\s*1\s*:\s*0\.\d+/);
+  });
+
+  it.each(Object.entries(TEMAS))("o rótulo inativo chega a 4,5:1 no tema %s", (_, tema) => {
+    const calculado = contraste(tema.muted, tema.card);
+    expect(calculado, `contraste ${calculado.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("sem a correção, o claro ficava abaixo de 4,5:1 (rótulo a 75% sobre card a 70%)", () => {
+    const cardSobrePagina = misturar(TEMAS.claro.card, hslParaRgb(40, 20, 97), 0.7);
+    const rotulo = misturar(TEMAS.claro.muted, cardSobrePagina, 0.75);
+    expect(contraste(rotulo, cardSobrePagina)).toBeLessThan(4.5);
+  });
+});
