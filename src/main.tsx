@@ -2,7 +2,14 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import * as Sentry from "@sentry/react";
 import { createRoutesFromChildren, matchRoutes, useLocation, useNavigationType } from "react-router-dom";
-import { PARAMETROS_SECRETOS, urlSemSegredo } from "@/lib/sentryPrivacidade";
+import {
+  criarTetoPorSessao,
+  limparSpan,
+  limparTexto,
+  mascararTexto,
+  mascararValor,
+  urlSemSegredo,
+} from "@/lib/sentryPrivacidade";
 import { ligarDestinoSentry } from "@/lib/destinoSentryDeEventos";
 import { iniciarWebVitals } from "@/lib/webVitals";
 import { iniciarColetaDeEventos } from "@/lib/coletaDeEventos";
@@ -13,8 +20,8 @@ import "./index.css";
 // Regras:
 //  - Só inicializa quando VITE_SENTRY_DSN está definido.
 //  - Em produção: amostragem baixa de traces e sessions para não gastar quota.
-//  - Em dev/preview: sem replays de sessão contínua (apenas em erro), traces amostrados.
-//  - Session Replay com mascaramento total de texto e mídia para proteger PII.
+//  - Nenhuma informação de pessoa sai do sistema (decisão do dono, 25/12/2026):
+//    sem gravação de tela, coleta automática desligada e máscara antes do envio.
 //  - Filtro beforeSend descarta erros de ruído conhecidos (extensões, network aborts).
 const SENTRY_DSN = import.meta.env.VITE_SENTRY_DSN as string | undefined;
 // Etapa 191: MODE e "production" em QUALQUER `vite build`, inclusive no build
@@ -27,6 +34,7 @@ const AMBIENTE = AMBIENTE_VERCEL || MODE;
 const IS_PROD = AMBIENTE === "production";
 
 if (SENTRY_DSN) {
+  const cabeNoTetoDaSessao = criarTetoPorSessao();
   Sentry.init({
     dsn: SENTRY_DSN,
     environment: AMBIENTE,
@@ -44,33 +52,23 @@ if (SENTRY_DSN) {
         createRoutesFromChildren,
         matchRoutes,
       }),
-      Sentry.replayIntegration({
-        maskAllText: true,
-        blockAllMedia: true,
-        maskAllInputs: true,
-      }),
     ],
     tracesSampleRate: IS_PROD ? 0.1 : 1.0,
-    replaysSessionSampleRate: IS_PROD ? 0.05 : 0,
-    replaysOnErrorSampleRate: 1.0,
+    replaysSessionSampleRate: 0,
+    replaysOnErrorSampleRate: 0,
+    // GUARD: a partir do SDK 11 a coleta vem LIGADA por padrão. Não remover.
     dataCollection: {
       userInfo: false,
       cookies: false,
-      httpHeaders: {
-        request: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
-        response: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
-      },
+      httpHeaders: { allow: ["user-agent"] },
       httpBodies: [],
-      // Os nomes de header herdados nao casam com query param nenhum; o que
-      // importa aqui sao os parametros secretos. Mantidos os dois conjuntos
-      // para nao remover nada que alguem esteja contando.
-      urlQueryParams: {
-        deny: ["forwarded", "-ip", "remote-", "via", "-user", ...PARAMETROS_SECRETOS],
-      },
+      urlQueryParams: false,
+      graphQL: { document: false, variables: false },
       genAI: { inputs: false, outputs: false },
+      mcp: { inputs: false, outputs: false },
       databaseQueryData: false,
       queues: false,
-      graphQL: { document: false, variables: false },
+      stackFrameVariables: false,
     },
     ignoreErrors: [
       "ResizeObserver loop limit exceeded",
@@ -90,6 +88,8 @@ if (SENTRY_DSN) {
       /extensions\//i,
       /^chrome:\/\//i,
       /^moz-extension:\/\//i,
+      /^chrome-extension:\/\//i,
+      /^safari(-web)?-extension:\/\//i,
     ],
     beforeSend(event, hint) {
       // Não enviar erros originados de extensões do browser.
@@ -102,26 +102,55 @@ if (SENTRY_DSN) {
       // sem isto o token do link de reset viaja junto com o erro.
       if (event.request) {
         const limpa = urlSemSegredo(event.request.url);
-        if (limpa) event.request.url = limpa;
+        if (limpa) event.request.url = mascararTexto(limpa);
         delete event.request.query_string;
         const cabecalhos = event.request.headers;
         if (cabecalhos) {
-          for (const nome of ["Referer", "referer", "Referrer", "referrer"]) {
-            const valor = cabecalhos[nome];
-            if (typeof valor === "string") {
-              const refererLimpo = urlSemSegredo(valor);
-              if (refererLimpo) cabecalhos[nome] = refererLimpo;
-              else delete cabecalhos[nome];
-            }
+          // O Referer carrega a URL da página anterior: não sai.
+          for (const nome of Object.keys(cabecalhos)) {
+            if (/^referr?er$/i.test(nome)) delete cabecalhos[nome];
           }
         }
       }
-      return event;
+      // Máscara de e-mail, CPF, telefone e token em todo texto livre.
+      if (typeof event.message === "string") event.message = limparTexto(event.message);
+      if (typeof event.transaction === "string") {
+        event.transaction = limparTexto(event.transaction);
+      }
+      if (event.logentry) {
+        if (event.logentry.message) event.logentry.message = limparTexto(event.logentry.message);
+        delete event.logentry.params;
+      }
+      for (const exc of event.exception?.values ?? []) {
+        if (typeof exc.value === "string") exc.value = limparTexto(exc.value);
+        if (exc.mechanism?.data) {
+          exc.mechanism.data = mascararValor(exc.mechanism.data) as typeof exc.mechanism.data;
+        }
+      }
+      if (event.extra) event.extra = mascararValor(event.extra) as typeof event.extra;
+      if (event.contexts) event.contexts = mascararValor(event.contexts) as typeof event.contexts;
+      if (event.tags) event.tags = mascararValor(event.tags) as typeof event.tags;
+      if (event.user) event.user = event.user.id === undefined ? {} : { id: event.user.id };
+      if (event.breadcrumbs) {
+        event.breadcrumbs = mascararValor(event.breadcrumbs) as typeof event.breadcrumbs;
+      }
+      // Teto por aba: a cota de erros é uma só para todos os sistemas.
+      const primeiro = event.exception?.values?.[0];
+      const assinatura =
+        `${primeiro?.type ?? ""}|${primeiro?.value ?? event.message ?? ""}`.slice(0, 300);
+      return cabeNoTetoDaSessao(assinatura) ? event : null;
     },
+    beforeSendSpan: (span) => limparSpan(span),
 
     // Breadcrumb de navegacao guarda de/para e o de fetch/xhr guarda a URL
     // chamada; os dois passam pelo mesmo corte de query e hash.
     beforeBreadcrumb(breadcrumb) {
+      // O console pode trazer nome de colaborador: essa trilha não sai.
+      if (breadcrumb.category === "console") return null;
+      // `limparTexto` também tira o aria-label/title/alt da trilha de clique.
+      if (typeof breadcrumb.message === "string") {
+        breadcrumb.message = limparTexto(breadcrumb.message);
+      }
       const dados = breadcrumb.data;
       if (!dados) return breadcrumb;
       for (const chave of ["from", "to", "url"]) {
@@ -132,6 +161,7 @@ if (SENTRY_DSN) {
           else delete dados[chave];
         }
       }
+      breadcrumb.data = mascararValor(dados) as typeof dados;
       return breadcrumb;
     },
   });

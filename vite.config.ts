@@ -217,10 +217,9 @@ export default defineConfig((): UserConfig => ({
     },
   },
   build: {
-    // Anexo A18: stack trace legível no Sentry. `hidden` não deixa a diretiva
-    // sourceMappingURL no bundle, então o mapa não é servido ao navegador —
-    // só quem tem acesso ao Sentry consegue desminificar.
-    sourcemap: "hidden",
+    // Sem upload de source map para o Sentry (não há plugin nem passo de CI),
+    // o mapa só iria publicado junto do site, expondo o código-fonte.
+    sourcemap: false,
     rollupOptions: {
       output: {
         // Vite 8 (rolldown) exige manualChunks como função. O casamento é por
