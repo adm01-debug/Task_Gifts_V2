@@ -25,6 +25,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import type { FeedbackCycle, FeedbackRequest } from "@/services/feedbackService";
+import { ErrorState } from "@/components/ui/error-state";
 
 export default function Feedback() {
   const { cycles, pendingRequests, isLoading, isError, refetch, submitFeedback, isSubmitting } = useFeedback360();

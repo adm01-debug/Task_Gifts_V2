@@ -20,6 +20,7 @@ import { PageShell } from "@/components/navigation";
 import { GoalCard } from "@/components/goals/GoalCard";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { ErrorState } from "@/components/ui/error-state";
 
 export default function Goals() {
   const seoConfig = useSEO();

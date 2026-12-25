@@ -14,6 +14,7 @@ import { useSeasonalEventDetail, useClaimSeasonalReward } from "@/hooks/useSeaso
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
+import { ErrorState } from "@/components/ui/error-state";
 import confetti from "canvas-confetti";
 
 export default function SeasonalEventDetail() {
