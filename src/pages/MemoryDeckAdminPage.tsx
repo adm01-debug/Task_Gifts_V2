@@ -18,7 +18,6 @@ import {
   useMemoryPairs,
   useSaveMemoryDeck,
 } from "@/hooks/useMemoryGame";
-console.log("MEMDBG A");
 import {
   diffPairs,
   validateDeckDraft,
@@ -28,7 +27,6 @@ import {
   type PairDraft,
 } from "@/lib/memoryDeckAuthoring";
 import { EmptyState } from "@/components/ui/empty-state";
-console.log("MEMDBG B");
 
 const EMPTY_DRAFT: DeckDraft = { title: "", description: "", departmentId: null, isActive: true };
 
