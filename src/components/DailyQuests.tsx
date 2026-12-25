@@ -100,7 +100,7 @@ const DailyQuestsComponent = () => {
               <Target className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-foreground leading-none mb-1">Missões de combate</h3>
+              <h3 className="text-sm font-semibold text-foreground leading-none mb-1">Missões do dia</h3>
               <p className="text-caption text-muted-foreground">Objetivos diários ativos</p>
             </div>
           </div>
@@ -112,7 +112,7 @@ const DailyQuestsComponent = () => {
 
         <div className="space-y-2">
           <div className="flex justify-between items-end">
-            <span className="text-caption text-muted-foreground">Sincronização: {Math.round((completedCount / (dailyMissions.length || 1)) * 100)}%</span>
+            <span className="text-caption text-muted-foreground">Concluído: {Math.round((completedCount / (dailyMissions.length || 1)) * 100)}%</span>
             <span className="text-caption font-semibold text-primary">{completedCount}/{dailyMissions.length} concluídas</span>
           </div>
           <Progress

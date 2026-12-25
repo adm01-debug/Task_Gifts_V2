@@ -192,12 +192,11 @@ export const DashboardHeader = memo(function DashboardHeader({
                 className="flex items-center gap-3 mb-1"
               >
                 <span className="text-caption font-semibold uppercase tracking-wider text-primary bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20 shadow-glow-sm backdrop-blur-sm">
-                  Tactical Intelligence Hub
+                  Painel de resultados
                 </span>
                 <div className="h-px w-12 bg-gradient-to-r from-primary/50 to-transparent" />
               </motion.div>
             <h2 className="text-2xl font-bold flex items-center gap-2 truncate">
-              <span className="text-muted-foreground">SYSTEM://</span>
               {displayName.toUpperCase()}
               <span className="text-primary animate-pulse">_</span>
             </h2>
