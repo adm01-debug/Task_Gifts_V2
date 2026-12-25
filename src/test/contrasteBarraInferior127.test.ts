@@ -44,8 +44,18 @@ function misturar(
 // Tokens de src/index.css (:root e .dark): card, muted-foreground e o novo
 // --nav-label, que é a cor do rótulo inativo da barra.
 const TEMAS = {
-  claro: { card: hslParaRgb(0, 0, 100), muted: hslParaRgb(225, 22, 30), legado: hslParaRgb(225, 22, 40) },
-  escuro: { card: hslParaRgb(228, 30, 10), muted: hslParaRgb(220, 18, 78), legado: hslParaRgb(220, 18, 70) },
+  claro: {
+    card: hslParaRgb(0, 0, 100),
+    pilula: () => misturar(hslParaRgb(24, 95, 34), hslParaRgb(0, 0, 100), 0.12),
+    muted: hslParaRgb(225, 22, 18),
+    legado: hslParaRgb(225, 22, 40),
+  },
+  escuro: {
+    card: hslParaRgb(228, 30, 10),
+    pilula: () => misturar(hslParaRgb(24, 95, 34), hslParaRgb(228, 30, 10), 0.12),
+    muted: hslParaRgb(220, 18, 72),
+    legado: hslParaRgb(220, 18, 70),
+  },
 };
 
 describe("etapa 127 - contraste dos rótulos da barra inferior", () => {
@@ -67,13 +77,17 @@ describe("etapa 127 - contraste dos rótulos da barra inferior", () => {
       /"text-primary[^"]*"\s*:\s*"text-muted-foreground[^"-]/,
     );
     const css = fonte("src/index.css");
-    expect(css).toContain("--nav-label: 225 22% 30%");
-    expect(css).toContain("--nav-label: 220 18% 78%");
+    expect(css).toContain("--nav-label: 225 22% 18%");
+    expect(css).toContain("--nav-label: 220 18% 72%");
   });
 
   it.each(Object.entries(TEMAS))("o rótulo inativo chega a 4,5:1 no tema %s", (_, tema) => {
-    const calculado = contraste(tema.muted, tema.card);
-    expect(calculado, `contraste ${calculado.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+    const sobreCard = contraste(tema.muted, tema.card);
+    expect(sobreCard, `sobre o card: ${sobreCard.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+    // o item ativo tem pílula bg-primary/12 e o rótulo inativo ao lado pode
+    // cair sobre ela quando a barra aperta: o pior fundo claro do conjunto.
+    const sobrePilula = contraste(tema.muted, tema.pilula());
+    expect(sobrePilula, `sobre a pílula: ${sobrePilula.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
   });
 
   it("sem a correção, o claro ficava abaixo de 4,5:1 (rótulo a 75% sobre card a 70%)", () => {
