@@ -89,13 +89,13 @@ function Index() {
 
    return (
       <PageShell
-        title="Dashboard"
+        title="Início"
         hideBackButton
         hideBreadcrumbs
         hideHeader
         className="bg-background min-h-dvh relative overflow-hidden"
       >
-        <h1 className="sr-only">Dashboard</h1>
+        <h1 className="sr-only">Início</h1>
         {/* Premium Ambient Background */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
           {/* Eram dois elementos de 40-50% da viewport com blur de 120-150px

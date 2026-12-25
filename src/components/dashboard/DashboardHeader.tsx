@@ -125,7 +125,7 @@ export const DashboardHeader = memo(function DashboardHeader({
                     </div>
                   </div>
                  <h2 className="text-caption uppercase tracking-wider text-muted-foreground font-semibold leading-none">
-                   Dashboard
+                   Início
                  </h2>
                </div>
                 <div className="flex items-baseline gap-2">
