@@ -131,16 +131,42 @@ describe("beforeBreadcrumb do Sentry", () => {
   });
 });
 
-describe("deny de query param", () => {
-  it("lista os nomes secretos alem dos padroes herdados", async () => {
-    const cfg = await configuracaoSentry();
-    const deny = cfg.dataCollection.urlQueryParams.deny;
-    for (const nome of ["token", "access_token", "refresh_token", "code", "email"]) {
-      expect(deny).toContain(nome);
-    }
-    // nada do conjunto antigo foi removido
-    for (const nome of ["forwarded", "-ip", "remote-", "via", "-user"]) {
-      expect(deny).toContain(nome);
-    }
+describe("coleta automática e máscara", () => {
+  it("não coleta query nenhuma nem grava a tela", async () => {
+    const cfg = (await configuracaoSentry()) as unknown as {
+      dataCollection: { urlQueryParams: boolean; userInfo: boolean };
+      replaysSessionSampleRate: number;
+      replaysOnErrorSampleRate: number;
+      integrations: { name: string }[];
+    };
+    expect(cfg.dataCollection.urlQueryParams).toBe(false);
+    expect(cfg.dataCollection.userInfo).toBe(false);
+    expect(cfg.replaysSessionSampleRate).toBe(0);
+    expect(cfg.replaysOnErrorSampleRate).toBe(0);
+    expect(cfg.integrations.map((i) => i.name)).not.toContain("replay");
+  });
+
+  it("mascara e-mail e CPF na mensagem, exceção, extra e tags e reduz o usuário ao id", async () => {
+    const { beforeSend } = await configuracaoSentry();
+    const saida = beforeSend({
+      message: "ana@x.com GET /rest/v1/p?nome=eq.Ana",
+      exception: { values: [{ value: "CPF 123.456.789-00" }] },
+      extra: { dados: { detalhe: "Key (nome)=(Ana Souza) already exists" } },
+      tags: { quem: "ana@x.com" },
+      user: { id: "u1", email: "ana@x.com" },
+    }) as Record<string, unknown>;
+    const texto = JSON.stringify(saida);
+    for (const dado of ["ana@x.com", "123.456.789-00", "Ana"]) expect(texto).not.toContain(dado);
+    expect(saida.user).toEqual({ id: "u1" });
+  });
+
+  it("descarta a trilha de console e o rótulo com nome na trilha de clique", async () => {
+    const { beforeBreadcrumb } = await configuracaoSentry();
+    expect(beforeBreadcrumb({ category: "console", message: "Ana Souza" })).toBeNull();
+    const clique = beforeBreadcrumb({
+      category: "ui.click",
+      message: 'div > button[type="button"][aria-label="Ver perfil de Ana"]',
+    }) as { message: string };
+    expect(clique.message).toBe('div > button[type="button"]');
   });
 });
