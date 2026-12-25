@@ -14,6 +14,7 @@ import { AuditAction } from "@/hooks/useAudit";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import { AuditEntityHistoryDialog, type EntidadeDaAuditoria } from "@/components/audit/AuditEntityHistoryDialog";
+import { ErrorState } from "@/components/ui/error-state";
 
 const actionLabels: Record<AuditAction, string> = {
   user_signup: "Cadastro", user_login: "Login", profile_update: "Atualização de Perfil",
@@ -139,10 +140,24 @@ interface AuditTableProps {
   /** Nova consulta em andamento com as linhas anteriores ainda à vista. */
   atualizando?: boolean;
   getUserName: (userId: string) => string;
+  /** Falha na consulta: mostra erro com "Tentar novamente" em vez de "nenhum registro" (etapa 124). */
+  isError?: boolean;
+  onRetry?: () => void;
 }
 
-export function AuditTable({ logs, isLoading, atualizando = false, getUserName }: AuditTableProps) {
+export function AuditTable({ logs, isLoading, atualizando = false, getUserName, isError = false, onRetry }: AuditTableProps) {
   const [alvoDoHistorico, setAlvoDoHistorico] = useState<EntidadeDaAuditoria | null>(null);
+  if (!isLoading && isError && logs.length === 0) {
+    return (
+      <ErrorState
+        compact
+        title="Não foi possível carregar os logs de auditoria"
+        description="Verifique a conexão e tente de novo."
+        onRetry={onRetry}
+      />
+    );
+  }
+
   if (isLoading) {
     return (
       <Card className="border-border/50">
