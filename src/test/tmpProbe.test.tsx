@@ -1,5 +1,11 @@
 import { describe, it, expect, vi } from "vitest";
 import { render } from "@testing-library/react";
+const settings = { hapticsEnabled: false, reduceMotion: false, highContrast: false, largeText: false, screenReader: false };
+vi.mock("@/components/accessibility/AccessibilityProvider", () => ({
+  useAccessibility: () => ({ settings, updateSetting: vi.fn(), toggleSetting: vi.fn(), resetSettings: vi.fn() }),
+  useAccessibilityOpcoes: () => null,
+  AccessibilityProvider: ({ children }: any) => <div>{children}</div>,
+}));
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 vi.mock("@/components/SEOHead", () => ({ SEOHead: () => null }));
