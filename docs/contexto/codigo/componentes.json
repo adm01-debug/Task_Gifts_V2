@@ -9382,7 +9382,7 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 629,
+   "linhas": 992,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

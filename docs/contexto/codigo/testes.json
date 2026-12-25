@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 662,
+ "total": 663,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 650
+  "unit": 651
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 635
+   "arquivos": 636
   },
   {
    "padrao": "outro",
@@ -1647,6 +1647,13 @@
    "linhas": 42,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/criarMissao116.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "src/test/ctaPrimarioComTokens.test.ts",

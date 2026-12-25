@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "810870069b584185f09e23b8ca0ee59db33682ac",
+  "sha": "63252024bb278115f979d3a76fa607d378395dbd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-25 00:47 UTC",
-  "files_total": 2480,
-  "code_files": 2320,
-  "code_lines": 390167
+  "generated_at": "2026-12-25 00:48 UTC",
+  "files_total": 2481,
+  "code_files": 2321,
+  "code_lines": 390575
  },
  "version": "1.3.2",
- "facts_hash": "5726a689110f6f77",
+ "facts_hash": "4ac4a59755e0c1d5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 965,
+   ".ts": 966,
    ".tsx": 880,
    ".sql": 439,
    ".mjs": 28,
@@ -62861,7 +62861,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28509,
+   "lines": 28872,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63438,8 +63438,8 @@
   },
   {
    "module": "src/test",
-   "files": 632,
-   "lines": 76816,
+   "files": 633,
+   "lines": 76861,
    "tables": [
     "enps_responses",
     "kudos",
@@ -98656,14 +98656,14 @@
    {
     "file": "src/pages/QuestBuilder.tsx",
     "name": "validarEtapa",
-    "params": "indice: number, dados: { title: string; description: string }",
-    "body": "const erros: ErroDaEtapa[] = []; if (indice === 0) { if (!dados.title.trim()) erros.push({ campo: \"title\", mensagem: \"Informe um título para a quest.\" }); if (!dados.description.trim()) erros.push({ campo: \"description\", mensagem: \"Descreva o objetivo da quest.\" }); } return erros;"
+    "params": "indice: number, dados: { title: string; description: string },",
+    "body": "const erros: ErroDaEtapa[] = []; if (indice === 0) { if (!dados.title.trim()) erros.push({ campo: \"title\", mensagem: \"Informe um título para a missão.\", }); if (!dados.description.trim()) erros.push({ campo: \"description\", mensagem: \"Descreva o objetivo da missão.\", }); } return erros;"
    },
    {
     "file": "src/pages/QuestBuilder.tsx",
     "name": "calculateTotalXP",
     "params": "",
-    "body": "xpReward + steps.reduce((acc, step) => acc + step.xpReward, 0);"
+    "body": ""
    },
    {
     "file": "src/pages/WebhookSubscriptionNew.tsx",
@@ -99525,7 +99525,7 @@
    },
    {
     "file": "src/pages/QuestBuilder.tsx",
-    "line": "else if (!opcoes?.manterAberto) { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }"
+    "line": "navegacaoTimer.current = window.setTimeout( () => setSaveSuccess(false), 1500,"
    },
    {
     "file": "src/pages/RealTimeAnalytics.tsx",
@@ -107654,6 +107654,30 @@
    {
     "file": "src/test/coresSemanticas91.test.ts",
     "name": "os tokens de medalha existem e sao usados"
+   },
+   {
+    "file": "src/test/criarMissao116.test.ts",
+    "name": "E116 — Criar missão"
+   },
+   {
+    "file": "src/test/criarMissao116.test.ts",
+    "name": "não sobrou nenhum termo antigo na tela"
+   },
+   {
+    "file": "src/test/criarMissao116.test.ts",
+    "name": "a página fala de missão, não de quest"
+   },
+   {
+    "file": "src/test/criarMissao116.test.ts",
+    "name": "a prévia é um subtítulo de seção, não um segundo título da página"
+   },
+   {
+    "file": "src/test/criarMissao116.test.ts",
+    "name": "a faixa de botões perde a altura de 88 px"
+   },
+   {
+    "file": "src/test/criarMissao116.test.ts",
+    "name": "as recompensas usam moedas"
    },
    {
     "file": "src/test/ctaPrimarioComTokens.test.ts",
@@ -185540,7 +185564,7 @@
   },
   "src/pages/QuestBuilder.tsx": {
    "path": "src/pages/QuestBuilder.tsx",
-   "lines": 629,
+   "lines": 992,
    "exports": [
     "function QuestBuilder"
    ],
@@ -185590,17 +185614,17 @@
    "calc_fns": [
     {
      "name": "validarEtapa",
-     "params": "indice: number, dados: { title: string; description: string }",
-     "body": "const erros: ErroDaEtapa[] = []; if (indice === 0) { if (!dados.title.trim()) erros.push({ campo: \"title\", mensagem: \"Informe um título para a quest.\" }); if (!dados.description.trim()) erros.push({ campo: \"description\", mensagem: \"Descreva o objetivo da quest.\" }); } return erros;"
+     "params": "indice: number, dados: { title: string; description: string },",
+     "body": "const erros: ErroDaEtapa[] = []; if (indice === 0) { if (!dados.title.trim()) erros.push({ campo: \"title\", mensagem: \"Informe um título para a missão.\", }); if (!dados.description.trim()) erros.push({ campo: \"description\", mensagem: \"Descreva o objetivo da missão.\", }); } return erros;"
     },
     {
      "name": "calculateTotalXP",
      "params": "",
-     "body": "xpReward + steps.reduce((acc, step) => acc + step.xpReward, 0);"
+     "body": ""
     }
    ],
    "temporal": [
-    "else if (!opcoes?.manterAberto) { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }"
+    "navegacaoTimer.current = window.setTimeout( () => setSaveSuccess(false), 1500,"
    ]
   },
   "src/pages/QuizAdmin.tsx": {
@@ -198582,6 +198606,19 @@
     "cores semanticas (etapa 91)",
     "nenhum arquivo usa cor crua para estado",
     "os tokens de medalha existem e sao usados"
+   ]
+  },
+  "src/test/criarMissao116.test.ts": {
+   "path": "src/test/criarMissao116.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "E116 — Criar missão",
+    "não sobrou nenhum termo antigo na tela",
+    "a página fala de missão, não de quest",
+    "a prévia é um subtítulo de seção, não um segundo título da página",
+    "a faixa de botões perde a altura de 88 px",
+    "as recompensas usam moedas"
    ]
   },
   "src/test/ctaPrimarioComTokens.test.ts": {
@@ -215517,10 +215554,23 @@
   }
  },
  "git": {
-  "sha": "810870069b584185f09e23b8ca0ee59db33682ac",
+  "sha": "63252024bb278115f979d3a76fa607d378395dbd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6325202",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): Criar missão com um nome só e sem faixa alta no topo (#1078)",
+    "files": [
+     "src/pages/QuestBuilder.tsx",
+     "src/test/criarMissao116.test.ts",
+     "src/test/questBuilderDescarte.test.tsx",
+     "src/test/questBuilderEdicao.test.tsx",
+     "src/test/questBuilderEtapas157.test.tsx"
+    ]
+   },
    {
     "sha": "8108700",
     "date": "2026-12-24",
@@ -215942,33 +215992,6 @@
      "src/components/ui/textarea.tsx",
      "src/test/erroVisivel88.test.tsx"
     ]
-   },
-   {
-    "sha": "a8901e5",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): texto branco sobre o laranja no tema escuro (PLANO-150 E087) (#1048)",
-    "files": [
-     "src/components/AICoachDialog.tsx",
-     "src/components/FloatingActionButton.tsx",
-     "src/components/KeyboardShortcutsHelp.tsx",
-     "src/components/campaigns/CampaignCard.tsx",
-     "src/components/effects/MiniConfetti.tsx",
-     "src/components/lms/ModuleViewer.tsx",
-     "src/components/manager/QuestsList.tsx",
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/components/mobile/ScrollToTopFAB.tsx",
-     "src/components/onboarding/TourLauncher.tsx",
-     "src/components/shop/RewardCard.tsx",
-     "src/components/ui/calendar.tsx",
-     "src/components/ui/micro-interactions.tsx",
-     "src/components/ui/micro-quest-card.tsx",
-     "src/components/ui/streak-tracker.tsx",
-     "src/components/webhooks/EditWebhookDialog.tsx",
-     "src/pages/Auth.tsx",
-     "src/pages/WebhookSubscriptionNew.tsx",
-     "src/test/textoLaranja87.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -215983,10 +216006,6 @@
    [
     "src/pages/Leagues.tsx",
     3
-   ],
-   [
-    "src/components/ui/streak-tracker.tsx",
-    2
    ],
    [
     "src/pages/DailyWagerPage.tsx",
@@ -216029,14 +216048,6 @@
     2
    ],
    [
-    "src/components/AICoachDialog.tsx",
-    2
-   ],
-   [
-    "src/components/KeyboardShortcutsHelp.tsx",
-    2
-   ],
-   [
     "src/components/manager/AtribuirQuestDialog.tsx",
     2
    ],
@@ -216045,12 +216056,24 @@
     2
    ],
    [
-    "src/components/webhooks/EditWebhookDialog.tsx",
-    2
+    "src/pages/QuestBuilder.tsx",
+    1
    ],
    [
-    "src/components/campaigns/CampaignCard.tsx",
-    2
+    "src/test/criarMissao116.test.ts",
+    1
+   ],
+   [
+    "src/test/questBuilderDescarte.test.tsx",
+    1
+   ],
+   [
+    "src/test/questBuilderEdicao.test.tsx",
+    1
+   ],
+   [
+    "src/test/questBuilderEtapas157.test.tsx",
+    1
    ]
   ]
  }

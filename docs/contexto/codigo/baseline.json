@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "810870069b584185f09e23b8ca0ee59db33682ac",
+  "commit": "63252024bb278115f979d3a76fa607d378395dbd",
   "branch": "main",
-  "data_commit": "2026-12-24T21:06:16-03:00",
+  "data_commit": "2026-12-24T21:41:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6325202",
+    "data": "2026-12-24",
+    "assunto": "fix(design): Criar missão com um nome só e sem faixa alta no topo (#1078)"
+   },
    {
     "sha": "8108700",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "06d07ac",
     "data": "2026-12-24",
     "assunto": "fix(design): paginacao fala portugues e a lista de usuarios usa a mesma (PLANO-150 E091) (#1053)"
-   },
-   {
-    "sha": "d415f34",
-    "data": "2026-12-24",
-    "assunto": "feat(design): modal com tres larguras so (PLANO-150 E090) (#1052)"
    }
   ],
-  "arquivos_mudados_7d": 382,
+  "arquivos_mudados_7d": 386,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 110
+    "mudancas": 109
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2465,
-  "arquivos_codigo": 1875,
-  "linhas_codigo": 328405,
+  "arquivos_total": 2466,
+  "arquivos_codigo": 1876,
+  "linhas_codigo": 328813,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 662,
+  "testes": 663,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28509
+   "linhas": 28872
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 632,
-   "linhas": 76816
+   "arquivos": 633,
+   "linhas": 76861
   },
   "src/types": {
    "arquivos": 2,
@@ -513,6 +513,10 @@
    "linhas": 1018
   },
   {
+   "arquivo": "src/pages/QuestBuilder.tsx",
+   "linhas": 992
+  },
+  {
    "arquivo": "src/pages/Mentoria.tsx",
    "linhas": 979
   },
@@ -566,10 +570,6 @@
   },
   {
    "arquivo": "src/components/admin/SurveyCreator.tsx",
-   "linhas": 637
-  },
-  {
-   "arquivo": "src/pages/TrailDetail.tsx",
    "linhas": 637
   }
  ],
