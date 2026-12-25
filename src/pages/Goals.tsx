@@ -20,11 +20,12 @@ import { PageShell } from "@/components/navigation";
 import { GoalCard } from "@/components/goals/GoalCard";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { ErrorState } from "@/components/ui/error-state";
 
 export default function Goals() {
   const seoConfig = useSEO();
   const __isMobile = useIsMobile();
-  const { goals, teamGoals, companyGoals, isLoading, createGoal, updateGoal, createKeyResult, deleteGoal, isCreating } = useGoals();
+  const { goals, teamGoals, companyGoals, isLoading, isError, refetch, createGoal, updateGoal, createKeyResult, deleteGoal, isCreating } = useGoals();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
   const [newKeyResult, setNewKeyResult] = useState<{ title: string; target_value: number; metric_type: "percentage" | "number" | "currency" | "boolean"; unit: string }>({ title: "", target_value: 100, metric_type: "percentage", unit: "%" });
@@ -193,6 +194,13 @@ export default function Goals() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {[1, 2, 3].map((i) => <div key={i} className="h-[400px] rounded-2xl bg-muted animate-pulse" />)}
                 </div>
+              ) : isError ? (
+                <ErrorState
+                  compact
+                  title="Não foi possível carregar os objetivos"
+                  description="Verifique a conexão e tente de novo."
+                  onRetry={() => void refetch()}
+                />
               ) : (
                 <>
                   <TabsContent value="personal" className="mt-0 focus-visible:outline-none">{renderGoalList(goals, "Sem Objetivos Pessoais")}</TabsContent>

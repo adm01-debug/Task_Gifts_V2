@@ -74,6 +74,12 @@ export function useGoals(departmentId?: string) {
     teamGoals: teamGoalsQuery.data ?? [],
     companyGoals: companyGoalsQuery.data ?? [],
     isLoading: goalsQuery.isLoading,
+    isError: goalsQuery.isError || teamGoalsQuery.isError || companyGoalsQuery.isError,
+    refetch: () => {
+      void goalsQuery.refetch();
+      void teamGoalsQuery.refetch();
+      void companyGoalsQuery.refetch();
+    },
     createGoal: createGoalMutation.mutate,
     updateGoal: updateGoalMutation.mutate,
     createKeyResult: createKeyResultMutation.mutate,
