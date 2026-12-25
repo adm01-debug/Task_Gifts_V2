@@ -88,8 +88,8 @@ describe("QuestBuilder em etapas (etapa 157)", () => {
     await screen.findByRole("status", { name: /^Passo/ });
     fireEvent.click(screen.getByRole("button", { name: /Avançar/i }));
 
-    expect(await screen.findByText("Informe um título para a quest.")).toBeInTheDocument();
-    expect(screen.getByText("Descreva o objetivo da quest.")).toBeInTheDocument();
+    expect(await screen.findByText("Informe um título para a missão.")).toBeInTheDocument();
+    expect(screen.getByText("Descreva o objetivo da missão.")).toBeInTheDocument();
     expect(titulo()).toHaveAttribute("aria-invalid", "true");
     expect(titulo()).toHaveAttribute("aria-describedby", "title-erro");
     expect(screen.getByRole("status", { name: /^Passo/ })).toHaveTextContent("Passo 1 de 3");
