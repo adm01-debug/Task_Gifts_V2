@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -29,9 +30,9 @@ function formatDuration(ms: number): string {
 }
 
 export default function MemoryGamePage() {
-  const { data: decks, isLoading: loadingDecks } = useMemoryDecks();
+  const { data: decks, isLoading: loadingDecks, isError: erroDecks, refetch: refetchDecks } = useMemoryDecks();
   const [deckId, setDeckId] = useState<string | null>(null);
-  const { data: pairs, isLoading: loadingPairs } = useMemoryPairs(deckId);
+  const { data: pairs, isLoading: loadingPairs, isError: erroPares, refetch: refetchPares } = useMemoryPairs(deckId);
   const { data: history } = useMemoryHistory();
   const startMutation = useStartMemorySession();
   const finishMutation = useFinishMemorySession();
@@ -206,6 +207,13 @@ export default function MemoryGamePage() {
                         <Skeleton key={i} className="h-[92px] rounded-xl" />
                       ))}
                     </div>
+                  ) : erroDecks || (deckId && erroPares) ? (
+                    <ErrorState
+                      compact
+                      title="Não foi possível carregar as cartas"
+                      description="Verifique a conexão e tente de novo."
+                      onRetry={() => void (erroDecks ? refetchDecks() : refetchPares())}
+                    />
                   ) : !decks?.length ? (
                     <p className="py-8 text-center text-sm text-muted-foreground">
                       Nenhum baralho disponível. Peça a um administrador para cadastrar pares.
