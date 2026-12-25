@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 669,
+ "total": 670,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 657
+  "unit": 658
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 642
+   "arquivos": 643
   },
   {
    "padrao": "outro",
@@ -1223,6 +1223,15 @@
     "src/services/campaignTeamsService.ts"
    ],
    "casos": 42
+  },
+  {
+   "arquivo": "src/test/campanhaErro120.test.tsx",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/pages/SalesCampaignDetail.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/cardPackNotifications.simulation.test.ts",
@@ -6540,6 +6549,7 @@
   "src/pages/QuestBuilder.tsx": 4,
   "src/pages/ResetPassword.tsx": 1,
   "src/pages/Runbook.tsx": 1,
+  "src/pages/SalesCampaignDetail.tsx": 1,
   "src/pages/SeasonalEventDetail.tsx": 1,
   "src/pages/Shop.tsx": 8,
   "src/pages/SocialFeed.tsx": 1,
@@ -6721,7 +6731,6 @@
    "src/pages/QuizAdmin.tsx",
    "src/pages/RealTimeAnalytics.tsx",
    "src/pages/ReliabilitySLO.tsx",
-   "src/pages/SalesCampaignDetail.tsx",
    "src/pages/SalesCampaigns.tsx",
    "src/pages/ScratchCardPage.tsx",
    "src/pages/SecurityDashboard.tsx",

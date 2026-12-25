@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "74b0a6932fc95f4899719f9adfe4c8611ab1e630",
+  "commit": "c35a21347647856193e512ccc0d88ac922ec9215",
   "branch": "main",
-  "data_commit": "2026-12-25T13:39:01-03:00",
+  "data_commit": "2026-12-25T13:54:55-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c35a213",
+    "data": "2026-12-25",
+    "assunto": "fix: encerrar o carregamento eterno quando a campanha falha ou nao existe (etapa 120) (#1084)"
+   },
    {
     "sha": "74b0a69",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "1058c86",
     "data": "2026-12-24",
     "assunto": "fix(design): trilhas sobem para o comeco da pagina (#1060)"
-   },
-   {
-    "sha": "8061fbf",
-    "data": "2026-12-24",
-    "assunto": "fix(design): placar da liga ocupa o espaco que ia para enfeites (#1059)"
    }
   ],
-  "arquivos_mudados_7d": 404,
+  "arquivos_mudados_7d": 406,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "pasta": "src/components/campaigns",
@@ -210,16 +210,16 @@
     "mudancas": 23
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 18
-   },
-   {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
     "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 18
+   },
+   {
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2473,
-  "arquivos_codigo": 1882,
-  "linhas_codigo": 329839,
+  "arquivos_total": 2474,
+  "arquivos_codigo": 1883,
+  "linhas_codigo": 329952,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 669,
+  "testes": 670,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -404,7 +404,7 @@
   },
   "src/hooks": {
    "arquivos": 162,
-   "linhas": 18265
+   "linhas": 18267
   },
   "src/i18n": {
    "arquivos": 2,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28989
+   "linhas": 29020
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 639,
-   "linhas": 77526
+   "arquivos": 640,
+   "linhas": 77606
   },
   "src/types": {
    "arquivos": 2,

@@ -7024,7 +7024,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "orfao": false
   },
   {
@@ -9494,7 +9494,7 @@
     "SalesCampaignDetail"
    ],
    "export_default": "SalesCampaignDetail",
-   "linhas": 395,
+   "linhas": 426,
    "dominio": "pages",
    "hooks_locais": [
     "useBreadcrumbLabel",

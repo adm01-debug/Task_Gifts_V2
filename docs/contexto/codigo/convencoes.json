@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (642)",
+   "co-localizado (*.test) (643)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: encerrar o carregamento eterno quando a campanha falha ou nao existe (etapa 120) (#1084)",
    "fix: nao dizer que o giro acabou quando a roleta falha ao carregar (etapa 119) (#1083)",
    "fix: pedir confirmação antes de excluir em 8 telas (etapa 118) (#1082)",
    "feat(sentry): impede que dado de pessoa saia para o Sentry (#1081)",
-   "chore(db): pausa rotinas de expurgo (#1080)",
-   "fix(design): conquistas chegam ao topo e o card cabe na tela (#1075)"
+   "chore(db): pausa rotinas de expurgo (#1080)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
