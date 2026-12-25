@@ -686,7 +686,6 @@ function FindPeopleTab() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               className="pl-9"
-              aria-label="Buscar por nome"
               placeholder="Buscar por nome"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
@@ -741,7 +740,6 @@ function FindPeopleTab() {
           </AlertDialogHeader>
 
           <Textarea
-            aria-label="Mensagem"
             placeholder="Mensagem (opcional)"
             value={message}
             onChange={(event) => setMessage(event.target.value)}
