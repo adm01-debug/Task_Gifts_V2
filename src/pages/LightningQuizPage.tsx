@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -58,7 +59,7 @@ export default function LightningQuizPage() {
   const startMutation = useStartLightningRound();
   const answerMutation = useAnswerLightningQuestion();
   const finishMutation = useFinishLightningRound();
-  const { data: history, isLoading: loadingHistory } = useLightningHistory();
+  const { data: history, isLoading: loadingHistory, isError, refetch } = useLightningHistory();
   const haptics = useHaptics();
 
   const [phase, setPhase] = useState<Phase>("idle");
@@ -346,6 +347,13 @@ export default function LightningQuizPage() {
                 <Skeleton className="h-14 w-full" />
                 <Skeleton className="h-14 w-full" />
               </div>
+            ) : isError ? (
+              <ErrorState
+                compact
+                title="Não foi possível carregar o histórico de rodadas"
+                description="Verifique a conexão e tente de novo."
+                onRetry={() => void refetch()}
+              />
             ) : (history?.length ?? 0) === 0 ? (
               <p className="text-sm text-muted-foreground">
                 Nenhuma rodada concluída ainda. Comece agora e apareça aqui.

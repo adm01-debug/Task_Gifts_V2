@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -28,9 +29,9 @@ function formatDuration(ms: number): string {
 }
 
 export default function SequenceGamePage() {
-  const { data: procedures, isLoading: loadingProcedures } = useSequenceProcedures();
+  const { data: procedures, isLoading: loadingProcedures, isError: erroProcedures, refetch: refetchProcedures } = useSequenceProcedures();
   const [procedureId, setProcedureId] = useState<string | null>(null);
-  const { data: procedure, isLoading: loadingProcedure } = useSequenceProcedure(procedureId);
+  const { data: procedure, isLoading: loadingProcedure, isError: erroProcedure, refetch: refetchProcedure } = useSequenceProcedure(procedureId);
   const { data: history } = useSequenceHistory();
   const submitMutation = useSubmitSequence();
   const haptics = useHaptics();
@@ -118,6 +119,8 @@ export default function SequenceGamePage() {
   }, [procedureId, order, revealed, submitMutation, haptics]);
 
   const isLoading = loadingProcedures || loadingProcedure;
+  const isError = erroProcedures || erroProcedure;
+  const refetch = () => Promise.all([refetchProcedures(), refetchProcedure()]);
 
   return (
     <PageShell
@@ -166,6 +169,13 @@ export default function SequenceGamePage() {
                       <Skeleton key={i} className="h-14 w-full rounded-xl" />
                     ))}
                   </div>
+                ) : isError ? (
+                  <ErrorState
+                    compact
+                    title="Não foi possível carregar as etapas do procedimento"
+                    description="Verifique a conexão e tente de novo."
+                    onRetry={() => void refetch()}
+                  />
                 ) : order.length === 0 ? (
                   <p className="text-sm text-muted-foreground">
                     Nenhum procedimento disponível no momento. Peça a um administrador para
