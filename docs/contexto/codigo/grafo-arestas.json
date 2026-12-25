@@ -150,6 +150,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/hooks/useAutoChallenges.ts",
+   "src/lib/teclado.ts",
    "src/lib/utils.ts"
   ],
   "src/components/AvatarCustomizer.tsx": [
@@ -384,7 +385,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/useGoals.ts"
+   "src/hooks/useGoals.ts",
+   "src/lib/teclado.ts"
   ],
   "src/components/HelpTooltip.tsx": [
    "src/components/ui/tooltip.tsx",
@@ -571,6 +573,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAvatar.ts",
+   "src/lib/teclado.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ProfileKudosSection.tsx": [
@@ -617,7 +620,8 @@
    "src/components/ui/slider.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useFormTelemetry.ts",
-   "src/hooks/usePulseSurveys.ts"
+   "src/hooks/usePulseSurveys.ts",
+   "src/lib/teclado.ts"
   ],
   "src/components/PushNotificationGlobalToggle.tsx": [
    "src/components/ui/button.tsx",
@@ -675,6 +679,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/hooks/useSeasonalEvents.ts",
+   "src/lib/teclado.ts",
    "src/lib/utils.ts"
   ],
   "src/components/SectionErrorBoundary.tsx": [
@@ -772,6 +777,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
    "src/lib/requestId.ts",
+   "src/lib/teclado.ts",
    "src/services/loggingService.ts"
   ],
   "src/components/WeeklyChallengeCard.tsx": [
@@ -1992,6 +1998,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/lib/teclado.ts",
    "src/services/checkinsService.ts"
   ],
   "src/components/checkins/CheckinHistoryPanel.tsx": [
@@ -3096,6 +3103,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
+   "src/lib/teclado.ts",
    "src/services/loggingService.ts",
    "src/services/quizQuestionsService.ts"
   ],
@@ -3959,6 +3967,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/progress.tsx",
+   "src/lib/teclado.ts",
    "src/lib/utils.ts"
   ],
   "src/components/wager/WagerBulkImportDialog.tsx": [

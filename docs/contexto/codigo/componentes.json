@@ -1665,7 +1665,7 @@
     "AutoChallengesWidget"
    ],
    "export_default": null,
-   "linhas": 275,
+   "linhas": 280,
    "dominio": "components",
    "hooks_locais": [
     "useAutoChallenges"
@@ -2442,7 +2442,7 @@
     "CheckinCard"
    ],
    "export_default": null,
-   "linhas": 99,
+   "linhas": 107,
    "dominio": "components/checkins",
    "hooks_locais": [],
    "tabelas": [],
@@ -3545,7 +3545,7 @@
     "GoalsWidget"
    ],
    "export_default": null,
-   "linhas": 289,
+   "linhas": 295,
    "dominio": "components",
    "hooks_locais": [
     "useGoals"
@@ -4291,7 +4291,7 @@
     "MoodTrackerWidget"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 137,
    "dominio": "components",
    "hooks_locais": [
     "useMoodTracker"
@@ -5132,7 +5132,7 @@
     "ProfileAvatarSection"
    ],
    "export_default": null,
-   "linhas": 326,
+   "linhas": 331,
    "dominio": "components",
    "hooks_locais": [
     "useAvatarItems"
@@ -5187,7 +5187,7 @@
     "PulseSurveyWidget"
    ],
    "export_default": null,
-   "linhas": 269,
+   "linhas": 274,
    "dominio": "components",
    "hooks_locais": [
     "useFormTelemetry",
@@ -5400,7 +5400,7 @@
     "QuizQuestion"
    ],
    "export_default": null,
-   "linhas": 366,
+   "linhas": 371,
    "dominio": "components/quiz",
    "hooks_locais": [],
    "tabelas": [],
@@ -5724,7 +5724,7 @@
     "SeasonalEventBanner"
    ],
    "export_default": null,
-   "linhas": 102,
+   "linhas": 107,
    "dominio": "components",
    "hooks_locais": [
     "useActiveSeasonalEvents"
@@ -6517,7 +6517,7 @@
     "TrailRecommendations"
    ],
    "export_default": null,
-   "linhas": 293,
+   "linhas": 298,
    "dominio": "components",
    "hooks_locais": [
     "useAuth"
@@ -7728,7 +7728,7 @@
     "WeeklyGoalsTracker"
    ],
    "export_default": null,
-   "linhas": 292,
+   "linhas": 298,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],

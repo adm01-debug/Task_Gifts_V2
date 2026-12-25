@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1862)",
+   "TypeScript (1864)",
    "SQL (440)",
    "Markdown (93)",
    "JavaScript (28)",
@@ -979,6 +979,10 @@
     "ocorrencias": 21
    },
    {
+    "papel": "button",
+    "ocorrencias": 17
+   },
+   {
     "papel": "dialog",
     "ocorrencias": 14
    },
@@ -989,10 +993,6 @@
    {
     "papel": "user",
     "ocorrencias": 11
-   },
-   {
-    "papel": "button",
-    "ocorrencias": 8
    },
    {
     "papel": "alertdialog",

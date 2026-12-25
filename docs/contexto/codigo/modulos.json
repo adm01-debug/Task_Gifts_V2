@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 19722,
+   "linhas": 19758,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -3375,7 +3375,7 @@
    "modulo": "components/checkins",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 514,
+   "linhas": 522,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3433,7 +3433,9 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "button"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -3445,6 +3447,7 @@
    "depende_de_modulos": [
     "components/ui",
     "hooks",
+    "lib",
     "services"
    ],
    "pacotes_externos": [
@@ -7692,7 +7695,7 @@
    "modulo": "components/quiz",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 1786,
+   "linhas": 1791,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7831,6 +7834,7 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "status"
    ],
    "diretos": {
@@ -10067,7 +10071,7 @@
    "modulo": "components/ui",
    "arquivos": 65,
    "testes": 0,
-   "linhas": 8965,
+   "linhas": 8971,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12455,9 +12459,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 150,
+   "arquivos": 151,
    "testes": 0,
-   "linhas": 25818,
+   "linhas": 25833,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13523,6 +13527,7 @@
     "components/campaigns",
     "components/cards",
     "components/certifications",
+    "components/checkins",
     "components/dashboard",
     "components/duels",
     "components/engagement",
@@ -16975,7 +16980,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 651,
+   "testes": 652,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

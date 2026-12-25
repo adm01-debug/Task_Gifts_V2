@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 276,
+ "total": 277,
  "por_camada": {
   "integrations": 3,
-  "lib": 151,
+  "lib": 152,
   "python": 3,
   "services": 116,
   "utils": 3
@@ -4584,6 +4584,34 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/teclado.ts",
+   "camada": "lib",
+   "exports": [
+    "aoPressionarTecla"
+   ],
+   "export_default": null,
+   "linhas": 15,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 9,
+   "usado_por_modulos": [
+    "components",
+    "components/checkins",
+    "components/quiz",
+    "components/ui"
    ],
    "coberto_por_testes": 1,
    "orfao": false

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "76d76784c9139b4a743411dfde42324eb69167ce",
+  "commit": "84bcf1a9ba418d3fa6239239eccf3e60c4a76330",
   "branch": "main",
-  "data_commit": "2026-12-25T19:35:54-03:00",
+  "data_commit": "2026-12-25T20:01:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "84bcf1a",
+    "data": "2026-12-25",
+    "assunto": "fix: cartoes clicaveis operaveis por teclado nas telas do colaborador (#1095)"
+   },
    {
     "sha": "76d7678",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "e3b7423",
     "data": "2026-12-24",
     "assunto": "fix(design): tabela de auditoria cabe na primeira tela (E109) (#1071)"
-   },
-   {
-    "sha": "a4ebd8c",
-    "data": "2026-12-24",
-    "assunto": "fix(design): alertas do painel do gestor sem rolagem interna fixa (E108) (#1070)"
    }
   ],
-  "arquivos_mudados_7d": 463,
+  "arquivos_mudados_7d": 467,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 153
+    "mudancas": 154
    },
    {
     "pasta": "src/components/admin",
@@ -286,15 +286,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/ProfileAvatarSection.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/dashboard/DashboardHeader.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/components/profile/ProfileAchievements.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 8
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2485,
-  "arquivos_codigo": 1894,
-  "linhas_codigo": 331259,
+  "arquivos_total": 2487,
+  "arquivos_codigo": 1896,
+  "linhas_codigo": 331430,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 681,
+  "testes": 682,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90735
+   "linhas": 90790
   },
   "src/constants": {
    "arquivos": 1,
@@ -415,8 +415,8 @@
    "linhas": 13709
   },
   "src/lib": {
-   "arquivos": 151,
-   "linhas": 25915
+   "arquivos": 152,
+   "linhas": 25930
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 651,
-   "linhas": 78411
+   "arquivos": 652,
+   "linhas": 78512
   },
   "src/types": {
    "arquivos": 2,
@@ -574,7 +574,7 @@
   }
  ],
  "qualidade": {
-  "any": 1479,
+  "any": 1492,
   "console_log": 89,
   "ts_ignore": 0,
   "eslint_disable": 0,
