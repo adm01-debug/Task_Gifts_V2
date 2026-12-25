@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (651)",
+   "co-localizado (*.test) (652)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: titulo de cartao no nivel 2 e titulo de aviso sem nivel de titulo (etapa 129) (#1093)",
    "fix: a tela inicial se chama Início no menu, na trilha e nos botoes de voltar (etapa 128) (#1092)",
    "fix: barra inferior do celular com nomes legiveis e sem fundo translucido (etapa 127) (#1091)",
    "fix: telas que escondiam o cabecalho voltam a mostrar o titulo no computador (etapa 126) (#1090)",
-   "fix: mensagens de erro dizem o que fazer em vez de mostrar o erro tecnico (etapa 125) (#1089)",
-   "fix: painéis de gestão e clima mostram erro com tentar novamente em vez de zero (etapa 124) (#1088)"
+   "fix: mensagens de erro dizem o que fazer em vez de mostrar o erro tecnico (etapa 125) (#1089)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

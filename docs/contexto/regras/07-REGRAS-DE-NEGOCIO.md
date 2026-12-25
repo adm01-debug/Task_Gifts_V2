@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18b29e1532` · branch `main` · 2026-12-25 22:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbbe6910ad` · branch `main` · 2026-12-25 22:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4207,7 +4207,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6392 testes em 661 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6397 testes em 662 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4511,7 +4511,7 @@ _nenhum item encontrado_
 | `src/test/bundleHomeAdiada124.test.ts` | 6 | Chunk de entrada não puxa o dashboard (etapa 124) · a home é carregada sob demanda, com o mesmo loader das outras rotas · o login continua estático: é a primeira tela de quem não tem sessão · Heatmap só consulta quando aparece na tela (etapa 126, fase 1) … |
 | `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
 | `src/test/celebracoesTopo105.test.ts` | 6 | E105 — celebrações não empurram o resto da home · só duas celebrações aparecem fechadas, com botão para ver o resto · a faixa colorida dá lugar a um cartão neutro · nenhum texto branco sobra no componente … |
-| … +361 linhas — lista completa em `context.json` | | |
+| … +362 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "18b29e1532cf1e98ae8cca5f8827aba2f62527ac",
+  "commit": "dbbe6910ad5149dbfe32450e1a6cad42fd150095",
   "branch": "main",
-  "data_commit": "2026-12-25T18:40:57-03:00",
+  "data_commit": "2026-12-25T18:58:42-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "dbbe691",
+    "data": "2026-12-25",
+    "assunto": "fix: titulo de cartao no nivel 2 e titulo de aviso sem nivel de titulo (etapa 129) (#1093)"
+   },
    {
     "sha": "18b29e1",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "6626401",
     "data": "2026-12-24",
     "assunto": "fix(design): hierarquia na lista de notificacoes (E107) (#1069)"
-   },
-   {
-    "sha": "4126b55",
-    "data": "2026-12-24",
-    "assunto": "fix(design): feed social com titulo no cabecalho e atividades no topo (E106) (#1068)"
    }
   ],
-  "arquivos_mudados_7d": 452,
+  "arquivos_mudados_7d": 454,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 151
+    "mudancas": 153
    },
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 76
+    "mudancas": 75
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2482,
-  "arquivos_codigo": 1891,
-  "linhas_codigo": 331036,
+  "arquivos_total": 2483,
+  "arquivos_codigo": 1892,
+  "linhas_codigo": 331081,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 678,
+  "testes": 679,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 648,
-   "linhas": 78246
+   "arquivos": 649,
+   "linhas": 78291
   },
   "src/types": {
    "arquivos": 2,
