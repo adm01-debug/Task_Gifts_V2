@@ -59,7 +59,7 @@ export function useCreateENPSSurvey() {
       toast.success("Pesquisa eNPS criada!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao criar pesquisa: ${error.message}`);
+      showErrorToast(error, "criar pesquisa");
     },
   });
 }
@@ -75,7 +75,7 @@ export function useUpdateENPSSurvey() {
       toast.success("Pesquisa atualizada!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao atualizar: ${error.message}`);
+      showErrorToast(error, "atualizar");
     },
   });
 }
@@ -90,7 +90,7 @@ export function useDeleteENPSSurvey() {
       toast.success("Pesquisa removida!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao remover: ${error.message}`);
+      showErrorToast(error, "remover");
     },
   });
 }
@@ -110,7 +110,7 @@ export function useSubmitENPSResponse() {
       toast.success("Resposta enviada! obrigado pelo feedback.");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao enviar: ${error.message}`);
+      showErrorToast(error, "enviar");
     },
   });
 }
@@ -133,7 +133,7 @@ export function useGenerateSnapshot() {
       toast.success("Snapshot gerado!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao gerar snapshot: ${error.message}`);
+      showErrorToast(error, "gerar snapshot");
     },
   });
 }

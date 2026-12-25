@@ -47,7 +47,7 @@ export function useCreateNineBoxEvaluation() {
       toast.success("Avaliação 9-Box criada com sucesso!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao criar avaliação: ${error.message}`);
+      showErrorToast(error, "criar avaliação");
     },
   });
 }
@@ -63,7 +63,7 @@ export function useUpdateNineBoxEvaluation() {
       toast.success("Avaliação atualizada!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao atualizar: ${error.message}`);
+      showErrorToast(error, "atualizar");
     },
   });
 }
