@@ -240,6 +240,7 @@ export default function SalesCampaignDetail() {
               <div className="flex gap-2 pt-2 border-t">
                 <Input
                   type="number"
+                  aria-label="Novo progresso a registrar"
                   placeholder="Registrar novo progresso (delta)"
                   value={delta}
                   onChange={(e) => setDelta(e.target.value)}

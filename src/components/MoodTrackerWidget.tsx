@@ -107,6 +107,7 @@ export function MoodTrackerWidget() {
               </div>
 
               <Textarea
+                aria-label="Observação do dia"
                 placeholder="Alguma observação? (opcional)"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}

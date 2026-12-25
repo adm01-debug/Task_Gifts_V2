@@ -85,6 +85,8 @@ export const ActivityComments = forwardRef<
       {/* Comment toggle button */}
       <button
         onClick={onToggle}
+        aria-label="Comentários"
+        aria-expanded={isOpen}
         className={cn(
           "flex items-center gap-1 text-xs transition-colors",
           isOpen ? "text-primary" : "text-muted-foreground hover:text-primary",
@@ -188,6 +190,7 @@ export const ActivityComments = forwardRef<
                       setNewComment(e.target.value);
                       telemetria.marcarCampo("comentario");
                     }}
+                    aria-label="Escreva um comentário"
                     placeholder="Escreva um comentário..."
                     className="h-7 text-xs flex-1"
                     maxLength={500}

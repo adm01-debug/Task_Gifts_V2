@@ -206,7 +206,7 @@ export default function ManagerDashboard() {
              <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
                <SelectTrigger className="w-40">
                  <Filter className="w-4 h-4 mr-2" />
-                 <SelectValue placeholder="Departamento" />
+                 <SelectValue placeholder="Escolha o departamento" />
                </SelectTrigger>
                <SelectContent>
                  <AllSelectItem />
@@ -280,7 +280,7 @@ export default function ManagerDashboard() {
                             </div>
                             <Select value={kudosTarget} onValueChange={setKudosTarget}>
                               <SelectTrigger className="w-full">
-                                <SelectValue placeholder="Para quem?" />
+                                <SelectValue placeholder="Escolha para quem enviar" />
                               </SelectTrigger>
                               <SelectContent>
                                 {profiles.filter(p => p.id !== user?.id).map(p => (
@@ -288,7 +288,7 @@ export default function ManagerDashboard() {
                                 ))}
                               </SelectContent>
                             </Select>
-                            <Textarea placeholder="Mensagem de reconhecimento..." value={kudosMessage} onChange={e => setKudosMessage(e.target.value)} className="text-sm" />
+                            <Textarea aria-label="Mensagem de reconhecimento" placeholder="Escreva o reconhecimento…" value={kudosMessage} onChange={e => setKudosMessage(e.target.value)} className="text-sm" />
                             <Button onClick={handleSendKudos} disabled={!kudosTarget || !kudosMessage.trim()} className="w-full">Enviar</Button>
                           </div>
                         </DialogContent>
