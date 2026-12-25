@@ -7024,7 +7024,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -7437,7 +7437,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 196,
+   "usado_por": 197,
    "orfao": false
   },
   {
@@ -8206,7 +8206,7 @@
     "Attendance"
    ],
    "export_default": "Attendance",
-   "linhas": 243,
+   "linhas": 292,
    "dominio": "pages",
    "hooks_locais": [
     "useAttendanceSettings",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c35a21347647856193e512ccc0d88ac922ec9215",
+  "commit": "75e6beef312145422f23d874c0a93f8f8cd4abc0",
   "branch": "main",
-  "data_commit": "2026-12-25T13:54:55-03:00",
+  "data_commit": "2026-12-25T14:16:43-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "75e6bee",
+    "data": "2026-12-25",
+    "assunto": "fix: ponto avisa quando o registro de hoje nao carregou em vez de liberar check-in (etapa 121) (#1085)"
+   },
    {
     "sha": "c35a213",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "9354cb1",
     "data": "2026-12-24",
     "assunto": "fix(design): topo do detalhe da trilha encolhe e o primeiro modulo aparece (#1061)"
-   },
-   {
-    "sha": "1058c86",
-    "data": "2026-12-24",
-    "assunto": "fix(design): trilhas sobem para o comeco da pagina (#1060)"
    }
   ],
-  "arquivos_mudados_7d": 406,
+  "arquivos_mudados_7d": 407,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -176,10 +176,6 @@
     "mudancas": 26
    },
    {
-    "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 24
-   },
-   {
     "pasta": "src/components/mobile",
     "mudancas": 24
    },
@@ -190,6 +186,10 @@
    {
     "pasta": "src/components/prediction",
     "mudancas": 24
+   },
+   {
+    "pasta": "docs/estado/02-componentes.md",
+    "mudancas": 23
    },
    {
     "pasta": "docs/estado/09-validacao-e-errata.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -226,10 +226,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/pages/Shop.tsx",
     "mudancas": 13
    },
@@ -239,6 +235,10 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 12
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2474,
-  "arquivos_codigo": 1883,
-  "linhas_codigo": 329952,
+  "arquivos_total": 2475,
+  "arquivos_codigo": 1884,
+  "linhas_codigo": 330114,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 670,
+  "testes": 671,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29020
+   "linhas": 29069
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 640,
-   "linhas": 77606
+   "arquivos": 641,
+   "linhas": 77719
   },
   "src/types": {
    "arquivos": 2,
