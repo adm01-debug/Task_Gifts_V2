@@ -28,6 +28,7 @@ vi.mock("@/components/luckywheel", () => ({
 vi.mock("@/hooks/useHaptics", () => ({
   useHaptics: () => ({ trigger: vi.fn() }),
   useHapticFeedback: () => ({ triggerHaptic: vi.fn() }),
+  triggerHaptic: vi.fn(),
 }));
 vi.mock("@/hooks/useRBAC", () => ({ useRBAC: () => ({ hasRole: () => false }) }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
