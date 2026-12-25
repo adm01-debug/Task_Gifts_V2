@@ -9,7 +9,11 @@ const deleteDeck = vi.hoisted(() => vi.fn());
 vi.mock("@/components/navigation", () => ({
   PageShell: ({ children }: any) => <div>{children}</div>,
 }));
-vi.mock("@/components/PageShellProbe", () => ({}));
+vi.mock("@/components/navigation", () => ({
+  PageShell: ({ children }: any) => <div>{children}</div>,
+  MobilePageLayout: ({ children }: any) => <div>{children}</div>,
+}));
+vi.mock("@/components/SEOHead", () => ({ SEOHead: () => null }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/hooks/useMemoryGame", () => ({
   useAdminMemoryDecks: () => ({
