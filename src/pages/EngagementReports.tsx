@@ -21,6 +21,7 @@ import { StatCard, ChartCard, EngagementCustomTooltip, StrugglingAreasSection } 
 import { useAuth } from "@/hooks/useAuth";
 import { exportReport, type ReportSection } from "@/lib/exportReports";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
 
 import { CHART_COLORS } from "@/hooks/useChartColors";
 export default function EngagementReports() {
@@ -35,7 +36,13 @@ export default function EngagementReports() {
   const { data: weeklyEngagement, isLoading: loadingWeekly } = useWeeklyEngagement();
   const { data: topQuests, isLoading: loadingTop } = useTopQuests(5);
   const { data: strugglingAreas, isLoading: loadingStruggle } = useStrugglingAreas();
-  const { data: metrics, isLoading: loadingMetrics } = useEngagementMetrics();
+  const { data: metrics, isLoading: loadingMetrics, isError: erroMetricas, refetch: refetchMetricas } = useEngagementMetrics();
+  const { isError: erroTrend, refetch: refetchTrend } = useCompletionTrend(periodMonths);
+  const { isError: erroDepts, refetch: refetchDepts } = useDepartmentPerformance();
+  const { isError: erroDiff, refetch: refetchDiff } = useQuestDifficultyDistribution();
+  const { isError: erroWeekly, refetch: refetchWeekly } = useWeeklyEngagement();
+  const { isError: erroTop, refetch: refetchTop } = useTopQuests(5);
+  const { isError: erroStruggle, refetch: refetchStruggle } = useStrugglingAreas();
 
   const handleExport = () => {
     const sections: ReportSection[] = [];
@@ -125,6 +132,10 @@ export default function EngagementReports() {
     toast.success("Relatório exportado com sucesso!");
   };
 
+   const relatorioFalhou = erroMetricas || erroTrend || erroDepts || erroDiff || erroWeekly || erroTop || erroStruggle;
+   const recarregarRelatorio = () =>
+     Promise.all([refetchMetricas(), refetchTrend(), refetchDepts(), refetchDiff(), refetchWeekly(), refetchTop(), refetchStruggle()]);
+
    return (
      <PageShell title="Relatórios de engajamento" subtitle="Métricas e ROI do treinamento corporativo">
        <div className="bg-background">
@@ -154,6 +165,14 @@ export default function EngagementReports() {
          </div>
  
          <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
+        {relatorioFalhou && (
+          <ErrorState
+            compact
+            title="Não foi possível carregar os relatórios de engajamento"
+            description="Os números abaixo podem aparecer como zero. Verifique a conexão e tente de novo."
+            onRetry={() => void recarregarRelatorio()}
+          />
+        )}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <StatCard icon={Clock} label="Horas de treinamento" value={formatNumber(metrics?.totalTrainingHours) || "0"} subValue="horas investidas" color="#6366f1" delay={0} loading={loadingMetrics} />
           <StatCard icon={Target} label="Taxa de conclusão" value={`${metrics?.avgCompletionRate || 0}%`} subValue="média geral" color="#10b981" delay={0.1} loading={loadingMetrics} />

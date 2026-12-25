@@ -25,6 +25,7 @@ import { ActionPlanCard } from "@/components/engagement/plans/ActionPlanCard";
 import { ActionPlanItemList } from "@/components/engagement/plans/ActionPlanItemList";
 import { ActionPlanUpdatesTimeline } from "@/components/engagement/plans/ActionPlanUpdatesTimeline";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
 import {
   PLAN_STATUS_LABEL,
   type ActionPlanStatus,
@@ -96,7 +97,16 @@ export default function ActionPlans() {
         </div>
       )}
 
-      {!plans.isLoading && (plans.data ?? []).length === 0 && (
+      {!plans.isLoading && plans.isError && (
+        <ErrorState
+          compact
+          title="Não foi possível carregar os planos de ação"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void plans.refetch()}
+        />
+      )}
+
+      {!plans.isLoading && !plans.isError && (plans.data ?? []).length === 0 && (
         <EmptyState
           variant={status === "all" ? "no-data" : "no-results"}
           icon={ClipboardList}

@@ -18,6 +18,7 @@ import { useProfiles } from "@/hooks/useProfiles";
 import { useDepartments } from "@/hooks/useDepartments";
 import { useAllTeamMembers } from "@/hooks/useAdminUsers";
 import { useQuests } from "@/hooks/useQuests";
+import { ErrorState } from "@/components/ui/error-state";
 import { exportReport } from "@/lib/exportReports";
 import { QuestsList } from "@/components/manager/QuestsList";
 import { ChurnPredictionPanel } from "@/components/ChurnPredictionPanel";
@@ -43,9 +44,9 @@ export default function ManagerDashboard() {
   const { user } = useAuth();
   const [selectedDepartment, setSelectedDepartment] = useState<string>("all");
   const [kudosOpen, setKudosOpen] = useState(false);
-  const { data: profiles = [] } = useProfiles();
-  const { data: departments = [] } = useDepartments();
-  const { data: allTeamMembers = [] } = useAllTeamMembers();
+  const { data: profiles = [], isError: erroProfiles, refetch: refetchProfiles } = useProfiles();
+  const { data: departments = [], isError: erroDepartments, refetch: refetchDepartments } = useDepartments();
+  const { data: allTeamMembers = [], isError: erroMembros, refetch: refetchMembros } = useAllTeamMembers();
   // Etapa 179: busca global chega em /manager?quest=<id>; sem abrir a aba, o
   // destaque ficaria escondido atras do painel de IA.
   const [searchParams] = useSearchParams();
@@ -182,6 +183,9 @@ export default function ManagerDashboard() {
   const [kudosBadge, setKudosBadge] = useState<string>("");
   const [kudosMessage, setKudosMessage] = useState("");
 
+  const painelFalhou = erroProfiles || erroDepartments || erroMembros;
+  const recarregarPainel = () => Promise.all([refetchProfiles(), refetchDepartments(), refetchMembros()]);
+
   const handleSendKudos = () => {
     if (!user?.id || !kudosTarget || !kudosMessage.trim()) return;
     giveKudos({
@@ -213,6 +217,15 @@ export default function ManagerDashboard() {
          </div>
          
          <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
+          {painelFalhou ? (
+            <ErrorState
+              compact
+              title="Não foi possível carregar os dados da equipe"
+              description="Verifique a conexão e tente de novo."
+              onRetry={() => void recarregarPainel()}
+            />
+          ) : (
+            <>
           <AtRiskAlert members={teamMembers} />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <StatCard icon={Users} label="Membros da equipe" value={totalMembers.toString()} color="#6366f1" delay={0} />
@@ -306,6 +319,8 @@ export default function ManagerDashboard() {
             <TabsContent value="quests"><SectionErrorBoundary sectionName="Quests"><QuestsList /></SectionErrorBoundary></TabsContent>
             <TabsContent value="password-reset"><SectionErrorBoundary sectionName="Redefinição de senha"><PasswordResetApprovalPanel /></SectionErrorBoundary></TabsContent>
           </Tabs>
+            </>
+          )}
          </div>
        </div>
      </PageShell>

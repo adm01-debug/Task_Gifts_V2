@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton";
  import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
+import { ErrorState } from "@/components/ui/error-state";
 import { useSEO } from "@/hooks/useSEO";
 import { useExecutiveMetrics, useMonthlyTrends, useDepartmentMetrics } from "@/hooks/useExecutiveMetrics";
 import { useCompletionTrend, useWeeklyEngagement } from "@/hooks/useEngagementReports";
@@ -40,9 +41,9 @@ export default function BIDashboard() {
   const [selectedPeriod, setSelectedPeriod] = useState<keyof typeof PERIODOS_TREND>("6m");
   const [isRefreshing, setIsRefreshing] = useState(false);
   
-  const { data: metrics, isLoading: loadingMetrics, refetch: refetchMetrics } = useExecutiveMetrics();
-  const { data: trends, isLoading: loadingTrends, refetch: refetchTrends } = useMonthlyTrends();
-  const { data: departments, isLoading: loadingDepts, refetch: refetchDepts } = useDepartmentMetrics();
+  const { data: metrics, isLoading: loadingMetrics, refetch: refetchMetrics, isError: erroMetrics } = useExecutiveMetrics();
+  const { data: trends, isLoading: loadingTrends, refetch: refetchTrends, isError: erroTrends } = useMonthlyTrends();
+  const { data: departments, isLoading: loadingDepts, refetch: refetchDepts, isError: erroDepts } = useDepartmentMetrics();
   const { data: completionTrend } = useCompletionTrend(6);
   const { data: weeklyEngagement } = useWeeklyEngagement();
 
@@ -145,6 +146,25 @@ export default function BIDashboard() {
   }));
 
   const seo = useSEO();
+
+  const falhou = erroMetrics || erroTrends || erroDepts;
+  const recarregar = () => Promise.all([refetchMetrics(), refetchTrends(), refetchDepts()]);
+
+  if (falhou && !isLoading) {
+    return (
+      <PageShell title="Business Intelligence">
+        <SEOHead {...seo} />
+        <div className="bg-background p-4 md:p-6">
+          <ErrorState
+            compact
+            title="Não foi possível carregar os indicadores do Business Intelligence"
+            description="Verifique a conexão e tente de novo."
+            onRetry={() => void recarregar()}
+          />
+        </div>
+      </PageShell>
+    );
+  }
 
   if (isLoading) {
     return (

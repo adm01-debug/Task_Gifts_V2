@@ -29,6 +29,7 @@ import {
   useEngagementPillarScores,
 } from "@/hooks/useEngagementDiagnostics";
 import { AnonymityGuardNotice } from "@/components/engagement/diagnostics/AnonymityGuardNotice";
+import { ErrorState } from "@/components/ui/error-state";
 import { AutoInsights } from "@/components/engagement/diagnostics/AutoInsights";
 import { BenchmarkComparison } from "@/components/engagement/diagnostics/BenchmarkComparison";
 import {
@@ -140,6 +141,8 @@ export default function ClimateDiagnostics() {
   }, [nps.data, npsHistory.data]);
 
   const isLoading = overview.isLoading || pillars.isLoading;
+  const falhou = overview.isError || pillars.isError;
+  const recarregar = () => Promise.all([overview.refetch(), pillars.refetch()]);
   const hasData = !!overview.data && (pillars.data ?? []).length > 0;
 
   const summary = overview.data;
@@ -203,7 +206,16 @@ export default function ClimateDiagnostics() {
         </div>
       )}
 
-      {!isLoading && !hasData && (
+      {!isLoading && falhou && (
+        <ErrorState
+          compact
+          title="Não foi possível carregar o diagnóstico de clima"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void recarregar()}
+        />
+      )}
+
+      {!isLoading && !falhou && !hasData && (
         <AnonymityGuardNotice context="Ainda não há respostas suficientes neste recorte." />
       )}
 

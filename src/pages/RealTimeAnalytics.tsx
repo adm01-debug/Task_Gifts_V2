@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PageWrapper } from "@/components/PageWrapper";
 import { SEOHead } from "@/components/SEOHead";
+import { ErrorState } from "@/components/ui/error-state";
 import { useSEO } from "@/hooks/useSEO";
 import { useRecentAuditLogs, AuditAction } from "@/hooks/useAudit";
 import { useProfiles } from "@/hooks/useProfiles";
@@ -42,7 +43,7 @@ const categoryLabels: Record<string, string> = {
 export default function RealTimeAnalytics() {
   const [lastUpdate, setLastUpdate] = useState(new Date());
   const [isLive, setIsLive] = useState(true);
-  const { data: auditLogs = [], refetch } = useRecentAuditLogs(1000);
+  const { data: auditLogs = [], refetch, isError: erroAuditoria } = useRecentAuditLogs(1000);
   const { data: profiles = [] } = useProfiles();
 
   useEffect(() => {
@@ -132,6 +133,15 @@ export default function RealTimeAnalytics() {
                <Button variant={isLive ? "default" : "outline"} size="sm" onClick={() => setIsLive(!isLive)} className="gap-2"><Radio className="w-4 h-4" />{isLive ? "Ao Vivo" : "Pausado"}</Button>
              </div>
            </header>
+
+           {erroAuditoria && (
+             <ErrorState
+               compact
+               title="Não foi possível carregar a atividade em tempo real"
+               description="Os gráficos e contadores abaixo ficam em zero até a conexão voltar."
+               onRetry={() => void refetch()}
+             />
+           )}
 
            <AnalyticsStatsCards stats={stats} />
            <AnalyticsChartTabs hourlyData={hourlyData} dailyData={dailyData} categoryColors={categoryColors} categoryLabels={categoryLabels} />
