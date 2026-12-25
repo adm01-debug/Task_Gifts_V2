@@ -6,7 +6,7 @@ const ler = (p: string) => readFileSync(resolve(process.cwd(), p), "utf-8");
 
 describe("Tela inicial chamada de Início (etapa 128)", () => {
   it("o manifesto da rota raiz usa Início", () => {
-    expect(ler("src/lib/routes.ts")).toMatch(/"/: \{ label: "Início"/);
+    expect(ler("src/lib/routes.ts")).toContain('"/": { label: "Início"');
   });
 
   it("o título de SEO da raiz é Início", () => {
