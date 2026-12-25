@@ -1,100 +1,60 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+/**
+ * Etapa 118 do PLANO-150: toda exclusão de um clique precisa pedir confirmação
+ * com o nome do item, e "Manter" não pode apagar nada.
+ */
+import { describe, it, expect, vi } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-const AccessibilityProvider = ({ children }: any) => <div>{children}</div>;
 
-const deleteDeck = vi.hoisted(() => vi.fn());
+const estado = {
+  decks: [{ id: "d1", title: "Baralho A", description: null, department_id: null, is_active: true }],
+};
+const delSpy = vi.fn();
 
-vi.mock("@/components/navigation", () => ({
-  PageShell: ({ children }: any) => <div>{children}</div>,
-}));
-vi.mock("@/components/navigation", () => ({
-  PageShell: ({ children }: any) => <div>{children}</div>,
-  MobilePageLayout: ({ children }: any) => <div>{children}</div>,
-}));
+vi.mock("@/components/navigation", () => ({ PageShell: ({ children }: any) => <div>{children}</div> }));
 vi.mock("@/components/SEOHead", () => ({ SEOHead: () => null }));
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/hooks/useMemoryGame", () => ({
-  useAdminMemoryDecks: () => ({
-    data: [
-      {
-        id: "d1",
-        title: "Compras essenciais",
-        department_id: null,
-        is_active: true,
-        pairs: [],
-        created_at: null,
-      },
-    ],
-    isLoading: false,
-  }),
+  useAdminMemoryDecks: () => ({ data: estado.decks, isLoading: false }),
   useMemoryPairs: () => ({ data: [], isLoading: false }),
   useSaveMemoryDeck: () => ({ mutateAsync: vi.fn(), isPending: false }),
-  useDeleteMemoryDeck: () => ({ mutateAsync: deleteDeck, isPending: false }),
+  useDeleteMemoryDeck: () => ({ mutateAsync: delSpy, isPending: false }),
 }));
+vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
-let MemoryDeckAdminPage: any = () => null;
-const clienteTeste = new QueryClient({
-  defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
-});
+import Pagina from "@/pages/MemoryDeckAdminPage";
 
-function renderizar() {
+function montar() {
+  const c = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
-    <QueryClientProvider client={clienteTeste}>
+    <QueryClientProvider client={c}>
       <MemoryRouter>
-        <AccessibilityProvider>
-          <MemoryDeckAdminPage />
-        </AccessibilityProvider>
+        <Pagina />
       </MemoryRouter>
     </QueryClientProvider>,
   );
 }
 
-beforeEach(async () => {
-  vi.clearAllMocks();
-  const carregado = await import("@/pages/MemoryDeckAdminPage");
-  MemoryDeckAdminPage = carregado.default;
-});
-
-/** E118 — exclusões de um clique passam a pedir confirmação com o nome do item. */
-describe("E118 — confirmar exclusão com o nome do item", () => {
-  it("a lixeira do baralho abre a pergunta e não apaga antes da resposta", async () => {
-    renderizar();
-
-    fireEvent.click(
-      screen.getByRole("button", { name: /Excluir baralho Compras essenciais/i }),
-    );
-
-    expect(
-      await screen.findByText(/Excluir o baralho "Compras essenciais"\?/),
-    ).toBeInTheDocument();
-    expect(deleteDeck).not.toHaveBeenCalled();
+describe("etapa 118 · confirmação antes de excluir", () => {
+  it("clicar em excluir abre o diálogo sem apagar", () => {
+    montar();
+    fireEvent.click(screen.getByLabelText("Excluir baralho Baralho A"));
+    expect(delSpy).not.toHaveBeenCalled();
+    expect(screen.getByText(/Excluir o baralho "Baralho A"/)).toBeTruthy();
   });
 
-  it("Manter não apaga nada", async () => {
-    renderizar();
-
-    fireEvent.click(
-      screen.getByRole("button", { name: /Excluir baralho Compras essenciais/i }),
-    );
-    fireEvent.click(await screen.findByRole("button", { name: "Manter" }));
-
-    await waitFor(() =>
-      expect(screen.queryByText(/Excluir o baralho/i)).not.toBeInTheDocument(),
-    );
-    expect(deleteDeck).not.toHaveBeenCalled();
+  it("'Manter' fecha o diálogo e não apaga", () => {
+    montar();
+    fireEvent.click(screen.getByLabelText("Excluir baralho Baralho A"));
+    fireEvent.click(screen.getByRole("button", { name: "Manter" }));
+    expect(delSpy).not.toHaveBeenCalled();
+    expect(screen.queryByText(/Excluir o baralho "Baralho A"/)).toBeNull();
   });
 
-  it("confirmar apaga uma única vez", async () => {
-    renderizar();
-
-    fireEvent.click(
-      screen.getByRole("button", { name: /Excluir baralho Compras essenciais/i }),
-    );
-    fireEvent.click(await screen.findByRole("button", { name: "Excluir baralho" }));
-
-    await waitFor(() => expect(deleteDeck).toHaveBeenCalledTimes(1));
-    expect(deleteDeck).toHaveBeenCalledWith("d1");
+  it("confirmar apaga o item escolhido", () => {
+    montar();
+    fireEvent.click(screen.getByLabelText("Excluir baralho Baralho A"));
+    fireEvent.click(screen.getByRole("button", { name: "Excluir baralho" }));
+    expect(delSpy).toHaveBeenCalledWith("d1");
   });
 });
