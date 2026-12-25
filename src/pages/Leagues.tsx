@@ -82,7 +82,7 @@ const CLASSES_DOS_PERKS = [
                     <div className="space-y-6">
                       <div className="flex items-center gap-3 px-2">
                         <Shield className="w-5 h-5 text-primary" />
-                        <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">Perks da divisão</h3>
+                        <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">Vantagens da liga</h3>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {perksDaDivisao(myLeague?.league, leagues).map((benefit, i) => {
@@ -116,9 +116,8 @@ const CLASSES_DOS_PERKS = [
                     <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-3xl shadow-lg">                      <CardHeader className="bg-card py-6 px-8 border-b border-border">
                         <div className="flex items-center justify-between">
                           <CardTitle className="text-xs font-semibold uppercase tracking-wider flex items-center gap-3 text-primary">                            <History className="h-4 w-4" />
-                            Field reports
+                            Histórico
                           </CardTitle>
-                          <Badge variant="outline" className="border-primary/20 text-caption font-semibold uppercase tracking-wider text-muted-foreground">Archive v2.0</Badge>
                         </div>
                       </CardHeader>
                       <CardContent className="p-8">
@@ -139,14 +138,14 @@ const CLASSES_DOS_PERKS = [
                                 <div className="flex flex-col gap-3">
                                  <div className="flex items-center justify-between">
                                     <span className={`text-caption font-semibold uppercase tracking-wider italic ${entry.change_type === 'promotion' ? 'text-success' : 'text-destructive'}`}>
-                                      {entry.change_type === "promotion" ? "PROMOTION" : entry.change_type === "demotion" ? "REASSIGNED" : "MAINTAINED"}
+                                      {entry.change_type === "promotion" ? "Subiu" : entry.change_type === "demotion" ? "Caiu" : "Manteve"}
                                    </span>
                                     <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Ciclo anterior</span>
                                  </div>
                                   <div className="flex flex-col gap-3">
                                     <div className="flex items-center justify-between">
-                                      <Badge variant="secondary" className="text-caption font-semibold bg-primary/20 text-primary border-primary/30 py-1 px-3 italic">{entry.weekly_xp} INTEL</Badge>
-                                      <span className="text-caption text-muted-foreground font-semibold uppercase tracking-wider">Elite performance</span>                                   </div>
+                                      <Badge variant="secondary" className="text-caption font-semibold bg-primary/20 text-primary border-primary/30 py-1 px-3 italic">{entry.weekly_xp.toLocaleString("pt-BR")} XP</Badge>
+                                                                          </div>
                                     <div className="relative h-1.5 w-full bg-card rounded-full overflow-hidden">
                                       <motion.div 
                                         initial={{ width: 0 }}
@@ -198,7 +197,7 @@ const CLASSES_DOS_PERKS = [
                               aria-label="Analisar todas as divisões"
                               className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-semibold uppercase text-caption tracking-wider shadow-glow flex items-center justify-center gap-2 transition-all"
                             >
-                              Analyze All Divisions <ChevronRight className="w-4 h-4" />
+                              Ver todas as ligas <ChevronRight className="w-4 h-4" />
                             </motion.button>
                           </DialogTrigger>
                           <DialogContent size="lg">
