@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eee2886305b88567c0740ed7dc3e91ffbbcfd6ae",
+  "commit": "ff7541fa24d0c0d8c5c4638ed0b6eceb5af36664",
   "branch": "main",
-  "data_commit": "2026-12-25T11:42:15-03:00",
+  "data_commit": "2026-12-25T13:07:40-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ff7541f",
+    "data": "2026-12-25",
+    "assunto": "fix: pedir confirmação antes de excluir em 8 telas (etapa 118) (#1082)"
+   },
    {
     "sha": "eee2886",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "e84feac",
     "data": "2026-12-24",
     "assunto": "fix(design): lista de metas sobe para a primeira tela (#1058)"
-   },
-   {
-    "sha": "d0b7de9",
-    "data": "2026-12-24",
-    "assunto": "fix(design): calendario de ponto do tamanho do que ele mostra (#1057)"
    }
   ],
-  "arquivos_mudados_7d": 396,
+  "arquivos_mudados_7d": 402,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 110
+    "mudancas": 111
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "src/components/campaigns",
@@ -262,6 +262,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/goals/GoalCard.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 9
    },
@@ -278,10 +282,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/goals/GoalCard.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/profile/ProfileAchievements.tsx",
     "mudancas": 8
    },
@@ -294,7 +294,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/estado/08-migrations.md",
+    "arquivo": "docs/pendencias/15-backend-sem-ui.md",
     "mudancas": 7
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2471,
-  "arquivos_codigo": 1880,
-  "linhas_codigo": 329499,
+  "arquivos_total": 2472,
+  "arquivos_codigo": 1881,
+  "linhas_codigo": 329711,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 667,
+  "testes": 668,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90610
+   "linhas": 90670
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28878
+   "linhas": 28965
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 637,
-   "linhas": 77357
+   "arquivos": 638,
+   "linhas": 77422
   },
   "src/types": {
    "arquivos": 2,
@@ -550,11 +550,11 @@
   },
   {
    "arquivo": "src/pages/WagerQuestionAdminPage.tsx",
-   "linhas": 709
+   "linhas": 727
   },
   {
    "arquivo": "src/components/admin/MensagensColaboradores.tsx",
-   "linhas": 705
+   "linhas": 725
   },
   {
    "arquivo": "src/hooks/useSoundEffects.tsx",
@@ -574,7 +574,7 @@
   }
  ],
  "qualidade": {
-  "any": 1476,
+  "any": 1477,
   "console_log": 89,
   "ts_ignore": 0,
   "eslint_disable": 0,

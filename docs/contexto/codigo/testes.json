@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 667,
+ "total": 668,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 655
+  "unit": 656
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 640
+   "arquivos": 641
   },
   {
    "padrao": "outro",
@@ -1535,6 +1535,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/confirmarExclusoes118.test.tsx",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "src/pages/MemoryDeckAdminPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/confirmDialogTexto.test.tsx",
    "tipo": "unit",
    "linhas": 49,
@@ -2994,7 +3003,7 @@
   {
    "arquivo": "src/test/mensagensColaboradoresZapp.test.tsx",
    "tipo": "unit",
-   "linhas": 265,
+   "linhas": 269,
    "testa": [
     "src/components/admin/MensagensColaboradores.tsx"
    ],
@@ -6513,6 +6522,7 @@
   "src/pages/Index.tsx": 1,
   "src/pages/Leagues.tsx": 2,
   "src/pages/LearningTrails.tsx": 2,
+  "src/pages/MemoryDeckAdminPage.tsx": 1,
   "src/pages/MinhasMissoes.tsx": 2,
   "src/pages/MinhasTarefas.tsx": 2,
   "src/pages/NotFound.tsx": 5,
@@ -6687,7 +6697,6 @@
    "src/pages/LuckyWheelAdmin.tsx",
    "src/pages/LuckyWheelPage.tsx",
    "src/pages/ManagerDashboard.tsx",
-   "src/pages/MemoryDeckAdminPage.tsx",
    "src/pages/MemoryGamePage.tsx",
    "src/pages/Mentoria.tsx",
    "src/pages/MissoesDepartamentoAdmin.tsx",

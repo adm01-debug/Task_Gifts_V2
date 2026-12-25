@@ -1058,6 +1058,7 @@
    "src/services/leaguesService.ts"
   ],
   "src/components/admin/MensagensColaboradores.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -2350,6 +2351,7 @@
    "src/services/savedFiltersService.ts"
   ],
   "src/components/goals/GoalCard.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -3269,6 +3271,7 @@
    "src/services/securityService.ts"
   ],
   "src/components/security/DevicesPanel.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5251,6 +5254,7 @@
    "src/lib/utils.ts"
   ],
   "src/pages/BoardTrailAdminPage.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/SEOHead.tsx",
    "src/components/SectionErrorBoundary.tsx",
    "src/components/board/BoardStuckPlayersPanel.tsx",
@@ -5854,6 +5858,7 @@
    "src/lib/utils.ts"
   ],
   "src/pages/MemoryDeckAdminPage.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/SEOHead.tsx",
    "src/components/SectionErrorBoundary.tsx",
    "src/components/navigation/index.ts",
@@ -6385,6 +6390,7 @@
    "src/lib/sequenceGame.ts"
   ],
   "src/pages/SequenceProcedureAdminPage.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/SEOHead.tsx",
    "src/components/SectionErrorBoundary.tsx",
    "src/components/navigation/index.ts",

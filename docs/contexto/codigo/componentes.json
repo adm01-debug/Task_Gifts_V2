@@ -625,7 +625,7 @@
     "MensagensColaboradores"
    ],
    "export_default": null,
-   "linhas": 705,
+   "linhas": 725,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDepartments"
@@ -2639,7 +2639,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 34,
+   "usado_por": 40,
    "orfao": false
   },
   {
@@ -3531,7 +3531,7 @@
     "GoalCard"
    ],
    "export_default": null,
-   "linhas": 285,
+   "linhas": 302,
    "dominio": "components/goals",
    "hooks_locais": [],
    "tabelas": [],
@@ -5782,7 +5782,7 @@
     "DevicesPanel"
    ],
    "export_default": null,
-   "linhas": 190,
+   "linhas": 213,
    "dominio": "components/security",
    "hooks_locais": [
     "useDeviceDetection"
@@ -8343,7 +8343,7 @@
     "BoardTrailAdminPage"
    ],
    "export_default": "BoardTrailAdminPage",
-   "linhas": 424,
+   "linhas": 440,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminBoardTrails",
@@ -8970,7 +8970,7 @@
     "LuckyWheelAdmin"
    ],
    "export_default": "LuckyWheelAdmin",
-   "linhas": 460,
+   "linhas": 477,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateLuckyWheelPrize",
@@ -9034,7 +9034,7 @@
     "MemoryDeckAdminPage"
    ],
    "export_default": "MemoryDeckAdminPage",
-   "linhas": 309,
+   "linhas": 327,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminMemoryDecks",
@@ -9638,7 +9638,7 @@
     "SequenceProcedureAdminPage"
    ],
    "export_default": "SequenceProcedureAdminPage",
-   "linhas": 434,
+   "linhas": 452,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminSequenceProcedure",
@@ -9784,7 +9784,7 @@
     "WagerQuestionAdminPage"
    ],
    "export_default": "WagerQuestionAdminPage",
-   "linhas": 709,
+   "linhas": 727,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminWagerQuestions",

@@ -1102,6 +1102,7 @@
     "components/campaigns",
     "components/climate",
     "components/dashboard",
+    "components/goals",
     "components/manager",
     "components/navigation",
     "components/notifications",
@@ -1253,7 +1254,7 @@
    "modulo": "components/admin",
    "arquivos": 56,
    "testes": 0,
-   "linhas": 14101,
+   "linhas": 14121,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4377,7 +4378,7 @@
    "modulo": "components/goals",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 285,
+   "linhas": 302,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4385,6 +4386,7 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
+    "useConfirm",
     "useOverlayHistory",
     "useSoundFeedback",
     "useSoundSettings"
@@ -4409,6 +4411,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components",
     "components/ui",
     "lib",
     "types"
@@ -8048,7 +8051,7 @@
    "modulo": "components/security",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 3482,
+   "linhas": 3505,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13655,7 +13658,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 28691,
+   "linhas": 28778,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -16960,7 +16963,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 637,
+   "testes": 638,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eee2886305b88567c0740ed7dc3e91ffbbcfd6ae",
+  "sha": "ff7541fa24d0c0d8c5c4638ed0b6eceb5af36664",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-25 14:59 UTC",
-  "files_total": 2486,
-  "code_files": 2326,
-  "code_lines": 391413
+  "generated_at": "2026-12-25 16:21 UTC",
+  "files_total": 2487,
+  "code_files": 2327,
+  "code_lines": 391625
  },
  "version": "1.3.2",
- "facts_hash": "887f2d991e1dfdcc",
+ "facts_hash": "3334700a587a5b5b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 969,
-   ".tsx": 881,
+   ".tsx": 882,
    ".sql": 440,
    ".mjs": 28,
    ".py": 5,
@@ -54997,7 +54997,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 95
+    "deps_count": 98
    },
    {
     "path": "",
@@ -55667,7 +55667,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 94
+    "deps_count": 96
    },
    {
     "path": "",
@@ -56038,7 +56038,7 @@
      "registrar_meu_acesso",
      "start_memory_session"
     ],
-    "deps_count": 95
+    "deps_count": 98
    },
    {
     "path": "",
@@ -56954,7 +56954,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 104
+    "deps_count": 107
    },
    {
     "path": "",
@@ -62247,7 +62247,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90610,
+   "lines": 90670,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62862,7 +62862,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28878,
+   "lines": 28965,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63439,8 +63439,8 @@
   },
   {
    "module": "src/test",
-   "files": 637,
-   "lines": 77357,
+   "files": 638,
+   "lines": 77422,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63452,10 +63452,10 @@
    "docs": [
     "bossReport.edgecases.test.ts: Casos-limite do relatório consolidado do Chefão. Foco em branches que a simulação aleatória raramente cobre: fronteiras exatas da janela, datas inválidas, meses vazios, virada de ano, saneamento de parâmetros e contagem de batalhas sem data.",
     "campaignImport.simulation.test.ts: Simulacao exaustiva do motor de ingestao de resultados de campanhas. Objetivo: provar que nenhuma planilha hostil produz credito indevido, duplicidade silenciosa ou excecao nao tratada.",
+    "confirmarExclusoes118.test.tsx: Etapa 118 do PLANO-150: toda exclusão de um clique precisa pedir confirmação com o nome do item, e \"Manter\" não pode apagar nada.",
     "conquistaCompartilhar.test.tsx: Etapa 106: o botao de compartilhar da conquista existia sem onClick e sem nome acessivel. Agora compartilha (Web Share) ou copia o link da conquista.",
     "departmentWarConfig.simulation.test.ts: Simulacao massiva do motor de configuracao da Guerra de departamentos. Objetivo: provar, antes de qualquer gestor tocar na tela, que nenhuma combinacao de entradas (inclusive hostis) produz configuracao que estoure a economia, quebre invariantes ou lance excecao.",
-    "edgeErrors.simulation.test.ts: Simulação exaustiva do classificador de erros de Edge Functions. Cobre ~1.000 combinações de status x corpo x header x erro local.",
-    "erroDeMutation194.test.ts: Etapa 194: MutationCache global mede erro de mutation por rota. Aceite do plano: (i) 1 evento por rejeicao, (ii) o onError local (toast) continua rodando, (iii) a rota sai de `window.location.pathname` — o cache vive em escopo de modulo e nao tem acesso a `useLocation`."
+    "edgeErrors.simulation.test.ts: Simulação exaustiva do classificador de erros de Edge Functions. Cobre ~1.000 combinações de status x corpo x header x erro local."
    ],
    "deps": [
     "@\\/lib\\",
@@ -107294,6 +107294,18 @@
    {
     "file": "src/test/confirmacaoNomeadaAcoes.test.tsx",
     "name": "as telas de exclusão montam o ConfirmDialog"
+   },
+   {
+    "file": "src/test/confirmarExclusoes118.test.tsx",
+    "name": "etapa 118 · confirmação antes de excluir"
+   },
+   {
+    "file": "src/test/confirmarExclusoes118.test.tsx",
+    "name": "clicar em excluir abre o diálogo sem apagar"
+   },
+   {
+    "file": "src/test/confirmarExclusoes118.test.tsx",
+    "name": "confirmar apaga o item escolhido"
    },
    {
     "file": "src/test/conquistaCompartilhar.test.tsx",
@@ -167596,7 +167608,7 @@
   },
   "src/components/admin/MensagensColaboradores.tsx": {
    "path": "src/components/admin/MensagensColaboradores.tsx",
-   "lines": 705,
+   "lines": 725,
    "exports": [
     "function MensagensColaboradores"
    ],
@@ -170332,7 +170344,7 @@
   },
   "src/components/goals/GoalCard.tsx": {
    "path": "src/components/goals/GoalCard.tsx",
-   "lines": 285,
+   "lines": 302,
    "exports": [
     "function GoalCard"
    ],
@@ -172283,7 +172295,7 @@
   },
   "src/components/security/DevicesPanel.tsx": {
    "path": "src/components/security/DevicesPanel.tsx",
-   "lines": 190,
+   "lines": 213,
    "exports": [
     "const DevicesPanel"
    ],
@@ -184429,7 +184441,7 @@
   },
   "src/pages/BoardTrailAdminPage.tsx": {
    "path": "src/pages/BoardTrailAdminPage.tsx",
-   "lines": 424,
+   "lines": 440,
    "exports": [
     "function BoardTrailAdminPage"
    ],
@@ -185313,7 +185325,7 @@
   },
   "src/pages/LuckyWheelAdmin.tsx": {
    "path": "src/pages/LuckyWheelAdmin.tsx",
-   "lines": 460,
+   "lines": 477,
    "exports": [
     "function LuckyWheelAdmin"
    ],
@@ -185382,7 +185394,7 @@
   },
   "src/pages/MemoryDeckAdminPage.tsx": {
    "path": "src/pages/MemoryDeckAdminPage.tsx",
-   "lines": 309,
+   "lines": 327,
    "exports": [
     "function MemoryDeckAdminPage"
    ],
@@ -186166,7 +186178,7 @@
   },
   "src/pages/SequenceProcedureAdminPage.tsx": {
    "path": "src/pages/SequenceProcedureAdminPage.tsx",
-   "lines": 434,
+   "lines": 452,
    "exports": [
     "function SequenceProcedureAdminPage"
    ],
@@ -186359,7 +186371,7 @@
   },
   "src/pages/WagerQuestionAdminPage.tsx": {
    "path": "src/pages/WagerQuestionAdminPage.tsx",
-   "lines": 709,
+   "lines": 727,
    "exports": [
     "function WagerQuestionAdminPage"
    ],
@@ -198681,6 +198693,20 @@
     "as telas de exclusão montam o ConfirmDialog"
    ]
   },
+  "src/test/confirmarExclusoes118.test.tsx": {
+   "path": "src/test/confirmarExclusoes118.test.tsx",
+   "lines": 61,
+   "is_test": true,
+   "rule_comments": [
+    "com o nome do item, e \"Manter\" não pode apagar nada."
+   ],
+   "doc": "Etapa 118 do PLANO-150: toda exclusão de um clique precisa pedir confirmação com o nome do item, e \"Manter\" não pode apagar nada.",
+   "tests": [
+    "etapa 118 · confirmação antes de excluir",
+    "clicar em excluir abre o diálogo sem apagar",
+    "confirmar apaga o item escolhido"
+   ]
+  },
   "src/test/conquistaCompartilhar.test.tsx": {
    "path": "src/test/conquistaCompartilhar.test.tsx",
    "lines": 51,
@@ -201630,7 +201656,7 @@
   },
   "src/test/mensagensColaboradoresZapp.test.tsx": {
    "path": "src/test/mensagensColaboradoresZapp.test.tsx",
-   "lines": 265,
+   "lines": 269,
    "is_test": true,
    "tests": [
     "MensagensColaboradores — envio pelo Zapp Web V2",
@@ -215919,10 +215945,28 @@
   }
  },
  "git": {
-  "sha": "eee2886305b88567c0740ed7dc3e91ffbbcfd6ae",
+  "sha": "ff7541fa24d0c0d8c5c4638ed0b6eceb5af36664",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ff7541f",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix: pedir confirmação antes de excluir em 8 telas (etapa 118) (#1082)",
+    "files": [
+     "src/components/admin/MensagensColaboradores.tsx",
+     "src/components/goals/GoalCard.tsx",
+     "src/components/security/DevicesPanel.tsx",
+     "src/pages/BoardTrailAdminPage.tsx",
+     "src/pages/LuckyWheelAdmin.tsx",
+     "src/pages/MemoryDeckAdminPage.tsx",
+     "src/pages/SequenceProcedureAdminPage.tsx",
+     "src/pages/WagerQuestionAdminPage.tsx",
+     "src/test/confirmarExclusoes118.test.tsx",
+     "src/test/mensagensColaboradoresZapp.test.tsx"
+    ]
+   },
    {
     "sha": "eee2886",
     "date": "2026-12-25",
@@ -216265,113 +216309,56 @@
      "src/components/ui/pagination.tsx",
      "src/test/paginacao91.test.tsx"
     ]
-   },
-   {
-    "sha": "d415f34",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(design): modal com tres larguras so (PLANO-150 E090) (#1052)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/components/AICoachDialog.tsx",
-     "src/components/AvatarCustomizer.tsx",
-     "src/components/KeyboardShortcutsHelp.tsx",
-     "src/components/TrailDependencyTree.tsx",
-     "src/components/admin/CreateApiKeyDialog.tsx",
-     "src/components/admin/DemographicAttributesManager.tsx",
-     "src/components/admin/DevelopmentPlanManager.tsx",
-     "src/components/admin/ENPSDashboard.tsx",
-     "src/components/admin/GoalsManager.tsx",
-     "src/components/admin/IssuedCredentialDialog.tsx",
-     "src/components/admin/NineBoxMatrix.tsx",
-     "src/components/admin/NotificationTemplatesAdmin.tsx",
-     "src/components/admin/PenaltyRulesManager.tsx",
-     "src/components/admin/PositionsManager.tsx",
-     "src/components/admin/SurveyCreator.tsx",
-     "src/components/admin/ninebox/BoxDetailView.tsx",
-     "src/components/auction/BidDialog.tsx",
-     "src/components/audit/AuditEntityHistoryDialog.tsx",
-     "src/components/board/BoardChallengeDialog.tsx",
-     "src/components/boss/BossBattleAdminDialog.tsx",
-     "src/components/campaigns/CampaignImportDialog.tsx",
-     "src/components/campaigns/CampaignImportErrorsDialog.tsx",
-     "src/components/campaigns/CampaignTeamSplitTrail.tsx",
-     "src/components/campaigns/CampaignTeamsPanel.tsx",
-     "src/components/campaigns/CreateCampaignDialog.tsx",
-     "src/components/certifications/EmitirCertificacaoDialog.tsx",
-     "src/components/engagement/opinions/OpinionTreatmentDialog.tsx",
-     "src/components/feedback/FeedbackRequestForm.tsx",
-     "src/components/filters/SavedFiltersBar.tsx",
-     "src/components/manager/AtribuirQuestDialog.tsx",
-     "src/components/manager/CompetencyRecommendationsDialog.tsx",
-     "src/components/manager/ManagerComponents.tsx",
-     "src/components/manager/QuestStatsModal.tsx",
-     "src/components/manager/SuccessionPanel.tsx",
-     "src/components/onboarding/OnboardingModal.tsx",
-     "src/components/positions/TaskTemplateFormDialog.tsx",
-     "src/components/prediction/CreateMarketDialog.tsx",
-     "src/components/prediction/GoalBetDialog.tsx",
-     "src/components/prediction/SettleMarketDialog.tsx",
-     "src/components/prediction/StakeDialog.tsx",
-     "src/components/quiz/MillionaireHelpers.tsx",
-     "src/components/quiz/QuestionFormDialog.tsx",
-     "src/components/rbac/RolesTab.tsx",
-     "src/components/security/RateLimitRulesPanel.tsx",
-     "src/components/security/ReauthProvider.tsx",
-     "src/components/security/SlaTargetEditor.tsx",
-     "src/components/shop-admin/PromotionFormDialog.tsx",
-     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
-     "src/components/shop-admin/RewardFormDialog.tsx",
-     "src/components/trails/AICourseBuilderDialog.tsx",
-     "src/components/trails/TrailModuleEditor.tsx",
-     "src/components/ui/dialog.tsx",
-     "src/components/wager/WagerBulkImportDialog.tsx",
-     "src/components/war/DepartmentWarConfigDialog.tsx",
-     "src/components/webhooks/BulkRotateDialog.tsx",
-     "src/components/webhooks/EditWebhookDialog.tsx",
-     "src/pages/Checkins.tsx",
-     "src/pages/Duels.tsx",
-     "src/pages/Feedback.tsx",
-     "src/pages/Goals.tsx",
-     "src/pages/Leagues.tsx",
-     "src/pages/Pdi.tsx",
-     "src/pages/Shop.tsx",
-     "src/test/larguraModal90.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     ".impeccable/hook.cache.json",
-    6
+    5
    ],
    [
     "src/test/cabecalhoMobile.test.ts",
     3
    ],
    [
-    "src/pages/Shop.tsx",
+    "src/components/goals/GoalCard.tsx",
     2
    ],
    [
-    "src/components/TrailDependencyTree.tsx",
+    "src/pages/WagerQuestionAdminPage.tsx",
     2
    ],
    [
-    "src/pages/Leagues.tsx",
-    2
+    "src/components/admin/MensagensColaboradores.tsx",
+    1
    ],
    [
-    "src/pages/Goals.tsx",
-    2
+    "src/components/security/DevicesPanel.tsx",
+    1
    ],
    [
-    "src/components/campaigns/CampaignImportDialog.tsx",
-    2
+    "src/pages/BoardTrailAdminPage.tsx",
+    1
    ],
    [
-    "src/components/manager/ManagerComponents.tsx",
-    2
+    "src/pages/LuckyWheelAdmin.tsx",
+    1
+   ],
+   [
+    "src/pages/MemoryDeckAdminPage.tsx",
+    1
+   ],
+   [
+    "src/pages/SequenceProcedureAdminPage.tsx",
+    1
+   ],
+   [
+    "src/test/confirmarExclusoes118.test.tsx",
+    1
+   ],
+   [
+    "src/test/mensagensColaboradoresZapp.test.tsx",
+    1
    ],
    [
     "src/lib/destinoSentryDeEventos.ts",
@@ -216403,22 +216390,6 @@
    ],
    [
     "supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql",
-    1
-   ],
-   [
-    "src/components/BehavioralBadgesWidget.tsx",
-    1
-   ],
-   [
-    "src/components/achievements/AchievementGrid.tsx",
-    1
-   ],
-   [
-    "src/pages/Achievements.tsx",
-    1
-   ],
-   [
-    "src/test/conquistasTopo113.test.ts",
     1
    ]
   ]
