@@ -12,6 +12,11 @@ vi.mock("@/components/accessibility/AccessibilityProvider", () => ({
   useAccessibilityOpcoes: () => null,
   AccessibilityProvider: ({ children }: any) => <div>{children}</div>,
 }));
+vi.mock("@/lib/memoryDeckAuthoring", () => ({
+  diffPairs: () => ({ toInsert: [], toUpdate: [], toDeleteIds: [] }),
+  validateDeckDraft: () => ({ valid: true, issues: [], normalizedPairs: [] }),
+  MEMORY_CARD_TEXT_MAX: 60, MEMORY_MIN_PAIRS: 4,
+}));
 vi.mock("@/hooks/useMemoryGame", () => ({
   useAdminMemoryDecks: () => ({ data: [], isLoading: false }),
   useMemoryPairs: () => ({ data: [], isLoading: false }),
