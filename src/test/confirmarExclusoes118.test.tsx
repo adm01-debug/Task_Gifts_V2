@@ -29,8 +29,7 @@ vi.mock("@/hooks/useMemoryGame", () => ({
   useDeleteMemoryDeck: () => ({ mutateAsync: deleteDeck, isPending: false }),
 }));
 
-import MemoryDeckAdminPage from "@/pages/MemoryDeckAdminPage";
-
+let MemoryDeckAdminPage: any = () => null;
 const clienteTeste = new QueryClient({
   defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
 });
@@ -47,7 +46,11 @@ function renderizar() {
   );
 }
 
-beforeEach(() => vi.clearAllMocks());
+beforeEach(async () => {
+  vi.clearAllMocks();
+  const carregado = await import("@/pages/MemoryDeckAdminPage");
+  MemoryDeckAdminPage = carregado.default;
+});
 
 /** E118 — exclusões de um clique passam a pedir confirmação com o nome do item. */
 describe("E118 — confirmar exclusão com o nome do item", () => {
