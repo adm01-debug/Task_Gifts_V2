@@ -140,6 +140,9 @@
     --warning-text: 38 92% 28%;
     --muted: 40 15% 90%;
     --muted-foreground: 225 22% 40%;
+    /* E127 do PLANO-150: rotulo inativo da barra inferior do celular, em 12px.
+       muted-foreground sobre card branco da 2,59:1; 225 22% 30% da 6,24:1. */
+    --nav-label: 225 22% 30%;
     --accent: 275 70% 45%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 70% 45%;
@@ -250,6 +253,7 @@
     --bronze-foreground: 24 60% 12%;
     --muted: 228 22% 14%;
     --muted-foreground: 220 18% 70%;
+    --nav-label: 220 18% 78%;
     --accent: 20 90% 42%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 42%;

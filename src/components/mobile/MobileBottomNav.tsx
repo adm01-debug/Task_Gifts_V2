@@ -301,13 +301,13 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                   >
                     <Icon className={cn(
                       "w-[21px] h-[21px] transition-colors duration-200",
-                      active ? "text-primary" : "text-muted-foreground"
+                      active ? "text-primary" : "text-muted-foreground-nav"
                     )} />
                   </motion.div>
                   <motion.span 
                     className={cn(
                       "relative z-10 text-caption mt-0.5 transition-all duration-200 truncate max-w-full px-0.5",
-                      active ? "text-primary font-semibold" : "text-muted-foreground font-medium"
+                      active ? "text-primary font-semibold" : "text-muted-foreground-nav font-medium"
                     )}
                   >
                     {item.label}
@@ -347,7 +347,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               >
                 <MoreHorizontal className={cn(
                   "w-[22px] h-[22px] transition-colors duration-200",
-                  isMoreActive ? "text-primary" : "text-muted-foreground"
+                  isMoreActive ? "text-primary" : "text-muted-foreground-nav"
                 )} />
                 {/* Notification dot — só aparece quando há notificações não lidas */}
                 {unreadCount > 0 && (
@@ -362,7 +362,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               <motion.span 
                 className={cn(
                   "relative z-10 text-caption font-medium mt-1 transition-colors duration-200",
-                  isMoreActive ? "text-primary font-semibold" : "text-muted-foreground"
+                  isMoreActive ? "text-primary font-semibold" : "text-muted-foreground-nav"
                 )}
               >
                 Mais
