@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "gerado_em": "2026-12-25T16:16:25.949Z",
+ "gerado_em": "2026-12-25T16:30:44.766Z",
  "commit": "ff7541fa24d0c0d8c5c4638ed0b6eceb5af36664",
  "branch": "main",
  "gerador": "scripts/ai-context/gerar.mjs",
