@@ -142,6 +142,8 @@ export default function WagerQuestionAdminPage() {
     registrarSaidaPendente,
   } = useNavigationGuardContext();
   const [dialogoDescarteAberto, setDialogoDescarteAberto] = useState(false);
+  const [perguntaAExcluir, setPerguntaAExcluir] =
+    useState<AdminWagerQuestion | null>(null);
 
   const fecharDialogoDescarte = useCallback(
     (aberto: boolean) => {
@@ -291,6 +293,7 @@ export default function WagerQuestionAdminPage() {
   };
 
   const handleDelete = async (question: AdminWagerQuestion) => {
+    setPerguntaAExcluir(null);
     if (question.totalEntries > 0) {
       toast.error("Perguntas com apostas registradas não podem ser excluídas.");
       return;
@@ -677,7 +680,7 @@ export default function WagerQuestionAdminPage() {
                             if (e.key === "Enter" || e.key === " ") {
                               e.preventDefault();
                               e.stopPropagation();
-                              void handleDelete(question);
+                              setPerguntaAExcluir(question);
                             }
                           }}
                         >
@@ -702,6 +705,21 @@ export default function WagerQuestionAdminPage() {
         cancelText="Ficar e salvar"
         onConfirm={descartarESair}
         onCancel={() => fecharDialogoDescarte(false)}
+      />
+      <ConfirmDialog
+        open={perguntaAExcluir !== null}
+        onOpenChange={(open) => !open && setPerguntaAExcluir(null)}
+        variant="danger"
+        title={`Excluir a pergunta "${perguntaAExcluir?.text ?? ""}"?`}
+        description="Ela sai da rodada do dia e as moedas reservadas para ela deixam de ser pagas."
+        confirmText="Excluir pergunta"
+        cancelText="Manter"
+        loading={deleteMutation.isPending}
+        loadingText="Excluindo…"
+        onConfirm={() => {
+          if (perguntaAExcluir) void handleDelete(perguntaAExcluir);
+        }}
+        onCancel={() => setPerguntaAExcluir(null)}
       />
     </PageShell>
   );
