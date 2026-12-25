@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { nineBoxService, NineBoxEvaluation } from "@/services/nineBoxService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export function useNineBoxEvaluations(departmentId?: string, period?: string) {
   return useQuery({
@@ -47,7 +48,7 @@ export function useCreateNineBoxEvaluation() {
       toast.success("Avaliação 9-Box criada com sucesso!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao criar avaliação: ${error.message}`);
+      showErrorToast(error, "criar avaliação");
     },
   });
 }
@@ -63,7 +64,7 @@ export function useUpdateNineBoxEvaluation() {
       toast.success("Avaliação atualizada!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao atualizar: ${error.message}`);
+      showErrorToast(error, "atualizar");
     },
   });
 }

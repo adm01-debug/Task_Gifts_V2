@@ -12,6 +12,7 @@ import {
 } from "@/services/shopService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export const shopKeys = {
   all: ["shop"] as const,
@@ -167,7 +168,7 @@ export function useCreateReward() {
       toast.success("Recompensa criada com sucesso!");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao criar recompensa");
+      showErrorToast(error, "criar recompensa");
     },
   });
 }
@@ -183,7 +184,7 @@ export function useUpdateReward() {
       toast.success("Recompensa atualizada!");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao atualizar recompensa");
+      showErrorToast(error, "atualizar recompensa");
     },
   });
 }
@@ -198,7 +199,7 @@ export function useDeleteReward() {
       toast.success("Recompensa removida!");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao remover recompensa");
+      showErrorToast(error, "remover recompensa");
     },
   });
 }
@@ -233,7 +234,7 @@ export function useCreatePromotion() {
       toast.success("Promoção criada com sucesso!");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao criar promoção");
+      showErrorToast(error, "criar promoção");
     },
   });
 }
@@ -249,7 +250,7 @@ export function useUpdatePromotion() {
       toast.success("Promoção atualizada!");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao atualizar promoção");
+      showErrorToast(error, "atualizar promoção");
     },
   });
 }
@@ -264,7 +265,7 @@ export function useDeletePromotion() {
       toast.success("Promoção removida!");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao remover promoção");
+      showErrorToast(error, "remover promoção");
     },
   });
 }

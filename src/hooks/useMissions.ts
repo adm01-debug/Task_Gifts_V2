@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { missionsService, type MissionWithProgress, type MissionAdminInput } from "@/services/missionsService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export const missionKeys = {
   all: ["missions"] as const,
@@ -79,7 +80,7 @@ export function useCreateMission() {
       toast.success(`Missao criada: ${mission.title}`);
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao criar missao");
+      showErrorToast(error, "criar a missão");
     },
   });
 }
@@ -95,7 +96,7 @@ export function useUpdateMission() {
       toast.success("Missao atualizada");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao atualizar missao");
+      showErrorToast(error, "atualizar a missão");
     },
   });
 }
@@ -110,7 +111,7 @@ export function useDeleteMission() {
       toast.success("Missao excluida");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao excluir missao");
+      showErrorToast(error, "excluir a missão");
     },
   });
 }
@@ -139,7 +140,7 @@ export function useClaimMissionReward() {
       toast.success(`🎉 Recompensa coletada! +${xp} XP${coins > 0 ? ` +${coins} 🪙` : ""}`);
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao coletar recompensa");
+      showErrorToast(error, "coletar recompensa");
     },
   });
 }
