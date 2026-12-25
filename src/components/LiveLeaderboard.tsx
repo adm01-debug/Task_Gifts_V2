@@ -128,7 +128,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               <Trophy className="w-4 h-4 text-gold" />
             </div>
             <div>
-              <h3 className="font-bold">Leaderboard</h3>
+              <h3 className="font-bold">Classificação</h3>
               <p className="text-xs text-muted-foreground">Esta semana</p>
             </div>
           </div>
@@ -176,7 +176,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
           className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-success/10 border border-success/40 text-success text-caption font-semibold uppercase tracking-wider shadow-[0_0_15px_rgba(16,185,129,0.1)]"
         >
           <span className="w-2 h-2 rounded-full bg-success/10 shadow-[0_0_10px_#10b981]" />
-          Realtime
+          Ao vivo
         </motion.div>
       </div>
 
@@ -218,7 +218,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     </motion.div>
                   </div>
                   <div className="text-center space-y-1 mb-4">
-                    <p className={`font-semibold uppercase tracking-wider text-sm truncate max-w-[90px] ${player.isCurrentUser ? 'text-primary' : ''}`}>                      {player.isCurrentUser ? "Operative" : player.name}
+                    <p className={`font-semibold uppercase tracking-wider text-sm truncate max-w-[90px] ${player.isCurrentUser ? 'text-primary' : ''}`}>                      {player.isCurrentUser ? "Você" : player.name}
                     </p>
                     <div className="flex items-center justify-center gap-1">
                       <Zap className="w-3 h-3 text-warning-strong fill-warning" />
@@ -269,10 +269,10 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               {player.avatar}
             </div>
             <div className="flex-1 min-w-0">
-              <p className={`font-semibold uppercase tracking-wider text-sm truncate ${player.isCurrentUser ? 'text-primary' : ''}`}>                {player.isCurrentUser ? "You" : player.name}
+              <p className={`font-semibold uppercase tracking-wider text-sm truncate ${player.isCurrentUser ? 'text-primary' : ''}`}>                {player.isCurrentUser ? "Você" : player.name}
               </p>
               <div className="flex items-center gap-2">
-                <Badge variant="outline" className="shrink-0 whitespace-nowrap px-1.5 h-4 text-caption border-border text-muted-foreground font-semibold">LVL {player.level}</Badge>
+                <Badge variant="outline" className="shrink-0 whitespace-nowrap px-1.5 h-4 text-caption border-border text-muted-foreground font-semibold">Nível {player.level}</Badge>
               </div>
             </div>
             <div className="text-right">
@@ -299,7 +299,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
           onClick={handleViewRanking}
           className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-caption font-semibold uppercase tracking-wider text-primary transition-all duration-300 shadow-glow-sm"
         >
-          Access Full Archives
+          Ver classificação completa
         </motion.button>
       </div>
     </motion.div>
