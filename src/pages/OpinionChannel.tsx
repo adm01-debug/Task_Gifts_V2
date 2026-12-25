@@ -65,14 +65,6 @@ export default function OpinionChannel() {
   const myFeed = (
     <div className="space-y-4">
       <OpinionComposer className="glass border-border/50" />
-      {mine.isError && (
-        <ErrorState
-          compact
-          title="Não foi possível carregar as suas manifestações"
-          description="Verifique a conexão e tente de novo."
-          onRetry={() => void mine.refetch()}
-        />
-      )}
       {mine.isLoading ? (
         <div className="space-y-3">
           <Skeleton className="h-32 w-full" />
