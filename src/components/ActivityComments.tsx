@@ -190,6 +190,7 @@ export const ActivityComments = forwardRef<
                       setNewComment(e.target.value);
                       telemetria.marcarCampo("comentario");
                     }}
+                    aria-label="Escreva um comentário"
                     placeholder="Escreva um comentário..."
                     className="h-7 text-xs flex-1"
                     maxLength={500}

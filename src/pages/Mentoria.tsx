@@ -471,7 +471,7 @@ export default function Mentoria() {
                         {pairs.length > 1 && (
                           <Select value={activePair.id} onValueChange={setSelectedPairId}>
                             <SelectTrigger className="ml-auto w-[220px]">
-                              <SelectValue placeholder="Trocar dupla" />
+                              <SelectValue placeholder="Escolha a nova dupla" />
                             </SelectTrigger>
                             <SelectContent>
                               {pairs.map((pair) => (
@@ -897,6 +897,7 @@ function AdminMissionsTab() {
                 id="mission-title"
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
+                aria-label="Novo objetivo"
                 placeholder="Ex.: Revisar o plano de desenvolvimento"
               />
             </div>

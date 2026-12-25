@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
 import { useGoals } from "@/hooks/useGoals";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Target, Plus, ChevronRight, Trophy, Calendar, TrendingUp } from "lucide-react";
@@ -122,26 +123,36 @@ export function GoalsWidget() {
               <DialogTitle>Criar nova meta</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
-              <Input
-                placeholder="Título da meta"
-                value={newGoal.title}
-                onChange={(e) => setNewGoal(prev => ({ ...prev, title: e.target.value }))}
-              />
-              <Textarea
-                placeholder="Descrição (opcional)"
-                value={newGoal.description}
-                onChange={(e) => setNewGoal(prev => ({ ...prev, description: e.target.value }))}
-                rows={3}
-              />
+              <div className="space-y-2">
+                <Label htmlFor="nova-meta-titulo">Título da meta *</Label>
+                <Input
+                  id="nova-meta-titulo"
+                  placeholder="Ex.: concluir a trilha de vendas"
+                  value={newGoal.title}
+                  onChange={(e) => setNewGoal(prev => ({ ...prev, title: e.target.value }))}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="nova-meta-descricao">Descrição (opcional)</Label>
+                <Textarea
+                  id="nova-meta-descricao"
+                  placeholder="Ex.: o que precisa estar pronto para considerar a meta cumprida"
+                  value={newGoal.description}
+                  onChange={(e) => setNewGoal(prev => ({ ...prev, description: e.target.value }))}
+                  rows={3}
+                />
+              </div>
               <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-2">
+                <Label htmlFor="nova-meta-tipo">Tipo *</Label>
                 <Select 
                   value={newGoal.goal_type}
                   onValueChange={(value: 'personal' | 'team' | 'company') => 
                     setNewGoal(prev => ({ ...prev, goal_type: value }))
                   }
                 >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Tipo" />
+                  <SelectTrigger id="nova-meta-tipo">
+                    <SelectValue placeholder="Escolha o tipo" />
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(TYPE_CONFIG).map(([key, config]) => (
@@ -151,14 +162,17 @@ export function GoalsWidget() {
                     ))}
                   </SelectContent>
                 </Select>
+                </div>
+                <div className="space-y-2">
+                <Label htmlFor="nova-meta-prioridade">Prioridade *</Label>
                 <Select 
                   value={newGoal.priority}
                   onValueChange={(value: 'low' | 'medium' | 'high' | 'critical') => 
                     setNewGoal(prev => ({ ...prev, priority: value }))
                   }
                 >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Prioridade" />
+                  <SelectTrigger id="nova-meta-prioridade">
+                    <SelectValue placeholder="Escolha a prioridade" />
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(PRIORITY_CONFIG).map(([key, config]) => (
@@ -171,12 +185,17 @@ export function GoalsWidget() {
                     ))}
                   </SelectContent>
                 </Select>
+                </div>
               </div>
-              <Input
-                type="date"
-                value={newGoal.due_date}
-                onChange={(e) => setNewGoal(prev => ({ ...prev, due_date: e.target.value }))}
-              />
+              <div className="space-y-2">
+                <Label htmlFor="nova-meta-prazo">Prazo</Label>
+                <Input
+                  id="nova-meta-prazo"
+                  type="date"
+                  value={newGoal.due_date}
+                  onChange={(e) => setNewGoal(prev => ({ ...prev, due_date: e.target.value }))}
+                />
+              </div>
               <Button 
                 onClick={handleCreate} 
                 disabled={isCreating || !newGoal.title}

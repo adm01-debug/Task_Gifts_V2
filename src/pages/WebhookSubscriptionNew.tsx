@@ -242,6 +242,7 @@ export default function WebhookSubscriptionNew() {
             <Input
               value={customEvent}
               onChange={(e) => setCustomEvent(e.target.value)}
+              aria-label="Nome do evento personalizado"
               placeholder="evento.customizado"
               onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addCustomEvent(); } }}
             />
@@ -280,6 +281,7 @@ export default function WebhookSubscriptionNew() {
               onChange={(e) => setHeadersText(e.target.value)}
               rows={4}
               className={`font-mono text-xs ${!headersValid ? "border-destructive" : ""}`}
+              aria-label="Cabeçalhos personalizados"
               placeholder='{"X-Custom-Header": "valor"}'
             />
             {!headersValid && <p className="text-xs text-destructive mt-1">JSON inválido (deve ser objeto).</p>}

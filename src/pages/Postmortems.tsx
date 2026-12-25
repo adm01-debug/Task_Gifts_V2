@@ -486,6 +486,7 @@ export default function Postmortems() {
                 ref={searchRef}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
+                aria-label="Buscar por título ou tipo"
                 placeholder="Buscar por título/tipo…"
                 className="pl-7 pr-10 h-9"
                 aria-keyshortcuts="/"
@@ -821,6 +822,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                       if (e.target.value !== it.title) update.mutate({ id: it.id, title: e.target.value });
                     }}
                     className="text-sm font-medium border-0 px-0 focus-visible:ring-0 h-auto"
+                    aria-label="Título da ação"
                     placeholder="Título da ação"
                   />
                   <Button size="sm" variant="ghost" aria-label="Remover item" onClick={() => setExcluirItem(it.id)} className="h-7 w-7 p-0">
@@ -833,6 +835,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                     if ((e.target.value || null) !== it.description) update.mutate({ id: it.id, description: e.target.value || null });
                   }}
                   rows={2}
+                  aria-label="Descrição da ação"
                   placeholder="Descrição / contexto…"
                   className="text-xs"
                 />
@@ -844,6 +847,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
                       onBlur={(e) => {
                         if ((e.target.value || null) !== it.owner_label) update.mutate({ id: it.id, owner_label: e.target.value || null });
                       }}
+                      aria-label="Responsável"
                       placeholder="Nome/time"
                       className="h-8 text-xs"
                     />
@@ -1026,7 +1030,7 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
             onValueChange={(v) => setDraft({ ...draft, severity: v === "unset" ? null : v })}
           >
             <SelectTrigger className="h-9 w-[130px]" aria-label="Severidade">
-              <SelectValue placeholder="Severidade" />
+              <SelectValue placeholder="Escolha a severidade" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="unset">Sem severidade</SelectItem>
