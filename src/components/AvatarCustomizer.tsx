@@ -195,7 +195,7 @@ export function AvatarCustomizer({
                   return (
                     <TabsTrigger key={cat} value={cat} className="shrink-0 flex-col gap-1 py-2">
                       <Icon className="w-4 h-4" />
-                      <span className="text-xs hidden md:block">{categoryConfig[cat].label}</span>
+                      <span className="text-xs">{categoryConfig[cat].label}</span>
                     </TabsTrigger>
                   );
                 })}

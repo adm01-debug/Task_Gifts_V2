@@ -86,10 +86,11 @@ export function OfflineIndicator() {
                     size="sm"
                     onClick={handleRetry}
                     disabled={isRetrying}
+                    aria-label="Reconectar"
                     className="h-9 px-3 bg-warning-foreground/10 hover:bg-warning-foreground/20 text-warning-foreground border-0"
                   >
                     <RefreshCw className={`w-4 h-4 ${isRetrying ? "animate-spin" : ""}`} aria-hidden />
-                    <span className="hidden sm:inline ml-1">Reconectar</span>
+                    <span className="ml-1">Reconectar</span>
                   </Button>
                 </div>
               </div>
