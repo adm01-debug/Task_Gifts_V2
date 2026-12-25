@@ -2,10 +2,13 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { AccessibilityProvider } from "@/components/accessibility/AccessibilityProvider";
+const AccessibilityProvider = ({ children }: any) => <div>{children}</div>;
 
 const deleteDeck = vi.hoisted(() => vi.fn());
 
+vi.mock("@/components/navigation", () => ({
+  PageShell: ({ children }: any) => <div>{children}</div>,
+}));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/hooks/useMemoryGame", () => ({
   useAdminMemoryDecks: () => ({
