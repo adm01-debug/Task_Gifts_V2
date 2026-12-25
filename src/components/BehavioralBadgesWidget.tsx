@@ -246,7 +246,7 @@ export function BehavioralBadgesWidget() {
                       {badges.filter(b => unlockedKeys.has(b.key)).length}/{badges.length}
                     </Badge>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                     {badges.map(badge => {
                       const isUnlocked = unlockedKeys.has(badge.key);
                       const IconComponent = iconMap[badge.icon] || Award;
