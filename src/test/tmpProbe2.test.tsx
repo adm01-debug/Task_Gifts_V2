@@ -6,7 +6,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 vi.mock("@/components/navigation", () => ({
   PageShell: ({ children }: any) => <div>{children}</div>,
 }));
-vi.mock("@/components/mobile/MobileBottomNav", () => ({ mainNavItems: [] }));
 vi.mock("@/components/SEOHead", () => ({ SEOHead: () => null }));
 vi.mock("@/components/accessibility/AccessibilityProvider", () => ({
   useAccessibility: () => ({ settings: { hapticsEnabled: false }, updateSetting: vi.fn(), toggleSetting: vi.fn(), resetSettings: vi.fn() }),
@@ -14,7 +13,6 @@ vi.mock("@/components/accessibility/AccessibilityProvider", () => ({
   AccessibilityProvider: ({ children }: any) => <div>{children}</div>,
 }));
 vi.mock("@/hooks/useMemoryGame", () => ({
-  __esModule: true,
   useAdminMemoryDecks: () => ({ data: [], isLoading: false }),
   useMemoryPairs: () => ({ data: [], isLoading: false }),
   useSaveMemoryDeck: () => ({ mutateAsync: vi.fn(), isPending: false }),
@@ -22,17 +20,19 @@ vi.mock("@/hooks/useMemoryGame", () => ({
 }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
-describe("probe", () => {
-  it("shell puro", async () => {
-    const { default: PageShell } = await import("../pages/MemoryDeckAdminPage");
+import Pagina from "@/pages/MemoryDeckAdminPage";
+
+describe("probe2", () => {
+  it("render", () => {
     const c = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const r = render(
       <QueryClientProvider client={c}>
         <MemoryRouter>
-          <PageShell />
+          <Pagina />
         </MemoryRouter>
       </QueryClientProvider>,
     );
-    expect(r.container.textContent).toContain("oi");
+    console.log("RENDEROK", r.container.textContent!.slice(0, 80));
+    expect(r.container.textContent!.length).toBeGreaterThan(0);
   });
 });
