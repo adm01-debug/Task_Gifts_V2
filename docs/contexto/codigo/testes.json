@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 661,
+ "total": 662,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 649
+  "unit": 650
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 634
+   "arquivos": 635
   },
   {
    "padrao": "outro",
@@ -3635,6 +3635,13 @@
     "src/components/ProfileKudosSection.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/perguntasDoDia115.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [],
+   "casos": 7
   },
   {
    "arquivo": "src/test/perksDasLigas.test.ts",

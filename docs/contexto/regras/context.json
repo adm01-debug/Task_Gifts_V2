@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "745bf350ced2875ecbb947b32bc6bd400cadcd5a",
+  "sha": "810870069b584185f09e23b8ca0ee59db33682ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-24 23:40 UTC",
-  "files_total": 2479,
-  "code_files": 2319,
-  "code_lines": 389903
+  "generated_at": "2026-12-25 00:24 UTC",
+  "files_total": 2480,
+  "code_files": 2320,
+  "code_lines": 390167
  },
  "version": "1.3.2",
- "facts_hash": "b2050fd21765a089",
+ "facts_hash": "5726a689110f6f77",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 964,
+   ".ts": 965,
    ".tsx": 880,
    ".sql": 439,
    ".mjs": 28,
@@ -62246,7 +62246,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90489,
+   "lines": 90617,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62861,7 +62861,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28421,
+   "lines": 28509,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63438,8 +63438,8 @@
   },
   {
    "module": "src/test",
-   "files": 631,
-   "lines": 76768,
+   "files": 632,
+   "lines": 76816,
    "tables": [
     "enps_responses",
     "kudos",
@@ -116398,6 +116398,38 @@
    {
     "file": "src/test/perfilKudosEnviados.test.tsx",
     "name": "sem envios a aba explica o vazio em vez de repetir a mensagem de recebidos"
+   },
+   {
+    "file": "src/test/perguntasDoDia115.test.ts",
+    "name": "E115 — Perguntas do dia"
+   },
+   {
+    "file": "src/test/perguntasDoDia115.test.ts",
+    "name": "a página usa o contêiner de largura cheia"
+   },
+   {
+    "file": "src/test/perguntasDoDia115.test.ts",
+    "name": "a grade de duas colunas alinha pelo topo"
+   },
+   {
+    "file": "src/test/perguntasDoDia115.test.ts",
+    "name": "o campo de alternativa tem rótulo acessível"
+   },
+   {
+    "file": "src/test/perguntasDoDia115.test.ts",
+    "name": "a lista de suspeitas rola dentro do próprio painel"
+   },
+   {
+    "file": "src/test/perguntasDoDia115.test.ts",
+    "name": "a observação salva é texto normal, não vermelho"
+   },
+   {
+    "file": "src/test/perguntasDoDia115.test.ts",
+    "name": "o mês sai como Dez. de 2026, sem capitalize"
+   },
+   {
+    "file": "src/test/perguntasDoDia115.test.ts",
+    "name": "o aviso de estouro fica inteiro dentro de um único destaque"
    },
    {
     "file": "src/test/perksDasLigas.test.ts",
@@ -173672,7 +173704,7 @@
   },
   "src/components/wager/WagerIntegrityCard.tsx": {
    "path": "src/components/wager/WagerIntegrityCard.tsx",
-   "lines": 389,
+   "lines": 491,
    "exports": [
     "interface WagerIntegrityCardProps",
     "function WagerIntegrityCard"
@@ -173694,7 +173726,7 @@
   },
   "src/components/wager/WagerMonthlyExposureCard.tsx": {
    "path": "src/components/wager/WagerMonthlyExposureCard.tsx",
-   "lines": 176,
+   "lines": 202,
    "exports": [
     "interface WagerMonthlyExposureCardProps",
     "function WagerMonthlyExposureCard"
@@ -186017,7 +186049,7 @@
   },
   "src/pages/WagerQuestionAdminPage.tsx": {
    "path": "src/pages/WagerQuestionAdminPage.tsx",
-   "lines": 621,
+   "lines": 709,
    "exports": [
     "function WagerQuestionAdminPage"
    ],
@@ -202687,6 +202719,21 @@
     "sem envios a aba explica o vazio em vez de repetir a mensagem de recebidos"
    ]
   },
+  "src/test/perguntasDoDia115.test.ts": {
+   "path": "src/test/perguntasDoDia115.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "E115 — Perguntas do dia",
+    "a página usa o contêiner de largura cheia",
+    "a grade de duas colunas alinha pelo topo",
+    "o campo de alternativa tem rótulo acessível",
+    "a lista de suspeitas rola dentro do próprio painel",
+    "a observação salva é texto normal, não vermelho",
+    "o mês sai como Dez. de 2026, sem capitalize",
+    "o aviso de estouro fica inteiro dentro de um único destaque"
+   ]
+  },
   "src/test/perksDasLigas.test.ts": {
    "path": "src/test/perksDasLigas.test.ts",
    "lines": 54,
@@ -215470,10 +215517,22 @@
   }
  },
  "git": {
-  "sha": "745bf350ced2875ecbb947b32bc6bd400cadcd5a",
+  "sha": "810870069b584185f09e23b8ca0ee59db33682ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8108700",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): Perguntas do dia sem coluna vazia e sem lista sem fim (#1077)",
+    "files": [
+     "src/components/wager/WagerIntegrityCard.tsx",
+     "src/components/wager/WagerMonthlyExposureCard.tsx",
+     "src/pages/WagerQuestionAdminPage.tsx",
+     "src/test/perguntasDoDia115.test.ts"
+    ]
+   },
    {
     "sha": "745bf35",
     "date": "2026-12-24",
@@ -215909,15 +215968,6 @@
      "src/pages/Auth.tsx",
      "src/pages/WebhookSubscriptionNew.tsx",
      "src/test/textoLaranja87.test.tsx"
-    ]
-   },
-   {
-    "sha": "f66f539",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): titulo de card desce para 16 px (PLANO-150 E084) (#1045)",
-    "files": [
-     "src/components/ui/card.tsx"
     ]
    }
   ],

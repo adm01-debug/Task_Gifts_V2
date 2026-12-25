@@ -4429,7 +4429,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -7773,7 +7773,7 @@
     "WagerIntegrityCardProps"
    ],
    "export_default": null,
-   "linhas": 389,
+   "linhas": 491,
    "dominio": "components/wager",
    "hooks_locais": [
     "useSaveWagerIntegrityReview",
@@ -7810,7 +7810,7 @@
     "WagerMonthlyExposureCardProps"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 202,
    "dominio": "components/wager",
    "hooks_locais": [],
    "tabelas": [],
@@ -9784,7 +9784,7 @@
     "WagerQuestionAdminPage"
    ],
    "export_default": "WagerQuestionAdminPage",
-   "linhas": 621,
+   "linhas": 709,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminWagerQuestions",
