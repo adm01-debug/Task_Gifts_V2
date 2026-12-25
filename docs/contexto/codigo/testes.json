@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 664,
+ "total": 665,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 652
+  "unit": 653
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 637
+   "arquivos": 638
   },
   {
    "padrao": "outro",
@@ -1551,6 +1551,13 @@
     "src/components/achievements/AchievementGrid.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/test/conquistasTopo113.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [],
+   "casos": 7
   },
   {
    "arquivo": "src/test/containerUnicoA22.test.tsx",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "28791ea773bdcb49f11e218df744edfae019e68a",
+  "commit": "8416d836b740ced12b9503e839d5536eca8657e0",
   "branch": "main",
-  "data_commit": "2026-12-24T22:00:19-03:00",
+  "data_commit": "2026-12-24T23:02:40-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8416d83",
+    "data": "2026-12-24",
+    "assunto": "fix(design): conquistas chegam ao topo e o card cabe na tela (#1075)"
+   },
    {
     "sha": "28791ea",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "a6955e3",
     "data": "2026-12-24",
     "assunto": "fix(design): a primeira tarefa aparece mais cedo no celular (#1055)"
-   },
-   {
-    "sha": "9fee6c4",
-    "data": "2026-12-24",
-    "assunto": "feat(design): um unico cartao de indicador no lugar de 16 copias (#1054)"
    }
   ],
-  "arquivos_mudados_7d": 388,
+  "arquivos_mudados_7d": 389,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2467,
-  "arquivos_codigo": 1877,
-  "linhas_codigo": 328877,
+  "arquivos_total": 2468,
+  "arquivos_codigo": 1878,
+  "linhas_codigo": 328929,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 400,
   "cron_jobs": 46,
-  "testes": 664,
+  "testes": 665,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90616
+   "linhas": 90610
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28872
+   "linhas": 28878
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 634,
-   "linhas": 76926
+   "arquivos": 635,
+   "linhas": 76978
   },
   "src/types": {
    "arquivos": 2,

@@ -129,7 +129,7 @@
     "AchievementGrid"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 292,
    "dominio": "components/achievements",
    "hooks_locais": [
     "useRealceDeNotificacao"
@@ -8082,7 +8082,7 @@
     "Achievements"
    ],
    "export_default": "Achievements",
-   "linhas": 240,
+   "linhas": 246,
    "dominio": "pages",
    "hooks_locais": [
     "useAllAchievements",
