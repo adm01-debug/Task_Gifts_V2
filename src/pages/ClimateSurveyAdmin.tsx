@@ -24,7 +24,6 @@ import {
   useSurveyQuestions,
   useUpdateClimateSurvey,
 } from "@/hooks/useClimateSurveys";
-import { BackLink } from "@/components/navigation/BackLink";
 import { PageContainer } from "@/components/navigation/PageContainer";
 
 const STATUS_LABELS: Record<string, string> = {
