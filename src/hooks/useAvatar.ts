@@ -8,6 +8,7 @@ import {
 } from "@/services/avatarService";
 import { toast } from "sonner";
 import { logger } from "@/services/loggingService";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export const avatarKeys = {
   all: ["avatar"] as const,
@@ -70,7 +71,7 @@ export function usePurchaseItem() {
       toast.success("Item comprado!", { description: "Novo item adicionado à sua coleção" });
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao comprar item");
+      showErrorToast(error, "comprar item");
     },
   });
 }

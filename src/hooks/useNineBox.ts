@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { nineBoxService, NineBoxEvaluation } from "@/services/nineBoxService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export function useNineBoxEvaluations(departmentId?: string, period?: string) {
   return useQuery({
