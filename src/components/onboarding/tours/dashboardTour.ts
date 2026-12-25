@@ -2,7 +2,7 @@ import { Tour } from "@/contexts/OnboardingTourContext";
 
 export const dashboardTour: Tour = {
   id: "dashboard-tour",
-  name: "Tour do Dashboard",
+  name: "Tour da tela inicial",
   description: "Conheça as principais funcionalidades do seu painel",
   route: "/",
   triggerOnFirstVisit: true,
@@ -10,7 +10,7 @@ export const dashboardTour: Tour = {
     {
       id: "welcome",
       target: "[data-tour='stats-grid']",
-      title: "Bem-vindo ao Dashboard! 🎉",
+      title: "Boas-vindas ao Task Gifts",
       content: "Este é o seu painel principal. Aqui você acompanha todo o seu progresso, conquistas e atividades da equipe.",
       placement: "center",
     },

@@ -79,7 +79,7 @@ const NotFound = () => {
         description="Este endereco nao existe ou foi movido. Se o link veio de uma mensagem antiga, a pagina pode ter ganhado outro nome."
         detail={caminhoPedido}
         homeTo="/"
-        homeLabel="Ir para o Dashboard"
+        homeLabel="Ir para o início"
         className="min-h-0 w-full max-w-md"
       >
         {(destinoAntigo || sugestoes.length > 0) && (

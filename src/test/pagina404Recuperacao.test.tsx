@@ -65,6 +65,6 @@ describe("404 com recuperacao", () => {
   it("sem historico interno nao mostra o Voltar", () => {
     montar(["/resgates"]);
     expect(screen.queryByRole("button", { name: /^voltar$/i })).toBeNull();
-    expect(screen.getByRole("link", { name: /ir para o dashboard/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /ir para o in[ií]cio/i })).toBeInTheDocument();
   });
 });

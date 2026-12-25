@@ -36,7 +36,7 @@ describe("Pagina 404", () => {
   it("sem historico interno nao mostra o botao Voltar", () => {
     montar(["/resgates"]);
     expect(screen.queryByRole("link", { name: /^voltar/i })).toBeNull();
-    expect(screen.getByRole("link", { name: /ir para o dashboard/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /ir para o in[ií]cio/i })).toBeInTheDocument();
   });
 
   it("mostra o caminho digitado", () => {
