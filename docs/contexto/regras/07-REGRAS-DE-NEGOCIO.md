@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `01a9389ab4` · branch `main` · 2026-12-25 13:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eee2886305` · branch `main` · 2026-12-25 14:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2618,6 +2618,10 @@ _nenhum item encontrado_
   ```
   if (isTerminal(item.status)) return item; const attempts = item.attempts + 1; switch (result.kind) { case "delivered": return { ...item, status: "sent", attempts, lastError: null }; case "no_subscription": return { ...item, status: "skipped", attempts, lastError: "no_active_subscription" }; case "permanent_error": return { ...item, status: "failed", attempts, lastError: result.error }; case "transient_error": return attempts >= MAX_PUSH_ATTEMPTS ? { ...item, status: "failed", attempts, lastError …
   ```
+- **mascararValor(valor: unknown, profundidade = 0)** — `src/lib/sentryPrivacidade.ts`
+  ```
+  if (typeof valor === 'string') return limparTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { if (CHAVE_DESCARTADA.test(chave)) continue; if (CHAVE_SECRETA.test(chave)) saida[chave] = '[oculto]'; …
+  ```
 - **validateOrder(steps: ReadonlyArray<SequenceStep>, order: ReadonlyArray<string>,)** — `src/lib/sequenceGame.ts`
   ```
   if (steps.length === 0) return { valid: false, reason: "empty" }; if (order.length !== steps.length) return { valid: false, reason: "length_mismatch" }; if (new Set(order).size !== order.length) return { valid: false, reason: "duplicate" }; const known = new Set(steps.map((s) => s.id)); if (order.some((id) => !known.has(id))) return { valid: false, reason: "unknown_step" }; return { valid: true };
@@ -3417,6 +3421,11 @@ _nenhum item encontrado_
 | `SAO_PAULO_OFFSET_MS` | `-3` | `src/lib/pushOutbox.ts` |
 | `DAY_MS` | `24` | `src/lib/pushOutbox.ts` |
 | `CHAVE_DESTINO_POS_LOGIN` | `"postLoginRedirect"` | `src/lib/redirecionamentoSeguro.ts` |
+| `PROFUNDIDADE_MAXIMA` | `6` | `src/lib/sentryPrivacidade.ts` |
+| `TETO_EVENTOS_POR_JANELA` | `20` | `src/lib/sentryPrivacidade.ts` |
+| `TETO_REPETICAO_POR_ABA` | `2` | `src/lib/sentryPrivacidade.ts` |
+| `JANELA_DO_TETO_MS` | `60` | `src/lib/sentryPrivacidade.ts` |
+| `MAXIMO_DE_ASSINATURAS` | `500` | `src/lib/sentryPrivacidade.ts` |
 | `SEQUENCE_COINS_PER_CORRECT` | `8` | `src/lib/sequenceGame.ts` |
 | `SEQUENCE_XP_PER_CORRECT` | `12` | `src/lib/sequenceGame.ts` |
 | `SEQUENCE_PERFECT_COIN_BONUS` | `40` | `src/lib/sequenceGame.ts` |
@@ -3492,12 +3501,7 @@ _nenhum item encontrado_
 | `CHAVE_DA_SESSAO` | `"ux:flow:session"` | `src/services/flowService.ts` |
 | `LUCKY_DROP_ABERTURAS_POR_DIA` | `3` | `src/services/luckyDropService.ts` |
 | `DECK_COLUMNS` | `"id, title, description, department_id, is_active"` | `src/services/memoryGameService.ts` |
-| `CANDIDATE_COLUMNS` | `"id, display_name, avatar_url, level, xp"` | `src/services/mentorshipService.ts` |
-| `DURACAO_DA_ASSINATURA` | `60` | `src/services/organizationService.ts` |
-| `LIMITE_DE_LISTAGEM` | `1000` | `src/services/profilesService.ts` |
-| `COLUNAS_OPTION` | `'id, question_id, text, order_index'` | `src/services/quizQuestionsService.ts` |
-| `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
-| … +75 linhas — lista completa em `context.json` | | |
+| … +80 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3622,6 +3626,7 @@ _nenhum item encontrado_
 | `const id = janela.requestIdleCallback(rodar, { timeout: 4000 });` | `src/lib/routeChunks.ts` |
 | `const timer = window.setTimeout(rodar, 2000);` | `src/lib/routeChunks.ts` |
 | `return new Date(inicio.getTime() + 7 * 24 * 60 * 60 * 1000);` | `src/lib/semanaLiga.ts` |
+| `export const JANELA_DO_TETO_MS = 60 * 60 * 1000;` | `src/lib/sentryPrivacidade.ts` |
 | `case "1h": return new Date(now.getTime() - 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
 | `case "24h": return new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
 | `case "6h": return new Date(now.getTime() - 6 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetria.tsx` |
@@ -4202,7 +4207,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6316 testes em 648 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6345 testes em 650 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4275,6 +4280,7 @@ _nenhum item encontrado_
 | `src/test/luckyWheelPayoutAlerts.simulation.test.ts` | 21 | chiSquareCritical · df=%s p=%s aproxima o valor tabelado %s · é monótona crescente em df e decrescente em p · devolve Infinity para entrada inválida df=%s p=%s … |
 | `src/test/npsHistory.simulation.test.ts` | 21 | computeNpsScore — simulação combinatória · cobre centenas de combinações de promotores × neutros × detratores · é monotônico ao trocar detratores por promotores · sanitiza entradas corrompidas … |
 | `src/test/pushOutbox.simulation.test.ts` | 21 | fila de push — máquina de estados · entrega no primeiro sucesso · erro permanente não consome retries extras · erro transitório volta para a fila até esgotar tentativas … |
+| `src/test/sentryMascara.test.ts` | 21 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
 | `src/test/tournamentService.test.ts` | 21 | tournamentService — listagem · devolve os torneios · sem dado devolve [] · erro propaga com registro … |
 | `src/test/wagerScheduleExport.test.ts` | 21 | buildWagerScheduleCsv · gera cabeçalho e uma linha por pergunta · ordena por data agendada · exporta o gabarito como letra posicional … |
 | `src/test/bingoRpc.simulation.test.ts` | 20 | get_or_create_bingo_card — idempotência · retorna sempre a MESMA cartela em chamadas repetidas · id explícito e id implícito convergem para a mesma cartela · isola cartelas por usuário e por tabuleiro … |
@@ -4287,6 +4293,7 @@ _nenhum item encontrado_
 | `src/test/apiKeysService.test.ts` | 19 | apiKeysService — listagem · normaliza permissions e converte números · permissions inválido vira lista vazia e campos ausentes viram 0 · devolve [] sem dado e propaga erro … |
 | `src/test/bossBattleService.test.ts` | 19 | bossBattleService.dealDamage · envia dedupe, origem e multiplicador padrão · repetição do mesmo evento não soma dano de novo · dano excedente é contabilizado como desperdiçado … |
 | `src/test/purchaseRisk.simulation.test.ts` | 19 | purchaseRisk — invariantes fundamentais · mantém a pontuação sempre entre 0 e 100 em 500 cenários aleatórios · é determinístico: mesma entrada produz sempre a mesma saída · é monotônico no valor do resgate (mantendo os demais sinais) … |
+| `src/test/sentryTokenReset.test.ts` | 19 | urlSemSegredo · corta query e hash de URL absoluta · corta query e hash de caminho relativo · nunca devolve nada depois de ? ou # … |
 | `src/test/attendanceService.test.ts` | 18 | attendanceService · getSettings · devolve os padrões quando o departamento não tem configuração · filtra por departamento quando informado … |
 | `src/test/climateBenchmark.simulation.test.ts` | 18 | normalizeThresholds — monotonicidade garantida · corrige limiares invertidos em centenas de combinações · tolera nulos e lixo · benchmarkPosition — simulação exaustiva score × limiares … |
 | `src/test/demographicsService.test.ts` | 18 | helpers de atributo demografico · le opcoes em lista de strings e no formato {value,label} do Studio · reconhece a marca de preferir nao responder · so tipos de selecao usam a lista de opcoes … |
@@ -4307,7 +4314,6 @@ _nenhum item encontrado_
 | `src/test/mentorshipService.test.ts` | 17 | markMyPart · delega a gravação da parte e o crédito ao servidor · não concede recompensa duas vezes para a mesma parte · reporta a liquidação da missão decidida pelo servidor … |
 | `src/test/notificationTypePrefs.simulation.test.ts` | 17 | normalizeTypePrefs · trata entradas invalidas como objeto vazio · descarta canais nao booleanos e prioridade vazia · preserva prioridade valida … |
 | `src/test/organizationService.test.ts` | 17 | organizationService — domínio · normaliza hostname para minúsculas sem www · devolve null quando não há organização ou dá erro · organizationService — vínculo do usuário … |
-| `src/test/sentryTokenReset.test.ts` | 17 | urlSemSegredo · corta query e hash de URL absoluta · corta query e hash de caminho relativo · nunca devolve nada depois de ? ou # … |
 | `src/test/sequenceGame.simulation.test.ts` | 17 | shuffleSteps · preserva o conjunto de etapas e é determinístico · nunca entrega a ordem correta de saída · tolera listas triviais e posições fora de ordem na origem … |
 | `src/test/sequenceGameService.test.ts` | 17 | sequenceGameService.submit · envia a ordem escolhida e devolve o resultado do servidor · nunca envia duração negativa · arredonda a duração fracionária … |
 | `src/test/unifiedDevices.simulation.test.ts` | 17 | fingerprint — estabilidade e unicidade · é determinística para os mesmos sinais · muda quando qualquer sinal muda · nunca estoura com unicode nem com sinais ausentes … |
@@ -4505,8 +4511,7 @@ _nenhum item encontrado_
 | `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
 | `src/test/celebracoesTopo105.test.ts` | 6 | E105 — celebrações não empurram o resto da home · só duas celebrações aparecem fechadas, com botão para ver o resto · a faixa colorida dá lugar a um cartão neutro · nenhum texto branco sobra no componente … |
 | `src/test/certificates.simulation.test.ts` | 6 | certificados verificáveis — simulação · gera códigos sempre no formato público esperado (500 cenários) · nunca usa caracteres ambíguos (0, O, 1, I) · monta URL de verificação absoluta e sem barras duplicadas … |
-| `src/test/chunkComRetry.test.tsx` | 6 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
-| … +348 linhas — lista completa em `context.json` | | |
+| … +350 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4577,7 +4582,6 @@ _nenhum item encontrado_
 | O retorno inline do objeto estourava o limite de profundidade de tipos do | `vite.config.ts` |
 | Anexo A19: o "vendor" catch-all juntava toda lib sem regra propria | `vite.config.ts` |
 | key do pathname no RotasBase, por isso o PageTransition não pode ter key própria. | `src/App.tsx` |
-| - Em dev/preview: sem replays de sessão contínua (apenas em erro), traces amostrados. | `src/main.tsx` |
 | O schema aplica o limite de 2000 caracteres e a sanetização antes de | `src/components/AICoachDialog.tsx` |
 | Limit to 5 trails | `src/components/AICoachDialog.tsx` |
 | Ref: o intervalo de ociosidade nao pode reiniciar a cada render. | `src/components/AtualizacaoDoApp.tsx` |
@@ -4843,6 +4847,13 @@ _nenhum item encontrado_
 | * Caminho para onde um endereco antigo deve ir, se houver. */ | `src/lib/rotaSemelhante.ts` |
 | * Papel minimo para a rota aparecer nos menus e abrir. Ausente = qualquer | `src/lib/routes.ts` |
 | texto em vez de mostrar prazo inventado. | `src/lib/semanaLiga.ts` |
+| (organização `promobrindes`, dados na Europa). Regra da casa: nenhuma | `src/lib/sentryPrivacidade.ts` |
+| * Limite conhecido: a máscara reconhece FORMATO (e-mail, CPF, telefone, token, | `src/lib/sentryPrivacidade.ts` |
+| não é reconhecido — por isso mensagem de erro não deve carregar nome. | `src/lib/sentryPrivacidade.ts` |
+| sistemas e não tem limite de taxa por projeto (isso é do plano Business). | `src/lib/sentryPrivacidade.ts` |
+| * - O MESMO erro sai no máximo `tetoRepeticao` vezes enquanto a aba estiver | `src/lib/sentryPrivacidade.ts` |
+| - Erros DIFERENTES saem no máximo `tetoTotal` vezes por janela; a janela zera | `src/lib/sentryPrivacidade.ts` |
+| * Limite de assinaturas lembradas; acima disso a aba para de enviar. */ | `src/lib/sentryPrivacidade.ts` |
 | (SECURITY DEFINER). Aqui apenas (a) embaralhamos as etapas de forma | `src/lib/sequenceGame.ts` |
 | Usado no cliente apenas para variar a disposição entre tentativas. | `src/lib/sequenceGame.ts` |
 | * Espelha a validação da RPC: mesma cardinalidade, sem repetição, sem intruso. */ | `src/lib/sequenceGame.ts` |
@@ -4867,10 +4878,4 @@ _nenhum item encontrado_
 | uma operacao longa (validacao de planilha, envio em lotes). Usa | `src/lib/utils.ts` |
 | * Centralized Zod validation schemas for the entire application | `src/lib/validations.ts` |
 | All forms should use these schemas for consistent validation | `src/lib/validations.ts` |
-| nao pode ser recusado como "Email inválido". | `src/lib/validations.ts` |
-| * Get first validation error message | `src/lib/validations.ts` |
-| * Validação pura da autoria da "Pergunta do dia com Aposta". | `src/lib/wagerAuthoring.ts` |
-| * Erros estruturais (arquivo vazio, cabeçalho ausente, limite excedido). */ | `src/lib/wagerBulkImport.ts` |
-| apenas observado, nunca sinalizado por acurácia. | `src/lib/wagerIntegrity.ts` |
-| * Mínimo de apostas para avaliar acurácia estatisticamente. */ | `src/lib/wagerIntegrity.ts` |
-| … +328 linhas — lista completa em `context.json` | |
+| … +334 linhas — lista completa em `context.json` | |

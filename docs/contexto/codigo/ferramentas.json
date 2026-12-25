@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1846)",
+   "TypeScript (1848)",
    "SQL (440)",
    "Markdown (93)",
    "JavaScript (28)",
@@ -735,6 +735,10 @@
     "arquivos": 2
    },
    {
+    "host": "p.supabase.co",
+    "arquivos": 2
+   },
+   {
     "host": "projeto.exemplo.com",
     "arquivos": 2
    },
@@ -768,6 +772,10 @@
    },
    {
     "host": "api.supabase.com",
+    "arquivos": 1
+   },
+   {
+    "host": "app.local",
     "arquivos": 1
    },
    {
@@ -860,6 +868,10 @@
    },
    {
     "host": "www.googleapis.com",
+    "arquivos": 1
+   },
+   {
+    "host": "www.promogifts.com.br",
     "arquivos": 1
    },
    {

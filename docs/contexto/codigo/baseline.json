@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "01a9389ab466594a976fb6c6b11785c0633532ed",
+  "commit": "eee2886305b88567c0740ed7dc3e91ffbbcfd6ae",
   "branch": "main",
-  "data_commit": "2026-12-25T10:22:42-03:00",
+  "data_commit": "2026-12-25T11:42:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "eee2886",
+    "data": "2026-12-25",
+    "assunto": "feat(sentry): impede que dado de pessoa saia para o Sentry (#1081)"
+   },
    {
     "sha": "01a9389",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "d0b7de9",
     "data": "2026-12-24",
     "assunto": "fix(design): calendario de ponto do tamanho do que ele mostra (#1057)"
-   },
-   {
-    "sha": "328f8e4",
-    "data": "2026-12-24",
-    "assunto": "fix(design): missao concluida deixa de repetir todas as etapas (#1056)"
    }
   ],
-  "arquivos_mudados_7d": 390,
+  "arquivos_mudados_7d": 396,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -176,12 +176,12 @@
     "mudancas": 26
    },
    {
-    "pasta": "docs/estado/02-componentes.md",
+    "pasta": "src/components/mobile",
     "mudancas": 25
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 25
+    "pasta": "docs/estado/02-componentes.md",
+    "mudancas": 24
    },
    {
     "pasta": "src/components/navigation",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2469,
-  "arquivos_codigo": 1878,
-  "linhas_codigo": 328929,
+  "arquivos_total": 2471,
+  "arquivos_codigo": 1880,
+  "linhas_codigo": 329499,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 665,
+  "testes": 667,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -416,11 +416,11 @@
   },
   "src/lib": {
    "arquivos": 151,
-   "linhas": 25753
+   "linhas": 25915
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 174
+   "linhas": 204
   },
   "src/pages": {
    "arquivos": 93,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 635,
-   "linhas": 76978
+   "arquivos": 637,
+   "linhas": 77357
   },
   "src/types": {
    "arquivos": 2,
@@ -464,7 +464,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 256
+   "linhas": 255
   },
   "vitest.config.ts": {
    "arquivos": 1,

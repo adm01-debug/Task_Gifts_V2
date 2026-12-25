@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `01a9389ab466594a976fb6c6b11785c0633532ed` (2026-12-25T10:22:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `eee2886305b88567c0740ed7dc3e91ffbbcfd6ae` (2026-12-25T11:42:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1846), SQL (440), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1848), SQL (440), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2469 |
-| arquivos_codigo | 1878 |
-| linhas_codigo | 328929 |
+| arquivos_total | 2471 |
+| arquivos_codigo | 1880 |
+| linhas_codigo | 329499 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 256 |
 | migrations | 401 |
 | cron_jobs | 46 |
-| testes | 665 |
+| testes | 667 |
 | workflows | 8 |
 | scripts | 57 |
 | docs_md | 93 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (472), src/pages (92), src/contexts (6)
 - hooks: src/hooks (160), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (151), src/services (116), src/integrations (3)
-- testes: co-localizado (*.test) (638), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (640), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (34), scripts/ci (7), scripts/db-audit (4)
@@ -284,7 +284,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
-- hosts mais citados: api.deepseek.com, a.png, edge.local, task-gifts-v2.vercel.app, api.resend.com, app.exemplo.com, evil.com, exemplo.com, fcm.googleapis.com, i.pravatar.cc, projeto.exemplo.com, upstash.exemplo.com, www.youtube.com, a.b.exemplo.com, a.com
+- hosts mais citados: api.deepseek.com, a.png, edge.local, task-gifts-v2.vercel.app, api.resend.com, app.exemplo.com, evil.com, exemplo.com, fcm.googleapis.com, i.pravatar.cc, p.supabase.co, projeto.exemplo.com, upstash.exemplo.com, www.youtube.com, a.b.exemplo.com
 - webhooks recebidos: burn-rate-monitor, dispatch-critical-alert, error-budget-monitor, passkey-auth, push-outbox-dispatcher, push-public-key, security-weekly-digest, tarefa-eventos, webhook-health-monitor, zapp-mensagens, zapp-mensagens-canal
 - env de integração (só nomes): CRON_SECRET, DEEPSEEK_API_KEY, EVOLUTION_API_FLAVOR, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_INSTANCE_TOKEN, EXTERNAL_SEND_SECRET, INTERNAL_FUNCTION_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, TAREFA_EVENTOS_WEBHOOK_SECRETS, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD, ZAPP_MENSAGENS_CRON_SECRET
 
@@ -312,14 +312,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16334 nós · 41695 arestas · 1184 comunidades · grafo do commit `01a9389a`
-- comunidades maiores: lucide-react (406), button.tsx (332), react (260), cn (210), ref_node_fs (200), empty-state.tsx (189), AdminPanel.tsx (160), @testing-library/react (157), SecurityDashboard.tsx (139), mobile/index.ts (138), vitest (122), trackEventos.ts (118)
+- 16349 nós · 41733 arestas · 1198 comunidades · grafo do commit `eee28863`
+- comunidades maiores: lucide-react (404), react (287), vitest (241), Mentoria.tsx (200), cn (195), @testing-library/react (145), empty-state.tsx (142), AdminPanel.tsx (139), Shop.tsx (133), Checkins.tsx (131), trackEventos.ts (121), App.tsx (117)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_ordem.md (31)
-- docs/estado/02-componentes.md (25)
+- docs/estado/02-componentes.md (24)
 - docs/estado/09-validacao-e-errata.md (23)
 - docs/estado/03-hooks-services-lib.md (18)
 - supabase/functions/zapp-mensagens/index.ts (18)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `eee2886` feat(sentry): impede que dado de pessoa saia para o Sentry (#1081)
 - 2026-12-25 `01a9389` chore(db): pausa rotinas de expurgo (#1080)
 - 2026-12-24 `8416d83` fix(design): conquistas chegam ao topo e o card cabe na tela (#1075)
 - 2026-12-24 `28791ea` fix(admin): confirmacao antes de apagar anuncio (#1079)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `6626401` fix(design): hierarquia na lista de notificacoes (E107) (#1069)
 - 2026-12-24 `4126b55` fix(design): feed social com titulo no cabecalho e atividades no topo (E106) (#1068)
 - 2026-12-24 `8de7046` fix(design): celebracoes do topo da home param de empurrar o resto (#1067)
-- 2026-12-24 `c11b282` fix(design): numeros e enfeites da coluna direita da home ficam menores (#1066)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

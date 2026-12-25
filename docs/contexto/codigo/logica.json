@@ -1865,7 +1865,7 @@
     "ligarDestinoSentry"
    ],
    "export_default": null,
-   "linhas": 27,
+   "linhas": 24,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4319,11 +4319,19 @@
    "arquivo": "src/lib/sentryPrivacidade.ts",
    "camada": "lib",
    "exports": [
+    "JANELA_DO_TETO_MS",
     "PARAMETROS_SECRETOS",
+    "TETO_EVENTOS_POR_JANELA",
+    "TETO_REPETICAO_POR_ABA",
+    "criarTetoPorSessao",
+    "limparSpan",
+    "limparTexto",
+    "mascararTexto",
+    "mascararValor",
     "urlSemSegredo"
    ],
    "export_default": null,
-   "linhas": 45,
+   "linhas": 210,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4334,7 +4342,7 @@
    "papeis": [],
    "usado_por": 1,
    "usado_por_modulos": [],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

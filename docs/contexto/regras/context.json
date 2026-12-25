@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "01a9389ab466594a976fb6c6b11785c0633532ed",
+  "sha": "eee2886305b88567c0740ed7dc3e91ffbbcfd6ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-25 13:28 UTC",
-  "files_total": 2484,
-  "code_files": 2324,
-  "code_lines": 390843
+  "generated_at": "2026-12-25 14:59 UTC",
+  "files_total": 2486,
+  "code_files": 2326,
+  "code_lines": 391413
  },
  "version": "1.3.2",
- "facts_hash": "4af8436d323a816b",
+ "facts_hash": "887f2d991e1dfdcc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 967,
+   ".ts": 969,
    ".tsx": 881,
    ".sql": 440,
    ".mjs": 28,
@@ -61966,7 +61966,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 831,
+   "lines": 830,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -62213,7 +62213,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 653,
+   "lines": 683,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -62702,7 +62702,7 @@
   {
    "module": "src/lib",
    "files": 151,
-   "lines": 25753,
+   "lines": 25915,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -63439,8 +63439,8 @@
   },
   {
    "module": "src/test",
-   "files": 635,
-   "lines": 76978,
+   "files": 637,
+   "lines": 77357,
    "tables": [
     "enps_responses",
     "kudos",
@@ -74343,10 +74343,6 @@
     "text": "key do pathname no RotasBase, por isso o PageTransition não pode ter key própria."
    },
    {
-    "file": "src/main.tsx",
-    "text": "- Em dev/preview: sem replays de sessão contínua (apenas em erro), traces amostrados."
-   },
-   {
     "file": "src/components/AICoachDialog.tsx",
     "text": "O schema aplica o limite de 2000 caracteres e a sanetização antes de"
    },
@@ -75405,6 +75401,34 @@
    {
     "file": "src/lib/semanaLiga.ts",
     "text": "texto em vez de mostrar prazo inventado."
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "(organização `promobrindes`, dados na Europa). Regra da casa: nenhuma"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "* Limite conhecido: a máscara reconhece FORMATO (e-mail, CPF, telefone, token,"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "não é reconhecido — por isso mensagem de erro não deve carregar nome."
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "sistemas e não tem limite de taxa por projeto (isso é do plano Business)."
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "* - O MESMO erro sai no máximo `tetoRepeticao` vezes enquanto a aba estiver"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "- Erros DIFERENTES saem no máximo `tetoTotal` vezes por janela; a janela zera"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "* Limite de assinaturas lembradas; acima disso a aba para de enviar. */"
    },
    {
     "file": "src/lib/sequenceGame.ts",
@@ -89303,6 +89327,31 @@
     "value": "\"postLoginRedirect\""
    },
    {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "PROFUNDIDADE_MAXIMA",
+    "value": "6"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "TETO_EVENTOS_POR_JANELA",
+    "value": "20"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "TETO_REPETICAO_POR_ABA",
+    "value": "2"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "JANELA_DO_TETO_MS",
+    "value": "60"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "MAXIMO_DE_ASSINATURAS",
+    "value": "500"
+   },
+   {
     "file": "src/lib/sequenceGame.ts",
     "name": "SEQUENCE_COINS_PER_CORRECT",
     "value": "8"
@@ -98511,6 +98560,12 @@
     "body": "if (isTerminal(item.status)) return item; const attempts = item.attempts + 1; switch (result.kind) { case \"delivered\": return { ...item, status: \"sent\", attempts, lastError: null }; case \"no_subscription\": return { ...item, status: \"skipped\", attempts, lastError: \"no_active_subscription\" }; case \"permanent_error\": return { ...item, status: \"failed\", attempts, lastError: result.error }; case \"transient_error\": return attempts >= MAX_PUSH_ATTEMPTS ? { ...item, status: \"failed\", attempts, lastError …"
    },
    {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "mascararValor",
+    "params": "valor: unknown, profundidade = 0",
+    "body": "if (typeof valor === 'string') return limparTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { if (CHAVE_DESCARTADA.test(chave)) continue; if (CHAVE_SECRETA.test(chave)) saida[chave] = '[oculto]'; …"
+   },
+   {
     "file": "src/lib/sequenceGame.ts",
     "name": "validateOrder",
     "params": "steps: ReadonlyArray<SequenceStep>, order: ReadonlyArray<string>,",
@@ -99491,6 +99546,10 @@
    {
     "file": "src/lib/semanaLiga.ts",
     "line": "return new Date(inicio.getTime() + 7 * 24 * 60 * 60 * 1000);"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "line": "export const JANELA_DO_TETO_MS = 60 * 60 * 1000;"
    },
    {
     "file": "src/pages/AdminTelemetria.tsx",
@@ -120629,6 +120688,114 @@
     "name": "tier mais alto compara com o melhor ciclo do histórico"
    },
    {
+    "file": "src/test/sentryItens.test.ts",
+    "name": "itens obrigatórios de privacidade do Sentry"
+   },
+   {
+    "file": "src/test/sentryItens.test.ts",
+    "name": "1: código de link público sai de url, trilha, transação, span e texto livre"
+   },
+   {
+    "file": "src/test/sentryItens.test.ts",
+    "name": "2 e 3: spans sem user.* além do id e sem rótulo; clique sem rótulo"
+   },
+   {
+    "file": "src/test/sentryItens.test.ts",
+    "name": "5 e 6: linha do Postgres, arquivo do Storage, Referer e query não saem"
+   },
+   {
+    "file": "src/test/sentryItens.test.ts",
+    "name": "4 e 7: __serialized__ só com code e message e campo secreto oculto"
+   },
+   {
+    "file": "src/test/sentryItens.test.ts",
+    "name": "8: o teto por aba vale também para captureMessage"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "mascararTexto"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "troca e-mail, CPF, telefone e token por marcadores"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "esconde o valor da chave em erro do Postgres, qualquer que seja a coluna"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "bateria de cenários: dado de pessoa nunca passa"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "600 CPFs em 3 formatos e 4 frases"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "telefones de todos os DDDs em 7 formatos"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "120 e-mails com nomes, pontos, sinais e domínios variados"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "vários dados na mesma frase"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "bateria de cenários: texto técnico fica intacto"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "${intactos.length} frases sem dado de pessoa não mudam"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "mascararValor"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "percorre objetos e listas"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "corta o que está fundo demais em vez de deixar sair sem máscara"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "não entra em laço com referência circular"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "limparSpan"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "tira a query do nome e dos atributos de endereço e descarta os de query"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "criarTetoPorSessao"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "laço de erro: 1.000 vezes o mesmo erro, saem 2"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "tempestade de erros diferentes: 1.000 na mesma hora, saem 20"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "aba aberta o dia inteiro: a janela zera e erro novo volta a sair, erro repetido não"
+   },
+   {
+    "file": "src/test/sentryMascara.test.ts",
+    "name": "pior caso de um dia: 24 horas de erros sempre diferentes ficam em 480"
+   },
+   {
     "file": "src/test/sentryNomeDeRota186.test.ts",
     "name": "etapa 186 - nome de transacao por padrao de rota"
    },
@@ -120714,7 +120881,7 @@
    },
    {
     "file": "src/test/sentryTokenReset.test.ts",
-    "name": "limpa o Referer, que tambem carrega a url inteira"
+    "name": "remove o Referer, que tambem carrega a url inteira"
    },
    {
     "file": "src/test/sentryTokenReset.test.ts",
@@ -120742,11 +120909,19 @@
    },
    {
     "file": "src/test/sentryTokenReset.test.ts",
-    "name": "deny de query param"
+    "name": "coleta automática e máscara"
    },
    {
     "file": "src/test/sentryTokenReset.test.ts",
-    "name": "lista os nomes secretos alem dos padroes herdados"
+    "name": "não coleta query nenhuma nem grava a tela"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "mascara e-mail e CPF na mensagem, exceção, extra e tags e reduz o usuário ao id"
+   },
+   {
+    "file": "src/test/sentryTokenReset.test.ts",
+    "name": "descarta a trilha de console e o rótulo com nome na trilha de clique"
    },
    {
     "file": "src/test/sequenceGame.simulation.test.ts",
@@ -162962,7 +163137,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 256,
+   "lines": 255,
    "exports": [
     "default defineConfig"
    ],
@@ -165034,7 +165209,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 174,
+   "lines": 204,
    "env": [
     "MODE",
     "VITE_APP_VERSION",
@@ -165046,9 +165221,6 @@
      "name": "CHAVE",
      "value": "\"tg:chunk-reload\""
     }
-   ],
-   "rule_comments": [
-    "- Em dev/preview: sem replays de sessão contínua (apenas em erro), traces amostrados."
    ]
   },
   "src/vite-env.d.ts": {
@@ -179891,11 +180063,11 @@
   },
   "src/lib/destinoSentryDeEventos.ts": {
    "path": "src/lib/destinoSentryDeEventos.ts",
-   "lines": 27,
+   "lines": 24,
    "exports": [
     "function ligarDestinoSentry"
    ],
-   "doc": "Liga os eventos de UX ao Sentry (etapas 183/185/193). Sem DSN configurado o `addBreadcrumb`/`captureMessage` do SDK ja sao no-op, entao nao ha custo."
+   "doc": "Liga os eventos de UX ao Sentry (etapas 183/185/193). Sem DSN configurado o `addBreadcrumb`/`metrics` do SDK ja sao no-op, entao nao ha custo."
   },
   "src/lib/deviceFingerprint.ts": {
    "path": "src/lib/deviceFingerprint.ts",
@@ -182657,16 +182829,65 @@
   },
   "src/lib/sentryPrivacidade.ts": {
    "path": "src/lib/sentryPrivacidade.ts",
-   "lines": 45,
+   "lines": 210,
    "exports": [
     "function urlSemSegredo",
-    "const PARAMETROS_SECRETOS"
+    "const PARAMETROS_SECRETOS",
+    "function mascararTexto",
+    "function mascararValor",
+    "function limparTexto",
+    "function limparSpan",
+    "const TETO_EVENTOS_POR_JANELA",
+    "const TETO_REPETICAO_POR_ABA",
+    "const JANELA_DO_TETO_MS",
+    "function criarTetoPorSessao"
    ],
    "enums": [
     {
      "name": "PARAMETROS_SECRETOS",
      "values": "\"token\", \"access_token\", \"refresh_token\", \"id_token\", \"code\", \"email\", \"password\","
     }
+   ],
+   "params": [
+    {
+     "name": "PROFUNDIDADE_MAXIMA",
+     "value": "6"
+    },
+    {
+     "name": "TETO_EVENTOS_POR_JANELA",
+     "value": "20"
+    },
+    {
+     "name": "TETO_REPETICAO_POR_ABA",
+     "value": "2"
+    },
+    {
+     "name": "JANELA_DO_TETO_MS",
+     "value": "60"
+    },
+    {
+     "name": "MAXIMO_DE_ASSINATURAS",
+     "value": "500"
+    }
+   ],
+   "rule_comments": [
+    "(organização `promobrindes`, dados na Europa). Regra da casa: nenhuma",
+    "* Limite conhecido: a máscara reconhece FORMATO (e-mail, CPF, telefone, token,",
+    "não é reconhecido — por isso mensagem de erro não deve carregar nome.",
+    "sistemas e não tem limite de taxa por projeto (isso é do plano Business).",
+    "* - O MESMO erro sai no máximo `tetoRepeticao` vezes enquanto a aba estiver",
+    "- Erros DIFERENTES saem no máximo `tetoTotal` vezes por janela; a janela zera",
+    "* Limite de assinaturas lembradas; acima disso a aba para de enviar. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "mascararValor",
+     "params": "valor: unknown, profundidade = 0",
+     "body": "if (typeof valor === 'string') return limparTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { if (CHAVE_DESCARTADA.test(chave)) continue; if (CHAVE_SECRETA.test(chave)) saida[chave] = '[oculto]'; …"
+    }
+   ],
+   "temporal": [
+    "export const JANELA_DO_TETO_MS = 60 * 60 * 1000;"
    ]
   },
   "src/lib/sequenceGame.ts": {
@@ -204980,6 +205201,47 @@
     "tier mais alto compara com o melhor ciclo do histórico"
    ]
   },
+  "src/test/sentryItens.test.ts": {
+   "path": "src/test/sentryItens.test.ts",
+   "lines": 133,
+   "is_test": true,
+   "tests": [
+    "itens obrigatórios de privacidade do Sentry",
+    "1: código de link público sai de url, trilha, transação, span e texto livre",
+    "2 e 3: spans sem user.* além do id e sem rótulo; clique sem rótulo",
+    "5 e 6: linha do Postgres, arquivo do Storage, Referer e query não saem",
+    "4 e 7: __serialized__ só com code e message e campo secreto oculto",
+    "8: o teto por aba vale também para captureMessage"
+   ]
+  },
+  "src/test/sentryMascara.test.ts": {
+   "path": "src/test/sentryMascara.test.ts",
+   "lines": 222,
+   "is_test": true,
+   "tests": [
+    "mascararTexto",
+    "troca e-mail, CPF, telefone e token por marcadores",
+    "esconde o valor da chave em erro do Postgres, qualquer que seja a coluna",
+    "bateria de cenários: dado de pessoa nunca passa",
+    "600 CPFs em 3 formatos e 4 frases",
+    "telefones de todos os DDDs em 7 formatos",
+    "120 e-mails com nomes, pontos, sinais e domínios variados",
+    "vários dados na mesma frase",
+    "bateria de cenários: texto técnico fica intacto",
+    "${intactos.length} frases sem dado de pessoa não mudam",
+    "mascararValor",
+    "percorre objetos e listas",
+    "corta o que está fundo demais em vez de deixar sair sem máscara",
+    "não entra em laço com referência circular",
+    "limparSpan",
+    "tira a query do nome e dos atributos de endereço e descarta os de query",
+    "criarTetoPorSessao",
+    "laço de erro: 1.000 vezes o mesmo erro, saem 2",
+    "tempestade de erros diferentes: 1.000 na mesma hora, saem 20",
+    "aba aberta o dia inteiro: a janela zera e erro novo volta a sair, erro repetido não",
+    "pior caso de um dia: 24 horas de erros sempre diferentes ficam em 480"
+   ]
+  },
   "src/test/sentryNomeDeRota186.test.ts": {
    "path": "src/test/sentryNomeDeRota186.test.ts",
    "lines": 46,
@@ -205033,7 +205295,7 @@
   },
   "src/test/sentryTokenReset.test.ts": {
    "path": "src/test/sentryTokenReset.test.ts",
-   "lines": 147,
+   "lines": 171,
    "is_test": true,
    "tests": [
     "urlSemSegredo",
@@ -205044,15 +205306,17 @@
     "beforeSend do Sentry",
     "manda o evento do /reset-password sem o token na url",
     "limpa o access_token do hash do callback de autenticacao",
-    "limpa o Referer, que tambem carrega a url inteira",
+    "remove o Referer, que tambem carrega a url inteira",
     "continua descartando erro de extensao do navegador",
     "nao quebra em evento sem request",
     "beforeBreadcrumb do Sentry",
     "limpa de/para do breadcrumb de navegacao",
     "limpa a url do breadcrumb de fetch",
     "nao quebra em breadcrumb sem data",
-    "deny de query param",
-    "lista os nomes secretos alem dos padroes herdados"
+    "coleta automática e máscara",
+    "não coleta query nenhuma nem grava a tela",
+    "mascara e-mail e CPF na mensagem, exceção, extra e tags e reduz o usuário ao id",
+    "descarta a trilha de console e o rótulo com nome na trilha de clique"
    ]
   },
   "src/test/sequenceGame.simulation.test.ts": {
@@ -215655,10 +215919,25 @@
   }
  },
  "git": {
-  "sha": "01a9389ab466594a976fb6c6b11785c0633532ed",
+  "sha": "eee2886305b88567c0740ed7dc3e91ffbbcfd6ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "eee2886",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(sentry): impede que dado de pessoa saia para o Sentry (#1081)",
+    "files": [
+     "src/lib/destinoSentryDeEventos.ts",
+     "src/lib/sentryPrivacidade.ts",
+     "src/main.tsx",
+     "src/test/sentryItens.test.ts",
+     "src/test/sentryMascara.test.ts",
+     "src/test/sentryTokenReset.test.ts",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "01a9389",
     "date": "2026-12-25",
@@ -216059,40 +216338,6 @@
      "src/pages/Shop.tsx",
      "src/test/larguraModal90.test.tsx"
     ]
-   },
-   {
-    "sha": "f27d363",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "refactor(design): selo de estado usa a variante do Badge, nao cor na mao (PLANO-150 E086) (#1047)",
-    "files": [
-     "src/components/AttendanceCalendar.tsx",
-     "src/components/CertificationsPanel.tsx",
-     "src/components/FlashSalesBanner.tsx",
-     "src/components/TeamCertificationsPanel.tsx",
-     "src/components/admin/IpWhitelistManager.tsx",
-     "src/components/admin/departments/DepartmentMembersList.tsx",
-     "src/components/admin/positions/TaskExecutionTab.tsx",
-     "src/components/campaigns/CampaignCard.tsx",
-     "src/components/checkins/CheckinCard.tsx",
-     "src/components/manager/AtribuirQuestDialog.tsx",
-     "src/components/onboarding/OnboardingModal.tsx",
-     "src/components/quiz/MagicCardQuiz.tsx",
-     "src/components/quiz/MillionaireQuiz.tsx",
-     "src/components/security/SessionsPanel.tsx",
-     "src/components/tasks/TarefasDoKit.tsx",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/DailyWagerPage.tsx",
-     "src/pages/ErrorBudget.tsx",
-     "src/pages/Leagues.tsx",
-     "src/pages/Mentoria.tsx",
-     "src/pages/MinhasMissoes.tsx",
-     "src/pages/MinhasTarefas.tsx",
-     "src/pages/ReliabilitySLO.tsx",
-     "src/pages/SecurityDigests.tsx",
-     "src/stories/components/Badge.stories.tsx",
-     "src/test/selosEstado86.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -216105,18 +216350,6 @@
     3
    ],
    [
-    "src/pages/Leagues.tsx",
-    3
-   ],
-   [
-    "src/pages/DailyWagerPage.tsx",
-    2
-   ],
-   [
-    "src/components/FlashSalesBanner.tsx",
-    2
-   ],
-   [
     "src/pages/Shop.tsx",
     2
    ],
@@ -216125,19 +216358,11 @@
     2
    ],
    [
+    "src/pages/Leagues.tsx",
+    2
+   ],
+   [
     "src/pages/Goals.tsx",
-    2
-   ],
-   [
-    "src/components/AttendanceCalendar.tsx",
-    2
-   ],
-   [
-    "src/pages/MinhasMissoes.tsx",
-    2
-   ],
-   [
-    "src/pages/MinhasTarefas.tsx",
     2
    ],
    [
@@ -216149,12 +216374,32 @@
     2
    ],
    [
-    "src/components/manager/AtribuirQuestDialog.tsx",
-    2
+    "src/lib/destinoSentryDeEventos.ts",
+    1
    ],
    [
-    "src/components/onboarding/OnboardingModal.tsx",
-    2
+    "src/lib/sentryPrivacidade.ts",
+    1
+   ],
+   [
+    "src/main.tsx",
+    1
+   ],
+   [
+    "src/test/sentryItens.test.ts",
+    1
+   ],
+   [
+    "src/test/sentryMascara.test.ts",
+    1
+   ],
+   [
+    "src/test/sentryTokenReset.test.ts",
+    1
+   ],
+   [
+    "vite.config.ts",
+    1
    ],
    [
     "supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql",
