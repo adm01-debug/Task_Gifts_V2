@@ -109,7 +109,7 @@ export function WeeklyChallengeCard() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
     >
-      <Card variant="ultra" className="overflow-hidden relative border-border bg-black/40 backdrop-blur-3xl shadow-lg rounded-3xl">        {/* Advanced Tactical Overlay */}        <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-[0.03] pointer-events-none" />
+      <Card variant="ultra" className="overflow-hidden relative border-border bg-black/40 backdrop-blur-3xl shadow-lg rounded-3xl">        {/* Textura de fundo */}        <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-[0.03] pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 pointer-events-none" />
         
         {/* Animated Scanning Line */}
@@ -126,13 +126,13 @@ export function WeeklyChallengeCard() {
                 <Swords className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <CardTitle className="text-xs font-semibold uppercase tracking-wider leading-none mb-1">Weekly duel</CardTitle>
-                <p className="text-caption text-muted-foreground font-semibold">Domínio do setor</p>
+                <CardTitle className="text-xs font-semibold uppercase tracking-wider leading-none mb-1">Duelo da semana</CardTitle>
+                <p className="text-caption text-muted-foreground font-semibold">Você contra um colega</p>
               </div>
             </div>
             <Badge variant="outline" className="h-8 px-4 rounded-xl border-border bg-background/60 text-caption font-semibold uppercase tracking-wider text-foreground italic shadow-glow-sm">
               <Clock className="h-3 w-3 mr-2 text-primary" />
-              {daysLeft > 0 ? `${daysLeft}D ${hoursLeft}H REMAINING` : `${hoursLeft}H REMAINING`}
+              {daysLeft > 0 ? `Faltam ${daysLeft} d ${hoursLeft} h` : `Faltam ${hoursLeft} h`}
             </Badge>
           </div>
         </CardHeader>
@@ -169,8 +169,8 @@ export function WeeklyChallengeCard() {
               </div>
               
               <div className="text-center space-y-1">
-                <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground block">OPERATIVE_ID</span>
-                <h4 className="font-semibold text-xs text-foreground truncate max-w-[100px] italic">{myProfile?.display_name?.toUpperCase() || "YOU"}</h4>
+                <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground block">Você</span>
+                <h4 className="font-semibold text-xs text-foreground truncate max-w-[100px] italic">{myProfile?.display_name?.toUpperCase() || "Você"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 border border-primary/30">
                   <div className="w-1 h-1 rounded-full bg-primary animate-pulse" />
                   <span className="text-caption font-semibold text-primary italic">+{myXpGained} XP</span>
@@ -226,8 +226,8 @@ export function WeeklyChallengeCard() {
               </div>
 
               <div className="text-center space-y-1">
-                <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground block">TARGET_ID</span>
-                <h4 className="font-semibold text-xs text-foreground truncate max-w-[100px] italic">{opponentProfile?.display_name?.toUpperCase() || "ENEMY"}</h4>
+                <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground block">Adversário</span>
+                <h4 className="font-semibold text-xs text-foreground truncate max-w-[100px] italic">{opponentProfile?.display_name?.toUpperCase() || "Adversário"}</h4>
                 <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 border border-accent/30">
                   <div className="w-1 h-1 rounded-full bg-accent animate-pulse" />
                   <span className="text-caption font-semibold text-accent italic">+{opponentXpGained} XP</span>
@@ -302,7 +302,7 @@ export function WeeklyChallengeCard() {
         <div className="px-6 py-3 bg-muted/60 border-t border-border flex items-center justify-between relative z-10">
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-glow-primary" />
-            <span className="text-caption font-medium text-muted-foreground">Motor de duelos ativo</span>
+            <span className="text-caption font-medium text-muted-foreground">Duelos em andamento</span>
           </div>
           <div className="flex gap-1">
             {[1, 2, 3, 4, 5].map(i => (

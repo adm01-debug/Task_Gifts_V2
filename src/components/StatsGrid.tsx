@@ -261,9 +261,9 @@ export const StatsGrid = () => {
    const stats: StatCardProps[] = useMemo(() => [
      {
        icon: Zap,
-       label: "Power XP",
+       label: "XP",
        value: formatNumber(profile?.xp) || "0",
-       change: profile?.xp ? `Lvl ${profile.level}` : undefined,
+       change: profile?.xp ? `Nível ${profile.level}` : undefined,
        changeType: "positive" as const,
        color: "success" as const,
        isLoading,
@@ -273,7 +273,7 @@ export const StatsGrid = () => {
      },
      {
        icon: Flame,
-       label: "On fire",
+       label: "Sequência",
        value: `${profile?.streak || 0} dias`,
        change: profile?.best_streak ? `Recorde: ${profile.best_streak}` : undefined,
        changeType: "neutral" as const,
@@ -285,9 +285,9 @@ export const StatsGrid = () => {
      },
      {
        icon: Trophy,
-       label: "Global rank",
+       label: "Posição geral",
        value: rankData?.rank ? `#${rankData.rank}` : "-",
-       change: rankData?.tier || "Recruta",
+       change: rankData?.tier || "Iniciante",
        changeType: "positive" as const,
        color: "warning" as const,
        isLoading,
