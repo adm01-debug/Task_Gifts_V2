@@ -142,7 +142,11 @@ export function AutoChallengesWidget() {
                     "hover:border-primary/30 transition-all cursor-pointer",
                     isExpanded && "border-primary/50 bg-primary/5"
                   )}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isExpanded}
                   onClick={() => setExpandedChallenge(isExpanded ? null : challenge.id)}
+                  onKeyDown={aoPressionarTecla(() => setExpandedChallenge(isExpanded ? null : challenge.id))}
                 >
                   <div className="flex items-center gap-3">
                     <motion.span

@@ -135,7 +135,12 @@ export function WeeklyGoalsTracker({
                     ? "bg-success/10 border-success/40" 
                     : "bg-card border-border hover:border-primary/30"
                 )}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isExpanded}
+                aria-label={`Meta: ${goal.title}`}
                 onClick={() => setExpandedGoal(isExpanded ? null : goal.id)}
+                onKeyDown={aoPressionarTecla(() => setExpandedGoal(isExpanded ? null : goal.id))}
               >
                 <div className="flex items-center gap-3">
                   {/* Icon */}

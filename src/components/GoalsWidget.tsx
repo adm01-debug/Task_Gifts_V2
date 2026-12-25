@@ -230,7 +230,12 @@ export function GoalsWidget() {
                 key={goal.id}
                 layout
                 className="p-3 rounded-lg border bg-card hover:bg-muted/50 transition-colors cursor-pointer"
+                role="button"
+                tabIndex={0}
+                aria-expanded={isExpanded}
+                aria-label={`Meta: ${goal.title}`}
                 onClick={() => setExpandedGoalId(isExpanded ? null : goal.id)}
+                onKeyDown={aoPressionarTecla(() => setExpandedGoalId(isExpanded ? null : goal.id))}
               >
                 <div className="flex items-start gap-3">
                   <div className={`w-2 h-2 rounded-full mt-2 ${priorityConfig.color}`} />

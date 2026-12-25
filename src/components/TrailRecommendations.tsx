@@ -256,7 +256,11 @@ export function TrailRecommendations() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1 }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Abrir trilha: ${rec.title}`}
                   onClick={() => navigate(`/trails/${rec.trailId}`)}
+                  onKeyDown={aoPressionarTecla(() => navigate(`/trails/${rec.trailId}`))}
                   className="p-3 rounded-lg border hover:bg-muted/50 cursor-pointer transition-colors group"
                 >
                   <div className="flex items-start justify-between gap-3">

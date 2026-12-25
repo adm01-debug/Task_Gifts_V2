@@ -58,7 +58,11 @@ function MagicCard({
         className="relative w-full aspect-[3/4] cursor-pointer preserve-3d"
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={{ duration: 0.6, type: "spring", stiffness: 100 }}
+        role="button"
+        tabIndex={0}
+        aria-label={isFlipped ? "Carta virada" : "Virar carta"}
         onClick={() => !isFlipped && onFlip()}
+        onKeyDown={aoPressionarTecla(() => { if (!isFlipped) onFlip(); })}
         style={{ transformStyle: "preserve-3d" }}
       >
         {/* Back of card (shown initially) */}

@@ -33,7 +33,14 @@ interface CheckinCardProps {
 export function CheckinCard({ checkin, onSelect, onPrepare, isPreparationLoading }: CheckinCardProps) {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onSelect(checkin)}>
+      <Card
+        className="hover:shadow-lg transition-shadow cursor-pointer"
+        role="button"
+        tabIndex={0}
+        aria-label={`Abrir check-in de ${checkin.employee?.display_name ?? "colaborador"}`}
+        onClick={() => onSelect(checkin)}
+        onKeyDown={aoPressionarTecla(() => onSelect(checkin))}
+      >
         <CardHeader className="pb-2">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">

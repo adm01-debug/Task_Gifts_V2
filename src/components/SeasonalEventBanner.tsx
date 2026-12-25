@@ -34,7 +34,11 @@ export function SeasonalEventBanner() {
      >
        <Card
          className="overflow-hidden cursor-pointer group relative border border-border shadow-sm bg-card rounded-lg"
+         role="button"
+         tabIndex={0}
+         aria-label={`Abrir evento: ${event.title ?? event.name ?? "evento da temporada"}`}
          onClick={() => navigate(`/eventos/${event.id}`)}
+         onKeyDown={aoPressionarTecla(() => navigate(`/eventos/${event.id}`))}
        >
          {/* Matiz do evento: 15% basta para nao competir com o texto */}
          <div
