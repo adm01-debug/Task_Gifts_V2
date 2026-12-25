@@ -154,6 +154,8 @@ export function useSalesCampaign(id: string | undefined) {
     participants: participants.data ?? [],
     myParticipation: myParticipation.data,
     isLoading: campaign.isLoading,
+    isError: campaign.isError,
+    refetch: campaign.refetch,
     accept: acceptMut.mutate,
     isAccepting: acceptMut.isPending,
     decline: declineMut.mutate,
