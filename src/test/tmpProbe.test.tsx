@@ -14,6 +14,7 @@ vi.mock("@/components/accessibility/AccessibilityProvider", () => ({
   AccessibilityProvider: ({ children }: any) => <div>{children}</div>,
 }));
 vi.mock("../hooks/useMemoryGame", () => ({
+  __esModule: true,
   useAdminMemoryDecks: () => ({ data: [], isLoading: false }),
   useMemoryPairs: () => ({ data: [], isLoading: false }),
   useSaveMemoryDeck: () => ({ mutateAsync: vi.fn(), isPending: false }),
