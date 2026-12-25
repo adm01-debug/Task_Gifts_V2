@@ -166,18 +166,6 @@ export default function PersonalStats() {
      <div className="flex-1 overflow-auto p-4 md:p-8 space-y-6">
        <SEOHead {...seoData} />
        
-       {/* Header - Desktop only */}
-       {!isMobile && (
-         <div className="flex items-center gap-3 mb-6">
-           <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary/60">
-             <TrendingUp className="h-6 w-6 text-primary-foreground" />
-           </div>
-           <div>
-             <h2 className="text-2xl font-bold">Estatísticas pessoais</h2>
-             <p className="text-sm text-muted-foreground">Acompanhe sua evolução ao longo do tempo</p>
-           </div>
-         </div>
-       )}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {stats.map((stat, index) => (
             <motion.div key={stat.label} className="min-w-0" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }}>
