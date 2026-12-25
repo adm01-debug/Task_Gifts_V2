@@ -5,6 +5,7 @@ import { Sparkles, Trophy, Gamepad2, X, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { MagicCardQuiz, QuizQuestion } from "@/components/quiz/MagicCardQuiz";
 import { MillionaireQuiz, MillionaireQuestion } from "@/components/quiz/MillionaireQuiz";
 import { QuizDailyRanking } from "@/components/quiz/QuizDailyRanking";
@@ -75,8 +76,8 @@ export default function DailyQuiz() {
   };
 
   // Fetch questions from database
-  const { data: magicDbQuestions, isLoading: loadingMagic } = useQuizPlaySet('magic_cards', 10);
-  const { data: millionaireDbQuestions, isLoading: loadingMillionaire } = useQuizPlaySet('millionaire', 15);
+  const { data: magicDbQuestions, isLoading: loadingMagic, isError: erroMagic, refetch: refetchMagic } = useQuizPlaySet('magic_cards', 10);
+  const { data: millionaireDbQuestions, isLoading: loadingMillionaire, isError: erroMillionaire, refetch: refetchMillionaire } = useQuizPlaySet('millionaire', 15);
 
   // Transform and shuffle questions
   const magicQuestions = useMemo(() => {
@@ -118,6 +119,8 @@ export default function DailyQuiz() {
   };
 
   const isLoading = loadingMagic || loadingMillionaire;
+  const isError = erroMagic || erroMillionaire;
+  const refetch = () => Promise.all([refetchMagic(), refetchMillionaire()]);
   const hasMagicQuestions = magicQuestions.length >= 3;
   const hasMillionaireQuestions = millionaireQuestions.length >= 5;
 
@@ -170,6 +173,13 @@ export default function DailyQuiz() {
               ))}
             </Card>
           </div>
+        ) : isError ? (
+          <ErrorState
+            compact
+            title="Não foi possível carregar as perguntas do quiz"
+            description="Verifique a conexão e tente de novo."
+            onRetry={() => void refetch()}
+          />
         ) : !activeQuiz ? (
           /* Quiz Selection + Ranking */
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
