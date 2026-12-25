@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a93cb41e5e1f3bac28425c2dfc1325aa9b454b7",
+  "commit": "fd000cee3319c43f0c095da86bf2121254c3339a",
   "branch": "main",
-  "data_commit": "2026-12-25T17:38:56-03:00",
+  "data_commit": "2026-12-25T18:04:25-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fd000ce",
+    "data": "2026-12-25",
+    "assunto": "fix: telas que escondiam o cabecalho voltam a mostrar o titulo no computador (etapa 126) (#1090)"
+   },
    {
     "sha": "3a93cb4",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "c11b282",
     "data": "2026-12-24",
     "assunto": "fix(design): numeros e enfeites da coluna direita da home ficam menores (#1066)"
-   },
-   {
-    "sha": "06ed747",
-    "data": "2026-12-24",
-    "assunto": "fix(design): pergunta do dia ganha prioridade e o botao diz o que falta (#1065)"
    }
   ],
-  "arquivos_mudados_7d": 434,
+  "arquivos_mudados_7d": 437,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 153
+    "mudancas": 150
    },
    {
     "pasta": "src/components/admin",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2479,
-  "arquivos_codigo": 1888,
-  "linhas_codigo": 330873,
+  "arquivos_total": 2480,
+  "arquivos_codigo": 1889,
+  "linhas_codigo": 330894,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 675,
+  "testes": 676,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29436
+   "linhas": 29421
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 645,
-   "linhas": 78070
+   "arquivos": 646,
+   "linhas": 78106
   },
   "src/types": {
    "arquivos": 2,

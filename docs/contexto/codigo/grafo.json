@@ -137,12 +137,12 @@
    "importado_por": 30
   },
   {
-   "arquivo": "src/components/navigation/BackLink.tsx",
-   "importado_por": 28
+   "arquivo": "src/hooks/use-mobile.tsx",
+   "importado_por": 29
   },
   {
-   "arquivo": "src/hooks/use-mobile.tsx",
-   "importado_por": 28
+   "arquivo": "src/components/navigation/BackLink.tsx",
+   "importado_por": 27
   },
   {
    "arquivo": "supabase/functions/_shared/contracts/common.ts",

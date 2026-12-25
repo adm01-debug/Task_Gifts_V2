@@ -706,7 +706,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/FloatingActionButton.tsx",
@@ -733,6 +733,7 @@
     "src/pages/Nr1Risks.tsx",
     "src/pages/OpinionChannel.tsx",
     "src/pages/PersonalStats.tsx",
+    "src/pages/Profile.tsx",
     "src/pages/Surveys.tsx"
    ],
    "coberto_por_testes": 2

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 675,
+ "total": 676,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 663
+  "unit": 664
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 648
+   "arquivos": 649
   },
   {
    "padrao": "outro",
@@ -1119,6 +1119,13 @@
     "src/components/search/destinosDaBusca.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/cabecalhoDesktop126.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/test/cabecalhoMobile.test.ts",

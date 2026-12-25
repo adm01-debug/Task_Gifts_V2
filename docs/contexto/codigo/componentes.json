@@ -4366,7 +4366,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 26,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -8558,7 +8558,7 @@
     "ClimateSurveyAdmin"
    ],
    "export_default": "ClimateSurveyAdmin",
-   "linhas": 257,
+   "linhas": 252,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9282,7 +9282,7 @@
     "PersonalStats"
    ],
    "export_default": "PersonalStats",
-   "linhas": 236,
+   "linhas": 224,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9359,13 +9359,14 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 330,
+   "linhas": 332,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
     "useAvatarConfig",
     "useBreadcrumbLabel",
     "useCurrentProfile",
+    "useIsMobile",
     "useSEO",
     "useScrollHeader",
     "useUpdateProfile",

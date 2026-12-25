@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3a93cb41e5e1f3bac28425c2dfc1325aa9b454b7",
+  "sha": "fd000cee3319c43f0c095da86bf2121254c3339a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-25 20:50 UTC",
-  "files_total": 2494,
-  "code_files": 2334,
-  "code_lines": 392787
+  "generated_at": "2026-12-25 21:18 UTC",
+  "files_total": 2495,
+  "code_files": 2335,
+  "code_lines": 392808
  },
  "version": "1.3.2",
- "facts_hash": "1c42be6f0f3ab865",
+ "facts_hash": "e9c7809cdf552b4c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 969,
+   ".ts": 970,
    ".tsx": 889,
    ".sql": 440,
    ".mjs": 28,
@@ -62880,7 +62880,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29436,
+   "lines": 29421,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63457,8 +63457,8 @@
   },
   {
    "module": "src/test",
-   "files": 645,
-   "lines": 78070,
+   "files": 646,
+   "lines": 78106,
    "tables": [
     "enps_responses",
     "kudos",
@@ -104956,6 +104956,22 @@
    {
     "file": "src/test/buscaTelasAcoes173.test.tsx",
     "name": "buscar "
+   },
+   {
+    "file": "src/test/cabecalhoDesktop126.test.ts",
+    "name": "etapa 126 - titulo da pagina no computador"
+   },
+   {
+    "file": "src/test/cabecalhoDesktop126.test.ts",
+    "name": "%s esconde o cabecalho so no celular"
+   },
+   {
+    "file": "src/test/cabecalhoDesktop126.test.ts",
+    "name": "PersonalStats nao repete o titulo dentro do conteudo"
+   },
+   {
+    "file": "src/test/cabecalhoDesktop126.test.ts",
+    "name": "ClimateSurveyAdmin tem um Voltar so, com destino de clima"
    },
    {
     "file": "src/test/cabecalhoMobile.test.ts",
@@ -184790,7 +184806,7 @@
   },
   "src/pages/ClimateSurveyAdmin.tsx": {
    "path": "src/pages/ClimateSurveyAdmin.tsx",
-   "lines": 257,
+   "lines": 252,
    "exports": [
     "function ClimateSurveyAdmin"
    ],
@@ -185744,7 +185760,7 @@
   },
   "src/pages/PersonalStats.tsx": {
    "path": "src/pages/PersonalStats.tsx",
-   "lines": 236,
+   "lines": 224,
    "exports": [
     "function PersonalStats"
    ],
@@ -185902,7 +185918,7 @@
   },
   "src/pages/Profile.tsx": {
    "path": "src/pages/Profile.tsx",
-   "lines": 330,
+   "lines": 332,
    "exports": [
     "default Profile"
    ],
@@ -197800,6 +197816,17 @@
     "admin ve telas /admin e acoes de admin",
     "buscar ",
     "buscar "
+   ]
+  },
+  "src/test/cabecalhoDesktop126.test.ts": {
+   "path": "src/test/cabecalhoDesktop126.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "etapa 126 - titulo da pagina no computador",
+    "%s esconde o cabecalho so no celular",
+    "PersonalStats nao repete o titulo dentro do conteudo",
+    "ClimateSurveyAdmin tem um Voltar so, com destino de clima"
    ]
   },
   "src/test/cabecalhoMobile.test.ts": {
@@ -216104,10 +216131,30 @@
   }
  },
  "git": {
-  "sha": "3a93cb41e5e1f3bac28425c2dfc1325aa9b454b7",
+  "sha": "fd000cee3319c43f0c095da86bf2121254c3339a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "fd000ce",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix: telas que escondiam o cabecalho voltam a mostrar o titulo no computador (etapa 126) (#1090)",
+    "files": [
+     "src/pages/ActionPlans.tsx",
+     "src/pages/Attendance.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/ClimateDiagnostics.tsx",
+     "src/pages/ClimateSurveyAdmin.tsx",
+     "src/pages/ClimateSurveys.tsx",
+     "src/pages/ContinuousEngagement.tsx",
+     "src/pages/Nr1Risks.tsx",
+     "src/pages/OpinionChannel.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/pages/Profile.tsx",
+     "src/test/cabecalhoDesktop126.test.ts"
+    ]
+   },
    {
     "sha": "3a93cb4",
     "date": "2026-12-25",
@@ -216479,25 +216526,32 @@
      "src/pages/TrailDetail.tsx",
      "src/test/trilhaDetalhe99.test.ts"
     ]
-   },
-   {
-    "sha": "1058c86",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): trilhas sobem para o comeco da pagina (#1060)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/components/TrailDependencyTree.tsx",
-     "src/components/trails/TrailStatsCards.tsx",
-     "src/pages/LearningTrails.tsx",
-     "src/test/trilhasPrimeiraTela98.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    ".impeccable/hook.cache.json",
-    3
+    "src/pages/ActionPlans.tsx",
+    2
+   ],
+   [
+    "src/pages/Attendance.tsx",
+    2
+   ],
+   [
+    "src/pages/ClimateDiagnostics.tsx",
+    2
+   ],
+   [
+    "src/pages/Nr1Risks.tsx",
+    2
+   ],
+   [
+    "src/pages/OpinionChannel.tsx",
+    2
+   ],
+   [
+    "src/pages/PersonalStats.tsx",
+    2
    ],
    [
     "src/hooks/useSalesCampaigns.ts",
@@ -216532,10 +216586,6 @@
     2
    ],
    [
-    "src/pages/LearningTrails.tsx",
-    2
-   ],
-   [
     "src/pages/SocialFeed.tsx",
     2
    ],
@@ -216548,31 +216598,15 @@
     2
    ],
    [
+    ".impeccable/hook.cache.json",
+    2
+   ],
+   [
     "src/test/cabecalhoMobile.test.ts",
     2
    ],
    [
-    "src/components/manager/QuestsList.tsx",
-    1
-   ],
-   [
-    "src/hooks/useAvatar.ts",
-    1
-   ],
-   [
-    "src/hooks/useDevelopmentPlans.ts",
-    1
-   ],
-   [
-    "src/hooks/useENPS.ts",
-    1
-   ],
-   [
-    "src/hooks/useMentorship.ts",
-    1
-   ],
-   [
-    "src/hooks/useMissions.ts",
+    "src/pages/Checkins.tsx",
     1
    ]
   ]
