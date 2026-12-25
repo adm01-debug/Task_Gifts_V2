@@ -73,11 +73,18 @@ export default function OpinionChannel() {
           onRetry={() => void mine.refetch()}
         />
       )}
-      {!mine.isError && (mine.isLoading ? (
+      {mine.isLoading ? (
         <div className="space-y-3">
           <Skeleton className="h-32 w-full" />
           <Skeleton className="h-32 w-full" />
         </div>
+      ) : mine.isError ? (
+        <ErrorState
+          compact
+          title="Não foi possível carregar as suas manifestações"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void mine.refetch()}
+        />
       ) : (mine.data ?? []).length === 0 ? (
         <p className="text-sm text-muted-foreground">
           Você ainda não registrou manifestações. O que for enviado aparece aqui com a situação da
@@ -149,7 +156,7 @@ export default function OpinionChannel() {
             />
           ))}
         </div>
-      ))}
+      )}
     </div>
   );
 
