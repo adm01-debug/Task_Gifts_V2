@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Gavel } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -11,7 +12,7 @@ import type { Auction, AuctionBid } from "@/services/auctionService";
 
 export default function AuctionsPage() {
   const { user } = useAuth();
-  const { data: auctions, isLoading } = useAuctions();
+  const { data: auctions, isLoading, isError, refetch } = useAuctions();
   const { data: myBids } = useMyAuctionBids();
 
   const [selected, setSelected] = useState<Auction | null>(null);
@@ -49,6 +50,13 @@ export default function AuctionsPage() {
                 <Skeleton key={`auction-skeleton-${index}`} className="h-56 rounded-xl" />
               ))}
             </div>
+        ) : isError ? (
+            <ErrorState
+              compact
+              title="Não foi possível carregar os leilões"
+              description="Verifique a conexão e tente de novo."
+              onRetry={() => void refetch()}
+            />
           ) : (auctions ?? []).length === 0 ? (
             <div className="rounded-xl border border-dashed border-border/60 p-10 text-center">
               <p className="text-sm text-muted-foreground">
