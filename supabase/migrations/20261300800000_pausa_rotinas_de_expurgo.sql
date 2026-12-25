@@ -13,7 +13,11 @@ DO $pausa$
 DECLARE
   r record;
 BEGIN
-  IF to_regclass('cron.job') IS NULL THEN
+  -- Sem pg_cron (ensaio do zero no CI, banco local) não há o que pausar.
+  IF to_regclass('cron.job') IS NULL
+     OR NOT EXISTS (SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+                     WHERE n.nspname = 'cron' AND p.proname = 'alter_job')
+     OR NOT EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid = to_regclass('cron.job') AND attname = 'active') THEN
     RETURN;
   END IF;
   FOR r IN
