@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAnnouncements } from "@/hooks/useAnnouncements";
 import { CATEGORY_CONFIG, type Announcement } from "@/services/announcementsService";
@@ -178,18 +179,24 @@ export function AnnouncementsBoard({ compacto = false }: AnnouncementsBoardProps
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
-              <Input
-                placeholder="Título"
-                value={newAnnouncement.title}
-                onChange={(e) => setNewAnnouncement(prev => ({ ...prev, title: e.target.value }))}
-              />
+              <div className="space-y-2">
+                <Label htmlFor="novo-anuncio-titulo">Título *</Label>
+                <Input
+                  id="novo-anuncio-titulo"
+                  placeholder="Ex.: café com o time na sexta"
+                  value={newAnnouncement.title}
+                  onChange={(e) => setNewAnnouncement(prev => ({ ...prev, title: e.target.value }))}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="novo-anuncio-categoria">Categoria *</Label>
               <Select 
                 value={newAnnouncement.category}
                 onValueChange={(value: Announcement['category']) => 
                   setNewAnnouncement(prev => ({ ...prev, category: value }))
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="novo-anuncio-categoria">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -200,12 +207,17 @@ export function AnnouncementsBoard({ compacto = false }: AnnouncementsBoardProps
                   ))}
                 </SelectContent>
               </Select>
-              <Textarea
-                placeholder="Conteúdo do anúncio..."
-                value={newAnnouncement.content}
-                onChange={(e) => setNewAnnouncement(prev => ({ ...prev, content: e.target.value }))}
-                rows={4}
-              />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="novo-anuncio-conteudo">Conteúdo do anúncio *</Label>
+                <Textarea
+                  id="novo-anuncio-conteudo"
+                  placeholder="Escreva a mensagem que o time vai ver"
+                  value={newAnnouncement.content}
+                  onChange={(e) => setNewAnnouncement(prev => ({ ...prev, content: e.target.value }))}
+                  rows={4}
+                />
+              </div>
               <Button 
                 onClick={handleCreate} 
                 disabled={isCreating || !newAnnouncement.title || !newAnnouncement.content}

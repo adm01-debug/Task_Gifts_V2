@@ -471,7 +471,7 @@ export default function Mentoria() {
                         {pairs.length > 1 && (
                           <Select value={activePair.id} onValueChange={setSelectedPairId}>
                             <SelectTrigger className="ml-auto w-[220px]">
-                              <SelectValue placeholder="Trocar dupla" />
+                              <SelectValue placeholder="Escolha a nova dupla" />
                             </SelectTrigger>
                             <SelectContent>
                               {pairs.map((pair) => (
@@ -686,6 +686,7 @@ function FindPeopleTab() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               className="pl-9"
+              aria-label="Buscar por nome"
               placeholder="Buscar por nome"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
@@ -740,6 +741,7 @@ function FindPeopleTab() {
           </AlertDialogHeader>
 
           <Textarea
+            aria-label="Mensagem"
             placeholder="Mensagem (opcional)"
             value={message}
             onChange={(event) => setMessage(event.target.value)}
@@ -897,6 +899,7 @@ function AdminMissionsTab() {
                 id="mission-title"
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
+                aria-label="Novo objetivo"
                 placeholder="Ex.: Revisar o plano de desenvolvimento"
               />
             </div>

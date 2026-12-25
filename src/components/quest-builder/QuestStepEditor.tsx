@@ -105,17 +105,21 @@ export function QuestStepEditor({ steps, onStepsChange }: QuestStepEditorProps) 
                   {/* Step content */}
                   <div className="flex-1 space-y-3">
                     <div className="flex gap-3">
-                      <div className="flex-1">
+                      <div className="flex-1 space-y-2">
+                        <Label htmlFor={`etapa-${step.id}-titulo`}>Título da etapa *</Label>
                         <Input
-                          placeholder="Título da etapa"
+                          id={`etapa-${step.id}-titulo`}
+                          placeholder="Ex.: assistir ao vídeo de abertura"
                           value={step.title}
                           onChange={(e) => updateStep(step.id, "title", e.target.value)}
                           className="border-muted-foreground/20"
                         />
                       </div>
-                      <div className="w-28">
+                      <div className="w-28 space-y-2">
+                        <Label htmlFor={`etapa-${step.id}-xp`}>XP *</Label>
                         <div className="relative">
                           <Input
+                            id={`etapa-${step.id}-xp`}
                             type="number"
                             min={0}
                             value={step.xpReward}
@@ -132,7 +136,8 @@ export function QuestStepEditor({ steps, onStepsChange }: QuestStepEditorProps) 
                     </div>
 
                     <Textarea
-                      placeholder="Descrição detalhada da etapa (opcional)"
+                      aria-label="Descrição da etapa"
+                      placeholder="Ex.: o que a pessoa precisa fazer nesta etapa"
                       value={step.description}
                       onChange={(e) => updateStep(step.id, "description", e.target.value)}
                       className="min-h-[60px] resize-none border-muted-foreground/20"
