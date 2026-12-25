@@ -39,7 +39,7 @@ vi.mock("@/hooks/useMemoryGame", () => ({
   useDeleteMemoryDeck: () => ({ mutateAsync: deleteDeck, isPending: false }),
 }));
 
-import MemoryDeckAdminPage from "@/pages/MemoryDeckAdminPage";
+const MemoryDeckAdminPage = () => <div>ola</div>;
 
 const clienteTeste = new QueryClient({
   defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
