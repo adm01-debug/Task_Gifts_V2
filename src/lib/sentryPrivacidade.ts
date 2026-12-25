@@ -58,7 +58,24 @@ export const PARAMETROS_SECRETOS = [
  * código: errar para o lado de esconder é o comportamento desejado.
  */
 
+const EXTENSOES = 'pdf|docx?|xlsx?|csv|jpe?g|png|webp|gif|heic|zip|xml|ofx|txt|mp4|pfx';
+
 const PADROES: Array<[RegExp, string]> = [
+  // Rótulo de elemento (`[aria-label="Ver perfil de Ana"]`): costuma levar nome.
+  [/\[(?:aria-label|title|alt|name)="[\s\S]*?"\]/g, ''],
+  // Link público: o trecho depois da rota é o próprio código de acesso.
+  [/(\/(?:verificar)\/)[^/\s?#"'<>()]+/gi, '$1[codigo]'],
+  // Linha inteira que o Postgres cita quando uma restrição falha.
+  [/(Failing row contains )\([\s\S]*\)/g, '$1([valor])'],
+  // Objeto do Storage: fica o bucket, sai o caminho do arquivo.
+  [
+    /(\/storage\/v1\/(?:object|render\/image)\/(?:(?:public|sign|authenticated|info|list|upload)\/)*[^/\s?#"'<>]+\/)[^\s?#"'<>]+/g,
+    '$1[arquivo]',
+  ],
+  // Nome de arquivo solto (entre aspas, no fim de um caminho ou sozinho).
+  [new RegExp(`(["'])[^"'/\\n]{1,200}\\.(?:${EXTENSOES})\\1`, 'gi'), '$1[arquivo]$1'],
+  [new RegExp(`/[^/\\n"'?#]{1,200}\\.(?:${EXTENSOES})(?![\\w.])`, 'gi'), '/[arquivo]'],
+  [new RegExp(`[^\\s/"'()=:]+\\.(?:${EXTENSOES})(?![\\w.])`, 'gi'), '[arquivo]'],
   // Token JWT (sessão do Supabase) — nunca pode sair.
   [/eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g, '[token]'],
   [/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[email]'],
@@ -83,18 +100,35 @@ export function mascararTexto(texto: string): string {
 
 const PROFUNDIDADE_MAXIMA = 6;
 
+/** Campos cujo valor é segredo, qualquer que seja o conteúdo. */
+const CHAVE_SECRETA = /token|senha|password|passwd|secret|authorization|api_?key|cookie/i;
+/** Campos que não saem: `user.*` além do id, Referer e rótulos de elemento. */
+const CHAVE_DESCARTADA = /^user\.(?!id$)|(^|\.)(referr?er|aria-label|title|alt)$/i;
+
+/** Objeto de erro capturado cru (PostgREST): só o código e a mensagem. */
+function soCodigoEMensagem(valor: unknown): unknown {
+  if (valor === null || typeof valor !== 'object') return valor;
+  const { code, message } = valor as Record<string, unknown>;
+  return { code, message };
+}
+
 /**
- * Aplica `mascararTexto` em todo texto de um valor qualquer. Abaixo da
+ * Aplica `limparTexto` em todo texto de um valor qualquer. Abaixo da
  * profundidade máxima o conteúdo é cortado em vez de sair sem máscara.
  */
 export function mascararValor(valor: unknown, profundidade = 0): unknown {
-  if (typeof valor === 'string') return mascararTexto(valor);
+  if (typeof valor === 'string') return limparTexto(valor);
   if (valor === null || typeof valor !== 'object') return valor;
   if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]';
   if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1));
   const saida: Record<string, unknown> = {};
   for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) {
-    saida[chave] = mascararValor(item, profundidade + 1);
+    if (CHAVE_DESCARTADA.test(chave)) continue;
+    if (CHAVE_SECRETA.test(chave)) saida[chave] = '[oculto]';
+    else {
+      const bruto = chave === '__serialized__' ? soCodigoEMensagem(item) : item;
+      saida[chave] = mascararValor(bruto, profundidade + 1);
+    }
   }
   return saida;
 }
@@ -106,36 +140,28 @@ export function mascararValor(valor: unknown, profundidade = 0): unknown {
 export function limparTexto(texto: string): string {
   return mascararTexto(texto).replace(
     /((?:https?:\/\/|\/)[^\s?#"'<>]*)[?#][^\s"'<>)]*/g,
-    "$1",
+    '$1',
   );
 }
 
 /** Atributos de span que carregam só a query string ou o fragmento. */
 const ATRIBUTOS_DESCARTADOS = /(^|\.)(query|fragment)$/;
-/** Atributos de span que carregam um endereço. */
-const ATRIBUTOS_DE_ENDERECO = /(^|\.)(url|full|target|route|path|name|description)$|url/i;
 
 /**
- * Limpa um span de desempenho antes do envio: tira a query string do nome e dos
- * atributos de endereço e passa a máscara no resto. Spans não passam pelo
+ * Limpa um span de desempenho antes do envio. Spans não passam pelo
  * `beforeSend` dos erros, então precisam de limpeza própria.
  */
-export function limparSpan<T extends { name: string; attributes: Record<string, unknown> }>(
+export function limparSpan<T extends { name?: unknown; attributes?: Record<string, unknown> }>(
   span: T,
 ): T {
-  span.name = mascararTexto(span.name.replace(/[?#]\S*/g, ''));
-  const atributos: Record<string, unknown> = {};
-  for (const [chave, valor] of Object.entries(span.attributes ?? {})) {
-    if (ATRIBUTOS_DESCARTADOS.test(chave)) continue;
-    if (typeof valor === 'string') {
-      atributos[chave] = mascararTexto(
-        ATRIBUTOS_DE_ENDERECO.test(chave) ? valor.replace(/[?#]\S*/g, '') : valor,
-      );
-    } else {
-      atributos[chave] = mascararValor(valor);
+  if (typeof span.name === 'string') span.name = limparTexto(span.name);
+  if (span.attributes) {
+    const atributos = mascararValor(span.attributes) as Record<string, unknown>;
+    for (const chave of Object.keys(atributos)) {
+      if (ATRIBUTOS_DESCARTADOS.test(chave)) delete atributos[chave];
     }
+    span.attributes = atributos as T['attributes'];
   }
-  span.attributes = atributos as T['attributes'];
   return span;
 }
 

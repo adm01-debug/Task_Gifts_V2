@@ -6,6 +6,7 @@ import {
   criarTetoPorSessao,
   limparSpan,
   limparTexto,
+  mascararTexto,
   mascararValor,
   urlSemSegredo,
 } from "@/lib/sentryPrivacidade";
@@ -101,17 +102,13 @@ if (SENTRY_DSN) {
       // sem isto o token do link de reset viaja junto com o erro.
       if (event.request) {
         const limpa = urlSemSegredo(event.request.url);
-        if (limpa) event.request.url = limpa;
+        if (limpa) event.request.url = mascararTexto(limpa);
         delete event.request.query_string;
         const cabecalhos = event.request.headers;
         if (cabecalhos) {
-          for (const nome of ["Referer", "referer", "Referrer", "referrer"]) {
-            const valor = cabecalhos[nome];
-            if (typeof valor === "string") {
-              const refererLimpo = urlSemSegredo(valor);
-              if (refererLimpo) cabecalhos[nome] = refererLimpo;
-              else delete cabecalhos[nome];
-            }
+          // O Referer carrega a URL da página anterior: não sai.
+          for (const nome of Object.keys(cabecalhos)) {
+            if (/^referr?er$/i.test(nome)) delete cabecalhos[nome];
           }
         }
       }
@@ -134,6 +131,9 @@ if (SENTRY_DSN) {
       if (event.contexts) event.contexts = mascararValor(event.contexts) as typeof event.contexts;
       if (event.tags) event.tags = mascararValor(event.tags) as typeof event.tags;
       if (event.user) event.user = event.user.id === undefined ? {} : { id: event.user.id };
+      if (event.breadcrumbs) {
+        event.breadcrumbs = mascararValor(event.breadcrumbs) as typeof event.breadcrumbs;
+      }
       // Teto por aba: a cota de erros é uma só para todos os sistemas.
       const primeiro = event.exception?.values?.[0];
       const assinatura =
@@ -147,14 +147,9 @@ if (SENTRY_DSN) {
     beforeBreadcrumb(breadcrumb) {
       // O console pode trazer nome de colaborador: essa trilha não sai.
       if (breadcrumb.category === "console") return null;
-      // A trilha de clique descreve o elemento com aria-label/title/alt, que
-      // costumam levar o nome de quem aparece na tela.
+      // `limparTexto` também tira o aria-label/title/alt da trilha de clique.
       if (typeof breadcrumb.message === "string") {
-        breadcrumb.message = limparTexto(
-          breadcrumb.category?.startsWith("ui.")
-            ? breadcrumb.message.replace(/\[(?:aria-label|title|alt|name)="[\s\S]*?"\]/g, "")
-            : breadcrumb.message,
-        );
+        breadcrumb.message = limparTexto(breadcrumb.message);
       }
       const dados = breadcrumb.data;
       if (!dados) return breadcrumb;

@@ -78,14 +78,12 @@ describe("beforeSend do Sentry", () => {
     expect(JSON.stringify(evento)).not.toContain("segredo");
   });
 
-  it("limpa o Referer, que tambem carrega a url inteira", async () => {
+  it("remove o Referer, que tambem carrega a url inteira", async () => {
     const { beforeSend } = await configuracaoSentry();
     const evento = beforeSend({
       request: { url: "https://task-gifts-v2.vercel.app/", headers: { Referer: RESET } },
     }) as { request: { headers: Record<string, string> } };
-    expect(evento.request.headers.Referer).toBe(
-      "https://task-gifts-v2.vercel.app/reset-password",
-    );
+    expect(evento.request.headers).not.toHaveProperty("Referer");
     expect(JSON.stringify(evento)).not.toContain("555555555555");
   });
 
