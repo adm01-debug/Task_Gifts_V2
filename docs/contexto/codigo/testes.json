@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 673,
+ "total": 674,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 661
+  "unit": 662
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 646
+   "arquivos": 647
   },
   {
    "padrao": "outro",
@@ -3605,6 +3605,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/paineisErro124.test.tsx",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "src/pages/ActionPlans.tsx",
+    "src/pages/AuditLogs.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/painelAcessibilidadeAlcancavel.test.tsx",
    "tipo": "unit",
    "linhas": 106,
@@ -6555,10 +6565,11 @@
   "src/lib/warLeadership.ts": 1,
   "src/lib/webVitals.ts": 1,
   "src/main.tsx": 4,
+  "src/pages/ActionPlans.tsx": 1,
   "src/pages/AdminTelemetria.tsx": 1,
   "src/pages/ApiKeysAdmin.tsx": 1,
   "src/pages/Attendance.tsx": 4,
-  "src/pages/AuditLogs.tsx": 1,
+  "src/pages/AuditLogs.tsx": 2,
   "src/pages/Auth.tsx": 3,
   "src/pages/BIDashboard.tsx": 1,
   "src/pages/Checkins.tsx": 1,
@@ -6712,7 +6723,6 @@
   "telas": [
    "src/components/SocialFeed.tsx",
    "src/pages/Achievements.tsx",
-   "src/pages/ActionPlans.tsx",
    "src/pages/AdminPanel.tsx",
    "src/pages/Announcements.tsx",
    "src/pages/AuctionsAdmin.tsx",

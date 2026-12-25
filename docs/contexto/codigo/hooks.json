@@ -1108,9 +1108,10 @@
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
     "useRecentAuditLogs",
-    "useRecentAuditLogsComAtualizacao"
+    "useRecentAuditLogsComAtualizacao",
+    "useRecentAuditLogsEstado"
    ],
-   "linhas": 100,
+   "linhas": 106,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

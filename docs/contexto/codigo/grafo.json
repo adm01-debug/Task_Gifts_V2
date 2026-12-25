@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1215,
- "arestas": 5658,
+ "arestas": 5669,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -85,6 +85,10 @@
    "importado_por": 50
   },
   {
+   "arquivo": "src/components/ui/error-state.tsx",
+   "importado_por": 49
+  },
+  {
    "arquivo": "src/components/SEOHead.tsx",
    "importado_por": 48
   },
@@ -103,10 +107,6 @@
   {
    "arquivo": "src/lib/format.ts",
    "importado_por": 39
-  },
-  {
-   "arquivo": "src/components/ui/error-state.tsx",
-   "importado_por": 38
   },
   {
    "arquivo": "src/components/SectionErrorBoundary.tsx",

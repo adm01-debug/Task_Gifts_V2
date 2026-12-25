@@ -1526,7 +1526,7 @@
     "AuditTable"
    ],
    "export_default": null,
-   "linhas": 238,
+   "linhas": 253,
    "dominio": "components/audit",
    "hooks_locais": [],
    "tabelas": [],
@@ -7024,7 +7024,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 37,
+   "usado_por": 48,
    "orfao": false
   },
   {
@@ -8100,7 +8100,7 @@
     "ActionPlans"
    ],
    "export_default": "ActionPlans",
-   "linhas": 218,
+   "linhas": 228,
    "dominio": "pages",
    "hooks_locais": [
     "useActionPlanItems",
@@ -8265,7 +8265,7 @@
     "AuditLogs"
    ],
    "export_default": "AuditLogs",
-   "linhas": 212,
+   "linhas": 225,
    "dominio": "pages",
    "hooks_locais": [
     "useAuditLogsByActionComAtualizacao",
@@ -8302,7 +8302,7 @@
     "BIDashboard"
    ],
    "export_default": "BIDashboard",
-   "linhas": 227,
+   "linhas": 247,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8532,7 +8532,7 @@
     "ClimateDiagnostics"
    ],
    "export_default": "ClimateDiagnostics",
-   "linhas": 350,
+   "linhas": 362,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartments",
@@ -8746,7 +8746,7 @@
     "EngagementReports"
    ],
    "export_default": "EngagementReports",
-   "linhas": 289,
+   "linhas": 308,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8783,7 +8783,7 @@
     "ExecutiveDashboard"
    ],
    "export_default": "ExecutiveDashboard",
-   "linhas": 175,
+   "linhas": 186,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartmentMetrics",
@@ -9010,7 +9010,7 @@
     "ManagerDashboard"
    ],
    "export_default": "ManagerDashboard",
-   "linhas": 314,
+   "linhas": 329,
    "dominio": "pages",
    "hooks_locais": [
     "useAllTeamMembers",
@@ -9205,7 +9205,7 @@
     "Nr1Risks"
    ],
    "export_default": "Nr1Risks",
-   "linhas": 229,
+   "linhas": 241,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartments",
@@ -9225,7 +9225,7 @@
     "OpinionChannel"
    ],
    "export_default": "OpinionChannel",
-   "linhas": 178,
+   "linhas": 193,
    "dominio": "pages",
    "hooks_locais": [
     "useIsMobile",
@@ -9429,7 +9429,7 @@
     "RealTimeAnalytics"
    ],
    "export_default": "RealTimeAnalytics",
-   "linhas": 150,
+   "linhas": 160,
    "dominio": "pages",
    "hooks_locais": [
     "useProfiles",

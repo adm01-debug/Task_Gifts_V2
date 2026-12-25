@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (646)",
+   "co-localizado (*.test) (647)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: painéis de gestão e clima mostram erro com tentar novamente em vez de zero (etapa 124) (#1088)",
    "fix: jogos mostram erro com tentar novamente em vez de parecer sem novidade (etapa 123) (#1087)",
    "fix: telas de uso diario mostram erro com tentar novamente em vez de parecer vazias (etapa 122) (#1086)",
    "fix: ponto avisa quando o registro de hoje nao carregou em vez de liberar check-in (etapa 121) (#1085)",
-   "fix: encerrar o carregamento eterno quando a campanha falha ou nao existe (etapa 120) (#1084)",
-   "fix: nao dizer que o giro acabou quando a roleta falha ao carregar (etapa 119) (#1083)"
+   "fix: encerrar o carregamento eterno quando a campanha falha ou nao existe (etapa 120) (#1084)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "73acb296e8df4cd798138e4db2a5663f4dbc5e9d",
+  "commit": "c33c2a0ff2d675324dcc3413365dcee0f9d92b57",
   "branch": "main",
-  "data_commit": "2026-12-25T15:28:11-03:00",
+  "data_commit": "2026-12-25T16:39:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c33c2a0",
+    "data": "2026-12-25",
+    "assunto": "fix: painéis de gestão e clima mostram erro com tentar novamente em vez de zero (etapa 124) (#1088)"
+   },
    {
     "sha": "73acb29",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "726488a",
     "data": "2026-12-24",
     "assunto": "fix(design): quiz diario ganha titulo e jogos do tamanho do conteudo (#1064)"
-   },
-   {
-    "sha": "d0e1c53",
-    "data": "2026-12-24",
-    "assunto": "fix(design): ofertas relampago em grade para o catalogo aparecer antes (#1063)"
    }
   ],
-  "arquivos_mudados_7d": 421,
+  "arquivos_mudados_7d": 426,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -270,10 +270,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/estado/06-integracoes.md",
     "mudancas": 8
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/TrailDetail.tsx",
+    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2477,
-  "arquivos_codigo": 1886,
-  "linhas_codigo": 330525,
+  "arquivos_total": 2478,
+  "arquivos_codigo": 1887,
+  "linhas_codigo": 330787,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 673,
+  "testes": 674,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90670
+   "linhas": 90685
   },
   "src/constants": {
    "arquivos": 1,
@@ -404,7 +404,7 @@
   },
   "src/hooks": {
    "arquivos": 162,
-   "linhas": 18280
+   "linhas": 18286
   },
   "src/i18n": {
    "arquivos": 2,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29297
+   "linhas": 29434
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 643,
-   "linhas": 77889
+   "arquivos": 644,
+   "linhas": 77993
   },
   "src/types": {
    "arquivos": 2,

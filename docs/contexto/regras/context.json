@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "73acb296e8df4cd798138e4db2a5663f4dbc5e9d",
+  "sha": "c33c2a0ff2d675324dcc3413365dcee0f9d92b57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-25 18:38 UTC",
-  "files_total": 2492,
-  "code_files": 2332,
-  "code_lines": 392439
+  "generated_at": "2026-12-25 19:45 UTC",
+  "files_total": 2493,
+  "code_files": 2333,
+  "code_lines": 392701
  },
  "version": "1.3.2",
- "facts_hash": "653d0fbd1ea803e4",
+ "facts_hash": "d719508ded8cca8d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 969,
-   ".tsx": 887,
+   ".tsx": 888,
    ".sql": 440,
    ".mjs": 28,
    ".py": 5,
@@ -54655,7 +54655,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -55257,7 +55257,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 117
+    "deps_count": 118
    },
    {
     "path": "",
@@ -55565,7 +55565,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -56285,7 +56285,7 @@
      "get_nr1_summary",
      "registrar_meu_acesso"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -56310,7 +56310,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -57242,7 +57242,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 117
+    "deps_count": 118
    },
    {
     "path": "/campanhas/:id",
@@ -59840,11 +59840,15 @@
     "file": "src/hooks/useAudit.ts"
    },
    {
-    "name": "useRecentAuditLogs",
+    "name": "useRecentAuditLogsComAtualizacao",
     "file": "src/hooks/useAudit.ts"
    },
    {
-    "name": "useRecentAuditLogsComAtualizacao",
+    "name": "useRecentAuditLogsEstado",
+    "file": "src/hooks/useAudit.ts"
+   },
+   {
+    "name": "useRecentAuditLogs",
     "file": "src/hooks/useAudit.ts"
    },
    {
@@ -62261,7 +62265,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90670,
+   "lines": 90685,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62501,7 +62505,7 @@
   {
    "module": "src/hooks",
    "files": 162,
-   "lines": 18280,
+   "lines": 18286,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -62528,7 +62532,7 @@
     "useArquivoDaOrganizacao.ts: useArquivoDaOrganizacao, useUrlDoArquivo",
     "useAttendance.ts: attendanceKeys, useAttendanceSettings, useUserStreak, useTodayAttendance, useRecentAttendance, useCheckIn",
     "useAuctions.ts: auctionKeys, useAuctions, useMyAuctionBids, useAuctionSummary, usePlaceBid, useAdminAuctions",
-    "useAudit.ts: auditKeys, useAuditLogsByUser, useAuditLogsByAction, useAuditLogsByActionComAtualizacao, useAuditLogsByEntity, useRecentAuditLogs",
+    "useAudit.ts: auditKeys, useAuditLogsByUser, useAuditLogsByAction, useAuditLogsByActionComAtualizacao, useAuditLogsByEntity, useRecentAuditLogsComAtualizacao",
     "useAuth.tsx: AuthProvider, useAuth",
     "useAutoChallenges.ts: useAutoChallenges",
     "useAvatar.ts: avatarKeys, useAvatarItems, useAvatarConfig, useUnlockItem, usePurchaseItem, useUpdateAvatarConfig",
@@ -62876,7 +62880,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29297,
+   "lines": 29434,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63453,8 +63457,8 @@
   },
   {
    "module": "src/test",
-   "files": 643,
-   "lines": 77889,
+   "files": 644,
+   "lines": 77993,
    "tables": [
     "enps_responses",
     "kudos",
@@ -116302,6 +116306,22 @@
     "name": "os botoes continuam clicaveis e recebem a pagina pedida"
    },
    {
+    "file": "src/test/paineisErro124.test.tsx",
+    "name": "etapa 124 — painéis de gestão mostram erro em vez de zero"
+   },
+   {
+    "file": "src/test/paineisErro124.test.tsx",
+    "name": "planos de ação: falha mostra aviso com tentar novamente"
+   },
+   {
+    "file": "src/test/paineisErro124.test.tsx",
+    "name": "planos de ação: sem falha o aviso não aparece"
+   },
+   {
+    "file": "src/test/paineisErro124.test.tsx",
+    "name": "logs de auditoria: falha não vira "
+   },
+   {
     "file": "src/test/painelAcessibilidadeAlcancavel.test.tsx",
     "name": "painel de acessibilidade alcancavel"
    },
@@ -168643,7 +168663,7 @@
   },
   "src/components/audit/AuditTable.tsx": {
    "path": "src/components/audit/AuditTable.tsx",
-   "lines": 238,
+   "lines": 253,
    "exports": [
     "function AuditPagination",
     "function AuditTable"
@@ -174812,15 +174832,16 @@
   },
   "src/hooks/useAudit.ts": {
    "path": "src/hooks/useAudit.ts",
-   "lines": 100,
+   "lines": 106,
    "exports": [
     "const auditKeys",
     "function useAuditLogsByUser",
     "function useAuditLogsByAction",
     "function useAuditLogsByActionComAtualizacao",
     "function useAuditLogsByEntity",
-    "function useRecentAuditLogs",
     "function useRecentAuditLogsComAtualizacao",
+    "function useRecentAuditLogsEstado",
+    "function useRecentAuditLogs",
     "function useAuditLogsByDateRange",
     "function useAuditLogsByDateRangeComAtualizacao"
    ],
@@ -174829,8 +174850,9 @@
     "useAuditLogsByAction",
     "useAuditLogsByActionComAtualizacao",
     "useAuditLogsByEntity",
-    "useRecentAuditLogs",
     "useRecentAuditLogsComAtualizacao",
+    "useRecentAuditLogsEstado",
+    "useRecentAuditLogs",
     "useAuditLogsByDateRange",
     "useAuditLogsByDateRangeComAtualizacao"
    ]
@@ -184276,7 +184298,7 @@
   },
   "src/pages/ActionPlans.tsx": {
    "path": "src/pages/ActionPlans.tsx",
-   "lines": 218,
+   "lines": 228,
    "exports": [
     "function ActionPlans"
    ],
@@ -184450,7 +184472,7 @@
   },
   "src/pages/AuditLogs.tsx": {
    "path": "src/pages/AuditLogs.tsx",
-   "lines": 212,
+   "lines": 225,
    "exports": [
     "function AuditLogs"
    ],
@@ -184497,7 +184519,7 @@
   },
   "src/pages/BIDashboard.tsx": {
    "path": "src/pages/BIDashboard.tsx",
-   "lines": 227,
+   "lines": 247,
    "exports": [
     "function BIDashboard"
    ],
@@ -184825,7 +184847,7 @@
   },
   "src/pages/ClimateDiagnostics.tsx": {
    "path": "src/pages/ClimateDiagnostics.tsx",
-   "lines": 350,
+   "lines": 362,
    "exports": [
     "function ClimateDiagnostics"
    ],
@@ -185034,7 +185056,7 @@
   },
   "src/pages/EngagementReports.tsx": {
    "path": "src/pages/EngagementReports.tsx",
-   "lines": 289,
+   "lines": 308,
    "exports": [
     "function EngagementReports"
    ],
@@ -185153,7 +185175,7 @@
   },
   "src/pages/ExecutiveDashboard.tsx": {
    "path": "src/pages/ExecutiveDashboard.tsx",
-   "lines": 175,
+   "lines": 186,
    "exports": [
     "default ExecutiveDashboard"
    ],
@@ -185467,7 +185489,7 @@
   },
   "src/pages/ManagerDashboard.tsx": {
    "path": "src/pages/ManagerDashboard.tsx",
-   "lines": 314,
+   "lines": 329,
    "exports": [
     "function ManagerDashboard"
    ],
@@ -185709,7 +185731,7 @@
   },
   "src/pages/Nr1Risks.tsx": {
    "path": "src/pages/Nr1Risks.tsx",
-   "lines": 229,
+   "lines": 241,
    "exports": [
     "function Nr1Risks"
    ],
@@ -185729,7 +185751,7 @@
   },
   "src/pages/OpinionChannel.tsx": {
    "path": "src/pages/OpinionChannel.tsx",
-   "lines": 178,
+   "lines": 193,
    "exports": [
     "function OpinionChannel"
    ],
@@ -186050,7 +186072,7 @@
   },
   "src/pages/RealTimeAnalytics.tsx": {
    "path": "src/pages/RealTimeAnalytics.tsx",
-   "lines": 150,
+   "lines": 160,
    "exports": [
     "function RealTimeAnalytics"
    ],
@@ -203098,6 +203120,17 @@
     "os botoes continuam clicaveis e recebem a pagina pedida"
    ]
   },
+  "src/test/paineisErro124.test.tsx": {
+   "path": "src/test/paineisErro124.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "tests": [
+    "etapa 124 — painéis de gestão mostram erro em vez de zero",
+    "planos de ação: falha mostra aviso com tentar novamente",
+    "planos de ação: sem falha o aviso não aparece",
+    "logs de auditoria: falha não vira "
+   ]
+  },
   "src/test/painelAcessibilidadeAlcancavel.test.tsx": {
    "path": "src/test/painelAcessibilidadeAlcancavel.test.tsx",
    "lines": 106,
@@ -216127,10 +216160,31 @@
   }
  },
  "git": {
-  "sha": "73acb296e8df4cd798138e4db2a5663f4dbc5e9d",
+  "sha": "c33c2a0ff2d675324dcc3413365dcee0f9d92b57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c33c2a0",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix: painéis de gestão e clima mostram erro com tentar novamente em vez de zero (etapa 124) (#1088)",
+    "files": [
+     "src/components/audit/AuditTable.tsx",
+     "src/hooks/useAudit.ts",
+     "src/pages/ActionPlans.tsx",
+     "src/pages/AuditLogs.tsx",
+     "src/pages/BIDashboard.tsx",
+     "src/pages/ClimateDiagnostics.tsx",
+     "src/pages/EngagementReports.tsx",
+     "src/pages/ExecutiveDashboard.tsx",
+     "src/pages/ManagerDashboard.tsx",
+     "src/pages/Nr1Risks.tsx",
+     "src/pages/OpinionChannel.tsx",
+     "src/pages/RealTimeAnalytics.tsx",
+     "src/test/paineisErro124.test.tsx"
+    ]
+   },
    {
     "sha": "73acb29",
     "date": "2026-12-25",
@@ -216486,29 +216540,24 @@
      "src/test/cabecalhoMobile.test.ts",
      "src/test/placarLiga97.test.ts"
     ]
-   },
-   {
-    "sha": "e84feac",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): lista de metas sobe para a primeira tela (#1058)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/components/goals/GoalCard.tsx",
-     "src/pages/Goals.tsx",
-     "src/test/ctaPrimarioComTokens.test.ts",
-     "src/test/metasPrimeiraTela96.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".impeccable/hook.cache.json",
-    4
+    3
    ],
    [
     "src/test/cabecalhoMobile.test.ts",
     3
+   ],
+   [
+    "src/components/audit/AuditTable.tsx",
+    2
+   ],
+   [
+    "src/pages/AuditLogs.tsx",
+    2
    ],
    [
     "src/pages/BossBattlePage.tsx",
@@ -216531,10 +216580,6 @@
     2
    ],
    [
-    "src/pages/Goals.tsx",
-    2
-   ],
-   [
     "src/pages/LearningTrails.tsx",
     2
    ],
@@ -216547,39 +216592,35 @@
     2
    ],
    [
-    "src/components/goals/GoalCard.tsx",
-    2
-   ],
-   [
     "src/pages/WagerQuestionAdminPage.tsx",
     2
    ],
    [
-    "src/pages/AuctionsPage.tsx",
+    "src/hooks/useAudit.ts",
     1
    ],
    [
-    "src/pages/BoardTrailPage.tsx",
+    "src/pages/ActionPlans.tsx",
     1
    ],
    [
-    "src/pages/CardAlbumPage.tsx",
+    "src/pages/BIDashboard.tsx",
     1
    ],
    [
-    "src/pages/Duels.tsx",
+    "src/pages/ClimateDiagnostics.tsx",
     1
    ],
    [
-    "src/pages/LightningQuizPage.tsx",
+    "src/pages/EngagementReports.tsx",
     1
    ],
    [
-    "src/pages/MemoryGamePage.tsx",
+    "src/pages/ExecutiveDashboard.tsx",
     1
    ],
    [
-    "src/pages/PredictionMarketsPage.tsx",
+    "src/pages/ManagerDashboard.tsx",
     1
    ]
   ]
