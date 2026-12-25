@@ -4062,7 +4062,7 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 377,
+   "linhas": 376,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useDeteccaoDeFrustracao",

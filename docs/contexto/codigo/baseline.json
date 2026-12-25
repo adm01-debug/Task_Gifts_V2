@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fd000cee3319c43f0c095da86bf2121254c3339a",
+  "commit": "bce38b1a099affd1335a64866cd2140d1e1282d4",
   "branch": "main",
-  "data_commit": "2026-12-25T18:04:25-03:00",
+  "data_commit": "2026-12-25T18:28:33-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "bce38b1",
+    "data": "2026-12-25",
+    "assunto": "fix: barra inferior do celular com nomes legiveis e sem fundo translucido (etapa 127) (#1091)"
+   },
    {
     "sha": "fd000ce",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "8de7046",
     "data": "2026-12-24",
     "assunto": "fix(design): celebracoes do topo da home param de empurrar o resto (#1067)"
-   },
-   {
-    "sha": "c11b282",
-    "data": "2026-12-24",
-    "assunto": "fix(design): numeros e enfeites da coluna direita da home ficam menores (#1066)"
    }
   ],
-  "arquivos_mudados_7d": 437,
+  "arquivos_mudados_7d": 438,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "src/components/navigation",
@@ -246,11 +246,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
+    "arquivo": "tailwind.config.ts",
+    "mudancas": 12
    },
    {
-    "arquivo": "tailwind.config.ts",
+    "arquivo": "package.json",
     "mudancas": 11
    },
    {
@@ -270,6 +270,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/index.css",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/estado/06-integracoes.md",
     "mudancas": 8
    },
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "src/components/profile/ProfileAchievements.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/index.css",
     "mudancas": 8
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2480,
-  "arquivos_codigo": 1889,
-  "linhas_codigo": 330894,
+  "arquivos_total": 2481,
+  "arquivos_codigo": 1890,
+  "linhas_codigo": 330995,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 676,
+  "testes": 677,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90686
+   "linhas": 90685
   },
   "src/constants": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 646,
-   "linhas": 78106
+   "arquivos": 647,
+   "linhas": 78205
   },
   "src/types": {
    "arquivos": 2,
@@ -452,7 +452,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 335
+   "linhas": 338
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,

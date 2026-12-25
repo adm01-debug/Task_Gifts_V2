@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 676,
+ "total": 677,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 664
+  "unit": 665
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 649
+   "arquivos": 650
   },
   {
    "padrao": "outro",
@@ -1611,6 +1611,13 @@
     "src/services/continuousEngagementService.ts"
    ],
    "casos": 29
+  },
+  {
+   "arquivo": "src/test/contrasteBarraInferior127.test.ts",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "src/test/contrasteContornoCampo.test.ts",

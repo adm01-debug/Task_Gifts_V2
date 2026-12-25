@@ -4913,7 +4913,7 @@
    "modulo": "components/mobile",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 2106,
+   "linhas": 2105,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16975,7 +16975,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 646,
+   "testes": 647,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
