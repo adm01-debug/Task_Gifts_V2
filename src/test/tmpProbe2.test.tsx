@@ -4,29 +4,30 @@ import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 vi.mock("@/components/navigation", () => ({ PageShell: ({ children }: any) => <div>{children}</div> }));
-vi.mock("@/hooks/useMemoryGame", () => ({
-  useAdminMemoryDecks: () => ({ data: [], isLoading: false }),
-  useMemoryPairs: () => ({ data: [], isLoading: false }),
-  useSaveMemoryDeck: () => ({ mutateAsync: vi.fn(), isPending: false }),
-  useDeleteMemoryDeck: () => ({ mutateAsync: vi.fn(), isPending: false }),
-}));
+vi.mock("@/components/SEOHead", () => ({ SEOHead: () => null }));
+vi.mock("@/components/SectionErrorBoundary", () => ({ SectionErrorBoundary: ({ children }: any) => <div>{children}</div> }));
 
-import Pagina from "@/pages/MemoryDeckAdminPage";
-vi.mock("@/components/ConfirmDialog", () => ({ ConfirmDialog: () => null }));
-vi.mock("@/components/ui/empty-state", () => ({ EmptyState: () => <div>vazio</div> }));
-console.log("PROBE import ok");
+function Sonda() {
+  const [rows] = (globalThis as any).React.useState([{ term: "", match: "" }]);
+  const validation = (globalThis as any).React.useMemo(() => (globalThis as any).VD({ title: "", description: "", departmentId: null, isActive: true }, rows), [rows]);
+  return <div>{validation.valid ? "ok" : "invalido"}</div>;
+}
 
 describe("probe2", () => {
-  it("render SEOHead", () => {
+  it("render", async () => {
+    const React = await import("react");
+    (globalThis as any).React = React;
+    const mod = await import("@/lib/memoryDeckAuthoring");
+    (globalThis as any).VD = mod.validateDeckDraft;
     const c = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    render(
+    const r = render(
       <QueryClientProvider client={c}>
         <MemoryRouter>
-          <Pagina />
+          <Sonda />
         </MemoryRouter>
       </QueryClientProvider>,
     );
-    console.log("RENDEROK pagina");
-    expect(document.body.textContent!.length).toBeGreaterThan(0);
+    console.log("PROBE render", r.container.textContent);
+    expect(r.container.textContent!.length).toBeGreaterThan(0);
   });
 });
