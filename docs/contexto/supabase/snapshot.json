@@ -54437,7 +54437,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_security_logs()",
           "database": "postgres",
           "jobid": 3,
@@ -54482,7 +54482,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "DELETE FROM public.webhook_delivery_logs WHERE created_at < now() - interval '90 days'",
           "database": "postgres",
           "jobid": 9,
@@ -54491,7 +54491,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "DELETE FROM public.query_telemetry WHERE created_at < now() - interval '30 days'",
           "database": "postgres",
           "jobid": 10,
@@ -54581,7 +54581,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_security_logs(30)",
           "database": "postgres",
           "jobid": 21,
@@ -67550,7 +67550,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d9236671242b44f4",
+        "definition_sha": "6b72779b4c2e9cb9",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -91095,6 +91095,12 @@
         "name": "fora_bitrix24_kit_assume_tarefas",
         "statements": null,
         "version": "20261300700000"
+      },
+      {
+        "name": "pausa_rotinas_de_expurgo",
+        "statements": 2,
+        "statements_sha": "bb5cde294e90a74c",
+        "version": "20261300800000"
       }
     ],
     "policies": [

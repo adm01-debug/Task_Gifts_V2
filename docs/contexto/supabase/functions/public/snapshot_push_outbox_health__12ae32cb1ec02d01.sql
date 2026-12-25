@@ -108,7 +108,7 @@ BEGIN
   END IF;
 
   -- Retenção: 30 dias de série histórica
-  DELETE FROM public.push_outbox_health_snapshots WHERE created_at < now() - interval '30 days';
+  -- Guardar tudo: o apagamento por idade foi retirado desta rotina.
 
   RETURN v_id;
 END;

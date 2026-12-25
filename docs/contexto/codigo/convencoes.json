@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): pausa rotinas de expurgo (#1080)",
    "fix(design): conquistas chegam ao topo e o card cabe na tela (#1075)",
    "fix(admin): confirmacao antes de apagar anuncio (#1079)",
    "fix(design): Criar missão com um nome só e sem faixa alta no topo (#1078)",
-   "fix(design): Perguntas do dia sem coluna vazia e sem lista sem fim (#1077)",
-   "fix(design): placar da guerra e batalha do chefão sobem para o topo (#1076)"
+   "fix(design): Perguntas do dia sem coluna vazia e sem lista sem fim (#1077)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

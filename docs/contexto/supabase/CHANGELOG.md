@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 13:35 UTC
+
+- **cron jobs** alterado (4): `10:cleanup-query-telemetry`, `21:daily-cleanup-security-logs-30d`, `3:cleanup-old-security-logs`, `9:cleanup-webhook-logs`
+- **functions** alterado (1): `public.snapshot_push_outbox_health()`
+- **migrations** adicionado (1): `20261300800000_pausa_rotinas_de_expurgo`
+
 ## 2026-12-24 12:00 UTC
 
 - **config: network_restrictions** adicionado (1): `network_restrictions`

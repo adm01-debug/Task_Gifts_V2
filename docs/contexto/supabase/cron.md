@@ -6,13 +6,13 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 |---|---|---|---|---|---|---|
 | 1 | cleanup-expired-challenges | `0 * * * *` | sim | postgres | postgres | `SELECT public.cleanup_expired_challenges()` |
 | 2 | cleanup-idempotency-keys | `0 */2 * * *` | sim | postgres | postgres | `SELECT public.cleanup_expired_idempotency_keys()` |
-| 3 | cleanup-old-security-logs | `0 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_security_logs()` |
+| 3 | cleanup-old-security-logs | `0 3 * * *` | não | postgres | postgres | `SELECT public.cleanup_old_security_logs()` |
 | 4 | update-certification-statuses | `0 6 * * *` | sim | postgres | postgres | `SELECT public.update_certification_statuses()` |
 | 5 | close-expired-campaigns | `30 * * * *` | sim | postgres | postgres | `SELECT * FROM public.close_expired_sales_campaigns()` |
 | 6 | check-overdue-postmortems | `0 9 * * *` | sim | postgres | postgres | `SELECT public.check_overdue_postmortem_actions()` |
 | 8 | weekly-analyze | `0 2 * * 0` | sim | postgres | postgres | `ANALYZE` |
-| 9 | cleanup-webhook-logs | `0 4 * * *` | sim | postgres | postgres | `DELETE FROM public.webhook_delivery_logs WHERE created_at < now() - interval '90 days'` |
-| 10 | cleanup-query-telemetry | `0 1 * * *` | sim | postgres | postgres | `DELETE FROM public.query_telemetry WHERE created_at < now() - interval '30 days'` |
+| 9 | cleanup-webhook-logs | `0 4 * * *` | não | postgres | postgres | `DELETE FROM public.webhook_delivery_logs WHERE created_at < now() - interval '90 days'` |
+| 10 | cleanup-query-telemetry | `0 1 * * *` | não | postgres | postgres | `DELETE FROM public.query_telemetry WHERE created_at < now() - interval '30 days'` |
 | 11 | refresh-leaderboard-cache | `*/5 * * * *` | sim | postgres | postgres | `REFRESH MATERIALIZED VIEW CONCURRENTLY public.leaderboard_cache` |
 | 13 | auto-lock-prediction-markets | `*/5 * * * *` | sim | postgres | postgres | `SELECT public.auto_lock_prediction_markets()` |
 | 14 | close-expired-auctions | `*/5 * * * *` | sim | postgres | postgres | `SELECT public.close_expired_auctions()` |
@@ -22,7 +22,7 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 18 | lucky-wheel-window-alerts | `5 6 * * *` | sim | postgres | postgres | `SELECT public.raise_lucky_wheel_window_alerts()` |
 | 19 | expire-card-trades-daily | `10 3 * * *` | sim | postgres | postgres | `SELECT public.expire_card_trades()` |
 | 20 | auto-promote-webhook-secrets | `0 3 * * *` | sim | postgres | postgres | `SELECT public.auto_promote_expired_webhook_secrets()` |
-| 21 | daily-cleanup-security-logs-30d | `20 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_security_logs(30)` |
+| 21 | daily-cleanup-security-logs-30d | `20 3 * * *` | não | postgres | postgres | `SELECT public.cleanup_old_security_logs(30)` |
 | 22 | board-auto-unblock-daily | `0 4 * * *` | sim | postgres | postgres | `SELECT public.auto_unblock_board_players(48)` |
 | 23 | webhook-sla-daily-check | `5 4 * * *` | sim | postgres | postgres | `SELECT public.check_webhook_sla_and_alert(95, 24)` |
 | 24 | cleanup-job-run-details-7d | `30 4 * * *` | sim | postgres | postgres | `DELETE FROM cron.job_run_details WHERE start_time < now() - interval '7 days'` |

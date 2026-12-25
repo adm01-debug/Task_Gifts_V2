@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8416d836b740ced12b9503e839d5536eca8657e0",
+  "commit": "01a9389ab466594a976fb6c6b11785c0633532ed",
   "branch": "main",
-  "data_commit": "2026-12-24T23:02:40-03:00",
+  "data_commit": "2026-12-25T10:22:42-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "01a9389",
+    "data": "2026-12-25",
+    "assunto": "chore(db): pausa rotinas de expurgo (#1080)"
+   },
    {
     "sha": "8416d83",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "328f8e4",
     "data": "2026-12-24",
     "assunto": "fix(design): missao concluida deixa de repetir todas as etapas (#1056)"
-   },
-   {
-    "sha": "a6955e3",
-    "data": "2026-12-24",
-    "assunto": "fix(design): a primeira tarefa aparece mais cedo no celular (#1055)"
    }
   ],
-  "arquivos_mudados_7d": 389,
+  "arquivos_mudados_7d": 390,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -172,12 +172,12 @@
     "mudancas": 27
    },
    {
-    "pasta": "docs/estado/02-componentes.md",
+    "pasta": "src/components/manager",
     "mudancas": 26
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 26
+    "pasta": "docs/estado/02-componentes.md",
+    "mudancas": 25
    },
    {
     "pasta": "src/components/mobile",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -270,10 +270,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/estado/08-migrations.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/LeagueCard.tsx",
     "mudancas": 8
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": "docs/estado/08-migrations.md",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2468,
+  "arquivos_total": 2469,
   "arquivos_codigo": 1878,
   "linhas_codigo": 328929,
   "rotas": 95,
@@ -322,7 +322,7 @@
   "hooks": 186,
   "edge_functions": 25,
   "tabelas": 256,
-  "migrations": 400,
+  "migrations": 401,
   "cron_jobs": 46,
   "testes": 665,
   "workflows": 8,

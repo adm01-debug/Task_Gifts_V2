@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8416d836b7` · branch `main` · 2026-12-25 02:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `01a9389ab4` · branch `main` · 2026-12-25 13:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3750,6 +3750,10 @@ _nenhum item encontrado_
 | `VALUES (p_uid, public._two_factor_sessao_atual(), now() + interval '12 hours')` | `supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql` |
 | `expires_at = now() + interval '12 hours';` | `supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql` |
 | `AND created_at > now() - interval '90 days';` | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
+| `-- snapshot_push_outbox_health: DELETE FROM public.push_outbox_health_snapshots WHERE created_at < now() - interval '30 days';` | `supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql` |
+| `AND created_at > now() - interval '1 hour'` | `supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql` |
+| `v_since timestamptz := now() - interval '24 hours';` | `supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql` |
+| `v_stuck_cutoff timestamptz := now() - interval '5 minutes';` | `supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql` |
 
 ### H.3 Limites de paginação
 

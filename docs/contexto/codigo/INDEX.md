@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8416d836b740ced12b9503e839d5536eca8657e0` (2026-12-24T23:02:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `01a9389ab466594a976fb6c6b11785c0633532ed` (2026-12-25T10:22:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1846), SQL (439), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1846), SQL (440), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2468 |
+| arquivos_total | 2469 |
 | arquivos_codigo | 1878 |
 | linhas_codigo | 328929 |
 | rotas | 95 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 186 |
 | edge_functions | 25 |
 | tabelas | 256 |
-| migrations | 400 |
+| migrations | 401 |
 | cron_jobs | 46 |
 | testes | 665 |
 | workflows | 8 |
@@ -312,14 +312,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16330 nós · 41692 arestas · 1195 comunidades · grafo do commit `8416d836`
-- comunidades maiores: lucide-react (342), button.tsx (286), react (275), vitest (265), @tanstack/react-query (209), badge.tsx (203), navigation/index.ts (199), Shop.tsx (171), Pdi.tsx (153), MobileDrawer.tsx (138), useAuth (126), Mentoria.tsx (123)
+- 16334 nós · 41695 arestas · 1184 comunidades · grafo do commit `01a9389a`
+- comunidades maiores: lucide-react (406), button.tsx (332), react (260), cn (210), ref_node_fs (200), empty-state.tsx (189), AdminPanel.tsx (160), @testing-library/react (157), SecurityDashboard.tsx (139), mobile/index.ts (138), vitest (122), trackEventos.ts (118)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_ordem.md (31)
-- docs/estado/02-componentes.md (26)
+- docs/estado/02-componentes.md (25)
 - docs/estado/09-validacao-e-errata.md (23)
 - docs/estado/03-hooks-services-lib.md (18)
 - supabase/functions/zapp-mensagens/index.ts (18)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `01a9389` chore(db): pausa rotinas de expurgo (#1080)
 - 2026-12-24 `8416d83` fix(design): conquistas chegam ao topo e o card cabe na tela (#1075)
 - 2026-12-24 `28791ea` fix(admin): confirmacao antes de apagar anuncio (#1079)
 - 2026-12-24 `6325202` fix(design): Criar missão com um nome só e sem faixa alta no topo (#1078)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `4126b55` fix(design): feed social com titulo no cabecalho e atividades no topo (E106) (#1068)
 - 2026-12-24 `8de7046` fix(design): celebracoes do topo da home param de empurrar o resto (#1067)
 - 2026-12-24 `c11b282` fix(design): numeros e enfeites da coluna direita da home ficam menores (#1066)
-- 2026-12-24 `06ed747` fix(design): pergunta do dia ganha prioridade e o botao diz o que falta (#1065)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
