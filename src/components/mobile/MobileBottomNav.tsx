@@ -258,7 +258,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
         <div className="mx-3 mb-2">
           <div className={cn(
             "flex items-center justify-around gap-1 min-h-[4.25rem] py-1 px-2",
-            "bg-card/70 backdrop-blur-[32px]",
+            "bg-card",
             "rounded-3xl",
             "border border-white/20 dark:border-white/10",
             "shadow-[0_15px_40px_rgba(0,0,0,0.2)]"
@@ -301,15 +301,14 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                   >
                     <Icon className={cn(
                       "w-[21px] h-[21px] transition-colors duration-200",
-                      active ? "text-primary" : "text-muted-foreground"
+                      active ? "text-primary" : "text-muted-foreground-nav"
                     )} />
                   </motion.div>
                   <motion.span 
                     className={cn(
                       "relative z-10 text-caption mt-0.5 transition-all duration-200 truncate max-w-full px-0.5",
-                      active ? "text-primary font-semibold" : "text-muted-foreground font-medium"
+                      active ? "text-primary font-semibold" : "text-muted-foreground-nav font-medium"
                     )}
-                    animate={{ opacity: active ? 1 : 0.75 }}
                   >
                     {item.label}
                   </motion.span>
@@ -348,7 +347,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               >
                 <MoreHorizontal className={cn(
                   "w-[22px] h-[22px] transition-colors duration-200",
-                  isMoreActive ? "text-primary" : "text-muted-foreground"
+                  isMoreActive ? "text-primary" : "text-muted-foreground-nav"
                 )} />
                 {/* Notification dot — só aparece quando há notificações não lidas */}
                 {unreadCount > 0 && (
@@ -363,7 +362,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
               <motion.span 
                 className={cn(
                   "relative z-10 text-caption font-medium mt-1 transition-colors duration-200",
-                  isMoreActive ? "text-primary font-semibold" : "text-muted-foreground"
+                  isMoreActive ? "text-primary font-semibold" : "text-muted-foreground-nav"
                 )}
               >
                 Mais
