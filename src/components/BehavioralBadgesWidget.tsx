@@ -68,6 +68,13 @@ const categoryLabels: Record<string, string> = {
   mentorship: "Mentoria",
 };
 
+const RÓTULOS_DE_RARIDADE: Record<string, string> = {
+  common: "Comum",
+  rare: "Raro",
+  epic: "Épico",
+  legendary: "Lendário",
+};
+
 const rarityColors: Record<string, string> = {
   common: "text-muted-foreground bg-slate-500/10 border-slate-500/20",
   rare: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
@@ -119,9 +126,10 @@ export function BehavioralBadgesWidget() {
       <CardHeader className="pb-4 relative z-10">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
-            <p className="text-caption font-semibold uppercase tracking-wider text-primary">Protocolos ativos</p>            <CardTitle className="flex items-center gap-2 text-xl font-bold italic uppercase tracking-wide text-foreground">
+            <p className="text-caption font-semibold tracking-wider text-primary">Seu progresso</p>
+            <CardTitle className="flex items-center gap-2 text-xl font-bold text-foreground">
               <ShieldCheck className="h-5 w-5 text-primary" />
-              Badges de conduta
+              Medalhas de comportamento
             </CardTitle>
           </div>
           <Button 
@@ -161,7 +169,8 @@ export function BehavioralBadgesWidget() {
                   <Trophy className="h-8 w-8 text-primary" />
                 </div>
                 <div className="space-y-1">
-                  <p className="font-bold uppercase tracking-wide text-foreground italic">Protocolo completo</p>                  <p className="text-xs text-muted-foreground uppercase tracking-wide">Todos os badges de conduta foram sincronizados.</p>
+                  <p className="font-bold text-foreground">Tudo concluído</p>
+                  <p className="text-xs text-muted-foreground">Você conquistou todas as medalhas de comportamento.</p>
                 </div>
               </div>
             ) : (
@@ -186,24 +195,24 @@ export function BehavioralBadgesWidget() {
                         <div className="flex-1 min-w-0 space-y-3">
                           <div className="flex items-center justify-between">
                             <div className="space-y-0.5">
-                              <h5 className="font-semibold text-foreground italic uppercase tracking-wider truncate text-sm">                                {badge.name}
+                              <h5 className="font-semibold text-foreground tracking-wider truncate text-sm">                                {badge.name}
                               </h5>
-                              <p className="text-caption text-muted-foreground uppercase font-bold tracking-wide line-clamp-1">
+                              <p className="text-caption text-muted-foreground font-bold tracking-wide line-clamp-1">
                                 {badge.description}
                               </p>
                             </div>
                             <Badge variant="outline" className={cn(
-                              "text-caption font-semibold uppercase tracking-wider py-0 px-2 border",
+                              "text-caption font-semibold tracking-wider py-0 px-2 border",
                               rarityColors[badge.rarity]
                             )}>
-                              {badge.rarity}
+                              {RÓTULOS_DE_RARIDADE[badge.rarity] ?? badge.rarity}
                             </Badge>
                           </div>
                           
                           <div className="space-y-1.5">
                             <div className="flex justify-between items-end mb-1">
-                              <span className="text-caption font-semibold text-primary uppercase tracking-wider">Progresso: {Math.round(progress)}%</span>
-                              <span className="text-caption font-bold text-muted-foreground uppercase tracking-wider">{remaining} restantes</span>
+                              <span className="text-caption font-semibold text-primary tracking-wider">Progresso: {Math.round(progress)}%</span>
+                              <span className="text-caption font-bold text-muted-foreground tracking-wider">{remaining} restantes</span>
                             </div>
                             <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
                               <motion.div 
@@ -221,7 +230,7 @@ export function BehavioralBadgesWidget() {
                             </div>
                             <div className="flex items-center gap-1.5">
                               <Star className="h-3 w-3 text-warning-strong" />
-                              <span className="text-caption font-semibold text-foreground">+{badge.coinReward} TOKENS</span>
+                              <span className="text-caption font-semibold text-foreground">+{badge.coinReward} moedas</span>
                             </div>
                           </div>
                         </div>
@@ -239,7 +248,7 @@ export function BehavioralBadgesWidget() {
               return (
                 <div key={category} className="space-y-4">
                   <div className="flex items-center justify-between border-b border-border pb-2">
-                    <h4 className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">
+                    <h4 className="text-caption font-semibold text-muted-foreground tracking-wider">
                       {categoryLabels[category] || category}
                     </h4>
                     <Badge variant="secondary" className="bg-muted text-foreground text-caption font-semibold px-2 py-0.5 border border-border">
@@ -273,7 +282,7 @@ export function BehavioralBadgesWidget() {
                           )}>
                             <IconComponent className={cn("h-6 w-6", !isUnlocked && 'opacity-30')} />
                           </div>
-                          <p className="text-caption font-semibold uppercase tracking-wider italic text-foreground truncate px-1">                            {badge.name}
+                          <p className="text-caption font-semibold tracking-wider text-foreground truncate px-1">                            {badge.name}
                           </p>
                           {isUnlocked && (
                             <div className="flex items-center justify-center gap-1 mt-2">
