@@ -173,7 +173,7 @@ export const LeagueCard = memo(function LeagueCard() {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <Badge variant="outline" className="text-caption font-semibold uppercase tracking-wider border-primary/30 text-primary bg-primary/5">
-                  Operational level
+                  Sua liga
                 </Badge>
               </div>
               <CardTitle className="text-2xl font-bold tracking-wide uppercase italic text-shadow-glow">
@@ -182,7 +182,7 @@ export const LeagueCard = memo(function LeagueCard() {
               <div className="flex items-center gap-2 text-caption text-muted-foreground font-semibold uppercase tracking-wider">
                 <Timer className="w-3 h-3 text-primary" />
                 {tempoCiclo ? (
-                  <>Cycle reset in <span className="text-foreground">{tempoCiclo}</span></>
+                  <>Termina em <span className="text-foreground">{tempoCiclo}</span></>
                 ) : (
                   <>Ciclo semanal</>
                 )}
@@ -191,12 +191,12 @@ export const LeagueCard = memo(function LeagueCard() {
           </div>
           <div className="flex flex-col items-end gap-2">
             <div className="text-right">
-              <div className="text-caption font-semibold text-muted-foreground uppercase tracking-wider mb-1">Xp protocol</div>
+              <div className="text-caption font-semibold text-muted-foreground uppercase tracking-wider mb-1">Bônus de XP</div>
               <Badge 
                 className="px-4 py-1.5 font-semibold text-xs shadow-glow border-none"
                 style={{ backgroundColor: currentLeague?.color, color: 'white' }}
               >
-                +{currentLeague?.xp_bonus_percent}% YIELD
+                +{currentLeague?.xp_bonus_percent}%
               </Badge>
             </div>
           </div>
@@ -288,11 +288,11 @@ export const LeagueCard = memo(function LeagueCard() {
         <div className="bg-muted/40 backdrop-blur-md rounded-3xl p-3 border border-border relative z-10">
           <div className="px-6 py-4 flex items-center justify-between border-b border-border mb-3">
             <span className="text-caption font-semibold uppercase tracking-wider text-primary flex items-center gap-3">
-              <Trophy className="w-4 h-4" /> Global operatives
+              <Trophy className="w-4 h-4" /> Classificação
             </span>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-destructive/10 animate-pulse shadow-[0_0_8px_#ef4444]" />
-              <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Live feed</span>
+              <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Ao vivo</span>
             </div>
           </div>
           
