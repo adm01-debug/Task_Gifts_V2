@@ -45,17 +45,17 @@ export interface PowerUpActivation {
  */
 function traduzErroDeAtivacao(mensagem: string): string {
   const mapa: Record<string, string> = {
-    "ja existe power-up ativo": "Voce ja tem um power-up ativo. Espere ele terminar.",
+    "ja existe power-up ativo": "Você já tem um power-up ativo. Espere ele terminar.",
     "moedas insuficientes": "Moedas insuficientes para ativar este power-up.",
-    "power-up indisponivel": "Este power-up nao esta mais disponivel.",
+    "power-up indisponivel": "Este power-up não está mais disponível.",
     "sessao ausente": "Sessao expirada. Entre novamente para continuar.",
   };
   for (const [chave, texto] of Object.entries(mapa)) {
     if (mensagem?.includes(chave)) return texto;
   }
-  if (!mensagem) return "Nao foi possivel ativar o power-up.";
+  if (!mensagem) return "Não foi possível ativar o power-up.";
   return /function .* does not exist|failed to fetch|network/i.test(mensagem)
-    ? "Nao foi possivel ativar o power-up."
+    ? "Não foi possível ativar o power-up."
     : mensagem;
 }
 
@@ -92,7 +92,7 @@ export const powerUpService = {
     if (error) {
       throw new Error(traduzErroDeAtivacao(error.message));
     }
-    if (!data) throw new Error("Nao foi possivel ativar o power-up.");
+    if (!data) throw new Error("Não foi possível ativar o power-up.");
     const resposta = data as unknown as PowerUpActivation;
     return { ...resposta, multiplier: Number(resposta.multiplier) };
   },
