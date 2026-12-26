@@ -69,7 +69,7 @@ export default function RegistrosExcluidos() {
             id="excluidos-origem"
             value={tabela}
             onChange={(e) => setTabela(e.target.value)}
-            placeholder="Ex.: sales_campaigns"
+            placeholder="Ex.: sales campaigns"
           />
         </div>
 
