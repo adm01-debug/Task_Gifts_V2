@@ -1895,7 +1895,7 @@
     "BoardTileRowProps"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 202,
    "dominio": "components/board",
    "hooks_locais": [],
    "tabelas": [],
@@ -8364,7 +8364,7 @@
     "BoardTrailPage"
    ],
    "export_default": "BoardTrailPage",
-   "linhas": 241,
+   "linhas": 242,
    "dominio": "pages",
    "hooks_locais": [
     "useAdvanceBoardTrail",
@@ -8386,7 +8386,7 @@
     "BossBattlePage"
    ],
    "export_default": "BossBattlePage",
-   "linhas": 389,
+   "linhas": 390,
    "dominio": "pages",
    "hooks_locais": [
     "useBossBattles",

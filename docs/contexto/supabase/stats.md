@@ -24,7 +24,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.notifications | ~120 | 224.0 KB | 56.0 KB | 136.0 KB | ~30 | ~980 | ~15.3k |  |
 | public.security_alerts | 1 | 192.0 KB | 8.0 KB | 176.0 KB | ~20 | ~7.3k | 0 |  |
 | public.zapp_mensagens | ~30 | 160.0 KB | 40.0 KB | 80.0 KB | ~50 | ~3.4k | ~8.2k | 2026-12-16 |
-| public.achievements | ~60 | 144.0 KB | 16.0 KB | 96.0 KB | 0 | ~7.7k | ~510 |  |
+| public.achievements | ~60 | 144.0 KB | 16.0 KB | 96.0 KB | 0 | ~7.8k | ~510 |  |
 | public.engagement_answers | 0 | 144.0 KB | 8.0 KB | 128.0 KB | 6 | ~90 | ~10 |  |
 | public.sales_campaigns | 5 | 128.0 KB | 8.0 KB | 112.0 KB | 7 | ~1.1k | 0 |  |
 | public.announcements | 5 | 112.0 KB | 8.0 KB | 96.0 KB | 1 | ~3.7k | 3 |  |
@@ -304,20 +304,20 @@ _nenhum_
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
 | postgres | ~153.3k | ~1M | 6.84 | `SELECT net.http_post(url:=$1,headers:=$2::jsonb,body:=$3::jsonb)` |
-| postgres | ~960 | ~724.7k | 755.68 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| postgres | ~970 | ~591k | 611.19 | `SELECT cp.table_schema AS schema, cp.table_name AS "table", cp.column_name AS "column", cp.grantee, string_agg(cp.privilege_type, $1 ORDER BY cp.privilege_type) AS privileges FROM information_schema.column_privileges cp ` |
+| postgres | ~960 | ~725.6k | 755.84 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~970 | ~591.8k | 611.33 | `SELECT cp.table_schema AS schema, cp.table_name AS "table", cp.column_name AS "column", cp.grantee, string_agg(cp.privilege_type, $1 ORDER BY cp.privilege_type) AS privileges FROM information_schema.column_privileges cp ` |
 | postgres | ~33.4k | ~518.9k | 15.52 | `SELECT public.close_expired_auctions()` |
 | postgres | ~40.2k | ~515.3k | 12.81 | `SELECT net.http_post( url := (SELECT value FROM _internal.dispatch_config WHERE key = $1) \|\| $2, headers := jsonb_build_object( $3, $4, $5, (SELECT value FROM _internal.dispatch_config WHERE key = $6) ), body := $7::json` |
 | authenticator | ~890 | ~442.8k | 498.11 | `SELECT name FROM pg_timezone_names` |
-| postgres | ~33.4k | ~441.3k | 13.20 | `SELECT public.auto_lock_prediction_markets()` |
-| postgres | ~980 | ~426.4k | 435.50 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| service_role | ~47.8k | ~408.3k | 8.54 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_limit" FROM json_to_record(pgrst_payload.json_data) AS _("p_limit" integer) LIMIT $4) pgrst_body , LATERAL "publ` |
+| postgres | ~33.4k | ~441.4k | 13.20 | `SELECT public.auto_lock_prediction_markets()` |
+| postgres | ~980 | ~426.8k | 435.47 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| service_role | ~47.8k | ~408.4k | 8.54 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_limit" FROM json_to_record(pgrst_payload.json_data) AS _("p_limit" integer) LIMIT $4) pgrst_body , LATERAL "publ` |
 | service_role | ~38.9k | ~342.3k | 8.80 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_minutes", "_slo" FROM json_to_record(pgrst_payload.json_data) AS _("_minutes" integer, "_slo" numeric) L` |
 | postgres | ~4.1k | ~337.1k | 81.90 | `SELECT public.snapshot_push_outbox_health()` |
-| postgres | ~980 | ~315.1k | 321.86 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
-| postgres | ~21.6k | ~308.2k | 14.30 | `select net.http_post( url := (SELECT value FROM _internal.dispatch_config WHERE key = $1) \|\| $2, headers := jsonb_build_object($3,$4,$5,(SELECT value FROM _internal.dispatch_config WHERE key = $6)), body := $7::jsonb, ti` |
+| postgres | ~980 | ~315.4k | 321.84 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~21.6k | ~308.3k | 14.30 | `select net.http_post( url := (SELECT value FROM _internal.dispatch_config WHERE key = $1) \|\| $2, headers := jsonb_build_object($3,$4,$5,(SELECT value FROM _internal.dispatch_config WHERE key = $6)), body := $7::jsonb, ti` |
 | postgres | ~11.1k | ~236.1k | 21.19 | `SELECT public.check_prediction_markets_health()` |
-| postgres | ~980 | ~194.7k | 198.86 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| postgres | ~980 | ~194.9k | 198.87 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
 
 
 ## Conexões
@@ -327,7 +327,7 @@ _nenhum_
 | pgbouncer | idle | 2 |
 | postgres | active | 1 |
 | supabase_admin | active | 1 |
-| supabase_admin | idle | 5 |
+| supabase_admin | idle | 9 |
 | supabase_admin |  | 1 |
 | supabase_storage_admin | idle | 1 |
 
@@ -361,7 +361,7 @@ _nenhum_
       "connected_cluster": 0,
       "db_connected": true,
       "healthy": true,
-      "node": "realtime@2600:1f18:67fc:ac00:8132:6f5e:a172:56fb",
+      "node": "realtime@2600:1f18:67fc:ac02:748f:310d:625f:205a",
       "region": "us-east-1",
       "replication_connected": true
     },

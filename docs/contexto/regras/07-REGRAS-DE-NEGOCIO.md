@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bb08407940` · branch `main` · 2026-12-26 15:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `752eb9f771` · branch `main` · 2026-12-26 15:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2127,9 +2127,6 @@ _nenhum item encontrado_
 | `bid-amount` | type=number, min=minNextBid | `src/components/auction/BidDialog.tsx` |
 | `passkey-email` | type=email | `src/components/auth/PasskeyLogin.tsx` |
 | `stuck-hours` | type=number, min=MIN_HOURS, max=MAX_HOURS | `src/components/board/BoardStuckPlayersPanel.tsx` |
-| `board-tile-row-2` | type=number, min=0, max=500 | `src/components/board/BoardTileRow.tsx` |
-| `board-tile-row-3` | type=number, min=0, max=800 | `src/components/board/BoardTileRow.tsx` |
-| `board-tile-row-4` | type=number, min=-20, max=20 | `src/components/board/BoardTileRow.tsx` |
 | `boss-title` | max | `src/components/boss/BossBattleAdminDialog.tsx` |
 | `boss-people` | type=number, min=1 | `src/components/boss/BossBattleAdminDialog.tsx` |
 | `boss-start` | type=datetime-local | `src/components/boss/BossBattleAdminDialog.tsx` |
@@ -4215,7 +4212,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6576 testes em 698 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6581 testes em 700 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4519,7 +4516,7 @@ _nenhum item encontrado_
 | `src/test/alturaBotoes83.test.ts` | 6 | E083: altura do botao por tipo de ponteiro · desktop: padrao 40 px e sm 32 px · icones: 40 px no padrao e 32 px nos pequenos · toque: todo tamanho sobe para 44 px … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/auditoriaLinhas109.test.ts` | 6 | Tabela de auditoria cabe na primeira tela (E109) · a data não quebra em duas linhas · nome longo é cortado em 180 px e mantém o nome inteiro no title · as linhas ficam compactas e a área útil cresceu … |
-| … +398 linhas — lista completa em `context.json` | | |
+| … +400 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

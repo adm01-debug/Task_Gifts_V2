@@ -2833,7 +2833,7 @@
    "modulo": "components/board",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 850,
+   "linhas": 852,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13677,7 +13677,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 29244,
+   "linhas": 29246,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -16984,7 +16984,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 684,
+   "testes": 686,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

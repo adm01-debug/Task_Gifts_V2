@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bb0840794061ed8cb4907806eb5731ce683b1664",
+  "sha": "752eb9f771db47e30a9f79cf15717021a756a4f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 15:51 UTC",
-  "files_total": 2537,
-  "code_files": 2377,
-  "code_lines": 396070
+  "generated_at": "2026-12-26 15:56 UTC",
+  "files_total": 2539,
+  "code_files": 2379,
+  "code_lines": 396133
  },
  "version": "1.3.2",
- "facts_hash": "301b16d7c4e6f98c",
+ "facts_hash": "bc9b208d5e1d9c1b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1001,
+   ".ts": 1003,
    ".tsx": 897,
    ".sql": 443,
    ".mjs": 28,
@@ -62266,7 +62266,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90948,
+   "lines": 90950,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62881,7 +62881,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29431,
+   "lines": 29433,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63454,8 +63454,8 @@
   },
   {
    "module": "src/test",
-   "files": 684,
-   "lines": 80594,
+   "files": 686,
+   "lines": 80653,
    "tables": [
     "enps_responses",
     "kudos",
@@ -70150,21 +70150,6 @@
     "file": "src/components/board/BoardStuckPlayersPanel.tsx",
     "field": "stuck-hours",
     "rules": "type=number, min=MIN_HOURS, max=MAX_HOURS"
-   },
-   {
-    "file": "src/components/board/BoardTileRow.tsx",
-    "field": "board-tile-row-2",
-    "rules": "type=number, min=0, max=500"
-   },
-   {
-    "file": "src/components/board/BoardTileRow.tsx",
-    "field": "board-tile-row-3",
-    "rules": "type=number, min=0, max=800"
-   },
-   {
-    "file": "src/components/board/BoardTileRow.tsx",
-    "field": "board-tile-row-4",
-    "rules": "type=number, min=-20, max=20"
    },
    {
     "file": "src/components/boss/BossBattleAdminDialog.tsx",
@@ -106452,6 +106437,18 @@
     "name": "o avatar não vira botão dentro de botão"
    },
    {
+    "file": "src/test/casasDoTabuleiroIdsUnicos.test.ts",
+    "name": "editor de casa do tabuleiro"
+   },
+   {
+    "file": "src/test/casasDoTabuleiroIdsUnicos.test.ts",
+    "name": "todo id e htmlFor usa a posição da linha"
+   },
+   {
+    "file": "src/test/casasDoTabuleiroIdsUnicos.test.ts",
+    "name": "htmlFor de cada rótulo é igual ao id do seu campo"
+   },
+   {
     "file": "src/test/celebracoesBannerDismissPersistente.test.tsx",
     "name": "CelebrationsBanner - dismiss persistente"
    },
@@ -121450,6 +121447,14 @@
    {
     "file": "src/test/segundoFatorGate.test.tsx",
     "name": "codigo errado mantem a sessao barrada"
+   },
+   {
+    "file": "src/test/seletorDeRodada.test.ts",
+    "name": "seletor de rodada"
+   },
+   {
+    "file": "src/test/seletorDeRodada.test.ts",
+    "name": "%s usa a altura e o alinhamento padrão"
    },
    {
     "file": "src/test/selosEstado86.test.tsx",
@@ -169719,24 +169724,10 @@
   },
   "src/components/board/BoardTileRow.tsx": {
    "path": "src/components/board/BoardTileRow.tsx",
-   "lines": 200,
+   "lines": 202,
    "exports": [
     "interface BoardTileRowProps",
     "function BoardTileRow"
-   ],
-   "html_constraints": [
-    {
-     "field": "board-tile-row-2",
-     "rules": "type=number, min=0, max=500"
-    },
-    {
-     "field": "board-tile-row-3",
-     "rules": "type=number, min=0, max=800"
-    },
-    {
-     "field": "board-tile-row-4",
-     "rules": "type=number, min=-20, max=20"
-    }
    ],
    "params": [
     {
@@ -185449,7 +185440,7 @@
   },
   "src/pages/BoardTrailPage.tsx": {
    "path": "src/pages/BoardTrailPage.tsx",
-   "lines": 241,
+   "lines": 242,
    "exports": [
     "function BoardTrailPage"
    ],
@@ -185463,7 +185454,7 @@
   },
   "src/pages/BossBattlePage.tsx": {
    "path": "src/pages/BossBattlePage.tsx",
-   "lines": 389,
+   "lines": 390,
    "exports": [
     "function BossBattlePage"
    ],
@@ -199342,6 +199333,22 @@
     "o avatar não vira botão dentro de botão"
    ]
   },
+  "src/test/casasDoTabuleiroIdsUnicos.test.ts": {
+   "path": "src/test/casasDoTabuleiroIdsUnicos.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ARQUIVO",
+     "value": "\"src/components/board/BoardTileRow.tsx\""
+    }
+   ],
+   "tests": [
+    "editor de casa do tabuleiro",
+    "todo id e htmlFor usa a posição da linha",
+    "htmlFor de cada rótulo é igual ao id do seu campo"
+   ]
+  },
   "src/test/celebracoesBannerDismissPersistente.test.tsx": {
    "path": "src/test/celebracoesBannerDismissPersistente.test.tsx",
    "lines": 103,
@@ -206684,6 +206691,18 @@
     "sessao sem o codigo mostra o pedido e esconde o conteudo",
     "codigo correto libera com padrao negar",
     "codigo errado mantem a sessao barrada"
+   ]
+  },
+  "src/test/seletorDeRodada.test.ts": {
+   "path": "src/test/seletorDeRodada.test.ts",
+   "lines": 32,
+   "is_test": true,
+   "rule_comments": [
+    "Tabuleiro, guerra e chefe escolhem a rodada com uma fila de botões. A regra"
+   ],
+   "tests": [
+    "seletor de rodada",
+    "%s usa a altura e o alinhamento padrão"
    ]
   },
   "src/test/selosEstado86.test.tsx": {
@@ -217558,10 +217577,32 @@
   }
  },
  "git": {
-  "sha": "bb0840794061ed8cb4907806eb5731ce683b1664",
+  "sha": "752eb9f771db47e30a9f79cf15717021a756a4f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "752eb9f",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(tabuleiro): rótulo da casa para de espremer o campo e o id para de repetir (#1137)",
+    "files": [
+     "src/components/board/BoardTileRow.tsx",
+     "src/test/casasDoTabuleiroIdsUnicos.test.ts"
+    ]
+   },
+   {
+    "sha": "a052cad",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(rodadas): tabuleiro, guerra e chefe usam o mesmo seletor de rodada (#1136)",
+    "files": [
+     "src/pages/BoardTrailPage.tsx",
+     "src/pages/BossBattlePage.tsx",
+     "src/pages/DepartmentWarPage.tsx",
+     "src/test/seletorDeRodada.test.ts"
+    ]
+   },
    {
     "sha": "bb08407",
     "date": "2026-12-26",
@@ -217966,43 +218007,15 @@
      "src/test/pontoErro121.test.tsx",
      "src/test/pontoOffline163.test.tsx"
     ]
-   },
-   {
-    "sha": "9f5a520",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(contratos): canal do Zapp responde 422 unico e valida o corpo (#1108)",
-    "files": [
-     "supabase/functions/_shared/contracts/README.md",
-     "supabase/functions/_shared/contracts/_fixtures/index.ts",
-     "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
-     "supabase/functions/competency-alerts/index.ts",
-     "supabase/functions/zapp-mensagens-canal/index.ts",
-     "supabase/functions/zapp-mensagens-canal/index_test.ts"
-    ]
-   },
-   {
-    "sha": "115adc4",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(design): perfil e atividades com nomes comuns (E141) (#1106)",
-    "files": [
-     "src/components/ProfileAvatarSection.tsx",
-     "src/components/profile/ProfileAchievements.tsx",
-     "src/components/profile/ProfileActivityTimeline.tsx",
-     "src/pages/Profile.tsx",
-     "src/test/perfilAtividadeUsuario.test.tsx",
-     "src/test/perfilEmPortugues141.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/components/ProfileAvatarSection.tsx",
-    4
+    "src/components/ui/micro-quest-card.tsx",
+    3
    ],
    [
-    "src/components/ui/micro-quest-card.tsx",
+    "src/components/ProfileAvatarSection.tsx",
     3
    ],
    [
@@ -218014,16 +218027,16 @@
     3
    ],
    [
-    "src/components/profile/ProfileAchievements.tsx",
-    3
-   ],
-   [
-    "src/components/profile/ProfileActivityTimeline.tsx",
-    3
-   ],
-   [
     "src/pages/Leagues.tsx",
     3
+   ],
+   [
+    "src/pages/BoardTrailPage.tsx",
+    2
+   ],
+   [
+    "src/pages/BossBattlePage.tsx",
+    2
    ],
    [
     "src/components/NotificationCenter.tsx",
@@ -218074,7 +218087,7 @@
     2
    ],
    [
-    "src/components/sidebar/SidebarUserStats.tsx",
+    "src/components/profile/ProfileAchievements.tsx",
     2
    ]
   ]

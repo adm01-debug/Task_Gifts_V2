@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 715,
+ "total": 717,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 702
+  "unit": 704
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 687
+   "arquivos": 689
   },
   {
    "padrao": "outro",
@@ -1398,6 +1398,13 @@
     "src/services/successionService.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/test/casasDoTabuleiroIdsUnicos.test.ts",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/test/celebracoesBannerDismissPersistente.test.tsx",
@@ -4998,6 +5005,13 @@
     "src/services/twoFactorService.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/seletorDeRodada.test.ts",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [],
+   "casos": 1
   },
   {
    "arquivo": "src/test/selosEstado86.test.tsx",

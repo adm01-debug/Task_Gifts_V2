@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bb0840794061ed8cb4907806eb5731ce683b1664",
+  "commit": "752eb9f771db47e30a9f79cf15717021a756a4f7",
   "branch": "main",
-  "data_commit": "2026-12-26T12:48:49-03:00",
+  "data_commit": "2026-12-26T12:49:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "752eb9f",
+    "data": "2026-12-26",
+    "assunto": "fix(tabuleiro): rótulo da casa para de espremer o campo e o id para de repetir (#1137)"
+   },
+   {
+    "sha": "a052cad",
+    "data": "2026-12-26",
+    "assunto": "fix(rodadas): tabuleiro, guerra e chefe usam o mesmo seletor de rodada (#1136)"
+   },
    {
     "sha": "bb08407",
     "data": "2026-12-26",
@@ -121,19 +131,9 @@
     "sha": "650a2d9",
     "data": "2026-12-25",
     "assunto": "fix(avisos): acentua avisos, página não encontrada e rodapé (E146) (#1113)"
-   },
-   {
-    "sha": "76fd6f2",
-    "data": "2026-12-25",
-    "assunto": "perf(bundle): tirar grafico e PDF do carregamento da primeira tela (#1114)"
-   },
-   {
-    "sha": "08de7fb",
-    "data": "2026-12-25",
-    "assunto": "fix(ui): abrir dialogo de confirmacao no Cancelar, nao na acao de risco (#1112)"
    }
   ],
-  "arquivos_mudados_7d": 577,
+  "arquivos_mudados_7d": 580,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 86
+    "mudancas": 85
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2522,
-  "arquivos_codigo": 1928,
-  "linhas_codigo": 333942,
+  "arquivos_total": 2524,
+  "arquivos_codigo": 1930,
+  "linhas_codigo": 334005,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 715,
+  "testes": 717,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90948
+   "linhas": 90950
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29431
+   "linhas": 29433
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 6870
   },
   "src/test": {
-   "arquivos": 684,
-   "linhas": 80594
+   "arquivos": 686,
+   "linhas": 80653
   },
   "src/types": {
    "arquivos": 2,
