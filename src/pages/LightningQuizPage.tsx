@@ -272,7 +272,7 @@ export default function LightningQuizPage() {
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <Button
                         size="lg"
-                        className="h-14"
+                         className=""
                         onClick={() => handleAnswer(true)}
                         disabled={answerMutation.isPending}
                       >
@@ -281,7 +281,7 @@ export default function LightningQuizPage() {
                       <Button
                         size="lg"
                         variant="secondary"
-                        className="h-14"
+                         className=""
                         onClick={() => handleAnswer(false)}
                         disabled={answerMutation.isPending}
                       >

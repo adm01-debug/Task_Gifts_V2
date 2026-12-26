@@ -555,8 +555,8 @@ export default function TrailDetail() {
                       </div>
                     </div>
 
-                    <Button 
-                      className="w-full h-12 font-bold tracking-wide uppercase"                      onClick={() => {
+                    <Button size="lg" 
+                       className="w-full font-bold tracking-wide uppercase"                      onClick={() => {
                         const next = trail.modules[completedModules];
                         if (next) handleModuleClick(next);
                       }}
