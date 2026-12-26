@@ -80,10 +80,20 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Con
     <SheetPortal>
       <SheetOverlay />
       <SheetPrimitive.Content ref={ref} className={cn(sheetVariants({ side }), className)} {...props}>
-        <FocusTrap>{children}</FocusTrap>
-        <SheetPrimitive.Close asChild>
-          <CloseButton className="absolute right-3 top-3" />
-        </SheetPrimitive.Close>
+        {/* O X fica DENTRO do trap. Fora dele o Tab nunca chegava nesse botao:
+            o FocusTrap so cicla entre os focaveis do proprio container e, no
+            ultimo, chama preventDefault() e volta ao primeiro
+            (FocusTrap.tsx:40-44 e 95-110). Quem navega so de teclado via o X no
+            canto da folha e nao alcancava — folha sem rodape de Cancelar so
+            saia pelo Esc, que nao esta escrito em lugar nenhum (WCAG 2.1.1).
+            O `absolute` continua ancorado no Content: o div do trap nao cria
+            bloco de contencao (nao e posicionado nem transformado). */}
+        <FocusTrap>
+          <SheetPrimitive.Close asChild>
+            <CloseButton className="absolute right-3 top-3" />
+          </SheetPrimitive.Close>
+          {children}
+        </FocusTrap>
       </SheetPrimitive.Content>
     </SheetPortal>
   ),
