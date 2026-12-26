@@ -75,11 +75,14 @@ const RÓTULOS_DE_RARIDADE: Record<string, string> = {
   legendary: "Lendário",
 };
 
+// Raridade com os tokens do tema (as cores cruas slate/cyan/indigo sumiam no
+// tema claro e eram o motivo de supressao de lint). A ordem de raridade vai de
+// neutro a ouro, passando pela cor primaria e pela de destaque.
 const rarityColors: Record<string, string> = {
-  common: "text-muted-foreground bg-slate-500/10 border-slate-500/20",
-  rare: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
-  epic: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
-  legendary: "text-warning-strong bg-warning/10 border-warning/40",
+  common: "text-muted-foreground bg-muted border-border",
+  rare: "text-info bg-info/10 border-info/30",
+  epic: "text-primary bg-primary/10 border-primary/30",
+  legendary: "text-gold bg-warning/10 border-warning/40",
 };
 
 export function BehavioralBadgesWidget() {
@@ -147,16 +150,16 @@ export function BehavioralBadgesWidget() {
 
       <CardContent className="relative z-10">
         <Tabs defaultValue="progress" className="space-y-6">
-          <TabsList className="grid grid-cols-2 w-full bg-muted border border-border p-1 rounded-xl h-11">
-            <TabsTrigger 
-              value="progress" 
-              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold tracking-wider text-caption"
+          <TabsList className="w-full bg-muted border border-border p-1 rounded-xl h-11">
+            <TabsTrigger
+              value="progress"
+              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold text-caption"
             >
               Objetivos imediatos
             </TabsTrigger>
-            <TabsTrigger 
+            <TabsTrigger
               value="all"
-              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold tracking-wider text-caption"
+              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold text-caption"
             >
               Conquistadas
             </TabsTrigger>

@@ -13,7 +13,7 @@ export const skeletonVariants = cva(
         subtle: "bg-muted/20",
         card: "bg-card/40 border border-white/5 shadow-xs backdrop-blur-sm",
         tactic: "bg-gradient-to-br from-white/10 to-white/5 border border-white/10 backdrop-blur-md shadow-[0_0_15px_rgba(255,255,255,0.05)]",
-        elite: "bg-gradient-to-br from-primary/15 via-primary/5 to-transparent border border-primary/20 shadow-[0_0_20px_rgba(var(--primary-rgb),0.1)] backdrop-blur-xl",
+        elite: "bg-gradient-to-br from-primary/15 via-primary/5 to-transparent border border-primary/20 shadow-glow-primary backdrop-blur-xl",
       },
       shape: {
         default: "rounded-md",

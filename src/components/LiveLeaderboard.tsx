@@ -149,7 +149,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       className="rounded-3xl overflow-hidden shadow-lg border border-white/5 bg-card/40 backdrop-blur-2xl relative ring-1 ring-white/10"    >      {/* Scanning Line Animation */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
         <motion.div 
-          className="w-full h-[1px] bg-primary/30 shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)]"
+          className="w-full h-[1px] bg-primary/30 shadow-glow-primary"
           animate={{ top: ['0%', '100%', '0%'] }}
           transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
           style={{ position: 'absolute' }}
@@ -294,7 +294,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       {/* View All */}
       <div className="p-4 bg-white/5 border-t border-white/5 relative z-10">
         <motion.button
-          whileHover={{ scale: 1.02, boxShadow: "0 0 24px rgba(var(--primary-rgb), 0.45)" }}
+          whileHover={{ scale: 1.02, boxShadow: "var(--shadow-glow-primary)" }}
           whileTap={{ scale: 0.98 }}
           onClick={handleViewRanking}
           className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-caption font-semibold uppercase tracking-wider text-primary transition-all duration-300 shadow-glow-primary"

@@ -114,7 +114,7 @@ const CLASSES_DOS_PERKS = [
                  
                  {/* Sidebar: History & Rewards */}
                  <div className="lg:col-span-4 space-y-8">
-                    <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-3xl shadow-lg">                      <CardHeader className="bg-card py-6 px-8 border-b border-border">
+                    <Card className="border-none bg-card backdrop-blur-2xl ring-1 ring-border overflow-hidden rounded-3xl shadow-lg">                      <CardHeader className="bg-card py-6 px-8 border-b border-border">
                         <div className="flex items-center justify-between">
                           <CardTitle className="text-xs font-semibold uppercase tracking-wider flex items-center gap-3 text-primary">                            <History className="h-4 w-4" />
                             Histórico
@@ -163,7 +163,7 @@ const CLASSES_DOS_PERKS = [
                      </CardContent>
                    </Card>
  
-                    <Card className="border-none bg-gradient-to-br from-primary/30 to-primary/5 ring-1 ring-primary/40 overflow-hidden rounded-3xl shadow-[0_0_50px_rgba(var(--primary-rgb),0.1)]">
+                    <Card className="border-none bg-gradient-to-br from-primary/30 to-primary/5 ring-1 ring-primary/40 overflow-hidden rounded-3xl shadow-glow-primary">
                       <CardContent className="p-8 space-y-6">
                         <div className="flex items-center gap-4">
                           <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shadow-glow-primary">
@@ -192,7 +192,7 @@ const CLASSES_DOS_PERKS = [
                         <Dialog open={analiseAberta} onOpenChange={setAnaliseAberta}>
                           <DialogTrigger asChild>
                             <motion.button 
-                              whileHover={{ scale: 1.02, boxShadow: "0 0 28px rgba(var(--primary-rgb), 0.7)" }}
+                              whileHover={{ scale: 1.02, boxShadow: "var(--shadow-glow-primary)" }}
                               whileTap={{ scale: 0.98 }}
                               type="button"
                               aria-label="Analisar todas as divisões"
