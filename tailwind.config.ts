@@ -191,18 +191,6 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "fade-in": {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        "fade-out": {
-          "0%": { opacity: "1" },
-          "100%": { opacity: "0" },
-        },
-        "scale-in": {
-          "0%": { transform: "scale(0.95)", opacity: "0" },
-          "100%": { transform: "scale(1)", opacity: "1" },
-        },
         "shimmer": {
           "0%": { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
@@ -215,6 +203,10 @@ export default {
           "0%, 100%": { borderColor: "hsl(var(--border))" },
           "50%": { borderColor: "hsl(var(--primary) / 0.5)" },
         },
+        "scanline": {
+          "0%": { transform: "translateY(-100%)" },
+          "100%": { transform: "translateY(100%)" },
+        },
       },
       // Etapa de fundacao: uma escala de duracao e uma curva.
       // Rapida (0,2 s) para mudanca de estado, media (0,4 s) para entrada,
@@ -222,13 +214,11 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s cubic-bezier(0.2, 0.8, 0.2, 1)",
         "accordion-up": "accordion-up 0.2s cubic-bezier(0.2, 0.8, 0.2, 1)",
-        "fade-in": "fade-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)",
-        "fade-out": "fade-out 0.2s cubic-bezier(0.2, 0.8, 0.2, 1)",
-        "scale-in": "scale-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1)",
         "shimmer": "shimmer 2s linear infinite",
         "shimmer-slide": "shimmer-slide 2s linear infinite",
         "border-glow": "border-glow 2s ease-in-out infinite",
         "spin-slow": "spin 2s linear infinite",
+        "scanline": "scanline 2s linear infinite",
       },
       // Escala tipografica em rem (etapa 87): cresce junto com .font-large/.font-larger.
       fontSize: {
