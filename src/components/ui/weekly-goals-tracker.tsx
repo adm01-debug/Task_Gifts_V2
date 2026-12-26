@@ -80,7 +80,7 @@ export function WeeklyGoalsTracker({
            <div className="flex items-center justify-between mb-3">
              <div className="flex items-center gap-3">
                <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform">
-                 <Sparkles className="w-6 h-6 text-primary drop-shadow-glow" />
+                 <Sparkles className="w-6 h-6 text-primary drop-shadow-glow-primary" />
                </div>
                <div>
                  <p className="text-caption font-semibold text-primary">Progresso total</p>

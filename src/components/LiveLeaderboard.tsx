@@ -159,7 +159,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       {/* Header */}
       <div className="p-6 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-muted/40 relative z-10">
         <div className="flex min-w-0 items-center gap-4">
-          <div className="w-12 h-12 shrink-0 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow ring-1 ring-warning/40">
+          <div className="w-12 h-12 shrink-0 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow-primary ring-1 ring-warning/40">
             <Trophy className="w-6 h-6 text-warning-strong" />
           </div>
           <div>
@@ -212,7 +212,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     <motion.div 
                       animate={{ y: [0, -4, 0] }}
                       transition={{ duration: 2, repeat: Infinity }}
-                      className="absolute -top-4 -right-4 drop-shadow-glow"
+                      className="absolute -top-4 -right-4 drop-shadow-glow-primary"
                     >
                       {getRankIcon(player.rank)}
                     </motion.div>
