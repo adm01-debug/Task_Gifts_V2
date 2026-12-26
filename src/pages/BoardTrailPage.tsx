@@ -142,7 +142,7 @@ export default function BoardTrailPage() {
           {trailId ? (
             <Card>
               <CardHeader className="flex flex-row items-center justify-between gap-2">
-                <CardTitle className="flex items-center gap-2 text-base">
+                <CardTitle className="flex min-w-0 items-center gap-2 break-words text-base">
                   <Flag className="h-4 w-4" aria-hidden />
                   {trail?.title || "Trilha"}
                 </CardTitle>
