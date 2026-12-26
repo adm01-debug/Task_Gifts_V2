@@ -147,7 +147,7 @@ export function QuizDailyRanking() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <SkeletonList count={3} />
+          <SkeletonList items={3} />
         </CardContent>
       </Card>
     );

@@ -999,9 +999,6 @@
     }
   },
   "src/components/ui/skeleton.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    },
     "react-refresh/only-export-components": {
       "count": 3
     }
