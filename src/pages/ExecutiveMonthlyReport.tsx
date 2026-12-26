@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FileBarChart2, RefreshCw, Download, ExternalLink, TrendingUp, TrendingDown, Minus, FileText } from "lucide-react";
+import { FileBarChart2, RefreshCw, Download, ExternalLink, FileText } from "lucide-react";
 import { MessageSquareText, Save, Pencil, X } from "lucide-react";
 import { AlertTriangle, Settings2, RotateCcw, FilePlus2 } from "lucide-react";
 import { LineChart, Line, ResponsiveContainer, Tooltip as ReTooltip, YAxis } from "recharts";
@@ -698,58 +698,63 @@ function buildDelta(
   return { pct: Math.abs(pct), direction, better, unit: "%" };
 }
 
+/**
+ * E092 do PLANO-150: era a ultima copia de "numero com rotulo" com desenho
+ * proprio (valor em 24 px, moldura e delta escritos aqui). O desenho vem de
+ * `ui/stat-card`; o delta virou `trend`, a moldura virou `tone` e o sparkline
+ * desce pelo `footer`, porque e' o unico pedaco que so' esta tela tem.
+ */
 function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsBetter }: {
   label: string; value: string; hint?: string; tone?: "ok" | "warn" | "neutral"; delta?: DeltaInfo;
   spark?: Array<{ p: string; v: number }>; sparkLowerIsBetter?: boolean;
 }) {
-  const toneClass =
-    tone === "warn" ? "border-destructive/40 bg-destructive/5"
-    : tone === "ok" ? "border-success/40 bg-success/10"
-    : "border-border/60";
-  const DeltaIcon = delta?.direction === "up" ? TrendingUp
-    : delta?.direction === "down" ? TrendingDown : Minus;
-  const deltaColor = !delta ? "" : delta.better
-    ? "text-success dark:text-success"
-    : "text-destructive";
   // Sparkline color mirrors the trend of the last vs first point in the window.
   const sparkTrendUp = spark && spark.length >= 2 ? spark[spark.length - 1].v > spark[0].v : true;
   const sparkGood = sparkLowerIsBetter ? !sparkTrendUp : sparkTrendUp;
   const sparkStroke = spark && spark.length >= 2
     ? sparkGood ? "hsl(var(--primary))" : "hsl(var(--destructive))"
     : "hsl(var(--muted-foreground))";
+  const textoDoDelta = !delta
+    ? undefined
+    : delta.pct == null
+      ? "novo"
+      : delta.direction === "flat"
+        ? "estável"
+        : `${delta.pct.toFixed(delta.unit === "pp" ? 0 : 1)}${delta.unit}`;
+
   return (
-    <div className={`rounded-lg border p-3 ${toneClass}`}>
-      <div className="text-caption uppercase tracking-wide text-muted-foreground">{label}</div>
-      <div className="mt-1 flex flex-wrap items-baseline gap-2">
-        <div className="text-2xl font-semibold tabular-nums">{value}</div>
-        {delta && (
-          <span
-            className={`inline-flex items-center gap-0.5 text-caption font-medium ${deltaColor}`}
-            title="Variação vs. mês anterior"
-            aria-label={`Variação vs mês anterior: ${delta.direction === "flat" ? "estável" : delta.direction === "up" ? "aumento" : "queda"}`}
-          >
-            <DeltaIcon className="w-3 h-3" aria-hidden />
-            {delta.pct == null ? "novo" : delta.direction === "flat" ? "estável" : `${delta.pct.toFixed(delta.unit === "pp" ? 0 : 1)}${delta.unit}`}
-          </span>
-        )}
-      </div>
-      {hint && <div className="text-caption text-muted-foreground mt-0.5">{hint}</div>}
-      {spark && spark.length >= 2 && (
-        <div className="h-8 mt-2 -mx-1" aria-hidden>
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart accessibilityLayer data={spark} margin={{ top: 2, bottom: 2, left: 2, right: 2 }}>
-              <YAxis hide domain={["auto", "auto"]} />
-              <ReTooltip
-                cursor={false}
-                contentStyle={{ fontSize: 12, padding: "4px 8px", borderRadius: 6 }}
-                labelFormatter={(l) => String(l)}
-                formatter={(v) => [v, label]}
-              />
-              <Line type="monotone" dataKey="v" stroke={sparkStroke} strokeWidth={1.5} dot={false} isAnimationActive={false} />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-      )}
-    </div>
+    <StatCard
+      label={label}
+      value={value}
+      hint={hint}
+      tone={tone === "warn" ? "danger" : tone === "ok" ? "success" : "neutral"}
+      trend={
+        delta && textoDoDelta
+          ? {
+              value: textoDoDelta,
+              tone: delta.better ? "positive" : delta.direction === "flat" ? "neutral" : "negative",
+              title: `Variação vs. mês anterior: ${delta.direction === "flat" ? "estável" : delta.direction === "up" ? "aumento" : "queda"}`,
+            }
+          : undefined
+      }
+      footer={
+        spark && spark.length >= 2 ? (
+          <div className="h-8 mt-2 -mx-1" aria-hidden>
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart accessibilityLayer data={spark} margin={{ top: 2, bottom: 2, left: 2, right: 2 }}>
+                <YAxis hide domain={["auto", "auto"]} />
+                <ReTooltip
+                  cursor={false}
+                  contentStyle={{ fontSize: 12, padding: "4px 8px", borderRadius: 6 }}
+                  labelFormatter={(l) => String(l)}
+                  formatter={(v) => [v, label]}
+                />
+                <Line type="monotone" dataKey="v" stroke={sparkStroke} strokeWidth={1.5} dot={false} isAnimationActive={false} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        ) : undefined
+      }
+    />
   );
 }
