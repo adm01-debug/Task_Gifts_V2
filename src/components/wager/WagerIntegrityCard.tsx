@@ -4,7 +4,6 @@ import {
   ShieldCheck,
   ShieldAlert,
   Info,
-  Download,
   History,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -35,11 +34,6 @@ import {
   windowLabel,
   type WagerLeaderboardWindow,
 } from "@/lib/wagerLeaderboard";
-import {
-  buildWagerIntegrityCsv,
-  wagerIntegrityFileName,
-} from "@/lib/wagerIntegrityExport";
-import { downloadCSV } from "@/lib/csvExport";
 import { cn } from "@/lib/utils";
 
 const WINDOWS: WagerLeaderboardWindow[] = [7, 30, 90];
@@ -119,8 +113,7 @@ export function WagerIntegrityCard({
     return map;
   }, [reviews]);
 
-  // Triagem: o filtro afeta apenas a exibição; a exportação segue completa
-  // para que o snapshot auditável nunca dependa da visão do operador.
+  // Triagem: o filtro afeta apenas a exibição.
   const visibleAnomalies = useMemo(() => {
     if (filter === "all") return report.anomalies;
     return report.anomalies.filter((anomaly) => {
@@ -192,24 +185,6 @@ export function WagerIntegrityCard({
     }
   }
 
-  /** Extrai o snapshot auditável do período com o desfecho de cada apuração. */
-  function handleExport() {
-    if (report.anomalies.length === 0 && report.evaluated === 0) {
-      toast.info("Sem dados suficientes para exportar neste período.");
-      return;
-    }
-    const generatedAt = new Date();
-    const csv = buildWagerIntegrityCsv({
-      report,
-      reviews: reviews ?? [],
-      events: events ?? [],
-      windowDays: days,
-      generatedAt,
-    });
-    downloadCSV(wagerIntegrityFileName(days, generatedAt), csv);
-    toast.success("Relatório de integridade exportado.");
-  }
-
   return (
     <Card className={cn("overflow-hidden", className)}>
       <CardHeader className="space-y-3">
@@ -229,16 +204,6 @@ export function WagerIntegrityCard({
                 {windowLabel(value)}
               </Button>
             ))}
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={handleExport}
-              disabled={isLoading}
-              aria-label="Exportar relatório de integridade em CSV"
-            >
-              <Download className="h-4 w-4" />
-            </Button>
           </div>
         </div>
         <p className="text-sm text-muted-foreground">{summary}</p>

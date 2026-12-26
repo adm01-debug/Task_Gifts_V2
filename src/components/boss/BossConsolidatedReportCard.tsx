@@ -1,8 +1,6 @@
-import { useCallback, useMemo, useState } from "react";
-import { Download, FileText } from "lucide-react";
-import { toast } from "sonner";
+import { useMemo, useState } from "react";
+import { FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Select,
@@ -13,17 +11,13 @@ import {
 } from "@/components/ui/select";
 import { useDepartments } from "@/hooks/useDepartments";
 import { formatDuration, type BossHistoryInput } from "@/lib/bossHistory";
-import { downloadCSV } from "@/lib/csvExport";
 import {
   GOAL_STATUS_LABEL,
   buildBossReport,
-  buildBossReportCsv,
-  bossReportFileName,
   pct,
   resolveDepartmentName,
 } from "@/lib/bossReport";
 import { cn } from "@/lib/utils";
-import { Spinner } from "@/components/ui/spinner";
 
 const WINDOWS = [
   { value: "30", label: "Últimos 30 dias" },
@@ -43,7 +37,7 @@ export interface BossConsolidatedReportCardProps {
 
 /**
  * Relatório único com Hall da fama, tendência, comparativo e metas — todos
- * sob o MESMO conjunto de filtros, exportável em CSV e PDF.
+ * sob o MESMO conjunto de filtros, visto na tela.
  */
 export function BossConsolidatedReportCard({
   battles,
@@ -52,7 +46,6 @@ export function BossConsolidatedReportCard({
   const [department, setDepartment] = useState<string>(ALL);
   const [window, setWindow] = useState<string>("90");
   const [target, setTarget] = useState<string>("60");
-  const [exportingPdf, setExportingPdf] = useState(false);
   const { data: departments } = useDepartments();
 
   const nameById = useMemo(() => {
@@ -74,29 +67,6 @@ export function BossConsolidatedReportCard({
       ),
     [battles, department, window, target, nameById],
   );
-
-  const handleCsv = useCallback(() => {
-    try {
-      const csv = buildBossReportCsv(report, nameById);
-      downloadCSV(bossReportFileName(report.meta, "csv"), csv.replace(/^\uFEFF/, ""));
-      toast.success("Relatório CSV exportado");
-    } catch {
-      toast.error("Não foi possível exportar o CSV");
-    }
-  }, [report, nameById]);
-
-  const handlePdf = useCallback(async () => {
-    setExportingPdf(true);
-    try {
-      const { exportBossReportPdf } = await import("@/lib/bossReportPdf");
-      await exportBossReportPdf(report, nameById);
-      toast.success("Relatório PDF exportado");
-    } catch {
-      toast.error("Não foi possível gerar o PDF");
-    } finally {
-      setExportingPdf(false);
-    }
-  }, [report, nameById]);
 
   const { meta, history, goals, comparison } = report;
 
@@ -145,18 +115,6 @@ export function BossConsolidatedReportCard({
               ))}
             </SelectContent>
           </Select>
-          <Button size="sm" variant="outline" onClick={handleCsv} disabled={history.concluded === 0}>
-            <Download className="mr-2 h-4 w-4" />
-            CSV
-          </Button>
-          <Button size="sm" onClick={handlePdf} disabled={history.concluded === 0 || exportingPdf}>
-            {exportingPdf ? (
-              <Spinner className="h-4 w-4" />
-            ) : (
-              <FileText className="mr-2 h-4 w-4" />
-            )}
-            PDF
-          </Button>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -174,13 +132,12 @@ export function BossConsolidatedReportCard({
             </div>
 
             <div className="space-y-2 text-sm">
-              <p className="font-medium">Seções incluídas</p>
+              <p className="font-medium">Resumo do recorte</p>
               <ul className="space-y-1 text-muted-foreground">
                 <li>1. Resumo do Hall da fama — {history.concluded} batalha(s)</li>
                 <li>2. Tendência mensal — {report.trend.points.length} mês(es)</li>
                 <li>3. Comparativo entre departamentos — {comparison.rows.length} área(s)</li>
                 <li>4. Metas de aproveitamento — meta de {pct(meta.target)}%</li>
-                <li>5. Detalhamento das batalhas concluídas</li>
               </ul>
             </div>
 
