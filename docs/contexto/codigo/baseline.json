@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "181fee25c1410b554921e7e33d2b19475646a23b",
+  "commit": "408b987238e508c57aba5a4640fb4969cb950825",
   "branch": "main",
-  "data_commit": "2026-12-26T11:20:32-03:00",
+  "data_commit": "2026-12-26T11:20:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "408b987",
+    "data": "2026-12-26",
+    "assunto": "fix(design): card e botao base mais calmos (#1130)"
+   },
    {
     "sha": "181fee2",
     "data": "2026-12-26",
@@ -126,18 +131,13 @@
     "sha": "115adc4",
     "data": "2026-12-25",
     "assunto": "fix(design): perfil e atividades com nomes comuns (E141) (#1106)"
-   },
-   {
-    "sha": "b8ddfc2",
-    "data": "2026-12-25",
-    "assunto": "fix(design): conquistas e medalhas de comportamento em linguagem simples (E140) (#1104)"
    }
   ],
-  "arquivos_mudados_7d": 564,
+  "arquivos_mudados_7d": 565,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 169
+    "mudancas": 171
    },
    {
     "pasta": "src/components/admin",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2516,
-  "arquivos_codigo": 1922,
-  "linhas_codigo": 333953,
+  "arquivos_total": 2517,
+  "arquivos_codigo": 1923,
+  "linhas_codigo": 333984,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 709,
+  "testes": 710,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 7073
   },
   "src/test": {
-   "arquivos": 678,
-   "linhas": 80337
+   "arquivos": 679,
+   "linhas": 80368
   },
   "src/types": {
    "arquivos": 2,
