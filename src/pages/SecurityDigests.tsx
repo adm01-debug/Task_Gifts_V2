@@ -109,10 +109,6 @@ export default function SecurityDigests() {
               </p>
             </div>
           </div>
-          <Button variant="outline" onClick={handleExport} disabled={!data || data.length === 0}>
-            <Download className="w-4 h-4 mr-2" />
-            Exportar CSV
-          </Button>
         </div>
 
         {isLoading && (

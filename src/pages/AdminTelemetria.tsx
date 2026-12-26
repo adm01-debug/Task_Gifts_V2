@@ -7,7 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Activity, RefreshCw, Trash2, Download, FileText, CalendarIcon } from "lucide-react";
+import { Activity, RefreshCw, Trash2, CalendarIcon } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { TelemetryStatsCards } from "@/components/admin/telemetry/TelemetryStatsCards";
@@ -234,14 +234,6 @@ function AdminTelemetriaContent() {
            <TabsContent value="queries" className="mt-6 space-y-6">
            <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
              <div className="flex flex-wrap items-center gap-2">
-               <Button variant="outline" size="sm" onClick={() => exportTelemetryCSV(rows)} disabled={rows.length === 0}>
-                 <Download className="h-3.5 w-3.5 mr-1.5" />
-                 CSV
-               </Button>
-               <Button variant="outline" size="sm" onClick={() => exportTelemetryPDF(rows)} disabled={rows.length === 0}>
-                 <FileText className="h-3.5 w-3.5 mr-1.5" />
-                 PDF
-               </Button>
                <Button variant="outline" size="sm" onClick={handleCleanup}>
                  <Trash2 className="h-3.5 w-3.5 mr-1.5" />
                  Limpar +7d

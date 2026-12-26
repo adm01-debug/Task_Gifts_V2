@@ -1,8 +1,6 @@
-import { useCallback, useMemo, useState } from "react";
-import { Download, FileText } from "lucide-react";
-import { toast } from "sonner";
+import { useMemo, useState } from "react";
+import { FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Select,
@@ -13,17 +11,13 @@ import {
 } from "@/components/ui/select";
 import { useDepartments } from "@/hooks/useDepartments";
 import { formatDuration, type BossHistoryInput } from "@/lib/bossHistory";
-import { downloadCSV } from "@/lib/csvExport";
 import {
   GOAL_STATUS_LABEL,
   buildBossReport,
-  buildBossReportCsv,
-  bossReportFileName,
   pct,
   resolveDepartmentName,
 } from "@/lib/bossReport";
 import { cn } from "@/lib/utils";
-import { Spinner } from "@/components/ui/spinner";
 
 const WINDOWS = [
   { value: "30", label: "Últimos 30 dias" },
@@ -52,7 +46,7 @@ export function BossConsolidatedReportCard({
   const [department, setDepartment] = useState<string>(ALL);
   const [window, setWindow] = useState<string>("90");
   const [target, setTarget] = useState<string>("60");
-  const [exportingPdf, setExportingPdf] = useState(false);
+  const [] = useState(false);
   const { data: departments } = useDepartments();
 
   const nameById = useMemo(() => {
@@ -75,28 +69,7 @@ export function BossConsolidatedReportCard({
     [battles, department, window, target, nameById],
   );
 
-  const handleCsv = useCallback(() => {
-    try {
-      const csv = buildBossReportCsv(report, nameById);
-      downloadCSV(bossReportFileName(report.meta, "csv"), csv.replace(/^\uFEFF/, ""));
-      toast.success("Relatório CSV exportado");
-    } catch {
-      toast.error("Não foi possível exportar o CSV");
-    }
-  }, [report, nameById]);
 
-  const handlePdf = useCallback(async () => {
-    setExportingPdf(true);
-    try {
-      const { exportBossReportPdf } = await import("@/lib/bossReportPdf");
-      await exportBossReportPdf(report, nameById);
-      toast.success("Relatório PDF exportado");
-    } catch {
-      toast.error("Não foi possível gerar o PDF");
-    } finally {
-      setExportingPdf(false);
-    }
-  }, [report, nameById]);
 
   const { meta, history, goals, comparison } = report;
 
@@ -145,18 +118,6 @@ export function BossConsolidatedReportCard({
               ))}
             </SelectContent>
           </Select>
-          <Button size="sm" variant="outline" onClick={handleCsv} disabled={history.concluded === 0}>
-            <Download className="mr-2 h-4 w-4" />
-            CSV
-          </Button>
-          <Button size="sm" onClick={handlePdf} disabled={history.concluded === 0 || exportingPdf}>
-            {exportingPdf ? (
-              <Spinner className="h-4 w-4" />
-            ) : (
-              <FileText className="mr-2 h-4 w-4" />
-            )}
-            PDF
-          </Button>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">

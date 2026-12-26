@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FileBarChart2, RefreshCw, Download, ExternalLink, TrendingUp, TrendingDown, Minus, FileText } from "lucide-react";
+import { FileBarChart2, RefreshCw, ExternalLink, TrendingUp, TrendingDown, Minus, FileText } from "lucide-react";
 import { MessageSquareText, Save, Pencil, X } from "lucide-react";
 import { AlertTriangle, Settings2, RotateCcw, FilePlus2 } from "lucide-react";
 import { LineChart, Line, ResponsiveContainer, Tooltip as ReTooltip, YAxis } from "recharts";
@@ -48,7 +48,6 @@ const MONTH_NAMES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Se
 const fmtPeriod = (y: number, m: number) => `${MONTH_NAMES[m - 1]}/${y}`;
 const fmtMin = (n: number | null) => (n == null ? "—" : n < 60 ? `${n.toFixed(1)}min` : `${(n / 60).toFixed(1)}h`);
 // CSV-safe: wrap in quotes and escape embedded quotes/newlines per RFC 4180.
-const csvEscape = (s: string) => `"${s.replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
 
 export default function ExecutiveMonthlyReport() {
   const qc = useQueryClient();
@@ -185,26 +184,6 @@ export default function ExecutiveMonthlyReport() {
     onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao gerar"),
   });
 
-  const exportCSV = () => {
-    if (reports.length === 0) return;
-    const header = [
-      "Periodo","Incidentes","Resolvidos","Criticos","High","MTTA_min","MTTR_min","MTTR_p95_min",
-      "SLA_breaches","Postmortems","Publicados","Acoes_total","Acoes_concluidas","Acoes_atrasadas","Comentario",
-    ];
-    const rows = reports.map((r) => [
-      fmtPeriod(r.period_year, r.period_month), r.incidents_total, r.incidents_resolved,
-      r.incidents_critical, r.incidents_high, r.mtta_minutes_avg ?? "", r.mttr_minutes_avg ?? "",
-      r.mttr_minutes_p95 ?? "", r.sla_breaches, r.postmortems_created, r.postmortems_published,
-      r.action_items_total, r.action_items_done, r.action_items_overdue,
-      csvEscape(r.commentary ?? ""),
-    ]);
-    const csv = [header, ...rows].map((r) => r.join(",")).join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `executive_reports_${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click(); URL.revokeObjectURL(url);
-  };
 
   const resolutionRate = selected && selected.incidents_total > 0
     ? Math.round((selected.incidents_resolved / selected.incidents_total) * 100)
@@ -324,9 +303,6 @@ export default function ExecutiveMonthlyReport() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button size="sm" variant="outline" onClick={() => exportCSV()} disabled={reports.length === 0}>
-            <Download className="w-3.5 h-3.5 mr-1" /> Exportar CSV
-          </Button>
           <Button size="sm" onClick={() => regenerate.mutate({})} disabled={regenerate.isPending}>
             <RefreshCw className={`w-3.5 h-3.5 mr-1 ${regenerate.isPending ? "animate-spin" : ""}`} />
             Gerar mês anterior

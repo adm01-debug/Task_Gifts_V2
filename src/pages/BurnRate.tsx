@@ -9,7 +9,6 @@ import { Flame, Webhook, Zap, RefreshCw, AlertTriangle, BookOpen } from "lucide-
 import { CheckCircle2 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
 
@@ -91,19 +90,6 @@ export default function BurnRate() {
     return wh >= w.threshold || ap >= w.threshold;
   });
 
-  function exportSnapshot() {
-    const flat = rows.flatMap(({ w, d }) => ([
-      { janela: w.label, par: w.pair, papel: w.role, superficie: "webhooks",
-        total: d.webhooks.total, falhas: d.webhooks.failures,
-        taxa_erro_pct: (d.webhooks.error_rate * 100).toFixed(3),
-        burn_rate: d.webhooks.burn_rate.toFixed(2), threshold: w.threshold },
-      { janela: w.label, par: w.pair, papel: w.role, superficie: "api_externa",
-        total: d.api_external.total, falhas: d.api_external.failures,
-        taxa_erro_pct: (d.api_external.error_rate * 100).toFixed(3),
-        burn_rate: d.api_external.burn_rate.toFixed(2), threshold: w.threshold },
-    ]));
-    downloadCSV(`burn-rate-${new Date().toISOString().slice(0,10)}.csv`, toCSV(flat));
-  }
 
   return (
     <div className="container mx-auto p-6 space-y-6">
@@ -120,9 +106,6 @@ export default function BurnRate() {
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={() => { results.refetch(); alerts.refetch(); }}>
             <RefreshCw className="w-4 h-4 mr-1" /> Atualizar
-          </Button>
-          <Button variant="outline" size="sm" onClick={exportSnapshot} disabled={!rows.length}>
-            Exportar CSV
           </Button>
         </div>
       </div>

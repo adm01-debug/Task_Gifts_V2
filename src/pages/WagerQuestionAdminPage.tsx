@@ -323,16 +323,6 @@ export default function WagerQuestionAdminPage() {
       <PageContainer className="px-4 md:px-6 xl:px-8">
         <SectionErrorBoundary sectionName="Autoria da Pergunta do dia">
           <div className="mb-4 flex flex-wrap justify-end gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-2"
-              disabled={(questions?.length ?? 0) === 0}
-              onClick={handleExport}
-            >
-              <Download className="h-4 w-4" />
-              Exportar CSV
-            </Button>
             <WagerBulkImportDialog existingDates={scheduledDates} />
           </div>
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">

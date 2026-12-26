@@ -1,11 +1,6 @@
-import { Download, History, Minus, TrendingDown, TrendingUp } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { History, Minus, TrendingDown, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { computeGoalBetHistory } from "@/lib/goalBetHistory";
-import {
-  buildGoalBetHistoryCsv,
-  goalBetHistoryCsvFilename,
-} from "@/lib/goalBetHistoryCsv";
 import type {
   PredictionMarketRow,
   PredictionStakeRow,
@@ -41,18 +36,6 @@ export function GoalBetHistoryPanel({
 
   const positive = history.netProfit >= 0;
 
-  const handleExport = () => {
-    // BOM garante acentuação correta ao abrir no Excel PT-BR.
-    const blob = new Blob(["\uFEFF", buildGoalBetHistoryCsv(history)], {
-      type: "text/csv;charset=utf-8;",
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = goalBetHistoryCsvFilename();
-    link.click();
-    URL.revokeObjectURL(url);
-  };
 
   return (
     <section
@@ -75,17 +58,6 @@ export function GoalBetHistoryPanel({
             {pct(history.roi)}
           </strong>
         </span>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="h-8 gap-1 px-2 text-xs"
-          onClick={handleExport}
-          aria-label="Exportar histórico de apostas em CSV"
-        >
-          <Download className="h-3.5 w-3.5" aria-hidden />
-          CSV
-        </Button>
         </div>
       </div>
 

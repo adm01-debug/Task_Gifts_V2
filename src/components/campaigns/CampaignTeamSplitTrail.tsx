@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Download, FileClock, RotateCcw, ShieldCheck } from "lucide-react";
+import { FileClock, RotateCcw, ShieldCheck } from "lucide-react";
 
 import {
   AlertDialog,
@@ -139,54 +139,6 @@ export function CampaignTeamSplitTrail({ campaignId }: Props) {
     },
   });
 
-  /** Exportação CSV para arquivamento e conferência externa. */
-  const exportCsv = () => {
-    const rows = entries.data ?? [];
-    if (rows.length === 0) return;
-    const header = [
-      "lote",
-      "data",
-      "equipe",
-      "colaborador",
-      "user_id",
-      "contribuicao",
-      "progresso_equipe",
-      "meta_equipe",
-      "percentual_rateio",
-      "xp_alocado",
-      "moedas_alocadas",
-      "resultado",
-      "motivo",
-    ];
-    const body = rows.map((r) =>
-      [
-        r.batch_id,
-        r.created_at,
-        r.team_name ?? "",
-        r.user_identifier ?? "",
-        r.user_id ?? "",
-        r.member_progress,
-        r.team_progress,
-        r.team_target,
-        r.share_percent,
-        r.xp_allocated,
-        r.coins_allocated,
-        r.outcome,
-        r.failure_reason ?? "",
-      ]
-        .map((v) => `"${String(v).replace(/"/g, '""')}"`)
-        .join(";"),
-    );
-    const blob = new Blob([[header.join(";"), ...body].join("\n")], {
-      type: "text/csv;charset=utf-8;",
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `rateio-${selected}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -298,15 +250,6 @@ export function CampaignTeamSplitTrail({ campaignId }: Props) {
                         </AlertDialogContent>
                       </AlertDialog>
                     )}
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="gap-2"
-                    onClick={exportCsv}
-                    disabled={(entries.data ?? []).length === 0}
-                  >
-                    <Download className="h-4 w-4" /> CSV
-                  </Button>
                 </div>
               </div>
               {entries.isLoading ? (

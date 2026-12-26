@@ -5,9 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Flame, Webhook, Zap, Download, AlertTriangle, BookOpen, Clock } from "lucide-react";
+import { Flame, Webhook, Zap, AlertTriangle, BookOpen, Clock } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend, ReferenceLine } from "recharts";
-import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
 
 type BudgetStatus = "healthy" | "warning" | "high" | "critical";
@@ -161,21 +160,6 @@ export default function ErrorBudget() {
     api_total: r.api_total,
   }));
 
-  const handleExport = () => {
-    if (!data?.timeline?.length) return;
-    downloadCSV(
-      `error-budget-30d-${new Date().toISOString().split("T")[0]}.csv`,
-      toCSV(
-        data.timeline.map((r) => ({
-          day: r.day,
-          webhook_total: r.webhook_total,
-          webhook_fail: r.webhook_fail,
-          api_total: r.api_total,
-          api_fail: r.api_fail,
-        }))
-      )
-    );
-  };
 
   const anyCritical =
     data && (data.webhooks.status === "critical" || data.external_api.status === "critical" ||
@@ -200,10 +184,6 @@ export default function ErrorBudget() {
               </p>
             </div>
           </div>
-          <Button variant="outline" size="sm" onClick={handleExport} disabled={!data?.timeline?.length}>
-            <Download className="w-4 h-4 mr-2" />
-            CSV
-          </Button>
         </div>
 
         {isLoading && (

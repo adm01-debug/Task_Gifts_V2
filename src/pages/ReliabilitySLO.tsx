@@ -5,9 +5,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Activity, Webhook, ShieldAlert, Zap, Download } from "lucide-react";
+import { Activity, Webhook, ShieldAlert, Zap } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend, AreaChart, Area } from "recharts";
-import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
 
@@ -77,24 +76,6 @@ export default function ReliabilitySLO() {
     api_total: r.api_total,
   }));
 
-  const handleExport = () => {
-    if (!timeline || timeline.length === 0) return;
-    downloadCSV(
-      `reliability-slo-${new Date().toISOString().split("T")[0]}.csv`,
-      toCSV(
-        timeline.map((r) => ({
-          bucket: r.bucket,
-          webhook_total: r.webhook_total,
-          webhook_success: r.webhook_success,
-          webhook_success_rate_pct: r.webhook_total > 0 ? Math.round((r.webhook_success / r.webhook_total) * 10000) / 100 : "",
-          webhook_p95_ms: r.webhook_p95_ms,
-          api_total: r.api_total,
-          api_errors: r.api_errors,
-          api_p95_ms: r.api_p95_ms,
-        }))
-      )
-    );
-  };
 
   return (
     <div className="p-4 md:p-8">
@@ -123,10 +104,6 @@ export default function ReliabilitySLO() {
                 {h}h
               </Button>
             ))}
-            <Button variant="outline" size="sm" onClick={handleExport} disabled={!timeline?.length}>
-              <Download className="w-4 h-4 mr-2" />
-              CSV
-            </Button>
             <Link to="/admin/error-budget">
               <Button size="sm" variant="secondary">
                 Error budget 30d

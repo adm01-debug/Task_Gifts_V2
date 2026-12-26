@@ -376,16 +376,6 @@ export default function WebhookSubscriptionDetail() {
                 <Rocket className={`w-3.5 h-3.5 mr-1 ${bulkResending ? "animate-pulse" : ""}`} />
                 Reenviar falhas 24h ({failedLast24h.length})
               </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={exportCsv}
-                disabled={!logs || logs.length === 0}
-                title="Exportar a timeline filtrada em CSV"
-              >
-                <Download className="w-3.5 h-3.5 mr-1" />
-                CSV
-              </Button>
               <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
                 {isFetching ? "Atualizando…" : "Atualizar"}
               </Button>

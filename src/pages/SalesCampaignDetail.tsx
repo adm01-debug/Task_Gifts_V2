@@ -286,16 +286,6 @@ export default function SalesCampaignDetail() {
           <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
             <h2 className="text-lg font-bold">Ranking</h2>
             <div className="flex gap-2 flex-wrap">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleExportCsv}
-                disabled={participants.filter((p) => p.accepted_at).length === 0}
-                className="gap-2"
-              >
-                <Download className="h-4 w-4" />
-                Exportar CSV
-              </Button>
               {isAdmin && (
               <CampaignImportDialog
                 campaignId={campaign.id}

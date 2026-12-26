@@ -2,11 +2,10 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 
 import { formatNumber } from "@/lib/format";
- import { Users, Target, Clock, Award, AlertTriangle, Download, Calendar, BarChart3, Activity, Building2, CheckCircle2, XCircle } from "lucide-react";
+ import { Users, Target, Clock, Award, AlertTriangle, Calendar, BarChart3, Activity, Building2, CheckCircle2, XCircle } from "lucide-react";
 import {
   AreaChart, Area, BarChart, Bar, PieChart as RechartsPie, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
@@ -16,16 +15,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
    useCompletionTrend, useDepartmentPerformance, useQuestDifficultyDistribution, useWeeklyEngagement, useTopQuests, useStrugglingAreas, useEngagementMetrics,
  } from "@/hooks/useEngagementReports";
  import { PageShell } from "@/components/navigation";
-import { toast } from "sonner";
 import { StatCard, ChartCard, EngagementCustomTooltip, StrugglingAreasSection } from "@/components/engagement/EngagementCharts";
 import { useAuth } from "@/hooks/useAuth";
-import { exportReport, type ReportSection } from "@/lib/exportReports";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 
 import { CHART_COLORS } from "@/hooks/useChartColors";
 export default function EngagementReports() {
-  const { user } = useAuth();
+  useAuth();
   const [period, setPeriod] = useState("6m");
   const [exportFormat, setExportFormat] = useState<"csv" | "excel" | "pdf">("csv");
 
@@ -44,93 +41,6 @@ export default function EngagementReports() {
   const { isError: erroTop, refetch: refetchTop } = useTopQuests(5);
   const { isError: erroStruggle, refetch: refetchStruggle } = useStrugglingAreas();
 
-  const handleExport = () => {
-    const sections: ReportSection[] = [];
-    if (metrics) {
-      sections.push({
-        title: "Métricas gerais",
-        type: "summary",
-        data: [
-          { metrica: "Horas de treinamento", valor: metrics.totalTrainingHours },
-          { metrica: "Taxa de conclusão", valor: `${metrics.avgCompletionRate}%` },
-          { metrica: "Certificações emitidas", valor: metrics.totalCertifications },
-          { metrica: "Score de engajamento", valor: metrics.engagementScore },
-        ],
-        columns: [
-          { key: "metrica", label: "Métrica" },
-          { key: "valor", label: "Valor" },
-        ],
-      });
-    }
-    if ((departmentPerformance ?? []).length > 0) {
-      sections.push({
-        title: "Desempenho por departamento",
-        type: "table",
-        data: (departmentPerformance ?? []) as unknown as Record<string, unknown>[],
-        columns: [
-          { key: "name", label: "Departamento" },
-          { key: "completion", label: "Conclusão (%)" },
-          { key: "avgTime", label: "Tempo médio (h)" },
-          { key: "engagement", label: "Engajamento" },
-        ],
-      });
-    }
-    if ((topQuests ?? []).length > 0) {
-      sections.push({
-        title: "Top quests",
-        type: "table",
-        data: (topQuests ?? []) as unknown as Record<string, unknown>[],
-        columns: [
-          { key: "name", label: "Quest" },
-          { key: "completions", label: "Conclusões" },
-          { key: "avgTime", label: "Tempo médio" },
-        ],
-      });
-    }
-    if ((strugglingAreas ?? []).length > 0) {
-      sections.push({
-        title: "Áreas críticas",
-        type: "table",
-        data: (strugglingAreas ?? []) as unknown as Record<string, unknown>[],
-        columns: [
-          { key: "name", label: "Área" },
-          { key: "dropRate", label: "Taxa de abandono (%)" },
-          { key: "avgAttempts", label: "Tentativas médias" },
-          { key: "difficulty", label: "Dificuldade" },
-        ],
-      });
-    }
-    if ((completionTrend ?? []).length > 0) {
-      sections.push({
-        title: "Tendência de conclusão",
-        type: "table",
-        data: (completionTrend ?? []) as unknown as Record<string, unknown>[],
-        columns: [
-          { key: "month", label: "Mês" },
-          { key: "completed", label: "Concluídas" },
-          { key: "started", label: "Iniciadas" },
-          { key: "abandoned", label: "Abandonadas" },
-        ],
-      });
-    }
-    if (sections.length === 0) {
-      toast.error("Nenhum dado disponível para exportar.");
-      return;
-    }
-    const periodLabel =
-      period === "1m" ? "último mês" : period === "3m" ? "últimos 3 meses" : period === "6m" ? "últimos 6 meses" : "último ano";
-    exportReport(
-      {
-        title: "Relatório de engajamento",
-        subtitle: `Período: ${periodLabel}`,
-        generatedAt: new Date(),
-        generatedBy: user?.email ?? "Sistema",
-        sections,
-      },
-      { format: exportFormat, filename: `relatorio-engajamento-${period}` },
-    );
-    toast.success("Relatório exportado com sucesso!");
-  };
 
    const relatorioFalhou = erroMetricas || erroTrend || erroDepts || erroDiff || erroWeekly || erroTop || erroStruggle;
    const recarregarRelatorio = () =>
@@ -159,7 +69,6 @@ export default function EngagementReports() {
                   <SelectItem value="pdf">PDF</SelectItem>
                 </SelectContent>
               </Select>
-              <Button variant="outline" className="gap-2" onClick={handleExport}><Download className="w-4 h-4" />Exportar</Button>
              </div>
            </div>
          </div>

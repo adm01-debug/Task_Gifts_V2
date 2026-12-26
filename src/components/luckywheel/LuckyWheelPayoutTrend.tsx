@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Activity, AlertTriangle, Coins, Download, LineChart as LineChartIcon, TrendingDown, TrendingUp } from "lucide-react";
+import { Activity, AlertTriangle, Coins, LineChart as LineChartIcon, TrendingDown, TrendingUp } from "lucide-react";
 import {
   CartesianGrid,
   Legend,
@@ -13,14 +13,12 @@ import {
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StatCard } from "@/components/ui/stat-card";
-import { downloadCSV } from "@/lib/csvExport";
 import { useLuckyWheelPayoutSnapshots } from "@/hooks/useLuckyWheel";
-import { buildPayoutTrend, buildPayoutTrendCsv, type PayoutTrendPoint } from "@/lib/luckyWheelPayoutHistory";
+import { buildPayoutTrend, type PayoutTrendPoint } from "@/lib/luckyWheelPayoutHistory";
 import { cn } from "@/lib/utils";
 
 const PERIODS = [
@@ -85,11 +83,6 @@ export function LuckyWheelPayoutTrend() {
     [trend.points],
   );
 
-  const handleExport = () => {
-    const periodLabel = PERIODS.find((p) => p.value === period)?.label ?? `${days} dias`;
-    const csv = buildPayoutTrendCsv(trend, { periodLabel });
-    downloadCSV(`roleta-serie-payout-${new Date().toISOString().slice(0, 10)}`, csv);
-  };
 
   if (isLoading) {
     return (
@@ -150,16 +143,6 @@ export function LuckyWheelPayoutTrend() {
               ))}
             </SelectContent>
           </Select>
-          <Button
-            type="button"
-            variant="outline"
-            className="min-h-11 w-full sm:w-auto"
-            onClick={handleExport}
-            disabled={trend.summary.daysWithData === 0}
-          >
-            <Download className="mr-2 h-4 w-4" />
-            Exportar CSV
-          </Button>
         </div>
       </CardHeader>
 

@@ -66,14 +66,6 @@ export function CertificateActions({ userCert }: CertificateActionsProps) {
 
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2">
-      <Button size="sm" variant="secondary" onClick={handleDownload} disabled={isGenerating}>
-        {isGenerating ? (
-          <Spinner className="h-4 w-4" aria-hidden="true" />
-        ) : (
-          <Download className="mr-2 h-4 w-4" aria-hidden="true" />
-        )}
-        {isGenerating ? "Gerando…" : "Baixar PDF"}
-      </Button>
       <Button size="sm" variant="ghost" onClick={handleCopy} aria-label="Copiar link de verificação">
         {copied ? (
           <Check className="mr-2 h-4 w-4 text-primary" aria-hidden="true" />

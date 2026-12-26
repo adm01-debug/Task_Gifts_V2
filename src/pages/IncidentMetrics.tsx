@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { AlertTriangle, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Activity, Clock, Timer, Download, Settings2, Save, Trash2, Plus } from "lucide-react";
+import { Activity, Clock, Timer, Settings2, Save, Trash2, Plus } from "lucide-react";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
@@ -146,19 +146,6 @@ export default function IncidentMetrics() {
       .sort((a, b) => a.week.localeCompare(b.week));
   }, [filtered]);
 
-  const exportCSV = () => {
-    const rows = [["week_start", "alert_type", "incidents", "acknowledged", "resolved", "mtta_seconds", "mttr_seconds", "p95_mttr_seconds"]];
-    filtered.forEach((r) => rows.push([
-      r.week_start, r.alert_type, String(r.incidents), String(r.acknowledged), String(r.resolved),
-      r.mtta_seconds?.toFixed(0) ?? "", r.mttr_seconds?.toFixed(0) ?? "", r.p95_mttr_seconds?.toFixed(0) ?? "",
-    ]));
-    const csv = rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `incident-metrics-${Date.now()}.csv`; a.click();
-    URL.revokeObjectURL(url);
-  };
 
   return (
     <div className="container mx-auto p-6 max-w-7xl space-y-6">
@@ -187,9 +174,6 @@ export default function IncidentMetrics() {
             </SelectContent>
           </Select>
           <Button variant="outline" size="sm" onClick={() => refetch()}>Atualizar</Button>
-          <Button variant="outline" size="sm" onClick={exportCSV} disabled={filtered.length === 0}>
-            <Download className="w-3.5 h-3.5 mr-1" /> CSV
-          </Button>
           <Button variant="outline" size="sm" onClick={() => setSlaOpen(true)}>
             <Settings2 className="w-3.5 h-3.5 mr-1" /> Metas SLA
           </Button>
