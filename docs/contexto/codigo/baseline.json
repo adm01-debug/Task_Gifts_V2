@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "565d4975b6f2f8972802296564f63990fb126c06",
+  "commit": "cfa14e3e3f06911d289c928dd75e592e16a194f4",
   "branch": "main",
-  "data_commit": "2026-12-26T15:11:40-03:00",
+  "data_commit": "2026-12-26T15:47:28-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "cfa14e3",
+    "data": "2026-12-26",
+    "assunto": "fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)"
+   },
+   {
+    "sha": "66e916e",
+    "data": "2026-12-26",
+    "assunto": "fix: relatorio executivo mensal usa o cartao de indicador unico (E092) (#1156)"
+   },
    {
     "sha": "565d497",
     "data": "2026-12-26",
@@ -121,19 +131,9 @@
     "sha": "408b987",
     "data": "2026-12-26",
     "assunto": "fix(design): card e botao base mais calmos (#1130)"
-   },
-   {
-    "sha": "181fee2",
-    "data": "2026-12-26",
-    "assunto": "fix(design): interface sem italico (#1129)"
-   },
-   {
-    "sha": "8e21c55",
-    "data": "2026-12-26",
-    "assunto": "fix(design): sombras sem CSS gerado agora produzem o efeito escrito (#1128)"
    }
   ],
-  "arquivos_mudados_7d": 599,
+  "arquivos_mudados_7d": 602,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2538,
-  "arquivos_codigo": 1944,
-  "linhas_codigo": 334612,
+  "arquivos_total": 2540,
+  "arquivos_codigo": 1946,
+  "linhas_codigo": 334739,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 731,
+  "testes": 733,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29452
+   "linhas": 29459
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 6870
   },
   "src/test": {
-   "arquivos": 700,
-   "linhas": 81023
+   "arquivos": 702,
+   "linhas": 81143
   },
   "src/types": {
    "arquivos": 2,
@@ -546,7 +546,7 @@
   },
   {
    "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
-   "linhas": 755
+   "linhas": 760
   },
   {
    "arquivo": "src/pages/WagerQuestionAdminPage.tsx",

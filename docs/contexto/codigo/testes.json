@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 731,
+ "total": 733,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 718
+  "unit": 720
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 703
+   "arquivos": 705
   },
   {
    "padrao": "outro",
@@ -203,6 +203,13 @@
    "linhas": 50,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/abasDePermissoes.test.ts",
+   "tipo": "unit",
+   "linhas": 19,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/test/acaoDestrutivaConfirma.test.tsx",
@@ -1396,6 +1403,13 @@
    "linhas": 51,
    "testa": [],
    "casos": 8
+  },
+  {
+   "arquivo": "src/test/cartaoDeIndicadorUnico.test.ts",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [],
+   "casos": 7
   },
   {
    "arquivo": "src/test/cartaoIndicador92.test.tsx",
@@ -4771,9 +4785,9 @@
   {
    "arquivo": "src/test/relatorioExecutivoCelular.test.ts",
    "tipo": "unit",
-   "linhas": 34,
+   "linhas": 47,
    "testa": [],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/test/relatoriosSemNumerosInventados.test.ts",

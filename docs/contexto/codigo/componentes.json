@@ -8802,7 +8802,7 @@
     "ExecutiveMonthlyReport"
    ],
    "export_default": "ExecutiveMonthlyReport",
-   "linhas": 755,
+   "linhas": 760,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -9264,7 +9264,7 @@
     "PermissionsAdmin"
    ],
    "export_default": "PermissionsAdmin",
-   "linhas": 168,
+   "linhas": 170,
    "dominio": "pages",
    "hooks_locais": [
     "usePermissions"

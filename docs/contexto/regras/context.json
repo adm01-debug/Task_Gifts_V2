@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "565d4975b6f2f8972802296564f63990fb126c06",
+  "sha": "cfa14e3e3f06911d289c928dd75e592e16a194f4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 18:52 UTC",
-  "files_total": 2553,
-  "code_files": 2393,
-  "code_lines": 396740
+  "generated_at": "2026-12-26 19:17 UTC",
+  "files_total": 2555,
+  "code_files": 2395,
+  "code_lines": 396867
  },
  "version": "1.3.2",
- "facts_hash": "807facc03c57a63f",
+ "facts_hash": "97130d6331772c63",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1017,
+   ".ts": 1019,
    ".tsx": 897,
    ".sql": 443,
    ".mjs": 28,
@@ -62881,7 +62881,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29452,
+   "lines": 29459,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63454,8 +63454,8 @@
   },
   {
    "module": "src/test",
-   "files": 700,
-   "lines": 81023,
+   "files": 702,
+   "lines": 81143,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63507,6 +63507,7 @@
    ],
    "file_list": [
     "src/test/a11yHumorETabs.test.ts",
+    "src/test/abasDePermissoes.test.ts",
     "src/test/acaoDestrutivaConfirma.test.tsx",
     "src/test/acentosAdmin144.test.ts",
     "src/test/acentosAvisos146.test.ts",
@@ -63584,8 +63585,7 @@
     "src/test/boardStats.simulation.test.ts",
     "src/test/boardStatsExport.simulation.test.ts",
     "src/test/boardStatsPdf.simulation.test.ts",
-    "src/test/boardTrail.simulation.test.ts",
-    "src/test/boardTrailAuthoring.test.ts"
+    "src/test/boardTrail.simulation.test.ts"
    ]
   },
   {
@@ -101242,6 +101242,18 @@
     "name": "%s rola horizontalmente no celular"
    },
    {
+    "file": "src/test/abasDePermissoes.test.ts",
+    "name": "abas da tela de permissoes"
+   },
+   {
+    "file": "src/test/abasDePermissoes.test.ts",
+    "name": "a barra nao vira grade de duas colunas fixas"
+   },
+   {
+    "file": "src/test/abasDePermissoes.test.ts",
+    "name": "a barra continua ocupando a largura e rolando quando faltar espaco"
+   },
+   {
     "file": "src/test/acaoDestrutivaConfirma.test.tsx",
     "name": "exclusao de cargo pede confirmacao"
    },
@@ -106436,6 +106448,22 @@
    {
     "file": "src/test/carregamentoPadronizado.test.tsx",
     "name": "reticencias de carregamento usam o caractere unico"
+   },
+   {
+    "file": "src/test/cartaoDeIndicadorUnico.test.ts",
+    "name": "E092 — cartao de indicador unico"
+   },
+   {
+    "file": "src/test/cartaoDeIndicadorUnico.test.ts",
+    "name": "nenhuma tela desenha o proprio numero com rotulo"
+   },
+   {
+    "file": "src/test/cartaoDeIndicadorUnico.test.ts",
+    "name": "o componente unico existe e exporta StatCard"
+   },
+   {
+    "file": "src/test/cartaoDeIndicadorUnico.test.ts",
+    "name": "o relatorio executivo mensal usa o StatCard em vez de desenhar o numero"
    },
    {
     "file": "src/test/cartaoIndicador92.test.tsx",
@@ -120887,7 +120915,11 @@
    },
    {
     "file": "src/test/relatorioExecutivoCelular.test.ts",
-    "name": "o valor do indicador quebra em vez de empurrar a variação para fora"
+    "name": "o valor do indicador usa o cartao unico, sem largura propria"
+   },
+   {
+    "file": "src/test/relatorioExecutivoCelular.test.ts",
+    "name": "o cartao unico quebra o valor em vez de estourar"
    },
    {
     "file": "src/test/relatoriosSemNumerosInventados.test.ts",
@@ -186264,7 +186296,7 @@
   },
   "src/pages/ExecutiveMonthlyReport.tsx": {
    "path": "src/pages/ExecutiveMonthlyReport.tsx",
-   "lines": 755,
+   "lines": 760,
    "exports": [
     "function ExecutiveMonthlyReport"
    ],
@@ -186861,7 +186893,7 @@
   },
   "src/pages/PermissionsAdmin.tsx": {
    "path": "src/pages/PermissionsAdmin.tsx",
-   "lines": 168,
+   "lines": 170,
    "exports": [
     "function PermissionsAdmin"
    ],
@@ -197058,6 +197090,16 @@
     "%s rola horizontalmente no celular"
    ]
   },
+  "src/test/abasDePermissoes.test.ts": {
+   "path": "src/test/abasDePermissoes.test.ts",
+   "lines": 19,
+   "is_test": true,
+   "tests": [
+    "abas da tela de permissoes",
+    "a barra nao vira grade de duas colunas fixas",
+    "a barra continua ocupando a largura e rolando quando faltar espaco"
+   ]
+  },
   "src/test/acaoDestrutivaConfirma.test.tsx": {
    "path": "src/test/acaoDestrutivaConfirma.test.tsx",
    "lines": 67,
@@ -199571,6 +199613,17 @@
     "nenhum Loader2 do lucide fora do ui/",
     "roda de carregamento sai do Spinner, nunca de div/borda manual",
     "reticencias de carregamento usam o caractere unico"
+   ]
+  },
+  "src/test/cartaoDeIndicadorUnico.test.ts": {
+   "path": "src/test/cartaoDeIndicadorUnico.test.ts",
+   "lines": 88,
+   "is_test": true,
+   "tests": [
+    "E092 — cartao de indicador unico",
+    "nenhuma tela desenha o proprio numero com rotulo",
+    "o componente unico existe e exporta StatCard",
+    "o relatorio executivo mensal usa o StatCard em vez de desenhar o numero"
    ]
   },
   "src/test/cartaoIndicador92.test.tsx": {
@@ -206495,7 +206548,7 @@
   },
   "src/test/relatorioExecutivoCelular.test.ts": {
    "path": "src/test/relatorioExecutivoCelular.test.ts",
-   "lines": 34,
+   "lines": 47,
    "is_test": true,
    "params": [
     {
@@ -206508,7 +206561,8 @@
     "os botões ocupam a linha inteira no celular",
     "o seletor de período não tem largura fixa no celular",
     "o cartão de período empilha no celular",
-    "o valor do indicador quebra em vez de empurrar a variação para fora"
+    "o valor do indicador usa o cartao unico, sem largura propria",
+    "o cartao unico quebra o valor em vez de estourar"
    ]
   },
   "src/test/relatoriosSemNumerosInventados.test.ts": {
@@ -218025,10 +218079,31 @@
   }
  },
  "git": {
-  "sha": "565d4975b6f2f8972802296564f63990fb126c06",
+  "sha": "cfa14e3e3f06911d289c928dd75e592e16a194f4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "cfa14e3",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)",
+    "files": [
+     "src/pages/PermissionsAdmin.tsx",
+     "src/test/abasDePermissoes.test.ts"
+    ]
+   },
+   {
+    "sha": "66e916e",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix: relatorio executivo mensal usa o cartao de indicador unico (E092) (#1156)",
+    "files": [
+     "src/pages/ExecutiveMonthlyReport.tsx",
+     "src/test/cartaoDeIndicadorUnico.test.ts",
+     "src/test/relatorioExecutivoCelular.test.ts"
+    ]
+   },
    {
     "sha": "565d497",
     "date": "2026-12-26",
@@ -218400,26 +218475,6 @@
     "files": [
      "src/test/storybookAutodocs.test.ts"
     ]
-   },
-   {
-    "sha": "4489c5c",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "docs(design): marca as 150 etapas como concluidas e registra como foi conferido (#1121)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md"
-    ]
-   },
-   {
-    "sha": "3d58a1c",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): cartões de perfil de acesso viram botões de verdade (#1124)",
-    "files": [
-     "src/components/admin/PermissionsManager.tsx",
-     "src/components/admin/RolePermissionsManager.tsx",
-     "src/test/perfilDeAcessoComTeclado.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -218430,6 +218485,10 @@
    [
     "src/pages/Leagues.tsx",
     4
+   ],
+   [
+    "src/pages/ExecutiveMonthlyReport.tsx",
+    3
    ],
    [
     "src/components/WeeklyChallengeCard.tsx",
@@ -218460,15 +218519,15 @@
     3
    ],
    [
+    "src/test/relatorioExecutivoCelular.test.ts",
+    2
+   ],
+   [
     "src/components/navigation/PageShell.tsx",
     2
    ],
    [
     "src/components/ui/skeleton.tsx",
-    2
-   ],
-   [
-    "src/pages/ExecutiveMonthlyReport.tsx",
     2
    ],
    [
@@ -218497,10 +218556,6 @@
    ],
    [
     "src/components/lms/ModuleViewer.tsx",
-    2
-   ],
-   [
-    "src/pages/TrailDetail.tsx",
     2
    ]
   ]
