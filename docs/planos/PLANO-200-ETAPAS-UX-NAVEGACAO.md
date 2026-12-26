@@ -11,6 +11,18 @@ A auditoria rodou contra a `main` de antes das correções desta sessão. Já es
 - Parte da **etapa de foco/rótulo nos campos de login** e do **skip-link sem destino** — PR #268.
 - Parte das **confirmações em ação destrutiva** (limpar notificações) e do **double-submit** (kudos) — PR #267.
 
+## Estado da execução (2026-12-26)
+
+As 200 etapas foram conferidas contra o código pela varredura completa desta data: nenhuma está pendente.
+
+| Bloco | O que fechou | Evidência |
+| --- | --- | --- |
+| 1 (1–9) | atalhos da busca e do onboarding, tema escuro, confirmação de papel, cache na troca de conta, `useOverlayHistory`, cabeçalho mobile, motivo de bloqueio, `?edit=` no QuestBuilder, resgate transacional | `GlobalSearch.tsx` via `routeManifest`, `index.css` `.dark`, `overlayHistory`, `cabecalhoMobile.test.ts`, `RewardCard.tsx`, `questBuilderEdicao.test.tsx`, `purchase_shop_reward` |
+| 2 (10–28) | Voltar por origem, `replace` na barra inferior, aba/filtros na URL, `returnTo` pós-login, rolagem só no POP | `useSmartBack`, `MobileBottomNav.tsx`, `useUrlState`, `destinoPosLogin`, `ScrollRestorationProvider` |
+| 3–11 | histórico, breadcrumbs, transição, padrões de UI, contraste, confirmação/reversão, acessibilidade, fluxos, busca/notificações, telemetria | cada etapa tem teste com o número citado, ou o código equivalente identificado na varredura |
+
+Onde a etapa pedia um comportamento e o código entrega outro equivalente (por exemplo, `-1 as any` virou `goBack()` em vez de reescrever `handleBack`), o resultado foi o mesmo e o diff ficou menor.
+
 ## Como ler
 
 | Campo | Significado |
