@@ -2330,7 +2330,7 @@ Nenhuma delas depende de outra etapa.
 
 **Blindagem**
 
-* Remover 6 componentes de ui sem nenhum importador e as variantes nunca usadas — `src/components/ui/daily-challenges.tsx:15`
+* [FEITO #1157] Componentes de `ui/` sem importador, medido em 26/12/2026: eram **6**, e a contagem pura de imports se engana. `toggle.tsx` é usado por `toggle-group.tsx` (não era órfão). `weekly-goals-tracker.tsx` era trabalho parado e foi **implementado de ponta a ponta** — RPC `get_weekly_goals()` com progresso derivado de `economy_grants` e `profiles.streak`, hook `useWeeklyGoals`, montado na Home, com estado de carregando e de erro. Os três que sobraram não têm como virar funcionalidade e foram arquivados na tag `arquivo/2026-12-26/widgets-orfaos`: `daily-challenges` (zero consulta ao servidor; o `AutoChallengesWidget` já ocupa o lugar), `micro-quest-card` (avançava com `setInterval` "Accelerated for demo" e disparava confetti sem gravar nada) e `toast` (nenhum importador; o `sonner` é o aviso em uso, em 29 arquivos). Guardas: `metasDaSemana.test.ts` e `componentesArquivados.test.ts`.
 * Atualizar o documento da escala de texto — `docs/ux/escala-tipografica.md:11`
 * Unificar as famílias de esqueleto de carregamento — `src/components/ui/loading-state.tsx:102`
 
