@@ -53,8 +53,8 @@ import { ptBR } from "date-fns/locale";
 import type { Notification } from "@/services/notificationsService";
 
 const notificationIcons: Record<string, React.ReactNode> = {
-   achievement: <Trophy className="w-4 h-4 text-warning-strong drop-shadow-glow-sm" />,
-   level_up: <TrendingUp className="w-4 h-4 text-success drop-shadow-glow-sm" />,
+   achievement: <Trophy className="w-4 h-4 text-warning-strong drop-shadow-lg" />,
+   level_up: <TrendingUp className="w-4 h-4 text-success drop-shadow-lg" />,
    xp: <Zap className="w-4 h-4 text-primary animate-pulse" />,
    quest: <Target className="w-4 h-4 text-sky-500" />,
    leaderboard: <TrendingUp className="w-4 h-4 text-indigo-500" />,

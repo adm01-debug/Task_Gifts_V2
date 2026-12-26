@@ -264,9 +264,9 @@ export default function MemoryGamePage() {
                           : "border-border/60 hover:bg-muted/60"
                       }`}
                     >
-                      <span className="text-sm font-semibold text-foreground">{deck.title}</span>
+                      <span className="break-words text-sm font-semibold text-foreground">{deck.title}</span>
                       {deck.description && (
-                        <span className="text-xs text-muted-foreground">{deck.description}</span>
+                        <span className="break-words text-xs text-muted-foreground">{deck.description}</span>
                       )}
                     </button>
                   ))}

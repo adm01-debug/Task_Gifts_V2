@@ -10,14 +10,14 @@ import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 
 const activityConfig: Record<string, { icon: React.ElementType; color: string; label: string; glow: string }> = {
-  xp_gained: { icon: Zap, color: "success", label: "XP recebido", glow: "shadow-success/20" },
-  level_up: { icon: TrendingUp, color: "primary", label: "Subiu de nível", glow: "shadow-primary/20" },
-  quest_completed: { icon: Target, color: "secondary", label: "Missão concluída", glow: "shadow-secondary/20" },
-  achievement_unlocked: { icon: Trophy, color: "warning", label: "Conquista desbloqueada", glow: "shadow-warning/20" },
-  kudos_received: { icon: Heart, color: "accent", label: "Elogio recebido", glow: "shadow-accent/20" },
-  kudos_given: { icon: Heart, color: "primary", label: "Elogio enviado", glow: "shadow-primary/20" },
-  streak_updated: { icon: Flame, color: "primary", label: "Sequência atualizada", glow: "shadow-primary/20" },
-  coins_earned: { icon: Star, color: "warning", label: "Moedas recebidas", glow: "shadow-warning/20" },
+  xp_gained: { icon: Zap, color: "success", label: "XP recebido", glow: "shadow-glow-success" },
+  level_up: { icon: TrendingUp, color: "primary", label: "Subiu de nível", glow: "shadow-glow-primary" },
+  quest_completed: { icon: Target, color: "secondary", label: "Missão concluída", glow: "shadow-glow-secondary" },
+  achievement_unlocked: { icon: Trophy, color: "warning", label: "Conquista desbloqueada", glow: "shadow-glow-secondary" },
+  kudos_received: { icon: Heart, color: "accent", label: "Elogio recebido", glow: "shadow-glow-secondary" },
+  kudos_given: { icon: Heart, color: "primary", label: "Elogio enviado", glow: "shadow-glow-primary" },
+  streak_updated: { icon: Flame, color: "primary", label: "Sequência atualizada", glow: "shadow-glow-primary" },
+  coins_earned: { icon: Star, color: "warning", label: "Moedas recebidas", glow: "shadow-glow-secondary" },
   coins_spent: { icon: Star, color: "muted", label: "Moedas gastas", glow: "shadow-slate/20" },
 };
 
@@ -46,7 +46,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
       
       <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between relative z-10">
         <div className="flex flex-col">
-          <h3 className="text-xl font-bold italic uppercase tracking-tight flex items-center gap-2">
+          <h3 className="text-xl font-bold uppercase tracking-tight flex items-center gap-2">
             <Activity className="w-5 h-5 text-primary animate-pulse" />
             {title}
           </h3>
@@ -92,7 +92,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
           <div className="w-20 h-20 rounded-full bg-muted/10 flex items-center justify-center mx-auto mb-6 border border-white/5">
             <Shield className="w-10 h-10 text-muted-foreground" />
           </div>
-          <h4 className="font-bold italic uppercase text-muted-foreground text-lg mb-2">Sem registros detectados</h4>
+          <h4 className="font-bold uppercase text-muted-foreground text-lg mb-2">Sem registros detectados</h4>
           <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider max-w-xs mx-auto leading-relaxed">
             Inicie operações táticas para popular seu log de atividade de elite.
           </p>
@@ -134,13 +134,13 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
               
               <div className="flex-1 pt-1">
                 <div className="flex items-center justify-between gap-4 mb-1">
-                  <p className="font-semibold italic uppercase text-sm tracking-tight group-hover:text-primary transition-colors duration-300">
+                  <p className="font-semibold uppercase text-sm tracking-tight group-hover:text-primary transition-colors duration-300">
                     {activityText}
                   </p>
                   {xpAmount > 0 && (
                     <motion.div
                       whileHover={{ scale: 1.1 }}
-                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/10 text-success border border-success/40 font-semibold italic text-caption tracking-wider"                    >
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/10 text-success border border-success/40 font-semibold text-caption tracking-wider"                    >
                       <Zap className="w-3 h-3 fill-current" />
                       +{xpAmount} XP
                     </motion.div>

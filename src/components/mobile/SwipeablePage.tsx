@@ -57,7 +57,7 @@ export const SwipeablePage = memo(function SwipeablePage({
             "w-10 h-10 rounded-full",
             "bg-primary/90 backdrop-blur-sm",
             "flex items-center justify-center",
-            "shadow-lg shadow-primary/30",
+            "shadow-lg shadow-glow-primary",
           )}
         >
           <ChevronLeft className={cn(

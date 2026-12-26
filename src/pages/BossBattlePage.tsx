@@ -173,7 +173,7 @@ export default function BossBattlePage() {
                 <Card className="overflow-hidden border-border/60 bg-card/70 backdrop-blur">
                   <CardHeader className="flex flex-row items-start justify-between gap-4">
                     <div className="space-y-1">
-                      <CardTitle className="flex items-center gap-2 text-xl">
+                      <CardTitle className="flex min-w-0 items-center gap-2 break-words text-xl">
                         <Flame className="h-5 w-5 text-destructive" />
                         {activeBattle.title}
                       </CardTitle>
