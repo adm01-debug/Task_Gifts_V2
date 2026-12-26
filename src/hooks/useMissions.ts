@@ -77,7 +77,7 @@ export function useCreateMission() {
     mutationFn: (input: MissionAdminInput) => missionsService.createMission(input),
     onSuccess: (mission) => {
       queryClient.invalidateQueries({ queryKey: missionKeys.all });
-      toast.success(`Missao criada: ${mission.title}`);
+      toast.success(`Missão criada: ${mission.title}`);
     },
     onError: (error: Error) => {
       showErrorToast(error, "criar a missão");
@@ -93,7 +93,7 @@ export function useUpdateMission() {
       missionsService.updateMission(id, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: missionKeys.all });
-      toast.success("Missao atualizada");
+      toast.success("Missão atualizada");
     },
     onError: (error: Error) => {
       showErrorToast(error, "atualizar a missão");
@@ -108,7 +108,7 @@ export function useDeleteMission() {
     mutationFn: (id: string) => missionsService.deleteMission(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: missionKeys.all });
-      toast.success("Missao excluida");
+      toast.success("Missão excluída");
     },
     onError: (error: Error) => {
       showErrorToast(error, "excluir a missão");
