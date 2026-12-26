@@ -28,7 +28,7 @@ const cardVariants = cva(
         
         // Stats and data
         stat: "shadow-md hover:shadow-lg hover:-translate-y-2 border-border/50 relative overflow-hidden group",
-        ultra: "bg-card/40 backdrop-blur-[32px] border-white/15 dark:border-white/5 shadow-lg rounded-3xl hover:bg-card/50 hover:border-primary/40 transition-all duration-700 hover:shadow-primary/15 hover:shadow-lg",        shimmer: "shadow-sm border-border hover:border-primary/30 overflow-hidden relative after:absolute after:inset-0 after:-translate-x-full after:animate-shimmer-slide after:bg-gradient-to-r after:from-transparent after:via-white/10 after:to-transparent",        glow: "shadow-sm border-border animate-border-glow",
+        ultra: "bg-card/40 backdrop-blur-[32px] border-white/15 dark:border-white/5 shadow-lg rounded-3xl hover:bg-card/50 hover:border-primary/40 transition-all duration-700 hover:shadow-glow-primary hover:shadow-lg",        shimmer: "shadow-sm border-border hover:border-primary/30 overflow-hidden relative after:absolute after:inset-0 after:-translate-x-full after:animate-shimmer-slide after:bg-gradient-to-r after:from-transparent after:via-white/10 after:to-transparent",        glow: "shadow-sm border-border animate-border-glow",
       },
       size: {
         default: "",

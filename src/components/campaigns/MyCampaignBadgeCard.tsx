@@ -48,7 +48,7 @@ export function MyCampaignBadgeCard() {
       className={cn(
         "rounded-2xl border p-5 flex items-center gap-4",
         isChampion
-          ? "border-warning/40 bg-gradient-to-r from-warning/10 via-warning/10 to-warning/10 shadow-lg shadow-medal-brilho/20"
+          ? "border-warning/40 bg-gradient-to-r from-warning/10 via-warning/10 to-warning/10 shadow-lg shadow-glow-secondary"
           : hasBadge
           ? "border-warning/40 bg-gradient-to-r from-warning/10 via-warning/10 to-transparent"
           : "border-border bg-card",
@@ -58,9 +58,9 @@ export function MyCampaignBadgeCard() {
         className={cn(
           "w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 relative",
           isChampion
-            ? "bg-gradient-to-br from-medal-ouro via-warning/10 to-warning/10 text-warning-strong shadow-lg shadow-medal-brilho/50"
+            ? "bg-gradient-to-br from-medal-ouro via-warning/10 to-warning/10 text-warning-strong shadow-lg shadow-glow-secondary"
             : hasBadge
-            ? "bg-gradient-to-br from-warning/10 to-warning/10 text-warning-strong shadow-lg shadow-medal-brilho/30"
+            ? "bg-gradient-to-br from-warning/10 to-warning/10 text-warning-strong shadow-lg shadow-glow-secondary"
             : "bg-muted text-muted-foreground",
         )}
       >

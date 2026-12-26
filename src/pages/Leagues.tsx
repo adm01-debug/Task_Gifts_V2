@@ -134,7 +134,7 @@ const CLASSES_DOS_PERKS = [
                            {history.map((entry: LeagueHistory) => (
                               <div key={entry.id} className="relative pl-8 pb-4 border-l border-primary/20 last:border-0 last:pb-0">
                                 <div className="absolute left-[-5px] top-0 w-2.5 h-2.5 rounded-full bg-background ring-2 ring-primary flex items-center justify-center">
-                                  <div className="w-1 h-1 rounded-full bg-primary animate-pulse shadow-glow" />
+                                  <div className="w-1 h-1 rounded-full bg-primary animate-pulse shadow-glow-primary" />
                                </div>
                                 <div className="flex flex-col gap-3">
                                  <div className="flex items-center justify-between">
@@ -151,7 +151,7 @@ const CLASSES_DOS_PERKS = [
                                       <motion.div 
                                         initial={{ width: 0 }}
                                         animate={{ width: `${percentoDoCiclo(entry.weekly_xp, metaDoCiclo(entry, leagues, history))}%` }}
-                                        className="h-full bg-primary shadow-glow-sm"
+                                        className="h-full bg-primary shadow-glow-primary"
                                       />
                                     </div>
                                  </div>
@@ -166,7 +166,7 @@ const CLASSES_DOS_PERKS = [
                     <Card className="border-none bg-gradient-to-br from-primary/30 to-primary/5 ring-1 ring-primary/40 overflow-hidden rounded-3xl shadow-[0_0_50px_rgba(var(--primary-rgb),0.1)]">
                       <CardContent className="p-8 space-y-6">
                         <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shadow-glow">
+                          <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shadow-glow-primary">
                             <Crown className="w-6 h-6 text-white" />
                          </div>
                           <div className="space-y-1">
@@ -196,7 +196,7 @@ const CLASSES_DOS_PERKS = [
                               whileTap={{ scale: 0.98 }}
                               type="button"
                               aria-label="Analisar todas as divisões"
-                              className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-semibold uppercase text-caption tracking-wider shadow-glow flex items-center justify-center gap-2 transition-all"
+                              className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-semibold uppercase text-caption tracking-wider shadow-glow-primary flex items-center justify-center gap-2 transition-all"
                             >
                               Ver todas as ligas <ChevronRight className="w-4 h-4" />
                             </motion.button>

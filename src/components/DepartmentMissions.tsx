@@ -46,7 +46,7 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
       className={cn(
         "relative group p-4 rounded-2xl border transition-all duration-500",
         isCompleted && !isClaimed 
-          ? "bg-success/10 border-success/40 shadow-success/10" 
+          ? "bg-success/10 border-success/40 shadow-glow-success" 
           : "bg-card/40 backdrop-blur-md border-border hover:border-primary/30 hover:bg-card/60",
         isClaimed && "opacity-60 grayscale-[0.5]"
       )}
@@ -181,7 +181,7 @@ function DepartmentMissions() {
       <CardHeader className="p-5 pb-3 bg-muted/60 backdrop-blur-md">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-primary">
               <Target className="h-5 w-5 text-primary" />
             </div>
             <div>

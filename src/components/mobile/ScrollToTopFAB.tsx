@@ -49,7 +49,7 @@ export const ScrollToTopFAB = memo(function ScrollToTopFAB({
             "fixed right-4 z-40",
             "w-12 h-12 rounded-full",
             "bg-primary text-primary-foreground",
-            "shadow-lg shadow-primary/30",
+            "shadow-lg shadow-glow-primary",
             "flex items-center justify-center",
             "touch-manipulation",
             "bottom-[calc(5rem+env(safe-area-inset-bottom))]", // Above bottom nav
