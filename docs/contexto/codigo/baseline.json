@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "136eeaf055cd06e1683cbba349c3de019896be4d",
+  "commit": "bb0840794061ed8cb4907806eb5731ce683b1664",
   "branch": "main",
-  "data_commit": "2026-12-26T12:35:10-03:00",
+  "data_commit": "2026-12-26T12:48:49-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "bb08407",
+    "data": "2026-12-26",
+    "assunto": "fix(apostas): filtro de mercados volta a rolar em vez de empilhar no celular (#1135)"
+   },
    {
     "sha": "136eeaf",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "08de7fb",
     "data": "2026-12-25",
     "assunto": "fix(ui): abrir dialogo de confirmacao no Cancelar, nao na acao de risco (#1112)"
-   },
-   {
-    "sha": "b2b777e",
-    "data": "2026-12-25",
-    "assunto": "fix(admin): acentua os textos de missões, competências e pontuação (E144) (#1110)"
    }
   ],
-  "arquivos_mudados_7d": 575,
+  "arquivos_mudados_7d": 577,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2521,
-  "arquivos_codigo": 1927,
-  "linhas_codigo": 333917,
+  "arquivos_total": 2522,
+  "arquivos_codigo": 1928,
+  "linhas_codigo": 333942,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 714,
+  "testes": 715,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 6870
   },
   "src/test": {
-   "arquivos": 683,
-   "linhas": 80569
+   "arquivos": 684,
+   "linhas": 80594
   },
   "src/types": {
    "arquivos": 2,

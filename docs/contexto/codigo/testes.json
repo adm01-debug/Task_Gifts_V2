@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 714,
+ "total": 715,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 701
+  "unit": 702
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 686
+   "arquivos": 687
   },
   {
    "padrao": "outro",
@@ -787,6 +787,13 @@
     "src/components/navigation/SinalDeCarregamento.tsx",
     "src/components/navigation/TopLoadingBar.tsx"
    ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/barrasDeAbasRolam.test.ts",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [],
    "casos": 2
   },
   {
