@@ -242,7 +242,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.ip_whitelist | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.key_results | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.key_results | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.kudos | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.kudos | authenticated | DELETE, SELECT, UPDATE |
 | public.kudos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.kudos_badges | anon | SELECT |
 | public.kudos_badges | authenticated | DELETE, INSERT, SELECT, UPDATE |

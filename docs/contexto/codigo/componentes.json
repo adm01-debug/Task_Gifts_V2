@@ -2727,7 +2727,7 @@
     "DashboardHeader"
    ],
    "export_default": null,
-   "linhas": 317,
+   "linhas": 316,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAuth",
@@ -8910,7 +8910,7 @@
     "Leagues"
    ],
    "export_default": "Leagues",
-   "linhas": 295,
+   "linhas": 294,
    "dominio": "pages",
    "hooks_locais": [
     "useLeagues"

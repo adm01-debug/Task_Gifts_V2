@@ -3582,7 +3582,7 @@
    "modulo": "components/dashboard",
    "arquivos": 8,
    "testes": 0,
-   "linhas": 872,
+   "linhas": 871,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13673,7 +13673,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 29242,
+   "linhas": 29241,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -16980,7 +16980,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 654,
+   "testes": 656,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

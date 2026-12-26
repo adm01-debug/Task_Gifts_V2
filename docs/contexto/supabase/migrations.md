@@ -405,3 +405,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261300600000 | [](migrations/20261300600000.sql) | 0 |
 | 20261300700000 | [fora_bitrix24_kit_assume_tarefas](migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql) | 0 |
 | 20261300800000 | [pausa_rotinas_de_expurgo](migrations/20261300800000_pausa_rotinas_de_expurgo.sql) | 2 |
+| 20261300900000 | [kudos_so_pela_rpc](migrations/20261300900000_kudos_so_pela_rpc.sql) | 3 |

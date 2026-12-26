@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c480f4499089f244e5f7417458878dd53f94943f",
+  "commit": "bddbc822907a70dedb6aaac875e6c05d17274219",
   "branch": "main",
-  "data_commit": "2026-12-25T20:28:14-03:00",
+  "data_commit": "2026-12-25T20:47:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "bddbc82",
+    "data": "2026-12-25",
+    "assunto": "fix: tela de ligas em portugues, sem ingles militar (#1099)"
+   },
+   {
+    "sha": "33d67a1",
+    "data": "2026-12-25",
+    "assunto": "fix: cartoes da tela inicial passam para portugues sem jargao de guerra (#1098)"
+   },
    {
     "sha": "c480f44",
     "data": "2026-12-25",
@@ -121,19 +131,9 @@
     "sha": "745bf35",
     "data": "2026-12-24",
     "assunto": "fix(design): placar da guerra e batalha do chefão sobem para o topo (#1076)"
-   },
-   {
-    "sha": "c83355f",
-    "data": "2026-12-24",
-    "assunto": "fix(design): mural de comunicados usa a tela toda e mostra o titulo no computador (#1074)"
-   },
-   {
-    "sha": "11b10d4",
-    "data": "2026-12-24",
-    "assunto": "fix(design): lista de missoes usa a largura toda e mostra mais missoes (#1073)"
    }
   ],
-  "arquivos_mudados_7d": 474,
+  "arquivos_mudados_7d": 476,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 112
+    "mudancas": 111
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -192,7 +192,7 @@
     "mudancas": 23
    },
    {
-    "pasta": "src/test/unit-legado",
+    "pasta": "src/components/dashboard",
     "mudancas": 23
    }
   ],
@@ -206,16 +206,16 @@
     "mudancas": 23
    },
    {
-    "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 18
-   },
-   {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
     "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 18
+   },
+   {
+    "arquivo": "docs/estado/02-componentes.md",
+    "mudancas": 17
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -230,6 +230,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "src/pages/Leagues.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/pages/Shop.tsx",
     "mudancas": 13
    },
@@ -238,20 +242,16 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Leagues.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "tailwind.config.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "arquivo": "package.json",
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
@@ -263,6 +263,18 @@
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/LeagueCard.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/LiveLeaderboard.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/dashboard/DashboardHeader.tsx",
     "mudancas": 9
    },
    {
@@ -278,23 +290,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/LeagueCard.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/LiveLeaderboard.tsx",
+    "arquivo": "src/components/DailyQuests.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/components/ProfileAvatarSection.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/dashboard/DashboardHeader.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/profile/ProfileAchievements.tsx",
     "mudancas": 8
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2489,
-  "arquivos_codigo": 1898,
-  "linhas_codigo": 331506,
+  "arquivos_total": 2491,
+  "arquivos_codigo": 1900,
+  "linhas_codigo": 331584,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 684,
+  "testes": 686,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90790
+   "linhas": 90789
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29429
+   "linhas": 29428
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 654,
-   "linhas": 78588
+   "arquivos": 656,
+   "linhas": 78668
   },
   "src/types": {
    "arquivos": 2,

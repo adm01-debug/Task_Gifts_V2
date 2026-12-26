@@ -116,7 +116,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ip_access_logs](tables/public/ip_access_logs.md) | table | sim | 1 | 8 | não |  |
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 4 | 8 | não |  |
 | [public.key_results](tables/public/key_results.md) | table | sim | 2 | 12 | não |  |
-| [public.kudos](tables/public/kudos.md) | table | sim | 3 | 7 | não |  |
+| [public.kudos](tables/public/kudos.md) | table | sim | 2 | 7 | não |  |
 | [public.kudos_badges](tables/public/kudos_badges.md) | table | sim | 2 | 7 | não |  |
 | [public.league_history](tables/public/league_history.md) | table | sim | 2 | 8 | não |  |
 | [public.leagues](tables/public/leagues.md) | table | sim | 2 | 14 | não |  |

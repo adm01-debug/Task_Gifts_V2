@@ -253,7 +253,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.ip_whitelist | Admins can view IP whitelist | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.key_results | Goal owners and admins can view key results | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM goals g   WHERE ((g.id = key_results.goal_id) AND ((g.user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |  |
 | public.key_results | Goal owners can manage key results | ALL | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM goals g   WHERE ((g.id = key_results.goal_id) AND ((g.user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |  |
-| public.kudos | Authenticated users can give kudos | INSERT | PERMISSIVE | public |  | `(auth.uid() = from_user_id)` |
 | public.kudos | Public kudos are viewable by all | SELECT | PERMISSIVE | public | `((is_public = true) OR (from_user_id = auth.uid()) OR (to_user_id = auth.uid()))` |  |
 | public.kudos | Users can delete kudos they gave | DELETE | PERMISSIVE | public | `(auth.uid() = from_user_id)` |  |
 | public.kudos_badges | Admins can manage badges | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |

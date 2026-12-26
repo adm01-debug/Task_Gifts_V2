@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "CREATING_PROJECT"
       }
     ],
     "custom_hostname": null,
@@ -72145,7 +72145,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "DELETE, SELECT, UPDATE",
           "schema": "public",
           "table": "kudos"
         },
@@ -87285,12 +87285,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.kudos.Authenticated users can give kudos",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.kudos.Public kudos are viewable by all",
         "severity": "BAIXA"
       },
@@ -91101,6 +91095,12 @@
         "statements": 2,
         "statements_sha": "bb5cde294e90a74c",
         "version": "20261300800000"
+      },
+      {
+        "name": "kudos_so_pela_rpc",
+        "statements": 3,
+        "statements_sha": "0e4c585fb06aa079",
+        "version": "20261300900000"
       }
     ],
     "policies": [
@@ -94079,18 +94079,6 @@
         "table": "key_results",
         "using": "(EXISTS ( SELECT 1\n   FROM goals g\n  WHERE ((g.id = key_results.goal_id) AND ((g.user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))",
         "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "Authenticated users can give kudos",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "kudos",
-        "using": null,
-        "with_check": "(auth.uid() = from_user_id)"
       },
       {
         "cmd": "SELECT",

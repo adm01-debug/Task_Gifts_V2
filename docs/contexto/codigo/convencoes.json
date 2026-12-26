@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (657)",
+   "co-localizado (*.test) (659)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: tela de ligas em portugues, sem ingles militar (#1099)",
+   "fix: cartoes da tela inicial passam para portugues sem jargao de guerra (#1098)",
    "fix: nomes do menu e das telas com acentuacao correta (#1097)",
    "fix: alvos de clique passam de 14 e 20 px para no minimo 24 px (#1096)",
-   "fix: cartoes clicaveis operaveis por teclado nas telas do colaborador (#1095)",
-   "fix: abas, botões de ícone, formulários e interruptores com nome acessível (etapas 130 e 131) (#1094)",
-   "fix: titulo de cartao no nivel 2 e titulo de aviso sem nivel de titulo (etapa 129) (#1093)"
+   "fix: cartoes clicaveis operaveis por teclado nas telas do colaborador (#1095)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

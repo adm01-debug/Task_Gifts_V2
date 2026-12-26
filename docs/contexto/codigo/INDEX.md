@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c480f4499089f244e5f7417458878dd53f94943f` (2026-12-25T20:28:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bddbc822907a70dedb6aaac875e6c05d17274219` (2026-12-25T20:47:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1866), SQL (440), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1868), SQL (440), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2489 |
-| arquivos_codigo | 1898 |
-| linhas_codigo | 331506 |
+| arquivos_total | 2491 |
+| arquivos_codigo | 1900 |
+| linhas_codigo | 331584 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 256 |
 | migrations | 401 |
 | cron_jobs | 46 |
-| testes | 684 |
+| testes | 686 |
 | workflows | 8 |
 | scripts | 57 |
 | docs_md | 93 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (472), src/pages (92), src/contexts (6)
 - hooks: src/hooks (160), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (152), src/services (116), src/integrations (3)
-- testes: co-localizado (*.test) (657), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (659), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (34), scripts/ci (7), scripts/db-audit (4)
@@ -312,26 +312,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16413 nós · 42066 arestas · 1190 comunidades · grafo do commit `c480f449`
-- comunidades maiores: card.tsx (424), button.tsx (420), react (284), cn (253), vitest (249), client.ts (193), empty-state.tsx (137), Shop.tsx (110), App.tsx (110), Checkins.tsx (108), contracts/index.ts (103), IncidentMetrics.tsx (98)
+- 16418 nós · 42077 arestas · 1211 comunidades · grafo do commit `bddbc822`
+- comunidades maiores: button.tsx (304), lucide-react (279), vitest (267), select.tsx (186), badge.tsx (160), react (159), @testing-library/react (154), empty-state.tsx (143), useAuth (136), App.tsx (113), supabase (113), contracts/index.ts (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_ordem.md (31)
 - docs/estado/09-validacao-e-errata.md (23)
-- docs/estado/02-componentes.md (18)
 - supabase/functions/zapp-mensagens/index.ts (18)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
+- docs/estado/02-componentes.md (17)
 - docs/estado/03-hooks-services-lib.md (16)
 - scripts/db-audit/migration-pendentes.json (14)
 - src/pages/Goals.tsx (13)
+- src/pages/Leagues.tsx (13)
 - src/pages/Shop.tsx (13)
 - src/integrations/supabase/types.ts (12)
-- src/pages/Leagues.tsx (12)
 - tailwind.config.ts (12)
-- docs/pendencias/06-orfaos-frontend-etapa-164.md (11)
 - package.json (11)
+- docs/pendencias/06-orfaos-frontend-etapa-164.md (10)
 - src/components/lms/ModuleViewer.tsx (10)
 
 ## Workflows
@@ -411,6 +411,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `bddbc82` fix: tela de ligas em portugues, sem ingles militar (#1099)
+- 2026-12-25 `33d67a1` fix: cartoes da tela inicial passam para portugues sem jargao de guerra (#1098)
 - 2026-12-25 `c480f44` fix: nomes do menu e das telas com acentuacao correta (#1097)
 - 2026-12-25 `92d06ac` fix: alvos de clique passam de 14 e 20 px para no minimo 24 px (#1096)
 - 2026-12-25 `84bcf1a` fix: cartoes clicaveis operaveis por teclado nas telas do colaborador (#1095)
@@ -424,8 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `73acb29` fix: jogos mostram erro com tentar novamente em vez de parecer sem novidade (etapa 123) (#1087)
 - 2026-12-25 `3766c35` fix: telas de uso diario mostram erro com tentar novamente em vez de parecer vazias (etapa 122) (#1086)
 - 2026-12-25 `75e6bee` fix: ponto avisa quando o registro de hoje nao carregou em vez de liberar check-in (etapa 121) (#1085)
-- 2026-12-25 `c35a213` fix: encerrar o carregamento eterno quando a campanha falha ou nao existe (etapa 120) (#1084)
-- 2026-12-25 `74b0a69` fix: nao dizer que o giro acabou quando a roleta falha ao carregar (etapa 119) (#1083)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

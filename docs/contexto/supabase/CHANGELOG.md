@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-26 00:13 UTC
+
+- **grants** alterado (1): `public.kudos:authenticated`
+- **lints** removido (1): `policy_auth_fn_not_wrapped:public.kudos.Authenticated users can give kudos`
+- **migrations** adicionado (1): `20261300900000_kudos_so_pela_rpc`
+- **policies (RLS)** removido (1): `public.kudos.Authenticated users can give kudos`
+
 ## 2026-12-25 13:35 UTC
 
 - **cron jobs** alterado (4): `10:cleanup-query-telemetry`, `21:daily-cleanup-security-logs-30d`, `3:cleanup-old-security-logs`, `9:cleanup-webhook-logs`
