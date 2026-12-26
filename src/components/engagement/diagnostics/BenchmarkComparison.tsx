@@ -23,6 +23,7 @@ import {
   summarizeBenchmark,
   type PillarBenchmarkRow,
 } from "@/lib/climateBenchmark";
+import { formatNumber } from "@/lib/format";
 
 export interface BenchmarkComparisonProps {
   rows: PillarBenchmarkRow[] | undefined;
@@ -187,10 +188,10 @@ export function BenchmarkComparison({
                   )}
                 </div>
                 <p className="text-caption text-muted-foreground">
-                  Interno {item.score !== null ? item.score.toFixed(1) : "—"} · mercado{" "}
-                  {item.average !== null ? item.average.toFixed(1) : "—"} · top 25%{" "}
-                  {item.topQuartile !== null ? item.topQuartile.toFixed(1) : "—"} · top 10%{" "}
-                  {item.top10 !== null ? item.top10.toFixed(1) : "—"}
+                  Interno {item.score !== null ? formatNumber(item.score, 1) : "—"} · mercado{" "}
+                  {item.average !== null ? formatNumber(item.average, 1) : "—"} · top 25%{" "}
+                  {item.topQuartile !== null ? formatNumber(item.topQuartile, 1) : "—"} · top 10%{" "}
+                  {item.top10 !== null ? formatNumber(item.top10, 1) : "—"}
                 </p>
               </li>
             );

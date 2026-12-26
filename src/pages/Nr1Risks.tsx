@@ -22,6 +22,7 @@ import { ErrorState } from "@/components/ui/error-state";
 import { exportNr1Csv, exportNr1Pdf } from "@/lib/nr1Export";
 import { logger } from "@/services/loggingService";
 import { toast } from "sonner";
+import { formatNumber } from "@/lib/format";
 
 const PERIODS = [
   { value: "90", label: "Últimos 90 dias" },
@@ -232,7 +233,7 @@ function SummaryCard({ label, value, decimals = 0, emphasis = false }: SummaryCa
               : "text-3xl font-bold tabular-nums"
           }
         >
-          {value.toFixed(decimals)}
+          {formatNumber(value, decimals)}
         </p>
       </CardContent>
     </Card>
