@@ -20,6 +20,7 @@ import {
   Sparkles,
   Award,
   Swords,
+  ListTodo,
   Dices,
   Gift,
   Layers,
@@ -113,6 +114,12 @@ export const navCategories = [
     defaultOpen: true,
     items: [
       { icon: Target, label: rotuloDoMenu("/goals"), path: "/goals" },
+      // /minhas-missoes e /minhas-tarefas existiam so como rota: nenhum Link,
+      // nenhum navigate, nenhum item de menu. Quem recebia uma quest do gestor
+      // ou uma tarefa com penalidade de XP so chegava la pela busca global ou
+      // digitando a URL.
+      { icon: Swords, label: rotuloDoMenu("/minhas-missoes"), path: "/minhas-missoes" },
+      { icon: ListTodo, label: rotuloDoMenu("/minhas-tarefas"), path: "/minhas-tarefas" },
       { icon: ClipboardCheck, label: rotuloDoMenu("/checkins"), path: "/checkins" },
       { icon: Clock, label: rotuloDoMenu("/ponto"), path: "/ponto" },
     ],
@@ -191,6 +198,8 @@ export const itensDoMenuMais: ItemMenu[] = [
   { icon: MessageSquare, label: rotuloDoMenu("/feed"), path: "/feed", color: "text-success" },
   { icon: BookOpen, label: rotuloDoMenu("/trails"), path: "/trails", color: "text-primary" },
   { icon: Swords, label: rotuloDoMenu("/duelos"), path: "/duelos", color: "text-destructive" },
+  { icon: Swords, label: rotuloDoMenu("/minhas-missoes"), path: "/minhas-missoes", color: "text-primary" },
+  { icon: ListTodo, label: rotuloDoMenu("/minhas-tarefas"), path: "/minhas-tarefas", color: "text-success" },
   { icon: Clock, label: rotuloDoMenu("/ponto"), path: "/ponto", color: "text-sky-500" },
   { icon: User, label: rotuloDoMenu("/profile"), path: "/profile", color: "text-slate-500" },
   { icon: Sparkles, label: rotuloDoMenu("/conquistas"), path: "/conquistas", color: "text-warning-strong" },
