@@ -5,7 +5,16 @@ import { execSync } from "node:child_process";
 const CONFIG = readFileSync("tailwind.config.ts", "utf8");
 const CSS = readFileSync("src/index.css", "utf8");
 
-const NATIVAS = new Set(["animate-none", "animate-spin", "animate-ping", "animate-pulse", "animate-bounce"]);
+// animate-in/out vem do plugin tailwindcss-animate, nao do tema do projeto.
+const NATIVAS = new Set([
+  "animate-none",
+  "animate-spin",
+  "animate-ping",
+  "animate-pulse",
+  "animate-bounce",
+  "animate-in",
+  "animate-out",
+]);
 const ESCALA_DE_DURACAO = new Set(["0.2s", "0.4s", "2s"]);
 
 function animacoesDoTema(): string[] {

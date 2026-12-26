@@ -75,8 +75,8 @@ describe("sombras usadas contra sombras do tema", () => {
     expect([...mortas.entries()]).toEqual([]);
   });
 
-  it("o CSS proprio conta como existente", () => {
-    expect([...CSS]).toEqual(expect.arrayContaining(["shadow-elevated", "shadow-elevated-lg", "shadow-elevated-xl"]));
+  it("o CSS proprio declara a sombra extra que o tema nao tem", () => {
+    expect([...CSS]).toEqual(expect.arrayContaining(["shadow-xs"]));
   });
 
   it("o detector acusa uma sombra fora do tema", () => {

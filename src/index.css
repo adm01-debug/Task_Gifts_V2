@@ -7,19 +7,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Ultra-Premium Glassmorphism */
-
-.dark .glass-premium {
-  @apply border-white/5 bg-black/20;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.1));
-}
-
-/* Shine Effect */
-
-/* Floating Animation */
-
-/* Wave Greeting Animation */
-
 @layer base {
   /* O cabecalho do PageShell fica fixo no desktop (56-64px): links de ancora
      e o foco do Tab param abaixo dele em vez de ficarem escondidos atras
@@ -375,17 +362,6 @@
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .card-elevated {
-    @apply card-base;
-    box-shadow: var(--shadow-md);
-  }
-
-  .card-elevated:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-2px);
-  }
-
-  /* Glass morphism variants - Enhanced */
   .glass-card {
     @apply rounded-xl border;
     background: hsl(var(--glass-bg));
@@ -421,17 +397,6 @@
 
   /* Badge with glow effect */
 
-  /* Input enhancements. O fundo é --background: usando --input (agora um
-     token de contorno escuro, 48%) o texto --foreground cairia a 3,68:1. */
-
-  /* Section Divider - Gradient separator */
-
-  /* Header Sticky with progressive shadow */
-
-  .header-sticky.scrolled {
-    box-shadow: var(--header-shadow-scrolled);
-  }
-
   /* Card Hierarchy Classes */
   .card-subtle {
     @apply bg-card/80 border-border/60 rounded-xl;
@@ -450,64 +415,9 @@
 
   /* Loading skeleton pulse */
 
-  /* Focus ring animation */
-
-  /* Fade in/out for state changes */
-  .state-fade-in {
-    animation: state-fade-in 0.2s ease-out;
-  }
-
-  @keyframes state-fade-in {
-    0% { opacity: 0; transform: scale(0.95); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-
-  /* Slide in from different directions */
-
-
-
-
-
-
-
-
-  /* Success/Error state flash */
-  .flash-success {
-    animation: flash-success 0.4s ease-out;
-  }
-
-  .flash-error {
-    animation: flash-error 0.4s ease-out;
-  }
-
-  @keyframes flash-success {
-    0%, 100% { background-color: transparent; }
-    50% { background-color: hsl(var(--success) / 0.15); }
-  }
-
-  @keyframes flash-error {
-    0%, 100% { background-color: transparent; }
-    50% { background-color: hsl(var(--destructive) / 0.15); }
-  }
-
-  /* Ripple effect base */
-
-  /* Bounce effect for attention */
-  .bounce-attention {
-    animation: bounce-attention 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  }
-
-  @keyframes bounce-attention {
-    0% { transform: scale(1); }
-    30% { transform: scale(1.1); }
-    50% { transform: scale(0.95); }
-    70% { transform: scale(1.05); }
-    100% { transform: scale(1); }
-  }
 }
 
 @layer utilities {
-  /* Typography Utilities - Enhanced */
   .text-display {
     font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
     @apply font-bold tracking-tight;
@@ -516,8 +426,6 @@
   .text-display-lg {
     @apply text-display text-3xl md:text-4xl leading-tight;
   }
-
-  /* Text contrast utilities */
 
   /* Mantida só por compatibilidade: era muted-foreground/70 (2,98:1 no claro).
      Hoje é igual a .text-medium-contrast — texto de apoio não pode ser
@@ -529,7 +437,6 @@
     background-image: var(--gradient-primary);
   }
 
-  /* Glass Effects - Enhanced */
   .glass {
     background: hsl(var(--glass-bg));
     backdrop-filter: blur(20px) saturate(1.2);
@@ -537,7 +444,6 @@
     border: 1px solid hsl(var(--glass-border));
   }
 
-  /* Glow Effects - Theme aware */
   .glow-primary {
     box-shadow: var(--shadow-glow-primary);
   }
@@ -597,9 +503,7 @@
 
   /* Level Up Flash - Enhanced */
 
-
   /* Pulse glow animation */
-
 
   /* Hover Utilities - Enhanced */
 
@@ -768,16 +672,6 @@
 
 /* Touch feedback for mobile */
 @media (hover: none) and (pointer: coarse) {
-}
-
-/* Disable pull-to-refresh on scroll containers */
-
-/* Mobile-optimized scrolling */
-
-/* O toggle do app e a preferencia do sistema tambem vencem esta classe:
-   sem isso o scroll suave continua mesmo com "menos movimento" ligado. */
-.reduce-motion .scroll-smooth-mobile {
-  scroll-behavior: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
