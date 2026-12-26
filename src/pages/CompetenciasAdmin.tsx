@@ -136,7 +136,7 @@ export default function CompetenciasAdmin() {
     <>
       <SEOHead
         title="Competências"
-        description="Cadastro das competências usadas no PDI, no radar de competencias e nos cargos."
+        description="Cadastro das competências usadas no PDI, no radar de competências e nos cargos."
       />
       <PageShell
         title="Competências"

@@ -141,7 +141,7 @@ export function TarefaPontuacaoManager() {
           ) : config.isError ? (
             <div role="alert" className="flex items-start gap-2 rounded-md border border-destructive/40 p-3 text-sm">
               <AlertTriangle className="mt-0.5 h-4 w-4 text-destructive" aria-hidden="true" />
-              <span>Nao foi possivel carregar a pontuacao. Tente novamente mais tarde.</span>
+              <span>Não foi possível carregar a pontuação. Tente novamente mais tarde.</span>
             </div>
           ) : (
             <>
@@ -228,7 +228,7 @@ export function TarefaPontuacaoManager() {
           ) : vinculos.isError ? (
             <div role="alert" className="flex items-start gap-2 rounded-md border border-destructive/40 p-3 text-sm">
               <AlertTriangle className="mt-0.5 h-4 w-4 text-destructive" aria-hidden="true" />
-              <span>Nao foi possivel carregar os vinculos.</span>
+              <span>Não foi possível carregar os vínculos.</span>
             </div>
           ) : (vinculos.data ?? []).length === 0 ? (
             <EmptyState
