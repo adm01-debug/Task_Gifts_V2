@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { StatCard, type TomDoIndicador } from "@/components/ui/stat-card";
+import { formatNumber } from "@/lib/format";
 
 /**
  * E092 do PLANO-150: o MetricCard dos relatorios executivos era a copia com
@@ -50,7 +51,7 @@ export function MetricCard({
         icon={<Icon />}
         tone={tom}
         loading={loading}
-        progress={hasValue ? { value: progresso, label: `Meta: ${target}${unit}` } : undefined}
+        progress={hasValue ? { value: progresso, label: `Meta: ${prefix}${formatNumber(target)}${unit}` } : undefined}
         trend={
           temVariacao
             ? {

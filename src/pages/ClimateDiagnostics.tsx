@@ -43,6 +43,7 @@ import { FactorRanking } from "@/components/engagement/diagnostics/FactorRanking
 import { NpsCards } from "@/components/engagement/diagnostics/NpsCards";
 import { NpsHistoryChart } from "@/components/engagement/diagnostics/NpsHistoryChart";
 import { PillarHeatmap } from "@/components/engagement/diagnostics/PillarHeatmap";
+import { formatNumber } from "@/lib/format";
 
 const PERIODS = [
   { value: "30", label: "Últimos 30 dias" },
@@ -151,7 +152,7 @@ export default function ClimateDiagnostics() {
       ? `${summary.overall_favorability.toFixed(0)}%`
       : "—"
     : summary?.overall_score !== null && summary?.overall_score !== undefined
-      ? summary.overall_score.toFixed(1)
+      ? formatNumber(summary.overall_score, 1)
       : "—";
 
   const content = (

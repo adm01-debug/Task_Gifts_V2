@@ -5,6 +5,7 @@ import {
   ZONE_CLASS,
   type PillarScore,
 } from "@/services/engagementDiagnosticsService";
+import { formatNumber } from "@/lib/format";
 
 export interface PillarHeatmapProps {
   pillars: PillarScore[];
@@ -23,7 +24,7 @@ export function PillarHeatmap({ pillars, favorabilityMode = false }: PillarHeatm
             ? `${item.favorability.toFixed(0)}%`
             : "—"
           : item.score !== null
-            ? item.score.toFixed(1)
+            ? formatNumber(item.score, 1)
             : "—";
 
         return (
