@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-26 00:22 UTC
+
+- **edge functions** alterado (3): `tarefa-eventos`, `webhook-health-monitor`, `zapp-mensagens`
+- **functions** alterado (2): `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.give_kudos(p_to_user_id uuid, p_message text, p_badge_id uuid, p_is_public boolean)`
+
 ## 2026-12-26 00:13 UTC
 
 - **grants** alterado (1): `public.kudos:authenticated`

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bddbc82290` · branch `main` · 2026-12-26 00:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `007d8942e7` · branch `main` · 2026-12-26 00:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -252,7 +252,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `ip_whitelist` | Admins can view IP whitelist | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `key_results` | Goal owners and admins can view key results | SELECT | authenticated | permissive | `(EXISTS ( SELECT 1 FROM goals g WHERE ((g.id = key_results.goal_id) AND ((g.user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |  |
 | `key_results` | Goal owners can manage key results | ALL | public | permissive | `(EXISTS ( SELECT 1 FROM goals g WHERE ((g.id = key_results.goal_id) AND ((g.user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |  |
-| `kudos` | Authenticated users can give kudos | INSERT | public | permissive |  | `(auth.uid() = from_user_id)` |
 | `kudos` | Public kudos are viewable by all | SELECT | public | permissive | `((is_public = true) OR (from_user_id = auth.uid()) OR (to_user_id = auth.uid()))` |  |
 | `kudos` | Users can delete kudos they gave | DELETE | public | permissive | `(auth.uid() = from_user_id)` |  |
 | `kudos_badges` | Admins can manage badges | ALL | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -311,7 +310,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `nine_box_evaluations` | Managers can view their team evaluations | SELECT | public | permissive | `(EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id))))` |  |
 | `nine_box_evaluations` | Users can view their own evaluations | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `notification_preferences` | Users can manage own notification preferences | ALL | public | permissive | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
-| … +266 linhas — lista completa em `context.json` | | | | | | |
+| `notifications` | Authenticated insert notifications | INSERT | authenticated | permissive |  | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
+| … +265 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -1532,10 +1532,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | BENCHMARK_COMPANY_SIZES | { value: "all", label: "Todos os portes" }, { value: "small", label: "Pequena (até 99)" }, { value: "medium", label: "Média (100–499)" }, { value: "large", label: "Grande (500–1999)" }, { value: "enterprise", label: "Corporação (2000+)" }, | `src/lib/climateBenchmark.ts` |
 | WarConfigIssueLevel | error \| warning | `src/lib/departmentWarConfig.ts` |
 | PushSyncEventType | subscribed \| refreshed \| renamed \| disabled \| revoked \| failed | `src/lib/deviceLabel.ts` |
-| EdgeErrorKind | rate_limited \| payment_required \| unauthorized \| forbidden \| not_found \| bad_request \| server_error \| network \| unknown | `src/lib/edgeErrors.ts` |
+| EdgeErrorKind | rate_limited \| payment_required \| unauthorized \| forbidden \| not_found \| validation \| bad_request \| server_error \| network \| unknown | `src/lib/edgeErrors.ts` |
+| VALIDATION_ERROR_CODES | "VALIDATION_ERROR", "INVALID_JSON", "UNSUPPORTED_VERSION", | `src/lib/edgeErrors.ts` |
 | InsightSeverity | critical \| high \| medium \| info \| positive | `src/lib/engagementInsights.ts` |
 | InsightKind | pillar_critical \| factor_weak \| market_gap \| nps_decline \| low_participation \| strength | `src/lib/engagementInsights.ts` |
-| CategoriaDeErro | auth_expired \| forbidden \| not_found \| rate_limited \| payment_required \| bad_request \| server_error \| network \| bug | `src/lib/erroDeMutation.ts` |
+| CategoriaDeErro | auth_expired \| forbidden \| not_found \| rate_limited \| payment_required \| validation \| bad_request \| server_error \| network \| bug | `src/lib/erroDeMutation.ts` |
 | EstiloDeData | short \| long \| datetime \| time | `src/lib/format.ts` |
 | CountdownUrgency | none \| calm \| soon \| urgent \| closed | `src/lib/goalBetCountdown.ts` |
 | ExposureLevel | none \| safe \| attention \| high | `src/lib/goalBetExposure.ts` |
@@ -1650,6 +1651,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | EconomyHealth | healthy \| inflated \| stagnant \| unbalanced | `src/services/xpBalancingService.ts` |
 | CanalZapp | contato \| grupo | `src/services/zappMensagensService.ts` |
 | StatusMensagemZapp | pendente \| enviado \| falhou \| sem_destino \| zapp_indisponivel | `src/services/zappMensagensService.ts` |
+| EXPOSED_HEADERS | "x-request-id", "x-contract-version", "deprecation", "sunset", "link", | `supabase/functions/_shared/sentry.ts` |
 | VALIDATION_ERROR_CODES | "VALIDATION_ERROR", "INVALID_JSON", "UNSUPPORTED_VERSION" | `supabase/functions/_shared/validation.ts` |
 | AssertionFailure | payload_malformado \| client_data_invalido \| tipo_invalido \| challenge_invalido \| origem_nao_permitida \| authenticator_data_invalido \| rp_id_invalido \| usuario_nao_presente \| verificacao_do_usuario_ausente \| chave_publica_invalida \| assinatura_invalida | `supabase/functions/_shared/webauthn.ts` |
 | CanalZapp | contato \| grupo | `supabase/functions/_shared/zapp-mensagens.ts` |
@@ -1889,7 +1891,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **DetectNewDeviceRequestSchema** (`supabase/functions/_shared/contracts/detect-new-device.ts`, z.object):
   ```ts
-  { userId: uuid.optional(), fingerprint: texto(256), userAgent: z.string().max(1024), browser: z.string().max(128).optional(), os: z.string().max(128).optional(), deviceType: z.enum(["desktop", "mobile", "tablet"]).optional(), }
+  { userId: uuid.optional(), fingerprint: texto(256), // O handler ja documenta userAgent como obrigatorio (index.ts:27) e grava a // coluna `user_agent` com ele (index.ts:46,66). `z.string().max(1024)` cru // aceitava "" e registrava o dispositivo com user agent em branco. userAgent: texto(1024), browser: z.string().max(128).optional(), os: z.string().max(128).optional(), deviceType: z.enum(["desktop", "mobile", "tablet"]).optional(), }
   ```
 - **DetectNewDeviceResponseSchema** (`supabase/functions/_shared/contracts/detect-new-device.ts`, z.object):
   ```ts
@@ -2041,7 +2043,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **ZappMensagensCanalRequestSchema** (`supabase/functions/_shared/contracts/zapp-mensagens-canal.ts`, z.object):
   ```ts
-  { project: z.string().max(40).optional(), action: z.enum([ "send", "sync_collaborators", "upsert_group", "list", "upsert_project_key", ]), audience: z.enum(["collaborator", "group", "broadcast"]).optional(), message: z.string().max(4096).optional(), media: z.object({ url: z.string().max(2048), mimetype: z.string().max(120).optional(), fileName: z.string().max(255).optional(), }).optional(), collaborators: z.array(z.unknown()).optional(), groups: z.array(z.unknown()).optional(), group_keys: z.array(z.string().max(80)).optional(), request_id: z.string().max(80).optional(), }
+  { project: z.string().max(40).optional(), action: z.enum([ "send", "sync_collaborators", "upsert_group", "list", "upsert_project_key", ]), audience: z.enum(["collaborator", "group", "broadcast"]).optional(), // O handler le `payload.text` (index.ts:512, via asString, que recusa vazio e // corta em 4096); nunca le `message`. Declarar `message` fazia o contrato // prometer um campo que o envio ignora, e quem o seguisse caia em 400. text: texto(4096).optional(), media: z.object({ url: texto(2048), mimetype: z.string().max(120).optional(), fileName: z.string().max(255).optional(), }).optional(), // `sync_collaborators` com lista vazia ja e recusado no handler // (index.ts:1170, "collaborators obrigatorio"): o contrato diz o mesmo. collaborators: z.array(z.unknown()).min(1).optional(), groups: …
   ```
 - **ZappMensagensCanalResponseSchema** (`supabase/functions/_shared/contracts/zapp-mensagens-canal.ts`, z.object):
   ```ts
@@ -2049,7 +2051,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **ZappMensagensRequestSchema** (`supabase/functions/_shared/contracts/zapp-mensagens.ts`, z.object):
   ```ts
-  { acao: z.enum([ "enviar", "diagnosticar", "notificar_pendentes", "grupo_salvar", "grupo_excluir", ]), canal: z.enum(["contato", "grupo"]).optional(), texto: texto(2000).optional(), usuario_id: uuid.optional(), grupo_id: uuid.optional(), destino: texto(60).optional(), nome: texto(80).optional(), group_key: texto(80).optional(), jid: texto(120).optional(), departamento_id: uuid.optional(), ativo: z.boolean().optional(), observacao: texto(500).nullable().optional(), }
+  { acao: z.enum([ "enviar", "diagnosticar", "notificar_pendentes", "grupo_salvar", "grupo_excluir", ]), canal: z.enum(["contato", "grupo"]).optional(), texto: texto(2000).optional(), usuario_id: uuid.optional(), // Colaborador cadastrado sem conta (vem do Departamento Pessoal). O handler // le `corpo.sem_conta_id` (index.ts:1456) e o front o envia em // `enviarParaSemConta` (src/services/zappMensagensService.ts:245); sem ele // declarado, o `.strict()` abaixo recusaria o envio real com 422. sem_conta_id: uuid.optional(), // `null` e o que o front manda: grupo novo nao tem id e departamento e // opcional (`grupo_id: grupo.id ?? null`, `departamento_id: string | null`, // src/services/zappMensagensService.ts:141,146). `uuid.optional()` sozinho // recusa `null` e faria "salvar grupo" responder …
   ```
 - **ZappMensagensEnvioSchema** (`supabase/functions/_shared/contracts/zapp-mensagens.ts`, z.object):
   ```ts
@@ -2506,6 +2508,10 @@ _nenhum item encontrado_
 - **computeDeviceFingerprint(signals: Partial<FingerprintSignals> | null | undefined)** — `src/lib/deviceFingerprint.ts`
   ```
   const parts = [ toToken(signals?.userAgent), toToken(signals?.language), toToken(signals?.colorDepth), toToken(signals?.screenSize), toToken(signals?.timezoneOffset), toToken(signals?.hardwareConcurrency), toToken(signals?.deviceMemory), ]; const raw = parts.join("|"); return `${encodeBase64(raw).slice(0, PREFIX_LENGTH)}${digest(raw)}`;
+  ```
+- **pickValidationFields(payload: EdgeErrorPayload | null)** — `src/lib/edgeErrors.ts`
+  ```
+  const raw = payload?.fields; if (!Array.isArray(raw)) return []; const out: EdgeValidationField[] = []; for (const item of raw) { if (!item || typeof item !== "object") continue; const { field, message, code } = item as Record<string, unknown>; if (typeof field !== "string" || field.trim() === "") continue; out.push({ field, message: typeof message === "string" ? message : "", code: typeof code === "string" ? code : "", }); } return out;
   ```
 - **climateScore(value: unknown)** — `src/lib/engagementInsights.ts`
   ```
@@ -4208,7 +4214,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6432 testes em 669 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6454 testes em 671 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4257,6 +4263,7 @@ _nenhum item encontrado_
 | `src/test/successionService.test.ts` | 29 | successionService.calculateMatchScore · combina 50% do HiPo com 15% de performance e 15% de crescimento · acrescenta 20 pontos quando pronto para liderança · acrescenta 20 pontos quando pronto para promoção … |
 | `src/test/boardTrailService.test.ts` | 28 | boardTrailService — leitura · listTrails só traz trilhas ativas, ordenadas por título · listTrails devolve [] com data null · listTrails registra e propaga o erro … |
 | `src/test/departmentWarAdminService.test.ts` | 28 | departmentWarAdminService.departmentOptions · mapeia departamentos em ordem alfabética com efetivo zerado · lista vazia vira array vazio · conta o efetivo pela regra do servidor: vinculo aberto, cargo com area e perfil confirmado … |
+| `src/test/edgeErrors.simulation.test.ts` | 28 | normalizeRetryAfter · usa 60s como padrão para valores inválidos · aceita números e strings numéricas, arredondando para cima · limita a 1h para evitar mensagens absurdas … |
 | `src/test/onboardingService.test.ts` | 28 | catálogo de passos · tem 11 passos com id único · todo passo tem título, descrição, ícone e recompensas positivas · as rotas informadas começam com barra … |
 | `src/test/autoChallengesService.test.ts` | 27 | autoChallengesService.generateWeeklyChallenges · gera uma escolha de cada dificuldade disponível · sem desafios difíceis gera só easy + medium · lista vazia não quebra … |
 | `src/test/leaguesService.test.ts` | 27 | leaguesService · getAllLeagues ordena por tier · getAllLeagues devolve [] com data null · getMyLeague sem usuário logado devolve null … |
@@ -4271,7 +4278,6 @@ _nenhum item encontrado_
 | `src/test/achievementsService.test.ts` | 23 | achievementsService · getAllAchievements devolve [] quando o banco traz null · getAllAchievements devolve a lista · getAllAchievements propaga erro … |
 | `src/test/tournamentBracket.simulation.test.ts` | 23 | tournamentBracket — tamanho e rodadas · rejeita torneios com menos de 2 participantes · sempre gera potência de 2 >= participantes (2..256) · tournamentBracket — chaveamento canônico … |
 | `src/test/wagerIntegrityReviewService.test.ts` | 23 | reviewKey · monta a chave estável da anomalia · não colide entre janelas diferentes · wagerIntegrityReviewService.list … |
-| `src/test/edgeErrors.simulation.test.ts` | 22 | normalizeRetryAfter · usa 60s como padrão para valores inválidos · aceita números e strings numéricas, arredondando para cima · limita a 1h para evitar mensagens absurdas … |
 | `src/test/luckyWheelPayout.simulation.test.ts` | 22 | payout — convergência estatística · 100.000 giros simulados ficam dentro da faixa de normalidade (\|z\| < 3.5) · custo realizado converge para o projetado em amostra grande (< 3%) · 200 amostras independentes: no máximo 5% dos setores marcados como anomalia … |
 | `src/test/boardTrailAuthoring.test.ts` | 21 | validateTrailDraft · aceita o tabuleiro inicial sugerido · reindexa posições e descarta buracos informados pelo autor · exige título … |
 | `src/test/cardSetRewards.simulation.test.ts` | 21 | cardSetRewards — divisão por marcos · a soma dos marcos é exatamente o total, em 1.000 valores · a recompensa é crescente (ou igual) do marco 25 ao 100 · valores inválidos degradam para zero em vez de propagar NaN … |
@@ -4295,6 +4301,7 @@ _nenhum item encontrado_
 | `src/test/bossBattleService.test.ts` | 19 | bossBattleService.dealDamage · envia dedupe, origem e multiplicador padrão · repetição do mesmo evento não soma dano de novo · dano excedente é contabilizado como desperdiçado … |
 | `src/test/purchaseRisk.simulation.test.ts` | 19 | purchaseRisk — invariantes fundamentais · mantém a pontuação sempre entre 0 e 100 em 500 cenários aleatórios · é determinístico: mesma entrada produz sempre a mesma saída · é monotônico no valor do resgate (mantendo os demais sinais) … |
 | `src/test/sentryTokenReset.test.ts` | 19 | urlSemSegredo · corta query e hash de URL absoluta · corta query e hash de caminho relativo · nunca devolve nada depois de ? ou # … |
+| `supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts` | 19 | webhook-dispatcher — versionamento v1/v2 · versões declaradas no contrato: v1 e v2; atual = v2; sunset no futuro em relação à data de criação · detecta a versão pelo campo version (ausente ou \ · v1 com version declarada explicitamente é aceita e tratada como v1 (não 422) … |
 | `src/test/attendanceService.test.ts` | 18 | attendanceService · getSettings · devolve os padrões quando o departamento não tem configuração · filtra por departamento quando informado … |
 | `src/test/climateBenchmark.simulation.test.ts` | 18 | normalizeThresholds — monotonicidade garantida · corrige limiares invertidos em centenas de combinações · tolera nulos e lixo · benchmarkPosition — simulação exaustiva score × limiares … |
 | `src/test/demographicsService.test.ts` | 18 | helpers de atributo demografico · le opcoes em lista de strings e no formato {value,label} do Studio · reconhece a marca de preferir nao responder · so tipos de selecao usam a lista de opcoes … |
@@ -4352,7 +4359,6 @@ _nenhum item encontrado_
 | `src/test/wagerBudgetService.test.ts` | 14 | clampBudget / clampPlayers · devolve o padrão para %p · trunca decimais e limita o teto e o piso · wagerBudgetService — leitura … |
 | `src/test/wagerBudgetSettings.test.ts` | 14 | clampBudget · mantém valores válidos · trunca decimais · bloqueia negativos … |
 | `src/test/unit-legado/combo.test.ts` | 14 | comboService · getComboTier — tier logic (pure) · returns Normal tier when actionsCount = 0 · returns correct tier at each threshold boundary … |
-| `supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts` | 14 | webhook-dispatcher — versionamento v1/v2 · versões declaradas no contrato: v1 e v2; atual = v2; sunset no futuro em relação à data de criação · detecta a versão pelo campo version (ausente ou \ · v1 com version declarada explicitamente é aceita e tratada como v1 (não 422) … |
 | `src/test/adminService.test.ts` | 13 | adminService — presença · getAttendanceStats usa 30 dias por padrão · getAttendanceStats respeita a janela informada · getAttendanceStats registra e propaga erro … |
 | `src/test/bingo.simulation.test.ts` | 13 | Bingo — geometria da cartela · possui exatamente 12 linhas de 5 casas, sem índices fora do intervalo · cada casa participa de pelo menos duas linhas (linha + coluna) · Bingo — detecção de linhas (cenários exaustivos por linha) … |
 | `src/test/boardTrail.simulation.test.ts` | 13 | boardTrail — normalização · ordena, deduplica posições e sanea valores · rejeita tabuleiros curtos ou sem chegada · boardTrail — dado determinístico … |
@@ -4480,6 +4486,7 @@ _nenhum item encontrado_
 | `src/test/goalBetOrdering.test.ts` | 7 | sortMarketsByUrgency · coloca abertos antes de travados, apurados, anulados e rascunhos · dentro dos abertos, quem fecha antes vem primeiro · encerrados saem do mais recente para o mais antigo … |
 | `src/test/goalBetting.test.ts` | 7 | goalBetting · ordena por percentual e ignora quem recusou a meta · gera rótulos únicos para homônimos (B1) · respeita o teto de opções do servidor (B2) … |
 | `src/test/historicoBuscaPorUsuario168.test.ts` | 7 | etapa 168 — historico de busca por usuario · dois usuarios no mesmo navegador nao veem o historico um do outro · logout limpa a chave da pessoa e a chave global antiga · nao lanca quando o localStorage esta bloqueado … |
+| `src/test/lojaQuizEmPortugues139.test.ts` | 7 | E139 — Loja e quiz falam em linguagem simples · a aba de prêmios não usa jargão de sistema · o nível aparece como  · o resumo do resgate usa Preço e Saldo depois do resgate … |
 | `src/test/manifestoRotas.test.ts` | 7 | manifesto unico de rotas · toda rota de App.tsx tem entrada no manifesto · toda entrada do manifesto corresponde a uma rota registrada · todo pai declarado existe no manifesto e nao forma ciclo … |
 | `src/test/missoesLargura111.test.ts` | 7 | E111 · lista de missoes de departamento usa a largura toda · nao mantem a grade de duas colunas que deixava metade da tela vazia · nao usa mais o titulo em caixa alta espacada nem o peso black · o conteudo fica dentro do PageContainer, com respiro lateral de 16/24/32 px … |
 | `src/test/moduleViewerVoltar.test.tsx` | 7 | ModuleViewer - Voltar a trilha · o botao de fechar tem nome acessivel e atalho Esc declarado · concluir mostra a tela final com Proximo e nao fecha sozinho · sem proximo modulo a tela final so oferece voltar a trilha … |
@@ -4511,8 +4518,7 @@ _nenhum item encontrado_
 | `src/test/botaoAtualizarA10.test.tsx` | 6 | botao de atualizar (A10) · atualiza e confirma, com o rotulo acessivel · trava o botao enquanto atualiza, sem disparar duas vezes · falha mostra o erro com nova tentativa que refaz a atualizacao … |
 | `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
 | `src/test/bundleHomeAdiada124.test.ts` | 6 | Chunk de entrada não puxa o dashboard (etapa 124) · a home é carregada sob demanda, com o mesmo loader das outras rotas · o login continua estático: é a primeira tela de quem não tem sessão · Heatmap só consulta quando aparece na tela (etapa 126, fase 1) … |
-| `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
-| … +369 linhas — lista completa em `context.json` | | |
+| … +371 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4756,12 +4762,17 @@ _nenhum item encontrado_
 | silêncio — o painel nunca deve renderizar um item sem significado. | `src/lib/deviceLabel.ts` |
 | 405 (GET) e 422 de validação (POST) desde 2026-11-24, nunca 404. A env do Vercel | `src/lib/edgeAvailability.ts` |
 | tela branca quando a função respondia 429 (rate limit). | `src/lib/edgeErrors.ts` |
+| (`supabase/functions/_shared/validation.ts`). Chega como `unknown` porque o | `src/lib/edgeErrors.ts` |
+| * Códigos de máquina do formato único 422 (`_shared/validation.ts`). São | `src/lib/edgeErrors.ts` |
 | * Segundos sugeridos de espera (apenas em `rate_limited`). */ | `src/lib/edgeErrors.ts` |
 | (`{"code":"NOT_FOUND"}`), e não quando o handler devolveu 404 de negócio | `src/lib/edgeErrors.ts` |
 | ("assinatura não encontrada"). Um 404 de negócio não pode desabilitar a | `src/lib/edgeErrors.ts` |
 | * Retorna a string apenas se ela tiver conteúdo útil. */ | `src/lib/edgeErrors.ts` |
+| o corpo vem da rede e um item malformado não pode derrubar a tela nem marcar | `src/lib/edgeErrors.ts` |
+| 422 é o formato único de validação das edge functions: além da frase resumo | `src/lib/edgeErrors.ts` |
 | duplicar a regra em cada boundary. | `src/lib/envDeExecucao.ts` |
 | padrao; a melhoria (chave nas ~10 mutations de negocio) e fase 2. | `src/lib/erroDeMutation.ts` |
+| status null e caia em "bug", inclusive os 422 de validacao. | `src/lib/erroDeMutation.ts` |
 | * Texto curto para o usuario. Categorias de sessao/permissao explicam o porque. */ | `src/lib/erroDeMutation.ts` |
 | Permission errors | `src/lib/errorMessages.ts` |
 | * Regra de ouro: sem valor salvo, tudo ligado. Desligar e decisao explicita | `src/lib/gestosDoApp.ts` |
@@ -4874,9 +4885,4 @@ _nenhum item encontrado_
 | * Limite de memoria para o caso de o destino falhar ou nao existir. */ | `src/lib/trackEventos.ts` |
 | navegador. O .env.example traz "true" apenas como documentacao da flag; os | `src/lib/trackEventos.ts` |
 | Um destino quebrado nao pode derrubar a navegacao nem os outros. | `src/lib/trackEventos.ts` |
-| * Pool sorteável: apenas cartas ativas, em ordem canônica. | `src/lib/tradingCards.ts` |
-| * Regra central: só se troca **duplicata**. Sem isso um colaborador poderia | `src/lib/tradingCards.ts` |
-| uma operacao longa (validacao de planilha, envio em lotes). Usa | `src/lib/utils.ts` |
-| * Centralized Zod validation schemas for the entire application | `src/lib/validations.ts` |
-| All forms should use these schemas for consistent validation | `src/lib/validations.ts` |
-| … +335 linhas — lista completa em `context.json` | |
+| … +342 linhas — lista completa em `context.json` | |

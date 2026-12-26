@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bddbc822907a70dedb6aaac875e6c05d17274219",
+  "sha": "007d8942e7fcebb2ae29fdca274e15e5ee239934",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 00:16 UTC",
-  "files_total": 2506,
-  "code_files": 2346,
-  "code_lines": 393498
+  "generated_at": "2026-12-26 00:25 UTC",
+  "files_total": 2511,
+  "code_files": 2351,
+  "code_lines": 394185
  },
  "version": "1.3.2",
- "facts_hash": "d258512aaf92989f",
+ "facts_hash": "2def59623f1e8ea6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,9 +211,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 977,
+   ".ts": 979,
    ".tsx": 893,
-   ".sql": 440,
+   ".sql": 443,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -24047,16 +24047,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Authenticated users can give kudos",
-    "table": "kudos",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = from_user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Public kudos are viewable by all",
     "table": "kudos",
     "cmd": "SELECT",
@@ -40352,6 +40342,7 @@
    "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql",
    "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql",
    "supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql",
+   "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -52983,6 +52974,14 @@
     "src": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "insert",
+    "object": "kudos",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -57119,7 +57118,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 125
+    "deps_count": 126
    },
    {
     "path": "",
@@ -62076,8 +62075,8 @@
   },
   {
    "module": "scripts",
-   "files": 67,
-   "lines": 21185,
+   "files": 69,
+   "lines": 21369,
    "tables": [
     "a",
     "contacts",
@@ -62195,6 +62194,7 @@
     "scripts/db-tests/esquema-forjas-criticas.sql",
     "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
     "scripts/db-tests/esquema-kit-legado.sql",
+    "scripts/db-tests/esquema-kudos-rls.sql",
     "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
     "scripts/db-tests/esquema-liga-xp.sql",
     "scripts/db-tests/esquema-liga.sql",
@@ -62208,6 +62208,7 @@
     "scripts/db-tests/forjas-criticas.sql",
     "scripts/db-tests/funcoes-antigas-do-kit.sql",
     "scripts/db-tests/guarda-do-add-coins.sql",
+    "scripts/db-tests/kudos-so-pela-rpc.sql",
     "scripts/db-tests/leitura-de-dados-de-usuario.sql",
     "scripts/db-tests/liga-fechamento.sql",
     "scripts/db-tests/liga-xp-no-servidor.sql",
@@ -62720,7 +62721,7 @@
   {
    "module": "src/lib",
    "files": 152,
-   "lines": 25930,
+   "lines": 26025,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -62880,7 +62881,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29428,
+   "lines": 29429,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63457,8 +63458,8 @@
   },
   {
    "module": "src/test",
-   "files": 656,
-   "lines": 78668,
+   "files": 658,
+   "lines": 78820,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63651,7 +63652,7 @@
   {
    "module": "supabase/functions",
    "files": 117,
-   "lines": 22245,
+   "lines": 22470,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -63849,8 +63850,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 401,
-   "lines": 55594,
+   "files": 402,
+   "lines": 55624,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -69537,7 +69538,7 @@
     "file": "supabase/functions/_shared/contracts/detect-new-device.ts",
     "name": "DetectNewDeviceRequestSchema",
     "kind": "object",
-    "body": "{ userId: uuid.optional(), fingerprint: texto(256), userAgent: z.string().max(1024), browser: z.string().max(128).optional(), os: z.string().max(128).optional(), deviceType: z.enum([\"desktop\", \"mobile\", \"tablet\"]).optional(), }",
+    "body": "{ userId: uuid.optional(), fingerprint: texto(256), // O handler ja documenta userAgent como obrigatorio (index.ts:27) e grava a // coluna `user_agent` com ele (index.ts:46,66). `z.string().max(1024)` cru // aceitava \"\" e registrava o dispositivo com user agent em branco. userAgent: texto(1024), browser: z.string().max(128).optional(), os: z.string().max(128).optional(), deviceType: z.enum([\"desktop\", \"mobile\", \"tablet\"]).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -69843,7 +69844,7 @@
     "file": "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
     "name": "ZappMensagensCanalRequestSchema",
     "kind": "object",
-    "body": "{ project: z.string().max(40).optional(), action: z.enum([ \"send\", \"sync_collaborators\", \"upsert_group\", \"list\", \"upsert_project_key\", ]), audience: z.enum([\"collaborator\", \"group\", \"broadcast\"]).optional(), message: z.string().max(4096).optional(), media: z.object({ url: z.string().max(2048), mimetype: z.string().max(120).optional(), fileName: z.string().max(255).optional(), }).optional(), collaborators: z.array(z.unknown()).optional(), groups: z.array(z.unknown()).optional(), group_keys: z.array(z.string().max(80)).optional(), request_id: z.string().max(80).optional(), }",
+    "body": "{ project: z.string().max(40).optional(), action: z.enum([ \"send\", \"sync_collaborators\", \"upsert_group\", \"list\", \"upsert_project_key\", ]), audience: z.enum([\"collaborator\", \"group\", \"broadcast\"]).optional(), // O handler le `payload.text` (index.ts:512, via asString, que recusa vazio e // corta em 4096); nunca le `message`. Declarar `message` fazia o contrato // prometer um campo que o envio ignora, e quem o seguisse caia em 400. text: texto(4096).optional(), media: z.object({ url: texto(2048), mimetype: z.string().max(120).optional(), fileName: z.string().max(255).optional(), }).optional(), // `sync_collaborators` com lista vazia ja e recusado no handler // (index.ts:1170, \"collaborators obrigatorio\"): o contrato diz o mesmo. collaborators: z.array(z.unknown()).min(1).optional(), groups: …",
     "refines": [],
     "chain": []
    },
@@ -69859,7 +69860,7 @@
     "file": "supabase/functions/_shared/contracts/zapp-mensagens.ts",
     "name": "ZappMensagensRequestSchema",
     "kind": "object",
-    "body": "{ acao: z.enum([ \"enviar\", \"diagnosticar\", \"notificar_pendentes\", \"grupo_salvar\", \"grupo_excluir\", ]), canal: z.enum([\"contato\", \"grupo\"]).optional(), texto: texto(2000).optional(), usuario_id: uuid.optional(), grupo_id: uuid.optional(), destino: texto(60).optional(), nome: texto(80).optional(), group_key: texto(80).optional(), jid: texto(120).optional(), departamento_id: uuid.optional(), ativo: z.boolean().optional(), observacao: texto(500).nullable().optional(), }",
+    "body": "{ acao: z.enum([ \"enviar\", \"diagnosticar\", \"notificar_pendentes\", \"grupo_salvar\", \"grupo_excluir\", ]), canal: z.enum([\"contato\", \"grupo\"]).optional(), texto: texto(2000).optional(), usuario_id: uuid.optional(), // Colaborador cadastrado sem conta (vem do Departamento Pessoal). O handler // le `corpo.sem_conta_id` (index.ts:1456) e o front o envia em // `enviarParaSemConta` (src/services/zappMensagensService.ts:245); sem ele // declarado, o `.strict()` abaixo recusaria o envio real com 422. sem_conta_id: uuid.optional(), // `null` e o que o front manda: grupo novo nao tem id e departamento e // opcional (`grupo_id: grupo.id ?? null`, `departamento_id: string | null`, // src/services/zappMensagensService.ts:141,146). `uuid.optional()` sozinho // recusa `null` e faria \"salvar grupo\" responder …",
     "refines": [],
     "chain": []
    },
@@ -71016,7 +71017,12 @@
    {
     "file": "src/lib/edgeErrors.ts",
     "name": "EdgeErrorKind",
-    "values": "rate_limited | payment_required | unauthorized | forbidden | not_found | bad_request | server_error | network | unknown"
+    "values": "rate_limited | payment_required | unauthorized | forbidden | not_found | validation | bad_request | server_error | network | unknown"
+   },
+   {
+    "file": "src/lib/edgeErrors.ts",
+    "name": "VALIDATION_ERROR_CODES",
+    "values": "\"VALIDATION_ERROR\", \"INVALID_JSON\", \"UNSUPPORTED_VERSION\","
    },
    {
     "file": "src/lib/engagementInsights.ts",
@@ -71031,7 +71037,7 @@
    {
     "file": "src/lib/erroDeMutation.ts",
     "name": "CategoriaDeErro",
-    "values": "auth_expired | forbidden | not_found | rate_limited | payment_required | bad_request | server_error | network | bug"
+    "values": "auth_expired | forbidden | not_found | rate_limited | payment_required | validation | bad_request | server_error | network | bug"
    },
    {
     "file": "src/lib/format.ts",
@@ -71602,6 +71608,11 @@
     "file": "src/services/zappMensagensService.ts",
     "name": "StatusMensagemZapp",
     "values": "pendente | enviado | falhou | sem_destino | zapp_indisponivel"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry.ts",
+    "name": "EXPOSED_HEADERS",
+    "values": "\"x-request-id\", \"x-contract-version\", \"deprecation\", \"sunset\", \"link\","
    },
    {
     "file": "supabase/functions/_shared/validation.ts",
@@ -74999,6 +75010,14 @@
    },
    {
     "file": "src/lib/edgeErrors.ts",
+    "text": "(`supabase/functions/_shared/validation.ts`). Chega como `unknown` porque o"
+   },
+   {
+    "file": "src/lib/edgeErrors.ts",
+    "text": "* Códigos de máquina do formato único 422 (`_shared/validation.ts`). São"
+   },
+   {
+    "file": "src/lib/edgeErrors.ts",
     "text": "* Segundos sugeridos de espera (apenas em `rate_limited`). */"
    },
    {
@@ -75014,12 +75033,24 @@
     "text": "* Retorna a string apenas se ela tiver conteúdo útil. */"
    },
    {
+    "file": "src/lib/edgeErrors.ts",
+    "text": "o corpo vem da rede e um item malformado não pode derrubar a tela nem marcar"
+   },
+   {
+    "file": "src/lib/edgeErrors.ts",
+    "text": "422 é o formato único de validação das edge functions: além da frase resumo"
+   },
+   {
     "file": "src/lib/envDeExecucao.ts",
     "text": "duplicar a regra em cada boundary."
    },
    {
     "file": "src/lib/erroDeMutation.ts",
     "text": "padrao; a melhoria (chave nas ~10 mutations de negocio) e fase 2."
+   },
+   {
+    "file": "src/lib/erroDeMutation.ts",
+    "text": "status null e caia em \"bug\", inclusive os 422 de validacao."
    },
    {
     "file": "src/lib/erroDeMutation.ts",
@@ -76306,6 +76337,10 @@
     "text": "`ativa` e erro de configuracao e nao pode virar segredo valido. Mapa por"
    },
    {
+    "file": "supabase/functions/tarefa-eventos/index.ts",
+    "text": "outras funcoes (ver _shared/validation.ts). Devolver 400 com `{error}`"
+   },
+   {
     "file": "supabase/functions/tarefa-eventos/index_test.ts",
     "text": "Erro de configuracao nao pode virar \"nenhum segredo, aceita qualquer coisa\"."
    },
@@ -76376,6 +76411,10 @@
    {
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "text": "canal e o aviso precisa de nova chance depois do intervalo minimo."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "text": "O corpo e lido cru aqui so para a autorizacao rodar ANTES da validacao:"
    },
    {
     "file": "supabase/functions/zapp-mensagens/index_test.ts",
@@ -98359,6 +98398,12 @@
     "body": "const parts = [ toToken(signals?.userAgent), toToken(signals?.language), toToken(signals?.colorDepth), toToken(signals?.screenSize), toToken(signals?.timezoneOffset), toToken(signals?.hardwareConcurrency), toToken(signals?.deviceMemory), ]; const raw = parts.join(\"|\"); return `${encodeBase64(raw).slice(0, PREFIX_LENGTH)}${digest(raw)}`;"
    },
    {
+    "file": "src/lib/edgeErrors.ts",
+    "name": "pickValidationFields",
+    "params": "payload: EdgeErrorPayload | null",
+    "body": "const raw = payload?.fields; if (!Array.isArray(raw)) return []; const out: EdgeValidationField[] = []; for (const item of raw) { if (!item || typeof item !== \"object\") continue; const { field, message, code } = item as Record<string, unknown>; if (typeof field !== \"string\" || field.trim() === \"\") continue; out.push({ field, message: typeof message === \"string\" ? message : \"\", code: typeof code === \"string\" ? code : \"\", }); } return out;"
+   },
+   {
     "file": "src/lib/engagementInsights.ts",
     "name": "climateScore",
     "params": "value: unknown",
@@ -109243,6 +109288,30 @@
     "name": "não marca functionMissing em 404 devolvido pelo handler"
    },
    {
+    "file": "src/test/edgeErrors.simulation.test.ts",
+    "name": "formato único 422 — campos inválidos chegam à UI"
+   },
+   {
+    "file": "src/test/edgeErrors.simulation.test.ts",
+    "name": "expõe field/message/code de cada campo recusado"
+   },
+   {
+    "file": "src/test/edgeErrors.simulation.test.ts",
+    "name": "INVALID_JSON e UNSUPPORTED_VERSION mantêm o mesmo formato, sem campo a apontar"
+   },
+   {
+    "file": "src/test/edgeErrors.simulation.test.ts",
+    "name": "corpo malformado não derruba a tela nem inventa campo"
+   },
+   {
+    "file": "src/test/edgeErrors.simulation.test.ts",
+    "name": "422 sem corpo JSON ainda classifica como validação, com lista vazia"
+   },
+   {
+    "file": "src/test/edgeErrors.simulation.test.ts",
+    "name": "todo outro status continua com fields vazio (nenhum consumidor passa a ler lixo)"
+   },
+   {
     "file": "src/test/emptyStateUnico.test.tsx",
     "name": "EmptyState unico"
    },
@@ -112779,6 +112848,34 @@
     "name": "link com item inexistente avisa e limpa a URL"
    },
    {
+    "file": "src/test/lojaQuizEmPortugues139.test.ts",
+    "name": "E139 — Loja e quiz falam em linguagem simples"
+   },
+   {
+    "file": "src/test/lojaQuizEmPortugues139.test.ts",
+    "name": "a aba de prêmios não usa jargão de sistema"
+   },
+   {
+    "file": "src/test/lojaQuizEmPortugues139.test.ts",
+    "name": "o nível aparece como "
+   },
+   {
+    "file": "src/test/lojaQuizEmPortugues139.test.ts",
+    "name": "o resumo do resgate usa Preço e Saldo depois do resgate"
+   },
+   {
+    "file": "src/test/lojaQuizEmPortugues139.test.ts",
+    "name": "o botão de voltar só aparece fora da categoria Todos"
+   },
+   {
+    "file": "src/test/lojaQuizEmPortugues139.test.ts",
+    "name": "o quiz explica as regras sem termos de sistema"
+   },
+   {
+    "file": "src/test/lojaQuizEmPortugues139.test.ts",
+    "name": "modo sem perguntas diz que está indisponível hoje"
+   },
+   {
     "file": "src/test/lojaResgateBloqueios158.test.tsx",
     "name": "resgate barrado no card (etapa 158)"
    },
@@ -114097,6 +114194,22 @@
    {
     "file": "src/test/mercadoConfirmaAcao.test.tsx",
     "name": "cancelar o dialogo nao chama a mutation"
+   },
+   {
+    "file": "src/test/metasEmPortugues137.test.ts",
+    "name": "E137 — a tela Metas fala português simples"
+   },
+   {
+    "file": "src/test/metasEmPortugues137.test.ts",
+    "name": "não sobrou jargão militar ou termo em inglês"
+   },
+   {
+    "file": "src/test/metasEmPortugues137.test.ts",
+    "name": "%s mostra %s"
+   },
+   {
+    "file": "src/test/metasEmPortugues137.test.ts",
+    "name": "o rastreio de desempenho continua com nome de página"
    },
    {
     "file": "src/test/metasPrimeiraTela96.test.ts",
@@ -126575,6 +126688,26 @@
     "name": "envelope para v2 é aditivo: id/occurred_at/metadata só quando informados"
    },
    {
+    "file": "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
+    "name": "buildDispatchRequestBody — reenvio preserva a versão do pedido"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
+    "name": "v1 continua saindo no formato histórico, sem campo "
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
+    "name": "v2 mantém version/event/metadata no reenvio e NÃO é relido como v1"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
+    "name": "v2 mínimo não ganha campos vazios no reenvio"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
+    "name": "depois do sunset, o reenvio de um v2 continua aceito (o de v1 é que cai)"
+   },
+   {
     "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
     "name": "trail-recommendations — parsing da resposta do modelo"
    },
@@ -129320,16 +129453,6 @@
     "mode": "permissive",
     "using": "(EXISTS ( SELECT 1 FROM goals g WHERE ((g.id = key_results.goal_id) AND ((g.user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))",
     "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Authenticated users can give kudos",
-    "table": "kudos",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = from_user_id)",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -146081,9 +146204,7 @@
     "SELECT": [
      "public: ((is_public = true) OR (from_user_id = auth.uid()) OR (to_user_id = auth.uid()))"
     ],
-    "INSERT": [
-     "public: (auth.uid() = from_user_id)"
-    ],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": [
      "public: (auth.uid() = from_user_id)"
@@ -161156,6 +161277,14 @@
     "src": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "insert",
+    "object": "kudos",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -164406,6 +164535,13 @@
    "lines": 18,
    "uses_service_role": true
   },
+  "scripts/db-tests/esquema-kudos-rls.sql": {
+   "path": "scripts/db-tests/esquema-kudos-rls.sql",
+   "lines": 128,
+   "temporal": [
+    "AND k.created_at >= now() - interval '7 days';"
+   ]
+  },
   "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql": {
    "path": "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
    "lines": 74
@@ -164476,6 +164612,10 @@
   "scripts/db-tests/guarda-do-add-coins.sql": {
    "path": "scripts/db-tests/guarda-do-add-coins.sql",
    "lines": 68
+  },
+  "scripts/db-tests/kudos-so-pela-rpc.sql": {
+   "path": "scripts/db-tests/kudos-so-pela-rpc.sql",
+   "lines": 56
   },
   "scripts/db-tests/leitura-de-dados-de-usuario.sql": {
    "path": "scripts/db-tests/leitura-de-dados-de-usuario.sql",
@@ -180462,13 +180602,17 @@
   },
   "src/lib/edgeErrors.ts": {
    "path": "src/lib/edgeErrors.ts",
-   "lines": 265,
+   "lines": 350,
    "exports": [
     "type EdgeErrorKind",
     "interface EdgeErrorPayload",
+    "interface EdgeValidationField",
+    "const VALIDATION_ERROR_CODES",
+    "type ValidationErrorCode",
     "interface EdgeErrorInfo",
     "function normalizeRetryAfter",
     "function pickPayloadCode",
+    "function pickValidationFields",
     "function classifyEdgeError",
     "function describeEdgeError",
     "function describeEdgeErrorMessage"
@@ -180476,7 +180620,11 @@
    "enums": [
     {
      "name": "EdgeErrorKind",
-     "values": "rate_limited | payment_required | unauthorized | forbidden | not_found | bad_request | server_error | network | unknown"
+     "values": "rate_limited | payment_required | unauthorized | forbidden | not_found | validation | bad_request | server_error | network | unknown"
+    },
+    {
+     "name": "VALIDATION_ERROR_CODES",
+     "values": "\"VALIDATION_ERROR\", \"INVALID_JSON\", \"UNSUPPORTED_VERSION\","
     }
    ],
    "params": [
@@ -180498,10 +180646,21 @@
    ],
    "rule_comments": [
     "tela branca quando a função respondia 429 (rate limit).",
+    "(`supabase/functions/_shared/validation.ts`). Chega como `unknown` porque o",
+    "* Códigos de máquina do formato único 422 (`_shared/validation.ts`). São",
     "* Segundos sugeridos de espera (apenas em `rate_limited`). */",
     "(`{\"code\":\"NOT_FOUND\"}`), e não quando o handler devolveu 404 de negócio",
     "(\"assinatura não encontrada\"). Um 404 de negócio não pode desabilitar a",
-    "* Retorna a string apenas se ela tiver conteúdo útil. */"
+    "* Retorna a string apenas se ela tiver conteúdo útil. */",
+    "o corpo vem da rede e um item malformado não pode derrubar a tela nem marcar",
+    "422 é o formato único de validação das edge functions: além da frase resumo"
+   ],
+   "calc_fns": [
+    {
+     "name": "pickValidationFields",
+     "params": "payload: EdgeErrorPayload | null",
+     "body": "const raw = payload?.fields; if (!Array.isArray(raw)) return []; const out: EdgeValidationField[] = []; for (const item of raw) { if (!item || typeof item !== \"object\") continue; const { field, message, code } = item as Record<string, unknown>; if (typeof field !== \"string\" || field.trim() === \"\") continue; out.push({ field, message: typeof message === \"string\" ? message : \"\", code: typeof code === \"string\" ? code : \"\", }); } return out;"
+    }
    ]
   },
   "src/lib/engagementInsights.ts": {
@@ -180580,7 +180739,7 @@
   },
   "src/lib/erroDeMutation.ts": {
    "path": "src/lib/erroDeMutation.ts",
-   "lines": 179,
+   "lines": 187,
    "exports": [
     "type CategoriaDeErro",
     "type ErroDeMutation",
@@ -180592,11 +180751,12 @@
    "enums": [
     {
      "name": "CategoriaDeErro",
-     "values": "auth_expired | forbidden | not_found | rate_limited | payment_required | bad_request | server_error | network | bug"
+     "values": "auth_expired | forbidden | not_found | rate_limited | payment_required | validation | bad_request | server_error | network | bug"
     }
    ],
    "rule_comments": [
     "padrao; a melhoria (chave nas ~10 mutations de negocio) e fase 2.",
+    "status null e caia em \"bug\", inclusive os 422 de validacao.",
     "* Texto curto para o usuario. Categorias de sessao/permissao explicam o porque. */"
    ]
   },
@@ -183001,7 +183161,7 @@
   },
   "src/lib/requestId.ts": {
    "path": "src/lib/requestId.ts",
-   "lines": 194,
+   "lines": 196,
    "exports": [
     "function newRequestId",
     "function invokeEdge",
@@ -186651,7 +186811,7 @@
   },
   "src/pages/TrailDetail.tsx": {
    "path": "src/pages/TrailDetail.tsx",
-   "lines": 655,
+   "lines": 656,
    "exports": [
     "function TrailDetail"
    ],
@@ -199858,8 +200018,12 @@
   },
   "src/test/edgeErrors.simulation.test.ts": {
    "path": "src/test/edgeErrors.simulation.test.ts",
-   "lines": 223,
+   "lines": 295,
    "is_test": true,
+   "rule_comments": [
+    "* Contrato do 422 (`supabase/functions/_shared/validation.ts`): payload válido e",
+    "Cada um destes já chegou de alguma edge: a UI não pode quebrar com eles."
+   ],
    "doc": "Simulação exaustiva do classificador de erros de Edge Functions. Cobre ~1.000 combinações de status x corpo x header x erro local.",
    "tests": [
     "normalizeRetryAfter",
@@ -199883,7 +200047,13 @@
     "ignora prosa, código gigante e código ausente",
     "404 do gateway x 404 de negócio",
     "marca functionMissing só quando o gateway diz que a função não existe",
-    "não marca functionMissing em 404 devolvido pelo handler"
+    "não marca functionMissing em 404 devolvido pelo handler",
+    "formato único 422 — campos inválidos chegam à UI",
+    "expõe field/message/code de cada campo recusado",
+    "INVALID_JSON e UNSUPPORTED_VERSION mantêm o mesmo formato, sem campo a apontar",
+    "corpo malformado não derruba a tela nem inventa campo",
+    "422 sem corpo JSON ainda classifica como validação, com lista vazia",
+    "todo outro status continua com fields vazio (nenhum consumidor passa a ler lixo)"
    ]
   },
   "src/test/emptyStateUnico.test.tsx": {
@@ -201579,6 +201749,20 @@
     "link com item inexistente avisa e limpa a URL"
    ]
   },
+  "src/test/lojaQuizEmPortugues139.test.ts": {
+   "path": "src/test/lojaQuizEmPortugues139.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "E139 — Loja e quiz falam em linguagem simples",
+    "a aba de prêmios não usa jargão de sistema",
+    "o nível aparece como ",
+    "o resumo do resgate usa Preço e Saldo depois do resgate",
+    "o botão de voltar só aparece fora da categoria Todos",
+    "o quiz explica as regras sem termos de sistema",
+    "modo sem perguntas diz que está indisponível hoje"
+   ]
+  },
   "src/test/lojaResgateBloqueios158.test.tsx": {
    "path": "src/test/lojaResgateBloqueios158.test.tsx",
    "lines": 126,
@@ -202182,6 +202366,17 @@
     "mercado de predicao confirma antes de travar e anular",
     "travar mostra nome, apostas e pote e so executa na confirmacao",
     "cancelar o dialogo nao chama a mutation"
+   ]
+  },
+  "src/test/metasEmPortugues137.test.ts": {
+   "path": "src/test/metasEmPortugues137.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "E137 — a tela Metas fala português simples",
+    "não sobrou jargão militar ou termo em inglês",
+    "%s mostra %s",
+    "o rastreio de desempenho continua com nome de página"
    ]
   },
   "src/test/metasPrimeiraTela96.test.ts": {
@@ -208786,7 +208981,7 @@
   },
   "supabase/functions/_shared/sentry.ts": {
    "path": "supabase/functions/_shared/sentry.ts",
-   "lines": 150,
+   "lines": 168,
    "exports": [
     "const initSentry",
     "const captureException",
@@ -208794,11 +208989,18 @@
     "const addBreadcrumb",
     "const recordMetric",
     "const timeStep",
+    "const EXPOSED_HEADERS",
     "const withSentry"
    ],
    "env": [
     "SENTRY_DSN",
     "SENTRY_ENV"
+   ],
+   "enums": [
+    {
+     "name": "EXPOSED_HEADERS",
+     "values": "\"x-request-id\", \"x-contract-version\", \"deprecation\", \"sunset\", \"link\","
+    }
    ],
    "status_values": [
     {
@@ -209411,7 +209613,7 @@
   },
   "supabase/functions/_shared/contracts/detect-new-device.ts": {
    "path": "supabase/functions/_shared/contracts/detect-new-device.ts",
-   "lines": 30,
+   "lines": 33,
    "exports": [
     "const DetectNewDeviceRequestSchema",
     "const DetectNewDeviceResponseSchema",
@@ -209421,7 +209623,7 @@
     {
      "name": "DetectNewDeviceRequestSchema",
      "kind": "object",
-     "body": "{ userId: uuid.optional(), fingerprint: texto(256), userAgent: z.string().max(1024), browser: z.string().max(128).optional(), os: z.string().max(128).optional(), deviceType: z.enum([\"desktop\", \"mobile\", \"tablet\"]).optional(), }",
+     "body": "{ userId: uuid.optional(), fingerprint: texto(256), // O handler ja documenta userAgent como obrigatorio (index.ts:27) e grava a // coluna `user_agent` com ele (index.ts:46,66). `z.string().max(1024)` cru // aceitava \"\" e registrava o dispositivo com user agent em branco. userAgent: texto(1024), browser: z.string().max(128).optional(), os: z.string().max(128).optional(), deviceType: z.enum([\"desktop\", \"mobile\", \"tablet\"]).optional(), }",
      "refines": [],
      "chain": []
     },
@@ -209889,7 +210091,7 @@
   },
   "supabase/functions/_shared/contracts/webhook-dispatcher.ts": {
    "path": "supabase/functions/_shared/contracts/webhook-dispatcher.ts",
-   "lines": 230,
+   "lines": 259,
    "exports": [
     "const WEBHOOK_CONTRACT_VERSIONS",
     "type WebhookContractVersion",
@@ -209907,6 +210109,7 @@
     "function isWebhookV1Sunset",
     "function webhookDeprecationHeaders",
     "function resolveWebhookDispatch",
+    "function buildDispatchRequestBody",
     "const WebhookDeliveryEnvelopeSchema",
     "type WebhookDeliveryEnvelope",
     "function buildDeliveryEnvelope",
@@ -209990,10 +210193,11 @@
   },
   "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts": {
    "path": "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
-   "lines": 158,
+   "lines": 222,
    "is_test": true,
    "errors": [
     "v1 deveria ser válido",
+    "v1 deveria ser válido antes do sunset",
     "v2 deveria ser válido",
     "v2 mínimo deveria ser válido"
    ],
@@ -210011,12 +210215,17 @@
     "v1 é strict: campo extra (ex.: metadata, que só existe em v2) é rejeitado com orientação",
     "a união do contrato aceita ambas as versões (documentação/geração de tipos)",
     "envelope entregue ao assinante: v1 produz EXATAMENTE o formato antigo {event,timestamp,data}",
-    "envelope para v2 é aditivo: id/occurred_at/metadata só quando informados"
+    "envelope para v2 é aditivo: id/occurred_at/metadata só quando informados",
+    "buildDispatchRequestBody — reenvio preserva a versão do pedido",
+    "v1 continua saindo no formato histórico, sem campo ",
+    "v2 mantém version/event/metadata no reenvio e NÃO é relido como v1",
+    "v2 mínimo não ganha campos vazios no reenvio",
+    "depois do sunset, o reenvio de um v2 continua aceito (o de v1 é que cai)"
    ]
   },
   "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts": {
    "path": "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
-   "lines": 57,
+   "lines": 62,
    "exports": [
     "const ZappMensagensCanalRequestSchema",
     "const ZappMensagensCanalResponseSchema",
@@ -210026,7 +210235,7 @@
     {
      "name": "ZappMensagensCanalRequestSchema",
      "kind": "object",
-     "body": "{ project: z.string().max(40).optional(), action: z.enum([ \"send\", \"sync_collaborators\", \"upsert_group\", \"list\", \"upsert_project_key\", ]), audience: z.enum([\"collaborator\", \"group\", \"broadcast\"]).optional(), message: z.string().max(4096).optional(), media: z.object({ url: z.string().max(2048), mimetype: z.string().max(120).optional(), fileName: z.string().max(255).optional(), }).optional(), collaborators: z.array(z.unknown()).optional(), groups: z.array(z.unknown()).optional(), group_keys: z.array(z.string().max(80)).optional(), request_id: z.string().max(80).optional(), }",
+     "body": "{ project: z.string().max(40).optional(), action: z.enum([ \"send\", \"sync_collaborators\", \"upsert_group\", \"list\", \"upsert_project_key\", ]), audience: z.enum([\"collaborator\", \"group\", \"broadcast\"]).optional(), // O handler le `payload.text` (index.ts:512, via asString, que recusa vazio e // corta em 4096); nunca le `message`. Declarar `message` fazia o contrato // prometer um campo que o envio ignora, e quem o seguisse caia em 400. text: texto(4096).optional(), media: z.object({ url: texto(2048), mimetype: z.string().max(120).optional(), fileName: z.string().max(255).optional(), }).optional(), // `sync_collaborators` com lista vazia ja e recusado no handler // (index.ts:1170, \"collaborators obrigatorio\"): o contrato diz o mesmo. collaborators: z.array(z.unknown()).min(1).optional(), groups: …",
      "refines": [],
      "chain": []
     },
@@ -210044,7 +210253,7 @@
   },
   "supabase/functions/_shared/contracts/zapp-mensagens.ts": {
    "path": "supabase/functions/_shared/contracts/zapp-mensagens.ts",
-   "lines": 77,
+   "lines": 86,
    "exports": [
     "const ZappMensagensRequestSchema",
     "const ZappMensagensEnvioSchema",
@@ -210058,7 +210267,7 @@
     {
      "name": "ZappMensagensRequestSchema",
      "kind": "object",
-     "body": "{ acao: z.enum([ \"enviar\", \"diagnosticar\", \"notificar_pendentes\", \"grupo_salvar\", \"grupo_excluir\", ]), canal: z.enum([\"contato\", \"grupo\"]).optional(), texto: texto(2000).optional(), usuario_id: uuid.optional(), grupo_id: uuid.optional(), destino: texto(60).optional(), nome: texto(80).optional(), group_key: texto(80).optional(), jid: texto(120).optional(), departamento_id: uuid.optional(), ativo: z.boolean().optional(), observacao: texto(500).nullable().optional(), }",
+     "body": "{ acao: z.enum([ \"enviar\", \"diagnosticar\", \"notificar_pendentes\", \"grupo_salvar\", \"grupo_excluir\", ]), canal: z.enum([\"contato\", \"grupo\"]).optional(), texto: texto(2000).optional(), usuario_id: uuid.optional(), // Colaborador cadastrado sem conta (vem do Departamento Pessoal). O handler // le `corpo.sem_conta_id` (index.ts:1456) e o front o envia em // `enviarParaSemConta` (src/services/zappMensagensService.ts:245); sem ele // declarado, o `.strict()` abaixo recusaria o envio real com 422. sem_conta_id: uuid.optional(), // `null` e o que o front manda: grupo novo nao tem id e departamento e // opcional (`grupo_id: grupo.id ?? null`, `departamento_id: string | null`, // src/services/zappMensagensService.ts:141,146). `uuid.optional()` sozinho // recusa `null` e faria \"salvar grupo\" responder …",
      "refines": [],
      "chain": []
     },
@@ -210101,7 +210310,7 @@
   },
   "supabase/functions/_shared/contracts/_fixtures/index.ts": {
    "path": "supabase/functions/_shared/contracts/_fixtures/index.ts",
-   "lines": 597,
+   "lines": 623,
    "exports": [
     "function emptyBodyFixtures",
     "function fixturesFor",
@@ -212106,7 +212315,7 @@
   },
   "supabase/functions/tarefa-eventos/index.ts": {
    "path": "supabase/functions/tarefa-eventos/index.ts",
-   "lines": 200,
+   "lines": 223,
    "exports": [
     "interface Deps",
     "function lerSegredos",
@@ -212124,13 +212333,14 @@
    ],
    "rule_comments": [
     "tarefa.concluida -> credita (bonus se no prazo)",
-    "`ativa` e erro de configuracao e nao pode virar segredo valido. Mapa por"
+    "`ativa` e erro de configuracao e nao pode virar segredo valido. Mapa por",
+    "outras funcoes (ver _shared/validation.ts). Devolver 400 com `{error}`"
    ],
    "uses_service_role": true
   },
   "supabase/functions/tarefa-eventos/index_test.ts": {
    "path": "supabase/functions/tarefa-eventos/index_test.ts",
-   "lines": 215,
+   "lines": 231,
    "params": [
     {
      "name": "SEGREDO",
@@ -212435,7 +212645,7 @@
   },
   "supabase/functions/webhook-ping/index.ts": {
    "path": "supabase/functions/webhook-ping/index.ts",
-   "lines": 88,
+   "lines": 90,
    "tables": [
     {
      "table": "webhook_subscriptions",
@@ -212462,7 +212672,7 @@
   },
   "supabase/functions/zapp-mensagens/index.ts": {
    "path": "supabase/functions/zapp-mensagens/index.ts",
-   "lines": 1485,
+   "lines": 1515,
    "exports": [
     "interface Perfil",
     "interface Grupo",
@@ -212875,7 +213085,8 @@
     "status para mostrar ao administrador - falha de WhatsApp nao pode derrubar a",
     "Uma tentativa so e' repetida depois do intervalo minimo: sem isso os",
     "`notificacao_id`, entao cada aviso tem no maximo uma linha).",
-    "canal e o aviso precisa de nova chance depois do intervalo minimo."
+    "canal e o aviso precisa de nova chance depois do intervalo minimo.",
+    "O corpo e lido cru aqui so para a autorizacao rodar ANTES da validacao:"
    ],
    "pagination": [
     "1"
@@ -216368,6 +216579,10 @@
     "v_stuck_cutoff timestamptz := now() - interval '5 minutes';"
    ]
   },
+  "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql": {
+   "path": "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql",
+   "lines": 30
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -216485,10 +216700,72 @@
   }
  },
  "git": {
-  "sha": "bddbc822907a70dedb6aaac875e6c05d17274219",
+  "sha": "007d8942e7fcebb2ae29fdca274e15e5ee239934",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "007d894",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(contratos): 422 unico chega ao front e aceita payload real (#1105)",
+    "files": [
+     "src/lib/edgeErrors.ts",
+     "src/lib/erroDeMutation.ts",
+     "src/lib/requestId.ts",
+     "src/test/edgeErrors.simulation.test.ts",
+     "supabase/functions/_shared/contracts/README.md",
+     "supabase/functions/_shared/contracts/_fixtures/index.ts",
+     "supabase/functions/_shared/contracts/detect-new-device.ts",
+     "supabase/functions/_shared/contracts/webhook-dispatcher.ts",
+     "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
+     "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
+     "supabase/functions/_shared/contracts/zapp-mensagens.ts",
+     "supabase/functions/_shared/sentry.ts",
+     "supabase/functions/tarefa-eventos/index.ts",
+     "supabase/functions/tarefa-eventos/index_test.ts",
+     "supabase/functions/webhook-ping/index.ts",
+     "supabase/functions/zapp-mensagens/index.ts"
+    ]
+   },
+   {
+    "sha": "5cc08eb",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix: tela de metas em portugues simples (#1101)",
+    "files": [
+     "src/components/goals/GoalCard.tsx",
+     "src/pages/Goals.tsx",
+     "src/test/metasEmPortugues137.test.ts"
+    ]
+   },
+   {
+    "sha": "fc85575",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(design): traduz Trilhas, Loja e quiz para linguagem simples (E138, E139) (#1103)",
+    "files": [
+     "src/components/lms/ModuleViewer.tsx",
+     "src/components/shop/__tests__/ProductGridLoading.test.tsx",
+     "src/components/trails/TrailCard.tsx",
+     "src/components/trails/TrailStatsCards.tsx",
+     "src/pages/DailyQuiz.tsx",
+     "src/pages/Shop.tsx",
+     "src/pages/TrailDetail.tsx",
+     "src/test/lojaQuizEmPortugues139.test.ts"
+    ]
+   },
+   {
+    "sha": "ae41a84",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(kudos): envio de elogio so pela RPC que aplica os limites (#1102)",
+    "files": [
+     "scripts/db-tests/esquema-kudos-rls.sql",
+     "scripts/db-tests/kudos-so-pela-rpc.sql",
+     "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql"
+    ]
+   },
    {
     "sha": "bddbc82",
     "date": "2026-12-25",
@@ -216895,52 +217172,29 @@
      "src/test/muralComunicados112.test.ts",
      "src/test/tituloUnico.test.tsx"
     ]
-   },
-   {
-    "sha": "11b10d4",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): lista de missoes usa a largura toda e mostra mais missoes (#1073)",
-    "files": [
-     "src/pages/MissoesDepartamentoAdmin.tsx",
-     "src/test/missoesLargura111.test.ts"
-    ]
-   },
-   {
-    "sha": "c0b1369",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): lista de recompensas da loja com vazio, preco e cores do tema (E110) (#1072)",
-    "files": [
-     "src/components/shop-admin/RewardsManager.tsx",
-     "src/pages/ShopAdmin.tsx",
-     "src/test/recompensasLoja110.test.ts"
-    ]
-   },
-   {
-    "sha": "e3b7423",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): tabela de auditoria cabe na primeira tela (E109) (#1071)",
-    "files": [
-     "src/components/audit/AuditFilters.tsx",
-     "src/components/audit/AuditTable.tsx",
-     "src/pages/AuditLogs.tsx",
-     "src/test/auditoriaLinhas109.test.ts"
-    ]
-   },
-   {
-    "sha": "a4ebd8c",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): alertas do painel do gestor sem rolagem interna fixa (E108) (#1070)",
-    "files": [
-     "src/components/manager/AICopilotDashboard.tsx",
-     "src/test/alertasGestor108.test.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/goals/GoalCard.tsx",
+    2
+   ],
+   [
+    "src/pages/Goals.tsx",
+    2
+   ],
+   [
+    "src/components/lms/ModuleViewer.tsx",
+    2
+   ],
+   [
+    "src/pages/DailyQuiz.tsx",
+    2
+   ],
+   [
+    "src/pages/TrailDetail.tsx",
+    2
+   ],
    [
     "src/pages/Leagues.tsx",
     2
@@ -216999,26 +217253,6 @@
    ],
    [
     "src/pages/ClimateDiagnostics.tsx",
-    2
-   ],
-   [
-    "src/pages/Nr1Risks.tsx",
-    2
-   ],
-   [
-    "src/pages/OpinionChannel.tsx",
-    2
-   ],
-   [
-    "src/pages/PersonalStats.tsx",
-    2
-   ],
-   [
-    "src/hooks/useSalesCampaigns.ts",
-    2
-   ],
-   [
-    "src/components/audit/AuditTable.tsx",
     2
    ]
   ]

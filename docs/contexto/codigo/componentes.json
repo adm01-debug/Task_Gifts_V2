@@ -9761,7 +9761,7 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 655,
+   "linhas": 656,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

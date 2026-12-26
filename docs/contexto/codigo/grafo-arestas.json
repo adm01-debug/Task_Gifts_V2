@@ -6580,6 +6580,7 @@
    "src/hooks/useFlow.ts",
    "src/hooks/useRBAC.ts",
    "src/hooks/useTrails.ts",
+   "src/lib/format.ts",
    "src/services/trailsService.ts"
   ],
   "src/pages/WagerQuestionAdminPage.tsx": [
@@ -7737,7 +7738,9 @@
    "supabase/functions/zapp-mensagens-canal/request-policy.ts"
   ],
   "supabase/functions/zapp-mensagens/index.ts": [
+   "supabase/functions/_shared/contracts/zapp-mensagens.ts",
    "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/validation.ts",
    "supabase/functions/_shared/zapp-mensagens.ts"
   ],
   "supabase/functions/zapp-mensagens/index_test.ts": [

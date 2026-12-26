@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 57,
+ "total": 59,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -273,6 +273,15 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/db-tests/esquema-kudos-rls.sql",
+   "descricao": null,
+   "linhas": 128,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
    "descricao": null,
    "linhas": 74,
@@ -388,6 +397,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/kudos-so-pela-rpc.sql",
+   "descricao": null,
+   "linhas": 56,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/db-tests/leitura-de-dados-de-usuario.sql",

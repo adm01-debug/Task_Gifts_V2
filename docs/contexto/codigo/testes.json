@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 686,
+ "total": 688,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 674
+  "unit": 676
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 659
+   "arquivos": 661
   },
   {
    "padrao": "outro",
@@ -1940,11 +1940,11 @@
   {
    "arquivo": "src/test/edgeErrors.simulation.test.ts",
    "tipo": "unit",
-   "linhas": 223,
+   "linhas": 295,
    "testa": [
     "src/lib/edgeErrors.ts"
    ],
-   "casos": 16
+   "casos": 21
   },
   {
    "arquivo": "src/test/emptyStateUnico.test.tsx",
@@ -2815,6 +2815,13 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/lojaQuizEmPortugues139.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [],
+   "casos": 6
+  },
+  {
    "arquivo": "src/test/lojaResgateBloqueios158.test.tsx",
    "tipo": "unit",
    "linhas": 126,
@@ -3137,6 +3144,13 @@
     "src/services/predictionMarketService.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/metasEmPortugues137.test.ts",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/test/metasPrimeiraTela96.test.ts",
@@ -6243,13 +6257,13 @@
   {
    "arquivo": "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
    "tipo": "contrato",
-   "linhas": 158,
+   "linhas": 222,
    "testa": [
     "supabase/functions/_shared/contracts/_fixtures/types.ts",
     "supabase/functions/_shared/contracts/_testkit.ts",
     "supabase/functions/_shared/contracts/webhook-dispatcher.ts"
    ],
-   "casos": 13
+   "casos": 17
   },
   {
    "arquivo": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",

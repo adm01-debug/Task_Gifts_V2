@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bddbc822907a70dedb6aaac875e6c05d17274219` (2026-12-25T20:47:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `007d8942e7fcebb2ae29fdca274e15e5ee239934` (2026-12-25T21:17:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1868), SQL (440), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1870), SQL (443), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2491 |
-| arquivos_codigo | 1900 |
-| linhas_codigo | 331584 |
+| arquivos_total | 2496 |
+| arquivos_codigo | 1902 |
+| linhas_codigo | 332057 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 186 |
 | edge_functions | 25 |
 | tabelas | 256 |
-| migrations | 401 |
+| migrations | 402 |
 | cron_jobs | 46 |
-| testes | 686 |
+| testes | 688 |
 | workflows | 8 |
-| scripts | 57 |
+| scripts | 59 |
 | docs_md | 93 |
 
 ## Onde ficam as coisas
@@ -58,10 +58,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (472), src/pages (92), src/contexts (6)
 - hooks: src/hooks (160), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (152), src/services (116), src/integrations (3)
-- testes: co-localizado (*.test) (659), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (661), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (34), scripts/ci (7), scripts/db-audit (4)
+- scripts: scripts/db-tests (36), scripts/ci (7), scripts/db-audit (4)
 - docs: (raiz) (15), docs (9), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -306,33 +306,33 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 7 — ex.: src/components/effects/AnimatedCoinsIndicator.tsx, src/components/effects/AnimatedFireIndicator.tsx, src/components/effects/AnimatedLevelIndicator.tsx
 - componentes_com_nome_duplicado: 4 — ex.: LevelUpCelebration, SkeletonList, StatCard
-- scripts_orfaos: 10 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
+- scripts_orfaos: 12 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16418 nós · 42077 arestas · 1211 comunidades · grafo do commit `bddbc822`
-- comunidades maiores: button.tsx (304), lucide-react (279), vitest (267), select.tsx (186), badge.tsx (160), react (159), @testing-library/react (154), empty-state.tsx (143), useAuth (136), App.tsx (113), supabase (113), contracts/index.ts (108)
-- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
+- 16437 nós · 42119 arestas · 1178 comunidades · grafo do commit `007d8942`
+- comunidades maiores: lucide-react (368), vitest (286), react (243), skeleton.tsx (222), utils.ts (204), @testing-library/react (199), client.ts (160), @tanstack/react-query (147), App.tsx (143), Mentoria.tsx (140), cn (126), PageShell.tsx (122)
+- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/pendencias/_ordem.md (31)
-- docs/estado/09-validacao-e-errata.md (23)
-- supabase/functions/zapp-mensagens/index.ts (18)
+- docs/pendencias/_ordem.md (30)
+- docs/estado/09-validacao-e-errata.md (21)
+- supabase/functions/zapp-mensagens/index.ts (19)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
-- docs/estado/02-componentes.md (17)
 - docs/estado/03-hooks-services-lib.md (16)
+- docs/estado/02-componentes.md (15)
 - scripts/db-audit/migration-pendentes.json (14)
-- src/pages/Goals.tsx (13)
+- src/pages/Goals.tsx (14)
+- src/pages/Shop.tsx (14)
 - src/pages/Leagues.tsx (13)
-- src/pages/Shop.tsx (13)
 - src/integrations/supabase/types.ts (12)
 - tailwind.config.ts (12)
 - package.json (11)
-- docs/pendencias/06-orfaos-frontend-etapa-164.md (10)
-- src/components/lms/ModuleViewer.tsx (10)
+- src/components/lms/ModuleViewer.tsx (11)
+- src/components/goals/GoalCard.tsx (10)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `007d894` fix(contratos): 422 unico chega ao front e aceita payload real (#1105)
+- 2026-12-25 `5cc08eb` fix: tela de metas em portugues simples (#1101)
+- 2026-12-25 `fc85575` fix(design): traduz Trilhas, Loja e quiz para linguagem simples (E138, E139) (#1103)
+- 2026-12-25 `ae41a84` fix(kudos): envio de elogio so pela RPC que aplica os limites (#1102)
 - 2026-12-25 `bddbc82` fix: tela de ligas em portugues, sem ingles militar (#1099)
 - 2026-12-25 `33d67a1` fix: cartoes da tela inicial passam para portugues sem jargao de guerra (#1098)
 - 2026-12-25 `c480f44` fix: nomes do menu e das telas com acentuacao correta (#1097)
@@ -422,10 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `bce38b1` fix: barra inferior do celular com nomes legiveis e sem fundo translucido (etapa 127) (#1091)
 - 2026-12-25 `fd000ce` fix: telas que escondiam o cabecalho voltam a mostrar o titulo no computador (etapa 126) (#1090)
 - 2026-12-25 `3a93cb4` fix: mensagens de erro dizem o que fazer em vez de mostrar o erro tecnico (etapa 125) (#1089)
-- 2026-12-25 `c33c2a0` fix: painéis de gestão e clima mostram erro com tentar novamente em vez de zero (etapa 124) (#1088)
-- 2026-12-25 `73acb29` fix: jogos mostram erro com tentar novamente em vez de parecer sem novidade (etapa 123) (#1087)
-- 2026-12-25 `3766c35` fix: telas de uso diario mostram erro com tentar novamente em vez de parecer vazias (etapa 122) (#1086)
-- 2026-12-25 `75e6bee` fix: ponto avisa quando o registro de hoje nao carregou em vez de liberar check-in (etapa 121) (#1085)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

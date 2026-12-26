@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bddbc82290` · branch `main` · 2026-12-26 00:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `007d8942e7` · branch `main` · 2026-12-26 00:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `AdminAction` (TS) | publish \| close \| cancel |  | `src/lib/auctionAdmin.ts` |
 | `AuctionNotificationOutcome` (TS) | won \| refunded \| stock_unavailable |  | `src/lib/auctionAdmin.ts` |
 | `BidRejection` (TS) | invalid_amount \| below_minimum \| insufficient_coins |  | `src/lib/auctionEngine.ts` |
-| … +167 linhas — lista completa em `context.json` | | | |
+| … +169 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

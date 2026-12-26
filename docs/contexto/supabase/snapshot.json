@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "CREATING_PROJECT"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -503,9 +503,9 @@
         "name": "tarefa-eventos",
         "slug": "tarefa-eventos",
         "status": "ACTIVE",
-        "updated_at": 1798023691405,
+        "updated_at": 1798244289309,
         "verify_jwt": "[REDACTED]",
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1794660104303,
@@ -551,9 +551,9 @@
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797878122272,
+        "updated_at": 1798244289309,
         "verify_jwt": "[REDACTED]",
-        "version": 89
+        "version": 90
       },
       {
         "created_at": 1795365661833,
@@ -575,9 +575,9 @@
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1798023691405,
+        "updated_at": 1798244289309,
         "verify_jwt": "[REDACTED]",
-        "version": 48
+        "version": 49
       },
       {
         "created_at": 1797355501702,
@@ -59146,6 +59146,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-kudos-rls.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
               "hits": 6
             },
@@ -59178,7 +59182,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.add_coins",
@@ -62761,15 +62765,23 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/kudos-so-pela-rpc.sql",
+              "hits": 3
+            },
+            {
               "file": "scripts/db-tests/missao-e-kudos.sql",
               "hits": 12
             },
             {
               "file": "src/services/kudosService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],

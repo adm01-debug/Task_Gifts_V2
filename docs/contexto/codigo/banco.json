@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 401,
+ "migrations": 402,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -16963,12 +16963,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "Authenticated users can give kudos",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
     {
      "nome": "Public kudos are viewable by all",
      "comando": "select",

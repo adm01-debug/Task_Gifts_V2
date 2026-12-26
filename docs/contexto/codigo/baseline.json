@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bddbc822907a70dedb6aaac875e6c05d17274219",
+  "commit": "007d8942e7fcebb2ae29fdca274e15e5ee239934",
   "branch": "main",
-  "data_commit": "2026-12-25T20:47:13-03:00",
+  "data_commit": "2026-12-25T21:17:30-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "007d894",
+    "data": "2026-12-25",
+    "assunto": "fix(contratos): 422 unico chega ao front e aceita payload real (#1105)"
+   },
+   {
+    "sha": "5cc08eb",
+    "data": "2026-12-25",
+    "assunto": "fix: tela de metas em portugues simples (#1101)"
+   },
+   {
+    "sha": "fc85575",
+    "data": "2026-12-25",
+    "assunto": "fix(design): traduz Trilhas, Loja e quiz para linguagem simples (E138, E139) (#1103)"
+   },
+   {
+    "sha": "ae41a84",
+    "data": "2026-12-25",
+    "assunto": "fix(kudos): envio de elogio so pela RPC que aplica os limites (#1102)"
+   },
    {
     "sha": "bddbc82",
     "data": "2026-12-25",
@@ -111,29 +131,9 @@
     "sha": "8416d83",
     "data": "2026-12-24",
     "assunto": "fix(design): conquistas chegam ao topo e o card cabe na tela (#1075)"
-   },
-   {
-    "sha": "28791ea",
-    "data": "2026-12-24",
-    "assunto": "fix(admin): confirmacao antes de apagar anuncio (#1079)"
-   },
-   {
-    "sha": "6325202",
-    "data": "2026-12-24",
-    "assunto": "fix(design): Criar missão com um nome só e sem faixa alta no topo (#1078)"
-   },
-   {
-    "sha": "8108700",
-    "data": "2026-12-24",
-    "assunto": "fix(design): Perguntas do dia sem coluna vazia e sem lista sem fim (#1077)"
-   },
-   {
-    "sha": "745bf35",
-    "data": "2026-12-24",
-    "assunto": "fix(design): placar da guerra e batalha do chefão sobem para o topo (#1076)"
    }
   ],
-  "arquivos_mudados_7d": 476,
+  "arquivos_mudados_7d": 497,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -145,19 +145,19 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 75
+    "mudancas": 83
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
-    "mudancas": 36
-   },
-   {
-    "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 31
+    "mudancas": 37
    },
    {
     "pasta": "src/components/security",
     "mudancas": 31
+   },
+   {
+    "pasta": "docs/pendencias/_ordem.md",
+    "mudancas": 30
    },
    {
     "pasta": "src/components/campaigns",
@@ -188,38 +188,38 @@
     "mudancas": 24
    },
    {
-    "pasta": "docs/estado/09-validacao-e-errata.md",
+    "pasta": "src/components/dashboard",
     "mudancas": 23
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "src/test/unit-legado",
     "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 23
+    "mudancas": 21
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 18
    },
    {
-    "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 17
-   },
-   {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 16
+   },
+   {
+    "arquivo": "docs/estado/02-componentes.md",
+    "mudancas": 15
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -227,14 +227,14 @@
    },
    {
     "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/pages/Leagues.tsx",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "src/pages/Leagues.tsx",
     "mudancas": 13
    },
    {
@@ -250,11 +250,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 10
+    "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "mudancas": 11
    },
    {
-    "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "arquivo": "src/components/goals/GoalCard.tsx",
     "mudancas": 10
    },
    {
@@ -263,6 +263,10 @@
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     "mudancas": 9
    },
    {
@@ -278,16 +282,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/goals/GoalCard.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/index.css",
     "mudancas": 9
    },
    {
-    "arquivo": "docs/estado/06-integracoes.md",
-    "mudancas": 8
+    "arquivo": "src/pages/TrailDetail.tsx",
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/DailyQuests.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2491,
-  "arquivos_codigo": 1900,
-  "linhas_codigo": 331584,
+  "arquivos_total": 2496,
+  "arquivos_codigo": 1902,
+  "linhas_codigo": 332057,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,11 +322,11 @@
   "hooks": 186,
   "edge_functions": 25,
   "tabelas": 256,
-  "migrations": 401,
+  "migrations": 402,
   "cron_jobs": 46,
-  "testes": 686,
+  "testes": 688,
   "workflows": 8,
-  "scripts": 57,
+  "scripts": 59,
   "docs_md": 93
  },
  "por_pasta": {
@@ -416,7 +416,7 @@
   },
   "src/lib": {
    "arquivos": 152,
-   "linhas": 25930
+   "linhas": 26025
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29428
+   "linhas": 29429
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 656,
-   "linhas": 78668
+   "arquivos": 658,
+   "linhas": 78820
   },
   "src/types": {
    "arquivos": 2,
@@ -448,7 +448,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 22245
+   "linhas": 22470
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -486,7 +486,7 @@
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 1485
+   "linhas": 1515
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
@@ -570,7 +570,7 @@
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
-   "linhas": 655
+   "linhas": 656
   }
  ],
  "qualidade": {
@@ -578,7 +578,7 @@
   "console_log": 89,
   "ts_ignore": 0,
   "eslint_disable": 0,
-  "todos": 5,
+  "todos": 6,
   "arquivos_acima_500_linhas": 44
  },
  "todos": [
@@ -587,6 +587,12 @@
    "linha": 30,
    "tipo": "TODO",
    "texto": "duelo da organização e revalidava as"
+  },
+  {
+   "arquivo": "src/lib/erroDeMutation.ts",
+   "linha": 58,
+   "tipo": "TODO",
+   "texto": "erro de edge chegava com"
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
@@ -705,9 +711,11 @@
    "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
    "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
    "scripts/db-tests/esquema-kit-legado.sql",
+   "scripts/db-tests/esquema-kudos-rls.sql",
    "scripts/db-tests/esquema-liga-xp.sql",
    "scripts/db-tests/esquema-liga.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",
+   "scripts/db-tests/kudos-so-pela-rpc.sql",
    "scripts/db-tests/liga-xp-no-servidor.sql",
    "scripts/db-tests/ponto-no-servidor.sql"
   ],

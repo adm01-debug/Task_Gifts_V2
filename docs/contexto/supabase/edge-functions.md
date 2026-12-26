@@ -21,13 +21,13 @@ URL base: `https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/<slug>`. Metada
 | reward-approval-review | reward-approval-review | ACTIVE | 35 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/reward-approval-review/index.ts |
 | security-weekly-digest | security-weekly-digest | ACTIVE | 88 | [REDACTED] | file:///app/supabase/functions/security-weekly-digest/index.ts |
 | send-campaign-push | send-campaign-push | ACTIVE | 32 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/send-campaign-push/index.ts |
-| tarefa-eventos | tarefa-eventos | ACTIVE | 23 | [REDACTED] | file:///app/supabase/functions/tarefa-eventos/index.ts |
+| tarefa-eventos | tarefa-eventos | ACTIVE | 24 | [REDACTED] | file:///app/supabase/functions/tarefa-eventos/index.ts |
 | trail-recommendations | trail-recommendations | ACTIVE | 39 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/trail-recommendations/index.ts |
 | verify-ip | verify-ip | ACTIVE | 34 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/verify-ip/index.ts |
 | webhook-dispatcher | webhook-dispatcher | ACTIVE | 35 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-dispatcher/index.ts |
-| webhook-health-monitor | webhook-health-monitor | ACTIVE | 89 | [REDACTED] | file:///app/supabase/functions/webhook-health-monitor/index.ts |
+| webhook-health-monitor | webhook-health-monitor | ACTIVE | 90 | [REDACTED] | file:///app/supabase/functions/webhook-health-monitor/index.ts |
 | webhook-ping | webhook-ping | ACTIVE | 28 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-ping/index.ts |
-| zapp-mensagens | zapp-mensagens | ACTIVE | 48 | [REDACTED] | file:///app/supabase/functions/zapp-mensagens/index.ts |
+| zapp-mensagens | zapp-mensagens | ACTIVE | 49 | [REDACTED] | file:///app/supabase/functions/zapp-mensagens/index.ts |
 | zapp-mensagens-canal | zapp-mensagens-canal | ACTIVE | 18 | [REDACTED] | file:///app/supabase/functions/zapp-mensagens-canal/index.ts |
 
 

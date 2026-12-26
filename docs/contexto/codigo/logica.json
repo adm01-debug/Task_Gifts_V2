@@ -2019,14 +2019,18 @@
     "EdgeErrorInfo",
     "EdgeErrorKind",
     "EdgeErrorPayload",
+    "EdgeValidationField",
+    "VALIDATION_ERROR_CODES",
+    "ValidationErrorCode",
     "classifyEdgeError",
     "describeEdgeError",
     "describeEdgeErrorMessage",
     "normalizeRetryAfter",
-    "pickPayloadCode"
+    "pickPayloadCode",
+    "pickValidationFields"
    ],
    "export_default": null,
-   "linhas": 265,
+   "linhas": 350,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2119,7 +2123,7 @@
     "registrarErroDeMutation"
    ],
    "export_default": null,
-   "linhas": 179,
+   "linhas": 187,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2224,7 +2228,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -4111,7 +4115,7 @@
     "newRequestId"
    ],
    "export_default": null,
-   "linhas": 194,
+   "linhas": 196,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

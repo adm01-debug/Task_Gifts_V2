@@ -737,7 +737,7 @@
    "nome": "tarefa-eventos",
    "entrada": "supabase/functions/tarefa-eventos/index.ts",
    "arquivos": 2,
-   "linhas": 415,
+   "linhas": 454,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -923,7 +923,7 @@
    "nome": "webhook-ping",
    "entrada": "supabase/functions/webhook-ping/index.ts",
    "arquivos": 1,
-   "linhas": 88,
+   "linhas": 90,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -963,7 +963,7 @@
    "nome": "zapp-mensagens",
    "entrada": "supabase/functions/zapp-mensagens/index.ts",
    "arquivos": 2,
-   "linhas": 2783,
+   "linhas": 2813,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -998,6 +998,7 @@
    ],
    "usa_shared": [
     "security.ts",
+    "validation.ts",
     "zapp-mensagens.ts"
    ],
    "chamada_pelo_front": [
