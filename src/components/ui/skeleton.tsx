@@ -11,8 +11,8 @@ export const skeletonVariants = cva(
         shimmer: "bg-gradient-to-r from-muted/30 via-muted/60 to-muted/30 bg-[length:400%_100%] animate-shimmer",
         glow: "bg-muted/30 relative overflow-hidden after:absolute after:inset-0 after:bg-gradient-to-r after:from-transparent after:via-primary/20 after:to-transparent after:animate-shimmer shadow-glow-primary",
         subtle: "bg-muted/20",
-        card: "bg-card/40 border border-white/5 shadow-xs backdrop-blur-sm",
-        tactic: "bg-gradient-to-br from-white/10 to-white/5 border border-white/10 backdrop-blur-md shadow-[0_0_15px_rgba(255,255,255,0.05)]",
+        card: "bg-card/40 border border-border shadow-xs backdrop-blur-sm",
+        tactic: "bg-gradient-to-br from-muted/40 to-muted/20 border border-border backdrop-blur-md shadow-xs",
         elite: "bg-gradient-to-br from-primary/15 via-primary/5 to-transparent border border-primary/20 shadow-glow-primary backdrop-blur-xl",
       },
       shape: {
