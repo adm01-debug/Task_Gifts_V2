@@ -46,7 +46,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
       
       <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between relative z-10">
         <div className="flex flex-col">
-          <h3 className="text-xl font-bold italic uppercase tracking-tight flex items-center gap-2">
+          <h3 className="text-xl font-bold uppercase tracking-tight flex items-center gap-2">
             <Activity className="w-5 h-5 text-primary animate-pulse" />
             {title}
           </h3>
@@ -92,7 +92,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
           <div className="w-20 h-20 rounded-full bg-muted/10 flex items-center justify-center mx-auto mb-6 border border-white/5">
             <Shield className="w-10 h-10 text-muted-foreground" />
           </div>
-          <h4 className="font-bold italic uppercase text-muted-foreground text-lg mb-2">Sem registros detectados</h4>
+          <h4 className="font-bold uppercase text-muted-foreground text-lg mb-2">Sem registros detectados</h4>
           <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider max-w-xs mx-auto leading-relaxed">
             Inicie operações táticas para popular seu log de atividade de elite.
           </p>
@@ -134,13 +134,13 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
               
               <div className="flex-1 pt-1">
                 <div className="flex items-center justify-between gap-4 mb-1">
-                  <p className="font-semibold italic uppercase text-sm tracking-tight group-hover:text-primary transition-colors duration-300">
+                  <p className="font-semibold uppercase text-sm tracking-tight group-hover:text-primary transition-colors duration-300">
                     {activityText}
                   </p>
                   {xpAmount > 0 && (
                     <motion.div
                       whileHover={{ scale: 1.1 }}
-                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/10 text-success border border-success/40 font-semibold italic text-caption tracking-wider"                    >
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/10 text-success border border-success/40 font-semibold text-caption tracking-wider"                    >
                       <Zap className="w-3 h-3 fill-current" />
                       +{xpAmount} XP
                     </motion.div>

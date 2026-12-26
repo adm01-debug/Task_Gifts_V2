@@ -60,7 +60,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
              className="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg bg-card border-2 border-primary flex items-center justify-center shadow-lg"
              whileHover={{ scale: 1.2, y: -2 }}
            >
-             <span className="text-caption font-semibold text-primary italic">{level}</span>
+             <span className="text-caption font-semibold text-primary">{level}</span>
            </motion.div>
           
           {/* Streak indicator */}
@@ -100,14 +100,14 @@ export const SidebarUserStats = memo(function SidebarUserStats({
                boxShadow: ["0 0 0px var(--primary)", "0 0 20px var(--primary)", "0 0 0px var(--primary)"]
              } : {}}
            >
-             <span className="text-caption font-semibold text-primary-foreground italic">{level}</span>
+             <span className="text-caption font-semibold text-primary-foreground">{level}</span>
            </motion.div>
            <div className="absolute inset-0 bg-primary/20 blur-2xl opacity-0 group-hover:opacity-40 transition-opacity rounded-full" />
          </div>
          
          <div className="flex-1 min-w-0">
            <p className="font-semibold text-xs uppercase tracking-wider text-muted-foreground leading-none mb-1">Elite member</p>
-           <p className="font-bold text-lg tracking-wide truncate italic">{displayName.toUpperCase()}</p>
+           <p className="font-bold text-lg tracking-wide truncate">{displayName.toUpperCase()}</p>
            <div className="flex items-center gap-2 mt-1">
              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-warning/10 border border-warning/40">
                <motion.div

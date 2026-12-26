@@ -196,7 +196,7 @@ export function ProfileAvatarSection({
                   </div>
                   <div>
                     <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Lendários</p>
-                    <p className="text-lg font-bold italic text-warning-strong">{legendaryOwned}</p>
+                    <p className="text-lg font-bold text-warning-strong">{legendaryOwned}</p>
                   </div>
                 </div>
               </div>
@@ -208,7 +208,7 @@ export function ProfileAvatarSection({
                   </div>
                   <div>
                     <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Épicos</p>
-                    <p className="text-lg font-bold italic text-purple-500">{epicOwned}</p>
+                    <p className="text-lg font-bold text-purple-500">{epicOwned}</p>
                   </div>
                 </div>
               </div>
@@ -299,7 +299,7 @@ export function ProfileAvatarSection({
                 </div>
                 
                 <div className="text-left">
-                  <p className="text-sm font-semibold italic uppercase tracking-wider leading-none mb-1 group-hover/item:text-primary transition-colors">                    {item.name}
+                  <p className="text-sm font-semibold uppercase tracking-wider leading-none mb-1 group-hover/item:text-primary transition-colors">                    {item.name}
                   </p>
                   <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider leading-tight">
                     {item.unlockReason}

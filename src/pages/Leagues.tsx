@@ -138,14 +138,14 @@ const CLASSES_DOS_PERKS = [
                                </div>
                                 <div className="flex flex-col gap-3">
                                  <div className="flex items-center justify-between">
-                                    <span className={`text-caption font-semibold uppercase tracking-wider italic ${entry.change_type === 'promotion' ? 'text-success' : 'text-destructive'}`}>
+                                    <span className={`text-caption font-semibold uppercase tracking-wider ${entry.change_type === 'promotion' ? 'text-success' : 'text-destructive'}`}>
                                       {entry.change_type === "promotion" ? "Subiu" : entry.change_type === "demotion" ? "Caiu" : "Manteve"}
                                    </span>
                                     <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Ciclo anterior</span>
                                  </div>
                                   <div className="flex flex-col gap-3">
                                     <div className="flex items-center justify-between">
-                                      <Badge variant="secondary" className="text-caption font-semibold bg-primary/20 text-primary border-primary/30 py-1 px-3 italic">{entry.weekly_xp.toLocaleString("pt-BR")} XP</Badge>
+                                      <Badge variant="secondary" className="text-caption font-semibold bg-primary/20 text-primary border-primary/30 py-1 px-3">{entry.weekly_xp.toLocaleString("pt-BR")} XP</Badge>
                                                                           </div>
                                     <div className="relative h-1.5 w-full bg-card rounded-full overflow-hidden">
                                       <motion.div 

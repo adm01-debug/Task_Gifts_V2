@@ -225,7 +225,7 @@ export function IpWhitelistManager() {
                             className="cursor-pointer hover:underline"
                             onClick={() => setEditingId(entry.id)}
                           >
-                            {entry.description || <span className="text-muted-foreground italic">Sem descrição</span>}
+                            {entry.description || <span className="text-muted-foreground">Sem descrição</span>}
                           </span>
                         )}
                       </TableCell>

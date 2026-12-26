@@ -57,7 +57,7 @@ export function ProfileAchievements() {
           </div>
           <div className="flex flex-col items-end">
             <div className="flex items-baseline gap-1">
-              <span className="text-3xl font-bold italic text-primary">{userAchievements.length}</span>
+              <span className="text-3xl font-bold text-primary">{userAchievements.length}</span>
               <span className="text-sm font-bold text-muted-foreground">/ {allAchievements.length}</span>
             </div>
             <span className="text-caption font-semibold tracking-wider text-muted-foreground">Desbloqueadas</span>
@@ -81,7 +81,7 @@ export function ProfileAchievements() {
               <div className="w-20 h-20 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-6 opacity-20">
                 <Shield className="w-10 h-10 text-muted-foreground" />
               </div>
-              <p className="font-bold italic uppercase tracking-wide text-muted-foreground">Nenhuma inteligência de conquista disponível</p>
+              <p className="font-bold uppercase tracking-wide text-muted-foreground">Nenhuma inteligência de conquista disponível</p>
             </div>
           ) : (
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6">
@@ -145,7 +145,7 @@ export function ProfileAchievements() {
                     <TooltipContent side="top" className="bg-black/90 border-white/10 backdrop-blur-xl p-3 max-w-[200px] rounded-xl">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-semibold italic uppercase text-primary">{achievement.name}</span>
+                          <span className="text-sm font-semibold uppercase text-primary">{achievement.name}</span>
                           <span className={cn(
                             "text-caption px-1.5 py-0.5 rounded font-semibold uppercase",
                             rarity === 'legendary' ? "bg-warning/10 text-warning-strong" : 

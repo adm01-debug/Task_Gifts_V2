@@ -176,7 +176,7 @@ export const LeagueCard = memo(function LeagueCard() {
                   Sua liga
                 </Badge>
               </div>
-              <CardTitle className="text-2xl font-bold tracking-wide uppercase italic drop-shadow-lg">
+              <CardTitle className="text-2xl font-bold tracking-wide uppercase drop-shadow-lg">
                 Divisão {currentLeague?.name}
               </CardTitle>
               <div className="flex items-center gap-2 text-caption text-muted-foreground font-semibold uppercase tracking-wider">
@@ -313,7 +313,7 @@ export const LeagueCard = memo(function LeagueCard() {
                       isCurrentUser ? 'bg-primary/25 ring-2 ring-primary/50 shadow-glow-primary mx-1' : 'hover:bg-muted/60 border border-transparent hover:border-border'
                     }`}
                   >
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-semibold italic tracking-wider shadow-lg ${                      getPositionStyle(position)
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-semibold tracking-wider shadow-lg ${                      getPositionStyle(position)
                     }`}>
                       {position}
                     </div>
@@ -327,7 +327,7 @@ export const LeagueCard = memo(function LeagueCard() {
                       {typedUser.profile?.display_name || 'Usuário'}
                     </span>
                     <div className="flex shrink-0 flex-col items-end">
-                      <span className={`text-sm font-semibold italic ${isCurrentUser ? 'text-primary' : 'text-foreground'}`}>
+                      <span className={`text-sm font-semibold ${isCurrentUser ? 'text-primary' : 'text-foreground'}`}>
                         {formatNumber(u.weekly_xp)}
                       </span>
                       <span className="text-caption uppercase font-semibold text-muted-foreground tracking-wider">XP</span>                    </div>
