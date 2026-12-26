@@ -565,12 +565,12 @@ export default function Shop() {
               )}
 
               <DialogFooter className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button 
+                <Button size="xl" 
                   variant="ghost" 
                   disabled={travadoPeloEnvio}
                   disabledReason={travadoPeloEnvio ? "Aguarde a confirmação do resgate" : undefined}
                   onClick={() => setSelectedReward(null)}
-                  className="h-14 rounded-2xl font-bold text-sm text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                   className="rounded-2xl font-bold text-sm text-muted-foreground hover:text-foreground hover:bg-muted/60"
                 >
                   Cancelar
                 </Button>
