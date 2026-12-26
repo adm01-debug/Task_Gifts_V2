@@ -1,14 +1,30 @@
 {
   "src/components/AchievementSystem.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    },
     "react-refresh/only-export-components": {
       "count": 1
     }
   },
   "src/components/ActivityHeatmap.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    },
     "react-hooks/exhaustive-deps": {
       "count": 2
     },
     "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/AppSidebar.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/AttendanceModule.tsx": {
+    "no-restricted-syntax": {
       "count": 1
     }
   },
@@ -23,7 +39,25 @@
       "count": 1
     }
   },
+  "src/components/AvatarCustomizer.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/components/AvatarPreview.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/components/BehavioralBadgesWidget.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
   "src/components/CelebrationEffect.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    },
     "react-hooks/purity": {
       "count": 5
     },
@@ -31,9 +65,34 @@
       "count": 1
     }
   },
+  "src/components/CertificationsPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/components/ComboHistory.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/components/ComboIndicator.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
   "src/components/ConfirmDialog.tsx": {
     "react-refresh/only-export-components": {
       "count": 1
+    }
+  },
+  "src/components/DepartmentMissions.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/components/FlashSalesBanner.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
     }
   },
   "src/components/GlobalErrorBoundary.tsx": {
@@ -51,6 +110,11 @@
       "count": 2
     }
   },
+  "src/components/GoalsWidget.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/components/HelpTooltip.tsx": {
     "react-refresh/only-export-components": {
       "count": 1
@@ -66,9 +130,42 @@
       "count": 1
     }
   },
+  "src/components/KudosRanking.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/LeagueCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/components/LiveLeaderboard.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/components/MoodTrackerWidget.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/components/MyDevelopmentPlanWidget.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
   "src/components/MyNineBoxWidget.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    },
     "react-hooks/static-components": {
       "count": 1
+    }
+  },
+  "src/components/NotificationCenter.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
     }
   },
   "src/components/PWAInstallPrompt.tsx": {
@@ -77,11 +174,22 @@
     }
   },
   "src/components/PeerRecognition.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
     "react-hooks/preserve-manual-memoization": {
       "count": 1
     }
   },
+  "src/components/ProfileAvatarSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
   "src/components/ProfileKudosSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
     "react-hooks/exhaustive-deps": {
       "count": 1
     }
@@ -92,8 +200,16 @@
     }
   },
   "src/components/RankingBadge.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    },
     "react-refresh/only-export-components": {
       "count": 1
+    }
+  },
+  "src/components/RewardsShop.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
     }
   },
   "src/components/SEOHead.tsx": {
@@ -106,7 +222,15 @@
       "count": 1
     }
   },
+  "src/components/StatsGrid.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
   "src/components/TrailRecommendations.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    },
     "react-hooks/preserve-manual-memoization": {
       "count": 1
     }
@@ -114,6 +238,11 @@
   "src/components/WeeklyChallengeCard.tsx": {
     "react-hooks/exhaustive-deps": {
       "count": 1
+    }
+  },
+  "src/components/WeeklyPerformanceComparison.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
     }
   },
   "src/components/accessibility/AccessibilityProvider.tsx": {
@@ -124,9 +253,107 @@
       "count": 2
     }
   },
+  "src/components/achievements/AchievementGrid.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    }
+  },
+  "src/components/admin/AdminAlertsPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/components/admin/AdminChangeHistory.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/components/admin/AdminMetricsDashboard.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/components/admin/AnnouncementPublisher.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/components/admin/CelebrationManager.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/components/admin/DepartmentsManager.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/components/admin/DevelopmentPlanManager.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/components/admin/ENPSDashboard.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "src/components/admin/ENPSTrendChart.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/components/admin/FeedbackCycleManager.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/admin/GoalsManager.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/components/admin/LeaguesManager.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/admin/MoodAnalytics.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/components/admin/NineBoxMatrix.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
   "src/components/admin/OrganizationSettings.tsx": {
+    "no-restricted-syntax": {
+      "count": 11
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "src/components/admin/PDIAlertsPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "src/components/admin/PenaltyRulesManager.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/admin/RolePermissionsManager.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/components/admin/SurveyCreator.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
     }
   },
   "src/components/admin/UsersManager.tsx": {
@@ -138,16 +365,45 @@
     }
   },
   "src/components/admin/departments/DepartmentDialogs.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
+    },
     "react-refresh/only-export-components": {
       "count": 1
     }
   },
+  "src/components/admin/enps/ENPSSubComponents.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/components/admin/metrics/MetricsCharts.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/components/admin/ninebox/BoxDetailView.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/components/admin/pdi/PlanDetailView.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
     "react-refresh/only-export-components": {
       "count": 3
     }
   },
+  "src/components/admin/telemetry/TelemetryCharts.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
   "src/components/admin/users/UserDialogs.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    },
     "react-refresh/only-export-components": {
       "count": 1
     }
@@ -175,6 +431,16 @@
   "src/components/audit/AuditFilters.tsx": {
     "react-refresh/only-export-components": {
       "count": 2
+    }
+  },
+  "src/components/auth/GoogleOAuthButton.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/components/bi/BIOKRsTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
     }
   },
   "src/components/board/BoardChallengeDialog.tsx": {
@@ -207,9 +473,42 @@
       "count": 2
     }
   },
+  "src/components/checkins/OneOnOnePreparationPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/climate/ClimateSurveyResults.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/components/copilot/CopilotAlertSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    },
     "react-refresh/only-export-components": {
       "count": 2
+    }
+  },
+  "src/components/copilot/CopilotSuggestions.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/duels/DuelCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/effects/AnimatedCoinsIndicator.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/components/effects/AnimatedTrophyIndicator.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
     }
   },
   "src/components/effects/AnimatedXPParticles.tsx": {
@@ -221,6 +520,9 @@
     }
   },
   "src/components/effects/ComboExplosion.tsx": {
+    "no-restricted-syntax": {
+      "count": 11
+    },
     "react-hooks/purity": {
       "count": 1
     },
@@ -229,15 +531,41 @@
     }
   },
   "src/components/effects/MiniConfetti.tsx": {
+    "no-restricted-syntax": {
+      "count": 15
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
   "src/components/effects/WeeklyChallengeVictory.tsx": {
+    "no-restricted-syntax": {
+      "count": 20
+    },
     "react-hooks/purity": {
       "count": 3
     },
     "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/engagement/AnswerInput.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/components/engagement/diagnostics/NpsCards.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/engagement/diagnostics/NpsHistoryChart.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/feedback/FeedbackSummaryCard.tsx": {
+    "no-restricted-syntax": {
       "count": 1
     }
   },
@@ -246,7 +574,15 @@
       "count": 1
     }
   },
+  "src/components/goals/GoalCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
   "src/components/lms/ModuleViewer.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    },
     "react-hooks/refs": {
       "count": 1
     },
@@ -255,23 +591,47 @@
     }
   },
   "src/components/luckywheel/LuckyWheel.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
     "react-hooks/refs": {
       "count": 5
     }
   },
   "src/components/manager/ManagerComponents.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    },
     "react-refresh/only-export-components": {
       "count": 4
     }
   },
+  "src/components/manager/ManagerConsolidatedDashboard.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
   "src/components/manager/QuestCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
     "react-refresh/only-export-components": {
       "count": 2
+    }
+  },
+  "src/components/manager/QuestStatsModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
     }
   },
   "src/components/manager/QuestsList.tsx": {
     "react-hooks/exhaustive-deps": {
       "count": 2
+    }
+  },
+  "src/components/manager/SuccessionPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
     }
   },
   "src/components/mobile/GestureHandler.tsx": {
@@ -285,7 +645,15 @@
     }
   },
   "src/components/mobile/MobileBottomNav.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
     "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/mobile/SwipeableCard.tsx": {
+    "no-restricted-syntax": {
       "count": 1
     }
   },
@@ -302,6 +670,16 @@
   "src/components/navigation/SinalDeCarregamento.tsx": {
     "react-refresh/only-export-components": {
       "count": 2
+    }
+  },
+  "src/components/onboarding/OnboardingModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/onboarding/OnboardingWidget.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
     }
   },
   "src/components/prediction/CreateMarketDialog.tsx": {
@@ -350,22 +728,59 @@
       "count": 1
     }
   },
+  "src/components/profile/PerfilDeOutraPessoa.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/profile/ProfileAchievements.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
   "src/components/profile/ProfileActivityTimeline.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
     "react-hooks/static-components": {
       "count": 3
     }
   },
+  "src/components/quest-builder/IconPicker.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/quest-builder/QuestFormSections.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/components/quest-builder/QuestPreview.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
   "src/components/quiz/MagicCardQuiz.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    },
     "react-hooks/purity": {
       "count": 1
     }
   },
   "src/components/quiz/MillionaireHelpers.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    },
     "react-refresh/only-export-components": {
       "count": 3
     }
   },
   "src/components/quiz/MillionaireQuiz.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    },
     "react-hooks/exhaustive-deps": {
       "count": 1
     },
@@ -382,8 +797,21 @@
     }
   },
   "src/components/search/SearchFilters.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
     "react-refresh/only-export-components": {
       "count": 1
+    }
+  },
+  "src/components/security/AlertHeatmap.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/security/BlockedIPsPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
     }
   },
   "src/components/security/DevicesPanel.tsx": {
@@ -394,14 +822,32 @@
       "count": 1
     }
   },
+  "src/components/security/LoginAttemptsPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
   "src/components/security/ReauthProvider.tsx": {
     "react-refresh/only-export-components": {
       "count": 1
     }
   },
+  "src/components/security/SecurityAlertsPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/components/security/SecurityNotificationsToggle.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "src/components/security/SecurityOverviewTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 9
     }
   },
   "src/components/security/SlaTargetEditor.tsx": {
@@ -422,14 +868,57 @@
       "count": 2
     }
   },
+  "src/components/shop/PurchaseHistory.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/components/shop/RewardCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/components/sidebar/SidebarUserStats.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/components/sidebar/menus.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
   "src/components/social/FeedFilters.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    },
     "react-refresh/only-export-components": {
       "count": 2
+    }
+  },
+  "src/components/stats/PersonalStatsCharts.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/components/succession/SuccessionPlanDetails.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/components/trails/TrailCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
     }
   },
   "src/components/trails/TrailModuleEditor.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "src/components/trails/TrailStatsCards.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
     }
   },
   "src/components/ui/badge.tsx": {
@@ -438,6 +927,9 @@
     }
   },
   "src/components/ui/button.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
     "react-hooks/exhaustive-deps": {
       "count": 1
     },
@@ -453,12 +945,25 @@
       "count": 1
     }
   },
+  "src/components/ui/chart.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/components/ui/command-trigger.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 2
     }
   },
+  "src/components/ui/daily-challenges.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
   "src/components/ui/daily-login-bonus.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    },
     "react-hooks/purity": {
       "count": 3
     }
@@ -469,11 +974,17 @@
     }
   },
   "src/components/ui/gamified-toast.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    },
     "react-refresh/only-export-components": {
       "count": 1
     }
   },
   "src/components/ui/level-up-celebration.tsx": {
+    "no-restricted-syntax": {
+      "count": 18
+    },
     "react-hooks/purity": {
       "count": 4
     },
@@ -484,12 +995,33 @@
       "count": 1
     }
   },
+  "src/components/ui/lucky-drop.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
   "src/components/ui/micro-interactions.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    },
     "react-refresh/only-export-components": {
       "count": 1
     }
   },
+  "src/components/ui/micro-quest-card.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/components/ui/scroll-area.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/components/ui/skeleton.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    },
     "react-refresh/only-export-components": {
       "count": 3
     }
@@ -505,13 +1037,26 @@
     }
   },
   "src/components/ui/streak-tracker.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    },
     "react-hooks/set-state-in-effect": {
       "count": 2
+    }
+  },
+  "src/components/ui/team-challenges.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
     }
   },
   "src/components/ui/toggle.tsx": {
     "react-refresh/only-export-components": {
       "count": 1
+    }
+  },
+  "src/components/ui/weekly-goals-tracker.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
     }
   },
   "src/components/war/DepartmentWarConfigDialog.tsx": {
@@ -627,6 +1172,11 @@
       "count": 1
     }
   },
+  "src/hooks/useNivelCatalogo.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/hooks/usePWAInstall.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
@@ -718,6 +1268,11 @@
       "count": 1
     }
   },
+  "src/lib/certificatePdf.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
   "src/lib/coletaDeEventos.ts": {
     "no-useless-assignment": {
       "count": 1
@@ -728,9 +1283,19 @@
       "count": 1
     }
   },
+  "src/lib/exportReports.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/lib/goalBetting.ts": {
     "no-useless-assignment": {
       "count": 1
+    }
+  },
+  "src/lib/niveis.ts": {
+    "no-restricted-syntax": {
+      "count": 21
     }
   },
   "src/main.tsx": {
@@ -738,14 +1303,29 @@
       "count": 2
     }
   },
+  "src/pages/Achievements.tsx": {
+    "no-restricted-syntax": {
+      "count": 13
+    }
+  },
   "src/pages/ActionPlans.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
+  "src/pages/AdminPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 21
+    }
+  },
   "src/pages/AdminTelemetria.tsx": {
     "react-refresh/only-export-components": {
       "count": 5
+    }
+  },
+  "src/pages/Attendance.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
     }
   },
   "src/pages/AuctionsAdmin.tsx": {
@@ -761,6 +1341,11 @@
   "src/pages/Auth.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 2
+    }
+  },
+  "src/pages/BIDashboard.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
     }
   },
   "src/pages/BingoPage.tsx": {
@@ -781,9 +1366,39 @@
       "count": 2
     }
   },
+  "src/pages/BurnRate.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/pages/CampaignHistory.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/pages/CampaignTeamRanking.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/pages/CampaignTeamsDashboard.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/pages/CertificateVerify.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "src/pages/Checkins.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/pages/ClimateDiagnostics.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
     }
   },
   "src/pages/DailyWagerPage.tsx": {
@@ -791,12 +1406,38 @@
       "count": 1
     }
   },
+  "src/pages/EngagementReports.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/pages/ErrorBudget.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/pages/ExecutiveDashboard.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/pages/ExecutiveMonthlyReport.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
     "react-hooks/set-state-in-effect": {
       "count": 2
     }
   },
+  "src/pages/Goals.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
   "src/pages/IncidentMetrics.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
@@ -806,9 +1447,19 @@
       "count": 1
     }
   },
+  "src/pages/Leagues.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/pages/LearningTrails.tsx": {
     "react-hooks/exhaustive-deps": {
       "count": 1
+    }
+  },
+  "src/pages/ManagerDashboard.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
     }
   },
   "src/pages/MemoryDeckAdminPage.tsx": {
@@ -821,7 +1472,25 @@
       "count": 1
     }
   },
+  "src/pages/Nr1Risks.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/pages/PermissionsAdmin.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/pages/PersonalStats.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
   "src/pages/Postmortems.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    },
     "react-hooks/refs": {
       "count": 6
     },
@@ -842,17 +1511,60 @@
       "count": 1
     }
   },
+  "src/pages/QuizAdmin.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/pages/RealTimeAnalytics.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/pages/ReliabilitySLO.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
   "src/pages/ResetPassword.tsx": {
     "react-hooks/incompatible-library": {
       "count": 1
     }
   },
+  "src/pages/Runbook.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/pages/SalesCampaignDetail.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/pages/SalesCampaigns.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "src/pages/SeasonalEventDetail.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    },
     "react-hooks/exhaustive-deps": {
       "count": 1
     },
     "react-hooks/preserve-manual-memoization": {
       "count": 1
+    }
+  },
+  "src/pages/SecurityDigests.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/pages/SecurityRunbook.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
     }
   },
   "src/pages/SequenceGamePage.tsx": {
@@ -869,11 +1581,17 @@
     }
   },
   "src/pages/Shop.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    },
     "react-hooks/exhaustive-deps": {
       "count": 2
     }
   },
   "src/pages/TrailDetail.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    },
     "react-hooks/exhaustive-deps": {
       "count": 1
     },
@@ -895,8 +1613,21 @@
     }
   },
   "src/pages/WebhooksAdmin.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    },
     "react-hooks/purity": {
       "count": 1
+    }
+  },
+  "src/pages/WebhooksExecutive.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/services/announcementsService.ts": {
+    "no-restricted-syntax": {
+      "count": 2
     }
   },
   "src/services/attendanceService.ts": {
@@ -904,9 +1635,39 @@
       "count": 3
     }
   },
+  "src/services/comboService.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/services/engagementReportsService.ts": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/services/moodTrackerService.ts": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/services/nineBoxService.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
   "src/services/pulseSurveysService.ts": {
     "no-useless-assignment": {
       "count": 1
+    }
+  },
+  "src/services/shopService.ts": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/services/socialFeedService.ts": {
+    "no-restricted-syntax": {
+      "count": 2
     }
   },
   "src/services/successionService.ts": {
