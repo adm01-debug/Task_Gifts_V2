@@ -115,7 +115,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
           {/* Content */}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1.5">
-              <h4 className="font-semibold text-sm text-foreground uppercase italic tracking-wider truncate group-hover:text-primary transition-colors">
+              <h4 className="font-semibold text-sm text-foreground uppercase tracking-wider truncate group-hover:text-primary transition-colors">
                 {quest.title}
               </h4>
               {status === "completed" && (
@@ -160,7 +160,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
             >
               <Button
                 size="sm"
-                className={`w-full bg-gradient-to-r ${categoryColors[quest.category]} text-on-media uppercase font-semibold text-caption italic tracking-wider shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300`}
+                className={`w-full bg-gradient-to-r ${categoryColors[quest.category]} text-on-media uppercase font-semibold text-caption tracking-wider shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300`}
                 onClick={handleStart}
               >
                 <Sparkles className="w-3 h-3 mr-2" />
@@ -187,7 +187,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
               <Button
                 size="sm"
                 variant="glass"
-                className="w-full border-primary/20 hover:border-primary/50 uppercase font-semibold text-caption italic tracking-wider text-primary"
+                className="w-full border-primary/20 hover:border-primary/50 uppercase font-semibold text-caption tracking-wider text-primary"
                 onClick={handleComplete}
                 disabled={progress < 100}
               >
@@ -241,7 +241,7 @@ export function MicroQuestsList({
   return (
     <div className="space-y-4" data-tour="micro-quests">
       <div className="flex items-center justify-between px-1">
-        <h3 className="font-semibold text-xs text-foreground uppercase tracking-wider italic flex items-center gap-2">
+        <h3 className="font-semibold text-xs text-foreground uppercase tracking-wider flex items-center gap-2">
           <div className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center border border-primary/30">
             <Zap className="w-3 h-3 text-primary animate-pulse" />
           </div>
@@ -250,7 +250,7 @@ export function MicroQuestsList({
             HOT_TASKS
           </span>
         </h3>
-        <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider opacity-70 italic">          SYNC_TIME: 2-5M
+        <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider opacity-70">          SYNC_TIME: 2-5M
         </span>
       </div>
       

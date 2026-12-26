@@ -454,7 +454,7 @@ export default function Shop() {
                     <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Saldo atual</span>
                     <div className="flex items-center gap-2">
                       <Coins className="w-4 h-4 text-warning-strong" />
-                      <span className="text-xl font-bold italic tracking-wide text-foreground">{formatNumber(recibo.saldo)}</span>
+                      <span className="text-xl font-bold tracking-wide text-foreground">{formatNumber(recibo.saldo)}</span>
                     </div>
                   </div>
                   {recibo.aprovacao && (
@@ -504,7 +504,7 @@ export default function Shop() {
                       {shopService.getCategoryConfig(selectedReward.category).icon}
                     </div>
                     <div className="flex-1 space-y-1">
-                      <h3 className="font-bold uppercase italic tracking-wide text-xl text-foreground">{selectedReward.name}</h3>
+                      <h3 className="font-bold uppercase tracking-wide text-xl text-foreground">{selectedReward.name}</h3>
                       <p className="text-caption font-bold text-muted-foreground uppercase tracking-tight line-clamp-2">{selectedReward.description}</p>
                     </div>
                   </div>
@@ -514,7 +514,7 @@ export default function Shop() {
                       <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Preço</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-warning-strong" />
-                        <span className="text-xl font-bold italic tracking-wide text-foreground">
+                        <span className="text-xl font-bold tracking-wide text-foreground">
                           {selectedPromotion && selectedPromotion.discount_coins == null && selectedPromotion.discount_percent != null && (
                             <span className="text-sm text-muted-foreground line-through mr-2">{formatNumber(selectedReward.price_coins)}</span>
                           )}
@@ -527,7 +527,7 @@ export default function Shop() {
                       <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Saldo depois do resgate</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-muted-foreground" />
-                        <span className={cn("text-xl font-bold italic tracking-wide", saldoInsuficiente ? "text-destructive" : "text-foreground")}>{formatNumber(userCoins - selectedPrice)}</span>
+                        <span className={cn("text-xl font-bold tracking-wide", saldoInsuficiente ? "text-destructive" : "text-foreground")}>{formatNumber(userCoins - selectedPrice)}</span>
                       </div>
                     </div>
                   </div>

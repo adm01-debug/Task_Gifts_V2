@@ -226,7 +226,7 @@ export function TrailRecommendations() {
                   </div>
                 </div>
               )}
-              <p className="text-sm text-muted-foreground italic">
+              <p className="text-sm text-muted-foreground">
                 💡 {recommendations.analysis.nextSteps}
               </p>
             </CardContent>

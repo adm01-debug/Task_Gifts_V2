@@ -222,7 +222,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     </p>
                     <div className="flex items-center justify-center gap-1">
                       <Zap className="w-3 h-3 text-warning-strong fill-warning" />
-                      <p className="text-xs font-semibold italic tracking-wider">{formatNumber(player.xp)}</p>                    </div>
+                      <p className="text-xs font-semibold tracking-wider">{formatNumber(player.xp)}</p>                    </div>
                   </div>
                   
                   {/* Podium base */}
@@ -261,7 +261,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               player.isCurrentUser ? "bg-primary/15 border-l-4 border-primary" : ""
             }`}
           >
-            <span className="w-8 shrink-0 text-center font-bold italic tracking-wide text-muted-foreground group-hover:text-primary">
+            <span className="w-8 shrink-0 text-center font-bold tracking-wide text-muted-foreground group-hover:text-primary">
               #{player.rank}
             </span>
             <div className={`w-12 h-12 shrink-0 rounded-2xl bg-muted border border-border flex items-center justify-center font-semibold text-sm shadow-lg ${              player.isCurrentUser ? "ring-2 ring-primary bg-primary/20" : ""
@@ -278,7 +278,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
             <div className="text-right">
               <div className="flex items-center justify-end gap-1.5 mb-1">
                 <Zap className="w-3.5 h-3.5 text-warning-strong fill-warning shadow-glow-sm" />
-                <p className="font-semibold italic tracking-wider text-sm text-foreground">{formatNumber(player.xp)}</p>              </div>
+                <p className="font-semibold tracking-wider text-sm text-foreground">{formatNumber(player.xp)}</p>              </div>
               <div className="flex items-center justify-end gap-2">
                 <div className="px-2 py-0.5 rounded-full bg-muted border border-border flex items-center gap-1.5">
                   <span className="text-caption font-semibold text-warning-strong">{player.streak}D</span>

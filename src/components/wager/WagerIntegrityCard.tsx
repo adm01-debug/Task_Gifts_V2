@@ -467,7 +467,7 @@ export function WagerIntegrityCard({
                                     · {event.changedByName ?? "Administrador"} ·{" "}
                                     {formatMoment(event.createdAt)}
                                     {event.notes ? (
-                                      <span className="block italic">
+                                      <span className="block">
                                         "{event.notes}"
                                       </span>
                                     ) : null}

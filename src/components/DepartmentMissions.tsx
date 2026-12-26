@@ -65,8 +65,8 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
               {mission.title}
             </h4>
             <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-              <span className="text-caption font-semibold text-primary italic">+{mission.xp_reward}XP</span>
-              {mission.coin_reward > 0 && <span className="text-caption font-semibold text-warning-strong italic">+{mission.coin_reward}🪙</span>}
+              <span className="text-caption font-semibold text-primary">+{mission.xp_reward}XP</span>
+              {mission.coin_reward > 0 && <span className="text-caption font-semibold text-warning-strong">+{mission.coin_reward}🪙</span>}
             </div>
           </div>
           

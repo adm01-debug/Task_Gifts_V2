@@ -609,7 +609,7 @@ export default function ExecutiveMonthlyReport() {
                   )}
                 </>
               ) : (
-                <p className="text-sm text-muted-foreground italic">
+                <p className="text-sm text-muted-foreground">
                   Nenhum comentário registrado para este período.
                 </p>
               )}

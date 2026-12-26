@@ -124,7 +124,7 @@ export function PurchaseHistory() {
                          </div>
                          
                          <div className="space-y-1">
-                           <h4 className="font-bold uppercase tracking-tight text-lg italic text-foreground leading-none">
+                           <h4 className="font-bold uppercase tracking-tight text-lg text-foreground leading-none">
                              {purchase.reward?.name || "Recompensa sem nome"}
                            </h4>
                            <div className="flex items-center gap-3">
@@ -146,7 +146,7 @@ export function PurchaseHistory() {
                            <p className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">INVESTIMENTO</p>
                            <div className="flex items-center gap-2 text-warning-strong">
                              <Coins className="w-4 h-4 fill-warning/20" />
-                             <span className="text-xl font-bold italic tracking-wide">{formatNumber(purchase.total_coins)}</span>
+                             <span className="text-xl font-bold tracking-wide">{formatNumber(purchase.total_coins)}</span>
                            </div>
                          </div>
  

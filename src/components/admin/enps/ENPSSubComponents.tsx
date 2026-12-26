@@ -400,7 +400,7 @@ export function SurveyDetailView({ surveyId }: { surveyId: string }) {
                     <span className="text-xs text-muted-foreground">{format(new Date(response.created_at), "dd/MM/yyyy HH:mm")}</span>
                   </div>
                   {response.follow_up_answer && (
-                    <p className="text-sm text-muted-foreground mt-2 italic">"{response.follow_up_answer}"</p>
+                    <p className="text-sm text-muted-foreground mt-2">"{response.follow_up_answer}"</p>
                   )}
                 </CardContent>
               </Card>
