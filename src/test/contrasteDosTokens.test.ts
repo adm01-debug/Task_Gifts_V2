@@ -53,13 +53,25 @@ function contraste(a: string, b: string): number {
   return (claro + 0.05) / (escuro + 0.05);
 }
 
-/** Tokens que carregam texto (o sufixo -foreground, -text e os nomes que a tela usa como texto). */
-function tokensDeTexto(t: Record<string, string>): string[] {
+/**
+ * `--x-foreground` e o texto que fica EM CIMA de `--x` (botao laranja com letra
+ * branca), nao sobre a superficie neutra: medir contra `background` daria 1:1
+ * por construcao. As duas familias sao medidas separadamente:
+ *   - texto sobre superficie: foreground, *-text, link, nav-label;
+ *   - texto sobre a cor de preenchimento: x-foreground sobre x, e x-foreground
+ *     tambem precisa ser legivel onde aparece sobre a superficie.
+ */
+function tokensSobreSuperficie(t: Record<string, string>): string[] {
   return Object.keys(t).filter(
-    (k) =>
-      (k.endsWith("-foreground") || k.endsWith("-text") || k === "foreground" || k === "link" || k === "nav-label") &&
-      !k.includes("gradient"),
+    (k) => (k.endsWith("-text") || k === "foreground" || k === "link" || k === "nav-label") && !k.includes("gradient"),
   );
+}
+
+/** `--primary-foreground` -> `--primary`; so entra quando o par existe no tema. */
+function paresDePreenchimento(t: Record<string, string>): Array<[string, string]> {
+  return Object.keys(t)
+    .filter((k) => k.endsWith("-foreground") && t[k.replace(/-foreground$/, "")] !== undefined)
+    .map((k) => [k, k.replace(/-foreground$/, "")] as [string, string]);
 }
 
 describe("E148 — contraste dos tokens nos dois temas do dia a dia", () => {
@@ -73,7 +85,7 @@ describe("E148 — contraste dos tokens nos dois temas do dia a dia", () => {
 
     it(`tema ${nome}: todo token de texto tem 4,5:1 sobre as quatro superfícies`, () => {
       const falhas: string[] = [];
-      for (const texto of tokensDeTexto(t)) {
+      for (const texto of tokensSobreSuperficie(t)) {
         for (const superficie of SUPERFICIES) {
           const razao = contraste(t[texto], t[superficie]);
           if (razao < 4.5) {
@@ -81,6 +93,16 @@ describe("E148 — contraste dos tokens nos dois temas do dia a dia", () => {
           }
         }
       }
+      expect(falhas).toEqual([]);
+    });
+
+    it(`tema ${nome}: todo texto de botão tem 4,5:1 sobre a cor do próprio botão`, () => {
+      const pares = paresDePreenchimento(t);
+      expect(pares.length).toBeGreaterThanOrEqual(6);
+      const falhas = pares
+        .map(([texto, fundo]) => [texto, contraste(t[texto], t[fundo])] as const)
+        .filter(([, razao]) => razao < 4.5)
+        .map(([texto, razao]) => `${texto} sobre ${texto.replace(/-foreground$/, "")} = ${razao.toFixed(2)}:1`);
       expect(falhas).toEqual([]);
     });
   }
