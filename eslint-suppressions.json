@@ -49,11 +49,6 @@
       "count": 2
     }
   },
-  "src/components/BehavioralBadgesWidget.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "src/components/CelebrationEffect.tsx": {
     "no-restricted-syntax": {
       "count": 12
@@ -137,12 +132,12 @@
   },
   "src/components/LeagueCard.tsx": {
     "no-restricted-syntax": {
-      "count": 3
+      "count": 2
     }
   },
   "src/components/LiveLeaderboard.tsx": {
     "no-restricted-syntax": {
-      "count": 7
+      "count": 6
     }
   },
   "src/components/MoodTrackerWidget.tsx": {
@@ -950,11 +945,6 @@
       "count": 2
     }
   },
-  "src/components/ui/daily-challenges.tsx": {
-    "no-restricted-syntax": {
-      "count": 5
-    }
-  },
   "src/components/ui/daily-login-bonus.tsx": {
     "no-restricted-syntax": {
       "count": 7
@@ -1003,11 +993,6 @@
       "count": 1
     }
   },
-  "src/components/ui/micro-quest-card.tsx": {
-    "no-restricted-syntax": {
-      "count": 5
-    }
-  },
   "src/components/ui/scroll-area.tsx": {
     "no-restricted-syntax": {
       "count": 1
@@ -1015,7 +1000,7 @@
   },
   "src/components/ui/skeleton.tsx": {
     "no-restricted-syntax": {
-      "count": 2
+      "count": 1
     },
     "react-refresh/only-export-components": {
       "count": 3
@@ -1434,11 +1419,6 @@
   },
   "src/pages/Index.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "src/pages/Leagues.tsx": {
-    "no-restricted-syntax": {
       "count": 1
     }
   },
