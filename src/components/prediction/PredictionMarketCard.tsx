@@ -11,6 +11,7 @@ import type {
   PredictionMarketRow,
   PredictionStakeRow,
 } from "@/services/predictionMarketService";
+import { formatNumber } from "@/lib/format";
 
 export interface PredictionMarketCardProps {
   market: PredictionMarketRow;
@@ -105,7 +106,7 @@ export function PredictionMarketCard({
             aria-label="Participação do palpite" value={share} className="mt-2 h-1.5" />
               <div className="mt-2 flex items-center justify-between gap-2">
                 <span className="text-xs text-muted-foreground">
-                  {option.pool} moedas · {share.toFixed(0)}%
+                  {formatNumber(option.pool)} moedas · {share.toFixed(0)}%
                 </span>
                 <Button
                   size="sm"
@@ -123,7 +124,7 @@ export function PredictionMarketCard({
 
         {myTotal > 0 ? (
           <p className="mt-auto text-xs text-muted-foreground">
-            Seu aporte: <strong>{myTotal}</strong> moedas
+            Seu aporte: <strong>{formatNumber(myTotal)}</strong> moedas
             {market.status === "settled" || market.status === "voided"
               ? ` · retorno: ${mine.reduce((acc, s) => acc + (s.payout ?? 0), 0)} moedas`
               : ""}

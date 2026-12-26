@@ -6,6 +6,7 @@ import { DuelWithProfiles } from "@/services/duelsService";
 import { formatDistanceToNow, differenceInSeconds } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useRealceDeNotificacao } from "@/hooks/useDestaqueDeNotificacao";
+import { formatNumber } from "@/lib/format";
 
 interface DuelCardProps {
   duel: DuelWithProfiles;
@@ -109,8 +110,8 @@ export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userI
         )}
 
         <div className="flex items-center justify-center gap-4 mb-4 text-sm">
-          <div className="flex items-center gap-1"><Zap className="w-4 h-4 text-xp" /><span className="font-semibold">{duel.xp_reward} XP</span></div>
-          <div className="flex items-center gap-1"><span className="text-gold">🪙</span><span className="font-semibold">{duel.coin_reward}</span></div>
+          <div className="flex items-center gap-1"><Zap className="w-4 h-4 text-xp" /><span className="font-semibold">{formatNumber(duel.xp_reward)} XP</span></div>
+          <div className="flex items-center gap-1"><span className="text-gold">🪙</span><span className="font-semibold">{formatNumber(duel.coin_reward)}</span></div>
         </div>
 
         {duel.message && <p className="break-words line-clamp-3 text-sm text-muted-foreground text-center mb-4">"{duel.message}"</p>}

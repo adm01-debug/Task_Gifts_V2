@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import type { LearningTrail, TrailEnrollment } from "@/services/trailsService";
 import { Spinner } from "@/components/ui/spinner";
+import { formatNumber } from "@/lib/format";
 
 const statusConfig = {
   not_started: { label: "Iniciar", color: "bg-primary", icon: Play },
@@ -73,12 +74,12 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-1.5 text-xs font-bold text-warning-strong">
               <Star className="h-3.5 w-3.5 fill-current" />
-              {trail.xp_reward} XP
+              {formatNumber(trail.xp_reward)} XP
             </div>
             {trail.coin_reward > 0 && (
               <div className="flex items-center gap-1.5 text-xs font-bold text-success">
                 <span className="text-sm">🪙</span>
-                {trail.coin_reward}
+                {formatNumber(trail.coin_reward)}
               </div>
             )}
             {trail.badge_name && (

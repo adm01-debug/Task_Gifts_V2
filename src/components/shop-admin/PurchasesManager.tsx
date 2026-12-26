@@ -18,6 +18,7 @@ import { RISK_LEVEL_CONFIG, type RiskLevel } from "@/lib/purchaseRisk";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { formatNumber } from "@/lib/format";
 
 type AdminPurchase = ShopPurchase & { profile?: { display_name: string; email: string } };
 
@@ -137,7 +138,7 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
                           </div>
                           <div className="text-sm">
                             <span className="text-warning-strong font-medium">
-                              🪙 {purchase.total_coins} moedas
+                              🪙 {formatNumber(purchase.total_coins)} moedas
                             </span>
                             {purchase.quantity > 1 && (
                               <span className="text-muted-foreground">

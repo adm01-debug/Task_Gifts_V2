@@ -122,7 +122,7 @@ function ModuleCard({
           <div className="flex items-center gap-2">
             <Badge variant="secondary" className="gap-1">
               <Star className="h-3 w-3 text-warning-strong" />
-              {module.xp_reward}
+              {formatNumber(module.xp_reward)}
             </Badge>
             {isOpening ? (
               <Spinner className="h-5 w-5 text-primary" aria-label="Abrindo módulo" />
@@ -582,7 +582,7 @@ export default function TrailDetail() {
                     <div className="flex items-center gap-3">
                       <Star className="h-6 w-6 text-warning-strong" />
                       <div>
-                        <p className="font-bold text-lg">+{trail.xp_reward}</p>
+                        <p className="font-bold text-lg">+{formatNumber(trail.xp_reward)}</p>
                         <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider">XP de bônus</p>
                       </div>
                     </div>
@@ -593,7 +593,7 @@ export default function TrailDetail() {
                       <div className="flex items-center gap-3">
                         <span className="text-2xl">🪙</span>
                         <div>
-                          <p className="font-bold text-lg">+{trail.coin_reward}</p>
+                          <p className="font-bold text-lg">+{formatNumber(trail.coin_reward)}</p>
                           <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider">Moedas</p>
                         </div>
                       </div>
