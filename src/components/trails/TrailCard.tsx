@@ -96,7 +96,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
           )}
           {enrollment && (
             <div className="space-y-2 py-1">
-              <div className="flex justify-between text-caption font-semibold uppercase tracking-wider"><span className="text-muted-foreground">Sync progress</span><span className="text-primary">{progress}%</span></div>
+              <div className="flex justify-between text-caption font-semibold uppercase tracking-wider"><span className="text-muted-foreground">Progresso</span><span className="text-primary">{progress}%</span></div>
               <div className="h-1.5 w-full bg-muted/30 rounded-full overflow-hidden">
                 <motion.div 
                   initial={{ width: 0 }}
@@ -127,7 +127,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
               )}
               {isEnrolling ? 'Matriculando...' : config.label}
             </Button>
-          </div></TooltipTrigger>{isLocked && <TooltipContent><p className="font-bold">Protocolo Bloqueado: Complete os pré-requisitos</p></TooltipContent>}</Tooltip></TooltipProvider>
+          </div></TooltipTrigger>{isLocked && <TooltipContent><p className="font-bold">Trilha bloqueada: conclua antes os pré-requisitos</p></TooltipContent>}</Tooltip></TooltipProvider>
         </CardContent>
       </Card>
     </motion.div>

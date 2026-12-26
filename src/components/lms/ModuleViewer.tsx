@@ -315,7 +315,7 @@ function QuizContent({
            className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg rounded-xl"
          >
            <CheckCircle2 className="h-5 w-5" />
-           {passed ? "Finalizar Protocolo de Quiz" : "Repetir Avaliação"}
+           {passed ? "Enviar avaliação" : "Repetir avaliação"}
          </Button>
       </div>
     );
@@ -377,7 +377,7 @@ function QuizContent({
           onClick={handleNext}
           disabled={answers[currentQuestion] === undefined}
         >
-          {currentQuestion === questions.length - 1 ? "Finalizar Protocolo" : "Próxima Fase"}
+          {currentQuestion === questions.length - 1 ? "Enviar avaliação" : "Próxima pergunta"}
           <ChevronRight className="h-4 w-4 ml-2" />
         </Button>
       </div>
@@ -523,7 +523,7 @@ function FlashcardsContent({
              className="flex-1 h-12 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-primary/20 rounded-xl gap-2"
            >
              <CheckCircle2 className="h-4 w-4" />
-             Protocolo concluído
+             Avaliação concluída
            </Button>
          ) : (
           <Button onClick={handleNext} disabled={currentCard === cards.length - 1}>
