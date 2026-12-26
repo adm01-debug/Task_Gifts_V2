@@ -38,6 +38,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Trophy, AlertTriangle, Settings, Plus, Trash2, Star, Gift } from "lucide-react";
 
 const meta: Meta = {
+  tags: ['autodocs'],
   title: "Overlays/Modals",
   parameters: {
     layout: "centered",
@@ -48,8 +49,7 @@ const meta: Meta = {
     },
   },
   tags: ["autodocs"],
-}  tags: ['autodocs'],
-;
+};
 
 export default meta;
 type Story = StoryObj;

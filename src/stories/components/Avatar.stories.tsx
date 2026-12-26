@@ -3,6 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Crown, Shield, Star } from "lucide-react";
 
 const meta: Meta<typeof Avatar> = {
+  tags: ['autodocs'],
   title: "Components/Avatar",
   component: Avatar,
   parameters: {
@@ -14,8 +15,7 @@ const meta: Meta<typeof Avatar> = {
     },
   },
   tags: ["autodocs"],
-}  tags: ['autodocs'],
-;
+};
 
 export default meta;
 type Story = StoryObj<typeof meta>;

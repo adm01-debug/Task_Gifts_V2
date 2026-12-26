@@ -6,6 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { Trophy, Zap, Target, Clock, Users } from "lucide-react";
 
 const meta: Meta<typeof Card> = {
+  tags: ['autodocs'],
   title: "Components/Card",
   component: Card,
   parameters: {
@@ -17,8 +18,7 @@ const meta: Meta<typeof Card> = {
     },
   },
   tags: ["autodocs"],
-}  tags: ['autodocs'],
-;
+};
 
 export default meta;
 type Story = StoryObj<typeof meta>;

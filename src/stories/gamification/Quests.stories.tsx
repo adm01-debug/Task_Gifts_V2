@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 const meta: Meta = {
+  tags: ['autodocs'],
   title: "Gamification/Quests",
   parameters: {
     layout: "centered",
@@ -19,8 +20,7 @@ const meta: Meta = {
     },
   },
   tags: ["autodocs"],
-}  tags: ['autodocs'],
-;
+};
 
 export default meta;
 type Story = StoryObj;

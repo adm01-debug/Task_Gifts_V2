@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Zap, Trophy, Star, Coins, Play, Check } from "lucide-react";
 
 const meta: Meta<typeof Button> = {
+  tags: ['autodocs'],
   title: "Components/Button",
   component: Button,
   parameters: {
@@ -34,8 +35,7 @@ const meta: Meta<typeof Button> = {
       description: "Motivo do bloqueio, mostrado em tooltip e lido pelo leitor de tela",
     },
   },
-}  tags: ['autodocs'],
-;
+};
 
 export default meta;
 type Story = StoryObj<typeof meta>;

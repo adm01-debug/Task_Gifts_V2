@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 const meta: Meta = {
+  tags: ['autodocs'],
   title: "Navigation/Tabs & Breadcrumbs",
   parameters: {
     layout: "centered",
@@ -28,8 +29,7 @@ const meta: Meta = {
     },
   },
   tags: ["autodocs"],
-}  tags: ['autodocs'],
-;
+};
 
 export default meta;
 type Story = StoryObj;

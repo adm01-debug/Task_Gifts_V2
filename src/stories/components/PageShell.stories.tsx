@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
  * bloco de conteudo (o contrato `actions` do plano ainda nao foi implementado).
  */
 const meta: Meta<typeof PageShell> = {
+  tags: ['autodocs'],
   title: "Components/PageShell",
   component: PageShell,
   parameters: {
@@ -29,8 +30,7 @@ const meta: Meta<typeof PageShell> = {
     ),
   ],
   tags: ["autodocs"],
-}  tags: ['autodocs'],
-;
+};
 
 export default meta;
 type Story = StoryObj<typeof meta>;

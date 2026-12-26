@@ -6,6 +6,7 @@ import { Trophy, Star, Zap, Flame, Award, Target } from "lucide-react";
 import { formatNumber } from "@/lib/format";
 
 const meta: Meta = {
+  tags: ['autodocs'],
   title: "Gamification/XP & Rewards",
   parameters: {
     layout: "centered",
@@ -16,8 +17,7 @@ const meta: Meta = {
     },
   },
   tags: ["autodocs"],
-}  tags: ['autodocs'],
-;
+};
 
 export default meta;
 type Story = StoryObj;

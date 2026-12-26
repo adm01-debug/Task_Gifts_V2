@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 const meta: Meta = {
+  tags: ['autodocs'],
   title: "Feedback/Notifications",
   parameters: {
     layout: "centered",
@@ -20,8 +21,7 @@ const meta: Meta = {
     },
   },
   tags: ["autodocs"],
-}  tags: ['autodocs'],
-;
+};
 
 export default meta;
 type Story = StoryObj;

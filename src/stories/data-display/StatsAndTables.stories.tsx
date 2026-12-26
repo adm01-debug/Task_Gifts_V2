@@ -14,6 +14,7 @@ import {
 import { formatNumber } from "@/lib/format";
 
 const meta: Meta = {
+  tags: ['autodocs'],
   title: "Data Display/Stats & Tables",
   parameters: {
     layout: "centered",
@@ -24,8 +25,7 @@ const meta: Meta = {
     },
   },
   tags: ["autodocs"],
-}  tags: ['autodocs'],
-;
+};
 
 export default meta;
 type Story = StoryObj;

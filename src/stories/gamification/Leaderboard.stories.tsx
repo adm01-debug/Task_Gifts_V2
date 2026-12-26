@@ -6,6 +6,7 @@ import { Trophy, Medal, Crown, TrendingUp, TrendingDown, Minus } from "lucide-re
 import { formatNumber } from "@/lib/format";
 
 const meta: Meta = {
+  tags: ['autodocs'],
   title: "Gamification/Leaderboard",
   parameters: {
     layout: "centered",
@@ -16,8 +17,7 @@ const meta: Meta = {
     },
   },
   tags: ["autodocs"],
-}  tags: ['autodocs'],
-;
+};
 
 export default meta;
 type Story = StoryObj;
