@@ -163,10 +163,10 @@ export function MensagensColaboradores() {
       if (resultado.ok) {
         toast.success(`Zapp respondeu: conexao ${resultado.conexao}.`);
       } else {
-        toast.error(resultado.motivo ?? "O Zapp nao respondeu.");
+        toast.error(resultado.motivo ?? "O Zapp não respondeu.");
       }
     },
-    onError: () => toast.error("Nao foi possivel falar com a edge do Zapp."),
+    onError: () => toast.error("Não foi possível falar com a edge do Zapp."),
   });
 
   const enviar = useMutation({
@@ -190,7 +190,7 @@ export function MensagensColaboradores() {
         toast.success("Mensagem aceita pelo Zapp.");
         setTexto("");
       } else if (resultado.status === "sem_destino") {
-        toast.warning("O colaborador nao tem telefone nem e-mail cadastrado.");
+        toast.warning("O colaborador não tem telefone nem e-mail cadastrado.");
       } else {
         toast.error(resultado.erro ?? "O Zapp recusou a mensagem.");
       }
@@ -546,7 +546,7 @@ export function MensagensColaboradores() {
                 ) : (
                   <Plus className="mr-2 h-4 w-4" />
                 )}
-                {editandoId ? "Salvar alteracoes" : "Cadastrar"}
+                {editandoId ? "Salvar alterações" : "Cadastrar"}
               </Button>
               {editandoId && (
                 <Button
