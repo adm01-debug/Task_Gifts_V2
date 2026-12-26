@@ -199,6 +199,12 @@ test('REGRESSAO: destrutivo depois de um REVOKE na mesma transacao continua acus
   assert.equal(a.find((x) => x.rotulo === 'truncate').n, 1);
 });
 
+test('gatilho BEFORE TRUNCATE nao e TRUNCATE; o comando ao lado continua acusado', () => {
+  const gatilho = 'CREATE TRIGGER t BEFORE TRUNCATE ON public.x FOR EACH STATEMENT EXECUTE FUNCTION public.f();';
+  assert.equal(destrut(mig(gatilho)).find((x) => x.rotulo === 'truncate'), undefined);
+  assert.equal(destrut(mig(`${gatilho}\nTRUNCATE public.x;`)).find((x) => x.rotulo === 'truncate').n, 1);
+});
+
 test('REGRESSAO: destrutivo em literal e em corpo de dado nao conta', () => {
   assert.deepEqual(mig("SELECT 'drop table x';"), []);
   assert.deepEqual(mig(`INSERT INTO public.docs (corpo) VALUES ($t$ Para limpar: drop table public.tmp; truncate public.log; $t$);`), []);

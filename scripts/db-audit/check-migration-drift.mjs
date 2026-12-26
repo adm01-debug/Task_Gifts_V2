@@ -290,7 +290,8 @@ const DESTRUTIVOS = [
   { rotulo: 'drop table', re: /drop\s+table\s+/gi },
   { rotulo: 'drop column', re: /drop\s+column\s+/gi },
   { rotulo: 'drop schema', re: /drop\s+schema\s+/gi },
-  { rotulo: 'truncate', re: /truncate\s+/gi },
+  // `CREATE TRIGGER ... BEFORE TRUNCATE` barra a limpeza, nao limpa nada.
+  { rotulo: 'truncate', re: /(?<!\b(?:before|after|or)\s+)truncate\s+/gi },
   { rotulo: 'delete from', re: /delete\s+from\s+/gi, alvo: true },
 ];
 

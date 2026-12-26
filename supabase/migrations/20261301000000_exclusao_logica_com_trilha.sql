@@ -109,7 +109,7 @@ END $f$;
 CREATE OR REPLACE FUNCTION public.barrar_truncate()
 RETURNS trigger LANGUAGE plpgsql SET search_path TO 'pg_catalog', 'public' AS $f$
 BEGIN
-  RAISE EXCEPTION 'TRUNCATE não é permitido em %: nada é apagado sem trilha', TG_TABLE_NAME USING ERRCODE = '42501';
+  RAISE EXCEPTION 'Esvaziar a tabela % (TRUNCATE) não é permitido: nada é apagado sem trilha', TG_TABLE_NAME USING ERRCODE = '42501';
 END $f$;
 
 -- Liga os gatilhos em toda tabela que ainda não tem. Idempotente: migration que
