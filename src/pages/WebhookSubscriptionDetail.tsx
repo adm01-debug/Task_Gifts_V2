@@ -21,7 +21,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { CheckCircle2, ChevronDown, Clock, Download, KeyRound, RefreshCw, Rocket, Webhook, XCircle } from "lucide-react";
+import { CheckCircle2, ChevronDown, Clock, KeyRound, RefreshCw, Rocket, Webhook, XCircle } from "lucide-react";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 
@@ -218,50 +218,6 @@ export default function WebhookSubscriptionDetail() {
     refetch();
   };
 
-  const exportCsv = () => {
-    if (filteredLogs.length === 0) {
-      toast.error("Nada para exportar com os filtros atuais");
-      return;
-    }
-    const esc = (v: unknown) => {
-      const s = v === null || v === undefined ? "" : String(v);
-      return `"${s.replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
-    };
-    const header = [
-      "id",
-      "created_at",
-      "event_type",
-      "success",
-      "response_status",
-      "attempt_count",
-      "duration_ms",
-      "error_message",
-    ];
-    const rows = filteredLogs.map((l) =>
-      [
-        l.id,
-        l.created_at,
-        l.event_type ?? "",
-        l.success,
-        l.response_status ?? "",
-        l.attempt_count ?? "",
-        l.duration_ms ?? "",
-        l.error_message ?? "",
-      ].map(esc).join(","),
-    );
-    const csv = "\uFEFF" + [header.join(","), ...rows].join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-    a.href = url;
-    a.download = `webhook-${id?.slice(0, 8)}-${stamp}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    toast.success(`CSV exportado (${filteredLogs.length} linhas)`);
-  };
 
   return (
     <>

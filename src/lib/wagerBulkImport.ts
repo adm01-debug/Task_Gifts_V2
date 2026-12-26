@@ -17,7 +17,14 @@ import {
   validateWagerDraft,
   type WagerQuestionDraft,
 } from "./wagerAuthoring";
-import { sanitizeExportedCell } from "./wagerScheduleExport";
+
+const PREFIXO_DE_FORMULA = /^[=+\-@\t\r]/;
+
+/** Remove o apóstrofo que planilhas geradas antes punham na frente de `=`, `+`, `-`, `@`. */
+function sanitizeExportedCell(value: string): string {
+  const raw = String(value ?? "");
+  return raw.startsWith("'") && PREFIXO_DE_FORMULA.test(raw.slice(1)) ? raw.slice(1) : raw;
+}
 
 export const WAGER_IMPORT_MAX_ROWS = 200;
 

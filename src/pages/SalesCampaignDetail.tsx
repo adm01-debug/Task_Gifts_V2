@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/ui/error-state";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Check, X, Target, Trophy, TrendingUp, Users, Sparkles, Download } from "lucide-react";
+import { Check, X, Target, Trophy, TrendingUp, Users, Sparkles } from "lucide-react";
 import { UserPlus } from "lucide-react";
 import { useRBAC } from "@/hooks/useRBAC";
 import { CampaignProgressChart } from "@/components/campaigns/CampaignProgressChart";
@@ -106,35 +106,6 @@ export default function SalesCampaignDetail() {
     setDelta("");
   };
 
-  const handleExportCsv = () => {
-    const accepted = participants.filter((p) => p.accepted_at);
-    const header = ["Posição", "Nome", "Nível", "Progresso", "Meta", "Percentual", "Concluída em"];
-    const escape = (v: unknown) => {
-      const s = v == null ? "" : String(v);
-      return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    };
-    const rows = accepted.map((p) => [
-      p.rank_position ?? "",
-      p.profile?.display_name ?? "Participante",
-      p.profile?.level ?? "",
-      p.progress,
-      p.target_adjusted,
-      `${p.progress_percent}%`,
-      p.completed_at ? format(new Date(p.completed_at), "dd/MM/yyyy HH:mm", { locale: ptBR }) : "",
-    ]);
-    const csv = [header, ...rows].map((r) => r.map(escape).join(";")).join("\n");
-    // BOM for Excel pt-BR
-    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    const safeName = campaign.name.replace(/[^a-z0-9]+/gi, "_").toLowerCase();
-    a.download = `ranking_${safeName}_${format(new Date(), "yyyyMMdd_HHmm")}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  };
 
   return (
     <>

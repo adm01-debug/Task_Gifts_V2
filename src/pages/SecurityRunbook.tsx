@@ -9,11 +9,10 @@ import { Input } from "@/components/ui/input";
 import { AlertHeatmap } from "@/components/security/AlertHeatmap";
 import { SlaTargetEditor } from "@/components/security/SlaTargetEditor";
 import { useRBAC } from "@/hooks/useRBAC";
-import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { PageContainer } from "@/components/navigation/PageContainer";
 import {
   BookOpen, Search, ShieldAlert, Activity, Ban, KeyRound, Bug, Bell,
-  ExternalLink, ArrowRight, AlertTriangle, TrendingUp, TrendingDown, Minus, Download,
+  ExternalLink, ArrowRight, AlertTriangle, TrendingUp, TrendingDown, Minus, 
   Dices, Coins, Users,
 } from "lucide-react";
 

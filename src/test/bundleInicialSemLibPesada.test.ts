@@ -21,8 +21,6 @@ const LIBS_PESADAS = [
   "recharts",
   "victory-vendor",
   "react-smooth",
-  "jspdf",
-  "jspdf-autotable",
   "html2canvas",
   "canvg",
   "dompurify",

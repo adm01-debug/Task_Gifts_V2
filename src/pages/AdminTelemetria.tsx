@@ -22,8 +22,6 @@ import { PageShell } from "@/components/navigation";
 import { PageWrapper } from "@/components/PageWrapper";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
 
 export interface TelemetryRow {
   id: string;
@@ -68,70 +66,6 @@ export function formatTime(iso: string) {
     day: "2-digit",
     month: "2-digit",
   });
-}
-
-export function exportTelemetryCSV(rows: TelemetryRow[]) {
-  const BOM = "\uFEFF";
-  const headers = ["Quando", "Operação", "Tabela/RPC", "Duração (ms)", "Records", "Limit", "Offset", "Count Mode", "Severidade", "Erro"];
-  const csvRows = rows.map(r => [
-    formatTime(r.created_at),
-    r.operation,
-    r.rpc_name || r.table_name || "-",
-    String(r.duration_ms),
-    r.record_count != null ? String(r.record_count) : "-",
-    r.query_limit != null ? String(r.query_limit) : "-",
-    r.query_offset != null ? String(r.query_offset) : "-",
-    r.count_mode || "-",
-    r.severity,
-    r.error_message || "-",
-  ]);
-
-  const csv = BOM + [headers.join(";"), ...csvRows.map(r => r.join(";"))].join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `telemetria_${format(new Date(), "yyyy-MM-dd_HHmm")}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-export function exportTelemetryPDF(rows: TelemetryRow[]) {
-  const doc = new jsPDF({ orientation: "landscape", format: "a4" });
-  doc.setFontSize(16);
-  doc.text("Telemetria de queries — Relatório", 14, 15);
-  doc.setFontSize(9);
-  doc.text(`Gerado em: ${format(new Date(), "dd/MM/yyyy HH:mm")} · ${rows.length} registros`, 14, 22);
-
-  const tableData = rows.map(r => [
-    formatTime(r.created_at),
-    r.operation,
-    r.rpc_name || r.table_name || "-",
-    formatDuration(r.duration_ms),
-    r.record_count != null ? String(r.record_count) : "-",
-    r.query_limit != null ? String(r.query_limit) : "-",
-    r.severity,
-    r.error_message ? r.error_message.substring(0, 40) : "-",
-  ]);
-
-  autoTable(doc, {
-    startY: 28,
-    head: [["Quando", "Operação", "Tabela/RPC", "Duração", "Records", "Limit", "Severidade", "Erro"]],
-    body: tableData,
-    styles: { fontSize: 7, cellPadding: 2 },
-    headStyles: { fillColor: [59, 130, 246], textColor: 255 },
-    alternateRowStyles: { fillColor: [245, 247, 250] },
-    didParseCell: (data) => {
-      if (data.column.index === 6 && data.section === "body") {
-        const val = String(data.cell.raw);
-        if (val === "very_slow") data.cell.styles.textColor = [220, 38, 38];
-        else if (val === "slow") data.cell.styles.textColor = [202, 138, 4];
-        else if (val === "error") data.cell.styles.textColor = [220, 38, 38];
-      }
-    },
-  });
-
-  doc.save(`telemetria_${format(new Date(), "yyyy-MM-dd_HHmm")}.pdf`);
 }
 
 function AdminTelemetriaContent() {
