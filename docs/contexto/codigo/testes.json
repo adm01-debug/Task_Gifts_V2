@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 719,
+ "total": 718,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 706
+  "unit": 705
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 691
+   "arquivos": 690
   },
   {
    "padrao": "outro",
@@ -1398,13 +1398,6 @@
     "src/services/successionService.ts"
    ],
    "casos": 6
-  },
-  {
-   "arquivo": "src/test/cartoesDeResumoSemanal.test.ts",
-   "tipo": "unit",
-   "linhas": 28,
-   "testa": [],
-   "casos": 3
   },
   {
    "arquivo": "src/test/casasDoTabuleiroIdsUnicos.test.ts",

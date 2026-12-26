@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (691)",
+   "co-localizado (*.test) (690)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(segurança): cartão do resumo semanal cabe em 375 px (#1140)",
    "fix(alertas): célula do mapa de calor cabe o número e a legenda mostra as cores reais (#1138)",
    "fix(tabuleiro): rótulo da casa para de espremer o campo e o id para de repetir (#1137)",
    "fix(rodadas): tabuleiro, guerra e chefe usam o mesmo seletor de rodada (#1136)",
-   "fix(apostas): filtro de mercados volta a rolar em vez de empilhar no celular (#1135)"
+   "fix(apostas): filtro de mercados volta a rolar em vez de empilhar no celular (#1135)",
+   "fix(sino): \"Ler todas\" não fica mais embaixo do botão de fechar no celular (#1134)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
