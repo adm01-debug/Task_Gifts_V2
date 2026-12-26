@@ -290,7 +290,7 @@ describe("ClimateSurveyResults", () => {
     render(<ClimateSurveyResults surveyId="s1" />);
 
     const notas = screen.getAllByText(/^\d+\.\d$/).map((el) => el.textContent);
-    expect(notas).toEqual(["90.0", "40.0"]);
+    expect(notas).toEqual(["90,0", "40,0"]);
     expect(screen.getByText("8 respostas")).toBeInTheDocument();
     expect(screen.getByText("6 respostas")).toBeInTheDocument();
   });
