@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 277,
+ "total": 278,
  "por_camada": {
   "integrations": 3,
   "lib": 152,
   "python": 3,
-  "services": 116,
+  "services": 117,
   "utils": 3
  },
  "arquivos": [
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 186,
+   "usado_por": 187,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -6935,6 +6935,49 @@
    "usado_por": 3,
    "usado_por_modulos": [
     "components/analytics",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/gamificationAppearanceService.ts",
+   "camada": "services",
+   "exports": [
+    "BadgeInput",
+    "CustomBadge",
+    "CustomTitle",
+    "GamificationTheme",
+    "ORIGENS_DO_TITULO",
+    "RARIDADES",
+    "ThemeInput",
+    "TitleInput",
+    "UserTitle",
+    "gamificationAppearanceService",
+    "rotuloOrigem",
+    "rotuloRaridade",
+    "tituloCompleto"
+   ],
+   "export_default": null,
+   "linhas": 222,
+   "tabelas": [
+    "custom_badges",
+    "custom_titles",
+    "gamification_themes",
+    "user_titles"
+   ],
+   "rpcs": [
+    "admin_profile_directory"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/admin",
     "hooks"
    ],
    "coberto_por_testes": 1,

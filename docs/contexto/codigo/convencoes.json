@@ -7,22 +7,22 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (470)",
+   "src/components (471)",
    "src/pages (92)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (161)",
+   "src/hooks (162)",
    "src/components (20)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
    "src/lib (152)",
-   "src/services (116)",
+   "src/services (117)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (707)",
+   "co-localizado (*.test) (708)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -40,7 +40,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (89%)",
+  "componentes": "PascalCase (90%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (100%)",
   "edge_functions": "kebab-case (100%)",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 20,
  "extensao_componentes": [
-  ".tsx (571)"
+  ".tsx (572)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(gamificacao): metas da semana com progresso calculado no servidor (#1157)",
    "feat(seguranca): retira a exportação de dados das telas (#1139)",
    "ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)",
    "fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)",
-   "fix: relatorio executivo mensal usa o cartao de indicador unico (E092) (#1156)",
-   "security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)"
+   "fix: relatorio executivo mensal usa o cartao de indicador unico (E092) (#1156)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

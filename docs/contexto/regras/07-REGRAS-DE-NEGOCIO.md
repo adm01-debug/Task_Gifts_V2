@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eac3c2c012` · branch `main` · 2026-12-26 19:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a1d5a0394` · branch `main` · 2026-12-26 20:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1615,6 +1615,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ScoreZone | critical \| attention \| neutral \| good \| excellent | `src/services/engagementDiagnosticsService.ts` |
 | FaseDeFluxo | flow_start \| flow_step \| flow_done \| flow_error | `src/services/flowService.ts` |
 | FLUXOS | "resgate", "ponto", "kudos", "trilha_modulo", "missao_criar" | `src/services/flowService.ts` |
+| RARIDADES | "common", "uncommon", "rare", "epic", "legendary", "mythic" | `src/services/gamificationAppearanceService.ts` |
+| ORIGENS_DO_TITULO | "level", "achievement", "purchase", "manual", "event" | `src/services/gamificationAppearanceService.ts` |
 | LightningDifficulty | easy \| medium \| hard | `src/services/lightningQuizService.ts` |
 | LuckyDropRarity | common \| rare \| epic \| legendary | `src/services/luckyDropService.ts` |
 | LuckyDropRewardType | xp \| coins | `src/services/luckyDropService.ts` |
@@ -2082,6 +2084,9 @@ _nenhum item encontrado_
 | `quiet-hours-end` | disabled=saving \|\| !enabled | `src/components/NotificationQuietHoursCard.tsx` |
 | `device-nickname` | max, disabled=!device \|\| isSaving | `src/components/PushNotificationToggle.tsx` |
 | `expires_at` | type=date | `src/components/admin/AnnouncementPublisher.tsx` |
+| `selo-xp` | type=number, min=0 | `src/components/admin/BadgesETitulosAdmin.tsx` |
+| `selo-moedas` | type=number, min=0 | `src/components/admin/BadgesETitulosAdmin.tsx` |
+| `titulo-max` | max, type=number, min=1, max | `src/components/admin/BadgesETitulosAdmin.tsx` |
 | `date` | type=date | `src/components/admin/CelebrationManager.tsx` |
 | `xp` | type=number, min=0 | `src/components/admin/CelebrationManager.tsx` |
 | `coins` | type=number, min=0 | `src/components/admin/CelebrationManager.tsx` |
@@ -2384,6 +2389,10 @@ _nenhum item encontrado_
 - **pesosValidos(pesos: readonly number[] | undefined, quantidade: number)** — `src/hooks/useExperiment.ts`
   ```
   if (!pesos || pesos.length !== quantidade) return null; if (pesos.some((peso) => !Number.isFinite(peso) || peso <= 0)) return null; return [...pesos];
+  ```
+- **invalidar()** — `src/hooks/useGamificationAppearance.ts`
+  ```
+  queryClient.invalidateQueries({ queryKey: CHAVE });
   ```
 - **storeRank(userId: string, rank: number)** — `src/hooks/useListenToRankChanges.ts`
   ```
@@ -3222,6 +3231,9 @@ _nenhum item encontrado_
 | `PADRAO_INICIO` | `"22:00"` | `src/components/NotificationQuietHoursCard.tsx` |
 | `PADRAO_FIM` | `"08:00"` | `src/components/NotificationQuietHoursCard.tsx` |
 | `TEMPO_DESFAZER_MS` | `8000` | `src/components/UndoToast.tsx` |
+| `SEM_TEMA` | `"__sem_tema__"` | `src/components/admin/BadgesETitulosAdmin.tsx` |
+| `COR_SELO_PADRAO` | `"#fbbf24"` | `src/components/admin/BadgesETitulosAdmin.tsx` |
+| `COR_TITULO_PADRAO` | `"#fbbf24"` | `src/components/admin/BadgesETitulosAdmin.tsx` |
 | `LIMITE_TEXTO` | `4096` | `src/components/admin/MensagensColaboradores.tsx` |
 | `ITEMS_PER_PAGE` | `10` | `src/components/admin/UsersManager.tsx` |
 | `LIMITE_POR_LOTE` | `200` | `src/components/admin/UsersManager.tsx` |
@@ -3506,10 +3518,7 @@ _nenhum item encontrado_
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
 | `MINUTOS_PADRAO_POR_MODULO` | `15` | `src/services/engagementReportsService.ts` |
 | `MINIMO_PARA_FUNIL` | `5` | `src/services/flowService.ts` |
-| `CHAVE_DA_SESSAO` | `"ux:flow:session"` | `src/services/flowService.ts` |
-| `LUCKY_DROP_ABERTURAS_POR_DIA` | `3` | `src/services/luckyDropService.ts` |
-| `DECK_COLUMNS` | `"id, title, description, department_id, is_active"` | `src/services/memoryGameService.ts` |
-| … +81 linhas — lista completa em `context.json` | | |
+| … +84 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3593,6 +3602,7 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000, // 10 minutes` | `src/hooks/useExecutiveMetrics.ts` |
 | `staleTime: 5 * 60 * 1000, // 5 minutes` | `src/hooks/useExecutiveMetrics.ts` |
 | `const desde = new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useFlowFunnel.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useGamificationAppearance.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useHighPotentials.ts` |
 | `staleTime: 10 * 60 * 1000, // 10 minutes` | `src/hooks/useHighPotentials.ts` |
 | `const JANELA_MS = 30 * 60 * 1000;` | `src/hooks/useLoginLockout.ts` |
@@ -3802,6 +3812,7 @@ _nenhum item encontrado_
 | 1 | `src/services/duelsService.ts` |
 | 20 | `src/services/duelsService.ts` |
 | 20000 | `src/services/flowService.ts` |
+| 500 | `src/services/gamificationAppearanceService.ts` |
 | 1 | `src/services/geoBlockingService.ts` |
 | 1 | `src/services/leaguesService.ts` |
 | 10 | `src/services/lightningQuizService.ts` |
@@ -4106,6 +4117,14 @@ _nenhum item encontrado_
 | Erro ao criar pedido de feedback | `src/hooks/useFeedback360.ts` |
 | Erro ao enviar feedback | `src/hooks/useFeedback360.ts` |
 | Erro ao excluir ciclo | `src/hooks/useFeedback360.ts` |
+| Não foi possível conceder o título | `src/hooks/useGamificationAppearance.ts` |
+| Não foi possível excluir o selo | `src/hooks/useGamificationAppearance.ts` |
+| Não foi possível excluir o tema | `src/hooks/useGamificationAppearance.ts` |
+| Não foi possível excluir o título | `src/hooks/useGamificationAppearance.ts` |
+| Não foi possível revogar o título | `src/hooks/useGamificationAppearance.ts` |
+| Não foi possível salvar o selo | `src/hooks/useGamificationAppearance.ts` |
+| Não foi possível salvar o tema | `src/hooks/useGamificationAppearance.ts` |
+| Não foi possível salvar o título | `src/hooks/useGamificationAppearance.ts` |
 | Erro ao alterar o país | `src/hooks/useGeoBlocking.ts` |
 | Erro ao liberar o país | `src/hooks/useGeoBlocking.ts` |
 | Erro ao remover o país | `src/hooks/useGeoBlocking.ts` |
@@ -4127,15 +4146,7 @@ _nenhum item encontrado_
 | Não foi possível alterar o modelo | `src/hooks/useNotificationTemplates.ts` |
 | Não foi possível salvar o modelo | `src/hooks/useNotificationTemplates.ts` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useNotifications.ts` |
-| Não foi possível gerar o plano | `src/hooks/useNr1Risk.ts` |
-| Sessão expirada. Entre novamente para continuar. | `src/hooks/useOnboarding.ts` |
-| Tarefa processada com penalidade de -${result.xp_penalty} XP | `src/hooks/usePositions.ts` |
-| Erro ao criar pesquisa | `src/hooks/usePulseSurveys.ts` |
-| Erro ao enviar resposta | `src/hooks/usePulseSurveys.ts` |
-| Erro ao excluir pesquisa | `src/hooks/usePulseSurveys.ts` |
-| Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
-| Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
-| … +277 linhas — lista completa em `context.json` | |
+| … +285 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4215,7 +4226,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6647 testes em 718 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6653 testes em 719 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4519,7 +4530,7 @@ _nenhum item encontrado_
 | `src/test/alturaBotoes83.test.ts` | 6 | E083: altura do botao por tipo de ponteiro · desktop: padrao 40 px e sm 32 px · icones: 40 px no padrao e 32 px nos pequenos · toque: todo tamanho sobe para 44 px … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/auditoriaLinhas109.test.ts` | 6 | Tabela de auditoria cabe na primeira tela (E109) · a data não quebra em duas linhas · nome longo é cortado em 180 px e mantém o nome inteiro no title · as linhas ficam compactas e a área útil cresceu … |
-| … +418 linhas — lista completa em `context.json` | | |
+| … +419 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4886,4 +4897,4 @@ _nenhum item encontrado_
 | * Nunca lanca: telemetria com erro nao pode quebrar a navegacao. | `src/lib/trackEventos.ts` |
 | * Limite de memoria para o caso de o destino falhar ou nao existir. */ | `src/lib/trackEventos.ts` |
 | navegador. O .env.example traz "true" apenas como documentacao da flag; os | `src/lib/trackEventos.ts` |
-| … +348 linhas — lista completa em `context.json` | |
+| … +349 linhas — lista completa em `context.json` | |

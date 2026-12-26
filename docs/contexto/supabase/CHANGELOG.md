@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-26 20:03 UTC
+
+- **functions** alterado (1): `public.admin_profile_directory()`
+
 ## 2026-12-26 19:46 UTC
 
 - **functions** alterado (1): `public.get_weekly_goals()`

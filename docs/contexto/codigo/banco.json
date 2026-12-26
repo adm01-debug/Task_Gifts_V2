@@ -10186,11 +10186,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "custom_quests": {
    "colunas": {
@@ -10712,11 +10712,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "demographic_attributes": {
    "colunas": {
@@ -15664,11 +15664,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "geo_access_logs": {
    "colunas": {
@@ -32956,11 +32956,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "user_two_factor": {
    "colunas": {
@@ -35212,7 +35212,7 @@
   {
    "nome": "admin_profile_directory",
    "definida": true,
-   "usada_em": 4
+   "usada_em": 5
   },
   {
    "nome": "advance_board_trail",

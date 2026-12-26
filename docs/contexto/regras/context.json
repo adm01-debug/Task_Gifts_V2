@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eac3c2c012793f9dc018fd6b77db5630dbbfe319",
+  "sha": "8a1d5a03946dec4308d5c3bd0836633935a55552",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 19:46 UTC",
-  "files_total": 2557,
-  "code_files": 2397,
-  "code_lines": 396464
+  "generated_at": "2026-12-26 20:13 UTC",
+  "files_total": 2561,
+  "code_files": 2401,
+  "code_lines": 397644
  },
  "version": "1.3.2",
- "facts_hash": "dcb2f351539b4710",
+ "facts_hash": "2ae405aa2a60fec4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,8 +211,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1022,
-   ".tsx": 895,
+   ".ts": 1025,
+   ".tsx": 896,
    ".sql": 444,
    ".mjs": 28,
    ".py": 5,
@@ -59539,7 +59539,7 @@
     "file": ".github/workflows/graphify-diario.yml"
    }
   ],
-  "components_count": 515,
+  "components_count": 516,
   "hooks": [
    {
     "name": "useContacts",
@@ -60640,6 +60640,14 @@
    {
     "name": "useFuseSearch",
     "file": "src/hooks/useFuseSearch.ts"
+   },
+   {
+    "name": "useGamificationAppearance",
+    "file": "src/hooks/useGamificationAppearance.ts"
+   },
+   {
+    "name": "useMyTitles",
+    "file": "src/hooks/useGamificationAppearance.ts"
    },
    {
     "name": "useGeoBlocking",
@@ -62312,8 +62320,8 @@
   },
   {
    "module": "src/components",
-   "files": 509,
-   "lines": 90315,
+   "files": 510,
+   "lines": 91035,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62552,8 +62560,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 163,
-   "lines": 18358,
+   "files": 164,
+   "lines": 18495,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -62702,6 +62710,7 @@
     "src/hooks/useFlowFunnel.ts",
     "src/hooks/useFormTelemetry.ts",
     "src/hooks/useFuseSearch.ts",
+    "src/hooks/useGamificationAppearance.ts",
     "src/hooks/useGeoBlocking.ts",
     "src/hooks/useGoalBetFilter.ts",
     "src/hooks/useGoalBetSuggestion.ts",
@@ -62716,8 +62725,7 @@
     "src/hooks/useKudos.ts",
     "src/hooks/useLeagues.ts",
     "src/hooks/useLightningQuiz.ts",
-    "src/hooks/useListenToRankChanges.ts",
-    "src/hooks/useLoginLockout.ts"
+    "src/hooks/useListenToRankChanges.ts"
    ]
   },
   {
@@ -62928,7 +62936,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29459,
+   "lines": 29462,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63100,8 +63108,8 @@
   },
   {
    "module": "src/services",
-   "files": 117,
-   "lines": 25530,
+   "files": 118,
+   "lines": 25752,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -63150,7 +63158,9 @@
     "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
+    "custom_badges",
     "custom_quests",
+    "custom_titles",
     "demographic_attributes",
     "demographic_values_panel",
     "department_missions",
@@ -63169,6 +63179,7 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "gamification_themes",
     "geo_access_logs",
     "geo_allowed_countries",
     "geo_settings",
@@ -63270,6 +63281,7 @@
     "user_positions",
     "user_roles",
     "user_seasonal_progress",
+    "user_titles",
     "wager_budget_settings",
     "wager_entries",
     "wager_integrity_review_events",
@@ -63384,6 +63396,7 @@
     "src/services/externalTaskService.ts",
     "src/services/feedbackService.ts",
     "src/services/flowService.ts",
+    "src/services/gamificationAppearanceService.ts",
     "src/services/geoBlockingService.ts",
     "src/services/goalsService.ts",
     "src/services/highPotentialService.ts",
@@ -63416,8 +63429,7 @@
     "src/services/predictionMarketService.ts",
     "src/services/predictiveFeedbackService.ts",
     "src/services/profilesService.ts",
-    "src/services/pulseSurveysService.ts",
-    "src/services/purchaseGovernanceService.ts"
+    "src/services/pulseSurveysService.ts"
    ]
   },
   {
@@ -63501,8 +63513,8 @@
   },
   {
    "module": "src/test",
-   "files": 704,
-   "lines": 81241,
+   "files": 705,
+   "lines": 81339,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63620,6 +63632,7 @@
     "src/test/backLink.test.tsx",
     "src/test/backLinkCelular.test.tsx",
     "src/test/badgeNaoLidas.test.tsx",
+    "src/test/badgesETitulos.test.ts",
     "src/test/barraAbasRolagemA23.test.tsx",
     "src/test/barraDeAcaoNovaAssinatura.test.ts",
     "src/test/barraDeProgressoReal.test.tsx",
@@ -63631,8 +63644,7 @@
     "src/test/boardChallenge.simulation.test.ts",
     "src/test/boardStats.simulation.test.ts",
     "src/test/boardStatsExport.simulation.test.ts",
-    "src/test/boardStatsPdf.simulation.test.ts",
-    "src/test/boardTrail.simulation.test.ts"
+    "src/test/boardStatsPdf.simulation.test.ts"
    ]
   },
   {
@@ -64472,6 +64484,20 @@
      "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts"
     ]
    },
+   "custom_badges": {
+    "select": [
+     "src/services/gamificationAppearanceService.ts"
+    ],
+    "update": [
+     "src/services/gamificationAppearanceService.ts"
+    ],
+    "insert": [
+     "src/services/gamificationAppearanceService.ts"
+    ],
+    "delete": [
+     "src/services/gamificationAppearanceService.ts"
+    ]
+   },
    "custom_quests": {
     "select": [
      "src/services/engagementReportsService.ts",
@@ -64485,6 +64511,20 @@
     ],
     "delete": [
      "src/services/questsService.ts"
+    ]
+   },
+   "custom_titles": {
+    "select": [
+     "src/services/gamificationAppearanceService.ts"
+    ],
+    "update": [
+     "src/services/gamificationAppearanceService.ts"
+    ],
+    "insert": [
+     "src/services/gamificationAppearanceService.ts"
+    ],
+    "delete": [
+     "src/services/gamificationAppearanceService.ts"
     ]
    },
    "dashboard_table": {
@@ -64762,6 +64802,20 @@
    "fixture_table": {
     "select": [
      "scripts/ai-context/gerar.unit.mjs"
+    ]
+   },
+   "gamification_themes": {
+    "select": [
+     "src/services/gamificationAppearanceService.ts"
+    ],
+    "update": [
+     "src/services/gamificationAppearanceService.ts"
+    ],
+    "insert": [
+     "src/services/gamificationAppearanceService.ts"
+    ],
+    "delete": [
+     "src/services/gamificationAppearanceService.ts"
     ]
    },
    "geo_access_logs": {
@@ -66036,6 +66090,17 @@
      "src/services/seasonalEventsService.ts"
     ]
    },
+   "user_titles": {
+    "select": [
+     "src/services/gamificationAppearanceService.ts"
+    ],
+    "insert": [
+     "src/services/gamificationAppearanceService.ts"
+    ],
+    "delete": [
+     "src/services/gamificationAppearanceService.ts"
+    ]
+   },
    "user_two_factor": {
     "select": [
      "supabase/functions/passkey-auth/index.ts"
@@ -66478,12 +66543,18 @@
     "phone",
     "whatsapp_connection_id"
    ],
+   "custom_badges": [
+    "id"
+   ],
    "custom_quests": [
     "created_by",
     "difficulty",
     "id",
     "status",
     "title"
+   ],
+   "custom_titles": [
+    "id"
    ],
    "demographic_attributes": [
     "id"
@@ -66610,6 +66681,17 @@
    ],
    "feedback_responses": [
     "request_id"
+   ],
+   "gamification_themes": [
+    "color_primary",
+    "color_secondary",
+    "created_by",
+    "department_id",
+    "description",
+    "icon",
+    "id",
+    "is_active",
+    "name"
    ],
    "geo_allowed_countries": [
     "id"
@@ -67312,6 +67394,14 @@
     "challenge_id",
     "user_id"
    ],
+   "user_titles": [
+    "earned_at",
+    "expires_at",
+    "id",
+    "is_active",
+    "title_id",
+    "user_id"
+   ],
    "user_two_factor": [
     "is_enabled",
     "user_id"
@@ -67861,6 +67951,7 @@
    ],
    "admin_profile_directory": [
     "src/services/campaignImportService.ts",
+    "src/services/gamificationAppearanceService.ts",
     "src/services/passwordResetService.ts",
     "src/services/rbacService.ts",
     "src/services/shopService.ts"
@@ -69066,9 +69157,7 @@
    "climate_benchmarks",
    "climate_question_answers",
    "cron_job_watch_baseline",
-   "custom_badges",
    "custom_ranks",
-   "custom_titles",
    "department_rankings",
    "department_war_results",
    "dispatch_config",
@@ -69085,7 +69174,6 @@
    "feedback_evaluations",
    "feedback_questions",
    "feedback_results",
-   "gamification_themes",
    "geo_blocking_rules",
    "lightning_quiz_answers",
    "lightning_quiz_questions",
@@ -69110,7 +69198,6 @@
    "user_competency_assessments",
    "user_permission_groups",
    "user_power_ups",
-   "user_titles",
    "ux_feedback",
    "ux_flow_events",
    "webhook_delivery_stats_24h"
@@ -69980,6 +70067,21 @@
     "file": "src/components/admin/AnnouncementPublisher.tsx",
     "field": "expires_at",
     "rules": "type=date"
+   },
+   {
+    "file": "src/components/admin/BadgesETitulosAdmin.tsx",
+    "field": "selo-xp",
+    "rules": "type=number, min=0"
+   },
+   {
+    "file": "src/components/admin/BadgesETitulosAdmin.tsx",
+    "field": "selo-moedas",
+    "rules": "type=number, min=0"
+   },
+   {
+    "file": "src/components/admin/BadgesETitulosAdmin.tsx",
+    "field": "titulo-max",
+    "rules": "max, type=number, min=1, max"
    },
    {
     "file": "src/components/admin/CelebrationManager.tsx",
@@ -71489,6 +71591,16 @@
     "values": "\"resgate\", \"ponto\", \"kudos\", \"trilha_modulo\", \"missao_criar\""
    },
    {
+    "file": "src/services/gamificationAppearanceService.ts",
+    "name": "RARIDADES",
+    "values": "\"common\", \"uncommon\", \"rare\", \"epic\", \"legendary\", \"mythic\""
+   },
+   {
+    "file": "src/services/gamificationAppearanceService.ts",
+    "name": "ORIGENS_DO_TITULO",
+    "values": "\"level\", \"achievement\", \"purchase\", \"manual\", \"event\""
+   },
+   {
     "file": "src/services/lightningQuizService.ts",
     "name": "LightningDifficulty",
     "values": "easy | medium | hard"
@@ -72813,6 +72925,38 @@
    {
     "file": "src/hooks/useFeedback360.ts",
     "msg": "Erro ao excluir ciclo"
+   },
+   {
+    "file": "src/hooks/useGamificationAppearance.ts",
+    "msg": "Não foi possível conceder o título"
+   },
+   {
+    "file": "src/hooks/useGamificationAppearance.ts",
+    "msg": "Não foi possível excluir o selo"
+   },
+   {
+    "file": "src/hooks/useGamificationAppearance.ts",
+    "msg": "Não foi possível excluir o tema"
+   },
+   {
+    "file": "src/hooks/useGamificationAppearance.ts",
+    "msg": "Não foi possível excluir o título"
+   },
+   {
+    "file": "src/hooks/useGamificationAppearance.ts",
+    "msg": "Não foi possível revogar o título"
+   },
+   {
+    "file": "src/hooks/useGamificationAppearance.ts",
+    "msg": "Não foi possível salvar o selo"
+   },
+   {
+    "file": "src/hooks/useGamificationAppearance.ts",
+    "msg": "Não foi possível salvar o tema"
+   },
+   {
+    "file": "src/hooks/useGamificationAppearance.ts",
+    "msg": "Não foi possível salvar o título"
    },
    {
     "file": "src/hooks/useGeoBlocking.ts",
@@ -75841,6 +75985,10 @@
    {
     "file": "src/services/flowService.ts",
     "text": "* Regra de ouro: falha de envio nao pode sumir calada. O `auditService.log`"
+   },
+   {
+    "file": "src/services/gamificationAppearanceService.ts",
+    "text": "20251223013914) e nunca tiveram leitor nem tela: o codigo usava apenas as"
    },
    {
     "file": "src/services/highPotentialService.ts",
@@ -88356,6 +88504,21 @@
     "value": "8000"
    },
    {
+    "file": "src/components/admin/BadgesETitulosAdmin.tsx",
+    "name": "SEM_TEMA",
+    "value": "\"__sem_tema__\""
+   },
+   {
+    "file": "src/components/admin/BadgesETitulosAdmin.tsx",
+    "name": "COR_SELO_PADRAO",
+    "value": "\"#fbbf24\""
+   },
+   {
+    "file": "src/components/admin/BadgesETitulosAdmin.tsx",
+    "name": "COR_TITULO_PADRAO",
+    "value": "\"#fbbf24\""
+   },
+   {
     "file": "src/components/admin/MensagensColaboradores.tsx",
     "name": "LIMITE_TEXTO",
     "value": "4096"
@@ -98252,6 +98415,12 @@
     "body": "if (!pesos || pesos.length !== quantidade) return null; if (pesos.some((peso) => !Number.isFinite(peso) || peso <= 0)) return null; return [...pesos];"
    },
    {
+    "file": "src/hooks/useGamificationAppearance.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: CHAVE });"
+   },
+   {
     "file": "src/hooks/useListenToRankChanges.ts",
     "name": "storeRank",
     "params": "userId: string, rank: number",
@@ -99434,6 +99603,10 @@
    {
     "file": "src/hooks/useFlowFunnel.ts",
     "line": "const desde = new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "src/hooks/useGamificationAppearance.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
    },
    {
     "file": "src/hooks/useHighPotentials.ts",
@@ -103418,6 +103591,30 @@
    {
     "file": "src/test/badgeNaoLidas.test.tsx",
     "name": "nao consulta o banco sem usuario logado"
+   },
+   {
+    "file": "src/test/badgesETitulos.test.ts",
+    "name": "aparencia de jogo (selos, titulos e temas)"
+   },
+   {
+    "file": "src/test/badgesETitulos.test.ts",
+    "name": "le selos e titulos ordenados por ordem de exibicao"
+   },
+   {
+    "file": "src/test/badgesETitulos.test.ts",
+    "name": "grava um selo novo sem id e um existente com id"
+   },
+   {
+    "file": "src/test/badgesETitulos.test.ts",
+    "name": "concede e revoga titulo de uma pessoa"
+   },
+   {
+    "file": "src/test/badgesETitulos.test.ts",
+    "name": "monta o nome do titulo com prefixo e sufixo"
+   },
+   {
+    "file": "src/test/badgesETitulos.test.ts",
+    "name": "busca a lista de pessoas pela RPC de gestao, em ordem alfabetica"
    },
    {
     "file": "src/test/barraAbasRolagemA23.test.tsx",
@@ -143038,6 +143235,10 @@
     "limit": "20000"
    },
    {
+    "file": "src/services/gamificationAppearanceService.ts",
+    "limit": "500"
+   },
+   {
     "file": "src/services/geoBlockingService.ts",
     "limit": "1"
    },
@@ -168572,7 +168773,7 @@
   },
   "src/components/admin/AdminTabsList.tsx": {
    "path": "src/components/admin/AdminTabsList.tsx",
-   "lines": 50,
+   "lines": 51,
    "exports": [
     "function AdminTabsList"
    ]
@@ -168591,6 +168792,41 @@
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
+   ]
+  },
+  "src/components/admin/BadgesETitulosAdmin.tsx": {
+   "path": "src/components/admin/BadgesETitulosAdmin.tsx",
+   "lines": 719,
+   "exports": [
+    "function BadgesETitulosAdmin"
+   ],
+   "html_constraints": [
+    {
+     "field": "selo-xp",
+     "rules": "type=number, min=0"
+    },
+    {
+     "field": "selo-moedas",
+     "rules": "type=number, min=0"
+    },
+    {
+     "field": "titulo-max",
+     "rules": "max, type=number, min=1, max"
+    }
+   ],
+   "params": [
+    {
+     "name": "SEM_TEMA",
+     "value": "\"__sem_tema__\""
+    },
+    {
+     "name": "COR_SELO_PADRAO",
+     "value": "\"#fbbf24\""
+    },
+    {
+     "name": "COR_TITULO_PADRAO",
+     "value": "\"#fbbf24\""
+    }
    ]
   },
   "src/components/admin/CelebrationManager.tsx": {
@@ -177179,6 +177415,38 @@
     "useFuseSearch"
    ]
   },
+  "src/hooks/useGamificationAppearance.ts": {
+   "path": "src/hooks/useGamificationAppearance.ts",
+   "lines": 137,
+   "exports": [
+    "function useGamificationAppearance",
+    "function useMyTitles"
+   ],
+   "errors": [
+    "Não foi possível conceder o título",
+    "Não foi possível excluir o selo",
+    "Não foi possível excluir o tema",
+    "Não foi possível excluir o título",
+    "Não foi possível revogar o título",
+    "Não foi possível salvar o selo",
+    "Não foi possível salvar o tema",
+    "Não foi possível salvar o título"
+   ],
+   "hooks": [
+    "useGamificationAppearance",
+    "useMyTitles"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: CHAVE });"
+    }
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
+   ]
+  },
   "src/hooks/useGeoBlocking.ts": {
    "path": "src/hooks/useGeoBlocking.ts",
    "lines": 93,
@@ -185463,7 +185731,7 @@
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 297,
+   "lines": 300,
    "exports": [
     "function AdminPanel"
    ],
@@ -191299,6 +191567,137 @@
    ],
    "pagination": [
     "20000"
+   ]
+  },
+  "src/services/gamificationAppearanceService.ts": {
+   "path": "src/services/gamificationAppearanceService.ts",
+   "lines": 222,
+   "exports": [
+    "interface GamificationTheme",
+    "interface CustomBadge",
+    "interface CustomTitle",
+    "interface UserTitle",
+    "const RARIDADES",
+    "const ORIGENS_DO_TITULO",
+    "const rotuloRaridade",
+    "const rotuloOrigem",
+    "function tituloCompleto",
+    "type ThemeInput",
+    "type BadgeInput",
+    "type TitleInput",
+    "const gamificationAppearanceService"
+   ],
+   "tables": [
+    {
+     "table": "gamification_themes",
+     "op": "select"
+    },
+    {
+     "table": "custom_badges",
+     "op": "select"
+    },
+    {
+     "table": "custom_titles",
+     "op": "select"
+    },
+    {
+     "table": "gamification_themes",
+     "op": "select,update"
+    },
+    {
+     "table": "gamification_themes",
+     "op": "insert,select"
+    },
+    {
+     "table": "gamification_themes",
+     "op": "delete"
+    },
+    {
+     "table": "custom_badges",
+     "op": "select,update"
+    },
+    {
+     "table": "custom_badges",
+     "op": "insert,select"
+    },
+    {
+     "table": "custom_badges",
+     "op": "delete"
+    },
+    {
+     "table": "custom_titles",
+     "op": "select,update"
+    },
+    {
+     "table": "custom_titles",
+     "op": "insert,select"
+    },
+    {
+     "table": "custom_titles",
+     "op": "delete"
+    },
+    {
+     "table": "user_titles",
+     "op": "select"
+    },
+    {
+     "table": "user_titles",
+     "op": "select"
+    },
+    {
+     "table": "user_titles",
+     "op": "insert"
+    },
+    {
+     "table": "user_titles",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "gamification_themes": [
+     "color_primary",
+     "color_secondary",
+     "created_by",
+     "department_id",
+     "description",
+     "icon",
+     "id",
+     "is_active",
+     "name"
+    ],
+    "custom_badges": [
+     "id"
+    ],
+    "custom_titles": [
+     "id"
+    ],
+    "user_titles": [
+     "earned_at",
+     "expires_at",
+     "id",
+     "is_active",
+     "title_id",
+     "user_id"
+    ]
+   },
+   "rpc": [
+    "admin_profile_directory"
+   ],
+   "enums": [
+    {
+     "name": "RARIDADES",
+     "values": "\"common\", \"uncommon\", \"rare\", \"epic\", \"legendary\", \"mythic\""
+    },
+    {
+     "name": "ORIGENS_DO_TITULO",
+     "values": "\"level\", \"achievement\", \"purchase\", \"manual\", \"event\""
+    }
+   ],
+   "rule_comments": [
+    "20251223013914) e nunca tiveram leitor nem tela: o codigo usava apenas as"
+   ],
+   "pagination": [
+    "500"
    ]
   },
   "src/services/geoBlockingService.ts": {
@@ -198304,6 +198703,19 @@
     "limita o selo no teto do icone",
     "limpa o selo quando nao ha nada pendente",
     "nao consulta o banco sem usuario logado"
+   ]
+  },
+  "src/test/badgesETitulos.test.ts": {
+   "path": "src/test/badgesETitulos.test.ts",
+   "lines": 98,
+   "is_test": true,
+   "tests": [
+    "aparencia de jogo (selos, titulos e temas)",
+    "le selos e titulos ordenados por ordem de exibicao",
+    "grava um selo novo sem id e um existente com id",
+    "concede e revoga titulo de uma pessoa",
+    "monta o nome do titulo com prefixo e sufixo",
+    "busca a lista de pessoas pela RPC de gestao, em ordem alfabetica"
    ]
   },
   "src/test/barraAbasRolagemA23.test.tsx": {
@@ -218146,10 +218558,26 @@
   }
  },
  "git": {
-  "sha": "eac3c2c012793f9dc018fd6b77db5630dbbfe319",
+  "sha": "8a1d5a03946dec4308d5c3bd0836633935a55552",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8a1d5a0",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(gamificacao): metas da semana com progresso calculado no servidor (#1157)",
+    "files": [
+     "src/components/admin/AdminTabsList.tsx",
+     "src/components/admin/BadgesETitulosAdmin.tsx",
+     "src/hooks/useGamificationAppearance.ts",
+     "src/pages/AdminPanel.tsx",
+     "src/services/gamificationAppearanceService.ts",
+     "src/test/adminLazyPorAba129.test.ts",
+     "src/test/badgesETitulos.test.ts",
+     "src/test/barraAbasRolagemA23.test.tsx"
+    ]
+   },
    {
     "sha": "eac3c2c",
     "date": "2026-12-26",
@@ -218551,17 +218979,6 @@
      "src/stories/animations/CSSAnimations.stories.tsx",
      "src/stories/animations/FramerMotion.stories.tsx",
      "src/test/sombrasDoTema.test.ts"
-    ]
-   },
-   {
-    "sha": "f4dd914",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "perf(competencias): painel da equipe passa de 5xN consultas para 5 (#1126)",
-    "files": [
-     "src/components/manager/TeamCompetencyDashboard.tsx",
-     "src/services/competencyService.ts",
-     "src/test/competenciasEmLote.test.ts"
     ]
    }
   ],

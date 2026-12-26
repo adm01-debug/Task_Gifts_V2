@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 735,
+ "total": 736,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 722
+  "unit": 723
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 707
+   "arquivos": 708
   },
   {
    "padrao": "outro",
@@ -782,6 +782,15 @@
     "src/hooks/useBadgeNaoLidas.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/badgesETitulos.test.ts",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "src/services/gamificationAppearanceService.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/test/barraAbasRolagemA23.test.tsx",
@@ -7118,6 +7127,7 @@
   "src/services/externalTaskService.ts": 1,
   "src/services/feedbackService.ts": 3,
   "src/services/flowService.ts": 1,
+  "src/services/gamificationAppearanceService.ts": 1,
   "src/services/goalsService.ts": 1,
   "src/services/highPotentialService.ts": 1,
   "src/services/ipWhitelistService.ts": 1,
@@ -7320,6 +7330,7 @@
    "src/hooks/useFirstTimeIndicator.ts",
    "src/hooks/useFlow.ts",
    "src/hooks/useFlowFunnel.ts",
+   "src/hooks/useGamificationAppearance.ts",
    "src/hooks/useGeoBlocking.ts",
    "src/hooks/useGoalBetFilter.ts",
    "src/hooks/useGoalBetSuggestion.ts",

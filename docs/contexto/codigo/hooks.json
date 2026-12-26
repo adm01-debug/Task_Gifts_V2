@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 187,
+ "total": 188,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -113,11 +113,12 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 40,
+   "usado_por": 41,
    "usado_por_arquivos": [
     "src/components/MobileDrawer.tsx",
     "src/components/ProfileKudosSection.tsx",
     "src/components/admin/AnnouncementPublisher.tsx",
+    "src/components/admin/BadgesETitulosAdmin.tsx",
     "src/components/admin/DevelopmentPlanManager.tsx",
     "src/components/admin/ENPSDashboard.tsx",
     "src/components/admin/FeedbackCycleManager.tsx",
@@ -143,8 +144,7 @@
     "src/components/webhooks/EditWebhookDialog.tsx",
     "src/hooks/useNavigationGuard.ts",
     "src/hooks/useUnsavedChanges.ts",
-    "src/pages/ApiKeysAdmin.tsx",
-    "src/pages/BoardTrailAdminPage.tsx"
+    "src/pages/ApiKeysAdmin.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -1156,7 +1156,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 122,
+   "usado_por": 124,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -1179,6 +1179,7 @@
     "src/components/TrailRecommendations.tsx",
     "src/components/WeeklyChallengeCard.tsx",
     "src/components/WeeklyPerformanceComparison.tsx",
+    "src/components/admin/BadgesETitulosAdmin.tsx",
     "src/components/admin/GoalsManager.tsx",
     "src/components/admin/NotificationTemplatesAdmin.tsx",
     "src/components/admin/OrganizationSettings.tsx",
@@ -1186,8 +1187,7 @@
     "src/components/admin/ninebox/BoxDetailView.tsx",
     "src/components/auth/SegundoFatorGate.tsx",
     "src/components/boss/BossContributorsCard.tsx",
-    "src/components/campaigns/MyCampaignBadgeCard.tsx",
-    "src/components/dashboard/DashboardHeader.tsx"
+    "src/components/campaigns/MyCampaignBadgeCard.tsx"
    ],
    "coberto_por_testes": 6
   },
@@ -2510,6 +2510,30 @@
     "src/pages/QuizAdmin.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useGamificationAppearance.ts",
+   "hooks_exportados": [
+    "useGamificationAppearance",
+    "useMyTitles"
+   ],
+   "linhas": 137,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/BadgesETitulosAdmin.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useGeoBlocking.ts",
