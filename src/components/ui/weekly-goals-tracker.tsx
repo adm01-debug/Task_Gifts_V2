@@ -100,7 +100,7 @@ export function WeeklyGoalsTracker({
            </div>
            <div className="relative h-2.5 bg-black/40 rounded-full overflow-hidden border border-border p-0.5">
              <motion.div 
-               className="h-full bg-gradient-to-r from-primary via-primary to-accent rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)]"
+               className="h-full bg-gradient-to-r from-primary via-primary to-accent rounded-full shadow-glow-primary"
                initial={{ width: 0 }}
                animate={{ width: `${totalProgress}%` }}
                transition={{ duration: 1, type: "spring" }}
