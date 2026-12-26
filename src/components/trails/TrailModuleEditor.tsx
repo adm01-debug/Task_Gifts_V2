@@ -451,7 +451,7 @@ export function TrailModuleEditor({
         open={!!pendingDelete}
         onOpenChange={(next) => !next && setPendingDelete(null)}
         title="Excluir módulo"
-        description={`O módulo "${pendingDelete?.title ?? ""}" e o progresso registrado nele serão removidos permanentemente.`}
+        description={`O módulo "${pendingDelete?.title ?? ""}" e o progresso registrado nele saem da trilha. O administrador pode restaurar em Registros excluídos.`}
         confirmText="Excluir"
         variant="danger"
         onConfirm={async () => {
