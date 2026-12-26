@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1160)",
    "docs(ux): registra o estado de execucao das 200 etapas do plano de navegacao (#1159)",
    "feat(gamificacao): metas da semana com progresso calculado no servidor (#1157)",
    "feat(seguranca): retira a exportação de dados das telas (#1139)",
-   "ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)",
-   "fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)"
+   "ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

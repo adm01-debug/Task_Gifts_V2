@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a154e610c4da267fb0ebf2906f3ccbed456131a0",
+  "commit": "cb5e4297283eada9539a35692429afdf6914d9c2",
   "branch": "main",
-  "data_commit": "2026-12-26T17:03:03-03:00",
+  "data_commit": "2026-12-26T20:06:42-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "cb5e429",
+    "data": "2026-12-26",
+    "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1160)"
+   },
    {
     "sha": "a154e61",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "bb08407",
     "data": "2026-12-26",
     "assunto": "fix(apostas): filtro de mercados volta a rolar em vez de empilhar no celular (#1135)"
-   },
-   {
-    "sha": "136eeaf",
-    "data": "2026-12-26",
-    "assunto": "fix(sino): \"Ler todas\" não fica mais embaixo do botão de fechar no celular (#1134)"
    }
   ],
-  "arquivos_mudados_7d": 622,
+  "arquivos_mudados_7d": 623,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
