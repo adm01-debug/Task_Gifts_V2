@@ -10,6 +10,7 @@ vi.mock("@/services/registrosExcluidosService", () => ({
   registrosExcluidosService: servico,
 }));
 
+import { AccessibilityProvider } from "@/components/accessibility/AccessibilityProvider";
 import RegistrosExcluidos from "@/pages/RegistrosExcluidos";
 
 const linha = {
@@ -29,7 +30,9 @@ function abrir() {
   render(
     <QueryClientProvider client={client}>
       <MemoryRouter>
-        <RegistrosExcluidos />
+        <AccessibilityProvider>
+          <RegistrosExcluidos />
+        </AccessibilityProvider>
       </MemoryRouter>
     </QueryClientProvider>
   );
