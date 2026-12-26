@@ -62,8 +62,13 @@ const AlertDialogContent = React.forwardRef<
       )}
       {...props}
     >
-      {/* AlertDialog: abrir no botao de confirmacao deixaria o Enter repetindo a acao de risco. */}
-      <FocusTrap initialFocus="button:not([disabled]):last-of-type">{children}</FocusTrap>
+      {/* AlertDialog: abrir no botao de confirmacao deixaria o Enter repetindo a acao de risco.
+          O seletor antigo (`button:not([disabled]):last-of-type`) fazia exatamente isso: no rodape
+          o Cancel vem ANTES do Action no DOM (ver ConfirmDialog), entao o `last-of-type` era o botao
+          destrutivo e o dialogo abria com o foco em "Excluir". Agora o alvo e o `data-autofocus` que
+          o AlertDialogCancel carrega — mesma convencao do dialog.tsx. Sem Cancel no rodape, o
+          FocusTrap cai no PRIMEIRO focavel, nunca no ultimo. */}
+      <FocusTrap initialFocus="[data-autofocus]">{children}</FocusTrap>
     </AlertDialogPrimitive.Content>
   </AlertDialogPortal>
 ));
@@ -114,6 +119,10 @@ const AlertDialogCancel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AlertDialogPrimitive.Cancel
     ref={ref}
+    // Alvo do foco inicial do AlertDialogContent: a saida segura, nunca a acao
+    // de risco. Um consumidor que marque outro elemento mais acima no DOM com
+    // `data-autofocus` continua ganhando (querySelector pega o primeiro).
+    data-autofocus
     className={cn(buttonVariants({ variant: "outline" }), "mt-2 sm:mt-0", className)}
     {...props}
   />
