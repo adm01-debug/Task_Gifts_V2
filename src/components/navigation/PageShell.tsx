@@ -196,7 +196,9 @@ export const PageShell = memo(function PageShell({
                       {icon && !compacto && (
                         <div
                           className={cn(
-                            "bg-primary/10 text-primary shadow-glow-primary ring-1 ring-primary/30 backdrop-blur-md",
+                            // Sem brilho: esta caixa aparece em toda tela de
+                            // trabalho e o glow e enfeite (nao indica estado).
+                            "bg-primary/10 text-primary ring-1 ring-primary/30",
                             isMobile ? "hidden" : density === "compact" ? "p-2 rounded-md" : "p-2 rounded-md",
                           )}
                         >
