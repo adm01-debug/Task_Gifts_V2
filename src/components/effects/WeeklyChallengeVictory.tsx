@@ -281,7 +281,7 @@ export function WeeklyChallengeVictory({
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={onClose}
-                className="px-8 py-3 bg-gradient-to-r from-warning/10 to-warning/10 text-warning-strong font-bold rounded-xl shadow-lg shadow-medal-brilho/30 hover:shadow-medal-brilho/50 transition-shadow"
+                className="px-8 py-3 bg-gradient-to-r from-warning/10 to-warning/10 text-warning-strong font-bold rounded-xl shadow-lg shadow-glow-secondary hover:shadow-glow-secondary transition-shadow"
               >
                 Continuar Conquistando! 🚀
               </motion.button>

@@ -94,9 +94,9 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
                  className="relative z-10"
                >
                  {isOnFire ? (
-                   <Flame className={`w-4 h-4 ${currentTier.color} drop-shadow-glow`} />
+                   <Flame className={`w-4 h-4 ${currentTier.color} drop-shadow-lg`} />
                  ) : (
-                   <Zap className={`w-4 h-4 ${currentTier.color} drop-shadow-glow`} />
+                   <Zap className={`w-4 h-4 ${currentTier.color} drop-shadow-lg`} />
                  )}
                </motion.div>
              </AnimatePresence>

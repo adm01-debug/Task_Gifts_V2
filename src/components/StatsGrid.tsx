@@ -427,7 +427,7 @@ export const QuickActions = memo(function QuickActions() {
             className={cn(
               "flex min-h-[44px] items-center gap-2 px-4 py-2.5 rounded-2xl border transition-all duration-300 backdrop-blur-md font-bold text-sm shadow-lg",
               action.primaria
-                ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90 shadow-primary/25"
+                ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90 shadow-glow-primary"
                 : "bg-background text-foreground border-border hover:border-primary/50 hover:bg-primary/5"
             )}
           >

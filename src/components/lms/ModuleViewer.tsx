@@ -373,7 +373,7 @@ function QuizContent({
           Anterior
         </Button>
         <Button
-          className="flex-1 h-12 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-primary/20 rounded-xl"
+          className="flex-1 h-12 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-glow-primary rounded-xl"
           onClick={handleNext}
           disabled={answers[currentQuestion] === undefined}
         >
@@ -520,7 +520,7 @@ function FlashcardsContent({
          {allReviewed ? (
            <Button 
              onClick={() => onComplete()} 
-             className="flex-1 h-12 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-primary/20 rounded-xl gap-2"
+             className="flex-1 h-12 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-glow-primary rounded-xl gap-2"
            >
              <CheckCircle2 className="h-4 w-4" />
              Avaliação concluída
@@ -600,7 +600,7 @@ function ChecklistContent({
        <Button 
          onClick={() => onComplete()} 
          disabled={!allChecked}
-         className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
+         className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-glow-success rounded-xl"
        >
          <CheckCircle2 className="h-5 w-5" />
          Validar checklist
@@ -738,7 +738,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
             <VideoContent videoUrl={module.video_url || ""} />
              <Button 
                onClick={() => handleComplete()} 
-               className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
+               className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-glow-success rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
                Validar visualização
@@ -754,7 +754,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
             </div>
              <Button 
                onClick={() => handleComplete()} 
-               className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
+               className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-glow-success rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
                Confirmar leitura
@@ -924,7 +924,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
            {/* Main Content Area */}
            <div className="lg:col-span-8 space-y-6">
-             <Card className="border-none bg-card/50 shadow-lg shadow-primary/5 ring-1 ring-white/10 overflow-hidden">
+             <Card className="border-none bg-card/50 shadow-lg shadow-glow-primary ring-1 ring-white/10 overflow-hidden">
                <CardContent className="p-0">
                  {/* A chave força a remontagem ao aplicar a retomada,
                      garantindo que os estados iniciais sejam reaplicados. */}

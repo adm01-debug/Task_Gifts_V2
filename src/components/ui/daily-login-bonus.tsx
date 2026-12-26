@@ -57,7 +57,7 @@ export function DailyLoginBonus({
        <CardHeader className="pb-4 bg-muted/60">
          <div className="flex items-center justify-between">
            <div className="flex items-center gap-3">
-             <div className="w-10 h-10 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-sm">
+             <div className="w-10 h-10 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-primary">
                <Calendar className="w-5 h-5 text-primary" />
              </div>
              <div>
@@ -101,7 +101,7 @@ export function DailyLoginBonus({
                      isClaimed && "bg-success/10 border-success/40 text-success",
                      isToday && "bg-primary/20 border-primary ring-2 ring-primary/20 animate-pulse cursor-pointer",
                      isLocked && "bg-muted/60 border-border text-muted-foreground",
-                     reward.isMilestone && !isClaimed && "bg-gradient-to-br from-warning/10 to-warning/10 border-warning/40 shadow-glow-sm"
+                     reward.isMilestone && !isClaimed && "bg-gradient-to-br from-warning/10 to-warning/10 border-warning/40 shadow-glow-primary"
                    )}
                 >
                   {/* Day number */}

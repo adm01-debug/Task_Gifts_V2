@@ -50,7 +50,7 @@ export function ProfileAchievements() {
         <div className="flex items-center justify-between">
           <div className="flex flex-col">
             <h3 className="text-xl font-bold flex items-center gap-2 tracking-tight">
-              <Trophy className="w-6 h-6 text-warning-strong drop-shadow-glow-sm" />
+              <Trophy className="w-6 h-6 text-warning-strong drop-shadow-lg" />
               Conquistas
             </h3>
             <p className="text-xs text-muted-foreground font-medium tracking-wider">As suas conquistas até agora.</p>

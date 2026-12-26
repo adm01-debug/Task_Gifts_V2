@@ -207,7 +207,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                         className={cn(
                           "flex flex-col items-center justify-center gap-1.5 py-3 rounded-2xl transition-all",
                           active 
-                            ? "bg-primary text-primary-foreground shadow-md shadow-primary/25" 
+                            ? "bg-primary text-primary-foreground shadow-md shadow-glow-primary" 
                             : "bg-muted/40 text-foreground active:bg-muted"
                         )}
                       >
