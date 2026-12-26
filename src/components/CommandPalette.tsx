@@ -209,7 +209,12 @@ export function CommandPalette() {
   }, [searchResults]);
 
   return (
-    <CommandDialog open={open} onOpenChange={handleOpenChange}>
+    <CommandDialog
+      label="Comandos e navegacao"
+      description="Digite um comando ou o nome de uma tela. Use as setas para escolher e Enter para abrir."
+      open={open}
+      onOpenChange={handleOpenChange}
+    >
       <CommandInput 
         placeholder="Digite um comando ou busque..." 
         value={searchQuery}
