@@ -183,6 +183,16 @@ serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
+  // O contrato declara `methods: ["POST"]` (_shared/contracts/competency-alerts.ts:25)
+  // e a função só tem caminho de escrita (analisa e grava em `notifications`).
+  // Sem este guarda, GET/PUT/DELETE caíam no parse do corpo e saíam como 422,
+  // dizendo "JSON inválido" para o que na verdade é método errado.
+  if (req.method !== 'POST') {
+    return new Response(JSON.stringify({ error: 'metodo nao permitido' }), {
+      status: 405,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json', Allow: 'POST, OPTIONS' },
+    });
+  }
 
   // Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio
   // grava o evento em rate_limit_logs para o painel do administrador.

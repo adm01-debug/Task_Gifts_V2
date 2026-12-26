@@ -432,15 +432,21 @@ const FIXTURES: Record<string, ContractFixtures> = {
       },
       { nome: "sincronizar colaboradores", payload: { action: "sync_collaborators", project: "promo_gifts" } },
       { nome: "listar grupos do projeto", payload: { action: "list" } },
+      // Corpo legado que a produção aceita: sem `action` o handler assume
+      // `send` (index.ts:391). O contrato tem de aceitar o mesmo, senão aplicar
+      // o schema na porta devolveria 422 aos sistemas Promo que já chamam assim.
+      {
+        nome: "sem action (envio legado assume send)",
+        payload: { audience: "collaborator", collaborators: [{ ref: UUID_A }], text: "oi" },
+      },
     ],
     missing: [
-      { nome: "sem action", payload: { text: "oi" }, field: "action", code: "invalid_type" },
+      { nome: "media sem url", payload: { action: "send", media: { mimetype: "image/png" } }, field: "media.url", code: "invalid_type" },
     ],
     wrongType: [
       { nome: "action fora do enum", payload: { action: "spammar_todos" }, field: "action", code: "invalid_enum_value" },
       { nome: "audience fora do enum", payload: { action: "send", audience: "sms" }, field: "audience", code: "invalid_enum_value" },
       { nome: "text nao-string", payload: { action: "send", text: 42 }, field: "text", code: "invalid_type" },
-      { nome: "media sem url", payload: { action: "send", media: { mimetype: "image/png" } }, field: "media.url", code: "invalid_type" },
       { nome: "collaborators como objeto", payload: { action: "send", collaborators: {} }, field: "collaborators", code: "invalid_type" },
     ],
     empty: [
