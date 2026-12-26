@@ -49,11 +49,6 @@
       "count": 2
     }
   },
-  "src/components/BehavioralBadgesWidget.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "src/components/CelebrationEffect.tsx": {
     "no-restricted-syntax": {
       "count": 12
