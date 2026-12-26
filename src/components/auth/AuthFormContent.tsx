@@ -209,10 +209,10 @@ export function AuthFormContent({
         </motion.div>
       )}
 
-      <Button
+      <Button size="lg"
         type="submit"
         disabled={loading || (view === "login" && isLocked)}
-        className="w-full h-12 text-base"
+         className="w-full text-base"
         variant="default"
       >
         {loading ? (

@@ -309,10 +309,10 @@ function QuizContent({
             : "Você precisa de 70% para passar. Tente novamente!"}
         </p>
         
-         <Button 
+         <Button size="xl" 
            onClick={() => onComplete(score)} 
            disabled={!passed}
-           className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg rounded-xl"
+            className="w-full font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg rounded-xl"
          >
            <CheckCircle2 className="h-5 w-5" />
            {passed ? "Enviar avaliação" : "Repetir avaliação"}
@@ -363,17 +363,17 @@ function QuizContent({
       </RadioGroup>
 
       <div className="flex justify-between pt-8 gap-4">
-        <Button
+        <Button size="lg"
           variant="outline"
-          className="h-12 px-6 font-bold tracking-tight rounded-xl border-2"
+           className="px-6 font-bold tracking-tight rounded-xl border-2"
           onClick={handlePrev}
           disabled={currentQuestion === 0}
         >
           <ChevronLeft className="h-4 w-4 mr-2" />
           Anterior
         </Button>
-        <Button
-          className="flex-1 h-12 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-glow-primary rounded-xl"
+        <Button size="lg"
+           className="flex-1 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-glow-primary rounded-xl"
           onClick={handleNext}
           disabled={answers[currentQuestion] === undefined}
         >
@@ -518,9 +518,9 @@ function FlashcardsContent({
         </Button>
         
          {allReviewed ? (
-           <Button 
+           <Button size="lg" 
              onClick={() => onComplete()} 
-             className="flex-1 h-12 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-glow-primary rounded-xl gap-2"
+              className="flex-1 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-glow-primary rounded-xl gap-2"
            >
              <CheckCircle2 className="h-4 w-4" />
              Avaliação concluída
@@ -597,10 +597,10 @@ function ChecklistContent({
         ))}
       </div>
 
-       <Button 
+       <Button size="xl" 
          onClick={() => onComplete()} 
          disabled={!allChecked}
-         className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-glow-success rounded-xl"
+          className="w-full font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-glow-success rounded-xl"
        >
          <CheckCircle2 className="h-5 w-5" />
          Validar checklist
@@ -736,9 +736,9 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
         return (
           <div className="space-y-4">
             <VideoContent videoUrl={module.video_url || ""} />
-             <Button 
+             <Button size="xl" 
                onClick={() => handleComplete()} 
-               className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-glow-success rounded-xl"
+                className="w-full font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-glow-success rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
                Validar visualização
@@ -752,9 +752,9 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
             <div className="max-h-96 overflow-y-auto p-4 rounded-lg bg-muted/50">
               <TextContent content={content as { text?: string; html?: string }} />
             </div>
-             <Button 
+             <Button size="xl" 
                onClick={() => handleComplete()} 
-               className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-glow-success rounded-xl"
+                className="w-full font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-glow-success rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
                Confirmar leitura
@@ -841,13 +841,13 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
            <TooltipProvider>
            <Tooltip>
              <TooltipTrigger asChild>
-               <Button
+               <Button size="lg"
                  ref={closeButtonRef}
                  variant="ghost"
                  onClick={sair}
                  aria-label="Fechar módulo e voltar à trilha"
                  aria-keyshortcuts="Escape"
-                 className="h-12 gap-2 rounded-full px-3 sm:px-4 hover:bg-destructive/10 hover:text-destructive transition-colors"
+                  className="gap-2 rounded-full px-3 sm:px-4 hover:bg-destructive/10 hover:text-destructive transition-colors"
                >
                  <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                  <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline">
@@ -909,12 +909,12 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
              </p>
              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
                {nextModuleTitle && onNext && (
-                 <Button onClick={onNext} className="h-12 gap-2 font-bold">
+                 <Button size="lg" onClick={onNext} className="gap-2">
                    Próximo: {nextModuleTitle}
                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                  </Button>
                )}
-               <Button variant="outline" onClick={onClose} className="h-12 gap-2 font-bold">
+               <Button size="lg" variant="outline" onClick={onClose} className="gap-2">
                  Voltar à trilha
                </Button>
              </div>

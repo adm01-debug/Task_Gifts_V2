@@ -53,7 +53,7 @@ export default function Goals() {
         <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider mb-8 max-w-xs">
           Você ainda não tem metas. Crie a primeira para acompanhar sua evolução.
         </p>
-        <Button onClick={() => setIsDialogOpen(true)} className="h-12 px-8 rounded-xl font-bold uppercase tracking-wide gap-2">          <Plus className="h-4 w-4" /> Nova meta
+        <Button size="lg" onClick={() => setIsDialogOpen(true)}  className="px-8 rounded-xl font-bold uppercase tracking-wide gap-2">          <Plus className="h-4 w-4" /> Nova meta
         </Button>
       </div>
     ) : (

@@ -32,10 +32,10 @@ export function IconPicker({ value, onChange }: IconPickerProps) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
+        <Button size="xl"
           type="button"
           variant="outline"
-          className="h-16 w-16 text-3xl hover:scale-105 transition-transform"
+           className="w-16 text-3xl hover:scale-105 transition-transform"
         >
           {value || "📚"}
         </Button>

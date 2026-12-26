@@ -18,10 +18,10 @@ export function GoogleOAuthButton({ loading, onClick }: GoogleOAuthButtonProps) 
         </div>
       </div>
 
-      <Button
+      <Button size="lg"
         type="button"
         variant="outline"
-        className="w-full h-12 text-base gap-3"
+         className="w-full text-base gap-3"
         onClick={onClick}
         disabled={loading}
       >
