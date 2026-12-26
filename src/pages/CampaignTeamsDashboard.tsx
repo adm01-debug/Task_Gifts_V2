@@ -37,10 +37,14 @@ import { StatCard } from "@/components/ui/stat-card";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
 
+// Selo do pódio: antes o 1o lugar usava text-warning-strong sobre gradiente de
+// ouro e o 2o usava slate-200/400 (fora da paleta, ilegivel no tema escuro).
+// Agora cada selo usa o par medalha/foreground do tema, com contraste garantido
+// nos dois temas (tokens gold/silver/bronze de tailwind.config.ts).
 const PODIUM = [
-  "bg-gradient-to-br from-medal-ouro to-warning/10 text-warning-strong",
-  "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900",
-  "bg-warning/15 text-warning-strong",
+  "bg-gradient-to-br from-gold to-medal-ouro-forte text-gold-foreground ring-1 ring-gold/60",
+  "bg-gradient-to-br from-silver to-silver/70 text-silver-foreground ring-1 ring-silver/60",
+  "bg-gradient-to-br from-medal-bronze to-medal-bronze-forte text-medal-bronze-texto ring-1 ring-medal-bronze/60",
 ];
 
 const numberFormatter = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
@@ -214,7 +218,7 @@ export default function CampaignTeamsDashboard() {
                         <TableCell>
                           <div
                             className={cn(
-                              "flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold",
+                              "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold tabular-nums",
                               index < 3 ? PODIUM[index] : "bg-muted text-muted-foreground",
                             )}
                           >
