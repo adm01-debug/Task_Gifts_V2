@@ -83,7 +83,7 @@ const StreakCounter = ({ days, isActive }: { days: number; isActive: boolean }) 
     isActive ? 'bg-streak/10 border-streak/30' : 'bg-muted/50 border-border'
   }`}>
     <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-      isActive ? 'bg-streak animate-streak-pulse' : 'bg-muted'
+      isActive ? 'bg-streak animate-pulse' : 'bg-muted'
     }`}>
       <Flame className={`h-5 w-5 ${isActive ? 'text-white' : 'text-muted-foreground'}`} />
     </div>
@@ -124,7 +124,7 @@ const AchievementUnlock = ({ name, description, rarity, xp, coins }: {
   };
 
   return (
-    <Card className="w-80 overflow-hidden animate-level-up">
+    <Card className="w-80 overflow-hidden animate-scale-in">
       <div className={`h-2 bg-gradient-to-r ${rarityColors[rarity]}`} />
       <CardContent className="p-4 text-center">
         <div className={`w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br ${rarityColors[rarity]} flex items-center justify-center`}>
@@ -176,7 +176,7 @@ const LevelUpCard = ({ newLevel, title, perks }: {
   title: string;
   perks: string[];
 }) => (
-  <Card className="w-80 bg-gradient-to-br from-primary/10 to-accent/10 border-primary/30 animate-level-up">
+  <Card className="w-80 bg-gradient-to-br from-primary/10 to-accent/10 border-primary/30 animate-scale-in">
     <CardContent className="p-6 text-center">
       <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-primary flex items-center justify-center">
         <span className="text-3xl font-bold text-white">{newLevel}</span>

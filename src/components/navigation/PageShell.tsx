@@ -196,7 +196,7 @@ export const PageShell = memo(function PageShell({
                       {icon && !compacto && (
                         <div
                           className={cn(
-                            "bg-primary/10 text-primary shadow-glow-sm ring-1 ring-primary/30 backdrop-blur-md",
+                            "bg-primary/10 text-primary shadow-glow-primary ring-1 ring-primary/30 backdrop-blur-md",
                             isMobile ? "hidden" : density === "compact" ? "p-2 rounded-md" : "p-2 rounded-md",
                           )}
                         >

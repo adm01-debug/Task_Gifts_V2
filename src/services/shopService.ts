@@ -282,7 +282,7 @@ export const shopService = {
         color: "bg-warning/10",
         textColor: "text-warning-strong",
         borderColor: "border-warning/40",
-        bgGlow: "shadow-warning/40",
+        bgGlow: "shadow-glow-secondary",
       },
     };
     return configs[rarity];

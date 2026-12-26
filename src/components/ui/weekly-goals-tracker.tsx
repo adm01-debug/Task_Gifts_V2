@@ -59,7 +59,7 @@ export function WeeklyGoalsTracker({
        <CardHeader className="pb-4 bg-muted/60">
          <div className="flex items-center justify-between">
            <div className="flex items-center gap-3">
-             <div className="w-10 h-10 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow-sm">
+             <div className="w-10 h-10 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow-primary">
                <Target className="w-5 h-5 text-warning-strong" />
              </div>
              <div>
@@ -80,7 +80,7 @@ export function WeeklyGoalsTracker({
            <div className="flex items-center justify-between mb-3">
              <div className="flex items-center gap-3">
                <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform">
-                 <Sparkles className="w-6 h-6 text-primary drop-shadow-glow" />
+                 <Sparkles className="w-6 h-6 text-primary drop-shadow-lg" />
                </div>
                <div>
                  <p className="text-caption font-semibold text-primary">Progresso total</p>
@@ -90,7 +90,7 @@ export function WeeklyGoalsTracker({
                </div>
              </div>
              <div className="text-right">
-               <p className="text-3xl font-bold italic tracking-wide text-primary leading-none">{Math.round(totalProgress)}%</p>
+               <p className="text-3xl font-bold tracking-wide text-primary leading-none">{Math.round(totalProgress)}%</p>
                <div className="flex items-center justify-end gap-1 mt-1">
                  <Zap className="w-3 h-3 text-primary" />
                  <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">                   {totalXPReward} / {potentialXP} XP SECURED

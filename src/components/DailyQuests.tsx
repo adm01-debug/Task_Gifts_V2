@@ -96,7 +96,7 @@ const DailyQuestsComponent = () => {
       <div className="p-6 border-b border-border bg-muted/60">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-primary">
               <Target className="w-6 h-6 text-primary" />
             </div>
             <div>

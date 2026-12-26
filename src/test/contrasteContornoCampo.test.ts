@@ -58,7 +58,8 @@ describe("contraste do contorno de campo", () => {
   });
 
   it("o campo com texto dentro usa fundo legível, não o contorno", () => {
-    expect(css).toMatch(/\.input-enhanced\s*\{[^}]*bg-background/);
-    expect(css).not.toMatch(/\.input-enhanced\s*\{[^}]*bg-input/);
+    const campo = readFileSync("src/components/ui/input.tsx", "utf-8");
+    expect(campo).toContain("bg-background");
+    expect(campo).not.toMatch(/border-input[^"\n]*bg-input|bg-input/);
   });
 });
