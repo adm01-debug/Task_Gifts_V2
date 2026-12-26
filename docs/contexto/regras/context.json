@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "76fd6f25621a16eeb2ab6509bf931eb92f4990d9",
+  "sha": "36a33090bc88363072b4d4d2f9b75af2b88c66bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 02:11 UTC",
-  "files_total": 2519,
-  "code_files": 2359,
-  "code_lines": 394782
+  "generated_at": "2026-12-26 02:42 UTC",
+  "files_total": 2522,
+  "code_files": 2362,
+  "code_lines": 395053
  },
  "version": "1.3.2",
- "facts_hash": "714ee4caabbbe29d",
+ "facts_hash": "c41fac94022a5793",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 986,
+   ".ts": 989,
    ".tsx": 894,
    ".sql": 443,
    ".mjs": 28,
@@ -61983,7 +61983,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 843,
+   "lines": 924,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -63458,8 +63458,8 @@
   },
   {
    "module": "src/test",
-   "files": 665,
-   "lines": 79269,
+   "files": 668,
+   "lines": 79459,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63513,6 +63513,7 @@
     "src/test/a11yHumorETabs.test.ts",
     "src/test/acaoDestrutivaConfirma.test.tsx",
     "src/test/acentosAdmin144.test.ts",
+    "src/test/acentosAvisos146.test.ts",
     "src/test/acentosMenu134.test.ts",
     "src/test/acessoNegadoRecuperacao.test.tsx",
     "src/test/achievementsService.test.ts",
@@ -63588,8 +63589,7 @@
     "src/test/bossAlerts.simulation.test.ts",
     "src/test/bossAutoHooks.simulation.test.ts",
     "src/test/bossBattle.simulation.test.ts",
-    "src/test/bossBattlePlanner.simulation.test.ts",
-    "src/test/bossBattleService.test.ts"
+    "src/test/bossBattlePlanner.simulation.test.ts"
    ]
   },
   {
@@ -69128,9 +69128,9 @@
     "file": "src/lib/campaignImport.ts",
     "name": "rowSchema",
     "kind": "object",
-    "body": "{ sellerIdentifier: z.string().trim().min(1, \"Identificador do vendedor vazio\").max(180, \"Identificador muito longo\"), amount: z .number() .refine((n) => Number.isFinite(n), \"Valor invalido\") .refine((n) => n !== 0, \"Valor zerado\") .refine((n) => Math.abs(n) <= 99_999_999, \"Valor fora da faixa permitida\"), referenceDate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/).nullable(), externalReference: z.string().trim().max(180).nullable(), }",
+    "body": "{ sellerIdentifier: z.string().trim().min(1, \"Identificador do vendedor vazio\").max(180, \"Identificador muito longo\"), amount: z .number() .refine((n) => Number.isFinite(n), \"Valor inválido\") .refine((n) => n !== 0, \"Valor zerado\") .refine((n) => Math.abs(n) <= 99_999_999, \"Valor fora da faixa permitida\"), referenceDate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/).nullable(), externalReference: z.string().trim().max(180).nullable(), }",
     "refines": [
-     "Valor invalido",
+     "Valor inválido",
      "Valor zerado",
      "Valor fora da faixa permitida"
     ],
@@ -71910,7 +71910,7 @@
    },
    {
     "file": "src/components/NotificationQuietHoursCard.tsx",
-    "msg": "Nao foi possivel salvar a janela de silencio"
+    "msg": "Não foi possível salvar a janela de silêncio"
    },
    {
     "file": "src/components/OfflineIndicator.tsx",
@@ -71934,7 +71934,7 @@
    },
    {
     "file": "src/components/PushNotificationGlobalToggle.tsx",
-    "msg": "Nao foi possivel salvar a preferencia"
+    "msg": "Não foi possível salvar a preferência"
    },
    {
     "file": "src/components/TrailRecommendations.tsx",
@@ -72958,7 +72958,7 @@
    },
    {
     "file": "src/lib/campaignImport.ts",
-    "msg": "A planilha nao possui abas legiveis."
+    "msg": "A planilha não possui abas legíveis."
    },
    {
     "file": "src/lib/campaignImport.ts",
@@ -72970,7 +72970,7 @@
    },
    {
     "file": "src/lib/campaignImport.ts",
-    "msg": "Nao foi possivel identificar o cabecalho do arquivo."
+    "msg": "Não foi possível identificar o cabeçalho do arquivo."
    },
    {
     "file": "src/lib/luckyWheelBudgetWhatIf.ts",
@@ -73682,7 +73682,7 @@
    },
    {
     "file": "src/services/powerUpService.ts",
-    "msg": "Nao foi possivel ativar o power-up."
+    "msg": "Não foi possível ativar o power-up."
    },
    {
     "file": "src/services/profilesService.ts",
@@ -101256,6 +101256,22 @@
     "name": "não acentuou identificadores nem chaves do banco"
    },
    {
+    "file": "src/test/acentosAvisos146.test.ts",
+    "name": "E146 — acentuação dos avisos, 404 e rodapé"
+   },
+   {
+    "file": "src/test/acentosAvisos146.test.ts",
+    "name": "%s não tem aviso sem acento"
+   },
+   {
+    "file": "src/test/acentosAvisos146.test.ts",
+    "name": "mantém as chaves de texto que vêm do banco em powerUpService"
+   },
+   {
+    "file": "src/test/acentosAvisos146.test.ts",
+    "name": "avisa em português correto quando o colaborador sai sem salvar"
+   },
+   {
     "file": "src/test/acentosMenu134.test.ts",
     "name": "E134 — menu, trilha e abas em português correto"
    },
@@ -107818,6 +107834,22 @@
    {
     "file": "src/test/contrasteContornoCampo.test.ts",
     "name": "o campo com texto dentro usa fundo legível, não o contorno"
+   },
+   {
+    "file": "src/test/contrasteDosTokens.test.ts",
+    "name": "E148 — contraste dos tokens nos dois temas do dia a dia"
+   },
+   {
+    "file": "src/test/contrasteDosTokens.test.ts",
+    "name": "tema ${nome}: lê as superfícies e os tokens"
+   },
+   {
+    "file": "src/test/contrasteDosTokens.test.ts",
+    "name": "tema ${nome}: todo token de texto tem 4,5:1 sobre as quatro superfícies"
+   },
+   {
+    "file": "src/test/contrasteDosTokens.test.ts",
+    "name": "tema ${nome}: todo texto de botão tem 4,5:1 sobre a cor do próprio botão"
    },
    {
     "file": "src/test/contrasteEFrustracaoA6A15.test.tsx",
@@ -123822,6 +123854,22 @@
    {
     "file": "src/test/transicaoUnica.test.ts",
     "name": "com movimento reduzido a rota nao desliza nem desfoca"
+   },
+   {
+    "file": "src/test/travaDeDesenho147.test.ts",
+    "name": "E147 — o lint barra cor crua e tamanho fora da escala"
+   },
+   {
+    "file": "src/test/travaDeDesenho147.test.ts",
+    "name": "declara no-restricted-syntax como erro"
+   },
+   {
+    "file": "src/test/travaDeDesenho147.test.ts",
+    "name": "vale para literal e para template (className dinâmica)"
+   },
+   {
+    "file": "src/test/travaDeDesenho147.test.ts",
+    "name": "não se aplica a arquivos de teste, que montam className de propósito"
    },
    {
     "file": "src/test/trilhaDetalhe99.test.ts",
@@ -163702,7 +163750,7 @@
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 91,
+   "lines": 172,
    "exports": [
     "default tseslint"
    ],
@@ -167052,7 +167100,7 @@
    },
    "errors": [
     "\n            className=",
-    "Nao foi possivel salvar a janela de silencio"
+    "Não foi possível salvar a janela de silêncio"
    ],
    "html_constraints": [
     {
@@ -167257,7 +167305,7 @@
    },
    "errors": [
     "\n            className=",
-    "Nao foi possivel salvar a preferencia"
+    "Não foi possível salvar a preferência"
    ],
    "rule_comments": [
     "outra aba, criando a linha depois que este card carregou — não pode perder nada."
@@ -179986,18 +180034,18 @@
     "function reprocessWithOverrides"
    ],
    "errors": [
-    "A planilha nao possui abas legiveis.",
+    "A planilha não possui abas legíveis.",
     "Coluna de valor nao encontrada (ex.: valor, quantidade, total).",
     "Coluna de vendedor nao encontrada (ex.: email, matricula, vendedor).",
-    "Nao foi possivel identificar o cabecalho do arquivo."
+    "Não foi possível identificar o cabeçalho do arquivo."
    ],
    "zod": [
     {
      "name": "rowSchema",
      "kind": "object",
-     "body": "{ sellerIdentifier: z.string().trim().min(1, \"Identificador do vendedor vazio\").max(180, \"Identificador muito longo\"), amount: z .number() .refine((n) => Number.isFinite(n), \"Valor invalido\") .refine((n) => n !== 0, \"Valor zerado\") .refine((n) => Math.abs(n) <= 99_999_999, \"Valor fora da faixa permitida\"), referenceDate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/).nullable(), externalReference: z.string().trim().max(180).nullable(), }",
+     "body": "{ sellerIdentifier: z.string().trim().min(1, \"Identificador do vendedor vazio\").max(180, \"Identificador muito longo\"), amount: z .number() .refine((n) => Number.isFinite(n), \"Valor inválido\") .refine((n) => n !== 0, \"Valor zerado\") .refine((n) => Math.abs(n) <= 99_999_999, \"Valor fora da faixa permitida\"), referenceDate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/).nullable(), externalReference: z.string().trim().max(180).nullable(), }",
      "refines": [
-      "Valor invalido",
+      "Valor inválido",
       "Valor zerado",
       "Valor fora da faixa permitida"
      ],
@@ -193064,7 +193112,7 @@
     "my_active_power_up"
    ],
    "errors": [
-    "Nao foi possivel ativar o power-up."
+    "Não foi possível ativar o power-up."
    ]
   },
   "src/services/predictionMarketService.ts": {
@@ -196503,6 +196551,17 @@
     "não acentuou identificadores nem chaves do banco"
    ]
   },
+  "src/test/acentosAvisos146.test.ts": {
+   "path": "src/test/acentosAvisos146.test.ts",
+   "lines": 43,
+   "is_test": true,
+   "tests": [
+    "E146 — acentuação dos avisos, 404 e rodapé",
+    "%s não tem aviso sem acento",
+    "mantém as chaves de texto que vêm do banco em powerUpService",
+    "avisa em português correto quando o colaborador sai sem salvar"
+   ]
+  },
   "src/test/acentosMenu134.test.ts": {
    "path": "src/test/acentosMenu134.test.ts",
    "lines": 44,
@@ -199579,6 +199638,17 @@
     "--input atinge 3:1 em todas as superfícies (${tema})",
     "--border segue suave, sem virar contorno pesado em cards",
     "o campo com texto dentro usa fundo legível, não o contorno"
+   ]
+  },
+  "src/test/contrasteDosTokens.test.ts": {
+   "path": "src/test/contrasteDosTokens.test.ts",
+   "lines": 110,
+   "is_test": true,
+   "tests": [
+    "E148 — contraste dos tokens nos dois temas do dia a dia",
+    "tema ${nome}: lê as superfícies e os tokens",
+    "tema ${nome}: todo token de texto tem 4,5:1 sobre as quatro superfícies",
+    "tema ${nome}: todo texto de botão tem 4,5:1 sobre a cor do próprio botão"
    ]
   },
   "src/test/contrasteEFrustracaoA6A15.test.tsx": {
@@ -203301,7 +203371,7 @@
    "lines": 189,
    "is_test": true,
    "errors": [
-    ")).toHaveTextContent(/nao reflete o que/i);\n    expect(screen.getByRole("
+    ")).toHaveTextContent(/não reflete o que/i);\n    expect(screen.getByRole("
    ],
    "rule_comments": [
     "- falha de leitura nao pode aparecer como \"ligado\";",
@@ -207493,6 +207563,17 @@
     "existe um unico arquivo PageTransition no repositorio",
     "o PageShell nao embrulha o conteudo em PageTransition",
     "com movimento reduzido a rota nao desliza nem desfoca"
+   ]
+  },
+  "src/test/travaDeDesenho147.test.ts": {
+   "path": "src/test/travaDeDesenho147.test.ts",
+   "lines": 37,
+   "is_test": true,
+   "tests": [
+    "E147 — o lint barra cor crua e tamanho fora da escala",
+    "declara no-restricted-syntax como erro",
+    "vale para literal e para template (className dinâmica)",
+    "não se aplica a arquivos de teste, que montam className de propósito"
    ]
   },
   "src/test/trilhaDetalhe99.test.ts": {
@@ -216948,10 +217029,53 @@
   }
  },
  "git": {
-  "sha": "76fd6f25621a16eeb2ab6509bf931eb92f4990d9",
+  "sha": "36a33090bc88363072b4d4d2f9b75af2b88c66bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "36a3309",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(testes): mede o contraste dos tokens nos dois temas (E148) (#1116)",
+    "files": [
+     "src/index.css",
+     "src/test/contrasteDosTokens.test.ts"
+    ]
+   },
+   {
+    "sha": "1f2bcf7",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(lint): barra cor crua e tamanho fora da escala (E147) (#1115)",
+    "files": [
+     "eslint-suppressions.json",
+     "eslint.config.js",
+     "src/test/travaDeDesenho147.test.ts"
+    ]
+   },
+   {
+    "sha": "650a2d9",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(avisos): acentua avisos, página não encontrada e rodapé (E146) (#1113)",
+    "files": [
+     "src/components/NotificationQuietHoursCard.tsx",
+     "src/components/PushNotificationGlobalToggle.tsx",
+     "src/components/dashboard/DashboardFooter.tsx",
+     "src/lib/campaignImport.ts",
+     "src/pages/NotFound.tsx",
+     "src/pages/QuestBuilder.tsx",
+     "src/services/powerUpService.ts",
+     "src/test/acentosAvisos146.test.ts",
+     "src/test/campaignImport.simulation.test.ts",
+     "src/test/errorState.test.tsx",
+     "src/test/notFoundUtilA11.test.tsx",
+     "src/test/notificationQuietHoursCard.test.tsx",
+     "src/test/powerUpsService.test.ts",
+     "src/test/questBuilderDescarte.test.tsx"
+    ]
+   },
    {
     "sha": "76fd6f2",
     "date": "2026-12-25",
@@ -217393,45 +217517,6 @@
      "src/pages/Attendance.tsx",
      "src/test/pontoErro121.test.tsx"
     ]
-   },
-   {
-    "sha": "c35a213",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: encerrar o carregamento eterno quando a campanha falha ou nao existe (etapa 120) (#1084)",
-    "files": [
-     "src/hooks/useSalesCampaigns.ts",
-     "src/pages/SalesCampaignDetail.tsx",
-     "src/test/campanhaErro120.test.tsx"
-    ]
-   },
-   {
-    "sha": "74b0a69",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: nao dizer que o giro acabou quando a roleta falha ao carregar (etapa 119) (#1083)",
-    "files": [
-     "src/pages/LuckyWheelPage.tsx",
-     "src/test/roletaErro119.test.tsx"
-    ]
-   },
-   {
-    "sha": "ff7541f",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: pedir confirmação antes de excluir em 8 telas (etapa 118) (#1082)",
-    "files": [
-     "src/components/admin/MensagensColaboradores.tsx",
-     "src/components/goals/GoalCard.tsx",
-     "src/components/security/DevicesPanel.tsx",
-     "src/pages/BoardTrailAdminPage.tsx",
-     "src/pages/LuckyWheelAdmin.tsx",
-     "src/pages/MemoryDeckAdminPage.tsx",
-     "src/pages/SequenceProcedureAdminPage.tsx",
-     "src/pages/WagerQuestionAdminPage.tsx",
-     "src/test/confirmarExclusoes118.test.tsx",
-     "src/test/mensagensColaboradoresZapp.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -217448,15 +217533,19 @@
     3
    ],
    [
-    "src/components/admin/MensagensColaboradores.tsx",
+    "src/index.css",
+    2
+   ],
+   [
+    "src/components/dashboard/DashboardFooter.tsx",
+    2
+   ],
+   [
+    "src/pages/NotFound.tsx",
     2
    ],
    [
     "src/hooks/useMissions.ts",
-    2
-   ],
-   [
-    "src/test/mensagensColaboradoresZapp.test.tsx",
     2
    ],
    [
@@ -217489,10 +217578,6 @@
    ],
    [
     "src/pages/Achievements.tsx",
-    2
-   ],
-   [
-    "src/components/goals/GoalCard.tsx",
     2
    ],
    [

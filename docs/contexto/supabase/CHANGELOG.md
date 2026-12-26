@@ -2,7 +2,7 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
-## 2026-12-26 02:39 UTC
+## 2026-12-26 02:46 UTC
 
 - **edge functions** alterado (11): `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `tarefa-eventos`, `webhook-health-monitor`, `zapp-mensagens`, `zapp-mensagens-canal`
 

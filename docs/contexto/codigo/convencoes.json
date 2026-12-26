@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (668)",
+   "co-localizado (*.test) (671)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(testes): mede o contraste dos tokens nos dois temas (E148) (#1116)",
+   "chore(lint): barra cor crua e tamanho fora da escala (E147) (#1115)",
+   "fix(avisos): acentua avisos, página não encontrada e rodapé (E146) (#1113)",
    "perf(bundle): tirar grafico e PDF do carregamento da primeira tela (#1114)",
-   "fix(ui): abrir dialogo de confirmacao no Cancelar, nao na acao de risco (#1112)",
-   "fix(admin): acentua os textos de missões, competências e pontuação (E144) (#1110)",
-   "fix(design): XP e moedas com separador de milhar (E143) (#1109)",
-   "fix(design): ponto fala em entrada e saída (E142) (#1107)"
+   "fix(ui): abrir dialogo de confirmacao no Cancelar, nao na acao de risco (#1112)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

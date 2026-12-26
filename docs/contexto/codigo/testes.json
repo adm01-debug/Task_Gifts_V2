@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 695,
+ "total": 698,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 683
+  "unit": 686
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 668
+   "arquivos": 671
   },
   {
    "padrao": "outro",
@@ -217,6 +217,13 @@
    "arquivo": "src/test/acentosAdmin144.test.ts",
    "tipo": "unit",
    "linhas": 41,
+   "testa": [],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/test/acentosAvisos146.test.ts",
+   "tipo": "unit",
+   "linhas": 43,
    "testa": [],
    "casos": 5
   },
@@ -1678,6 +1685,13 @@
    "arquivo": "src/test/contrasteContornoCampo.test.ts",
    "tipo": "unit",
    "linhas": 65,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/contrasteDosTokens.test.ts",
+   "tipo": "unit",
+   "linhas": 110,
    "testa": [],
    "casos": 3
   },
@@ -5604,6 +5618,13 @@
    "linhas": 35,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/travaDeDesenho147.test.ts",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/test/trilhaDetalhe99.test.ts",

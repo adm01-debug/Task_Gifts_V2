@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "76fd6f25621a16eeb2ab6509bf931eb92f4990d9",
+  "commit": "36a33090bc88363072b4d4d2f9b75af2b88c66bf",
   "branch": "main",
-  "data_commit": "2026-12-25T22:46:06-03:00",
+  "data_commit": "2026-12-25T23:16:51-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "36a3309",
+    "data": "2026-12-25",
+    "assunto": "feat(testes): mede o contraste dos tokens nos dois temas (E148) (#1116)"
+   },
+   {
+    "sha": "1f2bcf7",
+    "data": "2026-12-25",
+    "assunto": "chore(lint): barra cor crua e tamanho fora da escala (E147) (#1115)"
+   },
+   {
+    "sha": "650a2d9",
+    "data": "2026-12-25",
+    "assunto": "fix(avisos): acentua avisos, página não encontrada e rodapé (E146) (#1113)"
+   },
    {
     "sha": "76fd6f2",
     "data": "2026-12-25",
@@ -116,24 +131,9 @@
     "sha": "fd000ce",
     "data": "2026-12-25",
     "assunto": "fix: telas que escondiam o cabecalho voltam a mostrar o titulo no computador (etapa 126) (#1090)"
-   },
-   {
-    "sha": "3a93cb4",
-    "data": "2026-12-25",
-    "assunto": "fix: mensagens de erro dizem o que fazer em vez de mostrar o erro tecnico (etapa 125) (#1089)"
-   },
-   {
-    "sha": "c33c2a0",
-    "data": "2026-12-25",
-    "assunto": "fix: painéis de gestão e clima mostram erro com tentar novamente em vez de zero (etapa 124) (#1088)"
-   },
-   {
-    "sha": "73acb29",
-    "data": "2026-12-25",
-    "assunto": "fix: jogos mostram erro com tentar novamente em vez de parecer sem novidade (etapa 123) (#1087)"
    }
   ],
-  "arquivos_mudados_7d": 515,
+  "arquivos_mudados_7d": 529,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "pasta": "src/test/unit-legado",
@@ -202,20 +202,16 @@
     "mudancas": 30
    },
    {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 19
-   },
-   {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
     "mudancas": 19
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+    "arquivo": "docs/estado/09-validacao-e-errata.md",
     "mudancas": 18
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 15
+    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -234,7 +230,7 @@
     "mudancas": 14
    },
    {
-    "arquivo": "docs/estado/02-componentes.md",
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 12
    },
    {
@@ -244,6 +240,10 @@
    {
     "arquivo": "tailwind.config.ts",
     "mudancas": 12
+   },
+   {
+    "arquivo": "docs/estado/02-componentes.md",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
@@ -259,6 +259,10 @@
    },
    {
     "arquivo": "src/components/shop/RewardCard.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/index.css",
     "mudancas": 10
    },
    {
@@ -286,10 +290,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/index.css",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 9
    },
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2504,
-  "arquivos_codigo": 1910,
-  "linhas_codigo": 332654,
+  "arquivos_total": 2507,
+  "arquivos_codigo": 1913,
+  "linhas_codigo": 332925,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 695,
+  "testes": 698,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -336,7 +336,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 91
+   "linhas": 172
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 665,
-   "linhas": 79269
+   "arquivos": 668,
+   "linhas": 79459
   },
   "src/types": {
    "arquivos": 2,

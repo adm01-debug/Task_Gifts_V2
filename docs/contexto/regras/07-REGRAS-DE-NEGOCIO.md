@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `76fd6f2562` · branch `main` · 2026-12-26 02:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36a33090bc` · branch `main` · 2026-12-26 02:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1696,9 +1696,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **rowSchema** (`src/lib/campaignImport.ts`, z.object):
   ```ts
-  { sellerIdentifier: z.string().trim().min(1, "Identificador do vendedor vazio").max(180, "Identificador muito longo"), amount: z .number() .refine((n) => Number.isFinite(n), "Valor invalido") .refine((n) => n !== 0, "Valor zerado") .refine((n) => Math.abs(n) <= 99_999_999, "Valor fora da faixa permitida"), referenceDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(), externalReference: z.string().trim().max(180).nullable(), }
+  { sellerIdentifier: z.string().trim().min(1, "Identificador do vendedor vazio").max(180, "Identificador muito longo"), amount: z .number() .refine((n) => Number.isFinite(n), "Valor inválido") .refine((n) => n !== 0, "Valor zerado") .refine((n) => Math.abs(n) <= 99_999_999, "Valor fora da faixa permitida"), referenceDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(), externalReference: z.string().trim().max(180).nullable(), }
   ```
-  - Regras cruzadas (refine): “Valor invalido” · “Valor zerado” · “Valor fora da faixa permitida”
+  - Regras cruzadas (refine): “Valor inválido” · “Valor zerado” · “Valor fora da faixa permitida”
 - **quizQuestionSchema** (`src/lib/trailAuthoring.ts`, z.object):
   ```ts
   { question: nonEmpty(500, "A pergunta"), options: z.array(nonEmpty(300, "A alternativa")).min(2, { message: "Informe pelo menos 2 alternativas", }), correct: z.number().int().min(0), }
@@ -3888,13 +3888,13 @@ _nenhum item encontrado_
 | Não foi possível salvar a preferência | `src/components/InAppNotificationToggle.tsx` |
 | Não foi possível sair agora. Tente de novo. | `src/components/MobileDrawer.tsx` |
 |              className= | `src/components/NotificationQuietHoursCard.tsx` |
-| Nao foi possivel salvar a janela de silencio | `src/components/NotificationQuietHoursCard.tsx` |
+| Não foi possível salvar a janela de silêncio | `src/components/NotificationQuietHoursCard.tsx` |
 |            aria-live= | `src/components/OfflineIndicator.tsx` |
 | A conexão ainda está fora do ar | `src/components/OfflineIndicator.tsx` |
 |  className= | `src/components/PeerRecognition.tsx` |
 | Não foi possível excluir o reconhecimento. | `src/components/ProfileKudosSection.tsx` |
 |              className= | `src/components/PushNotificationGlobalToggle.tsx` |
-| Nao foi possivel salvar a preferencia | `src/components/PushNotificationGlobalToggle.tsx` |
+| Não foi possível salvar a preferência | `src/components/PushNotificationGlobalToggle.tsx` |
 | Resposta inválida do serviço de recomendações. | `src/components/TrailRecommendations.tsx` |
 | useAccessibility must be used within AccessibilityProvider | `src/components/accessibility/AccessibilityProvider.tsx` |
 | Não foi possível copiar a conquista | `src/components/achievements/AchievementGrid.tsx` |
@@ -4215,7 +4215,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6488 testes em 678 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6500 testes em 681 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4519,7 +4519,7 @@ _nenhum item encontrado_
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
 | `src/test/botaoAtualizarA10.test.tsx` | 6 | botao de atualizar (A10) · atualiza e confirma, com o rotulo acessivel · trava o botao enquanto atualiza, sem disparar duas vezes · falha mostra o erro com nova tentativa que refaz a atualizacao … |
-| … +378 linhas — lista completa em `context.json` | | |
+| … +381 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
