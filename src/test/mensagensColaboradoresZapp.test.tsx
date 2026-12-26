@@ -220,7 +220,7 @@ describe("MensagensColaboradores — envio pelo Zapp Web V2", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Editar grupo Comercial" }));
     expect(await screen.findByDisplayValue("Comercial")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: /Salvar alteracoes/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Salvar alterações/ }));
 
     await waitFor(() =>
       expect(espiao.salvarGrupo).toHaveBeenCalledWith(
