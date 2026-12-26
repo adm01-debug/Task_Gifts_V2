@@ -118,8 +118,6 @@ export default function ManagerDashboard() {
   const avgStreak = teamMembers.length > 0 ? Math.round(teamMembers.reduce((acc, m) => acc + m.streak, 0) / totalMembers) : 0;
   const atRiskCount = teamMembers.filter(m => m.riskLevel === "high").length;
   const seo = useSEO();
-  const [exportFormat, setExportFormat] = useState<"csv" | "excel" | "pdf">("csv");
-
 
   const { mutate: giveKudos } = useGiveKudos();
   const { data: kudosBadges = [] } = useKudosBadges();
@@ -237,18 +235,6 @@ export default function ManagerDashboard() {
                           </div>
                         </DialogContent>
                       </Dialog>
-                      <div className="space-y-2">
-                        <Select value={exportFormat} onValueChange={(v) => setExportFormat(v as "csv" | "excel" | "pdf")}>
-                          <SelectTrigger className="w-full" aria-label="Formato do relatório">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="csv">CSV (planilha simples)</SelectItem>
-                            <SelectItem value="excel">Excel</SelectItem>
-                            <SelectItem value="pdf">PDF</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
                     </div>
                   </Card>
                 </div>

@@ -14,7 +14,7 @@ export interface BoardChallengeReportProps {
   trailId: string;
   /** Só habilite para gestores/admins — a RPC também bloqueia no servidor. */
   enabled?: boolean;
-  /** Nome da trilha usado no cabeçalho e no arquivo exportado. */
+  /** Nome da trilha usado no cabeçalho. */
   trailLabel?: string | null;
 }
 
@@ -47,10 +47,6 @@ export function BoardChallengeReport({ trailId, enabled = true }: BoardChallenge
 
   if (!enabled) return null;
 
-  // O CSV reaproveita o mesmo motor da tela: planilha e UI nunca divergem.
-
-  // jsPDF só entra no bundle quando o gestor realmente exporta.
-
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -59,8 +55,6 @@ export function BoardChallengeReport({ trailId, enabled = true }: BoardChallenge
             <BarChart3 className="h-4 w-4 text-primary" aria-hidden />
             Calibração dos desafios
           </CardTitle>
-          <div className="flex shrink-0 gap-1">
-          </div>
         </div>
         <CardDescription>
           Acerto global de {report.overallAccuracy}% em {report.totalAttempts} tentativas ·{" "}

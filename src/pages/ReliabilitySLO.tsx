@@ -76,7 +76,6 @@ export default function ReliabilitySLO() {
     api_total: r.api_total,
   }));
 
-
   return (
     <div className="p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">

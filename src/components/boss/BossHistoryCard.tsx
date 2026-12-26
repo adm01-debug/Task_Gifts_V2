@@ -61,8 +61,6 @@ export function BossHistoryCard({
 
   const totalConcluded = useMemo(() => summarizeBossHistory(battles).concluded, [battles]);
 
-
-
   if (totalConcluded === 0) return null;
 
   const showFilter = !departmentId && options.length > 1;

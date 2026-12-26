@@ -163,7 +163,6 @@ export default function Runbook() {
     [timeline, phaseFilter]
   );
 
-
   if (!rb) {
     return (
       <div className="container mx-auto p-6 max-w-3xl">

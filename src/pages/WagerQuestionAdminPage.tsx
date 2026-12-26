@@ -268,7 +268,6 @@ export default function WagerQuestionAdminPage() {
     }
   };
 
-
   const handleDelete = async (question: AdminWagerQuestion) => {
     setPerguntaAExcluir(null);
     if (question.totalEntries > 0) {

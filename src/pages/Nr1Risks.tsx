@@ -129,8 +129,6 @@ export default function Nr1Risks() {
           <section className="space-y-3">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="text-lg font-semibold">Inventário de riscos psicossociais</h2>
-              <div className="flex gap-2">
-              </div>
             </div>
             <Nr1RiskMatrix
               rows={rows}

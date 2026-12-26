@@ -59,8 +59,6 @@ export function BossDepartmentComparisonCard({
     [battles, range],
   );
 
-
-
   if (result.rows.length < 2) return null;
 
   return (

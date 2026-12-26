@@ -106,7 +106,6 @@ export default function SalesCampaignDetail() {
     setDelta("");
   };
 
-
   return (
     <>
       <PageContainer className="px-4 py-8 pb-24 space-y-6">

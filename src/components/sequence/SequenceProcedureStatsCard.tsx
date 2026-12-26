@@ -53,7 +53,6 @@ export function SequenceProcedureStatsCard({
   className,
 }: SequenceProcedureStatsCardProps) {
   const [days, setDays] = useState<string>("30");
-  const [] = useState(false);
   const { data, isLoading, isError } = useSequenceProcedureStats(procedureId, Number(days));
 
   if (!procedureId) {
@@ -67,8 +66,6 @@ export function SequenceProcedureStatsCard({
   }
 
   const weak = data ? weakestSteps(data.steps) : [];
-
-
 
   return (
     <Card className={className}>

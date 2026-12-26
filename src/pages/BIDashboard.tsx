@@ -36,7 +36,6 @@ const PERIODOS_TREND = {
 } as const;
 
 export default function BIDashboard() {
-  useAuth();
   const [selectedPeriod, setSelectedPeriod] = useState<keyof typeof PERIODOS_TREND>("6m");
   const [isRefreshing, setIsRefreshing] = useState(false);
   
@@ -51,7 +50,6 @@ export default function BIDashboard() {
     await Promise.all([refetchMetrics(), refetchTrends(), refetchDepts()]);
     setIsRefreshing(false);
   };
-
 
   const isLoading = loadingMetrics || loadingTrends || loadingDepts;
 

@@ -139,7 +139,6 @@ export function CampaignTeamSplitTrail({ campaignId }: Props) {
     },
   });
 
-
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>

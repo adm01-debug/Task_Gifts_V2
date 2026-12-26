@@ -36,7 +36,6 @@ export function GoalBetHistoryPanel({
 
   const positive = history.netProfit >= 0;
 
-
   return (
     <section
       className={cn(

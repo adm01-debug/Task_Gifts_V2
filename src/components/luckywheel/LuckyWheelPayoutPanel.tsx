@@ -105,7 +105,6 @@ export function LuckyWheelPayoutPanel() {
   const isLoading = loadingPrizes || loadingSpins;
   const severity = payoutSeverity(report);
 
-
   if (isLoading) {
     return (
       <Card>

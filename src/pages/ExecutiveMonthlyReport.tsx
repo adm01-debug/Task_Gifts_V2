@@ -47,7 +47,6 @@ type Report = {
 const MONTH_NAMES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 const fmtPeriod = (y: number, m: number) => `${MONTH_NAMES[m - 1]}/${y}`;
 const fmtMin = (n: number | null) => (n == null ? "—" : n < 60 ? `${n.toFixed(1)}min` : `${(n / 60).toFixed(1)}h`);
-// CSV-safe: wrap in quotes and escape embedded quotes/newlines per RFC 4180.
 
 export default function ExecutiveMonthlyReport() {
   const qc = useQueryClient();
@@ -183,7 +182,6 @@ export default function ExecutiveMonthlyReport() {
     },
     onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao gerar"),
   });
-
 
   const resolutionRate = selected && selected.incidents_total > 0
     ? Math.round((selected.incidents_resolved / selected.incidents_total) * 100)

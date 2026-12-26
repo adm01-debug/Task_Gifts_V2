@@ -160,7 +160,6 @@ export default function ErrorBudget() {
     api_total: r.api_total,
   }));
 
-
   const anyCritical =
     data && (data.webhooks.status === "critical" || data.external_api.status === "critical" ||
       data.automation?.status === "critical");

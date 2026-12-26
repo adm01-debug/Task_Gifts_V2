@@ -246,7 +246,7 @@ export function parseWagerImportCsv(
 
   bodyLines.forEach((line, index) => {
     const cells = splitLine(line, delimiter);
-    // `sanitizeExportedCell` desfaz o apóstrofo anti-CSV-injection do export.
+    // `sanitizeExportedCell` desfaz o apóstrofo anti-CSV-injection de planilhas antigas.
     const at = (i: number) => (i >= 0 ? normalizeText(sanitizeExportedCell(cells[i] ?? "")) : "");
     const errors: string[] = [];
 

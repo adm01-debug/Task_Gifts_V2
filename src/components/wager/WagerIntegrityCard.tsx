@@ -113,8 +113,7 @@ export function WagerIntegrityCard({
     return map;
   }, [reviews]);
 
-  // Triagem: o filtro afeta apenas a exibição; a exportação segue completa
-  // para que o snapshot auditável nunca dependa da visão do operador.
+  // Triagem: o filtro afeta apenas a exibição.
   const visibleAnomalies = useMemo(() => {
     if (filter === "all") return report.anomalies;
     return report.anomalies.filter((anomaly) => {
@@ -185,7 +184,6 @@ export function WagerIntegrityCard({
       setPendingKey(null);
     }
   }
-
 
   return (
     <Card className={cn("overflow-hidden", className)}>

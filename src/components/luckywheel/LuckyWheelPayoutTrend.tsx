@@ -83,7 +83,6 @@ export function LuckyWheelPayoutTrend() {
     [trend.points],
   );
 
-
   if (isLoading) {
     return (
       <Card>

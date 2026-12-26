@@ -76,7 +76,6 @@ export default function SecurityDigests() {
     total: d.total,
   }));
 
-
   return (
     <div className="p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">

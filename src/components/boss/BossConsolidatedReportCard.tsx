@@ -37,7 +37,7 @@ export interface BossConsolidatedReportCardProps {
 
 /**
  * Relatório único com Hall da fama, tendência, comparativo e metas — todos
- * sob o MESMO conjunto de filtros, exportável em CSV e PDF.
+ * sob o MESMO conjunto de filtros, visto na tela.
  */
 export function BossConsolidatedReportCard({
   battles,
@@ -46,7 +46,6 @@ export function BossConsolidatedReportCard({
   const [department, setDepartment] = useState<string>(ALL);
   const [window, setWindow] = useState<string>("90");
   const [target, setTarget] = useState<string>("60");
-  const [] = useState(false);
   const { data: departments } = useDepartments();
 
   const nameById = useMemo(() => {
@@ -68,8 +67,6 @@ export function BossConsolidatedReportCard({
       ),
     [battles, department, window, target, nameById],
   );
-
-
 
   const { meta, history, goals, comparison } = report;
 
@@ -135,13 +132,12 @@ export function BossConsolidatedReportCard({
             </div>
 
             <div className="space-y-2 text-sm">
-              <p className="font-medium">Seções incluídas</p>
+              <p className="font-medium">Resumo do recorte</p>
               <ul className="space-y-1 text-muted-foreground">
                 <li>1. Resumo do Hall da fama — {history.concluded} batalha(s)</li>
                 <li>2. Tendência mensal — {report.trend.points.length} mês(es)</li>
                 <li>3. Comparativo entre departamentos — {comparison.rows.length} área(s)</li>
                 <li>4. Metas de aproveitamento — meta de {pct(meta.target)}%</li>
-                <li>5. Detalhamento das batalhas concluídas</li>
               </ul>
             </div>
 

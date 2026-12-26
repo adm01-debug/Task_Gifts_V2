@@ -22,9 +22,7 @@ import { ErrorState } from "@/components/ui/error-state";
 
 import { CHART_COLORS } from "@/hooks/useChartColors";
 export default function EngagementReports() {
-  useAuth();
   const [period, setPeriod] = useState("6m");
-  const [exportFormat, setExportFormat] = useState<"csv" | "excel" | "pdf">("csv");
 
   const periodMonths = period === "1m" ? 1 : period === "3m" ? 3 : period === "6m" ? 6 : 12;
   const { data: completionTrend, isLoading: loadingTrend } = useCompletionTrend(periodMonths);
@@ -40,7 +38,6 @@ export default function EngagementReports() {
   const { isError: erroWeekly, refetch: refetchWeekly } = useWeeklyEngagement();
   const { isError: erroTop, refetch: refetchTop } = useTopQuests(5);
   const { isError: erroStruggle, refetch: refetchStruggle } = useStrugglingAreas();
-
 
    const relatorioFalhou = erroMetricas || erroTrend || erroDepts || erroDiff || erroWeekly || erroTop || erroStruggle;
    const recarregarRelatorio = () =>
@@ -61,14 +58,6 @@ export default function EngagementReports() {
                    <SelectItem value="1y">Último ano</SelectItem>
                  </SelectContent>
                </Select>
-               <Select value={exportFormat} onValueChange={(v) => setExportFormat(v as "csv" | "excel" | "pdf")}>
-                <SelectTrigger className="w-32" aria-label="Formato do relatório"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="csv">CSV</SelectItem>
-                  <SelectItem value="excel">Excel</SelectItem>
-                  <SelectItem value="pdf">PDF</SelectItem>
-                </SelectContent>
-              </Select>
              </div>
            </div>
          </div>
