@@ -22,11 +22,14 @@ const RAIZ = join(process.cwd(), "src");
 describe("metas da semana", () => {
   const fontes = arquivosDe(RAIZ).filter((f) => !f.includes("/test/"));
 
-  it("o rastreador de metas semanais tem tela que o usa", () => {
-    const consumidores = fontes.filter((f) =>
-      /from\s+["']@\/components\/ui\/weekly-goals-tracker["']/.test(readFileSync(f, "utf8")),
+  it("o rastreador de metas semanais esta montado numa tela", () => {
+    // Nao basta existir quem importe o rastreador: o envoltorio precisa estar
+    // renderizado em alguma pagina. Era exatamente o que faltava antes.
+    const paginas = fontes.filter((f) => f.includes("/pages/") || f.includes("/dashboard/"));
+    const montado = paginas.some((f) =>
+      readFileSync(f, "utf8").includes("<WeeklyGoalsWidget"),
     );
-    expect(consumidores.length).toBeGreaterThan(0);
+    expect(montado).toBe(true);
   });
 
   it("o progresso vem do servidor, nunca de valor enviado pela tela", () => {
