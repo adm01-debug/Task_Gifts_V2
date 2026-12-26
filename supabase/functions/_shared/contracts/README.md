@@ -36,12 +36,19 @@ Toda falha de validação devolve (ver `../validation.ts`):
 
 No handler: `const parsed = await parseJsonBody(req, Schema, { headers: corsHeaders, requestId }); if (!parsed.ok) return parsed.response;`
 
-**Quem devolve 422 de fato:** as 12 funções que leem corpo ou query (`bodyRequired: true` e as de corpo
-opcional) chamam `parseJsonBody`/`validateQuery`/`validateBody`. `zapp-mensagens` entrou nessa lista: ela
+**Quem devolve 422 de fato:** as 15 funções que leem corpo ou query (`bodyRequired: true` e as de corpo
+opcional) chamam `parseJsonBody`/`validateQuery`/`validateBody`
+(`grep -rl 'parseJsonBody\|validateQuery\|validateBody' supabase/functions/*/index.ts`). `zapp-mensagens` entrou nessa lista: ela
 lia `req.json().catch(() => ({}))` e devolvia `{erro: "<frase>"}` em 400 — agora valida contra
 `ZappMensagensRequestSchema` **depois** da autorização (quem não é administração continua recebendo 403, não
-um 422 que revelaria o contrato). `zapp-mensagens-canal` segue com validação própria no handler (400 com a
-mensagem do campo, o mesmo contrato do repo do Zapp); o contrato aqui documenta a forma do corpo.
+um 422 que revelaria o contrato). `zapp-mensagens-canal` entrou depois, pela mesma porta: JSON quebrado e
+corpo não-objeto saem no envelope 422 (antes eram dois 400 `{error}` avulsos) e o
+`ZappMensagensCanalRequestSchema` é aplicado **depois** de `identifySystem`, pelo mesmo motivo — chave
+errada recebe 401, não o contrato campo a campo. Por isso o `action` do schema é **opcional**: o handler
+assume `send` quando falta (`index.ts:391`) e declará-lo obrigatório teria devolvido 422 aos sistemas Promo
+que já chamam assim. A validação fina de destinatário, texto e mídia segue no handler.
+`competency-alerts` ganhou o guarda de método que o contrato já declarava (`methods: ["POST"]`): GET/PUT/
+DELETE agora recebem 405 em vez de cair no parse do corpo e sair como "JSON inválido" em 422.
 As 5 sem corpo — `admin-alerts`, `churn-prediction`,
 `push-outbox-dispatcher`, `push-public-key`, `verify-ip` — **ignoram o corpo da requisição**: o contrato
 `EmptyBodySchema` documenta isso e é verificado em teste, mas elas não respondem 422 (um corpo estranho

@@ -30,11 +30,18 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.87.1";
 import {
   errorResponse,
+  getCorsHeaders,
   handleCors,
   internalErrorResponse,
   jsonResponse,
   requireEnv,
 } from "./validation.ts";
+import {
+  buildValidationError,
+  validateBody,
+  validationErrorResponse,
+} from "../_shared/validation.ts";
+import { ZappMensagensCanalRequestSchema } from "../_shared/contracts/zapp-mensagens-canal.ts";
 import { timingSafeStringEqual } from "./cron-secret-auth.ts";
 import { resolveInstanceToken } from "./evolution-instance-token.ts";
 import { evoFetch, extractMessageId } from "./evolution-send.ts";
@@ -330,18 +337,34 @@ export function resolveInstance(
 // modulo e um `Deno.serve` no topo abriria porta inexistente na CI.
 if (import.meta.main) Deno.serve(handleRequest);
 
-async function handleRequest(req: Request): Promise<Response> {
+// Exportado para teste (mesmo padrão de `zapp-mensagens/index.ts`, que exporta
+// suas peças): sem isso o envelope 422 desta porta não teria como ser provado.
+export async function handleRequest(req: Request): Promise<Response> {
   const preflight = handleCors(req);
   if (preflight) return preflight;
   if (req.method !== "POST") return errorResponse("metodo nao permitido", 405, req);
 
+  // Formato único de validação (ver `_shared/validation.ts`): JSON quebrado e
+  // corpo que não é objeto saem no MESMO envelope 422 das demais edges
+  // (`{ error, code, message, fields }`), não mais em 400 `{ error }`. O campo
+  // `error` continua com a frase, então quem já lia `error` não quebra.
   let raw: unknown;
   try {
     raw = await req.json();
   } catch {
-    return errorResponse("JSON invalido", 400, req);
+    return validationErrorResponse(
+      buildValidationError({ code: "INVALID_JSON" }),
+      getCorsHeaders(req),
+    );
   }
-  if (typeof raw !== "object" || raw === null) return errorResponse("payload invalido", 400, req);
+  if (typeof raw !== "object" || raw === null) {
+    return validationErrorResponse(
+      buildValidationError({
+        fields: [{ field: "(body)", message: "o corpo precisa ser um objeto JSON", code: "invalid_type" }],
+      }),
+      getCorsHeaders(req),
+    );
+  }
 
   let supabaseUrl: string;
   let serviceKey: string;
@@ -384,6 +407,16 @@ async function handleRequest(req: Request): Promise<Response> {
     console.warn("[external-send-message] chave de sistema recusada (401)");
     return errorResponse("nao autorizado", 401, req);
   }
+
+  // Schema do contrato DEPOIS da identidade, nunca antes: um chamador sem chave
+  // válida recebe 401 e não o 422 que descreveria o contrato campo a campo. O
+  // schema é `.passthrough()`, então campo extra continua passando; o que ele
+  // barra é tipo errado, enum desconhecido e valor vazio — antes isso chegava
+  // ao handler e virava 400 avulso ou, pior, envio com dado inválido.
+  const validado = validateBody(ZappMensagensCanalRequestSchema, raw, {
+    headers: getCorsHeaders(req),
+  });
+  if (!validado.ok) return validado.response;
 
   const payload = raw as SendPayload;
 

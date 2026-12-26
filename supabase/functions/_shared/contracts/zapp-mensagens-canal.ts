@@ -9,13 +9,18 @@ import { defineContract } from "./common.ts";
  */
 export const ZappMensagensCanalRequestSchema = z.object({
   project: z.string().max(40).optional(),
+  // Opcional de propósito: o handler assume `send` quando o campo falta
+  // (`index.ts:391`, `asString(payload.action, 40) ?? "send"`) e o cabeçalho da
+  // porta documenta `action?:` (`index.ts:15`). Declará-lo obrigatório fazia o
+  // contrato recusar o corpo legado que a produção aceita há meses — aplicar
+  // esse schema no handler teria devolvido 422 aos sistemas Promo.
   action: z.enum([
     "send",
     "sync_collaborators",
     "upsert_group",
     "list",
     "upsert_project_key",
-  ]),
+  ]).optional(),
   audience: z.enum(["collaborator", "group", "broadcast"]).optional(),
   // O handler le `payload.text` (index.ts:512, via asString, que recusa vazio e
   // corta em 4096); nunca le `message`. Declarar `message` fazia o contrato
