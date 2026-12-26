@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (680)",
+   "co-localizado (*.test) (681)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): interface sem italico (#1129)",
    "fix(design): sombras sem CSS gerado agora produzem o efeito escrito (#1128)",
    "perf(competencias): painel da equipe passa de 5xN consultas para 5 (#1126)",
    "feat(menu): dar entrada de interface a Minhas missoes e Minhas tarefas (#1125)",
-   "test(storybook): guarda do catalogo visual (autodocs e E150) (#1127)",
-   "docs(design): marca as 150 etapas como concluidas e registra como foi conferido (#1121)"
+   "test(storybook): guarda do catalogo visual (autodocs e E150) (#1127)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
