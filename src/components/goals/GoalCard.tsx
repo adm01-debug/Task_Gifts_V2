@@ -264,17 +264,17 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
 
           <div className="flex gap-3 pt-4 border-t border-border/50">
             {!isCompleted && (
-              <Button 
+              <Button size="lg" 
                 variant="outline" 
-                className="flex-1 h-12 rounded-xl border-success/40 bg-success/10 text-success font-semibold uppercase tracking-wider text-caption hover:bg-success/20 transition-all shadow-lg hover:shadow-glow-success" 
+                 className="flex-1 rounded-xl border-success/40 bg-success/10 text-success font-semibold uppercase tracking-wider text-caption hover:bg-success/20 transition-all shadow-lg hover:shadow-glow-success" 
                 onClick={() => onUpdateGoal({ goalId: goal.id, updates: { status: "completed", progress_percent: 100 } })}
               >
                 <CheckCircle2 className="h-3.5 w-3.5 mr-2" /> Concluir meta
               </Button>
             )}
-            <Button 
+            <Button size="lg" 
               variant="ghost" 
-              className="h-12 px-4 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 font-semibold uppercase tracking-wider text-caption transition-all" 
+               className="px-4 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 font-semibold uppercase tracking-wider text-caption transition-all" 
               onClick={() => setConfirmarCancelamento(true)}
             >
               Excluir meta

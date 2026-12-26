@@ -465,10 +465,10 @@ export default function Shop() {
                 </div>
 
                 <DialogFooter className="flex flex-col sm:flex-row gap-4 pt-4">
-                  <Button
+                  <Button size="xl"
                     variant="ghost"
                     onClick={fecharRecibo}
-                    className="h-14 rounded-2xl font-semibold uppercase text-xs tracking-wider text-muted-foreground hover:text-foreground hover:bg-muted"
+                     className="rounded-2xl font-semibold uppercase text-xs tracking-wider text-muted-foreground hover:text-foreground hover:bg-muted"
                   >
                     Continuar na loja
                   </Button>
@@ -574,11 +574,11 @@ export default function Shop() {
                 >
                   Cancelar
                 </Button>
-                <Button 
+                <Button size="xl" 
                   onClick={confirmPurchase} 
                   disabled={purchaseMutation.isPending || !podeConfirmar}
                   aria-describedby={!podeConfirmar && (semEstoque || saldoInsuficiente || isOffline) ? avisoDoResgateId : undefined}
-                  className="h-14 flex-1 rounded-2xl font-bold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)] disabled:opacity-40 disabled:shadow-none"
+                   className="flex-1 rounded-2xl font-bold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)] disabled:opacity-40 disabled:shadow-none"
                 >
                   {purchaseMutation.isPending ? "Resgatando…" : isOffline ? "Sem conexão" : "Confirmar resgate"}
                 </Button>
