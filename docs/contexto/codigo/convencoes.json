@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(design): marca as 150 etapas como concluidas e registra como foi conferido (#1121)",
    "fix(a11y): cartões de perfil de acesso viram botões de verdade (#1124)",
    "fix(a11y): cartões do 9-Box e de sucessão viram botões de verdade (#1123)",
    "fix(a11y): dar nome acessível ao diálogo da busca global (#1122)",
-   "fix(a11y): botão de fechar de modal e folha entra no ciclo de Tab (#1120)",
-   "fix(mobile): PageShell reserva o espaço da barra inferior fixa (#1119)"
+   "fix(a11y): botão de fechar de modal e folha entra no ciclo de Tab (#1120)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

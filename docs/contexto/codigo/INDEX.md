@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d58a1cedbb7f61b03b65945cb108aa1296d2302` (2026-12-26T00:22:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4489c5c8fe419c671918f88f08a8f945e97f94b5` (2026-12-26T09:22:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16481 nós · 42308 arestas · 1204 comunidades · grafo do commit `3d58a1ce`
+- 16481 nós · 42308 arestas · 1204 comunidades · grafo do commit `4489c5c8`
 - comunidades maiores: lucide-react (358), vitest (306), button.tsx (298), @tanstack/react-query (277), react (244), cn (232), AdminPanel.tsx (189), client.ts (177), App.tsx (137), Mentoria.tsx (136), trackEventos.ts (130), NotificationCenter.tsx (114)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -328,8 +328,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Shop.tsx (14)
 - tailwind.config.ts (12)
 - docs/estado/02-componentes.md (11)
-- docs/estado/03-hooks-services-lib.md (11)
 - src/components/lms/ModuleViewer.tsx (11)
+- docs/estado/03-hooks-services-lib.md (10)
 - package.json (10)
 - src/components/goals/GoalCard.tsx (10)
 - src/components/shop/RewardCard.tsx (10)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `4489c5c` docs(design): marca as 150 etapas como concluidas e registra como foi conferido (#1121)
 - 2026-12-26 `3d58a1c` fix(a11y): cartões de perfil de acesso viram botões de verdade (#1124)
 - 2026-12-26 `ebe7dbc` fix(a11y): cartões do 9-Box e de sucessão viram botões de verdade (#1123)
 - 2026-12-26 `47cfe0a` fix(a11y): dar nome acessível ao diálogo da busca global (#1122)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `76fd6f2` perf(bundle): tirar grafico e PDF do carregamento da primeira tela (#1114)
 - 2026-12-25 `08de7fb` fix(ui): abrir dialogo de confirmacao no Cancelar, nao na acao de risco (#1112)
 - 2026-12-25 `b2b777e` fix(admin): acentua os textos de missões, competências e pontuação (E144) (#1110)
-- 2026-12-25 `7fe8827` fix(design): XP e moedas com separador de milhar (E143) (#1109)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

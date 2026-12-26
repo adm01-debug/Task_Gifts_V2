@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d58a1cedbb7f61b03b65945cb108aa1296d2302",
+  "commit": "4489c5c8fe419c671918f88f08a8f945e97f94b5",
   "branch": "main",
-  "data_commit": "2026-12-26T00:22:40-03:00",
+  "data_commit": "2026-12-26T09:22:52-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4489c5c",
+    "data": "2026-12-26",
+    "assunto": "docs(design): marca as 150 etapas como concluidas e registra como foi conferido (#1121)"
+   },
    {
     "sha": "3d58a1c",
     "data": "2026-12-26",
@@ -126,11 +131,6 @@
     "sha": "bddbc82",
     "data": "2026-12-25",
     "assunto": "fix: tela de ligas em portugues, sem ingles militar (#1099)"
-   },
-   {
-    "sha": "33d67a1",
-    "data": "2026-12-25",
-    "assunto": "fix: cartoes da tela inicial passam para portugues sem jargao de guerra (#1098)"
    }
   ],
   "arquivos_mudados_7d": 549,
@@ -238,12 +238,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lms/ModuleViewer.tsx",
-    "mudancas": 11
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 10
    },
    {
     "arquivo": "package.json",
@@ -259,10 +259,6 @@
    },
    {
     "arquivo": "src/index.css",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
    },
    {
@@ -287,6 +283,10 @@
    },
    {
     "arquivo": "src/components/profile/ProfileAchievements.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
    {

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3d58a1cedbb7f61b03b65945cb108aa1296d2302",
+  "sha": "4489c5c8fe419c671918f88f08a8f945e97f94b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 03:56 UTC",
+  "generated_at": "2026-12-26 13:13 UTC",
   "files_total": 2526,
   "code_files": 2366,
   "code_lines": 395586
@@ -217238,10 +217238,19 @@
   }
  },
  "git": {
-  "sha": "3d58a1cedbb7f61b03b65945cb108aa1296d2302",
+  "sha": "4489c5c8fe419c671918f88f08a8f945e97f94b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4489c5c",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "docs(design): marca as 150 etapas como concluidas e registra como foi conferido (#1121)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "3d58a1c",
     "date": "2026-12-26",
@@ -217659,17 +217668,6 @@
      "src/test/nomesIcones130.test.tsx",
      "src/test/rotulosFormularios131.test.tsx"
     ]
-   },
-   {
-    "sha": "dbbe691",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: titulo de cartao no nivel 2 e titulo de aviso sem nivel de titulo (etapa 129) (#1093)",
-    "files": [
-     "src/components/ui/alert.tsx",
-     "src/components/ui/card.tsx",
-     "src/test/titulosSemanticos129.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -217730,6 +217728,10 @@
     2
    ],
    [
+    "docs/auditoria-design/PLANO-150.md",
+    1
+   ],
+   [
     "src/components/admin/PermissionsManager.tsx",
     1
    ],
@@ -217747,10 +217749,6 @@
    ],
    [
     "src/components/succession/PositionsList.tsx",
-    1
-   ],
-   [
-    "src/test/cartoesClicaveisComTeclado.test.tsx",
     1
    ]
   ]
