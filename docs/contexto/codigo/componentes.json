@@ -4537,7 +4537,7 @@
     "NotificationItemProps"
    ],
    "export_default": null,
-   "linhas": 526,
+   "linhas": 528,
    "dominio": "components",
    "hooks_locais": [
     "useClearAllNotifications",

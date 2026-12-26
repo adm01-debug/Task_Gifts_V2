@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "901d73ee5e9a26cc0d08c9321d03abdfe83d50c8",
+  "sha": "136eeaf055cd06e1683cbba349c3de019896be4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 15:36 UTC",
+  "generated_at": "2026-12-26 15:45 UTC",
   "files_total": 2536,
   "code_files": 2376,
-  "code_lines": 396043
+  "code_lines": 396045
  },
  "version": "1.3.2",
- "facts_hash": "d72bb903700b2883",
+ "facts_hash": "30f1922d1b552789",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62266,7 +62266,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90946,
+   "lines": 90948,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -167352,7 +167352,7 @@
   },
   "src/components/NotificationCenter.tsx": {
    "path": "src/components/NotificationCenter.tsx",
-   "lines": 526,
+   "lines": 528,
    "exports": [
     "interface NotificationItemProps",
     "const NotificationItem",
@@ -217541,10 +217541,19 @@
   }
  },
  "git": {
-  "sha": "901d73ee5e9a26cc0d08c9321d03abdfe83d50c8",
+  "sha": "136eeaf055cd06e1683cbba349c3de019896be4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "136eeaf",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(sino): \"Ler todas\" não fica mais embaixo do botão de fechar no celular (#1134)",
+    "files": [
+     "src/components/NotificationCenter.tsx"
+    ]
+   },
    {
     "sha": "901d73e",
     "date": "2026-12-26",
@@ -217970,30 +217979,6 @@
      "src/pages/Achievements.tsx",
      "src/test/conquistasTexto140.test.ts"
     ]
-   },
-   {
-    "sha": "007d894",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(contratos): 422 unico chega ao front e aceita payload real (#1105)",
-    "files": [
-     "src/lib/edgeErrors.ts",
-     "src/lib/erroDeMutation.ts",
-     "src/lib/requestId.ts",
-     "src/test/edgeErrors.simulation.test.ts",
-     "supabase/functions/_shared/contracts/README.md",
-     "supabase/functions/_shared/contracts/_fixtures/index.ts",
-     "supabase/functions/_shared/contracts/detect-new-device.ts",
-     "supabase/functions/_shared/contracts/webhook-dispatcher.ts",
-     "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
-     "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
-     "supabase/functions/_shared/contracts/zapp-mensagens.ts",
-     "supabase/functions/_shared/sentry.ts",
-     "supabase/functions/tarefa-eventos/index.ts",
-     "supabase/functions/tarefa-eventos/index_test.ts",
-     "supabase/functions/webhook-ping/index.ts",
-     "supabase/functions/zapp-mensagens/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -218024,6 +218009,10 @@
    [
     "src/pages/Leagues.tsx",
     3
+   ],
+   [
+    "src/components/NotificationCenter.tsx",
+    2
    ],
    [
     "src/index.css",
@@ -218071,10 +218060,6 @@
    ],
    [
     "src/components/sidebar/SidebarUserStats.tsx",
-    2
-   ],
-   [
-    "src/components/ui/power-ups.tsx",
     2
    ]
   ]

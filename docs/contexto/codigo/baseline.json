@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "901d73ee5e9a26cc0d08c9321d03abdfe83d50c8",
+  "commit": "136eeaf055cd06e1683cbba349c3de019896be4d",
   "branch": "main",
-  "data_commit": "2026-12-26T12:26:23-03:00",
+  "data_commit": "2026-12-26T12:35:10-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "136eeaf",
+    "data": "2026-12-26",
+    "assunto": "fix(sino): \"Ler todas\" não fica mais embaixo do botão de fechar no celular (#1134)"
+   },
    {
     "sha": "901d73e",
     "data": "2026-12-26",
@@ -126,11 +131,6 @@
     "sha": "b2b777e",
     "data": "2026-12-25",
     "assunto": "fix(admin): acentua os textos de missões, competências e pontuação (E144) (#1110)"
-   },
-   {
-    "sha": "7fe8827",
-    "data": "2026-12-25",
-    "assunto": "fix(design): XP e moedas com separador de milhar (E143) (#1109)"
    }
   ],
   "arquivos_mudados_7d": 575,
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2521,
   "arquivos_codigo": 1927,
-  "linhas_codigo": 333915,
+  "linhas_codigo": 333917,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90946
+   "linhas": 90948
   },
   "src/constants": {
    "arquivos": 1,

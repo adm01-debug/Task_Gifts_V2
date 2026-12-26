@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `901d73ee5e9a26cc0d08c9321d03abdfe83d50c8` (2026-12-26T12:26:23-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `136eeaf055cd06e1683cbba349c3de019896be4d` (2026-12-26T12:35:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2521 |
 | arquivos_codigo | 1927 |
-| linhas_codigo | 333915 |
+| linhas_codigo | 333917 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16517 nós · 42366 arestas · 1194 comunidades · grafo do commit `901d73ee`
+- 16517 nós · 42366 arestas · 1194 comunidades · grafo do commit `136eeaf0`
 - comunidades maiores: Button (348), vitest (341), cn (298), card.tsx (281), @tanstack/react-query (267), react (241), select.tsx (235), lucide-react (219), client.ts (169), react-router-dom (138), date-fns (133), mobile/index.ts (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `136eeaf` fix(sino): "Ler todas" não fica mais embaixo do botão de fechar no celular (#1134)
 - 2026-12-26 `901d73e` fix(design): palavra longa quebra linha em baralho, trilha e chefao (#1133)
 - 2026-12-26 `22331b2` chore(fundação): uma escala de animação e fim das classes CSS sem uso (#1132)
 - 2026-12-26 `862aa9c` fix(design): altura de botao vem do size, nao do className (#1131)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `ebe7dbc` fix(a11y): cartões do 9-Box e de sucessão viram botões de verdade (#1123)
 - 2026-12-26 `47cfe0a` fix(a11y): dar nome acessível ao diálogo da busca global (#1122)
 - 2026-12-25 `c5e2c45` fix(a11y): botão de fechar de modal e folha entra no ciclo de Tab (#1120)
-- 2026-12-25 `24443d9` fix(mobile): PageShell reserva o espaço da barra inferior fixa (#1119)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
