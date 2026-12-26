@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ebe7dbcae8` · branch `main` · 2026-12-26 03:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d58a1cedb` · branch `main` · 2026-12-26 03:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4215,7 +4215,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6529 testes em 686 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6532 testes em 687 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4519,7 +4519,7 @@ _nenhum item encontrado_
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/auditoriaLinhas109.test.ts` | 6 | Tabela de auditoria cabe na primeira tela (E109) · a data não quebra em duas linhas · nome longo é cortado em 180 px e mantém o nome inteiro no title · as linhas ficam compactas e a área útil cresceu … |
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
-| … +386 linhas — lista completa em `context.json` | | |
+| … +387 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4614,6 +4614,7 @@ _nenhum item encontrado_
 | sem permissão para ela, a tela cai na lista simples de profiles. | `src/components/admin/MensagensColaboradores.tsx` |
 | Limiar WCAG AA num só lugar: o helper de utils é a fonte da regra. | `src/components/admin/OrganizationSettings.tsx` |
 | Toggle permission | `src/components/admin/RolePermissionsManager.tsx` |
+| aparece depois da escolha, quem usa so teclado nao abria permissao | `src/components/admin/RolePermissionsManager.tsx` |
 | Quem tem a sessao aberta num aparelho alheio nao pode desligar | `src/components/auth/TwoFactorSetup.tsx` |
 | e direciona o comportamento (entregar no prazo vale mais que entregar). | `src/components/boss/BossDamageSourcesCard.tsx` |
 | * Visível apenas para gestores e administradores — a leitura consolidada de | `src/components/boss/BossExecutiveSummaryCard.tsx` |
@@ -4885,5 +4886,4 @@ _nenhum item encontrado_
 | * Nunca lanca: telemetria com erro nao pode quebrar a navegacao. | `src/lib/trackEventos.ts` |
 | * Limite de memoria para o caso de o destino falhar ou nao existir. */ | `src/lib/trackEventos.ts` |
 | navegador. O .env.example traz "true" apenas como documentacao da flag; os | `src/lib/trackEventos.ts` |
-| Um destino quebrado nao pode derrubar a navegacao nem os outros. | `src/lib/trackEventos.ts` |
-| … +345 linhas — lista completa em `context.json` | |
+| … +346 linhas — lista completa em `context.json` | |

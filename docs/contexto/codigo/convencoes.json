@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (675)",
+   "co-localizado (*.test) (676)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): cartões de perfil de acesso viram botões de verdade (#1124)",
    "fix(a11y): cartões do 9-Box e de sucessão viram botões de verdade (#1123)",
    "fix(a11y): dar nome acessível ao diálogo da busca global (#1122)",
    "fix(a11y): botão de fechar de modal e folha entra no ciclo de Tab (#1120)",
-   "fix(mobile): PageShell reserva o espaço da barra inferior fixa (#1119)",
-   "chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1118)"
+   "fix(mobile): PageShell reserva o espaço da barra inferior fixa (#1119)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

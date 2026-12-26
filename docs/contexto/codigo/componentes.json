@@ -882,7 +882,7 @@
     "PermissionsManager"
    ],
    "export_default": null,
-   "linhas": 153,
+   "linhas": 162,
    "dominio": "components/admin",
    "hooks_locais": [
     "usePermissions"
@@ -960,7 +960,7 @@
     "RolePermissionsManager"
    ],
    "export_default": null,
-   "linhas": 435,
+   "linhas": 447,
    "dominio": "components/admin",
    "hooks_locais": [
     "usePermissions"

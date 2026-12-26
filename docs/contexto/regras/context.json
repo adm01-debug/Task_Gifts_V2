@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ebe7dbcae8cd228b9166e9f783df725f8ebfe862",
+  "sha": "3d58a1cedbb7f61b03b65945cb108aa1296d2302",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 03:43 UTC",
-  "files_total": 2525,
-  "code_files": 2365,
-  "code_lines": 395469
+  "generated_at": "2026-12-26 03:56 UTC",
+  "files_total": 2526,
+  "code_files": 2366,
+  "code_lines": 395586
  },
  "version": "1.3.2",
- "facts_hash": "8129fb6188d8ea6c",
+ "facts_hash": "069078e1ada5e121",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 990,
-   ".tsx": 896,
+   ".tsx": 897,
    ".sql": 443,
    ".mjs": 28,
    ".py": 5,
@@ -62266,7 +62266,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90909,
+   "lines": 90930,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -63454,8 +63454,8 @@
   },
   {
    "module": "src/test",
-   "files": 672,
-   "lines": 79891,
+   "files": 673,
+   "lines": 79987,
    "tables": [
     "enps_responses",
     "kudos",
@@ -74410,6 +74410,10 @@
    {
     "file": "src/components/admin/RolePermissionsManager.tsx",
     "text": "Toggle permission"
+   },
+   {
+    "file": "src/components/admin/RolePermissionsManager.tsx",
+    "text": "aparece depois da escolha, quem usa so teclado nao abria permissao"
    },
    {
     "file": "src/components/auth/TwoFactorSetup.tsx",
@@ -117101,6 +117105,18 @@
    {
     "file": "src/test/perfilAtividadeUsuario.test.tsx",
     "name": "administrador abre a auditoria já filtrada pelo usuário; demais não veem o atalho"
+   },
+   {
+    "file": "src/test/perfilDeAcessoComTeclado.test.tsx",
+    "name": "cada perfil é um botão com estado de pressionado"
+   },
+   {
+    "file": "src/test/perfilDeAcessoComTeclado.test.tsx",
+    "name": "Enter escolhe o perfil e o estado muda de verdade"
+   },
+   {
+    "file": "src/test/perfilDeAcessoComTeclado.test.tsx",
+    "name": "o anel colorido deixou de ser o único sinal da escolha"
    },
    {
     "file": "src/test/perfilEmPortugues141.test.ts",
@@ -168539,7 +168555,7 @@
   },
   "src/components/admin/PermissionsManager.tsx": {
    "path": "src/components/admin/PermissionsManager.tsx",
-   "lines": 153,
+   "lines": 162,
    "exports": [
     "const PermissionsManager"
    ]
@@ -168582,7 +168598,7 @@
   },
   "src/components/admin/RolePermissionsManager.tsx": {
    "path": "src/components/admin/RolePermissionsManager.tsx",
-   "lines": 435,
+   "lines": 447,
    "exports": [
     "function RolePermissionsManager"
    ],
@@ -168591,7 +168607,8 @@
     "Erro ao salvar permissões. Nada foi alterado."
    ],
    "rule_comments": [
-    "Toggle permission"
+    "Toggle permission",
+    "aparece depois da escolha, quem usa so teclado nao abria permissao"
    ]
   },
   "src/components/admin/SurveyCreator.tsx": {
@@ -204194,6 +204211,19 @@
     "administrador abre a auditoria já filtrada pelo usuário; demais não veem o atalho"
    ]
   },
+  "src/test/perfilDeAcessoComTeclado.test.tsx": {
+   "path": "src/test/perfilDeAcessoComTeclado.test.tsx",
+   "lines": 96,
+   "is_test": true,
+   "rule_comments": [
+    "teclado não conseguia abrir nem revisar permissão nenhuma;"
+   ],
+   "tests": [
+    "cada perfil é um botão com estado de pressionado",
+    "Enter escolhe o perfil e o estado muda de verdade",
+    "o anel colorido deixou de ser o único sinal da escolha"
+   ]
+  },
   "src/test/perfilEmPortugues141.test.ts": {
    "path": "src/test/perfilEmPortugues141.test.ts",
    "lines": 56,
@@ -217208,10 +217238,21 @@
   }
  },
  "git": {
-  "sha": "ebe7dbcae8cd228b9166e9f783df725f8ebfe862",
+  "sha": "3d58a1cedbb7f61b03b65945cb108aa1296d2302",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3d58a1c",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): cartões de perfil de acesso viram botões de verdade (#1124)",
+    "files": [
+     "src/components/admin/PermissionsManager.tsx",
+     "src/components/admin/RolePermissionsManager.tsx",
+     "src/test/perfilDeAcessoComTeclado.test.tsx"
+    ]
+   },
    {
     "sha": "ebe7dbc",
     "date": "2026-12-26",
@@ -217629,40 +217670,11 @@
      "src/components/ui/card.tsx",
      "src/test/titulosSemanticos129.test.tsx"
     ]
-   },
-   {
-    "sha": "18b29e1",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: a tela inicial se chama Início no menu, na trilha e nos botoes de voltar (etapa 128) (#1092)",
-    "files": [
-     "src/components/IpAccessGuard.tsx",
-     "src/components/dashboard/DashboardHeader.tsx",
-     "src/components/onboarding/tours/dashboardTour.ts",
-     "src/components/rbac/ProtectedRoute.tsx",
-     "src/components/ui/button.tsx",
-     "src/hooks/useSEO.ts",
-     "src/lib/routes.ts",
-     "src/pages/Index.tsx",
-     "src/pages/NotFound.tsx",
-     "src/test/acessoNegadoRecuperacao.test.tsx",
-     "src/test/botaoFeedbackNeutro.test.tsx",
-     "src/test/i18nMenu165.test.tsx",
-     "src/test/navegacaoAtiva.test.ts",
-     "src/test/nomeInicio128.test.ts",
-     "src/test/notFoundVoltaSegura.test.tsx",
-     "src/test/pagina404Recuperacao.test.tsx",
-     "src/test/telasDiarias177.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/components/dashboard/DashboardFooter.tsx",
-    2
-   ],
-   [
-    "src/pages/NotFound.tsx",
     2
    ],
    [
@@ -217698,14 +217710,6 @@
     2
    ],
    [
-    "src/components/dashboard/DashboardHeader.tsx",
-    2
-   ],
-   [
-    "src/lib/routes.ts",
-    2
-   ],
-   [
     "src/components/ActivityComments.tsx",
     2
    ],
@@ -217724,6 +217728,18 @@
    [
     "src/components/PulseSurveyWidget.tsx",
     2
+   ],
+   [
+    "src/components/admin/PermissionsManager.tsx",
+    1
+   ],
+   [
+    "src/components/admin/RolePermissionsManager.tsx",
+    1
+   ],
+   [
+    "src/test/perfilDeAcessoComTeclado.test.tsx",
+    1
    ],
    [
     "src/components/admin/NineBoxMatrix.tsx",
