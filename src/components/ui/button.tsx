@@ -24,7 +24,7 @@ const buttonVariants = cva(
         hero: "bg-gradient-to-r from-primary via-accent to-secondary text-white hover:opacity-90 shadow-lg hover:shadow-glow-primary",
         glass: "backdrop-blur-xl bg-card/40 text-foreground border border-border/60 hover:bg-card/60 hover:border-primary/40",
         glow: "bg-primary/10 text-primary border-2 border-primary/30 hover:bg-primary/20 hover:border-primary/50 hover:shadow-glow-primary",
-        premium: "bg-gradient-to-r from-gold via-warning to-gold text-gold-foreground font-bold hover:shadow-glow-primary transform hover:scale-[1.02]",
+        premium: "bg-gradient-to-r from-gold via-warning to-gold text-gold-foreground font-semibold hover:shadow-glow-primary",
         subtle: "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground",
       },
       size: {
