@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (682)",
+   "co-localizado (*.test) (683)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): altura de botao vem do size, nao do className (#1131)",
    "fix(design): card e botao base mais calmos (#1130)",
    "fix(design): interface sem italico (#1129)",
    "fix(design): sombras sem CSS gerado agora produzem o efeito escrito (#1128)",
-   "perf(competencias): painel da equipe passa de 5xN consultas para 5 (#1126)",
-   "feat(menu): dar entrada de interface a Minhas missoes e Minhas tarefas (#1125)"
+   "perf(competencias): painel da equipe passa de 5xN consultas para 5 (#1126)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

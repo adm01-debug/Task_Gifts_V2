@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "408b987238e508c57aba5a4640fb4969cb950825",
+  "commit": "862aa9c3417cf5cbb6f2ae12cc91f2fcd9bb8ef9",
   "branch": "main",
-  "data_commit": "2026-12-26T11:20:38-03:00",
+  "data_commit": "2026-12-26T11:54:30-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "862aa9c",
+    "data": "2026-12-26",
+    "assunto": "fix(design): altura de botao vem do size, nao do className (#1131)"
+   },
    {
     "sha": "408b987",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "9f5a520",
     "data": "2026-12-25",
     "assunto": "fix(contratos): canal do Zapp responde 422 unico e valida o corpo (#1108)"
-   },
-   {
-    "sha": "115adc4",
-    "data": "2026-12-25",
-    "assunto": "fix(design): perfil e atividades com nomes comuns (E141) (#1106)"
    }
   ],
-  "arquivos_mudados_7d": 565,
+  "arquivos_mudados_7d": 568,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -210,11 +210,11 @@
     "mudancas": 18
    },
    {
-    "arquivo": "src/pages/Leagues.tsx",
-    "mudancas": 16
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 17
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
+    "arquivo": "src/pages/Leagues.tsx",
     "mudancas": 16
    },
    {
@@ -222,15 +222,27 @@
     "mudancas": 15
    },
    {
+    "arquivo": "src/pages/Goals.tsx",
+    "mudancas": 15
+   },
+   {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 14
+    "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "mudancas": 13
    },
    {
-    "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "arquivo": "src/components/ProfileAvatarSection.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/goals/GoalCard.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 12
    },
    {
@@ -246,24 +258,8 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/ProfileAvatarSection.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/goals/GoalCard.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/profile/ProfileAchievements.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/TrailDetail.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 10
    },
    {
     "arquivo": "src/components/WeeklyChallengeCard.tsx",
@@ -284,6 +280,10 @@
    {
     "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/estado/02-componentes.md",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2517,
-  "arquivos_codigo": 1923,
-  "linhas_codigo": 333984,
+  "arquivos_total": 2518,
+  "arquivos_codigo": 1924,
+  "linhas_codigo": 334028,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 710,
+  "testes": 711,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 7073
   },
   "src/test": {
-   "arquivos": 679,
-   "linhas": 80368
+   "arquivos": 680,
+   "linhas": 80412
   },
   "src/types": {
    "arquivos": 2,

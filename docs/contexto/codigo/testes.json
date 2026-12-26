@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 710,
+ "total": 711,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 697
+  "unit": 698
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 682
+   "arquivos": 683
   },
   {
    "padrao": "outro",
@@ -382,6 +382,13 @@
    "linhas": 56,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/alturaDeBotaoPadrao.test.ts",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/test/alvos24px133.test.ts",
