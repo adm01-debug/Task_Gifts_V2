@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `75d4e43a1c` · branch `main` · 2026-12-26 18:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `565d4975b6` · branch `main` · 2026-12-26 18:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1256,7 +1256,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `spring` | escreve | `src/components/AchievementSystem.tsx`<br>`src/components/ActivityHeatmap.tsx`<br>`src/components/ENPSSurveyWidget.tsx`<br>`src/components/LeagueCard.tsx`<br>`src/components/LiveLeaderboard.tsx`<br>… +26 |
 | `type` | `start` | compara, escreve | `src/lib/boardTrailAuthoring.ts` |
 | `type` | `streak` | compara, escreve | `src/components/effects/MiniConfetti.tsx`<br>`src/hooks/useFirstTimeIndicator.ts`<br>`src/services/autoChallengesService.ts` |
-| `type` | `string` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`supabase/functions/_shared/webauthn.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>`supabase/functions/reward-approval-review/index.ts` |
+| `type` | `string` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`supabase/functions/_shared/sentry.ts`<br>`supabase/functions/_shared/webauthn.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>… +1 |
 | `type` | `success` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/components/mobile/HapticWrapper.tsx`<br>`src/hooks/useFeedback.ts`<br>`src/stories/feedback/Notifications.stories.tsx` |
 | `type` | `suggestion` | compara | `src/components/copilot/CopilotAlertSection.tsx` |
 | `type` | `summary` | escreve | `src/lib/exportReports.ts`<br>`src/pages/BIDashboard.tsx`<br>`src/pages/EngagementReports.tsx`<br>`src/pages/ManagerDashboard.tsx` |
@@ -2886,6 +2886,10 @@ _nenhum item encontrado_
   ```
   const endpoint = `/functions/${nomeDaFuncao}`; const regra = await regraDoEndpoint(endpoint); const temToken = usuarioDoToken(req) !== null; // A regra existe para ser obedecida: desligada, o endpoint nao e limitado; // restrita a autenticados, o anonimo passa direto (ou vice-versa). if (regra && !regra.is_active) return null; if (regra && (temToken ? !regra.applies_to_authenticated : !regra.applies_to_anonymous)) return null; const porMinuto = Math.max(1, regra?.requests_per_minute ?? configPad …
   ```
+- **mascararValor(valor: unknown, profundidade = 0)** — `supabase/functions/_shared/sentry.ts`
+  ```
+  if (typeof valor === "string") return mascararTexto(valor); if (valor === null || typeof valor !== "object") return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return "[cortado]"; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { if (CHAVE_DESCARTADA.test(chave)) continue; if (CHAVE_SECRETA.test(chave)) saida[chave] = "[oculto]" …
+  ```
 - **buildValidationError(params: { code?: ValidationErrorCode; message?: string; fields?: ValidationErrorField[]; requestId?: string; })** — `supabase/functions/_shared/validation.ts`
   ```
   const fields = params.fields ?? []; const code = params.code ?? "VALIDATION_ERROR"; const message = params.message ?? defaultMessage(code, fields); const body: ValidationError = { error: message, code, message, fields }; if (params.requestId) body.requestId = params.requestId; return body;
@@ -3506,7 +3510,7 @@ _nenhum item encontrado_
 | `CHAVE_DA_SESSAO` | `"ux:flow:session"` | `src/services/flowService.ts` |
 | `LUCKY_DROP_ABERTURAS_POR_DIA` | `3` | `src/services/luckyDropService.ts` |
 | `DECK_COLUMNS` | `"id, title, description, department_id, is_active"` | `src/services/memoryGameService.ts` |
-| … +80 linhas — lista completa em `context.json` | | |
+| … +81 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4212,7 +4216,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6622 testes em 711 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6632 testes em 714 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4516,7 +4520,7 @@ _nenhum item encontrado_
 | `src/test/alturaBotoes83.test.ts` | 6 | E083: altura do botao por tipo de ponteiro · desktop: padrao 40 px e sm 32 px · icones: 40 px no padrao e 32 px nos pequenos · toque: todo tamanho sobe para 44 px … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/auditoriaLinhas109.test.ts` | 6 | Tabela de auditoria cabe na primeira tela (E109) · a data não quebra em duas linhas · nome longo é cortado em 180 px e mantém o nome inteiro no title · as linhas ficam compactas e a área útil cresceu … |
-| … +411 linhas — lista completa em `context.json` | | |
+| … +414 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4883,4 +4887,4 @@ _nenhum item encontrado_
 | * Nunca lanca: telemetria com erro nao pode quebrar a navegacao. | `src/lib/trackEventos.ts` |
 | * Limite de memoria para o caso de o destino falhar ou nao existir. */ | `src/lib/trackEventos.ts` |
 | navegador. O .env.example traz "true" apenas como documentacao da flag; os | `src/lib/trackEventos.ts` |
-| … +346 linhas — lista completa em `context.json` | |
+| … +348 linhas — lista completa em `context.json` | |

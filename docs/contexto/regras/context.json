@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "75d4e43a1c29fee5f4736b888018cac25d6fa599",
+  "sha": "565d4975b6f2f8972802296564f63990fb126c06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 18:46 UTC",
-  "files_total": 2550,
-  "code_files": 2390,
-  "code_lines": 396461
+  "generated_at": "2026-12-26 18:52 UTC",
+  "files_total": 2553,
+  "code_files": 2393,
+  "code_lines": 396740
  },
  "version": "1.3.2",
- "facts_hash": "d1202c74038863a9",
+ "facts_hash": "807facc03c57a63f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1014,
+   ".ts": 1017,
    ".tsx": 897,
    ".sql": 443,
    ".mjs": 28,
@@ -62266,7 +62266,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90975,
+   "lines": 90980,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -63454,8 +63454,8 @@
   },
   {
    "module": "src/test",
-   "files": 697,
-   "lines": 80937,
+   "files": 700,
+   "lines": 81023,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63648,7 +63648,7 @@
   {
    "module": "supabase/functions",
    "files": 118,
-   "lines": 22586,
+   "lines": 22774,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -63711,7 +63711,7 @@
     "rate-limit.ts: checkRateLimit",
     "rate-limiter.ts: checkRateLimit, getRateLimitIdentifier, createRateLimitResponse, RATE_LIMITS, RegraRateLimit, limparCacheDeRegras",
     "security.ts: corsHeaders, getCorsHeaders, HttpError, errorResponse, verifyUser, verifyServiceRole",
-    "sentry.ts: initSentry, captureException, captureMessage, addBreadcrumb, recordMetric, timeStep",
+    "sentry.ts: mascararTexto, mascararValor, limparTexto, usuarioSeguro, limparEvento, initSentry",
     "validation.ts: VALIDATION_ERROR_CODES, ValidationErrorCode, ValidationErrorFieldSchema, ValidationErrorSchema, ValidationError, ValidationErrorField",
     "webauthn.ts: ParsedClientData, ParsedAuthenticatorData, AssertionFailure, AssertionCheck, AssertionVerificationInput, bytesToBase64Url",
     "webhookSecurity.ts: computeHmacSha256, verifyHmacSha256, SignatureCheck, verifySignedWebhook, IdempotencyClaim, derivedIdempotencyKey",
@@ -76107,6 +76107,14 @@
    {
     "file": "supabase/functions/_shared/security.ts",
     "text": "expõe a mensagem de exceções inesperadas (mantidas apenas no log)."
+   },
+   {
+    "file": "supabase/functions/_shared/sentry.ts",
+    "text": "* Limite: reconhece FORMATO. Nome de pessoa em texto livre não é reconhecido —"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry.ts",
+    "text": "por isso mensagem de erro não pode carregar nome."
    },
    {
     "file": "supabase/functions/_shared/validation.ts",
@@ -89818,6 +89826,11 @@
     "value": "\"https://upstash.exemplo.com\""
    },
    {
+    "file": "supabase/functions/_shared/sentry.ts",
+    "name": "PROFUNDIDADE_MAXIMA",
+    "value": "6"
+   },
+   {
     "file": "supabase/functions/_shared/validation.ts",
     "name": "VALIDATION_ERROR_STATUS",
     "value": "422"
@@ -96429,6 +96442,12 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/sentry.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/webauthn.ts",
     "field": "type",
     "value": "string",
@@ -98967,6 +98986,12 @@
     "name": "aplicarLimiteDeTaxa",
     "params": "req: Request, nomeDaFuncao: string, corsHeaders: Record<string, string>, configPadrao: RateLimitConfig = RATE_LIMITS.sta",
     "body": "const endpoint = `/functions/${nomeDaFuncao}`; const regra = await regraDoEndpoint(endpoint); const temToken = usuarioDoToken(req) !== null; // A regra existe para ser obedecida: desligada, o endpoint nao e limitado; // restrita a autenticados, o anonimo passa direto (ou vice-versa). if (regra && !regra.is_active) return null; if (regra && (temToken ? !regra.applies_to_authenticated : !regra.applies_to_anonymous)) return null; const porMinuto = Math.max(1, regra?.requests_per_minute ?? configPad …"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry.ts",
+    "name": "mascararValor",
+    "params": "valor: unknown, profundidade = 0",
+    "body": "if (typeof valor === \"string\") return mascararTexto(valor); if (valor === null || typeof valor !== \"object\") return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return \"[cortado]\"; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { if (CHAVE_DESCARTADA.test(chave)) continue; if (CHAVE_SECRETA.test(chave)) saida[chave] = \"[oculto]\" …"
    },
    {
     "file": "supabase/functions/_shared/validation.ts",
@@ -105029,6 +105054,30 @@
     "name": "rota fora do manifesto nao quebra a renderizacao"
    },
    {
+    "file": "src/test/brilhosComVariavelValida.test.ts",
+    "name": "brilhos com variavel de cor valida"
+   },
+   {
+    "file": "src/test/brilhosComVariavelValida.test.ts",
+    "name": "nenhum arquivo usa --primary-rgb, que nao existe no tema"
+   },
+   {
+    "file": "src/test/brilhosComVariavelValida.test.ts",
+    "name": "o tema mantem o token de brilho usado no lugar"
+   },
+   {
+    "file": "src/test/brilhosDecorativos.test.ts",
+    "name": "brilhos e desfoques decorativos"
+   },
+   {
+    "file": "src/test/brilhosDecorativos.test.ts",
+    "name": "a casca das telas de trabalho nao usa brilho no icone do titulo"
+   },
+   {
+    "file": "src/test/brilhosDecorativos.test.ts",
+    "name": "nenhum arquivo usa backdrop-blur-3xl, que nao existe na escala"
+   },
+   {
     "file": "src/test/bundleHomeAdiada124.test.ts",
     "name": "Chunk de entrada não puxa o dashboard (etapa 124)"
    },
@@ -107679,6 +107728,22 @@
    {
     "file": "src/test/conquistaCompartilhar.test.tsx",
     "name": "copia a conquista quando nao existe share sheet"
+   },
+   {
+    "file": "src/test/conquistasAbasECores.test.ts",
+    "name": "medalhas de comportamento em Conquistas"
+   },
+   {
+    "file": "src/test/conquistasAbasECores.test.ts",
+    "name": "a barra de abas nao vira grade de duas colunas fixas"
+   },
+   {
+    "file": "src/test/conquistasAbasECores.test.ts",
+    "name": "o rotulo da aba nao recebe espacamento extra entre letras"
+   },
+   {
+    "file": "src/test/conquistasAbasECores.test.ts",
+    "name": "a raridade usa tokens do tema, sem cor crua"
    },
    {
     "file": "src/test/conquistasTexto140.test.ts",
@@ -143984,6 +144049,7 @@
      ],
      "string": [
       "compara:src/components/security/SecurityAlertsPanel.tsx",
+      "compara:supabase/functions/_shared/sentry.ts",
       "compara:supabase/functions/_shared/webauthn.ts",
       "escreve:supabase/functions/ai-course-builder/index.ts",
       "escreve:supabase/functions/churn-prediction/index.ts",
@@ -166803,7 +166869,7 @@
   },
   "src/components/BehavioralBadgesWidget.tsx": {
    "path": "src/components/BehavioralBadgesWidget.tsx",
-   "lines": 307,
+   "lines": 310,
    "exports": [
     "function BehavioralBadgesWidget"
    ],
@@ -172278,7 +172344,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 261,
+   "lines": 263,
    "exports": [
     "const PageShell"
    ],
@@ -198880,6 +198946,26 @@
     "rota fora do manifesto nao quebra a renderizacao"
    ]
   },
+  "src/test/brilhosComVariavelValida.test.ts": {
+   "path": "src/test/brilhosComVariavelValida.test.ts",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "brilhos com variavel de cor valida",
+    "nenhum arquivo usa --primary-rgb, que nao existe no tema",
+    "o tema mantem o token de brilho usado no lugar"
+   ]
+  },
+  "src/test/brilhosDecorativos.test.ts": {
+   "path": "src/test/brilhosDecorativos.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "brilhos e desfoques decorativos",
+    "a casca das telas de trabalho nao usa brilho no icone do titulo",
+    "nenhum arquivo usa backdrop-blur-3xl, que nao existe na escala"
+   ]
+  },
   "src/test/bundleHomeAdiada124.test.ts": {
    "path": "src/test/bundleHomeAdiada124.test.ts",
    "lines": 37,
@@ -200111,6 +200197,17 @@
    "tests": [
     "compartilhar conquista",
     "copia a conquista quando nao existe share sheet"
+   ]
+  },
+  "src/test/conquistasAbasECores.test.ts": {
+   "path": "src/test/conquistasAbasECores.test.ts",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "medalhas de comportamento em Conquistas",
+    "a barra de abas nao vira grade de duas colunas fixas",
+    "o rotulo da aba nao recebe espacamento extra entre letras",
+    "a raridade usa tokens do tema, sem cor crua"
    ]
   },
   "src/test/conquistasTexto140.test.ts": {
@@ -210153,8 +210250,13 @@
   },
   "supabase/functions/_shared/sentry.ts": {
    "path": "supabase/functions/_shared/sentry.ts",
-   "lines": 168,
+   "lines": 306,
    "exports": [
+    "function mascararTexto",
+    "function mascararValor",
+    "function limparTexto",
+    "function usuarioSeguro",
+    "function limparEvento",
     "const initSentry",
     "const captureException",
     "const captureMessage",
@@ -210174,6 +210276,12 @@
      "values": "\"x-request-id\", \"x-contract-version\", \"deprecation\", \"sunset\", \"link\","
     }
    ],
+   "params": [
+    {
+     "name": "PROFUNDIDADE_MAXIMA",
+     "value": "6"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -210184,13 +210292,29 @@
      "field": "status",
      "value": "error",
      "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "compara"
     }
    ],
-   "doc": "Dynamic import keeps Sentry optional and avoids type-check pulling the module. deno-lint-ignore no-explicit-any"
+   "rule_comments": [
+    "* Limite: reconhece FORMATO. Nome de pessoa em texto livre não é reconhecido —",
+    "por isso mensagem de erro não pode carregar nome."
+   ],
+   "doc": "Dynamic import keeps Sentry optional and avoids type-check pulling the module. deno-lint-ignore no-explicit-any",
+   "calc_fns": [
+    {
+     "name": "mascararValor",
+     "params": "valor: unknown, profundidade = 0",
+     "body": "if (typeof valor === \"string\") return mascararTexto(valor); if (valor === null || typeof valor !== \"object\") return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return \"[cortado]\"; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { if (CHAVE_DESCARTADA.test(chave)) continue; if (CHAVE_SECRETA.test(chave)) saida[chave] = \"[oculto]\" …"
+    }
+   ]
   },
   "supabase/functions/_shared/sentry_test.ts": {
    "path": "supabase/functions/_shared/sentry_test.ts",
-   "lines": 74
+   "lines": 124
   },
   "supabase/functions/_shared/validation.ts": {
    "path": "supabase/functions/_shared/validation.ts",
@@ -217901,10 +218025,59 @@
   }
  },
  "git": {
-  "sha": "75d4e43a1c29fee5f4736b888018cac25d6fa599",
+  "sha": "565d4975b6f2f8972802296564f63990fb126c06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "565d497",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)",
+    "files": [
+     "supabase/functions/_shared/sentry.ts",
+     "supabase/functions/_shared/sentry_test.ts"
+    ]
+   },
+   {
+    "sha": "bbd7fc8",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(brilhos): tira glow das telas de trabalho e desfoque fora da escala (#1155)",
+    "files": [
+     "src/components/ProfileAvatarSection.tsx",
+     "src/components/WeeklyChallengeCard.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/pages/Leagues.tsx",
+     "src/test/brilhosDecorativos.test.ts"
+    ]
+   },
+   {
+    "sha": "fc2f813",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(brilhos): troca --primary-rgb inexistente pelo token --shadow-glow-primary (#1154)",
+    "files": [
+     "eslint-suppressions.json",
+     "src/components/LeagueCard.tsx",
+     "src/components/LiveLeaderboard.tsx",
+     "src/components/ui/skeleton.tsx",
+     "src/components/ui/weekly-goals-tracker.tsx",
+     "src/pages/Leagues.tsx",
+     "src/test/brilhosComVariavelValida.test.ts"
+    ]
+   },
+   {
+    "sha": "b07ad66",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(conquistas): abas nao se sobrepoem e raridade usa as cores do tema (#1153)",
+    "files": [
+     "eslint-suppressions.json",
+     "src/components/BehavioralBadgesWidget.tsx",
+     "src/test/conquistasAbasECores.test.ts"
+    ]
+   },
    {
     "sha": "75d4e43",
     "date": "2026-12-26",
@@ -218247,64 +218420,52 @@
      "src/components/admin/RolePermissionsManager.tsx",
      "src/test/perfilDeAcessoComTeclado.test.tsx"
     ]
-   },
-   {
-    "sha": "ebe7dbc",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): cartões do 9-Box e de sucessão viram botões de verdade (#1123)",
-    "files": [
-     "src/components/admin/NineBoxMatrix.tsx",
-     "src/components/succession/PositionsList.tsx",
-     "src/test/cartoesClicaveisComTeclado.test.tsx"
-    ]
-   },
-   {
-    "sha": "47cfe0a",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): dar nome acessível ao diálogo da busca global (#1122)",
-    "files": [
-     "src/components/CommandPalette.tsx",
-     "src/components/GlobalSearch.tsx",
-     "src/components/ui/command.tsx",
-     "src/test/buscaGlobalComNomeAcessivel.test.tsx"
-    ]
-   },
-   {
-    "sha": "c5e2c45",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): botão de fechar de modal e folha entra no ciclo de Tab (#1120)",
-    "files": [
-     "src/components/ui/dialog.tsx",
-     "src/components/ui/sheet.tsx",
-     "src/test/focusTrapNosOverlays.test.tsx"
-    ]
-   },
-   {
-    "sha": "24443d9",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(mobile): PageShell reserva o espaço da barra inferior fixa (#1119)",
-    "files": [
-     "src/components/navigation/PageShell.tsx",
-     "src/test/espacoDaBarraInferior.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/ProfileAvatarSection.tsx",
+    4
+   ],
+   [
+    "src/pages/Leagues.tsx",
+    4
+   ],
+   [
+    "src/components/WeeklyChallengeCard.tsx",
+    3
+   ],
+   [
+    "eslint-suppressions.json",
+    3
+   ],
+   [
+    "src/components/LeagueCard.tsx",
+    3
+   ],
+   [
+    "src/components/LiveLeaderboard.tsx",
+    3
+   ],
+   [
+    "src/components/ui/weekly-goals-tracker.tsx",
+    3
+   ],
    [
     "src/components/ui/micro-quest-card.tsx",
     3
    ],
    [
-    "src/components/ProfileAvatarSection.tsx",
+    "src/pages/Shop.tsx",
     3
    ],
    [
-    "src/pages/Shop.tsx",
-    3
+    "src/components/navigation/PageShell.tsx",
+    2
+   ],
+   [
+    "src/components/ui/skeleton.tsx",
+    2
    ],
    [
     "src/pages/ExecutiveMonthlyReport.tsx",
@@ -218340,38 +218501,6 @@
    ],
    [
     "src/pages/TrailDetail.tsx",
-    2
-   ],
-   [
-    "src/components/ui/card.tsx",
-    2
-   ],
-   [
-    "src/components/ComboIndicator.tsx",
-    2
-   ],
-   [
-    "src/components/DepartmentMissions.tsx",
-    2
-   ],
-   [
-    "src/components/LeagueCard.tsx",
-    2
-   ],
-   [
-    "src/components/LiveLeaderboard.tsx",
-    2
-   ],
-   [
-    "src/components/WeeklyChallengeCard.tsx",
-    2
-   ],
-   [
-    "src/components/profile/ProfileAchievements.tsx",
-    2
-   ],
-   [
-    "src/components/profile/ProfileActivityTimeline.tsx",
     2
    ]
   ]

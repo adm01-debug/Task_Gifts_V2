@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "75d4e43a1c29fee5f4736b888018cac25d6fa599",
+  "commit": "565d4975b6f2f8972802296564f63990fb126c06",
   "branch": "main",
-  "data_commit": "2026-12-26T14:28:42-03:00",
+  "data_commit": "2026-12-26T15:11:40-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "565d497",
+    "data": "2026-12-26",
+    "assunto": "security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)"
+   },
+   {
+    "sha": "bbd7fc8",
+    "data": "2026-12-26",
+    "assunto": "fix(brilhos): tira glow das telas de trabalho e desfoque fora da escala (#1155)"
+   },
+   {
+    "sha": "fc2f813",
+    "data": "2026-12-26",
+    "assunto": "fix(brilhos): troca --primary-rgb inexistente pelo token --shadow-glow-primary (#1154)"
+   },
+   {
+    "sha": "b07ad66",
+    "data": "2026-12-26",
+    "assunto": "fix(conquistas): abas nao se sobrepoem e raridade usa as cores do tema (#1153)"
+   },
    {
     "sha": "75d4e43",
     "data": "2026-12-26",
@@ -111,33 +131,13 @@
     "sha": "8e21c55",
     "data": "2026-12-26",
     "assunto": "fix(design): sombras sem CSS gerado agora produzem o efeito escrito (#1128)"
-   },
-   {
-    "sha": "f4dd914",
-    "data": "2026-12-26",
-    "assunto": "perf(competencias): painel da equipe passa de 5xN consultas para 5 (#1126)"
-   },
-   {
-    "sha": "44a3022",
-    "data": "2026-12-26",
-    "assunto": "feat(menu): dar entrada de interface a Minhas missoes e Minhas tarefas (#1125)"
-   },
-   {
-    "sha": "33194c7",
-    "data": "2026-12-26",
-    "assunto": "test(storybook): guarda do catalogo visual (autodocs e E150) (#1127)"
-   },
-   {
-    "sha": "4489c5c",
-    "data": "2026-12-26",
-    "assunto": "docs(design): marca as 150 etapas como concluidas e registra como foi conferido (#1121)"
    }
   ],
-  "arquivos_mudados_7d": 595,
+  "arquivos_mudados_7d": 599,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 172
+    "mudancas": 174
    },
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 85
+    "mudancas": 87
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "src/components/dashboard",
@@ -206,16 +206,16 @@
     "mudancas": 19
    },
    {
+    "arquivo": "src/pages/Leagues.tsx",
+    "mudancas": 18
+   },
+   {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 18
    },
    {
     "arquivo": "src/pages/Shop.tsx",
     "mudancas": 17
-   },
-   {
-    "arquivo": "src/pages/Leagues.tsx",
-    "mudancas": 16
    },
    {
     "arquivo": "src/pages/Goals.tsx",
@@ -230,6 +230,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/components/ProfileAvatarSection.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 13
    },
@@ -238,7 +242,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/ProfileAvatarSection.tsx",
+    "arquivo": "src/components/LeagueCard.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/LiveLeaderboard.tsx",
     "mudancas": 12
    },
    {
@@ -250,11 +258,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/LeagueCard.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/LiveLeaderboard.tsx",
+    "arquivo": "src/components/WeeklyChallengeCard.tsx",
     "mudancas": 11
    },
    {
@@ -264,10 +268,6 @@
    {
     "arquivo": "src/index.css",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/WeeklyChallengeCard.tsx",
-    "mudancas": 10
    },
    {
     "arquivo": "src/components/dashboard/DashboardHeader.tsx",
@@ -282,6 +282,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/ui/weekly-goals-tracker.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 10
    },
@@ -290,11 +294,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/DailyQuests.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/DepartmentMissions.tsx",
+    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2535,
-  "arquivos_codigo": 1941,
-  "linhas_codigo": 334333,
+  "arquivos_total": 2538,
+  "arquivos_codigo": 1944,
+  "linhas_codigo": 334612,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 728,
+  "testes": 731,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90975
+   "linhas": 90980
   },
   "src/constants": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 6870
   },
   "src/test": {
-   "arquivos": 697,
-   "linhas": 80937
+   "arquivos": 700,
+   "linhas": 81023
   },
   "src/types": {
    "arquivos": 2,
@@ -448,7 +448,7 @@
   },
   "supabase/functions": {
    "arquivos": 118,
-   "linhas": 22586
+   "linhas": 22774
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -574,7 +574,7 @@
   }
  ],
  "qualidade": {
-  "any": 1492,
+  "any": 1493,
   "console_log": 89,
   "ts_ignore": 0,
   "eslint_disable": 0,
@@ -647,7 +647,8 @@
   "edges_orfas": [],
   "edges_chamadas_sem_pasta": [
    "evolution-webhook",
-   "external-send-message"
+   "external-send-message",
+   "x"
   ],
   "tabelas_sem_rls": [
    "lucky_wheel_prizes"

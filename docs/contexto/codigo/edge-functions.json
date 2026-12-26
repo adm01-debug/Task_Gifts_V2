@@ -1081,6 +1081,7 @@
  ],
  "chamadas_sem_pasta": [
   "evolution-webhook",
-  "external-send-message"
+  "external-send-message",
+  "x"
  ]
 }

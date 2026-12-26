@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (700)",
+   "co-localizado (*.test) (703)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1152)",
-   "fix(bi): nome do departamento aparece inteiro no grafico e na exportacao (#1151)",
-   "fix(campanhas): nome e podio dos times legiveis no celular (#1149)",
-   "fix(campanhas): podio com contraste garantido nos tres lugares (#1148)",
-   "fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1147)"
+   "security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)",
+   "fix(brilhos): tira glow das telas de trabalho e desfoque fora da escala (#1155)",
+   "fix(brilhos): troca --primary-rgb inexistente pelo token --shadow-glow-primary (#1154)",
+   "fix(conquistas): abas nao se sobrepoem e raridade usa as cores do tema (#1153)",
+   "fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1152)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

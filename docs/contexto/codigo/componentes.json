@@ -1719,7 +1719,7 @@
     "BehavioralBadgesWidget"
    ],
    "export_default": null,
-   "linhas": 307,
+   "linhas": 310,
    "dominio": "components",
    "hooks_locais": [
     "useBehavioralBadges",
@@ -4438,7 +4438,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 261,
+   "linhas": 263,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",

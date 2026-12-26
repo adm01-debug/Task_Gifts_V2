@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `75d4e43a1c29fee5f4736b888018cac25d6fa599` (2026-12-26T14:28:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `565d4975b6f2f8972802296564f63990fb126c06` (2026-12-26T15:11:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1909), SQL (443), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1912), SQL (443), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2535 |
-| arquivos_codigo | 1941 |
-| linhas_codigo | 334333 |
+| arquivos_total | 2538 |
+| arquivos_codigo | 1944 |
+| linhas_codigo | 334612 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 256 |
 | migrations | 402 |
 | cron_jobs | 46 |
-| testes | 728 |
+| testes | 731 |
 | workflows | 8 |
 | scripts | 59 |
 | docs_md | 93 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (472), src/pages (92), src/contexts (6)
 - hooks: src/hooks (160), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (152), src/services (116), src/integrations (3)
-- testes: co-localizado (*.test) (700), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (703), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (36), scripts/ci (7), scripts/db-audit (4)
@@ -299,7 +299,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_ambiguos: 0
 - menu_sem_destino: 17 — ex.: Ações rápidas -> quick-actions, Acompanhe o progresso -> goal-progress, Boas-vindas ao Task Gifts -> welcome
 - edges_orfas: 0
-- edges_chamadas_sem_pasta: 2 — ex.: evolution-webhook, external-send-message
+- edges_chamadas_sem_pasta: 3 — ex.: evolution-webhook, external-send-message, x
 - tabelas_sem_rls: 1 — ex.: lucky_wheel_prizes
 - tabelas_usadas_sem_definicao: 12 — ex.: avatars, contacts, external_channel_routing
 - tabelas_com_drift_migration_vs_types: 17 — ex.: achievements, economy_grants, engagement_factors
@@ -312,27 +312,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16540 nós · 42413 arestas · 1210 comunidades · grafo do commit `75d4e43a`
-- comunidades maiores: button.tsx (356), vitest (315), react (302), CardContent (258), lucide-react (232), card.tsx (225), client.ts (204), CardHeader (158), @testing-library/react (148), react-router-dom (147), Shop.tsx (131), AdminPanel.tsx (123)
+- 16555 nós · 42446 arestas · 1196 comunidades · grafo do commit `565d4975`
+- comunidades maiores: react (368), lucide-react (352), vitest (350), @tanstack/react-query (322), cn (273), skeleton.tsx (217), badge.tsx (203), client.ts (148), Mentoria.tsx (139), spinner.tsx (129), react-router-dom (124), App.tsx (124)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_ordem.md (20)
 - supabase/functions/zapp-mensagens/index.ts (19)
+- src/pages/Leagues.tsx (18)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
 - src/pages/Shop.tsx (17)
-- src/pages/Leagues.tsx (16)
 - src/pages/Goals.tsx (15)
 - docs/estado/09-validacao-e-errata.md (14)
 - scripts/db-audit/migration-pendentes.json (14)
+- src/components/ProfileAvatarSection.tsx (13)
 - src/components/lms/ModuleViewer.tsx (13)
 - tailwind.config.ts (13)
-- src/components/ProfileAvatarSection.tsx (12)
+- src/components/LeagueCard.tsx (12)
+- src/components/LiveLeaderboard.tsx (12)
 - src/components/goals/GoalCard.tsx (12)
 - src/pages/TrailDetail.tsx (12)
-- src/components/LeagueCard.tsx (11)
-- src/components/LiveLeaderboard.tsx (11)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `565d497` security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)
+- 2026-12-26 `bbd7fc8` fix(brilhos): tira glow das telas de trabalho e desfoque fora da escala (#1155)
+- 2026-12-26 `fc2f813` fix(brilhos): troca --primary-rgb inexistente pelo token --shadow-glow-primary (#1154)
+- 2026-12-26 `b07ad66` fix(conquistas): abas nao se sobrepoem e raridade usa as cores do tema (#1153)
 - 2026-12-26 `75d4e43` fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1152)
 - 2026-12-26 `91143cb` fix(bi): nome do departamento aparece inteiro no grafico e na exportacao (#1151)
 - 2026-12-26 `4d2f1df` fix(campanhas): nome e podio dos times legiveis no celular (#1149)
@@ -422,10 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `0e5b8b5` fix(burn-rate): selo, texto e ações do disparo deixam de se desalinhar no celular (#1142)
 - 2026-12-26 `7d1c3b7` fix(segurança): cartão do resumo semanal cabe em 375 px (#1140)
 - 2026-12-26 `75626ae` fix(alertas): célula do mapa de calor cabe o número e a legenda mostra as cores reais (#1138)
-- 2026-12-26 `752eb9f` fix(tabuleiro): rótulo da casa para de espremer o campo e o id para de repetir (#1137)
-- 2026-12-26 `a052cad` fix(rodadas): tabuleiro, guerra e chefe usam o mesmo seletor de rodada (#1136)
-- 2026-12-26 `bb08407` fix(apostas): filtro de mercados volta a rolar em vez de empilhar no celular (#1135)
-- 2026-12-26 `136eeaf` fix(sino): "Ler todas" não fica mais embaixo do botão de fechar no celular (#1134)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

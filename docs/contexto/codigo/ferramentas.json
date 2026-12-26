@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1909)",
+   "TypeScript (1912)",
    "SQL (443)",
    "Markdown (93)",
    "JavaScript (28)",
@@ -771,6 +771,10 @@
     "arquivos": 1
    },
    {
+    "host": "api.exemplo.com",
+    "arquivos": 1
+   },
+   {
     "host": "api.pwnedpasswords.com",
     "arquivos": 1
    },
@@ -836,6 +840,10 @@
    },
    {
     "host": "production.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "proj.supabase.co",
     "arquivos": 1
    },
    {

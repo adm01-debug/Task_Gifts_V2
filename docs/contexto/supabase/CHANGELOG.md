@@ -2,7 +2,7 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
-## 2026-12-26 18:49 UTC
+## 2026-12-26 18:52 UTC
 
 - **edge functions** alterado (1): `webhook-health-monitor`
 
