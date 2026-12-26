@@ -304,15 +304,26 @@ export function RolePermissionsManager() {
       {/* Role Selection */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {roles.map((role) => (
+          // O Card e `div` pura e nao havia nada focavel dentro: escolher um
+          // perfil so funcionava com mouse, e como o editor de permissoes so
+          // aparece depois da escolha, quem usa so teclado nao abria permissao
+          // nenhuma. O `aria-pressed` diz qual esta ativo: antes isso vinha so
+          // do anel colorido, invisivel para leitor de tela e para quem nao
+          // distingue a cor. WCAG 2.1.1 e 1.4.1.
           <Card
             key={role.id}
-            className={`cursor-pointer transition-all hover:shadow-md ${
+            className={`transition-all hover:shadow-md ${
               selectedRole === role.id
                 ? "ring-2 ring-primary shadow-lg"
                 : "hover:border-primary/50"
             }`}
-            onClick={() => handleSelectRole(role.id)}
           >
+            <button
+              type="button"
+              aria-pressed={selectedRole === role.id}
+              onClick={() => handleSelectRole(role.id)}
+              className="w-full cursor-pointer rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
             <CardContent className="pt-6">
               <div className="flex items-start justify-between mb-3">
                 <div
@@ -344,6 +355,7 @@ export function RolePermissionsManager() {
                 </Badge>
               )}
             </CardContent>
+            </button>
           </Card>
         ))}
       </div>
