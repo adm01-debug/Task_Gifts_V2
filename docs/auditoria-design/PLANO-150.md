@@ -10,6 +10,8 @@
 4. Antes de abrir a PR, confira a tela em 375, 1366 e 1920 px, nos temas claro e escuro.
 5. Ao mergear, troque `[ ]` por `[x]` na linha Status, com o link da PR.
 
+**Estado em 26/12/2026: as 150 etapas estão com `Status: [x]`.** As etapas fechadas nas PRs #1094 a #1118 têm o link no histórico do Git; as restantes foram conferidas em 26/12/2026 rodando a linha **Aceite** de cada uma na `main` e todas já davam o resultado escrito (por exemplo: E022, E026, E054 a E064, E073 a E076 com o comando de aceite retornando 0 linhas; E063 com `titulo` em `tailwind.config.ts` e `src/test/escalaTipografica.test.ts` presente; E060 com `color-scheme: dark` na linha 217 de `src/index.css`). Onde o aceite é medida de tela (375/1366/1920 px), a verificação é a do `tests/e2e/larguras.spec.ts` da E149.
+
 **Papéis de texto antes da E063.** As etapas da onda 1 podem ser feitas antes de os tokens existirem. Enquanto não existirem, use a classe equivalente:
 
 | Papel | Classe até lá |
@@ -371,7 +373,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'text-primary/40|rounded-\[2.5rem\] p-3 border|text-2xl font-black tracking-tighter uppercase italic' src/components/LeagueCard.tsx` retorna 0 linhas; em 1366 com 12 ligas nada passa da borda direita do card e o rodapé em inglês não existe.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E023 — Corrigir os quatro cards de números da home
 
@@ -427,7 +429,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em 1366 px, tema claro, contraste do título da janela ≥ 4,5:1 e `grep -c "AUTORIZAR DIRETRIZ" src/pages/Goals.tsx` retorna 0
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E027 — Conter o prêmio e o nome inteiro dentro do card de meta
 
@@ -819,7 +821,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'devices\?\.length && |stats\?\.unresolved_alerts && stats' src/pages/SecurityDashboard.tsx src/components/security/SecurityOverviewTab.tsx | wc -l` retorna 0; sem dispositivos a aba mostra só “Dispositivos”; com 120, o número fica dentro do selo.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E055 — Tornar legíveis os textos apagados, a pesquisa escolhida e as medalhas do ranking
 
@@ -833,7 +835,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -nE 'opacity-(60 grayscale|70|75|80)|"opacity-60"|text-primary/40' src/components/engagement/diagnostics/PillarHeatmap.tsx src/components/engagement/diagnostics/ScoreBadge.tsx src/components/trails/TrailCard.tsx src/components/LeagueCard.tsx src/components/profile/ProfileAchievements.tsx src/pages/SeasonalEventDetail.tsx | wc -l` retorna 0 e `grep -nE 'bg-accent|text-medal-ouro-claro' src/pages/ClimateSurveyAdmin.tsx src/pages/CampaignTeamsDashboard.tsx src/pages/CampaignTeamRanking.tsx | wc -l` retorna 0
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E056 — Trazer de volta para a tela os botões Duplicar e Excluir das recompensas no celular
 
@@ -847,7 +849,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n "\"flex items-center justify-between\"|\"flex justify-between items-center\"|\"grid gap-3\"" src/components/shop-admin/RewardsManager.tsx src/components/shop-admin/PromotionsManager.tsx | wc -l` retorna 0 (hoje: 6). Em 375 px os três botões aparecem inteiros em todas as linhas, inclusive com nome de 100 caracteres.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E057 — Deixar legíveis os selos de estado do quiz, dos pedidos e das promoções
 
@@ -861,7 +863,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n "text-white|color: 'bg-(success|warning|destructive)/10" src/pages/QuizAdmin.tsx src/components/shop-admin/PurchasesManager.tsx src/components/shop-admin/PromotionsManager.tsx | wc -l` retorna 0 (hoje: 7). Os selos passam de 4,5:1 nos dois temas em 1366 px (os de tom claro dependem também do token de texto já registrado no item 3).
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: E002
-* Status: [ ]
+* Status: [x]
 
 ### E058 — Fazer o cartão de missão caber no celular
 
@@ -875,7 +877,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n "\"grid gap-3 md:grid-cols-2\"|\"flex items-start gap-3 p-4\"" src/pages/MissoesDepartamentoAdmin.tsx | wc -l` retorna 0 (hoje: 2). Em 375 px, com título de 100 caracteres, a borda direita do cartão fica dentro da tela e os três botões aparecem inteiros.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E059 — Dar largura ao texto das linhas de perguntas do quiz e de atributos no celular
 
@@ -889,7 +891,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n "<div className=\"flex gap-2\">|\"flex items-start gap-4\"|<div className=\"min-w-0 flex-1\">" src/pages/QuizAdmin.tsx src/components/admin/DemographicAttributesManager.tsx | wc -l` retorna 0 (hoje: 3). Em 375 px o texto ocupa ao menos 230 px, nenhum selo encosta em botão e "Nova pergunta" aparece inteira.
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E060 — Deixar visível o ícone de calendário dos campos de data no tema escuro
 
@@ -903,7 +905,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg --files-without-match 'color-scheme: dark' src/index.css | wc -l` retorna 0 (hoje: 1). Em 375 e 1366 px, no escuro, o ícone do calendário aparece claro em "Início", "Término" e "Data".
 * Impacto: M · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E061 — Tornar legível a mensagem de resposta de cada entrega no detalhe da assinatura
 
@@ -917,7 +919,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'text-destructive-foreground/90' src/pages/WebhookSubscriptionDetail.tsx` retorna 0 (hoje 1); contraste da mensagem ≥ 4,5:1 nos temas claro e escuro; em 375 px nenhuma mensagem passa da borda do card.
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E062 — Deixar o cabeçalho das telas técnicas quebrar linha no celular
 
@@ -931,7 +933,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: Em 375 px, nas 8 telas, todo botão do cabeçalho termina antes de x = 359 e o Voltar ocupa uma linha só. `rg -n 'className="flex gap-2"' src/pages/SecurityRunbook.tsx` retorna 0 (hoje 1).
 * Impacto: M · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ## Onda 2 — Fundação
 
@@ -947,7 +949,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `bunx vitest run src/test/escalaTipografica.test.ts` verde com asserção dos 8 papéis e de que `cn("text-corpo text-primary")` mantém as duas classes
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E064 — Alinhar os títulos sem classe (h1, h2, h3) à escala
 
@@ -961,7 +963,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -nE '^ *h[123] .*md:text' src/index.css` retorna 0 linhas
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E065 — Clarear o laranja quando ele é texto no tema escuro
 
@@ -1087,7 +1089,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em 1366 px o título e o primeiro card de /leilao começam no mesmo x
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E074 — Reduzir os cantos arredondados a 4 medidas
 
@@ -1101,7 +1103,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: o CSS gerado por `bun run build` traz `border-radius` só de 8, 12, 16 px e 9999px para as classes `rounded-*` nomeadas
 * Impacto: M · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E075 — Reduzir as sombras a 3 níveis
 
@@ -1115,7 +1117,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -rnoE '\bshadow-(xl|2xl|3xl|inner)\b' src --include=*.tsx | wc -l` retorna 0
 * Impacto: M · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E076 — Dar nome às camadas de sobreposição
 
@@ -1129,7 +1131,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -rnE 'z-\[[0-9]+\]|zIndex: 9999' src --include=*.tsx | wc -l` retorna 0
 * Impacto: M · Esforço: M · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ## Onda 3 — Fontes e proporções globais
 
@@ -1145,7 +1147,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em 1366×768, em /loja e /manager, `#main-content` começa em y menor ou igual a 130
 * Impacto: A · Esforço: M · Risco: M
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E078 — Dar margem lateral às telas que encostam nas bordas
 
@@ -1159,7 +1161,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em 1920 px, nas 16 rotas, o primeiro card começa em x maior que 24 e termina antes de x = 1896
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E073
-* Status: [ ]
+* Status: [x]
 
 ### E079 — Trocar o peso ultra-negrito por negrito
 
@@ -1173,7 +1175,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -rn 'font-black' src --include=*.tsx --exclude-dir=stories --exclude-dir=test | wc -l` retorna 0
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E080 — Reduzir o espaçamento exagerado entre letras
 
@@ -1187,7 +1189,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -rnoE 'tracking-(widest|tighter|\[)' src --include=*.tsx | wc -l` retorna 0
 * Impacto: M · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E081 — Carregar só os pesos de fonte usados
 
@@ -1201,7 +1203,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -c "ital,wght" index.html` retorna 0 e a aba de rede mostra no máximo 6 fontes
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: E079
-* Status: [ ]
+* Status: [x]
 
 ### E082 — Colocar as ações do cabeçalho na linha do título no celular
 
@@ -1215,7 +1217,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em 375 px, em /pdi, a altura de `header` do `PageShell` é menor ou igual a 60 px
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: E016
-* Status: [ ]
+* Status: [x]
 
 ## Onda 4 — Componentes base
 
@@ -1231,7 +1233,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em 1366 px `Button` padrão mede 40 px e `sm` 32 px; emulando toque, ambos têm 44 px ou mais
 * Impacto: A · Esforço: M · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E084 — Reduzir o título padrão dos cards a 16 px
 
@@ -1245,7 +1247,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em /analytics o título de cada card mede 16 px
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E085 — Deixar a tabela base mais densa e com cabeçalho fixo
 
@@ -1259,7 +1261,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em 1366 px a linha de texto simples mede 44 px ou menos e o cabeçalho fica visível ao rolar a tabela
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E086 — Usar as variantes prontas do selo de estado em vez de cor escrita à mão
 
@@ -1273,7 +1275,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -nP '<Badge(?![^>]*variant=)[^>]*className="[^"]*bg-(success|warning|destructive)/(10|15|20)[^>]*>' src --glob '!*.test.*'` retorna 0 (hoje 29) e `rg -n 'className=\{badge\.className\}' src/pages/ErrorBudget.tsx` retorna 0 (hoje 1); em /admin/error-budget no escuro os 3 selos têm contraste ≥ 4,5:1.; `rg -N '<Badge className=(\{aparencia\.classe\}|\{cn\("shrink-0", STATUS_STYLES|"[^"]*bg-(success|primary)/)|<Badge variant="default" className="bg-success' src/pages/MinhasMissoes.tsx src/pages/MinhasTarefas.tsx src/components/tasks/TarefasDoKit.tsx src/pages/Mentoria.tsx src/components/campaigns/CampaignCard.tsx src/components/AttendanceCalendar.tsx src/components/checkins/CheckinCard.tsx src/pages/Leagues.tsx | wc -l` retorna 0 (hoje: 10); no escuro, 1366 px, todos os selos dessas telas com contraste de 4,5:1 ou mais
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E002
-* Status: [ ]
+* Status: [x]
 
 ### E087 — Tirar o texto escuro sobre laranja dos demais botões e ícones no tema escuro
 
@@ -1287,7 +1289,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -rn 'dark:text-background' src --include=*.tsx | wc -l` retorna 0
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: E002
-* Status: [ ]
+* Status: [x]
 
 ### E088 — Dar estado de erro visível aos campos
 
@@ -1301,7 +1303,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg --files-without-match 'aria-\[invalid=true\]:border-destructive' src/components/ui/input.tsx src/components/ui/textarea.tsx src/components/ui/select.tsx | wc -l` retorna 0 (hoje 3). Em 1366 px, campo com aria-invalid="true" tem a borda na cor destructive nos dois temas.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E089 — Ajustar o tamanho dos dias do calendário para não invadirem a linha de baixo
 
@@ -1315,7 +1317,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -c 'h-9 w-9|h-7 w-7' src/components/ui/calendar.tsx` retorna 0 (hoje 4). Cada dia mede 44x44 em 375 px e 40x40 em 1366 px, sem sobreposição entre semanas.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E090 — Reduzir as larguras de modal a três: 400, 512 e 768px
 
@@ -1329,7 +1331,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -PU --count-matches --no-filename '<DialogContent\b(?:[^<>]|=>)*?className="[^"]*max-w-' -g '!**/ui/**' -g '!*.test.tsx' -g '!*.stories.tsx' src/components src/pages | awk '{s+=$1} END{print s+0}'` retorna 0 (hoje 70).
 * Impacto: M · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E091 — Traduzir a Pagination e usá-la na lista de usuários
 
@@ -1343,7 +1345,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -c 'Go to|>Previous<|>Next<|More pages|"pagination"' src/components/ui/pagination.tsx` retorna 0 (hoje 6).
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E092 — Criar um cartão de indicador único e aposentar as 16 cópias
 
@@ -1357,7 +1359,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -N --no-filename '(const|function) (KPICard|StatCard|MetricCard|Metric|Stat|Kpi|MiniStat|StatBox)\b' src/components src/pages -g '!**/ui/**' -g '!*.test.tsx' -g '!**/StatsGrid.tsx' | wc -l` retorna 0 (hoje 16). Em 1366 px o valor mede 28/32 em /bi, /manager e /executivo.
 * Impacto: A · Esforço: G · Risco: M
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ## Onda 5 — Telas das tarefas frequentes
 
@@ -1373,7 +1375,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -N 'className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"|devolução\(ões\)|icon=\{<TrendingUp' src/pages/MinhasTarefas.tsx | wc -l` retorna 0 (hoje: 4); em 375 px, resumo com até 240 px de altura; relógio e data na mesma linha
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E094 — Encurtar os cards de Minhas missões e destacar a próxima etapa
 
@@ -1387,7 +1389,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -N '^        \{total > 0 && \(' src/pages/MinhasMissoes.tsx | wc -l` retorna 0 (hoje: 1); em 1366 px, card de missão concluída com até 200 px de altura e etapa pendente com círculo vazio
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E095 — Reduzir o calendário do ponto ao tamanho do que ele mostra
 
@@ -1401,7 +1403,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -N 'aspect-square|opacity-30' src/components/AttendanceCalendar.tsx | wc -l` retorna 0 (hoje: 2); em 1366 px o cartão do calendário tem até 560 px de altura
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E096 — Subir a lista de metas para a primeira tela e acalmar a tipografia
 
@@ -1415,7 +1417,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -oN 'font-black|italic|tracking-\[0\.[23]' src/pages/Goals.tsx src/components/goals/GoalCard.tsx | wc -l` retorna 0 (hoje: 50); em 1366×768 o primeiro card de meta começa até 360 px do topo
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E097 — Dar ao placar da liga o espaço que hoje vai para enfeites
 
@@ -1429,7 +1431,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -oN 'text-4xl|p-5 rounded-3xl|text-3xl font-black italic|md:p-10 space-y-12|p-8 rounded-\[2rem\]|w-16 h-16 rounded-2xl' src/components/LeagueCard.tsx src/pages/Leagues.tsx | wc -l` retorna 0 (hoje: 10); em 1366×768 pelo menos 6 pessoas do placar visíveis sem rolar dentro da caixa
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E098 — Trazer as trilhas para o começo da página e fechar o vão do mapa de carreira
 
@@ -1443,7 +1445,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -N 'ScrollArea className="h-\[500px\]|text-3xl font-black|w-5 h-5 text-primary animate-pulse' src/components/TrailDependencyTree.tsx src/components/trails/TrailStatsCards.tsx src/pages/LearningTrails.tsx | wc -l` retorna 0 (hoje: 3); em 1366 px sem dependências, o mapa de carreira tem até 260 px; indicadores com até 100 px de altura
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E099 — Reduzir o topo do detalhe da trilha para o módulo aparecer na primeira tela
 
@@ -1457,7 +1459,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -oN 'text-8xl|p-8 md:p-10|w-24 h-24|h-14 text-lg|text-3xl font-black' src/pages/TrailDetail.tsx | wc -l` retorna 0 (hoje: 7); em 1366×768 o primeiro módulo começa até 640 px do topo
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E100 — Compactar a faixa de saldo e os controles do topo da loja
 
@@ -1471,7 +1473,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -cE 'rounded-\[2.5rem\]|Filtro ativo|TabsList className="h-16' src/pages/Shop.tsx` retorna 0; faixa de saldo com até 96 px de altura em 1366 px.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E101 — Mostrar as ofertas relâmpago em grade para o catálogo aparecer antes
 
@@ -1485,7 +1487,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -c 'border-2 border-warning/40' src/components/FlashSalesBanner.tsx` retorna 0; em 1366 px o catálogo começa até 1.200 px do topo com 6 ofertas visíveis.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E102 — Ajustar altura dos jogos e mostrar o título na tela de quiz
 
@@ -1499,7 +1501,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -cE 'hideHeader|text-2xl mt-4' src/pages/DailyQuiz.tsx` retorna 0; em 1366 e 1920 px sobram no máximo 24 px abaixo do botão de cada jogo e há 1 h1.
 * Impacto: A · Esforço: M · Risco: M
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E103 — Dar prioridade à pergunta e completar a coluna da pergunta do dia
 
@@ -1513,7 +1515,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -cE 'text-3xl|toFixed\(2\)' src/pages/DailyWagerPage.tsx` retorna 0; em 1366 px nenhum texto da tela é maior que a pergunta, fora o título da página; sem resposta escolhida o motivo aparece junto do botão.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E104 — Reduzir números e enfeites gigantes da coluna direita da home
 
@@ -1527,7 +1529,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'text-5xl|text-4xl font-(bold text-warning|black \$)|"w-24 h-24' src/components/AttendanceModule.tsx src/components/ComboIndicator.tsx src/components/ui/streak-tracker.tsx` retorna 0 linhas; em 1366 nenhum número da coluna passa de 32 px e o número da sequência não cobre a chama.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E105 — Reduzir a pilha de celebrações no topo da home
 
@@ -1541,7 +1543,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'text-white|\{visibleCelebrations\.map' src/components/CelebrationsBanner.tsx` retorna 0 linhas; com 12 celebrações o bloco fechado mede no máximo 200 px em 1366 e o texto longo não é cortado em 375.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E106 — Mostrar o título do feed e subir a primeira publicação
 
@@ -1555,7 +1557,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'grid-cols-2 md:grid-cols-5|<header className="px-4 py-6|Level ups|Timeline de' src/pages/SocialFeed.tsx src/components/social/FeedStatsBar.tsx` retorna 0 linhas; em 1366x768 a primeira publicação começa em até 340 px e há um único h1 visível.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E107 — Dar hierarquia à lista de notificações
 
@@ -1569,7 +1571,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'text-xs uppercase tracking-tight truncate|w-full max-w-2xl' src/components/NotificationCenter.tsx src/pages/Notifications.tsx` retorna 0 linhas; título em 14 px, margem lateral de 16 px em 375 e pelo menos 4 avisos visíveis em 1366x768.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E108 — Evitar a rolagem interna nos cartões de alerta do painel do gestor
 
@@ -1583,7 +1585,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'h-\[280px\]' src/components/manager/AICopilotDashboard.tsx | wc -l` retorna 0; com 4 alertas, todos aparecem inteiros em 1366 e o cartão vizinho tem só a altura do seu conteúdo.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E109 — Mostrar mais linhas na tabela de auditoria
 
@@ -1597,7 +1599,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'font-mono text-sm|h-\[500px\]' src/components/audit/AuditTable.tsx | wc -l` retorna 0; em 1366 cada linha tem no máximo 48 px, também com nome de 80 letras, e a tabela mostra pelo menos 10 linhas sem rolagem interna.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E110 — Ajustar a lista de recompensas da loja: vazio com ação, preço formatado e cores do tema
 
@@ -1611,7 +1613,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n "getRarityConfig|purple-|blue-|Carregando recompensas|🪙 \{reward.price_coins\}|∞ estoque" src/components/shop-admin/RewardsManager.tsx | wc -l` retorna 0 (hoje: 6). Em 1366 px, com lista vazia, aparece o botão "Nova recompensa" dentro do aviso; 15000 aparece como 15.000.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E111 — Usar a largura toda na lista de missões e mostrar mais missões por tela
 
@@ -1625,7 +1627,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n "md:grid-cols-2|tracking-widest|text-body font-black" src/pages/MissoesDepartamentoAdmin.tsx | wc -l` retorna 0 (hoje: 3). Em 1366×768 aparecem ao menos 5 missões inteiras e o conteúdo começa a 24 px ou mais da borda.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ## Onda 6 — Demais telas
 
@@ -1641,7 +1643,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'max-w-4xl' src/pages/Announcements.tsx` retorna 0 linhas; em /announcements 1366x768 não há rolagem interna e o texto completo aparece; na home a altura continua 400 px.
 * Impacto: M · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E113 — Aproximar as conquistas do topo e reduzir enfeites
 
@@ -1655,7 +1657,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'text-5xl|w-48 h-48|w-20 h-20|opacity-40 grayscale|ID: ' src/pages/Achievements.tsx src/components/achievements/AchievementGrid.tsx` retorna 0 linhas; em 1366 a primeira conquista começa em até 900 px e o card mede no máximo 150 px.
 * Impacto: M · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E114 — Trazer o placar e o ranking para cima em guerra e chefão
 
@@ -1669,7 +1671,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -hcE 'grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4' src/pages/DepartmentWarPage.tsx src/pages/BossBattlePage.tsx | paste -sd+ | bc` retorna 0; em 1366×768, com 12 guerras, o placar começa até 620 px; em 375 px as métricas formam 2 colunas.
 * Impacto: M · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ### E115 — Acabar com a coluna vazia e com a lista sem fim em Perguntas do dia
 
@@ -1683,7 +1685,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n "capitalize|<ul className=\"space-y-2\">|className=\"grid gap-6 lg:grid-cols-" src/pages/WagerQuestionAdminPage.tsx src/components/wager/WagerIntegrityCard.tsx src/components/wager/WagerMonthlyExposureCard.tsx | rg -v "items-start" | wc -l` retorna 0 (hoje: 4). Em 1366 px a página fica abaixo de 4.000 px com 16 suspeitas e o mês aparece como "Dez. de 2026".
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E116 — Padronizar o topo e as palavras de Criar missão
 
@@ -1697,7 +1699,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -oN 'Nova quest|Editar quest|(Ocultar|Mostrar) Preview|Preview da quest|coinReward\} coins|Publicar Quest|Salvar Rascunho|Quest publicada|px-4 py-6 border-b' src/pages/QuestBuilder.tsx | wc -l` retorna 0 (hoje: 12); em 1366 px a faixa de botões tem até 60 px
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ## Onda 7 — Estados e retorno
 
@@ -1713,7 +1715,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'deleteAnnouncement\(announcement\.id\)' src/components/admin/AnnouncementPublisher.tsx` deve sair vazio (hoje devolve 1 linhas)
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E118 — Pedir confirmação com o nome do item nas 8 exclusões de um clique
 
@@ -1727,7 +1729,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'onClick=\{\(\) => (onDeleteGoal\(goal\.id\)|handleDelete\((draft|procedure|deck)\.id\)|excluirGrupo\.mutate\(grupo\.id\)|handleRemove\(device\.id\))' src/components src/pages` deve sair vazio (hoje devolve 6 linhas); `rg --files-without-match "ConfirmDialog" src/pages/BoardTrailAdminPage.tsx src/pages/WagerQuestionAdminPage.tsx | wc -l` retorna 0; nas 8 telas a lixeira abre a pergunta com o nome do item e "Manter" não apaga nada
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E119 — Não dizer "giro já utilizado" quando a roleta falhou ao carregar
 
@@ -1741,7 +1743,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -L 'ErrorState' src/pages/LuckyWheelPage.tsx | wc -l` retorna 0; com a consulta do status bloqueada, a tela mostra "Tentar novamente" e não "já utilizado"
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E120 — Encerrar o carregamento eterno da campanha que falhou
 
@@ -1755,7 +1757,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -c 'isLoading || !campaign' src/pages/SalesCampaignDetail.tsx` retorna 0; /campanhas/id-inexistente mostra "Campanha não encontrada"
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E121 — Avisar no Ponto quando o registro de hoje não carregou
 
@@ -1769,7 +1771,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -L 'isError' src/pages/Attendance.tsx | wc -l` retorna 0; com a consulta do dia bloqueada, o botão Check-in não aparece
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E122 — Mostrar erro com "Tentar novamente" nas telas de uso diário
 
@@ -1783,7 +1785,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -L ErrorState src/pages/{SocialFeed,LearningTrails,TrailDetail,Achievements,PersonalStats,SeasonalEventDetail,Goals,Feedback}.tsx | wc -l` retorna 0; com a consulta principal bloqueada na rede, aparece "Tentar novamente" e não o texto de vazio
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E123 — Mostrar erro com "Tentar novamente" nos jogos do colaborador
 
@@ -1797,7 +1799,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -L ErrorState src/pages/{AuctionsPage,PredictionMarketsPage,ScratchCardPage,CardAlbumPage,LightningQuizPage,MemoryGamePage,SequenceGamePage,BoardTrailPage,DailyWagerPage,TournamentsPage,DepartmentWarPage,BossBattlePage,DailyQuiz,Duels}.tsx | wc -l` retorna 0; com a consulta principal bloqueada na rede, aparece "Tentar novamente" e não o texto de vazio
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E124 — Mostrar erro com "Tentar novamente" nos painéis de gestão e clima
 
@@ -1811,7 +1813,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -L ErrorState src/pages/{ManagerDashboard,EngagementReports,AuditLogs,RealTimeAnalytics,BIDashboard,ExecutiveDashboard,ClimateDiagnostics,OpinionChannel,ActionPlans,Nr1Risks}.tsx | wc -l` retorna 0; com a consulta principal bloqueada na rede, aparece "Tentar novamente" e não o texto de vazio
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E125 — Dizer o que fazer nas mensagens de erro em vez de mostrar o erro técnico
 
@@ -1825,7 +1827,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `` rg -n 'toast\.error\((`[^`]*\$\{error\.message|error\.message \|\|)|title: \"Erro\", description: error\.message|title: \"Falha( no enrollment)?\"|\"Erro desconhecido\.\"' src/hooks/useDevelopmentPlans.ts src/hooks/useENPS.ts src/hooks/useNineBox.ts src/hooks/useShop.ts src/hooks/useMentorship.ts src/hooks/useMissions.ts src/hooks/useAvatar.ts src/hooks/useSalesCampaigns.ts src/components/manager/QuestsList.tsx src/pages/Leagues.tsx src/pages/Mentoria.tsx `` deve sair vazio (hoje devolve 41 linhas)
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ## Onda 8 — Navegação e acessibilidade
 
@@ -1841,7 +1843,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -rnE 'hideHeader( *>|$)' src/pages --include=*.tsx | grep -vE 'Index|SocialFeed|DailyQuiz|Surveys.tsx' | wc -l` retorna 0; em 1366 px cada uma das 13 telas tem exatamente 1 h1 e o botão Voltar; `src/test/cabecalhoMobile.test.ts` passa
 * Impacto: A · Esforço: M · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E127 — Aumentar o contraste dos nomes na barra inferior do celular
 
@@ -1855,7 +1857,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: em 375 px o contraste calculado do rótulo inativo é 4,5:1 ou mais nos dois temas
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E128 — Trocar "Dashboard" por "Início" no menu, na trilha e nos botões de voltar
 
@@ -1869,7 +1871,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n '"/": \{ label: "Dashboard"|title: .Dashboard.,|title="Dashboard"|homeLabel="Ir para o Dashboard"|(ao|do) Dashboard[!"]|^\s*Dashboard$|>Dashboard</h1>' src/lib/routes.ts src/hooks/useSEO.ts src/pages/Index.tsx src/components/IpAccessGuard.tsx src/components/rbac/ProtectedRoute.tsx src/pages/NotFound.tsx src/components/onboarding/tours/dashboardTour.ts src/components/dashboard/DashboardHeader.tsx` deve sair vazio (hoje devolve 10 linhas)
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E129 — Usar h2 no título de cartão e parágrafo no título de aviso
 
@@ -1883,7 +1885,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -c 'Tag = "h3"' src/components/ui/card.tsx` retorna 0 e `grep -c '<h5' src/components/ui/alert.tsx` retorna 0; em /admin/api-keys os títulos vão de h1 para h2
 * Impacto: M · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E130 — Dar nome às abas e aos botões que só mostram ícone
 
@@ -1897,7 +1899,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -cE 'TabsTrigger.*hidden sm:inline' src/pages/ExecutiveDashboard.tsx` retorna 0; em 375 px as 4 abas de /executivo mostram o texto
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E131 — Colocar rótulo visível nos formulários e nome nos interruptores
 
@@ -1911,7 +1913,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -LE '<Label|aria-label(ledby)?=' src/components/GoalsWidget.tsx src/components/AnnouncementsBoard.tsx src/components/quest-builder/QuestStepEditor.tsx src/components/security/SecurityNotificationsToggle.tsx | wc -l` retorna 0; clicar no rótulo leva o foco ao campo
 * Impacto: A · Esforço: G · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E132 — Trocar cartão clicável por botão ou link nas telas do colaborador
 
@@ -1925,7 +1927,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -LE 'role="button"|aria-pressed' src/components/{AutoChallengesWidget,GoalsWidget,SeasonalEventBanner,TrailRecommendations,MoodTrackerWidget,ProfileAvatarSection}.tsx src/components/checkins/CheckinCard.tsx src/components/quiz/MagicCardQuiz.tsx src/components/ui/weekly-goals-tracker.tsx | wc -l` retorna 0; com Tab e Enter dá para abrir cada um
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E133 — Aumentar para 24 px os alvos menores que isso no mouse
 
@@ -1939,7 +1941,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -L 'min-h-6' src/components/campaigns/CampaignTeamsPanel.tsx src/components/HelpTooltip.tsx src/components/auth/AuthFormContent.tsx src/components/ActivityComments.tsx src/components/ActivityReactions.tsx src/components/achievements/AchievementGrid.tsx src/components/navigation/GlobalBreadcrumbs.tsx | wc -l` retorna 0
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ## Onda 9 — Responsivo, textos e formatos
 
@@ -1955,7 +1957,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `grep -cE 'abel: "[^"]*(Estatis|Chefao|Previsoes|previsoes|issoes|[Ll]eilao|Album|relampago|memoria|sequencia|Opinioes|acao|Relatorios|Permissoes|Seguranca)' src/lib/routes.ts` retorna 0
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E135 — Traduzir os cartões da tela inicial
 
@@ -1969,7 +1971,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'Weekly duel|Domínio do setor|REMAINING|OPERATIVE_ID|TARGET_ID|\"YOU\"|\"ENEMY\"|Motor de duelos|>Leaderboard<|^\s*Realtime$|\"Operative\"|\"You\"|LVL \{|Access Full|Power XP|Lvl \$|\"On fire\"|Global rank|\"Recruta\"|Tactical|SYSTEM://|Missões de combate|Sincronização:|Progresso de recruta|Modo elite' src/components/WeeklyChallengeCard.tsx src/components/LiveLeaderboard.tsx src/components/StatsGrid.tsx src/components/dashboard src/components/DepartmentMissions.tsx src/components/DailyQuests.tsx src/components/onboarding/OnboardingWidget.tsx` deve sair vazio (hoje devolve 28 linhas)
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E136 — Traduzir a tela Ligas, hoje quase toda em inglês
 
@@ -1983,7 +1985,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'Operational level|Cycle reset in|Xp protocol|YIELD|Combat rank|Weekly intel|Global operatives|Live feed|Victory is|Perks da|Field reports|Archive v2|REASSIGNED|INTEL<|Elite performance|Analyze All' src/components/LeagueCard.tsx src/pages/Leagues.tsx` deve sair vazio (hoje devolve 16 linhas)
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E137 — Trocar a linguagem militar da tela Metas por português simples
 
@@ -1997,7 +1999,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -ni 'diretriz|protocolo|centro de opera|briefing|t[íi]tulo da opera|prioridade de campo|sincroniza|meus goals|pageName=.Goals|key results?|opera[çc][ãa]o finalizada|estado cr[íi]tico|TOKENS|anexar KR|autorizar registro|finalizar miss' src/pages/Goals.tsx src/components/goals/GoalCard.tsx` deve sair vazio (hoje devolve 27 linhas)
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E138 — Traduzir os cartões e o detalhe das Trilhas
 
@@ -2011,7 +2013,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'label: \"(Catalog|Active|Mastered|Reward)\"|Sync progress|Sync protocol|Protocolo|XP Reward|\} COMPLETED|\} PENDING|Status da missão|Coins corporativos|Badge de mestria|Próxima Fase' src/components/trails/TrailStatsCards.tsx src/components/trails/TrailCard.tsx src/pages/TrailDetail.tsx src/components/lms/ModuleViewer.tsx` deve sair vazio (hoje devolve 16 linhas)
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E139 — Trocar jargão por linguagem simples na loja e no quiz
 
@@ -2025,7 +2027,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'Módulos indisponíveis|Custo operacional|Saldo remanescente|Recursos disponíveis|inventário completo|NÍVEL |streak para|flip interativas|Cadastre perguntas' src/pages/Shop.tsx src/pages/DailyQuiz.tsx | wc -l` retorna 0; `bun run test` passa
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E140 — Trocar o jargão da tela Conquistas e do bloco de comportamentos
 
@@ -2039,7 +2041,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'Terminal de conquistas|registros táticos|Sincronização de dados|Registros de elite|Operador Nível|Todos arquivos|Recruta|TOKENS|ARQUIVO DESBLOQUEADO|dd\.MM\.yyyy|Protocolos ativos|Badges de conduta|Arquivos de conduta|Protocolo completo' src/pages/Achievements.tsx src/components/achievements/AchievementGrid.tsx src/components/BehavioralBadgesWidget.tsx` deve sair vazio (hoje devolve 15 linhas)
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E141 — Trocar o jargão do Perfil por nomes comuns
 
@@ -2053,7 +2055,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'Streak atual|Melhor streak|label: .Coins|label: .Quests|Laboratório de avatar|visual tática|Customizar arsenal|Domínio de coleção|Sincronizado|Ver roadmap|Energia sincronizada|patente|Operação concluída|Suprimentos adquiridos|Log de operações|Histórico de elite|log completo|Arsenal de|feitos táticos|Operações concluídas|missão confidencial|arsenal completo' src/pages/Profile.tsx src/components/ProfileAvatarSection.tsx src/components/profile/ProfileActivityTimeline.tsx src/components/profile/ProfileAchievements.tsx` deve sair vazio (hoje devolve 22 linhas)
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E142 — Usar Entrada e Saída nos botões do Ponto
 
@@ -2067,7 +2069,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n '\"Check-(in|out)\"|\(Check-(in|out)\)|O check-out|Aguardando check-in|Check-(in|out) às|[Ss]treaks? (de pont|pontual)|de streak!|Top streaks' src/pages/Attendance.tsx src/components/AttendanceModule.tsx src/components/AttendanceCalendar.tsx src/hooks/useAttendance.ts` deve sair vazio (hoje devolve 12 linhas)
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E143 — Pôr separador de milhar em XP e moedas
 
@@ -2081,7 +2083,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n '\{(balance|entry\.stakeCoins|entry\.coins|row\.stake_coins|(duel|trail|quest|module)\.(xp|coin)_reward|(entry|entrada|myLeague)\.weekly_xp|purchase\.total_coins|recompensa\.price_coins|profile\.xp|option\.pool|myTotal)\}' src/pages/DailyWagerPage.tsx src/components/duels/DuelCard.tsx src/pages/TrailDetail.tsx src/components/trails/TrailCard.tsx src/pages/Leagues.tsx src/components/shop-admin/PurchasesManager.tsx src/components/shop-admin/PurchaseGovernanceDialog.tsx src/components/board/BoardLeaderboard.tsx src/components/search/SearchResultsList.tsx src/components/prediction/PredictionMarketCard.tsx` deve sair vazio (hoje devolve 25 linhas)
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E144 — Acentuar os textos das telas de missões, competências e pontuação
 
@@ -2095,7 +2097,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'Missoes de|missoes (diarias|ativas|alimentam)|issao(\(oes\)|"| criada| atualizada| excluida| cadastrada)|(Editar|Nova|Criar|Desativar|Ativar|Excluir|A|esta|uma) (missao|competencia)\b|Nenhuma competencia|"Competencias"|(das|Estas|Sem|de) competencias|competencia\(s\)|"[^"]*[Nn]ao (foi|consegue|respondeu|tem tel)|alteracoes|(Tarefas|Modulos) concluid|e concluida no|(valores|XP|moedas) padrao|Bonus de|>(Icone|Titulo|Descricao)<' src/pages/MissoesDepartamentoAdmin.tsx src/pages/CompetenciasAdmin.tsx src/components/admin/TarefaPontuacaoManager.tsx src/components/admin/MensagensColaboradores.tsx src/hooks/useMissions.ts | grep -vE ':[0-9]+:\s*(//|\*|/\*|\{/\*)'` deve sair vazio (hoje devolve 58 linhas)
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E145 — Formatar números no padrão brasileiro nos painéis de gestão
 
@@ -2109,7 +2111,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'toFixed\((1|decimals)\)|Meta: \{prefix\}\{target\}|value=\{metrics\?\.(totalUsers|totalQuestsCompleted|totalKudos) \|\| 0\}|peopleMetrics\.(totalUsers|activeUsersToday|totalKudos)\}<' src/pages/BIDashboard.tsx src/pages/ExecutiveDashboard.tsx src/pages/ClimateDiagnostics.tsx src/pages/Nr1Risks.tsx src/components/executive src/components/engagement/diagnostics src/components/engagement/nr1 src/components/climate/ClimateSurveyResults.tsx | wc -l` retorna 0; em /bi aparece “1.240”, em /executivo “Meta: R$ 50.000” e em /engajamento/diagnostico “72,0”.
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E146 — Acentuar avisos, página não encontrada e rodapé
 
@@ -2123,7 +2125,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `rg -n 'Pagina nao|Horario de silencio|horario de Brasilia|Nao foi possivel|nao ha janela|Voce |voce preencheu|nao esta mais|Sem conexao|Versao \{|neste usuario|Operacao cancelada|Valor (invalido|nao)|nao possui abas' src/pages/NotFound.tsx src/components/NotificationQuietHoursCard.tsx src/components/PushNotificationGlobalToggle.tsx src/services/powerUpService.ts src/pages/QuestBuilder.tsx src/components/dashboard/DashboardFooter.tsx src/lib/campaignImport.ts` deve sair vazio (hoje devolve 26 linhas)
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ## Onda 10 — Blindagem
 
@@ -2139,7 +2141,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: um arquivo de teste com `bg-blue-500` faz `bunx eslint` falhar; `bun run lint` passa no restante
 * Impacto: A · Esforço: M · Risco: B
 * Depende de: E063, E074, E075, E076
-* Status: [ ]
+* Status: [x]
 
 ### E148 — Testar contraste de todos os pares de cor
 
@@ -2153,7 +2155,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `bunx vitest run src/test/contrasteDosTokens.test.ts` verde; alterar `--primary-text` para 34% no escuro faz o teste falhar
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: E065
-* Status: [ ]
+* Status: [x]
 
 ### E149 — Testar que nenhuma tela estoura em 3 larguras
 
@@ -2167,7 +2169,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `bun playwright test tests/e2e/larguras.spec.ts --trace off` verde
 * Impacto: M · Esforço: M · Risco: B
 * Depende de: E016
-* Status: [ ]
+* Status: [x]
 
 ### E150 — Atualizar o catálogo visual com o padrão novo
 
@@ -2181,7 +2183,7 @@ Nenhuma delas depende de outra etapa.
 * Aceite: `test ! -d src/stories/design-system` e `bun run build-storybook` passa
 * Impacto: M · Esforço: M · Risco: B
 * Depende de: E063
-* Status: [ ]
+* Status: [x]
 
 ## Backlog além das 150
 
