@@ -323,7 +323,7 @@ export default function ExecutiveMonthlyReport() {
             Snapshot mensal consolidado de incidentes, SLA, postmortems e ações. Regerado automaticamente todo dia 1.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap">
           <Button size="sm" variant="outline" onClick={() => exportCSV()} disabled={reports.length === 0}>
             <Download className="w-3.5 h-3.5 mr-1" /> Exportar CSV
           </Button>
@@ -335,8 +335,8 @@ export default function ExecutiveMonthlyReport() {
       </div>
 
       <Card>
-        <CardHeader className="pb-2 flex flex-row items-center justify-between">
-          <CardTitle className="text-sm flex items-center gap-2">
+        <CardHeader className="flex flex-col items-start gap-3 pb-2 sm:flex-row sm:items-center sm:justify-between">
+          <CardTitle className="flex min-w-0 flex-wrap items-center gap-2 text-sm">
             Período
             {selected && linkedPostmortems > 0 && (
               <Link
@@ -355,7 +355,7 @@ export default function ExecutiveMonthlyReport() {
             onValueChange={(v) => setSelectedId(v)}
             disabled={reports.length === 0}
           >
-            <SelectTrigger className="h-9 w-[220px]">
+            <SelectTrigger className="h-9 w-full sm:w-[220px]">
               <SelectValue placeholder="Nenhum relatório" />
             </SelectTrigger>
             <SelectContent>
@@ -720,8 +720,8 @@ function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsB
   return (
     <div className={`rounded-lg border p-3 ${toneClass}`}>
       <div className="text-caption uppercase tracking-wide text-muted-foreground">{label}</div>
-      <div className="flex items-baseline gap-2 mt-1">
-        <div className="text-2xl font-semibold">{value}</div>
+      <div className="mt-1 flex flex-wrap items-baseline gap-2">
+        <div className="text-2xl font-semibold tabular-nums">{value}</div>
         {delta && (
           <span
             className={`inline-flex items-center gap-0.5 text-caption font-medium ${deltaColor}`}
