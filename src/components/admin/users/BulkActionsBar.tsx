@@ -1,14 +1,7 @@
 import { motion } from "framer-motion";
-import { Shield, Building2, Trash2 } from "lucide-react";
+import { Shield, Building2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { type AppRole } from "@/hooks/useRBAC";
 
 interface BulkActionsBarProps {
   selectedCount: number;
