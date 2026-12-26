@@ -3,7 +3,7 @@ import {
   LayoutDashboard, TrendingUp, Users, Building2, AlertTriangle, History,
   Trophy, Target, BarChart3, MessageSquare, Megaphone, PartyPopper,
   Heart, Briefcase, Grid3X3, FileText, Gauge, Globe, Shield, Key, Palette, Coins, Bell,
-  Send, ListChecks,
+  Send, ListChecks, Award,
 } from "lucide-react";
 
 const tabs = [
@@ -28,6 +28,7 @@ const tabs = [
   { value: "pdi", label: "PDI", icon: FileText },
   { value: "enps", label: "eNPS", icon: Gauge },
   { value: "ip-whitelist", label: "IP whitelist", icon: Globe },
+  { value: "badges", label: "Badges e títulos", icon: Award },
   { value: "notificacoes", label: "Notificações", icon: Bell },
   { value: "mensagens", label: "Mensagens", icon: Send },
   { value: "tarefas", label: "Tarefas", icon: ListChecks },

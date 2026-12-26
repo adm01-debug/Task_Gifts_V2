@@ -45,7 +45,7 @@ describe("barra de abas com rolagem (A23)", () => {
     );
 
     const abas = screen.getAllByRole("tab");
-    expect(abas.length).toBe(26);
+    expect(abas.length).toBe(27);
     expect(abas.every((aba) => aba.className.includes("shrink-0"))).toBe(true);
   });
 
