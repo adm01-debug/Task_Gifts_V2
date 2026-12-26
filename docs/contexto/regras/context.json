@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "33194c705b356a5e474341f94004ea1e49ecde95",
+  "sha": "8e21c55e9da0301445ffdc575f9ca7d2f4154769",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 13:47 UTC",
-  "files_total": 2527,
-  "code_files": 2367,
-  "code_lines": 395634
+  "generated_at": "2026-12-26 13:59 UTC",
+  "files_total": 2530,
+  "code_files": 2370,
+  "code_lines": 396041
  },
  "version": "1.3.2",
- "facts_hash": "8d06fa92d292bb22",
+ "facts_hash": "e56d0e2ac07b1d8d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 991,
+   ".ts": 994,
    ".tsx": 897,
    ".sql": 443,
    ".mjs": 28,
@@ -62266,7 +62266,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90930,
+   "lines": 90946,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -63054,7 +63054,7 @@
   {
    "module": "src/services",
    "files": 117,
-   "lines": 25401,
+   "lines": 25530,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -63454,8 +63454,8 @@
   },
   {
    "module": "src/test",
-   "files": 674,
-   "lines": 80035,
+   "files": 677,
+   "lines": 80297,
    "tables": [
     "enps_responses",
     "kudos",
@@ -98791,6 +98791,12 @@
     "body": "const { data, error } = await supabase.rpc('climate_survey_enps', { p_survey_id: surveyId, p_min_responses: minResponses, }); if (error) { logger.error('Failed to calculate eNPS', 'ClimateSurveyService', error); throw error; } return data as unknown as ClimateSurveyEnps;"
    },
    {
+    "file": "src/services/competencyService.ts",
+    "name": "calcularCompetencias",
+    "params": "{ moduleProgress, questAssignments, userAchievements, kudosReceived, attendanceStreak, }: DadosDeCompetencia",
+    "body": "// Calculate competencies const competencies: CompetencyData[] = []; // 1. Conhecimento Técnico (based on completed modules with high scores) const moduleScores = moduleProgress?.map(m => m.score || 0) || []; const avgScore = moduleScores.length > 0 ? moduleScores.reduce((a, b) => a + b, 0) / moduleScores.length : 0; const technicalValue = Math.min(100, (moduleProgress?.length || 0) * 10 + avgScore * 0.5); competencies.push({ area: \"Conhecimento Técnico\", value: Math.round(technicalValue), maxVa …"
+   },
+   {
     "file": "src/services/continuousEngagementService.ts",
     "name": "applyReverse",
     "params": "score: number | null, isReverse: boolean",
@@ -107435,6 +107441,30 @@
     "name": "o plano traz o nome da competência de cada ação (join)"
    },
    {
+    "file": "src/test/competenciasEmLote.test.ts",
+    "name": "competencyService.getCompetenciesForUsers"
+   },
+   {
+    "file": "src/test/competenciasEmLote.test.ts",
+    "name": "40 pessoas custam 5 consultas, não 200"
+   },
+   {
+    "file": "src/test/competenciasEmLote.test.ts",
+    "name": "cada pessoa recebe só o histórico dela"
+   },
+   {
+    "file": "src/test/competenciasEmLote.test.ts",
+    "name": "o caminho antigo, por comparação, custava 200 consultas"
+   },
+   {
+    "file": "src/test/competenciasEmLote.test.ts",
+    "name": "lista vazia não consulta nada"
+   },
+   {
+    "file": "src/test/competenciasEmLote.test.ts",
+    "name": "id repetido não vira consulta a mais nem entrada duplicada"
+   },
+   {
     "file": "src/test/competencyRecommendationsFonte.test.tsx",
     "name": "CompetencyRecommendationsDialog — aviso de fonte"
    },
@@ -110253,6 +110283,22 @@
    {
     "file": "src/test/enpsService.test.ts",
     "name": "relança erro do banco"
+   },
+   {
+    "file": "src/test/entradaMinhasMissoesETarefas.test.ts",
+    "name": "%s tem entrada na interface"
+   },
+   {
+    "file": "src/test/entradaMinhasMissoesETarefas.test.ts",
+    "name": "está no menu lateral"
+   },
+   {
+    "file": "src/test/entradaMinhasMissoesETarefas.test.ts",
+    "name": "está no menu "
+   },
+   {
+    "file": "src/test/entradaMinhasMissoesETarefas.test.ts",
+    "name": "o item do menu usa o rótulo e o ícone do manifesto"
    },
    {
     "file": "src/test/equipeRealGestor.test.ts",
@@ -122317,6 +122363,26 @@
    {
     "file": "src/test/somRespeitaPerfil.test.tsx",
     "name": "fora do provedor (toast, erro de boot) não quebra: assume ligado"
+   },
+   {
+    "file": "src/test/sombrasDoTema.test.ts",
+    "name": "sombras usadas contra sombras do tema"
+   },
+   {
+    "file": "src/test/sombrasDoTema.test.ts",
+    "name": "o tema declara as sombras de brilho"
+   },
+   {
+    "file": "src/test/sombrasDoTema.test.ts",
+    "name": "nenhum arquivo usa sombra que o tema nao gera"
+   },
+   {
+    "file": "src/test/sombrasDoTema.test.ts",
+    "name": "o CSS proprio conta como existente"
+   },
+   {
+    "file": "src/test/sombrasDoTema.test.ts",
+    "name": "o detector acusa uma sombra fora do tema"
    },
    {
     "file": "src/test/statusBadgeUnico.test.tsx",
@@ -171579,7 +171645,7 @@
   },
   "src/components/manager/TeamCompetencyDashboard.tsx": {
    "path": "src/components/manager/TeamCompetencyDashboard.tsx",
-   "lines": 219,
+   "lines": 226,
    "exports": [
     "function TeamCompetencyDashboard"
    ],
@@ -173701,7 +173767,7 @@
   },
   "src/components/sidebar/menus.tsx": {
    "path": "src/components/sidebar/menus.tsx",
-   "lines": 230,
+   "lines": 239,
    "exports": [
     "interface ItemMenu",
     "interface CategoriaMenu",
@@ -189430,12 +189496,32 @@
   },
   "src/services/competencyService.ts": {
    "path": "src/services/competencyService.ts",
-   "lines": 160,
+   "lines": 289,
    "exports": [
     "interface CompetencyData",
     "const competencyService"
    ],
    "tables": [
+    {
+     "table": "module_progress",
+     "op": "select"
+    },
+    {
+     "table": "quest_assignments",
+     "op": "select"
+    },
+    {
+     "table": "user_achievements",
+     "op": "select"
+    },
+    {
+     "table": "kudos",
+     "op": "select"
+    },
+    {
+     "table": "attendance_streaks",
+     "op": "select"
+    },
     {
      "table": "module_progress",
      "op": "select"
@@ -189486,6 +189572,13 @@
      "user_id"
     ]
    },
+   "calc_fns": [
+    {
+     "name": "calcularCompetencias",
+     "params": "{ moduleProgress, questAssignments, userAchievements, kudosReceived, attendanceStreak, }: DadosDeCompetencia",
+     "body": "// Calculate competencies const competencies: CompetencyData[] = []; // 1. Conhecimento Técnico (based on completed modules with high scores) const moduleScores = moduleProgress?.map(m => m.score || 0) || []; const avgScore = moduleScores.length > 0 ? moduleScores.reduce((a, b) => a + b, 0) / moduleScores.length : 0; const technicalValue = Math.min(100, (moduleProgress?.length || 0) * 10 + avgScore * 0.5); competencies.push({ area: \"Conhecimento Técnico\", value: Math.round(technicalValue), maxVa …"
+    }
+   ],
    "percents": [
     "const technicalValue = Math.min(100, (moduleProgress?.length || 0) * 10 + avgScore * 0.5);"
    ]
@@ -199583,6 +199676,19 @@
     "o plano traz o nome da competência de cada ação (join)"
    ]
   },
+  "src/test/competenciasEmLote.test.ts": {
+   "path": "src/test/competenciasEmLote.test.ts",
+   "lines": 126,
+   "is_test": true,
+   "tests": [
+    "competencyService.getCompetenciesForUsers",
+    "40 pessoas custam 5 consultas, não 200",
+    "cada pessoa recebe só o histórico dela",
+    "o caminho antigo, por comparação, custava 200 consultas",
+    "lista vazia não consulta nada",
+    "id repetido não vira consulta a mais nem entrada duplicada"
+   ]
+  },
   "src/test/competencyRecommendationsFonte.test.tsx": {
    "path": "src/test/competencyRecommendationsFonte.test.tsx",
    "lines": 40,
@@ -200769,6 +200875,20 @@
     "devolve nulo quando o usuário já respondeu tudo",
     "devolve nulo quando não há pesquisa ativa",
     "relança erro do banco"
+   ]
+  },
+  "src/test/entradaMinhasMissoesETarefas.test.ts": {
+   "path": "src/test/entradaMinhasMissoesETarefas.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "rule_comments": [
+    "pelo gestor, ou uma tarefa com prazo e penalidade de XP, só chegava lá pela"
+   ],
+   "tests": [
+    "%s tem entrada na interface",
+    "está no menu lateral",
+    "está no menu ",
+    "o item do menu usa o rótulo e o ícone do manifesto"
    ]
   },
   "src/test/equipeRealGestor.test.ts": {
@@ -206903,6 +207023,18 @@
     "com volume zerado, também não toca",
     "com sons ligados, toca normalmente",
     "fora do provedor (toast, erro de boot) não quebra: assume ligado"
+   ]
+  },
+  "src/test/sombrasDoTema.test.ts": {
+   "path": "src/test/sombrasDoTema.test.ts",
+   "lines": 88,
+   "is_test": true,
+   "tests": [
+    "sombras usadas contra sombras do tema",
+    "o tema declara as sombras de brilho",
+    "nenhum arquivo usa sombra que o tema nao gera",
+    "o CSS proprio conta como existente",
+    "o detector acusa uma sombra fora do tema"
    ]
   },
   "src/test/statusBadgeUnico.test.tsx": {
@@ -217283,10 +217415,80 @@
   }
  },
  "git": {
-  "sha": "33194c705b356a5e474341f94004ea1e49ecde95",
+  "sha": "8e21c55e9da0301445ffdc575f9ca7d2f4154769",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8e21c55",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(design): sombras sem CSS gerado agora produzem o efeito escrito (#1128)",
+    "files": [
+     "src/components/AchievementSystem.tsx",
+     "src/components/ComboIndicator.tsx",
+     "src/components/DailyQuests.tsx",
+     "src/components/DepartmentMissions.tsx",
+     "src/components/LeagueCard.tsx",
+     "src/components/LiveLeaderboard.tsx",
+     "src/components/NotificationCenter.tsx",
+     "src/components/ProfileAvatarSection.tsx",
+     "src/components/RankingBadge.tsx",
+     "src/components/StatsGrid.tsx",
+     "src/components/WeeklyChallengeCard.tsx",
+     "src/components/achievements/AchievementGrid.tsx",
+     "src/components/campaigns/MyCampaignBadgeCard.tsx",
+     "src/components/dashboard/DashboardHeader.tsx",
+     "src/components/effects/WeeklyChallengeVictory.tsx",
+     "src/components/goals/GoalCard.tsx",
+     "src/components/lms/ModuleViewer.tsx",
+     "src/components/mobile/MobileBottomNav.tsx",
+     "src/components/mobile/ScrollToTopFAB.tsx",
+     "src/components/mobile/SwipeablePage.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/profile/ProfileAchievements.tsx",
+     "src/components/profile/ProfileActivityTimeline.tsx",
+     "src/components/quiz/MillionaireQuiz.tsx",
+     "src/components/sidebar/SidebarUserStats.tsx",
+     "src/components/ui/card.tsx",
+     "src/components/ui/daily-login-bonus.tsx",
+     "src/components/ui/level-up-celebration.tsx",
+     "src/components/ui/lucky-drop.tsx",
+     "src/components/ui/micro-quest-card.tsx",
+     "src/components/ui/power-ups.tsx",
+     "src/components/ui/skeleton.tsx",
+     "src/components/ui/weekly-goals-tracker.tsx",
+     "src/pages/Achievements.tsx",
+     "src/pages/Leagues.tsx",
+     "src/pages/Shop.tsx",
+     "src/pages/TrailDetail.tsx",
+     "src/services/shopService.ts",
+     "src/stories/animations/CSSAnimations.stories.tsx",
+     "src/stories/animations/FramerMotion.stories.tsx",
+     "src/test/sombrasDoTema.test.ts"
+    ]
+   },
+   {
+    "sha": "f4dd914",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "perf(competencias): painel da equipe passa de 5xN consultas para 5 (#1126)",
+    "files": [
+     "src/components/manager/TeamCompetencyDashboard.tsx",
+     "src/services/competencyService.ts",
+     "src/test/competenciasEmLote.test.ts"
+    ]
+   },
+   {
+    "sha": "44a3022",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(menu): dar entrada de interface a Minhas missoes e Minhas tarefas (#1125)",
+    "files": [
+     "src/components/sidebar/menus.tsx",
+     "src/test/entradaMinhasMissoesETarefas.test.ts"
+    ]
+   },
    {
     "sha": "33194c7",
     "date": "2026-12-26",
@@ -217643,83 +217845,31 @@
      "src/test/escalaTipografica.test.ts",
      "src/test/textosInicio135.test.ts"
     ]
-   },
-   {
-    "sha": "c480f44",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: nomes do menu e das telas com acentuacao correta (#1097)",
-    "files": [
-     "src/lib/routes.ts",
-     "src/test/acentosMenu134.test.ts",
-     "src/test/tituloAbaRota.test.tsx"
-    ]
-   },
-   {
-    "sha": "92d06ac",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: alvos de clique passam de 14 e 20 px para no minimo 24 px (#1096)",
-    "files": [
-     "src/components/ActivityComments.tsx",
-     "src/components/ActivityReactions.tsx",
-     "src/components/HelpTooltip.tsx",
-     "src/components/auth/AuthFormContent.tsx",
-     "src/components/campaigns/CampaignTeamsPanel.tsx",
-     "src/components/navigation/GlobalBreadcrumbs.tsx",
-     "src/pages/ExecutiveMonthlyReport.tsx",
-     "src/pages/Postmortems.tsx",
-     "src/test/alvos24px133.test.ts"
-    ]
-   },
-   {
-    "sha": "84bcf1a",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: cartoes clicaveis operaveis por teclado nas telas do colaborador (#1095)",
-    "files": [
-     "src/components/AutoChallengesWidget.tsx",
-     "src/components/GoalsWidget.tsx",
-     "src/components/MoodTrackerWidget.tsx",
-     "src/components/ProfileAvatarSection.tsx",
-     "src/components/PulseSurveyWidget.tsx",
-     "src/components/SeasonalEventBanner.tsx",
-     "src/components/TrailRecommendations.tsx",
-     "src/components/checkins/CheckinCard.tsx",
-     "src/components/quiz/MagicCardQuiz.tsx",
-     "src/components/ui/weekly-goals-tracker.tsx",
-     "src/lib/teclado.ts",
-     "src/test/cartoesClicaveis132.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/components/dashboard/DashboardFooter.tsx",
-    2
-   ],
-   [
-    "src/components/trails/TrailCard.tsx",
-    2
-   ],
-   [
     "src/pages/Leagues.tsx",
-    2
+    3
    ],
    [
     "src/pages/TrailDetail.tsx",
+    3
+   ],
+   [
+    "src/components/DailyQuests.tsx",
     2
    ],
    [
-    "supabase/functions/_shared/contracts/README.md",
+    "src/components/DepartmentMissions.tsx",
     2
    ],
    [
-    "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    "src/components/LeagueCard.tsx",
     2
    ],
    [
-    "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
+    "src/components/LiveLeaderboard.tsx",
     2
    ],
    [
@@ -217727,52 +217877,56 @@
     2
    ],
    [
-    "src/test/storybookAutodocs.test.ts",
-    1
+    "src/components/StatsGrid.tsx",
+    2
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
-    1
+    "src/components/WeeklyChallengeCard.tsx",
+    2
    ],
    [
-    "src/components/admin/PermissionsManager.tsx",
-    1
+    "src/components/achievements/AchievementGrid.tsx",
+    2
    ],
    [
-    "src/components/admin/RolePermissionsManager.tsx",
-    1
+    "src/components/dashboard/DashboardHeader.tsx",
+    2
    ],
    [
-    "src/test/perfilDeAcessoComTeclado.test.tsx",
-    1
+    "src/components/goals/GoalCard.tsx",
+    2
    ],
    [
-    "src/components/admin/NineBoxMatrix.tsx",
-    1
+    "src/components/lms/ModuleViewer.tsx",
+    2
    ],
    [
-    "src/components/succession/PositionsList.tsx",
-    1
+    "src/components/navigation/PageShell.tsx",
+    2
    ],
    [
-    "src/test/cartoesClicaveisComTeclado.test.tsx",
-    1
+    "src/components/profile/ProfileAchievements.tsx",
+    2
    ],
    [
-    "src/components/CommandPalette.tsx",
-    1
+    "src/components/profile/ProfileActivityTimeline.tsx",
+    2
    ],
    [
-    "src/components/GlobalSearch.tsx",
-    1
+    "src/pages/Achievements.tsx",
+    2
    ],
    [
-    "src/components/ui/command.tsx",
-    1
+    "src/pages/Shop.tsx",
+    2
    ],
    [
-    "src/test/buscaGlobalComNomeAcessivel.test.tsx",
-    1
+    "src/components/dashboard/DashboardFooter.tsx",
+    2
+   ],
+   [
+    "src/components/trails/TrailCard.tsx",
+    2
    ]
   ]
  }

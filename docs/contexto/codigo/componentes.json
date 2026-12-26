@@ -3980,7 +3980,7 @@
     "TeamCompetencyDashboard"
    ],
    "export_default": null,
-   "linhas": 219,
+   "linhas": 226,
    "dominio": "components/manager",
    "hooks_locais": [
     "useAllTeamMembers",

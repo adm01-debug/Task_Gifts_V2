@@ -145,15 +145,15 @@
    "importado_por": 27
   },
   {
+   "arquivo": "src/lib/routes.ts",
+   "importado_por": 27
+  },
+  {
    "arquivo": "supabase/functions/_shared/contracts/common.ts",
    "importado_por": 27
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 26
-  },
-  {
-   "arquivo": "src/lib/routes.ts",
    "importado_por": 26
   },
   {

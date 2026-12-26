@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `33194c705b` · branch `main` · 2026-12-26 13:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8e21c55e9d` · branch `main` · 2026-12-26 13:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2761,6 +2761,10 @@ _nenhum item encontrado_
   ```
   const { data, error } = await supabase.rpc('climate_survey_enps', { p_survey_id: surveyId, p_min_responses: minResponses, }); if (error) { logger.error('Failed to calculate eNPS', 'ClimateSurveyService', error); throw error; } return data as unknown as ClimateSurveyEnps;
   ```
+- **calcularCompetencias({ moduleProgress, questAssignments, userAchievements, kudosReceived, attendanceStreak, }: DadosDeCompetencia)** — `src/services/competencyService.ts`
+  ```
+  // Calculate competencies const competencies: CompetencyData[] = []; // 1. Conhecimento Técnico (based on completed modules with high scores) const moduleScores = moduleProgress?.map(m => m.score || 0) || []; const avgScore = moduleScores.length > 0 ? moduleScores.reduce((a, b) => a + b, 0) / moduleScores.length : 0; const technicalValue = Math.min(100, (moduleProgress?.length || 0) * 10 + avgScore * 0.5); competencies.push({ area: "Conhecimento Técnico", value: Math.round(technicalValue), maxVa …
+  ```
 - **applyReverse(score: number | null, isReverse: boolean)** — `src/services/continuousEngagementService.ts`
   ```
   if (score === null) return null; return isReverse ? 10 - score : score;
@@ -4215,7 +4219,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6539 testes em 688 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6554 testes em 691 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4519,7 +4523,7 @@ _nenhum item encontrado_
 | `src/test/alturaBotoes83.test.ts` | 6 | E083: altura do botao por tipo de ponteiro · desktop: padrao 40 px e sm 32 px · icones: 40 px no padrao e 32 px nos pequenos · toque: todo tamanho sobe para 44 px … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/auditoriaLinhas109.test.ts` | 6 | Tabela de auditoria cabe na primeira tela (E109) · a data não quebra em duas linhas · nome longo é cortado em 180 px e mantém o nome inteiro no title · as linhas ficam compactas e a área útil cresceu … |
-| … +388 linhas — lista completa em `context.json` | | |
+| … +391 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

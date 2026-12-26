@@ -4244,7 +4244,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -6368,7 +6368,7 @@
     "competencyService"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 289,
    "tabelas": [
     "attendance_streaks",
     "kudos",
@@ -6388,7 +6388,7 @@
     "components/manager",
     "hooks"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

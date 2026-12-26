@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33194c705b356a5e474341f94004ea1e49ecde95",
+  "commit": "8e21c55e9da0301445ffdc575f9ca7d2f4154769",
   "branch": "main",
-  "data_commit": "2026-12-26T10:18:38-03:00",
+  "data_commit": "2026-12-26T10:36:56-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8e21c55",
+    "data": "2026-12-26",
+    "assunto": "fix(design): sombras sem CSS gerado agora produzem o efeito escrito (#1128)"
+   },
+   {
+    "sha": "f4dd914",
+    "data": "2026-12-26",
+    "assunto": "perf(competencias): painel da equipe passa de 5xN consultas para 5 (#1126)"
+   },
+   {
+    "sha": "44a3022",
+    "data": "2026-12-26",
+    "assunto": "feat(menu): dar entrada de interface a Minhas missoes e Minhas tarefas (#1125)"
+   },
    {
     "sha": "33194c7",
     "data": "2026-12-26",
@@ -116,28 +131,13 @@
     "sha": "007d894",
     "data": "2026-12-25",
     "assunto": "fix(contratos): 422 unico chega ao front e aceita payload real (#1105)"
-   },
-   {
-    "sha": "5cc08eb",
-    "data": "2026-12-25",
-    "assunto": "fix: tela de metas em portugues simples (#1101)"
-   },
-   {
-    "sha": "fc85575",
-    "data": "2026-12-25",
-    "assunto": "fix(design): traduz Trilhas, Loja e quiz para linguagem simples (E138, E139) (#1103)"
-   },
-   {
-    "sha": "ae41a84",
-    "data": "2026-12-25",
-    "assunto": "fix(kudos): envio de elogio so pela RPC que aplica os limites (#1102)"
    }
   ],
-  "arquivos_mudados_7d": 550,
+  "arquivos_mudados_7d": 562,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 158
+    "mudancas": 166
    },
    {
     "pasta": "src/components/admin",
@@ -160,36 +160,36 @@
     "mudancas": 31
    },
    {
+    "pasta": "src/components/campaigns",
+    "mudancas": 29
+   },
+   {
     "pasta": "supabase/functions/zapp-mensagens-canal",
     "mudancas": 29
    },
    {
-    "pasta": "src/components/campaigns",
+    "pasta": "src/components/manager",
     "mudancas": 28
    },
    {
-    "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 27
-   },
-   {
-    "pasta": "src/components/manager",
-    "mudancas": 27
+    "pasta": "src/components/mobile",
+    "mudancas": 28
    },
    {
     "pasta": "src/components/navigation",
+    "mudancas": 27
+   },
+   {
+    "pasta": "docs/pendencias/_ordem.md",
     "mudancas": 26
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "src/components/dashboard",
     "mudancas": 25
    },
    {
     "pasta": "src/components/prediction",
     "mudancas": 25
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 24
    },
    {
     "pasta": "src/test/unit-legado",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -214,6 +214,14 @@
     "mudancas": 15
    },
    {
+    "arquivo": "src/pages/Leagues.tsx",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 15
+   },
+   {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 14
    },
@@ -222,12 +230,8 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Leagues.tsx",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 14
+    "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "mudancas": 12
    },
    {
     "arquivo": "tailwind.config.ts",
@@ -238,15 +242,31 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "arquivo": "src/components/goals/GoalCard.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "src/pages/TrailDetail.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/LeagueCard.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/goals/GoalCard.tsx",
+    "arquivo": "src/components/LiveLeaderboard.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/ProfileAvatarSection.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/dashboard/DashboardHeader.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/profile/ProfileAchievements.tsx",
     "mudancas": 10
    },
    {
@@ -258,7 +278,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
+    "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 10
    },
    {
@@ -266,36 +286,16 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/LeagueCard.tsx",
+    "arquivo": "package.json",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/LiveLeaderboard.tsx",
+    "arquivo": "src/components/DailyQuests.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/ProfileAvatarSection.tsx",
+    "arquivo": "src/components/WeeklyChallengeCard.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/dashboard/DashboardHeader.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/profile/ProfileAchievements.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/Achievements.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2512,
-  "arquivos_codigo": 1918,
-  "linhas_codigo": 333506,
+  "arquivos_total": 2515,
+  "arquivos_codigo": 1921,
+  "linhas_codigo": 333913,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 705,
+  "testes": 708,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90930
+   "linhas": 90946
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,15 +428,15 @@
   },
   "src/services": {
    "arquivos": 117,
-   "linhas": 25401
+   "linhas": 25530
   },
   "src/stories": {
    "arquivos": 28,
    "linhas": 7073
   },
   "src/test": {
-   "arquivos": 674,
-   "linhas": 80035
+   "arquivos": 677,
+   "linhas": 80297
   },
   "src/types": {
    "arquivos": 2,
