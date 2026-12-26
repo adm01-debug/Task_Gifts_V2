@@ -5,9 +5,9 @@
  "modulos": [
   {
    "modulo": "components",
-   "arquivos": 84,
+   "arquivos": 85,
    "testes": 0,
-   "linhas": 19794,
+   "linhas": 19817,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -15,7 +15,7 @@
     "/feed"
    ],
    "rotas_http": [],
-   "componentes": 82,
+   "componentes": 83,
    "hooks_locais": [
     "useAICoach",
     "useAcceptDuel",
@@ -586,7 +586,8 @@
     "useWarLeadershipWatch",
     "useWebAuthn",
     "useWeeklyChallenge",
-    "useWeeklyEngagement"
+    "useWeeklyEngagement",
+    "useWeeklyGoals"
    ],
    "hooks_definidos": [
     "useAchievements",
@@ -915,6 +916,7 @@
     "get_webhook_delivery_stats_1h",
     "get_webhook_delivery_stats_24h",
     "get_webhook_executive_metrics_7d",
+    "get_weekly_goals",
     "give_kudos",
     "grade_quiz_answer",
     "grant_scratch_card",
@@ -3583,7 +3585,7 @@
    "modulo": "components/dashboard",
    "arquivos": 8,
    "testes": 0,
-   "linhas": 871,
+   "linhas": 878,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3766,7 +3768,8 @@
     "useUserRank",
     "useUserStreak",
     "useViewTransition",
-    "useWeeklyChallenge"
+    "useWeeklyChallenge",
+    "useWeeklyGoals"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -3863,6 +3866,7 @@
     "get_boss_battle_leaderboard",
     "get_department_rankings",
     "get_my_profile_private",
+    "get_weekly_goals",
     "give_kudos",
     "grant_scratch_card",
     "increment_announcement_views",
@@ -10071,13 +10075,13 @@
   },
   {
    "modulo": "components/ui",
-   "arquivos": 65,
+   "arquivos": 62,
    "testes": 0,
-   "linhas": 9017,
+   "linhas": 8322,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 61,
+   "componentes": 58,
    "hooks_locais": [
     "useAberturasDoLuckyDropHoje",
     "useAbrirLuckyDrop",
@@ -10256,7 +10260,6 @@
     "@radix-ui/react-slot",
     "@radix-ui/react-switch",
     "@radix-ui/react-tabs",
-    "@radix-ui/react-toast",
     "@radix-ui/react-toggle",
     "@radix-ui/react-toggle-group",
     "@radix-ui/react-tooltip",
@@ -10668,9 +10671,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 160,
+   "arquivos": 161,
    "testes": 0,
-   "linhas": 17949,
+   "linhas": 18015,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11242,7 +11245,8 @@
     "useWarLeadershipWatch",
     "useWebAuthn",
     "useWeeklyChallenge",
-    "useWeeklyEngagement"
+    "useWeeklyEngagement",
+    "useWeeklyGoals"
    ],
    "hooks_definidos": [
     "useIsMobile",
@@ -11813,6 +11817,7 @@
     "useWarLeadershipWatch",
     "useWebAuthn",
     "useWeeklyChallenge",
+    "useWeeklyGoals",
     "useBonusDiarioDoDashboard",
     "useStreakDoDashboard"
    ],
@@ -12087,6 +12092,7 @@
     "get_tournament_bracket",
     "get_user_department_id",
     "get_wager_leaderboard",
+    "get_weekly_goals",
     "give_kudos",
     "grade_quiz_answer",
     "grant_scratch_card",
@@ -12234,6 +12240,7 @@
     ],
     "rpcs": [
      "get_user_department_id",
+     "get_weekly_goals",
      "registrar_meu_acesso"
     ]
    },
@@ -12416,7 +12423,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 13670,
+   "linhas": 13683,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14361,7 +14368,8 @@
     "useWarLeadershipWatch",
     "useWebAuthn",
     "useWeeklyChallenge",
-    "useWeeklyEngagement"
+    "useWeeklyEngagement",
+    "useWeeklyGoals"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -14690,6 +14698,7 @@
     "get_webhook_delivery_stats_1h",
     "get_webhook_delivery_stats_24h",
     "get_webhook_executive_metrics_7d",
+    "get_weekly_goals",
     "give_kudos",
     "grade_quiz_answer",
     "grant_scratch_card",
@@ -15921,7 +15930,7 @@
    "modulo": "stories",
    "arquivos": 28,
    "testes": 0,
-   "linhas": 6870,
+   "linhas": 6865,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16984,7 +16993,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 702,
+   "testes": 704,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

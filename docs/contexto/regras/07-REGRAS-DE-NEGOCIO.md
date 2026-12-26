@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a8fec3cd8` · branch `main` · 2026-12-26 19:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eac3c2c012` · branch `main` · 2026-12-26 19:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1065,7 +1065,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `colaborador_vinculo_salvar` | somente admin ou manager vincula colaborador | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `colaborador_vinculo_salvar` | nenhum perfil com o e-mail % | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `aplicar_evento_tarefa` | envelope sem ids.tarefa_dono_id ou dados.versao_dono | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
-| … +8 linhas — lista completa em `context.json` | | |
+| … +9 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1253,7 +1253,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `select` | compara, escreve | `src/components/PulseSurveyWidget.tsx`<br>`src/components/accessibility/AccessibilitySettings.tsx`<br>`src/services/pulseSurveysService.ts` |
 | `type` | `selection` | compara, escreve | `src/components/mobile/GestureHandler.tsx`<br>`src/components/mobile/HapticWrapper.tsx` |
 | `type` | `settle` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/pages/Duels.tsx` |
-| `type` | `spring` | escreve | `src/components/AchievementSystem.tsx`<br>`src/components/ActivityHeatmap.tsx`<br>`src/components/ENPSSurveyWidget.tsx`<br>`src/components/LeagueCard.tsx`<br>`src/components/LiveLeaderboard.tsx`<br>… +26 |
+| `type` | `spring` | escreve | `src/components/AchievementSystem.tsx`<br>`src/components/ActivityHeatmap.tsx`<br>`src/components/ENPSSurveyWidget.tsx`<br>`src/components/LeagueCard.tsx`<br>`src/components/LiveLeaderboard.tsx`<br>… +25 |
 | `type` | `start` | compara, escreve | `src/lib/boardTrailAuthoring.ts` |
 | `type` | `streak` | compara, escreve | `src/components/effects/MiniConfetti.tsx`<br>`src/hooks/useFirstTimeIndicator.ts`<br>`src/services/autoChallengesService.ts` |
 | `type` | `string` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`supabase/functions/_shared/sentry.ts`<br>`supabase/functions/_shared/webauthn.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>… +1 |
@@ -1302,7 +1302,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `TIMED_OUT` | compara | `src/lib/realtimeStatus.ts` |
 | `status` | `absent` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
 | `status` | `accepted` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/hooks/useMentorship.ts`<br>`src/pages/Mentoria.tsx`<br>`src/services/mentorshipService.ts` |
-| `status` | `active` | compara, escreve, filtra | `src/components/CertificationsPanel.tsx`<br>`src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/TeamChallenges.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>… +42 |
+| `status` | `active` | compara, escreve, filtra | `src/components/CertificationsPanel.tsx`<br>`src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/TeamChallenges.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>… +41 |
 | `status` | `all` | compara | `src/components/PushNotificationHistory.tsx`<br>`src/components/manager/QuestsList.tsx`<br>`src/pages/ActionPlans.tsx`<br>`src/services/actionPlansService.ts` |
 | `status` | `anomaly` | compara | `src/lib/luckyWheelPayout.ts` |
 | `status` | `applied` | compara, filtra | `src/components/campaigns/CampaignImportHistory.tsx`<br>`src/services/campaignImportService.ts` |
@@ -1314,7 +1314,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `bye` | compara | `src/components/tournament/TournamentBracketView.tsx`<br>`src/pages/TournamentsPage.tsx` |
 | `status` | `cancelled` | compara, escreve | `src/components/checkins/CheckinCard.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/shop-admin/PurchaseGovernanceDialog.tsx`<br>`src/hooks/usePurchaseGovernance.ts`<br>`src/lib/auctionAdmin.ts`<br>… +3 |
 | `status` | `closed` | compara, escreve | `src/components/admin/SurveyCreator.tsx`<br>`src/components/admin/enps/ENPSSubComponents.tsx`<br>`src/components/auction/AuctionCard.tsx`<br>`src/lib/auctionAdmin.ts`<br>`src/services/pulseSurveysService.ts` |
-| `status` | `completed` | compara, escreve, filtra | `src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>`src/components/admin/pdi/PlanDetailView.tsx`<br>`src/components/campaigns/CampaignTeamSplitTrail.tsx`<br>… +22 |
+| `status` | `completed` | compara, escreve, filtra | `src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>`src/components/admin/pdi/PlanDetailView.tsx`<br>`src/components/campaigns/CampaignTeamSplitTrail.tsx`<br>… +21 |
 | `status` | `confirmed` | filtra | `src/services/departmentWarAdminService.ts` |
 | `status` | `creditado` | compara, escreve | `src/hooks/useCelebrations.ts`<br>`src/services/celebrationsService.ts` |
 | `status` | `critical` | compara | `src/lib/luckyWheelPayoutHistory.ts`<br>`src/pages/ErrorBudget.tsx` |
@@ -1337,7 +1337,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `gap` | escreve | `src/lib/luckyWheelPayoutHistory.ts` |
 | `status` | `healthy` | escreve | `supabase/functions/error-budget-monitor/index.ts` |
 | `status` | `high` | compara | `src/pages/ErrorBudget.tsx` |
-| `status` | `idle` | compara | `src/components/ui/micro-quest-card.tsx` |
 | `status` | `in_progress` | compara | `src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/checkins/CheckinCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>`src/pages/Postmortems.tsx`<br>`src/services/actionPlansService.ts` |
 | `status` | `insufficient` | compara | `src/lib/luckyWheelPayout.ts` |
 | `status` | `invalid` | compara, escreve | `src/lib/campaignImport.ts` |
@@ -4216,7 +4215,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6640 testes em 716 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6647 testes em 718 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4520,7 +4519,7 @@ _nenhum item encontrado_
 | `src/test/alturaBotoes83.test.ts` | 6 | E083: altura do botao por tipo de ponteiro · desktop: padrao 40 px e sm 32 px · icones: 40 px no padrao e 32 px nos pequenos · toque: todo tamanho sobe para 44 px … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/auditoriaLinhas109.test.ts` | 6 | Tabela de auditoria cabe na primeira tela (E109) · a data não quebra em duas linhas · nome longo é cortado em 180 px e mantém o nome inteiro no title · as linhas ficam compactas e a área útil cresceu … |
-| … +416 linhas — lista completa em `context.json` | | |
+| … +418 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

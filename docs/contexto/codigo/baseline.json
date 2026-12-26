@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8a8fec3cd859fb0823131d08ee3539e14d4549b3",
+  "commit": "eac3c2c012793f9dc018fd6b77db5630dbbfe319",
   "branch": "main",
-  "data_commit": "2026-12-26T16:32:01-03:00",
+  "data_commit": "2026-12-26T16:35:09-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "eac3c2c",
+    "data": "2026-12-26",
+    "assunto": "feat(seguranca): retira a exportação de dados das telas (#1139)"
+   },
    {
     "sha": "8a8fec3",
     "data": "2026-12-26",
@@ -126,18 +131,13 @@
     "sha": "22331b2",
     "data": "2026-12-26",
     "assunto": "chore(fundação): uma escala de animação e fim das classes CSS sem uso (#1132)"
-   },
-   {
-    "sha": "862aa9c",
-    "data": "2026-12-26",
-    "assunto": "fix(design): altura de botao vem do size, nao do className (#1131)"
    }
   ],
-  "arquivos_mudados_7d": 604,
+  "arquivos_mudados_7d": 615,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 174
+    "mudancas": 182
    },
    {
     "pasta": "src/components/admin",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "src/components/prediction",
@@ -266,6 +266,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/ui/weekly-goals-tracker.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/index.css",
     "mudancas": 11
    },
@@ -278,14 +282,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/ui/micro-quest-card.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/ui/weekly-goals-tracker.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 10
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/BehavioralBadgesWidget.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/DailyQuests.tsx",
     "mudancas": 9
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2540,
-  "arquivos_codigo": 1946,
-  "linhas_codigo": 334739,
+  "arquivos_total": 2542,
+  "arquivos_codigo": 1947,
+  "linhas_codigo": 334246,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 76,
-  "componentes": 573,
-  "hooks": 186,
+  "componentes": 571,
+  "hooks": 187,
   "edge_functions": 25,
   "tabelas": 256,
-  "migrations": 402,
+  "migrations": 403,
   "cron_jobs": 46,
-  "testes": 733,
+  "testes": 735,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -391,8 +391,8 @@
    "linhas": 469
   },
   "src/components": {
-   "arquivos": 511,
-   "linhas": 90980
+   "arquivos": 509,
+   "linhas": 90315
   },
   "src/constants": {
    "arquivos": 1,
@@ -403,8 +403,8 @@
    "linhas": 901
   },
   "src/hooks": {
-   "arquivos": 162,
-   "linhas": 18292
+   "arquivos": 163,
+   "linhas": 18358
   },
   "src/i18n": {
    "arquivos": 2,
@@ -412,7 +412,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13709
+   "linhas": 13722
   },
   "src/lib": {
    "arquivos": 152,
@@ -432,11 +432,11 @@
   },
   "src/stories": {
    "arquivos": 28,
-   "linhas": 6870
+   "linhas": 6865
   },
   "src/test": {
-   "arquivos": 702,
-   "linhas": 81143
+   "arquivos": 704,
+   "linhas": 81241
   },
   "src/types": {
    "arquivos": 2,
@@ -474,7 +474,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13653
+   "linhas": 13666
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -694,11 +694,7 @@
   "componentes_orfaos": [
    "src/components/effects/AnimatedCoinsIndicator.tsx",
    "src/components/effects/AnimatedFireIndicator.tsx",
-   "src/components/effects/AnimatedLevelIndicator.tsx",
-   "src/components/ui/daily-challenges.tsx",
-   "src/components/ui/micro-quest-card.tsx",
-   "src/components/ui/toast.tsx",
-   "src/components/ui/weekly-goals-tracker.tsx"
+   "src/components/effects/AnimatedLevelIndicator.tsx"
   ],
   "componentes_com_nome_duplicado": [
    "LevelUpCelebration",

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 402,
+ "migrations": 403,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -368,6 +368,7 @@
   "get_webhook_delivery_stats_1h",
   "get_webhook_delivery_stats_24h",
   "get_webhook_executive_metrics_7d",
+  "get_weekly_goals",
   "give_kudos",
   "grade_quiz_answer",
   "grant_card_pack",
@@ -35755,6 +35756,11 @@
   },
   {
    "nome": "get_webhook_executive_metrics_7d",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_weekly_goals",
    "definida": true,
    "usada_em": 1
   },

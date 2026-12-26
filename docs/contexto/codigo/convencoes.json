@@ -7,12 +7,12 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (472)",
+   "src/components (470)",
    "src/pages (92)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (160)",
+   "src/hooks (161)",
    "src/components (20)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (705)",
+   "co-localizado (*.test) (707)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 20,
  "extensao_componentes": [
-  ".tsx (573)"
+  ".tsx (571)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(seguranca): retira a exportação de dados das telas (#1139)",
    "ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)",
    "fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)",
    "fix: relatorio executivo mensal usa o cartao de indicador unico (E092) (#1156)",
-   "security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)",
-   "fix(brilhos): tira glow das telas de trabalho e desfoque fora da escala (#1155)"
+   "security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

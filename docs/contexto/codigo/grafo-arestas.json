@@ -790,6 +790,11 @@
    "src/hooks/useSoundEffects.tsx",
    "src/hooks/useWeeklyChallenge.ts"
   ],
+  "src/components/WeeklyGoalsWidget.tsx": [
+   "src/components/SectionErrorBoundary.tsx",
+   "src/components/ui/weekly-goals-tracker.tsx",
+   "src/hooks/useWeeklyGoals.ts"
+  ],
   "src/components/WeeklyPerformanceComparison.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
@@ -2107,6 +2112,7 @@
    "src/components/SocialFeed.tsx",
    "src/components/StaggeredContainer.tsx",
    "src/components/TeamChallenges.tsx",
+   "src/components/WeeklyGoalsWidget.tsx",
    "src/components/dashboard/LazyWidget.tsx",
    "src/components/dashboard/TeamChallengesPanel.tsx",
    "src/components/ui/daily-login-bonus.tsx",
@@ -3778,14 +3784,6 @@
    "src/components/ui/dialog.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/ui/daily-challenges.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/empty-state.tsx",
-   "src/components/ui/progress.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/ui/daily-login-bonus.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -3855,10 +3853,6 @@
    "src/hooks/useHaptics.ts",
    "src/lib/format.ts",
    "src/lib/utils.ts"
-  ],
-  "src/components/ui/micro-quest-card.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/progress.tsx"
   ],
   "src/components/ui/pagination.tsx": [
    "src/components/ui/button.tsx",
@@ -3957,10 +3951,6 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/textarea.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/toast.tsx": [
-   "src/components/ui/close-button.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/toaster.tsx": [
@@ -4704,6 +4694,11 @@
    "src/services/notificationsService.ts",
    "src/services/profilesService.ts",
    "src/services/weeklyChallengesService.ts"
+  ],
+  "src/hooks/useWeeklyGoals.ts": [
+   "src/components/ui/weekly-goals-tracker.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useWidgetsDoDashboard.ts": [
    "src/components/ui/daily-login-bonus.tsx",

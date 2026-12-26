@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 573,
- "orfaos": 7,
+ "total": 571,
+ "orfaos": 3,
  "nomes_duplicados": {
   "LevelUpCelebration": [
    "src/components/AchievementSystem.tsx",
@@ -2748,7 +2748,7 @@
     "DashboardLeftColumn"
    ],
    "export_default": null,
-   "linhas": 117,
+   "linhas": 124,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useBonusDiarioDoDashboard"
@@ -5745,7 +5745,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 34,
+   "usado_por": 35,
    "orfao": false
   },
   {
@@ -6726,7 +6726,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 263,
+   "usado_por": 262,
    "orfao": false
   },
   {
@@ -6763,7 +6763,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 330,
+   "usado_por": 328,
    "orfao": false
   },
   {
@@ -6798,7 +6798,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 317,
+   "usado_por": 316,
    "orfao": false
   },
   {
@@ -6847,7 +6847,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 11,
    "orfao": false
   },
   {
@@ -6886,22 +6886,6 @@
    "edges": [],
    "usado_por": 3,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/daily-challenges.tsx",
-   "exports": [
-    "DailyChallenge",
-    "DailyChallengesWidget",
-    "MiniDailyChallenges"
-   ],
-   "export_default": null,
-   "linhas": 344,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/daily-login-bonus.tsx",
@@ -7009,7 +6993,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 73,
+   "usado_por": 72,
    "orfao": false
   },
   {
@@ -7151,7 +7135,7 @@
     "TrailCardSkeleton"
    ],
    "export_default": null,
-   "linhas": 396,
+   "linhas": 383,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7203,22 +7187,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/micro-quest-card.tsx",
-   "exports": [
-    "MicroQuest",
-    "MicroQuestCard",
-    "MicroQuestsList"
-   ],
-   "export_default": null,
-   "linhas": 269,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/pagination.tsx",
@@ -7284,7 +7252,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 93,
+   "usado_por": 91,
    "orfao": false
   },
   {
@@ -7655,26 +7623,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/ui/toast.tsx",
-   "exports": [
-    "Toast",
-    "ToastAction",
-    "ToastClose",
-    "ToastDescription",
-    "ToastProvider",
-    "ToastTitle",
-    "ToastViewport"
-   ],
-   "export_default": null,
-   "linhas": 104,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/ui/toggle-group.tsx",
    "exports": [
     "ToggleGroup",
@@ -7728,13 +7676,13 @@
     "WeeklyGoalsTracker"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 333,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 2,
+   "orfao": false
   },
   {
    "arquivo": "src/components/UndoToast.tsx",
@@ -7920,6 +7868,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/WeeklyGoalsWidget.tsx",
+   "exports": [
+    "WeeklyGoalsWidget"
+   ],
+   "export_default": null,
+   "linhas": 23,
+   "dominio": "components",
+   "hooks_locais": [
+    "useWeeklyGoals"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/WeeklyPerformanceComparison.tsx",
    "exports": [
     "WeeklyPerformanceComparison"
@@ -8057,7 +8021,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 121,
+   "usado_por": 122,
    "orfao": false
   },
   {

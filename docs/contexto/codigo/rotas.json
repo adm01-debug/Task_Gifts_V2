@@ -645,6 +645,7 @@
     "useWebAuthn",
     "useWeeklyChallenge",
     "useWeeklyEngagement",
+    "useWeeklyGoals",
     "useXpHistory"
    ],
    "hooks_locais": [
@@ -1225,7 +1226,8 @@
     "useWarLeadershipWatch",
     "useWebAuthn",
     "useWeeklyChallenge",
-    "useWeeklyEngagement"
+    "useWeeklyEngagement",
+    "useWeeklyGoals"
    ],
    "tabelas": [
     "achievements",
@@ -1533,6 +1535,7 @@
     "get_webhook_delivery_stats_1h",
     "get_webhook_delivery_stats_24h",
     "get_webhook_executive_metrics_7d",
+    "get_weekly_goals",
     "give_kudos",
     "grade_quiz_answer",
     "grant_scratch_card",
@@ -1709,7 +1712,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 953
+   "arquivos_puxados": 956
   },
   {
    "protegida": false,

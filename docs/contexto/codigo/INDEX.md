@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a8fec3cd859fb0823131d08ee3539e14d4549b3` (2026-12-26T16:32:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `eac3c2c012793f9dc018fd6b77db5630dbbfe319` (2026-12-26T16:35:09-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1914), SQL (443), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1915), SQL (444), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2540 |
-| arquivos_codigo | 1946 |
-| linhas_codigo | 334739 |
+| arquivos_total | 2542 |
+| arquivos_codigo | 1947 |
+| linhas_codigo | 334246 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 30 |
 | modulos | 76 |
-| componentes | 573 |
-| hooks | 186 |
+| componentes | 571 |
+| hooks | 187 |
 | edge_functions | 25 |
 | tabelas | 256 |
-| migrations | 402 |
+| migrations | 403 |
 | cron_jobs | 46 |
-| testes | 733 |
+| testes | 735 |
 | workflows | 8 |
 | scripts | 59 |
 | docs_md | 93 |
 
 ## Onde ficam as coisas
 - telas: src/pages (84), src/components (2)
-- componentes: src/components (472), src/pages (92), src/contexts (6)
-- hooks: src/hooks (160), src/components (20), src/contexts (6)
+- componentes: src/components (470), src/pages (92), src/contexts (6)
+- hooks: src/hooks (161), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (152), src/services (116), src/integrations (3)
-- testes: co-localizado (*.test) (705), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (707), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (36), scripts/ci (7), scripts/db-audit (4)
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 1 | 1 | 84 | 570 | 17 | 192 |
+| components | 1 | 1 | 85 | 571 | 17 | 192 |
 | components/accessibility | 0 | 0 | 6 | 4 | 0 | 0 |
 | components/admin | 0 | 0 | 56 | 559 | 16 | 190 |
 | components/analytics | 0 | 0 | 5 | 5 | 0 | 1 |
@@ -80,7 +80,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/boss | 0 | 0 | 9 | 32 | 1 | 10 |
 | components/campaigns | 0 | 0 | 12 | 48 | 3 | 26 |
 | components/cards | 0 | 0 | 6 | 15 | 1 | 6 |
-| components/dashboard | 0 | 0 | 8 | 178 | 3 | 66 |
+| components/dashboard | 0 | 0 | 8 | 179 | 3 | 66 |
 | components/effects | 0 | 0 | 8 | 1 | 0 | 0 |
 | components/engagement | 0 | 0 | 20 | 17 | 0 | 9 |
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
@@ -96,11 +96,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/shop-admin | 0 | 0 | 7 | 40 | 3 | 15 |
 | components/sidebar | 0 | 0 | 8 | 559 | 16 | 190 |
 | components/trails | 0 | 0 | 6 | 45 | 3 | 32 |
-| components/ui | 0 | 0 | 65 | 30 | 2 | 13 |
+| components/ui | 0 | 0 | 62 | 30 | 2 | 13 |
 | contexts | 0 | 0 | 6 | 30 | 2 | 12 |
-| hooks | 0 | 0 | 160 | 567 | 11 | 168 |
+| hooks | 0 | 0 | 161 | 568 | 11 | 168 |
 | lib | 0 | 0 | 151 | 559 | 17 | 190 |
-| pages | 12 | 84 | 92 | 581 | 17 | 195 |
+| pages | 12 | 84 | 92 | 582 | 17 | 195 |
 | services | 0 | 0 | 113 | 8 | 11 | 180 |
 | stories | 0 | 0 | 28 | 559 | 16 | 190 |
 
@@ -304,7 +304,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 12 — ex.: avatars, contacts, external_channel_routing
 - tabelas_com_drift_migration_vs_types: 17 — ex.: achievements, economy_grants, engagement_factors
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
-- componentes_orfaos: 7 — ex.: src/components/effects/AnimatedCoinsIndicator.tsx, src/components/effects/AnimatedFireIndicator.tsx, src/components/effects/AnimatedLevelIndicator.tsx
+- componentes_orfaos: 3 — ex.: src/components/effects/AnimatedCoinsIndicator.tsx, src/components/effects/AnimatedFireIndicator.tsx, src/components/effects/AnimatedLevelIndicator.tsx
 - componentes_com_nome_duplicado: 4 — ex.: LevelUpCelebration, SkeletonList, StatCard
 - scripts_orfaos: 12 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16562 nós · 42458 arestas · 1189 comunidades · grafo do commit `8a8fec3c`
-- comunidades maiores: card.tsx (338), vitest (334), react (304), skeleton.tsx (268), lucide-react (262), select.tsx (228), cn (200), @testing-library/react (186), client.ts (184), @tanstack/react-query (131), supabase/types.ts (112), contracts/index.ts (110)
+- 16551 nós · 42433 arestas · 1164 comunidades · grafo do commit `eac3c2c0`
+- comunidades maiores: vitest (348), Button (324), @tanstack/react-query (288), lucide-react (284), cn (278), badge.tsx (241), react (222), CardHeader (212), App.tsx (124), trackEventos.ts (118), spinner.tsx (117), Providers.tsx (114)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `eac3c2c` feat(seguranca): retira a exportação de dados das telas (#1139)
 - 2026-12-26 `8a8fec3` ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)
 - 2026-12-26 `cfa14e3` fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)
 - 2026-12-26 `66e916e` fix: relatorio executivo mensal usa o cartao de indicador unico (E092) (#1156)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `4825fc3` fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1147)
 - 2026-12-26 `f3c273e` fix(chaves): aviso de rotação mostra três nomes e resume o resto (#1146)
 - 2026-12-26 `5e1b38b` fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1145)
-- 2026-12-26 `786f5f2` fix(executivo): relatório mensal cabe em 375 px (#1143)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

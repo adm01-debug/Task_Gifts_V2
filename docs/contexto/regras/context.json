@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8a8fec3cd859fb0823131d08ee3539e14d4549b3",
+  "sha": "eac3c2c012793f9dc018fd6b77db5630dbbfe319",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 19:42 UTC",
-  "files_total": 2555,
-  "code_files": 2395,
-  "code_lines": 396867
+  "generated_at": "2026-12-26 19:46 UTC",
+  "files_total": 2557,
+  "code_files": 2397,
+  "code_lines": 396464
  },
  "version": "1.3.2",
- "facts_hash": "97130d6331772c63",
+ "facts_hash": "dcb2f351539b4710",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,9 +211,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1019,
-   ".tsx": 897,
-   ".sql": 443,
+   ".ts": 1022,
+   ".tsx": 895,
+   ".sql": 444,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -34770,6 +34770,26 @@
      "zapp_grupos_trabalho"
     ]
    },
+   "get_weekly_goals": {
+    "args": "",
+    "returns": "TABLE (\n  id text,\n  title text,\n  description text,\n  target integer,\n  current integer,\n  unit text,\n  category text,\n  xp_reward integer\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_semana date := date_trunc( 'week', (now() AT TIME ZONE 'America/Sao_Paulo')::date )::date; v_inicio timestamptz := (v_semana::timestamp) AT TIME ZONE 'America/Sao_Paulo'; v_uid uuid := auth.uid(); v_xp integer; v_missoes integer; v_sociais integer; v_sequencia integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'get_weekly_goals: sessao expirada'; END IF; SELECT COALESCE(SUM(g.amount), 0)::integer INTO v_xp FROM public.economy_grants g WHERE g.user_id = v_uid AND g.credit = 'xp' AND g.created_at >= v_inicio; SELECT COUNT(*)::integer INTO v_missoes FROM public.economy_grants g WHERE g.user_id = v_uid AND g.credit = 'xp' AND g.kind IN ('quest', 'seasonal', 'external_task') AND g.cre …",
+    "raises": [
+     "get_weekly_goals: sessao expirada"
+    ],
+    "tables": [
+     "economy_grants",
+     "profiles",
+     "v_missoes",
+     "v_sequencia",
+     "v_sociais",
+     "v_xp"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -40343,6 +40363,7 @@
    "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql",
    "supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql",
+   "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -52982,6 +53003,22 @@
     "src": "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_weekly_goals",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_weekly_goals",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -54530,6 +54567,11 @@
     "function": "cleanup_old_security_logs",
     "msg": "p_days_to_keep deve ser >= 1",
     "src": "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql"
+   },
+   {
+    "function": "get_weekly_goals",
+    "msg": "get_weekly_goals: sessao expirada",
+    "src": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
    }
   ],
   "seed": [],
@@ -55750,6 +55792,7 @@
      "enroll_in_trail",
      "get_department_rankings",
      "get_my_profile_private",
+     "get_weekly_goals",
      "give_kudos",
      "grant_scratch_card",
      "increment_announcement_views",
@@ -55766,7 +55809,7 @@
      "start_trail_module",
      "sync_trail_progress"
     ],
-    "deps_count": 278
+    "deps_count": 281
    },
    {
     "path": "",
@@ -59496,7 +59539,7 @@
     "file": ".github/workflows/graphify-diario.yml"
    }
   ],
-  "components_count": 517,
+  "components_count": 515,
   "hooks": [
    {
     "name": "useContacts",
@@ -61883,6 +61926,10 @@
     "file": "src/hooks/useWeeklyChallenge.ts"
    },
    {
+    "name": "useWeeklyGoals",
+    "file": "src/hooks/useWeeklyGoals.ts"
+   },
+   {
     "name": "useStreakDoDashboard",
     "file": "src/hooks/useWidgetsDoDashboard.ts"
    },
@@ -62265,8 +62312,8 @@
   },
   {
    "module": "src/components",
-   "files": 511,
-   "lines": 90980,
+   "files": 509,
+   "lines": 90315,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62352,13 +62399,13 @@
     "@radix-ui/react-slot",
     "@radix-ui/react-switch",
     "@radix-ui/react-tabs",
-    "@radix-ui/react-toast",
     "@radix-ui/react-toggle",
     "@radix-ui/react-toggle-group",
     "@radix-ui/react-tooltip",
     "@tanstack/react-query",
     "@testing-library/jest-dom",
-    "@testing-library/react"
+    "@testing-library/react",
+    "@testing-library/user-event"
    ],
    "imports_modules": [
     "src/contexts",
@@ -62505,8 +62552,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 162,
-   "lines": 18292,
+   "files": 163,
+   "lines": 18358,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -62696,7 +62743,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13709,
+   "lines": 13722,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -63376,7 +63423,7 @@
   {
    "module": "src/stories",
    "files": 28,
-   "lines": 6870,
+   "lines": 6865,
    "tables": [],
    "exports": [
     "Accessibility.stories.tsx: SkipLinksDemo, AccessibilitySettingsDemo, KeyboardNavigation, ColorContrast, ReducedMotion, meta",
@@ -63454,8 +63501,8 @@
   },
   {
    "module": "src/test",
-   "files": 702,
-   "lines": 81143,
+   "files": 704,
+   "lines": 81241,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63846,8 +63893,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 402,
-   "lines": 55624,
+   "files": 403,
+   "lines": 55714,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68167,6 +68214,9 @@
    ],
    "get_webhook_executive_metrics_7d": [
     "src/pages/WebhooksExecutive.tsx"
+   ],
+   "get_weekly_goals": [
+    "src/hooks/useWeeklyGoals.ts"
    ],
    "ghost_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -92710,12 +92760,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/components/ui/daily-challenges.tsx",
-    "field": "type",
-    "value": "spring",
-    "kind": "escreve"
-   },
-   {
     "file": "src/components/ui/gamified-toast.tsx",
     "field": "type",
     "value": "spring",
@@ -92810,36 +92854,6 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/micro-quest-card.tsx",
-    "field": "status",
-    "value": "completed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/micro-quest-card.tsx",
-    "field": "status",
-    "value": "completed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/micro-quest-card.tsx",
-    "field": "status",
-    "value": "idle",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/micro-quest-card.tsx",
-    "field": "status",
-    "value": "active",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/micro-quest-card.tsx",
-    "field": "status",
-    "value": "completed",
-    "kind": "compara"
    },
    {
     "file": "src/components/ui/team-challenges.tsx",
@@ -107678,6 +107692,18 @@
     "name": "todas as áreas têm teto 100"
    },
    {
+    "file": "src/test/componentesArquivados.test.ts",
+    "name": "componentes arquivados nao voltam sem uso"
+   },
+   {
+    "file": "src/test/componentesArquivados.test.ts",
+    "name": "nenhum arquivo foi reintroduzido com o mesmo nome"
+   },
+   {
+    "file": "src/test/componentesArquivados.test.ts",
+    "name": "o aviso do sistema segue sendo o sonner"
+   },
+   {
     "file": "src/test/componentesBaseCalmos.test.ts",
     "name": "botao base"
    },
@@ -114676,6 +114702,22 @@
    {
     "file": "src/test/mercadoConfirmaAcao.test.tsx",
     "name": "cancelar o dialogo nao chama a mutation"
+   },
+   {
+    "file": "src/test/metasDaSemana.test.ts",
+    "name": "metas da semana"
+   },
+   {
+    "file": "src/test/metasDaSemana.test.ts",
+    "name": "o rastreador de metas semanais esta montado numa tela"
+   },
+   {
+    "file": "src/test/metasDaSemana.test.ts",
+    "name": "o progresso vem do servidor, nunca de valor enviado pela tela"
+   },
+   {
+    "file": "src/test/metasDaSemana.test.ts",
+    "name": "a RPC calcula o progresso a partir de creditos do servidor"
    },
    {
     "file": "src/test/metasEmPortugues137.test.ts",
@@ -140953,6 +140995,26 @@
      "zapp_grupos_trabalho"
     ]
    },
+   "get_weekly_goals": {
+    "args": "",
+    "returns": "TABLE (\n  id text,\n  title text,\n  description text,\n  target integer,\n  current integer,\n  unit text,\n  category text,\n  xp_reward integer\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_semana date := date_trunc( 'week', (now() AT TIME ZONE 'America/Sao_Paulo')::date )::date; v_inicio timestamptz := (v_semana::timestamp) AT TIME ZONE 'America/Sao_Paulo'; v_uid uuid := auth.uid(); v_xp integer; v_missoes integer; v_sociais integer; v_sequencia integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'get_weekly_goals: sessao expirada'; END IF; SELECT COALESCE(SUM(g.amount), 0)::integer INTO v_xp FROM public.economy_grants g WHERE g.user_id = v_uid AND g.credit = 'xp' AND g.created_at >= v_inicio; SELECT COUNT(*)::integer INTO v_missoes FROM public.economy_grants g WHERE g.user_id = v_uid AND g.credit = 'xp' AND g.kind IN ('quest', 'seasonal', 'external_task') AND g.cre …",
+    "raises": [
+     "get_weekly_goals: sessao expirada"
+    ],
+    "tables": [
+     "economy_grants",
+     "profiles",
+     "v_missoes",
+     "v_sequencia",
+     "v_sociais",
+     "v_xp"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -142809,6 +142871,11 @@
     "function": "cleanup_old_security_logs",
     "msg": "p_days_to_keep deve ser >= 1",
     "src": "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql"
+   },
+   {
+    "function": "get_weekly_goals",
+    "msg": "get_weekly_goals: sessao expirada",
+    "src": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
    }
   ],
   "db_generated": [
@@ -143904,7 +143971,6 @@
       "escreve:src/components/quiz/MagicCardQuiz.tsx",
       "escreve:src/components/quiz/QuizDailyRanking.tsx",
       "escreve:src/components/ui/command-trigger.tsx",
-      "escreve:src/components/ui/daily-challenges.tsx",
       "escreve:src/components/ui/gamified-toast.tsx",
       "escreve:src/components/ui/level-up-celebration.tsx",
       "escreve:src/components/ui/lucky-drop.tsx",
@@ -144508,7 +144574,6 @@
       "compara:src/components/manager/ManagerConsolidatedDashboard.tsx",
       "compara:src/components/manager/QuestCard.tsx",
       "compara:src/components/manager/QuestsList.tsx",
-      "compara:src/components/ui/micro-quest-card.tsx",
       "compara:src/hooks/useWeeklyChallenge.ts",
       "compara:src/lib/auctionAdmin.ts",
       "compara:src/lib/auctionEngine.ts",
@@ -144559,7 +144624,6 @@
       "compara:src/components/goals/GoalCard.tsx",
       "compara:src/components/manager/AICopilotDashboard.tsx",
       "compara:src/components/trails/TrailCard.tsx",
-      "compara:src/components/ui/micro-quest-card.tsx",
       "compara:src/lib/progressoDoTour.ts",
       "compara:src/pages/Checkins.tsx",
       "compara:src/pages/Goals.tsx",
@@ -144872,9 +144936,6 @@
       "compara:src/components/trails/TrailCard.tsx",
       "compara:src/lib/predictionAdmin.ts",
       "compara:src/stories/gamification/Quests.stories.tsx"
-     ],
-     "idle": [
-      "compara:src/components/ui/micro-quest-card.tsx"
      ],
      "dismissed": [
       "compara:src/contexts/OnboardingTourContext.tsx",
@@ -149504,6 +149565,7 @@
    "get_webhook_delivery_stats_1h",
    "get_webhook_delivery_stats_24h",
    "get_webhook_executive_metrics_7d",
+   "get_weekly_goals",
    "give_kudos",
    "grade_quiz_answer",
    "grant_card_pack",
@@ -162060,6 +162122,22 @@
     "src": "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_weekly_goals",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_weekly_goals",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -168218,6 +168296,13 @@
     "function WeeklyChallengeCard"
    ]
   },
+  "src/components/WeeklyGoalsWidget.tsx": {
+   "path": "src/components/WeeklyGoalsWidget.tsx",
+   "lines": 23,
+   "exports": [
+    "function WeeklyGoalsWidget"
+   ]
+  },
   "src/components/WeeklyPerformanceComparison.tsx": {
    "path": "src/components/WeeklyPerformanceComparison.tsx",
    "lines": 430,
@@ -170890,7 +170975,7 @@
   },
   "src/components/dashboard/DashboardLeftColumn.tsx": {
    "path": "src/components/dashboard/DashboardLeftColumn.tsx",
-   "lines": 117,
+   "lines": 124,
    "exports": [
     "const DashboardLeftColumn"
    ]
@@ -174605,22 +174690,6 @@
    "path": "src/components/ui/command.tsx",
    "lines": 147
   },
-  "src/components/ui/daily-challenges.tsx": {
-   "path": "src/components/ui/daily-challenges.tsx",
-   "lines": 344,
-   "exports": [
-    "interface DailyChallenge",
-    "function DailyChallengesWidget",
-    "function MiniDailyChallenges"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "spring",
-     "kind": "escreve"
-    }
-   ]
-  },
   "src/components/ui/daily-login-bonus.tsx": {
    "path": "src/components/ui/daily-login-bonus.tsx",
    "lines": 294,
@@ -174766,12 +174835,11 @@
   },
   "src/components/ui/loading-state.tsx": {
    "path": "src/components/ui/loading-state.tsx",
-   "lines": 396,
+   "lines": 383,
    "exports": [
     "function LoadingState",
     "function LoadingStateCard",
     "function AdaptiveLoading",
-    "function SkeletonList",
     "function SkeletonGrid",
     "function SkeletonStats",
     "function StatCardSkeleton",
@@ -174861,42 +174929,6 @@
    ],
    "hooks": [
     "useRipple"
-   ]
-  },
-  "src/components/ui/micro-quest-card.tsx": {
-   "path": "src/components/ui/micro-quest-card.tsx",
-   "lines": 269,
-   "exports": [
-    "interface MicroQuest",
-    "function MicroQuestCard",
-    "function MicroQuestsList"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "idle",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "compara"
-    }
    ]
   },
   "src/components/ui/pagination.tsx": {
@@ -175098,10 +175130,6 @@
     "type TextareaProps"
    ]
   },
-  "src/components/ui/toast.tsx": {
-   "path": "src/components/ui/toast.tsx",
-   "lines": 104
-  },
   "src/components/ui/toaster.tsx": {
    "path": "src/components/ui/toaster.tsx",
    "lines": 7,
@@ -175121,7 +175149,7 @@
   },
   "src/components/ui/weekly-goals-tracker.tsx": {
    "path": "src/components/ui/weekly-goals-tracker.tsx",
-   "lines": 298,
+   "lines": 333,
    "exports": [
     "interface WeeklyGoal",
     "function WeeklyGoalsTracker",
@@ -179237,6 +179265,20 @@
     "useWeeklyChallenge"
    ]
   },
+  "src/hooks/useWeeklyGoals.ts": {
+   "path": "src/hooks/useWeeklyGoals.ts",
+   "lines": 66,
+   "exports": [
+    "function diasRestantesDaSemana",
+    "function useWeeklyGoals"
+   ],
+   "rpc": [
+    "get_weekly_goals"
+   ],
+   "hooks": [
+    "useWeeklyGoals"
+   ]
+  },
   "src/hooks/useWidgetsDoDashboard.ts": {
    "path": "src/hooks/useWidgetsDoDashboard.ts",
    "lines": 105,
@@ -179338,7 +179380,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13653,
+   "lines": 13666,
    "exports": [
     "type Json",
     "type Database",
@@ -196847,7 +196889,7 @@
   },
   "src/stories/foundations/Typography.stories.tsx": {
    "path": "src/stories/foundations/Typography.stories.tsx",
-   "lines": 291,
+   "lines": 286,
    "exports": [
     "const PapeisDeTexto",
     "const HeadingScale",
@@ -200185,6 +200227,16 @@
     "todas as áreas têm teto 100"
    ]
   },
+  "src/test/componentesArquivados.test.ts": {
+   "path": "src/test/componentesArquivados.test.ts",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "componentes arquivados nao voltam sem uso",
+    "nenhum arquivo foi reintroduzido com o mesmo nome",
+    "o aviso do sistema segue sendo o sonner"
+   ]
+  },
   "src/test/componentesBaseCalmos.test.ts": {
    "path": "src/test/componentesBaseCalmos.test.ts",
    "lines": 31,
@@ -200487,7 +200539,7 @@
   },
   "src/test/coresDeJogoSeguemTema.test.ts": {
    "path": "src/test/coresDeJogoSeguemTema.test.ts",
-   "lines": 54,
+   "lines": 53,
    "is_test": true,
    "tests": [
     "cores de jogo seguem o tema (etapa 108)",
@@ -203476,6 +203528,17 @@
     "mercado de predicao confirma antes de travar e anular",
     "travar mostra nome, apostas e pote e so executa na confirmacao",
     "cancelar o dialogo nao chama a mutation"
+   ]
+  },
+  "src/test/metasDaSemana.test.ts": {
+   "path": "src/test/metasDaSemana.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "metas da semana",
+    "o rastreador de metas semanais esta montado numa tela",
+    "o progresso vem do servidor, nunca de valor enviado pela tela",
+    "a RPC calcula o progresso a partir de creditos do servidor"
    ]
   },
   "src/test/metasEmPortugues137.test.ts": {
@@ -217943,6 +218006,10 @@
    "path": "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql",
    "lines": 30
   },
+  "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql": {
+   "path": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql",
+   "lines": 90
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -218079,10 +218146,40 @@
   }
  },
  "git": {
-  "sha": "8a8fec3cd859fb0823131d08ee3539e14d4549b3",
+  "sha": "eac3c2c012793f9dc018fd6b77db5630dbbfe319",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "eac3c2c",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): retira a exportação de dados das telas (#1139)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "docs/ux/escala-tipografica.md",
+     "eslint-suppressions.json",
+     "index.html",
+     "src/components/WeeklyGoalsWidget.tsx",
+     "src/components/dashboard/DashboardLeftColumn.tsx",
+     "src/components/quiz/QuizDailyRanking.tsx",
+     "src/components/ui/daily-challenges.tsx",
+     "src/components/ui/loading-state.tsx",
+     "src/components/ui/micro-quest-card.tsx",
+     "src/components/ui/skeleton.tsx",
+     "src/components/ui/skeletons/catalogo.tsx",
+     "src/components/ui/skeletons/gamificacao.tsx",
+     "src/components/ui/toast.tsx",
+     "src/components/ui/weekly-goals-tracker.tsx",
+     "src/hooks/useWeeklyGoals.ts",
+     "src/integrations/supabase/types.ts",
+     "src/stories/foundations/Typography.stories.tsx",
+     "src/test/componentesArquivados.test.ts",
+     "src/test/coresDeJogoSeguemTema.test.ts",
+     "src/test/metasDaSemana.test.ts",
+     "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
+    ]
+   },
    {
     "sha": "8a8fec3",
     "date": "2026-12-26",
@@ -218466,19 +218563,21 @@
      "src/services/competencyService.ts",
      "src/test/competenciasEmLote.test.ts"
     ]
-   },
-   {
-    "sha": "44a3022",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(menu): dar entrada de interface a Minhas missoes e Minhas tarefas (#1125)",
-    "files": [
-     "src/components/sidebar/menus.tsx",
-     "src/test/entradaMinhasMissoesETarefas.test.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "eslint-suppressions.json",
+    4
+   ],
+   [
+    "src/components/ui/micro-quest-card.tsx",
+    4
+   ],
+   [
+    "src/components/ui/weekly-goals-tracker.tsx",
+    4
+   ],
    [
     "src/components/ProfileAvatarSection.tsx",
     4
@@ -218486,6 +218585,10 @@
    [
     "src/pages/Leagues.tsx",
     4
+   ],
+   [
+    "src/components/ui/skeleton.tsx",
+    3
    ],
    [
     "src/pages/ExecutiveMonthlyReport.tsx",
@@ -218496,23 +218599,11 @@
     3
    ],
    [
-    "eslint-suppressions.json",
-    3
-   ],
-   [
     "src/components/LeagueCard.tsx",
     3
    ],
    [
     "src/components/LiveLeaderboard.tsx",
-    3
-   ],
-   [
-    "src/components/ui/weekly-goals-tracker.tsx",
-    3
-   ],
-   [
-    "src/components/ui/micro-quest-card.tsx",
     3
    ],
    [
@@ -218525,10 +218616,6 @@
    ],
    [
     "src/components/navigation/PageShell.tsx",
-    2
-   ],
-   [
-    "src/components/ui/skeleton.tsx",
     2
    ],
    [

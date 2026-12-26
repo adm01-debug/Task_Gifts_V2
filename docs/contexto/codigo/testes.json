@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 733,
+ "total": 735,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 720
+  "unit": 722
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 705
+   "arquivos": 707
   },
   {
    "padrao": "outro",
@@ -1702,6 +1702,13 @@
    "casos": 9
   },
   {
+   "arquivo": "src/test/componentesArquivados.test.ts",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/componentesBaseCalmos.test.ts",
    "tipo": "unit",
    "linhas": 31,
@@ -1865,7 +1872,7 @@
   {
    "arquivo": "src/test/coresDeJogoSeguemTema.test.ts",
    "tipo": "unit",
-   "linhas": 54,
+   "linhas": 53,
    "testa": [],
    "casos": 4
   },
@@ -3351,6 +3358,13 @@
     "src/services/predictionMarketService.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/metasDaSemana.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/test/metasEmPortugues137.test.ts",
@@ -7370,6 +7384,7 @@
    "src/hooks/useWagerIntegrityReviews.ts",
    "src/hooks/useWarLeadership.ts",
    "src/hooks/useWebAuthn.ts",
+   "src/hooks/useWeeklyGoals.ts",
    "src/hooks/useWidgetsDoDashboard.ts"
   ],
   "edges": [
