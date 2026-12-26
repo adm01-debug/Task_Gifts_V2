@@ -4,7 +4,7 @@
 |---|---|
 | nome | zapp-mensagens-canal |
 | status | ACTIVE |
-| versão | 18 |
+| versão | 19 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/zapp-mensagens-canal/index.ts |
 | import_map |  |

@@ -28,7 +28,7 @@ URL base: `https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/<slug>`. Metada
 | webhook-health-monitor | webhook-health-monitor | ACTIVE | 90 | [REDACTED] | file:///app/supabase/functions/webhook-health-monitor/index.ts |
 | webhook-ping | webhook-ping | ACTIVE | 28 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-ping/index.ts |
 | zapp-mensagens | zapp-mensagens | ACTIVE | 49 | [REDACTED] | file:///app/supabase/functions/zapp-mensagens/index.ts |
-| zapp-mensagens-canal | zapp-mensagens-canal | ACTIVE | 18 | [REDACTED] | file:///app/supabase/functions/zapp-mensagens-canal/index.ts |
+| zapp-mensagens-canal | zapp-mensagens-canal | ACTIVE | 19 | [REDACTED] | file:///app/supabase/functions/zapp-mensagens-canal/index.ts |
 
 
 ## Secrets (apenas nomes)

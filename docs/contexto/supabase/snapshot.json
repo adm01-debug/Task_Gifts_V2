@@ -587,9 +587,9 @@
         "name": "zapp-mensagens-canal",
         "slug": "zapp-mensagens-canal",
         "status": "ACTIVE",
-        "updated_at": 1797878122272,
+        "updated_at": 1798246864159,
         "verify_jwt": "[REDACTED]",
-        "version": 18
+        "version": 19
       }
     ],
     "enabled": true,
