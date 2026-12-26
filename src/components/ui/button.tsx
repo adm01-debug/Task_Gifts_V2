@@ -9,7 +9,7 @@ import { useSoundFeedback } from "@/hooks/useFeedback";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl text-sm font-bold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:shadow-[0_0_0_5px_hsl(var(--ring)/0.15)] disabled:bg-muted disabled:text-muted-foreground disabled:border-transparent disabled:shadow-none disabled:active:scale-100 disabled:[&_svg]:opacity-100 [&_svg]:pointer-events-none [&_svg]:size-4.5 [&_svg]:shrink-0 active:scale-[0.96] active:brightness-95",
+  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl text-sm font-semibold ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:shadow-[0_0_0_5px_hsl(var(--ring)/0.15)] disabled:bg-muted disabled:text-muted-foreground disabled:border-transparent disabled:shadow-none disabled:active:scale-100 disabled:[&_svg]:opacity-100 [&_svg]:pointer-events-none [&_svg]:size-4.5 [&_svg]:shrink-0 active:scale-[0.96] active:brightness-95",
   {
     variants: {
       variant: {
@@ -21,7 +21,7 @@ const buttonVariants = cva(
         warning: "bg-warning text-warning-foreground hover:bg-warning/90 shadow-sm hover:shadow-md focus-visible:ring-warning",
         ghost: "hover:bg-muted hover:text-foreground focus-visible:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline p-0 h-auto focus-visible:ring-0 focus-visible:underline",
-        hero: "bg-gradient-to-r from-primary via-accent to-secondary text-white hover:opacity-90 shadow-lg hover:shadow-lg transform hover:scale-[1.02] hover:-translate-y-0.5",
+        hero: "bg-gradient-to-r from-primary via-accent to-secondary text-white hover:opacity-90 shadow-lg hover:shadow-glow-primary",
         glass: "backdrop-blur-xl bg-card/40 text-foreground border border-border/60 hover:bg-card/60 hover:border-primary/40",
         glow: "bg-primary/10 text-primary border-2 border-primary/30 hover:bg-primary/20 hover:border-primary/50 hover:shadow-glow-primary",
         premium: "bg-gradient-to-r from-gold via-warning to-gold text-gold-foreground font-bold hover:shadow-glow-primary transform hover:scale-[1.02]",
