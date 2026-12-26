@@ -20,7 +20,8 @@ const meta: Meta<typeof Progress> = {
       description: "Valor do progresso (0-100)",
     },
   },
-};
+}  tags: ['autodocs'],
+;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

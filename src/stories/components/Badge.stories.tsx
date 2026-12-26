@@ -21,7 +21,8 @@ const meta: Meta<typeof Badge> = {
       description: "Variante visual do badge",
     },
   },
-};
+}  tags: ['autodocs'],
+;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -14,7 +14,8 @@ const meta: Meta<typeof Avatar> = {
     },
   },
   tags: ["autodocs"],
-};
+}  tags: ['autodocs'],
+;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

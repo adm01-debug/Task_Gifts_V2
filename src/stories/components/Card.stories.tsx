@@ -17,7 +17,8 @@ const meta: Meta<typeof Card> = {
     },
   },
   tags: ["autodocs"],
-};
+}  tags: ['autodocs'],
+;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

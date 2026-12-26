@@ -15,7 +15,8 @@ const meta: Meta = {
     },
   },
   tags: ["autodocs"],
-};
+}  tags: ['autodocs'],
+;
 
 export default meta;
 type Story = StoryObj;
