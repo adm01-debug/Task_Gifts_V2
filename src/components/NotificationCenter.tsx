@@ -40,14 +40,11 @@ import {
   useMarkAsRead, 
   useMarkAllAsRead, 
   useDeleteNotification,
-  useClearAllNotifications,
-  useExclusaoAdiadaDeNotificacoes,
 } from "@/hooks/useNotifications";
 import { cn } from "@/lib/utils";
 import { textoDoSino } from "@/lib/notificacoesTexto";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { resolveNotificationUrl } from "@/lib/notificationUrl";
-import { showUndoToast } from "@/components/UndoToast";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import type { Notification } from "@/services/notificationsService";
@@ -236,8 +233,6 @@ export const NotificationCenter = ({ trigger }: NotificationCenterProps = {}) =>
   const markAsRead = useMarkAsRead();
   const markAllAsRead = useMarkAllAsRead();
   const deleteNotification = useDeleteNotification();
-  const clearAll = useClearAllNotifications();
-  const exclusaoAdiada = useExclusaoAdiadaDeNotificacoes();
 
   const handleMarkRead = useCallback((id: string) => {
     markAsRead.mutate(id);
@@ -250,22 +245,6 @@ export const NotificationCenter = ({ trigger }: NotificationCenterProps = {}) =>
   const handleMarkAllRead = useCallback(() => {
     markAllAsRead.mutate();
   }, [markAllAsRead]);
-
-  // Etapa 114: as pequenas somem na hora com Desfazer (o banco so e tocado
-  // quando o aviso expira); as grandes continuam pedindo confirmacao.
-  const handleClearAll = useCallback(() => {
-    if (notifications.length > 5) {
-      clearAll.mutate();
-      return;
-    }
-    const todas = notifications;
-    exclusaoAdiada.agendar(todas[0].user_id, todas, () => clearAll.mutateAsync());
-    showUndoToast({
-      message: `${todas.length} ${todas.length === 1 ? "notificação removida" : "notificações removidas"}`,
-      onUndo: () => exclusaoAdiada.desfazer(),
-      undoneMessage: "Notificações de volta",
-    });
-  }, [notifications, clearAll, exclusaoAdiada]);
 
   const handleNavigate = useCallback(
     (notification: Notification) => {
@@ -396,28 +375,6 @@ export const NotificationCenter = ({ trigger }: NotificationCenterProps = {}) =>
       >
         Ver todas
       </Button>
-      <AlertDialog>
-        <AlertDialogTrigger asChild>
-          <Button variant="ghost" size="sm" className="h-8 text-xs text-destructive hover:text-destructive">
-            <Trash2 className="mr-1 h-3 w-3" />
-            Limpar todas
-          </Button>
-        </AlertDialogTrigger>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              Apagar {notifications.length} {notifications.length === 1 ? "notificação" : "notificações"}?
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              Isso remove todas as suas notificações, inclusive as não lidas. Não dá para desfazer.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleClearAll}>Apagar todas</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </div>
   ) : null;
 

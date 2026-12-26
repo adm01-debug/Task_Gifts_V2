@@ -249,8 +249,7 @@ export const RewardsManager = forwardRef<HTMLDivElement>(function RewardsManager
           <AlertDialogHeader>
             <AlertDialogTitle>Confirmar exclusão</AlertDialogTitle>
             <AlertDialogDescription>
-              Tem certeza que deseja excluir "{deleteConfirm?.name}"? Esta ação
-              não pode ser desfeita.
+              Tem certeza que deseja excluir "{deleteConfirm?.name}"? O administrador pode restaurar em Registros excluídos.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

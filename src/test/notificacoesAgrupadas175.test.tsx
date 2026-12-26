@@ -43,12 +43,6 @@ vi.mock("@/hooks/useNotifications", () => ({
   useMarkAsRead: () => ({ mutate: vi.fn() }),
   useMarkAllAsRead: () => ({ mutate: vi.fn() }),
   useDeleteNotification: () => ({ mutate: vi.fn() }),
-  useClearAllNotifications: () => ({ mutate: vi.fn() }),
-  useExclusaoAdiadaDeNotificacoes: () => ({
-    agendar: vi.fn(),
-    desfazer: vi.fn(),
-    cancelar: vi.fn(),
-  }),
 }));
 
 import { NotificationCenter } from "@/components/NotificationCenter";
@@ -118,13 +112,12 @@ describe("painel e lista de notificações (etapa 175)", () => {
     expect(within(lista2).getByText("Você recebeu um kudos")).toBeInTheDocument();
   });
 
-  it("limpar tudo pede confirmação e não apaga no primeiro clique", async () => {
+  it("não oferece apagar todas de uma vez", async () => {
     lista = [aviso("n1")];
     const user = userEvent.setup();
     render(<NotificationCenter />);
     await user.click(screen.getByRole("button", { name: /Notificações/ }));
-    await user.click(await screen.findByRole("button", { name: /Limpar todas/ }));
-    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
-    expect(screen.getByText(/Não dá para desfazer/)).toBeInTheDocument();
+    await screen.findByRole("button", { name: "Ver todas" });
+    expect(screen.queryByRole("button", { name: /Limpar todas/ })).toBeNull();
   });
 });

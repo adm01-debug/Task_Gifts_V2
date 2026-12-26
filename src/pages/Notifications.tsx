@@ -22,7 +22,6 @@ import {
   useNotifications,
   useMarkAsRead,
   useDeleteNotification,
-  useClearAllNotifications,
 } from "@/hooks/useNotifications";
 import { ListaDeNotificacoes } from "@/components/notifications/ListaDeNotificacoes";
 import { AvisoNoGrupoCard } from "@/components/notifications/AvisoNoGrupoCard";
@@ -41,7 +40,6 @@ const Notifications = () => {
   const { notifications } = useNotifications();
   const markAsRead = useMarkAsRead();
   const deleteNotification = useDeleteNotification();
-  const clearAll = useClearAllNotifications();
 
   const handleNavigate = useCallback(
     (notification: Notification) => {
@@ -74,28 +72,6 @@ const Notifications = () => {
           </div>
           {notifications.length > 0 && (
             <div className="flex justify-end">
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground">
-                    <Trash2 className="h-4 w-4" />
-                    Limpar todas
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>
-                      Apagar {notifications.length} {notifications.length === 1 ? "notificação" : "notificações"}?
-                    </AlertDialogTitle>
-                    <AlertDialogDescription>
-                      Isso remove todas as suas notificações, inclusive as não lidas. Não dá para desfazer.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => clearAll.mutate()}>Apagar todas</AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
             </div>
           )}
           <AvisoNoGrupoCard />

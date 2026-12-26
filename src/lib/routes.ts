@@ -5,7 +5,8 @@
  * quebrado. Rota nova em App.tsx sem entrada aqui quebra o teste de contrato
  * (src/test/manifestoRotas.test.ts), entao os dois nunca divergem.
  */
-import type { LucideIcon } from "lucide-react";
+import type {
+  ArchiveRestore, LucideIcon } from "lucide-react";
 import {
   Award,
   BarChart3,
@@ -168,6 +169,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
   "/admin/webhooks/:id": { label: "Assinatura", parent: "/admin/webhooks", nivel: "detail", icon: Zap, group: "admin", placeholder: "Detalhes da assinatura", minRole: "admin" },
   "/manager": { label: "Painel gestor", parent: "/", nivel: "tab", icon: Building2, group: "admin", minRole: "manager" },
   "/quest-builder": { label: "Criar missão", parent: "/manager", nivel: "section", icon: Zap, group: "admin", minRole: "manager" },
+  "/admin/registros-excluidos": { label: "Registros excluídos", parent: "/admin", nivel: "section", icon: ArchiveRestore, group: "admin", minRole: "admin" },
   "/audit": { label: "Logs de auditoria", parent: "/admin", nivel: "section", icon: FileText, group: "admin", minRole: "admin" },
   "/security": { label: "Segurança", parent: "/", nivel: "tab", icon: Shield, group: "admin", minRole: "admin" },
   "/security-dashboard": { label: "Segurança", parent: "/security", nivel: "detail", icon: Shield, group: "admin", minRole: "admin" },

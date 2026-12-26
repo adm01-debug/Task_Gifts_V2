@@ -277,7 +277,7 @@ export function RateLimitRulesPanel() {
         onOpenChange={(aberto) => { if (!aberto) setExcluirRegra(null); }}
         variant="danger"
         title="Excluir esta regra de limite?"
-        description="Sem a regra, o acesso a esta rota deixa de ser limitado. Em vez de excluir, use o interruptor para suspender temporariamente. Esta ação não pode ser desfeita."
+        description="Sem a regra, o acesso a esta rota deixa de ser limitado. Em vez de excluir, use o interruptor para suspender temporariamente. O administrador pode restaurar em Registros excluídos."
         confirmText="Excluir regra"
         cancelText="Manter"
         loading={deleteMutation.isPending}

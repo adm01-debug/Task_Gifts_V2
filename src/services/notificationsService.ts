@@ -85,15 +85,6 @@ export const notificationsService = {
     if (error) throw error;
   },
 
-  async deleteAll(userId: string): Promise<void> {
-    const { error } = await supabase
-      .from("notifications")
-      .delete()
-      .eq("user_id", userId);
-    
-    if (error) throw error;
-  },
-
   async create(notification: NotificationInsert): Promise<Notification> {
     const { data, error } = await supabase
       .from("notifications")

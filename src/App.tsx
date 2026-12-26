@@ -57,6 +57,7 @@ const ManagerDashboard = lazyComCarregador("ManagerDashboard");
 const QuestBuilder = lazyComCarregador("QuestBuilder");
 const EngagementReports = lazyComCarregador("EngagementReports");
 const AuditLogs = lazyComCarregador("AuditLogs");
+const RegistrosExcluidos = lazyComCarregador("RegistrosExcluidos");
 const DemographicAttributesAdmin = lazyComCarregador("DemographicAttributesAdmin");
 const RealTimeAnalytics = lazyComCarregador("RealTimeAnalytics");
 const LearningTrails = lazyComCarregador("LearningTrails");
@@ -272,6 +273,7 @@ const RotasDoApp = () => {
         <Route path="/quest-builder" element={<RotaProtegida role="manager"><QuestBuilder /></RotaProtegida>} />
         <Route path="/reports" element={<RotaProtegida role="manager"><EngagementReports /></RotaProtegida>} />
         <Route path="/audit" element={<RotaProtegida role="admin"><AuditLogs /></RotaProtegida>} />
+        <Route path="/admin/registros-excluidos" element={<RotaProtegida role="admin"><RegistrosExcluidos /></RotaProtegida>} />
         <Route path="/analytics" element={<RotaProtegida role="admin"><RealTimeAnalytics /></RotaProtegida>} />
         <Route path="/trails" element={<RotaProtegida><LearningTrails /></RotaProtegida>} />
         <Route path="/trails/:id" element={<RotaProtegida><TrailDetail /></RotaProtegida>} />

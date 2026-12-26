@@ -37,9 +37,7 @@ vi.mock("@/hooks/useAdminUsers", () => ({
   useAssignDepartment: mutacao,
   useRemoveDepartmentMember: mutacao,
   useBulkAssignRole: () => ({ mutateAsync: estado.bulkRole, mutate: vi.fn(), isPending: false }),
-  useBulkRemoveRole: mutacao,
   useBulkAssignDepartment: mutacao,
-  useBulkRemoveFromDepartments: mutacao,
 }));
 
 describe("Seleção em lote de usuários (etapa 152)", () => {

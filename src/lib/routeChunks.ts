@@ -24,6 +24,7 @@ export const carregadoresPorRota: Record<string, CarregadorDeRota> = {
   "/admin/runbook": () => import("../pages/Runbook"),
   "/admin/security-digests": () => import("../pages/SecurityDigests"),
   "/admin/security-runbook": () => import("../pages/SecurityRunbook"),
+  "/admin/registros-excluidos": () => import("../pages/RegistrosExcluidos"),
   "/admin/telemetria": () => import("../pages/AdminTelemetria"),
   "/admin/saude-navegacao": () => import("../pages/AdminSaudeNavegacao"),
   "/admin/webhooks": () => import("../pages/WebhooksAdmin"),

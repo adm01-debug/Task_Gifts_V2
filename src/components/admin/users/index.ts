@@ -5,6 +5,4 @@ export {
   RemoveRoleConfirm,
   BulkAssignRoleDialog,
   BulkAssignDeptDialog,
-  BulkRemoveRoleConfirm,
-  BulkRemoveDeptsConfirm,
 } from "./UserDialogs";

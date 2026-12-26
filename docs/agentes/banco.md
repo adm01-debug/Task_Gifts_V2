@@ -27,6 +27,9 @@ neste repo.
    ativos. Antes de aplicar migrations em qualquer Postgres local: aponte o host do projeto para
    `127.0.0.1` no `/etc/hosts` do contêiner e `alter system set cron.launch_active_jobs = off`.
 
+4. **Tabela nova termina com `SELECT public.aplicar_trilha_exclusao();`** na mesma migration. Sem isso o que for
+   excluído dela some sem ir para `registros_excluidos` (exclusão é sempre lógica, regra do dono).
+
 ## Banco OFICIAL
 
 | O que | Valor |
