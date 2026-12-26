@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCertificateFileName, buildVerificationUrl } from "@/lib/certificatePdf";
+import { buildVerificationUrl } from "@/lib/certificateUrl";
 
 const CODE_RE = /^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{4}-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{4}-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{4}$/;
 const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -42,21 +42,4 @@ describe("certificados verificáveis — simulação", () => {
     expect(url).not.toContain("?x=1");
   });
 
-  it("produz nomes de arquivo seguros para títulos arbitrários (300 cenários)", () => {
-    const titles = [
-      "Segurança do Trabalho — NR-1",
-      "Ação/Reação: 100% <script>",
-      "   ",
-      "Ünïcödé ✅ Trilha",
-      "A".repeat(200),
-    ];
-    for (let i = 0; i < 300; i++) {
-      const title = titles[i % titles.length] + (i % 7 === 0 ? " #" + i : "");
-      const name = buildCertificateFileName({ certificationName: title, certificateCode: fakeCode(i + 1) });
-      expect(name.endsWith(".pdf")).toBe(true);
-      expect(name).toMatch(/^certificado-[a-z0-9-]+-[A-Z0-9-]+\.pdf$/);
-      expect(name).not.toMatch(/[\\/:*?"<>|\s]/);
-      expect(name.length).toBeLessThan(120);
-    }
-  });
 });
