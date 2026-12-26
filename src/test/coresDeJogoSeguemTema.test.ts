@@ -12,7 +12,6 @@ const ARQUIVOS_DE_JOGO = [
   "src/components/shop/RewardCard.tsx",
   "src/components/shop/PurchaseHistory.tsx",
   "src/pages/Shop.tsx",
-  "src/components/ui/micro-quest-card.tsx",
   "src/components/ui/weekly-goals-tracker.tsx",
   "src/components/ui/daily-login-bonus.tsx",
   "src/components/WeeklyChallengeCard.tsx",
