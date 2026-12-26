@@ -22,6 +22,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { MetricCard } from "@/components/executive/ExecutiveMetricCard";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
+import { formatNumber } from "@/lib/format";
 
 interface ExecutiveMetricsData {
   totalUsers: number; activeUsersToday: number; activeUsersWeek: number; level5Plus: number;
@@ -119,10 +120,10 @@ const ExecutiveDashboard = () => {
             />
           )}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <Card className="border-border/50 bg-primary/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Total colaboradores</p><p className="text-2xl font-bold">{metricsLoading ? '-' : peopleMetrics.totalUsers}</p></CardContent></Card>
-            <Card className="border-border/50 bg-success/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Ativos hoje</p><p className="text-2xl font-bold text-success">{metricsLoading ? '-' : peopleMetrics.activeUsersToday}</p></CardContent></Card>
+            <Card className="border-border/50 bg-primary/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Total colaboradores</p><p className="text-2xl font-bold">{metricsLoading ? '-' : formatNumber(peopleMetrics.totalUsers)}</p></CardContent></Card>
+            <Card className="border-border/50 bg-success/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Ativos hoje</p><p className="text-2xl font-bold text-success">{metricsLoading ? '-' : formatNumber(peopleMetrics.activeUsersToday)}</p></CardContent></Card>
             <Card className="border-border/50 bg-xp/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Total XP ganho</p><p className="text-2xl font-bold text-xp">{metricsLoading ? '-' : operationalMetrics.totalXpEarned.toLocaleString('pt-BR')}</p></CardContent></Card>
-            <Card className="border-border/50 bg-accent/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Kudos dados</p><p className="text-2xl font-bold">{metricsLoading ? '-' : peopleMetrics.totalKudos}</p></CardContent></Card>
+            <Card className="border-border/50 bg-accent/5"><CardContent className="pt-4"><p className="text-sm text-muted-foreground">Kudos dados</p><p className="text-2xl font-bold">{metricsLoading ? '-' : formatNumber(peopleMetrics.totalKudos)}</p></CardContent></Card>
           </div>
 
           <Tabs defaultValue="financial" className="space-y-6">
@@ -145,7 +146,7 @@ const ExecutiveDashboard = () => {
             </TabsContent>
 
             <TabsContent value="people" className="space-y-6">
-              <Card className="border-border/50 bg-gradient-to-br from-primary/5 to-accent/5"><CardContent className="pt-6"><div className="grid grid-cols-1 lg:grid-cols-2 gap-6"><div className="space-y-4"><div className="flex items-center gap-3"><div className="p-3 rounded-xl bg-primary/10"><Smile className="w-8 h-8 text-primary" /></div><div><p className="text-sm text-muted-foreground">Employee Net Promoter Score</p>{peopleMetrics.enps.value !== null ? <p className="text-5xl font-bold text-primary">+{peopleMetrics.enps.value}</p> : <p className="text-xl text-muted-foreground">Requer integração eNPS Survey</p>}</div></div><Badge className="bg-muted text-muted-foreground border-muted">Meta: {peopleMetrics.enps.target}</Badge></div><div className="h-[200px] flex items-center justify-center"><div className="text-center text-muted-foreground"><p className="text-sm">Dados eNPS não disponíveis</p><p className="text-xs mt-1">Integrar sistema de pesquisa de satisfação</p></div></div></div></CardContent></Card>
+              <Card className="border-border/50 bg-gradient-to-br from-primary/5 to-accent/5"><CardContent className="pt-6"><div className="grid grid-cols-1 lg:grid-cols-2 gap-6"><div className="space-y-4"><div className="flex items-center gap-3"><div className="p-3 rounded-xl bg-primary/10"><Smile className="w-8 h-8 text-primary" /></div><div><p className="text-sm text-muted-foreground">Employee Net Promoter Score</p>{peopleMetrics.enps.value !== null ? <p className="text-5xl font-bold text-primary">+{peopleMetrics.enps.value}</p> : <p className="text-xl text-muted-foreground">Requer integração eNPS Survey</p>}</div></div><Badge className="bg-muted text-muted-foreground border-muted">Meta: {formatNumber(peopleMetrics.enps.target)}</Badge></div><div className="h-[200px] flex items-center justify-center"><div className="text-center text-muted-foreground"><p className="text-sm">Dados eNPS não disponíveis</p><p className="text-xs mt-1">Integrar sistema de pesquisa de satisfação</p></div></div></div></CardContent></Card>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <MetricCard title="Taxa de turnover" value={peopleMetrics.turnover.value} target={peopleMetrics.turnover.target} unit="%" icon={Users} description={peopleMetrics.turnover.previousYear !== null ? `Ano anterior: ${peopleMetrics.turnover.previousYear}%` : "Sem dados históricos"} inverse />
                 <MetricCard title="Adesão semanal (WAU)" value={peopleMetrics.wau.value} target={peopleMetrics.wau.target} unit="%" icon={Target} loading={metricsLoading} />
