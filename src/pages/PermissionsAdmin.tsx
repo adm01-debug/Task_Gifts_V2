@@ -142,7 +142,9 @@ export default function PermissionsAdmin() {
 
         {/* Main Tabs */}
         <Tabs defaultValue="roles" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 max-w-md">
+          {/* Anexo A23: sem `grid`, a barra herda overflow-x-auto e cada aba fica
+              shrink-0; com `grid grid-cols-2` o rotulo longo estourava em 375 px. */}
+          <TabsList className="w-full max-w-md">
             <TabsTrigger value="roles" className="flex items-center gap-2">
               <Users className="h-4 w-4" />
               Permissões por perfil de acesso
