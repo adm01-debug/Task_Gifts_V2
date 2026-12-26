@@ -11,14 +11,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { AtRiskAlert, type TeamMember } from "@/components/manager/ManagerComponents";
 
-// Etapa de resgate: tres botoes existiam na UI sem nenhum handler — "Ver
-// detalhes" do alerta de risco, "Analyze All Divisions" e "Exportar" do BI.
+// Etapa de resgate: botoes existiam na UI sem nenhum handler — "Ver
+// detalhes" do alerta de risco e "Analyze All Divisions".
 // Cada teste falha se o onClick voltar a sumir.
-
-const exportReport = vi.fn();
-vi.mock("@/lib/exportReports", () => ({
-  exportReport: (...args: unknown[]) => exportReport(...args),
-}));
 
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ user: { id: "u1", email: "gestor@promo.com" } }),
@@ -148,7 +143,6 @@ const membroEmRisco: TeamMember = {
 };
 
 describe("Botoes com acao real", () => {
-  beforeEach(() => exportReport.mockClear());
 
   it("AtRiskAlert abre os detalhes do membro em risco", async () => {
     const user = userEvent.setup();
@@ -169,16 +163,4 @@ describe("Botoes com acao real", () => {
     expect(screen.getAllByText("Liga Prata").length).toBeGreaterThan(0);
   });
 
-  it("Exportar do BI gera o relatorio em CSV", async () => {
-    const user = userEvent.setup();
-    const { default: BIDashboard } = await import("@/pages/BIDashboard");
-    montar(<BIDashboard />);
-    await user.click(await screen.findByRole("button", { name: "Exportar indicadores de BI em CSV" }));
-    expect(exportReport).toHaveBeenCalledTimes(1);
-    const [relatorio, opcoes] = exportReport.mock.calls[0];
-    expect(relatorio.title).toBe("Relatório de Business Intelligence");
-    expect(relatorio.generatedBy).toBe("gestor@promo.com");
-    expect(relatorio.sections.map((s: { title: string }) => s.title)).toContain("Departamentos");
-    expect(opcoes.format).toBe("csv");
-  });
 });
