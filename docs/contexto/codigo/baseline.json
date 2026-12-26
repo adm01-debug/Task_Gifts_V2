@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "84bcf1a9ba418d3fa6239239eccf3e60c4a76330",
+  "commit": "c480f4499089f244e5f7417458878dd53f94943f",
   "branch": "main",
-  "data_commit": "2026-12-25T20:01:11-03:00",
+  "data_commit": "2026-12-25T20:28:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c480f44",
+    "data": "2026-12-25",
+    "assunto": "fix: nomes do menu e das telas com acentuacao correta (#1097)"
+   },
+   {
+    "sha": "92d06ac",
+    "data": "2026-12-25",
+    "assunto": "fix: alvos de clique passam de 14 e 20 px para no minimo 24 px (#1096)"
+   },
    {
     "sha": "84bcf1a",
     "data": "2026-12-25",
@@ -121,19 +131,9 @@
     "sha": "11b10d4",
     "data": "2026-12-24",
     "assunto": "fix(design): lista de missoes usa a largura toda e mostra mais missoes (#1073)"
-   },
-   {
-    "sha": "c0b1369",
-    "data": "2026-12-24",
-    "assunto": "fix(design): lista de recompensas da loja com vazio, preco e cores do tema (E110) (#1072)"
-   },
-   {
-    "sha": "e3b7423",
-    "data": "2026-12-24",
-    "assunto": "fix(design): tabela de auditoria cabe na primeira tela (E109) (#1071)"
    }
   ],
-  "arquivos_mudados_7d": 467,
+  "arquivos_mudados_7d": 474,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/campaigns",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "src/components/engagement",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "src/components/prediction",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2487,
-  "arquivos_codigo": 1896,
-  "linhas_codigo": 331430,
+  "arquivos_total": 2489,
+  "arquivos_codigo": 1898,
+  "linhas_codigo": 331506,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 401,
   "cron_jobs": 46,
-  "testes": 682,
+  "testes": 684,
   "workflows": 8,
   "scripts": 57,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 652,
-   "linhas": 78512
+   "arquivos": 654,
+   "linhas": 78588
   },
   "src/types": {
    "arquivos": 2,

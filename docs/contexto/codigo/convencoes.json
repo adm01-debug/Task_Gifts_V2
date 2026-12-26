@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (655)",
+   "co-localizado (*.test) (657)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: nomes do menu e das telas com acentuacao correta (#1097)",
+   "fix: alvos de clique passam de 14 e 20 px para no minimo 24 px (#1096)",
    "fix: cartoes clicaveis operaveis por teclado nas telas do colaborador (#1095)",
    "fix: abas, botões de ícone, formulários e interruptores com nome acessível (etapas 130 e 131) (#1094)",
-   "fix: titulo de cartao no nivel 2 e titulo de aviso sem nivel de titulo (etapa 129) (#1093)",
-   "fix: a tela inicial se chama Início no menu, na trilha e nos botoes de voltar (etapa 128) (#1092)",
-   "fix: barra inferior do celular com nomes legiveis e sem fundo translucido (etapa 127) (#1091)"
+   "fix: titulo de cartao no nivel 2 e titulo de aviso sem nivel de titulo (etapa 129) (#1093)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

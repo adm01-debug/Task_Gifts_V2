@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84bcf1a9ba` · branch `main` · 2026-12-25 23:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c480f44990` · branch `main` · 2026-12-26 00:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4208,7 +4208,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6415 testes em 665 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6424 testes em 667 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4512,7 +4512,7 @@ _nenhum item encontrado_
 | `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
 | `src/test/bundleHomeAdiada124.test.ts` | 6 | Chunk de entrada não puxa o dashboard (etapa 124) · a home é carregada sob demanda, com o mesmo loader das outras rotas · o login continua estático: é a primeira tela de quem não tem sessão · Heatmap só consulta quando aparece na tela (etapa 126, fase 1) … |
 | `src/test/buscaTelasAcoes173.test.tsx` | 6 | etapa 173 — escopo da busca · le os prefixos sem apagar o termo · colaborador nao ve telas de admin nem acoes de gestor · admin ve telas /admin e acoes de admin … |
-| … +365 linhas — lista completa em `context.json` | | |
+| … +367 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
