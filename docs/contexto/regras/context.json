@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "08de7fbdfafac1a15d10e24c86f8d0fb683609b3",
+  "sha": "76fd6f25621a16eeb2ab6509bf931eb92f4990d9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 01:55 UTC",
-  "files_total": 2518,
-  "code_files": 2358,
-  "code_lines": 394683
+  "generated_at": "2026-12-26 02:11 UTC",
+  "files_total": 2519,
+  "code_files": 2359,
+  "code_lines": 394782
  },
  "version": "1.3.2",
- "facts_hash": "37be4fdfd4f8bae8",
+ "facts_hash": "714ee4caabbbe29d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 985,
+   ".ts": 986,
    ".tsx": 894,
    ".sql": 443,
    ".mjs": 28,
@@ -61983,7 +61983,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 833,
+   "lines": 843,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -63458,8 +63458,8 @@
   },
   {
    "module": "src/test",
-   "files": 664,
-   "lines": 79180,
+   "files": 665,
+   "lines": 79269,
    "tables": [
     "enps_responses",
     "kudos",
@@ -100106,6 +100106,10 @@
   ],
   "percents": [
    {
+    "file": "vite.config.ts",
+    "line": "// -912.984 B na primeira tela (-28%; ~386 kB a menos comprimidos, medidos em"
+   },
+   {
     "file": "vitest.config.ts",
     "line": "// Reduz o tempo de setup de ~65% para ~20-30% do total."
    },
@@ -104974,6 +104978,22 @@
    {
     "file": "src/test/bundleHomeAdiada124.test.ts",
     "name": "o corte de 1000 linhas do PostgREST fica com os dias mais recentes"
+   },
+   {
+    "file": "src/test/bundleInicialSemLibPesada.test.ts",
+    "name": "primeira tela não carrega lib de gráfico nem de PDF"
+   },
+   {
+    "file": "src/test/bundleInicialSemLibPesada.test.ts",
+    "name": "%s não tem chunk manual (cairia no modulepreload do entry)"
+   },
+   {
+    "file": "src/test/bundleInicialSemLibPesada.test.ts",
+    "name": "os grupos que a primeira tela realmente usa seguem de pé"
+   },
+   {
+    "file": "src/test/bundleInicialSemLibPesada.test.ts",
+    "name": "código do próprio app não entra em chunk manual"
    },
    {
     "file": "src/test/buscaGlobalDestino.test.tsx",
@@ -163713,7 +163733,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 255,
+   "lines": 265,
    "exports": [
     "default defineConfig"
    ],
@@ -163724,6 +163744,9 @@
    "rule_comments": [
     "O retorno inline do objeto estourava o limite de profundidade de tipos do",
     "Anexo A19: o \"vendor\" catch-all juntava toda lib sem regra propria"
+   ],
+   "percents": [
+    "// -912.984 B na primeira tela (-28%; ~386 kB a menos comprimidos, medidos em"
    ]
   },
   "vitest.config.ts": {
@@ -198285,6 +198308,17 @@
     "o corte de 1000 linhas do PostgREST fica com os dias mais recentes"
    ]
   },
+  "src/test/bundleInicialSemLibPesada.test.ts": {
+   "path": "src/test/bundleInicialSemLibPesada.test.ts",
+   "lines": 89,
+   "is_test": true,
+   "tests": [
+    "primeira tela não carrega lib de gráfico nem de PDF",
+    "%s não tem chunk manual (cairia no modulepreload do entry)",
+    "os grupos que a primeira tela realmente usa seguem de pé",
+    "código do próprio app não entra em chunk manual"
+   ]
+  },
   "src/test/buscaGlobalDestino.test.tsx": {
    "path": "src/test/buscaGlobalDestino.test.tsx",
    "lines": 106,
@@ -216914,10 +216948,20 @@
   }
  },
  "git": {
-  "sha": "08de7fbdfafac1a15d10e24c86f8d0fb683609b3",
+  "sha": "76fd6f25621a16eeb2ab6509bf931eb92f4990d9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "76fd6f2",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "perf(bundle): tirar grafico e PDF do carregamento da primeira tela (#1114)",
+    "files": [
+     "src/test/bundleInicialSemLibPesada.test.ts",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "08de7fb",
     "date": "2026-12-25",
@@ -217387,21 +217431,6 @@
      "src/pages/WagerQuestionAdminPage.tsx",
      "src/test/confirmarExclusoes118.test.tsx",
      "src/test/mensagensColaboradoresZapp.test.tsx"
-    ]
-   },
-   {
-    "sha": "eee2886",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(sentry): impede que dado de pessoa saia para o Sentry (#1081)",
-    "files": [
-     "src/lib/destinoSentryDeEventos.ts",
-     "src/lib/sentryPrivacidade.ts",
-     "src/main.tsx",
-     "src/test/sentryItens.test.ts",
-     "src/test/sentryMascara.test.ts",
-     "src/test/sentryTokenReset.test.ts",
-     "vite.config.ts"
     ]
    }
   ],

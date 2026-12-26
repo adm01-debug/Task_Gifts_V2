@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `08de7fbdfa` · branch `main` · 2026-12-26 01:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `76fd6f2562` · branch `main` · 2026-12-26 02:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2970,6 +2970,7 @@ _nenhum item encontrado_
 
 | Trecho | Arquivo |
 |---|---|
+| `// -912.984 B na primeira tela (-28%; ~386 kB a menos comprimidos, medidos em` | `vite.config.ts` |
 | `// Reduz o tempo de setup de ~65% para ~20-30% do total.` | `vitest.config.ts` |
 | `delay: i * 0.15,` | `src/components/AICoachDialog.tsx` |
 | `transition={{ delay: 0.4 + idx * 0.1 }}` | `src/components/AICoachDialog.tsx` |
@@ -4214,7 +4215,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6484 testes em 677 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6488 testes em 678 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4518,7 +4519,7 @@ _nenhum item encontrado_
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
 | `src/test/botaoAtualizarA10.test.tsx` | 6 | botao de atualizar (A10) · atualiza e confirma, com o rotulo acessivel · trava o botao enquanto atualiza, sem disparar duas vezes · falha mostra o erro com nova tentativa que refaz a atualizacao … |
-| … +377 linhas — lista completa em `context.json` | | |
+| … +378 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

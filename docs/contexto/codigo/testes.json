@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 694,
+ "total": 695,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 682
+  "unit": 683
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 667
+   "arquivos": 668
   },
   {
    "padrao": "outro",
@@ -1085,6 +1085,13 @@
    "linhas": 37,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/bundleInicialSemLibPesada.test.ts",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/test/buscaGlobalDestino.test.tsx",

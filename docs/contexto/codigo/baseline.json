@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "08de7fbdfafac1a15d10e24c86f8d0fb683609b3",
+  "commit": "76fd6f25621a16eeb2ab6509bf931eb92f4990d9",
   "branch": "main",
-  "data_commit": "2026-12-25T22:40:01-03:00",
+  "data_commit": "2026-12-25T22:46:06-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "76fd6f2",
+    "data": "2026-12-25",
+    "assunto": "perf(bundle): tirar grafico e PDF do carregamento da primeira tela (#1114)"
+   },
    {
     "sha": "08de7fb",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "73acb29",
     "data": "2026-12-25",
     "assunto": "fix: jogos mostram erro com tentar novamente em vez de parecer sem novidade (etapa 123) (#1087)"
-   },
-   {
-    "sha": "3766c35",
-    "data": "2026-12-25",
-    "assunto": "fix: telas de uso diario mostram erro com tentar novamente em vez de parecer vazias (etapa 122) (#1086)"
    }
   ],
-  "arquivos_mudados_7d": 514,
+  "arquivos_mudados_7d": 515,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2503,
-  "arquivos_codigo": 1909,
-  "linhas_codigo": 332555,
+  "arquivos_total": 2504,
+  "arquivos_codigo": 1910,
+  "linhas_codigo": 332654,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 694,
+  "testes": 695,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 664,
-   "linhas": 79180
+   "arquivos": 665,
+   "linhas": 79269
   },
   "src/types": {
    "arquivos": 2,
@@ -464,7 +464,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 255
+   "linhas": 265
   },
   "vitest.config.ts": {
    "arquivos": 1,
