@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a1d5a03946dec4308d5c3bd0836633935a55552` (2026-12-26T16:46:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a154e610c4da267fb0ebf2906f3ccbed456131a0` (2026-12-26T17:03:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16576 nós · 42532 arestas · 1191 comunidades · grafo do commit `8a1d5a03`
-- comunidades maiores: lucide-react (353), vitest (335), react (326), badge.tsx (262), useAuth.tsx (256), @tanstack/react-query (242), cn (221), skeleton.tsx (198), client.ts (195), react-router-dom (136), App.tsx (123), Mentoria.tsx (122)
+- 16577 nós · 42538 arestas · 1190 comunidades · grafo do commit `a154e610`
+- comunidades maiores: vitest (360), button.tsx (338), lucide-react (333), cn (262), react (253), @testing-library/react (245), badge.tsx (202), client.ts (191), react-router-dom (178), App.tsx (170), @tanstack/react-query (141), Mentoria.tsx (122)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `a154e61` docs(ux): registra o estado de execucao das 200 etapas do plano de navegacao (#1159)
 - 2026-12-26 `8a1d5a0` feat(gamificacao): metas da semana com progresso calculado no servidor (#1157)
 - 2026-12-26 `eac3c2c` feat(seguranca): retira a exportação de dados das telas (#1139)
 - 2026-12-26 `8a8fec3` ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `4d2f1df` fix(campanhas): nome e podio dos times legiveis no celular (#1149)
 - 2026-12-26 `2318817` fix(campanhas): podio com contraste garantido nos tres lugares (#1148)
 - 2026-12-26 `4825fc3` fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1147)
-- 2026-12-26 `f3c273e` fix(chaves): aviso de rotação mostra três nomes e resume o resto (#1146)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

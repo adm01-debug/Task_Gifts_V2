@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8a1d5a03946dec4308d5c3bd0836633935a55552",
+  "commit": "a154e610c4da267fb0ebf2906f3ccbed456131a0",
   "branch": "main",
-  "data_commit": "2026-12-26T16:46:37-03:00",
+  "data_commit": "2026-12-26T17:03:03-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a154e61",
+    "data": "2026-12-26",
+    "assunto": "docs(ux): registra o estado de execucao das 200 etapas do plano de navegacao (#1159)"
+   },
    {
     "sha": "8a1d5a0",
     "data": "2026-12-26",
@@ -126,18 +131,13 @@
     "sha": "136eeaf",
     "data": "2026-12-26",
     "assunto": "fix(sino): \"Ler todas\" não fica mais embaixo do botão de fechar no celular (#1134)"
-   },
-   {
-    "sha": "901d73e",
-    "data": "2026-12-26",
-    "assunto": "fix(design): palavra longa quebra linha em baralho, trilha e chefao (#1133)"
    }
   ],
-  "arquivos_mudados_7d": 621,
+  "arquivos_mudados_7d": 622,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 182
+    "mudancas": 181
    },
    {
     "pasta": "src/components/admin",
