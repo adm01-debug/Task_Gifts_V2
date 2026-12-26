@@ -357,8 +357,10 @@ export const NotificationCenter = ({ trigger }: NotificationCenterProps = {}) =>
     </ScrollArea>
   );
 
+  // O SheetContent põe o botão de fechar em absolute right-4 top-4. Sem esta
+  // folga o "Ler todas" fica embaixo dele e os dois se sobrepõem no celular.
   const barra = (
-    <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
+    <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2 pr-11">
       <div className="flex items-center gap-2">
         <Bell className="h-4 w-4 text-primary" />
         <h3 className="text-sm font-semibold">Notificações</h3>
