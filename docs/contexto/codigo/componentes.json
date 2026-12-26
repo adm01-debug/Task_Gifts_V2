@@ -5754,7 +5754,7 @@
     "AlertHeatmap"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 141,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [],
