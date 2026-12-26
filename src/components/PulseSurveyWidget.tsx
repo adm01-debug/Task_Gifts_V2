@@ -104,23 +104,35 @@ export function PulseSurveyWidget({ vazio }: { vazio?: ReactNode } = {}) {
 
         {question.type === 'nps' && (
           <div className="space-y-4">
+            {/* A nota escolhida só mudava o fundo, o que se perdia no meio dos
+                outros botões. Agora a escolhida ganha anel, negrito e escala,
+                e aria-pressed expõe o estado para leitor de tela. */}
             <div className="flex justify-between gap-1">
               {Array.from({ length: 11 }, (_, i) => (
                 <button
                   key={i}
                   onClick={() => handleAnswer(question.id, i)}
-                  className={`w-8 h-10 rounded text-sm font-medium transition-colors ${
+                  aria-pressed={currentAnswer === i}
+                  aria-label={`Nota ${i} de 10`}
+                  className={`h-10 w-8 shrink-0 rounded text-sm transition-all ${
                     currentAnswer === i
-                      ? i <= 6 ? 'bg-destructive/10 text-destructive' 
-                        : i <= 8 ? 'bg-warning/10 text-warning-strong'
-                        : 'bg-success/10 text-success'
-                      : 'bg-muted hover:bg-muted/80'
+                      ? `scale-110 font-bold ring-2 ring-offset-1 ring-offset-background ${
+                          i <= 6 ? 'bg-destructive/15 text-destructive ring-destructive'
+                            : i <= 8 ? 'bg-warning/20 text-warning-strong ring-warning'
+                            : 'bg-success/15 text-success ring-success'
+                        }`
+                      : 'bg-muted font-medium hover:bg-muted/80'
                   }`}
                 >
                   {i}
                 </button>
               ))}
             </div>
+            {currentAnswer !== null && currentAnswer !== undefined && (
+              <p className="text-xs text-muted-foreground">
+                Você escolheu <span className="font-semibold text-foreground">{currentAnswer}</span> de 10.
+              </p>
+            )}
             <div className="flex justify-between text-xs text-muted-foreground">
               <span>Nada provável</span>
               <span>Extremamente provável</span>
