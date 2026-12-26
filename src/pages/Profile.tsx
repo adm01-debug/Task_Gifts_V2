@@ -191,9 +191,9 @@ const Profile = () => {
 
   const stats = [
     { icon: Zap, label: "XP total", value: formatNumber(profile?.xp) || "0", color: "success" },
-    { icon: Flame, label: "Streak atual", value: `${profile?.streak || 0} dias`, color: "primary" },
-    { icon: Star, label: "Coins", value: formatNumber(profile?.coins) || "0", color: "warning" },
-    { icon: Target, label: "Quests", value: formatNumber(profile?.quests_completed) || "0", color: "secondary" },
+    { icon: Flame, label: "Sequência atual", value: `${profile?.streak || 0} dias`, color: "primary" },
+    { icon: Star, label: "Moedas", value: formatNumber(profile?.coins) || "0", color: "warning" },
+    { icon: Target, label: "Missões", value: formatNumber(profile?.quests_completed) || "0", color: "secondary" },
   ];
 
    if (perfilVisitado) {

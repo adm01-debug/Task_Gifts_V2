@@ -101,20 +101,20 @@ export function ProfileAvatarSection({
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6 relative z-10">
           <div className="flex min-w-0 flex-col">
-            <h3 className="text-xl font-bold italic uppercase tracking-tight flex items-center gap-3">
+            <h3 className="text-xl font-bold tracking-tight flex items-center gap-3">
               <div className="p-2 rounded-xl bg-primary/20 border border-primary/30">
                 <Wand2 className="w-5 h-5 text-primary" />
               </div>
-              Laboratório de avatar
+              Avatar
             </h3>
-            <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground mt-1">Configuração de identidade visual tática</p>
+            <p className="text-caption font-semibold tracking-wider text-muted-foreground mt-1">Escolha como você aparece para os colegas</p>
           </div>
           <Button
             onClick={openCustomizer}
             className="w-full shrink-0 gap-2 whitespace-nowrap sm:w-auto"
           >
             <Sparkles className="w-4 h-4" aria-hidden="true" />
-            Personalizar avatar
+            Personalizar
           </Button>
         </div>
 
@@ -260,7 +260,7 @@ export function ProfileAvatarSection({
       <div className="p-8 border-t border-white/5 bg-white/5">
         <div className="flex items-center justify-between mb-6">
           <h4 className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Próximos alvos de desbloqueio</h4>          <Button variant="ghost" size="sm" className="text-caption font-semibold uppercase tracking-wider hover:bg-white/5" onClick={openCustomizer}>
-            Ver roadmap <ChevronRight className="w-3 h-3 ml-1" />
+            Ver próximos <ChevronRight className="w-3 h-3 ml-1" />
           </Button>
         </div>
         

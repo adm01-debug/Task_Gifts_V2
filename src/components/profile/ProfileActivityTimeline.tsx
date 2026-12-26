@@ -10,15 +10,15 @@ import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 
 const activityConfig: Record<string, { icon: React.ElementType; color: string; label: string; glow: string }> = {
-  xp_gained: { icon: Zap, color: "success", label: "Energia sincronizada", glow: "shadow-success/20" },
-  level_up: { icon: TrendingUp, color: "primary", label: "Promoção de patente", glow: "shadow-primary/20" },
-  quest_completed: { icon: Target, color: "secondary", label: "Operação concluída", glow: "shadow-secondary/20" },
+  xp_gained: { icon: Zap, color: "success", label: "XP recebido", glow: "shadow-success/20" },
+  level_up: { icon: TrendingUp, color: "primary", label: "Subiu de nível", glow: "shadow-primary/20" },
+  quest_completed: { icon: Target, color: "secondary", label: "Missão concluída", glow: "shadow-secondary/20" },
   achievement_unlocked: { icon: Trophy, color: "warning", label: "Conquista desbloqueada", glow: "shadow-warning/20" },
-  kudos_received: { icon: Heart, color: "accent", label: "Elogio tático recebido", glow: "shadow-accent/20" },
-  kudos_given: { icon: Heart, color: "primary", label: "Reconhecimento de campo", glow: "shadow-primary/20" },
-  streak_updated: { icon: Flame, color: "primary", label: "Constância operacional", glow: "shadow-primary/20" },
-  coins_earned: { icon: Star, color: "warning", label: "Créditos adquiridos", glow: "shadow-warning/20" },
-  coins_spent: { icon: Star, color: "muted", label: "Suprimentos adquiridos", glow: "shadow-slate/20" },
+  kudos_received: { icon: Heart, color: "accent", label: "Elogio recebido", glow: "shadow-accent/20" },
+  kudos_given: { icon: Heart, color: "primary", label: "Elogio enviado", glow: "shadow-primary/20" },
+  streak_updated: { icon: Flame, color: "primary", label: "Sequência atualizada", glow: "shadow-primary/20" },
+  coins_earned: { icon: Star, color: "warning", label: "Moedas recebidas", glow: "shadow-warning/20" },
+  coins_spent: { icon: Star, color: "muted", label: "Moedas gastas", glow: "shadow-slate/20" },
 };
 
 const colorClasses: Record<string, string> = {
@@ -169,7 +169,7 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
           onClick={() => navigate(`/audit?usuario=${encodeURIComponent(userId)}`)}
           className="mt-8 flex items-center gap-2 text-caption font-semibold uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors duration-300 group"
         >
-          Expandir log completo
+          Ver tudo
           <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
         </motion.button>
       ) : null}

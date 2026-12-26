@@ -49,18 +49,18 @@ export function ProfileAchievements() {
       >
         <div className="flex items-center justify-between">
           <div className="flex flex-col">
-            <h3 className="text-xl font-bold italic flex items-center gap-2 uppercase tracking-tight">
+            <h3 className="text-xl font-bold flex items-center gap-2 tracking-tight">
               <Trophy className="w-6 h-6 text-warning-strong drop-shadow-glow-sm" />
-              Arsenal de conquistas
+              Conquistas
             </h3>
-            <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">Sua coleção de feitos táticos de elite.</p>
+            <p className="text-xs text-muted-foreground font-medium tracking-wider">As suas conquistas até agora.</p>
           </div>
           <div className="flex flex-col items-end">
             <div className="flex items-baseline gap-1">
               <span className="text-3xl font-bold italic text-primary">{userAchievements.length}</span>
               <span className="text-sm font-bold text-muted-foreground">/ {allAchievements.length}</span>
             </div>
-            <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Operações concluídas</span>
+            <span className="text-caption font-semibold tracking-wider text-muted-foreground">Desbloqueadas</span>
           </div>
         </div>
   
@@ -155,7 +155,7 @@ export function ProfileAchievements() {
                           </span>
                         </div>
                         <p className="text-caption text-muted-foreground font-medium leading-tight">
-                          {achievement.description || "Descrição de missão confidencial."}
+                          {achievement.description || "Sem descrição."}
                         </p>
                         {achievement.xp_reward && (
                           <div className="pt-1 flex items-center gap-1">
@@ -184,7 +184,7 @@ export function ProfileAchievements() {
           onClick={() => navigate("/conquistas")}
           className="w-full py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 text-caption font-semibold uppercase tracking-wider flex items-center justify-center gap-3 text-muted-foreground hover:text-primary group"
         >
-          Acessar arsenal completo 
+          Ver todas as conquistas 
           <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
         </motion.button>
       </motion.div>
