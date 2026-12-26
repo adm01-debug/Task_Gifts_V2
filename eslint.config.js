@@ -87,4 +87,85 @@ export default tseslint.config(
     files: TEST_FILES,
     rules: { "@typescript-eslint/no-explicit-any": "off" },
   },
+  // ------------------------------------------------------------------
+  // Onda 10 (E147): trava o desenho na lingua do sistema de tokens.
+  //
+  // Antes disto nada barrava um agente de voltar a `bg-blue-500`, `#1a2b3c`,
+  // `text-5xl` ou `font-black`: o padrao visual se perdia um pouco a cada PR.
+  // As tres regras abaixo valem para qualquer string ou template do codigo de
+  // tela; o passivo que ja existe esta em `eslint-suppressions.json`, igual as
+  // demais regras — a baseline so encolhe (`--prune-suppressions`).
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: TEST_FILES,
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Literal[value=/blue-\\d{2,3}|red-\\d{2,3}|green-\\d{2,3}|yellow-\\d{2,3}|purple-\\d{2,3}|pink-\\d{2,3}|indigo-\\d{2,3}|teal-\\d{2,3}|orange-\\d{2,3}|amber-\\d{2,3}|lime-\\d{2,3}|emerald-\\d{2,3}|cyan-\\d{2,3}|sky-\\d{2,3}|violet-\\d{2,3}|fuchsia-\\d{2,3}|rose-\\d{2,3}/]",
+          message: "Cor crua do Tailwind: use um token do tema (primary, success, warning, destructive...).",
+        },
+        {
+          selector: "TemplateElement[value.raw=/blue-\\d{2,3}|red-\\d{2,3}|green-\\d{2,3}|yellow-\\d{2,3}|purple-\\d{2,3}|pink-\\d{2,3}|indigo-\\d{2,3}|teal-\\d{2,3}|orange-\\d{2,3}|amber-\\d{2,3}|lime-\\d{2,3}|emerald-\\d{2,3}|cyan-\\d{2,3}|sky-\\d{2,3}|violet-\\d{2,3}|fuchsia-\\d{2,3}|rose-\\d{2,3}/]",
+          message: "Cor crua do Tailwind: use um token do tema (primary, success, warning, destructive...).",
+        },
+        {
+          selector: "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+          message: "Cor em hexadecimal: use um token do tema em vez de #hex.",
+        },
+        {
+          selector: "TemplateElement[value.raw=/#[0-9a-fA-F]{3,8}\\b/]",
+          message: "Cor em hexadecimal: use um token do tema em vez de #hex.",
+        },
+        {
+          selector: "Literal[value=/\\btext-(3|4|5|6|7|8|9)xl\\b/]",
+          message: "Tamanho fora da escala tipografica: use text-display/text-title/text-heading ou text-2xl no maximo.",
+        },
+        {
+          selector: "TemplateElement[value.raw=/\\btext-(3|4|5|6|7|8|9)xl\\b/]",
+          message: "Tamanho fora da escala tipografica: use text-display/text-title/text-heading ou text-2xl no maximo.",
+        },
+        {
+          selector: "Literal[value=/\\btext-\\[/]",
+          message: "Tamanho arbitrario (text-[...]): use um degrau da escala tipografica.",
+        },
+        {
+          selector: "TemplateElement[value.raw=/\\btext-\\[/]",
+          message: "Tamanho arbitrario (text-[...]): use um degrau da escala tipografica.",
+        },
+        {
+          selector: "Literal[value=/\\bfont-black\\b/]",
+          message: "font-black nao existe na escala: use font-bold ou font-semibold.",
+        },
+        {
+          selector: "TemplateElement[value.raw=/\\bfont-black\\b/]",
+          message: "font-black nao existe na escala: use font-bold ou font-semibold.",
+        },
+        {
+          selector: "Literal[value=/\\brounded-\\[/]",
+          message: "Raio arbitrario (rounded-[...]): use os raios do tema (rounded-md, rounded-lg, rounded-xl).",
+        },
+        {
+          selector: "TemplateElement[value.raw=/\\brounded-\\[/]",
+          message: "Raio arbitrario (rounded-[...]): use os raios do tema (rounded-md, rounded-lg, rounded-xl).",
+        },
+        {
+          selector: "Literal[value=/\\bshadow-\\[/]",
+          message: "Sombra arbitraria (shadow-[...]): use as sombras do tema (shadow-sm, shadow-md, shadow-lg).",
+        },
+        {
+          selector: "TemplateElement[value.raw=/\\bshadow-\\[/]",
+          message: "Sombra arbitraria (shadow-[...]): use as sombras do tema (shadow-sm, shadow-md, shadow-lg).",
+        },
+        {
+          selector: "Literal[value=/\\bz-\\[/]",
+          message: "Camada arbitraria (z-[...]): use os degraus de z-index do tema.",
+        },
+        {
+          selector: "TemplateElement[value.raw=/\\bz-\\[/]",
+          message: "Camada arbitraria (z-[...]): use os degraus de z-index do tema.",
+        },
+      ],
+    },
+  },
 );
