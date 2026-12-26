@@ -193,10 +193,6 @@ export const TextWeights: StoryObj = {
           <p className="text-xs text-muted-foreground">Bold (700)</p>
           <p className="font-bold text-2xl">Texto com peso bold</p>
         </div>
-        <div className="space-y-1">
-          <p className="text-xs text-muted-foreground">Extrabold (800)</p>
-          <p className="font-extrabold text-2xl">Texto com peso extra-bold</p>
-        </div>
       </CardContent>
     </Card>
   ),
@@ -212,7 +208,6 @@ export const TextStyles: StoryObj = {
         <div className="space-y-2">
           <p className="text-xs text-muted-foreground">Tracking (Letter Spacing)</p>
           <div className="space-y-1">
-            <p className="tracking-tighter text-lg">Tracking Tighter (-0.05em)</p>
             <p className="tracking-tight text-lg">Tracking Tight (-0.025em)</p>
             <p className="tracking-normal text-lg">Tracking Normal (0)</p>
             <p className="tracking-wide text-lg">Tracking Wide (0.025em)</p>

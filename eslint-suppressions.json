@@ -945,11 +945,6 @@
       "count": 2
     }
   },
-  "src/components/ui/daily-challenges.tsx": {
-    "no-restricted-syntax": {
-      "count": 5
-    }
-  },
   "src/components/ui/daily-login-bonus.tsx": {
     "no-restricted-syntax": {
       "count": 7
@@ -998,20 +993,12 @@
       "count": 1
     }
   },
-  "src/components/ui/micro-quest-card.tsx": {
-    "no-restricted-syntax": {
-      "count": 5
-    }
-  },
   "src/components/ui/scroll-area.tsx": {
     "no-restricted-syntax": {
       "count": 1
     }
   },
   "src/components/ui/skeleton.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    },
     "react-refresh/only-export-components": {
       "count": 3
     }
@@ -1042,11 +1029,6 @@
   "src/components/ui/toggle.tsx": {
     "react-refresh/only-export-components": {
       "count": 1
-    }
-  },
-  "src/components/ui/weekly-goals-tracker.tsx": {
-    "no-restricted-syntax": {
-      "count": 3
     }
   },
   "src/components/war/DepartmentWarConfigDialog.tsx": {
