@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 722,
+ "total": 723,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 709
+  "unit": 710
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 694
+   "arquivos": 695
   },
   {
    "padrao": "outro",
@@ -720,6 +720,13 @@
     "src/components/OfflineIndicator.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/avisosDeRotacaoDeChaves.test.ts",
+   "tipo": "unit",
+   "linhas": 23,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/test/avisosVencimentoCertificado.test.tsx",
