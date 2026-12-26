@@ -128,10 +128,15 @@ Deno.test("rotacao de segredo: qualquer um dos segredos configurados vale", asyn
   assertEquals(res.status, 200);
 });
 
-Deno.test("JSON invalido com assinatura valida responde 400", async () => {
+Deno.test("JSON invalido com assinatura valida responde 422 INVALID_JSON", async () => {
   const d = deps();
   const res = await criarHandler(d)(await post("{nao e json"));
-  assertEquals(res.status, 400);
+  assertEquals(res.status, 422);
+  const corpo = await res.json();
+  assertEquals(corpo.code, "INVALID_JSON");
+  assertEquals(corpo.fields, []);
+  // `error` repete `message`: o front le `payload.error ?? payload.message`.
+  assertEquals(corpo.error, corpo.message);
   assertEquals(d.chamadas.length, 0);
 });
 
@@ -145,6 +150,10 @@ Deno.test("envelope fora do contrato responde 422", async () => {
     const d = deps();
     const res = await criarHandler(d)(await post(caso));
     assertEquals(res.status, 422, JSON.stringify(caso).slice(0, 120));
+    const corpo = await res.json();
+    assertEquals(corpo.code, "VALIDATION_ERROR");
+    assertEquals(Object.keys(corpo).sort(), ["code", "error", "fields", "message"]);
+    assertEquals(corpo.fields.length > 0, true, JSON.stringify(corpo));
     assertEquals(d.chamadas.length, 0);
   }
 });
@@ -155,6 +164,13 @@ Deno.test("envelope sem tarefa ou versao vira 422 (erro do chamador, nao 500)", 
   });
   const res = await criarHandler(d)(await post(envelope()));
   assertEquals(res.status, 422);
+  // Mesmo formato unico das recusas de schema, nao `{error}` solto.
+  const corpo = await res.json();
+  assertEquals(corpo.code, "VALIDATION_ERROR");
+  assertEquals(corpo.fields.map((f: { field: string }) => f.field), [
+    "ids.tarefa_dono_id",
+    "dados.versao_dono",
+  ]);
 });
 
 Deno.test("sem responsavel responde 409 em vez de fingir sucesso", async () => {

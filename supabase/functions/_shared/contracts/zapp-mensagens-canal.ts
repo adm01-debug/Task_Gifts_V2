@@ -1,4 +1,4 @@
-import { z } from "./common.ts";
+import { texto, z } from "./common.ts";
 import { defineContract } from "./common.ts";
 
 /**
@@ -17,13 +17,18 @@ export const ZappMensagensCanalRequestSchema = z.object({
     "upsert_project_key",
   ]),
   audience: z.enum(["collaborator", "group", "broadcast"]).optional(),
-  message: z.string().max(4096).optional(),
+  // O handler le `payload.text` (index.ts:512, via asString, que recusa vazio e
+  // corta em 4096); nunca le `message`. Declarar `message` fazia o contrato
+  // prometer um campo que o envio ignora, e quem o seguisse caia em 400.
+  text: texto(4096).optional(),
   media: z.object({
-    url: z.string().max(2048),
+    url: texto(2048),
     mimetype: z.string().max(120).optional(),
     fileName: z.string().max(255).optional(),
   }).optional(),
-  collaborators: z.array(z.unknown()).optional(),
+  // `sync_collaborators` com lista vazia ja e recusado no handler
+  // (index.ts:1170, "collaborators obrigatorio"): o contrato diz o mesmo.
+  collaborators: z.array(z.unknown()).min(1).optional(),
   groups: z.array(z.unknown()).optional(),
   group_keys: z.array(z.string().max(80)).optional(),
   request_id: z.string().max(80).optional(),
