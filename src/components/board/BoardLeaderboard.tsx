@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useBoardLeaderboard } from "@/hooks/useBoardTrail";
 import { medalForRank, trailProgressPct } from "@/lib/boardStats";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/format";
 
 export interface BoardLeaderboardProps {
   trailId: string;
@@ -71,7 +72,7 @@ export function BoardLeaderboard({ trailId, totalTiles, currentUserId }: BoardLe
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {trailProgressPct(entry.board_position, totalTiles)}% · {entry.xp} XP ·{" "}
-                    {entry.coins} moedas
+                    {formatNumber(entry.coins)} moedas
                   </p>
                 </div>
                 {entry.finished_at ? (
