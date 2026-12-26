@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9f5a5201e1c375db856507a9ff72a4954955f74d",
+  "commit": "08de7fbdfafac1a15d10e24c86f8d0fb683609b3",
   "branch": "main",
-  "data_commit": "2026-12-25T22:00:26-03:00",
+  "data_commit": "2026-12-25T22:40:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "08de7fb",
+    "data": "2026-12-25",
+    "assunto": "fix(ui): abrir dialogo de confirmacao no Cancelar, nao na acao de risco (#1112)"
+   },
+   {
+    "sha": "b2b777e",
+    "data": "2026-12-25",
+    "assunto": "fix(admin): acentua os textos de missões, competências e pontuação (E144) (#1110)"
+   },
+   {
+    "sha": "7fe8827",
+    "data": "2026-12-25",
+    "assunto": "fix(design): XP e moedas com separador de milhar (E143) (#1109)"
+   },
+   {
+    "sha": "ba4a85e",
+    "data": "2026-12-25",
+    "assunto": "fix(design): ponto fala em entrada e saída (E142) (#1107)"
+   },
    {
     "sha": "9f5a520",
     "data": "2026-12-25",
@@ -111,33 +131,13 @@
     "sha": "3766c35",
     "data": "2026-12-25",
     "assunto": "fix: telas de uso diario mostram erro com tentar novamente em vez de parecer vazias (etapa 122) (#1086)"
-   },
-   {
-    "sha": "75e6bee",
-    "data": "2026-12-25",
-    "assunto": "fix: ponto avisa quando o registro de hoje nao carregou em vez de liberar check-in (etapa 121) (#1085)"
-   },
-   {
-    "sha": "c35a213",
-    "data": "2026-12-25",
-    "assunto": "fix: encerrar o carregamento eterno quando a campanha falha ou nao existe (etapa 120) (#1084)"
-   },
-   {
-    "sha": "74b0a69",
-    "data": "2026-12-25",
-    "assunto": "fix: nao dizer que o giro acabou quando a roleta falha ao carregar (etapa 119) (#1083)"
-   },
-   {
-    "sha": "ff7541f",
-    "data": "2026-12-25",
-    "assunto": "fix: pedir confirmação antes de excluir em 8 telas (etapa 118) (#1082)"
    }
   ],
-  "arquivos_mudados_7d": 503,
+  "arquivos_mudados_7d": 514,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 154
+    "mudancas": 155
    },
    {
     "pasta": "src/components/admin",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/prediction",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "src/components/dashboard",
@@ -218,10 +218,6 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 14
-   },
-   {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 14
    },
@@ -230,11 +226,15 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/pages/Leagues.tsx",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/pages/Shop.tsx",
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Leagues.tsx",
+    "arquivo": "docs/estado/02-componentes.md",
     "mudancas": 13
    },
    {
@@ -246,12 +246,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lms/ModuleViewer.tsx",
-    "mudancas": 11
+    "arquivo": "package.json",
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/goals/GoalCard.tsx",
@@ -262,8 +262,8 @@
     "mudancas": 10
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 9
+    "arquivo": "src/pages/TrailDetail.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/LeagueCard.tsx",
@@ -294,8 +294,8 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
-    "mudancas": 9
+    "arquivo": "bun.lock",
+    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2499,
-  "arquivos_codigo": 1905,
-  "linhas_codigo": 332293,
+  "arquivos_total": 2503,
+  "arquivos_codigo": 1909,
+  "linhas_codigo": 332555,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 690,
+  "testes": 694,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90797
+   "linhas": 90813
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29426
+   "linhas": 29427
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 660,
-   "linhas": 78935
+   "arquivos": 664,
+   "linhas": 79180
   },
   "src/types": {
    "arquivos": 2,

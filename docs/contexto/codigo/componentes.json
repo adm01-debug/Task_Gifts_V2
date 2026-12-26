@@ -1845,7 +1845,7 @@
     "BoardLeaderboardProps"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 93,
    "dominio": "components/board",
    "hooks_locais": [
     "useBoardLeaderboard"
@@ -2864,7 +2864,7 @@
     "DuelCard"
    ],
    "export_default": null,
-   "linhas": 145,
+   "linhas": 146,
    "dominio": "components/duels",
    "hooks_locais": [
     "useRealceDeNotificacao"
@@ -4970,7 +4970,7 @@
     "PredictionMarketCardProps"
    ],
    "export_default": null,
-   "linhas": 153,
+   "linhas": 154,
    "dominio": "components/prediction",
    "hooks_locais": [],
    "tabelas": [],
@@ -5710,7 +5710,7 @@
     "SearchResultsList"
    ],
    "export_default": null,
-   "linhas": 327,
+   "linhas": 328,
    "dominio": "components/search",
    "hooks_locais": [],
    "tabelas": [],
@@ -6058,7 +6058,7 @@
     "PurchaseGovernanceDialogProps"
    ],
    "export_default": null,
-   "linhas": 342,
+   "linhas": 343,
    "dominio": "components/shop-admin",
    "hooks_locais": [
     "useAnalyzePurchaseRisk",
@@ -6076,7 +6076,7 @@
     "PurchasesManager"
    ],
    "export_default": null,
-   "linhas": 199,
+   "linhas": 200,
    "dominio": "components/shop-admin",
    "hooks_locais": [
     "useAdminPurchases"
@@ -6564,7 +6564,7 @@
     "TrailCard"
    ],
    "export_default": null,
-   "linhas": 136,
+   "linhas": 137,
    "dominio": "components/trails",
    "hooks_locais": [],
    "tabelas": [],
@@ -6658,7 +6658,7 @@
     "AlertDialogTrigger"
    ],
    "export_default": null,
-   "linhas": 136,
+   "linhas": 145,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
@@ -8910,7 +8910,7 @@
     "Leagues"
    ],
    "export_default": "Leagues",
-   "linhas": 294,
+   "linhas": 295,
    "dominio": "pages",
    "hooks_locais": [
     "useLeagues"

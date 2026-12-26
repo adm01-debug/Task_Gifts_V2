@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9f5a5201e1c375db856507a9ff72a4954955f74d` (2026-12-25T22:00:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `08de7fbdfafac1a15d10e24c86f8d0fb683609b3` (2026-12-25T22:40:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1873), SQL (443), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1877), SQL (443), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2499 |
-| arquivos_codigo | 1905 |
-| linhas_codigo | 332293 |
+| arquivos_total | 2503 |
+| arquivos_codigo | 1909 |
+| linhas_codigo | 332555 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 256 |
 | migrations | 402 |
 | cron_jobs | 46 |
-| testes | 690 |
+| testes | 694 |
 | workflows | 8 |
 | scripts | 59 |
 | docs_md | 93 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (472), src/pages (92), src/contexts (6)
 - hooks: src/hooks (160), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (152), src/services (116), src/integrations (3)
-- testes: co-localizado (*.test) (663), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (667), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (36), scripts/ci (7), scripts/db-audit (4)
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16445 nós · 42145 arestas · 1166 comunidades · grafo do commit `9f5a5201`
-- comunidades maiores: react (353), vitest (338), card.tsx (311), framer-motion (289), cn (257), lucide-react (236), ref_node_fs (196), Mentoria.tsx (131), App.tsx (120), AccessibilityProvider.tsx (116), react-router-dom (114), Anexo B — propostas descartadas na checagem (112)
+- 16457 nós · 42200 arestas · 1173 comunidades · grafo do commit `08de7fbd`
+- comunidades maiores: card.tsx (455), react (351), button.tsx (351), @tanstack/react-query (312), vitest (310), badge.tsx (222), mobile/index.ts (200), cn (191), client.ts (184), LuckyWheelAdmin.tsx (140), AccessibilityProvider.tsx (130), contracts/index.ts (107)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -323,15 +323,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/zapp-mensagens/index.ts (19)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
 - docs/estado/03-hooks-services-lib.md (16)
-- docs/estado/02-componentes.md (14)
 - scripts/db-audit/migration-pendentes.json (14)
 - src/pages/Goals.tsx (14)
+- src/pages/Leagues.tsx (14)
 - src/pages/Shop.tsx (14)
-- src/pages/Leagues.tsx (13)
+- docs/estado/02-componentes.md (13)
 - src/integrations/supabase/types.ts (12)
 - tailwind.config.ts (12)
-- package.json (11)
 - src/components/lms/ModuleViewer.tsx (11)
+- package.json (10)
 - src/components/goals/GoalCard.tsx (10)
 
 ## Workflows
@@ -411,6 +411,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `08de7fb` fix(ui): abrir dialogo de confirmacao no Cancelar, nao na acao de risco (#1112)
+- 2026-12-25 `b2b777e` fix(admin): acentua os textos de missões, competências e pontuação (E144) (#1110)
+- 2026-12-25 `7fe8827` fix(design): XP e moedas com separador de milhar (E143) (#1109)
+- 2026-12-25 `ba4a85e` fix(design): ponto fala em entrada e saída (E142) (#1107)
 - 2026-12-25 `9f5a520` fix(contratos): canal do Zapp responde 422 unico e valida o corpo (#1108)
 - 2026-12-25 `115adc4` fix(design): perfil e atividades com nomes comuns (E141) (#1106)
 - 2026-12-25 `b8ddfc2` fix(design): conquistas e medalhas de comportamento em linguagem simples (E140) (#1104)
@@ -422,10 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `33d67a1` fix: cartoes da tela inicial passam para portugues sem jargao de guerra (#1098)
 - 2026-12-25 `c480f44` fix: nomes do menu e das telas com acentuacao correta (#1097)
 - 2026-12-25 `92d06ac` fix: alvos de clique passam de 14 e 20 px para no minimo 24 px (#1096)
-- 2026-12-25 `84bcf1a` fix: cartoes clicaveis operaveis por teclado nas telas do colaborador (#1095)
-- 2026-12-25 `76d7678` fix: abas, botões de ícone, formulários e interruptores com nome acessível (etapas 130 e 131) (#1094)
-- 2026-12-25 `dbbe691` fix: titulo de cartao no nivel 2 e titulo de aviso sem nivel de titulo (etapa 129) (#1093)
-- 2026-12-25 `18b29e1` fix: a tela inicial se chama Início no menu, na trilha e nos botoes de voltar (etapa 128) (#1092)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

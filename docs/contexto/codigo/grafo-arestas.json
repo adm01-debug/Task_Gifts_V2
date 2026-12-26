@@ -1703,6 +1703,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useBoardTrail.ts",
    "src/lib/boardStats.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts"
   ],
   "src/components/board/BoardPath.tsx": [
@@ -2160,6 +2161,7 @@
   "src/components/duels/DuelCard.tsx": [
    "src/components/ui/button.tsx",
    "src/hooks/useDestaqueDeNotificacao.ts",
+   "src/lib/format.ts",
    "src/services/duelsService.ts"
   ],
   "src/components/effects/AnimatedCoinsIndicator.tsx": [
@@ -2939,6 +2941,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
+   "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/services/predictionMarketService.ts"
   ],
@@ -3256,6 +3259,7 @@
    "src/components/ui/command.tsx",
    "src/components/ui/empty-state.tsx",
    "src/hooks/useFuseSearch.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts"
   ],
   "src/components/search/destinosDaBusca.ts": [
@@ -3486,6 +3490,7 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/usePurchaseGovernance.ts",
    "src/lib/edgeAvailability.ts",
+   "src/lib/format.ts",
    "src/lib/purchaseRisk.ts",
    "src/lib/utils.ts",
    "src/services/purchaseGovernanceService.ts",
@@ -3497,6 +3502,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useShop.ts",
+   "src/lib/format.ts",
    "src/lib/purchaseRisk.ts",
    "src/lib/utils.ts",
    "src/services/shopService.ts"
@@ -3681,6 +3687,7 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/lib/format.ts",
    "src/services/trailsService.ts"
   ],
   "src/components/trails/TrailFormDialog.tsx": [
@@ -5780,6 +5787,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useLeagues.ts",
    "src/lib/errorMessages.ts",
+   "src/lib/format.ts",
    "src/lib/ligaBarra.ts",
    "src/lib/ligaPerks.ts",
    "src/services/leaguesService.ts"

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f5a5201e1` · branch `main` · 2026-12-26 01:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `08de7fbdfa` · branch `main` · 2026-12-26 01:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3921,9 +3921,9 @@ _nenhum item encontrado_
 | Escolha o colaborador. | `src/components/admin/MensagensColaboradores.tsx` |
 | Escolha o grupo de trabalho. | `src/components/admin/MensagensColaboradores.tsx` |
 | Escreva a mensagem antes de enviar. | `src/components/admin/MensagensColaboradores.tsx` |
-| Nao foi possivel falar com a edge do Zapp. | `src/components/admin/MensagensColaboradores.tsx` |
 | Nome, chave do Zapp e JID do grupo sao obrigatorios. | `src/components/admin/MensagensColaboradores.tsx` |
-| O colaborador nao tem telefone nem e-mail cadastrado. | `src/components/admin/MensagensColaboradores.tsx` |
+| Não foi possível falar com a edge do Zapp. | `src/components/admin/MensagensColaboradores.tsx` |
+| O colaborador não tem telefone nem e-mail cadastrado. | `src/components/admin/MensagensColaboradores.tsx` |
 |  className= | `src/components/admin/OrganizationSettings.tsx` |
 | Arquivo maior que 2MB | `src/components/admin/OrganizationSettings.tsx` |
 | Cor primária não atinge contraste WCAG AA (4.5:1) | `src/components/admin/OrganizationSettings.tsx` |
@@ -4071,7 +4071,7 @@ _nenhum item encontrado_
 | Usuário já é membro deste departamento | `src/hooks/useAdminUsers.ts` |
 | Erro ao atualizar anúncio | `src/hooks/useAnnouncements.ts` |
 | Erro ao publicar anúncio | `src/hooks/useAnnouncements.ts` |
-| Check-in às ${hora}, ${result.lateMinutes} min depois do horário. O ponto está gravado — o streak pontual recomeça do zero. | `src/hooks/useAttendance.ts` |
+| Entrada registrada às ${hora}, ${result.lateMinutes} min depois do horário. O ponto está gravado — a sequência de pontualidade recomeça do zero. | `src/hooks/useAttendance.ts` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useAttendance.ts` |
 | useAuth must be used within an AuthProvider | `src/hooks/useAuth.tsx` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useAutoChallenges.ts` |
@@ -4214,7 +4214,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6466 testes em 673 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6484 testes em 677 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4496,6 +4496,7 @@ _nenhum item encontrado_
 | `src/test/nomeInicio128.test.ts` | 7 | Tela inicial chamada de Início (etapa 128) · o manifesto da rota raiz usa Início · o título de SEO da raiz é Início · Index usa Início no título da página e no h1 acessível … |
 | `src/test/notificacoesAgrupadas175.test.tsx` | 7 | agrupamento de notificações (etapa 175) · separa Hoje, Ontem, Esta semana e Mais antigas · colapsa itens seguidos do mesmo tipo e título · painel e lista de notificações (etapa 175) … |
 | `src/test/pendingTwoFactor.test.ts` | 7 | login aguardando segundo fator · começa limpo · segura o redirecionamento desde ANTES de saber se há 2FA · sem 2FA, limpar libera o redirecionamento … |
+| `src/test/pontoEmPortugues142.test.ts` | 7 | E142 — Ponto fala em entrada e saída · os botões do ponto dizem Registrar entrada e Registrar saída · o aviso de saída usa a mesma palavra do registro · o calendário marca o dia pendente como Aguardando entrada … |
 | `src/test/postmortemActionsService.test.ts` | 7 | postmortemActionsService · create aplica título e prioridade padrão · create permite sobrescrever os padrões · create propaga erro … |
 | `src/test/predictionOracle.simulation.test.ts` | 7 | ranking Oráculo — simulação massiva · preserva invariantes de pontuação, ordenação e elegibilidade · é indiferente à ordem de chegada dos aportes · não recompensa quem apenas copia o consenso … |
 | `src/test/progressoAcessivel.test.tsx` | 7 | Progress acessível (etapa 99) · repassa value ao Radix e expõe aria-valuenow · limita valor fora do intervalo entre 0 e 100 · sem valor fica indeterminado e não inventa número … |
@@ -4517,8 +4518,7 @@ _nenhum item encontrado_
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
 | `src/test/botaoAtualizarA10.test.tsx` | 6 | botao de atualizar (A10) · atualiza e confirma, com o rotulo acessivel · trava o botao enquanto atualiza, sem disparar duas vezes · falha mostra o erro com nova tentativa que refaz a atualizacao … |
-| `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
-| … +373 linhas — lista completa em `context.json` | | |
+| … +377 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4610,7 +4610,7 @@ _nenhum item encontrado_
 | momento — o banco guarda apenas o hash, então não há como recuperá-lo depois. | `src/components/admin/IssuedCredentialDialog.tsx` |
 | * Id do departamento (so vem pela RPC, quando a tela tem permissao). */ | `src/components/admin/MensagensColaboradores.tsx` |
 | - passa por aqui (regra do dono, 14/12/2026). O historico nao e enfeite: sem | `src/components/admin/MensagensColaboradores.tsx` |
-| sem permissao para ela, a tela cai na lista simples de profiles. | `src/components/admin/MensagensColaboradores.tsx` |
+| sem permissão para ela, a tela cai na lista simples de profiles. | `src/components/admin/MensagensColaboradores.tsx` |
 | Limiar WCAG AA num só lugar: o helper de utils é a fonte da regra. | `src/components/admin/OrganizationSettings.tsx` |
 | Toggle permission | `src/components/admin/RolePermissionsManager.tsx` |
 | Quem tem a sessao aberta num aparelho alheio nao pode desligar | `src/components/auth/TwoFactorSetup.tsx` |

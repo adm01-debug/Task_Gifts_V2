@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1797874773452,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 42
+        "version": 43
       },
       {
         "created_at": 1785958694074,
@@ -329,15 +329,15 @@
       },
       {
         "created_at": 1795376887800,
-        "entrypoint_path": "file:///app/supabase/functions/burn-rate-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/burn-rate-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "burn-rate-monitor",
         "slug": "burn-rate-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797878122272,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 90
+        "version": 91
       },
       {
         "created_at": 1785958695900,
@@ -359,9 +359,9 @@
         "name": "competency-alerts",
         "slug": "competency-alerts",
         "status": "ACTIVE",
-        "updated_at": 1797874773452,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1794660083462,
@@ -371,33 +371,33 @@
         "name": "detect-new-device",
         "slug": "detect-new-device",
         "status": "ACTIVE",
-        "updated_at": 1797874773452,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1795376892642,
-        "entrypoint_path": "file:///app/supabase/functions/dispatch-critical-alert/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/dispatch-critical-alert/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1798023691405,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 133
+        "version": 134
       },
       {
         "created_at": 1795376894026,
-        "entrypoint_path": "file:///app/supabase/functions/error-budget-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/error-budget-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "error-budget-monitor",
         "slug": "error-budget-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797878122272,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 88
+        "version": 89
       },
       {
         "created_at": 1794660085774,
@@ -413,15 +413,15 @@
       },
       {
         "created_at": 1795514302582,
-        "entrypoint_path": "file:///app/supabase/functions/passkey-auth/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/passkey-auth/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "passkey-auth",
         "slug": "passkey-auth",
         "status": "ACTIVE",
-        "updated_at": 1797878122272,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 57
+        "version": 58
       },
       {
         "created_at": 1785958701509,
@@ -437,27 +437,27 @@
       },
       {
         "created_at": 1785958703551,
-        "entrypoint_path": "file:///app/supabase/functions/push-outbox-dispatcher/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-outbox-dispatcher/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-outbox-dispatcher",
         "slug": "push-outbox-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1797878122272,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 97
+        "version": 98
       },
       {
         "created_at": 1785958699480,
-        "entrypoint_path": "file:///app/supabase/functions/push-public-key/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-public-key/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-public-key",
         "slug": "push-public-key",
         "status": "ACTIVE",
-        "updated_at": 1797878122272,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 93
+        "version": 94
       },
       {
         "created_at": 1785958705268,
@@ -473,15 +473,15 @@
       },
       {
         "created_at": 1795373459835,
-        "entrypoint_path": "file:///app/supabase/functions/security-weekly-digest/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/security-weekly-digest/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "security-weekly-digest",
         "slug": "security-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1797878122272,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 88
+        "version": 89
       },
       {
         "created_at": 1794660101904,
@@ -497,15 +497,15 @@
       },
       {
         "created_at": 1797348444443,
-        "entrypoint_path": "file:///app/supabase/functions/tarefa-eventos/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/tarefa-eventos/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefa-eventos",
         "slug": "tarefa-eventos",
         "status": "ACTIVE",
-        "updated_at": 1798244289309,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1794660104303,
@@ -515,9 +515,9 @@
         "name": "trail-recommendations",
         "slug": "trail-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1797874773452,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1794660106179,
@@ -539,21 +539,21 @@
         "name": "webhook-dispatcher",
         "slug": "webhook-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1797874773452,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1795376906295,
-        "entrypoint_path": "file:///app/supabase/functions/webhook-health-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-health-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1798244289309,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 90
+        "version": 91
       },
       {
         "created_at": 1795365661833,
@@ -563,33 +563,33 @@
         "name": "webhook-ping",
         "slug": "webhook-ping",
         "status": "ACTIVE",
-        "updated_at": 1797874773452,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 28
+        "version": 29
       },
       {
         "created_at": 1797303833178,
-        "entrypoint_path": "file:///app/supabase/functions/zapp-mensagens/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1798244289309,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 49
+        "version": 50
       },
       {
         "created_at": 1797355501702,
-        "entrypoint_path": "file:///app/supabase/functions/zapp-mensagens-canal/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens-canal/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "zapp-mensagens-canal",
         "slug": "zapp-mensagens-canal",
         "status": "ACTIVE",
-        "updated_at": 1798246864159,
+        "updated_at": 1798249737957,
         "verify_jwt": "[REDACTED]",
-        "version": 19
+        "version": 20
       }
     ],
     "enabled": true,

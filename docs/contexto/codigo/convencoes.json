@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (663)",
+   "co-localizado (*.test) (667)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(contratos): canal do Zapp responde 422 unico e valida o corpo (#1108)",
-   "fix(design): perfil e atividades com nomes comuns (E141) (#1106)",
-   "fix(design): conquistas e medalhas de comportamento em linguagem simples (E140) (#1104)",
-   "fix(contratos): 422 unico chega ao front e aceita payload real (#1105)",
-   "fix: tela de metas em portugues simples (#1101)"
+   "fix(ui): abrir dialogo de confirmacao no Cancelar, nao na acao de risco (#1112)",
+   "fix(admin): acentua os textos de missões, competências e pontuação (E144) (#1110)",
+   "fix(design): XP e moedas com separador de milhar (E143) (#1109)",
+   "fix(design): ponto fala em entrada e saída (E142) (#1107)",
+   "fix(contratos): canal do Zapp responde 422 unico e valida o corpo (#1108)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

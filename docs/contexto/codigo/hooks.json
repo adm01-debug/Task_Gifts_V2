@@ -146,7 +146,7 @@
     "src/pages/ApiKeysAdmin.tsx",
     "src/pages/BoardTrailAdminPage.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/components/GlobalMessageProvider.tsx",
