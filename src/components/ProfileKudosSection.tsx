@@ -344,7 +344,7 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
         open={!!kudosAEcluir}
         onOpenChange={(aberto) => { if (!aberto) setKudosAEcluir(null); }}
         title="Excluir reconhecimento?"
-        description="O elogio sai do seu perfil e do feed do time para todos. Esta ação não pode ser desfeita."
+        description="O elogio sai do seu perfil e do feed do time para todos. O administrador pode restaurar em Registros excluídos."
         confirmText="Excluir"
         loadingText="Excluindo…"
         variant="danger"
