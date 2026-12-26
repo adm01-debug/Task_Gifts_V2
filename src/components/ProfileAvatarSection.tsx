@@ -101,20 +101,20 @@ export function ProfileAvatarSection({
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6 relative z-10">
           <div className="flex min-w-0 flex-col">
-            <h3 className="text-xl font-bold italic uppercase tracking-tight flex items-center gap-3">
+            <h3 className="text-xl font-bold tracking-tight flex items-center gap-3">
               <div className="p-2 rounded-xl bg-primary/20 border border-primary/30">
                 <Wand2 className="w-5 h-5 text-primary" />
               </div>
-              Laboratório de avatar
+              Avatar
             </h3>
-            <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground mt-1">Configuração de identidade visual tática</p>
+            <p className="text-caption font-semibold tracking-wider text-muted-foreground mt-1">Escolha como você aparece para os colegas</p>
           </div>
           <Button
             onClick={openCustomizer}
             className="w-full shrink-0 gap-2 whitespace-nowrap sm:w-auto"
           >
             <Sparkles className="w-4 h-4" aria-hidden="true" />
-            Personalizar avatar
+            Personalizar
           </Button>
         </div>
 
@@ -162,12 +162,12 @@ export function ProfileAvatarSection({
             <div className="space-y-3">
               <div className="flex justify-between items-end">
                 <div className="flex flex-col">
-                  <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground mb-1">Domínio de coleção</span>
-                  <span className="text-2xl font-bold italic tracking-wide text-foreground">{collectionPercent}% Sincronizado</span>
+                  <span className="text-caption font-semibold tracking-wider text-muted-foreground mb-1">Coleção</span>
+                  <span className="text-2xl font-bold tracking-wide text-foreground">{collectionPercent}%</span>
                 </div>
                 <div className="text-right">
                   <span className="text-sm font-bold text-primary">{ownedItems}</span>
-                  <span className="text-xs font-medium text-muted-foreground"> / {totalItems} módulos</span>
+                  <span className="text-xs font-medium text-muted-foreground"> / {totalItems} itens</span>
                 </div>
               </div>
               
@@ -217,7 +217,7 @@ export function ProfileAvatarSection({
             <div className="flex items-center gap-2 p-3 rounded-xl bg-warning/10 border border-warning/40">
               <Lock className="w-3 h-3 text-warning-strong/60" />
               <p className="text-caption font-bold text-warning-strong/80 uppercase tracking-tight">
-                Complete missões críticas para desbloquear novos módulos táticos.
+                Complete missões para desbloquear novos itens.
               </p>
             </div>
           </div>
@@ -260,7 +260,7 @@ export function ProfileAvatarSection({
       <div className="p-8 border-t border-white/5 bg-white/5">
         <div className="flex items-center justify-between mb-6">
           <h4 className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Próximos alvos de desbloqueio</h4>          <Button variant="ghost" size="sm" className="text-caption font-semibold uppercase tracking-wider hover:bg-white/5" onClick={openCustomizer}>
-            Ver roadmap <ChevronRight className="w-3 h-3 ml-1" />
+            Ver próximos <ChevronRight className="w-3 h-3 ml-1" />
           </Button>
         </div>
         

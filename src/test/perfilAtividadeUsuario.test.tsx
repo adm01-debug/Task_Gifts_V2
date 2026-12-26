@@ -58,8 +58,8 @@ describe("Atividade recente do perfil", () => {
     renderizar("u-1");
 
     expect(estado.chamadas[0]).toEqual(["u-1", 20]);
-    expect(screen.getByText("Energia sincronizada")).toBeInTheDocument();
-    expect(screen.getByText(/Elogio tático recebido/)).toBeInTheDocument();
+    expect(screen.getByText("XP recebido")).toBeInTheDocument();
+    expect(screen.getByText(/Elogio recebido/)).toBeInTheDocument();
     expect(screen.getByText("+30 XP")).toBeInTheDocument();
   });
 
@@ -69,12 +69,12 @@ describe("Atividade recente do perfil", () => {
     ];
     estado.isAdmin = false;
     const { unmount } = renderizar("u-1");
-    expect(screen.queryByRole("button", { name: /expandir log completo/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /ver tudo/i })).toBeNull();
     unmount();
 
     estado.isAdmin = true;
     renderizar("u-1");
-    await userEvent.setup().click(screen.getByRole("button", { name: /expandir log completo/i }));
+    await userEvent.setup().click(screen.getByRole("button", { name: /ver tudo/i }));
     expect(estado.navegar).toHaveBeenCalledWith("/audit?usuario=u-1");
   });
 });
