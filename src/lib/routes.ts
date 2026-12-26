@@ -5,9 +5,9 @@
  * quebrado. Rota nova em App.tsx sem entrada aqui quebra o teste de contrato
  * (src/test/manifestoRotas.test.ts), entao os dois nunca divergem.
  */
-import type {
-  ArchiveRestore, LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import {
+  ArchiveRestore,
   Award,
   BarChart3,
   Bell,

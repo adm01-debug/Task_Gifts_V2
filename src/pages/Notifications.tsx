@@ -7,7 +7,6 @@ import { PageWrapper } from "@/components/PageWrapper";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
 import {
-  useNotifications,
   useMarkAsRead,
   useDeleteNotification,
 } from "@/hooks/useNotifications";
@@ -25,7 +24,6 @@ const Notifications = () => {
   const seo = useSEO();
   const navigate = useNavigate();
   const location = useLocation();
-  const { notifications } = useNotifications();
   const markAsRead = useMarkAsRead();
   const deleteNotification = useDeleteNotification();
 
@@ -58,10 +56,6 @@ const Notifications = () => {
             onNavigate={handleNavigate}
           />
           </div>
-          {notifications.length > 0 && (
-            <div className="flex justify-end">
-            </div>
-          )}
           <AvisoNoGrupoCard />
         </PageContainer>
       </PageShell>

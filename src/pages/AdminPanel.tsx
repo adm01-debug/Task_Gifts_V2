@@ -103,6 +103,8 @@ interface QuickLinkProps {
   color: string;
 }
 
+const COR_NEUTRA = "#64748b";
+
 const QuickLink = ({ icon: Icon, title, description, href, badge, color }: QuickLinkProps) => {
   const navigate = useNavigate();
   return (
@@ -192,8 +194,8 @@ function AdminPanelContent() {
     { icon: BookOpen, title: "Trilhas de aprendizado", description: "Criar e gerenciar trilhas", href: "/trails", badge: `${stats.trails}`, color: "#f59e0b" },
     { icon: LayoutDashboard, title: "Dashboard gestor", description: "Visão geral da equipe", href: "/manager", color: "#8b5cf6" },
     { icon: Award, title: "Dashboard executivo", description: "Métricas e kPIs c-Level", href: "/executivo", color: "#ec4899" },
-    { icon: Shield, title: "Logs de auditoria", description: "Histórico de ações do sistema", href: "/audit", color: "#64748b" },
-    { icon: ArchiveRestore, title: "Registros excluídos", description: "Quem excluiu, quando, e restauração", href: "/admin/registros-excluidos", color: "#64748b" },
+    { icon: Shield, title: "Logs de auditoria", description: "Histórico de ações do sistema", href: "/audit", color: COR_NEUTRA },
+    { icon: ArchiveRestore, title: "Registros excluídos", description: "Quem excluiu, quando, e restauração", href: "/admin/registros-excluidos", color: COR_NEUTRA },
     { icon: Activity, title: "Monitoramento de integrações", description: "Métricas de entrega, latência P95/P99 (24h)", href: "/admin/webhooks", color: "#0ea5e9" },
     { icon: BarChart3, title: "Telemetria", description: "Queries lentas e métricas de performance", href: "/admin/telemetria", color: "#14b8a6" },
     { icon: BarChart3, title: "Saúde da navegação", description: "Onde as pessoas se perdem entre as telas", href: "/admin/saude-navegacao", color: "#0ea5e9" },

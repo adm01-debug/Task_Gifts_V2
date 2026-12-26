@@ -54,7 +54,7 @@ export default function RegistrosExcluidos() {
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex flex-col items-start gap-1">
           <BackLink to="/admin" label="Administração" />
-          <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
+          <h1 className="text-2xl font-bold flex items-center gap-2">
             <ArchiveRestore className="w-7 h-7 text-primary" aria-hidden />
             Registros excluídos
           </h1>
