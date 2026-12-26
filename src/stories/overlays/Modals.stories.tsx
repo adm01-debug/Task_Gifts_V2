@@ -259,7 +259,7 @@ export const AchievementModal: Story = {
     <Dialog defaultOpen>
       <DialogContent className="sm:max-w-sm text-center">
         <div className="py-6">
-          <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center animate-level-up">
+          <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center animate-scale-in">
             <Trophy className="h-10 w-10 text-white" />
           </div>
           <Badge className="mb-3 bg-purple-500">Épico</Badge>

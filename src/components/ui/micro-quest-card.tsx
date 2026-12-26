@@ -165,7 +165,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
               >
                 <Sparkles className="w-3 h-3 mr-2" />
                 INITIATE_TASK
-                <ChevronRight className="w-3 h-3 ml-1 animate-bounce-x" />
+                <ChevronRight className="w-3 h-3 ml-1" />
               </Button>
             </motion.div>
           )}
