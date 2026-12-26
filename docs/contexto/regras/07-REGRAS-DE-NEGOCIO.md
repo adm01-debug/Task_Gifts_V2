@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `862aa9c341` · branch `main` · 2026-12-26 14:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `22331b2679` · branch `main` · 2026-12-26 15:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1151,10 +1151,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **nextState** (`src/lib/boardTrail.ts`):
   ```ts
   position: finalPosition, coins: Math.max(0, current.coins + coinsDelta), xp: Math.max(0, current.xp + xpDelta), checkpoints, finished,
-  ```
-- **TransitionDurations** (`src/stories/animations/CSSAnimations.stories.tsx`):
-  ```ts
-  render: () => ( <Card className="w-full max-w-2xl"> <CardHeader> <CardTitle>Durações de Transição</CardTitle> </CardHeader> <CardContent> <div className="space-y-4"> {[75, 100, 150, 200, 300, 500, 700, 1000].map((duration) => ( <div key={duration} className="flex items-center gap-4"> <code className="w-32 text-sm text-muted-foreground">duration-{duration}</code> <div className={`flex-1 h-8 bg-primary/20 rounded transition-all duration-${duration} hover:bg-primary hover:text-primary-foreground flex items-center justify-center cursor-pointer`} style={{ transitionDuration: `${duration}ms` }} > <span className="text-sm">Hover me ({duration}ms)</span> </div> </div> ))} </div> </CardContent> </Car …
   ```
 
 ### E.3 Valores de status usados no código (escreve / compara / filtra)
@@ -4219,7 +4215,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6565 testes em 694 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6572 testes em 696 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4523,7 +4519,7 @@ _nenhum item encontrado_
 | `src/test/alturaBotoes83.test.ts` | 6 | E083: altura do botao por tipo de ponteiro · desktop: padrao 40 px e sm 32 px · icones: 40 px no padrao e 32 px nos pequenos · toque: todo tamanho sobe para 44 px … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/auditoriaLinhas109.test.ts` | 6 | Tabela de auditoria cabe na primeira tela (E109) · a data não quebra em duas linhas · nome longo é cortado em 180 px e mantém o nome inteiro no title · as linhas ficam compactas e a área útil cresceu … |
-| … +394 linhas — lista completa em `context.json` | | |
+| … +396 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -15921,7 +15921,7 @@
    "modulo": "stories",
    "arquivos": 28,
    "testes": 0,
-   "linhas": 7073,
+   "linhas": 6870,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16984,7 +16984,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 680,
+   "testes": 682,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

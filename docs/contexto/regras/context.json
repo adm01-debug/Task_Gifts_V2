@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "862aa9c3417cf5cbb6f2ae12cc91f2fcd9bb8ef9",
+  "sha": "22331b2679d00eb829b4b2bc0f9717f7b6bec9d0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 14:57 UTC",
-  "files_total": 2533,
-  "code_files": 2373,
-  "code_lines": 396156
+  "generated_at": "2026-12-26 15:19 UTC",
+  "files_total": 2535,
+  "code_files": 2375,
+  "code_lines": 396009
  },
  "version": "1.3.2",
- "facts_hash": "7d415f664244f310",
+ "facts_hash": "8d106b3369141c49",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 997,
+   ".ts": 999,
    ".tsx": 897,
    ".sql": 443,
    ".mjs": 28,
@@ -61983,7 +61983,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 924,
+   "lines": 857,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -63376,12 +63376,12 @@
   {
    "module": "src/stories",
    "files": 28,
-   "lines": 7073,
+   "lines": 6870,
    "tables": [],
    "exports": [
     "Accessibility.stories.tsx: SkipLinksDemo, AccessibilitySettingsDemo, KeyboardNavigation, ColorContrast, ReducedMotion, meta",
     "Patterns.stories.tsx: FocusStates, FormLabels, ErrorMessages, PasswordToggle, CheckboxGroups, RadioGroups",
-    "CSSAnimations.stories.tsx: FadeAnimations, ScaleAnimations, SlideAnimations, CombinedAnimations, HoverEffects, LinkUnderline",
+    "CSSAnimations.stories.tsx: Catalogo, meta",
     "FramerMotion.stories.tsx: FadeIn, SlideUp, ScaleBounce, StaggeredList, HoverEffects, XPGainAnimation",
     "Avatar.stories.tsx: Default, WithFallback, Sizes, WithRankBorder, AvatarGroup, OnlineStatus",
     "Badge.stories.tsx: Default, AllVariants, RankBadges, AchievementRarity, StatusBadges, GamificationBadges",
@@ -63454,8 +63454,8 @@
   },
   {
    "module": "src/test",
-   "files": 680,
-   "lines": 80412,
+   "files": 682,
+   "lines": 80535,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63531,6 +63531,7 @@
     "src/test/alturaDeBotaoPadrao.test.ts",
     "src/test/alvos24px133.test.ts",
     "src/test/animacoesDeterministicas261214.test.tsx",
+    "src/test/animacoesDoTema.test.ts",
     "src/test/announcementsService.test.ts",
     "src/test/anuncioDeRotaEFoco.test.tsx",
     "src/test/apiKeysService.test.ts",
@@ -63584,8 +63585,7 @@
     "src/test/boardTrailAuthoring.test.ts",
     "src/test/boardTrailService.test.ts",
     "src/test/bossAlerts.simulation.test.ts",
-    "src/test/bossAutoHooks.simulation.test.ts",
-    "src/test/bossBattle.simulation.test.ts"
+    "src/test/bossAutoHooks.simulation.test.ts"
    ]
   },
   {
@@ -90158,11 +90158,6 @@
     "file": "src/lib/boardTrail.ts",
     "name": "nextState",
     "body": "position: finalPosition, coins: Math.max(0, current.coins + coinsDelta), xp: Math.max(0, current.xp + xpDelta), checkpoints, finished,"
-   },
-   {
-    "file": "src/stories/animations/CSSAnimations.stories.tsx",
-    "name": "TransitionDurations",
-    "body": "render: () => ( <Card className=\"w-full max-w-2xl\"> <CardHeader> <CardTitle>Durações de Transição</CardTitle> </CardHeader> <CardContent> <div className=\"space-y-4\"> {[75, 100, 150, 200, 300, 500, 700, 1000].map((duration) => ( <div key={duration} className=\"flex items-center gap-4\"> <code className=\"w-32 text-sm text-muted-foreground\">duration-{duration}</code> <div className={`flex-1 h-8 bg-primary/20 rounded transition-all duration-${duration} hover:bg-primary hover:text-primary-foreground flex items-center justify-center cursor-pointer`} style={{ transitionDuration: `${duration}ms` }} > <span className=\"text-sm\">Hover me ({duration}ms)</span> </div> </div> ))} </div> </CardContent> </Car …"
    }
   ],
   "status_values": [
@@ -102001,6 +101996,26 @@
     "name": "toast lendário mostra a celebração já no primeiro render"
    },
    {
+    "file": "src/test/animacoesDoTema.test.ts",
+    "name": "animacoes do tema"
+   },
+   {
+    "file": "src/test/animacoesDoTema.test.ts",
+    "name": "declara poucas animacoes, sem repetir a mesma ideia"
+   },
+   {
+    "file": "src/test/animacoesDoTema.test.ts",
+    "name": "nao deixa animacao declarada sem uso no produto"
+   },
+   {
+    "file": "src/test/animacoesDoTema.test.ts",
+    "name": "nao usa animacao que o projeto nao declara"
+   },
+   {
+    "file": "src/test/animacoesDoTema.test.ts",
+    "name": "usa uma unica escala de duracao no tema"
+   },
+   {
     "file": "src/test/announcementsService.test.ts",
     "name": "announcementsService"
    },
@@ -106931,6 +106946,14 @@
    {
     "file": "src/test/churnPredictionService.test.ts",
     "name": "recusa resposta que não é objeto"
+   },
+   {
+    "file": "src/test/classesDoCssUsadas.test.ts",
+    "name": "classes declaradas no CSS"
+   },
+   {
+    "file": "src/test/classesDoCssUsadas.test.ts",
+    "name": "toda classe declarada em src/index.css tem uso no codigo ou e base de outra classe"
    },
    {
     "file": "src/test/clientUpdatePayloads.test.ts",
@@ -122422,7 +122445,7 @@
    },
    {
     "file": "src/test/sombrasDoTema.test.ts",
-    "name": "o CSS proprio conta como existente"
+    "name": "o CSS proprio declara a sombra extra que o tema nao tem"
    },
    {
     "file": "src/test/sombrasDoTema.test.ts",
@@ -164046,7 +164069,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 338
+   "lines": 271
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -196254,24 +196277,10 @@
   },
   "src/stories/animations/CSSAnimations.stories.tsx": {
    "path": "src/stories/animations/CSSAnimations.stories.tsx",
-   "lines": 259,
+   "lines": 56,
    "exports": [
-    "const FadeAnimations",
-    "const ScaleAnimations",
-    "const SlideAnimations",
-    "const CombinedAnimations",
-    "const HoverEffects",
-    "const LinkUnderline",
-    "const PulseAnimation",
-    "const SpinAnimation",
-    "const TransitionDurations",
+    "const Catalogo",
     "default meta"
-   ],
-   "transition_maps": [
-    {
-     "name": "TransitionDurations",
-     "body": "render: () => ( <Card className=\"w-full max-w-2xl\"> <CardHeader> <CardTitle>Durações de Transição</CardTitle> </CardHeader> <CardContent> <div className=\"space-y-4\"> {[75, 100, 150, 200, 300, 500, 700, 1000].map((duration) => ( <div key={duration} className=\"flex items-center gap-4\"> <code className=\"w-32 text-sm text-muted-foreground\">duration-{duration}</code> <div className={`flex-1 h-8 bg-primary/20 rounded transition-all duration-${duration} hover:bg-primary hover:text-primary-foreground flex items-center justify-center cursor-pointer`} style={{ transitionDuration: `${duration}ms` }} > <span className=\"text-sm\">Hover me ({duration}ms)</span> </div> </div> ))} </div> </CardContent> </Car …"
-    }
    ]
   },
   "src/stories/animations/FramerMotion.stories.tsx": {
@@ -197194,6 +197203,18 @@
     "animacoes com valores determinísticos",
     "MiniConfetti mantém o estilo das partículas entre re-renders",
     "toast lendário mostra a celebração já no primeiro render"
+   ]
+  },
+  "src/test/animacoesDoTema.test.ts": {
+   "path": "src/test/animacoesDoTema.test.ts",
+   "lines": 75,
+   "is_test": true,
+   "tests": [
+    "animacoes do tema",
+    "declara poucas animacoes, sem repetir a mesma ideia",
+    "nao deixa animacao declarada sem uso no produto",
+    "nao usa animacao que o projeto nao declara",
+    "usa uma unica escala de duracao no tema"
    ]
   },
   "src/test/announcementsService.test.ts": {
@@ -199525,6 +199546,15 @@
     "recusa resposta que não é objeto"
    ]
   },
+  "src/test/classesDoCssUsadas.test.ts": {
+   "path": "src/test/classesDoCssUsadas.test.ts",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "classes declaradas no CSS",
+    "toda classe declarada em src/index.css tem uso no codigo ou e base de outra classe"
+   ]
+  },
   "src/test/clientUpdatePayloads.test.ts": {
    "path": "src/test/clientUpdatePayloads.test.ts",
    "lines": 81,
@@ -199972,7 +200002,7 @@
   },
   "src/test/contrasteContornoCampo.test.ts": {
    "path": "src/test/contrasteContornoCampo.test.ts",
-   "lines": 65,
+   "lines": 66,
    "is_test": true,
    "errors": [
     "token ${token} ausente"
@@ -207112,7 +207142,7 @@
     "sombras usadas contra sombras do tema",
     "o tema declara as sombras de brilho",
     "nenhum arquivo usa sombra que o tema nao gera",
-    "o CSS proprio conta como existente",
+    "o CSS proprio declara a sombra extra que o tema nao tem",
     "o detector acusa uma sombra fora do tema"
    ]
   },
@@ -217494,10 +217524,29 @@
   }
  },
  "git": {
-  "sha": "862aa9c3417cf5cbb6f2ae12cc91f2fcd9bb8ef9",
+  "sha": "22331b2679d00eb829b4b2bc0f9717f7b6bec9d0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "22331b2",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "chore(fundação): uma escala de animação e fim das classes CSS sem uso (#1132)",
+    "files": [
+     "src/components/ui/input-otp.tsx",
+     "src/components/ui/micro-quest-card.tsx",
+     "src/index.css",
+     "src/stories/animations/CSSAnimations.stories.tsx",
+     "src/stories/gamification/XPRewards.stories.tsx",
+     "src/stories/overlays/Modals.stories.tsx",
+     "src/test/animacoesDoTema.test.ts",
+     "src/test/classesDoCssUsadas.test.ts",
+     "src/test/contrasteContornoCampo.test.ts",
+     "src/test/sombrasDoTema.test.ts",
+     "tailwind.config.ts"
+    ]
+   },
    {
     "sha": "862aa9c",
     "date": "2026-12-26",
@@ -217927,22 +217976,6 @@
      "src/pages/Goals.tsx",
      "src/test/metasEmPortugues137.test.ts"
     ]
-   },
-   {
-    "sha": "fc85575",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(design): traduz Trilhas, Loja e quiz para linguagem simples (E138, E139) (#1103)",
-    "files": [
-     "src/components/lms/ModuleViewer.tsx",
-     "src/components/shop/__tests__/ProductGridLoading.test.tsx",
-     "src/components/trails/TrailCard.tsx",
-     "src/components/trails/TrailStatsCards.tsx",
-     "src/pages/DailyQuiz.tsx",
-     "src/pages/Shop.tsx",
-     "src/pages/TrailDetail.tsx",
-     "src/test/lojaQuizEmPortugues139.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -217951,19 +217984,19 @@
     4
    ],
    [
-    "src/pages/Shop.tsx",
-    4
-   ],
-   [
-    "src/pages/TrailDetail.tsx",
-    4
+    "src/components/ui/micro-quest-card.tsx",
+    3
    ],
    [
     "src/components/goals/GoalCard.tsx",
     3
    ],
    [
-    "src/components/lms/ModuleViewer.tsx",
+    "src/pages/Shop.tsx",
+    3
+   ],
+   [
+    "src/pages/TrailDetail.tsx",
     3
    ],
    [
@@ -217977,6 +218010,22 @@
    [
     "src/pages/Leagues.tsx",
     3
+   ],
+   [
+    "src/index.css",
+    2
+   ],
+   [
+    "src/stories/animations/CSSAnimations.stories.tsx",
+    2
+   ],
+   [
+    "src/test/sombrasDoTema.test.ts",
+    2
+   ],
+   [
+    "src/components/lms/ModuleViewer.tsx",
+    2
    ],
    [
     "src/pages/Goals.tsx",
@@ -218008,22 +218057,6 @@
    ],
    [
     "src/components/sidebar/SidebarUserStats.tsx",
-    2
-   ],
-   [
-    "src/components/ui/micro-quest-card.tsx",
-    2
-   ],
-   [
-    "src/components/ui/power-ups.tsx",
-    2
-   ],
-   [
-    "src/components/ui/weekly-goals-tracker.tsx",
-    2
-   ],
-   [
-    "src/components/achievements/AchievementGrid.tsx",
     2
    ]
   ]
