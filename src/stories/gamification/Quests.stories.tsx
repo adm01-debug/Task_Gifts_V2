@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 
 const meta: Meta = {
-  tags: ['autodocs'],
   title: "Gamification/Quests",
   parameters: {
     layout: "centered",

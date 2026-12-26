@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 
 const meta: Meta = {
-  tags: ['autodocs'],
   title: "Feedback/Notifications",
   parameters: {
     layout: "centered",

@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 
 const meta: Meta = {
-  tags: ['autodocs'],
   title: "Navigation/Tabs & Breadcrumbs",
   parameters: {
     layout: "centered",

@@ -8,7 +8,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check, Trash2, Star, Bell } from "lucide-react";
 
 const meta: Meta = {
-  tags: ['autodocs'],
   title: "Mobile/Components",
   parameters: {
     layout: "fullscreen",

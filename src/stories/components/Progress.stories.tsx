@@ -3,7 +3,6 @@ import { Progress } from "@/components/ui/progress";
 import { Zap, Target, BookOpen, Trophy } from "lucide-react";
 
 const meta: Meta<typeof Progress> = {
-  tags: ['autodocs'],
   title: "Components/Progress",
   component: Progress,
   parameters: {

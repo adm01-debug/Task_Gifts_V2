@@ -12,7 +12,6 @@ import { Badge } from "@/components/ui/badge";
 import { Mail, Lock, User, Eye, EyeOff, Search, AlertCircle } from "lucide-react";
 
 const meta: Meta = {
-  tags: ['autodocs'],
   title: "Forms/Inputs",
   parameters: {
     layout: "centered",

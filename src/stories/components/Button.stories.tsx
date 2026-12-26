@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Zap, Trophy, Star, Coins, Play, Check } from "lucide-react";
 
 const meta: Meta<typeof Button> = {
-  tags: ['autodocs'],
   title: "Components/Button",
   component: Button,
   parameters: {

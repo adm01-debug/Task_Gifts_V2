@@ -6,7 +6,6 @@ import { Progress } from "@/components/ui/progress";
 import { Trophy, Zap, Target, Clock, Users } from "lucide-react";
 
 const meta: Meta<typeof Card> = {
-  tags: ['autodocs'],
   title: "Components/Card",
   component: Card,
   parameters: {

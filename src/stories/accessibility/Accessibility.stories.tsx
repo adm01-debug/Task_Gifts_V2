@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const meta: Meta = {
-  tags: ['autodocs'],
   title: "Accessibility/Components",
   parameters: {
     layout: "fullscreen",

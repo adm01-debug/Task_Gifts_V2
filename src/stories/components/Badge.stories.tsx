@@ -3,7 +3,6 @@ import { Badge } from "@/components/ui/badge";
 import { Trophy, Star, Zap, Shield, Crown, Flame } from "lucide-react";
 
 const meta: Meta<typeof Badge> = {
-  tags: ['autodocs'],
   title: "Components/Badge",
   component: Badge,
   parameters: {
