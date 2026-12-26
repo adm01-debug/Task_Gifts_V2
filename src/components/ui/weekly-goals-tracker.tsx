@@ -68,7 +68,7 @@ export function WeeklyGoalsTracker({
           icon={AlertTriangle}
           title="Metas da semana indisponiveis"
           description="Nao foi possivel carregar seu progresso agora."
-          action={onRetry ? { label: "Tentar de novo", onClick: onRetry, variant: "outline" } : undefined}
+          action={onRetry ? { label: "Tentar de novo", onClick: onRetry } : undefined}
         />
       </Card>
     );

@@ -42,7 +42,7 @@ export function useWeeklyGoals() {
       const { data, error } = await supabase.rpc("get_weekly_goals");
       if (error) throw error;
 
-      return ((data ?? []) as MetaDaSemana[]).map((meta) => ({
+      return ((data ?? []) as unknown as MetaDaSemana[]).map((meta) => ({
         id: meta.id,
         title: meta.title,
         description: meta.description ?? undefined,
