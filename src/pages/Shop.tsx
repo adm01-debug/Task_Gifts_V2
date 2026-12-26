@@ -361,7 +361,7 @@ export default function Shop() {
                      onClick={() => setActiveCategory(cat.id as "all" | RewardCategory)}
                      className={cn(
                        "h-10 px-6 rounded-xl font-semibold text-xs gap-2 transition-all",
-                       activeCategory === cat.id ? "shadow-lg shadow-primary/20" : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                       activeCategory === cat.id ? "shadow-lg shadow-glow-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                      )}
                    >
                      <cat.icon className="w-3.5 h-3.5" />

@@ -52,7 +52,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
          <div className="relative group cursor-pointer">
            <motion.div 
              whileHover={{ scale: 1.15, rotate: 5 }}
-             className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary via-primary/80 to-accent flex items-center justify-center text-sm font-semibold text-primary-foreground shadow-glow-sm border-2 border-white/20"
+             className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary via-primary/80 to-accent flex items-center justify-center text-sm font-semibold text-primary-foreground shadow-glow-primary border-2 border-white/20"
            >
              {initials}
            </motion.div>

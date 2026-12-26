@@ -82,7 +82,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
       className={`
         relative overflow-hidden rounded-2xl border transition-all duration-500 group
         ${status === "completed" 
-          ? "bg-success/10 border-success/40 shadow-glow-sm" 
+          ? "bg-success/10 border-success/40 shadow-glow-primary" 
           : "bg-black/40 border-border backdrop-blur-xl hover:border-primary/40 hover:bg-black/60 shadow-lg"}
       `}
     >
@@ -160,7 +160,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
             >
               <Button
                 size="sm"
-                className={`w-full bg-gradient-to-r ${categoryColors[quest.category]} text-on-media uppercase font-semibold text-caption italic tracking-wider shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300`}
+                className={`w-full bg-gradient-to-r ${categoryColors[quest.category]} text-on-media uppercase font-semibold text-caption italic tracking-wider shadow-lg shadow-glow-primary hover:shadow-glow-primary transition-all duration-300`}
                 onClick={handleStart}
               >
                 <Sparkles className="w-3 h-3 mr-2" />

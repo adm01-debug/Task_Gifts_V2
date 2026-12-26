@@ -62,7 +62,7 @@ export function PowerUps({
        <CardHeader className="pb-4 relative z-10">
          <div className="flex items-center justify-between">
            <div className="flex items-center gap-3">
-             <div className="w-12 h-12 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center shadow-glow-sm group-hover:shadow-glow-primary transition-all duration-500">
+             <div className="w-12 h-12 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center shadow-glow-primary group-hover:shadow-glow-primary transition-all duration-500">
                <Rocket className="w-6 h-6 text-primary animate-pulse" />
              </div>
              <div>
@@ -108,7 +108,7 @@ export function PowerUps({
                  disabled={!canAfford || !!activePowerUp}
                  className={cn(
                    "relative p-4 rounded-2xl border transition-all duration-500 text-left overflow-hidden group/btn",
-                   isSelected && "border-primary bg-primary/20 ring-1 ring-primary/40 shadow-glow-sm",
+                   isSelected && "border-primary bg-primary/20 ring-1 ring-primary/40 shadow-glow-primary",
                    !isSelected && "border-white/10 bg-black/20 hover:border-primary/50 hover:bg-black/40",
                    !canAfford && "opacity-40 grayscale cursor-not-allowed",
                    activePowerUp && "opacity-40 cursor-not-allowed"
@@ -150,7 +150,7 @@ export function PowerUps({
 
                  {/* Multiplier badge */}
                  {powerUp.multiplier > 1 && (
-                   <div className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-caption font-semibold text-white italic tracking-wider shadow-glow-sm animate-pulse">                     MOD_{powerUp.multiplier}X
+                   <div className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-caption font-semibold text-white italic tracking-wider shadow-glow-primary animate-pulse">                     MOD_{powerUp.multiplier}X
                    </div>
                  )}
                </motion.button>

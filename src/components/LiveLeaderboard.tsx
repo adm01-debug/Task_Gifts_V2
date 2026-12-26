@@ -212,7 +212,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     <motion.div 
                       animate={{ y: [0, -4, 0] }}
                       transition={{ duration: 2, repeat: Infinity }}
-                      className="absolute -top-4 -right-4 drop-shadow-glow-primary"
+                      className="absolute -top-4 -right-4 drop-shadow-lg"
                     >
                       {getRankIcon(player.rank)}
                     </motion.div>
@@ -277,7 +277,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
             </div>
             <div className="text-right">
               <div className="flex items-center justify-end gap-1.5 mb-1">
-                <Zap className="w-3.5 h-3.5 text-warning-strong fill-warning shadow-glow-sm" />
+                <Zap className="w-3.5 h-3.5 text-warning-strong fill-warning shadow-glow-primary" />
                 <p className="font-semibold italic tracking-wider text-sm text-foreground">{formatNumber(player.xp)}</p>              </div>
               <div className="flex items-center justify-end gap-2">
                 <div className="px-2 py-0.5 rounded-full bg-muted border border-border flex items-center gap-1.5">
@@ -297,7 +297,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
           whileHover={{ scale: 1.02, boxShadow: "0 0 24px rgba(var(--primary-rgb), 0.45)" }}
           whileTap={{ scale: 0.98 }}
           onClick={handleViewRanking}
-          className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-caption font-semibold uppercase tracking-wider text-primary transition-all duration-300 shadow-glow-sm"
+          className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-caption font-semibold uppercase tracking-wider text-primary transition-all duration-300 shadow-glow-primary"
         >
           Ver classificação completa
         </motion.button>

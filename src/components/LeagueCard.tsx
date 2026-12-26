@@ -176,7 +176,7 @@ export const LeagueCard = memo(function LeagueCard() {
                   Sua liga
                 </Badge>
               </div>
-              <CardTitle className="text-2xl font-bold tracking-wide uppercase italic text-shadow-glow-primary">
+              <CardTitle className="text-2xl font-bold tracking-wide uppercase italic drop-shadow-lg">
                 Divisão {currentLeague?.name}
               </CardTitle>
               <div className="flex items-center gap-2 text-caption text-muted-foreground font-semibold uppercase tracking-wider">

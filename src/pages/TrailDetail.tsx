@@ -65,7 +65,7 @@ function ModuleCard({
       <Card
         className={`cursor-pointer transition-all duration-300 ${
           isActive 
-            ? "border-primary bg-primary/5 shadow-lg shadow-primary/10" 
+            ? "border-primary bg-primary/5 shadow-lg shadow-glow-primary" 
             : isCompleted
               ? "border-success/40 bg-success/10"
               : isLocked

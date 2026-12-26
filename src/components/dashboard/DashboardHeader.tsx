@@ -147,7 +147,7 @@ export const DashboardHeader = memo(function DashboardHeader({
                 to="/profile"
                 whileTap={{ scale: 0.9 }}
                 onClick={handleNavigateToProfile}
-                className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center font-semibold text-sm text-primary-foreground shadow-lg shadow-primary/20 ring-2 ring-background"
+                className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center font-semibold text-sm text-primary-foreground shadow-lg shadow-glow-primary ring-2 ring-background"
                 aria-label="Meu perfil"
               >
                 {displayName.charAt(0).toUpperCase()}
@@ -191,7 +191,7 @@ export const DashboardHeader = memo(function DashboardHeader({
                 animate={{ x: 0, opacity: 1 }}
                 className="flex items-center gap-3 mb-1"
               >
-                <span className="text-caption font-semibold uppercase tracking-wider text-primary bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20 shadow-glow-sm backdrop-blur-sm">
+                <span className="text-caption font-semibold uppercase tracking-wider text-primary bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20 shadow-glow-primary backdrop-blur-sm">
                   Painel de resultados
                 </span>
                 <div className="h-px w-12 bg-gradient-to-r from-primary/50 to-transparent" />
@@ -241,7 +241,7 @@ export const DashboardHeader = memo(function DashboardHeader({
               whileHover={{ scale: 1.05, boxShadow: "0 0 0 4px rgba(var(--primary), 0.1)" }}
               whileTap={{ scale: 0.95 }}
               onClick={handleToggleUserMenu}
-              className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center font-semibold text-sm text-primary-foreground shadow-lg shadow-primary/20 border-2 border-background"
+              className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center font-semibold text-sm text-primary-foreground shadow-lg shadow-glow-primary border-2 border-background"
               aria-label="Menu do usuário"
             >
               {displayName.charAt(0).toUpperCase()}

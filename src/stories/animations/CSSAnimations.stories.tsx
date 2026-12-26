@@ -145,7 +145,7 @@ export const HoverEffects: StoryObj = {
             <code className="text-xs text-muted-foreground">hover:-translate-y-1</code>
           </div>
           <div className="space-y-2 text-center">
-            <div className="h-24 bg-muted rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-lg hover:shadow-primary/20 cursor-pointer">
+            <div className="h-24 bg-muted rounded-lg flex items-center justify-center transition-all duration-200 hover:shadow-lg hover:shadow-glow-primary cursor-pointer">
               <Zap className="w-8 h-8" />
             </div>
             <code className="text-xs text-muted-foreground">hover:shadow-lg</code>

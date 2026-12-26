@@ -82,7 +82,7 @@ interface AchievementToastProps {
          transition={{ type: "spring", stiffness: 400, damping: 25 }}
          className={cn(
            "relative overflow-hidden rounded-2xl border border-border bg-card shadow-lg",
-           achievement.rarity === "legendary" && "border-gold/50 shadow-gold/20"
+           achievement.rarity === "legendary" && "border-gold/50 shadow-glow-secondary"
          )}
        >
       {/* Animated background */}

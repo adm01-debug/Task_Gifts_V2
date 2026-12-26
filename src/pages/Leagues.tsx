@@ -151,7 +151,7 @@ const CLASSES_DOS_PERKS = [
                                       <motion.div 
                                         initial={{ width: 0 }}
                                         animate={{ width: `${percentoDoCiclo(entry.weekly_xp, metaDoCiclo(entry, leagues, history))}%` }}
-                                        className="h-full bg-primary shadow-glow-sm"
+                                        className="h-full bg-primary shadow-glow-primary"
                                       />
                                     </div>
                                  </div>
