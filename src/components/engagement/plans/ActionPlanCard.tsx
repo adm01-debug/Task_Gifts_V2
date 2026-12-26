@@ -41,7 +41,9 @@ export function ActionPlanCard({ plan, isSelected = false, onSelect }: ActionPla
     >
       <CardHeader className="pb-2">
         <div className="flex items-start justify-between gap-3">
-          <CardTitle className="text-base leading-snug">{plan.title}</CardTitle>
+          {/* break-words: titulo com codigo de fator ou URL alargava a coluna de
+              380 px e empurrava o conteudo para fora da tela. */}
+          <CardTitle className="min-w-0 text-base leading-snug break-words">{plan.title}</CardTitle>
           <Badge variant="outline" className="shrink-0">
             {PLAN_STATUS_LABEL[plan.status]}
           </Badge>
@@ -63,7 +65,7 @@ export function ActionPlanCard({ plan, isSelected = false, onSelect }: ActionPla
       <CardContent className="space-y-2">
         <Progress
             aria-label="Progresso do plano de ação" value={plan.progress_percent} className="h-1.5" />
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs text-muted-foreground">
           <span>{plan.progress_percent}% concluído</span>
           {plan.target_score !== null && (
             <span className="inline-flex items-center gap-1">

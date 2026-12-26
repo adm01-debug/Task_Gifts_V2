@@ -145,10 +145,10 @@ export default function ActionPlans() {
             {selectedPlan && (
               <>
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <h2 className="text-lg font-semibold">{selectedPlan.title}</h2>
+                  <div className="min-w-0">
+                    <h2 className="text-lg font-semibold break-words">{selectedPlan.title}</h2>
                     {selectedPlan.root_cause_summary && (
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-muted-foreground break-words">
                         {selectedPlan.root_cause_summary}
                       </p>
                     )}
