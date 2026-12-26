@@ -720,7 +720,7 @@
     "NineBoxMatrix"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 208,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDepartments",
@@ -2596,7 +2596,7 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 309,
+   "linhas": 314,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -3505,7 +3505,7 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 386,
+   "linhas": 391,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -6373,7 +6373,7 @@
     "PositionsList"
    ],
    "export_default": null,
-   "linhas": 70,
+   "linhas": 77,
    "dominio": "components/succession",
    "hooks_locais": [],
    "tabelas": [],
@@ -6879,7 +6879,7 @@
     "CommandShortcut"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 147,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -6934,7 +6934,7 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 195,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
@@ -7408,7 +7408,7 @@
     "SheetTrigger"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 141,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"

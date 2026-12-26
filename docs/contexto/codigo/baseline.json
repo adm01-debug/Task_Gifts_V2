@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "24443d9105a7ff70e813a264ee76e7ddac86db50",
+  "commit": "ebe7dbcae8cd228b9166e9f783df725f8ebfe862",
   "branch": "main",
-  "data_commit": "2026-12-25T23:42:47-03:00",
+  "data_commit": "2026-12-26T00:11:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ebe7dbc",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): cartões do 9-Box e de sucessão viram botões de verdade (#1123)"
+   },
+   {
+    "sha": "47cfe0a",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): dar nome acessível ao diálogo da busca global (#1122)"
+   },
+   {
+    "sha": "c5e2c45",
+    "data": "2026-12-25",
+    "assunto": "fix(a11y): botão de fechar de modal e folha entra no ciclo de Tab (#1120)"
+   },
    {
     "sha": "24443d9",
     "data": "2026-12-25",
@@ -116,32 +131,17 @@
     "sha": "c480f44",
     "data": "2026-12-25",
     "assunto": "fix: nomes do menu e das telas com acentuacao correta (#1097)"
-   },
-   {
-    "sha": "92d06ac",
-    "data": "2026-12-25",
-    "assunto": "fix: alvos de clique passam de 14 e 20 px para no minimo 24 px (#1096)"
-   },
-   {
-    "sha": "84bcf1a",
-    "data": "2026-12-25",
-    "assunto": "fix: cartoes clicaveis operaveis por teclado nas telas do colaborador (#1095)"
-   },
-   {
-    "sha": "76d7678",
-    "data": "2026-12-25",
-    "assunto": "fix: abas, botões de ícone, formulários e interruptores com nome acessível (etapas 130 e 131) (#1094)"
    }
   ],
-  "arquivos_mudados_7d": 539,
+  "arquivos_mudados_7d": 546,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 155
+    "mudancas": 158
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 111
+    "mudancas": 112
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -160,12 +160,12 @@
     "mudancas": 31
    },
    {
-    "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 30
-   },
-   {
     "pasta": "supabase/functions/zapp-mensagens-canal",
     "mudancas": 29
+   },
+   {
+    "pasta": "docs/pendencias/_ordem.md",
+    "mudancas": 28
    },
    {
     "pasta": "src/components/campaigns",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 30
+    "mudancas": 28
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -246,10 +246,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 10
    },
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "src/index.css",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2508,
-  "arquivos_codigo": 1914,
-  "linhas_codigo": 333003,
+  "arquivos_total": 2510,
+  "arquivos_codigo": 1916,
+  "linhas_codigo": 333341,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 701,
+  "testes": 703,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90840
+   "linhas": 90909
   },
   "src/constants": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 7073
   },
   "src/test": {
-   "arquivos": 670,
-   "linhas": 79622
+   "arquivos": 672,
+   "linhas": 79891
   },
   "src/types": {
    "arquivos": 2,

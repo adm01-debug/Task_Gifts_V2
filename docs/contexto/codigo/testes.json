@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 701,
+ "total": 703,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 688
+  "unit": 690
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 673
+   "arquivos": 675
   },
   {
    "padrao": "outro",
@@ -1101,6 +1101,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/buscaGlobalComNomeAcessivel.test.tsx",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/components/ui/command.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/buscaGlobalDestino.test.tsx",
    "tipo": "unit",
    "linhas": 106,
@@ -1357,6 +1366,17 @@
     "src/lib/teclado.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/cartoesClicaveisComTeclado.test.tsx",
+   "tipo": "unit",
+   "linhas": 144,
+   "testa": [
+    "src/components/admin/NineBoxMatrix.tsx",
+    "src/components/succession/PositionsList.tsx",
+    "src/services/successionService.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/test/celebracoesBannerDismissPersistente.test.tsx",
@@ -2330,12 +2350,12 @@
   {
    "arquivo": "src/test/focusTrapNosOverlays.test.tsx",
    "tipo": "unit",
-   "linhas": 104,
+   "linhas": 160,
    "testa": [
     "src/components/ui/dialog.tsx",
     "src/components/ui/sheet.tsx"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "src/test/fonteUnicaRotulos.test.ts",
@@ -6468,7 +6488,7 @@
   "src/components/admin/GoalsManager.tsx": 1,
   "src/components/admin/MensagensColaboradores.tsx": 1,
   "src/components/admin/MoodAnalytics.tsx": 1,
-  "src/components/admin/NineBoxMatrix.tsx": 1,
+  "src/components/admin/NineBoxMatrix.tsx": 2,
   "src/components/admin/OrganizationSettings.tsx": 1,
   "src/components/admin/PermissionsManager.tsx": 1,
   "src/components/admin/PositionsManager.tsx": 2,
@@ -6560,6 +6580,7 @@
   "src/components/sidebar/menus.tsx": 3,
   "src/components/sidebar/sidebarNavigation.tsx": 2,
   "src/components/stats/SinalDeEngajamento.tsx": 1,
+  "src/components/succession/PositionsList.tsx": 1,
   "src/components/trails/AICourseBuilderDialog.tsx": 1,
   "src/components/trails/TrailModuleEditor.tsx": 1,
   "src/components/ui/alert-dialog.tsx": 1,
@@ -6569,6 +6590,7 @@
   "src/components/ui/calendar.tsx": 2,
   "src/components/ui/card.tsx": 1,
   "src/components/ui/chart.tsx": 1,
+  "src/components/ui/command.tsx": 1,
   "src/components/ui/dialog.tsx": 8,
   "src/components/ui/empty-state.tsx": 1,
   "src/components/ui/error-state.tsx": 1,
@@ -6914,7 +6936,7 @@
   "src/services/shopService.ts": 9,
   "src/services/slaTargetsService.ts": 1,
   "src/services/socialFeedService.ts": 1,
-  "src/services/successionService.ts": 2,
+  "src/services/successionService.ts": 3,
   "src/services/tarefaPontuacaoService.ts": 1,
   "src/services/teamChallengesService.ts": 1,
   "src/services/tournamentService.ts": 1,

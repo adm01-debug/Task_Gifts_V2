@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "24443d9105a7ff70e813a264ee76e7ddac86db50",
+  "sha": "ebe7dbcae8cd228b9166e9f783df725f8ebfe862",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 03:10 UTC",
-  "files_total": 2523,
-  "code_files": 2363,
-  "code_lines": 395131
+  "generated_at": "2026-12-26 03:35 UTC",
+  "files_total": 2525,
+  "code_files": 2365,
+  "code_lines": 395469
  },
  "version": "1.3.2",
- "facts_hash": "d651221f09a7f56e",
+ "facts_hash": "8129fb6188d8ea6c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 990,
-   ".tsx": 894,
+   ".tsx": 896,
    ".sql": 443,
    ".mjs": 28,
    ".py": 5,
@@ -62266,7 +62266,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90840,
+   "lines": 90909,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -63454,8 +63454,8 @@
   },
   {
    "module": "src/test",
-   "files": 670,
-   "lines": 79622,
+   "files": 672,
+   "lines": 79891,
    "tables": [
     "enps_responses",
     "kudos",
@@ -105011,6 +105011,30 @@
     "name": "código do próprio app não entra em chunk manual"
    },
    {
+    "file": "src/test/buscaGlobalComNomeAcessivel.test.tsx",
+    "name": "busca global tem nome acessível"
+   },
+   {
+    "file": "src/test/buscaGlobalComNomeAcessivel.test.tsx",
+    "name": "usa o rótulo recebido como nome do diálogo"
+   },
+   {
+    "file": "src/test/buscaGlobalComNomeAcessivel.test.tsx",
+    "name": "sem rótulo ainda assim tem nome — nunca volta ao estado anterior"
+   },
+   {
+    "file": "src/test/buscaGlobalComNomeAcessivel.test.tsx",
+    "name": "descreve o que dá para fazer lá dentro"
+   },
+   {
+    "file": "src/test/buscaGlobalComNomeAcessivel.test.tsx",
+    "name": "o título fica só para o leitor de tela (a lupa e o placeholder já aparecem)"
+   },
+   {
+    "file": "src/test/buscaGlobalComNomeAcessivel.test.tsx",
+    "name": "os dois consumidores passam rótulo próprio"
+   },
+   {
     "file": "src/test/buscaGlobalDestino.test.tsx",
     "name": "busca global leva ao resultado certo"
    },
@@ -106353,6 +106377,34 @@
    {
     "file": "src/test/cartoesClicaveis132.test.tsx",
     "name": "o helper ignora eventos de filhos para não abrir duas vezes"
+   },
+   {
+    "file": "src/test/cartoesClicaveisComTeclado.test.tsx",
+    "name": "sucessão: cartão de posição crítica abre pelo teclado"
+   },
+   {
+    "file": "src/test/cartoesClicaveisComTeclado.test.tsx",
+    "name": "cada posição é um botão com nome acessível próprio"
+   },
+   {
+    "file": "src/test/cartoesClicaveisComTeclado.test.tsx",
+    "name": "Enter e Espaço abrem o plano — não só o clique"
+   },
+   {
+    "file": "src/test/cartoesClicaveisComTeclado.test.tsx",
+    "name": "a seta decorativa não é anunciada"
+   },
+   {
+    "file": "src/test/cartoesClicaveisComTeclado.test.tsx",
+    "name": "9-Box: os nove quadrantes abrem pelo teclado"
+   },
+   {
+    "file": "src/test/cartoesClicaveisComTeclado.test.tsx",
+    "name": "cada quadrante é um botão que diz quantas pessoas tem"
+   },
+   {
+    "file": "src/test/cartoesClicaveisComTeclado.test.tsx",
+    "name": "o avatar não vira botão dentro de botão"
    },
    {
     "file": "src/test/celebracoesBannerDismissPersistente.test.tsx",
@@ -111057,6 +111109,22 @@
    {
     "file": "src/test/focusTrapNosOverlays.test.tsx",
     "name": "sheet: Tab cicla dentro da folha"
+   },
+   {
+    "file": "src/test/focusTrapNosOverlays.test.tsx",
+    "name": "o X de fechar entra no ciclo de Tab"
+   },
+   {
+    "file": "src/test/focusTrapNosOverlays.test.tsx",
+    "name": "dialog: o Tab chega no botao Fechar"
+   },
+   {
+    "file": "src/test/focusTrapNosOverlays.test.tsx",
+    "name": "sheet: o Tab chega no botao Fechar"
+   },
+   {
+    "file": "src/test/focusTrapNosOverlays.test.tsx",
+    "name": "dialog: o corpo continua sendo o unico a rolar (o X fica fixo no canto)"
    },
    {
     "file": "src/test/fonteUnicaRotulos.test.ts",
@@ -166509,7 +166577,7 @@
   },
   "src/components/CommandPalette.tsx": {
    "path": "src/components/CommandPalette.tsx",
-   "lines": 309,
+   "lines": 314,
    "exports": [
     "function CommandPalette"
    ],
@@ -166781,7 +166849,7 @@
   },
   "src/components/GlobalSearch.tsx": {
    "path": "src/components/GlobalSearch.tsx",
-   "lines": 386,
+   "lines": 391,
    "exports": [
     "function GlobalSearch"
    ],
@@ -168367,7 +168435,7 @@
   },
   "src/components/admin/NineBoxMatrix.tsx": {
    "path": "src/components/admin/NineBoxMatrix.tsx",
-   "lines": 193,
+   "lines": 208,
    "exports": [
     "function NineBoxMatrix"
    ]
@@ -173679,7 +173747,7 @@
   },
   "src/components/succession/PositionsList.tsx": {
    "path": "src/components/succession/PositionsList.tsx",
-   "lines": 70,
+   "lines": 77,
    "exports": [
     "function PositionsList"
    ]
@@ -174088,7 +174156,7 @@
   },
   "src/components/ui/command.tsx": {
    "path": "src/components/ui/command.tsx",
-   "lines": 133
+   "lines": 147
   },
   "src/components/ui/daily-challenges.tsx": {
    "path": "src/components/ui/daily-challenges.tsx",
@@ -174124,7 +174192,7 @@
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
-   "lines": 182
+   "lines": 195
   },
   "src/components/ui/drawer.tsx": {
    "path": "src/components/ui/drawer.tsx",
@@ -174445,7 +174513,7 @@
   },
   "src/components/ui/sheet.tsx": {
    "path": "src/components/ui/sheet.tsx",
-   "lines": 131
+   "lines": 141
   },
   "src/components/ui/skeleton.tsx": {
    "path": "src/components/ui/skeleton.tsx",
@@ -198410,6 +198478,19 @@
     "código do próprio app não entra em chunk manual"
    ]
   },
+  "src/test/buscaGlobalComNomeAcessivel.test.tsx": {
+   "path": "src/test/buscaGlobalComNomeAcessivel.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "busca global tem nome acessível",
+    "usa o rótulo recebido como nome do diálogo",
+    "sem rótulo ainda assim tem nome — nunca volta ao estado anterior",
+    "descreve o que dá para fazer lá dentro",
+    "o título fica só para o leitor de tela (a lupa e o placeholder já aparecem)",
+    "os dois consumidores passam rótulo próprio"
+   ]
+  },
   "src/test/buscaGlobalDestino.test.tsx": {
    "path": "src/test/buscaGlobalDestino.test.tsx",
    "lines": 106,
@@ -199007,6 +199088,20 @@
     "Espaço não rola a página porque o padrão é cancelado",
     "tecla comum não aciona o cartão",
     "o helper ignora eventos de filhos para não abrir duas vezes"
+   ]
+  },
+  "src/test/cartoesClicaveisComTeclado.test.tsx": {
+   "path": "src/test/cartoesClicaveisComTeclado.test.tsx",
+   "lines": 144,
+   "is_test": true,
+   "tests": [
+    "sucessão: cartão de posição crítica abre pelo teclado",
+    "cada posição é um botão com nome acessível próprio",
+    "Enter e Espaço abrem o plano — não só o clique",
+    "a seta decorativa não é anunciada",
+    "9-Box: os nove quadrantes abrem pelo teclado",
+    "cada quadrante é um botão que diz quantas pessoas tem",
+    "o avatar não vira botão dentro de botão"
    ]
   },
   "src/test/celebracoesBannerDismissPersistente.test.tsx": {
@@ -201109,13 +201204,17 @@
   },
   "src/test/focusTrapNosOverlays.test.tsx": {
    "path": "src/test/focusTrapNosOverlays.test.tsx",
-   "lines": 104,
+   "lines": 160,
    "is_test": true,
    "tests": [
     "foco preso nos overlays base",
     "dialog: Tab no ultimo elemento volta ao primeiro",
     "dialog: Shift+Tab no primeiro vai ao ultimo",
-    "sheet: Tab cicla dentro da folha"
+    "sheet: Tab cicla dentro da folha",
+    "o X de fechar entra no ciclo de Tab",
+    "dialog: o Tab chega no botao Fechar",
+    "sheet: o Tab chega no botao Fechar",
+    "dialog: o corpo continua sendo o unico a rolar (o X fica fixo no canto)"
    ]
   },
   "src/test/fonteUnicaRotulos.test.ts": {
@@ -217109,10 +217208,44 @@
   }
  },
  "git": {
-  "sha": "24443d9105a7ff70e813a264ee76e7ddac86db50",
+  "sha": "ebe7dbcae8cd228b9166e9f783df725f8ebfe862",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ebe7dbc",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): cartões do 9-Box e de sucessão viram botões de verdade (#1123)",
+    "files": [
+     "src/components/admin/NineBoxMatrix.tsx",
+     "src/components/succession/PositionsList.tsx",
+     "src/test/cartoesClicaveisComTeclado.test.tsx"
+    ]
+   },
+   {
+    "sha": "47cfe0a",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): dar nome acessível ao diálogo da busca global (#1122)",
+    "files": [
+     "src/components/CommandPalette.tsx",
+     "src/components/GlobalSearch.tsx",
+     "src/components/ui/command.tsx",
+     "src/test/buscaGlobalComNomeAcessivel.test.tsx"
+    ]
+   },
+   {
+    "sha": "c5e2c45",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): botão de fechar de modal e folha entra no ciclo de Tab (#1120)",
+    "files": [
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/sheet.tsx",
+     "src/test/focusTrapNosOverlays.test.tsx"
+    ]
+   },
    {
     "sha": "24443d9",
     "date": "2026-12-25",
@@ -217521,77 +217654,9 @@
      "src/test/pagina404Recuperacao.test.tsx",
      "src/test/telasDiarias177.test.tsx"
     ]
-   },
-   {
-    "sha": "bce38b1",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: barra inferior do celular com nomes legiveis e sem fundo translucido (etapa 127) (#1091)",
-    "files": [
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/index.css",
-     "src/test/contrasteBarraInferior127.test.ts",
-     "tailwind.config.ts"
-    ]
-   },
-   {
-    "sha": "fd000ce",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: telas que escondiam o cabecalho voltam a mostrar o titulo no computador (etapa 126) (#1090)",
-    "files": [
-     "src/pages/ActionPlans.tsx",
-     "src/pages/Attendance.tsx",
-     "src/pages/Checkins.tsx",
-     "src/pages/ClimateDiagnostics.tsx",
-     "src/pages/ClimateSurveyAdmin.tsx",
-     "src/pages/ClimateSurveys.tsx",
-     "src/pages/ContinuousEngagement.tsx",
-     "src/pages/Nr1Risks.tsx",
-     "src/pages/OpinionChannel.tsx",
-     "src/pages/PersonalStats.tsx",
-     "src/pages/Profile.tsx",
-     "src/test/cabecalhoDesktop126.test.ts"
-    ]
-   },
-   {
-    "sha": "3a93cb4",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: mensagens de erro dizem o que fazer em vez de mostrar o erro tecnico (etapa 125) (#1089)",
-    "files": [
-     "src/components/manager/QuestsList.tsx",
-     "src/hooks/useAvatar.ts",
-     "src/hooks/useDevelopmentPlans.ts",
-     "src/hooks/useENPS.ts",
-     "src/hooks/useMentorship.ts",
-     "src/hooks/useMissions.ts",
-     "src/hooks/useNineBox.ts",
-     "src/hooks/useSalesCampaigns.ts",
-     "src/hooks/useShop.ts",
-     "src/pages/Leagues.tsx",
-     "src/pages/Mentoria.tsx",
-     "src/test/mensagensErro125.test.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/pages/Leagues.tsx",
-    3
-   ],
-   [
-    "src/pages/ClimateDiagnostics.tsx",
-    2
-   ],
-   [
-    "src/pages/Nr1Risks.tsx",
-    2
-   ],
-   [
-    "src/index.css",
-    2
-   ],
    [
     "src/components/dashboard/DashboardFooter.tsx",
     2
@@ -217601,19 +217666,15 @@
     2
    ],
    [
-    "src/hooks/useMissions.ts",
-    2
-   ],
-   [
     "src/components/trails/TrailCard.tsx",
     2
    ],
    [
-    "src/pages/TrailDetail.tsx",
+    "src/pages/Leagues.tsx",
     2
    ],
    [
-    "src/pages/Attendance.tsx",
+    "src/pages/TrailDetail.tsx",
     2
    ],
    [
@@ -217630,10 +217691,6 @@
    ],
    [
     "src/components/ProfileAvatarSection.tsx",
-    2
-   ],
-   [
-    "src/pages/Profile.tsx",
     2
    ],
    [
@@ -217655,6 +217712,30 @@
    [
     "src/pages/Postmortems.tsx",
     2
+   ],
+   [
+    "src/components/GoalsWidget.tsx",
+    2
+   ],
+   [
+    "src/components/MoodTrackerWidget.tsx",
+    2
+   ],
+   [
+    "src/components/PulseSurveyWidget.tsx",
+    2
+   ],
+   [
+    "src/components/admin/NineBoxMatrix.tsx",
+    1
+   ],
+   [
+    "src/components/succession/PositionsList.tsx",
+    1
+   ],
+   [
+    "src/test/cartoesClicaveisComTeclado.test.tsx",
+    1
    ]
   ]
  }

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `24443d9105` · branch `main` · 2026-12-26 03:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ebe7dbcae8` · branch `main` · 2026-12-26 03:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4215,7 +4215,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6512 testes em 684 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6529 testes em 686 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4453,6 +4453,7 @@ _nenhum item encontrado_
 | `src/test/conquistasTopo113.test.ts` | 8 | E113 · conquistas chegam mais rapido ao topo · nao sobrou nenhum dos enfeites grandes do resumo · o resumo usa padding e espacamento enxutos · o numero de conquistas e o anel ficam em tamanho de leitura … |
 | `src/test/erroDeMutation194.test.ts` | 8 | etapa 194 - erro de mutation por rota · mutation que rejeita gera exatamente um evento, com a rota de window.location · o onError local continua rodando junto do global (toast preservado) · mutation sem chave vira  … |
 | `src/test/exportReports.test.ts` | 8 | exportReports · gera CSV com cabeçalho, título das seções e colunas declaradas · formata percentual e marca valores ausentes com - · infere colunas da primeira linha quando não declaradas … |
+| `src/test/focusTrapNosOverlays.test.tsx` | 8 | foco preso nos overlays base · dialog: Tab no ultimo elemento volta ao primeiro · dialog: Shift+Tab no primeiro vai ao ultimo · sheet: Tab cicla dentro da folha … |
 | `src/test/formTelemetry195.test.tsx` | 8 | useFormTelemetry (etapa 195) · digitar sem enviar e desmontar gera um form_abandon com o ultimo campo · submit ok gera form_submit_ok e nenhum abandon · erro de validacao registra o nome do campo, nunca o valor … |
 | `src/test/goalsService.test.ts` | 8 | goalsService.recalculateGoalProgress · média ponderada dos resultados-chave vira o percentual da meta · marca a meta como concluída ao chegar a 100% · não passa de 100% quando o resultado-chave estoura a meta … |
 | `src/test/guerraChefao114.test.ts` | 8 | E114 — guerra e chefão no topo · as duas páginas usam o contêiner de largura cheia · as métricas cabem em duas colunas no celular · os números das métricas usam o token de bloco … |
@@ -4479,6 +4480,7 @@ _nenhum item encontrado_
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
 | `src/test/cardsEconomiaEEngajamento.test.tsx` | 7 | SinalDeEngajamento · mostra pontuacao, tendencia e sugestoes do motor puro · nao renderiza lista vazia quando nao ha sugestao · SaudeDaEconomia … |
 | `src/test/cartaoIndicador92.test.tsx` | 7 | E092 cartao de indicador · mostra rotulo, valor e dica no mesmo bloco · pinta a variacao pelo tom pedido · nao deixa a barra de meta passar de 0 a 100 … |
+| `src/test/cartoesClicaveisComTeclado.test.tsx` | 7 | sucessão: cartão de posição crítica abre pelo teclado · cada posição é um botão com nome acessível próprio · Enter e Espaço abrem o plano — não só o clique · a seta decorativa não é anunciada … |
 | `src/test/celebracoesBannerDismissPersistente.test.tsx` | 7 | CelebrationsBanner - dismiss persistente · some apos o X e nao reaparece num novo mount (reload simulado) · volta a aparecer quando o registro persistido e de outro dia · CelebrationsBanner - resgate do premio … |
 | `src/test/conquistasTexto140.test.ts` | 7 | E140 — Conquistas e medalhas em linguagem simples · a página abre como Conquistas · o resumo fala em progresso e conquistas, sem posto militar · as raridades usam nomes comuns … |
 | `src/test/executiveService.test.ts` | 7 | executiveService · getMetrics devolve o objeto da RPC · getMetrics propaga e registra erro · getMonthlyTrends devolve a lista e tolera data null … |
@@ -4517,9 +4519,7 @@ _nenhum item encontrado_
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/auditoriaLinhas109.test.ts` | 6 | Tabela de auditoria cabe na primeira tela (E109) · a data não quebra em duas linhas · nome longo é cortado em 180 px e mantém o nome inteiro no title · as linhas ficam compactas e a área útil cresceu … |
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
-| `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
-| `src/test/botaoAtualizarA10.test.tsx` | 6 | botao de atualizar (A10) · atualiza e confirma, com o rotulo acessivel · trava o botao enquanto atualiza, sem disparar duas vezes · falha mostra o erro com nova tentativa que refaz a atualizacao … |
-| … +384 linhas — lista completa em `context.json` | | |
+| … +386 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
