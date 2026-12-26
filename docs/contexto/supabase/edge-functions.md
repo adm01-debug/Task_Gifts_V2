@@ -7,28 +7,28 @@ URL base: `https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/<slug>`. Metada
 | admin-alerts | admin-alerts | ACTIVE | 32 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/admin-alerts/index.ts |
 | ai-coach | ai-coach | ACTIVE | 44 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/ai-coach/index.ts |
 | ai-course-builder | ai-course-builder | ACTIVE | 38 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/ai-course-builder/index.ts |
-| burn-rate-monitor | burn-rate-monitor | ACTIVE | 94 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/burn-rate-monitor/index.ts |
+| burn-rate-monitor | burn-rate-monitor | ACTIVE | 95 | [REDACTED] | file:///app/supabase/functions/burn-rate-monitor/index.ts |
 | churn-prediction | churn-prediction | ACTIVE | 36 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/churn-prediction/index.ts |
 | competency-alerts | competency-alerts | ACTIVE | 37 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/competency-alerts/index.ts |
 | detect-new-device | detect-new-device | ACTIVE | 38 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/detect-new-device/index.ts |
-| dispatch-critical-alert | dispatch-critical-alert | ACTIVE | 136 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/dispatch-critical-alert/index.ts |
-| error-budget-monitor | error-budget-monitor | ACTIVE | 92 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/error-budget-monitor/index.ts |
+| dispatch-critical-alert | dispatch-critical-alert | ACTIVE | 137 | [REDACTED] | file:///app/supabase/functions/dispatch-critical-alert/index.ts |
+| error-budget-monitor | error-budget-monitor | ACTIVE | 93 | [REDACTED] | file:///app/supabase/functions/error-budget-monitor/index.ts |
 | generate-quiz-questions | generate-quiz-questions | ACTIVE | 37 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/generate-quiz-questions/index.ts |
-| passkey-auth | passkey-auth | ACTIVE | 61 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/passkey-auth/index.ts |
+| passkey-auth | passkey-auth | ACTIVE | 62 | [REDACTED] | file:///app/supabase/functions/passkey-auth/index.ts |
 | push-device-revoked | push-device-revoked | ACTIVE | 28 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-device-revoked/index.ts |
-| push-outbox-dispatcher | push-outbox-dispatcher | ACTIVE | 100 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-outbox-dispatcher/index.ts |
-| push-public-key | push-public-key | ACTIVE | 97 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-public-key/index.ts |
+| push-outbox-dispatcher | push-outbox-dispatcher | ACTIVE | 101 | [REDACTED] | file:///app/supabase/functions/push-outbox-dispatcher/index.ts |
+| push-public-key | push-public-key | ACTIVE | 98 | [REDACTED] | file:///app/supabase/functions/push-public-key/index.ts |
 | reward-approval-review | reward-approval-review | ACTIVE | 35 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/reward-approval-review/index.ts |
-| security-weekly-digest | security-weekly-digest | ACTIVE | 91 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/security-weekly-digest/index.ts |
+| security-weekly-digest | security-weekly-digest | ACTIVE | 92 | [REDACTED] | file:///app/supabase/functions/security-weekly-digest/index.ts |
 | send-campaign-push | send-campaign-push | ACTIVE | 32 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/send-campaign-push/index.ts |
-| tarefa-eventos | tarefa-eventos | ACTIVE | 27 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/tarefa-eventos/index.ts |
+| tarefa-eventos | tarefa-eventos | ACTIVE | 28 | [REDACTED] | file:///app/supabase/functions/tarefa-eventos/index.ts |
 | trail-recommendations | trail-recommendations | ACTIVE | 41 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/trail-recommendations/index.ts |
 | verify-ip | verify-ip | ACTIVE | 35 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/verify-ip/index.ts |
 | webhook-dispatcher | webhook-dispatcher | ACTIVE | 37 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-dispatcher/index.ts |
-| webhook-health-monitor | webhook-health-monitor | ACTIVE | 94 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-health-monitor/index.ts |
+| webhook-health-monitor | webhook-health-monitor | ACTIVE | 95 | [REDACTED] | file:///app/supabase/functions/webhook-health-monitor/index.ts |
 | webhook-ping | webhook-ping | ACTIVE | 30 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-ping/index.ts |
-| zapp-mensagens | zapp-mensagens | ACTIVE | 53 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts |
-| zapp-mensagens-canal | zapp-mensagens-canal | ACTIVE | 23 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens-canal/index.ts |
+| zapp-mensagens | zapp-mensagens | ACTIVE | 54 | [REDACTED] | file:///app/supabase/functions/zapp-mensagens/index.ts |
+| zapp-mensagens-canal | zapp-mensagens-canal | ACTIVE | 24 | [REDACTED] | file:///app/supabase/functions/zapp-mensagens-canal/index.ts |
 
 
 ## Secrets (apenas nomes)

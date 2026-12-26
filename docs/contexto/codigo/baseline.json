@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cfa14e3e3f06911d289c928dd75e592e16a194f4",
+  "commit": "8a8fec3cd859fb0823131d08ee3539e14d4549b3",
   "branch": "main",
-  "data_commit": "2026-12-26T15:47:28-03:00",
+  "data_commit": "2026-12-26T16:32:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8a8fec3",
+    "data": "2026-12-26",
+    "assunto": "ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)"
+   },
    {
     "sha": "cfa14e3",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "862aa9c",
     "data": "2026-12-26",
     "assunto": "fix(design): altura de botao vem do size, nao do className (#1131)"
-   },
-   {
-    "sha": "408b987",
-    "data": "2026-12-26",
-    "assunto": "fix(design): card e botao base mais calmos (#1130)"
    }
   ],
-  "arquivos_mudados_7d": 602,
+  "arquivos_mudados_7d": 604,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",

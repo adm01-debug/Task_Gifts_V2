@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)",
    "fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)",
    "fix: relatorio executivo mensal usa o cartao de indicador unico (E092) (#1156)",
    "security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)",
-   "fix(brilhos): tira glow das telas de trabalho e desfoque fora da escala (#1155)",
-   "fix(brilhos): troca --primary-rgb inexistente pelo token --shadow-glow-primary (#1154)"
+   "fix(brilhos): tira glow das telas de trabalho e desfoque fora da escala (#1155)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

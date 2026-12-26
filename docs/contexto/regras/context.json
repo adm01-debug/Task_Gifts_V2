@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "cfa14e3e3f06911d289c928dd75e592e16a194f4",
+  "sha": "8a8fec3cd859fb0823131d08ee3539e14d4549b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 19:24 UTC",
+  "generated_at": "2026-12-26 19:42 UTC",
   "files_total": 2555,
   "code_files": 2395,
   "code_lines": 396867
@@ -218079,10 +218079,20 @@
   }
  },
  "git": {
-  "sha": "cfa14e3e3f06911d289c928dd75e592e16a194f4",
+  "sha": "8a8fec3cd859fb0823131d08ee3539e14d4549b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8a8fec3",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)",
+    "files": [
+     ".github/workflows/automation-local.yml",
+     ".github/workflows/dependency-review.yml"
+    ]
+   },
    {
     "sha": "cfa14e3",
     "date": "2026-12-26",
@@ -218465,15 +218475,6 @@
     "files": [
      "src/components/sidebar/menus.tsx",
      "src/test/entradaMinhasMissoesETarefas.test.ts"
-    ]
-   },
-   {
-    "sha": "33194c7",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "test(storybook): guarda do catalogo visual (autodocs e E150) (#1127)",
-    "files": [
-     "src/test/storybookAutodocs.test.ts"
     ]
    }
   ],

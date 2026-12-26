@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cfa14e3e3f06911d289c928dd75e592e16a194f4` (2026-12-26T15:47:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a8fec3cd859fb0823131d08ee3539e14d4549b3` (2026-12-26T16:32:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16562 nós · 42458 arestas · 1189 comunidades · grafo do commit `cfa14e3e`
+- 16562 nós · 42458 arestas · 1189 comunidades · grafo do commit `8a8fec3c`
 - comunidades maiores: card.tsx (338), vitest (334), react (304), skeleton.tsx (268), lucide-react (262), select.tsx (228), cn (200), @testing-library/react (186), client.ts (184), @tanstack/react-query (131), supabase/types.ts (112), contracts/index.ts (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `8a8fec3` ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)
 - 2026-12-26 `cfa14e3` fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)
 - 2026-12-26 `66e916e` fix: relatorio executivo mensal usa o cartao de indicador unico (E092) (#1156)
 - 2026-12-26 `565d497` security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `f3c273e` fix(chaves): aviso de rotação mostra três nomes e resume o resto (#1146)
 - 2026-12-26 `5e1b38b` fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1145)
 - 2026-12-26 `786f5f2` fix(executivo): relatório mensal cabe em 375 px (#1143)
-- 2026-12-26 `0e5b8b5` fix(burn-rate): selo, texto e ações do disparo deixam de se desalinhar no celular (#1142)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
