@@ -215,13 +215,17 @@ export default function BurnRate() {
           <div className="space-y-2">
             {alerts.data?.map((a) => (
               <div key={a.id} className="border rounded-lg p-3 space-y-2">
-                <div className="flex items-start gap-3">
-                  <Badge variant="outline" className={a.severity === "critical" ? "bg-destructive/15 text-destructive border-destructive/30" : "bg-warning/10 text-warning-strong border-warning/40"}>
+                {/* Celular: selo e acoes ficam na primeira linha e o texto ocupa a
+                    largura toda abaixo (order-last + w-full). A partir de sm volta
+                    a ser uma linha so. Sem min-w-0 o titulo longo empurrava o
+                    selo para baixo e os tres ficavam desalinhados. */}
+                <div className="flex flex-wrap items-start gap-3 sm:flex-nowrap">
+                  <Badge variant="outline" className={`shrink-0 ${a.severity === "critical" ? "bg-destructive/15 text-destructive border-destructive/30" : "bg-warning/10 text-warning-strong border-warning/40"}`}>
                     {a.severity}
                   </Badge>
-                  <div className="text-sm flex-1">
-                    <div className="font-medium">{a.title ?? a.alert_type}</div>
-                    <div className="text-muted-foreground">{a.description}</div>
+                  <div className="order-last w-full min-w-0 text-sm sm:order-none sm:w-auto sm:flex-1">
+                    <div className="font-medium break-words">{a.title ?? a.alert_type}</div>
+                    <div className="text-muted-foreground break-words">{a.description}</div>
                     <div className="text-xs text-muted-foreground mt-1">{new Date(a.created_at).toLocaleString("pt-BR")}</div>
                     {a.acknowledged_at && (
                       <div className="text-xs mt-1 flex items-center gap-1 text-success">
@@ -230,7 +234,7 @@ export default function BurnRate() {
                       </div>
                     )}
                   </div>
-                  <div className="flex flex-col gap-1">
+                  <div className="ml-auto flex shrink-0 flex-col gap-1 sm:ml-0">
                     <Link to={`/admin/runbook/${a.alert_type.replace("burn_rate_", "burn-rate-")}`}>
                       <Button variant="outline" size="sm" className="h-7 w-full">
                         <BookOpen className="w-3.5 h-3.5 mr-1" /> Runbook
