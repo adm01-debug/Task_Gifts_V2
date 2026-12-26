@@ -160,7 +160,7 @@ function QuizAdminContent() {
         <QuestionFormDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} editingId={editingId} form={form} setForm={setForm} departments={departments} onSubmit={handleSubmit} isSaving={createQuestion.isPending || updateQuestion.isPending} />
 
         <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
-          <AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Excluir pergunta?</AlertDialogTitle><AlertDialogDescription>Esta ação não pode ser desfeita.</AlertDialogDescription></AlertDialogHeader>
+          <AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Excluir pergunta?</AlertDialogTitle><AlertDialogDescription>O administrador pode restaurar em Registros excluídos.</AlertDialogDescription></AlertDialogHeader>
             <AlertDialogFooter><AlertDialogCancel>Cancelar</AlertDialogCancel><AlertDialogAction variant="destructive" onClick={handleDelete} >Excluir</AlertDialogAction></AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>

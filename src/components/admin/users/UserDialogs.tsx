@@ -260,63 +260,7 @@ export function BulkAssignDeptDialog({ open, onClose, selectedCount, dept, onDep
 }
 
 // Bulk Remove Role Confirmation
-interface BulkRemoveRoleConfirmProps {
-  open: boolean;
-  onClose: () => void;
-  role: AppRole | null;
-  selectedCount: number;
-  onConfirm: () => void;
-}
 
-export function BulkRemoveRoleConfirm({ open, onClose, role, selectedCount, onConfirm }: BulkRemoveRoleConfirmProps) {
-  return (
-    <AlertDialog open={open} onOpenChange={onClose}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Remover perfil de acesso em lote</AlertDialogTitle>
-          <AlertDialogDescription>
-            Tem certeza que deseja remover o perfil de acesso{" "}
-            <strong>{role && roleConfig[role].label}</strong>{" "}
-            de {selectedCount} usuário{selectedCount > 1 ? "s" : ""}?
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={onConfirm} >
-            Remover
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
-  );
-}
 
 // Bulk Remove Departments Confirmation
-interface BulkRemoveDeptsConfirmProps {
-  open: boolean;
-  onClose: (open: boolean) => void;
-  selectedCount: number;
-  onConfirm: () => void;
-}
 
-export function BulkRemoveDeptsConfirm({ open, onClose, selectedCount, onConfirm }: BulkRemoveDeptsConfirmProps) {
-  return (
-    <AlertDialog open={open} onOpenChange={onClose}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Remover de departamentos em lote</AlertDialogTitle>
-          <AlertDialogDescription>
-            Tem certeza que deseja remover {selectedCount} usuário{selectedCount > 1 ? "s" : ""}{" "}
-            de todos os departamentos?
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={onConfirm} >
-            Remover
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
-  );
-}

@@ -272,7 +272,7 @@ export function IpWhitelistManager() {
                                 <AlertDialogTitle>Remover IP</AlertDialogTitle>
                                 <AlertDialogDescription>
                                   Tem certeza que deseja remover {entry.ip_address} da whitelist?
-                                  Esta ação não pode ser desfeita.
+                                  O administrador pode restaurar em Registros excluídos.
                                 </AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>

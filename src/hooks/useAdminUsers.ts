@@ -246,32 +246,6 @@ export function useBulkAssignRole() {
 }
 
 // Bulk remove role from multiple users
-export function useBulkRemoveRole() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async ({ userIds, role }: { userIds: string[]; role: AppRole }) => {
-      const results = await Promise.allSettled(
-        userIds.map(async (userId) => {
-          const { error } = await supabase
-            .from("user_roles")
-            .delete()
-            .eq("user_id", userId)
-            .eq("role", role);
-
-          if (error) throw error;
-          return { userId };
-        })
-      );
-
-      return resumirLote(userIds, results);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
-      queryClient.invalidateQueries({ queryKey: adminUsersKeys.roles() });
-    },
-  });
-}
 
 // Bulk assign users to department
 export function useBulkAssignDepartment() {
@@ -314,28 +288,3 @@ export function useBulkAssignDepartment() {
 }
 
 // Bulk remove users from all departments
-export function useBulkRemoveFromDepartments() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (userIds: string[]) => {
-      const results = await Promise.allSettled(
-        userIds.map(async (userId) => {
-          const { error } = await supabase
-            .from("team_members")
-            .delete()
-            .eq("user_id", userId);
-
-          if (error) throw error;
-          return { userId };
-        })
-      );
-
-      return resumirLote(userIds, results);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: adminUsersKeys.teamMembers() });
-      queryClient.invalidateQueries({ queryKey: ["departments"] });
-    },
-  });
-}

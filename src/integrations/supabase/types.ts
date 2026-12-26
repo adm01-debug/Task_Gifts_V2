@@ -11556,6 +11556,21 @@ export type Database = {
       }
     }
     Functions: {
+      listar_registros_excluidos: {
+        Args: { p_antes_de?: number; p_limite?: number; p_tabela?: string }
+        Returns: {
+          em_cascata: boolean
+          excluido_em: string
+          excluido_por_nome: string
+          id: number
+          registro_id: string
+          restaurado_em: string
+          restauravel: boolean
+          rotulo: string
+          tabela: string
+        }[]
+      }
+      restaurar_registro_excluido: { Args: { p_id: number }; Returns: number }
       accept_campaign_goal: {
         Args: { p_campaign_id: string; p_target?: number }
         Returns: Json
