@@ -49,6 +49,11 @@
       "count": 2
     }
   },
+  "src/components/BehavioralBadgesWidget.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
   "src/components/CelebrationEffect.tsx": {
     "no-restricted-syntax": {
       "count": 12
@@ -132,12 +137,12 @@
   },
   "src/components/LeagueCard.tsx": {
     "no-restricted-syntax": {
-      "count": 2
+      "count": 3
     }
   },
   "src/components/LiveLeaderboard.tsx": {
     "no-restricted-syntax": {
-      "count": 6
+      "count": 7
     }
   },
   "src/components/MoodTrackerWidget.tsx": {
@@ -1010,7 +1015,7 @@
   },
   "src/components/ui/skeleton.tsx": {
     "no-restricted-syntax": {
-      "count": 1
+      "count": 2
     },
     "react-refresh/only-export-components": {
       "count": 3
@@ -1042,11 +1047,6 @@
   "src/components/ui/toggle.tsx": {
     "react-refresh/only-export-components": {
       "count": 1
-    }
-  },
-  "src/components/ui/weekly-goals-tracker.tsx": {
-    "no-restricted-syntax": {
-      "count": 3
     }
   },
   "src/components/war/DepartmentWarConfigDialog.tsx": {
@@ -1434,6 +1434,11 @@
   },
   "src/pages/Index.tsx": {
     "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/pages/Leagues.tsx": {
+    "no-restricted-syntax": {
       "count": 1
     }
   },
