@@ -30,9 +30,8 @@ describe("Lista de notificações com hierarquia e ação destrutiva fora da fre
     expect(pagina).toContain('<PageContainer largura="leitura"');
   });
 
-  it("Limpar todas não é mais a primeira ação em vermelho", () => {
-    expect(pagina).toContain('variant="ghost" size="sm" className="gap-2 text-muted-foreground"');
-    expect(pagina).not.toContain("gap-2 text-destructive");
-    expect(pagina.indexOf("<ListaDeNotificacoes")).toBeLessThan(pagina.indexOf("Limpar todas"));
+  it("a página não oferece apagar todas de uma vez", () => {
+    expect(pagina).not.toContain("Limpar todas");
+    expect(pagina).not.toContain("text-destructive");
   });
 });

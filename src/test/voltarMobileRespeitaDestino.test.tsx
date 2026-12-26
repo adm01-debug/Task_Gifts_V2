@@ -28,18 +28,11 @@ vi.mock("@/hooks/useNotifications", () => {
   // Identidades fixas: objeto novo por render reintroduz o efeito de realtime e trava o teste.
   const estado = { notifications: [] as unknown[], unreadCount: 0, isLoading: false, realtimeEnabled: false };
   const mutacao = { mutate: () => undefined, mutateAsync: async () => undefined };
-  const exclusaoAdiada = {
-    agendar: () => undefined,
-    desfazer: () => undefined,
-    cancelar: () => undefined,
-  };
   return {
     useNotifications: () => estado,
     useMarkAsRead: () => mutacao,
     useMarkAllAsRead: () => mutacao,
     useDeleteNotification: () => mutacao,
-    useClearAllNotifications: () => mutacao,
-    useExclusaoAdiadaDeNotificacoes: () => exclusaoAdiada,
   };
 });
 vi.mock("@/hooks/useAccessibility", () => ({

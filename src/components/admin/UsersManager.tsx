@@ -18,12 +18,12 @@ import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
 import {
   useAllUserRoles, useAssignRole, useRemoveRole, useAssignDepartment,
   useRemoveDepartmentMember, useAllTeamMembers, useBulkAssignRole,
-  useBulkRemoveRole, useBulkAssignDepartment, useBulkRemoveFromDepartments,
+  useBulkAssignDepartment,
   type BulkActionResult,
 } from "@/hooks/useAdminUsers";
 import {
   roleConfig, AssignRoleDialog, AssignDeptDialog, RemoveRoleConfirm,
-  BulkAssignRoleDialog, BulkAssignDeptDialog, BulkRemoveRoleConfirm, BulkRemoveDeptsConfirm,
+  BulkAssignRoleDialog, BulkAssignDeptDialog,
 } from "./users";
 import { UserRow } from "./users/UserRow";
 import { BulkActionsBar } from "./users/BulkActionsBar";
@@ -53,8 +53,6 @@ export function UsersManager() {
   const [bulkDeptDialog, setBulkDeptDialog] = useState(false);
   const [bulkRole, setBulkRole] = useState<AppRole>("employee");
   const [bulkDept, setBulkDept] = useState<string>("");
-  const [bulkRemoveRoleConfirm, setBulkRemoveRoleConfirm] = useState<AppRole | null>(null);
-  const [bulkRemoveDeptsConfirm, setBulkRemoveDeptsConfirm] = useState(false);
 
   const { data: profiles, isLoading: profilesLoading } = useProfiles();
   const { data: departments } = useDepartments();
@@ -65,9 +63,7 @@ export function UsersManager() {
   const assignDepartment = useAssignDepartment();
   const removeDepartmentMember = useRemoveDepartmentMember();
   const bulkAssignRole = useBulkAssignRole();
-  const bulkRemoveRole = useBulkRemoveRole();
   const bulkAssignDepartment = useBulkAssignDepartment();
-  const bulkRemoveFromDepartments = useBulkRemoveFromDepartments();
 
   const userRolesMap = useMemo(() => {
     const map = new Map<string, AppRole[]>();
@@ -288,12 +284,8 @@ export function UsersManager() {
           onClear={() => setSelectedUsers([])}
           onBulkAssignRole={() => setBulkRoleDialog(true)}
           onBulkAssignDept={() => setBulkDeptDialog(true)}
-          onBulkRemoveRole={(role) => setBulkRemoveRoleConfirm(role)}
-          onBulkRemoveDepts={() => setBulkRemoveDeptsConfirm(true)}
           isPendingAssignRole={bulkAssignRole.isPending}
           isPendingAssignDept={bulkAssignDepartment.isPending}
-          isPendingRemoveRole={bulkRemoveRole.isPending}
-          isPendingRemoveDepts={bulkRemoveFromDepartments.isPending}
         />
       )}
 
@@ -395,8 +387,6 @@ export function UsersManager() {
       <RemoveRoleConfirm open={!!removeRoleConfirm} onClose={() => setRemoveRoleConfirm(null)} role={removeRoleConfirm?.role || null} onConfirm={handleRemoveRole} />
       <BulkAssignRoleDialog open={bulkRoleDialog} onClose={() => setBulkRoleDialog(false)} selectedCount={selectedUsers.length} role={bulkRole} onRoleChange={setBulkRole} onAssign={async () => { try { const result = await bulkAssignRole.mutateAsync({ userIds: selectedUsers, role: bulkRole }); setBulkRoleDialog(false); relatarLote(result, "Perfil de acesso atribuído"); } catch { toast.error("Não foi possível atribuir os perfis de acesso"); } }} isPending={bulkAssignRole.isPending} />
       <BulkAssignDeptDialog open={bulkDeptDialog} onClose={() => setBulkDeptDialog(false)} selectedCount={selectedUsers.length} dept={bulkDept} onDeptChange={setBulkDept} departments={departments || []} onAssign={async () => { try { const result = await bulkAssignDepartment.mutateAsync({ userIds: selectedUsers, departmentId: bulkDept }); setBulkDeptDialog(false); setBulkDept(""); relatarLote(result, "Adicionados ao departamento"); } catch { toast.error("Erro ao adicionar ao departamento"); } }} isPending={bulkAssignDepartment.isPending} />
-      <BulkRemoveRoleConfirm open={!!bulkRemoveRoleConfirm} onClose={() => setBulkRemoveRoleConfirm(null)} role={bulkRemoveRoleConfirm} selectedCount={selectedUsers.length} onConfirm={async () => { if (!bulkRemoveRoleConfirm) return; try { const result = await bulkRemoveRole.mutateAsync({ userIds: selectedUsers, role: bulkRemoveRoleConfirm }); setBulkRemoveRoleConfirm(null); relatarLote(result, "Perfil de acesso removido"); } catch { toast.error("Não foi possível remover os perfis de acesso"); } }} />
-      <BulkRemoveDeptsConfirm open={bulkRemoveDeptsConfirm} onClose={setBulkRemoveDeptsConfirm} selectedCount={selectedUsers.length} onConfirm={async () => { try { const result = await bulkRemoveFromDepartments.mutateAsync(selectedUsers); setBulkRemoveDeptsConfirm(false); relatarLote(result, "Removidos dos departamentos"); } catch { toast.error("Erro ao remover dos departamentos"); } }} />
     </div>
   );
 }

@@ -35,12 +35,6 @@ vi.mock("@/hooks/useNotifications", () => ({
   useMarkAsRead: () => ({ mutate: vi.fn() }),
   useMarkAllAsRead: () => ({ mutate: vi.fn() }),
   useDeleteNotification: () => ({ mutate: vi.fn() }),
-  useClearAllNotifications: () => ({ mutate: vi.fn() }),
-  useExclusaoAdiadaDeNotificacoes: () => ({
-    agendar: vi.fn(),
-    desfazer: vi.fn(),
-    cancelar: vi.fn(),
-  }),
 }));
 
 vi.mock("react-router-dom", async (importOriginal) => ({
