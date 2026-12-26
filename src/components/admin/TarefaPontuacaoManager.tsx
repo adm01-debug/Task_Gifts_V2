@@ -128,7 +128,7 @@ export function TarefaPontuacaoManager() {
           </CardTitle>
           <CardDescription>
             Estes valores valem para toda tarefa que chega do kit promo-tarefas. A troca so afeta
-            tarefas concluidas depois de salvar.
+            tarefas concluídas depois de salvar.
           </CardDescription>
         </CardHeader>
         <CardContent>

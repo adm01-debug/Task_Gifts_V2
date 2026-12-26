@@ -134,7 +134,7 @@ export function MensagensColaboradores() {
     queryKey: ["zapp-colaboradores"],
     queryFn: async (): Promise<LinhaColaborador[]> => {
       // A RPC ja resolve departamento e grupo de trabalho (e respeita o opt-out);
-      // sem permissao para ela, a tela cai na lista simples de profiles.
+      // sem permissão para ela, a tela cai na lista simples de profiles.
       const comDepartamento = await zappMensagensService.listarColaboradoresDoDepartamento();
       if (comDepartamento && comDepartamento.length > 0) {
         return comDepartamento.map((colaborador) => ({
