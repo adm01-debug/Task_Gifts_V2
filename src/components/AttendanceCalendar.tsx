@@ -142,7 +142,7 @@ export const AttendanceCalendar = ({ records }: AttendanceCalendarProps) => {
       case 'future':
         return 'Dia futuro';
       case 'today-pending':
-        return 'Aguardando check-in';
+        return 'Aguardando entrada';
       default:
         return '';
     }

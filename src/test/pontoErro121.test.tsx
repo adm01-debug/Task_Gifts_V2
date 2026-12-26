@@ -62,12 +62,12 @@ beforeEach(() => {
 });
 
 describe("Ponto - etapa 121", () => {
-  it("quando o registro de hoje falha, avisa que nada foi perdido e nao oferece Check-in", () => {
+  it("quando o registro de hoje falha, avisa que nada foi perdido e nao oferece o botao de entrada", () => {
     estado.hoje = { data: undefined, isLoading: false, isError: true };
     renderizar();
     expect(screen.getByText("Não foi possível carregar o ponto de hoje")).toBeTruthy();
-    expect(screen.queryByRole("button", { name: /Check-in/i })).toBeNull();
-    expect(screen.queryByRole("button", { name: /Check-out/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Registrar entrada/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Registrar saída/i })).toBeNull();
   });
 
   it("'Tentar novamente' do cartao de hoje refaz a consulta do dia", () => {
@@ -78,17 +78,17 @@ describe("Ponto - etapa 121", () => {
     expect(refazerHoje).toHaveBeenCalled();
   });
 
-  it("enquanto carrega, mostra esqueleto e nao mostra Check-in", () => {
+  it("enquanto carrega, mostra esqueleto e nao mostra o botao de entrada", () => {
     estado.hoje = { data: undefined, isLoading: true, isError: false };
     renderizar();
     expect(screen.getByLabelText("Carregando o ponto de hoje")).toBeTruthy();
-    expect(screen.queryByRole("button", { name: /Check-in/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Registrar entrada/i })).toBeNull();
   });
 
   it("sem registros recentes, diz que ainda nao ha registro", () => {
     estado.recentes = { data: [], isLoading: false, isError: false };
     renderizar();
-    expect(screen.getByText("Nenhum registro ainda. Faça o check-in acima para começar.")).toBeTruthy();
+    expect(screen.getByText("Nenhum registro ainda. Registre a entrada acima para começar.")).toBeTruthy();
   });
 
   it("quando os registros recentes falham, avisa e permite tentar de novo", () => {
@@ -99,14 +99,14 @@ describe("Ponto - etapa 121", () => {
     expect(refazerRecentes).toHaveBeenCalled();
   });
 
-  it("com registro de hoje, mostra o Check-in desabilitado e o horario gravado", () => {
+  it("com registro de hoje, mostra o botao de entrada desabilitado e o horario gravado", () => {
     estado.hoje = {
       data: { id: "r1", check_in: "2026-01-05T11:02:00.000Z", check_out: null, is_punctual: true, late_minutes: 0 },
       isLoading: false,
       isError: false,
     };
     renderizar();
-    const checkin = screen.getByRole("button", { name: /Check-in/i });
+    const checkin = screen.getByRole("button", { name: /Registrar entrada/i });
     expect(checkin.hasAttribute("disabled")).toBe(true);
   });
 });

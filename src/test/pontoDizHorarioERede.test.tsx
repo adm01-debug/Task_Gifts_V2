@@ -22,7 +22,7 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 beforeEach(() => vi.clearAllMocks());
 
 describe("ponto diz o horario gravado e o que fazer", () => {
-  it("check-in pontual mostra a hora do servidor, o XP e o streak", async () => {
+  it("entrada pontual mostra a hora do servidor, o XP e a sequência", async () => {
     checkInSpy.mockResolvedValue({
       record: { check_in: "2026-01-05T11:02:00.000Z" },
       isPunctual: true, lateMinutes: 0, xpEarned: 25, bonusXp: 5, comboMultiplier: 1.2, newStreak: 6,
@@ -31,13 +31,13 @@ describe("ponto diz o horario gravado e o que fazer", () => {
     await act(async () => { result.current.mutate(); });
     await waitFor(() => expect(toast.success).toHaveBeenCalled());
     const [titulo, opcoes] = toast.success.mock.calls[0];
-    expect(titulo).toMatch(/check-in às \d{2}:\d{2}/i);
+    expect(titulo).toMatch(/entrada registrada às \d{2}:\d{2}/i);
     expect(titulo).toContain("+25 XP");
-    expect(titulo).toContain("Streak: 6 dias");
+    expect(titulo).toContain("Sequência: 6 dias");
     expect(opcoes.duration).toBeGreaterThanOrEqual(5000);
   });
 
-  it("check-in atrasado nao pune e confirma que o ponto foi gravado", async () => {
+  it("entrada atrasada nao pune e confirma que o ponto foi gravado", async () => {
     checkInSpy.mockResolvedValue({
       record: { check_in: "2026-01-05T11:31:00.000Z" },
       isPunctual: false, lateMinutes: 29, xpEarned: 10, bonusXp: 0, comboMultiplier: 1, newStreak: 0,
@@ -63,13 +63,13 @@ describe("ponto diz o horario gravado e o que fazer", () => {
     await waitFor(() => expect(checkInSpy).toHaveBeenCalledTimes(1));
   });
 
-  it("check-out mostra a hora de saida e as horas trabalhadas", async () => {
+  it("saída mostra a hora de saida e as horas trabalhadas", async () => {
     checkOutSpy.mockResolvedValue({ check_in: "2026-01-05T11:02:00.000Z", check_out: "2026-01-05T20:31:00.000Z" });
     const { result } = renderHook(() => useCheckOut(), { wrapper });
     await act(async () => { result.current.mutate(); });
     await waitFor(() => expect(toast.success).toHaveBeenCalled());
     const [titulo, opcoes] = toast.success.mock.calls[0];
-    expect(titulo).toMatch(/check-out às \d{2}:\d{2}/i);
+    expect(titulo).toMatch(/saída registrada às \d{2}:\d{2}/i);
     expect(opcoes.description).toContain("9h29");
   });
 });

@@ -144,7 +144,7 @@ const Attendance = () => {
                   loading={checkIn.isPending}
                   loadingText="Registrando..."
                 >
-                  <CheckCircle2 className="w-4 h-4 mr-2" />{isOffline ? "Sem conexão (Check-in)" : "Check-in"}
+                  <CheckCircle2 className="w-4 h-4 mr-2" />{isOffline ? "Sem conexão (entrada)" : "Registrar entrada"}
                 </Button>
                 <Button
                   variant="outline"
@@ -156,19 +156,19 @@ const Attendance = () => {
                   loading={checkOut.isPending}
                   loadingText="Registrando..."
                 >
-                  <XCircle className="w-4 h-4 mr-2" />{isOffline ? "Sem conexão (Check-out)" : "Check-out"}
+                  <XCircle className="w-4 h-4 mr-2" />{isOffline ? "Sem conexão (saída)" : "Registrar saída"}
                 </Button>
               </div>
               {todayRecord?.check_in && (
                 <p className="text-sm text-muted-foreground text-center">
                   {todayRecord.check_out
                     ? `Seu dia está fechado: entrada às ${format(parseISO(todayRecord.check_in), "HH:mm")} e saída às ${format(parseISO(todayRecord.check_out), "HH:mm")}.`
-                    : `Entrada registrada às ${format(parseISO(todayRecord.check_in), "HH:mm")}. O check-out libera quando você sair.`}
+                    : `Entrada registrada às ${format(parseISO(todayRecord.check_in), "HH:mm")}. A saída fica disponível quando você sair.`}
                 </p>
               )}
               {!todayRecord?.check_in && (
                 <p className="text-sm text-muted-foreground text-center">
-                  O check-out fica disponível depois do check-in de hoje.
+                  A saída fica disponível depois da entrada de hoje.
                 </p>
               )}
               </>
@@ -177,7 +177,7 @@ const Attendance = () => {
           </Card>
 
           <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
-            <CardHeader><CardTitle className="flex items-center gap-2"><Flame className="w-5 h-5 text-streak" />Streak de pontualidade</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Flame className="w-5 h-5 text-streak" />Sequência de pontualidade</CardTitle></CardHeader>
             <CardContent>
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="min-w-0"><motion.p className="text-metrica font-bold text-streak tabular-nums" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 0.1 }}>{streak?.current_streak || 0}</motion.p><p className="text-sm text-muted-foreground">Atual</p></div>
@@ -244,7 +244,7 @@ const Attendance = () => {
             )}
             {!recentesCarregando && !recentesFalhou && recentRecords?.length === 0 && (
               <p className="text-sm text-muted-foreground">
-                Nenhum registro ainda. Faça o check-in acima para começar.
+                Nenhum registro ainda. Registre a entrada acima para começar.
               </p>
             )}
             {!recentesCarregando && !recentesFalhou && !!recentRecords?.length && (
