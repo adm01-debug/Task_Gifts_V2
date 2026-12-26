@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "75626ae95842ae3f1edd446064be76ef19b39d45",
+  "sha": "5e1b38b36d7b6399d599237c1070a0a0068ed2c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 16:43 UTC",
-  "files_total": 2540,
-  "code_files": 2380,
-  "code_lines": 396162
+  "generated_at": "2026-12-26 16:55 UTC",
+  "files_total": 2544,
+  "code_files": 2384,
+  "code_lines": 396285
  },
  "version": "1.3.2",
- "facts_hash": "323bce56378ef3fa",
+ "facts_hash": "1a34b45c349ce573",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1004,
+   ".ts": 1008,
    ".tsx": 897,
    ".sql": 443,
    ".mjs": 28,
@@ -62881,7 +62881,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29433,
+   "lines": 29440,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63454,8 +63454,8 @@
   },
   {
    "module": "src/test",
-   "files": 687,
-   "lines": 80681,
+   "files": 691,
+   "lines": 80797,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63572,6 +63572,7 @@
     "src/test/backLinkCelular.test.tsx",
     "src/test/badgeNaoLidas.test.tsx",
     "src/test/barraAbasRolagemA23.test.tsx",
+    "src/test/barraDeAcaoNovaAssinatura.test.ts",
     "src/test/barraDeProgressoReal.test.tsx",
     "src/test/barrasDeAbasRolam.test.ts",
     "src/test/behavioralBadgesService.test.ts",
@@ -63584,8 +63585,7 @@
     "src/test/boardStatsPdf.simulation.test.ts",
     "src/test/boardTrail.simulation.test.ts",
     "src/test/boardTrailAuthoring.test.ts",
-    "src/test/boardTrailService.test.ts",
-    "src/test/bossAlerts.simulation.test.ts"
+    "src/test/boardTrailService.test.ts"
    ]
   },
   {
@@ -103377,6 +103377,22 @@
     "name": "barra curta usa exatamente o mesmo componente base"
    },
    {
+    "file": "src/test/barraDeAcaoNovaAssinatura.test.ts",
+    "name": "barra de ação da nova assinatura"
+   },
+   {
+    "file": "src/test/barraDeAcaoNovaAssinatura.test.ts",
+    "name": "gruda no rodapé, sem buraco"
+   },
+   {
+    "file": "src/test/barraDeAcaoNovaAssinatura.test.ts",
+    "name": "empilha os botões no celular e alinha à direita a partir de sm"
+   },
+   {
+    "file": "src/test/barraDeAcaoNovaAssinatura.test.ts",
+    "name": "a barra fica acima do conteúdo rolado"
+   },
+   {
     "file": "src/test/barraDeProgressoReal.test.tsx",
     "name": "barra de topo guiada por carregamento real (etapa 60)"
    },
@@ -106437,6 +106453,22 @@
     "name": "o avatar não vira botão dentro de botão"
    },
    {
+    "file": "src/test/cartoesDeResumoSemanal.test.ts",
+    "name": "cartão de resumo semanal"
+   },
+   {
+    "file": "src/test/cartoesDeResumoSemanal.test.ts",
+    "name": "os selos formam grid no celular e linha a partir de sm"
+   },
+   {
+    "file": "src/test/cartoesDeResumoSemanal.test.ts",
+    "name": "o título pode quebrar linha sem estourar o cartão"
+   },
+   {
+    "file": "src/test/cartoesDeResumoSemanal.test.ts",
+    "name": "o rótulo do botão não empurra o selo vizinho"
+   },
+   {
     "file": "src/test/casasDoTabuleiroIdsUnicos.test.ts",
     "name": "editor de casa do tabuleiro"
    },
@@ -109255,6 +109287,18 @@
    {
     "file": "src/test/dialogRolagem.test.tsx",
     "name": "o ponto de troca para folha inferior e o mesmo do resto do app (768px)"
+   },
+   {
+    "file": "src/test/disparosBurnRate.test.ts",
+    "name": "lista de disparos do burn-rate"
+   },
+   {
+    "file": "src/test/disparosBurnRate.test.ts",
+    "name": "no celular o texto ocupa a linha inteira abaixo do selo"
+   },
+   {
+    "file": "src/test/disparosBurnRate.test.ts",
+    "name": "o selo e as ações não encolhem"
    },
    {
     "file": "src/test/dueloDesfazer.test.ts",
@@ -120671,6 +120715,26 @@
    {
     "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
     "name": "sem estado do banco não inventa contagem"
+   },
+   {
+    "file": "src/test/relatorioExecutivoCelular.test.ts",
+    "name": "relatório executivo no celular"
+   },
+   {
+    "file": "src/test/relatorioExecutivoCelular.test.ts",
+    "name": "os botões ocupam a linha inteira no celular"
+   },
+   {
+    "file": "src/test/relatorioExecutivoCelular.test.ts",
+    "name": "o seletor de período não tem largura fixa no celular"
+   },
+   {
+    "file": "src/test/relatorioExecutivoCelular.test.ts",
+    "name": "o cartão de período empilha no celular"
+   },
+   {
+    "file": "src/test/relatorioExecutivoCelular.test.ts",
+    "name": "o valor do indicador quebra em vez de empurrar a variação para fora"
    },
    {
     "file": "src/test/relatoriosSemNumerosInventados.test.ts",
@@ -185500,7 +185564,7 @@
   },
   "src/pages/BurnRate.tsx": {
    "path": "src/pages/BurnRate.tsx",
-   "lines": 271,
+   "lines": 275,
    "exports": [
     "function BurnRate"
    ],
@@ -187426,7 +187490,7 @@
   },
   "src/pages/WebhookSubscriptionNew.tsx": {
    "path": "src/pages/WebhookSubscriptionNew.tsx",
-   "lines": 316,
+   "lines": 319,
    "exports": [
     "function WebhookSubscriptionNew"
    ],
@@ -198000,6 +198064,23 @@
     "barra curta usa exatamente o mesmo componente base"
    ]
   },
+  "src/test/barraDeAcaoNovaAssinatura.test.ts": {
+   "path": "src/test/barraDeAcaoNovaAssinatura.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ARQUIVO",
+     "value": "\"src/pages/WebhookSubscriptionNew.tsx\""
+    }
+   ],
+   "tests": [
+    "barra de ação da nova assinatura",
+    "gruda no rodapé, sem buraco",
+    "empilha os botões no celular e alinha à direita a partir de sm",
+    "a barra fica acima do conteúdo rolado"
+   ]
+  },
   "src/test/barraDeProgressoReal.test.tsx": {
    "path": "src/test/barraDeProgressoReal.test.tsx",
    "lines": 95,
@@ -199345,6 +199426,23 @@
     "o avatar não vira botão dentro de botão"
    ]
   },
+  "src/test/cartoesDeResumoSemanal.test.ts": {
+   "path": "src/test/cartoesDeResumoSemanal.test.ts",
+   "lines": 28,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ARQUIVO",
+     "value": "\"src/pages/SecurityDigests.tsx\""
+    }
+   ],
+   "tests": [
+    "cartão de resumo semanal",
+    "os selos formam grid no celular e linha a partir de sm",
+    "o título pode quebrar linha sem estourar o cartão",
+    "o rótulo do botão não empurra o selo vizinho"
+   ]
+  },
   "src/test/casasDoTabuleiroIdsUnicos.test.ts": {
    "path": "src/test/casasDoTabuleiroIdsUnicos.test.ts",
    "lines": 27,
@@ -200627,6 +200725,22 @@
     "o no tem teto e esconde o excesso; o corpo rola e o X fica fora da rolagem",
     "no celular o mesmo conteudo vira folha inferior com titulo e alca",
     "o ponto de troca para folha inferior e o mesmo do resto do app (768px)"
+   ]
+  },
+  "src/test/disparosBurnRate.test.ts": {
+   "path": "src/test/disparosBurnRate.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ARQUIVO",
+     "value": "\"src/pages/BurnRate.tsx\""
+    }
+   ],
+   "tests": [
+    "lista de disparos do burn-rate",
+    "no celular o texto ocupa a linha inteira abaixo do selo",
+    "o selo e as ações não encolhem"
    ]
   },
   "src/test/dueloDesfazer.test.ts": {
@@ -206116,6 +206230,24 @@
     "usa o limite do banco e nunca mostra número negativo",
     "o primeiro degrau de bloqueio e 5 falhas, como check_login_lockout em producao",
     "sem estado do banco não inventa contagem"
+   ]
+  },
+  "src/test/relatorioExecutivoCelular.test.ts": {
+   "path": "src/test/relatorioExecutivoCelular.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ARQUIVO",
+     "value": "\"src/pages/ExecutiveMonthlyReport.tsx\""
+    }
+   ],
+   "tests": [
+    "relatório executivo no celular",
+    "os botões ocupam a linha inteira no celular",
+    "o seletor de período não tem largura fixa no celular",
+    "o cartão de período empilha no celular",
+    "o valor do indicador quebra em vez de empurrar a variação para fora"
    ]
   },
   "src/test/relatoriosSemNumerosInventados.test.ts": {
@@ -217605,10 +217737,50 @@
   }
  },
  "git": {
-  "sha": "75626ae95842ae3f1edd446064be76ef19b39d45",
+  "sha": "5e1b38b36d7b6399d599237c1070a0a0068ed2c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5e1b38b",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1145)",
+    "files": [
+     "src/pages/WebhookSubscriptionNew.tsx",
+     "src/test/barraDeAcaoNovaAssinatura.test.ts"
+    ]
+   },
+   {
+    "sha": "786f5f2",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(executivo): relatório mensal cabe em 375 px (#1143)",
+    "files": [
+     "src/pages/ExecutiveMonthlyReport.tsx",
+     "src/test/relatorioExecutivoCelular.test.ts"
+    ]
+   },
+   {
+    "sha": "0e5b8b5",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(burn-rate): selo, texto e ações do disparo deixam de se desalinhar no celular (#1142)",
+    "files": [
+     "src/pages/BurnRate.tsx",
+     "src/test/disparosBurnRate.test.ts"
+    ]
+   },
+   {
+    "sha": "7d1c3b7",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(segurança): cartão do resumo semanal cabe em 375 px (#1140)",
+    "files": [
+     "src/pages/SecurityDigests.tsx",
+     "src/test/cartoesDeResumoSemanal.test.ts"
+    ]
+   },
    {
     "sha": "75626ae",
     "date": "2026-12-26",
@@ -217977,59 +218149,6 @@
      "src/test/powerUpsService.test.ts",
      "src/test/questBuilderDescarte.test.tsx"
     ]
-   },
-   {
-    "sha": "76fd6f2",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "perf(bundle): tirar grafico e PDF do carregamento da primeira tela (#1114)",
-    "files": [
-     "src/test/bundleInicialSemLibPesada.test.ts",
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "08de7fb",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(ui): abrir dialogo de confirmacao no Cancelar, nao na acao de risco (#1112)",
-    "files": [
-     "src/components/ui/alert-dialog.tsx",
-     "src/test/confirmDialogFocoNoCancelar.test.tsx"
-    ]
-   },
-   {
-    "sha": "b2b777e",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(admin): acentua os textos de missões, competências e pontuação (E144) (#1110)",
-    "files": [
-     "src/components/admin/MensagensColaboradores.tsx",
-     "src/components/admin/TarefaPontuacaoManager.tsx",
-     "src/hooks/useMissions.ts",
-     "src/pages/CompetenciasAdmin.tsx",
-     "src/pages/MissoesDepartamentoAdmin.tsx",
-     "src/test/acentosAdmin144.test.ts",
-     "src/test/mensagensColaboradoresZapp.test.tsx"
-    ]
-   },
-   {
-    "sha": "7fe8827",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(design): XP e moedas com separador de milhar (E143) (#1109)",
-    "files": [
-     "src/components/board/BoardLeaderboard.tsx",
-     "src/components/duels/DuelCard.tsx",
-     "src/components/prediction/PredictionMarketCard.tsx",
-     "src/components/search/SearchResultsList.tsx",
-     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
-     "src/components/shop-admin/PurchasesManager.tsx",
-     "src/components/trails/TrailCard.tsx",
-     "src/pages/Leagues.tsx",
-     "src/pages/TrailDetail.tsx",
-     "src/test/milharValores143.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -218046,12 +218165,8 @@
     3
    ],
    [
-    "src/pages/TrailDetail.tsx",
-    3
-   ],
-   [
-    "src/pages/Leagues.tsx",
-    3
+    "src/pages/ExecutiveMonthlyReport.tsx",
+    2
    ],
    [
     "eslint-suppressions.json",
@@ -218087,6 +218202,10 @@
    ],
    [
     "src/components/lms/ModuleViewer.tsx",
+    2
+   ],
+   [
+    "src/pages/TrailDetail.tsx",
     2
    ],
    [

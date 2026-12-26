@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "75626ae95842ae3f1edd446064be76ef19b39d45",
+  "commit": "5e1b38b36d7b6399d599237c1070a0a0068ed2c9",
   "branch": "main",
-  "data_commit": "2026-12-26T13:02:22-03:00",
+  "data_commit": "2026-12-26T13:39:52-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5e1b38b",
+    "data": "2026-12-26",
+    "assunto": "fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1145)"
+   },
+   {
+    "sha": "786f5f2",
+    "data": "2026-12-26",
+    "assunto": "fix(executivo): relatório mensal cabe em 375 px (#1143)"
+   },
+   {
+    "sha": "0e5b8b5",
+    "data": "2026-12-26",
+    "assunto": "fix(burn-rate): selo, texto e ações do disparo deixam de se desalinhar no celular (#1142)"
+   },
+   {
+    "sha": "7d1c3b7",
+    "data": "2026-12-26",
+    "assunto": "fix(segurança): cartão do resumo semanal cabe em 375 px (#1140)"
+   },
    {
     "sha": "75626ae",
     "data": "2026-12-26",
@@ -111,29 +131,9 @@
     "sha": "4951517",
     "data": "2026-12-25",
     "assunto": "chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1118)"
-   },
-   {
-    "sha": "1df9a6f",
-    "data": "2026-12-25",
-    "assunto": "feat(e2e): teste de larguras de tela em 375, 1366 e 1920 px (etapa 149) (#1117)"
-   },
-   {
-    "sha": "4e9a631",
-    "data": "2026-12-25",
-    "assunto": "fix(numeros): formata valores dos painéis de gestão no padrão brasileiro (E145) (#1111)"
-   },
-   {
-    "sha": "36a3309",
-    "data": "2026-12-25",
-    "assunto": "feat(testes): mede o contraste dos tokens nos dois temas (E148) (#1116)"
-   },
-   {
-    "sha": "1f2bcf7",
-    "data": "2026-12-25",
-    "assunto": "chore(lint): barra cor crua e tamanho fora da escala (E147) (#1115)"
    }
   ],
-  "arquivos_mudados_7d": 581,
+  "arquivos_mudados_7d": 586,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -180,10 +180,6 @@
     "mudancas": 27
    },
    {
-    "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 25
-   },
-   {
     "pasta": "src/components/dashboard",
     "mudancas": 25
    },
@@ -194,12 +190,16 @@
    {
     "pasta": "src/components/profile",
     "mudancas": 23
+   },
+   {
+    "pasta": "docs/pendencias/_ordem.md",
+    "mudancas": 22
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 25
+    "mudancas": 22
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -218,12 +218,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 15
+    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2525,
-  "arquivos_codigo": 1931,
-  "linhas_codigo": 334034,
+  "arquivos_total": 2529,
+  "arquivos_codigo": 1935,
+  "linhas_codigo": 334157,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 718,
+  "testes": 722,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29433
+   "linhas": 29440
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 6870
   },
   "src/test": {
-   "arquivos": 687,
-   "linhas": 80681
+   "arquivos": 691,
+   "linhas": 80797
   },
   "src/types": {
    "arquivos": 2,

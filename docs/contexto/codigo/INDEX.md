@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `75626ae95842ae3f1edd446064be76ef19b39d45` (2026-12-26T13:02:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5e1b38b36d7b6399d599237c1070a0a0068ed2c9` (2026-12-26T13:39:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1899), SQL (443), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1903), SQL (443), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2525 |
-| arquivos_codigo | 1931 |
-| linhas_codigo | 334034 |
+| arquivos_total | 2529 |
+| arquivos_codigo | 1935 |
+| linhas_codigo | 334157 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 256 |
 | migrations | 402 |
 | cron_jobs | 46 |
-| testes | 718 |
+| testes | 722 |
 | workflows | 8 |
 | scripts | 59 |
 | docs_md | 93 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (472), src/pages (92), src/contexts (6)
 - hooks: src/hooks (160), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (152), src/services (116), src/integrations (3)
-- testes: co-localizado (*.test) (690), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (694), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (36), scripts/ci (7), scripts/db-audit (4)
@@ -312,19 +312,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16524 nós · 42382 arestas · 1189 comunidades · grafo do commit `75626ae9`
-- comunidades maiores: lucide-react (413), vitest (307), button.tsx (306), react (267), sonner (213), cn (195), supabase (180), @testing-library/react (158), UsersManager.tsx (125), AdminTelemetria.tsx (116), contracts/index.ts (115), lib.mjs (105)
+- 16528 nós · 42398 arestas · 1199 comunidades · grafo do commit `5e1b38b3`
+- comunidades maiores: lucide-react (475), react (379), vitest (330), empty-state.tsx (251), cn (199), skeleton.tsx (191), client.ts (182), @testing-library/react (162), AdminPanel.tsx (119), requestId.ts (118), react-router-dom (118), contracts/index.ts (115)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/pendencias/_ordem.md (25)
+- docs/pendencias/_ordem.md (22)
 - supabase/functions/zapp-mensagens/index.ts (19)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
 - src/pages/Shop.tsx (17)
 - src/pages/Leagues.tsx (16)
-- docs/estado/09-validacao-e-errata.md (15)
 - src/pages/Goals.tsx (15)
+- docs/estado/09-validacao-e-errata.md (14)
 - scripts/db-audit/migration-pendentes.json (14)
 - src/components/lms/ModuleViewer.tsx (13)
 - tailwind.config.ts (13)
@@ -411,6 +411,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `5e1b38b` fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1145)
+- 2026-12-26 `786f5f2` fix(executivo): relatório mensal cabe em 375 px (#1143)
+- 2026-12-26 `0e5b8b5` fix(burn-rate): selo, texto e ações do disparo deixam de se desalinhar no celular (#1142)
+- 2026-12-26 `7d1c3b7` fix(segurança): cartão do resumo semanal cabe em 375 px (#1140)
 - 2026-12-26 `75626ae` fix(alertas): célula do mapa de calor cabe o número e a legenda mostra as cores reais (#1138)
 - 2026-12-26 `752eb9f` fix(tabuleiro): rótulo da casa para de espremer o campo e o id para de repetir (#1137)
 - 2026-12-26 `a052cad` fix(rodadas): tabuleiro, guerra e chefe usam o mesmo seletor de rodada (#1136)
@@ -422,10 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `408b987` fix(design): card e botao base mais calmos (#1130)
 - 2026-12-26 `181fee2` fix(design): interface sem italico (#1129)
 - 2026-12-26 `8e21c55` fix(design): sombras sem CSS gerado agora produzem o efeito escrito (#1128)
-- 2026-12-26 `f4dd914` perf(competencias): painel da equipe passa de 5xN consultas para 5 (#1126)
-- 2026-12-26 `44a3022` feat(menu): dar entrada de interface a Minhas missoes e Minhas tarefas (#1125)
-- 2026-12-26 `33194c7` test(storybook): guarda do catalogo visual (autodocs e E150) (#1127)
-- 2026-12-26 `4489c5c` docs(design): marca as 150 etapas como concluidas e registra como foi conferido (#1121)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
