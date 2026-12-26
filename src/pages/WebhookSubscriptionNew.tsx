@@ -289,9 +289,12 @@ export default function WebhookSubscriptionNew() {
         </CardContent>
       </Card>
 
-      <div className="flex items-center justify-end gap-2 sticky bottom-4 bg-background/80 backdrop-blur border rounded-xl p-3">
-        <Button variant="ghost" onClick={goBack}>Cancelar</Button>
-        <Button onClick={save} disabled={!canSave}>
+      {/* Barra de ação que gruda no rodapé da viewport. O `bottom-4` antigo
+          deixava 16px de buraco por onde o último campo aparecia, e em 375px os
+          dois botões não cabiam lado a lado. */}
+      <div className="sticky bottom-0 z-10 -mx-4 flex flex-col-reverse items-stretch gap-2 rounded-xl border bg-background/95 p-3 backdrop-blur sm:-mx-0 sm:flex-row sm:items-center sm:justify-end">
+        <Button variant="ghost" onClick={goBack} className="sm:w-auto">Cancelar</Button>
+        <Button onClick={save} disabled={!canSave} className="sm:w-auto">
           <Save className="w-4 h-4 mr-2" />
           {saving ? "Salvando…" : "Criar assinatura"}
         </Button>
