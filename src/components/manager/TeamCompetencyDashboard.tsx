@@ -56,18 +56,25 @@ export function TeamCompetencyDashboard() {
     queryKey: ["team-competencies", teamMembers?.map(m => m.id)],
     queryFn: async () => {
       if (!teamMembers?.length) return [];
-      const results: TeamMemberCompetency[] = [];
-      for (const member of teamMembers) {
-        const competencies = await competencyService.getUserCompetencies(member.id);
-        const avgScore = competencies.reduce((acc, c) => acc + c.value, 0) / competencies.length;
-        results.push({
+      // Era `for (const member of teamMembers) await getUserCompetencies(id)`:
+      // 5 consultas por membro, uma esperando a outra — time de 40 pessoas dava
+      // 200 ida-e-volta encadeados e ~20 s de skeleton em 4G. Agora sao 5
+      // consultas no total, independente do tamanho do time.
+      const porUsuario = await competencyService.getCompetenciesForUsers(
+        teamMembers.map((member) => member.id),
+      );
+      return teamMembers.map((member) => {
+        const competencies = porUsuario.get(member.id) ?? [];
+        const avgScore = competencies.length
+          ? competencies.reduce((acc, c) => acc + c.value, 0) / competencies.length
+          : 0;
+        return {
           userId: member.id, displayName: member.display_name || "Usuário",
           level: member.level, competencies, avgScore: Math.round(avgScore),
           gaps: competencies.filter(c => c.value < 40).map(c => c.area),
           strengths: competencies.filter(c => c.value >= 70).map(c => c.area),
-        });
-      }
-      return results;
+        };
+      });
     },
     enabled: !!teamMembers?.length,
   });
