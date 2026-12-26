@@ -104,7 +104,13 @@ export default function ApiKeysAdmin() {
             <AlertTitle>Rotação pendente</AlertTitle>
             <AlertDescription>
               {stale.length} chave(s) ativa(s) sem rotação há {ROTATION_MAX_AGE_DAYS} dias ou mais:{" "}
-              {stale.map((k) => k.name).join(", ")}.
+              {/* Lista curta: com muitas chaves o aviso virava um paredão de
+                  nomes e empurrava a tabela para fora da tela. O title guarda
+                  a lista completa. */}
+              <span title={stale.map((k) => k.name).join(", ")} className="break-words">
+                {stale.slice(0, 3).map((k) => k.name).join(", ")}
+                {stale.length > 3 ? ` e mais ${stale.length - 3}` : ""}.
+              </span>
             </AlertDescription>
           </Alert>
         )}
