@@ -171,13 +171,13 @@ export default function SecurityDigests() {
               <Card key={d.week_key} className="hover:shadow-lg transition-shadow">
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between flex-wrap gap-2">
-                    <div>
-                      <CardTitle className="text-lg">Semana {d.week_key}</CardTitle>
+                    <div className="min-w-0">
+                      <CardTitle className="text-lg break-words">Semana {d.week_key}</CardTitle>
                       <p className="text-xs text-muted-foreground">
                         Publicado em {new Date(d.created_at).toLocaleString("pt-BR")}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap">
                       <Badge variant={d.pending > 0 ? "destructive" : "secondary"}>
                         {d.pending} pendente{d.pending !== 1 ? "s" : ""}
                       </Badge>
@@ -197,7 +197,7 @@ export default function SecurityDigests() {
                           onClick={() => ackMutation.mutate(d.week_key)}
                         >
                           <CheckCircle2 className="w-4 h-4 mr-1" />
-                          Marcar como revisado
+                          <span className="truncate">Marcar como revisado</span>
                         </Button>
                       )}
                     </div>
