@@ -17,6 +17,7 @@ import type { LeagueHistory } from "@/services/leaguesService";
 import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
 import { perksDaDivisao } from "@/lib/ligaPerks";
 import { getErrorMessage } from "@/lib/errorMessages";
+import { formatNumber } from "@/lib/format";
 
 const ICONES_DOS_PERKS = [Zap, Crown, Award] as const;
 // Classes literais: Tailwind JIT nao gera `bg-${cor}`.
@@ -222,7 +223,7 @@ const CLASSES_DOS_PERKS = [
                                     </Badge>
                                   </div>
                                   <p className="text-caption text-muted-foreground">
-                                    {myLeague.weekly_xp} XP nesta semana · ciclo iniciado em {new Date(myLeague.week_start).toLocaleDateString("pt-BR")}
+                                    {formatNumber(myLeague.weekly_xp)} XP nesta semana · ciclo iniciado em {new Date(myLeague.week_start).toLocaleDateString("pt-BR")}
                                   </p>
                                 </div>
                               ) : (
@@ -242,7 +243,7 @@ const CLASSES_DOS_PERKS = [
                                         <span className="w-6 text-caption font-semibold text-muted-foreground">#{indice + 1}</span>
                                         <span className="truncate">{entrada.profile?.display_name ?? "Participante"}</span>
                                       </span>
-                                      <span className="text-caption font-semibold text-primary shrink-0">{entrada.weekly_xp} XP</span>
+                                      <span className="text-caption font-semibold text-primary shrink-0">{formatNumber(entrada.weekly_xp)} XP</span>
                                     </li>
                                   ))}
                                 </ol>
