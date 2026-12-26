@@ -112,7 +112,9 @@ export default function BIDashboard() {
   }));
 
   const deptData = departments?.map((d: DepartmentData) => ({
-    name: d.name?.substring(0, 12) || 'N/A', funcionarios: d.employeeCount || 0,
+    // Nome inteiro: cortar em 12 caracteres mutilava o nome no tooltip,
+    // no radar e na exportacao. O aperto do eixo e resolvido no grafico.
+    name: d.name || 'N/A', funcionarios: d.employeeCount || 0,
     xpTotal: d.totalXp || 0, nivelMedio: d.avgLevel || 0,
     pontualidade: d.punctualityRate || 0, quests: d.questsCompleted || 0, score: d.score || 0
   })) || [];

@@ -104,7 +104,15 @@ export function BIOverviewTab({ trendsData, engagementData, deptData, periodoLab
               <BarChart accessibilityLayer data={deptData} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                 <XAxis type="number" stroke="hsl(var(--muted-foreground))" />
-                <YAxis dataKey="name" type="category" width={100} stroke="hsl(var(--muted-foreground))" />
+                {/* Eixo de categorias: 150 px para nomes de departamento inteiros e
+                    font de 11 px; o nome completo tambem fica no tooltip. */}
+                <YAxis
+                  dataKey="name"
+                  type="category"
+                  width={150}
+                  tick={{ fontSize: 11 }}
+                  stroke="hsl(var(--muted-foreground))"
+                />
                 <Tooltip content={<CustomTooltip />} />
                 <Bar dataKey="xpTotal" name="XP (milhares)" fill={CHART_COLORS[0]} radius={[0, 4, 4, 0]}>
                   {deptData.map((_, index) => (
