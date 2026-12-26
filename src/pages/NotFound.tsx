@@ -28,7 +28,7 @@ const NotFound = () => {
   // Titulo da aba: a rota nao existe no manifesto, entao sem isto o 404
   // herdaria o titulo da tela anterior (ou "Task Gifts" puro).
   useEffect(() => {
-    document.title = tituloDaRota(location.pathname, "Pagina nao encontrada");
+    document.title = tituloDaRota(location.pathname, "Página não encontrada");
     // O useRouteTitle roda antes e nao conhece esta rota; o SEOHead so cuida
     // das metatags (og/twitter), por isso o title e aplicado aqui.
   }, [location.pathname]);
@@ -68,14 +68,14 @@ const NotFound = () => {
       className="min-h-dvh flex items-center justify-center bg-background p-4 focus:outline-none"
     >
       <SEOHead
-        title="Pagina nao encontrada (404)"
+        title="Página não encontrada (404)"
         description="Erro 404: o endereco nao existe ou foi movido."
         noindex
       />
       <ErrorState
         variant="not-found"
         tituloComo="h1"
-        title="Pagina nao encontrada (404)"
+        title="Página não encontrada (404)"
         description="Este endereco nao existe ou foi movido. Se o link veio de uma mensagem antiga, a pagina pode ter ganhado outro nome."
         detail={caminhoPedido}
         homeTo="/"

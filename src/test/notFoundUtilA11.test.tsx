@@ -19,7 +19,7 @@ describe("404 util (A11)", () => {
   it("tem um h1 com sentido e um main", () => {
     montar();
     const titulo = screen.getByRole("heading", { level: 1 });
-    expect(titulo.textContent).toContain("nao encontrada");
+    expect(titulo.textContent).toContain("não encontrada");
     expect(document.querySelector("main#main-content")).not.toBeNull();
   });
 
