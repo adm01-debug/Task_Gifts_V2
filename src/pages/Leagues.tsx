@@ -114,7 +114,7 @@ const CLASSES_DOS_PERKS = [
                  
                  {/* Sidebar: History & Rewards */}
                  <div className="lg:col-span-4 space-y-8">
-                    <Card className="border-none bg-card backdrop-blur-3xl ring-1 ring-border overflow-hidden rounded-3xl shadow-lg">                      <CardHeader className="bg-card py-6 px-8 border-b border-border">
+                    <Card className="border-none bg-card backdrop-blur-2xl ring-1 ring-border overflow-hidden rounded-3xl shadow-lg">                      <CardHeader className="bg-card py-6 px-8 border-b border-border">
                         <div className="flex items-center justify-between">
                           <CardTitle className="text-xs font-semibold uppercase tracking-wider flex items-center gap-3 text-primary">                            <History className="h-4 w-4" />
                             Histórico
