@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `007d8942e7` · branch `main` · 2026-12-26 00:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b8ddfc2c42` · branch `main` · 2026-12-26 01:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4214,7 +4214,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6454 testes em 671 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6461 testes em 672 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4479,6 +4479,7 @@ _nenhum item encontrado_
 | `src/test/cardsEconomiaEEngajamento.test.tsx` | 7 | SinalDeEngajamento · mostra pontuacao, tendencia e sugestoes do motor puro · nao renderiza lista vazia quando nao ha sugestao · SaudeDaEconomia … |
 | `src/test/cartaoIndicador92.test.tsx` | 7 | E092 cartao de indicador · mostra rotulo, valor e dica no mesmo bloco · pinta a variacao pelo tom pedido · nao deixa a barra de meta passar de 0 a 100 … |
 | `src/test/celebracoesBannerDismissPersistente.test.tsx` | 7 | CelebrationsBanner - dismiss persistente · some apos o X e nao reaparece num novo mount (reload simulado) · volta a aparecer quando o registro persistido e de outro dia · CelebrationsBanner - resgate do premio … |
+| `src/test/conquistasTexto140.test.ts` | 7 | E140 — Conquistas e medalhas em linguagem simples · a página abre como Conquistas · o resumo fala em progresso e conquistas, sem posto militar · as raridades usam nomes comuns … |
 | `src/test/executiveService.test.ts` | 7 | executiveService · getMetrics devolve o objeto da RPC · getMetrics propaga e registra erro · getMonthlyTrends devolve a lista e tolera data null … |
 | `src/test/feedAcoes93.test.ts` | 7 | Ações do feed alcançáveis no toque e no teclado (etapa 93) · o item do feed usa as reações persistidas, não botões decorativos · comentar abre os comentários da atividade, com a contagem real · não sobrou botão de curtir com estado local que não gravava nada … |
 | `src/test/goalBetCountdown.test.ts` | 7 | computeGoalBetCountdown · ignora mercados que não estão abertos · marca como fechado quando o prazo já passou · classifica urgência por faixas … |
@@ -4517,8 +4518,7 @@ _nenhum item encontrado_
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
 | `src/test/botaoAtualizarA10.test.tsx` | 6 | botao de atualizar (A10) · atualiza e confirma, com o rotulo acessivel · trava o botao enquanto atualiza, sem disparar duas vezes · falha mostra o erro com nova tentativa que refaz a atualizacao … |
 | `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
-| `src/test/bundleHomeAdiada124.test.ts` | 6 | Chunk de entrada não puxa o dashboard (etapa 124) · a home é carregada sob demanda, com o mesmo loader das outras rotas · o login continua estático: é a primeira tela de quem não tem sessão · Heatmap só consulta quando aparece na tela (etapa 126, fase 1) … |
-| … +371 linhas — lista completa em `context.json` | | |
+| … +372 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

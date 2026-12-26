@@ -1719,7 +1719,7 @@
     "BehavioralBadgesWidget"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 307,
    "dominio": "components",
    "hooks_locais": [
     "useBehavioralBadges",
@@ -8082,7 +8082,7 @@
     "Achievements"
    ],
    "export_default": "Achievements",
-   "linhas": 260,
+   "linhas": 257,
    "dominio": "pages",
    "hooks_locais": [
     "useAllAchievements",

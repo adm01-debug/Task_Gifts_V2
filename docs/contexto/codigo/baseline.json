@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "007d8942e7fcebb2ae29fdca274e15e5ee239934",
+  "commit": "b8ddfc2c425751aa1f1b62267da112e79d8fb94c",
   "branch": "main",
-  "data_commit": "2026-12-25T21:17:30-03:00",
+  "data_commit": "2026-12-25T21:37:02-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b8ddfc2",
+    "data": "2026-12-25",
+    "assunto": "fix(design): conquistas e medalhas de comportamento em linguagem simples (E140) (#1104)"
+   },
    {
     "sha": "007d894",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "01a9389",
     "data": "2026-12-25",
     "assunto": "chore(db): pausa rotinas de expurgo (#1080)"
-   },
-   {
-    "sha": "8416d83",
-    "data": "2026-12-24",
-    "assunto": "fix(design): conquistas chegam ao topo e o card cabe na tela (#1075)"
    }
   ],
-  "arquivos_mudados_7d": 497,
+  "arquivos_mudados_7d": 498,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -286,15 +286,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/Achievements.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/DailyQuests.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/ProfileAvatarSection.tsx",
+    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
     "mudancas": 8
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2496,
-  "arquivos_codigo": 1902,
-  "linhas_codigo": 332057,
+  "arquivos_total": 2497,
+  "arquivos_codigo": 1903,
+  "linhas_codigo": 332122,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 688,
+  "testes": 689,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90789
+   "linhas": 90798
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29429
+   "linhas": 29426
   },
   "src/services": {
    "arquivos": 117,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 658,
-   "linhas": 78820
+   "arquivos": 659,
+   "linhas": 78879
   },
   "src/types": {
    "arquivos": 2,

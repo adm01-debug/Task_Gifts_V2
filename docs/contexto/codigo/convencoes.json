@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (661)",
+   "co-localizado (*.test) (662)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): conquistas e medalhas de comportamento em linguagem simples (E140) (#1104)",
    "fix(contratos): 422 unico chega ao front e aceita payload real (#1105)",
    "fix: tela de metas em portugues simples (#1101)",
    "fix(design): traduz Trilhas, Loja e quiz para linguagem simples (E138, E139) (#1103)",
-   "fix(kudos): envio de elogio so pela RPC que aplica os limites (#1102)",
-   "fix: tela de ligas em portugues, sem ingles militar (#1099)"
+   "fix(kudos): envio de elogio so pela RPC que aplica os limites (#1102)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
