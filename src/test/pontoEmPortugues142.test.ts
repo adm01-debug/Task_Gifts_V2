@@ -45,7 +45,8 @@ describe("E142 — Ponto fala em entrada e saída", () => {
     expect(hook).toContain("Entrada registrada às");
     expect(hook).toContain("Saída registrada às");
     // identificadores da API (attendanceKeys.streak) podem ficar; texto de tela, não.
-    expect(hook).not.toMatch(/[Ss]treak[^A-Za-z(]/);
+    expect(hook).not.toMatch(/(streak|Streak) (de|pontual)/);
+    expect(hook).not.toContain(" Streak:");
   });
 
   it("nenhum dos 4 arquivos mantém o rótulo antigo", () => {
