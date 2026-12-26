@@ -21,11 +21,6 @@ function stories(dir: string): string[] {
   });
 }
 
-/** Arquivos de story sem a tag — o que a guarda precisa acusar. */
-function semDocumentacao(arquivos: string[]): string[] {
-  return arquivos.filter((caminho) => !TAG_AUTODOCS.test(readFileSync(caminho, "utf-8")));
-}
-
 describe("catalogo visual do Storybook", () => {
   it("encontra as stories no disco", () => {
     expect(stories("src/stories").length).toBeGreaterThanOrEqual(28);
@@ -40,8 +35,10 @@ describe("catalogo visual do Storybook", () => {
     const desprotegida = arquivos.filter((c) => !TAG_AUTODOCS.test(readFileSync(c, "utf-8")));
     // Nenhuma story do repositorio pode estar nessa lista...
     expect(desprotegida.map((c) => c.replace(/\\/g, "/"))).toEqual([]);
-    // ...e o detector funciona: uma amostra sem a tag precisa ser acusada.
-    expect(semDocumentacao(["amostra-sem-tag.stories.tsx"])).toHaveLength(1);
+    // ...e o detector funciona: o texto sem a tag precisa ser acusado, e com a
+    // tag nao. Sem esta prova, a guarda passaria verde mesmo sem ler nada.
+    expect(TAG_AUTODOCS.test("const meta = { title: 'X' };")).toBe(false);
+    expect(TAG_AUTODOCS.test("const meta = { tags: [\"autodocs\"] };")).toBe(true);
   });
 
   it("nao sobrou pasta duplicada de fundamento (E150)", () => {
