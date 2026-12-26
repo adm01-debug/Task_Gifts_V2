@@ -274,7 +274,7 @@ export const LeagueCard = memo(function LeagueCard() {
           <div className="relative h-4 w-full rounded-full bg-muted/50 overflow-hidden border border-border p-1">
             <div className="absolute inset-0 bg-gradient-to-r from-success/10 via-transparent to-destructive/10" />
             <motion.div
-              className="h-full w-4 bg-primary rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)] ring-1 ring-border"
+              className="h-full w-4 bg-primary rounded-full shadow-glow-primary ring-1 ring-border"
               initial={{ left: "0%" }}
               animate={{
                 left: `${leaderboard.length > 0 && userPosition !== null ? Math.min(96, ((userPosition - 1) / leaderboard.length) * 100) : 0}%`
