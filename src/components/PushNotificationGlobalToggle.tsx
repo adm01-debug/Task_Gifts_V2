@@ -86,7 +86,7 @@ export function PushNotificationGlobalToggle() {
             );
     } catch (err: unknown) {
       logger.error("Falha ao salvar toggle global de push", String(err));
-      toast.error("Nao foi possivel salvar a preferencia");
+      toast.error("Não foi possível salvar a preferência");
       setEnabled(previous);
     } finally {
       setSaving(false);
@@ -98,7 +98,7 @@ export function PushNotificationGlobalToggle() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <BellOff className="h-4 w-4 text-primary" aria-hidden />
-          Push neste usuario
+          Push neste usuário
         </CardTitle>
         <CardDescription>
           Vale para todos os dispositivos de uma vez. Desligue para um silencio temporario sem
@@ -117,7 +117,7 @@ export function PushNotificationGlobalToggle() {
             <div className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 text-destructive" aria-hidden />
               <p className="text-xs text-muted-foreground">
-                Nao foi possivel carregar sua preferencia de push. O estado abaixo nao reflete o que
+                Não foi possível carregar sua preferência de push. O estado abaixo não reflete o que
                 esta salvo, entao nada foi alterado.
               </p>
             </div>

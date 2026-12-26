@@ -138,7 +138,7 @@ export function NotificationQuietHoursCard() {
       );
     } catch (err: unknown) {
       logger.error("Falha ao salvar janela de silencio", String(err));
-      toast.error("Nao foi possivel salvar a janela de silencio");
+      toast.error("Não foi possível salvar a janela de silêncio");
       setEnabled(anterior.enabled);
       setInicio(anterior.inicio);
       setFim(anterior.fim);
@@ -152,17 +152,17 @@ export function NotificationQuietHoursCard() {
   const resumo = !enabled
     ? "Desligada. Todo aviso sai assim que entra na fila."
     : janelaDesligada
-      ? "Inicio igual ao fim: nao ha janela, o aviso sai na hora."
+      ? "Início igual ao fim: não há janela, o aviso sai na hora."
       : inicio < fim
-        ? `Avisos que chegarem entre ${inicio} e ${fim} saem apos ${fim} (horario de Brasilia).`
-        : `Avisos que chegarem entre ${inicio} e ${fim} do dia seguinte saem apos ${fim} (horario de Brasilia).`;
+        ? `Avisos que chegarem entre ${inicio} e ${fim} saem apos ${fim} (horário de Brasília).`
+        : `Avisos que chegarem entre ${inicio} e ${fim} do dia seguinte saem apos ${fim} (horário de Brasília).`;
 
   return (
     <Card className="glass-card">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <MoonStar className="h-4 w-4 text-primary" aria-hidden />
-          Horario de silencio
+          Horário de silêncio
         </CardTitle>
         <CardDescription>
           Escolha quando nao quer receber aviso. Nada e' descartado: o aviso fica guardado e chega
@@ -180,7 +180,7 @@ export function NotificationQuietHoursCard() {
             <div className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 text-destructive" aria-hidden />
               <p className="text-xs text-muted-foreground">
-                Nao foi possivel carregar sua janela de silencio. O estado abaixo nao reflete o que
+                Não foi possível carregar sua janela de silêncio. O estado abaixo não reflete o que
                 esta salvo, entao nada foi alterado.
               </p>
             </div>
