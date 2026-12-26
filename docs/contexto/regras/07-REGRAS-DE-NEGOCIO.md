@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4489c5c8fe` · branch `main` · 2026-12-26 13:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `33194c705b` · branch `main` · 2026-12-26 13:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4215,7 +4215,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6532 testes em 687 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6539 testes em 688 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4509,6 +4509,7 @@ _nenhum item encontrado_
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rotulosFormularios131.test.tsx` | 7 | Rótulo visível nos formulários (etapa 131) · os quatro arquivos do aceite têm Label ou aria-label(ledby) · o formulário de meta não deixa nenhum campo sem nome · o anúncio novo pede título, categoria e conteúdo por rótulo … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
+| `src/test/storybookAutodocs.test.ts` | 7 | catalogo visual do Storybook · encontra as stories no disco · a configuracao liga a documentacao por tag · a guarda acusa uma story sem a tag … |
 | `src/test/telasDiarias177.test.tsx` | 7 | Telas diárias renderizam com dados vazios (etapa 177) · Checkins renderiza as seções de check-in mesmo sem dados · Leagues renderiza a página de ligas · Attendance renderiza registro de hoje e recentes … |
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
 | `src/test/unit-legado/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
@@ -4518,8 +4519,7 @@ _nenhum item encontrado_
 | `src/test/alturaBotoes83.test.ts` | 6 | E083: altura do botao por tipo de ponteiro · desktop: padrao 40 px e sm 32 px · icones: 40 px no padrao e 32 px nos pequenos · toque: todo tamanho sobe para 44 px … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
 | `src/test/auditoriaLinhas109.test.ts` | 6 | Tabela de auditoria cabe na primeira tela (E109) · a data não quebra em duas linhas · nome longo é cortado em 180 px e mantém o nome inteiro no title · as linhas ficam compactas e a área útil cresceu … |
-| `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
-| … +387 linhas — lista completa em `context.json` | | |
+| … +388 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

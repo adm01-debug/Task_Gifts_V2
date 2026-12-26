@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 704,
+ "total": 705,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 691
+  "unit": 692
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 676
+   "arquivos": 677
   },
   {
    "padrao": "outro",
@@ -5197,6 +5197,13 @@
     "src/components/ui/badge.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/storybookAutodocs.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [],
+   "casos": 8
   },
   {
    "arquivo": "src/test/stubs/pwaRegister.ts",

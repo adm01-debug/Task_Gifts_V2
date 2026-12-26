@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4489c5c8fe419c671918f88f08a8f945e97f94b5",
+  "commit": "33194c705b356a5e474341f94004ea1e49ecde95",
   "branch": "main",
-  "data_commit": "2026-12-26T09:22:52-03:00",
+  "data_commit": "2026-12-26T10:18:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "33194c7",
+    "data": "2026-12-26",
+    "assunto": "test(storybook): guarda do catalogo visual (autodocs e E150) (#1127)"
+   },
    {
     "sha": "4489c5c",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "ae41a84",
     "data": "2026-12-25",
     "assunto": "fix(kudos): envio de elogio so pela RPC que aplica os limites (#1102)"
-   },
-   {
-    "sha": "bddbc82",
-    "data": "2026-12-25",
-    "assunto": "fix: tela de ligas em portugues, sem ingles militar (#1099)"
    }
   ],
-  "arquivos_mudados_7d": 549,
+  "arquivos_mudados_7d": 550,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/test/unit-legado",
-    "mudancas": 23
+    "mudancas": 22
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -242,10 +242,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 10
    },
@@ -264,6 +260,10 @@
    {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/LeagueCard.tsx",
@@ -286,15 +286,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     "mudancas": 8
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2511,
-  "arquivos_codigo": 1917,
-  "linhas_codigo": 333458,
+  "arquivos_total": 2512,
+  "arquivos_codigo": 1918,
+  "linhas_codigo": 333506,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 704,
+  "testes": 705,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 7073
   },
   "src/test": {
-   "arquivos": 673,
-   "linhas": 79987
+   "arquivos": 674,
+   "linhas": 80035
   },
   "src/types": {
    "arquivos": 2,
