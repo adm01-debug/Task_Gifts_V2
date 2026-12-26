@@ -125,6 +125,7 @@ export default function BoardTrailPage() {
                   key={item.id}
                   size="sm"
                   variant={item.id === trailId ? "default" : "outline"}
+                  className="min-h-[44px] max-w-full text-left"
                   onClick={() => setTrailId(item.id)}
                 >
                   {item.title}

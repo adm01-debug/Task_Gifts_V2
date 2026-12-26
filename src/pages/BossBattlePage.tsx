@@ -158,6 +158,7 @@ export default function BossBattlePage() {
                       variant={
                         battle.id === activeBattle.id ? "default" : "outline"
                       }
+                      className="min-h-[44px] max-w-full text-left"
                       onClick={() => setSelectedId(battle.id)}
                     >
                       {battle.title}

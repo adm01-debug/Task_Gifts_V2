@@ -804,11 +804,6 @@
       "count": 1
     }
   },
-  "src/components/security/AlertHeatmap.tsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/components/security/BlockedIPsPanel.tsx": {
     "no-restricted-syntax": {
       "count": 2

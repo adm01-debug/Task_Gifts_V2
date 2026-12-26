@@ -56,16 +56,18 @@ export function BoardTileRow({
         hasError && "border-destructive/60",
       )}
     >
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Badge variant="outline" className="shrink-0 font-mono">
           #{index}
         </Badge>
+        {/* No celular o rótulo ocupa a linha inteira e não é espremido pelos
+            botões; a partir de sm volta a dividir a linha com eles. */}
         <Input
           value={tile.label}
           onChange={(event) => onChange({ label: event.target.value })}
           placeholder="Rótulo da casa"
           aria-label={`Rótulo da casa ${index}`}
-          className="flex-1"
+          className="order-last w-full min-w-0 sm:order-none sm:w-auto sm:flex-1"
         />
         <Button
           type="button"
@@ -101,12 +103,12 @@ export function BoardTileRow({
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <div className="space-y-1">
-          <Label htmlFor="board-tile-row-1" className="text-xs text-muted-foreground">Tipo</Label>
+          <Label htmlFor={`board-tile-${index}-1`} className="text-xs text-muted-foreground">Tipo</Label>
           <Select
             value={tile.type}
             onValueChange={(value) => onChange({ type: value as TileDraft["type"] })}
           >
-            <SelectTrigger id="board-tile-row-1" aria-label={`Tipo da casa ${index}`}>
+            <SelectTrigger id={`board-tile-${index}-1`} aria-label={`Tipo da casa ${index}`}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -120,8 +122,8 @@ export function BoardTileRow({
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="board-tile-row-2" className="text-xs text-muted-foreground">Moedas</Label>
-          <Input id="board-tile-row-2"
+          <Label htmlFor={`board-tile-${index}-2`} className="text-xs text-muted-foreground">Moedas</Label>
+          <Input id={`board-tile-${index}-2`}
             type="number"
             inputMode="numeric"
             min={0}
@@ -133,8 +135,8 @@ export function BoardTileRow({
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="board-tile-row-3" className="text-xs text-muted-foreground">XP</Label>
-          <Input id="board-tile-row-3"
+          <Label htmlFor={`board-tile-${index}-3`} className="text-xs text-muted-foreground">XP</Label>
+          <Input id={`board-tile-${index}-3`}
             type="number"
             inputMode="numeric"
             min={0}
@@ -146,8 +148,8 @@ export function BoardTileRow({
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="board-tile-row-4" className="text-xs text-muted-foreground">Deslocar</Label>
-          <Input id="board-tile-row-4"
+          <Label htmlFor={`board-tile-${index}-4`} className="text-xs text-muted-foreground">Deslocar</Label>
+          <Input id={`board-tile-${index}-4`}
             type="number"
             inputMode="numeric"
             min={-20}
@@ -159,14 +161,14 @@ export function BoardTileRow({
         </div>
 
         <div className="space-y-1">
-          <Label htmlFor="board-tile-row-5" className="text-xs text-muted-foreground">Desafio</Label>
+          <Label htmlFor={`board-tile-${index}-5`} className="text-xs text-muted-foreground">Desafio</Label>
           <Select
             value={tile.challengeId ?? NO_CHALLENGE}
             onValueChange={(value) =>
               onChange({ challengeId: value === NO_CHALLENGE ? null : value })
             }
           >
-            <SelectTrigger id="board-tile-row-5" aria-label={`Desafio da casa ${index}`}>
+            <SelectTrigger id={`board-tile-${index}-5`} aria-label={`Desafio da casa ${index}`}>
               <SelectValue placeholder="Nenhum" />
             </SelectTrigger>
             <SelectContent>

@@ -229,7 +229,7 @@ export default function DepartmentWarPage() {
                     key={item.id}
                     variant={item.id === activeId ? "default" : "outline"}
                     size="sm"
-                    className="min-h-[44px]"
+                    className="min-h-[44px] max-w-full text-left"
                     onClick={() => setSelectedId(item.id)}
                   >
                     <Swords className="mr-2 h-4 w-4" />

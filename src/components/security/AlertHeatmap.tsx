@@ -72,7 +72,7 @@ export function AlertHeatmap() {
           </p>
         ) : (
           <div className="overflow-x-auto">
-            <div className="inline-grid gap-[2px]" style={{ gridTemplateColumns: "auto repeat(24, minmax(20px, 1fr))" }}>
+            <div className="inline-grid gap-[2px]" style={{ gridTemplateColumns: "auto repeat(24, minmax(26px, 1fr))" }}>
               <div />
               {Array.from({ length: 24 }, (_, h) => (
                 <div key={h} className="text-caption text-center text-muted-foreground">
@@ -91,7 +91,8 @@ export function AlertHeatmap() {
                       <div
                         key={`${dow}-${hour}`}
                         title={`${label} ${String(hour).padStart(2, "0")}h — ${total} alerta(s)${cell?.critical_count ? ` · ${cell.critical_count} crítico(s)` : ""}`}
-                        className={`h-5 rounded-sm text-caption flex items-center justify-center ${cellColor(total)}`}
+                        // 26x22: cabe "99" em 12px; com 20x20 o número sumia.
+                        className={`flex h-[22px] items-center justify-center overflow-hidden rounded-sm text-caption tabular-nums ${cellColor(total)}`}
                       >
                         {total > 0 ? total : ""}
                       </div>
@@ -103,10 +104,10 @@ export function AlertHeatmap() {
             <div className="flex items-center gap-3 mt-3 text-caption text-muted-foreground">
               <span>Menos</span>
               <span className="w-4 h-3 rounded-sm bg-muted/40" />
-              <span className="w-4 h-3 rounded-sm bg-blue-500/60" />
-              <span className="w-4 h-3 rounded-sm bg-warning/10" />
-              <span className="w-4 h-3 rounded-sm bg-warning/10" />
-              <span className="w-4 h-3 rounded-sm bg-destructive/10" />
+              <span className="w-4 h-3 rounded-sm bg-muted" />
+              <span className="w-4 h-3 rounded-sm bg-warning/40" />
+              <span className="w-4 h-3 rounded-sm bg-warning" />
+              <span className="w-4 h-3 rounded-sm bg-destructive" />
               <span>Mais</span>
             </div>
           </div>
