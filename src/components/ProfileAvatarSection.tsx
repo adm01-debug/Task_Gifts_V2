@@ -162,12 +162,12 @@ export function ProfileAvatarSection({
             <div className="space-y-3">
               <div className="flex justify-between items-end">
                 <div className="flex flex-col">
-                  <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground mb-1">Domínio de coleção</span>
-                  <span className="text-2xl font-bold italic tracking-wide text-foreground">{collectionPercent}% Sincronizado</span>
+                  <span className="text-caption font-semibold tracking-wider text-muted-foreground mb-1">Coleção</span>
+                  <span className="text-2xl font-bold tracking-wide text-foreground">{collectionPercent}%</span>
                 </div>
                 <div className="text-right">
                   <span className="text-sm font-bold text-primary">{ownedItems}</span>
-                  <span className="text-xs font-medium text-muted-foreground"> / {totalItems} módulos</span>
+                  <span className="text-xs font-medium text-muted-foreground"> / {totalItems} itens</span>
                 </div>
               </div>
               
@@ -217,7 +217,7 @@ export function ProfileAvatarSection({
             <div className="flex items-center gap-2 p-3 rounded-xl bg-warning/10 border border-warning/40">
               <Lock className="w-3 h-3 text-warning-strong/60" />
               <p className="text-caption font-bold text-warning-strong/80 uppercase tracking-tight">
-                Complete missões críticas para desbloquear novos módulos táticos.
+                Complete missões para desbloquear novos itens.
               </p>
             </div>
           </div>

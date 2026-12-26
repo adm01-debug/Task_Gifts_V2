@@ -50,10 +50,9 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
             <Activity className="w-5 h-5 text-primary animate-pulse" />
             {title}
           </h3>
-          <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Log de operações em tempo real</p>
+          <p className="text-caption font-semibold tracking-wider text-muted-foreground">Suas atividades recentes</p>
         </div>
         <div className="flex items-center gap-2">
-          <Badge variant="outline" className="text-caption font-semibold uppercase tracking-wider bg-white/5 border-white/10 px-3 py-1">Histórico de elite</Badge>
           <div className="w-2 h-2 rounded-full bg-success/10 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
         </div>
       </div>
