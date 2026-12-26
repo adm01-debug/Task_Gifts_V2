@@ -10,14 +10,14 @@ import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 
 const activityConfig: Record<string, { icon: React.ElementType; color: string; label: string; glow: string }> = {
-  xp_gained: { icon: Zap, color: "success", label: "XP recebido", glow: "shadow-success/20" },
-  level_up: { icon: TrendingUp, color: "primary", label: "Subiu de nível", glow: "shadow-primary/20" },
-  quest_completed: { icon: Target, color: "secondary", label: "Missão concluída", glow: "shadow-secondary/20" },
-  achievement_unlocked: { icon: Trophy, color: "warning", label: "Conquista desbloqueada", glow: "shadow-warning/20" },
-  kudos_received: { icon: Heart, color: "accent", label: "Elogio recebido", glow: "shadow-accent/20" },
-  kudos_given: { icon: Heart, color: "primary", label: "Elogio enviado", glow: "shadow-primary/20" },
-  streak_updated: { icon: Flame, color: "primary", label: "Sequência atualizada", glow: "shadow-primary/20" },
-  coins_earned: { icon: Star, color: "warning", label: "Moedas recebidas", glow: "shadow-warning/20" },
+  xp_gained: { icon: Zap, color: "success", label: "XP recebido", glow: "shadow-glow-success" },
+  level_up: { icon: TrendingUp, color: "primary", label: "Subiu de nível", glow: "shadow-glow-primary" },
+  quest_completed: { icon: Target, color: "secondary", label: "Missão concluída", glow: "shadow-glow-secondary" },
+  achievement_unlocked: { icon: Trophy, color: "warning", label: "Conquista desbloqueada", glow: "shadow-glow-secondary" },
+  kudos_received: { icon: Heart, color: "accent", label: "Elogio recebido", glow: "shadow-glow-secondary" },
+  kudos_given: { icon: Heart, color: "primary", label: "Elogio enviado", glow: "shadow-glow-primary" },
+  streak_updated: { icon: Flame, color: "primary", label: "Sequência atualizada", glow: "shadow-glow-primary" },
+  coins_earned: { icon: Star, color: "warning", label: "Moedas recebidas", glow: "shadow-glow-secondary" },
   coins_spent: { icon: Star, color: "muted", label: "Moedas gastas", glow: "shadow-slate/20" },
 };
 

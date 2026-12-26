@@ -122,7 +122,7 @@ export function WeeklyChallengeCard() {
         <CardHeader className="pb-4 relative z-10 bg-muted/60 backdrop-blur-xl border-b border-border">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-sm border border-primary/20">
+              <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-primary border border-primary/20">
                 <Swords className="h-6 w-6 text-primary" />
               </div>
               <div>
@@ -130,7 +130,7 @@ export function WeeklyChallengeCard() {
                 <p className="text-caption text-muted-foreground font-semibold">Você contra um colega</p>
               </div>
             </div>
-            <Badge variant="outline" className="h-8 px-4 rounded-xl border-border bg-background/60 text-caption font-semibold uppercase tracking-wider text-foreground shadow-glow-sm">
+            <Badge variant="outline" className="h-8 px-4 rounded-xl border-border bg-background/60 text-caption font-semibold uppercase tracking-wider text-foreground shadow-glow-primary">
               <Clock className="h-3 w-3 mr-2 text-primary" />
               {daysLeft > 0 ? `Faltam ${daysLeft} d ${hoursLeft} h` : `Faltam ${hoursLeft} h`}
             </Badge>
@@ -203,7 +203,7 @@ export function WeeklyChallengeCard() {
               whileHover={{ scale: 1.05 }}
             >
               <div className="relative group">
-                <div className={`relative p-1 rounded-full transition-all duration-500 ${!isWinning && !isTie ? "bg-gradient-to-tr from-warning/10 to-accent p-[2px] shadow-glow-warning" : "bg-muted/60"}`}>
+                <div className={`relative p-1 rounded-full transition-all duration-500 ${!isWinning && !isTie ? "bg-gradient-to-tr from-warning/10 to-accent p-[2px] shadow-glow-secondary" : "bg-muted/60"}`}>
                   <Avatar className="h-20 w-20 border-4 border-background ring-2 ring-border grayscale-[0.3]">
                     <AvatarImage src={opponentProfile?.avatar_url || undefined} className="object-cover" />
                     <AvatarFallback className="bg-accent/20 text-accent font-bold text-2xl">
@@ -263,7 +263,7 @@ export function WeeklyChallengeCard() {
               </motion.div>
               
               <motion.div
-                className="absolute right-1 h-[calc(100%-8px)] bg-gradient-to-l from-accent via-accent/80 to-accent/60 rounded-xl shadow-glow-warning"
+                className="absolute right-1 h-[calc(100%-8px)] bg-gradient-to-l from-accent via-accent/80 to-accent/60 rounded-xl shadow-glow-secondary"
                 initial={{ width: 0 }}
                 animate={{ width: `calc(${opponentProgress}% - 4px)` }}
                 transition={{ duration: 1.5, ease: "circOut" }}

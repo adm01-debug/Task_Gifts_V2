@@ -42,7 +42,7 @@ export const LeagueCard = memo(function LeagueCard() {
     if (!myLeague) return null;
     return leagues.find(l => l.id === myLeague.league_id);
   }, [leagues, myLeague]);
-  
+
   const userPosition = useMemo(() => {
     if (!myLeague) return null;
     const index = leaderboard.findIndex(u => u.user_id === myLeague.user_id);
@@ -72,14 +72,14 @@ export const LeagueCard = memo(function LeagueCard() {
 
   useEffect(() => {
     if (!myLeague || leaderboard.length === 0) return;
-    
+
     const currentPosition = leaderboard.findIndex(u => u.user_id === myLeague.user_id) + 1;
-    
+
     if (previousPositionRef.current !== null && currentPosition > 0) {
       const previousPosition = previousPositionRef.current;
       const currentLeagueData = leagues.find(l => l.id === myLeague.league_id);
       const promotionSlots = currentLeagueData?.promotion_slots ?? 0;
-      
+
       if (currentPosition < previousPosition) {
         if (currentPosition <= promotionSlots && previousPosition > promotionSlots) {
           playLevelUpSound();
@@ -91,7 +91,7 @@ export const LeagueCard = memo(function LeagueCard() {
         playLevelUpSound();
       }
     }
-    
+
     previousPositionRef.current = currentPosition;
   }, [leaderboard, myLeague, leagues, playAchievementSound, playLevelUpSound]);
 
@@ -155,17 +155,17 @@ export const LeagueCard = memo(function LeagueCard() {
 
   return (
     <Card variant="ultra" className="overflow-hidden relative bg-gradient-to-br from-card/80 via-card/50 to-primary/10 border-border ring-1 ring-border shadow-lg">
-      <div 
+      <div
         className="absolute -top-32 -right-32 w-80 h-80 blur-[120px] opacity-20 pointer-events-none rounded-full"
         style={{ backgroundColor: currentLeague?.color || 'var(--primary)' }}
       />
-      
+
       <CardHeader className="pb-4 relative z-10">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
           <div className="flex min-w-0 items-center gap-4">
-            <motion.div 
+            <motion.div
               whileHover={{ scale: 1.1, rotate: 5 }}
-              className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-glow ring-2 ring-border"
+              className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-glow-primary ring-2 ring-border"
               style={{ backgroundColor: `${currentLeague?.color}30`, border: `2px solid ${currentLeague?.color}60` }}
             >
               {currentLeague?.icon}
@@ -176,7 +176,7 @@ export const LeagueCard = memo(function LeagueCard() {
                   Sua liga
                 </Badge>
               </div>
-              <CardTitle className="text-2xl font-bold tracking-wide uppercase text-shadow-glow">
+              <CardTitle className="text-2xl font-bold tracking-wide uppercase drop-shadow-lg">
                 Divisão {currentLeague?.name}
               </CardTitle>
               <div className="flex items-center gap-2 text-caption text-muted-foreground font-semibold uppercase tracking-wider">
@@ -192,8 +192,8 @@ export const LeagueCard = memo(function LeagueCard() {
           <div className="flex flex-col items-end gap-2">
             <div className="text-right">
               <div className="text-caption font-semibold text-muted-foreground uppercase tracking-wider mb-1">Bônus de XP</div>
-              <Badge 
-                className="px-4 py-1.5 font-semibold text-xs shadow-glow border-none"
+              <Badge
+                className="px-4 py-1.5 font-semibold text-xs shadow-glow-primary border-none"
                 style={{ backgroundColor: currentLeague?.color, color: 'white' }}
               >
                 +{currentLeague?.xp_bonus_percent}%
@@ -201,19 +201,19 @@ export const LeagueCard = memo(function LeagueCard() {
             </div>
           </div>
         </div>
-        
+
         <div className="flex gap-3 overflow-x-auto px-4 py-3 relative bg-muted/60 rounded-2xl border border-border">
           <div className="absolute top-1/2 left-8 right-8 h-[2px] bg-muted -translate-y-1/2 z-0" />
           {leagues.map((league, idx) => {
             const isPast = idx < leagues.findIndex(l => l.id === myLeague.league_id);
             const isCurrent = league.id === myLeague.league_id;
-            
+
             return (
               <div key={league.id} className="relative z-10 shrink-0 group cursor-help">
-                <motion.div 
+                <motion.div
                   whileHover={{ scale: 1.3, rotate: 10 }}
                   className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg transition-all shadow-lg ${
-                    isCurrent ? 'ring-2 ring-primary ring-offset-4 ring-offset-background scale-125' : 
+                    isCurrent ? 'ring-2 ring-primary ring-offset-4 ring-offset-background scale-125' :
                     isPast ? 'bg-primary/20 text-primary border border-primary/30' : 'bg-muted/30 text-muted-foreground border border-border'
                   }`}
                   style={isCurrent ? { backgroundColor: league.color, color: 'white', boxShadow: `0 0 20px ${league.color}40` } : {}}
@@ -228,10 +228,10 @@ export const LeagueCard = memo(function LeagueCard() {
           })}
         </div>
       </CardHeader>
-      
+
       <CardContent className="space-y-6 relative">
         <div className="grid grid-cols-2 gap-4 relative z-10">
-          <motion.div 
+          <motion.div
             whileHover={{ y: -5 }}
             className="rounded-lg bg-muted/60 border border-border p-3 flex items-center gap-3 group"
           >
@@ -248,7 +248,7 @@ export const LeagueCard = memo(function LeagueCard() {
               {userPosition === null ? "—" : `#${userPosition}`}
             </span>
           </motion.div>
-          <motion.div 
+          <motion.div
             whileHover={{ y: -5 }}
             className="rounded-lg bg-muted/60 border border-border p-3 flex items-center gap-3 group"
           >
@@ -276,8 +276,8 @@ export const LeagueCard = memo(function LeagueCard() {
             <motion.div
               className="h-full w-4 bg-primary rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)] ring-1 ring-border"
               initial={{ left: "0%" }}
-              animate={{ 
-                left: `${leaderboard.length > 0 && userPosition !== null ? Math.min(96, ((userPosition - 1) / leaderboard.length) * 100) : 0}%` 
+              animate={{
+                left: `${leaderboard.length > 0 && userPosition !== null ? Math.min(96, ((userPosition - 1) / leaderboard.length) * 100) : 0}%`
               }}
               transition={{ type: "spring", stiffness: 100 }}
               style={{ position: 'absolute' }}
@@ -295,7 +295,7 @@ export const LeagueCard = memo(function LeagueCard() {
               <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Ao vivo</span>
             </div>
           </div>
-          
+
           <ScrollArea className="h-[420px] px-1 [&>[data-radix-scroll-area-viewport]>div]:!block">
             <div className="space-y-1 pb-2">
               {leaderboard.slice(0, 15).map((u, index) => {
@@ -310,7 +310,7 @@ export const LeagueCard = memo(function LeagueCard() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.03 }}
                     className={`flex items-center gap-3 p-2 rounded-2xl transition-all duration-300 ${
-                      isCurrentUser ? 'bg-primary/25 ring-2 ring-primary/50 shadow-glow mx-1' : 'hover:bg-muted/60 border border-transparent hover:border-border'
+                      isCurrentUser ? 'bg-primary/25 ring-2 ring-primary/50 shadow-glow-primary mx-1' : 'hover:bg-muted/60 border border-transparent hover:border-border'
                     }`}
                   >
                     <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-semibold tracking-wider shadow-lg ${                      getPositionStyle(position)
@@ -338,7 +338,7 @@ export const LeagueCard = memo(function LeagueCard() {
           </ScrollArea>
         </div>
       </CardContent>
-      
+
       <div className="p-4 bg-muted/60 border-t border-border text-center">
       </div>
     </Card>
