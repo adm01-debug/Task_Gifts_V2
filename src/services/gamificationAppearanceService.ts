@@ -90,7 +90,7 @@ export function tituloCompleto(t: Pick<CustomTitle, "name" | "prefix" | "suffix"
   return [t.prefix, t.name, t.suffix].filter(Boolean).join(" ");
 }
 
-export type ThemeInput = Pick<GamificationTheme, "name"> & Partial<Omit<GamificationTheme, "id">>;
+export type ThemeInput = Pick<GamificationTheme, "name" | "created_by"> & Partial<Omit<GamificationTheme, "id" | "created_by">>;
 export type BadgeInput = Pick<CustomBadge, "name"> & Partial<Omit<CustomBadge, "id">>;
 export type TitleInput = Pick<CustomTitle, "name"> & Partial<Omit<CustomTitle, "id">>;
 
