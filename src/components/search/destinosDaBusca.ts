@@ -49,6 +49,7 @@ export const SINONIMOS_DE_TELAS: Record<string, string[]> = {
   "/executivo": ["relatorio executivo", "diretoria", "c-level"],
   "/admin/executive-report": ["relatorio executivo", "relatorio mensal sre", "sre"],
   "/analytics": ["analitico", "tempo real", "metricas"],
+  "/admin/registros-excluidos": ["lixeira", "excluidos", "restaurar"],
   "/audit": ["trilha de auditoria", "logs", "auditoria"],
   "/admin": ["administracao", "admin", "painel admin"],
   "/manager": ["gestor", "gestao", "painel gestor"],

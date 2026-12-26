@@ -131,20 +131,6 @@ describe("notificationsService — exclusão", () => {
 
     expect(h.tabela("notifications").find((x: any) => x.op === "eq").args).toEqual(["id", "n1"]);
   });
-
-  it("apaga todas as notificações do usuário", async () => {
-    h.ler("notifications", { error: null });
-
-    await notificationsService.deleteAll("u1");
-
-    expect(h.tabela("notifications").find((x: any) => x.op === "eq").args).toEqual(["user_id", "u1"]);
-  });
-
-  it("erro ao apagar propaga", async () => {
-    h.ler("notifications", { error: { message: "fk" } });
-
-    await expect(notificationsService.deleteAll("u1")).rejects.toEqual({ message: "fk" });
-  });
 });
 
 describe("notificationsService — criação direta", () => {

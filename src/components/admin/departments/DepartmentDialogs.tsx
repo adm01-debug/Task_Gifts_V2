@@ -82,7 +82,7 @@ export function DeleteConfirmDialog({ department, onClose, onDelete }: DeleteCon
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Excluir departamento</AlertDialogTitle>
-          <AlertDialogDescription>Tem certeza que deseja excluir o departamento "{department?.name}"? Todos os membros serão removidos. Esta ação não pode ser desfeita.</AlertDialogDescription>
+          <AlertDialogDescription>Tem certeza que deseja excluir o departamento "{department?.name}"? Todos os membros serão removidos. O administrador pode restaurar em Registros excluídos.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
