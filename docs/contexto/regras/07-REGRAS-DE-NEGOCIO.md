@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36a33090bc` · branch `main` · 2026-12-26 02:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `24443d9105` · branch `main` · 2026-12-26 03:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2319,7 +2319,7 @@ _nenhum item encontrado_
   ```
 - **ScoreBadge({ score, showLabel = true, className, ...props }: ScoreBadgeProps)** — `src/components/engagement/diagnostics/ScoreBadge.tsx`
   ```
-  const zone = scoreZone(score); const value = typeof score === "number" && Number.isFinite(score) ? score.toFixed(1) : "—"; return ( <span className={cn( "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold", ZONE_CLASS[zone], className, )} {...props} > {value} {showLabel && <span className="font-normal">{ZONE_LABEL[zone]}</span>} </span> );
+  const zone = scoreZone(score); const value = typeof score === "number" && Number.isFinite(score) ? formatNumber(score, 1) : "—"; return ( <span className={cn( "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold", ZONE_CLASS[zone], className, )} {...props} > {value} {showLabel && <span className="font-normal">{ZONE_LABEL[zone]}</span>} </span> );
   ```
 - **FeedbackRequestForm({ open, onOpenChange, cycles }: FeedbackRequestFormProps)** — `src/components/feedback/FeedbackRequestForm.tsx`
   ```
@@ -4215,7 +4215,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6500 testes em 681 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6512 testes em 684 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4519,7 +4519,7 @@ _nenhum item encontrado_
 | `src/test/bossReport.simulation.test.ts` | 6 | buildBossReport — simulação massiva · mantém coerência entre seções em 600 cenários · gera CSV multi-seção seguro contra injeção de fórmula · sem janela, o resumo equivale ao motor de histórico … |
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
 | `src/test/botaoAtualizarA10.test.tsx` | 6 | botao de atualizar (A10) · atualiza e confirma, com o rotulo acessivel · trava o botao enquanto atualiza, sem disparar duas vezes · falha mostra o erro com nova tentativa que refaz a atualizacao … |
-| … +381 linhas — lista completa em `context.json` | | |
+| … +384 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

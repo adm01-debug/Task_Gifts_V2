@@ -3460,7 +3460,7 @@
    "modulo": "components/climate",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 743,
+   "linhas": 744,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3530,6 +3530,7 @@
     "components/engagement",
     "components/ui",
     "hooks",
+    "lib",
     "services"
    ],
    "pacotes_externos": [
@@ -4091,7 +4092,7 @@
    "modulo": "components/engagement",
    "arquivos": 20,
    "testes": 0,
-   "linhas": 2389,
+   "linhas": 2393,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4197,7 +4198,7 @@
    "modulo": "components/executive",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 68,
+   "linhas": 69,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4221,7 +4222,8 @@
     "pages"
    ],
    "depende_de_modulos": [
-    "components/ui"
+    "components/ui",
+    "lib"
    ],
    "pacotes_externos": [
     "framer-motion"
@@ -5989,7 +5991,7 @@
    "modulo": "components/navigation",
    "arquivos": 14,
    "testes": 0,
-   "linhas": 1181,
+   "linhas": 1202,
    "itens_menu": [],
    "telas": [
     "/*",
@@ -13528,9 +13530,11 @@
     "components/cards",
     "components/certifications",
     "components/checkins",
+    "components/climate",
     "components/dashboard",
     "components/duels",
     "components/engagement",
+    "components/executive",
     "components/goals",
     "components/lms",
     "components/luckywheel",
@@ -13673,7 +13677,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 29240,
+   "linhas": 29244,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -15915,9 +15919,9 @@
   },
   {
    "modulo": "stories",
-   "arquivos": 30,
+   "arquivos": 28,
    "testes": 0,
-   "linhas": 7254,
+   "linhas": 7073,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16980,7 +16984,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 668,
+   "testes": 670,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

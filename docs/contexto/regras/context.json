@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "36a33090bc88363072b4d4d2f9b75af2b88c66bf",
+  "sha": "24443d9105a7ff70e813a264ee76e7ddac86db50",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 02:42 UTC",
-  "files_total": 2522,
-  "code_files": 2362,
-  "code_lines": 395053
+  "generated_at": "2026-12-26 03:10 UTC",
+  "files_total": 2523,
+  "code_files": 2363,
+  "code_lines": 395131
  },
  "version": "1.3.2",
- "facts_hash": "c41fac94022a5793",
+ "facts_hash": "d651221f09a7f56e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 989,
+   ".ts": 990,
    ".tsx": 894,
    ".sql": 443,
    ".mjs": 28,
@@ -54943,7 +54943,7 @@
      "get_monthly_trends",
      "registrar_meu_acesso"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -55256,7 +55256,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 118
+    "deps_count": 119
    },
    {
     "path": "",
@@ -55288,7 +55288,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -55590,7 +55590,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -56284,7 +56284,7 @@
      "get_nr1_summary",
      "registrar_meu_acesso"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -62266,7 +62266,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90813,
+   "lines": 90840,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62881,7 +62881,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29427,
+   "lines": 29431,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63375,8 +63375,8 @@
   },
   {
    "module": "src/stories",
-   "files": 30,
-   "lines": 7254,
+   "files": 28,
+   "lines": 7073,
    "tables": [],
    "exports": [
     "Accessibility.stories.tsx: SkipLinksDemo, AccessibilitySettingsDemo, KeyboardNavigation, ColorContrast, ReducedMotion, meta",
@@ -63391,15 +63391,13 @@
     "Progress.stories.tsx: Default, XPBar, QuestProgress, TrailProgress, ProgressSizes, ColorVariants",
     "Charts.stories.tsx: LineChartXP, BarChartDepartments, PieChartTasks, AreaChartEngagement, RadarChartCompetencies, meta",
     "StatsAndTables.stories.tsx: StatCards, MiniStats, ProgressStats, DataTable, ActivityTimeline, ComparisonStats",
-    "Colors.stories.tsx: AllColors, meta",
-    "Typography.stories.tsx: AllTypography, meta",
     "EmptyAndErrorStates.stories.tsx: EmptyGeneric, EmptySearch, EmptyAchievements, EmptyTeam, EmptyRewards, ErrorConnection",
     "LoadingStates.stories.tsx: Spinners, FullPageLoader, SkeletonCard, SkeletonList, SkeletonStats, SkeletonTable",
     "Notifications.stories.tsx: SuccessToast, ErrorToast, XPToast, AchievementToast, AllToasts, NotificationCenterPanel",
     "Inputs.stories.tsx: TextInputs, InputsWithIcons, TextareaInput, SelectInput, Checkboxes, RadioGroups",
     "Colors.stories.tsx: BrandColors, GamificationColors, SemanticColors, NeutralColors, Gradients, OpacityScale",
     "Spacing.stories.tsx: SpacingScale, PaddingExamples, GapExamples, GridLayouts, ContainerWidths, BorderRadius",
-    "Typography.stories.tsx: HeadingScale, BodyText, TextColors, TextWeights, TextStyles, NumbersAndData",
+    "Typography.stories.tsx: PapeisDeTexto, HeadingScale, BodyText, TextColors, TextWeights, TextStyles",
     "Leaderboard.stories.tsx: WeeklyLeaderboard, MonthlyLeaderboard, TopPodium, DepartmentRanking, MiniWidget, meta",
     "Quests.stories.tsx: ActiveQuest, CompletedQuest, LockedQuest, QuestList, DailyMissionsCard, WeeklyChallengeCard",
     "XPRewards.stories.tsx: XPBar, Coins, Streaks, AchievementUnlocks, LevelUp, RewardShop",
@@ -63436,8 +63434,6 @@
     "src/stories/components/Progress.stories.tsx",
     "src/stories/data-display/Charts.stories.tsx",
     "src/stories/data-display/StatsAndTables.stories.tsx",
-    "src/stories/design-system/Colors.stories.tsx",
-    "src/stories/design-system/Typography.stories.tsx",
     "src/stories/feedback/EmptyAndErrorStates.stories.tsx",
     "src/stories/feedback/LoadingStates.stories.tsx",
     "src/stories/feedback/Notifications.stories.tsx",
@@ -63458,8 +63454,8 @@
   },
   {
    "module": "src/test",
-   "files": 668,
-   "lines": 79459,
+   "files": 670,
+   "lines": 79622,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63956,8 +63952,8 @@
   },
   {
    "module": "tests",
-   "files": 5,
-   "lines": 321,
+   "files": 6,
+   "lines": 386,
    "tables": [],
    "exports": [
     "sessao.ts: E2E_EMAIL, E2E_PASSWORD, HAS_CREDENTIALS, entrar, signOutFromServer"
@@ -63966,11 +63962,14 @@
    "deps": [
     "@playwright/test"
    ],
-   "imports_modules": [],
+   "imports_modules": [
+    "src/lib"
+   ],
    "file_list": [
     "tests/auth-flow.spec.ts",
     "tests/e2e/autenticado.spec.ts",
     "tests/e2e/happy-paths.spec.ts",
+    "tests/e2e/larguras.spec.ts",
     "tests/e2e/smoke.spec.ts",
     "tests/e2e/_apoio/sessao.ts"
    ]
@@ -98125,7 +98124,7 @@
     "file": "src/components/engagement/diagnostics/ScoreBadge.tsx",
     "name": "ScoreBadge",
     "params": "{ score, showLabel = true, className, ...props }: ScoreBadgeProps",
-    "body": "const zone = scoreZone(score); const value = typeof score === \"number\" && Number.isFinite(score) ? score.toFixed(1) : \"—\"; return ( <span className={cn( \"inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold\", ZONE_CLASS[zone], className, )} {...props} > {value} {showLabel && <span className=\"font-normal\">{ZONE_LABEL[zone]}</span>} </span> );"
+    "body": "const zone = scoreZone(score); const value = typeof score === \"number\" && Number.isFinite(score) ? formatNumber(score, 1) : \"—\"; return ( <span className={cn( \"inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold\", ZONE_CLASS[zone], className, )} {...props} > {value} {showLabel && <span className=\"font-normal\">{ZONE_LABEL[zone]}</span>} </span> );"
    },
    {
     "file": "src/components/feedback/FeedbackRequestForm.tsx",
@@ -110436,6 +110435,26 @@
     "name": "sem escopo, a lista abre limpa"
    },
    {
+    "file": "src/test/espacoDaBarraInferior.test.tsx",
+    "name": "espaço da barra inferior fixa"
+   },
+   {
+    "file": "src/test/espacoDaBarraInferior.test.tsx",
+    "name": "a raiz do PageShell reserva o espaço e o zera no md"
+   },
+   {
+    "file": "src/test/espacoDaBarraInferior.test.tsx",
+    "name": "a reserva é CSS pura: o desktop recebe as mesmas classes"
+   },
+   {
+    "file": "src/test/espacoDaBarraInferior.test.tsx",
+    "name": "a altura reservada continua casando com a altura real da barra"
+   },
+   {
+    "file": "src/test/espacoDaBarraInferior.test.tsx",
+    "name": "o ponto de corte da casca é o mesmo em que a barra deixa de existir"
+   },
+   {
     "file": "src/test/estadoDesabilitadoExplicado.test.tsx",
     "name": "estado desabilitado com motivo"
    },
@@ -116050,6 +116069,22 @@
    {
     "file": "src/test/numerosHome104.test.ts",
     "name": "os marcos quebram linha em vez de rolar e os futuros continuam legíveis"
+   },
+   {
+    "file": "src/test/numerosPainéis145.test.tsx",
+    "name": "E145 — números dos painéis no padrão brasileiro"
+   },
+   {
+    "file": "src/test/numerosPainéis145.test.tsx",
+    "name": "%s não usa toFixed nem concatena número cru"
+   },
+   {
+    "file": "src/test/numerosPainéis145.test.tsx",
+    "name": "mostra a meta como o gestor lê: R$ 50.000"
+   },
+   {
+    "file": "src/test/numerosPainéis145.test.tsx",
+    "name": "mostra nota decimal com vírgula: 72,0"
    },
    {
     "file": "src/test/ofertasGrade101.test.ts",
@@ -126990,6 +127025,18 @@
    {
     "file": "tests/e2e/happy-paths.spec.ts",
     "name": "6. Login falho mostra erro e permanece em /auth"
+   },
+   {
+    "file": "tests/e2e/larguras.spec.ts",
+    "name": "Larguras — nada passa da janela"
+   },
+   {
+    "file": "tests/e2e/larguras.spec.ts",
+    "name": "o manifesto traz as telas que precisam caber"
+   },
+   {
+    "file": "tests/e2e/larguras.spec.ts",
+    "name": "em ${largura} px nenhuma tela estoura na horizontal"
    },
    {
     "file": "tests/e2e/smoke.spec.ts",
@@ -170218,7 +170265,7 @@
   },
   "src/components/climate/ClimateSurveyResults.tsx": {
    "path": "src/components/climate/ClimateSurveyResults.tsx",
-   "lines": 157,
+   "lines": 158,
    "exports": [
     "function ClimateSurveyResults"
    ]
@@ -170738,7 +170785,7 @@
   },
   "src/components/engagement/diagnostics/BenchmarkComparison.tsx": {
    "path": "src/components/engagement/diagnostics/BenchmarkComparison.tsx",
-   "lines": 203,
+   "lines": 204,
    "exports": [
     "interface BenchmarkComparisonProps",
     "function BenchmarkComparison"
@@ -170776,7 +170823,7 @@
   },
   "src/components/engagement/diagnostics/PillarHeatmap.tsx": {
    "path": "src/components/engagement/diagnostics/PillarHeatmap.tsx",
-   "lines": 48,
+   "lines": 49,
    "exports": [
     "interface PillarHeatmapProps",
     "function PillarHeatmap"
@@ -170784,7 +170831,7 @@
   },
   "src/components/engagement/diagnostics/ScoreBadge.tsx": {
    "path": "src/components/engagement/diagnostics/ScoreBadge.tsx",
-   "lines": 28,
+   "lines": 29,
    "exports": [
     "interface ScoreBadgeProps",
     "function ScoreBadge"
@@ -170793,13 +170840,13 @@
     {
      "name": "ScoreBadge",
      "params": "{ score, showLabel = true, className, ...props }: ScoreBadgeProps",
-     "body": "const zone = scoreZone(score); const value = typeof score === \"number\" && Number.isFinite(score) ? score.toFixed(1) : \"—\"; return ( <span className={cn( \"inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold\", ZONE_CLASS[zone], className, )} {...props} > {value} {showLabel && <span className=\"font-normal\">{ZONE_LABEL[zone]}</span>} </span> );"
+     "body": "const zone = scoreZone(score); const value = typeof score === \"number\" && Number.isFinite(score) ? formatNumber(score, 1) : \"—\"; return ( <span className={cn( \"inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold\", ZONE_CLASS[zone], className, )} {...props} > {value} {showLabel && <span className=\"font-normal\">{ZONE_LABEL[zone]}</span>} </span> );"
     }
    ]
   },
   "src/components/engagement/nr1/Nr1RiskMatrix.tsx": {
    "path": "src/components/engagement/nr1/Nr1RiskMatrix.tsx",
-   "lines": 104,
+   "lines": 105,
    "exports": [
     "interface Nr1RiskMatrixProps",
     "function Nr1RiskMatrix"
@@ -170928,7 +170975,7 @@
   },
   "src/components/executive/ExecutiveMetricCard.tsx": {
    "path": "src/components/executive/ExecutiveMetricCard.tsx",
-   "lines": 68,
+   "lines": 69,
    "exports": [
     "function MetricCard"
    ],
@@ -171814,7 +171861,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 240,
+   "lines": 261,
    "exports": [
     "const PageShell"
    ],
@@ -185051,7 +185098,7 @@
   },
   "src/pages/BIDashboard.tsx": {
    "path": "src/pages/BIDashboard.tsx",
-   "lines": 247,
+   "lines": 248,
    "exports": [
     "function BIDashboard"
    ],
@@ -185379,7 +185426,7 @@
   },
   "src/pages/ClimateDiagnostics.tsx": {
    "path": "src/pages/ClimateDiagnostics.tsx",
-   "lines": 362,
+   "lines": 363,
    "exports": [
     "function ClimateDiagnostics"
    ],
@@ -185707,7 +185754,7 @@
   },
   "src/pages/ExecutiveDashboard.tsx": {
    "path": "src/pages/ExecutiveDashboard.tsx",
-   "lines": 186,
+   "lines": 187,
    "exports": [
     "default ExecutiveDashboard"
    ],
@@ -186263,7 +186310,7 @@
   },
   "src/pages/Nr1Risks.tsx": {
    "path": "src/pages/Nr1Risks.tsx",
-   "lines": 241,
+   "lines": 242,
    "exports": [
     "function Nr1Risks"
    ],
@@ -196146,22 +196193,6 @@
     }
    ]
   },
-  "src/stories/design-system/Colors.stories.tsx": {
-   "path": "src/stories/design-system/Colors.stories.tsx",
-   "lines": 95,
-   "exports": [
-    "const AllColors",
-    "default meta"
-   ]
-  },
-  "src/stories/design-system/Typography.stories.tsx": {
-   "path": "src/stories/design-system/Typography.stories.tsx",
-   "lines": 122,
-   "exports": [
-    "const AllTypography",
-    "default meta"
-   ]
-  },
   "src/stories/feedback/EmptyAndErrorStates.stories.tsx": {
    "path": "src/stories/feedback/EmptyAndErrorStates.stories.tsx",
    "lines": 277,
@@ -196288,8 +196319,9 @@
   },
   "src/stories/foundations/Typography.stories.tsx": {
    "path": "src/stories/foundations/Typography.stories.tsx",
-   "lines": 255,
+   "lines": 291,
    "exports": [
+    "const PapeisDeTexto",
     "const HeadingScale",
     "const BodyText",
     "const TextColors",
@@ -200745,6 +200777,24 @@
     "sem escopo, a lista abre limpa"
    ]
   },
+  "src/test/espacoDaBarraInferior.test.tsx": {
+   "path": "src/test/espacoDaBarraInferior.test.tsx",
+   "lines": 116,
+   "is_test": true,
+   "params": [
+    {
+     "name": "MOBILE_BREAKPOINT",
+     "value": "768"
+    }
+   ],
+   "tests": [
+    "espaço da barra inferior fixa",
+    "a raiz do PageShell reserva o espaço e o zera no md",
+    "a reserva é CSS pura: o desktop recebe as mesmas classes",
+    "a altura reservada continua casando com a altura real da barra",
+    "o ponto de corte da casca é o mesmo em que a barra deixa de existir"
+   ]
+  },
   "src/test/estadoDesabilitadoExplicado.test.tsx": {
    "path": "src/test/estadoDesabilitadoExplicado.test.tsx",
    "lines": 60,
@@ -203634,6 +203684,17 @@
     "o multiplicador do combo usa a escala metrica",
     "o número da sequência fica ao lado da chama, não por cima",
     "os marcos quebram linha em vez de rolar e os futuros continuam legíveis"
+   ]
+  },
+  "src/test/numerosPainéis145.test.tsx": {
+   "path": "src/test/numerosPainéis145.test.tsx",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "E145 — números dos painéis no padrão brasileiro",
+    "%s não usa toFixed nem concatena número cru",
+    "mostra a meta como o gestor lê: R$ 50.000",
+    "mostra nota decimal com vírgula: 72,0"
    ]
   },
   "src/test/ofertasGrade101.test.ts": {
@@ -216976,6 +217037,25 @@
     "6. Login falho mostra erro e permanece em /auth"
    ]
   },
+  "tests/e2e/larguras.spec.ts": {
+   "path": "tests/e2e/larguras.spec.ts",
+   "lines": 65,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ELEMENTO_COM_TEXTO",
+     "value": "'*'"
+    }
+   ],
+   "rule_comments": [
+    "* Tela de trabalho: tem texto e nao pode passar da borda direita da janela. */"
+   ],
+   "tests": [
+    "Larguras — nada passa da janela",
+    "o manifesto traz as telas que precisam caber",
+    "em ${largura} px nenhuma tela estoura na horizontal"
+   ]
+  },
   "tests/e2e/smoke.spec.ts": {
    "path": "tests/e2e/smoke.spec.ts",
    "lines": 108,
@@ -217029,10 +217109,61 @@
   }
  },
  "git": {
-  "sha": "36a33090bc88363072b4d4d2f9b75af2b88c66bf",
+  "sha": "24443d9105a7ff70e813a264ee76e7ddac86db50",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "24443d9",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(mobile): PageShell reserva o espaço da barra inferior fixa (#1119)",
+    "files": [
+     "src/components/navigation/PageShell.tsx",
+     "src/test/espacoDaBarraInferior.test.tsx"
+    ]
+   },
+   {
+    "sha": "4951517",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1118)",
+    "files": [
+     "src/stories/design-system/Colors.stories.tsx",
+     "src/stories/design-system/Typography.stories.tsx",
+     "src/stories/foundations/Typography.stories.tsx"
+    ]
+   },
+   {
+    "sha": "1df9a6f",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(e2e): teste de larguras de tela em 375, 1366 e 1920 px (etapa 149) (#1117)",
+    "files": [
+     "test-results/.last-run.json",
+     "tests/e2e/larguras.spec.ts"
+    ]
+   },
+   {
+    "sha": "4e9a631",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(numeros): formata valores dos painéis de gestão no padrão brasileiro (E145) (#1111)",
+    "files": [
+     "src/components/climate/ClimateSurveyResults.tsx",
+     "src/components/engagement/diagnostics/BenchmarkComparison.tsx",
+     "src/components/engagement/diagnostics/PillarHeatmap.tsx",
+     "src/components/engagement/diagnostics/ScoreBadge.tsx",
+     "src/components/engagement/nr1/Nr1RiskMatrix.tsx",
+     "src/components/executive/ExecutiveMetricCard.tsx",
+     "src/pages/BIDashboard.tsx",
+     "src/pages/ClimateDiagnostics.tsx",
+     "src/pages/ExecutiveDashboard.tsx",
+     "src/pages/Nr1Risks.tsx",
+     "src/test/climateSurveysFlow.test.tsx",
+     "\"src/test/numerosPain\\303\\251is145.test.tsx\""
+    ]
+   },
    {
     "sha": "36a3309",
     "date": "2026-12-25",
@@ -217442,81 +217573,6 @@
      "src/pages/Mentoria.tsx",
      "src/test/mensagensErro125.test.tsx"
     ]
-   },
-   {
-    "sha": "c33c2a0",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: painéis de gestão e clima mostram erro com tentar novamente em vez de zero (etapa 124) (#1088)",
-    "files": [
-     "src/components/audit/AuditTable.tsx",
-     "src/hooks/useAudit.ts",
-     "src/pages/ActionPlans.tsx",
-     "src/pages/AuditLogs.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/pages/ClimateDiagnostics.tsx",
-     "src/pages/EngagementReports.tsx",
-     "src/pages/ExecutiveDashboard.tsx",
-     "src/pages/ManagerDashboard.tsx",
-     "src/pages/Nr1Risks.tsx",
-     "src/pages/OpinionChannel.tsx",
-     "src/pages/RealTimeAnalytics.tsx",
-     "src/test/paineisErro124.test.tsx"
-    ]
-   },
-   {
-    "sha": "73acb29",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: jogos mostram erro com tentar novamente em vez de parecer sem novidade (etapa 123) (#1087)",
-    "files": [
-     "src/pages/AuctionsPage.tsx",
-     "src/pages/BoardTrailPage.tsx",
-     "src/pages/BossBattlePage.tsx",
-     "src/pages/CardAlbumPage.tsx",
-     "src/pages/DailyQuiz.tsx",
-     "src/pages/DailyWagerPage.tsx",
-     "src/pages/DepartmentWarPage.tsx",
-     "src/pages/Duels.tsx",
-     "src/pages/LightningQuizPage.tsx",
-     "src/pages/MemoryGamePage.tsx",
-     "src/pages/PredictionMarketsPage.tsx",
-     "src/pages/ScratchCardPage.tsx",
-     "src/pages/SequenceGamePage.tsx",
-     "src/pages/TournamentsPage.tsx",
-     "src/test/errosJogos123.test.tsx"
-    ]
-   },
-   {
-    "sha": "3766c35",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: telas de uso diario mostram erro com tentar novamente em vez de parecer vazias (etapa 122) (#1086)",
-    "files": [
-     "src/hooks/useFeedback360.ts",
-     "src/hooks/useGoals.ts",
-     "src/hooks/useSeasonalEvents.ts",
-     "src/hooks/useSocialFeed.ts",
-     "src/pages/Achievements.tsx",
-     "src/pages/Feedback.tsx",
-     "src/pages/Goals.tsx",
-     "src/pages/LearningTrails.tsx",
-     "src/pages/PersonalStats.tsx",
-     "src/pages/SeasonalEventDetail.tsx",
-     "src/pages/SocialFeed.tsx",
-     "src/pages/TrailDetail.tsx",
-     "src/test/errosUsoDiario122.test.tsx"
-    ]
-   },
-   {
-    "sha": "75e6bee",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: ponto avisa quando o registro de hoje nao carregou em vez de liberar check-in (etapa 121) (#1085)",
-    "files": [
-     "src/pages/Attendance.tsx",
-     "src/test/pontoErro121.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -217525,12 +217581,12 @@
     3
    ],
    [
-    "src/pages/TrailDetail.tsx",
-    3
+    "src/pages/ClimateDiagnostics.tsx",
+    2
    ],
    [
-    "src/pages/Attendance.tsx",
-    3
+    "src/pages/Nr1Risks.tsx",
+    2
    ],
    [
     "src/index.css",
@@ -217553,7 +217609,11 @@
     2
    ],
    [
-    "src/test/pontoErro121.test.tsx",
+    "src/pages/TrailDetail.tsx",
+    2
+   ],
+   [
+    "src/pages/Attendance.tsx",
     2
    ],
    [
@@ -217577,19 +217637,7 @@
     2
    ],
    [
-    "src/pages/Achievements.tsx",
-    2
-   ],
-   [
-    "src/pages/Goals.tsx",
-    2
-   ],
-   [
     "src/components/lms/ModuleViewer.tsx",
-    2
-   ],
-   [
-    "src/pages/DailyQuiz.tsx",
     2
    ],
    [
@@ -217598,6 +217646,14 @@
    ],
    [
     "src/lib/routes.ts",
+    2
+   ],
+   [
+    "src/components/ActivityComments.tsx",
+    2
+   ],
+   [
+    "src/pages/Postmortems.tsx",
     2
    ]
   ]

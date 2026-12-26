@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "36a33090bc88363072b4d4d2f9b75af2b88c66bf",
+  "commit": "24443d9105a7ff70e813a264ee76e7ddac86db50",
   "branch": "main",
-  "data_commit": "2026-12-25T23:16:51-03:00",
+  "data_commit": "2026-12-25T23:42:47-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "24443d9",
+    "data": "2026-12-25",
+    "assunto": "fix(mobile): PageShell reserva o espaço da barra inferior fixa (#1119)"
+   },
+   {
+    "sha": "4951517",
+    "data": "2026-12-25",
+    "assunto": "chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1118)"
+   },
+   {
+    "sha": "1df9a6f",
+    "data": "2026-12-25",
+    "assunto": "feat(e2e): teste de larguras de tela em 375, 1366 e 1920 px (etapa 149) (#1117)"
+   },
+   {
+    "sha": "4e9a631",
+    "data": "2026-12-25",
+    "assunto": "fix(numeros): formata valores dos painéis de gestão no padrão brasileiro (E145) (#1111)"
+   },
    {
     "sha": "36a3309",
     "data": "2026-12-25",
@@ -111,29 +131,9 @@
     "sha": "76d7678",
     "data": "2026-12-25",
     "assunto": "fix: abas, botões de ícone, formulários e interruptores com nome acessível (etapas 130 e 131) (#1094)"
-   },
-   {
-    "sha": "dbbe691",
-    "data": "2026-12-25",
-    "assunto": "fix: titulo de cartao no nivel 2 e titulo de aviso sem nivel de titulo (etapa 129) (#1093)"
-   },
-   {
-    "sha": "18b29e1",
-    "data": "2026-12-25",
-    "assunto": "fix: a tela inicial se chama Início no menu, na trilha e nos botoes de voltar (etapa 128) (#1092)"
-   },
-   {
-    "sha": "bce38b1",
-    "data": "2026-12-25",
-    "assunto": "fix: barra inferior do celular com nomes legiveis e sem fundo translucido (etapa 127) (#1091)"
-   },
-   {
-    "sha": "fd000ce",
-    "data": "2026-12-25",
-    "assunto": "fix: telas que escondiam o cabecalho voltam a mostrar o titulo no computador (etapa 126) (#1090)"
    }
   ],
-  "arquivos_mudados_7d": 529,
+  "arquivos_mudados_7d": 539,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -152,6 +152,10 @@
     "mudancas": 37
    },
    {
+    "pasta": "src/components/engagement",
+    "mudancas": 31
+   },
+   {
     "pasta": "src/components/security",
     "mudancas": 31
    },
@@ -168,19 +172,15 @@
     "mudancas": 28
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 27
-   },
-   {
     "pasta": "src/components/manager",
     "mudancas": 27
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 25
+    "pasta": "src/components/navigation",
+    "mudancas": 26
    },
    {
-    "pasta": "src/components/navigation",
+    "pasta": "src/components/mobile",
     "mudancas": 25
    },
    {
@@ -206,12 +206,12 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 18
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-    "mudancas": 18
+    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -230,14 +230,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
-   },
-   {
     "arquivo": "tailwind.config.ts",
     "mudancas": 12
    },
@@ -246,7 +238,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2507,
-  "arquivos_codigo": 1913,
-  "linhas_codigo": 332925,
+  "arquivos_total": 2508,
+  "arquivos_codigo": 1914,
+  "linhas_codigo": 333003,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 698,
+  "testes": 701,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90813
+   "linhas": 90840
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,19 +424,19 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29427
+   "linhas": 29431
   },
   "src/services": {
    "arquivos": 117,
    "linhas": 25401
   },
   "src/stories": {
-   "arquivos": 30,
-   "linhas": 7254
+   "arquivos": 28,
+   "linhas": 7073
   },
   "src/test": {
-   "arquivos": 668,
-   "linhas": 79459
+   "arquivos": 670,
+   "linhas": 79622
   },
   "src/types": {
    "arquivos": 2,
@@ -459,8 +459,8 @@
    "linhas": 34
   },
   "tests/e2e": {
-   "arquivos": 4,
-   "linhas": 287
+   "arquivos": 5,
+   "linhas": 352
   },
   "vite.config.ts": {
    "arquivos": 1,

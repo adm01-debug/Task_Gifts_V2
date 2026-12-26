@@ -2228,12 +2228,15 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 47,
+   "usado_por": 57,
    "usado_por_modulos": [
     "components",
     "components/admin",
     "components/board",
+    "components/climate",
     "components/duels",
+    "components/engagement",
+    "components/executive",
     "components/goals",
     "components/manager",
     "components/prediction",
@@ -4241,7 +4244,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {

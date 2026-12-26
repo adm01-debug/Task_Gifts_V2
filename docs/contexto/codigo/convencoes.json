@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (671)",
+   "co-localizado (*.test) (673)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(testes): mede o contraste dos tokens nos dois temas (E148) (#1116)",
-   "chore(lint): barra cor crua e tamanho fora da escala (E147) (#1115)",
-   "fix(avisos): acentua avisos, página não encontrada e rodapé (E146) (#1113)",
-   "perf(bundle): tirar grafico e PDF do carregamento da primeira tela (#1114)",
-   "fix(ui): abrir dialogo de confirmacao no Cancelar, nao na acao de risco (#1112)"
+   "fix(mobile): PageShell reserva o espaço da barra inferior fixa (#1119)",
+   "chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1118)",
+   "feat(e2e): teste de larguras de tela em 375, 1366 e 1920 px (etapa 149) (#1117)",
+   "fix(numeros): formata valores dos painéis de gestão no padrão brasileiro (E145) (#1111)",
+   "feat(testes): mede o contraste dos tokens nos dois temas (E148) (#1116)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

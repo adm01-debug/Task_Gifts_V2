@@ -2054,6 +2054,7 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useClimateSurveys.ts",
+   "src/lib/format.ts",
    "src/services/climateSurveyService.ts"
   ],
   "src/components/copilot/CopilotAlertSection.tsx": [
@@ -2219,6 +2220,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/lib/climateBenchmark.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/services/climateSurveyService.ts"
   ],
@@ -2249,11 +2251,13 @@
    "src/lib/utils.ts"
   ],
   "src/components/engagement/diagnostics/PillarHeatmap.tsx": [
+   "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/services/climateSurveyService.ts",
    "src/services/engagementDiagnosticsService.ts"
   ],
   "src/components/engagement/diagnostics/ScoreBadge.tsx": [
+   "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/services/engagementDiagnosticsService.ts"
   ],
@@ -2263,6 +2267,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/stat-card.tsx",
+   "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/services/nr1RiskService.ts"
   ],
@@ -2327,7 +2332,8 @@
    "src/services/actionPlansService.ts"
   ],
   "src/components/executive/ExecutiveMetricCard.tsx": [
-   "src/components/ui/stat-card.tsx"
+   "src/components/ui/stat-card.tsx",
+   "src/lib/format.ts"
   ],
   "src/components/feedback/FeedbackRequestForm.tsx": [
    "src/components/ui/button.tsx",
@@ -5272,6 +5278,7 @@
    "src/hooks/useExecutiveMetrics.ts",
    "src/hooks/useSEO.ts",
    "src/lib/exportReports.ts",
+   "src/lib/format.ts",
    "src/types/charts.ts"
   ],
   "src/pages/BingoPage.tsx": [
@@ -5481,6 +5488,7 @@
    "src/hooks/useEngagementDiagnostics.ts",
    "src/hooks/useRBAC.ts",
    "src/lib/climateBenchmark.ts",
+   "src/lib/format.ts",
    "src/lib/npsHistory.ts",
    "src/services/engagementDiagnosticsService.ts"
   ],
@@ -5667,7 +5675,8 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useExecutiveMetrics.ts",
-   "src/hooks/useSEO.ts"
+   "src/hooks/useSEO.ts",
+   "src/lib/format.ts"
   ],
   "src/pages/ExecutiveMonthlyReport.tsx": [
    "src/components/navigation/BackLink.tsx",
@@ -6052,6 +6061,7 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/useDepartments.ts",
    "src/hooks/useNr1Risk.ts",
+   "src/lib/format.ts",
    "src/lib/nr1Export.ts",
    "src/services/loggingService.ts"
   ],

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1217,
- "arestas": 5705,
+ "nos": 1215,
+ "arestas": 5715,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -73,6 +73,10 @@
    "importado_por": 64
   },
   {
+   "arquivo": "src/lib/format.ts",
+   "importado_por": 58
+  },
+  {
    "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 55
   },
@@ -90,10 +94,6 @@
   },
   {
    "arquivo": "src/components/SEOHead.tsx",
-   "importado_por": 48
-  },
-  {
-   "arquivo": "src/lib/format.ts",
    "importado_por": 48
   },
   {
@@ -129,16 +129,16 @@
    "importado_por": 31
   },
   {
+   "arquivo": "src/hooks/use-mobile.tsx",
+   "importado_por": 30
+  },
+  {
    "arquivo": "src/hooks/useDepartments.ts",
    "importado_por": 30
   },
   {
    "arquivo": "src/hooks/useHaptics.ts",
    "importado_por": 30
-  },
-  {
-   "arquivo": "src/hooks/use-mobile.tsx",
-   "importado_por": 29
   },
   {
    "arquivo": "src/components/navigation/BackLink.tsx",
@@ -153,15 +153,15 @@
    "importado_por": 26
   },
   {
+   "arquivo": "src/lib/routes.ts",
+   "importado_por": 26
+  },
+  {
    "arquivo": "src/components/navigation/PageContainer.tsx",
    "importado_por": 25
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 25
-  },
-  {
-   "arquivo": "src/lib/errorMessages.ts",
    "importado_por": 25
   }
  ],
@@ -264,7 +264,7 @@
   {
    "modulo": "lib",
    "depende_de": 4,
-   "importado_por": 51
+   "importado_por": 53
   },
   {
    "modulo": "services",
@@ -337,14 +337,14 @@
    "importado_por": 5
   },
   {
-   "modulo": "components/dashboard",
+   "modulo": "components/climate",
    "depende_de": 6,
    "importado_por": 1
   },
   {
-   "modulo": "components/notifications",
-   "depende_de": 5,
-   "importado_por": 2
+   "modulo": "components/dashboard",
+   "depende_de": 6,
+   "importado_por": 1
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

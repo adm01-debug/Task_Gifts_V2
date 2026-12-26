@@ -2545,7 +2545,7 @@
     "ClimateSurveyResults"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 158,
    "dominio": "components/climate",
    "hooks_locais": [
     "useENPS",
@@ -3064,7 +3064,7 @@
     "BenchmarkComparisonProps"
    ],
    "export_default": null,
-   "linhas": 203,
+   "linhas": 204,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -3137,7 +3137,7 @@
     "PillarHeatmapProps"
    ],
    "export_default": null,
-   "linhas": 48,
+   "linhas": 49,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -3152,7 +3152,7 @@
     "ScoreBadgeProps"
    ],
    "export_default": null,
-   "linhas": 28,
+   "linhas": 29,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -3184,7 +3184,7 @@
     "Nr1RiskMatrixProps"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 105,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -3343,7 +3343,7 @@
     "MetricCard"
    ],
    "export_default": null,
-   "linhas": 68,
+   "linhas": 69,
    "dominio": "components/executive",
    "hooks_locais": [],
    "tabelas": [],
@@ -4438,7 +4438,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 261,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -8302,7 +8302,7 @@
     "BIDashboard"
    ],
    "export_default": "BIDashboard",
-   "linhas": 247,
+   "linhas": 248,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8532,7 +8532,7 @@
     "ClimateDiagnostics"
    ],
    "export_default": "ClimateDiagnostics",
-   "linhas": 362,
+   "linhas": 363,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartments",
@@ -8783,7 +8783,7 @@
     "ExecutiveDashboard"
    ],
    "export_default": "ExecutiveDashboard",
-   "linhas": 186,
+   "linhas": 187,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartmentMetrics",
@@ -9205,7 +9205,7 @@
     "Nr1Risks"
    ],
    "export_default": "Nr1Risks",
-   "linhas": 241,
+   "linhas": 242,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartments",
