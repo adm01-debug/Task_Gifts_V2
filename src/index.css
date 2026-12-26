@@ -184,7 +184,7 @@
     --shadow-glow-primary: 0 0 20px hsl(var(--primary) / 0.2);
     --shadow-glow-secondary: 0 0 20px hsl(var(--secondary) / 0.2);
     --shadow-glow-success: 0 0 20px hsl(var(--success) / 0.2);
-    --link: 24 95% 37%;
+    --link: 24 95% 33%;
     /* E069/E070 do PLANO-150: usados pelo codigo e nunca declarados, entao a
        barra de XP (hsl(var(--xp))) saia sem cor e prata/bronze sem valor. */
     --xp: 215 90% 42%;
