@@ -909,12 +909,12 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
              </p>
              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
                {nextModuleTitle && onNext && (
-                 <Button onClick={onNext} className="h-12 gap-2 font-bold">
+                 <Button size="lg" onClick={onNext} className="gap-2">
                    Próximo: {nextModuleTitle}
                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                  </Button>
                )}
-               <Button variant="outline" onClick={onClose} className="h-12 gap-2 font-bold">
+               <Button size="lg" variant="outline" onClick={onClose} className="gap-2">
                  Voltar à trilha
                </Button>
              </div>
