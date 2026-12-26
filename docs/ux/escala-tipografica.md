@@ -6,13 +6,27 @@ descrição em caixa-alta de 11px, sem degrau nenhum entre título e corpo.
 
 ## Degraus
 
-| Nível | Onde | Classes | Tamanho |
+Desde a etapa E063 os degraus não são mais classes utilitárias soltas
+(`text-3xl font-bold`): são **papéis de texto** definidos em
+`tailwind.config.ts` → `fontSize`. Cada papel já carrega tamanho, altura de
+linha e peso, então a tela escreve só o papel e não pode divergir.
+
+| Nível | Papel | Onde | Tamanho / peso |
 | --- | --- | --- | --- |
-| Título de página | `PageShell` (h1) | `text-3xl md:text-4xl font-bold` | 30–36px |
-| Título de seção | h2 de bloco/painel | `text-xl md:text-2xl font-semibold` | 20–24px |
-| Título de card | nome do produto, missão, liga | `text-lg font-semibold leading-snug` (+ `line-clamp-2`) | 18px |
-| Corpo | descrição, instrução | `text-sm leading-relaxed` | 14px |
-| Legenda | metadado, contador | `text-caption` (token de 12px) | 12px |
+| Vitrine | `text-vitrine` | abertura de campanha, login | 36px / 700 |
+| Título de página | `text-titulo` | `PageShell` (h1) | 24px / 700 |
+| Métrica | `text-metrica` | número de indicador (`ui/stat-card`) | 28px / 700 |
+| Título de seção | `text-secao` | h2 de bloco/painel | 18px / 600 |
+| Título de card | `text-bloco` | nome de produto, missão, liga | 16px / 600 |
+| Corpo | `text-corpo` | descrição, instrução | 14px / 400 |
+| Leitura | `text-leitura` | texto corrido longo | 16px / 400 |
+| Legenda | `text-caption` | metadado, contador | 12px / 400 |
+| Rótulo | `text-label` | rótulo de campo, eyebrow | 12px / 0,05em |
+
+Regra prática: **se a tela precisa escrever `text-xl font-semibold`, o papel
+está faltando no `tailwind.config.ts`** — acrescente o papel em vez de
+recompor classes na tela. Os degraus antigos por utilitário continuam
+funcionando, mas não são o padrão.
 
 O piso de 12px (etapa 87) continua valendo e é checado por
 `src/test/escalaTipografica.test.ts`.
