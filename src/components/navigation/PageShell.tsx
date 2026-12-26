@@ -62,6 +62,27 @@ interface PageShellProps {
  * - Focus management on mount
  * - Consistent padding
  */
+
+// Espaco da barra inferior fixa. O `MobileBottomNav` e `fixed bottom-0 ... z-30`
+// com `min-h-[4.25rem]` e `paddingBottom: max(env(safe-area-inset-bottom), 4px)`
+// (MobileBottomNav.tsx:251-256), entao ele cobre os ultimos ~68 px de toda tela
+// de celular. Nenhuma das telas montadas aqui reservava esse espaco: o fim do
+// conteudo ficava embaixo da barra (o botao de enviar de um formulario longo,
+// por exemplo).
+//
+// So CSS, nunca `isMobile`: o padding gated por JS so entra depois do primeiro
+// render e faz a pagina inteira pular (etapa 55, ver o comentario em
+// Index.tsx:153). O `md:` zera exatamente onde a barra deixa de ser montada —
+// `MOBILE_BREAKPOINT` e 768 px (use-mobile.tsx:4), o mesmo valor do `md` do
+// Tailwind. As telas de login nao passam pelo PageShell, entao nao ganham
+// padding a toa.
+//
+// As telas que ja colocam o proprio `pb-*` continuam corretas; nelas o espaco
+// soma. Tirar esse padding duplicado tela a tela e um PR proprio, com cada
+// layout conferido.
+const ESPACO_DA_BARRA_INFERIOR =
+  "[padding-bottom:calc(4.25rem+max(env(safe-area-inset-bottom,0px),4px))] md:[padding-bottom:0px]";
+
 export const PageShell = memo(function PageShell({
   children,
    title = "Página",
@@ -122,7 +143,7 @@ export const PageShell = memo(function PageShell({
    }, [queryClient, haptic]);
  
    const content = (
-     <div className={cn("min-h-dvh", className)}>
+     <div className={cn("min-h-dvh", ESPACO_DA_BARRA_INFERIOR, className)}>
        {!isMobile && !hideHeader && <div ref={setaRef} aria-hidden="true" className="h-px" />}
        
        {isMobile && !hideHeader && (
