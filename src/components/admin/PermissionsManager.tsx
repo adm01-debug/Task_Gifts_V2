@@ -66,7 +66,15 @@ export const PermissionsManager = () => {
         <TabsContent value="roles" className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {roles.map(role => (
-              <Card key={role.id} className={`cursor-pointer transition-all ${selectedRole === role.id ? 'ring-2 ring-primary' : 'hover:shadow-md'}`} onClick={() => handleSelectRole(role.id)}>
+              // Mesmo defeito do RolePermissionsManager, na outra aba da mesma
+              // pagina: Card clicavel sem teclado e selecao sinalizada so pelo anel.
+              <Card key={role.id} className={`transition-all ${selectedRole === role.id ? 'ring-2 ring-primary' : 'hover:shadow-md'}`}>
+                <button
+                  type="button"
+                  aria-pressed={selectedRole === role.id}
+                  onClick={() => handleSelectRole(role.id)}
+                  className="w-full cursor-pointer rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
@@ -78,6 +86,7 @@ export const PermissionsManager = () => {
                   <p className="text-sm text-muted-foreground">{role.description}</p>
                   {role.is_system && <Badge variant="outline" className="mt-2">Sistema</Badge>}
                 </CardContent>
+                </button>
               </Card>
             ))}
           </div>
