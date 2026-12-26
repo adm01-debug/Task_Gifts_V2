@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 713,
+ "total": 714,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 700
+  "unit": 701
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 685
+   "arquivos": 686
   },
   {
    "padrao": "outro",
@@ -3848,6 +3848,13 @@
     "src/components/accessibility/AccessibilitySettings.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/palavrasLongasQuebramLinha.test.ts",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [],
+   "casos": 1
   },
   {
    "arquivo": "src/test/paletaGraficos.test.ts",

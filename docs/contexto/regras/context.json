@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "22331b2679d00eb829b4b2bc0f9717f7b6bec9d0",
+  "sha": "901d73ee5e9a26cc0d08c9321d03abdfe83d50c8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 15:24 UTC",
-  "files_total": 2535,
-  "code_files": 2375,
-  "code_lines": 396009
+  "generated_at": "2026-12-26 15:36 UTC",
+  "files_total": 2536,
+  "code_files": 2376,
+  "code_lines": 396043
  },
  "version": "1.3.2",
- "facts_hash": "8d106b3369141c49",
+ "facts_hash": "d72bb903700b2883",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 999,
+   ".ts": 1000,
    ".tsx": 897,
    ".sql": 443,
    ".mjs": 28,
@@ -63454,8 +63454,8 @@
   },
   {
    "module": "src/test",
-   "files": 682,
-   "lines": 80535,
+   "files": 683,
+   "lines": 80569,
    "tables": [
     "enps_responses",
     "kudos",
@@ -116918,6 +116918,14 @@
    {
     "file": "src/test/painelAcessibilidadeAlcancavel.test.tsx",
     "name": "a secao tem alvo de link direto (#acessibilidade)"
+   },
+   {
+    "file": "src/test/palavrasLongasQuebramLinha.test.ts",
+    "name": "palavras longas quebram linha"
+   },
+   {
+    "file": "src/test/palavrasLongasQuebramLinha.test.ts",
+    "name": "${arquivo} quebra a linha de ${trecho}"
    },
    {
     "file": "src/test/paletaGraficos.test.ts",
@@ -204327,6 +204335,15 @@
     "a secao tem alvo de link direto (#acessibilidade)"
    ]
   },
+  "src/test/palavrasLongasQuebramLinha.test.ts": {
+   "path": "src/test/palavrasLongasQuebramLinha.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "palavras longas quebram linha",
+    "${arquivo} quebra a linha de ${trecho}"
+   ]
+  },
   "src/test/paletaGraficos.test.ts": {
    "path": "src/test/paletaGraficos.test.ts",
    "lines": 99,
@@ -217524,10 +217541,22 @@
   }
  },
  "git": {
-  "sha": "22331b2679d00eb829b4b2bc0f9717f7b6bec9d0",
+  "sha": "901d73ee5e9a26cc0d08c9321d03abdfe83d50c8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "901d73e",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(design): palavra longa quebra linha em baralho, trilha e chefao (#1133)",
+    "files": [
+     "src/pages/BoardTrailPage.tsx",
+     "src/pages/BossBattlePage.tsx",
+     "src/pages/MemoryGamePage.tsx",
+     "src/test/palavrasLongasQuebramLinha.test.ts"
+    ]
+   },
    {
     "sha": "22331b2",
     "date": "2026-12-26",
@@ -217965,17 +217994,6 @@
      "supabase/functions/webhook-ping/index.ts",
      "supabase/functions/zapp-mensagens/index.ts"
     ]
-   },
-   {
-    "sha": "5cc08eb",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: tela de metas em portugues simples (#1101)",
-    "files": [
-     "src/components/goals/GoalCard.tsx",
-     "src/pages/Goals.tsx",
-     "src/test/metasEmPortugues137.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -217985,10 +218003,6 @@
    ],
    [
     "src/components/ui/micro-quest-card.tsx",
-    3
-   ],
-   [
-    "src/components/goals/GoalCard.tsx",
     3
    ],
    [
@@ -218024,11 +218038,11 @@
     2
    ],
    [
-    "src/components/lms/ModuleViewer.tsx",
+    "src/components/goals/GoalCard.tsx",
     2
    ],
    [
-    "src/pages/Goals.tsx",
+    "src/components/lms/ModuleViewer.tsx",
     2
    ],
    [
@@ -218057,6 +218071,10 @@
    ],
    [
     "src/components/sidebar/SidebarUserStats.tsx",
+    2
+   ],
+   [
+    "src/components/ui/power-ups.tsx",
     2
    ]
   ]

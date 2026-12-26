@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "22331b2679d00eb829b4b2bc0f9717f7b6bec9d0",
+  "commit": "901d73ee5e9a26cc0d08c9321d03abdfe83d50c8",
   "branch": "main",
-  "data_commit": "2026-12-26T12:05:29-03:00",
+  "data_commit": "2026-12-26T12:26:23-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "901d73e",
+    "data": "2026-12-26",
+    "assunto": "fix(design): palavra longa quebra linha em baralho, trilha e chefao (#1133)"
+   },
    {
     "sha": "22331b2",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "7fe8827",
     "data": "2026-12-25",
     "assunto": "fix(design): XP e moedas com separador de milhar (E143) (#1109)"
-   },
-   {
-    "sha": "ba4a85e",
-    "data": "2026-12-25",
-    "assunto": "fix(design): ponto fala em entrada e saída (E142) (#1107)"
    }
   ],
-  "arquivos_mudados_7d": 574,
+  "arquivos_mudados_7d": 575,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -286,15 +286,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/DailyQuests.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/DepartmentMissions.tsx",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2520,
-  "arquivos_codigo": 1926,
-  "linhas_codigo": 333881,
+  "arquivos_total": 2521,
+  "arquivos_codigo": 1927,
+  "linhas_codigo": 333915,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 713,
+  "testes": 714,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -435,8 +435,8 @@
    "linhas": 6870
   },
   "src/test": {
-   "arquivos": 682,
-   "linhas": 80535
+   "arquivos": 683,
+   "linhas": 80569
   },
   "src/types": {
    "arquivos": 2,
