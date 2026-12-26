@@ -7676,11 +7676,16 @@
    "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts"
   ],
   "supabase/functions/zapp-mensagens-canal/index.ts": [
+   "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
+   "supabase/functions/_shared/validation.ts",
    "supabase/functions/zapp-mensagens-canal/cron-secret-auth.ts",
    "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts",
    "supabase/functions/zapp-mensagens-canal/evolution-send.ts",
    "supabase/functions/zapp-mensagens-canal/messaging/index.ts",
    "supabase/functions/zapp-mensagens-canal/validation.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/index_test.ts": [
+   "supabase/functions/zapp-mensagens-canal/index.ts"
   ],
   "supabase/functions/zapp-mensagens-canal/media-egress.ts": [
    "supabase/functions/zapp-mensagens-canal/ssrf.ts"

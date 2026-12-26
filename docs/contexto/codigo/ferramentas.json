@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1871)",
+   "TypeScript (1873)",
    "SQL (443)",
    "Markdown (93)",
    "JavaScript (28)",
@@ -727,6 +727,10 @@
     "arquivos": 2
    },
    {
+    "host": "exemplo.test",
+    "arquivos": 2
+   },
+   {
     "host": "fcm.googleapis.com",
     "arquivos": 2
    },
@@ -788,10 +792,6 @@
    },
    {
     "host": "example.test",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.test",
     "arquivos": 1
    },
    {

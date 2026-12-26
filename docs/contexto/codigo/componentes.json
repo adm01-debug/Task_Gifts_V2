@@ -5115,7 +5115,7 @@
     "ProfileActivityTimeline"
    ],
    "export_default": null,
-   "linhas": 179,
+   "linhas": 178,
    "dominio": "components/profile",
    "hooks_locais": [
     "useAuditLogsByUser",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b8ddfc2c425751aa1f1b62267da112e79d8fb94c",
+  "sha": "9f5a5201e1c375db856507a9ff72a4954955f74d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 01:29 UTC",
-  "files_total": 2512,
-  "code_files": 2352,
-  "code_lines": 394250
+  "generated_at": "2026-12-26 01:47 UTC",
+  "files_total": 2514,
+  "code_files": 2354,
+  "code_lines": 394421
  },
  "version": "1.3.2",
- "facts_hash": "e6800c8e1c9632d4",
+ "facts_hash": "06c1a93d5ca2598f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 980,
+   ".ts": 982,
    ".tsx": 893,
    ".sql": 443,
    ".mjs": 28,
@@ -62266,7 +62266,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90798,
+   "lines": 90797,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -63458,8 +63458,8 @@
   },
   {
    "module": "src/test",
-   "files": 659,
-   "lines": 78879,
+   "files": 660,
+   "lines": 78935,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63651,8 +63651,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 117,
-   "lines": 22470,
+   "files": 118,
+   "lines": 22586,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -69844,7 +69844,7 @@
     "file": "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
     "name": "ZappMensagensCanalRequestSchema",
     "kind": "object",
-    "body": "{ project: z.string().max(40).optional(), action: z.enum([ \"send\", \"sync_collaborators\", \"upsert_group\", \"list\", \"upsert_project_key\", ]), audience: z.enum([\"collaborator\", \"group\", \"broadcast\"]).optional(), // O handler le `payload.text` (index.ts:512, via asString, que recusa vazio e // corta em 4096); nunca le `message`. Declarar `message` fazia o contrato // prometer um campo que o envio ignora, e quem o seguisse caia em 400. text: texto(4096).optional(), media: z.object({ url: texto(2048), mimetype: z.string().max(120).optional(), fileName: z.string().max(255).optional(), }).optional(), // `sync_collaborators` com lista vazia ja e recusado no handler // (index.ts:1170, \"collaborators obrigatorio\"): o contrato diz o mesmo. collaborators: z.array(z.unknown()).min(1).optional(), groups: …",
+    "body": "{ project: z.string().max(40).optional(), // Opcional de propósito: o handler assume `send` quando o campo falta // (`index.ts:391`, `asString(payload.action, 40) ?? \"send\"`) e o cabeçalho da // porta documenta `action?:` (`index.ts:15`). Declará-lo obrigatório fazia o // contrato recusar o corpo legado que a produção aceita há meses — aplicar // esse schema no handler teria devolvido 422 aos sistemas Promo. action: z.enum([ \"send\", \"sync_collaborators\", \"upsert_group\", \"list\", \"upsert_project_key\", ]).optional(), audience: z.enum([\"collaborator\", \"group\", \"broadcast\"]).optional(), // O handler le `payload.text` (index.ts:512, via asString, que recusa vazio e // corta em 4096); nunca le `message`. Declarar `message` fazia o contrato // prometer um campo que o envio ignora, e quem o seguiss …",
     "refines": [],
     "chain": []
    },
@@ -76566,7 +76566,19 @@
    },
    {
     "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "text": "Formato único de validação (ver `_shared/validation.ts`): JSON quebrado e"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
     "text": "regra de token de conexao que a porta dos sistemas usa na edge"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index_test.ts",
+    "text": "* Formato único de validação da porta `external-send-message`."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index_test.ts",
+    "text": "corpo que não é objeto): a validação de schema roda depois de `identifySystem`"
    },
    {
     "file": "supabase/functions/zapp-mensagens-canal/media-egress.ts",
@@ -116890,6 +116902,26 @@
    {
     "file": "src/test/perfilAtividadeUsuario.test.tsx",
     "name": "administrador abre a auditoria já filtrada pelo usuário; demais não veem o atalho"
+   },
+   {
+    "file": "src/test/perfilEmPortugues141.test.ts",
+    "name": "E141 — Perfil com nomes comuns"
+   },
+   {
+    "file": "src/test/perfilEmPortugues141.test.ts",
+    "name": "os números do perfil usam Sequência, Moedas e Missões"
+   },
+   {
+    "file": "src/test/perfilEmPortugues141.test.ts",
+    "name": "a área de avatar fala em Avatar, Personalizar e Ver próximos"
+   },
+   {
+    "file": "src/test/perfilEmPortugues141.test.ts",
+    "name": "a timeline descreve as atividades sem metáfora militar"
+   },
+   {
+    "file": "src/test/perfilEmPortugues141.test.ts",
+    "name": "o bloco de conquistas do perfil fala em Conquistas e Desbloqueadas"
    },
    {
     "file": "src/test/perfilKudosEnviados.test.tsx",
@@ -172200,7 +172232,7 @@
   },
   "src/components/profile/ProfileActivityTimeline.tsx": {
    "path": "src/components/profile/ProfileActivityTimeline.tsx",
-   "lines": 179,
+   "lines": 178,
    "exports": [
     "function ProfileActivityTimeline"
    ],
@@ -203794,6 +203826,18 @@
     "administrador abre a auditoria já filtrada pelo usuário; demais não veem o atalho"
    ]
   },
+  "src/test/perfilEmPortugues141.test.ts": {
+   "path": "src/test/perfilEmPortugues141.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "E141 — Perfil com nomes comuns",
+    "os números do perfil usam Sequência, Moedas e Missões",
+    "a área de avatar fala em Avatar, Personalizar e Ver próximos",
+    "a timeline descreve as atividades sem metáfora militar",
+    "o bloco de conquistas do perfil fala em Conquistas e Desbloqueadas"
+   ]
+  },
   "src/test/perfilKudosEnviados.test.tsx": {
    "path": "src/test/perfilKudosEnviados.test.tsx",
    "lines": 75,
@@ -210267,7 +210311,7 @@
   },
   "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts": {
    "path": "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
-   "lines": 62,
+   "lines": 67,
    "exports": [
     "const ZappMensagensCanalRequestSchema",
     "const ZappMensagensCanalResponseSchema",
@@ -210277,7 +210321,7 @@
     {
      "name": "ZappMensagensCanalRequestSchema",
      "kind": "object",
-     "body": "{ project: z.string().max(40).optional(), action: z.enum([ \"send\", \"sync_collaborators\", \"upsert_group\", \"list\", \"upsert_project_key\", ]), audience: z.enum([\"collaborator\", \"group\", \"broadcast\"]).optional(), // O handler le `payload.text` (index.ts:512, via asString, que recusa vazio e // corta em 4096); nunca le `message`. Declarar `message` fazia o contrato // prometer um campo que o envio ignora, e quem o seguisse caia em 400. text: texto(4096).optional(), media: z.object({ url: texto(2048), mimetype: z.string().max(120).optional(), fileName: z.string().max(255).optional(), }).optional(), // `sync_collaborators` com lista vazia ja e recusado no handler // (index.ts:1170, \"collaborators obrigatorio\"): o contrato diz o mesmo. collaborators: z.array(z.unknown()).min(1).optional(), groups: …",
+     "body": "{ project: z.string().max(40).optional(), // Opcional de propósito: o handler assume `send` quando o campo falta // (`index.ts:391`, `asString(payload.action, 40) ?? \"send\"`) e o cabeçalho da // porta documenta `action?:` (`index.ts:15`). Declará-lo obrigatório fazia o // contrato recusar o corpo legado que a produção aceita há meses — aplicar // esse schema no handler teria devolvido 422 aos sistemas Promo. action: z.enum([ \"send\", \"sync_collaborators\", \"upsert_group\", \"list\", \"upsert_project_key\", ]).optional(), audience: z.enum([\"collaborator\", \"group\", \"broadcast\"]).optional(), // O handler le `payload.text` (index.ts:512, via asString, que recusa vazio e // corta em 4096); nunca le `message`. Declarar `message` fazia o contrato // prometer um campo que o envio ignora, e quem o seguiss …",
      "refines": [],
      "chain": []
     },
@@ -210352,7 +210396,7 @@
   },
   "supabase/functions/_shared/contracts/_fixtures/index.ts": {
    "path": "supabase/functions/_shared/contracts/_fixtures/index.ts",
-   "lines": 623,
+   "lines": 629,
    "exports": [
     "function emptyBodyFixtures",
     "function fixturesFor",
@@ -211273,7 +211317,7 @@
   },
   "supabase/functions/competency-alerts/index.ts": {
    "path": "supabase/functions/competency-alerts/index.ts",
-   "lines": 353,
+   "lines": 363,
    "tables": [
     {
      "table": "module_progress",
@@ -213589,7 +213633,7 @@
   },
   "supabase/functions/zapp-mensagens-canal/index.ts": {
    "path": "supabase/functions/zapp-mensagens-canal/index.ts",
-   "lines": 1269,
+   "lines": 1302,
    "exports": [
     "type Project",
     "function loadProjectCatalog",
@@ -213611,6 +213655,7 @@
     "function destinationFor",
     "type OutboundKind",
     "function resolveInstance",
+    "function handleRequest",
     "function instanceByConnectionFor",
     "interface TransportResult",
     "function sendThroughTransport",
@@ -213911,6 +213956,7 @@
    ],
    "rule_comments": [
     "* Teto por chamada: acima disso o chamador deve paginar. */",
+    "Formato único de validação (ver `_shared/validation.ts`): JSON quebrado e",
     "regra de token de conexao que a porta dos sistemas usa na edge"
    ],
    "temporal": [
@@ -213920,6 +213966,14 @@
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/zapp-mensagens-canal/index_test.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/index_test.ts",
+   "lines": 62,
+   "rule_comments": [
+    "* Formato único de validação da porta `external-send-message`.",
+    "corpo que não é objeto): a validação de schema roda depois de `identifySystem`"
+   ]
   },
   "supabase/functions/zapp-mensagens-canal/media-egress.ts": {
    "path": "supabase/functions/zapp-mensagens-canal/media-egress.ts",
@@ -216742,10 +216796,38 @@
   }
  },
  "git": {
-  "sha": "b8ddfc2c425751aa1f1b62267da112e79d8fb94c",
+  "sha": "9f5a5201e1c375db856507a9ff72a4954955f74d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9f5a520",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(contratos): canal do Zapp responde 422 unico e valida o corpo (#1108)",
+    "files": [
+     "supabase/functions/_shared/contracts/README.md",
+     "supabase/functions/_shared/contracts/_fixtures/index.ts",
+     "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
+     "supabase/functions/competency-alerts/index.ts",
+     "supabase/functions/zapp-mensagens-canal/index.ts",
+     "supabase/functions/zapp-mensagens-canal/index_test.ts"
+    ]
+   },
+   {
+    "sha": "115adc4",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(design): perfil e atividades com nomes comuns (E141) (#1106)",
+    "files": [
+     "src/components/ProfileAvatarSection.tsx",
+     "src/components/profile/ProfileAchievements.tsx",
+     "src/components/profile/ProfileActivityTimeline.tsx",
+     "src/pages/Profile.tsx",
+     "src/test/perfilAtividadeUsuario.test.tsx",
+     "src/test/perfilEmPortugues141.test.ts"
+    ]
+   },
    {
     "sha": "b8ddfc2",
     "date": "2026-12-25",
@@ -217188,35 +217270,32 @@
      "src/test/questBuilderEdicao.test.tsx",
      "src/test/questBuilderEtapas157.test.tsx"
     ]
-   },
-   {
-    "sha": "8108700",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): Perguntas do dia sem coluna vazia e sem lista sem fim (#1077)",
-    "files": [
-     "src/components/wager/WagerIntegrityCard.tsx",
-     "src/components/wager/WagerMonthlyExposureCard.tsx",
-     "src/pages/WagerQuestionAdminPage.tsx",
-     "src/test/perguntasDoDia115.test.ts"
-    ]
-   },
-   {
-    "sha": "745bf35",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(design): placar da guerra e batalha do chefão sobem para o topo (#1076)",
-    "files": [
-     "src/pages/BossBattlePage.tsx",
-     "src/pages/DepartmentWarPage.tsx",
-     "src/test/guerraChefao114.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/Achievements.tsx",
     3
+   ],
+   [
+    "supabase/functions/_shared/contracts/README.md",
+    2
+   ],
+   [
+    "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
+    2
+   ],
+   [
+    "src/components/ProfileAvatarSection.tsx",
+    2
+   ],
+   [
+    "src/pages/Profile.tsx",
+    2
    ],
    [
     "src/components/BehavioralBadgesWidget.tsx",
@@ -217272,26 +217351,6 @@
    ],
    [
     "src/components/MoodTrackerWidget.tsx",
-    2
-   ],
-   [
-    "src/components/PulseSurveyWidget.tsx",
-    2
-   ],
-   [
-    "src/pages/ManagerDashboard.tsx",
-    2
-   ],
-   [
-    "src/pages/Mentoria.tsx",
-    2
-   ],
-   [
-    "src/pages/SalesCampaignDetail.tsx",
-    2
-   ],
-   [
-    "src/pages/ActionPlans.tsx",
     2
    ]
   ]

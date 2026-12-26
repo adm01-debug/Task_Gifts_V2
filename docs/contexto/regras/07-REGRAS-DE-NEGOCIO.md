@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b8ddfc2c42` · branch `main` · 2026-12-26 01:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f5a5201e1` · branch `main` · 2026-12-26 01:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2043,7 +2043,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **ZappMensagensCanalRequestSchema** (`supabase/functions/_shared/contracts/zapp-mensagens-canal.ts`, z.object):
   ```ts
-  { project: z.string().max(40).optional(), action: z.enum([ "send", "sync_collaborators", "upsert_group", "list", "upsert_project_key", ]), audience: z.enum(["collaborator", "group", "broadcast"]).optional(), // O handler le `payload.text` (index.ts:512, via asString, que recusa vazio e // corta em 4096); nunca le `message`. Declarar `message` fazia o contrato // prometer um campo que o envio ignora, e quem o seguisse caia em 400. text: texto(4096).optional(), media: z.object({ url: texto(2048), mimetype: z.string().max(120).optional(), fileName: z.string().max(255).optional(), }).optional(), // `sync_collaborators` com lista vazia ja e recusado no handler // (index.ts:1170, "collaborators obrigatorio"): o contrato diz o mesmo. collaborators: z.array(z.unknown()).min(1).optional(), groups: …
+  { project: z.string().max(40).optional(), // Opcional de propósito: o handler assume `send` quando o campo falta // (`index.ts:391`, `asString(payload.action, 40) ?? "send"`) e o cabeçalho da // porta documenta `action?:` (`index.ts:15`). Declará-lo obrigatório fazia o // contrato recusar o corpo legado que a produção aceita há meses — aplicar // esse schema no handler teria devolvido 422 aos sistemas Promo. action: z.enum([ "send", "sync_collaborators", "upsert_group", "list", "upsert_project_key", ]).optional(), audience: z.enum(["collaborator", "group", "broadcast"]).optional(), // O handler le `payload.text` (index.ts:512, via asString, que recusa vazio e // corta em 4096); nunca le `message`. Declarar `message` fazia o contrato // prometer um campo que o envio ignora, e quem o seguiss …
   ```
 - **ZappMensagensCanalResponseSchema** (`supabase/functions/_shared/contracts/zapp-mensagens-canal.ts`, z.object):
   ```ts
@@ -4214,7 +4214,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6461 testes em 672 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6466 testes em 673 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4518,7 +4518,7 @@ _nenhum item encontrado_
 | `src/test/bossWinRateGoals.simulation.test.ts` | 6 | evaluateWinRateGoals — simulação massiva · mantém invariantes em 800 cenários · não sobrepõe janelas: batalha do limite entra em apenas uma · detecta queda crítica de aproveitamento … |
 | `src/test/botaoAtualizarA10.test.tsx` | 6 | botao de atualizar (A10) · atualiza e confirma, com o rotulo acessivel · trava o botao enquanto atualiza, sem disparar duas vezes · falha mostra o erro com nova tentativa que refaz a atualizacao … |
 | `src/test/botaoFeedbackNeutro.test.tsx` | 6 | Button não promete sucesso no clique (etapa 56) · variante hero não toca som nenhum no clique (o resultado decide) · Excluir (destructive) não soa erro enquanto a ação ainda pode dar certo (etapa 74) · asChild (link) tem o mesmo toque do botão normal … |
-| … +372 linhas — lista completa em `context.json` | | |
+| … +373 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4885,4 +4885,4 @@ _nenhum item encontrado_
 | * Limite de memoria para o caso de o destino falhar ou nao existir. */ | `src/lib/trackEventos.ts` |
 | navegador. O .env.example traz "true" apenas como documentacao da flag; os | `src/lib/trackEventos.ts` |
 | Um destino quebrado nao pode derrubar a navegacao nem os outros. | `src/lib/trackEventos.ts` |
-| … +342 linhas — lista completa em `context.json` | |
+| … +345 linhas — lista completa em `context.json` | |

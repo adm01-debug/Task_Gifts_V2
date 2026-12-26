@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b8ddfc2c425751aa1f1b62267da112e79d8fb94c",
+  "commit": "9f5a5201e1c375db856507a9ff72a4954955f74d",
   "branch": "main",
-  "data_commit": "2026-12-25T21:37:02-03:00",
+  "data_commit": "2026-12-25T22:00:26-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9f5a520",
+    "data": "2026-12-25",
+    "assunto": "fix(contratos): canal do Zapp responde 422 unico e valida o corpo (#1108)"
+   },
+   {
+    "sha": "115adc4",
+    "data": "2026-12-25",
+    "assunto": "fix(design): perfil e atividades com nomes comuns (E141) (#1106)"
+   },
    {
     "sha": "b8ddfc2",
     "data": "2026-12-25",
@@ -121,19 +131,9 @@
     "sha": "ff7541f",
     "data": "2026-12-25",
     "assunto": "fix: pedir confirmação antes de excluir em 8 telas (etapa 118) (#1082)"
-   },
-   {
-    "sha": "eee2886",
-    "data": "2026-12-25",
-    "assunto": "feat(sentry): impede que dado de pessoa saia para o Sentry (#1081)"
-   },
-   {
-    "sha": "01a9389",
-    "data": "2026-12-25",
-    "assunto": "chore(db): pausa rotinas de expurgo (#1080)"
    }
   ],
-  "arquivos_mudados_7d": 498,
+  "arquivos_mudados_7d": 503,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 83
+    "mudancas": 86
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -160,6 +160,10 @@
     "mudancas": 30
    },
    {
+    "pasta": "supabase/functions/zapp-mensagens-canal",
+    "mudancas": 29
+   },
+   {
     "pasta": "src/components/campaigns",
     "mudancas": 28
    },
@@ -169,10 +173,6 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 27
-   },
-   {
-    "pasta": "supabase/functions/zapp-mensagens-canal",
     "mudancas": 27
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -266,10 +266,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/LeagueCard.tsx",
     "mudancas": 9
    },
@@ -278,7 +274,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/ProfileAvatarSection.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/dashboard/DashboardHeader.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/profile/ProfileAchievements.tsx",
     "mudancas": 9
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
-    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2497,
-  "arquivos_codigo": 1903,
-  "linhas_codigo": 332122,
+  "arquivos_total": 2499,
+  "arquivos_codigo": 1905,
+  "linhas_codigo": 332293,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 402,
   "cron_jobs": 46,
-  "testes": 689,
+  "testes": 690,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 511,
-   "linhas": 90798
+   "linhas": 90797
   },
   "src/constants": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 659,
-   "linhas": 78879
+   "arquivos": 660,
+   "linhas": 78935
   },
   "src/types": {
    "arquivos": 2,
@@ -447,8 +447,8 @@
    "linhas": 172
   },
   "supabase/functions": {
-   "arquivos": 117,
-   "linhas": 22470
+   "arquivos": 118,
+   "linhas": 22586
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -489,16 +489,16 @@
    "linhas": 1515
   },
   {
+   "arquivo": "supabase/functions/zapp-mensagens-canal/index.ts",
+   "linhas": 1302
+  },
+  {
    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
    "linhas": 1298
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
    "linhas": 1280
-  },
-  {
-   "arquivo": "supabase/functions/zapp-mensagens-canal/index.ts",
-   "linhas": 1269
   },
   {
    "arquivo": "scripts/automation.mjs",
@@ -602,7 +602,7 @@
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens-canal/index.ts",
-   "linha": 370,
+   "linha": 393,
    "tipo": "TODO",
    "texto": "chamador em producao porque o cadastro nunca"
   },

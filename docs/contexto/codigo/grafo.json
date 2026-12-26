@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1216,
- "arestas": 5694,
+ "nos": 1217,
+ "arestas": 5697,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -242,6 +242,7 @@
   "src/utils/validators.ts",
   "supabase/functions/tarefa-eventos/index_test.ts",
   "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+  "supabase/functions/zapp-mensagens-canal/index_test.ts",
   "supabase/functions/zapp-mensagens/index_test.ts"
  ],
  "modulos_mais_acoplados": [

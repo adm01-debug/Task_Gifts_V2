@@ -277,10 +277,11 @@
    "nome": "competency-alerts",
    "entrada": "supabase/functions/competency-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 353,
+   "linhas": 363,
    "verify_jwt": true,
    "metodos": [
-    "OPTIONS"
+    "OPTIONS",
+    "POST"
    ],
    "tabelas": [
     "attendance_streaks",
@@ -1012,8 +1013,8 @@
   {
    "nome": "zapp-mensagens-canal",
    "entrada": "supabase/functions/zapp-mensagens-canal/index.ts",
-   "arquivos": 27,
-   "linhas": 7391,
+   "arquivos": 28,
+   "linhas": 7486,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1056,16 +1057,21 @@
     "avatars"
    ],
    "chama_edges": [
-    "evolution-webhook"
+    "evolution-webhook",
+    "external-send-message"
    ],
    "hosts_externos": [
     "accounts.google.com",
+    "exemplo.test",
     "www.googleapis.com",
     "www.zappweb.app.br",
     "zapp-web-v2.vercel.app",
     "zappweb.app.br"
    ],
-   "usa_shared": [],
+   "usa_shared": [
+    "validation.ts",
+    "zapp-mensagens-canal.ts"
+   ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
