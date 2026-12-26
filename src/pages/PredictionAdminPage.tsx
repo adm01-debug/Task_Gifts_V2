@@ -114,7 +114,7 @@ export default function PredictionAdminPage() {
                   Mercados
                 </h2>
                 <Tabs value={statusFilter} onValueChange={setStatusFilter}>
-                  <TabsList className="flex w-full flex-wrap justify-start">
+                  <TabsList className="w-full">
                     {STATUS_FILTERS.map((filter) => (
                       <TabsTrigger key={filter.value} value={filter.value}>
                         {filter.label}
