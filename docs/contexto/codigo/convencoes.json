@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (695)",
+   "co-localizado (*.test) (700)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(chaves): aviso de rotação mostra três nomes e resume o resto (#1146)",
-   "fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1145)",
-   "fix(executivo): relatório mensal cabe em 375 px (#1143)",
-   "fix(burn-rate): selo, texto e ações do disparo deixam de se desalinhar no celular (#1142)",
-   "fix(segurança): cartão do resumo semanal cabe em 375 px (#1140)"
+   "fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1152)",
+   "fix(bi): nome do departamento aparece inteiro no grafico e na exportacao (#1151)",
+   "fix(campanhas): nome e podio dos times legiveis no celular (#1149)",
+   "fix(campanhas): podio com contraste garantido nos tres lugares (#1148)",
+   "fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1147)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

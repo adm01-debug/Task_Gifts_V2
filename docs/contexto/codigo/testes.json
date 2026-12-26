@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 723,
+ "total": 728,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 710
+  "unit": 715
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 695
+   "arquivos": 700
   },
   {
    "padrao": "outro",
@@ -3577,6 +3577,13 @@
    "casos": 6
   },
   {
+   "arquivo": "src/test/nomesDoDepartamentoNoBI.test.ts",
+   "tipo": "unit",
+   "linhas": 19,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/nomesIcones130.test.tsx",
    "tipo": "unit",
    "linhas": 58,
@@ -3584,6 +3591,13 @@
     "src/components/ActivityComments.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/notaDaPesquisaVisivel.test.ts",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/test/notFoundUtilA11.test.tsx",
@@ -3899,6 +3913,13 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/painelDeEquipesCampanha.test.ts",
+   "tipo": "unit",
+   "linhas": 24,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/palavrasLongasQuebramLinha.test.ts",
    "tipo": "unit",
    "linhas": 34,
@@ -4053,6 +4074,13 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/planoDeAcaoTextoLongo.test.ts",
+   "tipo": "unit",
+   "linhas": 22,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/playerResume.simulation.test.ts",
    "tipo": "unit",
    "linhas": 146,
@@ -4060,6 +4088,13 @@
     "src/lib/playerResume.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/test/podioDeCampanhas.test.ts",
+   "tipo": "unit",
+   "linhas": 24,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/test/politicaHistorico.test.ts",

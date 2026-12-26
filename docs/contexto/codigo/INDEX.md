@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f3c273e4bc4a58f27e338cf0ce58c0961cc37cbe` (2026-12-26T14:11:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `75d4e43a1c29fee5f4736b888018cac25d6fa599` (2026-12-26T14:28:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1904), SQL (443), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1909), SQL (443), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2530 |
-| arquivos_codigo | 1936 |
-| linhas_codigo | 334186 |
+| arquivos_total | 2535 |
+| arquivos_codigo | 1941 |
+| linhas_codigo | 334333 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 256 |
 | migrations | 402 |
 | cron_jobs | 46 |
-| testes | 723 |
+| testes | 728 |
 | workflows | 8 |
 | scripts | 59 |
 | docs_md | 93 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (472), src/pages (92), src/contexts (6)
 - hooks: src/hooks (160), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (152), src/services (116), src/integrations (3)
-- testes: co-localizado (*.test) (695), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (700), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (36), scripts/ci (7), scripts/db-audit (4)
@@ -312,13 +312,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16529 nós · 42402 arestas · 1189 comunidades · grafo do commit `f3c273e4`
-- comunidades maiores: lucide-react (410), button.tsx (343), vitest (327), cn (269), react (230), Mentoria.tsx (226), @testing-library/react (183), AdminPanel.tsx (165), App.tsx (130), client.ts (128), PageShell.tsx (118), @tanstack/react-query (115)
+- 16540 nós · 42413 arestas · 1210 comunidades · grafo do commit `75d4e43a`
+- comunidades maiores: button.tsx (356), vitest (315), react (302), CardContent (258), lucide-react (232), card.tsx (225), client.ts (204), CardHeader (158), @testing-library/react (148), react-router-dom (147), Shop.tsx (131), AdminPanel.tsx (123)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/pendencias/_ordem.md (22)
+- docs/pendencias/_ordem.md (20)
 - supabase/functions/zapp-mensagens/index.ts (19)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
 - src/pages/Shop.tsx (17)
@@ -411,6 +411,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `75d4e43` fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1152)
+- 2026-12-26 `91143cb` fix(bi): nome do departamento aparece inteiro no grafico e na exportacao (#1151)
+- 2026-12-26 `4d2f1df` fix(campanhas): nome e podio dos times legiveis no celular (#1149)
+- 2026-12-26 `2318817` fix(campanhas): podio com contraste garantido nos tres lugares (#1148)
+- 2026-12-26 `4825fc3` fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1147)
 - 2026-12-26 `f3c273e` fix(chaves): aviso de rotação mostra três nomes e resume o resto (#1146)
 - 2026-12-26 `5e1b38b` fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1145)
 - 2026-12-26 `786f5f2` fix(executivo): relatório mensal cabe em 375 px (#1143)
@@ -421,11 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `a052cad` fix(rodadas): tabuleiro, guerra e chefe usam o mesmo seletor de rodada (#1136)
 - 2026-12-26 `bb08407` fix(apostas): filtro de mercados volta a rolar em vez de empilhar no celular (#1135)
 - 2026-12-26 `136eeaf` fix(sino): "Ler todas" não fica mais embaixo do botão de fechar no celular (#1134)
-- 2026-12-26 `901d73e` fix(design): palavra longa quebra linha em baralho, trilha e chefao (#1133)
-- 2026-12-26 `22331b2` chore(fundação): uma escala de animação e fim das classes CSS sem uso (#1132)
-- 2026-12-26 `862aa9c` fix(design): altura de botao vem do size, nao do className (#1131)
-- 2026-12-26 `408b987` fix(design): card e botao base mais calmos (#1130)
-- 2026-12-26 `181fee2` fix(design): interface sem italico (#1129)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

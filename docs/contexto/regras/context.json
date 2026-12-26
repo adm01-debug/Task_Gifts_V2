@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f3c273e4bc4a58f27e338cf0ce58c0961cc37cbe",
+  "sha": "75d4e43a1c29fee5f4736b888018cac25d6fa599",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-26 17:34 UTC",
-  "files_total": 2545,
-  "code_files": 2385,
-  "code_lines": 396314
+  "generated_at": "2026-12-26 18:46 UTC",
+  "files_total": 2550,
+  "code_files": 2390,
+  "code_lines": 396461
  },
  "version": "1.3.2",
- "facts_hash": "dc67a3a84f1f5a62",
+ "facts_hash": "d1202c74038863a9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1009,
+   ".ts": 1014,
    ".tsx": 897,
    ".sql": 443,
    ".mjs": 28,
@@ -62266,7 +62266,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 90951,
+   "lines": 90975,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62881,7 +62881,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29446,
+   "lines": 29452,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63454,8 +63454,8 @@
   },
   {
    "module": "src/test",
-   "files": 692,
-   "lines": 80820,
+   "files": 697,
+   "lines": 80937,
    "tables": [
     "enps_responses",
     "kudos",
@@ -115425,6 +115425,18 @@
     "name": "o cabeçalho do topo escreve Início"
    },
    {
+    "file": "src/test/nomesDoDepartamentoNoBI.test.ts",
+    "name": "nomes de departamento no BI"
+   },
+   {
+    "file": "src/test/nomesDoDepartamentoNoBI.test.ts",
+    "name": "o nome nao e cortado na origem do dado"
+   },
+   {
+    "file": "src/test/nomesDoDepartamentoNoBI.test.ts",
+    "name": "o eixo de categorias reserva largura para o nome inteiro"
+   },
+   {
     "file": "src/test/nomesIcones130.test.tsx",
     "name": "Abas e botões de ícone com nome (etapa 130)"
    },
@@ -115487,6 +115499,22 @@
    {
     "file": "src/test/notFoundVoltaSegura.test.tsx",
     "name": "sugere a rota parecida quando o link quebrado quase existe"
+   },
+   {
+    "file": "src/test/notaDaPesquisaVisivel.test.ts",
+    "name": "nota escolhida na pergunta de 0 a 10"
+   },
+   {
+    "file": "src/test/notaDaPesquisaVisivel.test.ts",
+    "name": "o botão escolhido tem anel, negrito e escala"
+   },
+   {
+    "file": "src/test/notaDaPesquisaVisivel.test.ts",
+    "name": "o estado vai para o leitor de tela"
+   },
+   {
+    "file": "src/test/notaDaPesquisaVisivel.test.ts",
+    "name": "a nota aparece escrita abaixo dos botões"
    },
    {
     "file": "src/test/notificacaoVoltarOrigem.test.tsx",
@@ -116993,6 +117021,22 @@
     "name": "a secao tem alvo de link direto (#acessibilidade)"
    },
    {
+    "file": "src/test/painelDeEquipesCampanha.test.ts",
+    "name": "painel de equipes da campanha"
+   },
+   {
+    "file": "src/test/painelDeEquipesCampanha.test.ts",
+    "name": "nao usa cor crua no segundo lugar do podio"
+   },
+   {
+    "file": "src/test/painelDeEquipesCampanha.test.ts",
+    "name": "o nome da equipe nao fica cortado com reticencias"
+   },
+   {
+    "file": "src/test/painelDeEquipesCampanha.test.ts",
+    "name": "o percentual tem largura fixa de digitos"
+   },
+   {
     "file": "src/test/palavrasLongasQuebramLinha.test.ts",
     "name": "palavras longas quebram linha"
    },
@@ -117557,6 +117601,22 @@
     "name": "a página tem título e espaçamento enxuto"
    },
    {
+    "file": "src/test/planoDeAcaoTextoLongo.test.ts",
+    "name": "plano de acao com texto longo"
+   },
+   {
+    "file": "src/test/planoDeAcaoTextoLongo.test.ts",
+    "name": "o titulo do cartao quebra palavra"
+   },
+   {
+    "file": "src/test/planoDeAcaoTextoLongo.test.ts",
+    "name": "a linha de progresso quebra em vez de empurrar o alvo"
+   },
+   {
+    "file": "src/test/planoDeAcaoTextoLongo.test.ts",
+    "name": "o titulo e a causa raiz do detalhe quebram palavra"
+   },
+   {
     "file": "src/test/playerResume.simulation.test.ts",
     "name": "retomada do player — simulação"
    },
@@ -117595,6 +117655,22 @@
    {
     "file": "src/test/playerResume.simulation.test.ts",
     "name": "descreve a retomada sem estourar o total"
+   },
+   {
+    "file": "src/test/podioDeCampanhas.test.ts",
+    "name": "selo do podio das campanhas"
+   },
+   {
+    "file": "src/test/podioDeCampanhas.test.ts",
+    "name": "nao usa cor crua do Tailwind no segundo lugar"
+   },
+   {
+    "file": "src/test/podioDeCampanhas.test.ts",
+    "name": "usa os tokens de medalha do tema nos tres lugares"
+   },
+   {
+    "file": "src/test/podioDeCampanhas.test.ts",
+    "name": "o numero do selo nao perde largura nem alinhamento"
    },
    {
     "file": "src/test/politicaHistorico.test.ts",
@@ -167651,7 +167727,7 @@
   },
   "src/components/PulseSurveyWidget.tsx": {
    "path": "src/components/PulseSurveyWidget.tsx",
-   "lines": 274,
+   "lines": 286,
    "exports": [
     "function PulseSurveyWidget"
    ],
@@ -169731,7 +169807,7 @@
   },
   "src/components/bi/BIOverviewTab.tsx": {
    "path": "src/components/bi/BIOverviewTab.tsx",
-   "lines": 122,
+   "lines": 130,
    "exports": [
     "function BIOverviewTab"
    ]
@@ -170280,7 +170356,7 @@
   },
   "src/components/campaigns/CampaignTeamsPanel.tsx": {
    "path": "src/components/campaigns/CampaignTeamsPanel.tsx",
-   "lines": 415,
+   "lines": 417,
    "exports": [
     "interface CampaignTeamsPanelProps",
     "function CampaignTeamsPanel"
@@ -171255,7 +171331,7 @@
   },
   "src/components/engagement/plans/ActionPlanCard.tsx": {
    "path": "src/components/engagement/plans/ActionPlanCard.tsx",
-   "lines": 79,
+   "lines": 81,
    "exports": [
     "interface ActionPlanCardProps",
     "function ActionPlanCard"
@@ -185439,7 +185515,7 @@
   },
   "src/pages/BIDashboard.tsx": {
    "path": "src/pages/BIDashboard.tsx",
-   "lines": 248,
+   "lines": 250,
    "exports": [
     "function BIDashboard"
    ],
@@ -185694,7 +185770,7 @@
   },
   "src/pages/CampaignTeamsDashboard.tsx": {
    "path": "src/pages/CampaignTeamsDashboard.tsx",
-   "lines": 292,
+   "lines": 296,
    "exports": [
     "function CampaignTeamsDashboard"
    ]
@@ -203823,6 +203899,16 @@
     "o cabeçalho do topo escreve Início"
    ]
   },
+  "src/test/nomesDoDepartamentoNoBI.test.ts": {
+   "path": "src/test/nomesDoDepartamentoNoBI.test.ts",
+   "lines": 19,
+   "is_test": true,
+   "tests": [
+    "nomes de departamento no BI",
+    "o nome nao e cortado na origem do dado",
+    "o eixo de categorias reserva largura para o nome inteiro"
+   ]
+  },
   "src/test/nomesIcones130.test.tsx": {
    "path": "src/test/nomesIcones130.test.tsx",
    "lines": 58,
@@ -203884,6 +203970,23 @@
     "mostra o caminho digitado",
     "com historico interno mostra o Voltar e ele sai da pagina",
     "sugere a rota parecida quando o link quebrado quase existe"
+   ]
+  },
+  "src/test/notaDaPesquisaVisivel.test.ts": {
+   "path": "src/test/notaDaPesquisaVisivel.test.ts",
+   "lines": 28,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ARQUIVO",
+     "value": "\"src/components/PulseSurveyWidget.tsx\""
+    }
+   ],
+   "tests": [
+    "nota escolhida na pergunta de 0 a 10",
+    "o botão escolhido tem anel, negrito e escala",
+    "o estado vai para o leitor de tela",
+    "a nota aparece escrita abaixo dos botões"
    ]
   },
   "src/test/notificacaoVoltarOrigem.test.tsx": {
@@ -204529,6 +204632,17 @@
     "a secao tem alvo de link direto (#acessibilidade)"
    ]
   },
+  "src/test/painelDeEquipesCampanha.test.ts": {
+   "path": "src/test/painelDeEquipesCampanha.test.ts",
+   "lines": 24,
+   "is_test": true,
+   "tests": [
+    "painel de equipes da campanha",
+    "nao usa cor crua no segundo lugar do podio",
+    "o nome da equipe nao fica cortado com reticencias",
+    "o percentual tem largura fixa de digitos"
+   ]
+  },
   "src/test/palavrasLongasQuebramLinha.test.ts": {
    "path": "src/test/palavrasLongasQuebramLinha.test.ts",
    "lines": 34,
@@ -204805,6 +204919,17 @@
     "a página tem título e espaçamento enxuto"
    ]
   },
+  "src/test/planoDeAcaoTextoLongo.test.ts": {
+   "path": "src/test/planoDeAcaoTextoLongo.test.ts",
+   "lines": 22,
+   "is_test": true,
+   "tests": [
+    "plano de acao com texto longo",
+    "o titulo do cartao quebra palavra",
+    "a linha de progresso quebra em vez de empurrar o alvo",
+    "o titulo e a causa raiz do detalhe quebram palavra"
+   ]
+  },
   "src/test/playerResume.simulation.test.ts": {
    "path": "src/test/playerResume.simulation.test.ts",
    "lines": 146,
@@ -204826,6 +204951,17 @@
     "auto-limpa registros corrompidos no storage",
     "nunca retoma além do conteúdo atual quando o módulo encolhe (600 combinações)",
     "descreve a retomada sem estourar o total"
+   ]
+  },
+  "src/test/podioDeCampanhas.test.ts": {
+   "path": "src/test/podioDeCampanhas.test.ts",
+   "lines": 24,
+   "is_test": true,
+   "tests": [
+    "selo do podio das campanhas",
+    "nao usa cor crua do Tailwind no segundo lugar",
+    "usa os tokens de medalha do tema nos tres lugares",
+    "o numero do selo nao perde largura nem alinhamento"
    ]
   },
   "src/test/politicaHistorico.test.ts": {
@@ -217765,10 +217901,62 @@
   }
  },
  "git": {
-  "sha": "f3c273e4bc4a58f27e338cf0ce58c0961cc37cbe",
+  "sha": "75d4e43a1c29fee5f4736b888018cac25d6fa599",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "75d4e43",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1152)",
+    "files": [
+     "src/components/engagement/plans/ActionPlanCard.tsx",
+     "src/pages/ActionPlans.tsx",
+     "src/test/planoDeAcaoTextoLongo.test.ts"
+    ]
+   },
+   {
+    "sha": "91143cb",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(bi): nome do departamento aparece inteiro no grafico e na exportacao (#1151)",
+    "files": [
+     "src/components/bi/BIOverviewTab.tsx",
+     "src/pages/BIDashboard.tsx",
+     "src/test/nomesDoDepartamentoNoBI.test.ts"
+    ]
+   },
+   {
+    "sha": "4d2f1df",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(campanhas): nome e podio dos times legiveis no celular (#1149)",
+    "files": [
+     "src/components/campaigns/CampaignTeamsPanel.tsx",
+     "src/test/painelDeEquipesCampanha.test.ts"
+    ]
+   },
+   {
+    "sha": "2318817",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(campanhas): podio com contraste garantido nos tres lugares (#1148)",
+    "files": [
+     "src/pages/CampaignTeamsDashboard.tsx",
+     "src/test/podioDeCampanhas.test.ts"
+    ]
+   },
+   {
+    "sha": "4825fc3",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1147)",
+    "files": [
+     "src/components/PulseSurveyWidget.tsx",
+     "src/test/notaDaPesquisaVisivel.test.ts"
+    ]
+   },
    {
     "sha": "f3c273e",
     "date": "2026-12-26",
@@ -218103,68 +218291,6 @@
      "src/components/navigation/PageShell.tsx",
      "src/test/espacoDaBarraInferior.test.tsx"
     ]
-   },
-   {
-    "sha": "4951517",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1118)",
-    "files": [
-     "src/stories/design-system/Colors.stories.tsx",
-     "src/stories/design-system/Typography.stories.tsx",
-     "src/stories/foundations/Typography.stories.tsx"
-    ]
-   },
-   {
-    "sha": "1df9a6f",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(e2e): teste de larguras de tela em 375, 1366 e 1920 px (etapa 149) (#1117)",
-    "files": [
-     "test-results/.last-run.json",
-     "tests/e2e/larguras.spec.ts"
-    ]
-   },
-   {
-    "sha": "4e9a631",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(numeros): formata valores dos painéis de gestão no padrão brasileiro (E145) (#1111)",
-    "files": [
-     "src/components/climate/ClimateSurveyResults.tsx",
-     "src/components/engagement/diagnostics/BenchmarkComparison.tsx",
-     "src/components/engagement/diagnostics/PillarHeatmap.tsx",
-     "src/components/engagement/diagnostics/ScoreBadge.tsx",
-     "src/components/engagement/nr1/Nr1RiskMatrix.tsx",
-     "src/components/executive/ExecutiveMetricCard.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/pages/ClimateDiagnostics.tsx",
-     "src/pages/ExecutiveDashboard.tsx",
-     "src/pages/Nr1Risks.tsx",
-     "src/test/climateSurveysFlow.test.tsx",
-     "\"src/test/numerosPain\\303\\251is145.test.tsx\""
-    ]
-   },
-   {
-    "sha": "36a3309",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(testes): mede o contraste dos tokens nos dois temas (E148) (#1116)",
-    "files": [
-     "src/index.css",
-     "src/test/contrasteDosTokens.test.ts"
-    ]
-   },
-   {
-    "sha": "1f2bcf7",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(lint): barra cor crua e tamanho fora da escala (E147) (#1115)",
-    "files": [
-     "eslint-suppressions.json",
-     "eslint.config.js",
-     "src/test/travaDeDesenho147.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -218185,10 +218311,6 @@
     2
    ],
    [
-    "eslint-suppressions.json",
-    2
-   ],
-   [
     "src/pages/BoardTrailPage.tsx",
     2
    ],
@@ -218198,10 +218320,6 @@
    ],
    [
     "src/components/NotificationCenter.tsx",
-    2
-   ],
-   [
-    "src/index.css",
     2
    ],
    [
@@ -218246,6 +218364,14 @@
    ],
    [
     "src/components/WeeklyChallengeCard.tsx",
+    2
+   ],
+   [
+    "src/components/profile/ProfileAchievements.tsx",
+    2
+   ],
+   [
+    "src/components/profile/ProfileActivityTimeline.tsx",
     2
    ]
   ]

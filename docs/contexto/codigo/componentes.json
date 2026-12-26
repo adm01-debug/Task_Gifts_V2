@@ -1781,7 +1781,7 @@
     "BIOverviewTab"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 130,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
@@ -2210,7 +2210,7 @@
     "CampaignTeamsPanelProps"
    ],
    "export_default": null,
-   "linhas": 415,
+   "linhas": 417,
    "dominio": "components/campaigns",
    "hooks_locais": [
     "useCampaignTeams"
@@ -3267,7 +3267,7 @@
     "ActionPlanCardProps"
    ],
    "export_default": null,
-   "linhas": 79,
+   "linhas": 81,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -5187,7 +5187,7 @@
     "PulseSurveyWidget"
    ],
    "export_default": null,
-   "linhas": 274,
+   "linhas": 286,
    "dominio": "components",
    "hooks_locais": [
     "useFormTelemetry",
@@ -8302,7 +8302,7 @@
     "BIDashboard"
    ],
    "export_default": "BIDashboard",
-   "linhas": 248,
+   "linhas": 250,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8458,7 +8458,7 @@
     "CampaignTeamsDashboard"
    ],
    "export_default": "CampaignTeamsDashboard",
-   "linhas": 292,
+   "linhas": 296,
    "dominio": "pages",
    "hooks_locais": [
     "useCampaignTeamsDashboard"
