@@ -23,10 +23,13 @@ describe("etapa 126 - titulo da pagina no computador", () => {
     expect(texto).toContain("const isMobile = useIsMobile();");
   });
 
-  // PersonalStats nao usa MobilePageLayout: escondendo o cabecalho no celular ela
-  // ficava sem titulo nem h1 (PLANO-190 etapa 107).
-  it("PersonalStats nao esconde o cabecalho em tela nenhuma", () => {
-    expect(src("PersonalStats.tsx")).not.toContain("hideHeader");
+  // PersonalStats nao usa MobilePageLayout: escondendo o cabecalho no celular,
+  // o h1 tem de vir da propria pagina. O MobileHeader nao serve enquanto o sino
+  // dele assinar o mesmo canal da barra inferior (a tela cai em erro).
+  it("PersonalStats tem h1 proprio no celular e o do cabecalho no computador", () => {
+    const texto = src("PersonalStats.tsx");
+    expect(texto).toMatch(/hideHeader=\{isMobile\}/);
+    expect(texto).toMatch(/\{isMobile && <h1[^>]*>Estatísticas<\/h1>\}/);
   });
 
   it("PersonalStats nao repete o titulo dentro do conteudo", () => {

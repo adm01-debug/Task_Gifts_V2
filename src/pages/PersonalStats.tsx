@@ -10,6 +10,7 @@ import { ErrorState } from "@/components/ui/error-state";
 import { formatNumber } from "@/lib/format";
  import { AppSidebar } from "@/components/AppSidebar";
 import { PageShell } from "@/components/navigation";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { WeeklyPerformanceComparison } from "@/components/WeeklyPerformanceComparison";
 import { ComboHistory } from "@/components/ComboHistory";
 import { AchievementRecord } from "@/types/charts";
@@ -115,6 +116,7 @@ const RARITY_COLORS = { common: "hsl(var(--muted-foreground))", rare: "hsl(217, 
 const DIFFICULTY_COLORS = { easy: "hsl(142, 76%, 36%)", medium: "hsl(45, 93%, 47%)", hard: "hsl(24, 95%, 53%)", expert: "hsl(0, 84%, 60%)" };
 
 export default function PersonalStats() {
+  const isMobile = useIsMobile();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const { user } = useAuth();
@@ -211,8 +213,12 @@ export default function PersonalStats() {
        title="Estatísticas" 
        subtitle="Visualize sua evolução detalhada e progresso no sistema"
        icon={<TrendingUp className="w-6 h-6 text-primary" />}
-      >
+       hideHeader={isMobile}
+     >
        <SEOHead title={seoData.title} description={seoData.description} keywords={seoData.keywords} />
+       {/* Sem o cabecalho do celular: o sino dele assina de novo o canal de
+           notificacoes que a barra inferior ja assinou e derruba a tela. */}
+       {isMobile && <h1 className="px-4 pt-4 text-xl font-bold">Estatísticas</h1>}
        <div className="container max-w-7xl mx-auto pb-24">
          <PageWrapper pageName="Estatísticas">
            {content}
