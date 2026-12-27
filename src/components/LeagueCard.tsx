@@ -165,7 +165,7 @@ export const LeagueCard = memo(function LeagueCard() {
           <div className="flex min-w-0 items-center gap-4">
             <motion.div
               whileHover={{ scale: 1.1, rotate: 5 }}
-              className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-glow-primary ring-2 ring-border"
+              className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-sm ring-2 ring-border"
               style={{ backgroundColor: `${currentLeague?.color}30`, border: `2px solid ${currentLeague?.color}60` }}
             >
               {currentLeague?.icon}
@@ -176,7 +176,7 @@ export const LeagueCard = memo(function LeagueCard() {
                   Sua liga
                 </Badge>
               </div>
-              <CardTitle className="text-2xl font-bold tracking-wide uppercase drop-shadow-lg">
+              <CardTitle className="text-2xl font-bold tracking-wide uppercase">
                 Divisão {currentLeague?.name}
               </CardTitle>
               <div className="flex items-center gap-2 text-caption text-muted-foreground font-semibold uppercase tracking-wider">
@@ -193,7 +193,7 @@ export const LeagueCard = memo(function LeagueCard() {
             <div className="text-right">
               <div className="text-caption font-semibold text-muted-foreground uppercase tracking-wider mb-1">Bônus de XP</div>
               <Badge
-                className="px-4 py-1.5 font-semibold text-xs shadow-glow-primary border-none"
+                className="px-4 py-1.5 font-semibold text-xs shadow-sm border-none"
                 style={{ backgroundColor: currentLeague?.color, color: 'white' }}
               >
                 +{currentLeague?.xp_bonus_percent}%
@@ -274,7 +274,7 @@ export const LeagueCard = memo(function LeagueCard() {
           <div className="relative h-4 w-full rounded-full bg-muted/50 overflow-hidden border border-border p-1">
             <div className="absolute inset-0 bg-gradient-to-r from-success/10 via-transparent to-destructive/10" />
             <motion.div
-              className="h-full w-4 bg-primary rounded-full shadow-glow-primary ring-1 ring-border"
+              className="h-full w-4 bg-primary rounded-full shadow-sm ring-1 ring-border"
               initial={{ left: "0%" }}
               animate={{
                 left: `${leaderboard.length > 0 && userPosition !== null ? Math.min(96, ((userPosition - 1) / leaderboard.length) * 100) : 0}%`
@@ -310,7 +310,7 @@ export const LeagueCard = memo(function LeagueCard() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.03 }}
                     className={`flex items-center gap-3 p-2 rounded-2xl transition-all duration-300 ${
-                      isCurrentUser ? 'bg-primary/25 ring-2 ring-primary/50 shadow-glow-primary mx-1' : 'hover:bg-muted/60 border border-transparent hover:border-border'
+                      isCurrentUser ? 'bg-primary/25 ring-2 ring-primary/50 shadow-sm mx-1' : 'hover:bg-muted/60 border border-transparent hover:border-border'
                     }`}
                   >
                     <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-semibold tracking-wider shadow-lg ${                      getPositionStyle(position)

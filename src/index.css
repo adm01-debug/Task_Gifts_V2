@@ -121,9 +121,10 @@
     --shadow-md: 0 10px 15px -3px hsl(225 30% 10% / 0.1), 0 4px 6px -2px hsl(225 30% 10% / 0.05);
     --shadow-lg: 0 20px 25px -5px hsl(225 30% 10% / 0.12), 0 10px 10px -5px hsl(225 30% 10% / 0.04);
     --shadow-xl: 0 25px 50px -12px hsl(225 30% 10% / 0.15);
-    --shadow-glow-primary: 0 0 20px hsl(var(--primary) / 0.2);
-    --shadow-glow-secondary: 0 0 20px hsl(var(--secondary) / 0.2);
-    --shadow-glow-success: 0 0 20px hsl(var(--success) / 0.2);
+    /* Brilho decorativo: fora das telas de trabalho (PLANO-150, Fundação). */
+  --shadow-glow-primary: 0px 0px hsl(var(--primary) / 0);
+  --shadow-glow-secondary: 0px 0px hsl(var(--secondary) / 0);
+  --shadow-glow-success: 0px 0px hsl(var(--success) / 0);
     --link: 24 95% 33%;
     /* E069/E070 do PLANO-150: usados pelo codigo e nunca declarados, entao a
        barra de XP (hsl(var(--xp))) saia sem cor e prata/bronze sem valor. */
@@ -226,9 +227,9 @@
     --shadow-md: 0 10px 15px -3px hsl(0 0% 0% / 0.5), inset 0 1px 0 hsl(0 0% 100% / 0.05);
     --shadow-lg: 0 20px 25px -5px hsl(0 0% 0% / 0.6), inset 0 1px 0 hsl(0 0% 100% / 0.06);
     --shadow-xl: 0 25px 50px -12px hsl(0 0% 0% / 0.7);
-    --shadow-glow-primary: 0 0 30px hsl(var(--primary) / 0.25);
-    --shadow-glow-secondary: 0 0 30px hsl(var(--secondary) / 0.25);
-    --shadow-glow-success: 0 0 30px hsl(var(--success) / 0.25);
+    --shadow-glow-primary: 0px 0px hsl(var(--primary) / 0);
+  --shadow-glow-secondary: 0px 0px hsl(var(--secondary) / 0);
+  --shadow-glow-success: 0px 0px hsl(var(--success) / 0);
     /* Variante de texto do laranja de marca: 6,72:1 sobre --background e 6,26:1 sobre --card. */
     --link: 24 90% 53%;
   }
@@ -556,46 +557,6 @@
   /* Card with glow effect */
 
   /* Combined shimmer + glow effect */
-/* Subtle pulse animation for important data cards */
-.card-pulse-subtle {
-  animation: pulse-subtle 3s ease-in-out infinite;
-}
-
-@keyframes pulse-subtle {
-  0%, 100% {
-    box-shadow: 0 0 0 0 hsl(var(--primary) / 0);
-  }
-  50% {
-    box-shadow: 0 0 20px 2px hsl(var(--primary) / 0.15);
-  }
-}
-
-.card-pulse-warning {
-  animation: pulse-warning 2.5s ease-in-out infinite;
-}
-
-@keyframes pulse-warning {
-  0%, 100% {
-    box-shadow: 0 0 0 0 hsl(var(--warning) / 0);
-  }
-  50% {
-    box-shadow: 0 0 25px 3px hsl(var(--warning) / 0.2);
-  }
-}
-
-.card-pulse-success {
-  animation: pulse-success 3s ease-in-out infinite;
-}
-
-@keyframes pulse-success {
-  0%, 100% {
-    box-shadow: 0 0 0 0 hsl(var(--success) / 0);
-  }
-  50% {
-    box-shadow: 0 0 20px 2px hsl(var(--success) / 0.15);
-  }
-}
-
   /* Subtle border glow animation */
 
   /* Gradient border on hover */
@@ -660,11 +621,6 @@
 /* ========================================
    MOBILE SAFE AREAS & TOUCH OPTIMIZATION
    ======================================== */
-
-/* Safe area insets for notch and home indicator */
-.safe-area-top {
-  padding-top: env(safe-area-inset-top);
-}
 
 /* Bottom navigation spacing utility */
 
@@ -750,19 +706,6 @@
    ======================================== */
 
 /* Allow text selection */
-
-/* ========================================
-   GLOBAL MESSAGE OVERLAY BAR
-   ======================================== */
-.global-message-progress {
-  @apply absolute bottom-0 left-0 h-0.5 opacity-40;
-  transition: width linear;
-}
-
-.global-message-progress-error { @apply bg-destructive; }
-.global-message-progress-success { @apply bg-green-500; }
-.global-message-progress-warning { @apply bg-yellow-500; }
-.global-message-progress-info { @apply bg-primary; }
 
 /* ========================================
    VIEW TRANSITIONS
