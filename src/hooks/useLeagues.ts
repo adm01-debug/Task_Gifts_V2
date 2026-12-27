@@ -5,6 +5,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { tratarStatusRealtime } from "@/lib/realtimeStatus";
 import { toast } from "@/components/ui/sonner";
 
+// A página de ligas e o card usam o hook ao mesmo tempo. O realtime-js devolve o
+// canal já inscrito quando o nome repete, e o `.on` seguinte lança: cada
+// assinatura precisa do próprio nome.
+let canaisAbertos = 0;
+
 export function useLeagues() {
   const queryClient = useQueryClient();
 
@@ -51,7 +56,7 @@ export function useLeagues() {
   useEffect(() => {
     let ativo = true;
     const channel = supabase
-      .channel(minhaLigaId ? `league-realtime:${minhaLigaId}` : 'league-realtime')
+      .channel(`${minhaLigaId ? `league-realtime:${minhaLigaId}` : 'league-realtime'}:${++canaisAbertos}`)
       .on(
         'postgres_changes',
         {
