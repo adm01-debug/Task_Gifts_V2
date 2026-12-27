@@ -162,7 +162,7 @@ export default function CampaignTeamsDashboard() {
             />
             <MetricCard
               label="Atingimento médio"
-              value={`${summary.averageProgress.toFixed(1)}%`}
+              value={`${summary.averageProgress.toFixed(1).replace(".", ",")}%`}
               hint={`${summary.goalsReached} de ${summary.teams} equipe(s) bateram a meta`}
               icon={<BarChart3 className="h-4 w-4" />}
             />
@@ -183,7 +183,7 @@ export default function CampaignTeamsDashboard() {
           <Card className="mb-6 p-4">
             <div className="mb-2 flex items-center justify-between text-sm">
               <span className="font-medium">Atingimento consolidado do recorte</span>
-              <span className="text-muted-foreground">{globalPercent.toFixed(1)}%</span>
+              <span className="text-muted-foreground">{globalPercent.toFixed(1).replace(".", ",")}%</span>
             </div>
             <Progress
             aria-label="Progresso: Atingimento consolidado do recorte" value={globalPercent} className="h-2" />
@@ -270,7 +270,7 @@ export default function CampaignTeamsDashboard() {
                           <Progress
             aria-label="Progresso da equipe na campanha" value={row.progressPercent} className="h-2" />
                           <div className="mt-1 text-right text-xs text-muted-foreground">
-                            {row.progressPercent.toFixed(1)}%
+                            {row.progressPercent.toFixed(1).replace(".", ",")}%
                           </div>
                         </TableCell>
                         <TableCell className="text-right text-sm tabular-nums">
