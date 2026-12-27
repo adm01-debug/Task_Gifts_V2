@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6cf1634c8871a677d4a861200c0f76982858f387",
+  "commit": "b0cdc44898ee0bdac237eff6d494061aebb09c80",
   "branch": "main",
-  "data_commit": "2026-12-27T16:04:39-03:00",
+  "data_commit": "2026-12-27T16:38:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b0cdc44",
+    "data": "2026-12-27",
+    "assunto": "fix(design): tabelas do admin com o componente Table e métricas de incidentes legíveis (#1184)"
+   },
    {
     "sha": "6cf1634",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "7eb77b3",
     "data": "2026-12-27",
     "assunto": "feat(opinioes): liga as etiquetas de manifestação e dá saída ao erro das ligas (#1161)"
-   },
-   {
-    "sha": "cb5e429",
-    "data": "2026-12-26",
-    "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1160)"
    }
   ],
-  "arquivos_mudados_7d": 861,
+  "arquivos_mudados_7d": 862,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 153
+    "mudancas": 154
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -238,10 +238,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/components/LiveLeaderboard.tsx",
     "mudancas": 13
    },
@@ -252,6 +248,10 @@
    {
     "arquivo": "tailwind.config.ts",
     "mudancas": 13
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2601,
   "arquivos_codigo": 2006,
-  "linhas_codigo": 341842,
+  "linhas_codigo": 341841,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 91221
+   "linhas": 91216
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29717
+   "linhas": 29721
   },
   "src/services": {
    "arquivos": 118,
@@ -541,12 +541,12 @@
    "linhas": 796
   },
   {
-   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-   "linhas": 767
+   "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
+   "linhas": 768
   },
   {
-   "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
-   "linhas": 765
+   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
+   "linhas": 767
   },
   {
    "arquivo": "src/pages/WagerQuestionAdminPage.tsx",

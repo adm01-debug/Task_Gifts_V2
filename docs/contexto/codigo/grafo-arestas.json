@@ -1493,6 +1493,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
    "src/pages/AdminTelemetria.tsx"
   ],
   "src/components/admin/telemetry/TopOffendersCard.tsx": [
@@ -1736,6 +1737,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dados-do-grafico.tsx",
+   "src/components/ui/table.tsx",
    "src/hooks/useChartColors.ts"
   ],
   "src/components/bi/BIOKRsTab.tsx": [
@@ -5304,6 +5306,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/stat-card.tsx",
+   "src/components/ui/table.tsx",
    "src/services/saudeDaNavegacaoService.ts"
   ],
   "src/pages/AdminTelemetria.tsx": [
@@ -5879,6 +5882,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/stat-card.tsx",
+   "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/authSessao.ts",

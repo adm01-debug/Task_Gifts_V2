@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6cf1634c8871a677d4a861200c0f76982858f387",
+  "sha": "b0cdc44898ee0bdac237eff6d494061aebb09c80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-27 19:12 UTC",
+  "generated_at": "2026-12-27 19:49 UTC",
   "files_total": 2616,
   "code_files": 2456,
-  "code_lines": 404060
+  "code_lines": 404059
  },
  "version": "1.3.2",
- "facts_hash": "9dbea2e7b31ba3ef",
+ "facts_hash": "dc3fc7db68a7d671",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -54732,7 +54732,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -54753,7 +54753,7 @@
      "two_factor_status",
      "two_factor_verify"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -54974,7 +54974,7 @@
      "get_monthly_trends",
      "registrar_meu_acesso"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "",
@@ -55613,7 +55613,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -62316,7 +62316,7 @@
   {
    "module": "src/components",
    "files": 509,
-   "lines": 91221,
+   "lines": 91216,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62932,7 +62932,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29717,
+   "lines": 29721,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -100796,10 +100796,6 @@
    {
     "file": "src/components/auth/AuthBranding.tsx",
     "line": "transition={{ delay: 0.3 + i * 0.1 }}"
-   },
-   {
-    "file": "src/components/bi/BIDepartmentsTab.tsx",
-    "line": "transition={{ delay: index * 0.05 }}"
    },
    {
     "file": "src/components/bi/BIOKRsTab.tsx",
@@ -171032,7 +171028,7 @@
   },
   "src/components/admin/telemetry/TelemetryTable.tsx": {
    "path": "src/components/admin/telemetry/TelemetryTable.tsx",
-   "lines": 68,
+   "lines": 69,
    "exports": [
     "function TelemetryTable"
    ]
@@ -171398,12 +171394,9 @@
   },
   "src/components/bi/BIDepartmentsTab.tsx": {
    "path": "src/components/bi/BIDepartmentsTab.tsx",
-   "lines": 186,
+   "lines": 180,
    "exports": [
     "function BIDepartmentsTab"
-   ],
-   "percents": [
-    "transition={{ delay: index * 0.05 }}"
    ]
   },
   "src/components/bi/BIOKRsTab.tsx": {
@@ -187020,7 +187013,7 @@
   },
   "src/pages/AdminSaudeNavegacao.tsx": {
    "path": "src/pages/AdminSaudeNavegacao.tsx",
-   "lines": 188,
+   "lines": 189,
    "exports": [
     "function AdminSaudeNavegacao"
    ]
@@ -187890,7 +187883,7 @@
   },
   "src/pages/ExecutiveMonthlyReport.tsx": {
    "path": "src/pages/ExecutiveMonthlyReport.tsx",
-   "lines": 765,
+   "lines": 768,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -220627,10 +220620,24 @@
   }
  },
  "git": {
-  "sha": "6cf1634c8871a677d4a861200c0f76982858f387",
+  "sha": "b0cdc44898ee0bdac237eff6d494061aebb09c80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b0cdc44",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(design): tabelas do admin com o componente Table e métricas de incidentes legíveis (#1184)",
+    "files": [
+     "src/components/admin/telemetry/TelemetryTable.tsx",
+     "src/components/bi/BIDepartmentsTab.tsx",
+     "src/pages/AdminSaudeNavegacao.tsx",
+     "src/pages/ExecutiveMonthlyReport.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/pages/WebhookSubscriptionDetail.tsx"
+    ]
+   },
    {
     "sha": "6cf1634",
     "date": "2026-12-27",
@@ -221440,19 +221447,13 @@
      ".github/workflows/automation-local.yml",
      ".github/workflows/dependency-review.yml"
     ]
-   },
-   {
-    "sha": "cfa14e3",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)",
-    "files": [
-     "src/pages/PermissionsAdmin.tsx",
-     "src/test/abasDePermissoes.test.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/IncidentMetrics.tsx",
+    4
+   ],
    [
     "src/components/stats/PersonalStatsCharts.tsx",
     4
@@ -221468,6 +221469,18 @@
    [
     "src/pages/ManagerDashboard.tsx",
     4
+   ],
+   [
+    "src/components/bi/BIDepartmentsTab.tsx",
+    3
+   ],
+   [
+    "src/pages/ExecutiveMonthlyReport.tsx",
+    3
+   ],
+   [
+    "src/pages/WebhookSubscriptionDetail.tsx",
+    3
    ],
    [
     "src/components/AnalyticsWidget.tsx",
@@ -221515,22 +221528,6 @@
    ],
    [
     "src/hooks/useKudos.ts",
-    3
-   ],
-   [
-    "src/pages/IncidentMetrics.tsx",
-    3
-   ],
-   [
-    "src/pages/ResetPassword.tsx",
-    3
-   ],
-   [
-    "src/pages/Runbook.tsx",
-    3
-   ],
-   [
-    "src/pages/Shop.tsx",
     3
    ]
   ]

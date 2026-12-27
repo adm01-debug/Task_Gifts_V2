@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6cf1634c88` · branch `main` · 2026-12-27 19:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b0cdc44898` · branch `main` · 2026-12-27 19:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3069,7 +3069,6 @@ _nenhum item encontrado_
 | `transition={{ delay: 0.5 + index * 0.05, duration: 0.5 }}` | `src/components/analytics/ActivityByTypeCard.tsx` |
 | `transition={{ delay: 0.5 + index * 0.05 }}` | `src/components/analytics/MostActiveUsersCard.tsx` |
 | `transition={{ delay: 0.3 + i * 0.1 }}` | `src/components/auth/AuthBranding.tsx` |
-| `transition={{ delay: index * 0.05 }}` | `src/components/bi/BIDepartmentsTab.tsx` |
 | `<Badge variant={okr.atual >= okr.meta ? "default" : okr.atual >= okr.meta * 0.7 ? "secondary" : "destructive"}>` | `src/components/bi/BIOKRsTab.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/components/bi/BIOKRsTab.tsx` |
 | `transition={{ duration: 0.25, delay: Math.min(tile.position, 12) * 0.02 }}` | `src/components/board/BoardPath.tsx` |

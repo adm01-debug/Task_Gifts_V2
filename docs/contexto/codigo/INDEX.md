@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6cf1634c8871a677d4a861200c0f76982858f387` (2026-12-27T16:04:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b0cdc44898ee0bdac237eff6d494061aebb09c80` (2026-12-27T16:38:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2601 |
 | arquivos_codigo | 2006 |
-| linhas_codigo | 341842 |
+| linhas_codigo | 341841 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16838 nós · 43759 arestas · 1200 comunidades · grafo do commit `6cf1634c`
-- comunidades maiores: button.tsx (374), lucide-react (358), vitest (337), cn (308), framer-motion (192), ManagerDashboard.tsx (188), @testing-library/react (179), react (171), trackEventos.ts (138), badge.tsx (138), loggingService.ts (133), showErrorToast (119)
+- 16838 nós · 43787 arestas · 1196 comunidades · grafo do commit `b0cdc448`
+- comunidades maiores: vitest (376), lucide-react (363), react (245), select.tsx (211), cn (209), @testing-library/react (200), @tanstack/react-query (168), client.ts (168), ManagerDashboard.tsx (156), formatNumber (148), LuckyWheelPayoutPanel.tsx (146), AccessibilityProvider.tsx (138)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -328,10 +328,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/LeagueCard.tsx (14)
 - src/components/goals/GoalCard.tsx (14)
 - src/pages/TrailDetail.tsx (14)
-- docs/pendencias/_ordem.md (13)
 - src/components/LiveLeaderboard.tsx (13)
 - src/index.css (13)
 - tailwind.config.ts (13)
+- docs/pendencias/_ordem.md (12)
 - scripts/db-audit/migration-pendentes.json (12)
 
 ## Workflows
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `b0cdc44` fix(design): tabelas do admin com o componente Table e métricas de incidentes legíveis (#1184)
 - 2026-12-27 `6cf1634` fix(a11y): gráficos com nome e resumo, e telas vazias dizem o próximo passo (#1187)
 - 2026-12-27 `40c45c5` fix(ux): foco do tour, rótulos, título do 404 e confirmação ao tirar pessoa do departamento (#1186)
 - 2026-12-27 `8ed3eee` fix(design): telas sociais, de campanha e de jogo mais legíveis (#1185)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `4f865bc` refactor(design): fecha os cinco aceites pendentes do plano de design (#1176)
 - 2026-12-27 `5b6cd67` fix(pwa): armazenamento bloqueado, ícones, boot e cabeçalhos de cache (#1174)
 - 2026-12-27 `5370cff` fix(sessao): sessão expirada, 2FA e providers sem estado preso (#1173)
-- 2026-12-27 `4ea4559` fix(front): quebra o laco infinito de refetch da sincronizacao entre abas (#1171)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

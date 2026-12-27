@@ -1085,7 +1085,7 @@
     "TelemetryTable"
    ],
    "export_default": null,
-   "linhas": 68,
+   "linhas": 69,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1773,7 +1773,7 @@
     "BIDepartmentsTab"
    ],
    "export_default": null,
-   "linhas": 186,
+   "linhas": 180,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
@@ -7570,7 +7570,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -8105,7 +8105,7 @@
     "AdminSaudeNavegacao"
    ],
    "export_default": "AdminSaudeNavegacao",
-   "linhas": 188,
+   "linhas": 189,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

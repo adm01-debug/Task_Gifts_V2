@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): tabelas do admin com o componente Table e métricas de incidentes legíveis (#1184)",
    "fix(a11y): gráficos com nome e resumo, e telas vazias dizem o próximo passo (#1187)",
    "fix(ux): foco do tour, rótulos, título do 404 e confirmação ao tirar pessoa do departamento (#1186)",
    "fix(design): telas sociais, de campanha e de jogo mais legíveis (#1185)",
-   "fix(mensagens): avisos sem erro cru, um aviso por falha e texto de tela em PT-BR (#1183)",
-   "fix(ui): missoes no painel do gestor, filtros de postmortem unicos, textos em portugues (#1182)"
+   "fix(mensagens): avisos sem erro cru, um aviso por falha e texto de tela em PT-BR (#1183)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
