@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1217,
- "arestas": 5732,
+ "arestas": 5733,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 64
+   "importado_por": 63
   },
   {
    "arquivo": "src/lib/format.ts",
@@ -81,6 +81,10 @@
    "importado_por": 56
   },
   {
+   "arquivo": "src/components/ui/error-state.tsx",
+   "importado_por": 50
+  },
+  {
    "arquivo": "src/hooks/useProfiles.ts",
    "importado_por": 50
   },
@@ -89,16 +93,12 @@
    "importado_por": 50
   },
   {
-   "arquivo": "src/components/ui/error-state.tsx",
-   "importado_por": 49
-  },
-  {
    "arquivo": "src/components/SEOHead.tsx",
    "importado_por": 48
   },
   {
    "arquivo": "src/components/ConfirmDialog.tsx",
-   "importado_por": 43
+   "importado_por": 44
   },
   {
    "arquivo": "src/components/ui/avatar.tsx",

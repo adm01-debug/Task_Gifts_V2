@@ -1267,7 +1267,7 @@
    "modulo": "components/admin",
    "arquivos": 57,
    "testes": 0,
-   "linhas": 14878,
+   "linhas": 14875,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13763,7 +13763,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 29279,
+   "linhas": 29314,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -17102,7 +17102,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 707,
+   "testes": 709,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

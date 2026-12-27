@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7eb77b34a2d4a60f21c7d0c0dc003e351abcbb54",
+  "commit": "3de663f52bf020a98dc559d5b9e3daf15c422346",
   "branch": "main",
-  "data_commit": "2026-12-27T09:39:41-03:00",
+  "data_commit": "2026-12-27T10:07:54-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3de663f",
+    "data": "2026-12-27",
+    "assunto": "fix(ui): erros com saída, confirmação na limpeza e botões com estado de carregando (#1162)"
+   },
    {
     "sha": "7eb77b3",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "752eb9f",
     "data": "2026-12-26",
     "assunto": "fix(tabuleiro): rótulo da casa para de espremer o campo e o id para de repetir (#1137)"
-   },
-   {
-    "sha": "a052cad",
-    "data": "2026-12-26",
-    "assunto": "fix(rodadas): tabuleiro, guerra e chefe usam o mesmo seletor de rodada (#1136)"
    }
   ],
-  "arquivos_mudados_7d": 629,
+  "arquivos_mudados_7d": 632,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2548,
-  "arquivos_codigo": 1953,
-  "linhas_codigo": 335851,
+  "arquivos_total": 2550,
+  "arquivos_codigo": 1955,
+  "linhas_codigo": 336031,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 403,
   "cron_jobs": 46,
-  "testes": 738,
+  "testes": 740,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 91150
+   "linhas": 91147
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29466
+   "linhas": 29501
   },
   "src/services": {
    "arquivos": 118,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 707,
-   "linhas": 81519
+   "arquivos": 709,
+   "linhas": 81667
   },
   "src/types": {
    "arquivos": 2,
@@ -554,7 +554,7 @@
   },
   {
    "arquivo": "src/components/admin/MensagensColaboradores.tsx",
-   "linhas": 725
+   "linhas": 722
   },
   {
    "arquivo": "src/components/admin/BadgesETitulosAdmin.tsx",

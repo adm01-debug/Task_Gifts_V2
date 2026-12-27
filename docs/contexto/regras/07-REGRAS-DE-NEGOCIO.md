@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7eb77b34a2` · branch `main` · 2026-12-27 12:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3de663f52b` · branch `main` · 2026-12-27 13:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4227,7 +4227,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6666 testes em 721 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6671 testes em 723 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4531,7 +4531,7 @@ _nenhum item encontrado_
 | `src/test/alertasGestor108.test.ts` | 6 | Alertas do painel do gestor sem rolagem interna fixa (E108) · não há mais área de rolagem com 280 px fixos · cada listagem cresce com o conteúdo até 480 px · os dois cartões alinham no topo, então o menor não estica … |
 | `src/test/alturaBotoes83.test.ts` | 6 | E083: altura do botao por tipo de ponteiro · desktop: padrao 40 px e sm 32 px · icones: 40 px no padrao e 32 px nos pequenos · toque: todo tamanho sobe para 44 px … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
-| … +421 linhas — lista completa em `context.json` | | |
+| … +423 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -28,7 +28,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 19
+   "coberto_por_testes": 20
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -113,7 +113,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "usado_por_arquivos": [
     "src/components/MobileDrawer.tsx",
     "src/components/ProfileKudosSection.tsx",
@@ -144,7 +144,7 @@
     "src/components/webhooks/EditWebhookDialog.tsx",
     "src/hooks/useNavigationGuard.ts",
     "src/hooks/useUnsavedChanges.ts",
-    "src/pages/ApiKeysAdmin.tsx"
+    "src/pages/AdminTelemetria.tsx"
    ],
    "coberto_por_testes": 2
   },

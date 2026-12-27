@@ -642,7 +642,7 @@
     "MensagensColaboradores"
    ],
    "export_default": null,
-   "linhas": 725,
+   "linhas": 722,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDepartments"
@@ -2656,7 +2656,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "orfao": false
   },
   {
@@ -7028,7 +7028,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 48,
+   "usado_por": 49,
    "orfao": false
   },
   {
@@ -7523,7 +7523,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 64,
+   "usado_por": 63,
    "orfao": false
   },
   {
@@ -8143,7 +8143,7 @@
     "TimeFilter"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 345,
+   "linhas": 358,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -8856,7 +8856,7 @@
     "IncidentMetrics"
    ],
    "export_default": "IncidentMetrics",
-   "linhas": 569,
+   "linhas": 577,
    "dominio": "pages",
    "hooks_locais": [
     "useIsMobile"
@@ -9463,7 +9463,7 @@
     "Runbook"
    ],
    "export_default": "Runbook",
-   "linhas": 333,
+   "linhas": 347,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [

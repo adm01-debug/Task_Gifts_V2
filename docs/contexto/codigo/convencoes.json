@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (710)",
+   "co-localizado (*.test) (712)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ui): erros com saída, confirmação na limpeza e botões com estado de carregando (#1162)",
    "feat(opinioes): liga as etiquetas de manifestação e dá saída ao erro das ligas (#1161)",
    "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1160)",
    "docs(ux): registra o estado de execucao das 200 etapas do plano de navegacao (#1159)",
-   "feat(gamificacao): metas da semana com progresso calculado no servidor (#1157)",
-   "feat(seguranca): retira a exportação de dados das telas (#1139)"
+   "feat(gamificacao): metas da semana com progresso calculado no servidor (#1157)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
