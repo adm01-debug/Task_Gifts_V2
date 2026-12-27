@@ -6,6 +6,7 @@ import { usuarioDaSessao } from "@/lib/authSessao";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FileBarChart2, RefreshCw, Download, ExternalLink, FileText } from "lucide-react";
 import { MessageSquareText, Save, Pencil, X } from "lucide-react";
@@ -630,39 +631,39 @@ export default function ExecutiveMonthlyReport() {
                 </div>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b text-xs text-muted-foreground text-left">
-                        <th className="py-2 pr-3">Tipo</th>
-                        <th className="py-2 pr-3 text-right">Total</th>
-                        <th className="py-2 pr-3 text-right">Resolvidos</th>
-                        <th className="py-2 pr-3 text-right">MTTR</th>
-                        <th className="py-2 pr-3"></th>
-                      </tr>
-                    </thead>
-                    <tbody>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Tipo</TableHead>
+                        <TableHead className="text-right">Total</TableHead>
+                        <TableHead className="text-right">Resolvidos</TableHead>
+                        <TableHead className="text-right">MTTR</TableHead>
+                        <TableHead />
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
                       {selected.breakdown_by_type.map((row) => (
-                        <tr key={row.alert_type} className="border-b last:border-0">
-                          <td className="py-2 pr-3 font-mono text-xs">{row.alert_type}</td>
-                          <td className="py-2 pr-3 text-right">{row.total}</td>
-                          <td className="py-2 pr-3 text-right">
-                            <Badge variant="outline" className="text-caption">
+                        <TableRow key={row.alert_type}>
+                          <TableCell className="font-mono text-xs">{row.alert_type}</TableCell>
+                          <TableCell className="text-right">{row.total}</TableCell>
+                          <TableCell className="text-right">
+                            <Badge variant="outline" className="text-xs">
                               {row.total > 0 ? Math.round((row.resolved / row.total) * 100) : 0}%
                             </Badge>
-                          </td>
-                          <td className="py-2 pr-3 text-right">{fmtMin(row.mttr_minutes)}</td>
-                          <td className="py-2 pr-3 text-right">
+                          </TableCell>
+                          <TableCell className="text-right">{fmtMin(row.mttr_minutes)}</TableCell>
+                          <TableCell className="text-right">
                             <Link
                               to={`/admin/incident-metrics?type=${encodeURIComponent(row.alert_type)}`}
                               className="inline-flex min-h-6 items-center gap-1 text-xs text-primary hover:underline"
                             >
-                              <ExternalLink className="w-3 h-3" /> métricas
+                              <ExternalLink className="h-3 w-3" aria-hidden /> métricas
                             </Link>
-                          </td>
-                        </tr>
+                          </TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </div>
               )}
             </CardContent>

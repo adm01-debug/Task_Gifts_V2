@@ -571,7 +571,7 @@
   },
   "src/components/goals/GoalCard.tsx": {
     "no-restricted-syntax": {
-      "count": 3
+      "count": 2
     }
   },
   "src/components/lms/ModuleViewer.tsx": {
