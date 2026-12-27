@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { StatCard } from "@/components/ui/stat-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
   carregarNavegacao,
@@ -50,39 +51,35 @@ function TabelaProblematicas({ linhas }: { linhas: LinhaDeNavegacao[] }) {
     return <p className="text-sm text-muted-foreground">Nenhuma rota com problema no período.</p>;
   }
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
-        <caption className="sr-only">Top 10 rotas problematicas</caption>
-        <thead>
-          <tr className="border-b border-border/60 text-left text-xs text-muted-foreground">
-            <th className="py-2 pr-3">Rota</th>
-            <th className="py-2 pr-3">Views</th>
-            <th className="py-2 pr-3">404</th>
-            <th className="py-2 pr-3">Voltar rápido</th>
-            <th className="py-2">Abandono de form.</th>
-          </tr>
-        </thead>
-        <tbody>
-          {linhas.map((linha) => (
-            <tr key={linha.rota} className="border-b border-border/30">
-              <td className="py-2 pr-3">
-                <code className="text-xs">{linha.rota}</code>
-              </td>
-              <td className="py-2 pr-3">{linha.views}</td>
-              <td className="py-2 pr-3">{linha.naoEncontradas}</td>
-              <td className="py-2 pr-3">
-                <Badge variant="secondary">
-                  {porcentagem(linha.voltasRapidas, linha.views) ?? "n<5"}
-                </Badge>
-              </td>
-              <td className="py-2">
-                {porcentagem(linha.abandonoDeFormulario, linha.iniciouFormulario) ?? "n<5"}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <Table>
+      <TableCaption className="sr-only">Top 10 rotas com problema</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Rota</TableHead>
+          <TableHead>Visitas</TableHead>
+          <TableHead>404</TableHead>
+          <TableHead>Voltar rápido</TableHead>
+          <TableHead>Abandono de form.</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {linhas.map((linha) => (
+          <TableRow key={linha.rota}>
+            <TableCell><code className="text-xs">{linha.rota}</code></TableCell>
+            <TableCell>{linha.views}</TableCell>
+            <TableCell>{linha.naoEncontradas}</TableCell>
+            <TableCell>
+              <Badge variant="secondary">
+                {porcentagem(linha.voltasRapidas, linha.views) ?? "n<5"}
+              </Badge>
+            </TableCell>
+            <TableCell>
+              {porcentagem(linha.abandonoDeFormulario, linha.iniciouFormulario) ?? "n<5"}
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
   );
 }
 
