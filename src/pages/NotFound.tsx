@@ -29,9 +29,17 @@ const NotFound = () => {
   // o titulo generico, inclusive depois do 404 (quando a organizacao carrega).
   // Enquanto esta tela existir, qualquer regravacao e desfeita com a marca atual.
   useEffect(() => {
+    // O navegador reescreve o que se grava em document.title (colapsa espacos
+    // e tabs): compara com o que foi lido de volta, nao com o texto pedido,
+    // senao o observador regrava para sempre.
+    let pedido = "";
+    let lido = "";
     const aplicar = () => {
       const titulo = `Página não encontrada | ${MARCA_APP}`;
-      if (document.title !== titulo) document.title = titulo;
+      if (titulo === pedido && document.title === lido) return;
+      document.title = titulo;
+      pedido = titulo;
+      lido = document.title;
     };
     aplicar();
     const observador = new MutationObserver(aplicar);

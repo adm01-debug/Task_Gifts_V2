@@ -45,6 +45,32 @@ describe("titulo do 404", () => {
     },
   );
 
+  // O navegador colapsa espacos ao ler document.title: comparar com o nome cru
+  // fazia o observador regravar sem parar e congelar a aba.
+  it("nome com espaco duplo e tab nao entra em laco", async () => {
+    const nativo = Object.getOwnPropertyDescriptor(Document.prototype, "title")!;
+    let gravacoes = 0;
+    Object.defineProperty(document, "title", {
+      configurable: true,
+      get: () => nativo.get!.call(document),
+      // Teto: sem a correcao o laco prenderia o proprio teste.
+      set: (valor: string) => {
+        if (++gravacoes <= 50) nativo.set!.call(document, valor);
+      },
+    });
+    try {
+      definirMarcaApp("Promo  Brindes\tLtda");
+      render(arvore("/rota-que-nao-existe"));
+      document.title = "Outra tela";
+      await new Promise((resolver) => setTimeout(resolver, 0));
+
+      expect(document.title).toBe("Página não encontrada | Promo Brindes Ltda");
+      expect(gravacoes).toBeLessThan(10);
+    } finally {
+      delete (document as { title?: string }).title;
+    }
+  });
+
   it("ao sair do 404 o titulo deixa de ser segurado", async () => {
     const { unmount } = render(arvore("/rota-que-nao-existe"));
     unmount();
