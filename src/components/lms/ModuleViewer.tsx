@@ -199,14 +199,14 @@ function TextContent({ content }: { content: { text?: string; html?: string } })
   if (sanitizedHtml) {
     return (
       <div 
-        className="prose prose-invert max-w-none"
+        className="prose dark:prose-invert max-w-none"
         dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
       />
     );
   }
 
   return (
-    <div className="prose prose-invert max-w-none whitespace-pre-wrap">
+    <div className="prose dark:prose-invert max-w-none whitespace-pre-wrap">
       {content.text || "Conteúdo não disponível"}
     </div>
   );
