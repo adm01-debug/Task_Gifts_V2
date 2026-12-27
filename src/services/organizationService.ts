@@ -97,6 +97,16 @@ export const organizationService = {
       .select()
       .maybeSingle();
     if (error) throw error;
+    // Só depois de salvar: apaga o logo/favicon que acabou de ser substituído,
+    // senão cada troca deixa um arquivo órfão no bucket (etapa 34).
+    if (data && current) {
+      const substituidos = (["logo_url", "favicon_url"] as const)
+        .filter((campo) => patch[campo] !== undefined && patch[campo] !== current[campo])
+        .map((campo) => current[campo])
+        .filter((caminho): caminho is string => !!caminho && caminho.startsWith(`${id}/`));
+      // `remove` devolve o erro no retorno em vez de lançar: falha na limpeza não desfaz o salvamento.
+      if (substituidos.length) await supabase.storage.from("org-assets").remove(substituidos);
+    }
     return data as Organization;
   },
 
