@@ -1503,6 +1503,7 @@
    "src/hooks/useRBAC.ts"
   ],
   "src/components/admin/users/UserRow.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/admin/users/index.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",

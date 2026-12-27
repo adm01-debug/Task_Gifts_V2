@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8ed3eee3c8` · branch `main` · 2026-12-27 18:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40c45c5d93` · branch `main` · 2026-12-27 19:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2724,6 +2724,10 @@ _nenhum item encontrado_
   ```
   const { cycles, pendingRequests, isLoading, isError, refetch, submitFeedback, isSubmitting } = useFeedback360(); const { isAdmin, isManager } = useRBAC(); const canManageRequests = isAdmin || isManager; const seoData = useSEO(); const [activeRequest, setActiveRequest] = useState<FeedbackRequest | null>(null); const [isRequestFormOpen, setIsRequestFormOpen] = useState(false); const [strengths, setStrengths] = useState(""); const [improvements, setImprovements] = useState(""); const [overallRating …
   ```
+- **aplicar()** — `src/pages/NotFound.tsx`
+  ```
+  const titulo = `Página não encontrada | ${MARCA_APP}`; if (titulo === pedido && document.title === lido) return; document.title = titulo; pedido = titulo; lido = document.title;
+  ```
 - **severityRank(sev: string | null)** — `src/pages/Postmortems.tsx`
   ```
   if (!sev) return 99; const key = sev.toLowerCase() as SeverityKey; return SEVERITY_ORDER[key] ?? 99;
@@ -4220,7 +4224,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6873 testes em 763 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6888 testes em 767 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4524,7 +4528,7 @@ _nenhum item encontrado_
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
-| … +463 linhas — lista completa em `context.json` | | |
+| … +467 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

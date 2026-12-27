@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8ed3eee3c8247e2788fa0d969b8ca6641d90259c",
+  "commit": "40c45c5d93db7512dd775870de7b225e7fa29336",
   "branch": "main",
-  "data_commit": "2026-12-27T15:47:54-03:00",
+  "data_commit": "2026-12-27T15:49:52-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "40c45c5",
+    "data": "2026-12-27",
+    "assunto": "fix(ux): foco do tour, rótulos, título do 404 e confirmação ao tirar pessoa do departamento (#1186)"
+   },
    {
     "sha": "8ed3eee",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "a154e61",
     "data": "2026-12-26",
     "assunto": "docs(ux): registra o estado de execucao das 200 etapas do plano de navegacao (#1159)"
-   },
-   {
-    "sha": "8a1d5a0",
-    "data": "2026-12-26",
-    "assunto": "feat(gamificacao): metas da semana com progresso calculado no servidor (#1157)"
    }
   ],
-  "arquivos_mudados_7d": 838,
+  "arquivos_mudados_7d": 845,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 140
+    "mudancas": 144
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -184,12 +184,12 @@
     "mudancas": 27
    },
    {
-    "pasta": "src/components/prediction",
+    "pasta": "src/components/onboarding",
     "mudancas": 27
    },
    {
-    "pasta": "src/components/onboarding",
-    "mudancas": 25
+    "pasta": "src/components/prediction",
+    "mudancas": 27
    },
    {
     "pasta": "src/components/profile",
@@ -218,16 +218,16 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 15
-   },
-   {
     "arquivo": "src/components/ProfileAvatarSection.tsx",
     "mudancas": 15
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 15
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 14
    },
    {
     "arquivo": "src/components/LeagueCard.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2593,
-  "arquivos_codigo": 1998,
-  "linhas_codigo": 340624,
+  "arquivos_total": 2597,
+  "arquivos_codigo": 2002,
+  "linhas_codigo": 341015,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 403,
   "cron_jobs": 46,
-  "testes": 780,
+  "testes": 784,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 90879
+   "linhas": 90908
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29641
+   "linhas": 29655
   },
   "src/services": {
    "arquivos": 118,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 749,
-   "linhas": 85754
+   "arquivos": 753,
+   "linhas": 86073
   },
   "src/types": {
    "arquivos": 2,
@@ -456,7 +456,7 @@
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,
-   "linhas": 34
+   "linhas": 63
   },
   "tests/e2e": {
    "arquivos": 5,

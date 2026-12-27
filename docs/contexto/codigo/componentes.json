@@ -1147,7 +1147,7 @@
     "UserRow"
    ],
    "export_default": null,
-   "linhas": 177,
+   "linhas": 197,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -2661,7 +2661,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "orfao": false
   },
   {
@@ -4654,7 +4654,7 @@
     "TourLauncher"
    ],
    "export_default": null,
-   "linhas": 191,
+   "linhas": 193,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useOnboardingTour"
@@ -4670,7 +4670,7 @@
     "TourSpotlight"
    ],
    "export_default": null,
-   "linhas": 361,
+   "linhas": 368,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useOnboardingTour",
@@ -8966,7 +8966,7 @@
     "NotFound"
    ],
    "export_default": "NotFound",
-   "linhas": 121,
+   "linhas": 135,
    "dominio": "pages",
    "hooks_locais": [
     "useSmartBack"

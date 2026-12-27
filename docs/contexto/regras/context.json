@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8ed3eee3c8247e2788fa0d969b8ca6641d90259c",
+  "sha": "40c45c5d93db7512dd775870de7b225e7fa29336",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-27 18:55 UTC",
-  "files_total": 2608,
-  "code_files": 2448,
-  "code_lines": 402842
+  "generated_at": "2026-12-27 19:03 UTC",
+  "files_total": 2612,
+  "code_files": 2452,
+  "code_lines": 403233
  },
  "version": "1.3.2",
- "facts_hash": "93606a1b5c3dd9f4",
+ "facts_hash": "add74b8f7ab273a4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1036,
-   ".tsx": 932,
+   ".tsx": 936,
    ".sql": 444,
    ".mjs": 28,
    ".py": 5,
@@ -62316,7 +62316,7 @@
   {
    "module": "src/components",
    "files": 509,
-   "lines": 90879,
+   "lines": 90908,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62932,7 +62932,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29641,
+   "lines": 29655,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63508,8 +63508,8 @@
   },
   {
    "module": "src/test",
-   "files": 749,
-   "lines": 85754,
+   "files": 753,
+   "lines": 86073,
    "tables": [
     "enps_responses",
     "kudos",
@@ -64010,7 +64010,7 @@
   {
    "module": "tests",
    "files": 6,
-   "lines": 386,
+   "lines": 415,
    "tables": [],
    "exports": [
     "sessao.ts: E2E_EMAIL, E2E_PASSWORD, HAS_CREDENTIALS, entrar, signOutFromServer"
@@ -99065,6 +99065,12 @@
     "body": "const { cycles, pendingRequests, isLoading, isError, refetch, submitFeedback, isSubmitting } = useFeedback360(); const { isAdmin, isManager } = useRBAC(); const canManageRequests = isAdmin || isManager; const seoData = useSEO(); const [activeRequest, setActiveRequest] = useState<FeedbackRequest | null>(null); const [isRequestFormOpen, setIsRequestFormOpen] = useState(false); const [strengths, setStrengths] = useState(\"\"); const [improvements, setImprovements] = useState(\"\"); const [overallRating …"
    },
    {
+    "file": "src/pages/NotFound.tsx",
+    "name": "aplicar",
+    "params": "",
+    "body": "const titulo = `Página não encontrada | ${MARCA_APP}`; if (titulo === pedido && document.title === lido) return; document.title = titulo; pedido = titulo; lido = document.title;"
+   },
+   {
     "file": "src/pages/Postmortems.tsx",
     "name": "severityRank",
     "params": "sev: string | null",
@@ -121915,6 +121921,26 @@
     "name": "um módulo longo pesa mais que vários curtos de mesma quantidade"
    },
    {
+    "file": "src/test/removerDeDepartamento120.test.tsx",
+    "name": "remover do departamento"
+   },
+   {
+    "file": "src/test/removerDeDepartamento120.test.tsx",
+    "name": "pede confirmacao com pessoa e departamento, e cancelar nao remove"
+   },
+   {
+    "file": "src/test/removerDeDepartamento120.test.tsx",
+    "name": "confirmar remove o vinculo escolhido uma vez"
+   },
+   {
+    "file": "src/test/removerDeDepartamento120.test.tsx",
+    "name": "depois de %s a tela continua clicavel"
+   },
+   {
+    "file": "src/test/removerDeDepartamento120.test.tsx",
+    "name": "o texto mantem o departamento durante a animacao de saida"
+   },
+   {
     "file": "src/test/removerVinculoConfirma120.test.tsx",
     "name": "etapa 120: remoção de vínculo pede confirmação"
    },
@@ -122737,6 +122763,14 @@
    {
     "file": "src/test/segundoFatorGate.test.tsx",
     "name": "codigo errado mantem a sessao barrada"
+   },
+   {
+    "file": "src/test/selectsComRotulo111.test.tsx",
+    "name": "Select com rotulo ligado"
+   },
+   {
+    "file": "src/test/selectsComRotulo111.test.tsx",
+    "name": "%s: o seletor tem nome acessivel"
    },
    {
     "file": "src/test/seletorDeRodada.test.ts",
@@ -124895,6 +124929,22 @@
     "name": "rota desconhecida (404) volta ao titulo padrao da marca"
    },
    {
+    "file": "src/test/tituloDo404_156.test.tsx",
+    "name": "titulo do 404"
+   },
+   {
+    "file": "src/test/tituloDo404_156.test.tsx",
+    "name": "%s: continua apos a organizacao carregar, com a marca dela"
+   },
+   {
+    "file": "src/test/tituloDo404_156.test.tsx",
+    "name": "nome com espaco duplo e tab nao entra em laco"
+   },
+   {
+    "file": "src/test/tituloDo404_156.test.tsx",
+    "name": "ao sair do 404 o titulo deixa de ser segurado"
+   },
+   {
     "file": "src/test/tituloMobileUnico.test.tsx",
     "name": "Titulo da pagina no celular (etapa 98)"
    },
@@ -125005,6 +125055,14 @@
    {
     "file": "src/test/toastSemErroCru.test.tsx",
     "name": "vale para todo o src"
+   },
+   {
+    "file": "src/test/tourFocoVoltaAoGatilho.test.tsx",
+    "name": "foco volta ao botao que abriu o tour"
+   },
+   {
+    "file": "src/test/tourFocoVoltaAoGatilho.test.tsx",
+    "name": "variante %s: Esc fecha e o foco volta ao gatilho"
    },
    {
     "file": "src/test/tourOnboarding177.test.tsx",
@@ -128761,6 +128819,14 @@
    {
     "file": "tests/auth-flow.spec.ts",
     "name": "acesso à página de recuperar senha"
+   },
+   {
+    "file": "tests/auth-flow.spec.ts",
+    "name": "Recuperação de senha"
+   },
+   {
+    "file": "tests/auth-flow.spec.ts",
+    "name": "link com token chega ao formulário, salva a senha e mostra o sucesso"
    },
    {
     "file": "tests/e2e/autenticado.spec.ts",
@@ -170897,7 +170963,7 @@
   },
   "src/components/admin/users/UserRow.tsx": {
    "path": "src/components/admin/users/UserRow.tsx",
-   "lines": 177,
+   "lines": 197,
    "exports": [
     "function UserRow"
    ],
@@ -173861,7 +173927,7 @@
   },
   "src/components/onboarding/TourLauncher.tsx": {
    "path": "src/components/onboarding/TourLauncher.tsx",
-   "lines": 191,
+   "lines": 193,
    "exports": [
     "const TourLauncher"
    ],
@@ -173871,7 +173937,7 @@
   },
   "src/components/onboarding/TourSpotlight.tsx": {
    "path": "src/components/onboarding/TourSpotlight.tsx",
-   "lines": 361,
+   "lines": 368,
    "exports": [
     "const TourSpotlight"
    ],
@@ -188229,7 +188295,7 @@
   },
   "src/pages/NotFound.tsx": {
    "path": "src/pages/NotFound.tsx",
-   "lines": 121,
+   "lines": 135,
    "exports": [
     "default NotFound"
    ],
@@ -188238,6 +188304,13 @@
    ],
    "navigates": [
     "/?busca="
+   ],
+   "calc_fns": [
+    {
+     "name": "aplicar",
+     "params": "",
+     "body": "const titulo = `Página não encontrada | ${MARCA_APP}`; if (titulo === pedido && document.title === lido) return; document.title = titulo; pedido = titulo; lido = document.title;"
+    }
    ]
   },
   "src/pages/Notifications.tsx": {
@@ -208698,6 +208771,18 @@
     "um módulo longo pesa mais que vários curtos de mesma quantidade"
    ]
   },
+  "src/test/removerDeDepartamento120.test.tsx": {
+   "path": "src/test/removerDeDepartamento120.test.tsx",
+   "lines": 100,
+   "is_test": true,
+   "tests": [
+    "remover do departamento",
+    "pede confirmacao com pessoa e departamento, e cancelar nao remove",
+    "confirmar remove o vinculo escolhido uma vez",
+    "depois de %s a tela continua clicavel",
+    "o texto mantem o departamento durante a animacao de saida"
+   ]
+  },
   "src/test/removerVinculoConfirma120.test.tsx": {
    "path": "src/test/removerVinculoConfirma120.test.tsx",
    "lines": 95,
@@ -209309,6 +209394,15 @@
     "sessao sem o codigo mostra o pedido e esconde o conteudo",
     "codigo correto libera com padrao negar",
     "codigo errado mantem a sessao barrada"
+   ]
+  },
+  "src/test/selectsComRotulo111.test.tsx": {
+   "path": "src/test/selectsComRotulo111.test.tsx",
+   "lines": 50,
+   "is_test": true,
+   "tests": [
+    "Select com rotulo ligado",
+    "%s: o seletor tem nome acessivel"
    ]
   },
   "src/test/seletorDeRodada.test.ts": {
@@ -210407,6 +210501,17 @@
     "rota desconhecida (404) volta ao titulo padrao da marca"
    ]
   },
+  "src/test/tituloDo404_156.test.tsx": {
+   "path": "src/test/tituloDo404_156.test.tsx",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "titulo do 404",
+    "%s: continua apos a organizacao carregar, com a marca dela",
+    "nome com espaco duplo e tab nao entra em laco",
+    "ao sair do 404 o titulo deixa de ser segurado"
+   ]
+  },
   "src/test/tituloMobileUnico.test.tsx": {
    "path": "src/test/tituloMobileUnico.test.tsx",
    "lines": 79,
@@ -210479,6 +210584,15 @@
     "mostra a tradução, não o texto do Postgres",
     "nenhum aviso com erro cru",
     "vale para todo o src"
+   ]
+  },
+  "src/test/tourFocoVoltaAoGatilho.test.tsx": {
+   "path": "src/test/tourFocoVoltaAoGatilho.test.tsx",
+   "lines": 87,
+   "is_test": true,
+   "tests": [
+    "foco volta ao botao que abriu o tour",
+    "variante %s: Esc fecha e o foco volta ao gatilho"
    ]
   },
   "src/test/tourOnboarding177.test.tsx": {
@@ -220240,7 +220354,7 @@
   },
   "tests/auth-flow.spec.ts": {
    "path": "tests/auth-flow.spec.ts",
-   "lines": 34,
+   "lines": 63,
    "is_test": true,
    "rule_comments": [
     "Deve redirecionar para /auth"
@@ -220249,7 +220363,9 @@
     "Autenticação e Proteção de Rotas 10/10",
     "redirecionamento de não autenticado para /auth",
     "página /auth exibe formulário de login",
-    "acesso à página de recuperar senha"
+    "acesso à página de recuperar senha",
+    "Recuperação de senha",
+    "link com token chega ao formulário, salva a senha e mostra o sucesso"
    ]
   },
   "tests/e2e/autenticado.spec.ts": {
@@ -220353,10 +220469,30 @@
   }
  },
  "git": {
-  "sha": "8ed3eee3c8247e2788fa0d969b8ca6641d90259c",
+  "sha": "40c45c5d93db7512dd775870de7b225e7fa29336",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "40c45c5",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ux): foco do tour, rótulos, título do 404 e confirmação ao tirar pessoa do departamento (#1186)",
+    "files": [
+     "src/components/admin/AnnouncementPublisher.tsx",
+     "src/components/admin/CelebrationManager.tsx",
+     "src/components/admin/FeedbackCycleManager.tsx",
+     "src/components/admin/users/UserRow.tsx",
+     "src/components/onboarding/TourLauncher.tsx",
+     "src/components/onboarding/TourSpotlight.tsx",
+     "src/pages/NotFound.tsx",
+     "src/test/removerDeDepartamento120.test.tsx",
+     "src/test/selectsComRotulo111.test.tsx",
+     "src/test/tituloDo404_156.test.tsx",
+     "src/test/tourFocoVoltaAoGatilho.test.tsx",
+     "tests/auth-flow.spec.ts"
+    ]
+   },
    {
     "sha": "8ed3eee",
     "date": "2026-12-27",
@@ -221078,16 +221214,6 @@
      "src/test/cartaoDeIndicadorUnico.test.ts",
      "src/test/relatorioExecutivoCelular.test.ts"
     ]
-   },
-   {
-    "sha": "565d497",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)",
-    "files": [
-     "supabase/functions/_shared/sentry.ts",
-     "supabase/functions/_shared/sentry_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -221136,6 +221262,22 @@
     3
    ],
    [
+    "src/components/admin/AnnouncementPublisher.tsx",
+    2
+   ],
+   [
+    "src/components/admin/FeedbackCycleManager.tsx",
+    2
+   ],
+   [
+    "src/components/onboarding/TourLauncher.tsx",
+    2
+   ],
+   [
+    "src/components/onboarding/TourSpotlight.tsx",
+    2
+   ],
+   [
     "src/components/auth/PasskeyLogin.tsx",
     2
    ],
@@ -221153,22 +221295,6 @@
    ],
    [
     "src/components/CompetencyRadar.tsx",
-    2
-   ],
-   [
-    "src/components/MobileDrawer.tsx",
-    2
-   ],
-   [
-    "src/components/WeeklyPerformanceComparison.tsx",
-    2
-   ],
-   [
-    "src/components/admin/AdminChangeHistory.tsx",
-    2
-   ],
-   [
-    "src/components/admin/GoalsManager.tsx",
     2
    ]
   ]

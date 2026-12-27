@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (752)",
+   "co-localizado (*.test) (756)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ux): foco do tour, rótulos, título do 404 e confirmação ao tirar pessoa do departamento (#1186)",
    "fix(design): telas sociais, de campanha e de jogo mais legíveis (#1185)",
    "fix(mensagens): avisos sem erro cru, um aviso por falha e texto de tela em PT-BR (#1183)",
    "fix(ui): missoes no painel do gestor, filtros de postmortem unicos, textos em portugues (#1182)",
-   "fix(loja): aviso de resgate, saldo e estoque na hora, 2ª aprovação e paginação (#1180)",
-   "fix(notificacoes): uma so assinatura de tempo real para a tela nao cair (#1170)"
+   "fix(loja): aviso de resgate, saldo e estoque na hora, 2ª aprovação e paginação (#1180)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

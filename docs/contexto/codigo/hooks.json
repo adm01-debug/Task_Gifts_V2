@@ -113,7 +113,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "usado_por_arquivos": [
     "src/components/MobileDrawer.tsx",
     "src/components/ProfileKudosSection.tsx",
@@ -130,6 +130,7 @@
     "src/components/admin/enps/ENPSSubComponents.tsx",
     "src/components/admin/pdi/PlanDetailView.tsx",
     "src/components/admin/positions/TaskExecutionTab.tsx",
+    "src/components/admin/users/UserRow.tsx",
     "src/components/auth/TwoFactorSetup.tsx",
     "src/components/campaigns/CampaignImportHistory.tsx",
     "src/components/campaigns/CampaignTeamsPanel.tsx",
@@ -143,8 +144,7 @@
     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
     "src/components/trails/TrailModuleEditor.tsx",
     "src/components/webhooks/EditWebhookDialog.tsx",
-    "src/hooks/useGuardaDeSaida.tsx",
-    "src/hooks/useNavigationGuard.ts"
+    "src/hooks/useGuardaDeSaida.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -663,7 +663,7 @@
     "src/components/onboarding/tours/dashboardTour.ts",
     "src/pages/Index.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/contexts/SoundSettingsContext.tsx",
@@ -4323,7 +4323,7 @@
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useSalesCampaigns.ts",
