@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b0cdc44898ee0bdac237eff6d494061aebb09c80",
+  "sha": "bd58253a8091d56a45e3587ff1dd6b4909001e5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-27 19:49 UTC",
+  "generated_at": "2026-12-27 19:59 UTC",
   "files_total": 2616,
   "code_files": 2456,
-  "code_lines": 404059
+  "code_lines": 404056
  },
  "version": "1.3.2",
- "facts_hash": "dc3fc7db68a7d671",
+ "facts_hash": "0e847cc199f7602d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62932,7 +62932,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29721,
+   "lines": 29716,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63509,7 +63509,7 @@
   {
    "module": "src/test",
    "files": 757,
-   "lines": 86525,
+   "lines": 86527,
    "tables": [
     "enps_responses",
     "kudos",
@@ -101231,7 +101231,7 @@
    },
    {
     "file": "src/pages/LuckyWheelAdmin.tsx",
-    "line": "Recompensa variável saudável: 15% a 40%"
+    "line": "Faixa saudável: 15% a 40% sem prêmio"
    },
    {
     "file": "src/pages/SeasonalEventDetail.tsx",
@@ -188152,7 +188152,7 @@
     }
    ],
    "percents": [
-    "Recompensa variável saudável: 15% a 40%"
+    "Faixa saudável: 15% a 40% sem prêmio"
    ]
   },
   "src/pages/LuckyWheelPage.tsx": {
@@ -188908,12 +188908,9 @@
   },
   "src/pages/SeasonalEventDetail.tsx": {
    "path": "src/pages/SeasonalEventDetail.tsx",
-   "lines": 364,
+   "lines": 359,
    "exports": [
     "default comRegiaoPrincipal"
-   ],
-   "navigates": [
-    "/"
    ],
    "percents": [
     "transition={{ delay: index * 0.1 }}"
@@ -203557,7 +203554,7 @@
   },
   "src/test/eventoSazonalRedirect.test.tsx": {
    "path": "src/test/eventoSazonalRedirect.test.tsx",
-   "lines": 69,
+   "lines": 71,
    "is_test": true,
    "routes": [
     {
@@ -220620,10 +220617,26 @@
   }
  },
  "git": {
-  "sha": "b0cdc44898ee0bdac237eff6d494061aebb09c80",
+  "sha": "bd58253a8091d56a45e3587ff1dd6b4909001e5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "bd58253",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(design): leiloes, roleta, evento sazonal e duelos alinhados ao plano (#1188)",
+    "files": [
+     "eslint-suppressions.json",
+     "src/components/auction/AuctionAdminTable.tsx",
+     "src/components/duels/DuelCard.tsx",
+     "src/pages/AuctionsAdmin.tsx",
+     "src/pages/Duels.tsx",
+     "src/pages/LuckyWheelAdmin.tsx",
+     "src/pages/SeasonalEventDetail.tsx",
+     "src/test/eventoSazonalRedirect.test.tsx"
+    ]
+   },
    {
     "sha": "b0cdc44",
     "date": "2026-12-27",
@@ -221437,19 +221450,13 @@
      "src/test/metasDaSemana.test.ts",
      "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
     ]
-   },
-   {
-    "sha": "8a8fec3",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)",
-    "files": [
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/dependency-review.yml"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "eslint-suppressions.json",
+    5
+   ],
    [
     "src/pages/IncidentMetrics.tsx",
     4
@@ -221459,16 +221466,16 @@
     4
    ],
    [
-    "eslint-suppressions.json",
-    4
-   ],
-   [
     "src/pages/Postmortems.tsx",
     4
    ],
    [
     "src/pages/ManagerDashboard.tsx",
     4
+   ],
+   [
+    "src/pages/Duels.tsx",
+    3
    ],
    [
     "src/components/bi/BIDepartmentsTab.tsx",
@@ -221524,10 +221531,6 @@
    ],
    [
     "src/pages/PersonalStats.tsx",
-    3
-   ],
-   [
-    "src/hooks/useKudos.ts",
     3
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b0cdc44898` · branch `main` · 2026-12-27 19:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bd58253a80` · branch `main` · 2026-12-27 19:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3177,7 +3177,7 @@ _nenhum item encontrado_
 | `{/* Eram dois elementos de 40-50% da viewport com blur de 120-150px` | `src/pages/Index.tsx` |
 | `transition={{ delay: 0.4 + i * 0.1 }}` | `src/pages/Leagues.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/LearningTrails.tsx` |
-| `Recompensa variável saudável: 15% a 40%` | `src/pages/LuckyWheelAdmin.tsx` |
+| `Faixa saudável: 15% a 40% sem prêmio` | `src/pages/LuckyWheelAdmin.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/pages/SeasonalEventDetail.tsx` |
 | `transition={{ duration: 0.2, delay: Math.min(index * 0.03, 0.5) }}` | `src/pages/SocialFeed.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/TrailDetail.tsx` |

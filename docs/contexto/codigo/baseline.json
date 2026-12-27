@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b0cdc44898ee0bdac237eff6d494061aebb09c80",
+  "commit": "bd58253a8091d56a45e3587ff1dd6b4909001e5c",
   "branch": "main",
-  "data_commit": "2026-12-27T16:38:07-03:00",
+  "data_commit": "2026-12-27T16:38:24-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "bd58253",
+    "data": "2026-12-27",
+    "assunto": "fix(design): leiloes, roleta, evento sazonal e duelos alinhados ao plano (#1188)"
+   },
    {
     "sha": "b0cdc44",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "3de663f",
     "data": "2026-12-27",
     "assunto": "fix(ui): erros com saída, confirmação na limpeza e botões com estado de carregando (#1162)"
-   },
-   {
-    "sha": "7eb77b3",
-    "data": "2026-12-27",
-    "assunto": "feat(opinioes): liga as etiquetas de manifestação e dá saída ao erro das ligas (#1161)"
    }
   ],
-  "arquivos_mudados_7d": 862,
+  "arquivos_mudados_7d": 864,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 154
+    "mudancas": 152
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -286,15 +286,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "eslint-suppressions.json",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/admin/MensagensColaboradores.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 10
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2601,
   "arquivos_codigo": 2006,
-  "linhas_codigo": 341841,
+  "linhas_codigo": 341838,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29721
+   "linhas": 29716
   },
   "src/services": {
    "arquivos": 118,
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 757,
-   "linhas": 86525
+   "linhas": 86527
   },
   "src/types": {
    "arquivos": 2,
