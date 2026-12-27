@@ -200,14 +200,14 @@ export default function CompetenciasAdmin() {
               </div>
 
               <div className="space-y-2">
-                <Label>Departamento</Label>
+                <Label htmlFor="competencia-departamento">Departamento</Label>
                 <Select
                   value={formulario.department_id ?? "geral"}
                   onValueChange={(v) =>
                     setFormulario({ ...formulario, department_id: v === "geral" ? null : v })
                   }
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="competencia-departamento">
                     <SelectValue placeholder="Todos" />
                   </SelectTrigger>
                   <SelectContent>

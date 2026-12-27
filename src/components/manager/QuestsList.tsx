@@ -112,7 +112,7 @@ export function QuestsList() {
             icon={Target}
             variant={statusFilter === "all" ? "no-data" : "no-results"}
             title={statusFilter === "all" ? "Nenhuma missão ainda" : `Nenhuma missão ${statusFilter === "active" ? "ativa" : statusFilter === "draft" ? "em rascunho" : "arquivada"}`}
-            description={statusFilter === "all" ? "Crie sua primeira trilha de aprendizado com o construtor de missões." : "Troque o filtro para ver as missões de outros status."}
+            description={statusFilter === "all" ? "Crie sua primeira trilha de aprendizado no construtor de missões." : "Troque o filtro para ver as missões de outros status."}
             action={statusFilter === "all" ? { label: "Criar missão", onClick: () => navigate("/quest-builder") } : undefined}
           />
         </Card>

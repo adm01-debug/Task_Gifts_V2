@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useParams } from "react-router-dom";
 import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { useQuery } from "@tanstack/react-query";
@@ -56,7 +57,7 @@ interface RotationHistoryEntry {
   promoted: Array<{ id: string; name: string | null; url: string | null }>;
 }
 
-export default function WebhookSubscriptionDetail() {
+function WebhookSubscriptionDetail() {
   const { id } = useParams<{ id: string }>();
   const [statusFilter, setStatusFilter] = useState<"all" | "success" | "failed">("all");
   const [eventFilter, setEventFilter] = useState<string>("all");
@@ -527,3 +528,5 @@ function TimelineItem({ log, onResend }: { log: DeliveryLog; onResend: () => Pro
     </li>
   );
 }
+
+export default comRegiaoPrincipal(WebhookSubscriptionDetail);

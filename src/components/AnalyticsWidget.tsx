@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { motion } from "framer-motion";
 import {
   TrendingUp,
@@ -288,6 +289,7 @@ export const AnalyticsWidget = () => {
                 />
               </AreaChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="Top usuários por XP" dados={engagementData} rotulo="day" series={[{ chave: "xp", nome: "XP" }]} />
           </div>
         </div>
       )}
@@ -317,6 +319,7 @@ export const AnalyticsWidget = () => {
                 />
               </BarChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="XP por nível" dados={levelGroups} rotulo="team" series={[{ chave: "score", nome: "XP total" }]} />
           </div>
         </div>
       )}

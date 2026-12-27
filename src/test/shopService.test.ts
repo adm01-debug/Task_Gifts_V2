@@ -12,7 +12,7 @@ const db = vi.hoisted(() => {
   };
   const builder = (tabela: string) => {
     const b: any = {};
-    for (const op of ["select", "eq", "in", "order", "limit", "insert", "update", "delete", "lte", "gt"]) {
+    for (const op of ["select", "eq", "in", "order", "limit", "range", "insert", "update", "delete", "lte", "gt"]) {
       b[op] = (...a: any[]) => { state.calls.push({ op, args: a, tabela }); return b; };
     }
     b.maybeSingle = async () => responder(tabela);
@@ -86,8 +86,8 @@ describe("shopService — catálogo", () => {
 
     await shopService.getUserPurchases("u1");
 
-    const limite = db.state.calls.find((c: any) => c.op === "limit");
-    expect(limite.args).toEqual([50]);
+    const faixa = db.state.calls.find((c: any) => c.op === "range");
+    expect(faixa.args).toEqual([0, 49]);
     const select = db.state.calls.find((c: any) => c.op === "select");
     // `*` + reward:* repetia todas as colunas da recompensa em cada linha.
     expect(select.args[0]).not.toContain("*,");
@@ -100,7 +100,7 @@ describe("shopService — catálogo", () => {
 
     await shopService.getAllPurchasesAdmin();
 
-    expect(db.state.calls.find((c: any) => c.op === "limit").args).toEqual([50]);
+    expect(db.state.calls.find((c: any) => c.op === "range").args).toEqual([0, 49]);
     const select = db.state.calls.find((c: any) => c.op === "select" && c.tabela === "shop_purchases");
     expect(select.args[0]).not.toContain('"*"');
     expect(select.args[0]).not.toMatch(/select\(\*\*/);
@@ -108,6 +108,23 @@ describe("shopService — catálogo", () => {
     for (const campo of ["requires_dual_approval", "first_approver_id", "risk_level", "notes"]) {
       expect(select.args[0]).toContain(campo);
     }
+  });
+
+  it("getAllPurchasesAdmin filtra o status e pede a página no servidor (etapa 132)", async () => {
+    db.ler("shop_purchases", { data: [], error: null });
+
+    await shopService.getAllPurchasesAdmin({ status: "pending", inicio: 50 });
+
+    expect(db.state.calls.find((c: any) => c.op === "eq").args).toEqual(["status", "pending"]);
+    expect(db.state.calls.find((c: any) => c.op === "range").args).toEqual([50, 99]);
+  });
+
+  it("countPurchasesAdmin conta sem trazer linhas e propaga erro (etapa 132)", async () => {
+    db.ler("shop_purchases", { count: 7, error: null }, { count: null, error: new Error("negado") });
+
+    await expect(shopService.countPurchasesAdmin("pending")).resolves.toBe(7);
+    expect(db.state.calls.find((c: any) => c.op === "select").args[1]).toEqual({ count: "exact", head: true });
+    await expect(shopService.countPurchasesAdmin()).rejects.toThrow("negado");
   });
 
   it("getUserPurchases propaga erro", async () => {

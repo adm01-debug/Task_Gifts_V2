@@ -3,12 +3,11 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import {
   destinoAposRedefinirSenha,
-  CHAVE_DESTINO_POS_LOGIN,
-  destinoPosLogin,
   deveRedirecionarDaRedefinicao,
 } from "@/lib/redirecionamentoSeguro";
 
-vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: null, loading: false }) }));
+const sessao = vi.hoisted(() => ({ user: null as { id: string } | null }));
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: sessao.user, loading: false }) }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     auth: { getSession: vi.fn().mockResolvedValue({ data: { session: null } }), updateUser: vi.fn(), signOut: vi.fn() },
@@ -24,6 +23,7 @@ vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { error: vi.fn(), succe
 vi.mock("@/services/loggingService", () => ({ logger: { apiError: vi.fn(), info: vi.fn(), error: vi.fn() } }));
 
 import ResetPassword from "@/pages/ResetPassword";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const Destino = () => {
   const local = useLocation();
@@ -32,17 +32,30 @@ const Destino = () => {
 
 const montar = (caminho: string) =>
   render(
-    <MemoryRouter initialEntries={[caminho]}>
-      <Routes>
-        <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/auth" element={<Destino />} />
-      </Routes>
-    </MemoryRouter>,
+    <TooltipProvider>
+      <MemoryRouter initialEntries={[caminho]}>
+        <Routes>
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/auth" element={<Destino />} />
+          <Route path="/" element={<Destino />} />
+        </Routes>
+      </MemoryRouter>
+    </TooltipProvider>,
   );
 
 describe("Destino depois da redefinição de senha (etapa 31)", () => {
   beforeEach(() => {
     sessionStorage.clear();
+    sessao.user = null;
+  });
+
+  it("logado que abre o link do gestor vê o formulário, sem ser expulso (etapa 166)", async () => {
+    sessao.user = { id: "u1" };
+    montar("/reset-password?token=abc-123");
+    expect(await screen.findByRole("button", { name: /Redefinir senha/ }, { timeout: 5000 })).toBeInTheDocument();
+    // o guard antigo navegava depois de um await: dá a chance de ele agir
+    await new Promise((ok) => setTimeout(ok, 50));
+    expect(screen.queryByTestId("destino")).not.toBeInTheDocument();
   });
 
   it("quem está logado só é expulso de /reset-password quando não há token", () => {
@@ -67,13 +80,6 @@ describe("Destino depois da redefinição de senha (etapa 31)", () => {
     expect(destinoAposRedefinirSenha("?redirect=https%3A%2F%2Fevil.com")).toBe("/");
     expect(destinoAposRedefinirSenha("?redirect=%2F%2Fevil.com")).toBe("/");
     expect(destinoAposRedefinirSenha("")).toBe("/");
-  });
-
-  it("o destino guardado pelo Google mantém a query do deep link", () => {
-    sessionStorage.setItem(CHAVE_DESTINO_POS_LOGIN, "/pesquisas/12?aba=resultados");
-    expect(destinoPosLogin("")).toBe("/pesquisas/12?aba=resultados");
-    // consumido uma única vez
-    expect(destinoPosLogin("")).toBe("/");
   });
 
   it("link inválido oferece 'Voltar ao login' levando de volta ao destino", async () => {

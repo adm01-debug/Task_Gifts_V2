@@ -140,3 +140,19 @@ describe("modulo ativo na URL da trilha", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 });
+
+/**
+ * E038 do PLANO-150: as duas colunas da grade precisam poder encolher, senao o
+ * conteudo do modulo empurra a pagina para fora da tela no celular.
+ */
+describe("E038 colunas do detalhe da trilha", () => {
+  it("as duas colunas da grade levam min-w-0", async () => {
+    const { container } = montar("/trails/t1");
+    await waitFor(() => expect(cardDoModulo("Modulo Um")).toBeTruthy());
+
+    const colunas = Array.from(container.querySelector(".lg\\:grid-cols-12")!.children);
+
+    expect(colunas).toHaveLength(2);
+    for (const coluna of colunas) expect(coluna.classList).toContain("min-w-0");
+  });
+});

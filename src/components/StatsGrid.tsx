@@ -274,7 +274,7 @@ export const StatsGrid = () => {
      {
        icon: Flame,
        label: "Sequência",
-       value: `${profile?.streak || 0} dias`,
+       value: `${profile?.streak || 0} ${profile?.streak === 1 ? "dia" : "dias"}`,
        change: profile?.best_streak ? `Recorde: ${profile.best_streak}` : undefined,
        changeType: "neutral" as const,
        color: "primary" as const,

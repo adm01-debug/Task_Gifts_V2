@@ -131,7 +131,7 @@ export function NineBoxMatrix() {
           <h2 className="text-2xl font-bold flex items-center gap-2"><Users className="w-6 h-6 text-primary" />Matriz 9-Box</h2>
           <p className="text-muted-foreground">Avalie desempenho e potencial da sua equipe</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center flex-wrap gap-3">
           <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
             <SelectTrigger className="w-full sm:w-[180px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Departamento" /></SelectTrigger>
             <SelectContent><SelectItem value="all">Todos</SelectItem>{departments?.map((dept) => <SelectItem key={dept.id} value={dept.id}>{dept.name}</SelectItem>)}</SelectContent>

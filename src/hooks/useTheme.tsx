@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState, ReactNode, forwardRef } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, ReactNode, forwardRef } from "react";
+import { armazenamentoSeguro } from "@/lib/armazenamentoSeguro";
 
 type Theme = "light" | "dark";
 
@@ -17,7 +18,7 @@ export const ThemeProvider = forwardRef<HTMLDivElement, { children: ReactNode }>
     const [theme, setThemeState] = useState<Theme>(() => {
       // Check localStorage first
       if (typeof window !== "undefined") {
-        const stored = localStorage.getItem(THEME_STORAGE_KEY);
+        const stored = armazenamentoSeguro.getItem(THEME_STORAGE_KEY);
         if (stored === "light" || stored === "dark") {
           return stored;
         }
@@ -35,7 +36,7 @@ export const ThemeProvider = forwardRef<HTMLDivElement, { children: ReactNode }>
       root.classList.remove("light", "dark");
       root.classList.add(theme);
       
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
+      armazenamentoSeguro.setItem(THEME_STORAGE_KEY, theme);
     }, [theme]);
 
     // Listen for system theme changes
@@ -43,7 +44,7 @@ export const ThemeProvider = forwardRef<HTMLDivElement, { children: ReactNode }>
       const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
       
       const handleChange = (e: MediaQueryListEvent) => {
-        const stored = localStorage.getItem(THEME_STORAGE_KEY);
+        const stored = armazenamentoSeguro.getItem(THEME_STORAGE_KEY);
         // Only auto-switch if user hasn't set a preference
         if (!stored) {
           setThemeState(e.matches ? "dark" : "light");
@@ -54,16 +55,19 @@ export const ThemeProvider = forwardRef<HTMLDivElement, { children: ReactNode }>
       return () => mediaQuery.removeEventListener("change", handleChange);
     }, []);
 
-    const setTheme = (newTheme: Theme) => {
-      setThemeState(newTheme);
-    };
-
-    const toggleTheme = () => {
+    const toggleTheme = useCallback(() => {
       setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
-    };
+    }, []);
+
+    // Value estavel: sem o useMemo todo consumidor re-renderizava a cada render
+    // do provider (etapa 117). `setThemeState` ja e estavel.
+    const value = useMemo(
+      () => ({ theme, setTheme: setThemeState, toggleTheme }),
+      [theme, toggleTheme],
+    );
 
     return (
-      <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+      <ThemeContext.Provider value={value}>
         {children}
       </ThemeContext.Provider>
     );

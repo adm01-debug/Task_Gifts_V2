@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { motion } from "framer-motion";
 import { TrendingUp, Calendar, Target, Award, Flame, BarChart3 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -61,6 +62,7 @@ export function MetricsCharts({
                     <Bar dataKey="novos" name="Novos" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
                   </AreaChart>
                 </ResponsiveContainer>
+                <DadosDoGrafico titulo="Crescimento de usuários" dados={userGrowthData} rotulo="month" series={[{ chave: "total", nome: "Total acumulado" }, { chave: "novos", nome: "Novos" }]} />
               </div>
             </CardContent>
           </Card>
@@ -86,6 +88,7 @@ export function MetricsCharts({
                     <Bar dataKey="pontuais" name="Pontuais" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
+                <DadosDoGrafico titulo="Atividade diária (14 dias)" dados={dailyActivityData} rotulo="day" series={[{ chave: "checkins", nome: "Check-ins" }, { chave: "pontuais", nome: "Pontuais" }]} />
               </div>
             </CardContent>
           </Card>
@@ -103,6 +106,7 @@ export function MetricsCharts({
             <CardContent>
               <div className="h-[250px]">
                 {departmentDistribution.length > 0 ? (
+                  <>
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart accessibilityLayer>
                       <Pie data={departmentDistribution} cx="50%" cy="50%" innerRadius={50} outerRadius={80} paddingAngle={2} dataKey="value">
@@ -114,6 +118,8 @@ export function MetricsCharts({
                       <Legend layout="vertical" align="right" verticalAlign="middle" formatter={(value) => <span className="text-xs">{value}</span>} />
                     </PieChart>
                   </ResponsiveContainer>
+                  <DadosDoGrafico titulo="Distribuição por departamento" dados={departmentDistribution} rotulo="name" series={[{ chave: "value", nome: "Total" }]} />
+                  </>
                 ) : (
                   <EmptyState compact icon={BarChart3} title="Ainda sem dados nesse período" description="O gráfico aparece quando houver respostas no período selecionado." />
                 )}
@@ -144,6 +150,7 @@ export function MetricsCharts({
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
+                <DadosDoGrafico titulo="Distribuição por nível" dados={levelDistribution} rotulo="name" series={[{ chave: "value", nome: "Total" }]} />
               </div>
             </CardContent>
           </Card>
@@ -169,6 +176,7 @@ export function MetricsCharts({
                     <Line type="monotone" dataKey="mediaScore" name="Score Médio" stroke={CHART_COLORS[1]} strokeWidth={2} dot={{ fill: CHART_COLORS[1] }} />
                   </LineChart>
                 </ResponsiveContainer>
+                <DadosDoGrafico titulo="Atividade de quiz" dados={quizActivityData} rotulo="day" series={[{ chave: "partidas", nome: "Partidas" }, { chave: "mediaScore", nome: "Score médio" }]} />
               </div>
             </CardContent>
           </Card>

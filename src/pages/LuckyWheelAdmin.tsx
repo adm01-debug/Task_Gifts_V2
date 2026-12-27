@@ -235,21 +235,21 @@ export default function LuckyWheelAdmin() {
               <Card className="bg-card/70 backdrop-blur">
                 <CardHeader className="pb-2">
                   <CardDescription>Moedas por giro</CardDescription>
-                  <CardTitle className="text-2xl">{projection.expectedCoinsPerSpin.toFixed(1)}</CardTitle>
+                  <CardTitle className="text-2xl">{projection.expectedCoinsPerSpin.toFixed(1).replace(".", ",")}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-xs text-muted-foreground">Valor esperado (média)</CardContent>
               </Card>
               <Card className="bg-card/70 backdrop-blur">
                 <CardHeader className="pb-2">
                   <CardDescription>XP por giro</CardDescription>
-                  <CardTitle className="text-2xl">{projection.expectedXpPerSpin.toFixed(1)}</CardTitle>
+                  <CardTitle className="text-2xl">{projection.expectedXpPerSpin.toFixed(1).replace(".", ",")}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-xs text-muted-foreground">Valor esperado (média)</CardContent>
               </Card>
               <Card className="bg-card/70 backdrop-blur">
                 <CardHeader className="pb-2">
                   <CardDescription>Giros sem prêmio</CardDescription>
-                  <CardTitle className="text-2xl">{(projection.emptyProbability * 100).toFixed(1)}%</CardTitle>
+                  <CardTitle className="text-2xl">{(projection.emptyProbability * 100).toFixed(1).replace(".", ",")}%</CardTitle>
                 </CardHeader>
                 <CardContent className="text-xs text-muted-foreground">
                   Recompensa variável saudável: 15% a 40%
@@ -422,7 +422,7 @@ export default function LuckyWheelAdmin() {
                           </div>
                           <span className="text-xs text-muted-foreground">
                             {draft.is_active
-                              ? `${probability.toFixed(2)}% · 1 em ${
+                              ? `${probability.toFixed(2).replace(".", ",")}% · 1 em ${
                                   odds && Number.isFinite(odds.oneIn) ? Math.round(odds.oneIn) : "—"
                                 } giros`
                               : "Fora do sorteio"}

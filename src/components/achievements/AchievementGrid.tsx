@@ -177,7 +177,7 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
                       <motion.div 
                         initial={{ scale: 0, rotate: -45 }}
                         animate={{ scale: 1, rotate: 0 }}
-                        className="absolute -top-2 -right-2 w-7 h-7 rounded-lg bg-primary flex items-center justify-center shadow-[0_0_15px_rgba(var(--primary),0.5)] border border-primary-foreground/20"
+                        className="absolute -top-2 -right-2 w-7 h-7 rounded-lg bg-primary flex items-center justify-center shadow-[0_0_15px_hsl(var(--primary) /0.5)] border border-primary-foreground/20"
                       >
                         <CheckCircle2 className="w-4 h-4 text-foreground" />
                       </motion.div>

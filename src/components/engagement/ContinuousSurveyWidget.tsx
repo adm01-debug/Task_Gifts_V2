@@ -60,6 +60,23 @@ export function ContinuousSurveyWidget() {
     );
   }
 
+  if (!current && total === 0) {
+    return (
+      <Card className="glass-card">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <Clock className="h-5 w-5 text-muted-foreground" />
+            Nenhuma pergunta neste ciclo
+          </CardTitle>
+          <CardDescription>
+            O ciclo "{cycle.title}" está aberto, mas ainda não tem perguntas para você. Assim que
+            elas forem liberadas, aparecem aqui.
+          </CardDescription>
+        </CardHeader>
+      </Card>
+    );
+  }
+
   if (!current) {
     return (
       <Card className="glass-card border-primary/30">

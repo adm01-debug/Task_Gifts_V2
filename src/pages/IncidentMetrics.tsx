@@ -1,3 +1,5 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -15,6 +17,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
 
 import { CHART_COLORS } from "@/hooks/useChartColors";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
@@ -66,7 +69,7 @@ function fmtDuration(sec: number | null | undefined) {
   return m > 0 ? `${h}h ${m}min` : `${h}h`;
 }
 
-export default function IncidentMetrics() {
+function IncidentMetrics() {
   const [days, setDays] = useState("30");
   const [typeFilter, setTypeFilter] = useState("all");
   const [slaOpen, setSlaOpen] = useState(false);
@@ -88,7 +91,7 @@ export default function IncidentMetrics() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [typeFilter]);
 
-  const { data = [], isLoading, refetch } = useQuery({
+  const { data = [], isLoading, refetch, isError, error } = useQuery({
     queryKey: ["incident-metrics", days],
     queryFn: async () => {
       const { data, error } = await supabase.rpc("get_incident_metrics", { p_days: Number(days) });
@@ -242,6 +245,7 @@ export default function IncidentMetrics() {
                 <Line yAxisId="right" type="monotone" dataKey="mttr_min" stroke={CHART_COLORS[0]} name="MTTR (min)" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="Tendência semanal" dados={trend} rotulo="week" series={[{ chave: "incidents", nome: "Incidentes" }, { chave: "mtta_min", nome: "MTTA (min)" }, { chave: "mttr_min", nome: "MTTR (min)" }]} />
           </div>
         </CardContent>
       </Card>
@@ -253,6 +257,13 @@ export default function IncidentMetrics() {
             <div aria-busy="true" aria-label="Carregando incidentes">
               <SkeletonList items={4} />
             </div>
+          ) : isError ? (
+            <ErrorState
+              compact
+              title="Não foi possível carregar os incidentes"
+              description={error instanceof Error ? error.message : "Verifique a conexão e tente de novo."}
+              onRetry={() => void refetch()}
+            />
           ) : filtered.length === 0 ? (
             <div className="text-sm text-muted-foreground py-6 text-center">Sem incidentes no período.</div>
           ) : ehCelular ? (
@@ -568,3 +579,5 @@ function SlaTargetsDrawer({
   </>
   );
 }
+
+export default comRegiaoPrincipal(IncidentMetrics);

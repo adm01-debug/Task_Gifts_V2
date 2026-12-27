@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import {
   TrendingUp,
   Activity,
@@ -56,6 +57,7 @@ export function BIOverviewTab({ trendsData, engagementData, deptData, periodoLab
                   <Line yAxisId="right" type="monotone" dataKey="adocao" name="Adoção %" stroke={CHART_COLORS[2]} strokeWidth={2} dot={{ fill: CHART_COLORS[2] }} />
                 </ComposedChart>
               </ResponsiveContainer>
+              <DadosDoGrafico titulo="Evolução mensal" dados={trendsData} rotulo="month" series={[{ chave: "usuarios", nome: "Usuários" }, { chave: "pontualidade", nome: "Pontualidade %" }, { chave: "adocao", nome: "Adoção %" }]} />
             </CardContent>
           </Card>
         </SectionErrorBoundary>
@@ -85,6 +87,7 @@ export function BIOverviewTab({ trendsData, engagementData, deptData, periodoLab
                   <Area type="monotone" dataKey="atividade" name="Atividades" stroke={CHART_COLORS[0]} fillOpacity={1} fill="url(#colorActivity)" />
                 </AreaChart>
               </ResponsiveContainer>
+              <DadosDoGrafico titulo="Engajamento por dia" dados={engagementData} rotulo="dia" series={[{ chave: "atividade", nome: "Atividades" }]} />
             </CardContent>
           </Card>
         </SectionErrorBoundary>
@@ -121,6 +124,7 @@ export function BIOverviewTab({ trendsData, engagementData, deptData, periodoLab
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="XP por departamento" dados={deptData} rotulo="name" series={[{ chave: "xpTotal", nome: "XP (milhares)" }]} />
           </CardContent>
         </Card>
       </SectionErrorBoundary>

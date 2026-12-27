@@ -69,7 +69,7 @@ describe("reconexao refaz o fetch (A19)", () => {
 
   it("a app liga o onlineManager e deixa refetchOnReconnect ligado por padrao", () => {
     const fonte = readFileSync(resolve(__dirname, "..", "components", "Providers.tsx"), "utf8");
-    expect(fonte).toMatch(/refetchOnReconnect:\s*true/);
+    expect(fonte).toMatch(/refetchOnReconnect:\s*"always"/);
     expect(fonte).toMatch(/conectarOnlineManager\(\)/);
   });
 });

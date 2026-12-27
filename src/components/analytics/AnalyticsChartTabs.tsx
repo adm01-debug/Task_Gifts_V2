@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { motion } from "framer-motion";
 import { Activity, Clock, TrendingUp } from "lucide-react";
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
@@ -65,6 +66,7 @@ export function AnalyticsChartTabs({ hourlyData, dailyData, categoryColors, cate
                     ))}
                   </AreaChart>
                 </ResponsiveContainer>
+                <DadosDoGrafico titulo="Atividade por hora (últimas 24h)" dados={hourlyData} rotulo="hour" series={Object.keys(categoryColors).map((cat) => ({ chave: cat, nome: categoryLabels[cat] }))} />
               </div>
             </CardContent>
           </Card>
@@ -91,6 +93,7 @@ export function AnalyticsChartTabs({ hourlyData, dailyData, categoryColors, cate
                     ))}
                   </BarChart>
                 </ResponsiveContainer>
+                <DadosDoGrafico titulo="Atividade por dia (7 dias)" dados={dailyData} rotulo="date" series={Object.keys(categoryColors).map((cat) => ({ chave: cat, nome: categoryLabels[cat] }))} />
               </div>
             </CardContent>
           </Card>

@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { BookOpen, GraduationCap } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -50,6 +51,7 @@ export function BITrainingTab({ completionTrend, metrics }: BITrainingTabProps) 
                 <Line type="monotone" dataKey="started" name="Iniciadas" stroke={CHART_COLORS[1]} strokeWidth={2} dot={{ fill: CHART_COLORS[1] }} />
               </LineChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="Taxa de conclusão" dados={completionTrend} rotulo="month" series={[{ chave: "completed", nome: "Concluídas" }, { chave: "started", nome: "Iniciadas" }]} />
           </CardContent>
         </Card>
       </SectionErrorBoundary>

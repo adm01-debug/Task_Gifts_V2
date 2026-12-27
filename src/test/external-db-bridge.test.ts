@@ -142,8 +142,8 @@ describe("exportTelemetryCSV", () => {
 });
 
 describe("exportTelemetryPDF", () => {
-  it("monta a tabela com uma linha por registro e salva o arquivo", () => {
-    exportTelemetryPDF([row(), row({ id: "2", severity: "error", error_message: "timeout" })]);
+  it("monta a tabela com uma linha por registro e salva o arquivo", async () => {
+    await exportTelemetryPDF([row(), row({ id: "2", severity: "error", error_message: "timeout" })]);
     expect(pdf.autoTable).toHaveBeenCalledTimes(1);
     const opcoes = pdf.autoTable.mock.calls[0][1];
     expect(opcoes.body).toHaveLength(2);
@@ -151,9 +151,9 @@ describe("exportTelemetryPDF", () => {
     expect(pdf.save).toHaveBeenCalledWith(expect.stringMatching(/^telemetria_.*\.pdf$/));
   });
 
-  it("trunca a mensagem de erro em 40 caracteres", () => {
+  it("trunca a mensagem de erro em 40 caracteres", async () => {
     const longo = "x".repeat(80);
-    exportTelemetryPDF([row({ error_message: longo })]);
+    await exportTelemetryPDF([row({ error_message: longo })]);
     const opcoes = pdf.autoTable.mock.calls[0][1];
     expect(opcoes.body[0][7]).toHaveLength(40);
   });

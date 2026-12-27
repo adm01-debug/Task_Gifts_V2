@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -41,7 +42,7 @@ function burnBadge(burn: number, threshold: number) {
   return "bg-success/10 text-success border-success/40";
 }
 
-export default function BurnRate() {
+function BurnRate() {
   const qc = useQueryClient();
   const [ackOpen, setAckOpen] = useState<string | null>(null);
   const [ackNote, setAckNote] = useState("");
@@ -274,3 +275,5 @@ export default function BurnRate() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(BurnRate);

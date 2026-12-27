@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -33,7 +34,7 @@ function generateSecret(bytes = 32): string {
   return Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export default function WebhookSubscriptionNew() {
+function WebhookSubscriptionNew() {
   const navigate = useNavigate();
   const { goBack } = useSmartBack("/admin/webhooks");
   const [name, setName] = useState("");
@@ -318,3 +319,5 @@ export default function WebhookSubscriptionNew() {
     </section>
   );
 }
+
+export default comRegiaoPrincipal(WebhookSubscriptionNew);

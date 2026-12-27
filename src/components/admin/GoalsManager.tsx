@@ -258,7 +258,7 @@ export function GoalsManager() {
               Novo template
             </Button>
           </DialogTrigger>
-          <DialogContent size="md">
+          <DialogContent aria-describedby={undefined} size="md">
             <DialogHeader>
               <DialogTitle>
                 {editingId ? "Editar Template" : "Novo template de Meta"}

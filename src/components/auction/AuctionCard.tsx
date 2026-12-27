@@ -35,7 +35,7 @@ export function AuctionCard({ auction, myBid, isWinner, onBid }: AuctionCardProp
         <CardContent className="flex h-full flex-col gap-3 p-5">
           <div className="flex items-start justify-between gap-2">
             <h3 className="text-base font-bold text-foreground">{auction.title}</h3>
-            <Badge variant={isOpen ? "default" : "secondary"}>
+            <Badge variant={isOpen ? "default" : "outline"} className="shrink-0 whitespace-nowrap">
               {STATUS_LABEL[auction.status]}
             </Badge>
           </div>
@@ -52,7 +52,7 @@ export function AuctionCard({ auction, myBid, isWinner, onBid }: AuctionCardProp
             </span>
             <span className="inline-flex items-center gap-1">
               <Coins className="h-3.5 w-3.5" aria-hidden />
-              inicial {auction.starting_bid}
+              lance inicial {auction.starting_bid}
             </span>
           </div>
 

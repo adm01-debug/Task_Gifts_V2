@@ -554,7 +554,7 @@ export default function QuestBuilder() {
       <PageShell title="Editar missão" backFallback="/manager">
         <div className="mx-auto max-w-lg px-4 py-16 text-center">
           <AlertTriangle className="mx-auto mb-4 h-10 w-10 text-destructive" />
-          <h1 className="text-xl font-semibold">Missão não encontrada</h1>
+          <h2 className="text-xl font-semibold">Missão não encontrada</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {questError
               ? "N\u00e3o foi poss\u00edvel carregar a missão."

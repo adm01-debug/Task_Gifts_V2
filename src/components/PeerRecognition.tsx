@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
+  ResponsiveDialogDescription,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
   ResponsiveDialogTrigger,
@@ -221,6 +222,7 @@ const PeerRecognitionComponent = () => {
           <ResponsiveDialogContent>
             <ResponsiveDialogHeader>
               <ResponsiveDialogTitle>Dar kudos</ResponsiveDialogTitle>
+              <ResponsiveDialogDescription className="sr-only">Escolha a pessoa e escreva o reconhecimento.</ResponsiveDialogDescription>
             </ResponsiveDialogHeader>
             <GiveKudosForm onSuccess={() => setDialogOpen(false)} />
           </ResponsiveDialogContent>

@@ -9,7 +9,7 @@ describe("etapa 30 — canais realtime com filtro", () => {
     const s = ler("useLeagues.ts");
     expect(s).toMatch(/filter: `league_id=eq\.\$\{minhaLigaId\}`/);
     expect(s).toMatch(/league-realtime:\$\{minhaLigaId\}/);
-    expect(s).toMatch(/\}, \[queryClient, minhaLigaId\]\);/);
+    expect(s).toMatch(/\}, \[queryClient, minhaLigaId, meuId\]\);/);
   });
 
   it("placar do quiz assina so' os jogos do dia", () => {

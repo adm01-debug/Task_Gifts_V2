@@ -496,11 +496,6 @@
       "count": 1
     }
   },
-  "src/components/effects/AnimatedCoinsIndicator.tsx": {
-    "no-restricted-syntax": {
-      "count": 5
-    }
-  },
   "src/components/effects/AnimatedTrophyIndicator.tsx": {
     "no-restricted-syntax": {
       "count": 3
@@ -898,7 +893,7 @@
   },
   "src/components/trails/TrailCard.tsx": {
     "no-restricted-syntax": {
-      "count": 4
+      "count": 3
     }
   },
   "src/components/trails/TrailModuleEditor.tsx": {
@@ -1131,11 +1126,6 @@
       "count": 1
     },
     "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "src/hooks/useKudos.ts": {
-    "react-hooks/exhaustive-deps": {
       "count": 1
     }
   },

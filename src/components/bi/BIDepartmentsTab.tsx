@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { motion } from "framer-motion";
 import { Building2, Target } from "lucide-react";
 import { PieChart as PieChartIcon } from "lucide-react";
@@ -63,6 +64,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                   <Bar dataKey="nivelMedio" name="Nível médio" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
+              <DadosDoGrafico titulo="Comparativo de departamentos" dados={deptData} rotulo="name" series={[{ chave: "funcionarios", nome: "Funcionários" }, { chave: "quests", nome: "Missões" }, { chave: "nivelMedio", nome: "Nível médio" }]} />
             </CardContent>
           </Card>
         </SectionErrorBoundary>
@@ -96,6 +98,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                   <Tooltip content={<CustomTooltip />} />
                 </RechartsPieChart>
               </ResponsiveContainer>
+              <DadosDoGrafico titulo="Score por departamento" dados={deptData} rotulo="name" series={[{ chave: "score", nome: "Score" }]} />
             </CardContent>
           </Card>
         </SectionErrorBoundary>
@@ -124,6 +127,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                 <Tooltip content={<CustomTooltip />} />
               </RadarChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="Radar de competências" dados={radarData} rotulo="departamento" series={[{ chave: "pontualidade", nome: "Pontualidade (%)" }, { chave: "score", nome: "Score" }, { chave: "questsPorColaborador", nome: "Missões/colaborador (relativo)" }, { chave: "xpPorColaborador", nome: "XP/colaborador (relativo)" }]} />
           </CardContent>
         </Card>
       </SectionErrorBoundary>

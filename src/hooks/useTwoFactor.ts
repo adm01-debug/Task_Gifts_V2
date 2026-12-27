@@ -75,6 +75,10 @@ export function useTwoFactor() {
   return {
     settings: settingsQuery.data,
     isLoading: settingsQuery.isLoading,
+    isError: settingsQuery.isError,
+    /** Consulta parada por falta de conexão: não há resposta a caminho. */
+    isPaused: settingsQuery.fetchStatus === "paused",
+    refetch: settingsQuery.refetch,
     isEnabled: settingsQuery.data?.is_enabled ?? false,
     setup: setupMutation.mutateAsync,
     isSettingUp: setupMutation.isPending,

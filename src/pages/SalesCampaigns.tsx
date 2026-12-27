@@ -11,6 +11,7 @@ import { useRBAC } from "@/hooks/useRBAC";
 import { useDepartments } from "@/hooks/useDepartments";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { SalesCampaign } from "@/services/salesCampaignsService";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 const TABS: Array<{ value: SalesCampaign["status"] | "all"; label: string }> = [
   { value: "all", label: "Todas" },
@@ -19,7 +20,7 @@ const TABS: Array<{ value: SalesCampaign["status"] | "all"; label: string }> = [
   { value: "completed", label: "Concluídas" },
 ];
 
-export default function SalesCampaigns() {
+function SalesCampaigns() {
   const [tab, setTab] = useState<SalesCampaign["status"] | "all">("all");
   const [departmentFilter, setDepartmentFilter] = useState<string>("all");
   const { campaigns, isLoading } = useSalesCampaigns(tab === "all" ? undefined : tab);
@@ -115,3 +116,5 @@ export default function SalesCampaigns() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(SalesCampaigns);

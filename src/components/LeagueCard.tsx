@@ -10,6 +10,7 @@ import { Trophy, TrendingUp, TrendingDown, Minus, Crown, Zap, Timer, ChevronRigh
 import { Skeleton } from "@/components/ui/skeleton";
 import { tempoAteFimDaSemana } from "@/lib/semanaLiga";
 import { formatNumber } from "@/lib/format";
+import { proximaDivisao } from "@/lib/ligaPerks";
 import { AnimatedNumber } from "@/components/ui/micro-interactions";
 
 interface LeaderboardUser {
@@ -22,7 +23,7 @@ interface LeaderboardUser {
 }
 
 export const LeagueCard = memo(function LeagueCard() {
-  const { leagues, myLeague, leaderboard, isLoading } = useLeagues();
+  const { leagues, myLeague, leaderboard, colocacao, isLoading } = useLeagues();
   const { playAchievementSound, playLevelUpSound } = useSoundEffects();
   const previousPositionRef = useRef<number | null>(null);
 
@@ -46,29 +47,40 @@ export const LeagueCard = memo(function LeagueCard() {
   const userPosition = useMemo(() => {
     if (!myLeague) return null;
     const index = leaderboard.findIndex(u => u.user_id === myLeague.user_id);
-    return index === -1 ? null : index + 1;
-  }, [leaderboard, myLeague]);
+    return index === -1 ? (colocacao?.posicao ?? null) : index + 1;
+  }, [leaderboard, myLeague, colocacao]);
 
   // `??` e não `||`: 0 é valor válido e significa "esta liga não promove /
   // não rebaixa". Bronze tem demotion_slots 0 e Mestre, promotion_slots 0.
   const promotionSlots = currentLeague?.promotion_slots ?? 0;
   const demotionSlots = currentLeague?.demotion_slots ?? 0;
-  const promotionZone = promotionSlots;
-  const demotionZone = demotionSlots > 0 ? leaderboard.length - demotionSlots : Infinity;
+  // Mesmas condições de `fechar_ciclo_ligas`: o rebaixamento conta sobre a liga
+  // inteira (o placar traz só 50) e exige mais gente que vagas; a promoção exige
+  // XP na semana e o mínimo de entrada da divisão de cima.
+  const totalNaLiga = colocacao?.total ?? 0;
+  const demotionZone =
+    demotionSlots > 0 && totalNaLiga > demotionSlots ? totalNaLiga - demotionSlots : Infinity;
+  const proxima = proximaDivisao(currentLeague, leagues);
 
-  const getPositionStyle = useCallback((position: number) => {
-    if (position <= promotionZone) return "text-success bg-success/10";
+  const promove = useCallback(
+    (position: number, xp: number) =>
+      position <= promotionSlots && !!proxima && xp > 0 && xp >= proxima.min_xp_weekly,
+    [promotionSlots, proxima],
+  );
+
+  const getPositionStyle = useCallback((position: number, xp: number) => {
+    if (promove(position, xp)) return "text-success bg-success/10";
     if (position > demotionZone) return "text-destructive bg-destructive/10";
     return "text-muted-foreground bg-muted";
-  }, [promotionZone, demotionZone]);
+  }, [promove, demotionZone]);
 
   const getPositionIcon = useCallback((position: number | null) => {
     if (position === null) return <Minus className="h-4 w-4 text-muted-foreground" />;
     if (position === 1) return <Crown className="h-4 w-4 text-warning-strong" />;
-    if (position <= promotionZone) return <TrendingUp className="h-4 w-4 text-success" />;
+    if (promove(position, myLeague?.weekly_xp ?? 0)) return <TrendingUp className="h-4 w-4 text-success" />;
     if (position > demotionZone) return <TrendingDown className="h-4 w-4 text-destructive" />;
     return <Minus className="h-4 w-4 text-muted-foreground" />;
-  }, [promotionZone, demotionZone]);
+  }, [promove, demotionZone, myLeague?.weekly_xp]);
 
   useEffect(() => {
     if (!myLeague || leaderboard.length === 0) return;
@@ -165,7 +177,7 @@ export const LeagueCard = memo(function LeagueCard() {
           <div className="flex min-w-0 items-center gap-4">
             <motion.div
               whileHover={{ scale: 1.1, rotate: 5 }}
-              className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-glow-primary ring-2 ring-border"
+              className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-sm ring-2 ring-border"
               style={{ backgroundColor: `${currentLeague?.color}30`, border: `2px solid ${currentLeague?.color}60` }}
             >
               {currentLeague?.icon}
@@ -176,7 +188,7 @@ export const LeagueCard = memo(function LeagueCard() {
                   Sua liga
                 </Badge>
               </div>
-              <CardTitle className="text-2xl font-bold tracking-wide uppercase drop-shadow-lg">
+              <CardTitle className="text-2xl font-bold tracking-wide uppercase">
                 Divisão {currentLeague?.name}
               </CardTitle>
               <div className="flex items-center gap-2 text-caption text-muted-foreground font-semibold uppercase tracking-wider">
@@ -193,7 +205,7 @@ export const LeagueCard = memo(function LeagueCard() {
             <div className="text-right">
               <div className="text-caption font-semibold text-muted-foreground uppercase tracking-wider mb-1">Bônus de XP</div>
               <Badge
-                className="px-4 py-1.5 font-semibold text-xs shadow-glow-primary border-none"
+                className="px-4 py-1.5 font-semibold text-xs shadow-sm border-none"
                 style={{ backgroundColor: currentLeague?.color, color: 'white' }}
               >
                 +{currentLeague?.xp_bonus_percent}%
@@ -245,8 +257,11 @@ export const LeagueCard = memo(function LeagueCard() {
               )}
             </div>
             <span className="text-metrica shrink-0">
-              {userPosition === null ? "—" : `#${userPosition}`}
+              {userPosition === null ? "—" : `${userPosition}º`}
             </span>
+            {userPosition !== null && totalNaLiga > 0 && (
+              <span className="shrink-0 text-caption text-muted-foreground">de {totalNaLiga}</span>
+            )}
           </motion.div>
           <motion.div
             whileHover={{ y: -5 }}
@@ -274,10 +289,10 @@ export const LeagueCard = memo(function LeagueCard() {
           <div className="relative h-4 w-full rounded-full bg-muted/50 overflow-hidden border border-border p-1">
             <div className="absolute inset-0 bg-gradient-to-r from-success/10 via-transparent to-destructive/10" />
             <motion.div
-              className="h-full w-4 bg-primary rounded-full shadow-glow-primary ring-1 ring-border"
+              className="h-full w-4 bg-primary rounded-full shadow-sm ring-1 ring-border"
               initial={{ left: "0%" }}
               animate={{
-                left: `${leaderboard.length > 0 && userPosition !== null ? Math.min(96, ((userPosition - 1) / leaderboard.length) * 100) : 0}%`
+                left: `${leaderboard.length > 0 && userPosition !== null ? Math.min(96, ((userPosition - 1) / Math.max(totalNaLiga, leaderboard.length)) * 100) : 0}%`
               }}
               transition={{ type: "spring", stiffness: 100 }}
               style={{ position: 'absolute' }}
@@ -310,10 +325,10 @@ export const LeagueCard = memo(function LeagueCard() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.03 }}
                     className={`flex items-center gap-3 p-2 rounded-2xl transition-all duration-300 ${
-                      isCurrentUser ? 'bg-primary/25 ring-2 ring-primary/50 shadow-glow-primary mx-1' : 'hover:bg-muted/60 border border-transparent hover:border-border'
+                      isCurrentUser ? 'bg-primary/25 ring-2 ring-primary/50 shadow-sm mx-1' : 'hover:bg-muted/60 border border-transparent hover:border-border'
                     }`}
                   >
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-semibold tracking-wider shadow-lg ${                      getPositionStyle(position)
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm font-semibold tracking-wider shadow-lg ${                      getPositionStyle(position, u.weekly_xp)
                     }`}>
                       {position}
                     </div>

@@ -323,11 +323,11 @@ export function PasswordResetApprovalPanel() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium flex items-center gap-2">
+              <label htmlFor="redefinicao-observacoes" className="text-sm font-medium flex items-center gap-2">
                 <MessageSquare className="h-4 w-4" />
                 Observações (opcional)
               </label>
-              <Textarea
+              <Textarea id="redefinicao-observacoes"
                 placeholder={dialogAction === "reject" 
                   ? "Informe o motivo da rejeição..." 
                   : "Adicione uma observação..."}
@@ -338,12 +338,12 @@ export function PasswordResetApprovalPanel() {
 
             {approvedLink && (
               <div className="space-y-2">
-                <label className="text-sm font-medium flex items-center gap-2">
+                <label htmlFor="redefinicao-link" className="text-sm font-medium flex items-center gap-2">
                   <Link2 className="h-4 w-4" />
                   Link para o colaborador (válido por 1 hora)
                 </label>
                 <div className="flex gap-2">
-                  <Input readOnly value={approvedLink} className="text-xs" />
+                  <Input id="redefinicao-link" readOnly value={approvedLink} className="text-xs" />
                   <Button
                     variant="outline"
                     aria-label="Copiar link aprovado"

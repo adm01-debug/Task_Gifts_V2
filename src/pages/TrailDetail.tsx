@@ -331,7 +331,7 @@ export default function TrailDetail() {
       <div className="container max-w-7xl mx-auto px-4 py-8 md:py-12 pb-24 relative">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Main Content (Left Column) */}
-          <div className="lg:col-span-8 space-y-8">
+          <div className="min-w-0 lg:col-span-8 space-y-8">
             {/* Trail Header Card */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
               <Card variant="premium" className="overflow-hidden border-none shadow-lg">
@@ -402,7 +402,7 @@ export default function TrailDetail() {
                           initial={{ width: 0 }}
                           animate={{ width: `${progressPercent}%` }}
                           transition={{ duration: 1, ease: "easeOut" }}
-                          className="h-full bg-primary rounded-full shadow-[0_0_15px_rgba(var(--primary),0.5)] relative overflow-hidden"
+                          className="h-full bg-primary rounded-full shadow-[0_0_15px_hsl(var(--primary) /0.5)] relative overflow-hidden"
                         >
                           <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.3)_50%,transparent_100%)] animate-shimmer" style={{ backgroundSize: '200% 100%' }} />
                         </motion.div>
@@ -468,7 +468,7 @@ export default function TrailDetail() {
           </div>
 
           {/* Sidebar (Right Column) */}
-          <div className="lg:col-span-4 space-y-8">
+          <div className="min-w-0 lg:col-span-4 space-y-8">
             {/* Primary Action Card */}
             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}>
               {!isEnrolled ? (

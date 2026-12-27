@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useState } from "react";
 import { motion } from "framer-motion";
 
@@ -203,6 +204,7 @@ export default function EngagementReports() {
                       <Area type="monotone" dataKey="completed" name="Completadas" stroke={CHART_COLORS[2]} fillOpacity={1} fill="url(#colorCompleted)" />
                     </AreaChart>
                   </ResponsiveContainer>
+                  <DadosDoGrafico titulo="Tendência de conclusões" dados={completionTrend} rotulo="month" series={[{ chave: "started", nome: "Iniciadas" }, { chave: "completed", nome: "Completadas" }]} />
                 </div>
               </ChartCard>
 
@@ -215,6 +217,7 @@ export default function EngagementReports() {
                       <Bar dataKey="hours" name="Horas" fill={CHART_COLORS[3]} radius={[4, 4, 0, 0]} /><Bar dataKey="quests" name="Missões" fill={CHART_COLORS[4]} radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
+                  <DadosDoGrafico titulo="Engajamento semanal" dados={weeklyEngagement} rotulo="day" series={[{ chave: "hours", nome: "Horas" }, { chave: "quests", nome: "Missões" }]} />
                 </div>
               </ChartCard>
             </div>
@@ -248,6 +251,7 @@ export default function EngagementReports() {
                         description="Os gráficos aparecem quando houver colaboradores com departamento e atividade registrada."
                       />
                     ) : (
+                      <>
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart accessibilityLayer data={departmentPerformance || []} layout="vertical">
                           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis dataKey="name" type="category" stroke="hsl(var(--muted-foreground))" fontSize={12} width={80} />
@@ -255,6 +259,8 @@ export default function EngagementReports() {
                           <Bar dataKey="completion" name="Conclusão %" fill={CHART_COLORS[2]} radius={[0, 4, 4, 0]} /><Bar dataKey="engagement" name="Engajamento" fill={CHART_COLORS[0]} radius={[0, 4, 4, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
+                      <DadosDoGrafico titulo="Performance por departamento" dados={departmentPerformance} rotulo="name" series={[{ chave: "completion", nome: "Conclusão %" }, { chave: "engagement", nome: "Engajamento" }]} />
+                      </>
                     )}
                   </div>
                 </ChartCard>
@@ -265,6 +271,7 @@ export default function EngagementReports() {
                   {(difficultyDistribution || []).every(d => d.value === 0) ? (
                     <div className="flex items-center justify-center h-full text-muted-foreground">Nenhuma missão ativa.</div>
                   ) : (
+                    <>
                     <ResponsiveContainer width="100%" height="100%">
                       <RechartsPie>
                         <Pie data={difficultyDistribution || []} cx="50%" cy="50%" innerRadius={60} outerRadius={100} paddingAngle={4} dataKey="value" label={({ name, value }) => value > 0 ? `${name}: ${value}%` : ""}>
@@ -273,6 +280,8 @@ export default function EngagementReports() {
                         <Tooltip content={<EngagementCustomTooltip />} />
                       </RechartsPie>
                     </ResponsiveContainer>
+                    <DadosDoGrafico titulo="Distribuição por dificuldade" dados={difficultyDistribution} rotulo="name" series={[{ chave: "value", nome: "Missões" }]} />
+                    </>
                   )}
                 </div>
               </ChartCard>

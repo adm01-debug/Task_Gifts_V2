@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useMemo, useState } from "react";
 import { Activity, AlertTriangle, Coins, Download, LineChart as LineChartIcon, TrendingDown, TrendingUp } from "lucide-react";
 import {
@@ -271,6 +272,7 @@ export function LuckyWheelPayoutTrend() {
               />
             </LineChart>
           </ResponsiveContainer>
+          <DadosDoGrafico titulo="Tendência de payout" dados={chartData} rotulo="date" series={[{ chave: "coins", nome: "Moedas pagas" }, { chave: "projected", nome: "Projetado" }, { chave: "chiRatio", nome: "χ² / limite crítico" }]} />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">

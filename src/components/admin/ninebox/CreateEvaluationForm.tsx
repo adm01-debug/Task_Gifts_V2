@@ -105,18 +105,18 @@ export function CreateEvaluationForm({ profiles, onClose }: CreateEvaluationForm
 
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium leading-none">Desempenho</span>
+            <span className="text-sm font-medium leading-none" id="avaliacao-desempenho">Desempenho</span>
             <span className="text-sm font-medium">{performanceScore[0]}%</span>
           </div>
-          <Slider value={performanceScore} onValueChange={setPerformanceScore} max={100} step={1} />
+          <Slider aria-labelledby="avaliacao-desempenho" value={performanceScore} onValueChange={setPerformanceScore} max={100} step={1} />
         </div>
 
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium leading-none">Potencial</span>
+            <span className="text-sm font-medium leading-none" id="avaliacao-potencial">Potencial</span>
             <span className="text-sm font-medium">{potentialScore[0]}%</span>
           </div>
-          <Slider value={potentialScore} onValueChange={setPotentialScore} max={100} step={1} />
+          <Slider aria-labelledby="avaliacao-potencial" value={potentialScore} onValueChange={setPotentialScore} max={100} step={1} />
         </div>
 
         <div className="p-3 rounded-lg bg-muted/50 text-center">

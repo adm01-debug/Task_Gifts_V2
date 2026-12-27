@@ -44,7 +44,7 @@ export function AssignmentsTab({ userPositions, positions, profiles, onAssign, o
             <DialogTrigger asChild>
               <Button><Plus className="h-4 w-4 mr-2" />Atribuir cargo</Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent aria-describedby={undefined}>
               <DialogHeader><DialogTitle>Atribuir cargo a usuário</DialogTitle></DialogHeader>
               <div className="space-y-4">
                 <div>

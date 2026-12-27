@@ -134,7 +134,7 @@ export function PDIAlertsPanel() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center flex-wrap gap-3">
           <Select value={severityFilter} onValueChange={setSeverityFilter}>
             <SelectTrigger className="w-full sm:w-[140px]">
               <Filter className="w-4 h-4 mr-2" />

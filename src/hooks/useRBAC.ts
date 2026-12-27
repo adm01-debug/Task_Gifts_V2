@@ -51,48 +51,20 @@ async function fetchUserRoles(userId: string): Promise<UserRoleData[]> {
   return (data || []) as UserRoleData[];
 }
 
-// Fetch detailed role info from roles table
-async function fetchRoleInfos(roleKeys: AppRole[]): Promise<RoleInfo[]> {
-  if (roleKeys.length === 0) return [];
-  
+type RoleComPermissoes = RoleInfo & {
+  role_permissions?: { permissions: PermissionInfo | null }[] | null;
+};
+
+// Catálogo de papéis já com as permissões embutidas: não depende de
+// `user_roles`, então as duas consultas saem juntas em vez de três em série.
+// Não dá para embutir a partir de `user_roles`: `role` é um enum, sem FK.
+async function fetchRoleCatalog(): Promise<RoleComPermissoes[]> {
   const { data, error } = await supabase
     .from("roles")
-    .select("id, key, name, description, level")
-    .in("key", roleKeys);
+    .select("id, key, name, description, level, role_permissions(permissions(id, key, name, module, category))");
 
   if (error) throw error;
-  return (data || []) as RoleInfo[];
-}
-
-// Fetch permissions for given role IDs
-async function fetchRolePermissions(roleIds: string[]): Promise<PermissionInfo[]> {
-  if (roleIds.length === 0) return [];
-
-  const { data, error } = await supabase
-    .from("role_permissions")
-    .select(`
-      permission_id,
-      permissions:permission_id (
-        id,
-        key,
-        name,
-        module,
-        category
-      )
-    `)
-    .in("role_id", roleIds);
-
-  if (error) throw error;
-  
-  // Extract unique permissions
-  const permissionsMap = new Map<string, PermissionInfo>();
-  (data || []).forEach((rp: { permissions: PermissionInfo | null }) => {
-    if (rp.permissions) {
-      permissionsMap.set(rp.permissions.id, rp.permissions);
-    }
-  });
-  
-  return Array.from(permissionsMap.values());
+  return (data || []) as unknown as RoleComPermissoes[];
 }
 
 /** Estado compartilhado do RBAC — preenchido pelo RBACProvider. */
@@ -128,26 +100,33 @@ function useRBACConsulta(): RBACStateValue {
     [userRoles]
   );
 
-  // Fetch detailed role info
-  const { data: roleInfos = [], isLoading: roleInfosLoading } = useQuery({
-    queryKey: ["rbac-role-infos", roleKeys],
-    queryFn: () => fetchRoleInfos(roleKeys),
-    enabled: roleKeys.length > 0,
+  const { data: catalogo = [], isLoading: catalogoLoading } = useQuery({
+    queryKey: ["rbac-catalogo"],
+    queryFn: fetchRoleCatalog,
+    enabled: !!user?.id,
     staleTime: 300000, // 5 minutes
   });
 
-  const roleIds = useMemo(() => 
-    roleInfos.map(r => r.id), 
-    [roleInfos]
+  // Só os papéis do usuário entram no nível e nas permissões.
+  const meusPapeis = useMemo(
+    () => catalogo.filter((r) => (roleKeys as string[]).includes(r.key)),
+    [catalogo, roleKeys]
   );
 
-  // Fetch permissions for user's roles
-  const { data: permissionInfos = [], isLoading: permissionsLoading } = useQuery({
-    queryKey: ["rbac-permissions", roleIds],
-    queryFn: () => fetchRolePermissions(roleIds),
-    enabled: roleIds.length > 0,
-    staleTime: 300000, // 5 minutes
-  });
+  const roleInfos = useMemo<RoleInfo[]>(
+    () => meusPapeis.map(({ id, key, name, description, level }) => ({ id, key, name, description, level })),
+    [meusPapeis]
+  );
+
+  const permissionInfos = useMemo(() => {
+    const unicas = new Map<string, PermissionInfo>();
+    for (const papel of meusPapeis) {
+      for (const { permissions } of papel.role_permissions ?? []) {
+        if (permissions) unicas.set(permissions.id, permissions);
+      }
+    }
+    return Array.from(unicas.values());
+  }, [meusPapeis]);
 
   const permissions = useMemo(() => 
     permissionInfos.map(p => p.key), 
@@ -185,7 +164,7 @@ function useRBACConsulta(): RBACStateValue {
     return info ? info.level : (NIVEIS_PADRAO[papel] ?? 0);
   }, [roleInfos]);
 
-  const isLoading = rolesLoading || roleInfosLoading || permissionsLoading;
+  const isLoading = rolesLoading || catalogoLoading;
 
   // Helper functions
   const hasRole = useCallback((role: AppRole): boolean => {
