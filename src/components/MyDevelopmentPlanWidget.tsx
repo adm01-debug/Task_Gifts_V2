@@ -16,6 +16,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { EmptyState } from "@/components/ui/empty-state";
 import {
   useMyDevelopmentPlans,
   useDevelopmentPlan,
@@ -184,9 +185,12 @@ function PlanCard({
               )}
 
               {actions.length === 0 ? (
-                <p className="text-xs text-muted-foreground text-center py-2">
-                  Nenhuma ação definida ainda
-                </p>
+                <EmptyState
+                  compact
+                  icon={Target}
+                  title="Nenhuma a??o definida ainda"
+                  description="As a??es s?o combinadas com quem lidera o seu time."
+                />
               ) : (
                 <AnimatePresence>
                   {actions.map((action) => {

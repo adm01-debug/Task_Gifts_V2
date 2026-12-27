@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Gavel } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
@@ -58,10 +59,14 @@ export default function AuctionsPage() {
               onRetry={() => void refetch()}
             />
           ) : (auctions ?? []).length === 0 ? (
-            <div className="rounded-xl border border-dashed border-border/60 p-10 text-center">
-              <p className="text-sm text-muted-foreground">
-                Nenhum leilão aberto no momento. Volte em breve para disputar itens raros.
-              </p>
+            <div className="rounded-xl border border-dashed border-border/60">
+              <EmptyState
+                compact
+                icon={Gavel}
+                title="Nenhum leil?o aberto agora"
+                description="Os leil?es abrem em datas definidas. Ganhe pontos nas miss?es para dar o primeiro lance no pr?ximo."
+                action={{ label: "Ver minhas miss?es", to: "/missoes" }}
+              />
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
