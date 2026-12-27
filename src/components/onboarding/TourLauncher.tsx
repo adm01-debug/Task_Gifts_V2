@@ -66,11 +66,14 @@ export const TourLauncher = memo(function TourLauncher({
             animate={{ scale: 1, opacity: 1 }}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
+            aria-label={hasIncompleteTours ? `Ajuda e tours (${incompleteTours.length} pendentes)` : "Ajuda e tours"}
             className={cn(
-              "fixed bottom-24 right-4 z-50 w-12 h-12 rounded-full",
-              "bg-primary text-primary-foreground shadow-lg",
+              // Deixa de flutuar sobre o conteudo: fica ancorado no rodape da area,
+              // sem cobrir botoes e cards das telas.
+              "relative w-11 h-11 rounded-full",
+              "bg-primary text-primary-foreground shadow-sm",
               "flex items-center justify-center",
-              "hover:shadow-lg transition-shadow",
+              "hover:shadow-md transition-shadow",
               className
             )}
           >
