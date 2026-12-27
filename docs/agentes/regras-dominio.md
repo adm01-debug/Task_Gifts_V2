@@ -25,7 +25,8 @@ deployada → tabela existente com RLS. Casos já confirmados:
 - A análise de risco (`RiskAnalysisResult`) devolve `score`, `level`, `factors`,
   `recommendation` (`approve | review | reject`), `requires_dual_approval` e `ai_available`.
 - `requires_dual_approval` é decidido pela análise, **não** pela UI: quando ele é verdadeiro, a primeira
-  aprovação deixa o resgate em `awaiting_second_approval` e **não libera nada**. Tela que trata
+  aprovação grava `first_approver_id`, mantém o status `pending` (a RPC responde
+  `awaiting_second_approval: true`; o enum não tem esse valor) e **não libera nada**. Tela que trata
   "aprovado" como terminal depois da primeira aprovação está errada.
 - A análise roda na edge **`reward-approval-review`**. Com `ai_available: false` o fluxo continua sem a
   parte de IA — não transforme isso em erro de tela.
