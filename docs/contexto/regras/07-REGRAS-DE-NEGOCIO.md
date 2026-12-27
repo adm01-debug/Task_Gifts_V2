@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2808eee7dd` · branch `main` · 2026-12-27 17:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d9d80926d8` · branch `main` · 2026-12-27 17:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1146,7 +1146,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 - **ROTULO_DO_FLUXO** (`src/components/analytics/FlowFunnelCard.tsx`):
   ```ts
-  resgate: "Resgate de recompensa", ponto: "Registro de ponto", kudos: "Envio de kudos", trilha_modulo: "Módulo de trilha", missao_criar: "Criação de quest",
+  resgate: "Resgate de recompensa", ponto: "Registro de ponto", kudos: "Envio de kudos", trilha_modulo: "Módulo de trilha", missao_criar: "Criação de missão",
   ```
 - **nextState** (`src/lib/boardTrail.ts`):
   ```ts
@@ -3919,9 +3919,9 @@ _nenhum item encontrado_
 | Erro ao remover membro | `src/components/admin/DepartmentsManager.tsx` |
 | Erro ao salvar departamento | `src/components/admin/DepartmentsManager.tsx` |
 | ; import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from  | `src/components/admin/GeoBlockingManager.tsx` |
-| Erro ao duplicar: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
-| Erro ao remover: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
-| Erro: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
+| Erro ao duplicar: ${getErrorMessage(e)} | `src/components/admin/GoalsManager.tsx` |
+| Erro ao remover: ${getErrorMessage(e)} | `src/components/admin/GoalsManager.tsx` |
+| Erro: ${getErrorMessage(e)} | `src/components/admin/GoalsManager.tsx` |
 | Informe o título do template. | `src/components/admin/GoalsManager.tsx` |
 | ; import {   Dialog,   DialogContent,   DialogDescription,   DialogFooter,   DialogHeader,   DialogTitle, } from  | `src/components/admin/IssuedCredentialDialog.tsx` |
 | Não foi possível copiar. Selecione e copie manualmente. | `src/components/admin/IssuedCredentialDialog.tsx` |
@@ -4058,12 +4058,12 @@ _nenhum item encontrado_
 | Não foi possível ler o arquivo selecionado. | `src/components/wager/WagerBulkImportDialog.tsx` |
 | Falha inesperada ao criar a guerra. | `src/components/war/DepartmentWarConfigDialog.tsx` |
 | ; import { ShieldAlert, KeyRound, Copy } from  | `src/components/webhooks/BulkRotateDialog.tsx` |
-| Falha ao rotacionar: ${(e as Error).message} | `src/components/webhooks/BulkRotateDialog.tsx` |
-| Erro ao carregar: ${error.message} | `src/components/webhooks/EditWebhookDialog.tsx` |
-| Falha ao cancelar: ${(e as Error).message} | `src/components/webhooks/EditWebhookDialog.tsx` |
-| Falha ao promover: ${(e as Error).message} | `src/components/webhooks/EditWebhookDialog.tsx` |
-| Falha ao rotacionar: ${(e as Error).message} | `src/components/webhooks/EditWebhookDialog.tsx` |
-| Falha ao salvar: ${(e as Error).message} | `src/components/webhooks/EditWebhookDialog.tsx` |
+| Falha ao rotacionar: ${getErrorMessage(e)} | `src/components/webhooks/BulkRotateDialog.tsx` |
+| Erro ao carregar: ${getErrorMessage(error)} | `src/components/webhooks/EditWebhookDialog.tsx` |
+| Falha ao cancelar: ${getErrorMessage(e)} | `src/components/webhooks/EditWebhookDialog.tsx` |
+| Falha ao promover: ${getErrorMessage(e)} | `src/components/webhooks/EditWebhookDialog.tsx` |
+| Falha ao rotacionar: ${getErrorMessage(e)} | `src/components/webhooks/EditWebhookDialog.tsx` |
+| Falha ao salvar: ${getErrorMessage(e)} | `src/components/webhooks/EditWebhookDialog.tsx` |
 | useAchievementNotification must be used within AchievementNotificationProvider | `src/contexts/AchievementNotificationContext.tsx` |
 | useGamification must be used within GamificationProvider | `src/contexts/GamificationContext.tsx` |
 | useOnboardingTour must be used within OnboardingTourProvider | `src/contexts/OnboardingTourContext.tsx` |
@@ -4140,7 +4140,7 @@ _nenhum item encontrado_
 | Erro ao criar liga | `src/hooks/useLeagues.ts` |
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
-| … +288 linhas — lista completa em `context.json` | |
+| … +293 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4220,7 +4220,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6850 testes em 758 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6873 testes em 763 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4484,6 +4484,7 @@ _nenhum item encontrado_
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
 | `src/test/shopPurchaseRpc.test.ts` | 8 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
 | `src/test/telemetriaVoltar183.test.tsx` | 8 | nav_back (etapa 183) · com historico: used_fallback=false, method button e navigate(-1) · sem historico: used_fallback=true e vai para a rota de reserva · gesto de borda gera method swipe, nao button … |
+| `src/test/textosDeTelaEtapas85e93.test.tsx` | 8 | codificação · os atalhos da busca mostram emojis de verdade · nenhum arquivo de src tem UTF-8 gravado duas vezes · power-ups … |
 | `src/test/tourOnboarding177.test.tsx` | 8 | tour de onboarding (etapa 177) · começa só depois do atraso e quando o perfil não diz concluído · não inicia se o perfil já tem o tour concluído (outro aparelho) · não inicia quando a chegada veio de push/deep link … |
 | `src/test/useAuth.test.tsx` | 8 | useAuth · sem sessão: user nulo e loading termina · com sessão: expõe user e session · getSession falhando NÃO deixa o app preso no spinner … |
 | `src/test/atalhosPorPapelA18.test.tsx` | 7 | atalhos respeitam o papel (A18) · sem papel de gestor, G + Q nao existe nem aparece na ajuda · gestor tem G + Q e o atalho leva ao construtor de missoes · atalhos de tela comum continuam disponiveis para todo mundo … |
@@ -4523,8 +4524,7 @@ _nenhum item encontrado_
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
-| `src/test/restauracaoRolagem.test.tsx` | 7 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
-| … +458 linhas — lista completa em `context.json` | | |
+| … +463 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4787,6 +4787,7 @@ _nenhum item encontrado_
 | status null e caia em "bug", inclusive os 422 de validacao. | `src/lib/erroDeMutation.ts` |
 | * Texto curto para o usuario. Categorias de sessao/permissao explicam o porque. */ | `src/lib/erroDeMutation.ts` |
 | Permission errors | `src/lib/errorMessages.ts` |
+| ser mais longo que o limite usado para mensagem técnica. | `src/lib/errorMessages.ts` |
 | * Regra de ouro: sem valor salvo, tudo ligado. Desligar e decisao explicita | `src/lib/gestosDoApp.ts` |
 | * Acima disto pedimos atenção; acima do limite alto, alertamos forte. */ | `src/lib/goalBetExposure.ts` |
 | * Exposição determinística do apostador: soma apenas os aportes em mercados | `src/lib/goalBetExposure.ts` |
@@ -4889,5 +4890,4 @@ _nenhum item encontrado_
 | em insights determinísticos que a UI apenas renderiza. | `src/lib/sequenceProcedureStats.ts` |
 | - Garantir invariantes de negócio (MTTA <= MTTR, limites máximos sãos). | `src/lib/slaTargets.ts` |
 | * Limite superior defensivo: 30 dias em minutos. */ | `src/lib/slaTargets.ts` |
-| * Limite inferior: 1 minuto (o CHECK do banco exige > 0 segundos). */ | `src/lib/slaTargets.ts` |
-| … +357 linhas — lista completa em `context.json` | |
+| … +358 linhas — lista completa em `context.json` | |

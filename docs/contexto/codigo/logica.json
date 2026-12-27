@@ -1702,10 +1702,15 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 1,
-   "orfao": true
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components",
+    "components/auth",
+    "components/sidebar",
+    "pages"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
   },
   {
    "arquivo": "src/lib/csvExport.ts",
@@ -2188,7 +2193,7 @@
    "usado_por_modulos": [
     "components"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -2202,7 +2207,7 @@
     "showSuccessToast"
    ],
    "export_default": null,
-   "linhas": 137,
+   "linhas": 157,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2213,14 +2218,26 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 24,
+   "usado_por": 79,
    "usado_por_modulos": [
+    "components",
+    "components/admin",
+    "components/auction",
+    "components/auth",
     "components/board",
+    "components/campaigns",
+    "components/luckywheel",
     "components/manager",
+    "components/notifications",
+    "components/quiz",
+    "components/security",
+    "components/trails",
+    "components/wager",
+    "components/webhooks",
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -5667,7 +5684,7 @@
     "announcementsService"
    ],
    "export_default": null,
-   "linhas": 230,
+   "linhas": 231,
    "tabelas": [
     "announcement_reactions",
     "announcement_reads",
@@ -5688,7 +5705,7 @@
     "components/admin",
     "hooks"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -6561,7 +6578,7 @@
     "valorExibivel"
    ],
    "export_default": null,
-   "linhas": 266,
+   "linhas": 267,
    "tabelas": [
     "demographic_attributes",
     "demographic_values_panel",
@@ -6580,7 +6597,7 @@
     "components/profile",
     "hooks"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -6962,7 +6979,7 @@
     "feedbackService"
    ],
    "export_default": null,
-   "linhas": 494,
+   "linhas": 495,
    "tabelas": [
     "feedback_cycles",
     "feedback_requests",
@@ -6983,7 +7000,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -7874,7 +7891,7 @@
     "components/admin",
     "hooks"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -8518,7 +8535,7 @@
     "rbacService"
    ],
    "export_default": null,
-   "linhas": 402,
+   "linhas": 404,
    "tabelas": [
     "permissions",
     "profiles",
@@ -8542,7 +8559,7 @@
     "components/admin",
     "components/rbac"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

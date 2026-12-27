@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2808eee7dd5aadaa579ff580612f68ed8e3460ac` (2026-12-27T14:19:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d9d80926d8bf9edaa9649b1af30b932addcdab36` (2026-12-27T14:34:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1961), SQL (444), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1966), SQL (444), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2588 |
-| arquivos_codigo | 1993 |
-| linhas_codigo | 340079 |
+| arquivos_total | 2593 |
+| arquivos_codigo | 1998 |
+| linhas_codigo | 340619 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 256 |
 | migrations | 403 |
 | cron_jobs | 46 |
-| testes | 775 |
+| testes | 780 |
 | workflows | 8 |
 | scripts | 59 |
 | docs_md | 93 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (469), src/pages (68), src/contexts (6)
 - hooks: src/hooks (163), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (155), src/services (117), src/integrations (3)
-- testes: co-localizado (*.test) (747), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (752), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (36), scripts/ci (7), scripts/db-audit (4)
@@ -312,14 +312,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16790 nós · 43296 arestas · 1213 comunidades · grafo do commit `2808eee7`
-- comunidades maiores: lucide-react (326), react (311), vitest (300), ManagerDashboard.tsx (180), skeleton.tsx (164), IncidentMetrics.tsx (143), Checkins.tsx (142), @tanstack/react-query (140), react-router-dom (132), @testing-library/react (122), useAuth (121), App.tsx (111)
-- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
+- 16805 nós · 43548 arestas · 1176 comunidades · grafo do commit `d9d80926`
+- comunidades maiores: lucide-react (435), Button (390), vitest (353), react (280), cn (277), @tanstack/react-query (276), Mentoria.tsx (217), client.ts (182), react-router-dom (156), Shop.tsx (143), formatNumber (136), PageShell.tsx (129)
+- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/pages/Leagues.tsx (20)
-- src/pages/Shop.tsx (19)
+- src/pages/Shop.tsx (20)
 - supabase/functions/zapp-mensagens/index.ts (19)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
 - docs/pendencias/_ordem.md (16)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `d9d8092` fix(mensagens): avisos sem erro cru, um aviso por falha e texto de tela em PT-BR (#1183)
 - 2026-12-27 `2808eee` fix(ui): missoes no painel do gestor, filtros de postmortem unicos, textos em portugues (#1182)
 - 2026-12-27 `6a85ea1` fix(loja): aviso de resgate, saldo e estoque na hora, 2ª aprovação e paginação (#1180)
 - 2026-12-27 `a431f05` fix(notificacoes): uma so assinatura de tempo real para a tela nao cair (#1170)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `ed6f086` fix(ui): acessos rapidos iguais, botao da loja na altura padrao e avatar do perfil compacto (#1169)
 - 2026-12-27 `c79e55f` fix(ui): bloco do usuario compacto no menu, ajuda fora do conteudo e menos movimento de verdade (#1168)
 - 2026-12-27 `cca9a02` fix(textos): abas administrativas em portugues, virgula decimal e capitalizacao dos formularios (#1167)
-- 2026-12-27 `7574d04` fix(ui): erro das ligas com saida e vazio da pesquisa continua com significado (#1166)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

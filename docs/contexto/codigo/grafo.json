@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1220,
- "arestas": 5832,
+ "arestas": 5892,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -61,6 +61,10 @@
    "importado_por": 81
   },
   {
+   "arquivo": "src/lib/errorMessages.ts",
+   "importado_por": 81
+  },
+  {
    "arquivo": "src/components/navigation/index.ts",
    "importado_por": 69
   },
@@ -85,12 +89,12 @@
    "importado_por": 53
   },
   {
-   "arquivo": "src/hooks/useRBAC.ts",
+   "arquivo": "src/hooks/useProfiles.ts",
    "importado_por": 51
   },
   {
-   "arquivo": "src/hooks/useProfiles.ts",
-   "importado_por": 50
+   "arquivo": "src/hooks/useRBAC.ts",
+   "importado_por": 51
   },
   {
    "arquivo": "src/components/SEOHead.tsx",
@@ -133,11 +137,11 @@
    "importado_por": 31
   },
   {
-   "arquivo": "src/hooks/use-mobile.tsx",
-   "importado_por": 30
+   "arquivo": "src/hooks/useDepartments.ts",
+   "importado_por": 31
   },
   {
-   "arquivo": "src/hooks/useDepartments.ts",
+   "arquivo": "src/hooks/use-mobile.tsx",
    "importado_por": 30
   },
   {
@@ -159,10 +163,6 @@
   {
    "arquivo": "supabase/functions/_shared/contracts/common.ts",
    "importado_por": 27
-  },
-  {
-   "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
-   "importado_por": 25
   }
  ],
  "ciclos": {
@@ -229,7 +229,6 @@
   "src/lib/bossAutoHooks.ts",
   "src/lib/campaignTeamSplitRevert.ts",
   "src/lib/cardPackNotifications.ts",
-  "src/lib/copy.ts",
   "src/lib/pushOutbox.ts",
   "src/lib/warAutoHooks.ts",
   "src/utils/validators.ts",
@@ -250,14 +249,14 @@
    "importado_por": 58
   },
   {
+   "modulo": "lib",
+   "depende_de": 4,
+   "importado_por": 55
+  },
+  {
    "modulo": "pages",
    "depende_de": 57,
    "importado_por": 2
-  },
-  {
-   "modulo": "lib",
-   "depende_de": 4,
-   "importado_por": 54
   },
   {
    "modulo": "services",

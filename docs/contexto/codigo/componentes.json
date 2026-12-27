@@ -339,7 +339,7 @@
     "CreateApiKeyDialogProps"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 161,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -575,7 +575,7 @@
     "GoalsManager"
    ],
    "export_default": null,
-   "linhas": 443,
+   "linhas": 444,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth",
@@ -642,7 +642,7 @@
     "MensagensColaboradores"
    ],
    "export_default": null,
-   "linhas": 722,
+   "linhas": 723,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDepartments"
@@ -774,7 +774,7 @@
     "OrganizationSettings"
    ],
    "export_default": null,
-   "linhas": 343,
+   "linhas": 348,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth",
@@ -1011,7 +1011,7 @@
     "TarefaPontuacaoManager"
    ],
    "export_default": null,
-   "linhas": 257,
+   "linhas": 258,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1416,7 +1416,7 @@
     "AuctionAdminForm"
    ],
    "export_default": null,
-   "linhas": 280,
+   "linhas": 281,
    "dominio": "components/auction",
    "hooks_locais": [
     "useCreateAuction",
@@ -1433,7 +1433,7 @@
     "AuctionAdminTable"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 164,
    "dominio": "components/auction",
    "hooks_locais": [
     "useCancelAuction",
@@ -1561,7 +1561,7 @@
     "AuthBranding"
    ],
    "export_default": null,
-   "linhas": 94,
+   "linhas": 95,
    "dominio": "components/auth",
    "hooks_locais": [
     "useReducedMotion"
@@ -1623,7 +1623,7 @@
     "PasskeyLogin"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 101,
    "dominio": "components/auth",
    "hooks_locais": [],
    "tabelas": [],
@@ -2135,7 +2135,7 @@
     "CampaignImportDialogProps"
    ],
    "export_default": null,
-   "linhas": 403,
+   "linhas": 404,
    "dominio": "components/campaigns",
    "hooks_locais": [],
    "tabelas": [],
@@ -3766,7 +3766,7 @@
     "LuckyWheelWindowComparison"
    ],
    "export_default": null,
-   "linhas": 445,
+   "linhas": 446,
    "dominio": "components/luckywheel",
    "hooks_locais": [
     "useLuckyWheelPayoutSnapshots"
@@ -3957,7 +3957,7 @@
     "TeamCompetencyDashboard"
    ],
    "export_default": null,
-   "linhas": 227,
+   "linhas": 228,
    "dominio": "components/manager",
    "hooks_locais": [
     "useAllTeamMembers",
@@ -4230,7 +4230,7 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 354,
+   "linhas": 355,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -4554,7 +4554,7 @@
     "AvisoNoGrupoCard"
    ],
    "export_default": null,
-   "linhas": 76,
+   "linhas": 77,
    "dominio": "components/notifications",
    "hooks_locais": [],
    "tabelas": [],
@@ -5342,7 +5342,7 @@
     "AIQuestionGenerator"
    ],
    "export_default": "AIQuestionGenerator",
-   "linhas": 284,
+   "linhas": 285,
    "dominio": "components/quiz",
    "hooks_locais": [
     "useCreateQuizQuestion",
@@ -5952,7 +5952,7 @@
     "SlaTargetEditorProps"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 148,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [],
@@ -6177,7 +6177,7 @@
     "SidebarLogo"
    ],
    "export_default": null,
-   "linhas": 58,
+   "linhas": 59,
    "dominio": "components/sidebar",
    "hooks_locais": [
     "useOrganization",
@@ -6500,7 +6500,7 @@
     "TrailRecommendations"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 299,
    "dominio": "components",
    "hooks_locais": [
     "useAuth"
@@ -6518,7 +6518,7 @@
     "AICourseBuilderDialog"
    ],
    "export_default": null,
-   "linhas": 282,
+   "linhas": 283,
    "dominio": "components/trails",
    "hooks_locais": [],
    "tabelas": [],
@@ -7687,7 +7687,7 @@
     "TEMPO_DESFAZER_MS"
    ],
    "export_default": null,
-   "linhas": 73,
+   "linhas": 74,
    "dominio": "components",
    "hooks_locais": [],
    "tabelas": [],
@@ -7701,7 +7701,7 @@
     "WagerBulkImportDialog"
    ],
    "export_default": "WagerBulkImportDialog",
-   "linhas": 311,
+   "linhas": 312,
    "dominio": "components/wager",
    "hooks_locais": [
     "useBulkImportWagerQuestions"
@@ -7718,7 +7718,7 @@
     "WagerIntegrityCardProps"
    ],
    "export_default": null,
-   "linhas": 491,
+   "linhas": 492,
    "dominio": "components/wager",
    "hooks_locais": [
     "useSaveWagerIntegrityReview",
@@ -7822,7 +7822,7 @@
     "BulkRotateDialog"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 132,
    "dominio": "components/webhooks",
    "hooks_locais": [],
    "tabelas": [],
@@ -7836,7 +7836,7 @@
     "EditWebhookDialog"
    ],
    "export_default": null,
-   "linhas": 338,
+   "linhas": 339,
    "dominio": "components/webhooks",
    "hooks_locais": [],
    "tabelas": [
@@ -8010,7 +8010,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 210,
+   "linhas": 211,
    "dominio": "hooks",
    "hooks_locais": [
     "useDeviceDetection",
@@ -8154,7 +8154,7 @@
     "ApiKeysAdmin"
    ],
    "export_default": "ApiKeysAdmin",
-   "linhas": 275,
+   "linhas": 276,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -9002,7 +9002,7 @@
     "Nr1Risks"
    ],
    "export_default": "Nr1Risks",
-   "linhas": 242,
+   "linhas": 243,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartments",
@@ -9041,7 +9041,7 @@
     "Pdi"
    ],
    "export_default": "Pdi",
-   "linhas": 791,
+   "linhas": 792,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9163,7 +9163,7 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 992,
+   "linhas": 993,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9286,7 +9286,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 597,
+   "linhas": 598,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
@@ -9415,7 +9415,7 @@
     "WagerQuestionAdminPage"
    ],
    "export_default": "WagerQuestionAdminPage",
-   "linhas": 727,
+   "linhas": 728,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminWagerQuestions",

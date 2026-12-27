@@ -774,7 +774,7 @@
    "hooks_exportados": [
     "useGenerateActionPlanFromFactor"
    ],
-   "linhas": 29,
+   "linhas": 30,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -800,7 +800,7 @@
     "useUpdateActionItemStatus",
     "useUpdateActionPlanStatus"
    ],
-   "linhas": 91,
+   "linhas": 92,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1021,10 +1021,11 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/admin/OrganizationSettings.tsx",
-    "src/components/sidebar/SidebarLogo.tsx"
+    "src/components/sidebar/SidebarLogo.tsx",
+    "src/components/theme/ThemeInjector.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -1040,7 +1041,7 @@
     "useTodayAttendance",
     "useUserStreak"
    ],
-   "linhas": 168,
+   "linhas": 169,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1137,7 +1138,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 210,
+   "linhas": 211,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -1420,7 +1421,7 @@
     "useCampaignImportRows",
     "useCampaignImports"
    ],
-   "linhas": 67,
+   "linhas": 68,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1443,7 +1444,7 @@
    "hooks_exportados": [
     "useCampaignTeams"
    ],
-   "linhas": 117,
+   "linhas": 118,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1650,7 +1651,7 @@
     "useSurveyQuestions",
     "useUpdateClimateSurvey"
    ],
-   "linhas": 158,
+   "linhas": 159,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1765,7 +1766,7 @@
     "useMyEngagementQuestions",
     "useSubmitEngagementAnswer"
    ],
-   "linhas": 47,
+   "linhas": 48,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1886,7 +1887,7 @@
     "useTeamMembers",
     "useUpdateDepartment"
    ],
-   "linhas": 127,
+   "linhas": 133,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1930,7 +1931,7 @@
     "src/pages/SalesCampaigns.tsx",
     "src/pages/SequenceProcedureAdminPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useDepartmentWars.ts",
@@ -2357,7 +2358,7 @@
     "useFeedback360",
     "useFeedbackSummary"
    ],
-   "linhas": 143,
+   "linhas": 144,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2520,7 +2521,7 @@
     "useGamificationAppearance",
     "useMyTitles"
    ],
-   "linhas": 137,
+   "linhas": 138,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2536,7 +2537,7 @@
    "usado_por_arquivos": [
     "src/components/admin/BadgesETitulosAdmin.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useGeoBlocking.ts",
@@ -2863,7 +2864,7 @@
     "useKudosReceived",
     "useRecentKudos"
    ],
-   "linhas": 230,
+   "linhas": 231,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3397,7 +3398,7 @@
    "hooks_exportados": [
     "useNotificationTemplates"
    ],
-   "linhas": 50,
+   "linhas": 51,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3421,7 +3422,7 @@
     "useNr1RiskMatrix",
     "useNr1Summary"
    ],
-   "linhas": 47,
+   "linhas": 48,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3528,7 +3529,7 @@
     "useSetOpinionStatus",
     "useToggleOpinionSupport"
    ],
-   "linhas": 134,
+   "linhas": 135,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3770,7 +3771,7 @@
     "useActivePowerUp",
     "usePowerUpCatalog"
    ],
-   "linhas": 55,
+   "linhas": 56,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3841,7 +3842,7 @@
     "useProfilesPublic",
     "useUpdateProfile"
    ],
-   "linhas": 146,
+   "linhas": 148,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3888,7 +3889,7 @@
     "src/components/profile/MyCelebrationDatesCard.tsx",
     "src/components/sidebar/SidebarUserStats.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/usePulseSurveys.ts",
@@ -3920,7 +3921,7 @@
     "usePurchaseTrail",
     "useReviewPurchase"
    ],
-   "linhas": 79,
+   "linhas": 80,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3944,7 +3945,7 @@
     "usePushDevices",
     "usePushSyncHistory"
    ],
-   "linhas": 155,
+   "linhas": 156,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4611,7 +4612,7 @@
     "useUpdateReward",
     "useUserPurchases"
    ],
-   "linhas": 329,
+   "linhas": 330,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4948,7 +4949,7 @@
    "hooks_exportados": [
     "useTwoFactor"
    ],
-   "linhas": 94,
+   "linhas": 95,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -5184,7 +5185,7 @@
    "hooks_exportados": [
     "useWebAuthn"
    ],
-   "linhas": 127,
+   "linhas": 128,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
