@@ -41,7 +41,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
           <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-black/40 z-10" />
           <motion.div 
             whileHover={{ scale: 1.2, rotate: 5 }}
-            className={`text-6xl z-20 transition-all duration-500 ${isLocked ? 'opacity-30 grayscale' : 'drop-shadow-[0_10px_10px_rgba(0,0,0,0.3)]'}`}
+            className={`text-6xl z-20 transition-all duration-500 ${isLocked ? 'opacity-30 grayscale' : ''}`}
           >
             {trail.icon}
           </motion.div>
@@ -102,7 +102,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
                 <motion.div 
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
-                  className="h-full bg-primary shadow-[0_0_10px_rgba(var(--primary),0.5)]" 
+                  className="h-full bg-primary shadow-[0_0_10px_hsl(var(--primary) /0.5)]" 
                 />
               </div>
             </div>
@@ -115,7 +115,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
                   ? "bg-success/10 text-success border border-success/40 hover:bg-success/10" 
                   : status === "locked" 
                     ? "bg-muted text-muted-foreground cursor-not-allowed" 
-                    : "shadow-[0_10px_20px_rgba(var(--primary),0.2)] hover:shadow-[0_15px_30px_rgba(var(--primary),0.3)] hover:-translate-y-0.5"
+                    : "shadow-[0_10px_20px_hsl(var(--primary) /0.2)] hover:shadow-[0_15px_30px_hsl(var(--primary) /0.3)] hover:-translate-y-0.5"
               }`}
               variant={status === "completed" ? "outline" : "default"}
               onClick={isLocked ? undefined : (enrollment ? onContinue : onEnroll)} 

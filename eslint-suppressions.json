@@ -893,7 +893,7 @@
   },
   "src/components/trails/TrailCard.tsx": {
     "no-restricted-syntax": {
-      "count": 4
+      "count": 3
     }
   },
   "src/components/trails/TrailModuleEditor.tsx": {

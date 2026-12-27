@@ -22,8 +22,7 @@ import { PageShell } from "@/components/navigation";
 import { PageWrapper } from "@/components/PageWrapper";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 export interface TelemetryRow {
   id: string;
@@ -96,7 +95,16 @@ export function exportTelemetryCSV(rows: TelemetryRow[]) {
   URL.revokeObjectURL(url);
 }
 
-export function exportTelemetryPDF(rows: TelemetryRow[]) {
+export async function exportTelemetryPDF(rows: TelemetryRow[]) {
+  // jsPDF + autotable sao ~358 kB. Com import estatico no topo, abrir
+  // /admin/telemetria baixava tudo isso so para ver os graficos, mesmo sem
+  // nunca clicar em exportar. Os outros seis exportadores de PDF do repo ja
+  // carregam sob demanda (ex.: src/lib/bossReportPdf.ts:31).
+  const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
+    import("jspdf"),
+    import("jspdf-autotable"),
+  ]);
+
   const doc = new jsPDF({ orientation: "landscape", format: "a4" });
   doc.setFontSize(16);
   doc.text("Telemetria de queries — Relatório", 14, 15);
@@ -135,6 +143,8 @@ export function exportTelemetryPDF(rows: TelemetryRow[]) {
 }
 
 function AdminTelemetriaContent() {
+  // Apagar telemetria não tem volta: o botão agora abre confirmação.
+  const [limpezaAberta, setLimpezaAberta] = useState(false);
   const [severityFilter, setSeverityFilter] = useState<SeverityFilter>("all");
   const [timeFilter, setTimeFilter] = useState<TimeFilter>("24h");
   const [customStartDate, setCustomStartDate] = useState<Date | undefined>();
@@ -174,6 +184,7 @@ function AdminTelemetriaContent() {
       .from("query_telemetry")
       .delete()
       .lt("created_at", cleanupThreshold);
+    setLimpezaAberta(false);
     if (error) {
       toast.error("Erro ao limpar dados antigos");
     } else {
@@ -238,11 +249,11 @@ function AdminTelemetriaContent() {
                  <Download className="h-3.5 w-3.5 mr-1.5" />
                  CSV
                </Button>
-               <Button variant="outline" size="sm" onClick={() => exportTelemetryPDF(rows)} disabled={rows.length === 0}>
+               <Button variant="outline" size="sm" onClick={() => { void exportTelemetryPDF(rows); }} disabled={rows.length === 0}>
                  <FileText className="h-3.5 w-3.5 mr-1.5" />
                  PDF
                </Button>
-               <Button variant="outline" size="sm" onClick={handleCleanup}>
+               <Button variant="outline" size="sm" onClick={() => setLimpezaAberta(true)}>
                  <Trash2 className="h-3.5 w-3.5 mr-1.5" />
                  Limpar +7d
                </Button>
@@ -330,6 +341,15 @@ function AdminTelemetriaContent() {
            </TabsContent>
            </Tabs>
            </div>
+           <ConfirmDialog
+             open={limpezaAberta}
+             onOpenChange={setLimpezaAberta}
+             title="Apagar a telemetria com mais de 7 dias?"
+             description="São consultas antigas registradas no banco. Elas saem do histórico de desempenho e não voltam."
+             confirmText="Apagar telemetria antiga"
+             variant="danger"
+             onConfirm={() => void handleCleanup()}
+           />
          </PageWrapper>
        </PageShell>
      );

@@ -18,17 +18,17 @@ const cardVariants = cva(
         
         // Interactive variants
         elevated: "shadow-md hover:shadow-lg border-border/80 bg-elevated",
-        interactive: "shadow-md hover:shadow-glow-primary hover:border-primary/40 cursor-pointer border-border active:scale-[0.98]",
+        interactive: "shadow-sm hover:shadow-md hover:border-primary/40 cursor-pointer border-border active:scale-[0.98]",
         
         // Special effects
         glass: "bg-card/70 backdrop-blur-2xl border-white/20 dark:border-white/10 shadow-lg",
         ghost: "border-transparent shadow-none bg-transparent hover:bg-muted/40",
         outline: "border-2 shadow-none hover:border-primary/40 bg-transparent hover:bg-card/40",
-        premium: "bg-gradient-to-br from-card via-card to-primary/10 border-primary/30 shadow-glow-primary",
+        premium: "bg-gradient-to-br from-card via-card to-primary/10 border-primary/30 shadow-md",
         
         // Stats and data
         stat: "shadow-md hover:shadow-lg border-border/50 relative overflow-hidden group",
-        ultra: "bg-card/40 backdrop-blur-[32px] border-white/15 dark:border-white/5 shadow-lg rounded-3xl hover:bg-card/50 hover:border-primary/40 transition-all duration-700 hover:shadow-glow-primary hover:shadow-lg",        shimmer: "shadow-sm border-border hover:border-primary/30 overflow-hidden relative after:absolute after:inset-0 after:-translate-x-full after:animate-shimmer-slide after:bg-gradient-to-r after:from-transparent after:via-white/10 after:to-transparent",        glow: "shadow-sm border-border animate-border-glow",
+        ultra: "bg-card/40 backdrop-blur-[32px] border-white/15 dark:border-white/5 shadow-lg rounded-3xl hover:bg-card/50 hover:border-primary/40 transition-all duration-300 hover:shadow-lg",        shimmer: "shadow-sm border-border hover:border-primary/30 overflow-hidden relative after:absolute after:inset-0 after:-translate-x-full after:animate-shimmer-slide after:bg-gradient-to-r after:from-transparent after:via-white/10 after:to-transparent",        glow: "shadow-sm border-border animate-border-glow",
       },
       size: {
         default: "",

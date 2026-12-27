@@ -402,7 +402,7 @@ export default function TrailDetail() {
                           initial={{ width: 0 }}
                           animate={{ width: `${progressPercent}%` }}
                           transition={{ duration: 1, ease: "easeOut" }}
-                          className="h-full bg-primary rounded-full shadow-[0_0_15px_rgba(var(--primary),0.5)] relative overflow-hidden"
+                          className="h-full bg-primary rounded-full shadow-[0_0_15px_hsl(var(--primary) /0.5)] relative overflow-hidden"
                         >
                           <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.3)_50%,transparent_100%)] animate-shimmer" style={{ backgroundSize: '200% 100%' }} />
                         </motion.div>

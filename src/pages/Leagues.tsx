@@ -14,6 +14,7 @@ import type { LeagueHistory } from "@/services/leaguesService";
   import { PageShell } from "@/components/navigation";
    import { EmptyState } from "@/components/ui/empty-state";
    import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
    import { Progress } from "@/components/ui/progress";
 import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
 import { perksDaDivisao } from "@/lib/ligaPerks";
@@ -60,17 +61,12 @@ const CLASSES_DOS_PERKS = [
                  </div>
                </div>
              ) : error ? (
-               <div className="rounded-3xl border border-destructive/30 bg-destructive/5 p-8">
-                 <h3 className="text-lg font-bold uppercase tracking-wider text-destructive">
-                   Não foi possível carregar as ligas
-                 </h3>
-                 <p className="mt-2 text-sm text-muted-foreground">
-                   {getErrorMessage(error)}
-                 </p>
-                 <Button variant="outline" className="mt-4" onClick={refetch}>
-                   Tentar novamente
-                 </Button>
-               </div>
+               <ErrorState
+                 title="Não foi possível carregar as ligas"
+                 description="Sua posição e o histórico voltam assim que a conexão for restabelecida."
+                 detail={getErrorMessage(error)}
+                 onRetry={() => void refetch()}
+               />
              ) : (
                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                  {/* Main Content: League Card & Leaderboard */}
