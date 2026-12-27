@@ -76,6 +76,6 @@ describe("titulo da aba por rota", () => {
   });
 
   it("rota desconhecida (404) volta ao titulo padrao da marca", () => {
-    expect(tituloDaRota("/tela-que-nao-existe")).toBe("Task Gifts - Gamificacao Corporativa");
+    expect(tituloDaRota("/tela-que-nao-existe")).toBe("Task Gifts - Gamificação Corporativa");
   });
 });

@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
 import { parseJsonBody, validationErrorResponse, z } from "../_shared/validation.ts";
-import { resolveWebhookDispatch } from "../_shared/contracts/webhook-dispatcher.ts";
+import { buildDispatchRequestBody, resolveWebhookDispatch } from "../_shared/contracts/webhook-dispatcher.ts";
 import { withSentry, addBreadcrumb } from "../_shared/sentry.ts";
 import { aplicarLimiteDeTaxa, RATE_LIMITS } from "../_shared/rate-limiter.ts";
 
@@ -46,7 +46,7 @@ serve(withSentry("webhook-ping", async (req, { requestId }) => {
     const contractHeaders = { ...corsHeaders, ...resolved.headers };
     if (!resolved.ok) return validationErrorResponse(resolved.error, contractHeaders);
 
-    const { subscription_id, event_type, payload } = resolved.data;
+    const { subscription_id, event_type } = resolved.data;
     addBreadcrumb("webhook-ping:start", { subscription_id, event_type, requestId });
 
     // 3. Verifica que a assinatura existe e esta ativa.
@@ -74,7 +74,9 @@ serve(withSentry("webhook-ping", async (req, { requestId }) => {
         "Authorization": "Bearer " + serviceKey,
         "x-request-id": requestId,
       },
-      body: JSON.stringify({ subscription_id, event_type, payload }),
+      // Preserva a versao do pedido: reconstruir "{subscription_id, event_type,
+      // payload}" rebaixava todo ping v2 para v1 (sem event.id/occurred_at/metadata).
+      body: JSON.stringify(buildDispatchRequestBody(resolved.data)),
     });
 
     const responseBody = await dispatchResponse.text();

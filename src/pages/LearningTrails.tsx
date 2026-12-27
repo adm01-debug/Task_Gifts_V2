@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
  import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AllSelectItem } from "@/components/ui/all-select-item";
@@ -40,8 +41,8 @@ export default function LearningTrails() {
   const [selectedDepartment, setSelectedDepartment] = useUrlState("dep", "all");
   const [enrollingTrailId, setEnrollingTrailId] = useState<string | null>(null);
 
-  const { data: trails = [], isLoading: trailsLoading } = usePublishedTrails();
-  const { data: enrollments = [], isLoading: enrollmentsLoading } = useUserEnrollments();
+  const { data: trails = [], isLoading: trailsLoading, isError: trailsErro, refetch: refazerTrilhas } = usePublishedTrails();
+  const { data: enrollments = [], isLoading: enrollmentsLoading, isError: matriculasErro, refetch: refazerMatriculas } = useUserEnrollments();
   const { data: departments = [] } = useDepartments();
   const { data: certifications = [] } = useCertifications();
   const { data: prerequisites = [] } = useTrailPrerequisites();
@@ -103,6 +104,16 @@ export default function LearningTrails() {
               {[1, 2, 3].map(i => <Skeleton key={i} className="h-80 rounded-2xl" />)}
             </div>
           </div>
+        ) : trailsErro || matriculasErro ? (
+          <ErrorState
+            compact
+            title="Não foi possível carregar as trilhas"
+            description="Verifique a conexão e tente de novo."
+            onRetry={() => {
+              void refazerTrilhas();
+              void refazerMatriculas();
+            }}
+          />
         ) : (
           <>
             <motion.div

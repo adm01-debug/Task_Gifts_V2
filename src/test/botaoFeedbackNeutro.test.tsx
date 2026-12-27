@@ -44,10 +44,10 @@ describe("Button não promete sucesso no clique (etapa 56)", () => {
   it("asChild (link) tem o mesmo toque do botão normal", () => {
     render(
       <Button asChild>
-        <a href="/dashboard">Ir para o Dashboard</a>
+        <a href="/dashboard">Ir para o início</a>
       </Button>,
     );
-    fireEvent.click(screen.getByRole("link", { name: "Ir para o Dashboard" }));
+    fireEvent.click(screen.getByRole("link", { name: "Ir para o início" }));
     expect(haptico.trigger).toHaveBeenCalledWith("light");
     expect(som.playSound).not.toHaveBeenCalled();
   });
@@ -56,21 +56,21 @@ describe("Button não promete sucesso no clique (etapa 56)", () => {
     const clicar = vi.fn();
     const { rerender } = render(
       <Button asChild onClick={clicar}>
-        <a href="/dashboard">Ir para o Dashboard</a>
+        <a href="/dashboard">Ir para o início</a>
       </Button>,
     );
     // preventDefault no evento evita a navegacao que o jsdom nao implementa.
     const eventoNormal = new MouseEvent("click", { bubbles: true, cancelable: true });
     eventoNormal.preventDefault();
-    screen.getByRole("link", { name: "Ir para o Dashboard" }).dispatchEvent(eventoNormal);
+    screen.getByRole("link", { name: "Ir para o início" }).dispatchEvent(eventoNormal);
     expect(clicar).toHaveBeenCalledTimes(1);
 
     rerender(
       <Button asChild disabled onClick={clicar}>
-        <a href="/dashboard">Ir para o Dashboard</a>
+        <a href="/dashboard">Ir para o início</a>
       </Button>,
     );
-    const desabilitado = screen.getByRole("link", { name: "Ir para o Dashboard" });
+    const desabilitado = screen.getByRole("link", { name: "Ir para o início" });
     expect(desabilitado).toHaveAttribute("aria-disabled", "true");
     const evento = new MouseEvent("click", { bubbles: true, cancelable: true });
     desabilitado.dispatchEvent(evento);

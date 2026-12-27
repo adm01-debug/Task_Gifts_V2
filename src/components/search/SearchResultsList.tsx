@@ -15,6 +15,7 @@ import { getDifficultyColor, type CategoryFilter } from "./SearchFilters";
 import { CloseButton } from "@/components/ui/close-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SUGESTOES_DO_VAZIO } from "./destinosDaBusca";
+import { formatNumber } from "@/lib/format";
 
 interface RecentSearch {
   id: string;
@@ -236,7 +237,7 @@ export function SearchResultsList({
                   <div className="w-8 h-8 rounded-lg bg-warning/10 flex items-center justify-center"><Gift className="w-4 h-4 text-warning-strong" /></div>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate"><HighlightText text={recompensa.name} indices={match?.indices as [number, number][] | undefined} /></p>
-                    <p className="text-xs text-muted-foreground">{recompensa.price_coins} moedas</p>
+                    <p className="text-xs text-muted-foreground">{formatNumber(recompensa.price_coins)} moedas</p>
                   </div>
                   <CornerDownLeft className="w-3.5 h-3.5 text-muted-foreground" />
                 </CommandItem>
@@ -260,7 +261,7 @@ export function SearchResultsList({
                     <p className="font-medium truncate"><HighlightText text={trail.title} indices={titleMatch?.indices as [number, number][] | undefined} /></p>
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
                       {trail.estimated_hours && <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{trail.estimated_hours}h</span>}
-                      {trail.xp_reward && <span className="flex items-center gap-1 text-primary"><Zap className="w-3 h-3" />{trail.xp_reward} XP</span>}
+                      {trail.xp_reward && <span className="flex items-center gap-1 text-primary"><Zap className="w-3 h-3" />{formatNumber(trail.xp_reward)} XP</span>}
                     </div>
                   </div>
                   <BookOpen className="w-4 h-4 text-muted-foreground" />
@@ -285,7 +286,7 @@ export function SearchResultsList({
                     <p className="font-medium truncate"><HighlightText text={quest.title} indices={titleMatch?.indices as [number, number][] | undefined} /></p>
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
                       <Badge variant="secondary" className={cn("text-caption px-1.5 py-0", getDifficultyColor(quest.difficulty))}>{quest.difficulty}</Badge>
-                      <span className="flex items-center gap-1 text-primary"><Zap className="w-3 h-3" />{quest.xp_reward} XP</span>
+                      <span className="flex items-center gap-1 text-primary"><Zap className="w-3 h-3" />{formatNumber(quest.xp_reward)} XP</span>
                     </div>
                   </div>
                   <Target className="w-4 h-4 text-muted-foreground" />
@@ -312,7 +313,7 @@ export function SearchResultsList({
                   <p className="font-medium truncate"><HighlightText text={profile.display_name || profile.email || "Usuário"} indices={nameMatch?.indices as [number, number][] | undefined} /></p>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1"><Award className="w-3 h-3" />Nível {profile.level}</span>
-                    <span className="flex items-center gap-1 text-primary"><Zap className="w-3 h-3" />{profile.xp} XP</span>
+                    <span className="flex items-center gap-1 text-primary"><Zap className="w-3 h-3" />{formatNumber(profile.xp)} XP</span>
                   </div>
                 </div>
                 <User className="w-4 h-4 text-muted-foreground" />

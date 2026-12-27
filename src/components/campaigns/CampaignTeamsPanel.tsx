@@ -41,10 +41,12 @@ export interface CampaignTeamsPanelProps {
   currentUserId?: string | null;
 }
 
+// Mesmos pares de token do podio do dashboard: o 2o lugar usava slate-200/400
+// (cor crua, ilegivel no tema escuro) e o 3o terminava em ouro, igual ao 1o.
 const PODIUM = [
-  "bg-gradient-to-br from-medal-ouro to-warning/10 text-warning-strong ring-2 ring-medal-ouro/50",
-  "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900 ring-2 ring-slate-300/50",
-  "bg-gradient-to-br from-medal-bronze to-medal-ouro-forte text-medal-bronze-texto ring-2 ring-warning/40",
+  "bg-gradient-to-br from-gold to-medal-ouro-forte text-gold-foreground ring-2 ring-gold/50",
+  "bg-gradient-to-br from-silver to-silver/70 text-silver-foreground ring-2 ring-silver/50",
+  "bg-gradient-to-br from-medal-bronze to-medal-bronze-forte text-medal-bronze-texto ring-2 ring-medal-bronze/50",
 ];
 
 /** Ranking coletivo por equipe, com gestão de membros e rateio `team_split`. */
@@ -287,7 +289,7 @@ export function CampaignTeamsPanel({
                   )}
                 >
                   <div className="flex items-center justify-between gap-3 flex-wrap">
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
                       <div
                         className={cn(
                           "w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 shadow-sm",
@@ -297,7 +299,7 @@ export function CampaignTeamsPanel({
                         {idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : team.rank_position ?? idx + 1}
                       </div>
                       <div className="min-w-0">
-                        <div className="font-semibold truncate flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2 font-semibold break-words">
                           {team.name}
                           {isMine && <Badge variant="secondary" className="text-caption">Sua equipe</Badge>}
                           {team.awarded_at && (
@@ -313,9 +315,9 @@ export function CampaignTeamsPanel({
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="ml-auto flex items-center gap-3">
                       <div className="text-right">
-                        <div className={cn("text-xl font-bold", hit ? "text-success" : "text-primary")}>
+                        <div className={cn("text-xl font-bold tabular-nums", hit ? "text-success" : "text-primary")}>
                           {team.progress_percent}%
                         </div>
                       </div>
@@ -358,7 +360,7 @@ export function CampaignTeamsPanel({
                             <button
                               type="button"
                               aria-label={`Remover ${m.profile?.display_name ?? "membro"} da equipe`}
-                              className="text-muted-foreground hover:text-destructive transition-colors"
+                              className="inline-flex min-h-6 min-w-6 items-center justify-center text-muted-foreground hover:text-destructive transition-colors"
                               onClick={() =>
                                 removeMember(m.user_id, {
                                   onSuccess: () => {

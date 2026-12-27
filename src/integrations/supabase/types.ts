@@ -11715,6 +11715,19 @@ export type Database = {
           week_start: string
         }[]
       }
+      get_weekly_goals: {
+        Args: Record<string, never>
+        Returns: {
+          id: string
+          title: string
+          description: string
+          target: number
+          current: number
+          unit: string
+          category: string
+          xp_reward: number
+        }[]
+      }
       add_coins: {
         Args: { p_kind: string; p_source_id: string; p_user_id: string }
         Returns: {

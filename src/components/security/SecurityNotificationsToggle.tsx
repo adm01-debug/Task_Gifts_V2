@@ -131,13 +131,14 @@ export function SecurityNotificationsToggle() {
                 <div className="flex items-center gap-3">
                   <AlertTriangle className="h-4 w-4 text-destructive" />
                   <div>
-                    <p className="text-sm font-medium">Alertas de segurança</p>
+                    <p id="pref-0" className="text-sm font-medium">Alertas de segurança</p>
                     <p className="text-xs text-muted-foreground">
                       Ataques, violações e atividades suspeitas
                     </p>
                   </div>
                 </div>
                 <Switch
+                  aria-labelledby="pref-0"
                   checked={notificationTypes.securityAlerts}
                   onCheckedChange={(checked) => updatePreference('securityAlerts', checked)}
                 />
@@ -148,13 +149,14 @@ export function SecurityNotificationsToggle() {
                 <div className="flex items-center gap-3">
                   <Info className="h-4 w-4 text-blue-500" />
                   <div>
-                    <p className="text-sm font-medium">Novos dispositivos</p>
+                    <p id="pref-1" className="text-sm font-medium">Novos dispositivos</p>
                     <p className="text-xs text-muted-foreground">
                       Logins de dispositivos desconhecidos
                     </p>
                   </div>
                 </div>
                 <Switch
+                  aria-labelledby="pref-1"
                   checked={notificationTypes.newDevices}
                   onCheckedChange={(checked) => updatePreference('newDevices', checked)}
                 />
@@ -165,13 +167,14 @@ export function SecurityNotificationsToggle() {
                 <div className="flex items-center gap-3">
                   <AlertTriangle className="h-4 w-4 text-warning-strong" />
                   <div>
-                    <p className="text-sm font-medium">IPs bloqueados</p>
+                    <p id="pref-2" className="text-sm font-medium">IPs bloqueados</p>
                     <p className="text-xs text-muted-foreground">
                       Quando um IP é bloqueado automaticamente
                     </p>
                   </div>
                 </div>
                 <Switch
+                  aria-labelledby="pref-2"
                   checked={notificationTypes.blockedIPs}
                   onCheckedChange={(checked) => updatePreference('blockedIPs', checked)}
                 />
@@ -182,13 +185,14 @@ export function SecurityNotificationsToggle() {
                 <div className="flex items-center gap-3">
                   <AlertTriangle className="h-4 w-4 text-warning-strong" />
                   <div>
-                    <p className="text-sm font-medium">Tentativas de login falhas</p>
+                    <p id="pref-3" className="text-sm font-medium">Tentativas de login falhas</p>
                     <p className="text-xs text-muted-foreground">
                       Tentativas suspeitas de acesso
                     </p>
                   </div>
                 </div>
                 <Switch
+                  aria-labelledby="pref-3"
                   checked={notificationTypes.failedLogins}
                   onCheckedChange={(checked) => updatePreference('failedLogins', checked)}
                 />

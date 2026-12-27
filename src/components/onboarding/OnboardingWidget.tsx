@@ -46,7 +46,7 @@ export function OnboardingWidget() {
                   <Sparkles className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg tracking-tight">Progresso de recruta</h3>
+                  <h3 className="font-bold text-lg tracking-tight">Primeiros passos</h3>
                   <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                     {completedCount} DE {totalSteps} OBJETIVOS COMPLETOS
                   </p>

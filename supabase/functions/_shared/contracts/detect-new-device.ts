@@ -7,7 +7,10 @@ import { defineContract, texto, uuid, z } from "./common.ts";
 export const DetectNewDeviceRequestSchema = z.object({
   userId: uuid.optional(),
   fingerprint: texto(256),
-  userAgent: z.string().max(1024),
+  // O handler ja documenta userAgent como obrigatorio (index.ts:27) e grava a
+  // coluna `user_agent` com ele (index.ts:46,66). `z.string().max(1024)` cru
+  // aceitava "" e registrava o dispositivo com user agent em branco.
+  userAgent: texto(1024),
   browser: z.string().max(128).optional(),
   os: z.string().max(128).optional(),
   deviceType: z.enum(["desktop", "mobile", "tablet"]).optional(),

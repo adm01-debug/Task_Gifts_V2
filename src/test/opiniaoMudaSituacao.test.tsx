@@ -11,6 +11,9 @@ vi.mock("@/hooks/useOpinions", () => ({
   useGenerateOpinionActionPlan: () => ({ mutate: vi.fn(), isPending: false }),
   useOpinionResponses: () => ({ data: [] }),
   useSetOpinionStatus: () => ({ mutate: mudarSituacao, isPending: false }),
+  useOpinionTags: () => ({ data: [], isLoading: false, isError: false, refetch: vi.fn() }),
+  useAddOpinionTag: () => ({ mutate: vi.fn(), isPending: false }),
+  useRemoveOpinionTag: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 
 import { OpinionTreatmentDialog } from "@/components/engagement/opinions/OpinionTreatmentDialog";

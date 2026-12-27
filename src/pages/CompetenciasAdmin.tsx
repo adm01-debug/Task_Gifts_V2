@@ -135,24 +135,24 @@ export default function CompetenciasAdmin() {
   return (
     <>
       <SEOHead
-        title="Competencias"
-        description="Cadastro das competencias usadas no PDI, no radar de competencias e nos cargos."
+        title="Competências"
+        description="Cadastro das competências usadas no PDI, no radar de competências e nos cargos."
       />
       <PageShell
-        title="Competencias"
-        subtitle="Estas competencias alimentam o PDI, o radar do colaborador e os requisitos por cargo."
+        title="Competências"
+        subtitle="Estas competências alimentam o PDI, o radar do colaborador e os requisitos por cargo."
         icon={<Target className="h-5 w-5" />}
         backFallback="/pdi"
       >
         <div className="flex items-center justify-between gap-3">
           <p className="text-caption text-muted-foreground">
             {competencias.length === 0
-              ? "Nenhuma competencia cadastrada"
-              : `${competencias.length} competencia(s) · ${competencias.filter((c) => c.is_active).length} ativa(s)`}
+              ? "Nenhuma competência cadastrada"
+              : `${competencias.length} competência(s) · ${competencias.filter((c) => c.is_active).length} ativa(s)`}
           </p>
           <Button onClick={abrirCriacao} size="sm">
             <Plus className="mr-2 h-4 w-4" />
-            Nova competencia
+            Nova competência
           </Button>
         </div>
 
@@ -160,7 +160,7 @@ export default function CompetenciasAdmin() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <CardTitle className="text-body">
-                {editandoId ? "Editar competencia" : "Nova competencia"}
+                {editandoId ? "Editar competência" : "Nova competência"}
               </CardTitle>
               <Button variant="ghost" size="icon" onClick={fecharFormulario} aria-label="Fechar formulario">
                 <X className="h-4 w-4" />
@@ -189,12 +189,12 @@ export default function CompetenciasAdmin() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="competencia-descricao">Descricao</Label>
+                <Label htmlFor="competencia-descricao">Descrição</Label>
                 <Textarea
                   id="competencia-descricao"
                   value={formulario.description}
                   rows={2}
-                  placeholder="O que se espera de quem domina esta competencia"
+                  placeholder="O que se espera de quem domina esta competência"
                   onChange={(e) => setFormulario({ ...formulario, description: e.target.value })}
                 />
               </div>
@@ -236,7 +236,7 @@ export default function CompetenciasAdmin() {
                 </Button>
                 <Button onClick={salvar} disabled={salvando || !formulario.name.trim()}>
                   {salvando && <Spinner className="mr-2 h-4 w-4" />}
-                  {editandoId ? "Salvar alteracoes" : "Criar competencia"}
+                  {editandoId ? "Salvar alterações" : "Criar competência"}
                 </Button>
               </div>
             </CardContent>
@@ -250,9 +250,9 @@ export default function CompetenciasAdmin() {
         ) : competencias.length === 0 ? (
           <EmptyState
             icon={Target}
-            title="Nenhuma competencia cadastrada"
-            description="Sem competencias o PDI nao consegue ligar uma acao a uma competencia e o radar fica vazio. Crie a primeira."
-            action={{ label: "Nova competencia", onClick: abrirCriacao }}
+            title="Nenhuma competência cadastrada"
+            description="Sem competências o PDI não consegue ligar uma ação a uma competência e o radar fica vazio. Crie a primeira."
+            action={{ label: "Nova competência", onClick: abrirCriacao }}
           />
         ) : (
           <div className="space-y-6">
@@ -284,7 +284,7 @@ export default function CompetenciasAdmin() {
                             variant="ghost"
                             size="icon"
                             onClick={() => alternarAtiva(competencia)}
-                            aria-label={competencia.is_active ? "Desativar competencia" : "Ativar competencia"}
+                            aria-label={competencia.is_active ? "Desativar competência" : "Ativar competência"}
                             title={competencia.is_active ? "Desativar" : "Ativar"}
                           >
                             <Power className={competencia.is_active ? "h-4 w-4 text-success" : "h-4 w-4"} />
@@ -293,7 +293,7 @@ export default function CompetenciasAdmin() {
                             variant="ghost"
                             size="icon"
                             onClick={() => abrirEdicao(competencia)}
-                            aria-label="Editar competencia"
+                            aria-label="Editar competência"
                             title="Editar"
                           >
                             <Pencil className="h-4 w-4" />
@@ -302,7 +302,7 @@ export default function CompetenciasAdmin() {
                             variant="ghost"
                             size="icon"
                             onClick={() => setParaExcluir(competencia)}
-                            aria-label="Excluir competencia"
+                            aria-label="Excluir competência"
                             title="Excluir"
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />
@@ -322,10 +322,10 @@ export default function CompetenciasAdmin() {
           onOpenChange={(aberto) => {
             if (!aberto) setParaExcluir(null);
           }}
-          title="Excluir competencia"
+          title="Excluir competência"
           description={
             paraExcluir
-              ? `A competencia "${paraExcluir.name}" deixa de aparecer no PDI, no radar e nos cargos. Acoes e cargos que ja apontam para ela podem ficar sem referencias. Se quiser apenas esconder, desative.`
+              ? `A competência "${paraExcluir.name}" deixa de aparecer no PDI, no radar e nos cargos. Ações e cargos que ja apontam para ela podem ficar sem referencias. Se quiser apenas esconder, desative.`
               : ""
           }
           confirmText="Excluir"

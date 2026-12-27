@@ -17,7 +17,7 @@ interface PageSEOConfig {
  */
 const routeSEOConfig: Record<string, PageSEOConfig> = {
   '/': {
-    title: 'Dashboard',
+    title: 'Início',
     description: 'Acompanhe seu progresso, conquistas e ranking na plataforma de gamificação corporativa.',
     keywords: ['dashboard', 'progresso', 'gamificação', 'XP', 'nível'],
   },

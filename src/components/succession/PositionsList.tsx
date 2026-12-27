@@ -28,11 +28,17 @@ export function PositionsList({ positions, onViewPlan, getRiskColor, getRiskIcon
     <ScrollArea className="h-[400px]">
       <div className="space-y-3">
         {positions.map((position) => (
-          <Card
-            key={position.id}
-            className="hover:shadow-md transition-shadow cursor-pointer"
-            onClick={() => onViewPlan(position)}
-          >
+          // O Card e so a moldura (uma `div` pura, sem role/tabIndex/onKeyDown):
+          // com o onClick nele, abrir o plano de sucessao so funcionava com
+          // mouse e nao havia nada focavel dentro do cartao. O botao de verdade
+          // fica por dentro e cobre o cartao inteiro. WCAG 2.1.1 e 4.1.2.
+          <Card key={position.id} className="hover:shadow-md transition-shadow">
+            <button
+              type="button"
+              onClick={() => onViewPlan(position)}
+              aria-label={`Ver plano de sucessao de ${position.title}`}
+              className="w-full text-left cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
@@ -57,10 +63,11 @@ export function PositionsList({ positions, onViewPlan, getRiskColor, getRiskIcon
                        position.riskLevel === "covered" ? "Coberto" : "Médio"}
                     </Badge>
                   </div>
-                  <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                  <ChevronRight aria-hidden="true" className="h-5 w-5 text-muted-foreground" />
                 </div>
               </div>
             </CardContent>
+            </button>
           </Card>
         ))}
       </div>

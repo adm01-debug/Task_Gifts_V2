@@ -5,6 +5,7 @@ import { Sparkles, Trophy, Gamepad2, X, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { MagicCardQuiz, QuizQuestion } from "@/components/quiz/MagicCardQuiz";
 import { MillionaireQuiz, MillionaireQuestion } from "@/components/quiz/MillionaireQuiz";
 import { QuizDailyRanking } from "@/components/quiz/QuizDailyRanking";
@@ -75,8 +76,8 @@ export default function DailyQuiz() {
   };
 
   // Fetch questions from database
-  const { data: magicDbQuestions, isLoading: loadingMagic } = useQuizPlaySet('magic_cards', 10);
-  const { data: millionaireDbQuestions, isLoading: loadingMillionaire } = useQuizPlaySet('millionaire', 15);
+  const { data: magicDbQuestions, isLoading: loadingMagic, isError: erroMagic, refetch: refetchMagic } = useQuizPlaySet('magic_cards', 10);
+  const { data: millionaireDbQuestions, isLoading: loadingMillionaire, isError: erroMillionaire, refetch: refetchMillionaire } = useQuizPlaySet('millionaire', 15);
 
   // Transform and shuffle questions
   const magicQuestions = useMemo(() => {
@@ -118,6 +119,8 @@ export default function DailyQuiz() {
   };
 
   const isLoading = loadingMagic || loadingMillionaire;
+  const isError = erroMagic || erroMillionaire;
+  const refetch = () => Promise.all([refetchMagic(), refetchMillionaire()]);
   const hasMagicQuestions = magicQuestions.length >= 3;
   const hasMillionaireQuestions = millionaireQuestions.length >= 5;
 
@@ -170,6 +173,13 @@ export default function DailyQuiz() {
               ))}
             </Card>
           </div>
+        ) : isError ? (
+          <ErrorState
+            compact
+            title="Não foi possível carregar as perguntas do quiz"
+            description="Verifique a conexão e tente de novo."
+            onRetry={() => void refetch()}
+          />
         ) : !activeQuiz ? (
           /* Quiz Selection + Ranking */
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -211,11 +221,11 @@ export default function DailyQuiz() {
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-primary" />
-                      Animações de flip interativas
+                      Cartas que viram
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-primary" />
-                      Sistema de streak para bônus
+                      Sequência de acertos vale bônus
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-primary" />
@@ -228,7 +238,7 @@ export default function DailyQuiz() {
                       disabled={!hasMagicQuestions}
                     >
                       <Sparkles className="w-4 h-4" />
-                      {hasMagicQuestions ? 'Jogar Cartas mágicas' : 'Cadastre perguntas'}
+                      {hasMagicQuestions ? 'Jogar Cartas mágicas' : 'Indisponível hoje'}
                     </Button>
                   </div>
                 </CardContent>
@@ -275,7 +285,7 @@ export default function DailyQuiz() {
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-warning" />
-                      Timer e checkpoints de segurança
+                      Tempo por pergunta e pontos de segurança
                     </li>
                   </ul>
                   <div className="mt-6">
@@ -285,7 +295,7 @@ export default function DailyQuiz() {
                       disabled={!hasMillionaireQuestions}
                     >
                       <Trophy className="w-4 h-4" />
-                      {hasMillionaireQuestions ? 'Jogar Show do milhão' : 'Cadastre perguntas'}
+                      {hasMillionaireQuestions ? 'Jogar Show do milhão' : 'Indisponível hoje'}
                     </Button>
                   </div>
                 </CardContent>

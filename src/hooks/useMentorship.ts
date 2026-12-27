@@ -9,6 +9,7 @@ import {
   type MentorshipRole,
 } from "@/services/mentorshipService";
 import { useAuth } from "./useAuth";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export const mentorshipKeys = {
   all: ["mentorship"] as const,
@@ -121,7 +122,7 @@ export function useMarkMentorshipPart() {
       }
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Não foi possível concluir a missão");
+      showErrorToast(error, "concluir a missão");
     },
   });
 }
@@ -137,7 +138,7 @@ export function useCreateMentorshipRequest() {
       toast.success("Solicitação enviada!");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Não foi possível enviar a solicitação");
+      showErrorToast(error, "enviar a solicitação");
     },
   });
 }
@@ -159,7 +160,7 @@ export function useRespondMentorshipRequest() {
       }
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Não foi possível responder a solicitação");
+      showErrorToast(error, "responder a solicitação");
     },
   });
 }
@@ -176,7 +177,7 @@ export function useCloseMentorshipPair() {
       toast.success(outcome === "completed" ? "Mentoria concluída!" : "Mentoria encerrada.");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Não foi possível encerrar a mentoria");
+      showErrorToast(error, "encerrar a mentoria");
     },
   });
 }
@@ -192,7 +193,7 @@ export function useCreateMentorshipMission() {
       toast.success("Missão criada!");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Não foi possível criar a missão");
+      showErrorToast(error, "criar a missão");
     },
   });
 }
@@ -209,7 +210,7 @@ export function useSetMentorshipMissionActive() {
       toast.success(isActive ? "Missão ativada." : "Missão desativada.");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Não foi possível atualizar a missão");
+      showErrorToast(error, "atualizar a missão");
     },
   });
 }
@@ -225,7 +226,7 @@ export function useSeedMentorshipMissions() {
       toast.success("Missões iniciais criadas!");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Não foi possível criar as missões iniciais");
+      showErrorToast(error, "criar as missões iniciais");
     },
   });
 }

@@ -211,7 +211,7 @@ describe("buildResultRows", () => {
     expect(res.errorRows).toBe(4);
     expect(res.rows[1].errorReason).toMatch(/duplicada/i);
     expect(res.rows[2].errorReason).toMatch(/ausente/i);
-    expect(res.rows[3].errorReason).toMatch(/nao reconhecido/i);
+    expect(res.rows[3].errorReason).toMatch(/não reconhecido/i);
     expect(res.rows[4].errorReason).toMatch(/zerado/i);
     expect(res.totalAmount).toBeCloseTo(900, 6);
   });

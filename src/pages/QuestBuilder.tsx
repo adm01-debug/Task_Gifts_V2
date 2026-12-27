@@ -966,9 +966,9 @@ export default function QuestBuilder() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Voce tem alteracoes nao salvas</AlertDialogTitle>
+            <AlertDialogTitle>Você tem alterações não salvas</AlertDialogTitle>
             <AlertDialogDescription>
-              Se sair agora, o que voce preencheu nesta quest sera perdido.
+              Se sair agora, o que você preencheu nesta quest será perdido.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

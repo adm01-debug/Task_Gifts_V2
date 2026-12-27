@@ -189,7 +189,7 @@ export const AttendanceModule = () => {
                   )}
                 >
                   <LogIn className="h-4 w-4" />
-                  {checkInMutation.isPending ? 'Registrando...' : 'Check-in'}
+                  {checkInMutation.isPending ? 'Registrando...' : 'Registrar entrada'}
                 </Button>
               </motion.div>
             ) : !hasCheckedOut ? (
@@ -202,7 +202,7 @@ export const AttendanceModule = () => {
                   className="gap-2 min-w-[160px]"
                 >
                   <LogOut className="h-4 w-4" />
-                  {checkOutMutation.isPending ? 'Registrando...' : 'Check-out'}
+                  {checkOutMutation.isPending ? 'Registrando...' : 'Registrar saída'}
                 </Button>
               </motion.div>
             ) : null}
@@ -246,7 +246,7 @@ export const AttendanceModule = () => {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Flame className="h-5 w-5 text-warning-strong" />
-            Streak de pontualidade
+            Sequência de pontualidade
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -273,7 +273,7 @@ export const AttendanceModule = () => {
                 <Zap className="h-4 w-4 text-warning-strong" />
                 <span className="font-medium">+{settings?.xp_punctual_checkin || 15} XP</span>
               </div>
-              <p className="text-xs text-muted-foreground">por check-in pontual</p>
+              <p className="text-xs text-muted-foreground">por entrada pontual</p>
             </div>
           </div>
 
@@ -363,7 +363,7 @@ export const AttendanceModule = () => {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Trophy className="h-5 w-5 text-warning-strong" />
-            Top streaks
+            Maiores sequências
           </CardTitle>
         </CardHeader>
         <CardContent>

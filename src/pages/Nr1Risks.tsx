@@ -18,9 +18,11 @@ import { useDepartments } from "@/hooks/useDepartments";
 import { useGenerateNr1ActionPlan, useNr1RiskMatrix, useNr1Summary } from "@/hooks/useNr1Risk";
 import { Nr1RiskMatrix } from "@/components/engagement/nr1/Nr1RiskMatrix";
 import { AnonymityGuardNotice } from "@/components/engagement/diagnostics/AnonymityGuardNotice";
+import { ErrorState } from "@/components/ui/error-state";
 import { exportNr1Csv, exportNr1Pdf } from "@/lib/nr1Export";
 import { logger } from "@/services/loggingService";
 import { toast } from "sonner";
+import { formatNumber } from "@/lib/format";
 
 const PERIODS = [
   { value: "90", label: "Últimos 90 dias" },
@@ -49,6 +51,8 @@ export default function Nr1Risks() {
   const summary = useNr1Summary(filters);
   const rows = matrix.data ?? [];
   const isLoading = matrix.isLoading || summary.isLoading;
+  const falhou = matrix.isError || summary.isError;
+  const recarregar = () => Promise.all([matrix.refetch(), summary.refetch()]);
   const generatePlan = useGenerateNr1ActionPlan();
 
   const handleTreatRisk = (row: { category_key: string }) => {
@@ -122,7 +126,16 @@ export default function Nr1Risks() {
         </div>
       )}
 
-      {!isLoading && rows.length === 0 && (
+      {!isLoading && falhou && (
+        <ErrorState
+          compact
+          title="Não foi possível carregar o inventário de riscos"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void recarregar()}
+        />
+      )}
+
+      {!isLoading && !falhou && rows.length === 0 && (
         <AnonymityGuardNotice context="Ainda não há respostas suficientes para inventariar os riscos psicossociais deste recorte." />
       )}
 
@@ -179,7 +192,7 @@ export default function Nr1Risks() {
       title="Riscos psicossociais (NR-1)"
       subtitle="Inventário de riscos derivado da pesquisa contínua, com grau calculado por probabilidade x severidade conforme NR-1 e ISO 45003."
       icon={<ShieldAlert className="h-6 w-6" />}
-      hideHeader
+      hideHeader={isMobile}
     >
       {isMobile ? (
         <MobilePageLayout
@@ -220,7 +233,7 @@ function SummaryCard({ label, value, decimals = 0, emphasis = false }: SummaryCa
               : "text-3xl font-bold tabular-nums"
           }
         >
-          {value.toFixed(decimals)}
+          {formatNumber(value, decimals)}
         </p>
       </CardContent>
     </Card>

@@ -32,11 +32,23 @@ const VERSAO_DO_APP =
 
 // Dependencias transitivas: sem elas, o chunk da lib ficaria incompleto e o
 // restante cairia em "vendor" (carregado em toda rota).
-const PACOTES_CHARTS = new Set([
-  "recharts", "victory-vendor", "react-smooth", "recharts-scale", "decimal.js-light",
-  "@reduxjs/toolkit", "react-redux", "reselect", "immer",
-]);
-const PACOTES_PDF = new Set(["jspdf", "jspdf-autotable", "html2canvas", "canvg", "fflate", "fast-png", "dompurify"]);
+//
+// NAO existe mais grupo para recharts nem para jspdf. Agrupar a mao uma lib
+// pesada criava uma aresta ESTATICA do entry para o chunk inteiro: o rolldown
+// coloca modulos compartilhados (entre eles o helper `__vitePreload`, exigido
+// por todo import dinamico) dentro de um dos chunks manuais, e o index.html
+// nascia com `<link rel="modulepreload">` para charts (508 kB) e pdf (811 kB).
+// Todo colaborador baixava a biblioteca de grafico e a de PDF na PRIMEIRA tela,
+// mesmo sem nunca abrir area admin. Medido no build deste repo:
+//   com os dois grupos:  3.245.952 B precarregados | 7.407.432 B no dist/assets
+//   sem os dois grupos:  2.332.968 B precarregados | 7.411.899 B no dist/assets
+// -912.984 B na primeira tela (-28%; ~386 kB a menos comprimidos, medidos em
+// producao: charts 138.338 B + pdf 248.097 B) por +4.467 B no total do
+// dist/assets (+0,06%). Sem os grupos, as duas libs
+// so entram no chunk da rota que as importa de fato (todo import de jspdf fora
+// da AdminTelemetria ja e dinamico). O motivo original do agrupamento — evitar
+// o "vendor" catch-all unico — nao se aplica mais desde que o catch-all passou
+// a ser `vendor-<pacote>` (Anexo A19, logo abaixo).
 const PACOTES_EXCEL = new Set(["exceljs", "jszip", "fast-csv", "archiver", "unzipper", "saxes", "tmp"]);
 const PACOTES_REACT = new Set(["react", "react-dom", "scheduler"]);
 
@@ -230,8 +242,6 @@ export default defineConfig((): UserConfig => ({
           const pasta = id.match(/[\\/]node_modules[\\/]([^\\/]+)[\\/]/);
           if (!pasta) return undefined;
           const pkg = pasta[1];
-          if (PACOTES_CHARTS.has(pkg)) return "charts";
-          if (PACOTES_PDF.has(pkg)) return "pdf";
           if (PACOTES_EXCEL.has(pkg)) return "excel";
           if (PACOTES_REACT.has(pkg)) return "react";
           if (pkg === "framer-motion") return "animation";

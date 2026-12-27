@@ -20,6 +20,7 @@ import { useAutoChallenges } from "@/hooks/useAutoChallenges";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
+import { aoPressionarTecla } from "@/lib/teclado";
 
 const DIFFICULTY_VARIANTS = {
   easy: { variant: "success", Icon: CheckCircle2 },
@@ -142,7 +143,11 @@ export function AutoChallengesWidget() {
                     "hover:border-primary/30 transition-all cursor-pointer",
                     isExpanded && "border-primary/50 bg-primary/5"
                   )}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isExpanded}
                   onClick={() => setExpandedChallenge(isExpanded ? null : challenge.id)}
+                  onKeyDown={aoPressionarTecla(() => setExpandedChallenge(isExpanded ? null : challenge.id))}
                 >
                   <div className="flex items-center gap-3">
                     <motion.span

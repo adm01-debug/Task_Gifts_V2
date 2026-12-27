@@ -29,6 +29,7 @@ import {
   useEngagementPillarScores,
 } from "@/hooks/useEngagementDiagnostics";
 import { AnonymityGuardNotice } from "@/components/engagement/diagnostics/AnonymityGuardNotice";
+import { ErrorState } from "@/components/ui/error-state";
 import { AutoInsights } from "@/components/engagement/diagnostics/AutoInsights";
 import { BenchmarkComparison } from "@/components/engagement/diagnostics/BenchmarkComparison";
 import {
@@ -42,6 +43,7 @@ import { FactorRanking } from "@/components/engagement/diagnostics/FactorRanking
 import { NpsCards } from "@/components/engagement/diagnostics/NpsCards";
 import { NpsHistoryChart } from "@/components/engagement/diagnostics/NpsHistoryChart";
 import { PillarHeatmap } from "@/components/engagement/diagnostics/PillarHeatmap";
+import { formatNumber } from "@/lib/format";
 
 const PERIODS = [
   { value: "30", label: "Últimos 30 dias" },
@@ -140,6 +142,8 @@ export default function ClimateDiagnostics() {
   }, [nps.data, npsHistory.data]);
 
   const isLoading = overview.isLoading || pillars.isLoading;
+  const falhou = overview.isError || pillars.isError;
+  const recarregar = () => Promise.all([overview.refetch(), pillars.refetch()]);
   const hasData = !!overview.data && (pillars.data ?? []).length > 0;
 
   const summary = overview.data;
@@ -148,7 +152,7 @@ export default function ClimateDiagnostics() {
       ? `${summary.overall_favorability.toFixed(0)}%`
       : "—"
     : summary?.overall_score !== null && summary?.overall_score !== undefined
-      ? summary.overall_score.toFixed(1)
+      ? formatNumber(summary.overall_score, 1)
       : "—";
 
   const content = (
@@ -203,7 +207,16 @@ export default function ClimateDiagnostics() {
         </div>
       )}
 
-      {!isLoading && !hasData && (
+      {!isLoading && falhou && (
+        <ErrorState
+          compact
+          title="Não foi possível carregar o diagnóstico de clima"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void recarregar()}
+        />
+      )}
+
+      {!isLoading && !falhou && !hasData && (
         <AnonymityGuardNotice context="Ainda não há respostas suficientes neste recorte." />
       )}
 
@@ -327,7 +340,7 @@ export default function ClimateDiagnostics() {
       title="Diagnóstico de clima"
       subtitle="Resultados agregados e anônimos da pesquisa contínua de engajamento."
       icon={<Gauge className="h-6 w-6" />}
-      hideHeader
+      hideHeader={isMobile}
       largura="larga"
     >
       {isMobile ? (

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { useEffect, useState } from "react";
 import { profilesService } from "@/services/profilesService";
 import { profileUpdateSchema } from "@/lib/validations";
@@ -86,6 +87,7 @@ interface ProfileData {
 }
 
 const Profile = () => {
+  const isMobile = useIsMobile();
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   // `/profile?user=<id>` e o perfil de outra pessoa, aberto pela busca global.
@@ -153,7 +155,7 @@ const Profile = () => {
   // dentro do PageShell, para o titulo aparecer no primeiro quadro.
   if (loading || loadingProfile) {
     return (
-      <PageShell title="Perfil" hideHeader>
+      <PageShell title="Perfil" hideHeader={isMobile}>
         <div className="container max-w-4xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6">
           <SkeletonProfileHeader />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -172,7 +174,7 @@ const Profile = () => {
   // botao de tentar de novo em vez de zeros fabricados.
   if (erroPerfil && !profile) {
     return (
-      <PageShell title="Perfil" hideHeader>
+      <PageShell title="Perfil" hideHeader={isMobile}>
         <div className="container max-w-4xl mx-auto px-4 md:px-6 py-4 md:py-8">
           <ErrorState
             variant="error"
@@ -189,14 +191,14 @@ const Profile = () => {
 
   const stats = [
     { icon: Zap, label: "XP total", value: formatNumber(profile?.xp) || "0", color: "success" },
-    { icon: Flame, label: "Streak atual", value: `${profile?.streak || 0} dias`, color: "primary" },
-    { icon: Star, label: "Coins", value: formatNumber(profile?.coins) || "0", color: "warning" },
-    { icon: Target, label: "Quests", value: formatNumber(profile?.quests_completed) || "0", color: "secondary" },
+    { icon: Flame, label: "Sequência atual", value: `${profile?.streak || 0} dias`, color: "primary" },
+    { icon: Star, label: "Moedas", value: formatNumber(profile?.coins) || "0", color: "warning" },
+    { icon: Target, label: "Missões", value: formatNumber(profile?.quests_completed) || "0", color: "secondary" },
   ];
 
    if (perfilVisitado) {
      return (
-       <PageShell title="Perfil" hideHeader>
+       <PageShell title="Perfil" hideHeader={isMobile}>
          <MobilePageLayout title="Perfil" icon={User}>
            <BreadcrumbLabelPerfilVisitado />
            <div className="container max-w-4xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6 relative z-10">
@@ -209,7 +211,7 @@ const Profile = () => {
    }
 
    return (
-     <PageShell title="Perfil" hideHeader>
+     <PageShell title="Perfil" hideHeader={isMobile}>
        <MobilePageLayout
          title="Meu perfil"
          icon={User}
@@ -272,7 +274,7 @@ const Profile = () => {
               </div>
               <div className="text-center">
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-streak/20 to-streak/5 border border-streak/30 flex flex-col items-center justify-center glow-primary"><Flame className="w-6 h-6 text-streak streak-fire mb-1" /><span className="text-lg font-bold text-streak">{profile?.best_streak || 0}</span></div>
-                <p className="text-xs text-muted-foreground mt-2">Melhor streak</p>
+                <p className="text-xs text-muted-foreground mt-2">Melhor sequência</p>
               </div>
             </div>
           </div>

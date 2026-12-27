@@ -128,7 +128,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               <Trophy className="w-4 h-4 text-gold" />
             </div>
             <div>
-              <h3 className="font-bold">Leaderboard</h3>
+              <h3 className="font-bold">Classificação</h3>
               <p className="text-xs text-muted-foreground">Esta semana</p>
             </div>
           </div>
@@ -149,7 +149,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       className="rounded-3xl overflow-hidden shadow-lg border border-white/5 bg-card/40 backdrop-blur-2xl relative ring-1 ring-white/10"    >      {/* Scanning Line Animation */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
         <motion.div 
-          className="w-full h-[1px] bg-primary/30 shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)]"
+          className="w-full h-[1px] bg-primary/30 shadow-glow-primary"
           animate={{ top: ['0%', '100%', '0%'] }}
           transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
           style={{ position: 'absolute' }}
@@ -159,7 +159,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       {/* Header */}
       <div className="p-6 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-muted/40 relative z-10">
         <div className="flex min-w-0 items-center gap-4">
-          <div className="w-12 h-12 shrink-0 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow ring-1 ring-warning/40">
+          <div className="w-12 h-12 shrink-0 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow-primary ring-1 ring-warning/40">
             <Trophy className="w-6 h-6 text-warning-strong" />
           </div>
           <div>
@@ -176,7 +176,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
           className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-success/10 border border-success/40 text-success text-caption font-semibold uppercase tracking-wider shadow-[0_0_15px_rgba(16,185,129,0.1)]"
         >
           <span className="w-2 h-2 rounded-full bg-success/10 shadow-[0_0_10px_#10b981]" />
-          Realtime
+          Ao vivo
         </motion.div>
       </div>
 
@@ -212,17 +212,17 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
                     <motion.div 
                       animate={{ y: [0, -4, 0] }}
                       transition={{ duration: 2, repeat: Infinity }}
-                      className="absolute -top-4 -right-4 drop-shadow-glow"
+                      className="absolute -top-4 -right-4 drop-shadow-lg"
                     >
                       {getRankIcon(player.rank)}
                     </motion.div>
                   </div>
                   <div className="text-center space-y-1 mb-4">
-                    <p className={`font-semibold uppercase tracking-wider text-sm truncate max-w-[90px] ${player.isCurrentUser ? 'text-primary' : ''}`}>                      {player.isCurrentUser ? "Operative" : player.name}
+                    <p className={`font-semibold uppercase tracking-wider text-sm truncate max-w-[90px] ${player.isCurrentUser ? 'text-primary' : ''}`}>                      {player.isCurrentUser ? "Você" : player.name}
                     </p>
                     <div className="flex items-center justify-center gap-1">
                       <Zap className="w-3 h-3 text-warning-strong fill-warning" />
-                      <p className="text-xs font-semibold italic tracking-wider">{formatNumber(player.xp)}</p>                    </div>
+                      <p className="text-xs font-semibold tracking-wider">{formatNumber(player.xp)}</p>                    </div>
                   </div>
                   
                   {/* Podium base */}
@@ -261,7 +261,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               player.isCurrentUser ? "bg-primary/15 border-l-4 border-primary" : ""
             }`}
           >
-            <span className="w-8 shrink-0 text-center font-bold italic tracking-wide text-muted-foreground group-hover:text-primary">
+            <span className="w-8 shrink-0 text-center font-bold tracking-wide text-muted-foreground group-hover:text-primary">
               #{player.rank}
             </span>
             <div className={`w-12 h-12 shrink-0 rounded-2xl bg-muted border border-border flex items-center justify-center font-semibold text-sm shadow-lg ${              player.isCurrentUser ? "ring-2 ring-primary bg-primary/20" : ""
@@ -269,16 +269,16 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               {player.avatar}
             </div>
             <div className="flex-1 min-w-0">
-              <p className={`font-semibold uppercase tracking-wider text-sm truncate ${player.isCurrentUser ? 'text-primary' : ''}`}>                {player.isCurrentUser ? "You" : player.name}
+              <p className={`font-semibold uppercase tracking-wider text-sm truncate ${player.isCurrentUser ? 'text-primary' : ''}`}>                {player.isCurrentUser ? "Você" : player.name}
               </p>
               <div className="flex items-center gap-2">
-                <Badge variant="outline" className="shrink-0 whitespace-nowrap px-1.5 h-4 text-caption border-border text-muted-foreground font-semibold">LVL {player.level}</Badge>
+                <Badge variant="outline" className="shrink-0 whitespace-nowrap px-1.5 h-4 text-caption border-border text-muted-foreground font-semibold">Nível {player.level}</Badge>
               </div>
             </div>
             <div className="text-right">
               <div className="flex items-center justify-end gap-1.5 mb-1">
-                <Zap className="w-3.5 h-3.5 text-warning-strong fill-warning shadow-glow-sm" />
-                <p className="font-semibold italic tracking-wider text-sm text-foreground">{formatNumber(player.xp)}</p>              </div>
+                <Zap className="w-3.5 h-3.5 text-warning-strong fill-warning shadow-glow-primary" />
+                <p className="font-semibold tracking-wider text-sm text-foreground">{formatNumber(player.xp)}</p>              </div>
               <div className="flex items-center justify-end gap-2">
                 <div className="px-2 py-0.5 rounded-full bg-muted border border-border flex items-center gap-1.5">
                   <span className="text-caption font-semibold text-warning-strong">{player.streak}D</span>
@@ -294,12 +294,12 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       {/* View All */}
       <div className="p-4 bg-white/5 border-t border-white/5 relative z-10">
         <motion.button
-          whileHover={{ scale: 1.02, boxShadow: "0 0 24px rgba(var(--primary-rgb), 0.45)" }}
+          whileHover={{ scale: 1.02, boxShadow: "var(--shadow-glow-primary)" }}
           whileTap={{ scale: 0.98 }}
           onClick={handleViewRanking}
-          className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-caption font-semibold uppercase tracking-wider text-primary transition-all duration-300 shadow-glow-sm"
+          className="w-full py-4 rounded-2xl bg-white/5 border border-white/10 text-caption font-semibold uppercase tracking-wider text-primary transition-all duration-300 shadow-glow-primary"
         >
-          Access Full Archives
+          Ver classificação completa
         </motion.button>
       </div>
     </motion.div>

@@ -5,6 +5,7 @@ import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useUserAchievements } from "@/hooks/useAchievements";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { formatNumber } from "@/lib/format";
  import { AppSidebar } from "@/components/AppSidebar";
 import { PageShell } from "@/components/navigation";
@@ -120,7 +121,7 @@ export default function PersonalStats() {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const { user } = useAuth();
   const seoData = useSEO();
-  const { data: profile, isLoading: profileLoading } = useCurrentProfile();
+  const { data: profile, isLoading: profileLoading, isError: profileErro, refetch: refazerPerfil } = useCurrentProfile();
   const { data: xpHistory, isLoading: xpLoading } = useXpHistory(user?.id, 30);
   const { data: achievementHistory } = useAchievementHistory(user?.id);
   const { data: userAchievements } = useUserAchievements();
@@ -136,6 +137,18 @@ export default function PersonalStats() {
   );
 
   if (profileLoading) return <PageWrapper pageName="Estatísticas" className="p-4"><Skeleton className="h-96 w-full" /></PageWrapper>;
+
+  // Sem o perfil nao ha numero nenhum para mostrar: falha de rede nao pode
+  // virar estatistica zerada.
+  if (profileErro) return (
+    <PageWrapper pageName="Estatísticas" className="p-4">
+      <ErrorState
+        title="Não foi possível carregar suas estatísticas"
+        description="Verifique a conexão e tente de novo."
+        onRetry={() => void refazerPerfil()}
+      />
+    </PageWrapper>
+  );
 
   const achievementsByRarity = userAchievements?.reduce((acc, ua) => { const rarity = (ua.achievement as { rarity?: string } | null)?.rarity || "common"; acc[rarity] = (acc[rarity] || 0) + 1; return acc; }, {} as Record<string, number>) || {};
   const rarityData = Object.entries(achievementsByRarity).map(([rarity, count]) => ({ name: rarity.charAt(0).toUpperCase() + rarity.slice(1), value: count, color: RARITY_COLORS[rarity as keyof typeof RARITY_COLORS] }));
@@ -153,18 +166,6 @@ export default function PersonalStats() {
      <div className="flex-1 overflow-auto p-4 md:p-8 space-y-6">
        <SEOHead {...seoData} />
        
-       {/* Header - Desktop only */}
-       {!isMobile && (
-         <div className="flex items-center gap-3 mb-6">
-           <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary/60">
-             <TrendingUp className="h-6 w-6 text-primary-foreground" />
-           </div>
-           <div>
-             <h2 className="text-2xl font-bold">Estatísticas pessoais</h2>
-             <p className="text-sm text-muted-foreground">Acompanhe sua evolução ao longo do tempo</p>
-           </div>
-         </div>
-       )}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {stats.map((stat, index) => (
             <motion.div key={stat.label} className="min-w-0" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }}>
@@ -209,7 +210,7 @@ export default function PersonalStats() {
        title="Estatísticas" 
        subtitle="Visualize sua evolução detalhada e progresso no sistema"
        icon={<TrendingUp className="w-6 h-6 text-primary" />}
-       hideHeader
+       hideHeader={isMobile}
      >
        <SEOHead title={seoData.title} description={seoData.description} keywords={seoData.keywords} />
        <div className="container max-w-7xl mx-auto pb-24">

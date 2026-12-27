@@ -136,7 +136,7 @@ describe("janela de silencio", () => {
   it("falha de leitura aparece como erro, nao como ligado", async () => {
     queryError = true;
     render(<NotificationQuietHoursCard />);
-    expect(await screen.findByRole("alert")).toHaveTextContent(/nao reflete o que/i);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/não reflete o que/i);
     expect(screen.getByRole("button", { name: /Tentar de novo/i })).toBeInTheDocument();
     expect(screen.queryByRole("switch", { name: /Silenciar avisos push/i })).not.toBeInTheDocument();
     expect(writes).toHaveLength(0);

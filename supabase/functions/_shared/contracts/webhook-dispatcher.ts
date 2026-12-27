@@ -181,6 +181,35 @@ export function resolveWebhookDispatch(
   return { ok: true, deprecated: false, headers, data };
 }
 
+/**
+ * Corpo de REQUISIÇÃO ao próprio webhook-dispatcher, na versão em que o pedido
+ * chegou. Existe porque `webhook-ping` re-serializa o dispatch normalizado para
+ * delegar o envio: montar `{ subscription_id, event_type, payload }` à mão
+ * rebaixava todo pedido v2 para v1 (perdendo `event.id`, `occurred_at` e
+ * `metadata`, e marcando como depreciado quem já migrou) e, a partir do sunset
+ * de v1, faria o dispatcher recusar com 422 até o ping v2 válido.
+ */
+export function buildDispatchRequestBody(dispatch: WebhookDispatch): Record<string, unknown> {
+  if (dispatch.version === "v1") {
+    return {
+      subscription_id: dispatch.subscription_id,
+      event_type: dispatch.event_type,
+      payload: dispatch.payload,
+    };
+  }
+  const event: Record<string, unknown> = { type: dispatch.event_type };
+  if (dispatch.event_id !== undefined) event.id = dispatch.event_id;
+  if (dispatch.occurred_at !== undefined) event.occurred_at = dispatch.occurred_at;
+  const body: Record<string, unknown> = {
+    version: "v2",
+    subscription_id: dispatch.subscription_id,
+    event,
+    payload: dispatch.payload,
+  };
+  if (dispatch.metadata !== undefined) body.metadata = dispatch.metadata;
+  return body;
+}
+
 /** Envelope ENTREGUE ao assinante (POST na URL cadastrada), assinado por HMAC. */
 export const WebhookDeliveryEnvelopeSchema = z.object({
   event: z.string(),

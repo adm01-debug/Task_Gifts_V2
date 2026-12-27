@@ -36,7 +36,7 @@ describe("escala tipografica", () => {
 
   it("missao diaria em texto normal, sem caixa-alta de maquina (etapa 110)", () => {
     const missoes = fs.readFileSync(path.join(RAIZ, "src/components/DailyQuests.tsx"), "utf-8");
-    expect(missoes).toContain("Missões de combate");
+    expect(missoes).toContain("Missões do dia");
     expect(missoes).not.toMatch(/DAILY_OBJECTIVES_ACTIVE|_REMAINING|Sync Status|COMPLETED/);
   });
 

@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -72,7 +73,7 @@ const SOURCE_LABEL: Record<string, string> = {
 };
 
 export default function BossBattlePage() {
-  const { data: battles, isLoading } = useBossBattles();
+  const { data: battles, isLoading, isError, refetch } = useBossBattles();
   const { isAdmin } = useRBAC();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const settleMutation = useSettleBossBattle();
@@ -139,6 +140,13 @@ export default function BossBattlePage() {
                 </p>
               </CardContent>
             </Card>
+        ) : isError ? (
+            <ErrorState
+              compact
+              title="Não foi possível carregar a batalha contra o chefe"
+              description="Verifique a conexão e tente de novo."
+              onRetry={() => void refetch()}
+            />
           ) : (
             <div className="space-y-6">
               {(battles || []).length > 1 && (
@@ -150,6 +158,7 @@ export default function BossBattlePage() {
                       variant={
                         battle.id === activeBattle.id ? "default" : "outline"
                       }
+                      className="min-h-[44px] max-w-full text-left"
                       onClick={() => setSelectedId(battle.id)}
                     >
                       {battle.title}
@@ -165,7 +174,7 @@ export default function BossBattlePage() {
                 <Card className="overflow-hidden border-border/60 bg-card/70 backdrop-blur">
                   <CardHeader className="flex flex-row items-start justify-between gap-4">
                     <div className="space-y-1">
-                      <CardTitle className="flex items-center gap-2 text-xl">
+                      <CardTitle className="flex min-w-0 items-center gap-2 break-words text-xl">
                         <Flame className="h-5 w-5 text-destructive" />
                         {activeBattle.title}
                       </CardTitle>

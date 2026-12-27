@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -25,6 +26,7 @@ interface Device {
 export const DevicesPanel = () => {
   const [devices, setDevices] = useState<Device[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [dispositivoAExcluir, setDispositivoAExcluir] = useState<Device | null>(null);
   const { getUserDevices, trustDevice, removeDevice, generateFingerprint } = useDeviceDetection();
   const currentFingerprint = generateFingerprint().fingerprint;
 
@@ -50,6 +52,7 @@ export const DevicesPanel = () => {
   };
 
   const handleRemove = async (deviceId: string) => {
+    setDispositivoAExcluir(null);
     const success = await removeDevice(deviceId);
     if (success) {
       toast.success('Dispositivo removido');
@@ -171,7 +174,7 @@ export const DevicesPanel = () => {
                       <Button
                         variant="destructive"
                         size="sm"
-                        onClick={() => handleRemove(device.id)}
+                        onClick={() => setDispositivoAExcluir(device)}
                         aria-label="Remover dispositivo"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -184,6 +187,26 @@ export const DevicesPanel = () => {
           })
         )}
       </CardContent>
+      <ConfirmDialog
+        open={dispositivoAExcluir !== null}
+        onOpenChange={(open) => !open && setDispositivoAExcluir(null)}
+        variant="danger"
+        title="Remover este dispositivo?"
+        description={`${descreverDispositivo(dispositivoAExcluir)} perde o acesso e precisa entrar de novo com a senha.`}
+        confirmText="Remover dispositivo"
+        cancelText="Manter"
+        onConfirm={() => {
+          if (dispositivoAExcluir) void handleRemove(dispositivoAExcluir.id);
+        }}
+        onCancel={() => setDispositivoAExcluir(null)}
+      />
     </Card>
   );
 };
+
+function descreverDispositivo(device: Device | null): string {
+  if (!device) return "O dispositivo";
+  const navegador = device.browser || "Navegador";
+  const sistema = device.os || device.device_type || "dispositivo";
+  return `${navegador} em ${sistema}`;
+}

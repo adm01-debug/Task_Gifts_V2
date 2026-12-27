@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { scoreZone, ZONE_CLASS, ZONE_LABEL } from "@/services/engagementDiagnosticsService";
+import { formatNumber } from "@/lib/format";
 
 export interface ScoreBadgeProps extends React.ComponentProps<"span"> {
   score: number | null | undefined;
@@ -9,7 +10,7 @@ export interface ScoreBadgeProps extends React.ComponentProps<"span"> {
 /** Badge de nota 0..10 com cor derivada da zona (tokens semânticos). */
 export function ScoreBadge({ score, showLabel = true, className, ...props }: ScoreBadgeProps) {
   const zone = scoreZone(score);
-  const value = typeof score === "number" && Number.isFinite(score) ? score.toFixed(1) : "—";
+  const value = typeof score === "number" && Number.isFinite(score) ? formatNumber(score, 1) : "—";
 
   return (
     <span

@@ -2,12 +2,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { 
    Target, CheckCircle2, Circle, Flame, Trophy, 
-   ChevronRight, Sparkles, Calendar, TrendingUp, Zap
+   ChevronRight, Sparkles, Calendar, TrendingUp, Zap, AlertTriangle
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { aoPressionarTecla } from "@/lib/teclado";
 
 export interface WeeklyGoal {
   id: string;
@@ -24,16 +25,19 @@ export interface WeeklyGoal {
 interface WeeklyGoalsTrackerProps {
   goals: WeeklyGoal[];
   daysRemaining: number;
+  isLoading?: boolean;
+  isError?: boolean;
+  onRetry?: () => void;
   className?: string;
 }
 
 
 const categoryColors = {
-  xp: "from-warning/10 to-destructive/10",
-  quests: "from-blue-500 to-indigo-500",
-  learning: "from-success/10 to-success/10",
-  social: "from-accent to-destructive",
-  attendance: "from-purple-500 to-violet-500",
+  xp: "from-warning to-warning",
+  quests: "from-primary to-primary",
+  learning: "from-success to-success",
+  social: "from-accent to-accent",
+  attendance: "from-streak to-streak",
 };
 
 /**
@@ -42,6 +46,9 @@ const categoryColors = {
 export function WeeklyGoalsTracker({
   goals,
   daysRemaining,
+  isLoading = false,
+  isError = false,
+  onRetry,
   className,
 }: WeeklyGoalsTrackerProps) {
   const [expandedGoal, setExpandedGoal] = useState<string | null>(null);
@@ -53,12 +60,41 @@ export function WeeklyGoalsTracker({
   const totalXPReward = goals.reduce((acc, g) => g.current >= g.target ? acc + g.xpReward : acc, 0);
   const potentialXP = goals.reduce((acc, g) => acc + g.xpReward, 0);
 
+  if (isError) {
+    return (
+      <Card className={cn("border border-border rounded-3xl", className)}>
+        <EmptyState
+          compact
+          icon={AlertTriangle}
+          title="Metas da semana indisponiveis"
+          description="Nao foi possivel carregar seu progresso agora."
+          action={onRetry ? { label: "Tentar de novo", onClick: onRetry } : undefined}
+        />
+      </Card>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <Card className={cn("border border-border rounded-3xl", className)} aria-busy="true" aria-label="Carregando metas da semana">
+        <CardHeader className="pb-4 bg-muted/60">
+          <div className="h-5 w-40 rounded-md bg-muted animate-pulse" />
+        </CardHeader>
+        <CardContent className="space-y-2">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="h-14 rounded-xl bg-muted/60 animate-pulse" />
+          ))}
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
      <Card className={cn("overflow-hidden border border-border bg-card/40 backdrop-blur-xl rounded-3xl", className)}>
        <CardHeader className="pb-4 bg-muted/60">
          <div className="flex items-center justify-between">
            <div className="flex items-center gap-3">
-             <div className="w-10 h-10 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow-sm">
+             <div className="w-10 h-10 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow-primary">
                <Target className="w-5 h-5 text-warning-strong" />
              </div>
              <div>
@@ -79,7 +115,7 @@ export function WeeklyGoalsTracker({
            <div className="flex items-center justify-between mb-3">
              <div className="flex items-center gap-3">
                <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform">
-                 <Sparkles className="w-6 h-6 text-primary drop-shadow-glow" />
+                 <Sparkles className="w-6 h-6 text-primary drop-shadow-lg" />
                </div>
                <div>
                  <p className="text-caption font-semibold text-primary">Progresso total</p>
@@ -89,17 +125,17 @@ export function WeeklyGoalsTracker({
                </div>
              </div>
              <div className="text-right">
-               <p className="text-3xl font-bold italic tracking-wide text-primary leading-none">{Math.round(totalProgress)}%</p>
+               <p className="text-bloco font-bold tracking-wide text-primary leading-none">{Math.round(totalProgress)}%</p>
                <div className="flex items-center justify-end gap-1 mt-1">
                  <Zap className="w-3 h-3 text-primary" />
-                 <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">                   {totalXPReward} / {potentialXP} XP SECURED
+                 <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">                   {totalXPReward} de {potentialXP} XP
                  </p>
                </div>
              </div>
            </div>
-           <div className="relative h-2.5 bg-black/40 rounded-full overflow-hidden border border-border p-0.5">
+           <div className="relative h-2.5 bg-muted rounded-full overflow-hidden border border-border p-0.5">
              <motion.div 
-               className="h-full bg-gradient-to-r from-primary via-primary to-accent rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)]"
+               className="h-full bg-gradient-to-r from-primary via-primary to-accent rounded-full shadow-glow-primary"
                initial={{ width: 0 }}
                animate={{ width: `${totalProgress}%` }}
                transition={{ duration: 1, type: "spring" }}
@@ -135,7 +171,12 @@ export function WeeklyGoalsTracker({
                     ? "bg-success/10 border-success/40" 
                     : "bg-card border-border hover:border-primary/30"
                 )}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isExpanded}
+                aria-label={`Meta: ${goal.title}`}
                 onClick={() => setExpandedGoal(isExpanded ? null : goal.id)}
+                onKeyDown={aoPressionarTecla(() => setExpandedGoal(isExpanded ? null : goal.id))}
               >
                 <div className="flex items-center gap-3">
                   {/* Icon */}
@@ -161,7 +202,7 @@ export function WeeklyGoalsTracker({
                     <div className="flex items-center justify-between mb-1">
                       <h4 className={cn(
                         "text-sm font-medium truncate",
-                        isCompleted && "text-success dark:text-success"
+                        isCompleted && "text-success"
                       )}>
                         {goal.title}
                       </h4>
@@ -178,7 +219,7 @@ export function WeeklyGoalsTracker({
                         className={cn(
                           "absolute inset-y-0 left-0 rounded-full",
                           isCompleted 
-                            ? "bg-success/10" 
+                            ? "bg-success" 
                             : `bg-gradient-to-r ${categoryColors[goal.category]}`
                         )}
                         initial={{ width: 0 }}

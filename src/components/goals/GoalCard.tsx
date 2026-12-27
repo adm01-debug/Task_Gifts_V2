@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Target, Plus, TrendingUp, Calendar, CheckCircle2, Clock, AlertCircle, Layers } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +13,7 @@ import { ptBR } from "date-fns/locale";
 import type { Goal, KeyResult } from "@/types/goals";
 import { cn } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 interface GoalCardProps {
   goal: Goal;
@@ -31,14 +33,14 @@ const getStatusConfig = (status: string) => {
         icon: <CheckCircle2 className="h-4 w-4 text-success" />, 
         color: "text-success", 
         bgColor: "bg-success/10", 
-        label: "Operação finalizada" 
+        label: "Concluída" 
       };
     case "at_risk": 
       return { 
         icon: <AlertCircle className="h-4 w-4 text-destructive" />, 
         color: "text-destructive", 
         bgColor: "bg-destructive/10", 
-        label: "Estado crítico" 
+        label: "Em risco" 
       };
     default: 
       return { 
@@ -74,6 +76,7 @@ const getPriorityConfig = (priority: string) => {
 };
 
 export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, setNewKeyResult, onAddKeyResult, onUpdateGoal, onDeleteGoal }: GoalCardProps) {
+  const [confirmarCancelamento, setConfirmarCancelamento] = useState(false);
   const status = getStatusConfig(goal.status);
   const priority = getPriorityConfig(goal.priority);
   const isCompleted = goal.status === "completed";
@@ -133,7 +136,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
           <div className="space-y-3">
             <div className="flex justify-between items-end">
               <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                <Layers className="w-3 h-3" /> Sincronização
+                <Layers className="w-3 h-3" /> Equipe
               </span>
               <span className="text-lg font-semibold text-foreground">{goal.progress_percent}%</span>
             </div>
@@ -156,7 +159,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-muted/20 border border-border/50">
                 <Calendar className="h-4 w-4 text-primary" />
                 <div className="flex flex-col">
-                  <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Protocolo prazo</span>
+                  <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Prazo</span>
                   <span className="text-caption font-bold text-foreground uppercase">{format(new Date(goal.due_date), "dd MMM yyyy", { locale: ptBR })}</span>
                 </div>
               </div>
@@ -168,7 +171,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                 <span className="flex flex-wrap items-center gap-x-1 text-caption font-bold text-foreground uppercase">
                   +{formatNumber(goal.xp_reward)} <span className="text-primary">XP</span>
                   <span aria-hidden="true">|</span>
-                  +{formatNumber(goal.coin_reward)} <span className="text-warning-strong">TOKENS</span>
+                  +{formatNumber(goal.coin_reward)} <span className="text-warning-strong">moedas</span>
                 </span>
               </div>
             </div>
@@ -177,17 +180,17 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
           <div className="pt-4 border-t border-border/50 space-y-4">
             <div className="flex items-center justify-between">
               <h4 className="text-caption font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-                <Target className="w-3 h-3" /> Key results
+                <Target className="w-3 h-3" /> Resultados-chave
               </h4>
               <Dialog open={selectedGoal === goal.id} onOpenChange={(open) => setSelectedGoal(open ? goal.id : null)}>
                 <DialogTrigger asChild>
                   <Button variant="ghost" size="sm" className="h-7 text-caption font-semibold uppercase tracking-wider hover:bg-muted/50 text-primary">
-                    <Plus className="h-3 w-3 mr-1" /> Anexar KR
+                    <Plus className="h-3 w-3 mr-1" /> Adicionar resultado
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="bg-card border-border/60 rounded-2xl">
                   <DialogHeader>
-                    <DialogTitle className="text-lg font-semibold text-foreground">Novo Key Result</DialogTitle>
+                    <DialogTitle className="text-lg font-semibold text-foreground">Novo resultado</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-4 pt-4">
                     <div className="space-y-2">
@@ -219,7 +222,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                         />
                       </div>
                     </div>
-                    <Button onClick={() => onAddKeyResult(goal.id)} className="w-full h-12 rounded-xl font-bold uppercase tracking-wide">                      Autorizar registro
+                    <Button size="lg" onClick={() => onAddKeyResult(goal.id)}  className="w-full rounded-xl font-bold uppercase tracking-wide">                      Salvar resultado
                     </Button>
                   </div>
                 </DialogContent>
@@ -254,31 +257,45 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             ) : (
               <div className="py-6 flex flex-col items-center justify-center border-2 border-dashed border-border/50 rounded-2xl">
                 <Target className="w-8 h-8 text-muted-foreground mb-2 opacity-30" />
-                <p className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Nenhum key result vinculado</p>
+                <p className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Nenhum resultado vinculado</p>
               </div>
             )}
           </div>
 
           <div className="flex gap-3 pt-4 border-t border-border/50">
             {!isCompleted && (
-              <Button 
+              <Button size="lg" 
                 variant="outline" 
-                className="flex-1 h-12 rounded-xl border-success/40 bg-success/10 text-success font-semibold uppercase tracking-wider text-caption hover:bg-success/20 transition-all shadow-lg hover:shadow-success/20" 
+                 className="flex-1 rounded-xl border-success/40 bg-success/10 text-success font-semibold uppercase tracking-wider text-caption hover:bg-success/20 transition-all shadow-lg hover:shadow-glow-success" 
                 onClick={() => onUpdateGoal({ goalId: goal.id, updates: { status: "completed", progress_percent: 100 } })}
               >
-                <CheckCircle2 className="h-3.5 w-3.5 mr-2" /> Finalizar missão
+                <CheckCircle2 className="h-3.5 w-3.5 mr-2" /> Concluir meta
               </Button>
             )}
-            <Button 
+            <Button size="lg" 
               variant="ghost" 
-              className="h-12 px-4 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 font-semibold uppercase tracking-wider text-caption transition-all" 
-              onClick={() => onDeleteGoal(goal.id)}
+               className="px-4 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 font-semibold uppercase tracking-wider text-caption transition-all" 
+              onClick={() => setConfirmarCancelamento(true)}
             >
-              Cancelar
+              Excluir meta
             </Button>
           </div>
         </CardContent>
       </Card>
+      <ConfirmDialog
+        open={confirmarCancelamento}
+        onOpenChange={setConfirmarCancelamento}
+        variant="danger"
+        title={`Excluir a meta "${goal.title}"?`}
+        description="O progresso e os resultados-chave dela somem junto para toda a equipe."
+        confirmText="Excluir meta"
+        cancelText="Manter"
+        onConfirm={() => {
+          setConfirmarCancelamento(false);
+          onDeleteGoal(goal.id);
+        }}
+        onCancel={() => setConfirmarCancelamento(false)}
+      />
     </motion.div>
   );
 }

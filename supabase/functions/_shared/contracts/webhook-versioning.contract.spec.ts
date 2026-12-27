@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   buildDeliveryEnvelope,
+  buildDispatchRequestBody,
   detectWebhookVersion,
   isWebhookV1Sunset,
   resolveWebhookDispatch,
@@ -153,5 +154,68 @@ describe("webhook-dispatcher — versionamento v1/v2", () => {
     const minimal = resolveWebhookDispatch(v2, { now: ANTES });
     if (!minimal.ok) throw new Error("v2 mínimo deveria ser válido");
     expect(Object.keys(buildDeliveryEnvelope(minimal.data, "2026-11-22T12:00:00.000Z")).sort()).toEqual(["data", "event", "timestamp"]);
+  });
+});
+
+/**
+ * Reenvio entre funções (`webhook-ping` -> `webhook-dispatcher`). O ping valida
+ * com o mesmo contrato e delega o envio; se ele reconstrói o corpo à mão, todo
+ * pedido v2 é rebaixado para v1 — perde `event.id` (a chave de idempotência do
+ * assinante) hoje e, a partir do sunset, leva 422 UNSUPPORTED_VERSION mesmo
+ * sendo um pedido v2 válido.
+ */
+describe("buildDispatchRequestBody — reenvio preserva a versão do pedido", () => {
+  it("v1 continua saindo no formato histórico, sem campo `version`", () => {
+    const r = resolveWebhookDispatch(v1, { now: ANTES });
+    if (!r.ok) throw new Error("v1 deveria ser válido");
+    const body = buildDispatchRequestBody(r.data);
+    expect(body).toEqual({ subscription_id: UUID_A, event_type: "order.created", payload: { order_id: 10 } });
+    // Retrocompatibilidade: o corpo reenviado tem de voltar a ser aceito como v1.
+    expect(detectWebhookVersion(body)).toBe("v1");
+    expect(resolveWebhookDispatch(body, { now: ANTES }).ok).toBe(true);
+  });
+
+  it("v2 mantém version/event/metadata no reenvio e NÃO é relido como v1", () => {
+    const full = {
+      ...v2,
+      event: { type: "order.created", id: "evt_9", occurred_at: "2026-11-22T11:59:00Z" },
+      metadata: { source: "erp" },
+    };
+    const r = resolveWebhookDispatch(full, { now: ANTES });
+    if (!r.ok) throw new Error("v2 deveria ser válido");
+    const body = buildDispatchRequestBody(r.data);
+    expect(body).toEqual(full);
+    expect(detectWebhookVersion(body)).toBe("v2");
+    const rr = resolveWebhookDispatch(body, { now: ANTES });
+    expect(rr.ok).toBe(true);
+    if (!rr.ok) return;
+    // Ida e volta sem perda: o assinante recebe o mesmo envelope dos dois lados.
+    expect(buildDeliveryEnvelope(rr.data, "2026-11-22T12:00:00.000Z")).toEqual(
+      buildDeliveryEnvelope(r.data, "2026-11-22T12:00:00.000Z"),
+    );
+    expect(rr.deprecated).toBe(false);
+  });
+
+  it("v2 mínimo não ganha campos vazios no reenvio", () => {
+    const r = resolveWebhookDispatch(v2, { now: ANTES });
+    if (!r.ok) throw new Error("v2 mínimo deveria ser válido");
+    const body = buildDispatchRequestBody(r.data);
+    expect(Object.keys(body).sort()).toEqual(["event", "payload", "subscription_id", "version"]);
+    expect(Object.keys(body.event as object)).toEqual(["type"]);
+    expect(WebhookDispatchRequestSchema.safeParse(body).success).toBe(true);
+  });
+
+  it("depois do sunset, o reenvio de um v2 continua aceito (o de v1 é que cai)", () => {
+    const rv2 = resolveWebhookDispatch(v2, { now: ANTES });
+    if (!rv2.ok) throw new Error("v2 deveria ser válido");
+    const reenvio = buildDispatchRequestBody(rv2.data);
+    expect(resolveWebhookDispatch(reenvio, { now: DEPOIS }).ok).toBe(true);
+
+    const rv1 = resolveWebhookDispatch(v1, { now: ANTES });
+    if (!rv1.ok) throw new Error("v1 deveria ser válido antes do sunset");
+    const depois = resolveWebhookDispatch(buildDispatchRequestBody(rv1.data), { now: DEPOIS });
+    expect(depois.ok).toBe(false);
+    if (depois.ok) return;
+    expectUnifiedValidationError(depois.error, "UNSUPPORTED_VERSION");
   });
 });

@@ -11,7 +11,7 @@ const menu = [
   { label: "Loja", path: "/loja" },
   { label: "Administrar loja", path: "/loja/admin" },
   { label: "Ligas", path: "/leagues" },
-  { label: "Dashboard", path: "/" },
+  { label: "Início", path: "/" },
 ];
 
 const rotulo = (caminho: string, itens = menu) =>

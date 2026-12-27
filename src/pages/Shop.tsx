@@ -314,7 +314,7 @@ export default function Shop() {
                   <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider mb-1">Status da carteira</p>
                   <p className="text-sm font-semibold text-success flex items-center gap-2">
                     <Star className="w-3 h-3 fill-success" />
-                    {userLevel >= 10 ? "NÍVEL ELITE" : `NÍVEL ${userLevel}`}
+                    Nível {userLevel}
                   </p>
                 </div>
                 <Button
@@ -334,7 +334,7 @@ export default function Shop() {
              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                <TabsList className="h-10 p-1">
                  <TabsTrigger value="shop" className="h-8 min-h-11 px-4 gap-2">
-                   <ShoppingBag className="w-4 h-4" /> Recursos disponíveis
+                   <ShoppingBag className="w-4 h-4" /> Prêmios
                  </TabsTrigger>
                  <TabsTrigger value="powerups" className="h-8 min-h-11 px-4 gap-2">
                    <Zap className="w-4 h-4" /> Power-Ups
@@ -361,7 +361,7 @@ export default function Shop() {
                      onClick={() => setActiveCategory(cat.id as "all" | RewardCategory)}
                      className={cn(
                        "h-10 px-6 rounded-xl font-semibold text-xs gap-2 transition-all",
-                       activeCategory === cat.id ? "shadow-lg shadow-primary/20" : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                       activeCategory === cat.id ? "shadow-lg shadow-glow-primary" : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                      )}
                    >
                      <cat.icon className="w-3.5 h-3.5" />
@@ -404,9 +404,9 @@ export default function Shop() {
                   <div className="py-20">
                     <EmptyState 
                       icon={ShoppingCart}
-                      title="Módulos indisponíveis"
-                      description="O estoque desta categoria está atualmente em manutenção. Nossos agentes estão reabastecendo o sistema."
-                      action={{ label: "Voltar para o inventário completo", onClick: () => setActiveCategory("all") }}
+                      title="Nenhum prêmio nesta categoria"
+                      description="Novos prêmios chegam em breve. Enquanto isso, veja as outras categorias."
+                      action={activeCategory !== "all" ? { label: "Ver todos os prêmios", onClick: () => setActiveCategory("all") } : undefined}
                     />
                   </div>
                 )}
@@ -454,7 +454,7 @@ export default function Shop() {
                     <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Saldo atual</span>
                     <div className="flex items-center gap-2">
                       <Coins className="w-4 h-4 text-warning-strong" />
-                      <span className="text-xl font-bold italic tracking-wide text-foreground">{formatNumber(recibo.saldo)}</span>
+                      <span className="text-xl font-bold tracking-wide text-foreground">{formatNumber(recibo.saldo)}</span>
                     </div>
                   </div>
                   {recibo.aprovacao && (
@@ -465,10 +465,10 @@ export default function Shop() {
                 </div>
 
                 <DialogFooter className="flex flex-col sm:flex-row gap-4 pt-4">
-                  <Button
+                  <Button size="xl"
                     variant="ghost"
                     onClick={fecharRecibo}
-                    className="h-14 rounded-2xl font-semibold uppercase text-xs tracking-wider text-muted-foreground hover:text-foreground hover:bg-muted"
+                     className="rounded-2xl font-semibold uppercase text-xs tracking-wider text-muted-foreground hover:text-foreground hover:bg-muted"
                   >
                     Continuar na loja
                   </Button>
@@ -504,17 +504,17 @@ export default function Shop() {
                       {shopService.getCategoryConfig(selectedReward.category).icon}
                     </div>
                     <div className="flex-1 space-y-1">
-                      <h3 className="font-bold uppercase italic tracking-wide text-xl text-foreground">{selectedReward.name}</h3>
+                      <h3 className="font-bold uppercase tracking-wide text-xl text-foreground">{selectedReward.name}</h3>
                       <p className="text-caption font-bold text-muted-foreground uppercase tracking-tight line-clamp-2">{selectedReward.description}</p>
                     </div>
                   </div>
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
-                      <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Custo operacional</span>
+                      <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Preço</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-warning-strong" />
-                        <span className="text-xl font-bold italic tracking-wide text-foreground">
+                        <span className="text-xl font-bold tracking-wide text-foreground">
                           {selectedPromotion && selectedPromotion.discount_coins == null && selectedPromotion.discount_percent != null && (
                             <span className="text-sm text-muted-foreground line-through mr-2">{formatNumber(selectedReward.price_coins)}</span>
                           )}
@@ -524,10 +524,10 @@ export default function Shop() {
                     </div>
 
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
-                      <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Saldo remanescente</span>
+                      <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Saldo depois do resgate</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-muted-foreground" />
-                        <span className={cn("text-xl font-bold italic tracking-wide", saldoInsuficiente ? "text-destructive" : "text-foreground")}>{formatNumber(userCoins - selectedPrice)}</span>
+                        <span className={cn("text-xl font-bold tracking-wide", saldoInsuficiente ? "text-destructive" : "text-foreground")}>{formatNumber(userCoins - selectedPrice)}</span>
                       </div>
                     </div>
                   </div>
@@ -565,20 +565,20 @@ export default function Shop() {
               )}
 
               <DialogFooter className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button 
+                <Button size="xl" 
                   variant="ghost" 
                   disabled={travadoPeloEnvio}
                   disabledReason={travadoPeloEnvio ? "Aguarde a confirmação do resgate" : undefined}
                   onClick={() => setSelectedReward(null)}
-                  className="h-14 rounded-2xl font-bold text-sm text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                   className="rounded-2xl font-bold text-sm text-muted-foreground hover:text-foreground hover:bg-muted/60"
                 >
                   Cancelar
                 </Button>
-                <Button 
+                <Button size="xl" 
                   onClick={confirmPurchase} 
                   disabled={purchaseMutation.isPending || !podeConfirmar}
                   aria-describedby={!podeConfirmar && (semEstoque || saldoInsuficiente || isOffline) ? avisoDoResgateId : undefined}
-                  className="h-14 flex-1 rounded-2xl font-bold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)] disabled:opacity-40 disabled:shadow-none"
+                   className="flex-1 rounded-2xl font-bold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)] disabled:opacity-40 disabled:shadow-none"
                 >
                   {purchaseMutation.isPending ? "Resgatando…" : isOffline ? "Sem conexão" : "Confirmar resgate"}
                 </Button>

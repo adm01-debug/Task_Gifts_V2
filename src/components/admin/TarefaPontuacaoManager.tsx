@@ -31,8 +31,8 @@ const VALORES_PADRAO: Formulario = {
 };
 
 const CAMPOS: Array<{ chave: keyof Formulario; rotulo: string; ajuda: string; max: number }> = [
-  { chave: "xp_padrao", rotulo: "XP por tarefa", ajuda: "XP pago quando a tarefa e concluida no prazo.", max: 10000 },
-  { chave: "coins_padrao", rotulo: "Moedas por tarefa", ajuda: "Moedas pagas quando a tarefa e concluida no prazo.", max: 10000 },
+  { chave: "xp_padrao", rotulo: "XP por tarefa", ajuda: "XP pago quando a tarefa é concluída no prazo.", max: 10000 },
+  { chave: "coins_padrao", rotulo: "Moedas por tarefa", ajuda: "Moedas pagas quando a tarefa é concluída no prazo.", max: 10000 },
   {
     chave: "xp_por_hora_util_atraso",
     rotulo: "XP perdido por hora util de atraso",
@@ -41,20 +41,20 @@ const CAMPOS: Array<{ chave: keyof Formulario; rotulo: string; ajuda: string; ma
   },
   {
     chave: "bonus_antecipacao_percent",
-    rotulo: "Bonus de antecipacao (%)",
+    rotulo: "Bônus de antecipação (%)",
     ajuda: "Percentual de XP a mais quando a entrega vem antes do prazo.",
     max: 100,
   },
   {
     chave: "percentual_xp_em_atraso",
     rotulo: "XP pago na conclusao atrasada (%)",
-    ajuda: "Quanto do XP padrao a conclusao atrasada ainda paga.",
+    ajuda: "Quanto do XP padrão a conclusão atrasada ainda paga.",
     max: 100,
   },
   {
     chave: "percentual_moedas_em_atraso",
     rotulo: "Moedas pagas na conclusao atrasada (%)",
-    ajuda: "Quanto das moedas padrao a conclusao atrasada ainda paga.",
+    ajuda: "Quanto das moedas padrão a conclusão atrasada ainda paga.",
     max: 100,
   },
 ];
@@ -102,7 +102,7 @@ export function TarefaPontuacaoManager() {
       setRascunho(null);
       void qc.invalidateQueries({ queryKey: ["tarefa-pontuacao-config"] });
     },
-    onError: (erro: Error) => toast.error(erro.message || "Nao foi possivel salvar a pontuacao"),
+    onError: (erro: Error) => toast.error(erro.message || "Não foi possível salvar a pontuação"),
   });
 
   const vincular = useMutation({
@@ -113,7 +113,7 @@ export function TarefaPontuacaoManager() {
       setEmail("");
       void qc.invalidateQueries({ queryKey: ["tarefa-pontuacao-vinculos"] });
     },
-    onError: (erro: Error) => toast.error(erro.message || "Nao foi possivel vincular o colaborador"),
+    onError: (erro: Error) => toast.error(erro.message || "Não foi possível vincular o colaborador"),
   });
 
   const invalido =
@@ -128,7 +128,7 @@ export function TarefaPontuacaoManager() {
           </CardTitle>
           <CardDescription>
             Estes valores valem para toda tarefa que chega do kit promo-tarefas. A troca so afeta
-            tarefas concluidas depois de salvar.
+            tarefas concluídas depois de salvar.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -141,7 +141,7 @@ export function TarefaPontuacaoManager() {
           ) : config.isError ? (
             <div role="alert" className="flex items-start gap-2 rounded-md border border-destructive/40 p-3 text-sm">
               <AlertTriangle className="mt-0.5 h-4 w-4 text-destructive" aria-hidden="true" />
-              <span>Nao foi possivel carregar a pontuacao. Tente novamente mais tarde.</span>
+              <span>Não foi possível carregar a pontuação. Tente novamente mais tarde.</span>
             </div>
           ) : (
             <>
@@ -168,7 +168,7 @@ export function TarefaPontuacaoManager() {
                 <p className="text-xs text-muted-foreground">
                   {config.data?.atualizado_em
                     ? `Ultima alteracao em ${new Date(config.data.atualizado_em).toLocaleString("pt-BR")}`
-                    : "Ainda com os valores padrao"}
+                    : "Ainda com os valores padrão"}
                 </p>
                 <Button onClick={() => salvar.mutate()} disabled={salvar.isPending}>
                   <Save className="h-4 w-4" aria-hidden="true" />
@@ -228,7 +228,7 @@ export function TarefaPontuacaoManager() {
           ) : vinculos.isError ? (
             <div role="alert" className="flex items-start gap-2 rounded-md border border-destructive/40 p-3 text-sm">
               <AlertTriangle className="mt-0.5 h-4 w-4 text-destructive" aria-hidden="true" />
-              <span>Nao foi possivel carregar os vinculos.</span>
+              <span>Não foi possível carregar os vínculos.</span>
             </div>
           ) : (vinculos.data ?? []).length === 0 ? (
             <EmptyState

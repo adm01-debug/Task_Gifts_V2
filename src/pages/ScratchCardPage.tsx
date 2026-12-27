@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -37,7 +38,7 @@ function prizeText(result: ScratchRevealResult | ScratchCard): string {
 }
 
 export default function ScratchCardPage() {
-  const { data: cards, isLoading } = useScratchCards();
+  const { data: cards, isLoading, isError, refetch } = useScratchCards();
   const revealMutation = useRevealScratchCard();
   const haptics = useHaptics();
   const [revealedNow, setRevealedNow] = useState<Record<string, ScratchRevealResult>>({});
@@ -105,6 +106,13 @@ export default function ScratchCardPage() {
                   </p>
                 </CardContent>
               </Card>
+          ) : isError ? (
+              <ErrorState
+                compact
+                title="Não foi possível carregar os raspadinhas"
+                description="Verifique a conexão e tente de novo."
+                onRetry={() => void refetch()}
+              />
             ) : (
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {pending.map((card) => {

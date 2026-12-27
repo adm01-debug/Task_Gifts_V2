@@ -72,7 +72,7 @@ describe('Shop Skeleton and Loading State', () => {
     expect(skeletons.length).toBeGreaterThan(0);
     
     // Specifically check for the grid of skeletons in the shop tab
-    const shopContent = screen.getByRole('tabpanel', { name: /RECURSOS DISPONÍVEIS/i });
+    const shopContent = screen.getByRole('tabpanel', { name: /PRÊMIOS/i });
     const gridSkeletons = shopContent.querySelectorAll('.animate-pulse');
     // O componente renderiza N cards de skeleton quando carregando; aqui basta
     // provar que *há* skeleton no painel, sem travar o teste no número interno

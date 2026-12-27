@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -47,7 +48,7 @@ const START_ERROR: Record<string, string> = {
 };
 
 export default function TournamentsPage() {
-  const { data: tournaments, isLoading } = useTournaments();
+  const { data: tournaments, isLoading, isError, refetch } = useTournaments();
   const { isAdmin } = useRBAC();
   const haptics = useHaptics();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -137,6 +138,13 @@ export default function TournamentsPage() {
               </p>
             </CardContent>
           </Card>
+      ) : isError ? (
+          <ErrorState
+            compact
+            title="Não foi possível carregar os torneios"
+            description="Verifique a conexão e tente de novo."
+            onRetry={() => void refetch()}
+          />
         ) : (
           <div className="space-y-6">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">

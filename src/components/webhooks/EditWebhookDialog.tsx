@@ -227,7 +227,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
                     placeholder="evento.customizado"
                     onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addCustom(); } }}
                   />
-                  <Button variant="outline" onClick={addCustom} disabled={!customEvent.trim()}>+</Button>
+                  <Button variant="outline" onClick={addCustom} disabled={!customEvent.trim()} aria-label="Incluir evento">+</Button>
                 </div>
                 {customEvents.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-2">

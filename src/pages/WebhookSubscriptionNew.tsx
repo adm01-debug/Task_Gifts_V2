@@ -206,10 +206,10 @@ export default function WebhookSubscriptionNew() {
           </p>
           <div className="flex items-center gap-2">
             <Input readOnly value={secret} className="font-mono text-xs" />
-            <Button variant="outline" size="sm" onClick={copySecret} className="shrink-0">
+            <Button variant="outline" size="sm" onClick={copySecret} aria-label="Copiar segredo" className="shrink-0">
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             </Button>
-            <Button variant="outline" size="sm" onClick={() => setSecret(generateSecret())} className="shrink-0" title="Gerar novo secret">
+            <Button variant="outline" size="sm" onClick={() => setSecret(generateSecret())} className="shrink-0" title="Gerar novo secret" aria-label="Gerar novo segredo">
               <RefreshCw className="w-4 h-4" />
             </Button>
           </div>
@@ -242,6 +242,7 @@ export default function WebhookSubscriptionNew() {
             <Input
               value={customEvent}
               onChange={(e) => setCustomEvent(e.target.value)}
+              aria-label="Nome do evento personalizado"
               placeholder="evento.customizado"
               onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addCustomEvent(); } }}
             />
@@ -280,6 +281,7 @@ export default function WebhookSubscriptionNew() {
               onChange={(e) => setHeadersText(e.target.value)}
               rows={4}
               className={`font-mono text-xs ${!headersValid ? "border-destructive" : ""}`}
+              aria-label="Cabeçalhos personalizados"
               placeholder='{"X-Custom-Header": "valor"}'
             />
             {!headersValid && <p className="text-xs text-destructive mt-1">JSON inválido (deve ser objeto).</p>}
@@ -287,9 +289,12 @@ export default function WebhookSubscriptionNew() {
         </CardContent>
       </Card>
 
-      <div className="flex items-center justify-end gap-2 sticky bottom-4 bg-background/80 backdrop-blur border rounded-xl p-3">
-        <Button variant="ghost" onClick={goBack}>Cancelar</Button>
-        <Button onClick={save} disabled={!canSave}>
+      {/* Barra de ação que gruda no rodapé da viewport. O `bottom-4` antigo
+          deixava 16px de buraco por onde o último campo aparecia, e em 375px os
+          dois botões não cabiam lado a lado. */}
+      <div className="sticky bottom-0 z-10 -mx-4 flex flex-col-reverse items-stretch gap-2 rounded-xl border bg-background/95 p-3 backdrop-blur sm:-mx-0 sm:flex-row sm:items-center sm:justify-end">
+        <Button variant="ghost" onClick={goBack} className="sm:w-auto">Cancelar</Button>
+        <Button onClick={save} disabled={!canSave} className="sm:w-auto">
           <Save className="w-4 h-4 mr-2" />
           {saving ? "Salvando…" : "Criar assinatura"}
         </Button>

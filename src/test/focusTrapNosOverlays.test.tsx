@@ -102,3 +102,59 @@ describe("foco preso nos overlays base", () => {
     expect(document.activeElement).toBe(botoes[0]);
   });
 });
+
+/**
+ * O X de fechar precisa estar DENTRO do ciclo de Tab.
+ *
+ * Antes o `CloseButton` era irmao do trap: o Tab o pulava nas duas direcoes, e
+ * em modal sem rodape de Cancelar a unica saida por teclado era o Esc — que nao
+ * esta escrito em lugar nenhum da tela. Controle visivel de fechar que o
+ * teclado nao opera e WCAG 2.1.1.
+ */
+describe("o X de fechar entra no ciclo de Tab", () => {
+  it("dialog: o Tab chega no botao Fechar", async () => {
+    render(<Modal />);
+    await esperaFocoInicial();
+    const botoes = focaveis(screen.getByTestId("corpo"));
+
+    const fechar = botoes.find((b) => b.getAttribute("aria-label") === "Fechar");
+    expect(fechar, "o X precisa estar entre os focaveis do trap").toBeTruthy();
+
+    // Ciclo fechado: do ultimo focavel o Tab volta para o X, e o Shift+Tab a
+    // partir do X vai para o ultimo.
+    botoes[botoes.length - 1].focus();
+    fireEvent.keyDown(document, { key: "Tab" });
+    expect(document.activeElement).toBe(fechar);
+
+    fireEvent.keyDown(document, { key: "Tab", shiftKey: true });
+    expect(document.activeElement).toBe(botoes[botoes.length - 1]);
+  });
+
+  it("sheet: o Tab chega no botao Fechar", async () => {
+    render(<Folha />);
+    await esperaFocoInicial();
+    const botoes = focaveis(screen.getByTestId("folha"));
+
+    const fechar = botoes.find((b) => b.getAttribute("aria-label") === "Fechar");
+    expect(fechar, "o X precisa estar entre os focaveis do trap").toBeTruthy();
+
+    botoes[botoes.length - 1].focus();
+    fireEvent.keyDown(document, { key: "Tab" });
+    expect(document.activeElement).toBe(fechar);
+  });
+
+  it("dialog: o corpo continua sendo o unico a rolar (o X fica fixo no canto)", () => {
+    // `contents` no div do trap existe para isso: se o trap virasse um bloco de
+    // layout, o X iria junto com o conteudo em modal longo (etapa 76).
+    render(<Modal />);
+    const conteudo = screen.getByTestId("corpo");
+    const trap = conteudo.querySelector<HTMLElement>("div[tabindex='-1']");
+
+    expect(trap?.className).toContain("contents");
+    // O X e filho do trap, e nao do corpo rolavel.
+    const fechar = conteudo.querySelector<HTMLElement>('[aria-label="Fechar"]');
+    expect(fechar?.parentElement).toBe(trap);
+    const corpoRolavel = conteudo.querySelector<HTMLElement>("div.overflow-y-auto");
+    expect(corpoRolavel?.contains(fechar as Node)).toBe(false);
+  });
+});

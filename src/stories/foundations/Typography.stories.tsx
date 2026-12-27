@@ -16,6 +16,42 @@ const meta: Meta = {
 
 export default meta;
 
+/**
+ * Os 8 papeis de texto (E063 do PLANO-150, `tailwind.config.ts` fontSize).
+ * E a lista do que existe para usar; a escala antiga abaixo fica como
+ * referencia de tamanho, nao como recomendacao.
+ */
+const PAPEIS = [
+  { classe: 'text-vitrine', nome: 'vitrine', medida: '2.25rem / 2.5rem - 700', uso: 'Numero de destaque da tela' },
+  { classe: 'text-metrica', nome: 'metrica', medida: '1.75rem / 2rem - 700', uso: 'Indicador de card e painel' },
+  { classe: 'text-titulo', nome: 'titulo', medida: '1.5rem / 2rem - 700', uso: 'Titulo da tela' },
+  { classe: 'text-secao', nome: 'secao', medida: '1.125rem / 1.5rem - 600', uso: 'Titulo de bloco' },
+  { classe: 'text-bloco', nome: 'bloco', medida: '1rem / 1.5rem - 600', uso: 'Rotulo de campo e subtitulo' },
+  { classe: 'text-leitura', nome: 'leitura', medida: '1rem / 1.625rem', uso: 'Paragrafo longo' },
+  { classe: 'text-corpo', nome: 'corpo', medida: '0.875rem / 1.25rem', uso: 'Texto padrao da interface' },
+  { classe: 'text-caption', nome: 'caption', medida: '0.75rem / 1.125rem', uso: 'Legenda e dado secundario' },
+];
+
+export const PapeisDeTexto: StoryObj = {
+  render: () => (
+    <Card className="w-full max-w-3xl">
+      <CardHeader>
+        <CardTitle>Os 8 papeis de texto</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        {PAPEIS.map((papel) => (
+          <div key={papel.nome} className="space-y-1">
+            <p className="text-caption text-muted-foreground">
+              {papel.classe} - {papel.medida} - {papel.uso}
+            </p>
+            <p className={papel.classe}>Texto no papel {papel.nome}</p>
+          </div>
+        ))}
+      </CardContent>
+    </Card>
+  ),
+};
+
 export const HeadingScale: StoryObj = {
   render: () => (
     <Card className="w-full max-w-3xl">
@@ -157,10 +193,6 @@ export const TextWeights: StoryObj = {
           <p className="text-xs text-muted-foreground">Bold (700)</p>
           <p className="font-bold text-2xl">Texto com peso bold</p>
         </div>
-        <div className="space-y-1">
-          <p className="text-xs text-muted-foreground">Extrabold (800)</p>
-          <p className="font-extrabold text-2xl">Texto com peso extra-bold</p>
-        </div>
       </CardContent>
     </Card>
   ),
@@ -176,7 +208,6 @@ export const TextStyles: StoryObj = {
         <div className="space-y-2">
           <p className="text-xs text-muted-foreground">Tracking (Letter Spacing)</p>
           <div className="space-y-1">
-            <p className="tracking-tighter text-lg">Tracking Tighter (-0.05em)</p>
             <p className="tracking-tight text-lg">Tracking Tight (-0.025em)</p>
             <p className="tracking-normal text-lg">Tracking Normal (0)</p>
             <p className="tracking-wide text-lg">Tracking Wide (0.025em)</p>
@@ -223,19 +254,19 @@ export const NumbersAndData: StoryObj = {
       <CardContent className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="p-4 bg-muted/50 rounded-lg text-center">
-            <p className="text-4xl font-bold text-xp">2,450</p>
+            <p className="text-metrica text-xp">2,450</p>
             <p className="text-sm text-muted-foreground">XP total</p>
           </div>
           <div className="p-4 bg-muted/50 rounded-lg text-center">
-            <p className="text-4xl font-bold text-coins">1,234</p>
+            <p className="text-metrica text-coins">1,234</p>
             <p className="text-sm text-muted-foreground">Coins</p>
           </div>
           <div className="p-4 bg-muted/50 rounded-lg text-center">
-            <p className="text-4xl font-bold text-primary">87%</p>
+            <p className="text-metrica text-primary">87%</p>
             <p className="text-sm text-muted-foreground">Progresso</p>
           </div>
           <div className="p-4 bg-muted/50 rounded-lg text-center">
-            <p className="text-4xl font-bold">#3</p>
+            <p className="text-metrica">#3</p>
             <p className="text-sm text-muted-foreground">Ranking</p>
           </div>
         </div>

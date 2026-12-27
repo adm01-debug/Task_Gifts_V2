@@ -93,6 +93,17 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
       )}
       {...props}
     >
+      {/* O trap envolve o X e o corpo. Antes ele ficava so em volta de `children`
+          e o X era irmao: o Tab nunca chegava nele, porque o FocusTrap cicla
+          apenas entre os focaveis do proprio container e, no ultimo, chama
+          preventDefault() e volta ao primeiro (FocusTrap.tsx:40-44 e 95-110).
+          Quem navega so de teclado via o X no canto do modal e nao alcancava;
+          modal sem rodape de Cancelar so saia pelo Esc, que nao esta escrito em
+          lugar nenhum (WCAG 2.1.1). O `contents` (display: contents) e de
+          proposito: o div do trap sai do layout, entao o X segue `absolute` em
+          relacao ao Content e so o corpo rola — o arranjo da etapa 76, que
+          mantem o X na tela em modal longo. */}
+      <FocusTrap className="contents" initialFocus="[data-autofocus],input:not([type='hidden']),textarea,select">
       {showClose && (
         <DialogPrimitive.Close asChild>
           <CloseButton className="absolute right-3 top-3 z-10" />
@@ -118,8 +129,10 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
           }
         }}
       >
-        <FocusTrap className={cn("space-y-4", trapClassName)} initialFocus="[data-autofocus],input:not([type='hidden']),textarea,select">{children}</FocusTrap>
+        {/* Mesmo espacamento de antes: o FocusTrap subiu, o wrapper visual fica. */}
+        <div className={cn("space-y-4", trapClassName)}>{children}</div>
       </div>
+      </FocusTrap>
     </DialogPrimitive.Content>
   </DialogPortal>
 ));

@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { missionsService, type MissionWithProgress, type MissionAdminInput } from "@/services/missionsService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export const missionKeys = {
   all: ["missions"] as const,
@@ -76,10 +77,10 @@ export function useCreateMission() {
     mutationFn: (input: MissionAdminInput) => missionsService.createMission(input),
     onSuccess: (mission) => {
       queryClient.invalidateQueries({ queryKey: missionKeys.all });
-      toast.success(`Missao criada: ${mission.title}`);
+      toast.success(`Missão criada: ${mission.title}`);
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao criar missao");
+      showErrorToast(error, "criar a missão");
     },
   });
 }
@@ -92,10 +93,10 @@ export function useUpdateMission() {
       missionsService.updateMission(id, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: missionKeys.all });
-      toast.success("Missao atualizada");
+      toast.success("Missão atualizada");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao atualizar missao");
+      showErrorToast(error, "atualizar a missão");
     },
   });
 }
@@ -107,10 +108,10 @@ export function useDeleteMission() {
     mutationFn: (id: string) => missionsService.deleteMission(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: missionKeys.all });
-      toast.success("Missao excluida");
+      toast.success("Missão excluída");
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao excluir missao");
+      showErrorToast(error, "excluir a missão");
     },
   });
 }
@@ -139,7 +140,7 @@ export function useClaimMissionReward() {
       toast.success(`🎉 Recompensa coletada! +${xp} XP${coins > 0 ? ` +${coins} 🪙` : ""}`);
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao coletar recompensa");
+      showErrorToast(error, "coletar recompensa");
     },
   });
 }

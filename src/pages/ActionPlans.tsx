@@ -25,6 +25,7 @@ import { ActionPlanCard } from "@/components/engagement/plans/ActionPlanCard";
 import { ActionPlanItemList } from "@/components/engagement/plans/ActionPlanItemList";
 import { ActionPlanUpdatesTimeline } from "@/components/engagement/plans/ActionPlanUpdatesTimeline";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
 import {
   PLAN_STATUS_LABEL,
   type ActionPlanStatus,
@@ -96,7 +97,16 @@ export default function ActionPlans() {
         </div>
       )}
 
-      {!plans.isLoading && (plans.data ?? []).length === 0 && (
+      {!plans.isLoading && plans.isError && (
+        <ErrorState
+          compact
+          title="Não foi possível carregar os planos de ação"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void plans.refetch()}
+        />
+      )}
+
+      {!plans.isLoading && !plans.isError && (plans.data ?? []).length === 0 && (
         <EmptyState
           variant={status === "all" ? "no-data" : "no-results"}
           icon={ClipboardList}
@@ -135,10 +145,10 @@ export default function ActionPlans() {
             {selectedPlan && (
               <>
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <h2 className="text-lg font-semibold">{selectedPlan.title}</h2>
+                  <div className="min-w-0">
+                    <h2 className="text-lg font-semibold break-words">{selectedPlan.title}</h2>
                     {selectedPlan.root_cause_summary && (
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-muted-foreground break-words">
                         {selectedPlan.root_cause_summary}
                       </p>
                     )}
@@ -196,7 +206,7 @@ export default function ActionPlans() {
       title="Planos de ação"
       subtitle="Ações 5W2H derivadas dos fatores críticos do diagnóstico de engajamento."
       icon={<ClipboardList className="h-6 w-6" />}
-      hideHeader
+      hideHeader={isMobile}
     >
       {isMobile ? (
         <MobilePageLayout

@@ -156,7 +156,7 @@ export function AuthFormContent({
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+            className="absolute right-4 top-1/2 -translate-y-1/2 inline-flex min-h-6 min-w-6 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
             aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
           >
             {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -209,10 +209,10 @@ export function AuthFormContent({
         </motion.div>
       )}
 
-      <Button
+      <Button size="lg"
         type="submit"
         disabled={loading || (view === "login" && isLocked)}
-        className="w-full h-12 text-base"
+         className="w-full text-base"
         variant="default"
       >
         {loading ? (

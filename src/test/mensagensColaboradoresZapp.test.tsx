@@ -220,7 +220,7 @@ describe("MensagensColaboradores — envio pelo Zapp Web V2", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Editar grupo Comercial" }));
     expect(await screen.findByDisplayValue("Comercial")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: /Salvar alteracoes/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Salvar alterações/ }));
 
     await waitFor(() =>
       expect(espiao.salvarGrupo).toHaveBeenCalledWith(
@@ -233,6 +233,10 @@ describe("MensagensColaboradores — envio pelo Zapp Web V2", () => {
     render(provedor(<MensagensColaboradores />));
 
     fireEvent.click(await screen.findByRole("button", { name: "Excluir grupo Comercial" }));
+
+    // Etapa 118: a exclusão passou a pedir confirmação antes de apagar.
+    expect(espiao.excluirGrupo).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole("button", { name: "Excluir grupo" }));
 
     await waitFor(() => expect(espiao.excluirGrupo).toHaveBeenCalledWith("g1"));
   });

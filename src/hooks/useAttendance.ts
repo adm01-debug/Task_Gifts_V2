@@ -87,22 +87,22 @@ export function useCheckIn() {
       queryClient.invalidateQueries({ queryKey: ['profiles'] });
       queryClient.invalidateQueries({ queryKey: ['combo'] });
 
-      // Etapa 117: o aviso mostra a hora que o servidor gravou, o XP e o streak.
+      // Etapa 117: o aviso mostra a hora que o servidor gravou, o XP e a sequência.
       const hora = horaDoServidor(result.record?.check_in);
       if (result.isPunctual) {
         const comboText = result.bonusXp > 0
           ? ` (${result.xpEarned - result.bonusXp} + ${result.bonusXp} combo ${result.comboMultiplier}x)`
           : '';
-        const streakText = result.newStreak > 0 ? ` Streak: ${result.newStreak} ${result.newStreak === 1 ? "dia" : "dias"}.` : '';
+        const streakText = result.newStreak > 0 ? ` Sequência: ${result.newStreak} ${result.newStreak === 1 ? "dia" : "dias"}.` : '';
         toast.success(
           result.streakMilestoneReached
-            ? `Check-in às ${hora}. Você soma +${result.xpEarned} XP e bateu o marco de ${result.newStreak} dias de streak!`
-            : `Check-in às ${hora}. Você soma +${result.xpEarned} XP${comboText}.${streakText}`,
+            ? `Entrada registrada às ${hora}. Você soma +${result.xpEarned} XP e bateu o marco de ${result.newStreak} dias de sequência!`
+            : `Entrada registrada às ${hora}. Você soma +${result.xpEarned} XP${comboText}.${streakText}`,
           { duration: 5000 }
         );
       } else {
         toast.warning(
-          `Check-in às ${hora}, ${result.lateMinutes} min depois do horário. O ponto está gravado — o streak pontual recomeça do zero.`,
+          `Entrada registrada às ${hora}, ${result.lateMinutes} min depois do horário. O ponto está gravado — a sequência de pontualidade recomeça do zero.`,
           { duration: 6000 }
         );
       }
@@ -134,12 +134,12 @@ export function useCheckOut() {
             : null;
         const trabalhado =
           minutos === null ? "" : `${Math.floor(minutos / 60)}h${String(minutos % 60).padStart(2, "0")} hoje.`;
-        toast.success(`Check-out às ${saida}`, {
+        toast.success(`Saída registrada às ${saida}`, {
           description: trabalhado ? `Você trabalhou ${trabalhado}` : undefined,
           duration: 6000,
         });
       } else {
-        toast.info('Nenhum check-in encontrado para hoje');
+        toast.info('Nenhuma entrada registrada hoje');
       }
     },
     onError: (error) => {

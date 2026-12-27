@@ -22,6 +22,7 @@ export type EdgeErrorKind =
   | "unauthorized"
   | "forbidden"
   | "not_found"
+  | "validation"
   | "bad_request"
   | "server_error"
   | "network"
@@ -33,7 +34,32 @@ export interface EdgeErrorPayload {
   retryAfter?: unknown;
   /** Código do gateway do Supabase (ex.: "NOT_FOUND" quando a função não existe). */
   code?: unknown;
+  /**
+   * Campos inválidos do formato único 422 das edge functions
+   * (`supabase/functions/_shared/validation.ts`). Chega como `unknown` porque o
+   * corpo vem da rede: quem normaliza é `pickValidationFields`.
+   */
+  fields?: unknown;
 }
+
+/** Um campo inválido do 422, já normalizado para uso na UI. */
+export interface EdgeValidationField {
+  /** Caminho do campo ("user_ids.2", "event.type"); "(body)" quando é o corpo inteiro. */
+  field: string;
+  message: string;
+  code: string;
+}
+
+/**
+ * Códigos de máquina do formato único 422 (`_shared/validation.ts`). São
+ * MAIÚSCULOS e viajam em `payload.code`, não em `payload.error`.
+ */
+export const VALIDATION_ERROR_CODES = [
+  "VALIDATION_ERROR",
+  "INVALID_JSON",
+  "UNSUPPORTED_VERSION",
+] as const;
+export type ValidationErrorCode = (typeof VALIDATION_ERROR_CODES)[number];
 
 export interface EdgeErrorInfo {
   kind: EdgeErrorKind;
@@ -51,6 +77,12 @@ export interface EdgeErrorInfo {
   message: string;
   /** Indica se faz sentido oferecer "Tentar novamente" imediatamente. */
   retryable: boolean;
+  /**
+   * Campos recusados pelo 422 do contrato. Sempre presente (vazio fora de 422 e
+   * em `INVALID_JSON`, que não tem campo a apontar), para o formulário poder
+   * marcar o campo errado em vez de mostrar só "2 campo(s) inválido(s)".
+   */
+  fields: EdgeValidationField[];
   /**
    * Só em 404: `true` quando o gateway respondeu que a FUNÇÃO não existe
    * (`{"code":"NOT_FOUND"}`), e não quando o handler devolveu 404 de negócio
@@ -102,7 +134,36 @@ const PAYLOAD_CODE_PATTERN = /^[a-z][a-z0-9_]{0,39}$/;
 /** Código curto de `payload.error`, quando ele é um identificador. */
 export function pickPayloadCode(payload: EdgeErrorPayload | null): string | null {
   const candidate = payload?.error;
-  return typeof candidate === "string" && PAYLOAD_CODE_PATTERN.test(candidate) ? candidate : null;
+  if (typeof candidate === "string" && PAYLOAD_CODE_PATTERN.test(candidate)) return candidate;
+  // Formato único 422: o código de máquina está em `code` (MAIÚSCULO) e `error`
+  // é cópia da frase em PT-BR, que o regex acima descarta de propósito.
+  const unified = payload?.code;
+  return typeof unified === "string" &&
+      (VALIDATION_ERROR_CODES as readonly string[]).includes(unified)
+    ? unified
+    : null;
+}
+
+/**
+ * Normaliza `payload.fields` do 422. Descarta item que não tenha `field` string:
+ * o corpo vem da rede e um item malformado não pode derrubar a tela nem marcar
+ * um campo que não existe no formulário.
+ */
+export function pickValidationFields(payload: EdgeErrorPayload | null): EdgeValidationField[] {
+  const raw = payload?.fields;
+  if (!Array.isArray(raw)) return [];
+  const out: EdgeValidationField[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const { field, message, code } = item as Record<string, unknown>;
+    if (typeof field !== "string" || field.trim() === "") continue;
+    out.push({
+      field,
+      message: typeof message === "string" ? message : "",
+      code: typeof code === "string" ? code : "",
+    });
+  }
+  return out;
 }
 
 /**
@@ -124,6 +185,7 @@ export function classifyEdgeError(
         nonEmpty(fallbackMessage) ??
         "Falha de conexão com o servidor. Verifique sua internet e tente novamente.",
       retryable: true,
+      fields: [],
     };
   }
 
@@ -135,6 +197,7 @@ export function classifyEdgeError(
       retryAfterSeconds: seconds,
       message: `Muitas solicitações seguidas. Tente novamente em ${seconds} segundos.`,
       retryable: false,
+      fields: [],
     };
   }
 
@@ -145,6 +208,7 @@ export function classifyEdgeError(
       retryAfterSeconds: null,
       message: "Créditos de IA insuficientes no momento. Fale com um administrador.",
       retryable: false,
+      fields: [],
     };
   }
 
@@ -155,6 +219,7 @@ export function classifyEdgeError(
       retryAfterSeconds: null,
       message: "Sessão expirada. Entre novamente para continuar.",
       retryable: false,
+      fields: [],
     };
   }
 
@@ -165,6 +230,22 @@ export function classifyEdgeError(
       retryAfterSeconds: null,
       message: payloadMessage ?? "Você não tem permissão para esta ação.",
       retryable: false,
+      fields: [],
+    };
+  }
+
+  // 422 é o formato único de validação das edge functions: além da frase resumo
+  // ("2 campo(s) inválido(s)"), o corpo diz QUAIS campos falharam. Classificar
+  // junto com os demais 4xx jogava essa lista fora.
+  if (status === 422) {
+    const fields = pickValidationFields(payload);
+    return {
+      kind: "validation",
+      status,
+      retryAfterSeconds: null,
+      message: payloadMessage ?? "Os dados enviados não foram aceitos. Revise os campos e tente de novo.",
+      retryable: false,
+      fields,
     };
   }
 
@@ -175,6 +256,7 @@ export function classifyEdgeError(
       retryAfterSeconds: null,
       message: payloadMessage ?? "Recurso não encontrado.",
       retryable: false,
+      fields: [],
       functionMissing: payload?.code === "NOT_FOUND" && payload?.error === undefined,
     };
   }
@@ -186,6 +268,7 @@ export function classifyEdgeError(
       retryAfterSeconds: null,
       message: "O serviço está instável no momento. Tente novamente em instantes.",
       retryable: true,
+      fields: [],
     };
   }
 
@@ -196,6 +279,7 @@ export function classifyEdgeError(
       retryAfterSeconds: null,
       message: payloadMessage ?? "Não foi possível concluir a solicitação.",
       retryable: false,
+      fields: [],
     };
   }
 
@@ -205,6 +289,7 @@ export function classifyEdgeError(
     retryAfterSeconds: null,
     message: payloadMessage ?? nonEmpty(fallbackMessage) ?? "Ocorreu um erro inesperado.",
     retryable: true,
+    fields: [],
   };
 }
 

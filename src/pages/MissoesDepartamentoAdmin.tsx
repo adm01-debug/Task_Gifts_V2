@@ -25,10 +25,10 @@ import {
 import type { DepartmentMission, MissionAdminInput } from "@/services/missionsService";
 
 const METRICAS = [
-  { valor: "tasks_completed", rotulo: "Tarefas concluidas" },
+  { valor: "tasks_completed", rotulo: "Tarefas concluídas" },
   { valor: "attendance_punctual", rotulo: "Presenca pontual" },
   { valor: "kudos_sent", rotulo: "Elogios enviados" },
-  { valor: "modules_completed", rotulo: "Modulos concluidos" },
+  { valor: "modules_completed", rotulo: "Módulos concluídos" },
 ] as const;
 
 const FREQUENCIAS = [
@@ -143,10 +143,10 @@ export default function MissoesDepartamentoAdmin() {
 
   return (
     <>
-      <SEOHead title="Missoes de departamento" description="Cadastro das missoes que aparecem no painel do colaborador." />
+      <SEOHead title="Missões de departamento" description="Cadastro das missões que aparecem no painel do colaborador." />
       <PageShell
-        title="Missoes de departamento"
-        subtitle="Estas missoes alimentam o bloco de missoes diarias do colaborador, com XP e moedas creditados no servidor."
+        title="Missões de departamento"
+        subtitle="Estas missões alimentam o bloco de missões diárias do colaborador, com XP e moedas creditados no servidor."
         icon={<Target className="h-5 w-5" />}
         backFallback="/manager"
       >
@@ -154,12 +154,12 @@ export default function MissoesDepartamentoAdmin() {
         <div className="flex items-center justify-between gap-3">
           <p className="text-caption text-muted-foreground">
             {missoes.length === 0
-              ? "Nenhuma missao cadastrada"
-              : `${missoes.length} missao(oes) · ${missoes.filter((m) => m.is_active).length} ativa(s)`}
+              ? "Nenhuma missão cadastrada"
+              : `${missoes.length} missão(ões) · ${missoes.filter((m) => m.is_active).length} ativa(s)`}
           </p>
           <Button onClick={abrirCriacao}>
             <Plus className="mr-2 h-4 w-4" />
-            Nova missao
+            Nova missão
           </Button>
         </div>
 
@@ -167,7 +167,7 @@ export default function MissoesDepartamentoAdmin() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <CardTitle className="text-body">
-                {editandoId ? "Editar missao" : "Nova missao"}
+                {editandoId ? "Editar missão" : "Nova missão"}
               </CardTitle>
               <Button variant="ghost" size="icon" onClick={fecharFormulario} aria-label="Fechar formulario">
                 <X className="h-4 w-4" />
@@ -176,7 +176,7 @@ export default function MissoesDepartamentoAdmin() {
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-[80px_1fr]">
                 <div className="space-y-2">
-                  <Label htmlFor="missao-icone">Icone</Label>
+                  <Label htmlFor="missao-icone">Ícone</Label>
                   <Input
                     id="missao-icone"
                     value={formulario.icon}
@@ -185,7 +185,7 @@ export default function MissoesDepartamentoAdmin() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="missao-titulo">Titulo</Label>
+                  <Label htmlFor="missao-titulo">Título</Label>
                   <Input
                     id="missao-titulo"
                     value={formulario.title}
@@ -196,7 +196,7 @@ export default function MissoesDepartamentoAdmin() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="missao-descricao">Descricao</Label>
+                <Label htmlFor="missao-descricao">Descrição</Label>
                 <Textarea
                   id="missao-descricao"
                   value={formulario.description ?? ""}
@@ -327,7 +327,7 @@ export default function MissoesDepartamentoAdmin() {
                 </Button>
                 <Button onClick={salvar} disabled={salvando || !formulario.title.trim()}>
                   {salvando && <Spinner className="mr-2 h-4 w-4" />}
-                  {editandoId ? "Salvar alteracoes" : "Criar missao"}
+                  {editandoId ? "Salvar alterações" : "Criar missão"}
                 </Button>
               </div>
             </CardContent>
@@ -341,9 +341,9 @@ export default function MissoesDepartamentoAdmin() {
         ) : missoes.length === 0 ? (
           <EmptyState
             icon={Target}
-            title="Nenhuma missao cadastrada"
-            description="Sem missoes ativas o bloco de missoes diarias do colaborador fica vazio. Crie a primeira para ligar a gamificacao."
-            action={{ label: "Nova missao", onClick: abrirCriacao }}
+            title="Nenhuma missão cadastrada"
+            description="Sem missões ativas o bloco de missões diárias do colaborador fica vazio. Crie a primeira para ligar a gamificação."
+            action={{ label: "Nova missão", onClick: abrirCriacao }}
           />
         ) : (
           <div className="space-y-4">
@@ -384,7 +384,7 @@ export default function MissoesDepartamentoAdmin() {
                             variant="ghost"
                             size="icon"
                             onClick={() => alternarAtiva(missao)}
-                            aria-label={missao.is_active ? "Desativar missao" : "Ativar missao"}
+                            aria-label={missao.is_active ? "Desativar missão" : "Ativar missão"}
                             title={missao.is_active ? "Desativar" : "Ativar"}
                           >
                             <Power className={missao.is_active ? "h-4 w-4 text-success" : "h-4 w-4"} />
@@ -393,7 +393,7 @@ export default function MissoesDepartamentoAdmin() {
                             variant="ghost"
                             size="icon"
                             onClick={() => abrirEdicao(missao)}
-                            aria-label="Editar missao"
+                            aria-label="Editar missão"
                             title="Editar"
                           >
                             <Pencil className="h-4 w-4" />
@@ -402,7 +402,7 @@ export default function MissoesDepartamentoAdmin() {
                             variant="ghost"
                             size="icon"
                             onClick={() => setParaExcluir(missao)}
-                            aria-label="Excluir missao"
+                            aria-label="Excluir missão"
                             title="Excluir"
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />
@@ -422,10 +422,10 @@ export default function MissoesDepartamentoAdmin() {
           onOpenChange={(aberto) => {
             if (!aberto) setParaExcluir(null);
           }}
-          title="Excluir missao"
+          title="Excluir missão"
           description={
             paraExcluir
-              ? `A missao "${paraExcluir.title}" e o historico de progresso ligado a ela serao removidos. Se quiser apenas esconder, desative.`
+              ? `A missão "${paraExcluir.title}" e o histórico de progresso ligado a ela serão removidos. Se quiser apenas esconder, desative.`
               : ""
           }
           confirmText="Excluir"

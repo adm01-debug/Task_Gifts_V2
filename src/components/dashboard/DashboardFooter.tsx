@@ -41,7 +41,7 @@ export const DashboardFooter = memo(function DashboardFooter() {
           <div className="flex items-center gap-2">
             <Activity className={cn("w-3.5 h-3.5", online ? "text-success animate-pulse" : "text-destructive")} />
             <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">
-              {online ? "Conectado" : "Sem conexao"}
+              {online ? "Conectado" : "Sem conexão"}
             </span>
           </div>
         </div>
@@ -52,14 +52,14 @@ export const DashboardFooter = memo(function DashboardFooter() {
           animate={{ opacity: 1 }}
           className="text-caption font-bold text-muted-foreground tracking-wider uppercase hidden lg:block"
         >
-          Operando em <span className="text-primary">Modo elite</span> • Rumo ao 10/10
+          Sua evolução em tempo real
         </motion.p>
 
-        {/* Tactical Info */}
+        {/* Versão e horário */}
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2 group cursor-help">
             <Cpu className="w-3.5 h-3.5 text-accent transition-transform group-hover:rotate-45" />
-            <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Versao {versao}</span>
+            <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Versão {versao}</span>
           </div>
           <div className="flex items-center gap-3 px-3 py-1 bg-primary/5 rounded-lg border border-primary/20">
             <Clock className="w-3.5 h-3.5 text-primary" />

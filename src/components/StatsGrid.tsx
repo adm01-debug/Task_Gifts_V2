@@ -261,9 +261,9 @@ export const StatsGrid = () => {
    const stats: StatCardProps[] = useMemo(() => [
      {
        icon: Zap,
-       label: "Power XP",
+       label: "XP",
        value: formatNumber(profile?.xp) || "0",
-       change: profile?.xp ? `Lvl ${profile.level}` : undefined,
+       change: profile?.xp ? `Nível ${profile.level}` : undefined,
        changeType: "positive" as const,
        color: "success" as const,
        isLoading,
@@ -273,7 +273,7 @@ export const StatsGrid = () => {
      },
      {
        icon: Flame,
-       label: "On fire",
+       label: "Sequência",
        value: `${profile?.streak || 0} dias`,
        change: profile?.best_streak ? `Recorde: ${profile.best_streak}` : undefined,
        changeType: "neutral" as const,
@@ -285,9 +285,9 @@ export const StatsGrid = () => {
      },
      {
        icon: Trophy,
-       label: "Global rank",
+       label: "Posição geral",
        value: rankData?.rank ? `#${rankData.rank}` : "-",
-       change: rankData?.tier || "Recruta",
+       change: rankData?.tier || "Iniciante",
        changeType: "positive" as const,
        color: "warning" as const,
        isLoading,
@@ -427,7 +427,7 @@ export const QuickActions = memo(function QuickActions() {
             className={cn(
               "flex min-h-[44px] items-center gap-2 px-4 py-2.5 rounded-2xl border transition-all duration-300 backdrop-blur-md font-bold text-sm shadow-lg",
               action.primaria
-                ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90 shadow-primary/25"
+                ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90 shadow-glow-primary"
                 : "bg-background text-foreground border-border hover:border-primary/50 hover:bg-primary/5"
             )}
           >

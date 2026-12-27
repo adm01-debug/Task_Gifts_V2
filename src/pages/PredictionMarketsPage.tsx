@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { LineChart } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -32,7 +33,7 @@ import { computeGoalBetPosition } from "@/lib/goalBetPosition";
 import type { PredictionMarketRow } from "@/services/predictionMarketService";
 
 export default function PredictionMarketsPage() {
-  const { data: markets, isLoading } = usePredictionMarkets();
+  const { data: markets, isLoading, isError, refetch } = usePredictionMarkets();
   const { data: stakes } = useMyPredictionStakes();
   const { data: profile } = useCurrentProfile();
 
@@ -143,6 +144,13 @@ export default function PredictionMarketsPage() {
                 Nenhum mercado aberto no momento. Volte em breve para palpitar.
               </p>
             </div>
+        ) : isError ? (
+            <ErrorState
+              compact
+              title="Não foi possível carregar os mercados de previsão"
+              description="Verifique a conexão e tente de novo."
+              onRetry={() => void refetch()}
+            />
           ) : (
             <>
               <GoalBetFilterBar

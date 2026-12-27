@@ -55,8 +55,8 @@ export function FeedFilters({ activityType, setActivityType, period, setPeriod, 
         <div className="flex flex-wrap gap-3">
           {onRefresh && (
             <Button onClick={onRefresh} variant="outline" size="sm" className="gap-2">
-              <RefreshCw className={cn("h-4 w-4", isRefreshing && "animate-spin")} />
-              <span className="hidden sm:inline">Atualizar</span>
+              <RefreshCw className={cn("h-4 w-4", isRefreshing && "animate-spin")} aria-hidden />
+              <span>Atualizar</span>
             </Button>
           )}
           <div className="flex-1 min-w-[200px]">
@@ -111,7 +111,7 @@ export function FeedFilters({ activityType, setActivityType, period, setPeriod, 
           {activityType !== "all" && (
             <Badge variant="secondary" className="gap-1">
               {activityTypeConfig[activityType].label}
-              <button onClick={() => setActivityType("all")} className="ml-1 hover:text-destructive">×</button>
+              <button onClick={() => setActivityType("all")} aria-label="Remover filtro de tipo" className="ml-1 hover:text-destructive">×</button>
             </Badge>
           )}
           <Badge variant="outline">{periodConfig[period].label}</Badge>

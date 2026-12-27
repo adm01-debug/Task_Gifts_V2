@@ -80,7 +80,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
     expect(await screen.findByText("Monte uma missão para sua equipe")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("link", { name: /voltar/i }));
     expect(await screen.findByText("painel do gestor")).toBeInTheDocument();
-    expect(screen.queryByText("Voce tem alteracoes nao salvas")).toBeNull();
+    expect(screen.queryByText("Você tem alterações não salvas")).toBeNull();
   });
 
   it("Voltar com titulo digitado abre o dialogo e nao navega", async () => {
@@ -90,7 +90,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
 
     fireEvent.click(screen.getByRole("link", { name: /voltar/i }));
 
-    expect(await screen.findByText("Voce tem alteracoes nao salvas")).toBeInTheDocument();
+    expect(await screen.findByText("Você tem alterações não salvas")).toBeInTheDocument();
     expect(screen.queryByText("painel do gestor")).toBeNull();
   });
 
@@ -127,7 +127,7 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
 
     fireEvent.click(screen.getByRole("link", { name: /voltar para painel gestor/i }));
 
-    expect(await screen.findByText("Voce tem alteracoes nao salvas")).toBeInTheDocument();
+    expect(await screen.findByText("Você tem alterações não salvas")).toBeInTheDocument();
     expect(screen.queryByText("painel do gestor")).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: /^Descartar$/i }));
@@ -141,10 +141,10 @@ describe("QuestBuilder - alteracoes nao salvas", () => {
     fireEvent.change(titulo(), { target: { value: "Quest pela metade" } });
 
     fireEvent.click(screen.getByRole("link", { name: /voltar para painel gestor/i }));
-    await screen.findByText("Voce tem alteracoes nao salvas");
+    await screen.findByText("Você tem alterações não salvas");
     fireEvent.keyDown(screen.getByRole("alertdialog"), { key: "Escape" });
 
-    await waitFor(() => expect(screen.queryByText("Voce tem alteracoes nao salvas")).toBeNull());
+    await waitFor(() => expect(screen.queryByText("Você tem alterações não salvas")).toBeNull());
     expect(titulo().value).toBe("Quest pela metade");
     expect(screen.queryByText("painel do gestor")).toBeNull();
   });

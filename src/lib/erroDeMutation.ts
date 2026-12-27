@@ -35,6 +35,7 @@ export type CategoriaDeErro =
   | "not_found"
   | "rate_limited"
   | "payment_required"
+  | "validation"
   | "bad_request"
   | "server_error"
   | "network"
@@ -51,8 +52,13 @@ export type ErroDeMutation = {
 
 /** Lê status HTTP de um erro do supabase-js / fetch / Error qualquer. */
 function statusDoErro(erro: unknown): number | null {
-  const candidato = (erro as { status?: unknown; statusCode?: unknown } | null) ?? null;
-  const bruto = candidato?.status ?? candidato?.statusCode;
+  const candidato =
+    (erro as { status?: unknown; statusCode?: unknown; context?: unknown } | null) ?? null;
+  // `FunctionsHttpError` nao tem `status`: o Response fica em `error.context`
+  // (ver src/lib/edgeErrors.ts). Sem este ramo, TODO erro de edge chegava com
+  // status null e caia em "bug", inclusive os 422 de validacao.
+  const doContexto = (candidato?.context as { status?: unknown } | null)?.status;
+  const bruto = candidato?.status ?? candidato?.statusCode ?? doContexto;
   return typeof bruto === "number" ? bruto : null;
 }
 
@@ -84,6 +90,7 @@ function categoriaDe(kind: EdgeErrorKind, status: number | null, erro: unknown):
   if (kind === "not_found") return "not_found";
   if (kind === "rate_limited") return "rate_limited";
   if (kind === "payment_required") return "payment_required";
+  if (kind === "validation") return "validation";
   if (kind === "bad_request") return "bad_request";
   if (kind === "server_error") return "server_error";
   if (kind === "network") return "network";
@@ -127,6 +134,7 @@ const TEXTO_POR_CATEGORIA: Record<CategoriaDeErro, string> = {
   not_found: "O item não existe mais. Atualize a página.",
   rate_limited: "Muitas tentativas em pouco tempo. Aguarde um instante.",
   payment_required: "Esta ação precisa de um plano ativo.",
+  validation: "Alguns campos não foram aceitos. Revise o formulário e tente de novo.",
   bad_request: "Os dados enviados não foram aceitos. Revise e tente de novo.",
   server_error: "O servidor falhou ao concluir a ação. Tente novamente.",
   network: "Sem conexão com o servidor. Verifique a rede e tente de novo.",

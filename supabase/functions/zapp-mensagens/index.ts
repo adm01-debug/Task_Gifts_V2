@@ -38,6 +38,12 @@ import {
   textoDaNotificacao,
   type CanalZapp,
 } from "../_shared/zapp-mensagens.ts";
+import {
+  buildValidationError,
+  validateBody,
+  validationErrorResponse,
+} from "../_shared/validation.ts";
+import { ZappMensagensRequestSchema } from "../_shared/contracts/zapp-mensagens.ts";
 
 /** Porta unica de envio do ecossistema (edge `external-send-message` do Zapp). */
 const ZAPP_ENVIO_PADRAO =
@@ -1391,8 +1397,9 @@ if (import.meta.main) {
 
     try {
       const deps = depsDoAmbiente();
-      const corpo = await req.json().catch(() => ({})) as Record<string, unknown>;
-      const acao = typeof corpo.acao === "string" ? corpo.acao : "";
+      // O corpo e lido cru aqui so para a autorizacao rodar ANTES da validacao:
+      // quem nao e administracao recebe 403, nao um 422 que revela o contrato.
+      const corpoCru = await req.text();
 
       // Cron e chamadas internas usam o secret; o painel usa a sessao do admin.
       let usuarioId: string | null = null;
@@ -1413,6 +1420,29 @@ if (import.meta.main) {
           403,
         );
       }
+
+      // Contrato: o corpo passa a ser validado pelo MESMO schema do registro
+      // (_shared/contracts/zapp-mensagens.ts) e a recusa sai no formato unico
+      // 422. Antes, `req.json().catch(() => ({}))` engolia JSON invalido e a
+      // chamada so morria no fim com `{erro: "Acao desconhecida."}` 400 — sem
+      // `code` nem `fields`, depois de ja ter consultado papeis no banco.
+      let bruto: unknown;
+      try {
+        bruto = corpoCru.trim() === "" ? {} : JSON.parse(corpoCru);
+      } catch {
+        return validationErrorResponse(
+          buildValidationError({ code: "INVALID_JSON" }),
+          { ...corsHeaders, "Content-Type": "application/json" },
+        );
+      }
+
+      const validado = validateBody(ZappMensagensRequestSchema, bruto, {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+      if (!validado.ok) return validado.response;
+
+      const corpo = validado.data as Record<string, unknown>;
+      const acao = corpo.acao as string;
 
       if (acao === "diagnosticar") {
         return await diagnosticar(deps);

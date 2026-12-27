@@ -32,7 +32,7 @@ export interface OpcoesProgresso {
 /** Erro lancado quando o usuario interrompe uma operacao longa. */
 export class OperacaoCancelada extends Error {
   constructor() {
-    super("Operacao cancelada pelo usuario");
+    super("Operação cancelada pelo usuário");
     this.name = "Cancelada";
   }
 }
@@ -252,7 +252,7 @@ const rowSchema = z.object({
   sellerIdentifier: z.string().trim().min(1, "Identificador do vendedor vazio").max(180, "Identificador muito longo"),
   amount: z
     .number()
-    .refine((n) => Number.isFinite(n), "Valor invalido")
+    .refine((n) => Number.isFinite(n), "Valor inválido")
     .refine((n) => n !== 0, "Valor zerado")
     .refine((n) => Math.abs(n) <= 99_999_999, "Valor fora da faixa permitida"),
   referenceDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
@@ -303,7 +303,7 @@ export function buildResultRows(
       return;
     }
     if (amount === null) {
-      rows.push(invalid("Valor nao reconhecido"));
+      rows.push(invalid("Valor não reconhecido"));
       return;
     }
 
@@ -386,7 +386,7 @@ export async function parseCampaignResultFile(file: File, opcoes: OpcoesProgress
     const workbook = new ExcelJS.Workbook();
     await workbook.xlsx.load(buffer);
     const worksheet = workbook.worksheets[0];
-    if (!worksheet || worksheet.rowCount === 0) throw new Error("A planilha nao possui abas legiveis.");
+    if (!worksheet || worksheet.rowCount === 0) throw new Error("A planilha não possui abas legíveis.");
 
     // Primeira linha = cabecalho; demais = dados (paridade com XLSX.utils.sheet_to_json)
     const columnsByIndex = new Map<number, string>();
@@ -421,7 +421,7 @@ export async function parseCampaignResultFile(file: File, opcoes: OpcoesProgress
     headers = result.meta?.fields ?? (records.length > 0 ? Object.keys(records[0]) : []);
   }
 
-  if (headers.length === 0) throw new Error("Nao foi possivel identificar o cabecalho do arquivo.");
+  if (headers.length === 0) throw new Error("Não foi possível identificar o cabeçalho do arquivo.");
 
   const columns = detectColumns(headers);
   if (!columns.seller) throw new Error("Coluna de vendedor nao encontrada (ex.: email, matricula, vendedor).");

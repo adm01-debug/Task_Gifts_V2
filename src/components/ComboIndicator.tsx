@@ -94,16 +94,16 @@ export function ComboIndicator({ variant = "compact" }: ComboIndicatorProps) {
                  className="relative z-10"
                >
                  {isOnFire ? (
-                   <Flame className={`w-4 h-4 ${currentTier.color} drop-shadow-glow`} />
+                   <Flame className={`w-4 h-4 ${currentTier.color} drop-shadow-lg`} />
                  ) : (
-                   <Zap className={`w-4 h-4 ${currentTier.color} drop-shadow-glow`} />
+                   <Zap className={`w-4 h-4 ${currentTier.color} drop-shadow-lg`} />
                  )}
                </motion.div>
              </AnimatePresence>
  
              <div className="flex flex-col -space-y-1">
                <span className={`hidden md:block text-caption font-semibold uppercase tracking-wider ${currentTier.color} opacity-70`}>Multiplier</span>
-               <span className={`text-base font-bold italic tracking-wide ${currentTier.color}`}>
+               <span className={`text-base font-bold tracking-wide ${currentTier.color}`}>
                  x{multiplier.toFixed(1)}
                </span>
              </div>

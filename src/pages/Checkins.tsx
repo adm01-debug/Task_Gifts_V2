@@ -224,7 +224,7 @@ export default function Checkins() {
   );
 
    return (
-     <PageShell title="Check-ins 1:1" subtitle="Reuniões de acompanhamento" icon={<Users className="h-6 w-6" />} hideHeader>
+     <PageShell title="Check-ins 1:1" subtitle="Reuniões de acompanhamento" icon={<Users className="h-6 w-6" />} hideHeader={isMobile}>
        {isMobile ? (
          <MobilePageLayout title="Check-ins 1:1" icon={Users} backPath="/" subtitle="Reuniões de acompanhamento">
            {pageContent}

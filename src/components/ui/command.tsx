@@ -4,7 +4,7 @@ import { Command as CommandPrimitive } from "cmdk";
 import { Search } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 const Command = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive>,
@@ -21,12 +21,26 @@ const Command = React.forwardRef<
 ));
 Command.displayName = CommandPrimitive.displayName;
 
-type CommandDialogProps = DialogProps
+interface CommandDialogProps extends DialogProps {
+  /** Nome lido pelo leitor de tela ao abrir. Sem ele o dialogo sai sem nome. */
+  label?: string;
+  /** Explica, para quem nao ve a tela, o que da para fazer aqui dentro. */
+  description?: string;
+}
 
-const CommandDialog = ({ children, ...props }: CommandDialogProps) => {
+const CommandDialog = ({ children, label, description, ...props }: CommandDialogProps) => {
   return (
     <Dialog {...props}>
       <DialogContent className="overflow-hidden shadow-lg" bodyClassName="p-0">
+        {/* O no com role="dialog" saia com `aria-labelledby` e `aria-label`
+            nulos: o leitor de tela anunciava so "dialogo" e caia num campo de
+            texto, sem dizer que aquilo e a busca do app (WCAG 4.1.2). O titulo
+            e a descricao ficam em `sr-only` porque a tela ja mostra a lupa e o
+            placeholder do campo — e so o nome acessivel que faltava. */}
+        <DialogTitle className="sr-only">{label ?? "Busca"}</DialogTitle>
+        <DialogDescription className="sr-only">
+          {description ?? "Digite para buscar e use as setas para escolher um resultado."}
+        </DialogDescription>
         <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
           {children}
         </Command>

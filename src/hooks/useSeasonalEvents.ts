@@ -91,6 +91,7 @@ export function useSeasonalEventDetail(eventId: string) {
   return {
     event: query.data,
     isLoading: query.isLoading,
+    isError: query.isError,
     error: query.error,
     refetch: query.refetch,
   };

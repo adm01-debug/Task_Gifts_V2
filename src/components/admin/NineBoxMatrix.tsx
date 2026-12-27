@@ -78,9 +78,24 @@ export function NineBoxMatrix() {
     const Icon = getBoxIcon(box);
     const label = BOX_LABELS[box];
 
+    // Nome de quem esta na caixa entra no rotulo: os avatares deixaram de ser
+    // focaveis (botao dentro de botao e HTML invalido) e o leitor de tela
+    // precisa saber quem o quadrante contem sem precisar abri-lo.
+    const nomes = people
+      .slice(0, 5)
+      .map((avaliacao) => profiles?.find((p) => p.id === avaliacao.user_id)?.display_name)
+      .filter(Boolean);
+    const rotulo = `${label.name}: ${people.length} ${people.length === 1 ? "pessoa" : "pessoas"}${
+      nomes.length ? ` (${nomes.join(", ")})` : ""
+    }. Abre os detalhes.`;
+
     return (
-      <motion.div key={box} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: (row * 3 + col) * 0.05 }}
-        className={`relative p-3 rounded-xl border-2 transition-all cursor-pointer min-h-[140px] ${BOX_COLORS[box]}`} onClick={() => setSelectedBox(box)}>
+      // `button` de verdade, nao `div` com onClick: a celula era inalcancavel
+      // por teclado (sem role, sem tabIndex, sem onKeyDown) e o clique e o unico
+      // caminho para ver quem esta no quadrante. Quadrante vazio nao tinha nem
+      // avatar focavel dentro. WCAG 2.1.1 e 4.1.2.
+      <motion.button key={box} type="button" aria-label={rotulo} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: (row * 3 + col) * 0.05 }}
+        className={`relative w-full text-left p-3 rounded-xl border-2 transition-all cursor-pointer min-h-[140px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${BOX_COLORS[box]}`} onClick={() => setSelectedBox(box)}>
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2"><Icon className="w-4 h-4 text-foreground/70" /><span className="text-xs font-semibold text-foreground/80">{label.name}</span></div>
           <Badge variant="secondary" className="text-xs">{people.length}</Badge>
@@ -92,8 +107,8 @@ export function NineBoxMatrix() {
             return (
               <TooltipProvider key={evaluation.id}>
                 <Tooltip>
-                  <TooltipTrigger>
-                    <Avatar className="w-6 h-6 border-2 border-background">
+                  <TooltipTrigger asChild>
+                    <Avatar aria-hidden="true" className="w-6 h-6 border-2 border-background">
                       <AvatarImage src={profile?.avatar_url || ""} />
                       <AvatarFallback className="text-caption">{profile?.display_name?.charAt(0) || "?"}</AvatarFallback>
                     </Avatar>
@@ -105,7 +120,7 @@ export function NineBoxMatrix() {
           })}
           {people.length > 5 && <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-caption font-medium">+{people.length - 5}</div>}
         </div>
-      </motion.div>
+      </motion.button>
     );
   };
 

@@ -11,7 +11,7 @@ import { useRBAC } from "@/hooks/useRBAC";
 /**
  * Etapa 46 do plano de UX: acesso negado explica o que a rota pede, oferece
  * caminho de volta (historico ou pai) e pedido de acesso - em vez de um unico
- * "Voltar ao Dashboard" sem contexto.
+ * "Voltar ao Início" sem contexto.
  */
 
 const toast = vi.hoisted(() => vi.fn());
@@ -59,8 +59,8 @@ describe("acesso negado", () => {
 
   it("oferece sair da tela sem historico e pedir acesso", () => {
     montar("admin");
-    // Sem historico interno nao ha "voltar": o caminho e o Dashboard.
-    expect(screen.getByRole("link", { name: /dashboard/i })).toBeInTheDocument();
+    // Sem historico interno nao ha "voltar": o caminho e o Início.
+    expect(screen.getByRole("link", { name: /in[ií]cio/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /solicitar acesso/i }));
     expect(toast).toHaveBeenCalledTimes(1);
   });

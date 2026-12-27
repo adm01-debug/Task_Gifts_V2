@@ -21,6 +21,8 @@ import { useAuth } from "@/hooks/useAuth";
 import type { TrailModule, ModuleProgress } from "@/services/trailsService";
 import { PageShell } from "@/components/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
+import { formatNumber } from "@/lib/format";
 import ModuleViewer from "@/components/lms/ModuleViewer";
 import { useFlow } from "@/hooks/useFlow";
 import { Spinner } from "@/components/ui/spinner";
@@ -63,7 +65,7 @@ function ModuleCard({
       <Card
         className={`cursor-pointer transition-all duration-300 ${
           isActive 
-            ? "border-primary bg-primary/5 shadow-lg shadow-primary/10" 
+            ? "border-primary bg-primary/5 shadow-lg shadow-glow-primary" 
             : isCompleted
               ? "border-success/40 bg-success/10"
               : isLocked
@@ -120,7 +122,7 @@ function ModuleCard({
           <div className="flex items-center gap-2">
             <Badge variant="secondary" className="gap-1">
               <Star className="h-3 w-3 text-warning-strong" />
-              {module.xp_reward}
+              {formatNumber(module.xp_reward)}
             </Badge>
             {isOpening ? (
               <Spinner className="h-5 w-5 text-primary" aria-label="Abrindo módulo" />
@@ -140,7 +142,7 @@ export default function TrailDetail() {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
 
-  const { data: trail, isLoading: trailLoading } = useTrailWithModules(id || "");
+  const { data: trail, isLoading: trailLoading, isError: trailErro, refetch: refazerTrilha } = useTrailWithModules(id || "");
   const { data: enrollments = [] } = useUserEnrollments();
   const { data: moduleProgressList = [] } = useModuleProgress(
     trail?.modules.map(m => m.id) || []
@@ -285,6 +287,23 @@ export default function TrailDetail() {
     );
   }
 
+  if (trailErro) {
+    return (
+      <PageShell title="Trilha" backFallback="/trails">
+        <div className="container max-w-7xl mx-auto px-4 py-12">
+          <ErrorState
+            compact
+            title="Não foi possível carregar a trilha"
+            description="Verifique a conexão e tente de novo."
+            onRetry={() => void refazerTrilha()}
+            homeTo="/trails"
+            homeLabel="Ver trilhas"
+          />
+        </div>
+      </PageShell>
+    );
+  }
+
   if (!trail) {
     return (
       <PageShell title="Trilha" backFallback="/trails">
@@ -352,7 +371,7 @@ export default function TrailDetail() {
                       </div>
                       <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-background/50 backdrop-blur-md border border-border/50">
                         <Star className="h-4 w-4 text-warning-strong" />
-                        <span className="text-sm font-bold">{trail.xp_reward} XP Reward</span>
+                        <span className="text-sm font-bold">{formatNumber(trail.xp_reward)} XP</span>
                       </div>
                     </div>
                   </div>
@@ -368,7 +387,7 @@ export default function TrailDetail() {
                             <TrendingUp className="h-5 w-5 text-primary" />
                           </div>
                           <div className="flex flex-col">
-                            <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Sync protocol progress</span>
+                            <span className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">Progresso</span>
                             <span className="text-sm font-bold text-foreground">Otimização de carreira</span>
                           </div>
                         </div>
@@ -391,11 +410,11 @@ export default function TrailDetail() {
                       <div className="flex justify-between mt-4">
                         <div className="flex items-center gap-1.5">
                           <div className="w-1.5 h-1.5 rounded-full bg-success/10" />
-                          <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">{completedModules} COMPLETED</span>
+                          <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">{completedModules} concluídos</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground/30" />
-                          <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">{totalModules - completedModules} PENDING</span>
+                          <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">{totalModules - completedModules} pendentes</span>
                         </div>
                       </div>
                     </div>
@@ -511,7 +530,7 @@ export default function TrailDetail() {
               ) : (
                 <Card variant="stat" className="bg-card/50 backdrop-blur-xl border-border/50">
                   <CardHeader>
-                    <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status da missão</CardTitle>
+                    <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Seu andamento</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <div className="flex justify-between items-end border-b border-border/50 pb-4">
@@ -536,8 +555,8 @@ export default function TrailDetail() {
                       </div>
                     </div>
 
-                    <Button 
-                      className="w-full h-12 font-bold tracking-wide uppercase"                      onClick={() => {
+                    <Button size="lg" 
+                       className="w-full font-bold tracking-wide uppercase"                      onClick={() => {
                         const next = trail.modules[completedModules];
                         if (next) handleModuleClick(next);
                       }}
@@ -563,7 +582,7 @@ export default function TrailDetail() {
                     <div className="flex items-center gap-3">
                       <Star className="h-6 w-6 text-warning-strong" />
                       <div>
-                        <p className="font-bold text-lg">+{trail.xp_reward}</p>
+                        <p className="font-bold text-lg">+{formatNumber(trail.xp_reward)}</p>
                         <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider">XP de bônus</p>
                       </div>
                     </div>
@@ -574,8 +593,8 @@ export default function TrailDetail() {
                       <div className="flex items-center gap-3">
                         <span className="text-2xl">🪙</span>
                         <div>
-                          <p className="font-bold text-lg">+{trail.coin_reward}</p>
-                          <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider">Coins corporativos</p>
+                          <p className="font-bold text-lg">+{formatNumber(trail.coin_reward)}</p>
+                          <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider">Moedas</p>
                         </div>
                       </div>
                     </div>
@@ -587,7 +606,7 @@ export default function TrailDetail() {
                         <span className="text-2xl">{trail.badge_icon}</span>
                         <div>
                           <p className="font-bold text-lg">{trail.badge_name}</p>
-                          <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider">Badge de mestria</p>
+                          <p className="text-caption font-bold text-muted-foreground uppercase tracking-wider">Medalha da trilha</p>
                         </div>
                       </div>
                     </div>

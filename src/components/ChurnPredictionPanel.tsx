@@ -104,7 +104,7 @@ const PredictionCard = ({
             </div>
 
             <CollapsibleTrigger asChild>
-              <Button variant="ghost" size="sm">
+              <Button variant="ghost" size="sm" aria-label={isOpen ? "Ocultar detalhes" : "Ver detalhes"}>
                 {isOpen ? (
                   <ChevronUp className="w-4 h-4" />
                 ) : (

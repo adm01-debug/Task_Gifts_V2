@@ -321,7 +321,12 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
         </motion.button>
       )}
 
-      <CommandDialog open={open} onOpenChange={(aberto) => (aberto ? setOpen(true) : fecharBusca())}>
+      <CommandDialog
+        label="Buscar no Task Gifts"
+        description="Busque trilhas, missoes e pessoas. Use as setas para escolher e Enter para abrir."
+        open={open}
+        onOpenChange={(aberto) => (aberto ? setOpen(true) : fecharBusca())}
+      >
         <div className="flex items-center border-b border-border">
           <CommandInput id="search-input" placeholder="Buscar trilhas, quests, usuários..." className="flex-1" value={searchQuery} onValueChange={setSearchQuery} />
           <Button

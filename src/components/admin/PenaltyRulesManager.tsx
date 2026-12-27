@@ -218,10 +218,11 @@ export const PenaltyRulesManager = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <Switch 
+                      id="penalty-escalonamento"
                       checked={form.is_escalating} 
                       onCheckedChange={(c) => setForm({ ...form, is_escalating: c })} 
                     />
-                    <span className="text-sm font-medium leading-none">Escalonamento (aumenta com reincidência)</span>
+                    <Label htmlFor="penalty-escalonamento" className="text-sm font-medium leading-none cursor-pointer">Escalonamento (aumenta com reincidência)</Label>
                   </div>
                   {form.is_escalating && (
                     <div>

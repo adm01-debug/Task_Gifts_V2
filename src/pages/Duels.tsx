@@ -16,6 +16,7 @@ import { useCurrentProfile } from "@/hooks/useProfiles";
 import { DuelCard } from "@/components/duels/DuelCard";
 import { CreateDuelDialog } from "@/components/duels/CreateDuelDialog";
 import { SkeletonDuelList } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 
 const Duels = () => {
   const { user, loading } = useAuth();
@@ -40,7 +41,7 @@ const Duels = () => {
   const [oponenteAtual, setOponenteAtual] = useState("");
   const [pendingAction, setPendingAction] = useState<{ duelId: string; type: 'accept' | 'decline' | 'cancel' | 'settle' } | null>(null);
 
-  const { data: duels, isLoading: loadingDuels } = useUserDuels(user?.id);
+  const { data: duels, isLoading: loadingDuels, isError: erroDuels, refetch: refetchDuels } = useUserDuels(user?.id);
   const { data: perfilAtual } = useCurrentProfile();
   const acceptDuel = useAcceptDuel();
   const declineDuel = useDeclineDuel({ oponente: oponenteAtual });
@@ -101,6 +102,13 @@ const Duels = () => {
                   <div aria-busy="true" aria-label="Carregando duelos">
                     <SkeletonDuelList items={2} />
                   </div>
+                ) : erroDuels ? (
+                  <ErrorState
+                    compact
+                    title="Não foi possível carregar os duelos"
+                    description="Verifique a conexão e tente de novo."
+                    onRetry={() => void refetchDuels()}
+                  />
                 ) : activeDuels.length === 0 ? (
                    <div className="text-center py-12 bg-card rounded-2xl border border-border"><Swords className="w-12 h-12 mx-auto text-muted-foreground mb-4" /><p className="text-muted-foreground mb-4">Nenhum duelo ativo</p><Button onClick={() => setDialogOpen(true)}>Criar primeiro duelo</Button></div>
                  ) : (

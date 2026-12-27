@@ -7,6 +7,7 @@ import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { CardTile, CollectionProgressBar, PackList, SetRewardsPanel, TradeInbox } from "@/components/cards";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -22,8 +23,8 @@ import { summarizeCollection, type CardDefinition } from "@/lib/tradingCards";
 
 export default function CardAlbumPage() {
   const { user } = useAuth();
-  const { data: definitions, isLoading: loadingDefs } = useCardDefinitions();
-  const { data: owned, isLoading: loadingOwned } = useOwnedCards();
+  const { data: definitions, isLoading: loadingDefs, isError: erroDefs, refetch: refetchDefs } = useCardDefinitions();
+  const { data: owned, isLoading: loadingOwned, isError: erroOwned, refetch: refetchOwned } = useOwnedCards();
   const { data: packs } = useCardPacks();
   const { data: trades } = useCardTrades();
   const { data: setRewards, isLoading: loadingRewards } = useCardSetRewards();
@@ -98,6 +99,8 @@ export default function CardAlbumPage() {
     0,
   );
   const isLoading = loadingDefs || loadingOwned;
+  const isError = erroDefs || erroOwned;
+  const refetch = () => Promise.all([refetchDefs(), refetchOwned()]);
 
   return (
     <PageShell
@@ -119,6 +122,13 @@ export default function CardAlbumPage() {
             ))}
           </div>
         </div>
+      ) : isError ? (
+        <ErrorState
+          compact
+          title="Não foi possível carregar o álbum de figurinhas"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void refetch()}
+        />
       ) : (
         <div className="space-y-6">
           <SectionErrorBoundary sectionName="Progresso do álbum">

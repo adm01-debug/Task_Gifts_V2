@@ -5,6 +5,7 @@ import { MobilePageLayout } from "@/components/mobile";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
@@ -69,6 +70,13 @@ export default function OpinionChannel() {
           <Skeleton className="h-32 w-full" />
           <Skeleton className="h-32 w-full" />
         </div>
+      ) : mine.isError ? (
+        <ErrorState
+          compact
+          title="Não foi possível carregar as suas manifestações"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void mine.refetch()}
+        />
       ) : (mine.data ?? []).length === 0 ? (
         <p className="text-sm text-muted-foreground">
           Você ainda não registrou manifestações. O que for enviado aparece aqui com a situação da
@@ -116,6 +124,13 @@ export default function OpinionChannel() {
           <Skeleton className="h-32 w-full" />
           <Skeleton className="h-32 w-full" />
         </div>
+      ) : queue.isError ? (
+        <ErrorState
+          compact
+          title="Não foi possível carregar a fila de manifestações"
+          description="Verifique a conexão e tente de novo."
+          onRetry={() => void queue.refetch()}
+        />
       ) : queueEntries.length === 0 ? (
         <p className="text-sm text-muted-foreground">
           Nenhuma manifestação nesta situação. A fila prioriza automaticamente as atrasadas e as de
@@ -155,7 +170,7 @@ export default function OpinionChannel() {
       title="Canal de opiniões"
       subtitle="Sugestões, reclamações e elogios com anonimato garantido, prazo de tratativa por urgência e virada direta para plano de ação 5W2H."
       icon={<MessageSquareHeart className="h-6 w-6" />}
-      hideHeader
+      hideHeader={isMobile}
     >
       {isMobile ? (
         <MobilePageLayout

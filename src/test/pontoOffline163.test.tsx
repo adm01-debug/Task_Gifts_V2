@@ -54,8 +54,8 @@ describe("ponto avisa que está offline em vez de falhar em silêncio (etapa 163
     estado.offline = true;
     montar();
 
-    const checkIn = screen.getByRole("button", { name: /Sem conexão \(Check-in\)/i });
-    const checkOut = screen.getByRole("button", { name: /Sem conexão \(Check-out\)/i });
+    const checkIn = screen.getByRole("button", { name: /Sem conexão \(entrada\)/i });
+    const checkOut = screen.getByRole("button", { name: /Sem conexão \(saída\)/i });
     expect(checkIn).toBeDisabled();
     expect(checkOut).toBeDisabled();
     expect(screen.getByText(/o ponto não pode ser registrado agora/i)).toBeInTheDocument();
@@ -69,7 +69,7 @@ describe("ponto avisa que está offline em vez de falhar em silêncio (etapa 163
   it("com conexão o botão volta ao normal e grava", () => {
     montar();
 
-    const checkIn = screen.getByRole("button", { name: /^Check-in$/i });
+    const checkIn = screen.getByRole("button", { name: /^Registrar entrada$/i });
     expect(checkIn).toBeEnabled();
     expect(screen.queryByText(/o ponto não pode ser registrado agora/i)).toBeNull();
     fireEvent.click(checkIn);

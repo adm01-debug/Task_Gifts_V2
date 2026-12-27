@@ -21,7 +21,7 @@ const rarityGlow: Record<LuckyDropRarity, string> = {
   common: "shadow-slate-400/30",
   rare: "shadow-blue-500/40",
   epic: "shadow-purple-500/50",
-  legendary: "shadow-warning/60",
+  legendary: "shadow-glow-secondary",
 };
 
 const legendaDaRaridade: Record<LuckyDropRarity, string> = {
@@ -186,7 +186,7 @@ function LuckyDropDialog({ onClose }: { onClose: () => void }) {
                   initial={{ y: -50, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.2 }}
-                  className={`inline-flex p-6 rounded-3xl bg-gradient-to-br ${rarityColors[resultado.rarity]} text-white mb-6 shadow-glow-sm relative z-10 border border-white/20`}
+                  className={`inline-flex p-6 rounded-3xl bg-gradient-to-br ${rarityColors[resultado.rarity]} text-white mb-6 shadow-glow-primary relative z-10 border border-white/20`}
                 >
                   {resultado.rewardType === "xp"
                     ? <Zap className="w-8 h-8" />
@@ -299,7 +299,7 @@ export function LuckyDropTrigger() {
           <motion.div
             animate={{ rotate: [0, -8, 8, -8, 0], scale: [1, 1.1, 1] }}
             transition={{ duration: 3, repeat: Infinity }}
-            className="p-4 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary text-white shadow-glow-primary border border-white/20 group-hover:shadow-glow-accent transition-all duration-500"
+            className="p-4 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary text-white shadow-glow-primary border border-white/20 group-hover:shadow-glow-secondary transition-all duration-500"
           >
             <Gift className="w-7 h-7" />
           </motion.div>

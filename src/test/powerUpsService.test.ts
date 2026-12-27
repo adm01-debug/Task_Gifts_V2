@@ -121,7 +121,7 @@ describe("powerUpService.activate", () => {
     });
 
     await expect(powerUpService.activate("turbo-tatico")).rejects.toThrow(
-      "Voce ja tem um power-up ativo. Espere ele terminar.",
+      "Você já tem um power-up ativo. Espere ele terminar.",
     );
 
     db.definirRpc("activate_power_up", { data: null, error: { message: "moedas insuficientes" } });
@@ -137,7 +137,7 @@ describe("powerUpService.activate", () => {
     });
 
     await expect(powerUpService.activate("turbo-tatico")).rejects.toThrow(
-      "Nao foi possivel ativar o power-up.",
+      "Não foi possível ativar o power-up.",
     );
   });
 });

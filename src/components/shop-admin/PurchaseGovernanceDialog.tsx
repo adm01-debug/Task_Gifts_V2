@@ -35,6 +35,7 @@ import type { ApprovalAction } from "@/services/purchaseGovernanceService";
 import { Spinner } from "@/components/ui/spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { isFunctionDeployed } from "@/lib/edgeAvailability";
+import { formatNumber } from "@/lib/format";
 
 export interface PurchaseGovernanceDialogProps {
   purchase: (ShopPurchase & { profile?: { display_name: string; email: string } }) | null;
@@ -113,7 +114,7 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
       setConfirmar(action);
     };
 
-    const resumo = `${purchase.total_coins} moedas · ${purchase.reward?.name ?? "recompensa"} · ${nomeColaborador}`;
+    const resumo = `${formatNumber(purchase.total_coins)} moedas · ${purchase.reward?.name ?? "recompensa"} · ${nomeColaborador}`;
 
     return (
       <>
@@ -127,7 +128,7 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
             <DialogDescription>
               {purchase.reward?.name ?? "Recompensa"} •{" "}
               {purchase.profile?.display_name || purchase.profile?.email || "Colaborador"} • 🪙{" "}
-              {purchase.total_coins} moedas
+              {formatNumber(purchase.total_coins)} moedas
             </DialogDescription>
           </DialogHeader>
 
@@ -327,7 +328,7 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
         title={confirmar === "cancel" ? "Estornar este resgate?" : "Marcar como entregue?"}
         description={
           confirmar === "cancel"
-            ? `Estornar ${purchase.total_coins} moedas para ${nomeColaborador} por "${purchase.reward?.name ?? "recompensa"}"? O resgate será cancelado, o estoque reposto e as moedas devolvidas. Não há como desfazer.`
+            ? `Estornar ${formatNumber(purchase.total_coins)} moedas para ${nomeColaborador} por "${purchase.reward?.name ?? "recompensa"}"? O resgate será cancelado, o estoque reposto e as moedas devolvidas. Não há como desfazer.`
             : `${resumo}. Depois de marcado como entregue, o resgate fica finalizado e não pode ser aprovado, entregue ou estornado novamente.`
         }
         confirmText={confirmar === "cancel" ? "Estornar moedas" : "Marcar como entregue"}

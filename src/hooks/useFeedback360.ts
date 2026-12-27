@@ -112,6 +112,11 @@ export function useFeedback360() {
     pendingRequests: pendingRequestsQuery.data ?? [],
     receivedFeedback: receivedFeedbackQuery.data ?? [],
     isLoading: cyclesQuery.isLoading,
+    isError: cyclesQuery.isError || pendingRequestsQuery.isError,
+    refetch: () => {
+      void cyclesQuery.refetch();
+      void pendingRequestsQuery.refetch();
+    },
     createCycle: createCycleMutation.mutate,
     createRequest: createRequestMutation.mutate,
     submitFeedback: submitFeedbackMutation.mutate,

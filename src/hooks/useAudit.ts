@@ -47,6 +47,23 @@ export function useAuditLogsByEntity(entityType: string, entityId: string, limit
   });
 }
 
+/**
+ * Versao para telas com filtro/paginacao no cliente: `atualizando` fica true
+ * enquanto a nova consulta chega e as linhas antigas ainda estao na tela.
+ */
+export function useRecentAuditLogsComAtualizacao(limit = 100, enabled = true) {
+  return useRecentAuditLogsEstado(limit, enabled);
+}
+
+/** Igual a `useRecentAuditLogsComAtualizacao`, expondo tambem o erro da consulta (etapa 124). */
+export function useRecentAuditLogsEstado(limit = 100, enabled = true) {
+  const consulta = useRecentAuditLogs(limit, enabled);
+  return {
+    ...consulta,
+    atualizando: consulta.isFetching && consulta.isPlaceholderData,
+  };
+}
+
 export function useRecentAuditLogs(limit = 100, enabled = true) {
   return useQuery({
     queryKey: auditKeys.recent(),
@@ -58,17 +75,6 @@ export function useRecentAuditLogs(limit = 100, enabled = true) {
   });
 }
 
-/**
- * Versao para telas com filtro/paginacao no cliente: `atualizando` fica true
- * enquanto a nova consulta chega e as linhas antigas ainda estao na tela.
- */
-export function useRecentAuditLogsComAtualizacao(limit = 100, enabled = true) {
-  const consulta = useRecentAuditLogs(limit, enabled);
-  return {
-    ...consulta,
-    atualizando: consulta.isFetching && consulta.isPlaceholderData,
-  };
-}
 
 /**
  * Registros de um intervalo fechado (usado quando a tela tem `de` e `ate`).

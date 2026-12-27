@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AnonymityGuardNotice } from "@/components/engagement/diagnostics/AnonymityGuardNotice";
 import { PILLAR_LABELS } from "@/services/climateSurveyService";
 import { useENPS, usePillarScores, useRecalculatePillarScores, useSurveyQuestions } from "@/hooks/useClimateSurveys";
+import { formatNumber } from "@/lib/format";
 
 const enpsTone = (enps: number) =>
   enps >= 50 ? "text-success" : enps >= 0 ? "text-warning-strong" : "text-destructive";
@@ -143,7 +144,7 @@ export function ClimateSurveyResults({ surveyId }: { surveyId: string }) {
                 <span className="text-sm font-medium">{PILLAR_LABELS[pillar.pillar]?.pt ?? pillar.pillar}</span>
                 <span className="flex items-center gap-2">
                   <Badge variant="outline">{pillar.response_count} respostas</Badge>
-                  <span className={`text-sm font-semibold ${pillarTone(pillar.score)}`}>{pillar.score.toFixed(1)}</span>
+                  <span className={`text-sm font-semibold ${pillarTone(pillar.score)}`}>{formatNumber(pillar.score, 1)}</span>
                 </span>
               </div>
               <Progress

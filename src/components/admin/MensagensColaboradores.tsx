@@ -18,7 +18,6 @@ import {
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -34,6 +33,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { useDepartments } from "@/hooks/useDepartments";
 import {
   zappMensagensService,
@@ -111,6 +111,7 @@ export function MensagensColaboradores() {
   const [texto, setTexto] = useState("");
   const [ultimoResultado, setUltimoResultado] = useState<ResultadoEnvioZapp | null>(null);
   const [editandoId, setEditandoId] = useState<string | null>(null);
+  const [grupoAExcluir, setGrupoAExcluir] = useState<{ id: string; nome: string } | null>(null);
   const [novoGrupo, setNovoGrupo] = useState({
     nome: "",
     group_key: "",
@@ -132,7 +133,7 @@ export function MensagensColaboradores() {
     queryKey: ["zapp-colaboradores"],
     queryFn: async (): Promise<LinhaColaborador[]> => {
       // A RPC ja resolve departamento e grupo de trabalho (e respeita o opt-out);
-      // sem permissao para ela, a tela cai na lista simples de profiles.
+      // sem permissão para ela, a tela cai na lista simples de profiles.
       const comDepartamento = await zappMensagensService.listarColaboradoresDoDepartamento();
       if (comDepartamento && comDepartamento.length > 0) {
         return comDepartamento.map((colaborador) => ({
@@ -161,10 +162,10 @@ export function MensagensColaboradores() {
       if (resultado.ok) {
         toast.success(`Zapp respondeu: conexao ${resultado.conexao}.`);
       } else {
-        toast.error(resultado.motivo ?? "O Zapp nao respondeu.");
+        toast.error(resultado.motivo ?? "O Zapp não respondeu.");
       }
     },
-    onError: () => toast.error("Nao foi possivel falar com a edge do Zapp."),
+    onError: () => toast.error("Não foi possível falar com a edge do Zapp."),
   });
 
   const enviar = useMutation({
@@ -188,7 +189,7 @@ export function MensagensColaboradores() {
         toast.success("Mensagem aceita pelo Zapp.");
         setTexto("");
       } else if (resultado.status === "sem_destino") {
-        toast.warning("O colaborador nao tem telefone nem e-mail cadastrado.");
+        toast.warning("O colaborador não tem telefone nem e-mail cadastrado.");
       } else {
         toast.error(resultado.erro ?? "O Zapp recusou a mensagem.");
       }
@@ -295,11 +296,10 @@ export function MensagensColaboradores() {
         <Button
           variant="outline"
           onClick={() => diagnostico.mutate()}
-          disabled={diagnostico.isPending}
+          loading={diagnostico.isPending}
+          loadingText="Testando…"
         >
-          {diagnostico.isPending ? (
-            <Spinner className="mr-2 inline-block h-4 w-4" />
-          ) : diagnostico.data?.ok ? (
+          {diagnostico.data?.ok ? (
             <Wifi className="mr-2 h-4 w-4" />
           ) : (
             <WifiOff className="mr-2 h-4 w-4" />
@@ -427,13 +427,11 @@ export function MensagensColaboradores() {
 
           <Button
             onClick={() => enviar.mutate()}
-            disabled={enviar.isPending || !texto.trim()}
+            disabled={!texto.trim()}
+            loading={enviar.isPending}
+            loadingText="Enviando…"
           >
-            {enviar.isPending ? (
-              <Spinner className="mr-2 inline-block h-4 w-4" />
-            ) : (
-              <Send className="mr-2 h-4 w-4" />
-            )}
+            <Send className="mr-2 h-4 w-4" aria-hidden />
             Enviar pelo Zapp
           </Button>
 
@@ -537,14 +535,15 @@ export function MensagensColaboradores() {
               </div>
               <Button
                 onClick={() => salvarGrupo.mutate()}
-                disabled={salvarGrupo.isPending}
+                loading={salvarGrupo.isPending}
+                loadingText={editandoId ? "Salvando…" : "Cadastrando…"}
               >
                 {editandoId ? (
-                  <Pencil className="mr-2 h-4 w-4" />
+                  <Pencil className="mr-2 h-4 w-4" aria-hidden />
                 ) : (
-                  <Plus className="mr-2 h-4 w-4" />
+                  <Plus className="mr-2 h-4 w-4" aria-hidden />
                 )}
-                {editandoId ? "Salvar alteracoes" : "Cadastrar"}
+                {editandoId ? "Salvar alterações" : "Cadastrar"}
               </Button>
               {editandoId && (
                 <Button
@@ -627,7 +626,7 @@ export function MensagensColaboradores() {
                       variant="ghost"
                       size="icon"
                       aria-label={`Excluir grupo ${grupo.nome}`}
-                      onClick={() => excluirGrupo.mutate(grupo.id)}
+                      onClick={() => setGrupoAExcluir({ id: grupo.id, nome: grupo.nome })}
                       disabled={excluirGrupo.isPending}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -700,6 +699,24 @@ export function MensagensColaboradores() {
           )}
         </CardContent>
       </Card>
+      <ConfirmDialog
+        open={grupoAExcluir !== null}
+        onOpenChange={(open) => !open && setGrupoAExcluir(null)}
+        variant="danger"
+        title={`Excluir o grupo "${grupoAExcluir?.nome ?? ""}"?`}
+        description="O grupo sai desta lista e deixa de receber aviso coletivo no WhatsApp."
+        confirmText="Excluir grupo"
+        cancelText="Manter"
+        loading={excluirGrupo.isPending}
+        loadingText="Excluindo…"
+        onConfirm={() => {
+          if (!grupoAExcluir) return;
+          excluirGrupo.mutate(grupoAExcluir.id, {
+            onSuccess: () => setGrupoAExcluir(null),
+          });
+        }}
+        onCancel={() => setGrupoAExcluir(null)}
+      />
     </div>
   );
 }

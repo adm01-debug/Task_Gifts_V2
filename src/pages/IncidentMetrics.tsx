@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
 
 import { CHART_COLORS } from "@/hooks/useChartColors";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
@@ -87,7 +88,7 @@ export default function IncidentMetrics() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [typeFilter]);
 
-  const { data = [], isLoading, refetch } = useQuery({
+  const { data = [], isLoading, refetch, isError, error } = useQuery({
     queryKey: ["incident-metrics", days],
     queryFn: async () => {
       const { data, error } = await supabase.rpc("get_incident_metrics", { p_days: Number(days) });
@@ -252,6 +253,13 @@ export default function IncidentMetrics() {
             <div aria-busy="true" aria-label="Carregando incidentes">
               <SkeletonList items={4} />
             </div>
+          ) : isError ? (
+            <ErrorState
+              compact
+              title="Não foi possível carregar os incidentes"
+              description={error instanceof Error ? error.message : "Verifique a conexão e tente de novo."}
+              onRetry={() => void refetch()}
+            />
           ) : filtered.length === 0 ? (
             <div className="text-sm text-muted-foreground py-6 text-center">Sem incidentes no período.</div>
           ) : ehCelular ? (

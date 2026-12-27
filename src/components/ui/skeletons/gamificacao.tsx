@@ -8,7 +8,7 @@ export function SkeletonLeaderboard({ items = 5, className, ...props }: Skeleton
       {Array.from({ length: items }).map((_, i) => (
         <div 
           key={i} 
-          className="flex items-center gap-4 p-4 rounded-2xl border border-white/5 bg-white/5 backdrop-blur-sm"
+          className="flex items-center gap-4 p-4 rounded-2xl border border-border bg-muted/40 backdrop-blur-sm"
           style={{ animationDelay: `${i * 80}ms` }}
         >
           <Skeleton 

@@ -46,7 +46,7 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
       className={cn(
         "relative group p-4 rounded-2xl border transition-all duration-500",
         isCompleted && !isClaimed 
-          ? "bg-success/10 border-success/40 shadow-success/10" 
+          ? "bg-success/10 border-success/40 shadow-glow-success" 
           : "bg-card/40 backdrop-blur-md border-border hover:border-primary/30 hover:bg-card/60",
         isClaimed && "opacity-60 grayscale-[0.5]"
       )}
@@ -65,8 +65,8 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
               {mission.title}
             </h4>
             <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-              <span className="text-caption font-semibold text-primary italic">+{mission.xp_reward}XP</span>
-              {mission.coin_reward > 0 && <span className="text-caption font-semibold text-warning-strong italic">+{mission.coin_reward}🪙</span>}
+              <span className="text-caption font-semibold text-primary">+{mission.xp_reward}XP</span>
+              {mission.coin_reward > 0 && <span className="text-caption font-semibold text-warning-strong">+{mission.coin_reward}🪙</span>}
             </div>
           </div>
           
@@ -181,11 +181,11 @@ function DepartmentMissions() {
       <CardHeader className="p-5 pb-3 bg-muted/60 backdrop-blur-md">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-primary/20 flex items-center justify-center shadow-glow-primary">
               <Target className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <CardTitle className="text-xs font-semibold uppercase tracking-wider leading-none mb-1">Tactical ops</CardTitle>
+              <CardTitle className="text-xs font-semibold uppercase tracking-wider leading-none mb-1">Missões do departamento</CardTitle>
               <p className="text-caption text-muted-foreground font-semibold">Missões do departamento</p>
             </div>
           </div>

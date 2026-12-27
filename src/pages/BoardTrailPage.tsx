@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorState } from "@/components/ui/error-state";
 import { PageShell } from "@/components/navigation";
 import { SEOHead } from "@/components/SEOHead";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -30,9 +31,9 @@ export default function BoardTrailPage() {
   const { user } = useAuth();
   const { hasRole } = useRBAC();
   const haptics = useHaptics();
-  const { data: trails, isLoading: loadingTrails } = useBoardTrails();
+  const { data: trails, isLoading: loadingTrails, isError: erroTrilhas, refetch: refetchTrilhas } = useBoardTrails();
   const [trailId, setTrailId] = useState<string | null>(null);
-  const { data: trail, isLoading: loadingTrail } = useBoardTrail(trailId);
+  const { data: trail, isLoading: loadingTrail, isError: erroTrilha, refetch: refetchTrilha } = useBoardTrail(trailId);
   const { data: playerState } = useBoardPlayerState(trailId);
   const advance = useAdvanceBoardTrail(trailId);
 
@@ -110,6 +111,13 @@ export default function BoardTrailPage() {
           )}
           {loadingTrails ? (
             <Skeleton className="h-10 w-full" />
+          ) : erroTrilhas ? (
+            <ErrorState
+              compact
+              title="Não foi possível carregar as trilhas"
+              description="Verifique a conexão e tente de novo."
+              onRetry={() => void refetchTrilhas()}
+            />
           ) : trails?.length ? (
             <div className="flex flex-wrap gap-2">
               {trails.map((item) => (
@@ -117,6 +125,7 @@ export default function BoardTrailPage() {
                   key={item.id}
                   size="sm"
                   variant={item.id === trailId ? "default" : "outline"}
+                  className="min-h-[44px] max-w-full text-left"
                   onClick={() => setTrailId(item.id)}
                 >
                   {item.title}
@@ -134,7 +143,7 @@ export default function BoardTrailPage() {
           {trailId ? (
             <Card>
               <CardHeader className="flex flex-row items-center justify-between gap-2">
-                <CardTitle className="flex items-center gap-2 text-base">
+                <CardTitle className="flex min-w-0 items-center gap-2 break-words text-base">
                   <Flag className="h-4 w-4" aria-hidden />
                   {trail?.title || "Trilha"}
                 </CardTitle>
@@ -160,6 +169,13 @@ export default function BoardTrailPage() {
 
                 {loadingTrail ? (
                   <Skeleton className="h-40 w-full" />
+                ) : erroTrilha ? (
+                  <ErrorState
+                    compact
+                    title="Não foi possível carregar o tabuleiro"
+                    description="Verifique a conexão e tente de novo."
+                    onRetry={() => void refetchTrilha()}
+                  />
                 ) : (
                   <BoardPath
                     tiles={tiles}

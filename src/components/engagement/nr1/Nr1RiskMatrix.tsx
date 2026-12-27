@@ -10,6 +10,7 @@ import {
   requiresActionPlan,
   type Nr1RiskRow,
 } from "@/services/nr1RiskService";
+import { formatNumber } from "@/lib/format";
 
 export interface Nr1RiskMatrixProps {
   rows: Nr1RiskRow[];
@@ -59,13 +60,13 @@ export function Nr1RiskMatrix({ rows, onTreatRisk, isTreating = false, className
               </div>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <Metric label="Clima" value={row.score !== null ? row.score.toFixed(1) : "—"} />
+                <Metric label="Clima" value={row.score !== null ? formatNumber(row.score, 1) : "—"} />
                 <Metric
                   label="Probabilidade"
-                  value={row.probability !== null ? row.probability.toFixed(1) : "—"}
+                  value={row.probability !== null ? formatNumber(row.probability, 1) : "—"}
                 />
                 <Metric label="Severidade" value={`${row.severity_weight}x`} />
-                <Metric label="Grau de risco" value={grade.toFixed(1)} />
+                <Metric label="Grau de risco" value={formatNumber(grade, 1)} />
               </div>
 
               <Progress

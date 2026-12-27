@@ -159,6 +159,7 @@ function idDoYoutube(url: string): string | null {
               whileHover={{ scale: 1.1, rotate: 5 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => setIsPlaying(true)}
+              aria-label="Iniciar aula"
               className="relative w-24 h-24 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-[0_0_50px_rgba(var(--primary),0.5)] z-20"
             >
               <Play className="h-10 w-10 ml-1 fill-current" />
@@ -308,13 +309,13 @@ function QuizContent({
             : "Você precisa de 70% para passar. Tente novamente!"}
         </p>
         
-         <Button 
+         <Button size="xl" 
            onClick={() => onComplete(score)} 
            disabled={!passed}
-           className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg rounded-xl"
+            className="w-full font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg rounded-xl"
          >
            <CheckCircle2 className="h-5 w-5" />
-           {passed ? "Finalizar Protocolo de Quiz" : "Repetir Avaliação"}
+           {passed ? "Enviar avaliação" : "Repetir avaliação"}
          </Button>
       </div>
     );
@@ -362,21 +363,21 @@ function QuizContent({
       </RadioGroup>
 
       <div className="flex justify-between pt-8 gap-4">
-        <Button
+        <Button size="lg"
           variant="outline"
-          className="h-12 px-6 font-bold tracking-tight rounded-xl border-2"
+           className="px-6 font-bold tracking-tight rounded-xl border-2"
           onClick={handlePrev}
           disabled={currentQuestion === 0}
         >
           <ChevronLeft className="h-4 w-4 mr-2" />
           Anterior
         </Button>
-        <Button
-          className="flex-1 h-12 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-primary/20 rounded-xl"
+        <Button size="lg"
+           className="flex-1 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-glow-primary rounded-xl"
           onClick={handleNext}
           disabled={answers[currentQuestion] === undefined}
         >
-          {currentQuestion === questions.length - 1 ? "Finalizar Protocolo" : "Próxima Fase"}
+          {currentQuestion === questions.length - 1 ? "Enviar avaliação" : "Próxima pergunta"}
           <ChevronRight className="h-4 w-4 ml-2" />
         </Button>
       </div>
@@ -517,12 +518,12 @@ function FlashcardsContent({
         </Button>
         
          {allReviewed ? (
-           <Button 
+           <Button size="lg" 
              onClick={() => onComplete()} 
-             className="flex-1 h-12 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-primary/20 rounded-xl gap-2"
+              className="flex-1 font-semibold tracking-wider uppercase text-xs shadow-lg shadow-glow-primary rounded-xl gap-2"
            >
              <CheckCircle2 className="h-4 w-4" />
-             Protocolo concluído
+             Avaliação concluída
            </Button>
          ) : (
           <Button onClick={handleNext} disabled={currentCard === cards.length - 1}>
@@ -596,10 +597,10 @@ function ChecklistContent({
         ))}
       </div>
 
-       <Button 
+       <Button size="xl" 
          onClick={() => onComplete()} 
          disabled={!allChecked}
-         className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
+          className="w-full font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-glow-success rounded-xl"
        >
          <CheckCircle2 className="h-5 w-5" />
          Validar checklist
@@ -735,9 +736,9 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
         return (
           <div className="space-y-4">
             <VideoContent videoUrl={module.video_url || ""} />
-             <Button 
+             <Button size="xl" 
                onClick={() => handleComplete()} 
-               className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
+                className="w-full font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-glow-success rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
                Validar visualização
@@ -751,9 +752,9 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
             <div className="max-h-96 overflow-y-auto p-4 rounded-lg bg-muted/50">
               <TextContent content={content as { text?: string; html?: string }} />
             </div>
-             <Button 
+             <Button size="xl" 
                onClick={() => handleComplete()} 
-               className="w-full h-14 font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
+                className="w-full font-semibold uppercase tracking-wider text-xs gap-3 shadow-lg shadow-glow-success rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
                Confirmar leitura
@@ -840,13 +841,13 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
            <TooltipProvider>
            <Tooltip>
              <TooltipTrigger asChild>
-               <Button
+               <Button size="lg"
                  ref={closeButtonRef}
                  variant="ghost"
                  onClick={sair}
                  aria-label="Fechar módulo e voltar à trilha"
                  aria-keyshortcuts="Escape"
-                 className="h-12 gap-2 rounded-full px-3 sm:px-4 hover:bg-destructive/10 hover:text-destructive transition-colors"
+                  className="gap-2 rounded-full px-3 sm:px-4 hover:bg-destructive/10 hover:text-destructive transition-colors"
                >
                  <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                  <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline">
@@ -908,12 +909,12 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
              </p>
              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
                {nextModuleTitle && onNext && (
-                 <Button onClick={onNext} className="h-12 gap-2 font-bold">
+                 <Button size="lg" onClick={onNext} className="gap-2">
                    Próximo: {nextModuleTitle}
                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                  </Button>
                )}
-               <Button variant="outline" onClick={onClose} className="h-12 gap-2 font-bold">
+               <Button size="lg" variant="outline" onClick={onClose} className="gap-2">
                  Voltar à trilha
                </Button>
              </div>
@@ -923,7 +924,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
            {/* Main Content Area */}
            <div className="lg:col-span-8 space-y-6">
-             <Card className="border-none bg-card/50 shadow-lg shadow-primary/5 ring-1 ring-white/10 overflow-hidden">
+             <Card className="border-none bg-card/50 shadow-lg shadow-glow-primary ring-1 ring-white/10 overflow-hidden">
                <CardContent className="p-0">
                  {/* A chave força a remontagem ao aplicar a retomada,
                      garantindo que os estados iniciais sejam reaplicados. */}

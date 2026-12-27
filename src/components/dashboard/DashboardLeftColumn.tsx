@@ -10,6 +10,7 @@ import { CelebrationsBanner } from "@/components/CelebrationsBanner";
 import { PulseSurveyWidget } from "@/components/PulseSurveyWidget";
 import { AnnouncementsBoard } from "@/components/AnnouncementsBoard";
 import { AutoChallengesWidget } from "@/components/AutoChallengesWidget";
+import { WeeklyGoalsWidget } from "@/components/WeeklyGoalsWidget";
 import { StaggeredContainer, StaggeredItemLeft } from "@/components/StaggeredContainer";
 import { LazyWidget } from "./LazyWidget";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -53,6 +54,12 @@ export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
             <AutoChallengesWidget />
           </div>
         </SectionErrorBoundary>
+      </StaggeredItemLeft>
+
+      <StaggeredItemLeft>
+        <div data-tour="weekly-goals">
+          <WeeklyGoalsWidget />
+        </div>
       </StaggeredItemLeft>
 
       <StaggeredItemLeft>
