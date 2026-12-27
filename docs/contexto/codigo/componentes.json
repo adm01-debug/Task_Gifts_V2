@@ -2913,9 +2913,10 @@
     "AnimatedFireIndicator"
    ],
    "export_default": null,
-   "linhas": 226,
+   "linhas": 228,
    "dominio": "components/effects",
    "hooks_locais": [
+    "useReducedMotion",
     "useSoundEffects"
    ],
    "tabelas": [],
@@ -4697,7 +4698,7 @@
     "TourLauncher"
    ],
    "export_default": null,
-   "linhas": 188,
+   "linhas": 191,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useOnboardingTour"
@@ -6245,7 +6246,7 @@
     "SidebarUserStats"
    ],
    "export_default": null,
-   "linhas": 204,
+   "linhas": 195,
    "dominio": "components/sidebar",
    "hooks_locais": [
     "useCurrentProfile"

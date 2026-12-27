@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ui): bloco do usuario compacto no menu, ajuda fora do conteudo e menos movimento de verdade (#1168)",
    "fix(textos): abas administrativas em portugues, virgula decimal e capitalizacao dos formularios (#1167)",
    "fix(ui): erro das ligas com saida e vazio da pesquisa continua com significado (#1166)",
    "fix(design): brilhos inválidos, glow fora das telas de trabalho e classes mortas (#1164)",
-   "perf(telemetria): carrega o jsPDF so quando o admin exporta (#1165)",
-   "test(loja): saldo do cenario cobre a compra a preco cheio (#1163)"
+   "perf(telemetria): carrega o jsPDF so quando o admin exporta (#1165)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

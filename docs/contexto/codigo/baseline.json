@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cca9a0294f7b6566af266265c29d7557c51dfa46",
+  "commit": "c79e55f0cbba125007956eb3d8c12b522b7c8214",
   "branch": "main",
-  "data_commit": "2026-12-27T11:54:18-03:00",
+  "data_commit": "2026-12-27T12:24:30-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c79e55f",
+    "data": "2026-12-27",
+    "assunto": "fix(ui): bloco do usuario compacto no menu, ajuda fora do conteudo e menos movimento de verdade (#1168)"
+   },
    {
     "sha": "cca9a02",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "f3c273e",
     "data": "2026-12-26",
     "assunto": "fix(chaves): aviso de rotação mostra três nomes e resume o resto (#1146)"
-   },
-   {
-    "sha": "5e1b38b",
-    "data": "2026-12-26",
-    "assunto": "fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1145)"
    }
   ],
-  "arquivos_mudados_7d": 636,
+  "arquivos_mudados_7d": 637,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -192,7 +192,7 @@
     "mudancas": 23
    },
    {
-    "pasta": "src/test/unit-legado",
+    "pasta": "src/components/onboarding",
     "mudancas": 22
    }
   ],
@@ -202,12 +202,12 @@
     "mudancas": 20
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
     "mudancas": 19
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 19
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
@@ -234,11 +234,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "arquivo": "src/components/LeagueCard.tsx",
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/LeagueCard.tsx",
+    "arquivo": "src/index.css",
     "mudancas": 13
    },
    {
@@ -250,15 +250,15 @@
     "mudancas": 13
    },
    {
+    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/components/LiveLeaderboard.tsx",
     "mudancas": 12
    },
    {
     "arquivo": "src/components/goals/GoalCard.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/index.css",
     "mudancas": 12
    },
    {
@@ -286,16 +286,16 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/sidebar/SidebarUserStats.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/ui/card.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 10
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 9
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2551,
   "arquivos_codigo": 1956,
-  "linhas_codigo": 336088,
+  "linhas_codigo": 336084,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 91164
+   "linhas": 91160
   },
   "src/constants": {
    "arquivos": 1,
