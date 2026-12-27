@@ -1,8 +1,8 @@
 import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
-import { motion } from "framer-motion";
 import { Building2, Target } from "lucide-react";
 import { PieChart as PieChartIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import {
@@ -140,42 +140,36 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th className="text-left p-3 font-medium text-muted-foreground">Posição</th>
-                    <th className="text-left p-3 font-medium text-muted-foreground">Departamento</th>
-                    <th className="text-right p-3 font-medium text-muted-foreground">Funcionários</th>
-                    <th className="text-right p-3 font-medium text-muted-foreground">XP total</th>
-                    <th className="text-right p-3 font-medium text-muted-foreground">Nível médio</th>
-                    <th className="text-right p-3 font-medium text-muted-foreground">Pontualidade</th>
-                    <th className="text-right p-3 font-medium text-muted-foreground">Score</th>
-                  </tr>
-                </thead>
-                <tbody>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Posição</TableHead>
+                    <TableHead>Departamento</TableHead>
+                    <TableHead className="text-right">Funcionários</TableHead>
+                    <TableHead className="text-right">XP total</TableHead>
+                    <TableHead className="text-right">Nível médio</TableHead>
+                    <TableHead className="text-right">Pontualidade</TableHead>
+                    <TableHead className="text-right">Pontuação</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {[...deptData].sort((a, b) => b.score - a.score).map((dept, index) => (
-                    <motion.tr 
-                      key={dept.name}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                      className="border-b border-border/50 hover:bg-muted/50 transition-colors"
-                    >
-                      <td className="p-3"><Badge variant={index < 3 ? "default" : "secondary"}>#{index + 1}</Badge></td>
-                      <td className="p-3 font-medium">{dept.name}</td>
-                      <td className="p-3 text-right">{dept.funcionarios}</td>
-                      <td className="p-3 text-right">{dept.xpTotal.toLocaleString('pt-BR')}</td>
-                      <td className="p-3 text-right">{dept.nivelMedio.toFixed(1)}</td>
-                      <td className="p-3 text-right">
+                    <TableRow key={dept.name}>
+                      <TableCell><Badge variant={index < 3 ? "default" : "secondary"}>#{index + 1}</Badge></TableCell>
+                      <TableCell className="font-medium">{dept.name}</TableCell>
+                      <TableCell className="text-right">{dept.funcionarios}</TableCell>
+                      <TableCell className="text-right">{dept.xpTotal.toLocaleString('pt-BR')}</TableCell>
+                      <TableCell className="text-right">{dept.nivelMedio.toFixed(1).replace('.', ',')}</TableCell>
+                      <TableCell className="text-right">
                         <span className={dept.pontualidade >= 90 ? 'text-success' : dept.pontualidade >= 70 ? 'text-warning-strong' : 'text-destructive'}>
                           {dept.pontualidade}%
                         </span>
-                      </td>
-                      <td className="p-3 text-right font-bold">{dept.score}</td>
-                    </motion.tr>
+                      </TableCell>
+                      <TableCell className="text-right font-semibold">{dept.score}</TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
           </CardContent>
         </Card>
