@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed6f086ef6af1c917b1ce73cfd7a75cd977b20c5",
+  "commit": "5370cfff630bb7a680b450d61d0cf04957eb09a1",
   "branch": "main",
-  "data_commit": "2026-12-27T12:58:36-03:00",
+  "data_commit": "2026-12-27T13:07:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5370cff",
+    "data": "2026-12-27",
+    "assunto": "fix(sessao): sessão expirada, 2FA e providers sem estado preso (#1173)"
+   },
+   {
+    "sha": "4ea4559",
+    "data": "2026-12-27",
+    "assunto": "fix(front): quebra o laco infinito de refetch da sincronizacao entre abas (#1171)"
+   },
    {
     "sha": "ed6f086",
     "data": "2026-12-27",
@@ -121,19 +131,9 @@
     "sha": "4d2f1df",
     "data": "2026-12-26",
     "assunto": "fix(campanhas): nome e podio dos times legiveis no celular (#1149)"
-   },
-   {
-    "sha": "2318817",
-    "data": "2026-12-26",
-    "assunto": "fix(campanhas): podio com contraste garantido nos tres lugares (#1148)"
-   },
-   {
-    "sha": "4825fc3",
-    "data": "2026-12-26",
-    "assunto": "fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1147)"
    }
   ],
-  "arquivos_mudados_7d": 637,
+  "arquivos_mudados_7d": 656,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 117
+    "mudancas": 116
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2551,
-  "arquivos_codigo": 1956,
-  "linhas_codigo": 336085,
+  "arquivos_total": 2557,
+  "arquivos_codigo": 1962,
+  "linhas_codigo": 336853,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 403,
   "cron_jobs": 46,
-  "testes": 741,
+  "testes": 746,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 91161
+   "linhas": 91199
   },
   "src/constants": {
    "arquivos": 1,
@@ -404,7 +404,7 @@
   },
   "src/hooks": {
    "arquivos": 164,
-   "linhas": 18541
+   "linhas": 18547
   },
   "src/i18n": {
    "arquivos": 2,
@@ -415,8 +415,8 @@
    "linhas": 13722
   },
   "src/lib": {
-   "arquivos": 152,
-   "linhas": 26025
+   "arquivos": 153,
+   "linhas": 26194
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29504
+   "linhas": 29487
   },
   "src/services": {
    "arquivos": 118,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 710,
-   "linhas": 81704
+   "arquivos": 715,
+   "linhas": 82276
   },
   "src/types": {
    "arquivos": 2,
@@ -590,7 +590,7 @@
   },
   {
    "arquivo": "src/lib/erroDeMutation.ts",
-   "linha": 58,
+   "linha": 59,
    "tipo": "TODO",
    "texto": "erro de edge chegava com"
   },

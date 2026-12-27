@@ -958,7 +958,7 @@
    "hooks_exportados": [
     "useAICoach"
    ],
-   "linhas": 304,
+   "linhas": 306,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -981,7 +981,7 @@
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAnnouncements.ts",
@@ -1156,7 +1156,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 124,
+   "usado_por": 123,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -4912,7 +4912,7 @@
    "hooks_exportados": [
     "useTwoFactor"
    ],
-   "linhas": 90,
+   "linhas": 94,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

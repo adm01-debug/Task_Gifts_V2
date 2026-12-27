@@ -1634,7 +1634,7 @@
     "SegundoFatorGate"
    ],
    "export_default": null,
-   "linhas": 55,
+   "linhas": 84,
    "dominio": "components/auth",
    "hooks_locais": [
     "useAuth",
@@ -4368,7 +4368,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -5191,7 +5191,7 @@
     "Providers"
    ],
    "export_default": null,
-   "linhas": 150,
+   "linhas": 144,
    "dominio": "components",
    "hooks_locais": [
     "useI18n",
@@ -5600,7 +5600,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 195,
    "dominio": "components/rbac",
    "hooks_locais": [
     "useAuth",
@@ -6784,7 +6784,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 330,
+   "usado_por": 331,
    "orfao": false
   },
   {
@@ -7029,7 +7029,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 50,
+   "usado_por": 51,
    "orfao": false
   },
   {
@@ -8042,7 +8042,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 124,
+   "usado_por": 123,
    "orfao": false
   },
   {
@@ -8270,7 +8270,7 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 376,
+   "linhas": 374,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9447,10 +9447,9 @@
     "ResetPassword"
    ],
    "export_default": "ResetPassword",
-   "linhas": 383,
+   "linhas": 368,
    "dominio": "pages",
    "hooks_locais": [
-    "useAuth",
     "useFormTelemetry"
    ],
    "tabelas": [],

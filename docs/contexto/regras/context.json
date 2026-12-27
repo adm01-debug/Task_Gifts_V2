@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ed6f086ef6af1c917b1ce73cfd7a75cd977b20c5",
+  "sha": "5370cfff630bb7a680b450d61d0cf04957eb09a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-27 16:07 UTC",
-  "files_total": 2566,
-  "code_files": 2406,
-  "code_lines": 398303
+  "generated_at": "2026-12-27 16:13 UTC",
+  "files_total": 2572,
+  "code_files": 2412,
+  "code_lines": 399071
  },
  "version": "1.3.2",
- "facts_hash": "0d34c80f19d3bc07",
+ "facts_hash": "c09397d253a48b48",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,8 +211,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1027,
-   ".tsx": 899,
+   ".ts": 1029,
+   ".tsx": 903,
    ".sql": 444,
    ".mjs": 28,
    ".py": 5,
@@ -54723,7 +54723,7 @@
      "two_factor_status",
      "two_factor_verify"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -54758,7 +54758,7 @@
      "two_factor_status",
      "two_factor_verify"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "",
@@ -54933,7 +54933,7 @@
      "purchase_shop_reward",
      "registrar_meu_acesso"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "",
@@ -54955,7 +54955,7 @@
      "two_factor_verify",
      "user_has_passkeys"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -54985,7 +54985,7 @@
      "get_monthly_trends",
      "registrar_meu_acesso"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -55066,7 +55066,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -55115,7 +55115,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -55148,7 +55148,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 42
+    "deps_count": 43
    },
    {
     "path": "",
@@ -55176,7 +55176,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -55202,7 +55202,7 @@
      "registrar_meu_acesso",
      "respond_card_trade"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -55330,7 +55330,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 124
+    "deps_count": 125
    },
    {
     "path": "",
@@ -55362,7 +55362,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -55579,7 +55579,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 117
+    "deps_count": 118
    },
    {
     "path": "",
@@ -55606,7 +55606,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -55692,7 +55692,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -55809,7 +55809,7 @@
      "start_trail_module",
      "sync_trail_progress"
     ],
-    "deps_count": 281
+    "deps_count": 282
    },
    {
     "path": "",
@@ -55896,7 +55896,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 129
+    "deps_count": 130
    },
    {
     "path": "",
@@ -56057,7 +56057,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 177
+    "deps_count": 178
    },
    {
     "path": "",
@@ -56143,7 +56143,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -56225,7 +56225,7 @@
      "registrar_meu_acesso",
      "settle_boss_battle"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -56292,7 +56292,7 @@
      "registrar_meu_acesso",
      "zapp_colaboradores_do_departamento"
     ],
-    "deps_count": 111
+    "deps_count": 112
    },
    {
     "path": "",
@@ -56394,7 +56394,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -56475,7 +56475,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 146
+    "deps_count": 147
    },
    {
     "path": "",
@@ -56669,7 +56669,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 204
+    "deps_count": 205
    },
    {
     "path": "",
@@ -56743,7 +56743,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 127
+    "deps_count": 129
    },
    {
     "path": "",
@@ -56816,7 +56816,7 @@
      "registrar_meu_acesso",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -56873,7 +56873,7 @@
      "two_factor_verify",
      "user_has_passkeys"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -56991,7 +56991,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 124
+    "deps_count": 125
    },
    {
     "path": "",
@@ -57054,7 +57054,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -57162,7 +57162,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 126
+    "deps_count": 127
    },
    {
     "path": "",
@@ -57199,7 +57199,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 33
    },
    {
     "path": "",
@@ -57213,7 +57213,7 @@
      "promote_webhook_secret",
      "rotate_webhook_secret"
     ],
-    "deps_count": 33
+    "deps_count": 36
    },
    {
     "path": "",
@@ -57334,7 +57334,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 119
+    "deps_count": 120
    },
    {
     "path": "/eventos/:eventId",
@@ -57369,7 +57369,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "/quest-builder",
@@ -57418,21 +57418,16 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 111
+    "deps_count": 112
    },
    {
     "path": "/reset-password",
     "file": "src/pages/ResetPassword.tsx",
     "component": "ResetPassword",
-    "tables_transitive": [
-     "new_device_alerts",
-     "user_devices"
-    ],
+    "tables_transitive": [],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_meu_acesso"
-    ],
-    "deps_count": 34
+    "rpc_transitive": [],
+    "deps_count": 25
    }
   ],
   "edge_functions": [
@@ -58219,6 +58214,13 @@
    },
    {
     "path": "*",
+    "component": "Onde",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/destinoDoGoogle.test.tsx"
+   },
+   {
+    "path": "*",
     "component": "Tela",
     "guard": "",
     "roles": [],
@@ -58293,6 +58295,20 @@
     "guard": "",
     "roles": [],
     "file": "src/test/backLink.test.tsx"
+   },
+   {
+    "path": "/",
+    "component": "Onde",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/test/destinoDoGoogle.test.tsx"
+   },
+   {
+    "path": "/",
+    "component": "Destino",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/destinoRedefinirSenha.test.tsx"
    },
    {
     "path": "/",
@@ -59058,6 +59074,13 @@
     "guard": "",
     "roles": [],
     "file": "src/test/backLink.test.tsx"
+   },
+   {
+    "path": "/loja",
+    "component": "Onde",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/test/destinoDoGoogle.test.tsx"
    },
    {
     "path": "/loja",
@@ -62027,6 +62050,14 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/test/destinoDoGoogle.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/test/destinoDoGoogle.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/test/indicadorAtrasado.test.tsx"
    },
    {
@@ -62334,7 +62365,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 91161,
+   "lines": 91199,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62574,7 +62605,7 @@
   {
    "module": "src/hooks",
    "files": 164,
-   "lines": 18541,
+   "lines": 18547,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -62788,8 +62819,8 @@
   },
   {
    "module": "src/lib",
-   "files": 152,
-   "lines": 26025,
+   "files": 153,
+   "lines": 26194,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -62949,7 +62980,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29504,
+   "lines": 29487,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63525,8 +63556,8 @@
   },
   {
    "module": "src/test",
-   "files": 710,
-   "lines": 81704,
+   "files": 715,
+   "lines": 82276,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63536,12 +63567,12 @@
     "pwaRegister.ts: useRegisterSW"
    ],
    "docs": [
+    "aiCoachSessaoExpirada.test.tsx: Etapa 32: status do fetch do coach vira a mensagem canônica das edge functions.",
     "bossReport.edgecases.test.ts: Casos-limite do relatório consolidado do Chefão. Foco em branches que a simulação aleatória raramente cobre: fronteiras exatas da janela, datas inválidas, meses vazios, virada de ano, saneamento de parâmetros e contagem de batalhas sem data.",
     "campaignImport.simulation.test.ts: Simulacao exaustiva do motor de ingestao de resultados de campanhas. Objetivo: provar que nenhuma planilha hostil produz credito indevido, duplicidade silenciosa ou excecao nao tratada.",
     "confirmarExclusoes118.test.tsx: Etapa 118 do PLANO-150: toda exclusão de um clique precisa pedir confirmação com o nome do item, e \"Manter\" não pode apagar nada.",
     "conquistaCompartilhar.test.tsx: Etapa 106: o botao de compartilhar da conquista existia sem onClick e sem nome acessivel. Agora compartilha (Web Share) ou copia o link da conquista.",
-    "departmentWarConfig.simulation.test.ts: Simulacao massiva do motor de configuracao da Guerra de departamentos. Objetivo: provar, antes de qualquer gestor tocar na tela, que nenhuma combinacao de entradas (inclusive hostis) produz configuracao que estoure a economia, quebre invariantes ou lance excecao.",
-    "edgeErrors.simulation.test.ts: Simulação exaustiva do classificador de erros de Edge Functions. Cobre ~1.000 combinações de status x corpo x header x erro local."
+    "departmentWarConfig.simulation.test.ts: Simulacao massiva do motor de configuracao da Guerra de departamentos. Objetivo: provar, antes de qualquer gestor tocar na tela, que nenhuma combinacao de entradas (inclusive hostis) produz configuracao que estoure a economia, quebre invariantes ou lance excecao."
    ],
    "deps": [
     "@\\/lib\\",
@@ -63596,6 +63627,7 @@
     "src/test/adminService.test.ts",
     "src/test/aiCoachCopiarResposta.test.tsx",
     "src/test/aiCoachService.test.ts",
+    "src/test/aiCoachSessaoExpirada.test.tsx",
     "src/test/aiCourseBuilderHistorico.test.tsx",
     "src/test/aiCourseBuilderService.test.ts",
     "src/test/alertasGestor108.test.ts",
@@ -63656,8 +63688,7 @@
     "src/test/bingoService.test.ts",
     "src/test/boardChallenge.simulation.test.ts",
     "src/test/boardStats.simulation.test.ts",
-    "src/test/boardStatsExport.simulation.test.ts",
-    "src/test/boardStatsPdf.simulation.test.ts"
+    "src/test/boardStatsExport.simulation.test.ts"
    ]
   },
   {
@@ -72109,6 +72140,10 @@
     "msg": "Não foi possível excluir o reconhecimento."
    },
    {
+    "file": "src/components/Providers.tsx",
+    "msg": "Não foi possível atualizar os dados."
+   },
+   {
     "file": "src/components/PushNotificationGlobalToggle.tsx",
     "msg": "\n            className="
    },
@@ -74783,6 +74818,10 @@
    {
     "file": "src/components/rbac/ProtectedRoute.tsx",
     "text": "// Requer nível mínimo 60"
+   },
+   {
+    "file": "src/components/rbac/ProtectedRoute.tsx",
+    "text": "Google sem concluir e entrou com senha não pode ser puxado depois pelo \"/\"."
    },
    {
     "file": "src/components/rbac/ProtectedRoute.tsx",
@@ -89592,6 +89631,11 @@
     "value": "\"postLoginRedirect\""
    },
    {
+    "file": "src/lib/redirecionamentoSeguro.ts",
+    "name": "VALIDADE_DESTINO_MS",
+    "value": "10"
+   },
+   {
     "file": "src/lib/sentryPrivacidade.ts",
     "name": "PROFUNDIDADE_MAXIMA",
     "value": "6"
@@ -90997,12 +91041,6 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
-   },
-   {
-    "file": "src/components/Providers.tsx",
-    "field": "type",
-    "value": "updated",
-    "kind": "compara"
    },
    {
     "file": "src/components/PulseSurveyWidget.tsx",
@@ -94367,6 +94405,12 @@
    {
     "file": "src/lib/realtimeStatus.ts",
     "field": "status",
+    "value": "SUBSCRIBED",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/realtimeStatus.ts",
+    "field": "status",
     "value": "CHANNEL_ERROR",
     "kind": "compara"
    },
@@ -94387,6 +94431,24 @@
     "field": "type",
     "value": "http",
     "kind": "escreve"
+   },
+   {
+    "file": "src/lib/syncEntreAbas.ts",
+    "field": "type",
+    "value": "updated",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/syncEntreAbas.ts",
+    "field": "type",
+    "value": "invalidate",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/syncEntreAbas.ts",
+    "field": "type",
+    "value": "success",
+    "kind": "compara"
    },
    {
     "file": "src/lib/warAutoHooks.ts",
@@ -102111,6 +102173,14 @@
     "name": "clearHistory devolve false em erro sem avisar"
    },
    {
+    "file": "src/test/aiCoachSessaoExpirada.test.tsx",
+    "name": "erro do AI coach"
+   },
+   {
+    "file": "src/test/aiCoachSessaoExpirada.test.tsx",
+    "name": "status %i"
+   },
+   {
     "file": "src/test/aiCourseBuilderHistorico.test.tsx",
     "name": "geracoes anteriores de trilha por IA"
    },
@@ -109383,8 +109453,32 @@
     "name": "monta o destino com contexto para %s"
    },
    {
+    "file": "src/test/destinoDoGoogle.test.tsx",
+    "name": "deep link depois do login com Google"
+   },
+   {
+    "file": "src/test/destinoDoGoogle.test.tsx",
+    "name": "leva ao destino guardado e consome uma única vez"
+   },
+   {
+    "file": "src/test/destinoDoGoogle.test.tsx",
+    "name": "sem sessão o destino continua guardado para depois do login"
+   },
+   {
+    "file": "src/test/destinoDoGoogle.test.tsx",
+    "name": "entrou por outro caminho: a sobra é descartada e não puxa o "
+   },
+   {
+    "file": "src/test/destinoDoGoogle.test.tsx",
+    "name": "sem destino a raiz abre normalmente"
+   },
+   {
     "file": "src/test/destinoRedefinirSenha.test.tsx",
     "name": "Destino depois da redefinição de senha (etapa 31)"
+   },
+   {
+    "file": "src/test/destinoRedefinirSenha.test.tsx",
+    "name": "logado que abre o link do gestor vê o formulário, sem ser expulso (etapa 166)"
    },
    {
     "file": "src/test/destinoRedefinirSenha.test.tsx",
@@ -109397,10 +109491,6 @@
    {
     "file": "src/test/destinoRedefinirSenha.test.tsx",
     "name": "helper aceita só destino interno e descarta URL externa"
-   },
-   {
-    "file": "src/test/destinoRedefinirSenha.test.tsx",
-    "name": "o destino guardado pelo Google mantém a query do deep link"
    },
    {
     "file": "src/test/destinoRedefinirSenha.test.tsx",
@@ -119363,6 +119453,26 @@
     "name": "mantem deduplicacao e numeracao das linhas em lotes"
    },
    {
+    "file": "src/test/providersGlobais.test.tsx",
+    "name": "Providers"
+   },
+   {
+    "file": "src/test/providersGlobais.test.tsx",
+    "name": "o toggle "
+   },
+   {
+    "file": "src/test/providersGlobais.test.tsx",
+    "name": "refetch que falha com dado em cache avisa; a primeira carga não (etapa 83)"
+   },
+   {
+    "file": "src/test/providersGlobais.test.tsx",
+    "name": "JWT vencido numa query aciona o tratamento de sessão (etapa 29)"
+   },
+   {
+    "file": "src/test/providersGlobais.test.tsx",
+    "name": "ao voltar online refaz mesmo o dado dentro do staleTime (etapa 37)"
+   },
+   {
     "file": "src/test/pullToRefreshResultado.test.tsx",
     "name": "PullToRefresh mostra o resultado (etapa 57)"
    },
@@ -121032,6 +121142,10 @@
    },
    {
     "file": "src/test/realtimeStatusReconexao.test.ts",
+    "name": "revalida de novo quando o canal volta, pelo que mudou durante a queda"
+   },
+   {
+    "file": "src/test/realtimeStatusReconexao.test.ts",
     "name": "nao revalida em canal saudavel"
    },
    {
@@ -121152,11 +121266,11 @@
    },
    {
     "file": "src/test/redirecionamentoSeguro.test.ts",
-    "name": "volta do Google usa o destino guardado e o apaga"
+    "name": "o App chama no render: não pode apagar o destino guardado pelo Google"
    },
    {
     "file": "src/test/redirecionamentoSeguro.test.ts",
-    "name": "valor guardado tambem passa pela validacao"
+    "name": "destino do Google mantém a query, tem validade e passa pela validação"
    },
    {
     "file": "src/test/reducedMotion.test.ts",
@@ -122040,6 +122154,18 @@
    },
    {
     "file": "src/test/segundoFatorGate.test.tsx",
+    "name": "enquanto a consulta carrega a tela protegida nao renderiza"
+   },
+   {
+    "file": "src/test/segundoFatorGate.test.tsx",
+    "name": "%s: falha fechado com "
+   },
+   {
+    "file": "src/test/segundoFatorGate.test.tsx",
+    "name": "refetch que falha com resposta em cache nao bloqueia a tela"
+   },
+   {
+    "file": "src/test/segundoFatorGate.test.tsx",
     "name": "conta sem fator inscrito ve a tela normalmente"
    },
    {
@@ -122649,6 +122775,42 @@
    {
     "file": "src/test/sequenciaDasMissoesDiarias.test.tsx",
     "name": "sem perfil carregado não inventa sequência"
+   },
+   {
+    "file": "src/test/sessaoExpirada.test.ts",
+    "name": "401 de edge function"
+   },
+   {
+    "file": "src/test/sessaoExpirada.test.ts",
+    "name": "renova o token e reexecuta uma vez"
+   },
+   {
+    "file": "src/test/sessaoExpirada.test.ts",
+    "name": "401 persistente encerra só a sessão deste aparelho"
+   },
+   {
+    "file": "src/test/sessaoExpirada.test.ts",
+    "name": "401 persistente com %s não desloga (senão login vira laço)"
+   },
+   {
+    "file": "src/test/sessaoExpirada.test.ts",
+    "name": "refresh recusado encerra a sessão sem reexecutar"
+   },
+   {
+    "file": "src/test/sessaoExpirada.test.ts",
+    "name": "falha de rede no refresh não desloga"
+   },
+   {
+    "file": "src/test/sessaoExpirada.test.ts",
+    "name": "sem sessão (verify-ip, passkey) não mexe"
+   },
+   {
+    "file": "src/test/sessaoExpirada.test.ts",
+    "name": "401 com código do próprio handler não é sessão vencida"
+   },
+   {
+    "file": "src/test/sessaoExpirada.test.ts",
+    "name": "reconhece o erro de sessão do PostgREST e ignora RLS"
    },
    {
     "file": "src/test/shopPurchaseRpc.test.ts",
@@ -123409,6 +123571,30 @@
    {
     "file": "src/test/syncEntreAbas167.test.tsx",
     "name": "cancelar para de escutar"
+   },
+   {
+    "file": "src/test/syncEntreAbasSemLaco.test.tsx",
+    "name": "sincronizacao entre abas sem laco de refetch"
+   },
+   {
+    "file": "src/test/syncEntreAbasSemLaco.test.tsx",
+    "name": "uma aba sozinha nao refaz o proprio fetch nem atende o proprio aviso"
+   },
+   {
+    "file": "src/test/syncEntreAbasSemLaco.test.tsx",
+    "name": "abrir duas abas e recarregar dados nao gera ping-pong"
+   },
+   {
+    "file": "src/test/syncEntreAbasSemLaco.test.tsx",
+    "name": "resgate na aba A atualiza saldo e estoque da aba B e as chamadas param"
+   },
+   {
+    "file": "src/test/syncEntreAbasSemLaco.test.tsx",
+    "name": "segundo resgate com o refetch ainda no ar tambem chega na aba B"
+   },
+   {
+    "file": "src/test/syncEntreAbasSemLaco.test.tsx",
+    "name": "as duas abas invalidando juntas (Realtime) tambem estabilizam"
    },
    {
     "file": "src/test/tabelaDensa85.test.tsx",
@@ -144327,6 +144513,7 @@
       "compara:src/components/GlobalMessageProvider.tsx",
       "compara:src/components/mobile/HapticWrapper.tsx",
       "compara:src/hooks/useFeedback.ts",
+      "compara:src/lib/syncEntreAbas.ts",
       "escreve:src/hooks/useFeedback.ts",
       "escreve:src/stories/feedback/Notifications.stories.tsx"
      ],
@@ -144360,9 +144547,6 @@
      "user": [
       "compara:src/components/GlobalSearch.tsx",
       "compara:src/components/search/SearchResultsList.tsx"
-     ],
-     "updated": [
-      "compara:src/components/Providers.tsx"
      ],
      "rating": [
       "compara:src/components/PulseSurveyWidget.tsx",
@@ -144601,6 +144785,12 @@
      ],
      "http": [
       "escreve:src/lib/requestId.ts"
+     ],
+     "updated": [
+      "compara:src/lib/syncEntreAbas.ts"
+     ],
+     "invalidate": [
+      "compara:src/lib/syncEntreAbas.ts"
      ],
      "task_score": [
       "compara:src/lib/warAutoHooks.ts",
@@ -145290,7 +145480,8 @@
       "compara:src/hooks/useCelebrations.ts"
      ],
      "SUBSCRIBED": [
-      "compara:src/hooks/useNotifications.ts"
+      "compara:src/hooks/useNotifications.ts",
+      "compara:src/lib/realtimeStatus.ts"
      ],
      "no_data": [
       "compara:src/lib/bossExecutiveSummary.ts"
@@ -162532,6 +162723,14 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/test/destinoDoGoogle.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/test/destinoDoGoogle.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/test/indicadorAtrasado.test.tsx"
    },
    {
@@ -162552,6 +162751,13 @@
    }
   ],
   "protected_routes": [
+   {
+    "path": "/",
+    "component": "Onde",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/test/destinoDoGoogle.test.tsx"
+   },
    {
     "path": "/admin/saude-navegacao",
     "component": "PageTransition",
@@ -162574,6 +162780,13 @@
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/test/unit-legado/access.test.tsx"
+   },
+   {
+    "path": "/loja",
+    "component": "Onde",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/test/destinoDoGoogle.test.tsx"
    },
    {
     "path": "/painel-admin",
@@ -163980,7 +164193,8 @@
     "kind": "status",
     "msg": "valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/hooks/useNotifications.ts"
+     "compara:src/hooks/useNotifications.ts",
+     "compara:src/lib/realtimeStatus.ts"
     ]
    },
    {
@@ -168212,16 +168426,12 @@
   },
   "src/components/Providers.tsx": {
    "path": "src/components/Providers.tsx",
-   "lines": 150,
+   "lines": 144,
    "exports": [
     "function Providers"
    ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "updated",
-     "kind": "compara"
-    }
+   "errors": [
+    "Não foi possível atualizar os dados."
    ]
   },
   "src/components/PulseSurveyWidget.tsx": {
@@ -170275,7 +170485,7 @@
   },
   "src/components/auth/SegundoFatorGate.tsx": {
    "path": "src/components/auth/SegundoFatorGate.tsx",
-   "lines": 55,
+   "lines": 84,
    "exports": [
     "function SegundoFatorGate"
    ]
@@ -173646,7 +173856,7 @@
   },
   "src/components/rbac/ProtectedRoute.tsx": {
    "path": "src/components/rbac/ProtectedRoute.tsx",
-   "lines": 180,
+   "lines": 195,
    "exports": [
     "function ProtectedRoute"
    ],
@@ -173660,6 +173870,7 @@
     "// Apenas autenticado",
     "// Requer permissão específica",
     "// Requer nível mínimo 60",
+    "Google sem concluir e entrou com senha não pode ser puxado depois pelo \"/\".",
     "Check if user has required access",
     "nao pode ver. Oferece caminho de volta em vez de um beco sem saida."
    ]
@@ -175935,7 +176146,7 @@
   },
   "src/hooks/useAICoach.ts": {
    "path": "src/hooks/useAICoach.ts",
-   "lines": 304,
+   "lines": 306,
    "exports": [
     "function useAICoach"
    ],
@@ -179450,7 +179661,7 @@
   },
   "src/hooks/useTwoFactor.ts": {
    "path": "src/hooks/useTwoFactor.ts",
-   "lines": 90,
+   "lines": 94,
    "exports": [
     "function useTwoFactor"
    ],
@@ -181949,7 +182160,7 @@
   },
   "src/lib/erroDeMutation.ts": {
    "path": "src/lib/erroDeMutation.ts",
-   "lines": 187,
+   "lines": 188,
    "exports": [
     "type CategoriaDeErro",
     "type ErroDeMutation",
@@ -184305,11 +184516,16 @@
   },
   "src/lib/realtimeStatus.ts": {
    "path": "src/lib/realtimeStatus.ts",
-   "lines": 26,
+   "lines": 35,
    "exports": [
     "function tratarStatusRealtime"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "SUBSCRIBED",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "CHANNEL_ERROR",
@@ -184329,11 +184545,14 @@
   },
   "src/lib/redirecionamentoSeguro.ts": {
    "path": "src/lib/redirecionamentoSeguro.ts",
-   "lines": 103,
+   "lines": 124,
    "exports": [
     "function caminhoInternoSeguro",
     "function destinoSeguro",
     "const CHAVE_DESTINO_POS_LOGIN",
+    "const VALIDADE_DESTINO_MS",
+    "function guardarDestinoOAuth",
+    "function lerDestinoOAuth",
     "function destinoPosLogin",
     "function destinoAposRedefinirSenha",
     "function deveRedirecionarDaRedefinicao"
@@ -184342,6 +184561,10 @@
     {
      "name": "CHAVE_DESTINO_POS_LOGIN",
      "value": "\"postLoginRedirect\""
+    },
+    {
+     "name": "VALIDADE_DESTINO_MS",
+     "value": "10"
     }
    ],
    "rule_comments": [
@@ -184371,7 +184594,7 @@
   },
   "src/lib/requestId.ts": {
    "path": "src/lib/requestId.ts",
-   "lines": 196,
+   "lines": 213,
    "exports": [
     "function newRequestId",
     "function invokeEdge",
@@ -184741,6 +184964,16 @@
    ],
    "doc": "Exportação do relatório de procedimento (SOPs). Premissas: a mesma estrutura saneada por `parseSequenceProcedureStats` é a fonte única da verdade — tela, CSV e PDF nunca divergem. O CSV é multi-seção (RFC 4180, com BOM adicionado no download) e neutraliza fórmulas para evitar CSV injection no Excel/ …"
   },
+  "src/lib/sessaoExpirada.ts": {
+   "path": "src/lib/sessaoExpirada.ts",
+   "lines": 66,
+   "exports": [
+    "function erroDeSessao",
+    "function encerrarSeSessaoMorta",
+    "function renovarSessaoApos401"
+   ],
+   "doc": "Etapas 28 e 29: reação única a 401 (edge functions, PostgREST, storage). Tenta renovar o token; se a sessão não puder ser renovada, sai deste aparelho e o `ProtectedRoute` leva para `/auth?redirect=`."
+  },
   "src/lib/slaTargets.ts": {
    "path": "src/lib/slaTargets.ts",
    "lines": 160,
@@ -184841,12 +185074,13 @@
   },
   "src/lib/syncEntreAbas.ts": {
    "path": "src/lib/syncEntreAbas.ts",
-   "lines": 79,
+   "lines": 134,
    "exports": [
     "const CANAL_SYNC_ABAS",
     "type ChavesParaInvalidar",
     "function publicarMudanca",
-    "function escutarMudancas"
+    "function escutarMudancas",
+    "function sincronizarEntreAbas"
    ],
    "params": [
     {
@@ -184854,10 +185088,26 @@
      "value": "\"tg-sync\""
     }
    ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "updated",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "invalidate",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "success",
+     "kind": "compara"
+    }
+   ],
    "rule_comments": [
     "nao pode quebrar um resgate que ja deu certo."
-   ],
-   "doc": "Etapa 167 — aviso de \"algo mudou\" entre abas do mesmo navegador. O saldo e o estoque sao gravados no servidor; sem isso, a aba B ficava com o numero antigo ate ela ser recarregada. Aqui so publicamos QUAIS chaves mudaram e cada aba decide invalidar as suas — nunca o dado em si. - `BroadcastChannel` …"
+   ]
   },
   "src/lib/teclado.ts": {
    "path": "src/lib/teclado.ts",
@@ -186032,7 +186282,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 376,
+   "lines": 374,
    "exports": [
     "default Auth"
    ],
@@ -187632,15 +187882,12 @@
   },
   "src/pages/ResetPassword.tsx": {
    "path": "src/pages/ResetPassword.tsx",
-   "lines": 383,
+   "lines": 368,
    "exports": [
     "function ResetPassword"
    ],
    "rpc": [
     "reset_password_with_token"
-   ],
-   "navigates": [
-    "/"
    ],
    "errors": [
     ";\nimport { Lock, CheckCircle2, Eye, EyeOff, Shield, XCircle } from ",
@@ -197991,6 +198238,16 @@
     "clearHistory devolve false em erro sem avisar"
    ]
   },
+  "src/test/aiCoachSessaoExpirada.test.tsx": {
+   "path": "src/test/aiCoachSessaoExpirada.test.tsx",
+   "lines": 45,
+   "is_test": true,
+   "doc": "Etapa 32: status do fetch do coach vira a mensagem canônica das edge functions.",
+   "tests": [
+    "erro do AI coach",
+    "status %i"
+   ]
+  },
   "src/test/aiCourseBuilderHistorico.test.tsx": {
    "path": "src/test/aiCourseBuilderHistorico.test.tsx",
    "lines": 77,
@@ -201479,9 +201736,46 @@
     "monta o destino com contexto para %s"
    ]
   },
+  "src/test/destinoDoGoogle.test.tsx": {
+   "path": "src/test/destinoDoGoogle.test.tsx",
+   "lines": 65,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/",
+     "component": "Onde",
+     "guard": "ProtectedRoute",
+     "roles": []
+    },
+    {
+     "path": "/loja",
+     "component": "Onde",
+     "guard": "ProtectedRoute",
+     "roles": []
+    },
+    {
+     "path": "*",
+     "component": "Onde",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "guards": [
+    "ProtectedRoute",
+    "ProtectedRoute"
+   ],
+   "doc": "Etapa 56 / plano200 31: o Google volta em \"/\", sem `?redirect=`.",
+   "tests": [
+    "deep link depois do login com Google",
+    "leva ao destino guardado e consome uma única vez",
+    "sem sessão o destino continua guardado para depois do login",
+    "entrou por outro caminho: a sobra é descartada e não puxa o ",
+    "sem destino a raiz abre normalmente"
+   ]
+  },
   "src/test/destinoRedefinirSenha.test.tsx": {
    "path": "src/test/destinoRedefinirSenha.test.tsx",
-   "lines": 84,
+   "lines": 90,
    "is_test": true,
    "routes": [
     {
@@ -201495,18 +201789,25 @@
      "component": "Destino",
      "guard": "",
      "roles": []
+    },
+    {
+     "path": "/",
+     "component": "Destino",
+     "guard": "",
+     "roles": []
     }
    ],
    "temporal": [
     "const hashRecuperacao = \"#access_token=eyJhbGciOi&refresh_token=abc&type=recovery&expires_in=3600\";",
-    "const voltar = await screen.findByRole(\"link\", { name: /Voltar ao login/ }, { timeout: 5000 });"
+    "const voltar = await screen.findByRole(\"link\", { name: /Voltar ao login/ }, { timeout: 5000 });",
+    "expect(await screen.findByRole(\"button\", { name: /Redefinir senha/ }, { timeout: 5000 })).toBeInTheDocument();"
    ],
    "tests": [
     "Destino depois da redefinição de senha (etapa 31)",
+    "logado que abre o link do gestor vê o formulário, sem ser expulso (etapa 166)",
     "quem está logado só é expulso de /reset-password quando não há token",
     "link do e-mail de recuperação não expulsa para o dashboard (etapa 166)",
     "helper aceita só destino interno e descarta URL externa",
-    "o destino guardado pelo Google mantém a query do deep link",
     "link inválido oferece "
    ]
   },
@@ -206345,6 +206646,19 @@
     "mantem deduplicacao e numeracao das linhas em lotes"
    ]
   },
+  "src/test/providersGlobais.test.tsx": {
+   "path": "src/test/providersGlobais.test.tsx",
+   "lines": 111,
+   "is_test": true,
+   "doc": "Etapas 29, 37, 83 e 95 com o Providers de verdade: o que depende de sessão, IP e banco vira passagem direta; a ordem e o QueryClient são os reais.",
+   "tests": [
+    "Providers",
+    "o toggle ",
+    "refetch que falha com dado em cache avisa; a primeira carga não (etapa 83)",
+    "JWT vencido numa query aciona o tratamento de sessão (etapa 29)",
+    "ao voltar online refaz mesmo o dado dentro do staleTime (etapa 37)"
+   ]
+  },
   "src/test/pullToRefreshResultado.test.tsx": {
    "path": "src/test/pullToRefreshResultado.test.tsx",
    "lines": 135,
@@ -207096,13 +207410,14 @@
   },
   "src/test/realtimeStatusReconexao.test.ts": {
    "path": "src/test/realtimeStatusReconexao.test.ts",
-   "lines": 50,
+   "lines": 61,
    "is_test": true,
    "tests": [
     "tratarStatusRealtime (etapa 37)",
     "revalida as queries quando o canal cai ou expira",
     "ignora o CLOSED do proprio cleanup (canal descartado nao caiu)",
     "continua revalidando erro real mesmo com o terceiro argumento",
+    "revalida de novo quando o canal volta, pelo que mudou durante a queda",
     "nao revalida em canal saudavel"
    ]
   },
@@ -207150,7 +207465,7 @@
   },
   "src/test/redirecionamentoSeguro.test.ts": {
    "path": "src/test/redirecionamentoSeguro.test.ts",
-   "lines": 73,
+   "lines": 90,
    "is_test": true,
    "rule_comments": [
     "valor depois do login. Sem validação, um link enviado por e-mail"
@@ -207165,8 +207480,8 @@
     "destino depois do login",
     "aceita o deep link que o ProtectedRoute montou",
     "casos negativos caem no padrao",
-    "volta do Google usa o destino guardado e o apaga",
-    "valor guardado tambem passa pela validacao"
+    "o App chama no render: não pode apagar o destino guardado pelo Google",
+    "destino do Google mantém a query, tem validade e passa pela validação"
    ]
   },
   "src/test/reducedMotion.test.ts": {
@@ -207833,10 +208148,13 @@
   },
   "src/test/segundoFatorGate.test.tsx": {
    "path": "src/test/segundoFatorGate.test.tsx",
-   "lines": 116,
+   "lines": 160,
    "is_test": true,
    "tests": [
     "SegundoFatorGate",
+    "enquanto a consulta carrega a tela protegida nao renderiza",
+    "%s: falha fechado com ",
+    "refetch que falha com resposta em cache nao bloqueia a tela",
     "conta sem fator inscrito ve a tela normalmente",
     "sessao que ja apresentou o codigo nao e barrada",
     "sessao sem o codigo mostra o pedido e esconde o conteudo",
@@ -208125,6 +208443,23 @@
     "mostra a sequência do perfil e o progresso real do dia",
     "não exibe mais a telemetria fixa",
     "sem perfil carregado não inventa sequência"
+   ]
+  },
+  "src/test/sessaoExpirada.test.ts": {
+   "path": "src/test/sessaoExpirada.test.ts",
+   "lines": 131,
+   "is_test": true,
+   "doc": "Etapa 28: 401 de edge tenta um refresh e reexecuta; se a sessão morreu, sai deste aparelho (o ProtectedRoute leva para /auth?redirect=).",
+   "tests": [
+    "401 de edge function",
+    "renova o token e reexecuta uma vez",
+    "401 persistente encerra só a sessão deste aparelho",
+    "401 persistente com %s não desloga (senão login vira laço)",
+    "refresh recusado encerra a sessão sem reexecutar",
+    "falha de rede no refresh não desloga",
+    "sem sessão (verify-ip, passkey) não mexe",
+    "401 com código do próprio handler não é sessão vencida",
+    "reconhece o erro de sessão do PostgREST e ignora RLS"
    ]
   },
   "src/test/setup.ts": {
@@ -208520,6 +208855,22 @@
     "nao invalida notificacoes nem kudos (ja sao cross-aba por Realtime)",
     "usa o mesmo nome de canal nos dois lados",
     "cancelar para de escutar"
+   ]
+  },
+  "src/test/syncEntreAbasSemLaco.test.tsx": {
+   "path": "src/test/syncEntreAbasSemLaco.test.tsx",
+   "lines": 142,
+   "is_test": true,
+   "rule_comments": [
+    "1 carga inicial + no maximo 2 por aviso: nada cresce sem limite."
+   ],
+   "tests": [
+    "sincronizacao entre abas sem laco de refetch",
+    "uma aba sozinha nao refaz o proprio fetch nem atende o proprio aviso",
+    "abrir duas abas e recarregar dados nao gera ping-pong",
+    "resgate na aba A atualiza saldo e estoque da aba B e as chamadas param",
+    "segundo resgate com o refetch ainda no ar tambem chega na aba B",
+    "as duas abas invalidando juntas (Realtime) tambem estabilizam"
    ]
   },
   "src/test/tabelaDensa85.test.tsx": {
@@ -218769,10 +219120,50 @@
   }
  },
  "git": {
-  "sha": "ed6f086ef6af1c917b1ce73cfd7a75cd977b20c5",
+  "sha": "5370cfff630bb7a680b450d61d0cf04957eb09a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5370cff",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(sessao): sessão expirada, 2FA e providers sem estado preso (#1173)",
+    "files": [
+     "src/components/Providers.tsx",
+     "src/components/auth/SegundoFatorGate.tsx",
+     "src/components/rbac/ProtectedRoute.tsx",
+     "src/hooks/useAICoach.ts",
+     "src/hooks/useTwoFactor.ts",
+     "src/lib/erroDeMutation.ts",
+     "src/lib/realtimeStatus.ts",
+     "src/lib/redirecionamentoSeguro.ts",
+     "src/lib/requestId.ts",
+     "src/lib/sessaoExpirada.ts",
+     "src/pages/Auth.tsx",
+     "src/pages/ResetPassword.tsx",
+     "src/test/aiCoachSessaoExpirada.test.tsx",
+     "src/test/destinoDoGoogle.test.tsx",
+     "src/test/destinoRedefinirSenha.test.tsx",
+     "src/test/providersGlobais.test.tsx",
+     "src/test/realtimeStatusReconexao.test.ts",
+     "src/test/reconexaoA19.test.ts",
+     "src/test/redirecionamentoSeguro.test.ts",
+     "src/test/segundoFatorGate.test.tsx",
+     "src/test/sessaoExpirada.test.ts"
+    ]
+   },
+   {
+    "sha": "4ea4559",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(front): quebra o laco infinito de refetch da sincronizacao entre abas (#1171)",
+    "files": [
+     "src/components/Providers.tsx",
+     "src/lib/syncEntreAbas.ts",
+     "src/test/syncEntreAbasSemLaco.test.tsx"
+    ]
+   },
    {
     "sha": "ed6f086",
     "date": "2026-12-27",
@@ -219115,26 +219506,6 @@
      "src/pages/ExecutiveMonthlyReport.tsx",
      "src/test/relatorioExecutivoCelular.test.ts"
     ]
-   },
-   {
-    "sha": "0e5b8b5",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(burn-rate): selo, texto e ações do disparo deixam de se desalinhar no celular (#1142)",
-    "files": [
-     "src/pages/BurnRate.tsx",
-     "src/test/disparosBurnRate.test.ts"
-    ]
-   },
-   {
-    "sha": "7d1c3b7",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(segurança): cartão do resumo semanal cabe em 375 px (#1140)",
-    "files": [
-     "src/pages/SecurityDigests.tsx",
-     "src/test/cartoesDeResumoSemanal.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -219149,6 +219520,10 @@
    [
     "src/components/ProfileAvatarSection.tsx",
     3
+   ],
+   [
+    "src/components/Providers.tsx",
+    2
    ],
    [
     "src/pages/AdminPanel.tsx",
@@ -219191,31 +219566,27 @@
     2
    ],
    [
-    "src/pages/Shop.tsx",
+    "src/components/auth/SegundoFatorGate.tsx",
     1
    ],
    [
-    "src/components/effects/AnimatedFireIndicator.tsx",
+    "src/components/rbac/ProtectedRoute.tsx",
     1
    ],
    [
-    "src/components/onboarding/TourLauncher.tsx",
+    "src/hooks/useAICoach.ts",
     1
    ],
    [
-    "src/components/sidebar/SidebarUserStats.tsx",
+    "src/hooks/useTwoFactor.ts",
     1
    ],
    [
-    "src/components/StatsGrid.tsx",
+    "src/lib/erroDeMutation.ts",
     1
    ],
    [
-    "src/components/admin/PenaltyRulesManager.tsx",
-    1
-   ],
-   [
-    "src/pages/LuckyWheelAdmin.tsx",
+    "src/lib/realtimeStatus.ts",
     1
    ]
   ]

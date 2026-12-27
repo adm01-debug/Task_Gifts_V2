@@ -608,6 +608,7 @@
    "src/hooks/useTheme.tsx",
    "src/lib/conexaoOnline.ts",
    "src/lib/erroDeMutation.ts",
+   "src/lib/sessaoExpirada.ts",
    "src/lib/syncEntreAbas.ts"
   ],
   "src/components/PulseSurveyWidget.tsx": [
@@ -1639,6 +1640,10 @@
   ],
   "src/components/auth/SegundoFatorGate.tsx": [
    "src/components/auth/TwoFactorVerify.tsx",
+   "src/components/navigation/AppShellSkeleton.tsx",
+   "src/components/navigation/IndicadorAtrasado.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/error-state.tsx",
    "src/components/ui/sonner.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useTwoFactor.ts",
@@ -3219,6 +3224,7 @@
    "src/hooks/useMinimoVisivel.ts",
    "src/hooks/useNavigationHelpers.ts",
    "src/hooks/useRBAC.ts",
+   "src/lib/redirecionamentoSeguro.ts",
    "src/lib/routes.ts"
   ],
   "src/components/rbac/RBACDashboard.tsx": [
@@ -4112,6 +4118,7 @@
    "src/hooks/useTrails.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/edgeAvailability.ts",
+   "src/lib/edgeErrors.ts",
    "src/lib/requestId.ts",
    "src/services/aiCoachService.ts",
    "src/services/loggingService.ts"
@@ -4938,7 +4945,8 @@
   "src/lib/requestId.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/edgeAvailability.ts",
-   "src/lib/edgeErrors.ts"
+   "src/lib/edgeErrors.ts",
+   "src/lib/sessaoExpirada.ts"
   ],
   "src/lib/rotaSemelhante.ts": [
    "src/lib/routes.ts"
@@ -5035,6 +5043,11 @@
   ],
   "src/lib/sequenceProcedureStatsExport.ts": [
    "src/lib/sequenceProcedureStats.ts"
+  ],
+  "src/lib/sessaoExpirada.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logoutCleanup.ts",
+   "src/services/loggingService.ts"
   ],
   "src/lib/slaTargets.ts": [
    "src/integrations/supabase/client.ts"
@@ -6341,7 +6354,6 @@
    "src/components/ui/icon-button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/spinner.tsx",
-   "src/hooks/useAuth.tsx",
    "src/hooks/useFormTelemetry.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logoutCleanup.ts",

@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 278,
+ "total": 279,
  "por_camada": {
   "integrations": 3,
-  "lib": 152,
+  "lib": 153,
   "python": 3,
   "services": 117,
   "utils": 3
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 187,
+   "usado_por": 188,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -2039,8 +2039,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
+    "hooks",
     "lib",
     "services"
    ],
@@ -2123,7 +2124,7 @@
     "registrarErroDeMutation"
    ],
    "export_default": null,
-   "linhas": 187,
+   "linhas": 188,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2866,9 +2867,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "hooks",
+    "lib",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -4039,7 +4041,7 @@
     "tratarStatusRealtime"
    ],
    "export_default": null,
-   "linhas": 26,
+   "linhas": 35,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4060,14 +4062,17 @@
    "camada": "lib",
    "exports": [
     "CHAVE_DESTINO_POS_LOGIN",
+    "VALIDADE_DESTINO_MS",
     "caminhoInternoSeguro",
     "destinoAposRedefinirSenha",
     "destinoPosLogin",
     "destinoSeguro",
-    "deveRedirecionarDaRedefinicao"
+    "deveRedirecionarDaRedefinicao",
+    "guardarDestinoOAuth",
+    "lerDestinoOAuth"
    ],
    "export_default": null,
-   "linhas": 103,
+   "linhas": 124,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4076,12 +4081,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
+    "components/rbac",
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -4123,7 +4129,7 @@
     "newRequestId"
    ],
    "export_default": null,
-   "linhas": 196,
+   "linhas": 213,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4144,7 +4150,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -4507,6 +4513,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/sessaoExpirada.ts",
+   "camada": "lib",
+   "exports": [
+    "encerrarSeSessaoMorta",
+    "erroDeSessao",
+    "renovarSessaoApos401"
+   ],
+   "export_default": null,
+   "linhas": 66,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components",
+    "lib"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/slaTargets.ts",
    "camada": "lib",
    "exports": [
@@ -4581,15 +4613,18 @@
     "CANAL_SYNC_ABAS",
     "ChavesParaInvalidar",
     "escutarMudancas",
-    "publicarMudanca"
+    "publicarMudanca",
+    "sincronizarEntreAbas"
    ],
    "export_default": null,
-   "linhas": 79,
+   "linhas": 134,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [],
-   "externos": [],
+   "externos": [
+    "@tanstack/react-query"
+   ],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
@@ -4597,7 +4632,7 @@
    "usado_por_modulos": [
     "components"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -7252,7 +7287,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 117,
+   "usado_por": 118,
    "usado_por_modulos": [
     "components",
     "components/admin",

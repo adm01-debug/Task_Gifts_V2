@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed6f086ef6` · branch `main` · 2026-12-27 16:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5370cfff63` · branch `main` · 2026-12-27 16:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1202,6 +1202,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `inactive_users` | escreve | `supabase/functions/_shared/contracts/_fixtures/responses.ts`<br>`supabase/functions/admin-alerts/index.ts` |
 | `type` | `info` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/services/certificationsService.ts` |
 | `type` | `integer` | escreve | `supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/reward-approval-review/index.ts` |
+| `type` | `invalidate` | compara | `src/lib/syncEntreAbas.ts` |
 | `type` | `ip_blocked` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`src/hooks/useSecurityPushNotifications.ts` |
 | `type` | `kudos` | compara, escreve | `src/lib/warAutoHooks.ts`<br>`src/services/autoChallengesService.ts`<br>`src/services/kudosService.ts` |
 | `type` | `kudos_given` | compara | `src/pages/SocialFeed.tsx` |
@@ -1257,7 +1258,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `start` | compara, escreve | `src/lib/boardTrailAuthoring.ts` |
 | `type` | `streak` | compara, escreve | `src/components/effects/MiniConfetti.tsx`<br>`src/hooks/useFirstTimeIndicator.ts`<br>`src/services/autoChallengesService.ts` |
 | `type` | `string` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`supabase/functions/_shared/sentry.ts`<br>`supabase/functions/_shared/webauthn.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>… +1 |
-| `type` | `success` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/components/mobile/HapticWrapper.tsx`<br>`src/hooks/useFeedback.ts`<br>`src/stories/feedback/Notifications.stories.tsx` |
+| `type` | `success` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/components/mobile/HapticWrapper.tsx`<br>`src/hooks/useFeedback.ts`<br>`src/lib/syncEntreAbas.ts`<br>`src/stories/feedback/Notifications.stories.tsx` |
 | `type` | `suggestion` | compara | `src/components/copilot/CopilotAlertSection.tsx` |
 | `type` | `summary` | escreve | `src/lib/exportReports.ts`<br>`src/pages/BIDashboard.tsx`<br>`src/pages/EngagementReports.tsx`<br>`src/pages/ManagerDashboard.tsx` |
 | `type` | `suspicious_login` | compara | `src/components/security/SecurityAlertsPanel.tsx` |
@@ -1271,7 +1272,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `trail_enrollment` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `trophy` | compara | `src/components/effects/MiniConfetti.tsx` |
 | `type` | `tween` | escreve | `src/components/mobile/PullToRefresh.tsx`<br>`src/components/mobile/SwipeablePage.tsx` |
-| `type` | `updated` | compara | `src/components/Providers.tsx` |
+| `type` | `updated` | compara | `src/lib/syncEntreAbas.ts` |
 | `type` | `urgent` | compara, escreve | `src/components/copilot/CopilotAlertSection.tsx`<br>`src/components/manager/AICopilotDashboard.tsx` |
 | `type` | `user` | compara | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `type` | `ux_rota_nao_encontrada` | escreve | `supabase/functions/admin-alerts/uxRegression.ts` |
@@ -1298,7 +1299,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `Ocupado` | escreve | `src/stories/user/AvatarAndProfile.stories.tsx` |
 | `status` | `Offline` | escreve | `src/stories/user/AvatarAndProfile.stories.tsx` |
 | `status` | `Online` | escreve | `src/stories/user/AvatarAndProfile.stories.tsx` |
-| `status` | `SUBSCRIBED` | compara | `src/hooks/useNotifications.ts` |
+| `status` | `SUBSCRIBED` | compara | `src/hooks/useNotifications.ts`<br>`src/lib/realtimeStatus.ts` |
 | `status` | `TIMED_OUT` | compara | `src/lib/realtimeStatus.ts` |
 | `status` | `absent` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
 | `status` | `accepted` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/hooks/useMentorship.ts`<br>`src/pages/Mentoria.tsx`<br>`src/services/mentorshipService.ts` |
@@ -3442,6 +3443,7 @@ _nenhum item encontrado_
 | `SAO_PAULO_OFFSET_MS` | `-3` | `src/lib/pushOutbox.ts` |
 | `DAY_MS` | `24` | `src/lib/pushOutbox.ts` |
 | `CHAVE_DESTINO_POS_LOGIN` | `"postLoginRedirect"` | `src/lib/redirecionamentoSeguro.ts` |
+| `VALIDADE_DESTINO_MS` | `10` | `src/lib/redirecionamentoSeguro.ts` |
 | `PROFUNDIDADE_MAXIMA` | `6` | `src/lib/sentryPrivacidade.ts` |
 | `TETO_EVENTOS_POR_JANELA` | `20` | `src/lib/sentryPrivacidade.ts` |
 | `TETO_REPETICAO_POR_ABA` | `2` | `src/lib/sentryPrivacidade.ts` |
@@ -3518,8 +3520,7 @@ _nenhum item encontrado_
 | `JANELA_DESFAZER_DUELO_MS` | `15000` | `src/services/duelsService.ts` |
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
 | `MINUTOS_PADRAO_POR_MODULO` | `15` | `src/services/engagementReportsService.ts` |
-| `MINIMO_PARA_FUNIL` | `5` | `src/services/flowService.ts` |
-| … +84 linhas — lista completa em `context.json` | | |
+| … +85 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3905,6 +3906,7 @@ _nenhum item encontrado_
 | A conexão ainda está fora do ar | `src/components/OfflineIndicator.tsx` |
 |  className= | `src/components/PeerRecognition.tsx` |
 | Não foi possível excluir o reconhecimento. | `src/components/ProfileKudosSection.tsx` |
+| Não foi possível atualizar os dados. | `src/components/Providers.tsx` |
 |              className= | `src/components/PushNotificationGlobalToggle.tsx` |
 | Não foi possível salvar a preferência | `src/components/PushNotificationGlobalToggle.tsx` |
 | Resposta inválida do serviço de recomendações. | `src/components/TrailRecommendations.tsx` |
@@ -4146,8 +4148,7 @@ _nenhum item encontrado_
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
 | Não foi possível alterar o modelo | `src/hooks/useNotificationTemplates.ts` |
 | Não foi possível salvar o modelo | `src/hooks/useNotificationTemplates.ts` |
-| Sessão expirada. Entre novamente para continuar. | `src/hooks/useNotifications.ts` |
-| … +285 linhas — lista completa em `context.json` | |
+| … +286 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4227,7 +4228,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6674 testes em 724 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6705 testes em 729 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4452,8 +4453,10 @@ _nenhum item encontrado_
 | `src/test/questBuilderEdicao.test.tsx` | 9 | QuestBuilder em modo edicao · carrega a quest do banco e atualiza o mesmo id ao salvar · id inexistente mostra erro com volta para quests, sem formulario · quest de outro gestor nao abre para edicao, a menos que seja admin … |
 | `src/test/rbacHierarquiaPapeis.test.tsx` | 9 | hierarquia de papéis no RBAC · admin satisfaz manager e employee · manager NÃO satisfaz admin · employee só satisfaz employee … |
 | `src/test/reauthAcoesSensiveis160.test.tsx` | 9 | reauth das ações sensíveis (etapa 160) · sem provider montado a ação não fica sem saída · primeira vez pede senha (não executa a ação ainda) · dentro da janela de 5 minutos do mesmo tipo de ação não pede senha de novo … |
+| `src/test/segundoFatorGate.test.tsx` | 9 | SegundoFatorGate · enquanto a consulta carrega a tela protegida nao renderiza · %s: falha fechado com  · refetch que falha com resposta em cache nao bloqueia a tela … |
 | `src/test/sequenceProcedureStats.test.ts` | 9 | parseSequenceProcedureStats · devolve estrutura vazia para payloads inválidos · sanea números negativos, NaN e acertos maiores que a amostra · ordena a série diária e descarta linhas sem chave … |
 | `src/test/sequenceProcedureStatsExport.test.ts` | 9 | buildSequenceStatsCsv · emite todas as seções na ordem esperada · usa CRLF e aspas em todas as células (RFC 4180) · neutraliza fórmulas e escapa aspas/vírgulas … |
+| `src/test/sessaoExpirada.test.ts` | 9 | 401 de edge function · renova o token e reexecuta uma vez · 401 persistente encerra só a sessão deste aparelho · 401 persistente com %s não desloga (senão login vira laço) … |
 | `src/test/tarefasDoCargoTela.test.tsx` | 9 | execução das tarefas do cargo · mostra o resumo, o atraso e o XP já creditado · concluir no prazo registra a entrega sem pedir confirmação · devolver para retrabalho pede confirmação antes de penalizar … |
 | `src/test/telemetriaDeRota193.test.tsx` | 9 | etapa 193 - page_view por rota · padraoDaRota troca id por :id e descarta query e hash · sem sessao nao enfileira page_view · com sessao registra page_view com rota em padrao, papel e release … |
 | `src/test/useTypePreferences.test.tsx` | 9 | useTypePreferences · aplica defaults quando o banco esta vazio · hidrata valores existentes do banco · escreve de forma aditiva, preservando tipos de outros modulos … |
@@ -4529,9 +4532,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Auth.test.tsx` | 6 | Auth — login · submit válido chama supabase.auth.signInWithPassword (não o signIn do hook) · credencial inválida mostra erro inline e toast · senha curta é barrada pela validação local, sem chamar o Supabase … |
 | `src/test/actionPlanGeneratorService.test.ts` | 6 | actionPlanGeneratorService · envia os parâmetros e devolve o id do plano · encaminha departamento e janela informados · recusa fator vazio sem chamar a RPC … |
 | `src/test/alertasGestor108.test.ts` | 6 | Alertas do painel do gestor sem rolagem interna fixa (E108) · não há mais área de rolagem com 280 px fixos · cada listagem cresce com o conteúdo até 480 px · os dois cartões alinham no topo, então o menor não estica … |
-| `src/test/alturaBotoes83.test.ts` | 6 | E083: altura do botao por tipo de ponteiro · desktop: padrao 40 px e sm 32 px · icones: 40 px no padrao e 32 px nos pequenos · toque: todo tamanho sobe para 44 px … |
-| `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
-| … +424 linhas — lista completa em `context.json` | | |
+| … +429 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4666,6 +4667,7 @@ _nenhum item encontrado_
 | // Apenas autenticado | `src/components/rbac/ProtectedRoute.tsx` |
 | // Requer permissão específica | `src/components/rbac/ProtectedRoute.tsx` |
 | // Requer nível mínimo 60 | `src/components/rbac/ProtectedRoute.tsx` |
+| Google sem concluir e entrou com senha não pode ser puxado depois pelo "/". | `src/components/rbac/ProtectedRoute.tsx` |
 | Check if user has required access | `src/components/rbac/ProtectedRoute.tsx` |
 | nao pode ver. Oferece caminho de volta em vez de um beco sem saida. | `src/components/rbac/ProtectedRoute.tsx` |
 | entre as duas operações o papel ficava sem permissão alguma. | `src/components/rbac/RolesTab.tsx` |
@@ -4897,5 +4899,4 @@ _nenhum item encontrado_
 | * Menor potência de 2 >= n (mínimo 2). */ | `src/lib/tournamentBracket.ts` |
 | `wins` conta apenas vitórias efetivas (byes não pagam), evitando inflação | `src/lib/tournamentBracket.ts` |
 | * Nunca lanca: telemetria com erro nao pode quebrar a navegacao. | `src/lib/trackEventos.ts` |
-| * Limite de memoria para o caso de o destino falhar ou nao existir. */ | `src/lib/trackEventos.ts` |
-| … +350 linhas — lista completa em `context.json` | |
+| … +351 linhas — lista completa em `context.json` | |
