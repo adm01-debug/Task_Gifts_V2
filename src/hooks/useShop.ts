@@ -1,9 +1,11 @@
-import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { profileKeys } from "./useProfiles";
 import type { Profile } from "@/services/profilesService";
 import {
   shopService,
+  type PurchaseStatus,
   type RewardCategory,
+  type ShopPurchase,
   type ShopReward,
   type ShopPromotion,
   type CreateRewardInput,
@@ -43,12 +45,26 @@ export function useShopRewardsByCategory(category: RewardCategory) {
   });
 }
 
+export const PEDIDOS_POR_PAGINA = 50;
+
+/** A proxima pagina comeca onde as anteriores pararam; pagina incompleta encerra. */
+const proximoInicio = (ultima: unknown[], paginas: unknown[][]) =>
+  ultima.length === PEDIDOS_POR_PAGINA ? paginas.reduce((n, p) => n + p.length, 0) : undefined;
+
+/** Um pedido novo entre duas paginas desloca o range: a linha da borda viria duas vezes. */
+const juntarPaginas = <T extends { id: string }>(dados: { pages: T[][] }): T[] => [
+  ...new Map(dados.pages.flat().map((p) => [p.id, p])).values(),
+];
+
 export function useUserPurchases() {
   const { user } = useAuth();
 
-  return useQuery({
+  return useInfiniteQuery({
     queryKey: shopKeys.purchases(user?.id ?? ""),
-    queryFn: () => shopService.getUserPurchases(user!.id),
+    queryFn: ({ pageParam }) => shopService.getUserPurchases(user!.id, pageParam, PEDIDOS_POR_PAGINA),
+    initialPageParam: 0,
+    getNextPageParam: proximoInicio,
+    select: juntarPaginas<ShopPurchase>,
     enabled: !!user,
     staleTime: 30000,
   });
@@ -170,11 +186,30 @@ export function useAdminRewards() {
   });
 }
 
-export function useAdminPurchases() {
-  return useQuery({
-    queryKey: shopKeys.adminPurchases(),
-    queryFn: () => shopService.getAllPurchasesAdmin(),
+export function useAdminPurchases(status?: PurchaseStatus) {
+  return useInfiniteQuery({
+    queryKey: [...shopKeys.adminPurchases(), status ?? "todos"],
+    queryFn: ({ pageParam }) =>
+      shopService.getAllPurchasesAdmin({ status, inicio: pageParam, limite: PEDIDOS_POR_PAGINA }),
+    initialPageParam: 0,
+    getNextPageParam: proximoInicio,
+    select: juntarPaginas<Awaited<ReturnType<typeof shopService.getAllPurchasesAdmin>>[number]>,
     placeholderData: keepPreviousData,
+    staleTime: 30000,
+  });
+}
+
+/** Totais do painel: contados no banco, nao no que ja foi carregado. */
+export function useAdminPurchaseCounts() {
+  return useQuery({
+    queryKey: [...shopKeys.adminPurchases(), "contagem"],
+    queryFn: async () => {
+      const [total, pendentes] = await Promise.all([
+        shopService.countPurchasesAdmin(),
+        shopService.countPurchasesAdmin("pending"),
+      ]);
+      return { total, pendentes };
+    },
     staleTime: 30000,
   });
 }

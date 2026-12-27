@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { formatNumber } from "@/lib/format";
  import { Input } from "@/components/ui/input";
  import { useState, useMemo } from "react";
-import { useUserPurchases } from "@/hooks/useShop";
+import { PEDIDOS_POR_PAGINA, useUserPurchases } from "@/hooks/useShop";
 import { shopService, type ShopPurchase } from "@/services/shopService";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -39,7 +39,16 @@ function statusDoPedido(pedido: Pick<ShopPurchase, "status" | "requires_dual_app
 }
 
 export function PurchaseHistory() {
-  const { data: purchases, isLoading, isError, refetch } = useUserPurchases();
+  const {
+    data: purchases,
+    isLoading,
+    isError,
+    refetch,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+  } = useUserPurchases();
    const [searchTerm, setSearchTerm] = useState("");
  
    const filteredPurchases = useMemo(() => {
@@ -54,7 +63,8 @@ export function PurchaseHistory() {
      return <SkeletonPurchaseHistory items={5} />;
   }
 
-  if (isError) {
+  // Falha ao buscar mais nao pode apagar o que ja esta na tela.
+  if (isError && !purchases) {
     return (
       <Card className="bg-card border-border shadow-lg">
         <CardContent className="p-0">
@@ -112,7 +122,7 @@ export function PurchaseHistory() {
                  initial={{ opacity: 0, x: -20 }}
                  animate={{ opacity: 1, x: 0 }}
                  exit={{ opacity: 0, scale: 0.95 }}
-                 transition={{ delay: index * 0.05 }}
+                 transition={{ delay: (index % PEDIDOS_POR_PAGINA) * 0.05 }}
                >
                  <Card className="group relative overflow-hidden bg-card border-border hover:border-border transition-all duration-300">
                    <div className="absolute inset-0 bg-gradient-to-r from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -177,9 +187,24 @@ export function PurchaseHistory() {
            compact
            variant="no-results"
            title="Nenhum resgate com essa busca"
-           description="Tente o nome do brinde ou o status do pedido."
+           description={
+             hasNextPage
+               ? "A busca cobre só os resgates já carregados. Carregue mais para procurar nos antigos."
+               : "Tente o nome do brinde ou o status do pedido."
+           }
            action={{ label: "Limpar busca", onClick: () => setSearchTerm("") }}
          />
+       )}
+
+       {hasNextPage && (
+         <div className="flex flex-col items-center gap-2">
+           {isFetchNextPageError && (
+             <p role="alert" className="text-sm text-destructive">Não foi possível carregar mais resgates.</p>
+           )}
+           <Button variant="outline" disabled={isFetchingNextPage} onClick={() => { void fetchNextPage(); }}>
+             {isFetchingNextPage ? "Carregando…" : "Carregar mais"}
+           </Button>
+         </div>
        )}
     </div>
   );
