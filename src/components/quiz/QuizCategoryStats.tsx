@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useCategoryStats } from "@/hooks/useQuizStats";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -155,6 +156,7 @@ export default function QuizCategoryStats() {
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="Taxa de acerto por categoria" dados={chartData} rotulo="name" series={[{ chave: "taxa", nome: "Taxa de acerto (%)" }, { chave: "respostas", nome: "Respostas" }, { chave: "tempo", nome: "Tempo médio (s)" }]} />
           </motion.div>
         ) : (
           <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">

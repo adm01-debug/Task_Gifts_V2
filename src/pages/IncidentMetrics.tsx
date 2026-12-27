@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -242,6 +243,7 @@ function IncidentMetrics() {
                 <Line yAxisId="right" type="monotone" dataKey="mttr_min" stroke={CHART_COLORS[0]} name="MTTR (min)" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="Tendência semanal" dados={trend} rotulo="week" series={[{ chave: "incidents", nome: "Incidentes" }, { chave: "mtta_min", nome: "MTTA (min)" }, { chave: "mttr_min", nome: "MTTR (min)" }]} />
           </div>
         </CardContent>
       </Card>

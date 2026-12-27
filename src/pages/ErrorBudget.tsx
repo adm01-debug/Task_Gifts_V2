@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -280,6 +281,7 @@ function ErrorBudget() {
                         <Area type="monotone" dataKey="api_fail" name="API externa (falhas)" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.20)" strokeWidth={2} />
                       </AreaChart>
                     </ResponsiveContainer>
+                    <DadosDoGrafico titulo="Falhas diárias dos últimos 30 dias" dados={chart} rotulo="day" series={[{ chave: "webhook_fail", nome: "Webhooks (falhas)" }, { chave: "api_fail", nome: "API externa (falhas)" }]} />
                   </div>
                 </CardContent>
               </Card>

@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
@@ -180,6 +181,7 @@ export default function PersonalStats() {
             <CardHeader><CardTitle className="flex items-center gap-2"><Zap className="h-5 w-5 text-warning-strong" />Evolução de XP - Últimos 30 Dias</CardTitle></CardHeader>
             <CardContent>
               {xpLoading ? <Skeleton className="h-64 w-full" /> : (
+                <>
                 <ChartContainer config={{ xp: { label: "XP", color: "hsl(var(--primary))" } }} className="aspect-auto h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart accessibilityLayer data={xpHistory}>
@@ -190,6 +192,8 @@ export default function PersonalStats() {
                     </AreaChart>
                   </ResponsiveContainer>
                 </ChartContainer>
+                <DadosDoGrafico titulo="Evolução de XP" dados={xpHistory} rotulo="displayDate" series={[{ chave: "xp", nome: "XP" }]} />
+                </>
               )}
             </CardContent>
           </Card>

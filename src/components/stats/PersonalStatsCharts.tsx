@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -59,6 +60,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
                       <ChartTooltip />
                     </PieChart>
                   </ResponsiveContainer>
+                  <DadosDoGrafico titulo="Conquistas por raridade" dados={rarityData} rotulo="name" series={[{ chave: "value", nome: "Conquistas" }]} />
                   <div className="flex flex-wrap justify-center gap-4 mt-2">
                     {rarityData.map((entry) => (
                       <div key={entry.name} className="flex items-center gap-2 text-sm">
@@ -91,6 +93,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
+                  <DadosDoGrafico titulo="Quests por dificuldade" dados={difficultyData} rotulo="name" series={[{ chave: "value", nome: "Quests" }]} />
                 </div>
               ) : (
                 <div className="h-64 flex items-center justify-center text-muted-foreground">Nenhuma quest completada ainda</div>
@@ -104,6 +107,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
             <CardHeader><CardTitle className="flex items-center gap-2"><Calendar className="h-5 w-5 text-blue-500" />Conquistas ao longo do tempo</CardTitle></CardHeader>
             <CardContent>
               {achievementHistory && achievementHistory.length > 0 ? (
+                <>
                 <ChartContainer config={{ count: { label: "Conquistas", color: "hsl(var(--primary))" } }} className="aspect-auto h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart accessibilityLayer data={achievementHistory}>
@@ -114,6 +118,8 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
                     </LineChart>
                   </ResponsiveContainer>
                 </ChartContainer>
+                <DadosDoGrafico titulo="Conquistas ao longo do tempo" dados={achievementHistory} rotulo="displayMonth" series={[{ chave: "count", nome: "Conquistas" }]} />
+                </>
               ) : (
                 <div className="h-64 flex items-center justify-center text-muted-foreground">Nenhuma conquista desbloqueada ainda</div>
               )}

@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -108,6 +109,7 @@ export function PushOutboxHealthTrend() {
             Ainda não há amostras suficientes — o coletor roda a cada 15 minutos.
           </p>
         ) : (
+          <>
           <ResponsiveContainer width="100%" height={240}>
             <AreaChart accessibilityLayer data={rows} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
               <defs>
@@ -137,6 +139,8 @@ export function PushOutboxHealthTrend() {
               />
             </AreaChart>
           </ResponsiveContainer>
+          <DadosDoGrafico titulo="Tendência de saúde (48h)" dados={rows} rotulo="label" series={[{ chave: "avg_score", nome: "Score médio" }]} />
+          </>
         )}
       </CardContent>
     </Card>

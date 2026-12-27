@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useMemo } from "react";
 import { TrendingDown, TrendingUp, Minus } from "lucide-react";
 import {
@@ -95,6 +96,7 @@ export function BossTrendChart({
             </Bar>
           </BarChart>
         </ResponsiveContainer>
+        <DadosDoGrafico titulo="Tendência mensal" dados={trend.points} rotulo="label" series={[{ chave: "victories", nome: "Vitórias" }, { chave: "defeats", nome: "Derrotas" }]} />
       </div>
 
       {trend.bestMonth && (

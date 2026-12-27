@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
@@ -210,6 +211,7 @@ export function CampaignProgressChart({
             )}
           </LineChart>
         </ResponsiveContainer>
+        <DadosDoGrafico titulo="Evolução do progresso" dados={chartData} rotulo="label" series={currentUserId ? [{ chave: "global", nome: "Global" }, { chave: "me", nome: "Você" }] : [{ chave: "global", nome: "Global" }]} />
       </div>
     </Card>
   );

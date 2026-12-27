@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -160,6 +161,7 @@ function SecurityDigests() {
                     <Line yAxisId="right" type="monotone" dataKey="mttr" name="MTTR (min)" stroke="hsl(var(--destructive))" strokeWidth={2} dot={{ r: 3 }} />
                   </LineChart>
                 </ResponsiveContainer>
+                <DadosDoGrafico titulo="Tendência de SLA e MTTR" dados={chartData} rotulo="week" series={[{ chave: "sla", nome: "SLA %" }, { chave: "mttr", nome: "MTTR (min)" }]} />
               </div>
             </CardContent>
           </Card>

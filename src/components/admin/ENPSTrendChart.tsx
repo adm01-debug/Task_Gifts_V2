@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -298,6 +299,7 @@ export function ENPSTrendChart() {
                   />
                 </AreaChart>
               </ResponsiveContainer>
+              <DadosDoGrafico titulo="Evolução do eNPS" dados={chartData} rotulo="date" series={[{ chave: "enps", nome: "eNPS" }]} />
             </div>
           )}
         </CardContent>
@@ -336,6 +338,7 @@ export function ENPSTrendChart() {
                   <Line type="monotone" dataKey="training" name="Treinamentos (%)" stroke={CHART_COLORS[3]} strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
+              <DadosDoGrafico titulo="Comparativo de métricas" dados={chartData} rotulo="date" series={[{ chave: "enps", nome: "eNPS" }, { chave: "mood", nome: "Humor (%)" }, { chave: "participation", nome: "Participação (%)" }, { chave: "punctuality", nome: "Pontualidade (%)" }, { chave: "training", nome: "Treinamentos (%)" }]} />
             </div>
           )}
         </CardContent>
