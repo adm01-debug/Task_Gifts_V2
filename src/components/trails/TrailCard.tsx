@@ -37,7 +37,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: isLocked ? 0 : -4 }} transition={{ duration: 0.2 }}>
        <Card variant={isLocked ? "subtle" : "interactive"} className={`overflow-hidden transition-all duration-300 h-full flex flex-col ${isLocked ? 'bg-muted/40' : hasCertification ? 'ring-1 ring-warning/30 hover:border-primary/30' : ''}`}>
-        <div className="relative group/card-img h-40 overflow-hidden bg-muted/20 flex items-center justify-center">
+        <div className="relative group/card-img h-32 overflow-hidden bg-muted/20 flex items-center justify-center">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-black/40 z-10" />
           <motion.div 
             whileHover={{ scale: 1.2, rotate: 5 }}
@@ -68,7 +68,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
 
         <CardHeader className="pb-2 pt-4">
            <CardTitle className="text-xl font-bold tracking-tight leading-tight group-hover:text-primary transition-colors">{trail.title}</CardTitle>
-           <p className="text-sm text-muted-foreground mt-2 line-clamp-2 min-h-[40px] leading-relaxed">{trail.description}</p>
+           <p className="text-sm text-muted-foreground mt-2 line-clamp-2 min-h-[2.5rem] leading-relaxed">{trail.description}</p>
         </CardHeader>
         <CardContent className="flex-1 flex flex-col justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
