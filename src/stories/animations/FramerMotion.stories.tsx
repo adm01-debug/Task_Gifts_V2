@@ -316,9 +316,9 @@ export const PulseGlow: StoryObj = {
           <motion.div
             animate={{ 
               boxShadow: [
-                "0 0 0 0 rgba(var(--xp), 0)",
-                "0 0 0 20px rgba(var(--xp), 0.3)",
-                "0 0 0 0 rgba(var(--xp), 0)"
+                "0 0 0 0 hsl(var(--xp) / 0)",
+                "0 0 0 20px hsl(var(--xp) / 0.3)",
+                "0 0 0 0 hsl(var(--xp) / 0)"
               ]
             }}
             transition={{ 
