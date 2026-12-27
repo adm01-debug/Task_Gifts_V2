@@ -77,7 +77,7 @@ export default function CertificateVerify() {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
             <BadgeCheck className="h-7 w-7" aria-hidden="true" />
           </div>
-          <h1 className="text-2xl font-bold text-foreground">Verificação de certificado</h1>
+          <h1 className="text-2xl font-semibold text-foreground">Verificação de certificado</h1>
           <p className="text-sm text-muted-foreground">
             Informe o código impresso no certificado para confirmar sua autenticidade.
           </p>
@@ -91,7 +91,7 @@ export default function CertificateVerify() {
             <form
               onSubmit={handleSubmit}
               onFocus={() => telemetria.iniciar("codigo")}
-              className="flex flex-col gap-3 sm:flex-row"
+              className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-end"
             >
               <label htmlFor="certificate-code" className="sr-only">
                 Código do certificado

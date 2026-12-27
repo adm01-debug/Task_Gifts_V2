@@ -145,7 +145,7 @@ export default function CompetenciasAdmin() {
         backFallback="/pdi"
       >
         <div className="flex items-center justify-between gap-3">
-          <p className="text-caption text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {competencias.length === 0
               ? "Nenhuma competência cadastrada"
               : `${competencias.length} competência(s) · ${competencias.filter((c) => c.is_active).length} ativa(s)`}
@@ -162,7 +162,7 @@ export default function CompetenciasAdmin() {
               <CardTitle className="text-body">
                 {editandoId ? "Editar competência" : "Nova competência"}
               </CardTitle>
-              <Button variant="ghost" size="icon" onClick={fecharFormulario} aria-label="Fechar formulario">
+              <Button variant="ghost" size="icon" onClick={fecharFormulario} aria-label="Fechar formulário">
                 <X className="h-4 w-4" />
               </Button>
             </CardHeader>
@@ -173,7 +173,7 @@ export default function CompetenciasAdmin() {
                   <Input
                     id="competencia-nome"
                     value={formulario.name}
-                    placeholder="Comunicacao assertiva"
+                    placeholder="Comunicação assertiva"
                     onChange={(e) => setFormulario({ ...formulario, name: e.target.value })}
                   />
                 </div>
@@ -258,7 +258,7 @@ export default function CompetenciasAdmin() {
           <div className="space-y-6">
             {porDepartamento.map(([chave, lista]) => (
               <div key={chave} className="space-y-2">
-                <h3 className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">
+                <h3 className="text-xs font-medium text-muted-foreground">
                   {nomeDepartamento(lista[0]?.department_id ?? null)}
                 </h3>
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -266,9 +266,9 @@ export default function CompetenciasAdmin() {
                     <Card key={competencia.id} className={competencia.is_active ? "" : "opacity-60"}>
                       <CardContent className="flex items-start gap-3 p-4">
                         <div className="min-w-0 flex-1 space-y-1.5">
-                          <p className="truncate text-body font-bold">{competencia.name}</p>
+                          <p className="truncate text-sm font-semibold">{competencia.name}</p>
                           {competencia.description && (
-                            <p className="line-clamp-2 text-caption text-muted-foreground">
+                            <p className="line-clamp-2 text-sm text-muted-foreground">
                               {competencia.description}
                             </p>
                           )}
