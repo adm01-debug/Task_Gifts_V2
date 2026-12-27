@@ -10,8 +10,14 @@
 -- Quem pode gravar continua decidido pela RLS ("Admins can manage rewards" e
 -- "Admins can manage promotions"), que exige has_role(..., 'admin').
 --
+-- shop_rewards NÃO recebe DELETE: as FKs são ON DELETE CASCADE, e apagar uma
+-- recompensa levaria junto o histórico de compras dela. "Excluir recompensa"
+-- continua recusado, como hoje; para tirar da loja, desative (is_active).
+-- shop_promotions recebe DELETE: nada referencia a promoção.
+--
 -- Idempotente. Não altera dado existente.
--- Reverter: REVOKE INSERT, UPDATE, DELETE nas duas tabelas FROM authenticated.
+-- Reverter: REVOKE INSERT, UPDATE nas duas tabelas e DELETE em shop_promotions
+-- FROM authenticated.
 -- =============================================================================
 
 DO $guarda$
@@ -27,5 +33,5 @@ BEGIN
 END
 $guarda$;
 
-GRANT INSERT, UPDATE, DELETE ON TABLE public.shop_rewards TO authenticated;
+GRANT INSERT, UPDATE ON TABLE public.shop_rewards TO authenticated;
 GRANT INSERT, UPDATE, DELETE ON TABLE public.shop_promotions TO authenticated;

@@ -39,18 +39,43 @@ begin
   raise notice 'OK: colaborador não altera nem apaga';
 end $$;
 
--- A guarda do 2FA continua valendo na recompensa.
+-- A guarda do 2FA continua valendo na recompensa. Recusa pelo gatilho ou, com
+-- 20261301200000 aplicada, pela RLS (nenhuma linha alcançada).
 set role authenticated;
 set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000a2';
 do $$
 begin
-  begin
-    update shop_rewards set price_coins = 1;
+  update shop_rewards set price_coins = 1;
+exception when insufficient_privilege then null;
+end $$;
+reset role;
+do $$
+begin
+  if (select price_coins from shop_rewards) <> 80 then
     raise exception 'FALHOU: admin com 2FA sem o código alterou preço';
-  exception when insufficient_privilege then raise notice 'OK: admin sem o código não altera preço'; end;
+  end if;
+  raise notice 'OK: admin sem o código não altera preço';
 end $$;
 
+-- Apagar recompensa levaria o histórico de compras junto (FK em cascata): nem o
+-- admin apaga. Promoção o admin apaga.
+set role authenticated;
 set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000a1';
+do $$
+begin
+  begin
+    delete from shop_rewards;
+    raise exception 'FALHOU: admin apagou recompensa';
+  exception when insufficient_privilege then raise notice 'OK: recompensa não se apaga'; end;
+end $$;
 delete from shop_promotions;
+reset role;
+do $$
+begin
+  if (select count(*) from shop_promotions) <> 0 or (select count(*) from shop_rewards) <> 1 then
+    raise exception 'FALHOU: admin não apagou a promoção ou apagou a recompensa';
+  end if;
+  raise notice 'OK: admin apaga promoção e a recompensa fica';
+end $$;
 
 \echo '=== TODOS OS CASOS PASSARAM ==='
