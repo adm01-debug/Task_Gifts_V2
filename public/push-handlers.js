@@ -26,13 +26,15 @@ self.addEventListener("notificationclick", (event) => {
   event.waitUntil((async () => {
     const href = new URL(target, self.location.origin).href;
     const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    // Etapa 62: qualquer aba do app serve, esteja em que rota estiver. O padrao
-    // do web.dev foca a aba ja aberta e a leva para o destino do push.
+    // Etapa 62: qualquer aba do app serve, esteja em que rota estiver: ela e
+    // levada ao destino do push e ganha o foco.
     const existing = all.find((c) => new URL(c.url).origin === self.location.origin);
     if (existing) {
+      // Navega ANTES de focar: o clique da uma permissao so para focus() ou
+      // openWindow(). Focando primeiro, a janela de reserva seria recusada.
       try {
-        await existing.focus();
-        return await existing.navigate(href);
+        const levada = await existing.navigate(href);
+        return await (levada ?? existing).focus();
       } catch {
         // navigate() rejeita em aba que o service worker ainda nao controla.
       }

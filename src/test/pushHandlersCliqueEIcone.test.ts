@@ -15,12 +15,19 @@ const aba = (url: string, navigate = vi.fn(async () => null)): Aba => ({
 });
 
 function carregarHandlers(abas: Aba[] = []) {
+  // Como no Chrome: um clique na notificação vale uma vez, para focus() OU openWindow().
+  let permissoes = 1;
+  const gastarPermissao = async () => {
+    if (permissoes-- <= 0) throw new DOMException("Not allowed.", "InvalidAccessError");
+    return null;
+  };
+  for (const a of abas) a.focus.mockImplementation(gastarPermissao);
   const ouvintes: Record<string, (evento: unknown) => void> = {};
   const sw = {
     location: { origin: ORIGEM },
     addEventListener: (tipo: string, fn: (evento: unknown) => void) => (ouvintes[tipo] = fn),
     registration: { showNotification: vi.fn(async (_t: string, _o: Record<string, unknown>) => {}) },
-    clients: { matchAll: vi.fn(async () => abas), openWindow: vi.fn(async () => null) },
+    clients: { matchAll: vi.fn(async () => abas), openWindow: vi.fn(async (_url: string) => gastarPermissao()) },
   };
   new Function("self", readFileSync(resolve(raiz, "public/push-handlers.js"), "utf8"))(sw);
 
@@ -57,6 +64,7 @@ describe("clique no push (etapa 62)", () => {
     );
     const { sw, clicar } = carregarHandlers([naoControlada]);
 
+    // Resolve sem InvalidAccessError: o focus() não gastou a permissão antes.
     await clicar("/campanhas/7");
 
     expect(sw.clients.openWindow).toHaveBeenCalledWith(ORIGEM + "/campanhas/7");
