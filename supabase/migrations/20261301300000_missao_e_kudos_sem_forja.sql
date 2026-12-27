@@ -7,10 +7,17 @@
 -- 2) Apagar o elogio zerava o limite (5/dia, 2/semana por par) e deixava o XP no
 --    destinatário. Cada exclusão agora deixa uma marca que continua contando no
 --    limite e estorna o XP pago. give_kudos também serializa os envios do mesmo
---    remetente, que passavam do limite quando simultâneos.
+--    remetente, que passavam do limite quando simultâneos. Se o elogio voltar
+--    com o mesmo id (registros excluídos), o XP volta e ele conta uma vez só.
 -- 3) give_kudos creditava 0 XP: trocava auth.uid() pelo destinatário, e
 --    economy_reward_source('kudos') só devolve o kudo ao próprio remetente.
 -- 4) add_xp aceitava p_bonus do cliente ao creditar terceiro.
+--
+-- give_kudos passa a exigir o segundo fator de quem envia (quem não ativou o
+-- 2FA não muda): o crédito e a marca do "Desfazer" gravam em economy_grants,
+-- protegida pela mesma guarda. Sem isso o envio passava com 0 XP e não dava
+-- para desfazer. Esta definição substitui a de give_kudos anterior; uma outra
+-- migration que redefina a função precisa partir deste corpo.
 --
 -- Idempotente. Não altera dado existente. Assinaturas e retornos iguais: o front
 -- publicado funciona antes e depois de aplicar.
@@ -141,6 +148,8 @@ BEGIN
     RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000';
   END IF;
 
+  PERFORM public.two_factor_exigir_sessao_verificada();
+
   IF p_to_user_id IS NULL OR p_to_user_id = v_from THEN
     RAISE EXCEPTION 'destinatario invalido' USING ERRCODE = '22023';
   END IF;
@@ -168,6 +177,9 @@ BEGIN
       SELECT split_part(g.source_id, ':', 1), g.created_at
         FROM public.economy_grants g
        WHERE g.user_id = v_from AND g.kind = 'kudos_apagado'
+         -- restaurado já conta como vivo
+         AND NOT EXISTS (SELECT 1 FROM public.kudos k
+                          WHERE k.id = split_part(g.source_id, ':', 2)::uuid)
     ) e
    WHERE e.created_at >= now() - interval '7 days';
 
@@ -199,7 +211,7 @@ BEGIN
 END;
 $function$;
 
--- 2) Exclusão: marca para o limite e estorna o XP -----------------------------
+-- 2) Exclusão: marca para o limite e estorna o XP (e desfaz se ele voltar) ----
 CREATE OR REPLACE FUNCTION public.tg_kudos_apagado()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -209,6 +221,25 @@ AS $function$
 DECLARE
   v_xp integer;
 BEGIN
+  IF TG_OP = 'INSERT' THEN
+    -- Só um id que já teve XP estornado casa aqui: elogio restaurado.
+    UPDATE public.economy_grants g
+       SET revoked_at = NULL, revoke_reason = NULL
+     WHERE g.user_id = NEW.to_user_id
+       AND g.kind = 'kudos'
+       AND g.source_id = NEW.id::text
+       AND g.credit = 'xp'
+       AND g.revoked_at IS NOT NULL
+       AND g.amount > 0
+    RETURNING g.amount INTO v_xp;
+
+    IF v_xp IS NOT NULL THEN
+      UPDATE public.profiles pr SET xp = pr.xp + v_xp WHERE pr.id = NEW.to_user_id;
+    END IF;
+
+    RETURN NULL;
+  END IF;
+
   INSERT INTO public.economy_grants (user_id, kind, source_id, credit, amount, created_at)
   VALUES (OLD.from_user_id, 'kudos_apagado', OLD.to_user_id::text || ':' || OLD.id::text, 'xp', 0, OLD.created_at)
   ON CONFLICT (user_id, kind, source_id, credit) DO NOTHING;
@@ -238,10 +269,20 @@ REVOKE ALL ON FUNCTION public.tg_kudos_apagado() FROM PUBLIC, anon, authenticate
 
 DROP TRIGGER IF EXISTS trg_kudos_apagado ON public.kudos;
 CREATE TRIGGER trg_kudos_apagado
-  AFTER DELETE ON public.kudos
+  AFTER INSERT OR DELETE ON public.kudos
   FOR EACH ROW EXECUTE FUNCTION public.tg_kudos_apagado();
 
 -- 4) Bônus informado pelo chamador só vale no crédito próprio -----------------
+-- Só troca o corpo que ainda repassa p_bonus: uma add_xp mais restrita (que
+-- já ignore o bônus do cliente) não é reaberta por esta migration.
+DO $guarda$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_proc
+     WHERE oid = to_regprocedure('public.add_xp(uuid,text,text,integer)')
+       AND prosrc ILIKE '%coalesce(p_bonus%'
+  ) THEN
+    EXECUTE $ddl$
 CREATE OR REPLACE FUNCTION public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer DEFAULT 0)
  RETURNS TABLE(id uuid, xp integer, level integer, amount integer, already boolean)
  LANGUAGE plpgsql
@@ -264,3 +305,7 @@ begin
                                  END) c;
 end;
 $function$;
+    $ddl$;
+  END IF;
+END
+$guarda$;

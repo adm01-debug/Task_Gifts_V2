@@ -1,5 +1,5 @@
 -- Uso (PGPORT também é lido pelas duas sessões do caso de concorrência):
---   scripts/db-tests/rodar.sh supabase/migrations/20261301100000_missao_e_kudos_sem_forja.sql \
+--   scripts/db-tests/rodar.sh supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql \
 --     scripts/db-tests/missao-e-kudos-sem-forja.sql esquema-missao-kudos-sem-forja.sql
 -- Controle: trocar a migration por um arquivo com `select 1;` reprova os casos.
 -- Cada caso é anotado e o arquivo aborta no fim, para o controle mostrar todos.
@@ -20,7 +20,9 @@ declare r record;
 begin
   select * into r from public.give_kudos(p_para, 'bom trabalho', p_badge);
   return 'enviado xp=' || r.xp_creditado || ' repetido=' || r.xp_repetido;
-exception when sqlstate '22023' then return 'recusado';
+exception
+  when sqlstate '22023' then return 'recusado';
+  when insufficient_privilege then return 'sem 2fa';
 end $$;
 
 -- remetente a..., destinatários b... a f...
@@ -35,9 +37,12 @@ end $$;
 \set m '''33333333-3333-3333-3333-333333333333'''
 \set n '''44444444-4444-4444-4444-444444444444'''
 \set w '''55555555-5555-5555-5555-555555555555'''
+\set p '''66666666-6666-6666-6666-666666666666'''
+\set q '''77777777-7777-7777-7777-777777777777'''
+\set s '''88888888-8888-8888-8888-888888888888'''
 
 insert into public.profiles (id)
-select x::uuid from unnest(array[:a, :b, :c, :d, :e, :f, :g, :h, :m, :n, :w]) x;
+select x::uuid from unnest(array[:a, :b, :c, :d, :e, :f, :g, :h, :m, :n, :w, :p, :q, :s]) x;
 insert into public.kudos_badges (id, xp_value) values ('99999999-9999-9999-9999-999999999999', 40);
 -- c tem 2FA: o segundo fator dele não pode barrar o XP que outro lhe envia
 insert into public.user_two_factor (user_id, is_enabled) values (:c, true);
@@ -95,6 +100,34 @@ select public.enviar(:h);
 \! psql -h /tmp -U postgres -qc "set request.jwt.claim.sub='11111111-1111-1111-1111-111111111111'; begin; select public.enviar('22222222-2222-2222-2222-222222222222'); select pg_sleep(2); commit;" >/dev/null & sleep 0.7; psql -h /tmp -U postgres -qc "set request.jwt.claim.sub='11111111-1111-1111-1111-111111111111'; select public.enviar('22222222-2222-2222-2222-222222222222');" >/dev/null; wait
 select public.confere('b9: simultâneos não passam de 2 por par', count(*) = 2, count(*)::text)
   from public.kudos where from_user_id = :g and to_user_id = :h;
+
+-- (b) elogio restaurado (mesmo id): o XP volta e conta uma vez só ------------
+select public.como(:p);
+select public.enviar(:q);
+create temp table guardado as select * from public.kudos where from_user_id = :p;
+delete from public.kudos where from_user_id = :p;
+insert into public.kudos select * from guardado;
+select public.confere('r1: restaurado devolve o XP', xp = 25, xp::text) from public.profiles where id = :q;
+select public.enviar(:q) as r \gset
+select public.confere('r2: restaurado não conta em dobro', :'r' like 'enviado%', :'r');
+select public.enviar(:q) as r \gset
+select public.confere('r3: e continua contando', :'r' = 'recusado', :'r');
+
+-- (b) remetente com 2FA: sem o código não envia; com ele, envia e desfaz -----
+insert into public.user_two_factor (user_id, is_enabled) values (:s, true);
+set role authenticated;
+select public.como(:s);
+select public.enviar(:q) as r \gset
+select public.confere('f1: 2FA sem sessão verificada não envia', :'r' = 'sem 2fa', :'r');
+reset role;
+insert into public.two_factor_sessions values (:s, 'uid:' || :s, now() + interval '1 hour');
+set role authenticated;
+select public.como(:s);
+select public.enviar(:q) as r \gset
+select public.confere('f2: com a sessão verificada envia', :'r' = 'enviado xp=25 repetido=false', :'r');
+with apagado as (delete from public.kudos where from_user_id = :s returning 1)
+select public.confere('f3: e o Desfazer funciona', count(*) = 1, count(*)::text) from apagado;
+reset role;
 
 -- (d) bônus do chamador no crédito de terceiro -------------------------------
 insert into public.weekly_challenges (id, winner_id, xp_reward, coin_reward)
@@ -185,11 +218,28 @@ select public.advance_mission(:n, 'daily_checkin', 1) ->> 'reason' as r \gset
 select public.confere('a17: progresso alheio segue bloqueado', :'r' = 'forbidden_user', :'r');
 reset role;
 
+-- reaplicar: não reabre uma add_xp que já ignora o bônus do cliente ----------
+create or replace function public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer default 0)
+returns table(id uuid, xp integer, level integer, amount integer, already boolean)
+language plpgsql security definer set search_path to 'public' as $$
+begin
+  return query select c.id, c.xp, c.level, c.amount, c.already
+    from public.economy_credit(p_user_id, p_kind, p_source_id, 'xp', 0) c;
+end $$;
+\ir ../../supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql
+insert into public.weekly_challenges (id, winner_id, xp_reward, coin_reward)
+values ('a0000000-0000-0000-0000-000000000004', :a, 100, 0);
+set role authenticated;
+select public.como(:a);
+select amount from public.add_xp(:a, 'weekly', 'a0000000-0000-0000-0000-000000000004', 30) \gset
+select public.confere('g1: add_xp mais restrita continua valendo', :amount = 100, :'amount');
+reset role;
+
 select caso, case when ok then 'OK' else 'FALHOU' end as resultado, obtido from public.resultados order by n;
 do $$ declare v int; t int; begin
   select count(*) filter (where not ok), count(*) into v, t from public.resultados;
   if v > 0 then raise exception 'FALHOU: % de % casos', v, t; end if;
-  if t <> 32 then raise exception 'FALHOU: esperava 32 casos, rodaram %', t; end if;
+  if t <> 39 then raise exception 'FALHOU: esperava 39 casos, rodaram %', t; end if;
 end $$;
 
 \echo '=== TODOS OS CASOS PASSARAM ==='

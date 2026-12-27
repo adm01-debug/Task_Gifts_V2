@@ -1,4 +1,4 @@
--- Esquema para 20261301100000_missao_e_kudos_sem_forja.sql, no estado de
+-- Esquema para 20261301300000_missao_e_kudos_sem_forja.sql, no estado de
 -- produção ANTES da migration: as funções são a cópia literal do catálogo vivo
 -- (branch `contexto`, docs/contexto/supabase/functions/public/, 27/12/2026);
 -- das tabelas, só as colunas que elas usam. Policies e grants de kudos e
