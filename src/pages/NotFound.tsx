@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
-import { tituloDaRota } from "@/lib/routes";
+import { MARCA_APP } from "@/lib/routes";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/SEOHead";
 import { BackLink } from "@/components/navigation/BackLink";
@@ -25,12 +25,26 @@ const NotFound = () => {
   const sugestoes = useMemo(() => rotasSemelhantes(location.pathname, 3), [location.pathname]);
   const caminhoPedido = location.pathname + location.search;
 
-  // Titulo da aba: a rota nao existe no manifesto, entao sem isto o 404
-  // herdaria o titulo da tela anterior (ou "Task Gifts" puro).
+  // Titulo da aba: a rota nao existe no manifesto, entao o useRouteTitle grava
+  // o titulo generico, inclusive depois do 404 (quando a organizacao carrega).
+  // Enquanto esta tela existir, qualquer regravacao e desfeita com a marca atual.
   useEffect(() => {
-    document.title = tituloDaRota(location.pathname, "Página não encontrada");
-    // O useRouteTitle roda antes e nao conhece esta rota; o SEOHead so cuida
-    // das metatags (og/twitter), por isso o title e aplicado aqui.
+    // O navegador reescreve o que se grava em document.title (colapsa espacos
+    // e tabs): compara com o que foi lido de volta, nao com o texto pedido,
+    // senao o observador regrava para sempre.
+    let pedido = "";
+    let lido = "";
+    const aplicar = () => {
+      const titulo = `Página não encontrada | ${MARCA_APP}`;
+      if (titulo === pedido && document.title === lido) return;
+      document.title = titulo;
+      pedido = titulo;
+      lido = document.title;
+    };
+    aplicar();
+    const observador = new MutationObserver(aplicar);
+    observador.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => observador.disconnect();
   }, [location.pathname]);
 
   // Etapa 184: em producao o 404 precisa chegar ao painel, nao so ao console.

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Award,
@@ -23,6 +24,7 @@ import {
 import { type AppRole } from "@/hooks/useRBAC";
 import { roleConfig } from "./index";
 import { Spinner } from "@/components/ui/spinner";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 interface UserRowProps {
   user: {
@@ -59,6 +61,11 @@ export function UserRow({
   onRemoveDeptMember,
   removingDeptMemberId,
 }: UserRowProps) {
+  // Plano 200 n.120: tirar alguem de um departamento so depois de confirmar.
+  // O departamento fica guardado ao fechar: o dialogo ainda o mostra na animacao de saida.
+  const [deptARemover, setDeptARemover] = useState<{ id: string; name: string } | null>(null);
+  const [confirmando, setConfirmando] = useState(false);
+
   return (
     <motion.div
       key={user.id}
@@ -126,7 +133,9 @@ export function UserRow({
       </div>
 
       <div className="col-span-2 flex justify-end">
-        <DropdownMenu>
+        {/* modal={false}: o menu e o dialogo usam versoes diferentes da camada do Radix, e
+            o dialogo aberto por cima de um menu modal deixava o body sem cliques. */}
+        <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" aria-label="Opções do usuário">
               <MoreVertical className="w-4 h-4" />
@@ -157,7 +166,7 @@ export function UserRow({
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel className="text-xs text-muted-foreground">Remover de depto</DropdownMenuLabel>
                 {userDepts.map((dept) => (
-                  <DropdownMenuItem key={dept.id} onClick={() => onRemoveDeptMember(dept.id)} className="text-destructive" disabled={removingDeptMemberId === dept.id}>
+                  <DropdownMenuItem key={dept.id} onClick={() => { setDeptARemover(dept); setConfirmando(true); }} className="text-destructive" disabled={removingDeptMemberId === dept.id}>
                     {removingDeptMemberId === dept.id ? (
                       <Spinner className="mr-2 h-4 w-4" />
                     ) : (
@@ -171,6 +180,17 @@ export function UserRow({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+
+      {/* Fora do DropdownMenu: o menu desmonta ao escolher o item. */}
+      <ConfirmDialog
+        open={confirmando}
+        onOpenChange={setConfirmando}
+        title="Remover do departamento?"
+        description={`${user.display_name || user.email} deixa de fazer parte de ${deptARemover?.name ?? ""}.`}
+        confirmText="Remover"
+        variant="danger"
+        onConfirm={() => { if (deptARemover) onRemoveDeptMember(deptARemover.id); }}
+      />
     </motion.div>
   );
 }
