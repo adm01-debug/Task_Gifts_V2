@@ -1,4 +1,5 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { BookOpen, ShieldAlert, Wrench, LifeBuoy, ClipboardList, ExternalLink, CheckCircle2, Download, Filter } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -15,7 +16,6 @@ import { formatDate } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { PageContainer } from "@/components/navigation/PageContainer";
-import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 const SEV_STYLE: Record<string, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",

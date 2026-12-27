@@ -1,4 +1,5 @@
 import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,7 +13,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
-import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface DigestRow {
   week_key: string;

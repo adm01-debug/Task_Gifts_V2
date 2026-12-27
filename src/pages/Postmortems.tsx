@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect, useRef } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -15,7 +16,6 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { postmortemActionsService } from "@/services/postmortemActionsService";
-import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 type Postmortem = {
   id: string;

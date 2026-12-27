@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -19,7 +20,6 @@ import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { StatCard } from "@/components/ui/stat-card";
-import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 type Report = {
   id: string;

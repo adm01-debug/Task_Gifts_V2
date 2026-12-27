@@ -1,4 +1,5 @@
 import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { invokeEdgeSafe } from "@/lib/requestId";
@@ -19,7 +20,6 @@ import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianG
 import { EditWebhookDialog } from "@/components/webhooks/EditWebhookDialog";
 import { BulkRotateDialog } from "@/components/webhooks/BulkRotateDialog";
 import { PageContainer } from "@/components/navigation/PageContainer";
-import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface WebhookStat {
   subscription_id: string;

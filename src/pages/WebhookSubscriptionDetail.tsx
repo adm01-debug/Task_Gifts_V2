@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useParams } from "react-router-dom";
 import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { useQuery } from "@tanstack/react-query";
@@ -24,7 +25,6 @@ import {
 import { CheckCircle2, ChevronDown, Clock, Download, KeyRound, RefreshCw, Rocket, Webhook, XCircle } from "lucide-react";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
-import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface DeliveryLog {
   id: string;

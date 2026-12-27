@@ -1,4 +1,5 @@
 import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -23,7 +24,6 @@ import { SkeletonList } from "@/components/ui/skeleton";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { slaTargetsService } from "@/services/slaTargetsService";
-import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 type SlaTarget = {
   id: string;
   alert_type: string;

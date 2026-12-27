@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,7 +15,6 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
 import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
-import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 const COMMON_EVENTS = [
   "task.completed",

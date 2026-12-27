@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { z } from "zod";
@@ -20,7 +21,6 @@ import { PasswordStrengthIndicator } from "@/components/PasswordStrengthIndicato
 import { destinoAposRedefinirSenha } from "@/lib/redirecionamentoSeguro";
 import { Spinner } from "@/components/ui/spinner";
 import { resetPasswordSchema } from "@/lib/validations";
-import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 type ResetPasswordForm = z.infer<typeof resetPasswordSchema>;
 
