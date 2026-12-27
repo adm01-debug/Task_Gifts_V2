@@ -60,7 +60,7 @@ function texto(valor: unknown): string | null {
  *
  * Caminho interno passa pelas regras de `caminhoInternoSeguro`. URL absoluta
  * so' passa quando aponta para o proprio app (producao ou preview), e volta
- * como caminho â€” assim o clique navega dentro da SPA em vez de recarregar.
+ * como caminho — assim o clique navega dentro da SPA em vez de recarregar.
  */
 function destinoConfiavel(valor: unknown): string | null {
   const cru = texto(valor);

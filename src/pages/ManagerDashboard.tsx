@@ -129,7 +129,7 @@ export default function ManagerDashboard() {
     }
     const rows = teamMembers.map(m => ({
       Nome: m.name, Departamento: m.department, Nivel: m.level,
-      XP: m.xp, Quest_Concluidas: m.questsAssigned === null ? "sem quests atribuídas" : m.questsCompleted,
+      XP: m.xp, Quest_Concluidas: m.questsAssigned === null ? "sem missões atribuídas" : m.questsCompleted,
       Quest_Total: m.questsAssigned === null ? "—" : m.questsTotal,
       Streak: m.streak, Ultima_Atividade: m.lastActive, Risco: m.riskLevel,
     }));
@@ -145,7 +145,7 @@ export default function ManagerDashboard() {
             type: "summary",
             data: [
               { metrica: "Membros", valor: teamMembers.length },
-              { metrica: "Conclusão média de quests", valor: avgCompletionLabel },
+              { metrica: "Conclusão média de missões", valor: avgCompletionLabel },
               { metrica: "Streak médio", valor: `${avgStreak} dias` },
               { metrica: "Membros em risco alto", valor: atRiskCount },
             ],
@@ -163,8 +163,8 @@ export default function ManagerDashboard() {
               { key: "Departamento", label: "Departamento" },
               { key: "Nivel", label: "Nível" },
               { key: "XP", label: "XP", format: "number" },
-              { key: "Quest_Concluidas", label: "Quests concluídas" },
-              { key: "Quest_Total", label: "Quests total" },
+              { key: "Quest_Concluidas", label: "Missões concluídas" },
+              { key: "Quest_Total", label: "Missões total" },
               { key: "Streak", label: "Streak (dias)" },
               { key: "Ultima_Atividade", label: "Última atividade" },
               { key: "Risco", label: "Risco" },
@@ -243,7 +243,7 @@ export default function ManagerDashboard() {
               <TabsTrigger value="certifications" className="gap-2"><Award className="h-4 w-4" />Certificações</TabsTrigger>
               <TabsTrigger value="hipotentials" className="gap-2"><TrendingUp className="h-4 w-4" />High potentials</TabsTrigger>
               <TabsTrigger value="succession" className="gap-2"><Crown className="h-4 w-4" />Sucessão</TabsTrigger>
-              <TabsTrigger value="quests" className="gap-2"><Target className="h-4 w-4" />Quests</TabsTrigger>
+              <TabsTrigger value="quests" className="gap-2"><Target className="h-4 w-4" />Missões</TabsTrigger>
               <TabsTrigger value="password-reset" className="gap-2"><KeyRound className="h-4 w-4" />Senhas</TabsTrigger>
             </TabsList>
             <TabsContent value="copilot"><SectionErrorBoundary sectionName="IA copilot"><AICopilotDashboard /></SectionErrorBoundary></TabsContent>
@@ -316,7 +316,7 @@ export default function ManagerDashboard() {
             <TabsContent value="certifications"><SectionErrorBoundary sectionName="Certificações"><TeamCertificationsPanel /></SectionErrorBoundary></TabsContent>
             <TabsContent value="hipotentials"><SectionErrorBoundary sectionName="High potentials"><HighPotentialsPanel /></SectionErrorBoundary></TabsContent>
             <TabsContent value="succession"><SectionErrorBoundary sectionName="Sucessão Inteligente"><SuccessionPanel /></SectionErrorBoundary></TabsContent>
-            <TabsContent value="quests"><SectionErrorBoundary sectionName="Quests"><QuestsList /></SectionErrorBoundary></TabsContent>
+            <TabsContent value="quests"><SectionErrorBoundary sectionName="Missões"><QuestsList /></SectionErrorBoundary></TabsContent>
             <TabsContent value="password-reset"><SectionErrorBoundary sectionName="Redefinição de senha"><PasswordResetApprovalPanel /></SectionErrorBoundary></TabsContent>
           </Tabs>
             </>

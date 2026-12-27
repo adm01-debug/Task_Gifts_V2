@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { toast } from "sonner";
 import { Undo2 } from "lucide-react";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 /** Tempo padrao do desfazer (etapa 116): tempo de ler e alcancar o botao. */
 export const TEMPO_DESFAZER_MS = 8000;
@@ -44,7 +45,7 @@ export function showUndoToast({
       // Quando o servidor explica por que não dá para desfazer (ex.: o duelo já
       // mudou), essa explicação substitui o aviso genérico.
       const explicado = erro instanceof Error && erro.message.trim().length > 0;
-      toast.error(explicado ? erro.message : "Erro ao desfazer ação", {
+      toast.error(explicado ? getErrorMessage(erro) : "Erro ao desfazer ação", {
         duration: TEMPO_DESFAZER_MS,
       });
     }

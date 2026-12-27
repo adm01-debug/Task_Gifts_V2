@@ -69,7 +69,7 @@ function montar() {
 }
 
 function titulo() {
-  return screen.getAllByLabelText(/T\u00edtulo da Quest/)[0] as HTMLInputElement;
+  return screen.getAllByLabelText(/T\u00edtulo da Missão/)[0] as HTMLInputElement;
 }
 
 describe("QuestBuilder - alteracoes nao salvas", () => {

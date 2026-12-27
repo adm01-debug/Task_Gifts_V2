@@ -42,7 +42,7 @@ describe("PowerUpsPanel", () => {
 
     expect(screen.getByText("Turbo Tatico")).toBeInTheDocument();
     expect(screen.getByText("120")).toBeInTheDocument();
-    expect(screen.getByText("60M")).toBeInTheDocument();
+    expect(screen.getByText("60 min")).toBeInTheDocument();
   });
 
   it("ativa pela RPC quando o saldo cobre o preco", async () => {
@@ -52,7 +52,7 @@ describe("PowerUpsPanel", () => {
     render(<PowerUpsPanel userCoins={500} />);
 
     await userEvent.click(screen.getByRole("button", { name: /Turbo Tatico/i }));
-    await userEvent.click(screen.getByRole("button", { name: /INITIATE_DEPLOY/i }));
+    await userEvent.click(screen.getByRole("button", { name: /^Ativar \(/i }));
 
     expect(hooks.mutar).toHaveBeenCalledWith("turbo-tatico");
   });
@@ -66,7 +66,7 @@ describe("PowerUpsPanel", () => {
     const card = screen.getByRole("button", { name: /Turbo Tatico/i });
     expect(card).toBeDisabled();
     await userEvent.click(card);
-    expect(screen.queryByRole("button", { name: /INITIATE_DEPLOY/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Ativar \(/i })).not.toBeInTheDocument();
     expect(hooks.mutar).not.toHaveBeenCalled();
   });
 

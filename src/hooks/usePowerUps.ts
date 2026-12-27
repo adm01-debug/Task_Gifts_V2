@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { powerUpService } from "@/services/powerUpService";
 import { profileKeys } from "./useProfiles";
 import { useAuth } from "./useAuth";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export const powerUpKeys = {
   all: ["power-ups"] as const,
@@ -48,7 +49,7 @@ export function useActivatePowerUp() {
       toast.success(`${ativacao.power_up.name} ativado: ${ativacao.multiplier}x de XP.`);
     },
     onError: (error: Error) => {
-      toast.error(error.message);
+      toast.error(getErrorMessage(error));
     },
   });
 }

@@ -67,10 +67,10 @@ export function QuestPreview({
           
           <div className="flex-1">
             <h3 className="text-xl font-bold text-foreground">
-              {title || "Título da Quest"}
+              {title || "Título da Missão"}
             </h3>
             <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
-              {description || "Descrição da quest aparecerá aqui..."}
+              {description || "Descrição da missão aparecerá aqui..."}
             </p>
           </div>
         </div>

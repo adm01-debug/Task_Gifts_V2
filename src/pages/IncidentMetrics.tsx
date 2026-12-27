@@ -22,6 +22,7 @@ import { SkeletonList } from "@/components/ui/skeleton";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { slaTargetsService } from "@/services/slaTargetsService";
+import { getErrorMessage } from "@/lib/errorMessages";
 type SlaTarget = {
   id: string;
   alert_type: string;
@@ -402,7 +403,7 @@ function SlaTargetsDrawer({
       qc.invalidateQueries({ queryKey: ["sla-targets"] });
       onSaved();
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao salvar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao salvar"),
   });
 
   const deleteMutation = useMutation({
@@ -414,7 +415,7 @@ function SlaTargetsDrawer({
       qc.invalidateQueries({ queryKey: ["sla-targets"] });
       onSaved();
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao remover"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao remover"),
   });
 
   const createMutation = useMutation({
@@ -438,7 +439,7 @@ function SlaTargetsDrawer({
       qc.invalidateQueries({ queryKey: ["sla-targets"] });
       onSaved();
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao criar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao criar"),
   });
 
   const existingTypes = new Set(targets.map((t) => t.alert_type));

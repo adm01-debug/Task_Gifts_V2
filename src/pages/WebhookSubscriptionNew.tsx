@@ -14,6 +14,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
 import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const COMMON_EVENTS = [
   "task.completed",
@@ -152,7 +153,7 @@ export default function WebhookSubscriptionNew() {
       // replace: o formulario de criacao nao deve voltar com o Voltar.
       navigate(`/admin/webhooks/${data.id}`, { replace: true });
     } catch (e) {
-      toast.error(`Falha ao criar: ${(e as Error).message}`);
+      toast.error(`Falha ao criar: ${getErrorMessage(e)}`);
     } finally {
       setSaving(false);
     }

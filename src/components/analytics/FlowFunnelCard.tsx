@@ -14,7 +14,7 @@ const ROTULO_DO_FLUXO: Record<Fluxo, string> = {
   ponto: "Registro de ponto",
   kudos: "Envio de kudos",
   trilha_modulo: "Módulo de trilha",
-  missao_criar: "Criação de quest",
+  missao_criar: "Criação de missão",
 };
 
 const PERIODOS = [7, 30, 90] as const;
@@ -85,7 +85,7 @@ export function FlowFunnelCard() {
           <EmptyState
             variant="no-data"
             title="Nenhum percurso registrado no período"
-            description={`Os fluxos começam a aparecer aqui assim que alguém usa resgate, ponto, kudos, trilha ou criação de quest. O funil só calcula taxas a partir de ${MINIMO_PARA_FUNIL} inícios por fluxo.`}
+            description={`Os fluxos começam a aparecer aqui assim que alguém usa resgate, ponto, kudos, trilha ou criação de missão. O funil só calcula taxas a partir de ${MINIMO_PARA_FUNIL} inícios por fluxo.`}
             compact
           />
         ) : (

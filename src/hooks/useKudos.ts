@@ -5,6 +5,7 @@ import { tratarStatusRealtime } from "@/lib/realtimeStatus";
 import { kudosService, type KudosInsert } from "@/services/kudosService";
 import { useAuth } from "./useAuth";
 import { toast } from "@/components/ui/sonner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export const kudosKeys = {
   all: ["kudos"] as const,
@@ -184,7 +185,7 @@ export function useGiveKudos(opcoes?: { onReenviar?: () => void }) {
       toast.error("Não enviamos seu reconhecimento.", {
         description: limite
           ? "Você já usou o limite de hoje. O texto digitado foi mantido."
-          : `${mensagem || "A conexão falhou."} Seu texto foi mantido.`,
+          : `${mensagem ? getErrorMessage(error) : "A conexão falhou."} Seu texto foi mantido.`,
         action: reenviar.current ? { label: "Tentar de novo", onClick: () => reenviar.current?.() } : undefined,
         // Etapa 123: erro acionável não pode sumir sozinho; só sai quando a pessoa dispensa.
         duration: Infinity,

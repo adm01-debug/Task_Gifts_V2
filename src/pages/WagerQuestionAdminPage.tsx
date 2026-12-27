@@ -56,6 +56,7 @@ import {
   buildWagerScheduleCsv,
   wagerScheduleFileName,
 } from "@/lib/wagerScheduleExport";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const DIFFICULTY_LABEL: Record<string, string> = {
   easy: "Fácil",
@@ -182,7 +183,7 @@ export default function WagerQuestionAdminPage() {
     } catch (err: unknown) {
       toast.error(
         err instanceof Error
-          ? err.message
+          ? getErrorMessage(err)
           : "Falha ao salvar os parâmetros de orçamento.",
       );
     }
@@ -268,7 +269,7 @@ export default function WagerQuestionAdminPage() {
       setDraft(emptyDraft());
     } catch (err: unknown) {
       toast.error(
-        err instanceof Error ? err.message : "Falha ao salvar a pergunta.",
+        err instanceof Error ? getErrorMessage(err) : "Falha ao salvar a pergunta.",
       );
     }
   };
@@ -304,7 +305,7 @@ export default function WagerQuestionAdminPage() {
       toast.success("Pergunta removida.");
     } catch (err: unknown) {
       toast.error(
-        err instanceof Error ? err.message : "Falha ao remover a pergunta.",
+        err instanceof Error ? getErrorMessage(err) : "Falha ao remover a pergunta.",
       );
     }
   };

@@ -10,6 +10,7 @@ import {
   summarizeDevices,
   type PushDeviceEntry,
 } from "@/lib/pushDevices";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const DEVICE_KEY = ["push", "current-device"] as const;
 const SYNC_KEY = ["push", "sync-events"] as const;
@@ -43,7 +44,7 @@ export function usePushDevice() {
       void queryClient.invalidateQueries({ queryKey: SYNC_KEY });
     },
     onError: (err: unknown) => {
-      toast.error(err instanceof Error ? err.message : "Não foi possível salvar o apelido.");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Não foi possível salvar o apelido.");
     },
   });
 
@@ -132,7 +133,7 @@ export function usePushDevices() {
       void queryClient.invalidateQueries({ queryKey: SYNC_KEY });
     },
     onError: (err: unknown) => {
-      toast.error(err instanceof Error ? err.message : "Não foi possível remover o acesso.");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Não foi possível remover o acesso.");
     },
   });
 

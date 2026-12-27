@@ -22,6 +22,7 @@ import {
   type WagerImportRow,
 } from "@/lib/wagerBulkImport";
 import { cn } from "@/lib/utils";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface WagerBulkImportDialogProps {
   /** Datas já agendadas no banco, para sinalizar conflitos antes do envio. */
@@ -116,7 +117,7 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
         `${result.saved} salva(s); ${result.failures.length} falharam e seguem na lista com o motivo. Reenvie só elas.`,
       );
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Falha na importação em lote.");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Falha na importação em lote.");
     }
   };
 

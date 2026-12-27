@@ -20,6 +20,7 @@ import { PasswordStrengthIndicator } from "@/components/PasswordStrengthIndicato
 import { destinoAposRedefinirSenha } from "@/lib/redirecionamentoSeguro";
 import { Spinner } from "@/components/ui/spinner";
 import { resetPasswordSchema } from "@/lib/validations";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 type ResetPasswordForm = z.infer<typeof resetPasswordSchema>;
 
@@ -156,7 +157,7 @@ export default function ResetPassword() {
         } else if (error.message.includes("weak")) {
           toast.error("Senha muito fraca. Use uma combinação mais forte.");
         } else {
-          toast.error("Erro ao redefinir senha: " + error.message);
+          toast.error("Erro ao redefinir senha: " + getErrorMessage(error));
         }
         return;
       }

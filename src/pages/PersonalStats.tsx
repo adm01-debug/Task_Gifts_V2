@@ -157,7 +157,7 @@ export default function PersonalStats() {
     { label: "XP total", value: formatNumber(profile?.xp) || "0", icon: Zap, color: "from-warning/10 to-warning/10" },
     { label: "Nível atual", value: profile?.level || 1, icon: TrendingUp, color: "from-blue-500 to-cyan-500" },
     { label: "Conquistas", value: userAchievements?.length || 0, icon: Trophy, color: "from-purple-500 to-pink-500" },
-    { label: "Quests completas", value: questStats?.completed || 0, icon: Target, color: "from-success/10 to-success/10" },
+    { label: "Missões completas", value: questStats?.completed || 0, icon: Target, color: "from-success/10 to-success/10" },
     { label: "Melhor streak", value: profile?.best_streak || 0, icon: Flame, color: "from-destructive/10 to-warning/10" },
     { label: "Moedas", value: formatNumber(profile?.coins) || "0", icon: Star, color: "from-warning/10 to-warning/10" },
   ];

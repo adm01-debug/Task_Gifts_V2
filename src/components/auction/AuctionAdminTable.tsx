@@ -21,6 +21,7 @@ import { canPerform, describeAction, type AdminAction } from "@/lib/auctionAdmin
 import type { Auction } from "@/services/auctionService";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const STATUS_LABEL: Record<Auction["status"], string> = {
   draft: "Rascunho",
@@ -56,7 +57,7 @@ export function AuctionAdminTable({ auctions }: AuctionAdminTableProps) {
       if (action === "cancel") await cancel.mutateAsync(auction.id);
       toast.success(`Leilão "${auction.title}" atualizado.`);
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "A operação não pôde ser concluída.");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "A operação não pôde ser concluída.");
     } finally {
       setPending(null);
     }

@@ -32,6 +32,7 @@ import {
 import { CloseButton } from "@/components/ui/close-button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
+import { TERMS } from "@/lib/copy";
 
 interface MobileDrawerProps {
   open: boolean;
@@ -129,7 +130,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
               </div>
               <div>
                 <DrawerTitle className="text-left">Task Gifts</DrawerTitle>
-                <p className="text-xs text-muted-foreground">Gamifique o seu trabalho</p>
+                <p className="text-xs text-muted-foreground">{TERMS.tagline}</p>
               </div>
             </div>
             <DrawerClose asChild>
@@ -267,7 +268,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
                 </div>
                 <div className="text-left flex-1">
                   <span className="font-medium">Buscar</span>
-                  <p className="text-xs text-muted-foreground">Trilhas, quests, usuários</p>
+                  <p className="text-xs text-muted-foreground">Trilhas, missões, usuários</p>
                 </div>
                 <kbd className="hidden sm:inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-caption text-muted-foreground">
                   ⌘K

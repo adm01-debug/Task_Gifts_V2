@@ -118,7 +118,7 @@ export function usePushNotifications() {
 
   // Helper to show quest completion notifications
   const notifyQuestComplete = useCallback((questTitle: string, xp: number) => {
-    return showNotification(`✅ Quest Completa!`, {
+    return showNotification(`✅ Missão Completa!`, {
       body: `${questTitle} - +${xp} XP`,
       tag: "quest",
     });

@@ -53,7 +53,7 @@ const getCategoryLabel = (cat: CategoryFilter) => {
   switch (cat) {
     case "all": return "Todos";
     case "trails": return "Trilhas";
-    case "quests": return "Quests";
+    case "quests": return "Missões";
     case "users": return "Usuários";
   }
 };

@@ -21,6 +21,7 @@ import { useProfiles } from "@/hooks/useProfiles";
 import { invokeEdgeSafe } from "@/lib/requestId";
 import { CompetencyRecommendationsDialog, type RecommendationsResponse } from "./CompetencyRecommendationsDialog";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface TeamMemberCompetency {
   userId: string; displayName: string; level: number;
@@ -102,7 +103,7 @@ export function TeamCompetencyDashboard() {
         toast.info("A IA está indisponível: sugestões geradas pelas regras locais.");
       }
     },
-    onError: (error) => { toast.error(error instanceof Error ? error.message : "Erro ao buscar recomendações"); },
+    onError: (error) => { toast.error(error instanceof Error ? getErrorMessage(error) : "Erro ao buscar recomendações"); },
   });
 
   const handleGetRecommendations = (member: TeamMemberCompetency) => {

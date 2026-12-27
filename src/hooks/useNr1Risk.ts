@@ -7,6 +7,7 @@ import {
   type GenerateNr1PlanInput,
 } from "@/services/nr1RiskService";
 import type { DiagnosticsFilters } from "@/services/engagementDiagnosticsService";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const STALE = 5 * 60 * 1000;
 
@@ -38,7 +39,7 @@ export function useGenerateNr1ActionPlan() {
       });
     },
     onError: (err: unknown) => {
-      const message = err instanceof Error ? err.message : "Erro desconhecido";
+      const message = err instanceof Error ? getErrorMessage(err) : "Erro desconhecido";
       logger.error("Erro ao gerar plano de tratativa NR-1", message);
       toast.error("Não foi possível gerar o plano", { description: message });
     },

@@ -250,7 +250,7 @@ export function useCompleteQuest() {
           ? ` (${data.comboResult.finalXp - data.comboResult.bonusXp} + ${data.comboResult.bonusXp} combo ${data.comboResult.multiplier}x)`
           : '';
         
-        toast.success(`🎉 Quest completada! +${data.comboResult.finalXp} XP${comboText}`, {
+        toast.success(`🎉 Missão completada! +${data.comboResult.finalXp} XP${comboText}`, {
           duration: 5000,
         });
       }

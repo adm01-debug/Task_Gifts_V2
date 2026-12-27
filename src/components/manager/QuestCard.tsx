@@ -75,7 +75,7 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
 
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="shrink-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity" aria-label="Opções da quest">
+                    <Button variant="ghost" size="icon" className="shrink-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity" aria-label="Opções da missão">
                       <MoreHorizontal className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -86,7 +86,7 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => navigate(`/quest-builder?edit=${quest.id}`)}>
                       <Edit3 className="mr-2 h-4 w-4" />
-                      Editar quest
+                      Editar missão
                     </DropdownMenuItem>
                     {quest.status === "active" && onAssign && (
                       <DropdownMenuItem onClick={() => onAssign(quest)}>
@@ -103,7 +103,7 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
                     ) : quest.status === "draft" || quest.status === "archived" ? (
                       <DropdownMenuItem onClick={() => onActivate(quest)}>
                         <Play className="mr-2 h-4 w-4" />
-                        Ativar quest
+                        Ativar missão
                       </DropdownMenuItem>
                     ) : null}
                     <DropdownMenuSeparator />
@@ -112,7 +112,7 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
                       className="text-destructive focus:text-destructive"
                     >
                       <Trash2 className="mr-2 h-4 w-4" />
-                      Excluir quest
+                      Excluir missão
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

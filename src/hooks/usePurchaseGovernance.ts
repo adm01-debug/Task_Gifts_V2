@@ -5,6 +5,7 @@ import {
   type RiskAnalysisResult,
 } from "@/services/purchaseGovernanceService";
 import { shopKeys } from "./useShop";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export const governanceKeys = {
   all: ["purchase-governance"] as const,
@@ -34,7 +35,7 @@ export function useAnalyzePurchaseRisk() {
           : `Análise heurística concluída — risco ${result.score}/100 (IA indisponível)`
       );
     },
-    onError: (error) => toast.error(error.message || "Erro ao analisar o resgate"),
+    onError: (error) => toast.error(error.message ? getErrorMessage(error) : "Erro ao analisar o resgate"),
   });
 }
 
@@ -73,7 +74,7 @@ export function useReviewPurchase() {
     },
     onError: (error: Error) => {
       queryClient.invalidateQueries({ queryKey: shopKeys.all });
-      toast.error(error.message || "Não foi possível registrar a decisão");
+      toast.error(error.message ? getErrorMessage(error) : "Não foi possível registrar a decisão");
     },
   });
 }

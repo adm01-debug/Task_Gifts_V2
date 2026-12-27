@@ -11,6 +11,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface DigestRow {
   week_key: string;
@@ -65,7 +66,7 @@ export default function SecurityDigests() {
       qc.invalidateQueries({ queryKey: ["security-digest-history", 12] });
     },
     onError: (err: unknown) => {
-      toast.error(err instanceof Error ? err.message : "Falha ao registrar revisão");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Falha ao registrar revisão");
     },
   });
 

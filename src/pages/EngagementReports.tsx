@@ -77,11 +77,11 @@ export default function EngagementReports() {
     }
     if ((topQuests ?? []).length > 0) {
       sections.push({
-        title: "Top quests",
+        title: "Top missões",
         type: "table",
         data: (topQuests ?? []) as unknown as Record<string, unknown>[],
         columns: [
-          { key: "name", label: "Quest" },
+          { key: "name", label: "Missão" },
           { key: "completions", label: "Conclusões" },
           { key: "avgTime", label: "Tempo médio" },
         ],
@@ -212,17 +212,17 @@ export default function EngagementReports() {
                     <BarChart accessibilityLayer data={weeklyEngagement || []}>
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
                       <Tooltip content={<EngagementCustomTooltip />} /><Legend />
-                      <Bar dataKey="hours" name="Horas" fill={CHART_COLORS[3]} radius={[4, 4, 0, 0]} /><Bar dataKey="quests" name="Quests" fill={CHART_COLORS[4]} radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="hours" name="Horas" fill={CHART_COLORS[3]} radius={[4, 4, 0, 0]} /><Bar dataKey="quests" name="Missões" fill={CHART_COLORS[4]} radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               </ChartCard>
             </div>
 
-            <ChartCard title="Quests mais populares" subtitle="Ranking por conclusões" delay={0.3} loading={loadingTop}>
+            <ChartCard title="Missões mais populares" subtitle="Ranking por conclusões" delay={0.3} loading={loadingTop}>
               <div className="space-y-3">
                 {(topQuests || []).length === 0 ? (
-                  <p className="text-sm text-muted-foreground text-center py-8">Nenhuma quest completada ainda.</p>
+                  <p className="text-sm text-muted-foreground text-center py-8">Nenhuma missão completada ainda.</p>
                 ) : topQuests?.map((quest, index) => (
                   <motion.div key={quest.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 + index * 0.05 }} className="flex items-center gap-4 p-3 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
                     <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm">{index + 1}</div>
@@ -263,7 +263,7 @@ export default function EngagementReports() {
               <ChartCard title="Distribuição por dificuldade" delay={0.2} loading={loadingDiff}>
                 <div className="h-80">
                   {(difficultyDistribution || []).every(d => d.value === 0) ? (
-                    <div className="flex items-center justify-center h-full text-muted-foreground">Nenhuma quest ativa.</div>
+                    <div className="flex items-center justify-center h-full text-muted-foreground">Nenhuma missão ativa.</div>
                   ) : (
                     <ResponsiveContainer width="100%" height="100%">
                       <RechartsPie>

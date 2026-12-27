@@ -103,7 +103,7 @@ export function StrugglingAreasSection({ strugglingAreas, loading }: {
 }) {
   return (
     <>
-      <ChartCard title="Áreas com alto abandono" subtitle="Quests com taxa de abandono ≥ 20%" delay={0.1} loading={loading}>
+      <ChartCard title="Áreas com alto abandono" subtitle="Missões com taxa de abandono ≥ 20%" delay={0.1} loading={loading}>
         <div className="space-y-4">
           {(strugglingAreas || []).length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-8">Nenhuma área crítica identificada. Excelente!</p>
@@ -133,9 +133,9 @@ export function StrugglingAreasSection({ strugglingAreas, loading }: {
         </p>
         <div className="grid md:grid-cols-2 gap-4">
           {[
-            { icon: "📚", title: "Conteúdo", text: "Divida quests longas em módulos de 15-20 minutos para melhorar retenção." },
+            { icon: "📚", title: "Conteúdo", text: "Divida missões longas em módulos de 15-20 minutos para melhorar retenção." },
             { icon: "🎮", title: "Gamificação", text: "Adicione checkpoints com recompensas parciais para manter motivação." },
-            { icon: "👥", title: "Social", text: "Implemente mentorias para quests de alta dificuldade." },
+            { icon: "👥", title: "Social", text: "Implemente mentorias para missões de alta dificuldade." },
             { icon: "📊", title: "Feedback", text: "Colete feedback após cada módulo para identificar pontos de fricção." },
           ].map((r) => (
             <div key={r.title} className="p-4 rounded-lg bg-background/50">

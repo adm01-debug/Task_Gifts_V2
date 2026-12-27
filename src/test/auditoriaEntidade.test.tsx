@@ -59,8 +59,8 @@ describe("Histórico da entidade na auditoria", () => {
     expect(estado.chamadas).toContainEqual(["quest", "q-99"]);
     expect(await screen.findByText(/Histórico da entidade/i)).toBeInTheDocument();
     const dialogo = within(screen.getByRole("dialog"));
-    expect(dialogo.getByText("Quest Completa")).toBeInTheDocument();
-    expect(dialogo.getByText("Quest criada")).toBeInTheDocument();
+    expect(dialogo.getByText("Missão Completa")).toBeInTheDocument();
+    expect(dialogo.getByText("Missão criada")).toBeInTheDocument();
     expect(dialogo.getAllByText("Ana Lima").length).toBeGreaterThan(0);
   });
 

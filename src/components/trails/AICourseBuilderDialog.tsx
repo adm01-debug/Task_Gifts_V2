@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { aiCourseBuilderService, type AICourseJob } from "@/services/aiCourseBuilderService";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const ACCEPT = ".pdf,.txt,.md";
 const MAX_SIZE = 10 * 1024 * 1024; // 10 MB
@@ -120,13 +121,13 @@ export function AICourseBuilderDialog() {
       // Fire-and-forget: the edge function processes asynchronously; polling picks up the result.
       aiCourseBuilderService.triggerBuild(created.id).catch((err) => {
         toast.error("Falha ao iniciar processamento", {
-          description: err instanceof Error ? err.message : String(err),
+          description: err instanceof Error ? getErrorMessage(err) : String(err),
         });
       });
       toast.info("Upload concluído — processando com IA…");
     } catch (err) {
       toast.error("Falha ao enviar", {
-        description: err instanceof Error ? err.message : String(err),
+        description: err instanceof Error ? getErrorMessage(err) : String(err),
       });
     } finally {
       setSubmitting(false);

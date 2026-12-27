@@ -77,7 +77,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
 
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }}>
           <Card>
-            <CardHeader><CardTitle className="flex items-center gap-2"><Target className="h-5 w-5 text-success" />Quests por dificuldade</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Target className="h-5 w-5 text-success" />Missões por dificuldade</CardTitle></CardHeader>
             <CardContent>
               {difficultyData.some((d) => d.value > 0) ? (
                 <div className="h-64">
@@ -93,7 +93,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
                   </ResponsiveContainer>
                 </div>
               ) : (
-                <div className="h-64 flex items-center justify-center text-muted-foreground">Nenhuma quest completada ainda</div>
+                <div className="h-64 flex items-center justify-center text-muted-foreground">Nenhuma missão completada ainda</div>
               )}
             </CardContent>
           </Card>
@@ -125,13 +125,13 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
       {questStats && (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
           <Card>
-            <CardHeader><CardTitle className="flex items-center gap-2"><Award className="h-5 w-5 text-warning-strong" />Resumo de quests</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Award className="h-5 w-5 text-warning-strong" />Resumo de missões</CardTitle></CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="text-center p-4 rounded-lg bg-muted/50"><div className="text-3xl font-bold text-primary">{questStats.total}</div><div className="text-sm text-muted-foreground">Total atribuídas</div></div>
                 <div className="text-center p-4 rounded-lg bg-success/10"><div className="text-3xl font-bold text-success">{questStats.completed}</div><div className="text-sm text-muted-foreground">Completadas</div></div>
                 <div className="text-center p-4 rounded-lg bg-warning/10"><div className="text-3xl font-bold text-warning-strong">{questStats.inProgress}</div><div className="text-sm text-muted-foreground">Em progresso</div></div>
-                <div className="text-center p-4 rounded-lg bg-purple-500/10"><div className="text-3xl font-bold text-purple-500">{formatNumber(questStats.totalXpFromQuests)}</div><div className="text-sm text-muted-foreground">XP de quests</div></div>
+                <div className="text-center p-4 rounded-lg bg-purple-500/10"><div className="text-3xl font-bold text-purple-500">{formatNumber(questStats.totalXpFromQuests)}</div><div className="text-sm text-muted-foreground">XP de missões</div></div>
               </div>
             </CardContent>
           </Card>

@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { twoFactorService, TwoFactorSetupData } from "@/services/twoFactorService";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export function useTwoFactor() {
   const { user } = useAuth();
@@ -24,7 +25,7 @@ export function useTwoFactor() {
       return twoFactorService.setupTwoFactor(user.id, user.email);
     },
     onError: (err) => {
-      toast.error(err instanceof Error ? err.message : "Erro ao configurar 2FA");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Erro ao configurar 2FA");
     },
   });
 
@@ -42,7 +43,7 @@ export function useTwoFactor() {
       }
     },
     onError: (err) => {
-      toast.error(err instanceof Error ? err.message : "Erro ao verificar código");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Erro ao verificar código");
     },
   });
 
@@ -56,7 +57,7 @@ export function useTwoFactor() {
       toast.success("2FA desativado");
     },
     onError: (err) => {
-      toast.error(err instanceof Error ? err.message : "Erro ao desativar 2FA");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Erro ao desativar 2FA");
     },
   });
 

@@ -8,6 +8,7 @@ import { Fingerprint } from "lucide-react";
 import { toast } from "sonner";
 import { logger } from "@/services/loggingService";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface PasskeyLoginProps {
   onSuccess: () => void;
@@ -49,7 +50,7 @@ export function PasskeyLogin({ onSuccess, defaultEmail = "" }: PasskeyLoginProps
       onSuccess();
     } catch (error: unknown) {
       logger.apiError("Passkey login", error, "PasskeyLogin");
-      const errorMessage = error instanceof Error ? error.message : "Erro ao fazer login";
+      const errorMessage = error instanceof Error ? getErrorMessage(error) : "Erro ao fazer login";
       toast.error(errorMessage);
     } finally {
       setIsLoading(false);

@@ -69,7 +69,7 @@ export const TeamMemberRow = ({ member, index }: { member: TeamMember; index: nu
             </div>
             <p className="text-xs text-muted-foreground">{member.department} • Ativo: {member.lastActive}</p>
             <div className="mt-2 flex items-center gap-2"><Progress
-            aria-label="Missões concluídas pelo membro da equipe" value={progressPercent} className="h-1.5 flex-1" /><span className="text-xs text-muted-foreground whitespace-nowrap">{semAtribuicao ? "sem quests atribuídas" : `${member.questsCompleted}/${member.questsTotal}`}</span></div>
+            aria-label="Missões concluídas pelo membro da equipe" value={progressPercent} className="h-1.5 flex-1" /><span className="text-xs text-muted-foreground whitespace-nowrap">{semAtribuicao ? "sem missões atribuídas" : `${member.questsCompleted}/${member.questsTotal}`}</span></div>
           </div>
           <div className="hidden md:flex items-center gap-6">
             <div className="text-center"><div className="flex items-center gap-1 text-warning-strong"><Flame className="w-4 h-4" /><span className="font-bold">{member.streak}</span></div><p className="text-xs text-muted-foreground">Streak</p></div>
@@ -139,7 +139,7 @@ export const AtRiskAlert = ({ members }: { members: TeamMember[] }) => {
           <DialogHeader>
             <DialogTitle>Membros em risco alto</DialogTitle>
             <DialogDescription>
-              {atRiskMembers.length} colaborador{atRiskMembers.length > 1 ? "es" : ""} com baixo engajamento nos últimos 7 dias. Priorize 1:1 e redistribua quests.
+              {atRiskMembers.length} colaborador{atRiskMembers.length > 1 ? "es" : ""} com baixo engajamento nos últimos 7 dias. Priorize 1:1 e redistribua missões.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
@@ -155,7 +155,7 @@ export const AtRiskAlert = ({ members }: { members: TeamMember[] }) => {
                 <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-caption">
                   <div><dt className="text-muted-foreground">XP</dt><dd className="font-semibold">{formatNumber(member.xp)}</dd></div>
                   <div><dt className="text-muted-foreground">Streak</dt><dd className="font-semibold">{member.streak} dia{member.streak === 1 ? "" : "s"}</dd></div>
-                  <div><dt className="text-muted-foreground">Quests</dt><dd className="font-semibold">{member.questsCompleted}/{member.questsAssigned === null ? "—" : member.questsTotal}</dd></div>
+                  <div><dt className="text-muted-foreground">Missões</dt><dd className="font-semibold">{member.questsCompleted}/{member.questsAssigned === null ? "—" : member.questsTotal}</dd></div>
                   <div><dt className="text-muted-foreground">Última atividade</dt><dd className="font-semibold">{member.lastActive}</dd></div>
                 </dl>
                 <div className="text-caption text-muted-foreground">Departamento: {member.department}</div>

@@ -15,6 +15,7 @@ import { formatDate } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const SEV_STYLE: Record<string, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
@@ -140,7 +141,7 @@ export default function Runbook() {
       toast.success("Etapa registrada na timeline");
     },
     onError: (err: unknown) => {
-      toast.error(err instanceof Error ? err.message : "Falha ao registrar");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Falha ao registrar");
     },
     onSettled: () => setLogging(null),
   });

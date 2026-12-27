@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { campaignImportService } from "@/services/campaignImportService";
 import { toast } from "@/components/ui/sonner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export function useCampaignImports(campaignId: string | undefined) {
   const qc = useQueryClient();
@@ -27,7 +28,7 @@ export function useCampaignImports(campaignId: string | undefined) {
       });
     },
     onError: (err: unknown) => {
-      const msg = err instanceof Error ? err.message : "Erro ao aplicar importação";
+      const msg = err instanceof Error ? getErrorMessage(err) : "Erro ao aplicar importação";
       toast({ title: "Falha na aplicação", description: msg, variant: "destructive" });
     },
   });
@@ -39,7 +40,7 @@ export function useCampaignImports(campaignId: string | undefined) {
       toast({ title: "Lote revertido", description: `${res.reverted} lançamento(s) desfeito(s).` });
     },
     onError: (err: unknown) => {
-      const msg = err instanceof Error ? err.message : "Erro ao reverter lote";
+      const msg = err instanceof Error ? getErrorMessage(err) : "Erro ao reverter lote";
       toast({ title: "Falha na reversão", description: msg, variant: "destructive" });
     },
   });

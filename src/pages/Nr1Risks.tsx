@@ -23,6 +23,7 @@ import { exportNr1Csv, exportNr1Pdf } from "@/lib/nr1Export";
 import { logger } from "@/services/loggingService";
 import { toast } from "sonner";
 import { formatNumber } from "@/lib/format";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const PERIODS = [
   { value: "90", label: "Últimos 90 dias" },
@@ -71,7 +72,7 @@ export default function Nr1Risks() {
     try {
       exportNr1Csv(rows, { scope: scopeLabel, days: filters.days });
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Erro desconhecido";
+      const message = err instanceof Error ? getErrorMessage(err) : "Erro desconhecido";
       logger.error("Falha ao exportar inventário NR-1 em CSV", message);
       toast.error("Não foi possível exportar o CSV", { description: message });
     }
@@ -81,7 +82,7 @@ export default function Nr1Risks() {
     try {
       await exportNr1Pdf(rows, { scope: scopeLabel, days: filters.days });
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Erro desconhecido";
+      const message = err instanceof Error ? getErrorMessage(err) : "Erro desconhecido";
       logger.error("Falha ao exportar inventário NR-1 em PDF", message);
       toast.error("Não foi possível exportar o PDF", { description: message });
     }

@@ -12,6 +12,7 @@ import {
   tarefaPontuacaoService,
   type TarefaPontuacaoConfig,
 } from "@/services/tarefaPontuacaoService";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 /**
  * Aba "Tarefas": o dono decide quanto vale uma tarefa do kit promo-tarefas e
@@ -102,7 +103,7 @@ export function TarefaPontuacaoManager() {
       setRascunho(null);
       void qc.invalidateQueries({ queryKey: ["tarefa-pontuacao-config"] });
     },
-    onError: (erro: Error) => toast.error(erro.message || "Não foi possível salvar a pontuação"),
+    onError: (erro: Error) => toast.error(erro.message ? getErrorMessage(erro) : "Não foi possível salvar a pontuação"),
   });
 
   const vincular = useMutation({
@@ -113,7 +114,7 @@ export function TarefaPontuacaoManager() {
       setEmail("");
       void qc.invalidateQueries({ queryKey: ["tarefa-pontuacao-vinculos"] });
     },
-    onError: (erro: Error) => toast.error(erro.message || "Não foi possível vincular o colaborador"),
+    onError: (erro: Error) => toast.error(erro.message ? getErrorMessage(erro) : "Não foi possível vincular o colaborador"),
   });
 
   const invalido =

@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { feedbackService, CycleInsert, FeedbackRequest } from "@/services/feedbackService";
 import { toast } from "@/components/ui/sonner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export function useFeedback360() {
   const queryClient = useQueryClient();
@@ -51,7 +52,7 @@ export function useFeedback360() {
     onError: (error: Error) => {
       toast({
         title: "Erro ao criar pedido de feedback",
-        description: error.message,
+        description: getErrorMessage(error),
         variant: "destructive",
       });
     },

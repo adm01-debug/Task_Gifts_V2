@@ -159,7 +159,7 @@ describe("useAuth — signIn e signUp", () => {
     });
 
     expect(retorno?.error).toBe(erro);
-    expect(showMessage).toHaveBeenCalledWith("Invalid login credentials", "error", "Falha na Autenticação");
+    expect(showMessage).toHaveBeenCalledWith("Email ou senha incorretos.", "error", "Falha na Autenticação");
     expect(registerDevice).not.toHaveBeenCalled();
   });
 

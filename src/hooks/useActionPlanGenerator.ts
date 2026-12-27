@@ -5,6 +5,7 @@ import {
   type GenerateActionPlanInput,
 } from "@/services/actionPlanGeneratorService";
 import { logger } from "@/services/loggingService";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 /** Gera um plano de ação 5W2H a partir de um fator crítico do diagnóstico. */
 export function useGenerateActionPlanFromFactor() {
@@ -20,7 +21,7 @@ export function useGenerateActionPlanFromFactor() {
       });
     },
     onError: (err: unknown) => {
-      const message = err instanceof Error ? err.message : "Erro desconhecido";
+      const message = err instanceof Error ? getErrorMessage(err) : "Erro desconhecido";
       logger.error("Erro ao gerar plano de ação", message);
       toast.error("Não foi possível gerar o plano", { description: message });
     },

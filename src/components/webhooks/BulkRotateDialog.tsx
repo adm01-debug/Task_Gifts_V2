@@ -8,6 +8,7 @@ import { ShieldAlert, KeyRound, Copy } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface Selected {
   id: string;
@@ -68,7 +69,7 @@ export function BulkRotateDialog({ open, onOpenChange, selected }: BulkRotateDia
       qc.invalidateQueries({ queryKey: ["webhook-pending-rotations"] });
       handleOpen(false);
     } catch (e) {
-      toast.error(`Falha ao rotacionar: ${(e as Error).message}`, { id: t });
+      toast.error(`Falha ao rotacionar: ${getErrorMessage(e)}`, { id: t });
     } finally {
       setSubmitting(false);
     }

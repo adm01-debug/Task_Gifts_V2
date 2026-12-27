@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { StatCard } from "@/components/ui/stat-card";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 type Report = {
   id: string;
@@ -134,7 +135,7 @@ export default function ExecutiveMonthlyReport() {
       setEditingCommentary(false);
       qc.invalidateQueries({ queryKey: ["executive_monthly_reports"] });
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao salvar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao salvar"),
   });
 
   // Previous period = report immediately before the selected one in chronological order.
@@ -182,7 +183,7 @@ export default function ExecutiveMonthlyReport() {
       toast.success("Relatório gerado");
       qc.invalidateQueries({ queryKey: ["executive_monthly_reports"] });
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao gerar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao gerar"),
   });
 
   const exportCSV = () => {
@@ -308,7 +309,7 @@ export default function ExecutiveMonthlyReport() {
       toast.success("Postmortem criado a partir dos alertas");
       navigate(`/admin/postmortems?id=${id}&flash=1`);
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao criar postmortem"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao criar postmortem"),
   });
 
   return (

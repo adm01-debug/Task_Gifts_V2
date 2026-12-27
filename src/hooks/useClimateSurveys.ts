@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { climateSurveyService, ClimateSurvey, ClimateSurveyQuestion } from "@/services/climateSurveyService";
 import { MIN_RESPONDENTS } from "@/services/engagementDiagnosticsService";
 import { toast } from "sonner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export function useClimateSurveys(status?: string) {
   return useQuery({
@@ -123,7 +124,7 @@ export function useSubmitSurveyResponse() {
       toast.success('Resposta enviada com sucesso!');
     },
     onError: (error: Error) => {
-      toast.error(error.message || 'Erro ao enviar resposta');
+      toast.error(error.message ? getErrorMessage(error) : 'Erro ao enviar resposta');
     },
   });
 }

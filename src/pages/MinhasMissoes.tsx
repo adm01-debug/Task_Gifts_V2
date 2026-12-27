@@ -162,7 +162,7 @@ export default function MinhasMissoes() {
       <EmptyState
         icon={Target}
         title="Nenhuma missão atribuída"
-        description="Quando um gestor atribuir uma quest a você, ela aparece aqui com as etapas."
+        description="Quando um gestor atribuir uma missão a você, ela aparece aqui com as etapas."
       />
     </Card>
   ) : (

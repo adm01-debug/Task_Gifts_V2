@@ -110,7 +110,7 @@ export function recommendBalancing(
         quest = 0.75;
         penalty = 1.25;
         shop = 20; // encarecer loja
-        rationale.push("Ganho médio de XP/dia está alto — reduzir recompensas de quests em 25%.");
+        rationale.push("Ganho médio de XP/dia está alto — reduzir recompensas de missões em 25%.");
         rationale.push("Aumentar penalidades em 25% para reforçar disciplina.");
         rationale.push("Aumentar preços da loja em 20% para absorver excedente de moedas.");
         break;

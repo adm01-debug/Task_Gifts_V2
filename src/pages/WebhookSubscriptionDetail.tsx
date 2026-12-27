@@ -24,6 +24,7 @@ import {
 import { CheckCircle2, ChevronDown, Clock, Download, KeyRound, RefreshCw, Rocket, Webhook, XCircle } from "lucide-react";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface DeliveryLog {
   id: string;
@@ -161,7 +162,7 @@ export default function WebhookSubscriptionDetail() {
       setTimeout(() => refetch(), 1500);
       return true;
     } catch (e) {
-      toast.error(`Falha ao reenviar: ${(e as Error).message}`, { id: t });
+      toast.error(`Falha ao reenviar: ${getErrorMessage(e)}`, { id: t });
       return false;
     }
   };

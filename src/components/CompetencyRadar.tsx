@@ -374,7 +374,7 @@ export function CompetencyRadar({
               </div>
               <p className="text-xs text-muted-foreground mt-3 flex items-start gap-1">
                 <Info className="w-3 h-3 mt-0.5 flex-shrink-0" />
-                Complete trilhas e quests relacionadas para desenvolver estas competências.
+                Complete trilhas e missões relacionadas para desenvolver estas competências.
               </p>
             </div>
           )}

@@ -19,6 +19,7 @@ import { useCreateAuction } from "@/hooks/useAuctions";
 import { useShopRewards } from "@/hooks/useShop";
 import { hasBlockingIssues, validateAuctionDraft, type AuctionDraft } from "@/lib/auctionAdmin";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 /** Valor sentinela: Radix Select não aceita `value=""`. */
 const NO_REWARD = "none";
@@ -109,7 +110,7 @@ export function AuctionAdminForm() {
       setDescription("");
       setRewardId(NO_REWARD);
     } catch (err: unknown) {
-      const mensagem = err instanceof Error ? err.message : "Não foi possível criar o leilão.";
+      const mensagem = err instanceof Error ? getErrorMessage(err) : "Não foi possível criar o leilão.";
       setFalha(mensagem);
       const campo = campoDaFalha(mensagem);
       if (campo) window.setTimeout(() => document.getElementById(campo)?.focus(), 0);

@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { Timer, Save } from "lucide-react";
 import { validateSlaDraft, saveSlaTarget, formatMinutes } from "@/lib/slaTargets";
 import { logger } from "@/services/loggingService";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export interface SlaTargetEditorProps {
   alertType: string;
@@ -54,7 +55,7 @@ export function SlaTargetEditor({
       setOpen(false);
     },
     onError: (err: unknown) => {
-      const message = err instanceof Error ? err.message : "Falha ao salvar as metas";
+      const message = err instanceof Error ? getErrorMessage(err) : "Falha ao salvar as metas";
       logger.error(`Erro ao salvar meta de SLA (${alertType}): ${message}`);
       toast.error(message);
     },
