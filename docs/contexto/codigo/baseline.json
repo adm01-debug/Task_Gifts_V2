@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7574d049579e4e4a12a57e05062851b00eb5f3bf",
+  "commit": "cca9a0294f7b6566af266265c29d7557c51dfa46",
   "branch": "main",
-  "data_commit": "2026-12-27T11:34:15-03:00",
+  "data_commit": "2026-12-27T11:54:18-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "cca9a02",
+    "data": "2026-12-27",
+    "assunto": "fix(textos): abas administrativas em portugues, virgula decimal e capitalizacao dos formularios (#1167)"
+   },
    {
     "sha": "7574d04",
     "data": "2026-12-27",
@@ -126,11 +131,6 @@
     "sha": "5e1b38b",
     "data": "2026-12-26",
     "assunto": "fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1145)"
-   },
-   {
-    "sha": "786f5f2",
-    "data": "2026-12-26",
-    "assunto": "fix(executivo): relatório mensal cabe em 375 px (#1143)"
    }
   ],
   "arquivos_mudados_7d": 636,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 115
+    "mudancas": 117
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -222,10 +222,6 @@
     "mudancas": 15
    },
    {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 14
-   },
-   {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 14
    },
@@ -236,6 +232,10 @@
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 14
+   },
+   {
+    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/LeagueCard.tsx",

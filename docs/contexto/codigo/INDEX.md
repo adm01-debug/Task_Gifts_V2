@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7574d049579e4e4a12a57e05062851b00eb5f3bf` (2026-12-27T11:34:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cca9a0294f7b6566af266265c29d7557c51dfa46` (2026-12-27T11:54:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16608 nós · 42613 arestas · 1192 comunidades · grafo do commit `7574d049`
+- 16608 nós · 42613 arestas · 1192 comunidades · grafo do commit `cca9a029`
 - comunidades maiores: cn (438), card.tsx (377), vitest (346), react (335), select.tsx (318), @testing-library/react (149), client.ts (145), @tanstack/react-query (118), contracts/index.ts (115), react-router-dom (107), lucide-react (104), App.tsx (104)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -324,10 +324,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/zapp-mensagens/index_test.ts (18)
 - src/pages/Shop.tsx (17)
 - src/pages/Goals.tsx (15)
-- docs/estado/09-validacao-e-errata.md (14)
 - scripts/db-audit/migration-pendentes.json (14)
 - src/components/ProfileAvatarSection.tsx (14)
 - src/components/lms/ModuleViewer.tsx (14)
+- docs/estado/09-validacao-e-errata.md (13)
 - src/components/LeagueCard.tsx (13)
 - src/pages/TrailDetail.tsx (13)
 - tailwind.config.ts (13)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `cca9a02` fix(textos): abas administrativas em portugues, virgula decimal e capitalizacao dos formularios (#1167)
 - 2026-12-27 `7574d04` fix(ui): erro das ligas com saida e vazio da pesquisa continua com significado (#1166)
 - 2026-12-27 `cbac3aa` fix(design): brilhos inválidos, glow fora das telas de trabalho e classes mortas (#1164)
 - 2026-12-27 `42f0b38` perf(telemetria): carrega o jsPDF so quando o admin exporta (#1165)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `cfa14e3` fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)
 - 2026-12-26 `66e916e` fix: relatorio executivo mensal usa o cartao de indicador unico (E092) (#1156)
 - 2026-12-26 `565d497` security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)
-- 2026-12-26 `bbd7fc8` fix(brilhos): tira glow das telas de trabalho e desfoque fora da escala (#1155)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

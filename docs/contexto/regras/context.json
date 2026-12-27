@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7574d049579e4e4a12a57e05062851b00eb5f3bf",
+  "sha": "cca9a0294f7b6566af266265c29d7557c51dfa46",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-27 14:48 UTC",
+  "generated_at": "2026-12-27 15:08 UTC",
   "files_total": 2566,
   "code_files": 2406,
   "code_lines": 398306
@@ -218769,10 +218769,23 @@
   }
  },
  "git": {
-  "sha": "7574d049579e4e4a12a57e05062851b00eb5f3bf",
+  "sha": "cca9a0294f7b6566af266265c29d7557c51dfa46",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "cca9a02",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(textos): abas administrativas em portugues, virgula decimal e capitalizacao dos formularios (#1167)",
+    "files": [
+     "src/components/StatsGrid.tsx",
+     "src/components/admin/AdminTabsList.tsx",
+     "src/components/admin/PenaltyRulesManager.tsx",
+     "src/pages/CampaignTeamsDashboard.tsx",
+     "src/pages/LuckyWheelAdmin.tsx"
+    ]
+   },
    {
     "sha": "7574d04",
     "date": "2026-12-27",
@@ -219120,18 +219133,6 @@
      "src/components/board/BoardTileRow.tsx",
      "src/test/casasDoTabuleiroIdsUnicos.test.ts"
     ]
-   },
-   {
-    "sha": "a052cad",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(rodadas): tabuleiro, guerra e chefe usam o mesmo seletor de rodada (#1136)",
-    "files": [
-     "src/pages/BoardTrailPage.tsx",
-     "src/pages/BossBattlePage.tsx",
-     "src/pages/DepartmentWarPage.tsx",
-     "src/test/seletorDeRodada.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -219142,6 +219143,14 @@
    [
     "src/pages/Leagues.tsx",
     4
+   ],
+   [
+    "src/components/admin/AdminTabsList.tsx",
+    2
+   ],
+   [
+    "src/pages/CampaignTeamsDashboard.tsx",
+    2
    ],
    [
     "src/components/LeagueCard.tsx",
@@ -219172,6 +219181,18 @@
     2
    ],
    [
+    "src/components/StatsGrid.tsx",
+    1
+   ],
+   [
+    "src/components/admin/PenaltyRulesManager.tsx",
+    1
+   ],
+   [
+    "src/pages/LuckyWheelAdmin.tsx",
+    1
+   ],
+   [
     "src/components/engagement/ContinuousSurveyWidget.tsx",
     1
    ],
@@ -219193,26 +219214,6 @@
    ],
    [
     "src/components/trails/TrailCard.tsx",
-    1
-   ],
-   [
-    "src/components/ui/card.tsx",
-    1
-   ],
-   [
-    "src/index.css",
-    1
-   ],
-   [
-    "src/pages/TrailDetail.tsx",
-    1
-   ],
-   [
-    "src/stories/animations/FramerMotion.stories.tsx",
-    1
-   ],
-   [
-    "src/test/external-db-bridge.test.ts",
     1
    ]
   ]
