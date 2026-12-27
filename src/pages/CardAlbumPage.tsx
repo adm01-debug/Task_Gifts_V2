@@ -8,6 +8,7 @@ import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { CardTile, CollectionProgressBar, PackList, SetRewardsPanel, TradeInbox } from "@/components/cards";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/ui/error-state";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -148,16 +149,27 @@ export default function CardAlbumPage() {
             <TabsContent value="album" className="mt-4">
               <SectionErrorBoundary sectionName="Cartas">
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                  {defs.map((card) => (
-                    <CardTile
-                      key={card.id}
-                      code={card.code}
-                      name={card.name}
-                      description={card.description}
-                      rarity={card.rarity}
-                      quantity={quantities.get(card.id) ?? 0}
-                    />
-                  ))}
+                  {defs.length === 0 ? (
+                    <div className="col-span-full">
+                      <EmptyState
+                        compact
+                        icon={Layers}
+                        title="Nenhuma carta cadastrada ainda"
+                        description="A coleção aparece quando o primeiro conjunto for publicado. Os pacotes que você já tem não se perdem."
+                      />
+                    </div>
+                  ) : (
+                    defs.map((card) => (
+                      <CardTile
+                        key={card.id}
+                        code={card.code}
+                        name={card.name}
+                        description={card.description}
+                        rarity={card.rarity}
+                        quantity={quantities.get(card.id) ?? 0}
+                      />
+                    ))
+                  )}
                 </div>
               </SectionErrorBoundary>
             </TabsContent>

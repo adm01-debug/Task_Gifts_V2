@@ -1483,11 +1483,6 @@
       "count": 1
     }
   },
-  "src/pages/Runbook.tsx": {
-    "no-restricted-syntax": {
-      "count": 2
-    }
-  },
   "src/pages/SalesCampaignDetail.tsx": {
     "no-restricted-syntax": {
       "count": 2
