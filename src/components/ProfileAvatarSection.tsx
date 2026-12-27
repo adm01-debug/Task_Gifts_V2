@@ -138,7 +138,7 @@ export function ProfileAvatarSection({
 
             {/* Holographic Base */}
             <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3/4 h-4 bg-primary/20 blur-xl rounded-full" />
-            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1/2 h-1 bg-primary shadow-[0_0_15px_rgba(var(--primary),0.8)] rounded-full" />
+            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1/2 h-1 bg-primary shadow-[0_0_15px_hsl(var(--primary) /0.8)] rounded-full" />
 
             {/* Legendary Glow */}
             {legendaryOwned > 0 && (
