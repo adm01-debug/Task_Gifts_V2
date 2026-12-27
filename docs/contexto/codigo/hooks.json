@@ -28,7 +28,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 20
+   "coberto_por_testes": 21
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -229,7 +229,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 14,
+   "usado_por": 13,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/navigation/ScrollToTopFABDaRota.tsx",
@@ -243,7 +243,6 @@
     "src/pages/ContinuousEngagement.tsx",
     "src/pages/Nr1Risks.tsx",
     "src/pages/OpinionChannel.tsx",
-    "src/pages/PersonalStats.tsx",
     "src/pages/Surveys.tsx"
    ],
    "coberto_por_testes": 0
@@ -3382,8 +3381,9 @@
    "canais_realtime": [
     "notifications-realtime"
    ],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
+    "src/components/BadgeDeNotificacoes.tsx",
     "src/components/NotificationCenter.tsx",
     "src/components/mobile/MobileBottomNav.tsx",
     "src/components/notifications/ListaDeNotificacoes.tsx",
@@ -4597,6 +4597,7 @@
    "hooks_exportados": [
     "useActivePromotions",
     "useAdminPromotions",
+    "useAdminPurchaseCounts",
     "useAdminPurchases",
     "useAdminRewards",
     "useCreatePromotion",
@@ -4610,13 +4611,14 @@
     "useUpdateReward",
     "useUserPurchases"
    ],
-   "linhas": 272,
+   "linhas": 329,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useAuth",
+    "useInfiniteQuery",
     "useMutation",
     "useQuery",
     "useQueryClient"
@@ -4805,7 +4807,7 @@
     "src/components/Providers.tsx",
     "src/components/ThemeToggle.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useTournaments.ts",

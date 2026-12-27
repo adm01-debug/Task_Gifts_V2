@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1217,
- "arestas": 5770,
+ "nos": 1220,
+ "arestas": 5830,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 201
+   "importado_por": 203
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 99
+   "importado_por": 100
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "src/components/ui/error-state.tsx",
-   "importado_por": 52
+   "importado_por": 53
   },
   {
    "arquivo": "src/hooks/useRBAC.ts",
@@ -113,16 +113,20 @@
    "importado_por": 35
   },
   {
+   "arquivo": "src/components/ui/dados-do-grafico.tsx",
+   "importado_por": 33
+  },
+  {
+   "arquivo": "src/components/ui/sonner.tsx",
+   "importado_por": 33
+  },
+  {
    "arquivo": "src/lib/authSessao.ts",
    "importado_por": 33
   },
   {
    "arquivo": "src/services/predictionMarketService.ts",
    "importado_por": 33
-  },
-  {
-   "arquivo": "src/components/ui/sonner.tsx",
-   "importado_por": 32
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -141,11 +145,11 @@
    "importado_por": 30
   },
   {
-   "arquivo": "src/components/navigation/BackLink.tsx",
-   "importado_por": 27
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 28
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/components/navigation/BackLink.tsx",
    "importado_por": 27
   },
   {
@@ -157,11 +161,7 @@
    "importado_por": 27
   },
   {
-   "arquivo": "src/components/navigation/PageContainer.tsx",
-   "importado_por": 25
-  },
-  {
-   "arquivo": "src/components/ui/table.tsx",
+   "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
    "importado_por": 25
   }
  ],
@@ -320,14 +320,14 @@
    "importado_por": 5
   },
   {
+   "modulo": "components/accessibility",
+   "depende_de": 2,
+   "importado_por": 6
+  },
+  {
    "modulo": "components/manager",
    "depende_de": 7,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/accessibility",
-   "depende_de": 2,
-   "importado_por": 5
   },
   {
    "modulo": "components/climate",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f81dc52a8` · branch `main` · 2026-12-27 16:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6a85ea1959` · branch `main` · 2026-12-27 16:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1360,7 +1360,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
 | `status` | `pendente` | escreve | `supabase/functions/zapp-mensagens/index.ts`<br>`supabase/functions/zapp-mensagens/index_test.ts` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +30 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +31 |
 | `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/adminContadoresService.ts`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `status` | `punctual` | compara | `src/components/AttendanceCalendar.tsx` |
@@ -2109,6 +2109,7 @@ _nenhum item encontrado_
 | `xp_bonus` | type=number, min=0 | `src/components/admin/LeaguesManager.tsx` |
 | `promotion` | type=number, min=0 | `src/components/admin/LeaguesManager.tsx` |
 | `demotion` | type=number, min=0 | `src/components/admin/LeaguesManager.tsx` |
+| `redefinicao-link` | readOnly | `src/components/admin/PasswordResetApprovalPanel.tsx` |
 | `penalty-rules-manager-5` | type=number | `src/components/admin/PenaltyRulesManager.tsx` |
 | `penalty-rules-manager-6` | type=number | `src/components/admin/PenaltyRulesManager.tsx` |
 | `penalty-rules-manager-7` | type=number | `src/components/admin/PenaltyRulesManager.tsx` |
@@ -3101,9 +3102,9 @@ _nenhum item encontrado_
 | `transition={{ delay: idx * 0.05 }}` | `src/components/quiz/HardestQuestionsRanking.tsx` |
 | `const streakBonus = streak >= 2 ? Math.floor(currentQuestion.points * 0.1 * streak) : 0;` | `src/components/quiz/MagicCardQuiz.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/quiz/QuizDailyRanking.tsx` |
-| `transition={{ delay: index * 0.05 }}` | `src/components/shop/PurchaseHistory.tsx` |
+| `transition={{ delay: (index % PEDIDOS_POR_PAGINA) * 0.05 }}` | `src/components/shop/PurchaseHistory.tsx` |
 | `transition={{ delay: index * 0.02 }}` | `src/components/shop-admin/PromotionsManager.tsx` |
-| `transition={{ delay: index * 0.02 }}` | `src/components/shop-admin/PurchasesManager.tsx` |
+| `transition={{ delay: (index % PEDIDOS_POR_PAGINA) * 0.02 }}` | `src/components/shop-admin/PurchasesManager.tsx` |
 | `transition={{ delay: index * 0.02 }}` | `src/components/shop-admin/RewardsManager.tsx` |
 | `transition={{ delay: i * 0.05 }}` | `src/components/social/FeedStatsBar.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/ui/daily-login-bonus.tsx` |
@@ -3292,10 +3293,12 @@ _nenhum item encontrado_
 | `STALE` | `30` | `src/hooks/useOpinions.ts` |
 | `MINIMO_OCULTO_MS` | `60` | `src/hooks/useRetomadaDoSegundoPlano.ts` |
 | `DEBOUNCE_MS` | `2` | `src/hooks/useRetomadaDoSegundoPlano.ts` |
+| `PEDIDOS_POR_PAGINA` | `50` | `src/hooks/useShop.ts` |
 | `INTERVALO_MS` | `60` | `src/hooks/useSocialFeed.ts` |
 | `SELETOR_OVERLAY` | `'[role="` | `src/hooks/useSwipeNavigation.ts` |
 | `VELOCIDADE_MINIMA` | `0.08` | `src/hooks/useSwipeNavigation.ts` |
 | `ID_DA_REGIAO` | `"route-announcer"` | `src/lib/anuncioDeRota.ts` |
+| `NOME_DO_CANAL` | `"notifications-realtime"` | `src/lib/assinaturaUnicaDeNotificacoes.ts` |
 | `MIN_WINDOW_MS` | `10` | `src/lib/auctionAdmin.ts` |
 | `MAX_WINDOW_MS` | `30` | `src/lib/auctionAdmin.ts` |
 | `MAX_TITLE_LENGTH` | `120` | `src/lib/auctionAdmin.ts` |
@@ -3509,9 +3512,7 @@ _nenhum item encontrado_
 | `RESULT_PAGE_SIZE` | `1000` | `src/services/campaignImportService.ts` |
 | `PREFER_NOT_ANSWER` | `"__prefer_not_answer__"` | `src/services/demographicsService.ts` |
 | `JANELA_DESFAZER_DUELO_MS` | `15000` | `src/services/duelsService.ts` |
-| `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
-| `MINUTOS_PADRAO_POR_MODULO` | `15` | `src/services/engagementReportsService.ts` |
-| … +86 linhas — lista completa em `context.json` | | |
+| … +88 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4037,7 +4038,9 @@ _nenhum item encontrado_
 | Erro ao encerrar sessões | `src/components/security/SessionsPanel.tsx` |
 | Não foi possível gerar o CSV | `src/components/sequence/SequenceProcedureStatsCard.tsx` |
 | Não foi possível gerar o PDF | `src/components/sequence/SequenceProcedureStatsCard.tsx` |
+|  className= | `src/components/shop/PurchaseHistory.tsx` |
 |  : undefined}                 className={cn( | `src/components/shop-admin/PurchaseGovernanceDialog.tsx` |
+|  className= | `src/components/shop-admin/PurchasesManager.tsx` |
 | Arquivo muito grande. máximo 10 MB. | `src/components/trails/AICourseBuilderDialog.tsx` |
 | Falha ao enviar | `src/components/trails/AICourseBuilderDialog.tsx` |
 | Falha ao iniciar processamento | `src/components/trails/AICourseBuilderDialog.tsx` |
@@ -4137,9 +4140,7 @@ _nenhum item encontrado_
 | Erro ao criar liga | `src/hooks/useLeagues.ts` |
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
-| Não foi possível alterar o modelo | `src/hooks/useNotificationTemplates.ts` |
-| Não foi possível salvar o modelo | `src/hooks/useNotificationTemplates.ts` |
-| … +286 linhas — lista completa em `context.json` | |
+| … +288 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4219,7 +4220,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6793 testes em 751 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6850 testes em 758 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4231,10 +4232,10 @@ _nenhum item encontrado_
 | `src/test/campaignImportService.test.ts` | 47 | campaignImportService.loadDirectory · usa a RPC administrativa (dados pessoais não são lidos direto em profiles) · lista vazia vira array vazio · erro da RPC é propagado … |
 | `src/test/wagerIntegrity.test.ts` | 45 | accuracyZScore · retorna 0 sem amostra · retorna 0 para baseline degenerada · é zero quando a acurácia bate exatamente o acaso … |
 | `src/test/moodTrackerService.test.ts` | 43 | constantes de humor · são cinco níveis de 1 a 5 · cada nível tem emoji, rótulo e cor distintos · há dez fatores pré-definidos … |
+| `src/test/shopService.test.ts` | 43 | shopService — catálogo · getRewards só traz ativas, ordenadas por raridade e preço · getRewards devolve [] com data null · getRewardsByCategory filtra categoria … |
 | `src/test/duelsService.test.ts` | 42 | duelsService — placar em andamento · leva o XP atual para todos os duelos ativos do usuário · sem duelo ativo não grava nada · duelsService — leitura com perfis … |
 | `src/test/pushDevices.simulation.test.ts` | 42 | buildDeviceList — saneamento de linhas · descarta linhas sem id ou sem endpoint · nunca quebra com entrada nula/indefinida · deduplica ids repetidos mantendo a primeira ocorrência … |
 | `src/test/engagementReportsService.test.ts` | 41 | engagementReportsService.getCompletionTrend · devolve um ponto por mês, do mais antigo ao atual · abandono são as tarefas iniciadas e não concluídas no mês · nunca reporta abandono negativo … |
-| `src/test/shopService.test.ts` | 41 | shopService — catálogo · getRewards só traz ativas, ordenadas por raridade e preço · getRewards devolve [] com data null · getRewardsByCategory filtra categoria … |
 | `src/test/highPotentialService.test.ts` | 40 | highPotentialService · nota geral · tudo zero dá nota zero · tudo 100 dá nota 100 (os pesos somam 1) … |
 | `src/test/loggingService.test.ts` | 40 | buffer de logs · começa vazio · registra entrada com nível, mensagem, contexto e carimbo · getRecentLogs limita pela quantidade pedida e devolve os mais novos … |
 | `src/test/opinionsService.test.ts` | 40 | opinionsService.listFeed · chama a RPC com escopo, status e limite 100 · status padrão é nulo · descarta linhas que a guarda de anonimato rejeita … |
@@ -4371,6 +4372,7 @@ _nenhum item encontrado_
 | `src/test/feedback360Flow.test.tsx` | 13 | aggregateFeedbackSummary · ranks repeated comments by real frequency, ignoring case and extra spaces · caps the ranking at the 5 most cited comments · computes average and breakdown by relationship … |
 | `src/test/goalBetStakePreview.test.ts` | 13 | computeGoalBetStakePreview · bloqueia sem mercado · bloqueia opção inexistente · bloqueia mercado fora de  … |
 | `src/test/memoryGame.simulation.test.ts` | 13 | buildMemoryBoard · gera duas cartas por par e limita o tamanho do tabuleiro · é determinístico para o mesmo seed e varia entre seeds · descarta pares com texto vazio e tolera baralhos menores que o limite … |
+| `src/test/nomesAcessiveisDoFront.test.tsx` | 13 | check-ins (etapas 100 e 102) · o grupo de humor tem nome e os dialogos nao avisam descricao ausente · avisos (etapa 102) · o X do aviso e a regiao sao anunciados em portugues … |
 | `src/test/teamChallengesService.test.ts` | 13 | montarDesafios · usa o progresso da equipe e ordena a contribuição dos membros · ignora campanha concluída, pausada ou fora da vigência · não duplica o desafio quando o usuário tem vínculo repetido na campanha … |
 | `src/test/auction.simulation.test.ts` | 12 | auctionEngine — regras de lance · exige o lance inicial no primeiro lance · exige incremento mínimo ao aumentar o próprio lance · retém apenas a diferença ao aumentar (caução incremental) … |
 | `src/test/backLink.test.tsx` | 12 | BackLink · nomeia o destino no rotulo e no aria-label · sem label usa o rotulo do manifesto para o destino · sem destino usa o pai da tela atual segundo o manifesto … |
@@ -4382,6 +4384,7 @@ _nenhum item encontrado_
 | `src/test/goalBetFilter.test.ts` | 12 | filterMarkets · all preserva a ordem recebida · open traz somente mercados abertos · closed traz apurados e anulados … |
 | `src/test/goalBetPosition.test.ts` | 12 | computeGoalBetPosition · retorna vazio sem mercado ou sem aportes · ignora aportes de outros mercados · projeta rateio líquido com rake em mercado aberto … |
 | `src/test/goalBetUrlState.test.ts` | 12 | sanitizeGoalBetQuery · apara e colapsa espaços · trunca consultas patológicas · tolera valores nulos … |
+| `src/test/lojaHistoricoPedidos.test.tsx` | 12 | histórico de resgates · pedido com a 1ª de duas aprovações aparece como aguardando a 2ª · carrega os resgates antigos, além dos 50 primeiros · falha ao carregar mais mantém a lista e avisa … |
 | `src/test/luckyWheelService.test.ts` | 12 | luckyWheelService · getPrizes · devolve a lista vinda da RPC · trata lista nula como vazia … |
 | `src/test/passwordResetService.test.ts` | 12 | passwordResetService · pede a redefinição em nome do usuário logado · sem sessão não chama o banco · recusa do banco propaga … |
 | `src/test/slaTargets.simulation.test.ts` | 12 | slaTargets — parseMinutes · rejeita entradas não numéricas · aceita vírgula decimal e espaços · slaTargets — validação hostil (cartesiano) … |
@@ -4417,6 +4420,7 @@ _nenhum item encontrado_
 | `src/test/dadosReaisDashboard.test.tsx` | 10 | dashboard sem telemetria fabricada · o rodapé não inventa latência, segurança nem versão · o cabeçalho usa o streak do perfil atual · dashboard executivo sem números financeiros inventados … |
 | `src/test/goalBetSettlement.test.ts` | 10 | goalBetSettlement · S1: sem ninguém batendo a meta, vence a opção “ninguém” · S1b: sem opção “ninguém”, sugere reembolso · aponta o líder que bateu a meta … |
 | `src/test/lightningQuiz.simulation.test.ts` | 10 | Verdadeiro/Falso Relâmpago — motor de recompensa · cobre exaustivamente as 121 combinações de acertos x sequência · é monotônico: mais acertos nunca reduzem a recompensa · não paga nada em rodada zerada e respeita o teto na rodada perfeita … |
+| `src/test/lojaDialogoResgateClaro.test.tsx` | 10 | diálogo de confirmação de resgate · diz quantas moedas serão gastas e o saldo que sobra · não usa jargão nem texto de 10px · botões falam Cancelar e Confirmar resgate … |
 | `src/test/luckyWheelComparisonAlerts.simulation.test.ts` | 10 | decideComparisonAlerts · não alerta em séries estáveis (200 sementes) · alerta regressão de custo quando o custo por giro dobra · alerta estouro de orçamento mesmo sem significância … |
 | `src/test/memoryGameService.test.ts` | 10 | memoryGameService · lista baralhos ativos e devolve vazio quando não há nenhum · propaga a falha ao listar baralhos · inicia a partida pela RPC do baralho … |
 | `src/test/notificationTemplatesLigados.test.ts` | 10 | aplicarVariaveis · troca as variaveis e mantem a desconhecida para o admin ver o que faltou · aceita numero e tolera espacos dentro das chaves · textoDoModelo … |
@@ -4455,6 +4459,7 @@ _nenhum item encontrado_
 | `src/test/useTypePreferences.test.tsx` | 9 | useTypePreferences · aplica defaults quando o banco esta vazio · hidrata valores existentes do banco · escreve de forma aditiva, preservando tipos de outros modulos … |
 | `src/test/acessoNegadoRecuperacao.test.tsx` | 8 | acesso negado · diz qual papel a rota exige · explica permissao e nivel minimo quando e o caso · oferece sair da tela sem historico e pedir acesso … |
 | `src/test/anuncioDeRotaEFoco.test.tsx` | 8 | anuncio da troca de rota e foco no conteudo · a regiao viva existe desde o primeiro quadro e anuncia o titulo do PageShell · no primeiro carregamento o foco nao e roubado do navegador · ao navegar para outra tela o titulo e anunciado e o main continua focavel … |
+| `src/test/assinaturaUnicaNotificacoes.test.tsx` | 8 | uma unica assinatura de notificacoes por tela · celular, pagina com cabecalho e barra: nao cai e recebe tempo real uma vez · celular, inicio (DashboardHeader + barra): abre o sino · celular, tela sem sino (so a barra): continua assinando … |
 | `src/test/authFormAcessivel.test.tsx` | 8 | formulario de entrada acessivel · rotula email e senha e preenche o autocomplete do login · usa new-password no cadastro · liga o erro ao campo e leva o foco ao primeiro campo invalido … |
 | `src/test/cartaoIndicador92.test.tsx` | 8 | E092 cartao de indicador · mostra rotulo, valor e dica no mesmo bloco · pinta a variacao pelo tom pedido · nao deixa a barra de meta passar de 0 a 100 … |
 | `src/test/codigoSuporte192.test.tsx` | 8 | codigo de suporte (etapa 192) · reporta o erro uma unica vez mesmo sob StrictMode e mostra o codigo na tela · sem DSN nao promete notificacao e nao mostra codigo · Tentar novamente reenvia so porque houve crash novo … |
@@ -4469,7 +4474,6 @@ _nenhum item encontrado_
 | `src/test/goalsService.test.ts` | 8 | goalsService.recalculateGoalProgress · média ponderada dos resultados-chave vira o percentual da meta · marca a meta como concluída ao chegar a 100% · não passa de 100% quando o resultado-chave estoura a meta … |
 | `src/test/guerraChefao114.test.ts` | 8 | E114 — guerra e chefão no topo · as duas páginas usam o contêiner de largura cheia · as métricas cabem em duas colunas no celular · os números das métricas usam o token de bloco … |
 | `src/test/loggingRedacao.test.ts` | 8 | logger: redação de PII e envio ao Sentry · não guarda e-mail, senha nem token no buffer em memória · reporta o erro ao Sentry com o contexto como tag · envolve mensagem sem Error num Error, para o Sentry ter stack … |
-| `src/test/lojaDialogoResgateClaro.test.tsx` | 8 | diálogo de confirmação de resgate · diz quantas moedas serão gastas e o saldo que sobra · não usa jargão nem texto de 10px · botões falam Cancelar e Confirmar resgate … |
 | `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
 | `src/test/manifestPwa.test.ts` | 8 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/pdiGeneratorService.test.ts` | 8 | pdiGeneratorService.generatePDIFromNineBox · gera plano com as ações do quadrante · cita o quadrante e as áreas de desenvolvimento no texto do plano · não cita áreas quando nenhuma é informada … |
@@ -4520,10 +4524,7 @@ _nenhum item encontrado_
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/restauracaoRolagem.test.tsx` | 7 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
-| `src/test/rotulosFormularios131.test.tsx` | 7 | Rótulo visível nos formulários (etapa 131) · os quatro arquivos do aceite têm Label ou aria-label(ledby) · o formulário de meta não deixa nenhum campo sem nome · o anúncio novo pede título, categoria e conteúdo por rótulo … |
-| `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
-| `src/test/storybookAutodocs.test.ts` | 7 | catalogo visual do Storybook · encontra as stories no disco · a configuracao liga a documentacao por tag · a guarda acusa uma story sem a tag … |
-| … +451 linhas — lista completa em `context.json` | | |
+| … +458 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4673,6 +4674,7 @@ _nenhum item encontrado_
 | A validação usa exclusivamente o motor puro `validateSlaDraft`, já coberto por simulação. | `src/components/security/SlaTargetEditor.tsx` |
 | * Quando verdadeiro, a lista fica somente leitura (após enviar). */ | `src/components/sequence/SequenceStepList.tsx` |
 | registro é lido por tipo e um valor novo não pode virar "undefined.label". | `src/components/shop/PurchaseHistory.tsx` |
+| Falha ao buscar mais nao pode apagar o que ja esta na tela. | `src/components/shop/PurchaseHistory.tsx` |
 | Uma copia salva nao pode ser salva de novo: vira "nova recompensa". | `src/components/shop-admin/RewardsManager.tsx` |
 | Item ativo do grupo: o de caminho mais longo que casa (regra unica). | `src/components/sidebar/SidebarNavGroup.tsx` |
 | Clique simples: a troca de area vira replace (mesma regra da barra | `src/components/sidebar/SidebarNavGroup.tsx` |
@@ -4718,6 +4720,7 @@ _nenhum item encontrado_
 | placares nao deve provocar re-render extra, e o primeiro ciclo apenas | `src/hooks/useWarLeadership.ts` |
 | recusa do aviso ao oponente nao pode derrubar o desafio. | `src/hooks/useWeeklyChallenge.ts` |
 | e a fonte unica de texto de menu. Aqui fica apenas o mapa rota -> chave do | `src/i18n/rotasDoMenu.ts` |
+| os demais recebem um canal inerte que apenas repete o status (bolinha de | `src/lib/assinaturaUnicaDeNotificacoes.ts` |
 | Regra crítica: encerrar (`close`) apura vencedor e consome a caução; cancelar | `src/lib/auctionAdmin.ts` |
 | - cada participante recebe no máximo UMA notificação; | `src/lib/auctionAdmin.ts` |
 | - preferências desligadas suprimem a notificação, nunca o estorno; | `src/lib/auctionAdmin.ts` |
@@ -4887,6 +4890,4 @@ _nenhum item encontrado_
 | - Garantir invariantes de negócio (MTTA <= MTTR, limites máximos sãos). | `src/lib/slaTargets.ts` |
 | * Limite superior defensivo: 30 dias em minutos. */ | `src/lib/slaTargets.ts` |
 | * Limite inferior: 1 minuto (o CHECK do banco exige > 0 segundos). */ | `src/lib/slaTargets.ts` |
-| * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
-| nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
-| … +355 linhas — lista completa em `context.json` | |
+| … +357 linhas — lista completa em `context.json` | |

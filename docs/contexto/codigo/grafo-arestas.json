@@ -96,6 +96,7 @@
    "src/services/activityReactionsService.ts"
   ],
   "src/components/AnalyticsWidget.tsx": [
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useProfiles.ts",
    "src/lib/format.ts",
@@ -167,7 +168,9 @@
    "src/lib/utils.ts"
   ],
   "src/components/BadgeDeNotificacoes.tsx": [
-   "src/hooks/useBadgeNaoLidas.ts"
+   "src/hooks/useBadgeNaoLidas.ts",
+   "src/hooks/useNotifications.ts",
+   "src/lib/assinaturaUnicaDeNotificacoes.ts"
   ],
   "src/components/BehavioralBadgesWidget.tsx": [
    "src/components/ui/badge.tsx",
@@ -222,6 +225,7 @@
   "src/components/ComboHistory.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/chart.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useCombo.ts",
    "src/lib/diaLocal.ts",
@@ -249,6 +253,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useAuth.tsx",
@@ -804,6 +809,7 @@
   ],
   "src/components/WeeklyPerformanceComparison.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useAuth.tsx",
@@ -1004,6 +1010,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/select.tsx",
@@ -1016,6 +1023,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useChartColors.ts",
    "src/hooks/useDepartments.ts",
@@ -1327,6 +1335,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/input.tsx",
@@ -1340,6 +1349,7 @@
   ],
   "src/components/admin/metrics/MetricsCharts.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/empty-state.tsx",
    "src/hooks/useChartColors.ts"
   ],
@@ -1449,6 +1459,7 @@
   ],
   "src/components/admin/telemetry/TelemetryCharts.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/hooks/useChartColors.ts"
   ],
   "src/components/admin/telemetry/TelemetryStatsCards.tsx": [
@@ -1500,6 +1511,7 @@
   ],
   "src/components/analytics/AnalyticsChartTabs.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/tabs.tsx",
    "src/types/charts.ts"
   ],
@@ -1522,7 +1534,8 @@
    "src/lib/utils.ts"
   ],
   "src/components/attendance/AttendanceCharts.tsx": [
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx"
   ],
   "src/components/attendance/TeamAttendanceCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -1691,6 +1704,7 @@
    "src/components/bi/BIChartComponents.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/hooks/useChartColors.ts"
   ],
   "src/components/bi/BIOKRsTab.tsx": [
@@ -1703,12 +1717,14 @@
   "src/components/bi/BIOverviewTab.tsx": [
    "src/components/SectionErrorBoundary.tsx",
    "src/components/bi/BIChartComponents.tsx",
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx"
   ],
   "src/components/bi/BITrainingTab.tsx": [
    "src/components/SectionErrorBoundary.tsx",
    "src/components/bi/BIChartComponents.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/progress.tsx"
   ],
   "src/components/board/BoardChallengeDialog.tsx": [
@@ -1847,6 +1863,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/boss/BossTrendChart.tsx": [
+   "src/components/ui/dados-do-grafico.tsx",
    "src/lib/bossHistory.ts",
    "src/lib/bossHistoryTrend.ts",
    "src/lib/utils.ts"
@@ -1914,6 +1931,7 @@
   ],
   "src/components/campaigns/CampaignProgressChart.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/toggle-group.tsx",
    "src/integrations/supabase/client.ts"
@@ -2277,6 +2295,7 @@
   "src/components/engagement/diagnostics/NpsHistoryChart.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
    "src/lib/npsHistory.ts",
    "src/lib/utils.ts"
@@ -2465,6 +2484,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/stat-card.tsx",
@@ -2608,6 +2628,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/collapsible.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/spinner.tsx",
@@ -2850,6 +2871,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/onboarding/TourSpotlight.tsx": [
+   "src/components/accessibility/FocusTrap.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/close-button.tsx",
    "src/contexts/OnboardingTourContext.tsx",
@@ -2947,6 +2969,7 @@
    "src/services/predictionMarketService.ts"
   ],
   "src/components/prediction/OddsHistoryChart.tsx": [
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/usePredictionMarkets.ts",
    "src/lib/predictionOddsHistory.ts",
@@ -3183,6 +3206,7 @@
   ],
   "src/components/quiz/QuizCategoryStats.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useQuizStats.ts",
@@ -3372,6 +3396,7 @@
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts"
   ],
@@ -3543,6 +3568,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/error-state.tsx",
    "src/hooks/useShop.ts",
    "src/lib/format.ts",
    "src/lib/purchaseRisk.ts",
@@ -3664,6 +3690,7 @@
   "src/components/stats/PersonalStatsCharts.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/chart.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/empty-state.tsx",
    "src/lib/format.ts"
   ],
@@ -4763,6 +4790,9 @@
    "src/integrations/supabase/types.ts",
    "src/lib/armazenamentoSeguro.ts"
   ],
+  "src/lib/assinaturaUnicaDeNotificacoes.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/lib/authSessao.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -5296,6 +5326,7 @@
    "src/components/auth/AuthScreens.tsx",
    "src/components/auth/GoogleOAuthButton.tsx",
    "src/components/auth/PasskeyLogin.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useLoginLockout.ts",
    "src/integrations/lovable/index.ts",
@@ -5415,6 +5446,7 @@
   ],
   "src/pages/BurnRate.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5426,6 +5458,7 @@
   "src/pages/CampaignHistory.tsx": [
    "src/components/navigation/BackLink.tsx",
    "src/components/navigation/PageContainer.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5438,6 +5471,7 @@
   "src/pages/CampaignTeamRanking.tsx": [
    "src/components/navigation/BackLink.tsx",
    "src/components/navigation/PageContainer.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -5454,6 +5488,7 @@
   ],
   "src/pages/CampaignTeamsDashboard.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5693,6 +5728,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/error-state.tsx",
    "src/components/ui/progress.tsx",
@@ -5706,9 +5742,11 @@
   ],
   "src/pages/ErrorBudget.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/progress.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/csvExport.ts"
@@ -5717,10 +5755,12 @@
    "src/components/PageWrapper.tsx",
    "src/components/SEOHead.tsx",
    "src/components/executive/ExecutiveMetricCard.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/navigation/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/error-state.tsx",
    "src/components/ui/progress.tsx",
@@ -5733,6 +5773,7 @@
   ],
   "src/pages/ExecutiveMonthlyReport.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5769,6 +5810,7 @@
   ],
   "src/pages/ForgotPassword.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5804,9 +5846,11 @@
   "src/pages/IncidentMetrics.tsx": [
    "src/components/ConfirmDialog.tsx",
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/error-state.tsx",
    "src/components/ui/input.tsx",
@@ -6177,12 +6221,12 @@
    "src/components/PageWrapper.tsx",
    "src/components/SEOHead.tsx",
    "src/components/WeeklyPerformanceComparison.tsx",
-   "src/components/mobile/index.ts",
    "src/components/navigation/index.ts",
    "src/components/stats/PersonalStatsCharts.tsx",
    "src/components/stats/SinalDeEngajamento.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/chart.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/error-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/use-mobile.tsx",
@@ -6201,6 +6245,7 @@
   "src/pages/Postmortems.tsx": [
    "src/components/ConfirmDialog.tsx",
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -6362,15 +6407,18 @@
   ],
   "src/pages/ReliabilitySLO.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/csvExport.ts"
   ],
   "src/pages/ResetPassword.tsx": [
    "src/components/PasswordStrengthIndicator.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -6388,6 +6436,7 @@
   "src/pages/Runbook.tsx": [
    "src/components/navigation/BackLink.tsx",
    "src/components/navigation/PageContainer.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -6408,6 +6457,7 @@
    "src/components/campaigns/CampaignTeamsPanel.tsx",
    "src/components/navigation/BackLink.tsx",
    "src/components/navigation/PageContainer.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -6424,6 +6474,7 @@
   "src/pages/SalesCampaigns.tsx": [
    "src/components/campaigns/CampaignCard.tsx",
    "src/components/campaigns/CreateCampaignDialog.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
@@ -6448,6 +6499,7 @@
   ],
   "src/pages/SeasonalEventDetail.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -6461,6 +6513,7 @@
   ],
   "src/pages/SecurityDashboard.tsx": [
    "src/components/auth/TwoFactorSetup.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/push/PushDeviceList.tsx",
    "src/components/security/BlockedIPsPanel.tsx",
    "src/components/security/DevicesPanel.tsx",
@@ -6487,15 +6540,18 @@
   ],
   "src/pages/SecurityDigests.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/csvExport.ts"
   ],
   "src/pages/SecurityRunbook.tsx": [
    "src/components/navigation/PageContainer.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/security/AlertHeatmap.tsx",
    "src/components/security/SlaTargetEditor.tsx",
    "src/components/ui/badge.tsx",
@@ -6688,6 +6744,7 @@
   "src/pages/WebhookSubscriptionDetail.tsx": [
    "src/components/ConfirmDialog.tsx",
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -6700,6 +6757,7 @@
   ],
   "src/pages/WebhookSubscriptionNew.tsx": [
    "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -6714,11 +6772,13 @@
   ],
   "src/pages/WebhooksAdmin.tsx": [
    "src/components/navigation/PageContainer.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/checkbox.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
@@ -6731,9 +6791,11 @@
   "src/pages/WebhooksExecutive.tsx": [
    "src/components/navigation/BackLink.tsx",
    "src/components/navigation/PageContainer.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/integrations/supabase/client.ts"

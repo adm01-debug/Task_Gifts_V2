@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 569,
+ "total": 546,
  "orfaos": 0,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -90,7 +90,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -483,7 +483,7 @@
     "SurveyResultsCard"
    ],
    "export_default": null,
-   "linhas": 414,
+   "linhas": 418,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCreateENPSSurvey",
@@ -504,7 +504,7 @@
     "ENPSDashboard"
    ],
    "export_default": null,
-   "linhas": 247,
+   "linhas": 250,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDeleteENPSSurvey",
@@ -524,7 +524,7 @@
     "ENPSTrendChart"
    ],
    "export_default": null,
-   "linhas": 345,
+   "linhas": 348,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDepartments",
@@ -658,7 +658,7 @@
     "MetricsCharts"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 188,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1057,7 +1057,7 @@
     "TelemetryCharts"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 158,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1225,7 +1225,7 @@
     "AnalyticsChartTabs"
    ],
    "export_default": null,
-   "linhas": 102,
+   "linhas": 105,
    "dominio": "components/analytics",
    "hooks_locais": [],
    "tabelas": [],
@@ -1283,7 +1283,7 @@
     "AnalyticsWidget"
    ],
    "export_default": null,
-   "linhas": 326,
+   "linhas": 329,
    "dominio": "components",
    "hooks_locais": [
     "useLeaderboard"
@@ -1332,7 +1332,7 @@
     "AttendanceCharts"
    ],
    "export_default": null,
-   "linhas": 70,
+   "linhas": 73,
    "dominio": "components/attendance",
    "hooks_locais": [],
    "tabelas": [],
@@ -1773,7 +1773,7 @@
     "BIDepartmentsTab"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 186,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
@@ -1801,7 +1801,7 @@
     "BIOverviewTab"
    ],
    "export_default": null,
-   "linhas": 130,
+   "linhas": 134,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
@@ -1815,7 +1815,7 @@
     "BITrainingTab"
    ],
    "export_default": null,
-   "linhas": 111,
+   "linhas": 113,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
@@ -2050,7 +2050,7 @@
     "BossTrendChartProps"
    ],
    "export_default": null,
-   "linhas": 109,
+   "linhas": 111,
    "dominio": "components/boss",
    "hooks_locais": [],
    "tabelas": [],
@@ -2183,7 +2183,7 @@
     "CampaignProgressChart"
    ],
    "export_default": null,
-   "linhas": 216,
+   "linhas": 218,
    "dominio": "components/campaigns",
    "hooks_locais": [],
    "tabelas": [
@@ -2586,7 +2586,7 @@
     "ComboHistory"
    ],
    "export_default": null,
-   "linhas": 221,
+   "linhas": 223,
    "dominio": "components",
    "hooks_locais": [
     "useComboHistory"
@@ -2636,7 +2636,7 @@
     "CompetencyRadar"
    ],
    "export_default": null,
-   "linhas": 395,
+   "linhas": 397,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -3096,7 +3096,7 @@
     "NpsHistoryChartProps"
    ],
    "export_default": null,
-   "linhas": 184,
+   "linhas": 186,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -3750,7 +3750,7 @@
     "LuckyWheelPayoutTrend"
    ],
    "export_default": null,
-   "linhas": 289,
+   "linhas": 291,
    "dominio": "components/luckywheel",
    "hooks_locais": [
     "useLuckyWheelPayoutSnapshots"
@@ -3957,7 +3957,7 @@
     "TeamCompetencyDashboard"
    ],
    "export_default": null,
-   "linhas": 226,
+   "linhas": 227,
    "dominio": "components/manager",
    "hooks_locais": [
     "useAllTeamMembers",
@@ -4091,7 +4091,7 @@
     "MobilePageLayout"
    ],
    "export_default": "MobilePageLayout",
-   "linhas": 212,
+   "linhas": 213,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4252,7 +4252,7 @@
     "MobileHeader"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 150,
    "dominio": "components",
    "hooks_locais": [
     "useIsMobile"
@@ -4415,7 +4415,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 263,
+   "linhas": 264,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4670,7 +4670,7 @@
     "TourSpotlight"
    ],
    "export_default": null,
-   "linhas": 355,
+   "linhas": 361,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useOnboardingTour",
@@ -4719,7 +4719,7 @@
     "PeerRecognitionLazy"
    ],
    "export_default": null,
-   "linhas": 248,
+   "linhas": 250,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -4896,7 +4896,7 @@
     "OddsHistoryChartProps"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 165,
    "dominio": "components/prediction",
    "hooks_locais": [
     "usePredictionOddsHistory"
@@ -5457,7 +5457,7 @@
     "QuizCategoryStats"
    ],
    "export_default": "QuizCategoryStats",
-   "linhas": 219,
+   "linhas": 221,
    "dominio": "components/quiz",
    "hooks_locais": [
     "useCategoryStats"
@@ -5825,7 +5825,7 @@
     "PushOutboxHealthTrend"
    ],
    "export_default": null,
-   "linhas": 145,
+   "linhas": 149,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [],
@@ -6056,9 +6056,10 @@
     "PurchasesManager"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 268,
    "dominio": "components/shop-admin",
    "hooks_locais": [
+    "useAdminPurchaseCounts",
     "useAdminPurchases"
    ],
    "tabelas": [],
@@ -6128,7 +6129,7 @@
     "PurchaseHistory"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 212,
    "dominio": "components/shop",
    "hooks_locais": [
     "useUserPurchases"
@@ -6306,7 +6307,7 @@
     "PersonalStatsCharts"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 171,
    "dominio": "components/stats",
    "hooks_locais": [],
    "tabelas": [],
@@ -6870,6 +6871,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/ui/dados-do-grafico.tsx",
+   "exports": [
+    "DadosDoGrafico"
+   ],
+   "export_default": null,
+   "linhas": 43,
+   "dominio": "components/ui",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 32,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/ui/daily-login-bonus.tsx",
    "exports": [
     "DailyLoginBonus",
@@ -6990,7 +7005,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 51,
+   "usado_por": 52,
    "orfao": false
   },
   {
@@ -7447,7 +7462,7 @@
     "Slider"
    ],
    "export_default": null,
-   "linhas": 24,
+   "linhas": 25,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7463,7 +7478,7 @@
     "Toaster"
    ],
    "export_default": null,
-   "linhas": 93,
+   "linhas": 96,
    "dominio": "components/ui",
    "hooks_locais": [
     "useTheme"
@@ -7871,7 +7886,7 @@
     "WeeklyPerformanceComparison"
    ],
    "export_default": null,
-   "linhas": 430,
+   "linhas": 432,
    "dominio": "components",
    "hooks_locais": [
     "useAuth"
@@ -8227,23 +8242,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/pages/Auth.tsx",
-   "exports": [
-    "Auth"
-   ],
-   "export_default": "Auth",
-   "linhas": 374,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useAuth",
-    "useLoginLockout"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/pages/BIDashboard.tsx",
    "exports": [
     "BIDashboard"
@@ -8342,73 +8340,6 @@
     "usePublishBossBattle",
     "useRBAC",
     "useSettleBossBattle"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/BurnRate.tsx",
-   "exports": [
-    "BurnRate"
-   ],
-   "export_default": "BurnRate",
-   "linhas": 275,
-   "dominio": "pages",
-   "hooks_locais": [],
-   "tabelas": [
-    "security_alerts"
-   ],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/CampaignHistory.tsx",
-   "exports": [
-    "CampaignHistory"
-   ],
-   "export_default": "CampaignHistory",
-   "linhas": 202,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useAuth"
-   ],
-   "tabelas": [
-    "campaign_participants"
-   ],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/CampaignTeamRanking.tsx",
-   "exports": [
-    "CampaignTeamRanking"
-   ],
-   "export_default": "CampaignTeamRanking",
-   "linhas": 391,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useCampaignTeams",
-    "useSalesCampaign"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/CampaignTeamsDashboard.tsx",
-   "exports": [
-    "CampaignTeamsDashboard"
-   ],
-   "export_default": "CampaignTeamsDashboard",
-   "linhas": 296,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useCampaignTeamsDashboard"
    ],
    "tabelas": [],
    "edges": [],
@@ -8694,7 +8625,7 @@
     "EngagementReports"
    ],
    "export_default": "EngagementReports",
-   "linhas": 308,
+   "linhas": 317,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8707,56 +8638,6 @@
     "useWeeklyEngagement"
    ],
    "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/ErrorBudget.tsx",
-   "exports": [
-    "ErrorBudget"
-   ],
-   "export_default": "ErrorBudget",
-   "linhas": 295,
-   "dominio": "pages",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/ExecutiveDashboard.tsx",
-   "exports": [
-    "ExecutiveDashboard"
-   ],
-   "export_default": "ExecutiveDashboard",
-   "linhas": 187,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useDepartmentMetrics",
-    "useExecutiveMetrics",
-    "useMonthlyTrends",
-    "useSEO"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
-   "exports": [
-    "ExecutiveMonthlyReport"
-   ],
-   "export_default": "ExecutiveMonthlyReport",
-   "linhas": 760,
-   "dominio": "pages",
-   "hooks_locais": [],
-   "tabelas": [
-    "executive_monthly_reports",
-    "postmortems"
-   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -8780,23 +8661,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/pages/ForgotPassword.tsx",
-   "exports": [
-    "ForgotPassword"
-   ],
-   "export_default": "ForgotPassword",
-   "linhas": 172,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useAuth",
-    "useFormTelemetry"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/pages/Goals.tsx",
    "exports": [
     "Goals"
@@ -8810,24 +8674,6 @@
     "useSEO"
    ],
    "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/IncidentMetrics.tsx",
-   "exports": [
-    "IncidentMetrics"
-   ],
-   "export_default": "IncidentMetrics",
-   "linhas": 577,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useIsMobile"
-   ],
-   "tabelas": [
-    "sla_targets"
-   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -9233,7 +9079,7 @@
     "PersonalStats"
    ],
    "export_default": "PersonalStats",
-   "linhas": 224,
+   "linhas": 230,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9246,23 +9092,6 @@
     "useUserStreak"
    ],
    "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/Postmortems.tsx",
-   "exports": [
-    "Postmortems"
-   ],
-   "export_default": "Postmortems",
-   "linhas": 1083,
-   "dominio": "pages",
-   "hooks_locais": [],
-   "tabelas": [
-    "postmortem_actions",
-    "postmortems"
-   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -9394,88 +9223,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/pages/ReliabilitySLO.tsx",
-   "exports": [
-    "ReliabilitySLO"
-   ],
-   "export_default": "ReliabilitySLO",
-   "linhas": 297,
-   "dominio": "pages",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/ResetPassword.tsx",
-   "exports": [
-    "ResetPassword"
-   ],
-   "export_default": "ResetPassword",
-   "linhas": 368,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useFormTelemetry"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/Runbook.tsx",
-   "exports": [
-    "Runbook"
-   ],
-   "export_default": "Runbook",
-   "linhas": 347,
-   "dominio": "pages",
-   "hooks_locais": [],
-   "tabelas": [
-    "runbook_executions"
-   ],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/SalesCampaignDetail.tsx",
-   "exports": [
-    "SalesCampaignDetail"
-   ],
-   "export_default": "SalesCampaignDetail",
-   "linhas": 427,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useBreadcrumbLabel",
-    "useRBAC",
-    "useSalesCampaign"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/SalesCampaigns.tsx",
-   "exports": [
-    "SalesCampaigns"
-   ],
-   "export_default": "SalesCampaigns",
-   "linhas": 117,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useDepartments",
-    "useRBAC",
-    "useSalesCampaigns"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": false
-  },
-  {
    "arquivo": "src/pages/ScratchCardPage.tsx",
    "exports": [
     "ScratchCardPage"
@@ -9489,76 +9236,6 @@
     "useScratchCards"
    ],
    "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/SeasonalEventDetail.tsx",
-   "exports": [
-    "SeasonalEventDetail"
-   ],
-   "export_default": "SeasonalEventDetail",
-   "linhas": 361,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useAuth",
-    "useBreadcrumbLabel",
-    "useClaimSeasonalReward",
-    "useSeasonalEventDetail"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/SecurityDashboard.tsx",
-   "exports": [
-    "SecurityDashboard"
-   ],
-   "export_default": "SecurityDashboard",
-   "linhas": 154,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useAuth",
-    "useSecurityPushNotifications",
-    "useTwoFactor",
-    "useWebAuthn"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/SecurityDigests.tsx",
-   "exports": [
-    "SecurityDigests"
-   ],
-   "export_default": "SecurityDigests",
-   "linhas": 254,
-   "dominio": "pages",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/SecurityRunbook.tsx",
-   "exports": [
-    "SecurityRunbook"
-   ],
-   "export_default": "SecurityRunbook",
-   "linhas": 570,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useRBAC"
-   ],
-   "tabelas": [
-    "sla_targets"
-   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -9609,7 +9286,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 593,
+   "linhas": 597,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
@@ -9749,78 +9426,6 @@
     "useWagerBudgetSettings"
    ],
    "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/WebhooksAdmin.tsx",
-   "exports": [
-    "WebhooksAdmin"
-   ],
-   "export_default": "WebhooksAdmin",
-   "linhas": 428,
-   "dominio": "pages",
-   "hooks_locais": [],
-   "tabelas": [
-    "webhook_subscriptions"
-   ],
-   "edges": [
-    "webhook-ping"
-   ],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/WebhooksExecutive.tsx",
-   "exports": [
-    "WebhooksExecutive"
-   ],
-   "export_default": "WebhooksExecutive",
-   "linhas": 228,
-   "dominio": "pages",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
-   "exports": [
-    "WebhookSubscriptionDetail"
-   ],
-   "export_default": "WebhookSubscriptionDetail",
-   "linhas": 528,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useBreadcrumbLabel"
-   ],
-   "tabelas": [
-    "security_alerts",
-    "webhook_subscriptions"
-   ],
-   "edges": [
-    "webhook-ping"
-   ],
-   "usado_por": 0,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/WebhookSubscriptionNew.tsx",
-   "exports": [
-    "WebhookSubscriptionNew"
-   ],
-   "export_default": "WebhookSubscriptionNew",
-   "linhas": 319,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useNavigationGuardContext",
-    "useSmartBack"
-   ],
-   "tabelas": [
-    "webhook_subscriptions"
-   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false

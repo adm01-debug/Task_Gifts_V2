@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6f81dc52a8f0c14df9916106cf0c049c1a766c68",
+  "commit": "6a85ea19591c54d28feebfd6650806f1311cf22b",
   "branch": "main",
-  "data_commit": "2026-12-27T13:22:05-03:00",
+  "data_commit": "2026-12-27T13:31:20-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6a85ea1",
+    "data": "2026-12-27",
+    "assunto": "fix(loja): aviso de resgate, saldo e estoque na hora, 2ª aprovação e paginação (#1180)"
+   },
+   {
+    "sha": "a431f05",
+    "data": "2026-12-27",
+    "assunto": "fix(notificacoes): uma so assinatura de tempo real para a tela nao cair (#1170)"
+   },
+   {
+    "sha": "339bb12",
+    "data": "2026-12-27",
+    "assunto": "fix(a11y): região principal única e layout no celular (#1177)"
+   },
    {
     "sha": "6f81dc5",
     "data": "2026-12-27",
@@ -116,32 +131,17 @@
     "sha": "cfa14e3",
     "data": "2026-12-26",
     "assunto": "fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)"
-   },
-   {
-    "sha": "66e916e",
-    "data": "2026-12-26",
-    "assunto": "fix: relatorio executivo mensal usa o cartao de indicador unico (E092) (#1156)"
-   },
-   {
-    "sha": "565d497",
-    "data": "2026-12-26",
-    "assunto": "security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)"
-   },
-   {
-    "sha": "bbd7fc8",
-    "data": "2026-12-26",
-    "assunto": "fix(brilhos): tira glow das telas de trabalho e desfoque fora da escala (#1155)"
    }
   ],
-  "arquivos_mudados_7d": 729,
+  "arquivos_mudados_7d": 777,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 182
+    "mudancas": 184
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 117
+    "mudancas": 136
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,47 +153,47 @@
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 32
+    "mudancas": 35
    },
    {
     "pasta": "src/components/campaigns",
+    "mudancas": 33
+   },
+   {
+    "pasta": "src/components/manager",
+    "mudancas": 31
+   },
+   {
+    "pasta": "src/components/navigation",
     "mudancas": 30
+   },
+   {
+    "pasta": "src/components/mobile",
+    "mudancas": 29
    },
    {
     "pasta": "supabase/functions/zapp-mensagens-canal",
     "mudancas": 29
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 28
-   },
-   {
-    "pasta": "src/components/mobile",
-    "mudancas": 28
-   },
-   {
-    "pasta": "src/components/navigation",
-    "mudancas": 28
-   },
-   {
     "pasta": "src/components/dashboard",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "pasta": "src/components/prediction",
-    "mudancas": 25
+    "mudancas": 26
+   },
+   {
+    "pasta": "src/components/onboarding",
+    "mudancas": 24
    },
    {
     "pasta": "src/components/profile",
     "mudancas": 24
-   },
-   {
-    "pasta": "src/components/shop-admin",
-    "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -202,12 +202,12 @@
     "mudancas": 20
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 19
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 18
+    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
@@ -215,7 +215,11 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 17
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/pages/Goals.tsx",
+    "mudancas": 16
    },
    {
     "arquivo": "src/components/ProfileAvatarSection.tsx",
@@ -223,10 +227,6 @@
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 15
    },
    {
@@ -238,11 +238,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "arquivo": "src/components/LiveLeaderboard.tsx",
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/LiveLeaderboard.tsx",
+    "arquivo": "src/components/goals/GoalCard.tsx",
     "mudancas": 13
    },
    {
@@ -254,11 +254,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/WeeklyChallengeCard.tsx",
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/goals/GoalCard.tsx",
+    "arquivo": "src/components/WeeklyChallengeCard.tsx",
     "mudancas": 12
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "src/components/sidebar/SidebarUserStats.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/ui/card.tsx",
     "mudancas": 10
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2578,
-  "arquivos_codigo": 1983,
-  "linhas_codigo": 338444,
+  "arquivos_total": 2588,
+  "arquivos_codigo": 1993,
+  "linhas_codigo": 340096,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 76,
-  "componentes": 569,
+  "componentes": 546,
   "hooks": 189,
   "edge_functions": 25,
   "tabelas": 256,
   "migrations": 403,
   "cron_jobs": 46,
-  "testes": 768,
+  "testes": 775,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -336,7 +336,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 172
+   "linhas": 176
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -391,8 +391,8 @@
    "linhas": 469
   },
   "src/components": {
-   "arquivos": 507,
-   "linhas": 90584
+   "arquivos": 509,
+   "linhas": 90843
   },
   "src/constants": {
    "arquivos": 1,
@@ -404,7 +404,7 @@
   },
   "src/hooks": {
    "arquivos": 165,
-   "linhas": 18699
+   "linhas": 18756
   },
   "src/i18n": {
    "arquivos": 2,
@@ -415,8 +415,8 @@
    "linhas": 13723
   },
   "src/lib": {
-   "arquivos": 154,
-   "linhas": 26234
+   "arquivos": 155,
+   "linhas": 26302
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -424,19 +424,19 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29516
+   "linhas": 29642
   },
   "src/services": {
    "arquivos": 118,
-   "linhas": 25900
+   "linhas": 25916
   },
   "src/stories": {
    "arquivos": 28,
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 737,
-   "linhas": 84192
+   "arquivos": 744,
+   "linhas": 85314
   },
   "src/types": {
    "arquivos": 2,
@@ -506,7 +506,7 @@
   },
   {
    "arquivo": "src/pages/Postmortems.tsx",
-   "linhas": 1083
+   "linhas": 1087
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",
@@ -546,7 +546,7 @@
   },
   {
    "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
-   "linhas": 760
+   "linhas": 764
   },
   {
    "arquivo": "src/pages/WagerQuestionAdminPage.tsx",
@@ -574,7 +574,7 @@
   }
  ],
  "qualidade": {
-  "any": 1508,
+  "any": 1511,
   "console_log": 89,
   "ts_ignore": 0,
   "eslint_disable": 0,
@@ -622,7 +622,28 @@
  "alertas": {
   "rotas_sem_arquivo": [
    "/*",
-   "/admin/telemetria"
+   "/admin/burn-rate",
+   "/admin/error-budget",
+   "/admin/executive-report",
+   "/admin/incident-metrics",
+   "/admin/postmortems",
+   "/admin/reliability",
+   "/admin/runbook/:type",
+   "/admin/security-digests",
+   "/admin/security-runbook",
+   "/admin/telemetria",
+   "/admin/webhooks",
+   "/admin/webhooks/:id",
+   "/admin/webhooks/executive",
+   "/admin/webhooks/new",
+   "/campanhas",
+   "/campanhas/:id",
+   "/campanhas/:id/ranking-equipes",
+   "/campanhas/equipes",
+   "/campanhas/historico",
+   "/eventos/:eventId",
+   "/executivo",
+   "/security"
   ],
   "componentes_ambiguos": [],
   "menu_sem_destino": [

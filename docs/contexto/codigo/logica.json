@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 280,
+ "total": 281,
  "por_camada": {
   "integrations": 3,
-  "lib": 154,
+  "lib": 155,
   "python": 3,
   "services": 117,
   "utils": 3
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 188,
+   "usado_por": 189,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -307,7 +307,7 @@
     "services",
     "services/behavioralBadges"
    ],
-   "coberto_por_testes": 13,
+   "coberto_por_testes": 14,
    "orfao": false
   },
   {
@@ -396,6 +396,29 @@
     "components/accessibility",
     "hooks",
     "integrations/supabase"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/assinaturaUnicaDeNotificacoes.ts",
+   "camada": "lib",
+   "exports": [],
+   "export_default": null,
+   "linhas": 68,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -8775,7 +8798,7 @@
     "shopService"
    ],
    "export_default": null,
-   "linhas": 472,
+   "linhas": 488,
    "tabelas": [
     "shop_promotions",
     "shop_purchases",

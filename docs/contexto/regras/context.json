@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6f81dc52a8f0c14df9916106cf0c049c1a766c68",
+  "sha": "6a85ea19591c54d28feebfd6650806f1311cf22b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-27 16:43 UTC",
-  "files_total": 2593,
-  "code_files": 2433,
-  "code_lines": 400662
+  "generated_at": "2026-12-27 16:56 UTC",
+  "files_total": 2603,
+  "code_files": 2443,
+  "code_lines": 402314
  },
  "version": "1.3.2",
- "facts_hash": "2f160c0929f95798",
+ "facts_hash": "099ba91a47d4d71a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,8 +211,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1033,
-   ".tsx": 920,
+   ".ts": 1035,
+   ".tsx": 928,
    ".sql": 444,
    ".mjs": 28,
    ".py": 5,
@@ -54753,7 +54753,7 @@
      "two_factor_status",
      "two_factor_verify"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -54845,7 +54845,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 125
+    "deps_count": 126
    },
    {
     "path": "",
@@ -54945,7 +54945,7 @@
      "two_factor_verify",
      "user_has_passkeys"
     ],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -54974,7 +54974,7 @@
      "get_monthly_trends",
      "registrar_meu_acesso"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -55077,7 +55077,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 124
+    "deps_count": 125
    },
    {
     "path": "",
@@ -55086,7 +55086,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -55100,7 +55100,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -55133,7 +55133,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -55161,7 +55161,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -55280,7 +55280,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 120
+    "deps_count": 121
    },
    {
     "path": "",
@@ -55579,7 +55579,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -55588,7 +55588,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 23
    },
    {
     "path": "",
@@ -55604,7 +55604,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 92
+    "deps_count": 94
    },
    {
     "path": "",
@@ -55613,7 +55613,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "",
@@ -55663,7 +55663,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -55687,7 +55687,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 38
    },
    {
     "path": "",
@@ -55778,7 +55778,7 @@
      "start_trail_module",
      "sync_trail_progress"
     ],
-    "deps_count": 285
+    "deps_count": 286
    },
    {
     "path": "",
@@ -55910,7 +55910,7 @@
      "registrar_meu_acesso",
      "spin_lucky_wheel"
     ],
-    "deps_count": 119
+    "deps_count": 120
    },
    {
     "path": "",
@@ -55937,7 +55937,7 @@
      "registrar_meu_acesso",
      "spin_lucky_wheel"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -56020,7 +56020,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 180
+    "deps_count": 181
    },
    {
     "path": "",
@@ -56427,7 +56427,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 149
+    "deps_count": 141
    },
    {
     "path": "",
@@ -56436,7 +56436,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "",
@@ -56479,7 +56479,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 146
+    "deps_count": 147
    },
    {
     "path": "",
@@ -56530,7 +56530,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 159
+    "deps_count": 160
    },
    {
     "path": "",
@@ -56618,7 +56618,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 207
+    "deps_count": 208
    },
    {
     "path": "",
@@ -56691,7 +56691,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 130
+    "deps_count": 131
    },
    {
     "path": "",
@@ -56725,7 +56725,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 119
+    "deps_count": 120
    },
    {
     "path": "",
@@ -56734,7 +56734,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 25
    },
    {
     "path": "",
@@ -56762,7 +56762,7 @@
      "registrar_meu_acesso",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -56818,7 +56818,7 @@
      "two_factor_verify",
      "user_has_passkeys"
     ],
-    "deps_count": 78
+    "deps_count": 80
    },
    {
     "path": "",
@@ -56827,7 +56827,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 25
    },
    {
     "path": "",
@@ -56844,7 +56844,7 @@
      "get_alert_heatmap_30d",
      "registrar_meu_acesso"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -56973,7 +56973,7 @@
      "review_purchase",
      "settle_duel"
     ],
-    "deps_count": 122
+    "deps_count": 123
    },
    {
     "path": "",
@@ -57134,7 +57134,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -57148,7 +57148,7 @@
      "promote_webhook_secret",
      "rotate_webhook_secret"
     ],
-    "deps_count": 37
+    "deps_count": 39
    },
    {
     "path": "",
@@ -57157,7 +57157,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 27
    },
    {
     "path": "*, /resgates, /x",
@@ -57175,7 +57175,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "/admin/webhooks/new",
@@ -57184,7 +57184,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "/audit",
@@ -57267,7 +57267,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 121
+    "deps_count": 123
    },
    {
     "path": "/eventos/:eventId",
@@ -57302,7 +57302,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "/quest-builder",
@@ -57359,7 +57359,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    }
   ],
   "edge_functions": [
@@ -59502,7 +59502,7 @@
     "file": ".github/workflows/graphify-diario.yml"
    }
   ],
-  "components_count": 513,
+  "components_count": 515,
   "hooks": [
    {
     "name": "useContacts",
@@ -61625,6 +61625,10 @@
     "file": "src/hooks/useShop.ts"
    },
    {
+    "name": "useAdminPurchaseCounts",
+    "file": "src/hooks/useShop.ts"
+   },
+   {
     "name": "useCreateReward",
     "file": "src/hooks/useShop.ts"
    },
@@ -62029,7 +62033,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 858,
+   "lines": 862,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -62311,8 +62315,8 @@
   },
   {
    "module": "src/components",
-   "files": 507,
-   "lines": 90584,
+   "files": 509,
+   "lines": 90843,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62552,7 +62556,7 @@
   {
    "module": "src/hooks",
    "files": 165,
-   "lines": 18699,
+   "lines": 18756,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -62767,8 +62771,8 @@
   },
   {
    "module": "src/lib",
-   "files": 154,
-   "lines": 26234,
+   "files": 155,
+   "lines": 26302,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -62845,6 +62849,7 @@
    "file_list": [
     "src/lib/anuncioDeRota.ts",
     "src/lib/armazenamentoSeguro.ts",
+    "src/lib/assinaturaUnicaDeNotificacoes.ts",
     "src/lib/auctionAdmin.ts",
     "src/lib/auctionEngine.ts",
     "src/lib/authSessao.ts",
@@ -62921,14 +62926,13 @@
     "src/lib/levels.ts",
     "src/lib/ligaBarra.ts",
     "src/lib/ligaPerks.ts",
-    "src/lib/lightningQuizScoring.ts",
-    "src/lib/logoutCleanup.ts"
+    "src/lib/lightningQuizScoring.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29516,
+   "lines": 29642,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -62953,16 +62957,16 @@
     "AuctionsAdmin.tsx: AuctionsAdmin",
     "AuctionsPage.tsx: AuctionsPage",
     "AuditLogs.tsx: AuditLogs",
-    "Auth.tsx: Auth",
+    "Auth.tsx: comRegiaoPrincipal",
     "BIDashboard.tsx: BIDashboard",
     "BingoPage.tsx: BingoPage",
     "BoardTrailAdminPage.tsx: BoardTrailAdminPage",
     "BoardTrailPage.tsx: BoardTrailPage",
     "BossBattlePage.tsx: BossBattlePage",
-    "BurnRate.tsx: BurnRate",
-    "CampaignHistory.tsx: CampaignHistory",
-    "CampaignTeamRanking.tsx: CampaignTeamRanking",
-    "CampaignTeamsDashboard.tsx: CampaignTeamsDashboard",
+    "BurnRate.tsx: comRegiaoPrincipal",
+    "CampaignHistory.tsx: comRegiaoPrincipal",
+    "CampaignTeamRanking.tsx: comRegiaoPrincipal",
+    "CampaignTeamsDashboard.tsx: comRegiaoPrincipal",
     "CardAlbumPage.tsx: CardAlbumPage",
     "CertificateVerify.tsx: CertificateVerify",
     "Checkins.tsx: Checkins",
@@ -62977,11 +62981,11 @@
     "DepartmentWarPage.tsx: DepartmentWarPage",
     "Duels.tsx: Duels",
     "EngagementReports.tsx: EngagementReports",
-    "ErrorBudget.tsx: ErrorBudget",
-    "ExecutiveDashboard.tsx: ExecutiveDashboard",
-    "ExecutiveMonthlyReport.tsx: ExecutiveMonthlyReport",
+    "ErrorBudget.tsx: comRegiaoPrincipal",
+    "ExecutiveDashboard.tsx: comRegiaoPrincipal",
+    "ExecutiveMonthlyReport.tsx: comRegiaoPrincipal",
     "Feedback.tsx: Feedback",
-    "ForgotPassword.tsx: ForgotPassword"
+    "ForgotPassword.tsx: comRegiaoPrincipal"
    ],
    "docs": [
     "Index.tsx: Core & Libs"
@@ -63099,7 +63103,7 @@
   {
    "module": "src/services",
    "files": 118,
-   "lines": 25900,
+   "lines": 25916,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -63504,8 +63508,8 @@
   },
   {
    "module": "src/test",
-   "files": 737,
-   "lines": 84192,
+   "files": 744,
+   "lines": 85314,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63536,6 +63540,7 @@
     "lucide-react",
     "node:child_process",
     "node:fs",
+    "node:os",
     "node:path",
     "path",
     "react",
@@ -63591,6 +63596,7 @@
     "src/test/apiKeysService.test.ts",
     "src/test/apostaPerguntaPrimeiro103.test.ts",
     "src/test/appAriaPwa.test.ts",
+    "src/test/assinaturaUnicaNotificacoes.test.tsx",
     "src/test/atalhoCtrlKUnico.test.tsx",
     "src/test/atalhosPorPapelA18.test.tsx",
     "src/test/atalhosVoltar.test.tsx",
@@ -63635,8 +63641,7 @@
     "src/test/bingo.simulation.test.ts",
     "src/test/bingoRpc.simulation.test.ts",
     "src/test/bingoService.test.ts",
-    "src/test/boardChallenge.simulation.test.ts",
-    "src/test/boardStats.simulation.test.ts"
+    "src/test/boardChallenge.simulation.test.ts"
    ]
   },
   {
@@ -70186,6 +70191,11 @@
     "rules": "type=number, min=0"
    },
    {
+    "file": "src/components/admin/PasswordResetApprovalPanel.tsx",
+    "field": "redefinicao-link",
+    "rules": "readOnly"
+   },
+   {
     "file": "src/components/admin/PenaltyRulesManager.tsx",
     "field": "penalty-rules-manager-5",
     "rules": "type=number"
@@ -72652,8 +72662,16 @@
     "msg": "Não foi possível gerar o PDF"
    },
    {
+    "file": "src/components/shop/PurchaseHistory.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
     "msg": " : undefined}\n                className={cn("
+   },
+   {
+    "file": "src/components/shop-admin/PurchasesManager.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/trails/AICourseBuilderDialog.tsx",
@@ -74836,6 +74854,10 @@
     "text": "registro é lido por tipo e um valor novo não pode virar \"undefined.label\"."
    },
    {
+    "file": "src/components/shop/PurchaseHistory.tsx",
+    "text": "Falha ao buscar mais nao pode apagar o que ja esta na tela."
+   },
+   {
     "file": "src/components/shop-admin/RewardsManager.tsx",
     "text": "Uma copia salva nao pode ser salva de novo: vira \"nova recompensa\"."
    },
@@ -75014,6 +75036,10 @@
    {
     "file": "src/i18n/rotasDoMenu.ts",
     "text": "e a fonte unica de texto de menu. Aqui fica apenas o mapa rota -> chave do"
+   },
+   {
+    "file": "src/lib/assinaturaUnicaDeNotificacoes.ts",
+    "text": "os demais recebem um canal inerte que apenas repete o status (bolinha de"
    },
    {
     "file": "src/lib/auctionAdmin.ts",
@@ -76193,7 +76219,7 @@
    },
    {
     "file": "src/services/shopService.ts",
-    "text": "Limite + colunas explicitas (etapa 132): o historico crescia sem teto e"
+    "text": "pendente antigo nao pode sumir atras das paginas mais novas."
    },
    {
     "file": "src/services/tournamentService.ts",
@@ -88889,6 +88915,11 @@
     "value": "2"
    },
    {
+    "file": "src/hooks/useShop.ts",
+    "name": "PEDIDOS_POR_PAGINA",
+    "value": "50"
+   },
+   {
     "file": "src/hooks/useSocialFeed.ts",
     "name": "INTERVALO_MS",
     "value": "60"
@@ -88907,6 +88938,11 @@
     "file": "src/lib/anuncioDeRota.ts",
     "name": "ID_DA_REGIAO",
     "value": "\"route-announcer\""
+   },
+   {
+    "file": "src/lib/assinaturaUnicaDeNotificacoes.ts",
+    "name": "NOME_DO_CANAL",
+    "value": "\"notifications-realtime\""
    },
    {
     "file": "src/lib/auctionAdmin.ts",
@@ -92756,6 +92792,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/shop/PurchaseHistory.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
     "field": "status",
     "value": "delivered",
@@ -92777,12 +92819,6 @@
     "file": "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
     "field": "status",
     "value": "approved",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/shop-admin/PurchasesManager.tsx",
-    "field": "status",
-    "value": "pending",
     "kind": "compara"
    },
    {
@@ -100873,7 +100909,7 @@
    },
    {
     "file": "src/components/shop/PurchaseHistory.tsx",
-    "line": "transition={{ delay: index * 0.05 }}"
+    "line": "transition={{ delay: (index % PEDIDOS_POR_PAGINA) * 0.05 }}"
    },
    {
     "file": "src/components/shop-admin/PromotionsManager.tsx",
@@ -100881,7 +100917,7 @@
    },
    {
     "file": "src/components/shop-admin/PurchasesManager.tsx",
-    "line": "transition={{ delay: index * 0.02 }}"
+    "line": "transition={{ delay: (index % PEDIDOS_POR_PAGINA) * 0.02 }}"
    },
    {
     "file": "src/components/shop-admin/RewardsManager.tsx",
@@ -102488,6 +102524,38 @@
    {
     "file": "src/test/appAriaPwa.test.ts",
     "name": "NetworkStatusBar e PWAInstallPrompt não dependem mais de isMobile"
+   },
+   {
+    "file": "src/test/assinaturaUnicaNotificacoes.test.tsx",
+    "name": "uma unica assinatura de notificacoes por tela"
+   },
+   {
+    "file": "src/test/assinaturaUnicaNotificacoes.test.tsx",
+    "name": "celular, pagina com cabecalho e barra: nao cai e recebe tempo real uma vez"
+   },
+   {
+    "file": "src/test/assinaturaUnicaNotificacoes.test.tsx",
+    "name": "celular, inicio (DashboardHeader + barra): abre o sino"
+   },
+   {
+    "file": "src/test/assinaturaUnicaNotificacoes.test.tsx",
+    "name": "celular, tela sem sino (so a barra): continua assinando"
+   },
+   {
+    "file": "src/test/assinaturaUnicaNotificacoes.test.tsx",
+    "name": "desktop, inicio: abre o sino e recebe tempo real"
+   },
+   {
+    "file": "src/test/assinaturaUnicaNotificacoes.test.tsx",
+    "name": "%s, /notificacoes: nao cai e a lista recebe tempo real"
+   },
+   {
+    "file": "src/test/assinaturaUnicaNotificacoes.test.tsx",
+    "name": "desktop, navegar com um unico sino: o tempo real nao se perde"
+   },
+   {
+    "file": "src/test/assinaturaUnicaNotificacoes.test.tsx",
+    "name": "depois de navegar (arvore remontada) o tempo real continua"
    },
    {
     "file": "src/test/atalhoCtrlKUnico.test.tsx",
@@ -105552,6 +105620,10 @@
    {
     "file": "src/test/cabecalhoDesktop126.test.ts",
     "name": "%s esconde o cabecalho so no celular"
+   },
+   {
+    "file": "src/test/cabecalhoDesktop126.test.ts",
+    "name": "PersonalStats tem h1 proprio no celular e o do cabecalho no computador"
    },
    {
     "file": "src/test/cabecalhoDesktop126.test.ts",
@@ -112550,6 +112622,22 @@
     "name": "marcar como entregue pede confirmação e cita colaborador"
    },
    {
+    "file": "src/test/graficosComAlternativaTextual.test.tsx",
+    "name": "alternativa textual dos gráficos"
+   },
+   {
+    "file": "src/test/graficosComAlternativaTextual.test.tsx",
+    "name": "os gráficos de presença têm tabela com os mesmos valores"
+   },
+   {
+    "file": "src/test/graficosComAlternativaTextual.test.tsx",
+    "name": "sem dados não cria tabela vazia, e valor ausente não vira zero"
+   },
+   {
+    "file": "src/test/graficosComAlternativaTextual.test.tsx",
+    "name": "todo gráfico do app vem com a tabela"
+   },
+   {
     "file": "src/test/guardaDeSaidaFormularios40.test.tsx",
     "name": "diálogo de %s com alteração não salva"
    },
@@ -113250,6 +113338,26 @@
     "name": "DialogContent nao aceita mais overflow-y-auto nem max-h pelo className das telas"
    },
    {
+    "file": "src/test/layoutNoCelular.test.ts",
+    "name": "etapa 138 - abas em grade com duas linhas no celular"
+   },
+   {
+    "file": "src/test/layoutNoCelular.test.ts",
+    "name": "toda TabsList que quebra em mais de uma linha solta a altura"
+   },
+   {
+    "file": "src/test/layoutNoCelular.test.ts",
+    "name": "etapa 145 - filtros empilham em 360px"
+   },
+   {
+    "file": "src/test/layoutNoCelular.test.ts",
+    "name": "%s: o container dos filtros empilha e quebra linha"
+   },
+   {
+    "file": "src/test/layoutNoCelular.test.ts",
+    "name": "a busca dos planos ocupa a linha inteira no celular"
+   },
+   {
     "file": "src/test/leaguesService.test.ts",
     "name": "leaguesService"
    },
@@ -113812,6 +113920,62 @@
    {
     "file": "src/test/lojaDialogoResgateClaro.test.tsx",
     "name": "devolve o foco ao card que abriu, ao cancelar"
+   },
+   {
+    "file": "src/test/lojaDialogoResgateClaro.test.tsx",
+    "name": "envia ao resgate o preço com a promoção, o mesmo que a tela mostra"
+   },
+   {
+    "file": "src/test/lojaDialogoResgateClaro.test.tsx",
+    "name": "durante o envio, o saldo já debitado não vira aviso de saldo nem de estoque"
+   },
+   {
+    "file": "src/test/lojaHistoricoPedidos.test.tsx",
+    "name": "histórico de resgates"
+   },
+   {
+    "file": "src/test/lojaHistoricoPedidos.test.tsx",
+    "name": "pedido com a 1ª de duas aprovações aparece como aguardando a 2ª"
+   },
+   {
+    "file": "src/test/lojaHistoricoPedidos.test.tsx",
+    "name": "carrega os resgates antigos, além dos 50 primeiros"
+   },
+   {
+    "file": "src/test/lojaHistoricoPedidos.test.tsx",
+    "name": "falha ao carregar mais mantém a lista e avisa"
+   },
+   {
+    "file": "src/test/lojaHistoricoPedidos.test.tsx",
+    "name": "pedido novo entre duas páginas não duplica a linha da borda"
+   },
+   {
+    "file": "src/test/lojaHistoricoPedidos.test.tsx",
+    "name": "busca sem resultado avisa que há resgates antigos não carregados"
+   },
+   {
+    "file": "src/test/lojaHistoricoPedidos.test.tsx",
+    "name": "pedidos no painel da loja (etapa 132)"
+   },
+   {
+    "file": "src/test/lojaHistoricoPedidos.test.tsx",
+    "name": "conta total e pendentes no banco, não nos 50 carregados"
+   },
+   {
+    "file": "src/test/lojaHistoricoPedidos.test.tsx",
+    "name": "o filtro Pendentes busca no servidor o pedido antigo"
+   },
+   {
+    "file": "src/test/lojaHistoricoPedidos.test.tsx",
+    "name": "pedido que sai do filtro fecha a revisão, que não reabre sozinha"
+   },
+   {
+    "file": "src/test/lojaHistoricoPedidos.test.tsx",
+    "name": "carregar mais traz a página seguinte"
+   },
+   {
+    "file": "src/test/lojaHistoricoPedidos.test.tsx",
+    "name": "status sem pedido diz isso, e falha de leitura não vira lista vazia"
    },
    {
     "file": "src/test/lojaItemNaUrl.test.tsx",
@@ -114724,6 +114888,18 @@
    {
     "file": "src/test/luckyWheelWhatIfSignature.simulation.test.ts",
     "name": "300 cenários aleatórios: colisão apenas quando entradas coincidem"
+   },
+   {
+    "file": "src/test/mainEH1NoCelular.test.tsx",
+    "name": "celular: um main, um h1 e nada coberto pela barra fixa"
+   },
+   {
+    "file": "src/test/mainEH1NoCelular.test.tsx",
+    "name": "MobilePageLayout dentro do PageShell nao abre um segundo main"
+   },
+   {
+    "file": "src/test/mainEH1NoCelular.test.tsx",
+    "name": "o MobileHeader reserva a altura da barra e respeita o safe-area"
    },
    {
     "file": "src/test/mainSemPreventDefault186.test.tsx",
@@ -116068,6 +116244,58 @@
    {
     "file": "src/test/nomeInicio128.test.ts",
     "name": "o cabeçalho do topo escreve Início"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "check-ins (etapas 100 e 102)"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "o grupo de humor tem nome e os dialogos nao avisam descricao ausente"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "avisos (etapa 102)"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "o X do aviso e a regiao sao anunciados em portugues"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "todo dialogo declara descricao ou a dispensa (etapa 102)"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "nenhum DialogContent sem DialogDescription nem aria-describedby"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "botoes so de icone (etapa 106)"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "o repositorio nao tem botao sem nome acessivel"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "a guarda reprova um botao novo sem rotulo"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "rotulos ligados aos controles (etapa 111)"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "os controles deslizantes da revisao 9-box tem nome"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "o formulario de duelo nomeia mensagem, duracao e oponente"
+   },
+   {
+    "file": "src/test/nomesAcessiveisDoFront.test.tsx",
+    "name": "%s nao tem rotulo solto e todo htmlFor aponta para um id"
    },
    {
     "file": "src/test/nomesDoDepartamentoNoBI.test.ts",
@@ -121494,6 +121722,18 @@
     "name": "a barra inferior mobile é montada num lugar só"
    },
    {
+    "file": "src/test/regiaoPrincipalForaDoShell.test.tsx",
+    "name": "uma regiao principal nas telas fora do PageShell"
+   },
+   {
+    "file": "src/test/regiaoPrincipalForaDoShell.test.tsx",
+    "name": "%s tem exatamente um <main id=main-content> focavel"
+   },
+   {
+    "file": "src/test/regiaoPrincipalForaDoShell.test.tsx",
+    "name": "tela nova nao entra sem regiao principal"
+   },
+   {
     "file": "src/test/regioesVivasRede.test.tsx",
     "name": "estados de rede anunciados ao leitor de tela"
    },
@@ -121668,6 +121908,18 @@
    {
     "file": "src/test/resgateSaldoImediato.test.tsx",
     "name": "em erro devolve o saldo e avisa que as moedas voltaram"
+   },
+   {
+    "file": "src/test/resgateSaldoImediato.test.tsx",
+    "name": "estoque acabado avisa item esgotado, sem falar em saldo"
+   },
+   {
+    "file": "src/test/resgateSaldoImediato.test.tsx",
+    "name": "moedas insuficientes continua avisando sobre o saldo"
+   },
+   {
+    "file": "src/test/resgateSaldoImediato.test.tsx",
+    "name": "debita o preço com promoção e baixa o estoque na hora; em erro devolve os dois"
    },
    {
     "file": "src/test/restauracaoRolagem.test.tsx",
@@ -123131,6 +123383,14 @@
    },
    {
     "file": "src/test/shopService.test.ts",
+    "name": "getAllPurchasesAdmin filtra o status e pede a página no servidor (etapa 132)"
+   },
+   {
+    "file": "src/test/shopService.test.ts",
+    "name": "countPurchasesAdmin conta sem trazer linhas e propaga erro (etapa 132)"
+   },
+   {
+    "file": "src/test/shopService.test.ts",
     "name": "getUserPurchases propaga erro"
    },
    {
@@ -124555,7 +124815,7 @@
    },
    {
     "file": "src/test/tituloMobileUnico.test.tsx",
-    "name": "o nome da tela aparece uma unica vez de forma visivel"
+    "name": "a tela tem um unico h1, o do MobileHeader"
    },
    {
     "file": "src/test/tituloMobileUnico.test.tsx",
@@ -124692,6 +124952,10 @@
    {
     "file": "src/test/tourSpotlightAcessivel.test.tsx",
     "name": "o card e um dialogo nomeado e recebe o foco no botao de avancar"
+   },
+   {
+    "file": "src/test/tourSpotlightAcessivel.test.tsx",
+    "name": "e modal e o Tab nao sai do cartao para a pagina de tras"
    },
    {
     "file": "src/test/tourSpotlightAcessivel.test.tsx",
@@ -145537,6 +145801,7 @@
       "compara:src/components/navigation/TopLoadingBar.tsx",
       "compara:src/components/shop-admin/PurchaseGovernanceDialog.tsx",
       "compara:src/components/shop-admin/PurchasesManager.tsx",
+      "compara:src/components/shop/PurchaseHistory.tsx",
       "compara:src/components/tasks/TarefasDoKit.tsx",
       "compara:src/components/trails/AICourseBuilderDialog.tsx",
       "compara:src/hooks/useExternalTasksBloco.tsx",
@@ -165246,7 +165511,7 @@
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 172,
+   "lines": 176,
    "exports": [
     "default tseslint"
    ],
@@ -167567,7 +167832,7 @@
   },
   "src/components/AnalyticsWidget.tsx": {
    "path": "src/components/AnalyticsWidget.tsx",
-   "lines": 326,
+   "lines": 329,
    "exports": [
     "const AnalyticsWidget"
    ],
@@ -167814,7 +168079,7 @@
   },
   "src/components/BadgeDeNotificacoes.tsx": {
    "path": "src/components/BadgeDeNotificacoes.tsx",
-   "lines": 8,
+   "lines": 15,
    "exports": [
     "function BadgeDeNotificacoes"
    ]
@@ -167943,7 +168208,7 @@
   },
   "src/components/ComboHistory.tsx": {
    "path": "src/components/ComboHistory.tsx",
-   "lines": 221,
+   "lines": 223,
    "exports": [
     "function ComboHistory"
    ]
@@ -167967,7 +168232,7 @@
   },
   "src/components/CompetencyRadar.tsx": {
    "path": "src/components/CompetencyRadar.tsx",
-   "lines": 395,
+   "lines": 397,
    "exports": [
     "function CompetencyRadar"
    ],
@@ -168492,7 +168757,7 @@
   },
   "src/components/MobileHeader.tsx": {
    "path": "src/components/MobileHeader.tsx",
-   "lines": 141,
+   "lines": 150,
    "exports": [
     "function MobileHeader"
    ]
@@ -168687,7 +168952,7 @@
   },
   "src/components/PeerRecognition.tsx": {
    "path": "src/components/PeerRecognition.tsx",
-   "lines": 248,
+   "lines": 250,
    "exports": [
     "const PeerRecognitionLazy",
     "const PeerRecognition"
@@ -169141,7 +169406,7 @@
   },
   "src/components/WeeklyPerformanceComparison.tsx": {
    "path": "src/components/WeeklyPerformanceComparison.tsx",
-   "lines": 430,
+   "lines": 432,
    "exports": [
     "function WeeklyPerformanceComparison"
    ],
@@ -169580,7 +169845,7 @@
   },
   "src/components/admin/ENPSDashboard.tsx": {
    "path": "src/components/admin/ENPSDashboard.tsx",
-   "lines": 247,
+   "lines": 250,
    "exports": [
     "function ENPSDashboard"
    ],
@@ -169594,7 +169859,7 @@
   },
   "src/components/admin/ENPSTrendChart.tsx": {
    "path": "src/components/admin/ENPSTrendChart.tsx",
-   "lines": 345,
+   "lines": 348,
    "exports": [
     "function ENPSTrendChart"
    ],
@@ -169908,6 +170173,12 @@
     "Erro ao aprovar solicitação",
     "Erro ao rejeitar solicitação"
    ],
+   "html_constraints": [
+    {
+     "field": "redefinicao-link",
+     "rules": "readOnly"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -170173,7 +170444,7 @@
   },
   "src/components/admin/enps/ENPSSubComponents.tsx": {
    "path": "src/components/admin/enps/ENPSSubComponents.tsx",
-   "lines": 414,
+   "lines": 418,
    "exports": [
     "function CreateSurveyForm",
     "function SurveyCard",
@@ -170239,7 +170510,7 @@
   },
   "src/components/admin/metrics/MetricsCharts.tsx": {
    "path": "src/components/admin/metrics/MetricsCharts.tsx",
-   "lines": 180,
+   "lines": 188,
    "exports": [
     "function MetricsCharts"
    ]
@@ -170460,7 +170731,7 @@
   },
   "src/components/admin/telemetry/TelemetryCharts.tsx": {
    "path": "src/components/admin/telemetry/TelemetryCharts.tsx",
-   "lines": 154,
+   "lines": 158,
    "exports": [
     "function TelemetryCharts"
    ]
@@ -170534,7 +170805,7 @@
   },
   "src/components/analytics/AnalyticsChartTabs.tsx": {
    "path": "src/components/analytics/AnalyticsChartTabs.tsx",
-   "lines": 102,
+   "lines": 105,
    "exports": [
     "function AnalyticsChartTabs"
    ]
@@ -170571,7 +170842,7 @@
   },
   "src/components/attendance/AttendanceCharts.tsx": {
    "path": "src/components/attendance/AttendanceCharts.tsx",
-   "lines": 70,
+   "lines": 73,
    "exports": [
     "function AttendanceCharts"
    ]
@@ -170840,7 +171111,7 @@
   },
   "src/components/bi/BIDepartmentsTab.tsx": {
    "path": "src/components/bi/BIDepartmentsTab.tsx",
-   "lines": 182,
+   "lines": 186,
    "exports": [
     "function BIDepartmentsTab"
    ],
@@ -170861,14 +171132,14 @@
   },
   "src/components/bi/BIOverviewTab.tsx": {
    "path": "src/components/bi/BIOverviewTab.tsx",
-   "lines": 130,
+   "lines": 134,
    "exports": [
     "function BIOverviewTab"
    ]
   },
   "src/components/bi/BITrainingTab.tsx": {
    "path": "src/components/bi/BITrainingTab.tsx",
-   "lines": 111,
+   "lines": 113,
    "exports": [
     "function BITrainingTab"
    ]
@@ -171114,7 +171385,7 @@
   },
   "src/components/boss/BossTrendChart.tsx": {
    "path": "src/components/boss/BossTrendChart.tsx",
-   "lines": 109,
+   "lines": 111,
    "exports": [
     "interface BossTrendChartProps",
     "function BossTrendChart"
@@ -171326,7 +171597,7 @@
   },
   "src/components/campaigns/CampaignProgressChart.tsx": {
    "path": "src/components/campaigns/CampaignProgressChart.tsx",
-   "lines": 216,
+   "lines": 218,
    "exports": [
     "function CampaignProgressChart"
    ],
@@ -172247,7 +172518,7 @@
   },
   "src/components/engagement/diagnostics/NpsHistoryChart.tsx": {
    "path": "src/components/engagement/diagnostics/NpsHistoryChart.tsx",
-   "lines": 184,
+   "lines": 186,
    "exports": [
     "interface NpsHistoryChartProps",
     "function NpsHistoryChart"
@@ -172608,7 +172879,7 @@
   },
   "src/components/luckywheel/LuckyWheelPayoutTrend.tsx": {
    "path": "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
-   "lines": 289,
+   "lines": 291,
    "exports": [
     "function LuckyWheelPayoutTrend"
    ],
@@ -172905,7 +173176,7 @@
   },
   "src/components/manager/TeamCompetencyDashboard.tsx": {
    "path": "src/components/manager/TeamCompetencyDashboard.tsx",
-   "lines": 226,
+   "lines": 227,
    "exports": [
     "function TeamCompetencyDashboard"
    ],
@@ -173062,7 +173333,7 @@
   },
   "src/components/mobile/MobilePageLayout.tsx": {
    "path": "src/components/mobile/MobilePageLayout.tsx",
-   "lines": 212,
+   "lines": 213,
    "exports": [
     "const MobilePageLayout"
    ]
@@ -173300,7 +173571,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 263,
+   "lines": 264,
    "exports": [
     "const PageShell"
    ],
@@ -173394,6 +173665,13 @@
     }
    ]
   },
+  "src/components/navigation/comRegiaoPrincipal.tsx": {
+   "path": "src/components/navigation/comRegiaoPrincipal.tsx",
+   "lines": 17,
+   "exports": [
+    "function comRegiaoPrincipal"
+   ]
+  },
   "src/components/navigation/index.ts": {
    "path": "src/components/navigation/index.ts",
    "lines": 9
@@ -173476,7 +173754,7 @@
   },
   "src/components/onboarding/TourSpotlight.tsx": {
    "path": "src/components/onboarding/TourSpotlight.tsx",
-   "lines": 355,
+   "lines": 361,
    "exports": [
     "const TourSpotlight"
    ],
@@ -173681,7 +173959,7 @@
   },
   "src/components/prediction/OddsHistoryChart.tsx": {
    "path": "src/components/prediction/OddsHistoryChart.tsx",
-   "lines": 163,
+   "lines": 165,
    "exports": [
     "interface OddsHistoryChartProps",
     "function OddsHistoryChart"
@@ -174064,7 +174342,7 @@
   },
   "src/components/quiz/QuizCategoryStats.tsx": {
    "path": "src/components/quiz/QuizCategoryStats.tsx",
-   "lines": 219,
+   "lines": 221,
    "exports": [
     "function QuizCategoryStats"
    ]
@@ -174521,7 +174799,7 @@
   },
   "src/components/security/PushOutboxHealthTrend.tsx": {
    "path": "src/components/security/PushOutboxHealthTrend.tsx",
-   "lines": 145,
+   "lines": 149,
    "exports": [
     "function PushOutboxHealthTrend"
    ],
@@ -174799,15 +175077,26 @@
   },
   "src/components/shop/PurchaseHistory.tsx": {
    "path": "src/components/shop/PurchaseHistory.tsx",
-   "lines": 181,
+   "lines": 212,
    "exports": [
     "function PurchaseHistory"
    ],
+   "errors": [
+    " className="
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    }
+   ],
    "rule_comments": [
-    "registro é lido por tipo e um valor novo não pode virar \"undefined.label\"."
+    "registro é lido por tipo e um valor novo não pode virar \"undefined.label\".",
+    "Falha ao buscar mais nao pode apagar o que ja esta na tela."
    ],
    "percents": [
-    "transition={{ delay: index * 0.05 }}"
+    "transition={{ delay: (index % PEDIDOS_POR_PAGINA) * 0.05 }}"
    ]
   },
   "src/components/shop/RewardCard.tsx": {
@@ -174914,16 +175203,14 @@
   },
   "src/components/shop-admin/PurchasesManager.tsx": {
    "path": "src/components/shop-admin/PurchasesManager.tsx",
-   "lines": 200,
+   "lines": 268,
    "exports": [
     "const PurchasesManager"
    ],
+   "errors": [
+    " className="
+   ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "compara"
-    },
     {
      "field": "status",
      "value": "pending",
@@ -174936,7 +175223,7 @@
     }
    ],
    "percents": [
-    "transition={{ delay: index * 0.02 }}"
+    "transition={{ delay: (index % PEDIDOS_POR_PAGINA) * 0.02 }}"
    ]
   },
   "src/components/shop-admin/RewardFormDialog.tsx": {
@@ -175105,7 +175392,7 @@
   },
   "src/components/stats/PersonalStatsCharts.tsx": {
    "path": "src/components/stats/PersonalStatsCharts.tsx",
-   "lines": 165,
+   "lines": 171,
    "exports": [
     "function PersonalStatsCharts"
    ]
@@ -175530,6 +175817,14 @@
    "path": "src/components/ui/command.tsx",
    "lines": 147
   },
+  "src/components/ui/dados-do-grafico.tsx": {
+   "path": "src/components/ui/dados-do-grafico.tsx",
+   "lines": 43,
+   "exports": [
+    "function DadosDoGrafico"
+   ],
+   "doc": "Alternativa textual de um gráfico: o desenho (SVG) não diz os valores a quem usa leitor de tela. A tabela fica fora da tela e não muda o layout."
+  },
   "src/components/ui/daily-login-bonus.tsx": {
    "path": "src/components/ui/daily-login-bonus.tsx",
    "lines": 294,
@@ -175852,11 +176147,11 @@
   },
   "src/components/ui/slider.tsx": {
    "path": "src/components/ui/slider.tsx",
-   "lines": 24
+   "lines": 25
   },
   "src/components/ui/sonner.tsx": {
    "path": "src/components/ui/sonner.tsx",
-   "lines": 93,
+   "lines": 96,
    "exports": [
     "type ToastTone",
     "type ToastOptions",
@@ -179628,15 +179923,17 @@
   },
   "src/hooks/useShop.ts": {
    "path": "src/hooks/useShop.ts",
-   "lines": 272,
+   "lines": 329,
    "exports": [
     "const shopKeys",
     "function useShopRewards",
     "function useShopRewardsByCategory",
+    "const PEDIDOS_POR_PAGINA",
     "function useUserPurchases",
     "function usePurchaseReward",
     "function useAdminRewards",
     "function useAdminPurchases",
+    "function useAdminPurchaseCounts",
     "function useCreateReward",
     "function useUpdateReward",
     "function useDeleteReward",
@@ -179645,6 +179942,12 @@
     "function useCreatePromotion",
     "function useUpdatePromotion",
     "function useDeletePromotion"
+   ],
+   "params": [
+    {
+     "name": "PEDIDOS_POR_PAGINA",
+     "value": "50"
+    }
    ],
    "status_values": [
     {
@@ -179660,6 +179963,7 @@
     "usePurchaseReward",
     "useAdminRewards",
     "useAdminPurchases",
+    "useAdminPurchaseCounts",
     "useCreateReward",
     "useUpdateReward",
     "useDeleteReward",
@@ -180320,6 +180624,19 @@
     "const armazenamentoSeguro"
    ],
    "doc": "`localStorage` que nunca lança. Com cookies/storage bloqueados o próprio getter `window.localStorage` estoura SecurityError; aqui o valor fica em memória e vale até a aba ser fechada."
+  },
+  "src/lib/assinaturaUnicaDeNotificacoes.ts": {
+   "path": "src/lib/assinaturaUnicaDeNotificacoes.ts",
+   "lines": 68,
+   "params": [
+    {
+     "name": "NOME_DO_CANAL",
+     "value": "\"notifications-realtime\""
+    }
+   ],
+   "rule_comments": [
+    "os demais recebem um canal inerte que apenas repete o status (bolinha de"
+   ]
   },
   "src/lib/auctionAdmin.ts": {
    "path": "src/lib/auctionAdmin.ts",
@@ -186571,9 +186888,9 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 374,
+   "lines": 375,
    "exports": [
-    "default Auth"
+    "default comRegiaoPrincipal"
    ],
    "errors": [
     "Acesso bloqueado: IP não autorizado",
@@ -186734,9 +187051,9 @@
   },
   "src/pages/BurnRate.tsx": {
    "path": "src/pages/BurnRate.tsx",
-   "lines": 275,
+   "lines": 279,
    "exports": [
-    "function BurnRate"
+    "default comRegiaoPrincipal"
    ],
    "tables": [
     {
@@ -186809,9 +187126,9 @@
   },
   "src/pages/CampaignHistory.tsx": {
    "path": "src/pages/CampaignHistory.tsx",
-   "lines": 202,
+   "lines": 206,
    "exports": [
-    "function CampaignHistory"
+    "default comRegiaoPrincipal"
    ],
    "tables": [
     {
@@ -186845,16 +187162,16 @@
   },
   "src/pages/CampaignTeamRanking.tsx": {
    "path": "src/pages/CampaignTeamRanking.tsx",
-   "lines": 391,
+   "lines": 395,
    "exports": [
-    "function CampaignTeamRanking"
+    "default comRegiaoPrincipal"
    ]
   },
   "src/pages/CampaignTeamsDashboard.tsx": {
    "path": "src/pages/CampaignTeamsDashboard.tsx",
-   "lines": 296,
+   "lines": 300,
    "exports": [
-    "function CampaignTeamsDashboard"
+    "default comRegiaoPrincipal"
    ]
   },
   "src/pages/CardAlbumPage.tsx": {
@@ -187139,7 +187456,7 @@
   },
   "src/pages/EngagementReports.tsx": {
    "path": "src/pages/EngagementReports.tsx",
-   "lines": 308,
+   "lines": 317,
    "exports": [
     "function EngagementReports"
    ],
@@ -187176,9 +187493,9 @@
   },
   "src/pages/ErrorBudget.tsx": {
    "path": "src/pages/ErrorBudget.tsx",
-   "lines": 295,
+   "lines": 301,
    "exports": [
-    "function ErrorBudget"
+    "default comRegiaoPrincipal"
    ],
    "status_values": [
     {
@@ -187258,9 +187575,9 @@
   },
   "src/pages/ExecutiveDashboard.tsx": {
    "path": "src/pages/ExecutiveDashboard.tsx",
-   "lines": 187,
+   "lines": 189,
    "exports": [
-    "default ExecutiveDashboard"
+    "default comRegiaoPrincipal"
    ],
    "calc_fns": [
     {
@@ -187285,9 +187602,9 @@
   },
   "src/pages/ExecutiveMonthlyReport.tsx": {
    "path": "src/pages/ExecutiveMonthlyReport.tsx",
-   "lines": 760,
+   "lines": 764,
    "exports": [
-    "function ExecutiveMonthlyReport"
+    "default comRegiaoPrincipal"
    ],
    "tables": [
     {
@@ -187378,9 +187695,9 @@
   },
   "src/pages/ForgotPassword.tsx": {
    "path": "src/pages/ForgotPassword.tsx",
-   "lines": 172,
+   "lines": 175,
    "exports": [
-    "function ForgotPassword"
+    "default comRegiaoPrincipal"
    ],
    "rpc": [
     "request_password_reset_by_email"
@@ -187427,9 +187744,9 @@
   },
   "src/pages/IncidentMetrics.tsx": {
    "path": "src/pages/IncidentMetrics.tsx",
-   "lines": 577,
+   "lines": 583,
    "exports": [
-    "function IncidentMetrics"
+    "default comRegiaoPrincipal"
    ],
    "tables": [
     {
@@ -187900,7 +188217,7 @@
   },
   "src/pages/PersonalStats.tsx": {
    "path": "src/pages/PersonalStats.tsx",
-   "lines": 224,
+   "lines": 230,
    "exports": [
     "function PersonalStats"
    ],
@@ -187913,9 +188230,9 @@
   },
   "src/pages/Postmortems.tsx": {
    "path": "src/pages/Postmortems.tsx",
-   "lines": 1083,
+   "lines": 1087,
    "exports": [
-    "function Postmortems"
+    "default comRegiaoPrincipal"
    ],
    "tables": [
     {
@@ -188169,16 +188486,16 @@
   },
   "src/pages/ReliabilitySLO.tsx": {
    "path": "src/pages/ReliabilitySLO.tsx",
-   "lines": 297,
+   "lines": 304,
    "exports": [
-    "function ReliabilitySLO"
+    "default comRegiaoPrincipal"
    ]
   },
   "src/pages/ResetPassword.tsx": {
    "path": "src/pages/ResetPassword.tsx",
-   "lines": 368,
+   "lines": 371,
    "exports": [
-    "function ResetPassword"
+    "default comRegiaoPrincipal"
    ],
    "rpc": [
     "reset_password_with_token"
@@ -188204,9 +188521,9 @@
   },
   "src/pages/Runbook.tsx": {
    "path": "src/pages/Runbook.tsx",
-   "lines": 347,
+   "lines": 351,
    "exports": [
-    "function Runbook"
+    "default comRegiaoPrincipal"
    ],
    "tables": [
     {
@@ -188250,9 +188567,9 @@
   },
   "src/pages/SalesCampaignDetail.tsx": {
    "path": "src/pages/SalesCampaignDetail.tsx",
-   "lines": 427,
+   "lines": 431,
    "exports": [
-    "function SalesCampaignDetail"
+    "default comRegiaoPrincipal"
    ],
    "role_checks": [
     "manager"
@@ -188260,9 +188577,9 @@
   },
   "src/pages/SalesCampaigns.tsx": {
    "path": "src/pages/SalesCampaigns.tsx",
-   "lines": 117,
+   "lines": 121,
    "exports": [
-    "function SalesCampaigns"
+    "default comRegiaoPrincipal"
    ],
    "role_checks": [
     "admin",
@@ -188303,9 +188620,9 @@
   },
   "src/pages/SeasonalEventDetail.tsx": {
    "path": "src/pages/SeasonalEventDetail.tsx",
-   "lines": 361,
+   "lines": 364,
    "exports": [
-    "function SeasonalEventDetail"
+    "default comRegiaoPrincipal"
    ],
    "navigates": [
     "/"
@@ -188316,9 +188633,9 @@
   },
   "src/pages/SecurityDashboard.tsx": {
    "path": "src/pages/SecurityDashboard.tsx",
-   "lines": 154,
+   "lines": 157,
    "exports": [
-    "function SecurityDashboard"
+    "default comRegiaoPrincipal"
    ],
    "rpc": [
     "cleanup_old_security_logs",
@@ -188330,9 +188647,9 @@
   },
   "src/pages/SecurityDigests.tsx": {
    "path": "src/pages/SecurityDigests.tsx",
-   "lines": 254,
+   "lines": 260,
    "exports": [
-    "function SecurityDigests"
+    "default comRegiaoPrincipal"
    ],
    "rpc": [
     "get_security_digest_history"
@@ -188343,9 +188660,9 @@
   },
   "src/pages/SecurityRunbook.tsx": {
    "path": "src/pages/SecurityRunbook.tsx",
-   "lines": 570,
+   "lines": 574,
    "exports": [
-    "function SecurityRunbook"
+    "default comRegiaoPrincipal"
    ],
    "tables": [
     {
@@ -188403,7 +188720,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 593,
+   "lines": 597,
    "exports": [
     "function Shop"
    ],
@@ -188616,9 +188933,9 @@
   },
   "src/pages/WebhookSubscriptionDetail.tsx": {
    "path": "src/pages/WebhookSubscriptionDetail.tsx",
-   "lines": 528,
+   "lines": 532,
    "exports": [
-    "function WebhookSubscriptionDetail"
+    "default comRegiaoPrincipal"
    ],
    "tables": [
     {
@@ -188667,9 +188984,9 @@
   },
   "src/pages/WebhookSubscriptionNew.tsx": {
    "path": "src/pages/WebhookSubscriptionNew.tsx",
-   "lines": 319,
+   "lines": 323,
    "exports": [
-    "function WebhookSubscriptionNew"
+    "default comRegiaoPrincipal"
    ],
    "tables": [
     {
@@ -188710,9 +189027,9 @@
   },
   "src/pages/WebhooksAdmin.tsx": {
    "path": "src/pages/WebhooksAdmin.tsx",
-   "lines": 428,
+   "lines": 439,
    "exports": [
-    "function WebhooksAdmin"
+    "default comRegiaoPrincipal"
    ],
    "tables": [
     {
@@ -188752,9 +189069,9 @@
   },
   "src/pages/WebhooksExecutive.tsx": {
    "path": "src/pages/WebhooksExecutive.tsx",
-   "lines": 228,
+   "lines": 236,
    "exports": [
-    "function WebhooksExecutive"
+    "default comRegiaoPrincipal"
    ],
    "rpc": [
     "get_webhook_executive_metrics_7d"
@@ -196271,7 +196588,7 @@
   },
   "src/services/shopService.ts": {
    "path": "src/services/shopService.ts",
-   "lines": 472,
+   "lines": 488,
    "exports": [
     "type RewardCategory",
     "type RewardRarity",
@@ -196322,6 +196639,10 @@
     {
      "table": "shop_rewards",
      "op": "delete"
+    },
+    {
+     "table": "shop_purchases",
+     "op": "select"
     },
     {
      "table": "shop_purchases",
@@ -196414,7 +196735,7 @@
     }
    ],
    "rule_comments": [
-    "Limite + colunas explicitas (etapa 132): o historico crescia sem teto e"
+    "pendente antigo nao pode sumir atras das paginas mais novas."
    ]
   },
   "src/services/slaTargetsService.ts": {
@@ -198781,6 +199102,28 @@
     "NetworkStatusBar e PWAInstallPrompt não dependem mais de isMobile"
    ]
   },
+  "src/test/assinaturaUnicaNotificacoes.test.tsx": {
+   "path": "src/test/assinaturaUnicaNotificacoes.test.tsx",
+   "lines": 314,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "canaisInscritos",
+     "params": "",
+     "body": "supabase.getChannels().filter((c) => c.state === \"joined\");"
+    }
+   ],
+   "tests": [
+    "uma unica assinatura de notificacoes por tela",
+    "celular, pagina com cabecalho e barra: nao cai e recebe tempo real uma vez",
+    "celular, inicio (DashboardHeader + barra): abre o sino",
+    "celular, tela sem sino (so a barra): continua assinando",
+    "desktop, inicio: abre o sino e recebe tempo real",
+    "%s, /notificacoes: nao cai e a lista recebe tempo real",
+    "desktop, navegar com um unico sino: o tempo real nao se perde",
+    "depois de navegar (arvore remontada) o tempo real continua"
+   ]
+  },
   "src/test/atalhoCtrlKUnico.test.tsx": {
    "path": "src/test/atalhoCtrlKUnico.test.tsx",
    "lines": 65,
@@ -200343,11 +200686,12 @@
   },
   "src/test/cabecalhoDesktop126.test.ts": {
    "path": "src/test/cabecalhoDesktop126.test.ts",
-   "lines": 36,
+   "lines": 45,
    "is_test": true,
    "tests": [
     "etapa 126 - titulo da pagina no computador",
     "%s esconde o cabecalho so no celular",
+    "PersonalStats tem h1 proprio no celular e o do cabecalho no computador",
     "PersonalStats nao repete o titulo dentro do conteudo",
     "ClimateSurveyAdmin tem um Voltar so, com destino de clima"
    ]
@@ -203537,6 +203881,17 @@
     "marcar como entregue pede confirmação e cita colaborador"
    ]
   },
+  "src/test/graficosComAlternativaTextual.test.tsx": {
+   "path": "src/test/graficosComAlternativaTextual.test.tsx",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "alternativa textual dos gráficos",
+    "os gráficos de presença têm tabela com os mesmos valores",
+    "sem dados não cria tabela vazia, e valor ausente não vira zero",
+    "todo gráfico do app vem com a tabela"
+   ]
+  },
   "src/test/guardaDeSaidaFormularios40.test.tsx": {
    "path": "src/test/guardaDeSaidaFormularios40.test.tsx",
    "lines": 161,
@@ -203915,7 +204270,7 @@
   },
   "src/test/landmarkMainUnico.test.ts": {
    "path": "src/test/landmarkMainUnico.test.ts",
-   "lines": 57,
+   "lines": 59,
    "is_test": true,
    "rule_comments": [
     "404 fica fora do PageShell (roteamento no servidor nao pode depender do shell).",
@@ -203956,6 +204311,18 @@
     "cada tamanho tem a sua largura",
     "nenhuma tela volta a pedir largura de modal a mao",
     "DialogContent nao aceita mais overflow-y-auto nem max-h pelo className das telas"
+   ]
+  },
+  "src/test/layoutNoCelular.test.ts": {
+   "path": "src/test/layoutNoCelular.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "etapa 138 - abas em grade com duas linhas no celular",
+    "toda TabsList que quebra em mais de uma linha solta a altura",
+    "etapa 145 - filtros empilham em 360px",
+    "%s: o container dos filtros empilha e quebra linha",
+    "a busca dos planos ocupa a linha inteira no celular"
    ]
   },
   "src/test/leaguesService.test.ts": {
@@ -204197,7 +204564,7 @@
   },
   "src/test/lojaDialogoResgateClaro.test.tsx": {
    "path": "src/test/lojaDialogoResgateClaro.test.tsx",
-   "lines": 131,
+   "lines": 157,
    "is_test": true,
    "temporal": [
     "await waitFor(() => expect(card.contains(document.activeElement)).toBe(true), { timeout: 2000 });"
@@ -204210,7 +204577,31 @@
     "sem saldo, o card do prêmio já explica quanto falta e por quê",
     "com saldo suficiente o botão de confirmar está ativo",
     "Esc não fecha o diálogo durante o envio",
-    "devolve o foco ao card que abriu, ao cancelar"
+    "devolve o foco ao card que abriu, ao cancelar",
+    "envia ao resgate o preço com a promoção, o mesmo que a tela mostra",
+    "durante o envio, o saldo já debitado não vira aviso de saldo nem de estoque"
+   ]
+  },
+  "src/test/lojaHistoricoPedidos.test.tsx": {
+   "path": "src/test/lojaHistoricoPedidos.test.tsx",
+   "lines": 220,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "histórico de resgates",
+    "pedido com a 1ª de duas aprovações aparece como aguardando a 2ª",
+    "carrega os resgates antigos, além dos 50 primeiros",
+    "falha ao carregar mais mantém a lista e avisa",
+    "pedido novo entre duas páginas não duplica a linha da borda",
+    "busca sem resultado avisa que há resgates antigos não carregados",
+    "pedidos no painel da loja (etapa 132)",
+    "conta total e pendentes no banco, não nos 50 carregados",
+    "o filtro Pendentes busca no servidor o pedido antigo",
+    "pedido que sai do filtro fecha a revisão, que não reabre sozinha",
+    "carregar mais traz a página seguinte",
+    "status sem pedido diz isso, e falha de leitura não vira lista vazia"
    ]
   },
   "src/test/lojaItemNaUrl.test.tsx": {
@@ -204609,6 +205000,16 @@
     "muda quando janela, teto ou grade mudam",
     "tolera comparação nula sem lançar",
     "300 cenários aleatórios: colisão apenas quando entradas coincidem"
+   ]
+  },
+  "src/test/mainEH1NoCelular.test.tsx": {
+   "path": "src/test/mainEH1NoCelular.test.tsx",
+   "lines": 66,
+   "is_test": true,
+   "tests": [
+    "celular: um main, um h1 e nada coberto pela barra fixa",
+    "MobilePageLayout dentro do PageShell nao abre um segundo main",
+    "o MobileHeader reserva a altura da barra e respeita o safe-area"
    ]
   },
   "src/test/mainSemPreventDefault186.test.tsx": {
@@ -205462,6 +205863,26 @@
     "os botões de voltar dizem Ir para o início",
     "o tour fala da tela inicial, sem Dashboard",
     "o cabeçalho do topo escreve Início"
+   ]
+  },
+  "src/test/nomesAcessiveisDoFront.test.tsx": {
+   "path": "src/test/nomesAcessiveisDoFront.test.tsx",
+   "lines": 187,
+   "is_test": true,
+   "tests": [
+    "check-ins (etapas 100 e 102)",
+    "o grupo de humor tem nome e os dialogos nao avisam descricao ausente",
+    "avisos (etapa 102)",
+    "o X do aviso e a regiao sao anunciados em portugues",
+    "todo dialogo declara descricao ou a dispensa (etapa 102)",
+    "nenhum DialogContent sem DialogDescription nem aria-describedby",
+    "botoes so de icone (etapa 106)",
+    "o repositorio nao tem botao sem nome acessivel",
+    "a guarda reprova um botao novo sem rotulo",
+    "rotulos ligados aos controles (etapa 111)",
+    "os controles deslizantes da revisao 9-box tem nome",
+    "o formulario de duelo nomeia mensagem, duracao e oponente",
+    "%s nao tem rotulo solto e todo htmlFor aponta para um id"
    ]
   },
   "src/test/nomesDoDepartamentoNoBI.test.ts": {
@@ -208030,6 +208451,16 @@
     "a barra inferior mobile é montada num lugar só"
    ]
   },
+  "src/test/regiaoPrincipalForaDoShell.test.tsx": {
+   "path": "src/test/regiaoPrincipalForaDoShell.test.tsx",
+   "lines": 100,
+   "is_test": true,
+   "tests": [
+    "uma regiao principal nas telas fora do PageShell",
+    "%s tem exatamente um <main id=main-content> focavel",
+    "tela nova nao entra sem regiao principal"
+   ]
+  },
   "src/test/regioesVivasRede.test.tsx": {
    "path": "src/test/regioesVivasRede.test.tsx",
    "lines": 76,
@@ -208148,7 +208579,7 @@
   },
   "src/test/resgateSaldoImediato.test.tsx": {
    "path": "src/test/resgateSaldoImediato.test.tsx",
-   "lines": 83,
+   "lines": 134,
    "is_test": true,
    "calc_fns": [
     {
@@ -208160,7 +208591,10 @@
    "tests": [
     "resgate da loja com saldo em tela (etapa 65)",
     "debita o saldo na hora, antes da resposta do servidor",
-    "em erro devolve o saldo e avisa que as moedas voltaram"
+    "em erro devolve o saldo e avisa que as moedas voltaram",
+    "estoque acabado avisa item esgotado, sem falar em saldo",
+    "moedas insuficientes continua avisando sobre o saldo",
+    "debita o preço com promoção e baixa o estoque na hora; em erro devolve os dois"
    ]
   },
   "src/test/restauracaoRolagem.test.tsx": {
@@ -209062,7 +209496,7 @@
   },
   "src/test/shopService.test.ts": {
    "path": "src/test/shopService.test.ts",
-   "lines": 335,
+   "lines": 352,
    "is_test": true,
    "tests": [
     "shopService — catálogo",
@@ -209072,6 +209506,8 @@
     "getUserPurchases ordena do mais recente",
     "getUserPurchases pagina e nao pede todas as colunas (etapa 132)",
     "getAllPurchasesAdmin pagina a listagem (etapa 132)",
+    "getAllPurchasesAdmin filtra o status e pede a página no servidor (etapa 132)",
+    "countPurchasesAdmin conta sem trazer linhas e propaga erro (etapa 132)",
     "getUserPurchases propaga erro",
     "shopService — compra",
     "purchaseReward usa a RPC com quantidade e chave de idempotência",
@@ -209806,11 +210242,11 @@
   },
   "src/test/tituloMobileUnico.test.tsx": {
    "path": "src/test/tituloMobileUnico.test.tsx",
-   "lines": 83,
+   "lines": 79,
    "is_test": true,
    "tests": [
     "Titulo da pagina no celular (etapa 98)",
-    "o nome da tela aparece uma unica vez de forma visivel",
+    "a tela tem um unico h1, o do MobileHeader",
     "o header da pagina nao e sticky e nao mostra icone no celular",
     "mostra a secao de cima como contexto no cabecalho",
     "desktop mantem o titulo grande visivel"
@@ -209903,11 +210339,12 @@
   },
   "src/test/tourSpotlightAcessivel.test.tsx": {
    "path": "src/test/tourSpotlightAcessivel.test.tsx",
-   "lines": 113,
+   "lines": 146,
    "is_test": true,
    "tests": [
     "tour de onboarding por teclado",
     "o card e um dialogo nomeado e recebe o foco no botao de avancar",
+    "e modal e o Tab nao sai do cartao para a pagina de tras",
     "Enter fora do card nao avanca o passo",
     "Enter dentro do card avanca, seta esquerda volta e Esc sai",
     "ao encerrar o foco volta para quem abriu o tour"
@@ -219725,10 +220162,154 @@
   }
  },
  "git": {
-  "sha": "6f81dc52a8f0c14df9916106cf0c049c1a766c68",
+  "sha": "6a85ea19591c54d28feebfd6650806f1311cf22b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6a85ea1",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(loja): aviso de resgate, saldo e estoque na hora, 2ª aprovação e paginação (#1180)",
+    "files": [
+     "docs/agentes/regras-dominio.md",
+     "src/components/shop-admin/PurchasesManager.tsx",
+     "src/components/shop/PurchaseHistory.tsx",
+     "src/hooks/__tests__/useShop.test.tsx",
+     "src/hooks/useShop.ts",
+     "src/pages/Shop.tsx",
+     "src/services/shopService.ts",
+     "src/test/lojaDialogoResgateClaro.test.tsx",
+     "src/test/lojaHistoricoPedidos.test.tsx",
+     "src/test/resgateSaldoImediato.test.tsx",
+     "src/test/shopService.test.ts"
+    ]
+   },
+   {
+    "sha": "a431f05",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(notificacoes): uma so assinatura de tempo real para a tela nao cair (#1170)",
+    "files": [
+     "src/components/BadgeDeNotificacoes.tsx",
+     "src/lib/assinaturaUnicaDeNotificacoes.ts",
+     "src/test/assinaturaUnicaNotificacoes.test.tsx"
+    ]
+   },
+   {
+    "sha": "339bb12",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): região principal única e layout no celular (#1177)",
+    "files": [
+     "eslint.config.js",
+     "src/components/AICoachDialog.tsx",
+     "src/components/AnalyticsWidget.tsx",
+     "src/components/AvatarCustomizer.tsx",
+     "src/components/ComboHistory.tsx",
+     "src/components/CompetencyRadar.tsx",
+     "src/components/GoalsWidget.tsx",
+     "src/components/KeyboardShortcutsHelp.tsx",
+     "src/components/MobileDrawer.tsx",
+     "src/components/MobileHeader.tsx",
+     "src/components/PeerRecognition.tsx",
+     "src/components/TrailDependencyTree.tsx",
+     "src/components/WeeklyPerformanceComparison.tsx",
+     "src/components/admin/AdminChangeHistory.tsx",
+     "src/components/admin/AnnouncementPublisher.tsx",
+     "src/components/admin/BadgesETitulosAdmin.tsx",
+     "src/components/admin/DevelopmentPlanManager.tsx",
+     "src/components/admin/ENPSDashboard.tsx",
+     "src/components/admin/ENPSTrendChart.tsx",
+     "src/components/admin/FeedbackCycleManager.tsx",
+     "src/components/admin/GoalsManager.tsx",
+     "src/components/admin/NineBoxMatrix.tsx",
+     "src/components/admin/PDIAlertsPanel.tsx",
+     "src/components/admin/PasswordResetApprovalPanel.tsx",
+     "src/components/admin/PositionsManager.tsx",
+     "src/components/admin/SurveyCreator.tsx",
+     "src/components/admin/enps/ENPSSubComponents.tsx",
+     "src/components/admin/metrics/MetricsCharts.tsx",
+     "src/components/admin/ninebox/CreateEvaluationForm.tsx",
+     "src/components/admin/ninebox/EditEvaluationDialog.tsx",
+     "src/components/admin/positions/AssignmentsTab.tsx",
+     "src/components/admin/telemetry/TelemetryCharts.tsx",
+     "src/components/analytics/AnalyticsChartTabs.tsx",
+     "src/components/attendance/AttendanceCharts.tsx",
+     "src/components/bi/BIDepartmentsTab.tsx",
+     "src/components/bi/BIOverviewTab.tsx",
+     "src/components/bi/BITrainingTab.tsx",
+     "src/components/boss/BossTrendChart.tsx",
+     "src/components/campaigns/CampaignProgressChart.tsx",
+     "src/components/campaigns/CampaignTeamsPanel.tsx",
+     "src/components/campaigns/CreateCampaignDialog.tsx",
+     "src/components/duels/CreateDuelDialog.tsx",
+     "src/components/engagement/diagnostics/NpsHistoryChart.tsx",
+     "src/components/goals/GoalCard.tsx",
+     "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
+     "src/components/manager/CompetencyRecommendationsDialog.tsx",
+     "src/components/manager/SuccessionPanel.tsx",
+     "src/components/manager/TeamCompetencyDashboard.tsx",
+     "src/components/mobile/MobilePageLayout.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/navigation/comRegiaoPrincipal.tsx",
+     "src/components/onboarding/OnboardingModal.tsx",
+     "src/components/onboarding/TourSpotlight.tsx",
+     "src/components/prediction/OddsHistoryChart.tsx",
+     "src/components/quiz/MillionaireHelpers.tsx",
+     "src/components/quiz/QuizCategoryStats.tsx",
+     "src/components/security/PasskeysPanel.tsx",
+     "src/components/security/PushOutboxHealthTrend.tsx",
+     "src/components/security/SecurityAdminTab.tsx",
+     "src/components/stats/PersonalStatsCharts.tsx",
+     "src/components/ui/dados-do-grafico.tsx",
+     "src/components/ui/slider.tsx",
+     "src/components/ui/sonner.tsx",
+     "src/pages/Auth.tsx",
+     "src/pages/BurnRate.tsx",
+     "src/pages/CampaignHistory.tsx",
+     "src/pages/CampaignTeamRanking.tsx",
+     "src/pages/CampaignTeamsDashboard.tsx",
+     "src/pages/Checkins.tsx",
+     "src/pages/CompetenciasAdmin.tsx",
+     "src/pages/Duels.tsx",
+     "src/pages/EngagementReports.tsx",
+     "src/pages/ErrorBudget.tsx",
+     "src/pages/ExecutiveDashboard.tsx",
+     "src/pages/ExecutiveMonthlyReport.tsx",
+     "src/pages/ForgotPassword.tsx",
+     "src/pages/Goals.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/pages/ManagerDashboard.tsx",
+     "src/pages/MissoesDepartamentoAdmin.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/pages/Postmortems.tsx",
+     "src/pages/QuestBuilder.tsx",
+     "src/pages/ReliabilitySLO.tsx",
+     "src/pages/ResetPassword.tsx",
+     "src/pages/Runbook.tsx",
+     "src/pages/SalesCampaignDetail.tsx",
+     "src/pages/SalesCampaigns.tsx",
+     "src/pages/SeasonalEventDetail.tsx",
+     "src/pages/SecurityDashboard.tsx",
+     "src/pages/SecurityDigests.tsx",
+     "src/pages/SecurityRunbook.tsx",
+     "src/pages/WebhookSubscriptionDetail.tsx",
+     "src/pages/WebhookSubscriptionNew.tsx",
+     "src/pages/WebhooksAdmin.tsx",
+     "src/pages/WebhooksExecutive.tsx",
+     "src/stories/feedback/LoadingStates.stories.tsx",
+     "src/test/cabecalhoDesktop126.test.ts",
+     "src/test/graficosComAlternativaTextual.test.tsx",
+     "src/test/landmarkMainUnico.test.ts",
+     "src/test/layoutNoCelular.test.ts",
+     "src/test/mainEH1NoCelular.test.tsx",
+     "src/test/nomesAcessiveisDoFront.test.tsx",
+     "src/test/regiaoPrincipalForaDoShell.test.tsx",
+     "src/test/tituloMobileUnico.test.tsx",
+     "src/test/tourSpotlightAcessivel.test.tsx"
+    ]
+   },
    {
     "sha": "6f81dc5",
     "date": "2026-12-27",
@@ -220180,38 +220761,6 @@
      "src/components/BehavioralBadgesWidget.tsx",
      "src/test/conquistasAbasECores.test.ts"
     ]
-   },
-   {
-    "sha": "75d4e43",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1152)",
-    "files": [
-     "src/components/engagement/plans/ActionPlanCard.tsx",
-     "src/pages/ActionPlans.tsx",
-     "src/test/planoDeAcaoTextoLongo.test.ts"
-    ]
-   },
-   {
-    "sha": "91143cb",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(bi): nome do departamento aparece inteiro no grafico e na exportacao (#1151)",
-    "files": [
-     "src/components/bi/BIOverviewTab.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/test/nomesDoDepartamentoNoBI.test.ts"
-    ]
-   },
-   {
-    "sha": "4d2f1df",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(campanhas): nome e podio dos times legiveis no celular (#1149)",
-    "files": [
-     "src/components/campaigns/CampaignTeamsPanel.tsx",
-     "src/test/painelDeEquipesCampanha.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -220224,6 +220773,10 @@
     4
    ],
    [
+    "src/pages/ManagerDashboard.tsx",
+    3
+   ],
+   [
     "src/components/LeagueCard.tsx",
     3
    ],
@@ -220232,67 +220785,63 @@
     3
    ],
    [
-    "src/components/effects/AnimatedFireIndicator.tsx",
+    "src/pages/Shop.tsx",
     2
    ],
    [
-    "src/hooks/useKudos.ts",
+    "src/components/PeerRecognition.tsx",
     2
    ],
    [
-    "src/hooks/useLeagues.ts",
+    "src/components/admin/BadgesETitulosAdmin.tsx",
     2
    ],
    [
-    "src/pages/ManagerDashboard.tsx",
+    "src/components/admin/PositionsManager.tsx",
     2
    ],
    [
-    "src/test/componentesArquivados.test.ts",
+    "src/components/navigation/PageShell.tsx",
     2
    ],
    [
-    "src/components/DepartmentMissions.tsx",
+    "src/components/stats/PersonalStatsCharts.tsx",
     2
    ],
    [
-    "src/components/LiveLeaderboard.tsx",
+    "src/pages/Auth.tsx",
     2
    ],
    [
-    "src/components/WeeklyChallengeCard.tsx",
+    "src/pages/CampaignHistory.tsx",
     2
    ],
    [
-    "src/components/achievements/AchievementGrid.tsx",
+    "src/pages/CampaignTeamsDashboard.tsx",
     2
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
+    "src/pages/Checkins.tsx",
     2
    ],
    [
-    "src/pages/TrailDetail.tsx",
+    "src/pages/Duels.tsx",
     2
    ],
    [
-    "index.html",
+    "src/pages/ExecutiveMonthlyReport.tsx",
     2
    ],
    [
-    "src/components/lms/ModuleViewer.tsx",
+    "src/pages/IncidentMetrics.tsx",
     2
    ],
    [
-    "vercel.json",
+    "src/pages/ResetPassword.tsx",
     2
    ],
    [
-    "src/components/Providers.tsx",
-    2
-   ],
-   [
-    "src/pages/AdminPanel.tsx",
+    "src/pages/Runbook.tsx",
     2
    ]
   ]
