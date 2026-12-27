@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { StatCard } from "@/components/ui/stat-card";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 type Report = {
   id: string;
@@ -50,7 +51,7 @@ const fmtMin = (n: number | null) => (n == null ? "—" : n < 60 ? `${n.toFixed(
 // CSV-safe: wrap in quotes and escape embedded quotes/newlines per RFC 4180.
 const csvEscape = (s: string) => `"${s.replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
 
-export default function ExecutiveMonthlyReport() {
+function ExecutiveMonthlyReport() {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -758,3 +759,5 @@ function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsB
     />
   );
 }
+
+export default comRegiaoPrincipal(ExecutiveMonthlyReport);

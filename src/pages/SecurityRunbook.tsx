@@ -16,6 +16,7 @@ import {
   ExternalLink, ArrowRight, AlertTriangle, TrendingUp, TrendingDown, Minus, Download,
   Dices, Coins, Users,
 } from "lucide-react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface RunbookStep {
   action: string;
@@ -250,7 +251,7 @@ const SEVERITY_BADGE: Record<string, string> = {
   low: "bg-blue-500 text-white",
 };
 
-export default function SecurityRunbook() {
+function SecurityRunbook() {
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState<"all" | "lucky_wheel">("all");
   const location = useLocation();
@@ -568,3 +569,5 @@ export default function SecurityRunbook() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(SecurityRunbook);

@@ -10,6 +10,7 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianG
 import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface SLOData {
   window_hours: number;
@@ -41,7 +42,7 @@ function healthBadge(rate: number): "default" | "secondary" | "destructive" {
   return "destructive";
 }
 
-export default function ReliabilitySLO() {
+function ReliabilitySLO() {
   const [hours, setHours] = useState<number>(24);
 
   const { data: slo, isLoading: sloLoading } = useQuery({
@@ -295,3 +296,5 @@ export default function ReliabilitySLO() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(ReliabilitySLO);

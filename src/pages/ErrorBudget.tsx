@@ -9,6 +9,7 @@ import { Flame, Webhook, Zap, Download, AlertTriangle, BookOpen, Clock } from "l
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend, ReferenceLine } from "recharts";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 type BudgetStatus = "healthy" | "warning" | "high" | "critical";
 
@@ -137,7 +138,7 @@ function BudgetCard({
   );
 }
 
-export default function ErrorBudget() {
+function ErrorBudget() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["error-budget-30d"],
     queryFn: async () => {
@@ -293,3 +294,5 @@ export default function ErrorBudget() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(ErrorBudget);

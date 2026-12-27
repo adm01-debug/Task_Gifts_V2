@@ -18,6 +18,7 @@ import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianG
 import { EditWebhookDialog } from "@/components/webhooks/EditWebhookDialog";
 import { BulkRotateDialog } from "@/components/webhooks/BulkRotateDialog";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface WebhookStat {
   subscription_id: string;
@@ -58,7 +59,7 @@ interface HourlyBySubscription {
 const HEALTH_THRESHOLD = 90;
 const HEALTH_MIN_SAMPLE = 5;
 
-export default function WebhooksAdmin() {
+function WebhooksAdmin() {
   const [pingingId, setPingingId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editOpen, setEditOpen] = useState(false);
@@ -426,3 +427,5 @@ export default function WebhooksAdmin() {
     </PageContainer>
   );
 }
+
+export default comRegiaoPrincipal(WebhooksAdmin);

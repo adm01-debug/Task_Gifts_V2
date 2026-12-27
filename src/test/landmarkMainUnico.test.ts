@@ -20,6 +20,8 @@ describe("landmark principal único (etapa 80)", () => {
       // O esqueleto de carga e fallback do Suspense da rota, que engloba o
       // PageShell: enquanto ele aparece, nenhum outro <main> esta montado.
       path.join("src", "components", "navigation", "AppShellSkeleton.tsx"),
+      // Telas fora do PageShell (autenticacao, campanhas, observabilidade).
+      path.join("src", "components", "navigation", "comRegiaoPrincipal.tsx"),
       path.join("src", "components", "ui", "sidebar.tsx"),
       path.join("src", "pages", "CertificateVerify.tsx"),
       // 404 fica fora do PageShell (roteamento no servidor nao pode depender do shell).

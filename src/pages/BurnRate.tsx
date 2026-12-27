@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface BurnResp {
   window_minutes: number;
@@ -40,7 +41,7 @@ function burnBadge(burn: number, threshold: number) {
   return "bg-success/10 text-success border-success/40";
 }
 
-export default function BurnRate() {
+function BurnRate() {
   const qc = useQueryClient();
   const [ackOpen, setAckOpen] = useState<string | null>(null);
   const [ackNote, setAckNote] = useState("");
@@ -273,3 +274,5 @@ export default function BurnRate() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(BurnRate);

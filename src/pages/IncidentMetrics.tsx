@@ -22,6 +22,7 @@ import { SkeletonList } from "@/components/ui/skeleton";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { slaTargetsService } from "@/services/slaTargetsService";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 type SlaTarget = {
   id: string;
   alert_type: string;
@@ -65,7 +66,7 @@ function fmtDuration(sec: number | null | undefined) {
   return m > 0 ? `${h}h ${m}min` : `${h}h`;
 }
 
-export default function IncidentMetrics() {
+function IncidentMetrics() {
   const [days, setDays] = useState("30");
   const [typeFilter, setTypeFilter] = useState("all");
   const [slaOpen, setSlaOpen] = useState(false);
@@ -567,3 +568,5 @@ function SlaTargetsDrawer({
   </>
   );
 }
+
+export default comRegiaoPrincipal(IncidentMetrics);

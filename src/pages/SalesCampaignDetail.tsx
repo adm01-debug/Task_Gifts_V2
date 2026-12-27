@@ -25,8 +25,9 @@ import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
-export default function SalesCampaignDetail() {
+function SalesCampaignDetail() {
   const { id } = useParams<{ id: string }>();
   const {
     campaign,
@@ -425,3 +426,5 @@ export default function SalesCampaignDetail() {
   </>
   );
 }
+
+export default comRegiaoPrincipal(SalesCampaignDetail);

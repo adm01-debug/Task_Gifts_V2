@@ -23,6 +23,7 @@ import { MetricCard } from "@/components/executive/ExecutiveMetricCard";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
 import { formatNumber } from "@/lib/format";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface ExecutiveMetricsData {
   totalUsers: number; activeUsersToday: number; activeUsersWeek: number; level5Plus: number;
@@ -183,4 +184,4 @@ const ExecutiveDashboard = () => {
   );
 };
 
-export default ExecutiveDashboard;
+export default comRegiaoPrincipal(ExecutiveDashboard);

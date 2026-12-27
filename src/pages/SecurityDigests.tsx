@@ -11,6 +11,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface DigestRow {
   week_key: string;
@@ -41,7 +42,7 @@ function trendIcon(curr: number | null, prev: number | null) {
   return <Minus className="w-4 h-4 text-muted-foreground" />;
 }
 
-export default function SecurityDigests() {
+function SecurityDigests() {
   const qc = useQueryClient();
   const { data, isLoading, error } = useQuery({
     queryKey: ["security-digest-history", 12],
@@ -252,3 +253,5 @@ export default function SecurityDigests() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(SecurityDigests);

@@ -24,6 +24,7 @@ import {
 import { CheckCircle2, ChevronDown, Clock, Download, KeyRound, RefreshCw, Rocket, Webhook, XCircle } from "lucide-react";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface DeliveryLog {
   id: string;
@@ -55,7 +56,7 @@ interface RotationHistoryEntry {
   promoted: Array<{ id: string; name: string | null; url: string | null }>;
 }
 
-export default function WebhookSubscriptionDetail() {
+function WebhookSubscriptionDetail() {
   const { id } = useParams<{ id: string }>();
   const [statusFilter, setStatusFilter] = useState<"all" | "success" | "failed">("all");
   const [eventFilter, setEventFilter] = useState<string>("all");
@@ -526,3 +527,5 @@ function TimelineItem({ log, onResend }: { log: DeliveryLog; onResend: () => Pro
     </li>
   );
 }
+
+export default comRegiaoPrincipal(WebhookSubscriptionDetail);

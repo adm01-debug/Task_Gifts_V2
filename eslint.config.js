@@ -46,7 +46,11 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      "react-refresh/only-export-components": ["error", { allowConstantExport: true }],
+      // `comRegiaoPrincipal` e um HOC: o default export continua sendo componente.
+      "react-refresh/only-export-components": [
+        "error",
+        { allowConstantExport: true, extraHOCs: ["comRegiaoPrincipal"] },
+      ],
       "@typescript-eslint/no-unused-vars": "off",
       // ------------------------------------------------------------------
       // Passivo de lint é "baseline", não contador global.

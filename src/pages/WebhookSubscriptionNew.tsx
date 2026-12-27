@@ -14,6 +14,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
 import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 const COMMON_EVENTS = [
   "task.completed",
@@ -32,7 +33,7 @@ function generateSecret(bytes = 32): string {
   return Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export default function WebhookSubscriptionNew() {
+function WebhookSubscriptionNew() {
   const navigate = useNavigate();
   const { goBack } = useSmartBack("/admin/webhooks");
   const [name, setName] = useState("");
@@ -317,3 +318,5 @@ export default function WebhookSubscriptionNew() {
     </section>
   );
 }
+
+export default comRegiaoPrincipal(WebhookSubscriptionNew);

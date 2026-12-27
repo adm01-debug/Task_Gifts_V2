@@ -10,6 +10,7 @@ import { Activity, AlertTriangle, CheckCircle2, Timer, TrendingDown } from "luci
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
 import { BackLink } from "@/components/navigation/BackLink";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface UnstableEndpoint {
   subscription_id: string;
@@ -47,7 +48,7 @@ function formatMttr(seconds: number | null): string {
   return `${(seconds / 3600).toFixed(1)}h`;
 }
 
-export default function WebhooksExecutive() {
+function WebhooksExecutive() {
   const { data, isLoading } = useQuery({
     queryKey: ["webhook-executive-7d"],
     queryFn: async () => {
@@ -226,3 +227,5 @@ export default function WebhooksExecutive() {
     </PageContainer>
   );
 }
+
+export default comRegiaoPrincipal(WebhooksExecutive);

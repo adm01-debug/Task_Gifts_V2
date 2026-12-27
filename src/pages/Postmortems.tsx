@@ -15,6 +15,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { postmortemActionsService } from "@/services/postmortemActionsService";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 type Postmortem = {
   id: string;
@@ -236,7 +237,7 @@ function loadFilters(): PersistedFilters {
   }
 }
 
-export default function Postmortems() {
+function Postmortems() {
   const qc = useQueryClient();
   const [search, setSearch] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
@@ -1081,3 +1082,5 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
     </Card>
   );
 }
+
+export default comRegiaoPrincipal(Postmortems);

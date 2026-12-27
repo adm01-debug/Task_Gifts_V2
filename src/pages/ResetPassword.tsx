@@ -20,10 +20,11 @@ import { PasswordStrengthIndicator } from "@/components/PasswordStrengthIndicato
 import { destinoAposRedefinirSenha } from "@/lib/redirecionamentoSeguro";
 import { Spinner } from "@/components/ui/spinner";
 import { resetPasswordSchema } from "@/lib/validations";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 type ResetPasswordForm = z.infer<typeof resetPasswordSchema>;
 
-export default function ResetPassword() {
+function ResetPassword() {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const [searchParams] = useSearchParams();
@@ -380,3 +381,5 @@ export default function ResetPassword() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(ResetPassword);

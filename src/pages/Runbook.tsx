@@ -15,6 +15,7 @@ import { formatDate } from "@/lib/format";
 import { Spinner } from "@/components/ui/spinner";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 const SEV_STYLE: Record<string, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
@@ -94,7 +95,7 @@ function StepList({
   );
 }
 
-export default function Runbook() {
+function Runbook() {
   const { type = "" } = useParams();
   const rb = getRunbook(type);
   const [params] = useSearchParams();
@@ -331,3 +332,5 @@ export default function Runbook() {
     </PageContainer>
   );
 }
+
+export default comRegiaoPrincipal(Runbook);
