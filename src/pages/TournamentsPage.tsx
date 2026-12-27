@@ -115,7 +115,7 @@ export default function TournamentsPage() {
 
   return (
     <PageShell
-      title="Torneio mata-Mata"
+      title="Torneio eliminatório"
       subtitle="Chaveamento eliminatório: vença suas partidas, avance de fase e dispute o título."
     >
       <SEOHead

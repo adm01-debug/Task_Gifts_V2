@@ -447,11 +447,11 @@ function Postmortems() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <BackLink to="/admin/incident-metrics" label="Incident metrics" />
-          <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
-            <FileText className="w-7 h-7 text-primary" /> Postmortems
+          <h1 className="mt-1 flex items-center gap-2 text-2xl font-semibold md:text-3xl">
+            <FileText className="h-6 w-6 text-primary" aria-hidden /> Postmortems
           </h1>
-          <p className="text-muted-foreground text-sm">
-            Análises pós-incidente. Rascunhos são criados automaticamente ao resolver uma violação de SLA.
+          <p className="text-sm text-muted-foreground">
+            Análises depois do incidente. Os rascunhos são criados sozinhos quando uma violação de SLA é resolvida.
           </p>
         </div>
       </div>

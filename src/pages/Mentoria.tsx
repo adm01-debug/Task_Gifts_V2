@@ -156,7 +156,7 @@ function PairCard({
       <CardContent className="p-5 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1 space-y-1">
-            <p className="text-caption font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               {role === "mentor" ? "Seu mentorado" : "Seu mentor"}
             </p>
             <PersonChip person={counterpart} />
@@ -284,22 +284,22 @@ function MissionCard({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="secondary" className="text-caption uppercase tracking-wider font-bold">
+          <Badge variant="secondary" className="text-xs">
             {MISSION_TYPE_LABEL[mission.mission_type]}
           </Badge>
-          <Badge variant="outline" className="text-caption uppercase tracking-wider font-bold">
+          <Badge variant="outline" className="text-xs">
             {DIFFICULTY_LABEL[mission.difficulty]}
           </Badge>
           <Badge
             variant="outline"
-            className="text-caption uppercase tracking-wider font-bold text-primary border-primary/30"
+            className="text-xs font-semibold text-primary border-primary/30"
           >
             +{mission.xp_reward} XP
           </Badge>
           {mission.coin_reward > 0 && (
             <Badge
               variant="outline"
-              className="text-caption uppercase tracking-wider font-bold text-warning-strong border-warning/40"
+              className="text-xs font-semibold text-warning-strong border-warning/40"
             >
               +{mission.coin_reward} moedas
             </Badge>
@@ -388,7 +388,7 @@ export default function Mentoria() {
         <PageContainer className="p-4 md:p-8 space-y-8 pb-32">
           {error && (
             <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6">
-              <h3 className="text-base font-bold uppercase tracking-wider text-destructive">
+              <h3 className="text-base font-semibold text-destructive">
                 Não foi possível carregar a mentoria
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -407,34 +407,34 @@ export default function Mentoria() {
               <TabsList className="bg-transparent h-auto p-0 flex flex-wrap gap-4 border-b border-white/5 pb-3">
                 <TabsTrigger
                   value="missoes"
-                  className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-3 h-auto text-xs font-semibold uppercase tracking-wider"
+                  className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-3 h-auto text-sm font-medium"
                 >
                   Missões
                 </TabsTrigger>
                 <TabsTrigger
                   value="duplas"
-                  className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-3 h-auto text-xs font-semibold uppercase tracking-wider"
+                  className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-3 h-auto text-sm font-medium"
                 >
                   Minhas duplas ({pairs.length})
                 </TabsTrigger>
                 <TabsTrigger
                   value="solicitacoes"
-                  className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-3 h-auto text-xs font-semibold uppercase tracking-wider"
+                  className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-3 h-auto text-sm font-medium"
                 >
                   Solicitações ({incoming.length})
                 </TabsTrigger>
                 <TabsTrigger
                   value="encontrar"
-                  className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-3 h-auto text-xs font-semibold uppercase tracking-wider"
+                  className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-3 h-auto text-sm font-medium"
                 >
                   Encontrar pessoas
                 </TabsTrigger>
                 {isAdmin && (
                   <TabsTrigger
                     value="admin"
-                    className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-3 h-auto text-xs font-semibold uppercase tracking-wider"
+                    className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-3 h-auto text-sm font-medium"
                   >
-                    Missões (admin)
+                    Administrar missões
                   </TabsTrigger>
                 )}
               </TabsList>
@@ -450,7 +450,7 @@ export default function Mentoria() {
                   <>
                     <Card className="border-white/5">
                       <CardHeader className="pb-3">
-                        <CardTitle className="text-sm font-semibold uppercase tracking-wider">
+                        <CardTitle className="text-sm font-semibold">
                           Dupla em foco
                         </CardTitle>
                         <CardDescription>
@@ -464,10 +464,10 @@ export default function Mentoria() {
                       </CardHeader>
                       <CardContent className="flex flex-wrap items-center gap-3">
                         <PersonChip person={activePair.mentor} />
-                        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">mentor</span>
+                        <span className="text-sm font-medium text-muted-foreground">mentor</span>
                         <span className="text-muted-foreground">•</span>
                         <PersonChip person={activePair.apprentice} />
-                        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">mentorado</span>
+                        <span className="text-sm font-medium text-muted-foreground">mentorado</span>
                         {pairs.length > 1 && (
                           <Select value={activePair.id} onValueChange={setSelectedPairId}>
                             <SelectTrigger className="ml-auto w-[220px]">
@@ -491,7 +491,7 @@ export default function Mentoria() {
                         title="Nenhuma missão ativa"
                         description={
                           isAdmin
-                            ? "Crie as missões iniciais na aba Missões (admin) para liberar o acompanhamento."
+                            ? "Crie as missões iniciais na aba Administrar missões para liberar o acompanhamento."
                             : "Peça a um administrador para publicar as missões de mentoria."
                         }
                       />
@@ -551,7 +551,7 @@ export default function Mentoria() {
 
               <TabsContent value="solicitacoes" className="space-y-6">
                 <div className="space-y-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  <h3 className="text-sm font-medium text-muted-foreground">
                     Recebidas
                   </h3>
                   {incoming.length === 0 ? (
@@ -562,7 +562,7 @@ export default function Mentoria() {
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  <h3 className="text-sm font-medium text-muted-foreground">
                     Enviadas
                   </h3>
                   {sentRequests.length === 0 ? (
@@ -663,7 +663,7 @@ function FindPeopleTab() {
     <div className="space-y-6">
       <Card className="border-white/5">
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-semibold uppercase tracking-wider">O que você procura?</CardTitle>
+          <CardTitle className="text-sm font-semibold">O que você procura?</CardTitle>
           <CardDescription>Escolha o seu papel e envie a solicitação para quem você quer.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -694,7 +694,7 @@ function FindPeopleTab() {
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Pessoas</h3>
+            <h3 className="text-sm font-medium text-muted-foreground">Pessoas</h3>
             {candidatesQuery.isLoading ? (
               <Skeleton className="h-24 w-full rounded-xl" />
             ) : candidates.length === 0 ? (
@@ -840,7 +840,7 @@ function AdminMissionsTab() {
     <div className="space-y-6">
       <Card className="border-white/5">
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-semibold uppercase tracking-wider flex items-center gap-2">
+          <CardTitle className="text-sm font-semibold flex items-center gap-2">
             <Shield className="h-4 w-4 text-primary" /> Catálogo de missões
           </CardTitle>
           <CardDescription>
@@ -887,7 +887,7 @@ function AdminMissionsTab() {
 
       <Card className="border-white/5">
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-semibold uppercase tracking-wider">Nova missão</CardTitle>
+          <CardTitle className="text-sm font-semibold">Nova missão</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-[1fr_100px] gap-3">

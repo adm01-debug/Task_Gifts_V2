@@ -55,9 +55,9 @@ function OracleRow({ entry, name, avatarUrl }: RowProps) {
         <AvatarFallback>{name.slice(0, 2).toUpperCase()}</AvatarFallback>
       </Avatar>
 
-      <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
         <p className="truncate text-sm font-medium">{name}</p>
-        <p className="text-xs text-muted-foreground">
+        <p className="truncate text-xs text-muted-foreground">
           {entry.markets} mercados · {Math.round(entry.hitRate * 100)}% de acerto
         </p>
       </div>

@@ -176,7 +176,7 @@ export default function MemoryGamePage() {
         backFallback="/"
       >
         <SectionErrorBoundary sectionName="Jogo da memória">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start">
             <div className="space-y-4 lg:col-span-2">
               <Card className="border-border/60 bg-card/70 backdrop-blur">
                 <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
