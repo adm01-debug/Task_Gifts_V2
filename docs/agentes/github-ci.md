@@ -105,8 +105,9 @@ Fatos que já custaram retrabalho:
 - **Execução com a conta de teste não gera relatório HTML nem trace** (`playwright.config.ts`): os dois
   gravam o valor de cada `fill`, inclusive a senha, e `playwright-report/` vai para o artefato
   `ci-artifacts` de um repo público. Com `E2E_EMAIL`/`E2E_PASSWORD` no ambiente o resultado sai só no log
-  (secrets mascarados); o relatório publicado é o do gate anônimo. Não passe `--reporter=html` nem publique
-  `test-results/` nesses passos.
+  (secrets mascarados); o relatório publicado é o do último passo sem credencial (hoje o smoke mobile do
+  gate anônimo). Não passe `--reporter=html` nesses passos nem publique `test-results/`: o
+  `error-context.md` de uma falha guarda a senha em texto claro mesmo com o trace desligado.
 - **O gate só cobre rotas públicas e guardas de auth + login via `happy-paths`.** No PR do Dependabot os
   secrets não existem, então o fluxo logado continua coberto apenas quando `E2E_EMAIL`/`E2E_PASSWORD`
   estão configurados; não trate CI verde do Dependabot como prova de que uma tela logada funciona.

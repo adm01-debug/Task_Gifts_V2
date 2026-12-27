@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 /**
@@ -38,5 +40,23 @@ describe("playwright.config e a credencial de teste", () => {
 
     expect(config.reporter).toBe("html");
     expect(config.use?.trace).toBe("on-first-retry");
+  });
+});
+
+describe("ci.yml e a credencial de teste", () => {
+  // Sem as linhas de comentário, para a explicação no YAML não contar.
+  const ci = readFileSync(resolve(process.cwd(), ".github/workflows/ci.yml"), "utf8")
+    .split("\n")
+    .filter((linha) => !linha.trim().startsWith("#"))
+    .join("\n");
+
+  it("não publica test-results/: o error-context.md guarda a senha mesmo sem trace", () => {
+    expect(ci).toContain("playwright-report/");
+    expect(ci).not.toContain("test-results");
+  });
+
+  it("não passa --reporter na linha de comando, que venceria o config", () => {
+    expect(ci).toContain("playwright test");
+    expect(ci).not.toMatch(/playwright test.*--reporter/);
   });
 });
