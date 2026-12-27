@@ -2,7 +2,7 @@ import { ReactNode, useEffect } from "react";
 import { MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { registrarErroDeMutation, mensagemDeErroDeMutation } from "@/lib/erroDeMutation";
 import { toast } from "sonner";
-import { escutarMudancas, publicarMudanca } from "@/lib/syncEntreAbas";
+import { sincronizarEntreAbas } from "@/lib/syncEntreAbas";
 import { conectarOnlineManager } from "@/lib/conexaoOnline";
 import { useRetomadaDoSegundoPlano } from "@/hooks/useRetomadaDoSegundoPlano";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -60,39 +60,19 @@ interface ProvidersProps {
   children: ReactNode;
 }
 
-// Etapa 167: um unico ponto publica/escuta. O QueryCache global ve toda
-// invalidacao de queryKey (inclusive as ~10 que mexem em ["profiles"]) sem
-// precisar tocar em cada hook.
 // Anexo A19: o Query precisa saber que a conexao caiu/voltou para que
 // `refetchOnReconnect` funcione (o onlineManager nasce em `true` e fica parado).
 conectarOnlineManager();
 
-queryClient.getQueryCache().subscribe((evento) => {
-  if (evento.type !== "updated") return;
-  const acao = evento.action?.type;
-  if (acao !== "invalidate" && acao !== "success") return;
-  const chave = evento.query.queryKey;
-  if (!Array.isArray(chave) || chave.length === 0) return;
-  // Realtime ja cobre notificacoes e kudos; nao duplicar (2 refetches por aba).
-  if (chave[0] === "notifications" || chave[0] === "kudos") return;
-  // O listener de `storage` so roda em OUTRA aba, entao publicar aqui nao vira eco.
-  publicarMudanca([chave.filter((parte) => typeof parte === "string")]);
-});
-
-/** Recebe dos outras abas o que mudou e refaz o fetch das mesmas chaves. */
+/** Avisa e recebe das outras abas o que mudou, e refaz o fetch das mesmas chaves. */
 function SincronizacaoEntreAbas() {
   // Etapa 171: ao voltar do segundo plano (celular/PWA) refaz notificacoes,
   // perfil e loja — o WebSocket pode ter caido e o dado estava velho.
   useRetomadaDoSegundoPlano();
-  useEffect(() => {
-    const pararSincronizacao = escutarMudancas((chaves) => {
-      chaves.forEach((chave) => {
-        if (chave[0] === "notifications" || chave[0] === "kudos") return;
-        queryClient.invalidateQueries({ queryKey: chave });
-      });
-    });
-    return pararSincronizacao;
-  }, []);
+  // Etapa 167: um unico ponto publica/escuta. O QueryCache global ve toda
+  // invalidacao de queryKey (inclusive as ~10 que mexem em ["profiles"]) sem
+  // precisar tocar em cada hook.
+  useEffect(() => sincronizarEntreAbas(queryClient), []);
   return null;
 }
 
