@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1220,
- "arestas": 5893,
+ "arestas": 5941,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -33,6 +33,10 @@
    "importado_por": 129
   },
   {
+   "arquivo": "src/components/ui/empty-state.tsx",
+   "importado_por": 127
+  },
+  {
    "arquivo": "src/services/loggingService.ts",
    "importado_por": 123
   },
@@ -55,10 +59,6 @@
   {
    "arquivo": "src/components/ui/progress.tsx",
    "importado_por": 93
-  },
-  {
-   "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 81
   },
   {
    "arquivo": "src/lib/errorMessages.ts",
@@ -118,7 +118,7 @@
   },
   {
    "arquivo": "src/components/ui/dados-do-grafico.tsx",
-   "importado_por": 33
+   "importado_por": 35
   },
   {
    "arquivo": "src/components/ui/sonner.tsx",

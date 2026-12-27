@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1970)",
+   "TypeScript (1974)",
    "SQL (444)",
    "Markdown (93)",
    "JavaScript (28)",
@@ -803,6 +803,10 @@
     "arquivos": 1
    },
    {
+    "host": "exemplo.invalid",
+    "arquivos": 1
+   },
+   {
     "host": "google.com",
     "arquivos": 1
    },
@@ -1072,6 +1076,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "img",
+    "ocorrencias": 2
+   },
+   {
     "papel": "slider",
     "ocorrencias": 2
    },
@@ -1097,10 +1105,6 @@
    },
    {
     "papel": "gridcell",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "img",
     "ocorrencias": 1
    },
    {

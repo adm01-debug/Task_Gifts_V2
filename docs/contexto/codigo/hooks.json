@@ -79,7 +79,7 @@
    "hooks_exportados": [
     "useActivityHeatmapData"
    ],
-   "linhas": 352,
+   "linhas": 365,
    "dominio": "components",
    "tabelas": [
     "audit_logs"
@@ -96,7 +96,7 @@
    "usado_por_arquivos": [
     "src/components/dashboard/ActivityHeatmapWidget.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/ConfirmDialog.tsx",

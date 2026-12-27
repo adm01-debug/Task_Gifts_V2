@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 85,
    "testes": 0,
-   "linhas": 19866,
+   "linhas": 19904,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -1272,7 +1272,7 @@
    "modulo": "components/admin",
    "arquivos": 57,
    "testes": 0,
-   "linhas": 14961,
+   "linhas": 15003,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2363,7 +2363,7 @@
    "modulo": "components/analytics",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 448,
+   "linhas": 453,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2391,6 +2391,7 @@
    ],
    "flags": [],
    "papeis": [
+    "img",
     "status"
    ],
    "diretos": {
@@ -2418,7 +2419,7 @@
    "modulo": "components/attendance",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 177,
+   "linhas": 179,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2506,7 +2507,9 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "img"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -2665,7 +2668,7 @@
    "modulo": "components/audit",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 441,
+   "linhas": 444,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2818,7 +2821,7 @@
    "modulo": "components/bi",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 593,
+   "linhas": 597,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2842,7 +2845,9 @@
     "VITE_SENTRY_DSN"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "img"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -2866,7 +2871,7 @@
    "modulo": "components/board",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 852,
+   "linhas": 861,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2947,7 +2952,7 @@
    "modulo": "components/boss",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 1853,
+   "linhas": 1857,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3019,6 +3024,7 @@
    ],
    "flags": [],
    "papeis": [
+    "img",
     "status"
    ],
    "diretos": {
@@ -3045,7 +3051,7 @@
    "modulo": "components/campaigns",
    "arquivos": 12,
    "testes": 0,
-   "linhas": 2453,
+   "linhas": 2457,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3176,6 +3182,7 @@
    "papeis": [
     "alert",
     "group",
+    "img",
     "status"
    ],
    "diretos": {
@@ -3213,7 +3220,7 @@
    "modulo": "components/cards",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 473,
+   "linhas": 474,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3407,7 +3414,7 @@
    "modulo": "components/checkins",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 522,
+   "linhas": 527,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3952,6 +3959,7 @@
     "button",
     "combobox",
     "contentinfo",
+    "img",
     "listbox",
     "menu",
     "menuitem",
@@ -3986,7 +3994,7 @@
    "modulo": "components/duels",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 221,
+   "linhas": 226,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4133,7 +4141,7 @@
    "modulo": "components/engagement",
    "arquivos": 20,
    "testes": 0,
-   "linhas": 2529,
+   "linhas": 2536,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4212,6 +4220,7 @@
    ],
    "papeis": [
     "button",
+    "img",
     "radio",
     "radiogroup",
     "status"
@@ -4431,7 +4440,7 @@
    "modulo": "components/goals",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 302,
+   "linhas": 304,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4592,7 +4601,7 @@
    "modulo": "components/luckywheel",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 1379,
+   "linhas": 1421,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4679,7 +4688,7 @@
    "modulo": "components/manager",
    "arquivos": 11,
    "testes": 0,
-   "linhas": 2179,
+   "linhas": 2180,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4857,6 +4866,7 @@
    ],
    "flags": [],
    "papeis": [
+    "img",
     "status"
    ],
    "diretos": {
@@ -7395,7 +7405,7 @@
    "modulo": "components/prediction",
    "arquivos": 17,
    "testes": 0,
-   "linhas": 2209,
+   "linhas": 2217,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7496,7 +7506,8 @@
    ],
    "flags": [],
    "papeis": [
-    "group"
+    "group",
+    "img"
    ],
    "diretos": {
     "edges": [],
@@ -7526,7 +7537,7 @@
    "modulo": "components/profile",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 1036,
+   "linhas": 1039,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7770,7 +7781,7 @@
    "modulo": "components/quiz",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 1794,
+   "linhas": 1795,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7910,6 +7921,7 @@
    "papeis": [
     "alert",
     "button",
+    "img",
     "status"
    ],
    "diretos": {
@@ -8136,7 +8148,7 @@
    "modulo": "components/security",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 3515,
+   "linhas": 3568,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8221,6 +8233,7 @@
    "flags": [],
    "papeis": [
     "alert",
+    "img",
     "status"
    ],
    "diretos": {
@@ -8264,7 +8277,7 @@
    "modulo": "components/sequence",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 400,
+   "linhas": 407,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8461,7 +8474,7 @@
    "modulo": "components/shop-admin",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 1712,
+   "linhas": 1715,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9720,7 +9733,7 @@
    "modulo": "components/stats",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 236,
+   "linhas": 239,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9742,7 +9755,9 @@
     "NODE_ENV"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "img"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -9766,7 +9781,7 @@
    "modulo": "components/succession",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 287,
+   "linhas": 290,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10015,7 +10030,7 @@
    "modulo": "components/trails",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 1474,
+   "linhas": 1479,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10177,7 +10192,7 @@
    "modulo": "components/ui",
    "arquivos": 63,
    "testes": 0,
-   "linhas": 8369,
+   "linhas": 8416,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10264,6 +10279,7 @@
    "papeis": [
     "alert",
     "button",
+    "img",
     "link",
     "navigation",
     "presentation",
@@ -10383,7 +10399,7 @@
    "modulo": "components/wager",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 1137,
+   "linhas": 1143,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13824,7 +13840,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 29468,
+   "linhas": 29530,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -17150,7 +17166,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 753,
+   "testes": 757,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
