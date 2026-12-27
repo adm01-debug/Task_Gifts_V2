@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Filter, Calendar, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -167,12 +168,13 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
           {/* Search */}
           <div className="relative flex-1 min-w-[150px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input
-              type="text"
+            <Input
+              type="search"
               placeholder="Buscar..."
+              aria-label="Buscar kudos"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-lg bg-muted border border-border text-sm outline-none focus:border-primary"
+              className="pl-9"
             />
           </div>
 

@@ -57,7 +57,7 @@ export function QuestsList() {
               await ativarQuest.mutateAsync(q.id);
             },
           }),
-        onError: (error: Error) => showErrorToast(error, "salvar a quest"),
+        onError: (error: Error) => showErrorToast(error, "salvar a missão"),
       }),
     [arquivarQuest],
   );
@@ -72,7 +72,7 @@ export function QuestsList() {
               await arquivarQuest.mutateAsync(q.id);
             },
           }),
-        onError: (error: Error) => showErrorToast(error, "salvar a quest"),
+        onError: (error: Error) => showErrorToast(error, "salvar a missão"),
       }),
     [ativarQuest],
   );
@@ -83,7 +83,7 @@ export function QuestsList() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-foreground">Quests criadas</h2>
+          <h2 className="text-lg font-semibold text-foreground">Missões criadas</h2>
           <p className="text-sm text-muted-foreground">{activeCount} ativas, {draftCount} rascunhos</p>
         </div>
         <div className="flex items-center gap-2">
@@ -97,7 +97,7 @@ export function QuestsList() {
           </div>
           <Button onClick={() => navigate("/quest-builder")} className="gap-2">
             <Plus className="h-4 w-4" />
-            Nova quest
+            Nova missão
           </Button>
         </div>
       </div>
@@ -111,8 +111,8 @@ export function QuestsList() {
           <EmptyState
             icon={Target}
             variant={statusFilter === "all" ? "no-data" : "no-results"}
-            title={statusFilter === "all" ? "Nenhuma quest ainda" : `Nenhuma quest ${statusFilter === "active" ? "ativa" : statusFilter === "draft" ? "em rascunho" : "arquivada"}`}
-            description={statusFilter === "all" ? "Crie sua primeira trilha de aprendizado com o construtor de quests." : "Troque o filtro para ver as quests de outros status."}
+            title={statusFilter === "all" ? "Nenhuma missão ainda" : `Nenhuma missão ${statusFilter === "active" ? "ativa" : statusFilter === "draft" ? "em rascunho" : "arquivada"}`}
+            description={statusFilter === "all" ? "Crie sua primeira trilha de aprendizado no construtor de missões." : "Troque o filtro para ver as missões de outros status."}
             action={statusFilter === "all" ? { label: "Criar missão", onClick: () => navigate("/quest-builder") } : undefined}
           />
         </Card>
@@ -146,17 +146,17 @@ export function QuestsList() {
         open={!!excluirQuest}
         onOpenChange={(aberto) => { if (!aberto) setExcluirQuest(null); }}
         variant="danger"
-        title={`Excluir a quest "${(excluirQuest?.title ?? "").slice(0, 60)}"?`}
-        description="Quem já estava participando perde o progresso nesta quest. Não dá para desfazer."
-        confirmText="Excluir quest"
+        title={`Excluir a missão "${(excluirQuest?.title ?? "").slice(0, 60)}"?`}
+        description="Quem já estava participando perde o progresso nesta missão. Não dá para desfazer."
+        confirmText="Excluir missão"
         cancelText="Manter"
         loading={deleteMutation.isPending}
         loadingText="Excluindo…"
         onConfirm={() => {
           if (!excluirQuest) return;
           deleteMutation.mutate(excluirQuest.id, {
-            onSuccess: () => toast({ title: "Quest excluída!" }),
-            onError: (error: Error) => showErrorToast(error, "salvar a quest"),
+            onSuccess: () => toast({ title: "Missão excluída!" }),
+            onError: (error: Error) => showErrorToast(error, "salvar a missão"),
             onSettled: () => setExcluirQuest(null),
           });
         }}

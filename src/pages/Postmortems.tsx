@@ -10,12 +10,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FileText, Save, ExternalLink, Search, Plus, Trash2, AlertTriangle, Sparkles, X, CircleDot, Flame, CheckCircle2, Clock, Pencil, Check, ArrowDownWideNarrow } from "lucide-react";
+import { FileText, Save, ExternalLink, Search, Plus, Trash2, AlertTriangle, Sparkles, CircleDot, Flame, CheckCircle2, Clock, Pencil, Check, ArrowDownWideNarrow } from "lucide-react";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { postmortemActionsService } from "@/services/postmortemActionsService";
+import { Toggle } from "@/components/ui/toggle";
 
 type Postmortem = {
   id: string;
@@ -69,13 +70,13 @@ const SEVERITY_META: Record<SeverityKey, { label: string; dot: string; badge: st
   high: {
     label: "Alta",
     dot: "bg-warning/10",
-    badge: "border-warning/40 text-warning-strong dark:text-warning-strong bg-warning/10",
+    badge: "border-warning/40 text-warning-strong bg-warning/10",
     ring: "border-l-orange-500",
   },
   medium: {
     label: "Média",
     dot: "bg-warning/10",
-    badge: "border-warning/40 text-warning-strong dark:text-warning-strong bg-warning/10",
+    badge: "border-warning/40 text-warning-strong bg-warning/10",
     ring: "border-l-amber-500",
   },
   low: {
@@ -466,7 +467,7 @@ function Postmortems() {
                 aria-label="Resumo agregado dos postmortems"
                 title="Somatório em todos os postmortems visíveis"
               >
-                <span className="flex items-center gap-1 text-warning-strong dark:text-warning-strong" title="Ações pendentes (abertas ou em progresso)">
+                <span className="flex items-center gap-1 text-warning-strong" title="Ações pendentes (abertas ou em progresso)">
                   <span className="font-mono tabular-nums">{totalPendingActions}</span>
                   <span className="text-muted-foreground">pend.</span>
                 </span>
@@ -508,15 +509,12 @@ function Postmortems() {
                 <SelectItem value="published">Publicado</SelectItem>
               </SelectContent>
             </Select>
-            <button
-              type="button"
-              onClick={() => setAnomalyOnly((v) => !v)}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
-                anomalyOnly
-                  ? "bg-destructive/10 border-destructive/40 text-destructive"
-                  : "border-border hover:bg-muted/50 text-muted-foreground"
-              }`}
-              aria-pressed={anomalyOnly}
+            <Toggle
+              variant="outline"
+              size="sm"
+              pressed={anomalyOnly}
+              onPressedChange={setAnomalyOnly}
+              className="w-full justify-between gap-2 px-2.5 text-xs data-[state=on]:border-destructive/40 data-[state=on]:bg-destructive/10 data-[state=on]:text-destructive"
             >
               <span className="flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5" />
@@ -530,35 +528,27 @@ function Postmortems() {
                   {anomalyCount}
                 </Badge>
               </span>
-              {anomalyOnly ? <X className="w-3.5 h-3.5" /> : null}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSortBySeverity((v) => !v)}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
-                sortBySeverity
-                  ? "bg-primary/10 border-primary/40 text-primary"
-                  : "border-border hover:bg-muted/50 text-muted-foreground"
-              }`}
-              aria-pressed={sortBySeverity}
-              title="Ordena crítica → alta → média → baixa → sem severidade"
+            </Toggle>
+            <Toggle
+              variant="outline"
+              size="sm"
+              pressed={sortBySeverity}
+              onPressedChange={setSortBySeverity}
+              className="w-full justify-between gap-2 px-2.5 text-xs data-[state=on]:border-primary/40 data-[state=on]:bg-primary/10 data-[state=on]:text-primary"
+              title="Ordena crítica, alta, média, baixa e sem severidade"
             >
               <span className="flex items-center gap-1.5">
                 <ArrowDownWideNarrow className="w-3.5 h-3.5" />
                 Ordenar por severidade
               </span>
-              {sortBySeverity ? <X className="w-3.5 h-3.5" /> : null}
-            </button>
-            <button
-              type="button"
-              onClick={() => setPendingOnly((v) => !v)}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
-                pendingOnly
-                  ? "bg-warning/10 border-warning/40 text-warning-strong dark:text-warning-strong"
-                  : "border-border hover:bg-muted/50 text-muted-foreground"
-              }`}
-              aria-pressed={pendingOnly}
-              title="Mostra apenas postmortems com action items em aberto ou em progresso"
+            </Toggle>
+            <Toggle
+              variant="outline"
+              size="sm"
+              pressed={pendingOnly}
+              onPressedChange={setPendingOnly}
+              className="w-full justify-between gap-2 px-2.5 text-xs data-[state=on]:border-warning/40 data-[state=on]:bg-warning/10 data-[state=on]:text-warning-strong"
+              title="Mostra apenas postmortems com ações em aberto ou em progresso"
             >
               <span className="flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5" />
@@ -566,23 +556,19 @@ function Postmortems() {
                 <Badge
                   variant="outline"
                   className={`text-caption font-mono px-1.5 py-0 ${
-                    pendingOnly ? "border-warning/40 text-warning-strong dark:text-warning-strong" : ""
+                    pendingOnly ? "border-warning/40 text-warning-strong" : ""
                   }`}
                 >
                   {pendingCount}
                 </Badge>
               </span>
-              {pendingOnly ? <X className="w-3.5 h-3.5" /> : null}
-            </button>
-            <button
-              type="button"
-              onClick={() => setNoPlanOnly((v) => !v)}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
-                noPlanOnly
-                  ? "bg-destructive/10 border-destructive/40 text-destructive"
-                  : "border-border hover:bg-muted/50 text-muted-foreground"
-              }`}
-              aria-pressed={noPlanOnly}
+            </Toggle>
+            <Toggle
+              variant="outline"
+              size="sm"
+              pressed={noPlanOnly}
+              onPressedChange={setNoPlanOnly}
+              className="w-full justify-between gap-2 px-2.5 text-xs"
               title="Mostra apenas postmortems publicados sem nenhum action item registrado"
             >
               <span className="flex items-center gap-1.5">
@@ -597,17 +583,13 @@ function Postmortems() {
                   {noPlanCount}
                 </Badge>
               </span>
-              {noPlanOnly ? <X className="w-3.5 h-3.5" /> : null}
-            </button>
-            <button
-              type="button"
-              onClick={() => setOverdueOnly((v) => !v)}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
-                overdueOnly
-                  ? "bg-destructive/10 border-destructive/40 text-destructive"
-                  : "border-border hover:bg-muted/50 text-muted-foreground"
-              }`}
-              aria-pressed={overdueOnly}
+            </Toggle>
+            <Toggle
+              variant="outline"
+              size="sm"
+              pressed={overdueOnly}
+              onPressedChange={setOverdueOnly}
+              className="w-full justify-between gap-2 px-2.5 text-xs"
               title="Mostra apenas postmortems com planos de ação vencidos por SLA"
             >
               <span className="flex items-center gap-1.5">
@@ -622,8 +604,7 @@ function Postmortems() {
                   {overdueCountGlobal}
                 </Badge>
               </span>
-              {overdueOnly ? <X className="w-3.5 h-3.5" /> : null}
-            </button>
+            </Toggle>
             <div className="space-y-1 max-h-[70vh] overflow-y-auto">
               {isLoading ? (
                 <div aria-busy="true" aria-label="Carregando postmortems">
@@ -677,7 +658,7 @@ function Postmortems() {
                           {(pendingByPostmortem[p.id] ?? 0) > 0 && (
                             <Badge
                               variant="outline"
-                              className="text-caption font-mono border-warning/40 bg-warning/10 text-warning-strong dark:text-warning-strong"
+                              className="text-caption font-mono border-warning/40 bg-warning/10 text-warning-strong"
                               title={`${pendingByPostmortem[p.id]} ação(ões) pendente(s)`}
                             >
                               {pendingByPostmortem[p.id]} pendente(s)
