@@ -95,7 +95,7 @@ const Duels = () => {
          <SEOHead {...seo} />
          <div className="bg-background pb-24">
            <FloatingActionButton actions={fabActions} />
-          <header className="px-4 py-6 border-b border-border/50 mb-6 flex items-center justify-end">
+          <header className="mb-6 flex items-center justify-end gap-3 px-4 py-4">
             <Dialog open={dialogOpen} onOpenChange={alterarDialogo}>
               <DialogTrigger asChild><Button className="gap-2"><Target className="w-4 h-4" />Novo duelo</Button></DialogTrigger>
               <DialogContent aria-describedby={undefined} size="md"><DialogHeader><DialogTitle className="flex items-center gap-2"><Swords className="w-5 h-5 text-destructive" />Criar desafio</DialogTitle></DialogHeader>{user && <CreateDuelDialog userId={user.id} onClose={() => alterarDialogo(false)} oponenteInicial={oponenteDoLink} />}</DialogContent>
@@ -104,7 +104,7 @@ const Duels = () => {
            <div className="container max-w-4xl mx-auto px-6 py-8 space-y-8">
              <SectionErrorBoundary sectionName="Duelos Ativos">
                <section>
-                 <h2 className="text-lg font-bold mb-4 flex items-center gap-2"><Shield className="w-5 h-5 text-success" />Duelos Ativos{activeDuels.length > 0 && <span className="text-sm font-normal text-muted-foreground">({activeDuels.length})</span>}</h2>
+                 <h2 className="text-lg font-semibold mb-4 flex items-center gap-2"><Shield className="w-5 h-5 text-success" />Duelos Ativos{activeDuels.length > 0 && <span className="text-sm font-normal text-muted-foreground">({activeDuels.length})</span>}</h2>
                  {loadingDuels ? (
                   <div aria-busy="true" aria-label="Carregando duelos">
                     <SkeletonDuelList items={2} />
@@ -119,7 +119,7 @@ const Duels = () => {
                 ) : activeDuels.length === 0 ? (
                    <div className="text-center py-12 bg-card rounded-2xl border border-border"><Swords className="w-12 h-12 mx-auto text-muted-foreground mb-4" /><p className="text-muted-foreground mb-4">Nenhum duelo ativo</p><Button onClick={() => setDialogOpen(true)}>Criar primeiro duelo</Button></div>
                  ) : (
-                   <div className="grid gap-4 md:grid-cols-2">
+                   <div className="grid auto-rows-fr gap-4 md:grid-cols-2">
                      {activeDuels.map(duel => {
                        const isChallenger = duel.challenger_id === user!.id;
                        const opponentName = isChallenger ? (duel.opponent?.display_name || "Oponente") : (duel.challenger?.display_name || "Desafiante");
@@ -131,7 +131,7 @@ const Duels = () => {
              </SectionErrorBoundary>
              {completedDuels.length > 0 && (
                <SectionErrorBoundary sectionName="Histórico de Duelos">
-                 <section><h2 className="text-lg font-bold mb-4 flex items-center gap-2"><Trophy className="w-5 h-5 text-gold" />Histórico</h2><div className="grid gap-4 md:grid-cols-2">{completedDuels.filter((duel, i) => i < 6 || duel.id === dueloDoAviso).map(duel => <DuelCard key={duel.id} duel={duel} userId={user!.id} />)}</div></section>
+                 <section><h2 className="text-lg font-semibold mb-4 flex items-center gap-2"><Trophy className="w-5 h-5 text-gold" />Histórico</h2><div className="grid auto-rows-fr gap-4 md:grid-cols-2">{completedDuels.filter((duel, i) => i < 6 || duel.id === dueloDoAviso).map(duel => <DuelCard key={duel.id} duel={duel} userId={user!.id} />)}</div></section>
                </SectionErrorBoundary>
              )}
            </div>

@@ -1500,7 +1500,7 @@
   },
   "src/pages/SeasonalEventDetail.tsx": {
     "no-restricted-syntax": {
-      "count": 8
+      "count": 7
     },
     "react-hooks/exhaustive-deps": {
       "count": 1
