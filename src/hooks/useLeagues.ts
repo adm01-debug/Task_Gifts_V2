@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { leaguesService, League } from "@/services/leaguesService";
 import { supabase } from "@/integrations/supabase/client";
 import { tratarStatusRealtime } from "@/lib/realtimeStatus";
@@ -128,6 +128,15 @@ export function useLeagues() {
   const updateLeague = updateLeagueMutation.mutate;
   const deleteLeague = deleteLeagueMutation.mutate;
 
+  // A tela mostrava "Não foi possível carregar as ligas" sem saída: agora ela
+  // recebe a função que recarrega todas as consultas do hook.
+  const refetch = useCallback(() => {
+    void leaguesQuery.refetch();
+    void myLeagueQuery.refetch();
+    void leaderboardQuery.refetch();
+    void historyQuery.refetch();
+  }, [leaguesQuery, myLeagueQuery, leaderboardQuery, historyQuery]);
+
   return useMemo(() => ({
     leagues,
     myLeague,
@@ -135,6 +144,7 @@ export function useLeagues() {
     history,
     isLoading,
     error,
+    refetch,
     createLeague,
     updateLeague,
     deleteLeague,
@@ -148,6 +158,7 @@ export function useLeagues() {
     history,
     isLoading,
     error,
+    refetch,
     createLeague,
     updateLeague,
     deleteLeague,
