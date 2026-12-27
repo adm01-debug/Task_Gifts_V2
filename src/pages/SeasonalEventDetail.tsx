@@ -109,13 +109,15 @@ function SeasonalEventDetail() {
 
   if (!event || !timeRemaining) {
     return (
-      <div className="container mx-auto max-w-4xl px-4 py-8">
+      <div className="container mx-auto max-w-4xl space-y-4 px-4 py-8">
+        <BackLink to="/conquistas" label="Conquistas" />
         <ErrorState
+          variant="not-found"
           compact
           title="Evento encerrado ou indisponível"
           description="Ele pode ter terminado ou saído do ar. Veja os eventos abertos em Conquistas."
           homeTo="/conquistas"
-          homeLabel="Ver eventos"
+          homeLabel="Ver eventos abertos"
         />
       </div>
     );
