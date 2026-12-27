@@ -28,6 +28,10 @@ describe("alternativa textual dos gráficos", () => {
     expect(within(semana).getByRole("row", { name: "Sem 1 80 4 5" })).toBeInTheDocument();
     const horarios = screen.getByRole("table", { name: "Dados do gráfico: Horários de check-in (últimos 7 dias)" });
     expect(within(horarios).getByRole("row", { name: "seg 8:05" })).toBeInTheDocument();
+    // Série só de texto também entra no resumo, com os valores.
+    expect(
+      screen.getByRole("img", { name: "Gráfico: Horários de check-in (últimos 7 dias). 1 item. Check-in: 8:05 em seg." }),
+    ).toBeInTheDocument();
   });
 
   it("sem dados não cria tabela vazia, e valor ausente não vira zero", () => {

@@ -13,6 +13,8 @@ interface GraficoAcessivelProps {
   /** Chave do item que dá nome à linha (eixo X ou categoria). */
   rotulo: string;
   series: { chave: string; nome: string }[];
+  /** Resumo próprio, no lugar do automático (ex.: mapas de calor). */
+  resumo?: string;
   /** O gráfico. */
   children: ReactNode;
 }
@@ -22,7 +24,10 @@ function texto(valor: unknown): string {
   return typeof valor === "number" ? valor.toLocaleString("pt-BR") : String(valor);
 }
 
-/** Quantos itens há e, por série numérica, onde estão o menor e o maior valor. */
+/**
+ * Quantos itens há e, por série numérica, onde estão o menor e o maior valor.
+ * Série de texto (ex.: horários) entra com todos os valores.
+ */
 function resumir(
   itens: readonly Record<string, unknown>[],
   rotulo: string,
@@ -32,19 +37,23 @@ function resumir(
   const partes = [itens.length === 1 ? "1 item" : `${itens.length} itens`];
   for (const { chave, nome } of series) {
     const numeros = itens.filter((item) => typeof item[chave] === "number");
-    if (!numeros.length) continue;
-    const ordem = [...numeros].sort((a, b) => (a[chave] as number) - (b[chave] as number));
     const ponto = (item: Record<string, unknown>) => `${texto(item[chave])} em ${texto(item[rotulo])}`;
+    if (!numeros.length) {
+      const textos = itens.filter((item) => typeof item[chave] === "string");
+      if (textos.length) partes.push(`${nome}: ${textos.map(ponto).join(", ")}`);
+      continue;
+    }
+    const ordem = [...numeros].sort((a, b) => (a[chave] as number) - (b[chave] as number));
     partes.push(`${nome}: mínimo ${ponto(ordem[0])}, máximo ${ponto(ordem[ordem.length - 1])}`);
   }
   return `${partes.join(". ")}.`;
 }
 
-export function GraficoAcessivel({ titulo, dados, rotulo, series, children }: GraficoAcessivelProps) {
+export function GraficoAcessivel({ titulo, dados, rotulo, series, resumo, children }: GraficoAcessivelProps) {
   const itens = (dados ?? []) as readonly Record<string, unknown>[];
   return (
     <figure aria-label={titulo} className="contents">
-      <span role="img" aria-label={`Gráfico: ${titulo}. ${resumir(itens, rotulo, series)}`} className="sr-only" />
+      <span role="img" aria-label={`Gráfico: ${titulo}. ${resumo ?? resumir(itens, rotulo, series)}`} className="sr-only" />
       {children}
       {itens.length > 0 && (
         <div className="sr-only">
