@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 740,
+ "total": 741,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 727
+  "unit": 728
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 712
+   "arquivos": 713
   },
   {
    "padrao": "outro",
@@ -5647,6 +5647,13 @@
     "src/lib/trackEventos.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/test/telemetriaPdfSobDemanda.test.ts",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/test/telemetriaVoltar183.test.tsx",

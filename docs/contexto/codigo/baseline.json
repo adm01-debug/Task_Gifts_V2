@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3526b9853a21e817229e8f3f0c51618ea638573e",
+  "commit": "42f0b382c86905da70e1a7ae387bb3336c05f4f5",
   "branch": "main",
-  "data_commit": "2026-12-27T10:23:36-03:00",
+  "data_commit": "2026-12-27T11:12:26-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "42f0b38",
+    "data": "2026-12-27",
+    "assunto": "perf(telemetria): carrega o jsPDF so quando o admin exporta (#1165)"
+   },
    {
     "sha": "3526b98",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "7d1c3b7",
     "data": "2026-12-26",
     "assunto": "fix(segurança): cartão do resumo semanal cabe em 375 px (#1140)"
-   },
-   {
-    "sha": "75626ae",
-    "data": "2026-12-26",
-    "assunto": "fix(alertas): célula do mapa de calor cabe o número e a legenda mostra as cores reais (#1138)"
    }
   ],
-  "arquivos_mudados_7d": 633,
+  "arquivos_mudados_7d": 635,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 116
+    "mudancas": 115
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "src/pages/Leagues.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2550,
-  "arquivos_codigo": 1955,
-  "linhas_codigo": 336031,
+  "arquivos_total": 2551,
+  "arquivos_codigo": 1956,
+  "linhas_codigo": 336075,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 403,
   "cron_jobs": 46,
-  "testes": 740,
+  "testes": 741,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29501
+   "linhas": 29508
   },
   "src/services": {
    "arquivos": 118,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 709,
-   "linhas": 81667
+   "arquivos": 710,
+   "linhas": 81704
   },
   "src/types": {
    "arquivos": 2,

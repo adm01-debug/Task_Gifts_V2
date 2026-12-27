@@ -8143,7 +8143,7 @@
     "TimeFilter"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 358,
+   "linhas": 365,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
