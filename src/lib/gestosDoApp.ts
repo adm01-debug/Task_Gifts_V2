@@ -33,8 +33,9 @@ interface DetalheDoEvento {
 export const EVENTO_PREFERENCIAS = "taskgifts:preferencias-de-apoio";
 
 export function lerPreferenciasDeApoio(): PreferenciasDeApoio {
-  if (typeof localStorage === "undefined") return PADRAO;
   try {
+    // Dentro do try: com storage bloqueado ate o `typeof localStorage` lanca.
+    if (typeof localStorage === "undefined") return PADRAO;
     const salvo = localStorage.getItem(CHAVE);
     if (!salvo) return PADRAO;
     const dados = JSON.parse(salvo) as Partial<PreferenciasDeApoio>;
@@ -52,8 +53,8 @@ export function lerPreferenciaDeApoio(chave: Chave): boolean {
 }
 
 export function salvarPreferenciaDeApoio(chave: Chave, valor: boolean): void {
-  if (typeof localStorage === "undefined") return;
   try {
+    if (typeof localStorage === "undefined") return;
     localStorage.setItem(CHAVE, JSON.stringify({ ...lerPreferenciasDeApoio(), [chave]: valor }));
   } catch {
     // Storage cheio ou bloqueado: o evento abaixo avisa quem esta na tela agora.

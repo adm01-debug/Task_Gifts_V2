@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode, forwardRef, useMemo } from "react";
+import { armazenamentoSeguro } from "@/lib/armazenamentoSeguro";
 
 interface AccessibilitySettings {
   reducedMotion: boolean;
@@ -95,7 +96,7 @@ export const AccessibilityProvider = forwardRef<HTMLDivElement, { children: Reac
       };
 
       // Set initial values from system preferences if no stored settings
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = armazenamentoSeguro.getItem(STORAGE_KEY);
       if (!stored) {
         setSettings((prev) => ({
           ...prev,
@@ -178,8 +179,8 @@ export const AccessibilityProvider = forwardRef<HTMLDivElement, { children: Reac
     }, []);
 
     const resetSettings = useCallback(() => {
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem(MANUAL_KEY);
+      armazenamentoSeguro.removeItem(STORAGE_KEY);
+      armazenamentoSeguro.removeItem(MANUAL_KEY);
       // Volta a seguir o sistema apos o restaurar.
       const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const maisContraste = window.matchMedia("(prefers-contrast: more)").matches;
