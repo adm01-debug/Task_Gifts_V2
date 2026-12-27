@@ -1,3 +1,5 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { invokeEdgeSafe } from "@/lib/requestId";
@@ -58,7 +60,7 @@ interface HourlyBySubscription {
 const HEALTH_THRESHOLD = 90;
 const HEALTH_MIN_SAMPLE = 5;
 
-export default function WebhooksAdmin() {
+function WebhooksAdmin() {
   const [pingingId, setPingingId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editOpen, setEditOpen] = useState(false);
@@ -237,6 +239,7 @@ export default function WebhooksAdmin() {
             {hourlyLoading ? (
               <Skeleton className="h-full w-full" />
             ) : (
+              <>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart accessibilityLayer data={hourly || []}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border/40" />
@@ -248,6 +251,8 @@ export default function WebhooksAdmin() {
                   <Bar dataKey="failed" name="Falhas" stackId="a" fill="hsl(var(--destructive))" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
+              <DadosDoGrafico titulo="Volume de entregas por hora" dados={hourly} rotulo="bucket" series={[{ chave: "successful", nome: "Sucesso" }, { chave: "failed", nome: "Falhas" }]} />
+              </>
             )}
           </CardContent>
         </Card>
@@ -257,6 +262,7 @@ export default function WebhooksAdmin() {
             {hourlyLoading ? (
               <Skeleton className="h-full w-full" />
             ) : (
+              <>
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart accessibilityLayer data={hourly || []}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border/40" />
@@ -268,6 +274,8 @@ export default function WebhooksAdmin() {
                   <Line type="monotone" dataKey="p95_duration_ms" name="P95" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
+              <DadosDoGrafico titulo="Latência por hora (ms)" dados={hourly} rotulo="bucket" series={[{ chave: "avg_duration_ms", nome: "Média" }, { chave: "p95_duration_ms", nome: "P95" }]} />
+              </>
             )}
           </CardContent>
         </Card>
@@ -426,3 +434,5 @@ export default function WebhooksAdmin() {
     </PageContainer>
   );
 }
+
+export default comRegiaoPrincipal(WebhooksAdmin);

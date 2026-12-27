@@ -188,7 +188,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                     <Plus className="h-3 w-3 mr-1" /> Adicionar resultado
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="bg-card border-border/60 rounded-2xl">
+                <DialogContent aria-describedby={undefined} className="bg-card border-border/60 rounded-2xl">
                   <DialogHeader>
                     <DialogTitle className="text-lg font-semibold text-foreground">Novo resultado</DialogTitle>
                   </DialogHeader>

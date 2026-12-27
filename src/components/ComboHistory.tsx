@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useComboHistory } from "@/hooks/useCombo";
 import { COMBO_TIERS } from "@/services/comboService";
@@ -200,6 +201,7 @@ export function ComboHistory() {
               </AreaChart>
             </ResponsiveContainer>
           </ChartContainer>
+          <DadosDoGrafico titulo="Histórico de combos" dados={chartData} rotulo="displayDate" series={[{ chave: "multiplier", nome: "Multiplicador" }, { chave: "actions", nome: "Ações" }, { chave: "bonusXp", nome: "XP bônus" }]} />
 
           {/* Tier Legend */}
           <div className="flex flex-wrap gap-2 justify-center pt-2 border-t border-border/50">

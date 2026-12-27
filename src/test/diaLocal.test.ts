@@ -34,7 +34,12 @@ describe("dia local em America/Sao_Paulo", () => {
 describe("tempoAteViradaDoDia", () => {
   it("conta as horas que faltam para a virada em Sao Paulo, nao no fuso da maquina", () => {
     // 2026-12-02T20:00:00Z = 17:00 em Sao Paulo -> faltam 7h
-    expect(tempoAteViradaDoDia(new Date("2026-12-02T20:00:00Z"))).toBe("7H");
+    expect(tempoAteViradaDoDia(new Date("2026-12-02T20:00:00Z"))).toBe("7H 00M");
+  });
+
+  it("acima de 1h o valor diminui a cada minuto", () => {
+    expect(tempoAteViradaDoDia(new Date("2026-12-02T20:01:00Z"))).toBe("6H 59M");
+    expect(tempoAteViradaDoDia(new Date("2026-12-02T20:02:00Z"))).toBe("6H 58M");
   });
 
   it("mostra minutos na ultima hora do dia", () => {

@@ -76,8 +76,8 @@ export function isFunctionDeployed(fnName: string): boolean {
 // ── Layer 2: session cache ───────────────────────────────────────────────────
 
 function loadCache(): AvailabilityMap {
-  if (typeof sessionStorage === "undefined") return {};
   try {
+    if (typeof sessionStorage === "undefined") return {};
     const raw = sessionStorage.getItem(SESSION_KEY);
     return raw ? (JSON.parse(raw) as AvailabilityMap) : {};
   } catch {
@@ -86,8 +86,8 @@ function loadCache(): AvailabilityMap {
 }
 
 function persist(map: AvailabilityMap): void {
-  if (typeof sessionStorage === "undefined") return;
   try {
+    if (typeof sessionStorage === "undefined") return;
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(map));
   } catch {
     /* storage may be full or disabled */
@@ -138,6 +138,10 @@ export function setEdgeSkillsDisabled(disabled: boolean): void {
 }
 
 export function clearEdgeAvailabilityCache(): void {
-  if (typeof sessionStorage === "undefined") return;
-  sessionStorage.removeItem(SESSION_KEY);
+  try {
+    if (typeof sessionStorage === "undefined") return;
+    sessionStorage.removeItem(SESSION_KEY);
+  } catch {
+    /* storage may be disabled by the browser */
+  }
 }

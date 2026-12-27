@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 /** Estética de pódio para as três primeiras equipes. */
 const PODIUM = [
@@ -60,7 +61,7 @@ function initials(name: string | null | undefined): string {
  * Ranking coletivo com projeção de rateio e desempenho individual consolidado
  * a partir dos lotes de resultados já aplicados na campanha.
  */
-export default function CampaignTeamRanking() {
+function CampaignTeamRanking() {
   const { id } = useParams<{ id: string }>();
   const { campaign, participants, isLoading } = useSalesCampaign(id);
   const { teams, members, isLoading: isLoadingTeams } = useCampaignTeams(id);
@@ -389,3 +390,5 @@ export default function CampaignTeamRanking() {
     </PageContainer>
   );
 }
+
+export default comRegiaoPrincipal(CampaignTeamRanking);

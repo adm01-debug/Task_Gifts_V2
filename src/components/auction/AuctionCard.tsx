@@ -3,6 +3,7 @@ import { Coins, Gavel, Trophy, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { AuctionCountdown } from "./AuctionCountdown";
 import type { Auction, AuctionBid } from "@/services/auctionService";
 
@@ -21,6 +22,7 @@ const STATUS_LABEL: Record<Auction["status"], string> = {
 };
 
 export function AuctionCard({ auction, myBid, isWinner, onBid }: AuctionCardProps) {
+  const { isOffline } = useOnlineStatus();
   const isOpen = auction.status === "active" && new Date(auction.ends_at).getTime() > Date.now();
   const minNextBid = Math.max(
     auction.starting_bid,
@@ -76,11 +78,17 @@ export function AuctionCard({ auction, myBid, isWinner, onBid }: AuctionCardProp
           <div className="mt-auto pt-2">
             <Button
               className="w-full"
-              disabled={!isOpen}
+              disabled={!isOpen || isOffline}
               onClick={() => onBid(auction, minNextBid)}
             >
               <Gavel className="mr-2 h-4 w-4" aria-hidden />
-              {!isOpen ? "Leilão encerrado" : myBid ? "Aumentar lance" : "Dar lance às cegas"}
+              {!isOpen
+                ? "Leilão encerrado"
+                : isOffline
+                  ? "Sem conexão"
+                  : myBid
+                    ? "Aumentar lance"
+                    : "Dar lance às cegas"}
             </Button>
           </div>
         </CardContent>

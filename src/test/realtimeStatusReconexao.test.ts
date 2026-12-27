@@ -38,6 +38,17 @@ describe("tratarStatusRealtime (etapa 37)", () => {
     expect(revalidar).toHaveBeenCalledTimes(1);
   });
 
+  it("revalida de novo quando o canal volta, pelo que mudou durante a queda", () => {
+    const revalidar = vi.fn();
+    const cb = tratarStatusRealtime("leagues", revalidar);
+
+    cb("CHANNEL_ERROR");
+    cb("SUBSCRIBED");
+    cb("SUBSCRIBED");
+
+    expect(revalidar).toHaveBeenCalledTimes(2);
+  });
+
   it("nao revalida em canal saudavel", () => {
     const revalidar = vi.fn();
     const cb = tratarStatusRealtime("leagues", revalidar);

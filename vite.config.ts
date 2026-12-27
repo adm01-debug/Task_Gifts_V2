@@ -91,11 +91,6 @@ export default defineConfig((): UserConfig => ({
         categories: ["productivity", "education", "business"],
         icons: [
           {
-            src: "/favicon.ico",
-            sizes: "256x256",
-            type: "image/x-icon",
-          },
-          {
             src: "/pwa-192x192.png",
             sizes: "192x192",
             type: "image/png",

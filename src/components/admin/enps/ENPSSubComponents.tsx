@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useState } from "react";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { format, differenceInDays, addDays } from "date-fns";
@@ -304,6 +305,7 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
                 Sem respostas para distribuir
               </p>
             ) : (
+              <>
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart accessibilityLayer>
                   <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} dataKey="value"
@@ -315,6 +317,8 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
                   <Tooltip />
                 </PieChart>
               </ResponsiveContainer>
+              <DadosDoGrafico titulo="Distribuição de respostas" dados={pieData} rotulo="name" series={[{ chave: "value", nome: "Respostas" }]} />
+              </>
             )}
           </div>
           <div className="flex-1 space-y-4">

@@ -119,7 +119,7 @@ export function GoalsWidget() {
               Nova meta
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent aria-describedby={undefined}>
             <DialogHeader>
               <DialogTitle>Criar nova meta</DialogTitle>
             </DialogHeader>

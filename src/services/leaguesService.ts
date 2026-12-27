@@ -213,6 +213,34 @@ export const leaguesService = {
     return (data ?? []) as unknown as UserLeague[];
   },
 
+  /**
+   * Posição e total reais na liga, sobre todos os membros e não só os 50 do
+   * placar. "À frente" usa a mesma ordem de `fechar_ciclo_ligas`.
+   */
+  async getColocacao(meu: UserLeague): Promise<{ posicao: number; total: number }> {
+    const contar = () =>
+      supabase
+        .from("user_leagues")
+        .select("user_id", { count: "exact", head: true })
+        .eq("league_id", meu.league_id);
+
+    const xp = meu.weekly_xp;
+    // Aspas: o timestamp tem `:` e `.`, reservados na sintaxe do `or`.
+    const criado = `"${meu.created_at}"`;
+    const [total, aFrente] = await Promise.all([
+      contar(),
+      contar().or(
+        `weekly_xp.gt.${xp},` +
+          `and(weekly_xp.eq.${xp},created_at.lt.${criado}),` +
+          `and(weekly_xp.eq.${xp},created_at.eq.${criado},user_id.lt.${meu.user_id})`,
+      ),
+    ]);
+
+    if (total.error) throw total.error;
+    if (aFrente.error) throw aFrente.error;
+    return { posicao: (aFrente.count ?? 0) + 1, total: total.count ?? 0 };
+  },
+
   async getMyLeagueHistory(limit = 10): Promise<LeagueHistory[]> {
     const user = await usuarioDaSessao();
     if (!user) return [];

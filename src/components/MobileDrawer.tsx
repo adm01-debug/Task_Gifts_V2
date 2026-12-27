@@ -118,7 +118,7 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
   return (
     <>
     <Drawer open={open} onOpenChange={(isOpen) => !isOpen && historicoDaGaveta.fechar()}>
-      <DrawerContent className="max-h-[85vh]">
+      <DrawerContent aria-describedby={undefined} className="max-h-[85vh]">
         <DrawerHeader className="border-b border-border pb-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">

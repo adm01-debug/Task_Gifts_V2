@@ -16,6 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useDepartmentMissions, useClaimMissionReward } from "@/hooks/useMissions";
 import { useDepartments } from "@/hooks/useDepartments";
 import type { MissionWithProgress } from "@/services/missionsService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const _frequencyConfig = {
   daily: { label: "Dia", icon: Clock, color: "text-blue-500", bgColor: "bg-blue-500/10" },
@@ -234,16 +235,12 @@ function DepartmentMissions() {
             </AnimatePresence>
             
             {filteredMissions.length === 0 && (
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="flex flex-col items-center justify-center py-12 text-center space-y-3"
-              >
-                <div className="w-16 h-16 rounded-full bg-muted/10 flex items-center justify-center border border-dashed border-muted/30">
-                  <Target className="w-8 h-8 text-muted-foreground" />
-                </div>
-                <p className="text-sm font-medium text-muted-foreground">Nenhuma missão ativa agora</p>
-              </motion.div>
+              <EmptyState
+                icon={Target}
+                title="Nenhuma missão ativa agora"
+                description="As missões do departamento aparecem aqui quando forem publicadas. Enquanto isso, veja as suas."
+                action={{ label: "Ver minhas missões", to: "/minhas-missoes" }}
+              />
             )}
           </div>
         </Tabs>

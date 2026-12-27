@@ -57,6 +57,7 @@ export function MobileHeader({
       <header data-fixo className={cn(
         // fixed: o cabecalho de pagina do PageShell nao e mais sticky no celular, entao a barra precisa cobrir a rolagem.
           "fixed inset-x-0 top-0 z-40 w-full",
+        "safe-area-top",
         "bg-background/80 backdrop-blur-xl",
         "border-b border-border/30",
         "shadow-sm",
@@ -133,6 +134,14 @@ export function MobileHeader({
           </div>
         </div>
       </header>
+      {/* A barra e fixed: este espacador devolve a altura dela (mais o safe-area)
+          para o topo da pagina nao ficar coberto. Em tela baixa o header vira
+          static (index.css) e o espacador sobraria. */}
+      <div
+        aria-hidden="true"
+        data-espacador-do-cabecalho
+        className="h-[calc(3.5rem+env(safe-area-inset-top))] [@media(max-height:500px)]:hidden"
+      />
 
       <MobileDrawer open={drawerOpen} onClose={closeDrawer} />
     </>

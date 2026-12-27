@@ -93,7 +93,7 @@ const Profile = () => {
   // `/profile?user=<id>` e o perfil de outra pessoa, aberto pela busca global.
   const [searchParams] = useSearchParams();
   const perfilVisitado = searchParams.get("user");
-  const { data: perfilAtual, isLoading: loadingProfile, isError: erroPerfil, refetch: recarregarPerfil } = useCurrentProfile();
+  const { data: perfilAtual, isLoading: loadingProfile, refetch: recarregarPerfil } = useCurrentProfile();
   const { mutateAsync: atualizarPerfil } = useUpdateProfile();
   const profile = (perfilAtual as ProfileData | undefined) ?? null;
   const [avatarOpen, setAvatarOpen] = useState(false);
@@ -172,7 +172,9 @@ const Profile = () => {
   // Etapa 85: quando a consulta falha nao ha como dizer "0 XP / 0 coins" — isso
   // lia como perda de progresso. Sem perfil carregado, a tela mostra o erro com
   // botao de tentar de novo em vez de zeros fabricados.
-  if (erroPerfil && !profile) {
+  // `getById` engole o erro e devolve null, então `isError` nunca ligava: a
+  // guarda é a ausência do perfil. O perfil de outra pessoa não depende dela.
+  if (!profile && !perfilVisitado) {
     return (
       <PageShell title="Perfil" hideHeader={isMobile}>
         <div className="container max-w-4xl mx-auto px-4 md:px-6 py-4 md:py-8">

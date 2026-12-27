@@ -74,7 +74,12 @@ export function useCompetencyAlerts() {
     if (!user?.id) return;
 
     const sessionKey = `competency_analysis_${user.id}`;
-    const lastAnalysis = sessionStorage.getItem(sessionKey);
+    let lastAnalysis: string | null = null;
+    try {
+      lastAnalysis = sessionStorage.getItem(sessionKey);
+    } catch {
+      // storage bloqueado: sem marca de sessao, analisa mesmo assim
+    }
     const now = Date.now();
 
     // Only trigger once per session (or after 4 hours)
@@ -82,7 +87,11 @@ export function useCompetencyAlerts() {
       // Delay to not block initial load
       const timeout = setTimeout(() => {
         triggerAnalysis.mutate(user.id);
-        sessionStorage.setItem(sessionKey, now.toString());
+        try {
+          sessionStorage.setItem(sessionKey, now.toString());
+        } catch {
+          // nada a guardar
+        }
       }, 5000);
 
       return () => clearTimeout(timeout);

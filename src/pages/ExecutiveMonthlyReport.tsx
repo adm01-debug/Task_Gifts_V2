@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -50,7 +51,7 @@ const fmtMin = (n: number | null) => (n == null ? "—" : n < 60 ? `${n.toFixed(
 // CSV-safe: wrap in quotes and escape embedded quotes/newlines per RFC 4180.
 const csvEscape = (s: string) => `"${s.replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
 
-export default function ExecutiveMonthlyReport() {
+function ExecutiveMonthlyReport() {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -758,3 +759,5 @@ function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsB
     />
   );
 }
+
+export default comRegiaoPrincipal(ExecutiveMonthlyReport);

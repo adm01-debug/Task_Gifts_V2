@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, TrendingDown, Minus, Zap, Target, Award, Flame, Users } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -175,6 +176,7 @@ function ComparisonBarChart({ data }: { data: ChartDataItem[] }) {
           </Bar>
         </BarChart>
       </ResponsiveContainer>
+      <DadosDoGrafico titulo="Comparativo semanal" dados={data} rotulo="name" series={[{ chave: "atual", nome: "Esta semana" }, { chave: "anterior", nome: "Semana anterior" }]} />
     </div>
   );
 }

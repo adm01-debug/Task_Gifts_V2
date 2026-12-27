@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { usePlaceBid } from "@/hooks/useAuctions";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import type { Auction, PlaceBidResult } from "@/services/auctionService";
 
 interface BidDialogProps {
@@ -42,6 +43,7 @@ function describeFailure(result: PlaceBidResult): string {
 
 export function BidDialog({ auction, minNextBid, open, onOpenChange }: BidDialogProps) {
   const placeBid = usePlaceBid();
+  const { isOffline } = useOnlineStatus();
   const [amount, setAmount] = useState<string>("");
   // Chave estável por abertura do diálogo: retentativas não retêm moedas duas vezes.
   const [dedupeKey, setDedupeKey] = useState<string>(() => crypto.randomUUID());
@@ -117,11 +119,11 @@ export function BidDialog({ auction, minNextBid, open, onOpenChange }: BidDialog
           </Button>
           <Button
             onClick={handleSubmit}
-            disabled={!valid || placeBid.isPending}
+            disabled={isOffline || !valid || placeBid.isPending}
             className="min-h-[44px]"
           >
             <Coins className="mr-2 h-4 w-4" aria-hidden />
-            {placeBid.isPending ? "Enviando…" : "Confirmar lance"}
+            {isOffline ? "Sem conexão" : placeBid.isPending ? "Enviando…" : "Confirmar lance"}
           </Button>
         </DialogFooter>
       </DialogContent>

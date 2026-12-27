@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { AnimatePresence } from "framer-motion";
 import { Users, Target, Award, AlertTriangle, BarChart3, BookOpen, Flame, Filter, Brain, Crown, TrendingUp, KeyRound, ClipboardList } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { useUrlState } from "@/hooks/useUrlState";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -39,6 +40,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { useGiveKudos, useKudosBadges } from "@/hooks/useKudos";
 import { toast } from "sonner";
 
+const ABAS_GESTOR = [
+  "copilot", "consolidated", "team", "churn", "competencies",
+  "certifications", "hipotentials", "succession", "quests", "password-reset",
+];
+
 export default function ManagerDashboard() {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -51,6 +57,8 @@ export default function ManagerDashboard() {
   // destaque ficaria escondido atras do painel de IA.
   const [searchParams] = useSearchParams();
   const abrirNaAbaDeQuests = searchParams.has("quest");
+  // Etapa 18: a aba vive na URL, para F5 e Voltar devolverem a mesma visao.
+  const [aba, setAba] = useUrlState("tab", abrirNaAbaDeQuests ? "quests" : "copilot", ABAS_GESTOR);
 
   const { data: activeQuests = [] } = useQuests("active");
   const __isScrolled = useScrollHeader(10);
@@ -233,7 +241,7 @@ export default function ManagerDashboard() {
             <StatCard icon={Flame} label="Streak médio" value={`${avgStreak} dias`} color="#f59e0b" delay={0.2} />
             <StatCard icon={AlertTriangle} label="Precisam atenção" value={atRiskCount.toString()} change={atRiskCount > 0 ? "Agir" : "OK"} changeType={atRiskCount > 0 ? "negative" : "neutral"} color="#ef4444" delay={0.3} />
           </div>
-          <Tabs defaultValue={abrirNaAbaDeQuests ? "quests" : "copilot"} className="space-y-6">
+          <Tabs value={aba} onValueChange={setAba} className="space-y-6">
             <TabsList className="bg-muted/50">
               <TabsTrigger value="copilot" className="gap-2"><Brain className="h-4 w-4" />IA copilot</TabsTrigger>
               <TabsTrigger value="consolidated" className="gap-2"><BarChart3 className="h-4 w-4" />Consolidado</TabsTrigger>
@@ -266,13 +274,13 @@ export default function ManagerDashboard() {
                         <DialogTrigger asChild>
                           <Button variant="outline" className="w-full justify-start gap-2" size="sm"><Award className="w-4 h-4" />Enviar reconhecimento</Button>
                         </DialogTrigger>
-                        <DialogContent>
+                        <DialogContent aria-describedby={undefined}>
                           <DialogHeader>
                             <DialogTitle>Enviar reconhecimento</DialogTitle>
                           </DialogHeader>
                           <div className="space-y-4">
-                            <div className="grid grid-cols-4 gap-2">
-                              {kudosBadges.slice(0, 4).map(badge => (
+                            <div className="grid grid-cols-4 gap-2 max-h-44 overflow-y-auto">
+                              {kudosBadges.map(badge => (
                                 <button key={badge.id} type="button" onClick={() => setKudosBadge(badge.id)} aria-label={`Selo ${badge.name}`} aria-pressed={kudosBadge === badge.id} className={cn("p-2 rounded border text-center", kudosBadge === badge.id ? "bg-primary/10 border-primary" : "border-border")}>
                                   <span className="text-xl">{badge.icon}</span>
                                 </button>

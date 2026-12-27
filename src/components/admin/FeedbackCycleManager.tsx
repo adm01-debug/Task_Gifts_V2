@@ -150,7 +150,7 @@ export function FeedbackCycleManager() {
                 Novo ciclo
               </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent aria-describedby={undefined}>
               <DialogHeader>
                 <DialogTitle>{editingId ? "Editar Ciclo de Feedback" : "Novo ciclo de Feedback"}</DialogTitle>
               </DialogHeader>

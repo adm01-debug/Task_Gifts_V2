@@ -115,6 +115,28 @@ export const kudosService = {
     })) as unknown as KudosWithDetails[];
   },
 
+  /**
+   * Destinatário e selo de todos os kudos públicos desde `desde`, para contar o
+   * ranking. Paginado: um teto fixo contava só os mais recentes do mês.
+   */
+  async getKudosDesde(desde: string): Promise<Pick<Kudos, "to_user_id" | "badge_id">[]> {
+    const PAGINA = 1000;
+    const linhas: Pick<Kudos, "to_user_id" | "badge_id">[] = [];
+    for (let inicio = 0; ; inicio += PAGINA) {
+      const { data, error } = await supabase
+        .from("kudos")
+        .select("to_user_id, badge_id")
+        .eq("is_public", true)
+        .gte("created_at", desde)
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: true })
+        .range(inicio, inicio + PAGINA - 1);
+      if (error) throw error;
+      linhas.push(...((data ?? []) as Pick<Kudos, "to_user_id" | "badge_id">[]));
+      if ((data?.length ?? 0) < PAGINA) return linhas;
+    }
+  },
+
   async getKudosReceived(userId: string): Promise<KudosWithDetails[]> {
     const { data, error } = await supabase
       .from("kudos")

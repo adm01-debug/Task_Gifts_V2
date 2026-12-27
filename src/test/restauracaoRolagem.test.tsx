@@ -157,4 +157,61 @@ describe("restauracao de rolagem", () => {
     // Abriu como tela nova (PUSH sem posicao salva): topo, nao a visita anterior.
     expect(scrollTo).toHaveBeenCalledWith(0, 0);
   });
+
+  // Plano de navegacao 37/24/68: trocar ?tab, filtro ou abrir modal na mesma
+  // tela nao pode jogar a pagina para o topo.
+  it.each([
+    ["push de query", "/?item=1", { replace: false }],
+    ["replace de query", "/?tab=historico", { replace: true }],
+    ["push so de state (modal no historico)", "/", { state: { tgModal: "busca" } }],
+  ])("mantem a rolagem na mesma tela: %s", async (_caso, destino, opcoes) => {
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <Rotas />
+      </MemoryRouter>,
+    );
+    Object.defineProperty(window, "scrollY", { value: 640, writable: true, configurable: true });
+    scrollTo.mockClear();
+
+    await act(async () => {
+      navegar(destino, opcoes);
+    });
+    await proximoFrame();
+
+    expect(scrollTo).not.toHaveBeenCalled();
+    const chave = screen.getByTestId("loja").getAttribute("data-chave") as string;
+    expect(globalComMap.__posicoesRolagem?.get(chave)?.window).toBe(640);
+  });
+
+  it("perfil de outra pessoa (?user=) abre no topo", async () => {
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <Rotas />
+      </MemoryRouter>,
+    );
+    scrollTo.mockClear();
+
+    await act(async () => {
+      navegar("/?user=colega");
+    });
+    await proximoFrame();
+
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
+
+  it("pagina nova de uma lista (?page=) continua abrindo no topo", async () => {
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <Rotas />
+      </MemoryRouter>,
+    );
+    scrollTo.mockClear();
+
+    await act(async () => {
+      navegar("/?page=2", { replace: true });
+    });
+    await proximoFrame();
+
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
 });

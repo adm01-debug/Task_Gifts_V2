@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, PieChart, Pie, Cell } from "recharts";
 import { useMemo } from "react";
@@ -108,6 +109,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
               <Area type="monotone" dataKey="error" stackId="1" stroke={CHART_COLORS[5]} fill={CHART_COLORS[5]} fillOpacity={0.5} name="Erro" />
             </AreaChart>
           </ResponsiveContainer>
+          <DadosDoGrafico titulo="Volume de consultas por severidade" dados={timeline} rotulo="time" series={[{ chave: "normal", nome: "Normal" }, { chave: "slow", nome: "Lenta" }, { chave: "very_slow", nome: "Muito lenta" }, { chave: "error", nome: "Erro" }]} />
         </CardContent>
       </Card>
 
@@ -127,6 +129,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
               <Bar dataKey="maxMs" fill="hsl(var(--destructive))" radius={[0, 4, 4, 0]} name="Máxima (ms)" fillOpacity={0.5} />
             </BarChart>
           </ResponsiveContainer>
+          <DadosDoGrafico titulo="Duração média e máxima por tabela (ms)" dados={durationByTable} rotulo="name" series={[{ chave: "avgMs", nome: "Média (ms)" }, { chave: "maxMs", nome: "Máxima (ms)" }]} />
         </CardContent>
       </Card>
 
@@ -146,6 +149,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
               <Tooltip />
             </PieChart>
           </ResponsiveContainer>
+          <DadosDoGrafico titulo="Distribuição por gravidade" dados={severityDistribution} rotulo="name" series={[{ chave: "value", nome: "Consultas" }]} />
         </CardContent>
       </Card>
     </div>

@@ -138,7 +138,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="md" bodyClassName="p-0">
+      <DialogContent aria-describedby={undefined} size="md" bodyClassName="p-0">
         <AnimatePresence mode="wait">
           {currentView === "tutorial" ? (
             <motion.div

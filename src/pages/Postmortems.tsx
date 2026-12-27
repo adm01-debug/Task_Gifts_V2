@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect, useRef } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -237,7 +238,7 @@ function loadFilters(): PersistedFilters {
   }
 }
 
-export default function Postmortems() {
+function Postmortems() {
   const qc = useQueryClient();
   const [search, setSearch] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
@@ -1062,3 +1063,5 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
     </Card>
   );
 }
+
+export default comRegiaoPrincipal(Postmortems);
