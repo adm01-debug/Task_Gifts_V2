@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3de663f52bf020a98dc559d5b9e3daf15c422346",
+  "commit": "3526b9853a21e817229e8f3f0c51618ea638573e",
   "branch": "main",
-  "data_commit": "2026-12-27T10:07:54-03:00",
+  "data_commit": "2026-12-27T10:23:36-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3526b98",
+    "data": "2026-12-27",
+    "assunto": "test(loja): saldo do cenario cobre a compra a preco cheio (#1163)"
+   },
    {
     "sha": "3de663f",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "75626ae",
     "data": "2026-12-26",
     "assunto": "fix(alertas): célula do mapa de calor cabe o número e a legenda mostra as cores reais (#1138)"
-   },
-   {
-    "sha": "752eb9f",
-    "data": "2026-12-26",
-    "assunto": "fix(tabuleiro): rótulo da casa para de espremer o campo e o id para de repetir (#1137)"
    }
   ],
-  "arquivos_mudados_7d": 632,
+  "arquivos_mudados_7d": 633,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 117
+    "mudancas": 116
    },
    {
     "pasta": "supabase/functions/_shared",

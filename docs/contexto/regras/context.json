@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3de663f52bf020a98dc559d5b9e3daf15c422346",
+  "sha": "3526b9853a21e817229e8f3f0c51618ea638573e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-27 13:17 UTC",
+  "generated_at": "2026-12-27 14:17 UTC",
   "files_total": 2565,
   "code_files": 2405,
   "code_lines": 398249
@@ -218748,10 +218748,19 @@
   }
  },
  "git": {
-  "sha": "3de663f52bf020a98dc559d5b9e3daf15c422346",
+  "sha": "3526b9853a21e817229e8f3f0c51618ea638573e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3526b98",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "test(loja): saldo do cenario cobre a compra a preco cheio (#1163)",
+    "files": [
+     "scripts/db-tests/compra-da-loja.sql"
+    ]
+   },
    {
     "sha": "3de663f",
     "date": "2026-12-27",
@@ -219092,25 +219101,6 @@
      "src/pages/MemoryGamePage.tsx",
      "src/test/palavrasLongasQuebramLinha.test.ts"
     ]
-   },
-   {
-    "sha": "22331b2",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "chore(fundação): uma escala de animação e fim das classes CSS sem uso (#1132)",
-    "files": [
-     "src/components/ui/input-otp.tsx",
-     "src/components/ui/micro-quest-card.tsx",
-     "src/index.css",
-     "src/stories/animations/CSSAnimations.stories.tsx",
-     "src/stories/gamification/XPRewards.stories.tsx",
-     "src/stories/overlays/Modals.stories.tsx",
-     "src/test/animacoesDoTema.test.ts",
-     "src/test/classesDoCssUsadas.test.ts",
-     "src/test/contrasteContornoCampo.test.ts",
-     "src/test/sombrasDoTema.test.ts",
-     "tailwind.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -219121,10 +219111,6 @@
    [
     "src/pages/Leagues.tsx",
     3
-   ],
-   [
-    "src/components/ui/micro-quest-card.tsx",
-    2
    ],
    [
     "src/components/ui/skeleton.tsx",
@@ -219149,6 +219135,10 @@
    [
     "src/pages/BossBattlePage.tsx",
     2
+   ],
+   [
+    "scripts/db-tests/compra-da-loja.sql",
+    1
    ],
    [
     "src/components/admin/MensagensColaboradores.tsx",

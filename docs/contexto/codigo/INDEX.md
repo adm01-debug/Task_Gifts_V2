@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3de663f52bf020a98dc559d5b9e3daf15c422346` (2026-12-27T10:07:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3526b9853a21e817229e8f3f0c51618ea638573e` (2026-12-27T10:23:36-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16605 nós · 42602 arestas · 1208 comunidades · grafo do commit `3de663f5`
+- 16605 nós · 42602 arestas · 1208 comunidades · grafo do commit `3526b985`
 - comunidades maiores: card.tsx (359), button.tsx (298), vitest (280), lucide-react (266), react (235), cn (213), AdminPanel.tsx (161), @testing-library/react (148), react-router-dom (120), contracts/index.ts (110), App.tsx (109), Mentoria.tsx (109)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `3526b98` test(loja): saldo do cenario cobre a compra a preco cheio (#1163)
 - 2026-12-27 `3de663f` fix(ui): erros com saída, confirmação na limpeza e botões com estado de carregando (#1162)
 - 2026-12-27 `7eb77b3` feat(opinioes): liga as etiquetas de manifestação e dá saída ao erro das ligas (#1161)
 - 2026-12-26 `cb5e429` chore(ci): para de publicar prévia da Vercel em ramo de agente (#1160)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `fc2f813` fix(brilhos): troca --primary-rgb inexistente pelo token --shadow-glow-primary (#1154)
 - 2026-12-26 `b07ad66` fix(conquistas): abas nao se sobrepoem e raridade usa as cores do tema (#1153)
 - 2026-12-26 `75d4e43` fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1152)
-- 2026-12-26 `91143cb` fix(bi): nome do departamento aparece inteiro no grafico e na exportacao (#1151)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(loja): saldo do cenario cobre a compra a preco cheio (#1163)",
    "fix(ui): erros com saída, confirmação na limpeza e botões com estado de carregando (#1162)",
    "feat(opinioes): liga as etiquetas de manifestação e dá saída ao erro das ligas (#1161)",
    "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1160)",
-   "docs(ux): registra o estado de execucao das 200 etapas do plano de navegacao (#1159)",
-   "feat(gamificacao): metas da semana com progresso calculado no servidor (#1157)"
+   "docs(ux): registra o estado de execucao das 200 etapas do plano de navegacao (#1159)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
