@@ -194,6 +194,20 @@ export default function Runbook() {
             <BookOpen className="w-10 h-10 mx-auto text-muted-foreground" />
             <div className="text-lg font-semibold">Runbook não encontrado</div>
             <div className="text-sm text-muted-foreground">Tipo <code>{type}</code> não possui playbook cadastrado ainda.</div>
+            <div className="flex flex-wrap justify-center gap-2 pt-2">
+              <Link
+                to="/admin/security-runbook"
+                className="rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+              >
+                Ver os runbooks disponíveis
+              </Link>
+              <Link
+                to="/admin?tab=overview"
+                className="rounded-md px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Voltar ao painel
+              </Link>
+            </div>
           </CardContent>
         </Card>
       </div>
