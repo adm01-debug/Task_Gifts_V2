@@ -116,6 +116,17 @@ function podeRolar(alvoWindow: number, alvoContainer: number): boolean {
   return true;
 }
 
+type Tela = { pathname: string; search: string; state: unknown };
+
+/** Mesmo pathname, mas query (fora `page`) ou state diferentes: e a mesma tela. */
+function mudouSoNaMesmaTela(antes: Tela, depois: Tela): boolean {
+  if (antes.pathname !== depois.pathname) return false;
+  // Link para a propria URL (nada mudou) segue levando ao topo.
+  if (antes.search === depois.search && antes.state === depois.state) return false;
+  const pagina = (search: string) => new URLSearchParams(search).get("page");
+  return pagina(antes.search) === pagina(depois.search);
+}
+
 /**
  * useScrollRestoration - Restaura a rolagem so ao Voltar (POP) e a mantem
  * entre visitas.
@@ -124,6 +135,9 @@ function podeRolar(alvoWindow: number, alvoContainer: number): boolean {
  *   entrada do historico tem a sua posicao.
  * - Restaura somente quando a navegacao e POP (Voltar/Avancar do navegador ou
  *   do app). Em PUSH/REPLACE abre no topo, para uma tela nova nao "nascer rolada".
+ * - PUSH/REPLACE que so troca query ou state na MESMA tela (aba, filtro, modal
+ *   com entrada no historico) nao mexe na rolagem. `?page=` e a excecao:
+ *   pagina nova de uma lista comeca no topo.
  * - Espera ate ~1s o conteudo assincrono crescer o suficiente antes de rolar.
  */
 export function useScrollRestoration() {
@@ -164,8 +178,20 @@ export function useScrollRestoration() {
 
   // Nova entrada (PUSH/REPLACE) abre no topo; Voltar/Avancar restaura.
   // A rota nova pode ter sido guardada antes: sem apagar, ela voltaria rolada.
+  const telaAnterior = useRef<{ pathname: string; search: string; state: unknown } | null>(null);
   useEffect(() => {
+    const anterior = telaAnterior.current;
+    telaAnterior.current = { pathname: location.pathname, search: location.search, state: location.state };
+
     if (tipoNavegacao !== "POP") {
+      if (anterior && mudouSoNaMesmaTela(anterior, telaAnterior.current)) {
+        // A entrada nova herda a posicao atual, para o Voltar/Avancar acha-la.
+        posicoesRolagem.set(location.key, {
+          window: window.scrollY,
+          container: containerRolavel()?.scrollTop ?? 0,
+        });
+        return;
+      }
       posicoesRolagem.set(location.key, { window: 0, container: 0 });
       window.scrollTo(0, 0);
       const containerNoTopo = containerRolavel();
@@ -202,5 +228,5 @@ export function useScrollRestoration() {
       cancelado = true;
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [location.key, tipoNavegacao]);
+  }, [location.key, location.pathname, location.search, location.state, tipoNavegacao]);
 }
