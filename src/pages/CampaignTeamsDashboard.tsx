@@ -36,6 +36,7 @@ import { PERIOD_OPTIONS } from "@/lib/campaignTeamMetrics";
 import { StatCard } from "@/components/ui/stat-card";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 // Selo do pódio: antes o 1o lugar usava text-warning-strong sobre gradiente de
 // ouro e o 2o usava slate-200/400 (fora da paleta, ilegivel no tema escuro).
@@ -68,7 +69,7 @@ function MetricCard({ label, value, hint, icon }: MetricCardProps) {
  * Dashboard consolidado de ranking por equipe: contribuição, atingimento e
  * pagamentos já realizados, com filtros por campanha e por período.
  */
-export default function CampaignTeamsDashboard() {
+function CampaignTeamsDashboard() {
   const {
     campaignId,
     setCampaignId,
@@ -162,7 +163,7 @@ export default function CampaignTeamsDashboard() {
             />
             <MetricCard
               label="Atingimento médio"
-              value={`${summary.averageProgress.toFixed(1)}%`}
+              value={`${summary.averageProgress.toFixed(1).replace(".", ",")}%`}
               hint={`${summary.goalsReached} de ${summary.teams} equipe(s) bateram a meta`}
               icon={<BarChart3 className="h-4 w-4" />}
             />
@@ -183,7 +184,7 @@ export default function CampaignTeamsDashboard() {
           <Card className="mb-6 p-4">
             <div className="mb-2 flex items-center justify-between text-sm">
               <span className="font-medium">Atingimento consolidado do recorte</span>
-              <span className="text-muted-foreground">{globalPercent.toFixed(1)}%</span>
+              <span className="text-muted-foreground">{globalPercent.toFixed(1).replace(".", ",")}%</span>
             </div>
             <Progress
             aria-label="Progresso: Atingimento consolidado do recorte" value={globalPercent} className="h-2" />
@@ -270,7 +271,7 @@ export default function CampaignTeamsDashboard() {
                           <Progress
             aria-label="Progresso da equipe na campanha" value={row.progressPercent} className="h-2" />
                           <div className="mt-1 text-right text-xs text-muted-foreground">
-                            {row.progressPercent.toFixed(1)}%
+                            {row.progressPercent.toFixed(1).replace(".", ",")}%
                           </div>
                         </TableCell>
                         <TableCell className="text-right text-sm tabular-nums">
@@ -294,3 +295,5 @@ export default function CampaignTeamsDashboard() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(CampaignTeamsDashboard);

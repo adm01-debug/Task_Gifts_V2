@@ -73,7 +73,12 @@ function titulo() {
 }
 
 describe("QuestBuilder - alteracoes nao salvas", () => {
-  beforeEach(() => mutateCreate.mockReset());
+  beforeEach(() => {
+    mutateCreate.mockReset();
+    // Sob carga o autosave de um teste anterior grava o rascunho, e o aviso de
+    // recuperacao traz um segundo botao "Descartar".
+    localStorage.clear();
+  });
 
   it("Voltar sem alteracao sai direto", async () => {
     montar();

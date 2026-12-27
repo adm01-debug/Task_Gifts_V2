@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { ClimateSurvey } from "@/services/climateSurveyService";
+import { useGuardaDeSaida } from "@/hooks/useGuardaDeSaida";
 
 const SURVEY_TYPES = [
   { value: "weekly", label: "Semanal" },
@@ -52,6 +53,8 @@ export function ClimateSurveyForm({ creatorId, isSubmitting, onSubmit, onCancel 
   const [isAnonymous, setIsAnonymous] = useState(true);
   const [allowSkip, setAllowSkip] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // Etapas 20/40: sair pelo menu ou pelo Voltar com a pesquisa escrita pergunta antes.
+  const avisoDeSaida = useGuardaDeSaida(Boolean(title.trim() || description.trim()), onCancel);
 
   const handleSubmit = () => {
     if (!title.trim()) {
@@ -183,6 +186,7 @@ export function ClimateSurveyForm({ creatorId, isSubmitting, onSubmit, onCancel 
           Cancelar
         </Button>
       </div>
+      {avisoDeSaida}
     </div>
   );
 }

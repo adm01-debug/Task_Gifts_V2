@@ -260,7 +260,7 @@ export function SurveyCreator() {
               Nova pesquisa
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent aria-describedby={undefined}>
             <DialogHeader>
               <DialogTitle>Nova pesquisa</DialogTitle>
             </DialogHeader>
@@ -496,7 +496,7 @@ export function SurveyCreator() {
           }
         }}
       >
-        <DialogContent size="lg">
+        <DialogContent aria-describedby={undefined} size="lg">
           <DialogHeader>
             <DialogTitle>Resultados · {analyticsSurvey?.title}</DialogTitle>
           </DialogHeader>

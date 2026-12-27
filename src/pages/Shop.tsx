@@ -478,7 +478,7 @@ export default function Shop() {
                   </Button>
                   <Button
                     onClick={() => { setAba("history"); fecharRecibo(); }}
-                    className="h-14 flex-1 rounded-2xl font-semibold uppercase text-xs tracking-wider bg-primary text-primary-foreground hover:bg-primary/90"
+                    className="h-11 flex-1 rounded-xl font-semibold bg-primary text-primary-foreground hover:bg-primary/90"
                   >
                     Ver meus resgates
                   </Button>

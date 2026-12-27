@@ -1,3 +1,5 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -41,7 +43,7 @@ function trendIcon(curr: number | null, prev: number | null) {
   return <Minus className="w-4 h-4 text-muted-foreground" />;
 }
 
-export default function SecurityDigests() {
+function SecurityDigests() {
   const qc = useQueryClient();
   const { data, isLoading, error } = useQuery({
     queryKey: ["security-digest-history", 12],
@@ -159,6 +161,7 @@ export default function SecurityDigests() {
                     <Line yAxisId="right" type="monotone" dataKey="mttr" name="MTTR (min)" stroke="hsl(var(--destructive))" strokeWidth={2} dot={{ r: 3 }} />
                   </LineChart>
                 </ResponsiveContainer>
+                <DadosDoGrafico titulo="Tendência de SLA e MTTR" dados={chartData} rotulo="week" series={[{ chave: "sla", nome: "SLA %" }, { chave: "mttr", nome: "MTTR (min)" }]} />
               </div>
             </CardContent>
           </Card>
@@ -252,3 +255,5 @@ export default function SecurityDigests() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(SecurityDigests);

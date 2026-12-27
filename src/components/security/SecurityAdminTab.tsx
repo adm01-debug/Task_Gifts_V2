@@ -50,7 +50,7 @@ export function SecurityAdminTab({ stats, cleanupMutation }: SecurityAdminTabPro
       )}
 
       <Tabs defaultValue="blocked" className="space-y-4">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+        <TabsList className="grid h-auto w-full grid-cols-2 md:grid-cols-4">
           <TabsTrigger value="blocked" className="flex items-center gap-2"><Ban className="w-4 h-4" />IPs bloqueados</TabsTrigger>
           <TabsTrigger value="attempts" className="flex items-center gap-2"><ShieldAlert className="w-4 h-4" />Tentativas login</TabsTrigger>
           <TabsTrigger value="rules" className="flex items-center gap-2"><Shield className="w-4 h-4" />Regras Rate Limit</TabsTrigger>

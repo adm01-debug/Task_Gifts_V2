@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useMemo } from "react";
 import { TrendingDown, TrendingUp, Minus, HelpCircle } from "lucide-react";
 import {
@@ -158,6 +159,7 @@ export function NpsHistoryChart({
                     />
                   </LineChart>
                 </ResponsiveContainer>
+                <DadosDoGrafico titulo={METRIC_TITLE[serie.metric] ?? serie.metric} dados={serie.points} rotulo="label" series={[{ chave: "score", nome: "Score" }]} />
               </div>
 
               <dl className="grid grid-cols-3 gap-2 text-center text-xs">

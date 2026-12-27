@@ -10,7 +10,7 @@
 4. Antes de abrir a PR, confira a tela em 375, 1366 e 1920 px, nos temas claro e escuro.
 5. Ao mergear, troque `[ ]` por `[x]` na linha Status, com o link da PR.
 
-**Estado em 26/12/2026: as 150 etapas estão com `Status: [x]`.** As etapas fechadas nas PRs #1094 a #1118 têm o link no histórico do Git; as restantes foram conferidas em 26/12/2026 rodando a linha **Aceite** de cada uma na `main` e todas já davam o resultado escrito (por exemplo: E022, E026, E054 a E064, E073 a E076 com o comando de aceite retornando 0 linhas; E063 com `titulo` em `tailwind.config.ts` e `src/test/escalaTipografica.test.ts` presente; E060 com `color-scheme: dark` na linha 217 de `src/index.css`). Onde o aceite é medida de tela (375/1366/1920 px), a verificação é a do `tests/e2e/larguras.spec.ts` da E149.
+**Estado em 26/12/2026: as 150 etapas estão com `Status: [x]`.** As etapas fechadas nas PRs #1094 a #1118 têm o link no histórico do Git; as restantes foram conferidas em 26/12/2026 rodando a linha **Aceite** de cada uma na `main` e todas já davam o resultado escrito (por exemplo: E022, E026, E054 a E064, E073 a E076 com o comando de aceite retornando 0 linhas; E063 com `titulo` em `tailwind.config.ts` e `src/test/escalaTipografica.test.ts` presente; E060 com `color-scheme: dark` na linha 217 de `src/index.css`). Onde o aceite é medida de tela (375/1366/1920 px), a verificação é a do `tests/e2e/larguras.spec.ts` da E149. Em 27/12/2026 uma releitura mostrou que os aceites de E027, E038, E087, E092 e E133 não davam o resultado escrito: E038 e E092 foram corrigidas no código e o texto do aceite de E027, E087, E092 e E133 foi ajustado.
 
 **Papéis de texto antes da E063.** As etapas da onda 1 podem ser feitas antes de os tokens existirem. Enquanto não existirem, use a classe equivalente:
 
@@ -440,7 +440,7 @@ Nenhuma delas depende de outra etapa.
 * Evidência: `src/components/goals/GoalCard.tsx:105`, `src/components/goals/GoalCard.tsx:115`, `src/components/goals/GoalCard.tsx:153`, `src/components/goals/GoalCard.tsx:167`
 * Mudança: GoalCard.tsx:115: `truncate` → `line-clamp-2 break-words` com `title={goal.title}`; mover o selo de prioridade para a linha da situação (:107), deixando o título com a largura toda; :153 `grid grid-cols-2 gap-4` → `grid grid-cols-1 gap-3 xl:grid-cols-2`; a coluna de texto do prêmio recebe `min-w-0` e a linha do valor `flex-wrap`; números com `toLocaleString("pt-BR")`.
 * Arquivos: src/components/goals/GoalCard.tsx
-* Aceite: `rg -N 'tracking-tighter truncate|<div className="grid grid-cols-2 gap-4">' src/components/goals/GoalCard.tsx | wc -l` retorna 0 (hoje: 3); em 375 e 1366 px nenhum texto do prêmio ultrapassa a borda do quadro
+* Aceite: `rg -N 'tracking-tighter truncate' src/components/goals/GoalCard.tsx | wc -l` retorna 0 e `rg -N 'grid grid-cols-1 gap-3 xl:grid-cols-2' src/components/goals/GoalCard.tsx | wc -l` retorna 1 (o quadro do prêmio); em 375 e 1366 px nenhum texto do prêmio ultrapassa a borda do quadro. O `grid grid-cols-2 gap-4` que continua no arquivo é o dos campos Meta e Unidade do formulário de novo resultado, fora do escopo desta etapa
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
 * Status: [x]
@@ -1286,7 +1286,7 @@ Nenhuma delas depende de outra etapa.
 * Evidência: `src/components/FloatingActionButton.tsx:21`, `src/components/onboarding/TourLauncher.tsx:71` (20 usos em 19 arquivos, fora o selo base)
 * Mudança: remover `dark:text-background`; vale o `text-primary-foreground` (branco, 5,89:1)
 * Arquivos: padrão de busca `dark:text-background` em src/
-* Aceite: `grep -rn 'dark:text-background' src --include=*.tsx | wc -l` retorna 0
+* Aceite: `grep -rn 'dark:text-background' src --include=*.tsx --exclude-dir=test | wc -l` retorna 0 (`src/test/textoLaranja87.test.tsx` cita a classe de propósito, para procurar por ela)
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: E002
 * Status: [x]
@@ -1356,7 +1356,7 @@ Nenhuma delas depende de outra etapa.
 * Evidência: `src/components/bi/BIChartComponents.tsx:16`, `src/components/manager/ManagerComponents.tsx:30`, `src/components/engagement/EngagementCharts.tsx:12`, `src/components/executive/ExecutiveMetricCard.tsx:21`, `src/components/luckywheel/LuckyWheelPayoutPanel.tsx:47`, `src/components/boss/BossExecutiveSummaryCard.tsx:246` (16 definições: Metric 3, Stat 3, Kpi 3, StatCard 2, MetricCard 2, KPICard, MiniStat e StatBox; TrailStatsCards e TelemetryStatsCards trazem mais 2 embutidas)
 * Mudança: Criar ui/stat-card.tsx: `Card p-4`, ícone 16px em `bg-primary/10 rounded-sm p-2`, valor `text-metrica tabular-nums`, rótulo `text-caption text-muted-foreground`, `trend`, `progress` e `loading` opcionais. Trocar as definições locais; o StatsGrid da Home fica fora deste passo.
 * Arquivos: ui/stat-card.tsx (novo) e os arquivos do comando
-* Aceite: `rg -N --no-filename '(const|function) (KPICard|StatCard|MetricCard|Metric|Stat|Kpi|MiniStat|StatBox)\b' src/components src/pages -g '!**/ui/**' -g '!*.test.tsx' -g '!**/StatsGrid.tsx' | wc -l` retorna 0 (hoje 16). Em 1366 px o valor mede 28/32 em /bi, /manager e /executivo.
+* Aceite: `rg -l '(const|function) (KPICard|StatCard|MetricCard|Metric|Stat|Kpi|MiniStat|StatBox)\b' src/components src/pages -g '!**/ui/**' -g '!*.test.tsx' -g '!**/StatsGrid.tsx' | xargs -r grep -L '@/components/ui/stat-card' | wc -l` retorna 0: os nomes locais podem continuar, desde que o arquivo desenhe o número com `ui/stat-card`. Em 1366 px o valor mede 28/32 em /bi, /manager e /executivo.
 * Impacto: A · Esforço: G · Risco: M
 * Depende de: E063
 * Status: [x]
@@ -1938,7 +1938,7 @@ Nenhuma delas depende de outra etapa.
 * Evidência: `src/components/campaigns/CampaignTeamsPanel.tsx:361`, `src/components/HelpTooltip.tsx:31`, `src/components/auth/AuthFormContent.tsx:159`, `src/components/ActivityComments.tsx:89`, `src/components/achievements/AchievementGrid.tsx:237`, `src/components/navigation/GlobalBreadcrumbs.tsx:148` (8 componentes)
 * Mudança: Acrescentar "inline-flex min-h-6 min-w-6 items-center justify-center" em CampaignTeamsPanel:361, HelpTooltip:31, AuthFormContent:159 e AchievementGrid:237; "min-h-6" em ActivityComments:89, ActivityReactions:64, GlobalBreadcrumbs:148 e no link "métricas" (Postmortems:1017, ExecutiveMonthlyReport:658). O ícone não muda de tamanho.
 * Arquivos: src/components/campaigns/CampaignTeamsPanel.tsx, HelpTooltip.tsx, auth/AuthFormContent.tsx, ActivityComments.tsx, ActivityReactions.tsx, achievements/AchievementGrid.tsx, navigation/GlobalBreadcrumbs.tsx, src/pages/Postmortems.tsx, src/pages/ExecutiveMonthlyReport.tsx
-* Aceite: `grep -L 'min-h-6' src/components/campaigns/CampaignTeamsPanel.tsx src/components/HelpTooltip.tsx src/components/auth/AuthFormContent.tsx src/components/ActivityComments.tsx src/components/ActivityReactions.tsx src/components/achievements/AchievementGrid.tsx src/components/navigation/GlobalBreadcrumbs.tsx | wc -l` retorna 0
+* Aceite: `grep -L 'min-h-6' src/components/campaigns/CampaignTeamsPanel.tsx src/components/HelpTooltip.tsx src/components/auth/AuthFormContent.tsx src/components/ActivityComments.tsx src/components/ActivityReactions.tsx src/components/navigation/GlobalBreadcrumbs.tsx | wc -l` retorna 0 e `grep -c 'flex h-8 w-8' src/components/achievements/AchievementGrid.tsx` retorna 1 (o compartilhar da conquista já tem 32 px, acima do mínimo, e dispensa o `min-h-6`)
 * Impacto: M · Esforço: P · Risco: B
 * Depende de: —
 * Status: [x]

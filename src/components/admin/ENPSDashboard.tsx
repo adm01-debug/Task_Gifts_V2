@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { BarChart3, Plus, TrendingUp, TrendingDown, Send, MessageSquare, Filter, RefreshCw, LineChart, ClipboardList } from "lucide-react";
@@ -152,6 +153,7 @@ export function ENPSDashboard() {
                       <Area type="monotone" dataKey="enps" stroke={CHART_COLORS[0]} fillOpacity={1} fill="url(#colorEnps)" name="eNPS" />
                     </AreaChart>
                   </ResponsiveContainer>
+                  <DadosDoGrafico titulo="Evolução do engajamento" dados={trendData} rotulo="date" series={[{ chave: "enps", nome: "eNPS" }]} />
                 </div>
               </CardContent>
             </Card>
@@ -208,6 +210,7 @@ export function ENPSDashboard() {
                     <Bar dataKey="participation" name="Participação (%)" fill={CHART_COLORS[1]} radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
+                <DadosDoGrafico titulo="Métricas de engajamento" dados={trendData} rotulo="date" series={[{ chave: "enps", nome: "eNPS" }, { chave: "mood", nome: "Humor (%)" }, { chave: "participation", nome: "Participação (%)" }]} />
               </div>
             </CardContent>
           </Card>

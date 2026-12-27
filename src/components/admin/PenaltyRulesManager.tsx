@@ -142,14 +142,14 @@ export const PenaltyRulesManager = () => {
               </DialogTrigger>
               <DialogContent size="lg">
                 <DialogHeader>
-                  <DialogTitle>{editingRule ? "Editar Regra" : "Nova regra de Penalidade"}</DialogTitle>
+                  <DialogTitle>{editingRule ? "Editar regra" : "Nova regra de penalidade"}</DialogTitle>
                   <DialogDescription>
                     Configure quando e quanto será penalizado automaticamente
                   </DialogDescription>
                 </DialogHeader>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="col-span-2">
-                    <Label htmlFor="penalty-rules-manager-1">Nome da Regra *</Label>
+                    <Label htmlFor="penalty-rules-manager-1">Nome da regra *</Label>
                     <Input id="penalty-rules-manager-1" 
                       value={form.name} 
                       onChange={(e) => setForm({ ...form, name: e.target.value })} 

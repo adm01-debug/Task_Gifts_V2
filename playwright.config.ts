@@ -1,5 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Etapa 179: o relatório HTML e o trace gravam o valor digitado em cada `fill`
+// (inclusive a senha), e o CI publica `playwright-report/` como artefato num
+// repo público. Com a conta de teste no ambiente, o resultado sai só no log,
+// onde o GitHub mascara os secrets.
+const COM_CREDENCIAL = Boolean(process.env.E2E_EMAIL || process.env.E2E_PASSWORD);
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -9,14 +15,14 @@ export default defineConfig({
   // retry a falha isolada continua aparecendo no log.
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: 'html',
+  reporter: COM_CREDENCIAL ? 'list' : 'html',
   use: {
     // O E2E roda contra o BUILD servido pelo vite preview, não contra o dev
     // server: é o bundle que vai para produção (minificado, com o service
     // worker do PWA e o mesmo chunking), e qualquer quebra de build aparece
     // aqui em vez de só no deploy.
     baseURL: 'http://localhost:4173',
-    trace: 'on-first-retry',
+    trace: COM_CREDENCIAL ? 'off' : 'on-first-retry',
   },
   projects: [
     {

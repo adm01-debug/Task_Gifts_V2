@@ -12,7 +12,8 @@ export function useMyTeamChallenges() {
     queryKey: teamChallengeKeys.all,
     queryFn: buscarMeusDesafios,
     staleTime: 60_000,
-    refetchInterval: 60_000,
+    // Sem realtime: polling espaçado; voltar à aba já atualiza (etapa 122).
+    refetchInterval: 5 * 60_000,
     refetchOnWindowFocus: true,
   });
 }

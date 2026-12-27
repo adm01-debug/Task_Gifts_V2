@@ -43,6 +43,10 @@ beforeEach(() => {
   );
 });
 
+// O FocusTrap do cartao assenta o foco no proximo quadro: quem move o foco logo
+// depois de montar precisa esperar esse quadro passar.
+const proximoQuadro = () => new Promise((resolver) => requestAnimationFrame(resolver));
+
 describe("tour de onboarding por teclado", () => {
   it("o card e um dialogo nomeado e recebe o foco no botao de avancar", async () => {
     render(<TourSpotlight />);
@@ -52,6 +56,34 @@ describe("tour de onboarding por teclado", () => {
 
     const proximo = screen.getByRole("button", { name: /próximo/i });
     await waitFor(() => expect(document.activeElement).toBe(proximo));
+  });
+
+  it("e modal e o Tab nao sai do cartao para a pagina de tras", async () => {
+    // jsdom nao calcula layout: sem isto o FocusTrap nao ve nenhum focavel.
+    const offsetParent = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetParent");
+    Object.defineProperty(HTMLElement.prototype, "offsetParent", { configurable: true, get: () => document.body });
+    try {
+      const usuario = userEvent.setup();
+      render(
+        <>
+          <TourSpotlight />
+          <a href="#destino">Loja</a>
+        </>,
+      );
+      const card = await screen.findByRole("dialog", { name: /bem-vindo/i });
+      expect(card).toHaveAttribute("aria-modal", "true");
+      await waitFor(() => expect(screen.getByRole("button", { name: /próximo/i })).toHaveFocus());
+
+      await proximoQuadro();
+
+      // "Proximo" e o ultimo focavel do cartao: o Tab volta ao primeiro (o X).
+      await usuario.tab();
+      expect(card.contains(document.activeElement)).toBe(true);
+      await usuario.tab({ shift: true });
+      expect(screen.getByRole("button", { name: /próximo/i })).toHaveFocus();
+    } finally {
+      if (offsetParent) Object.defineProperty(HTMLElement.prototype, "offsetParent", offsetParent);
+    }
   });
 
   it("Enter fora do card nao avanca o passo", async () => {
@@ -69,6 +101,7 @@ describe("tour de onboarding por teclado", () => {
     // Enter cai dentro do card (flaky real no CI, PR #627).
     const proximo = screen.getByRole("button", { name: /pr.ximo/i });
     await waitFor(() => expect(proximo).toHaveFocus());
+    await proximoQuadro();
 
     const link = screen.getByRole("link", { name: "Loja" });
     link.focus();

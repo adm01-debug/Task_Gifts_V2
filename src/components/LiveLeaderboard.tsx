@@ -7,6 +7,7 @@ import { useLeaderboard } from "@/hooks/useProfiles";
 import { useAuth } from "@/hooks/useAuth";
 import { Skeleton, SkeletonLeaderboard } from "@/components/ui/skeleton";
 import { formatNumber } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface LeaderboardPlayer {
   rank: number;
@@ -133,10 +134,13 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
             </div>
           </div>
         </div>
-        <div className="p-8 text-center text-muted-foreground">
-          <Trophy className="w-12 h-12 mx-auto mb-2 opacity-30" />
-          <p className="text-sm">Nenhum usuário ainda</p>
-        </div>
+        <EmptyState
+          compact
+          icon={Trophy}
+          title="Nenhum usuário ainda"
+          description="A classificação aparece quando alguém ganhar XP. Comece pelas suas missões."
+          action={{ label: "Ver minhas missões", to: "/minhas-missoes" }}
+        />
       </motion.div>
     );
   }

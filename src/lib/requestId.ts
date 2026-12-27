@@ -16,6 +16,7 @@ import {
   isEdgeSkillsDisabled,
   markEdgeUnavailable,
 } from "@/lib/edgeAvailability";
+import { encerrarSeSessaoMorta, renovarSessaoApos401 } from "@/lib/sessaoExpirada";
 import * as Sentry from "@sentry/react";
 
 /**
@@ -166,8 +167,10 @@ export async function invokeEdgeSafe<T = unknown>(
   const requestId = invokeOptions.requestId ?? newRequestId();
   let lastError: EdgeErrorInfo | null = null;
   let usedAttempts = 0;
+  let sessaoRenovada = false;
+  let limite = Math.max(1, maxAttempts);
 
-  for (let attempt = 1; attempt <= Math.max(1, maxAttempts); attempt++) {
+  for (let attempt = 1; attempt <= limite; attempt++) {
     usedAttempts = attempt;
     const { data, error } = await invokeEdge<T>(fnName, { ...invokeOptions, requestId });
 
@@ -186,7 +189,21 @@ export async function invokeEdgeSafe<T = unknown>(
       break;
     }
 
-    if (!lastError.retryable || attempt >= maxAttempts) break;
+    // Etapa 28: 401 de token vencido ganha um refresh e uma reexecução (a
+    // recusa acontece antes de qualquer efeito). 401 com código próprio do
+    // handler (ex.: passkey `challenge_invalido`) não é problema de sessão.
+    if (lastError.kind === "unauthorized" && !lastError.payloadCode) {
+      if (sessaoRenovada) {
+        await encerrarSeSessaoMorta();
+        break;
+      }
+      if (!(await renovarSessaoApos401())) break;
+      sessaoRenovada = true;
+      limite += 1;
+      continue;
+    }
+
+    if (!lastError.retryable || attempt >= limite) break;
 
     await new Promise((resolve) => setTimeout(resolve, backoffDelayMs(attempt)));
   }

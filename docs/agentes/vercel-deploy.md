@@ -20,7 +20,8 @@ Ler quando for confirmar um deploy, mexer em env vars do Vercel, domínio ou hea
   `mcp__Vercel__list_deployments`.
 - **Edge functions:** **não** passam pelo Vercel nem por CI. É `supabase functions deploy` manual —
   ver `docs/agentes/edge-functions.md`.
-- **SPA pura:** `vercel.json` reescreve `/(.*)` → `/index.html`. **Não existe função serverless neste
+- **SPA pura:** `vercel.json` reescreve as rotas → `/index.html`, menos `assets/` e nomes com extensão
+  de arquivo estático (inexistente = 404, `src/test/vercelRewrite155.test.ts`). **Não existe função serverless neste
   projeto** — nenhuma rota de API roda no Vercel.
 - Rollback: `mcp__Vercel__request_rollback` (ou promover um deploy anterior). Nunca editar produção à mão.
 

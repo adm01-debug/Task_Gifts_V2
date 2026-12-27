@@ -16,8 +16,9 @@ import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ErrorState } from "@/components/ui/error-state";
 import confetti from "canvas-confetti";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
-export default function SeasonalEventDetail() {
+function SeasonalEventDetail() {
   const { eventId } = useParams<{ eventId: string }>();
   const navigate = useNavigate();
   const location = useLocation();
@@ -358,3 +359,5 @@ export default function SeasonalEventDetail() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(SeasonalEventDetail);

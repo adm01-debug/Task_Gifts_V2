@@ -6,8 +6,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
  import { PromotionsManager } from "@/components/shop-admin/PromotionsManager";
 import { PageShell } from "@/components/navigation";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { useUrlState } from "@/hooks/useUrlState";
+
+const ABAS_DA_LOJA = ["rewards", "purchases", "promotions"];
 
 export default function ShopAdmin() {
+  // Etapa 18: a aba vive na URL, para F5 e Voltar devolverem a mesma visao.
+  const [aba, setAba] = useUrlState("tab", "rewards", ABAS_DA_LOJA);
    return (
      <PageShell
        title="Administração da loja"
@@ -17,7 +22,7 @@ export default function ShopAdmin() {
      >
        <PageContainer className="space-y-6 px-4 pb-24 pt-4 md:px-6 md:pt-6 xl:px-8">
  
-         <Tabs defaultValue="rewards" className="space-y-4">
+         <Tabs value={aba} onValueChange={setAba} className="space-y-4">
            <TabsList className="grid w-full max-w-lg grid-cols-3 h-auto">
             <TabsTrigger value="rewards" className="flex items-center gap-2">
               <Package className="w-4 h-4" />

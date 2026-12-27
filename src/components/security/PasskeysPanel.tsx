@@ -303,10 +303,10 @@ export function PasskeysPanel() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <label className="text-sm font-medium">
+              <label htmlFor="passkey-dispositivo" className="text-sm font-medium">
                 Nome do dispositivo (opcional)
               </label>
-              <Input
+              <Input id="passkey-dispositivo"
                 placeholder="Ex: MacBook Pro, iPhone"
                 value={deviceName}
                 onChange={(e) => setDeviceName(e.target.value)}
@@ -329,7 +329,7 @@ export function PasskeysPanel() {
 
       {/* Dialog para renomear */}
       <Dialog open={renameDialogOpen} onOpenChange={setRenameDialogOpen}>
-        <DialogContent>
+        <DialogContent aria-describedby={undefined}>
           <DialogHeader>
             <DialogTitle>Renomear passkey</DialogTitle>
           </DialogHeader>

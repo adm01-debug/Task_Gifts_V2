@@ -30,6 +30,7 @@ import { CheckinHistoryPanel } from "@/components/checkins/CheckinHistoryPanel";
 const nomesDeHumor = ["Muito mal", "Mal", "Neutro", "Bem", "Muito bem"];
 import type { Checkin, ActionItem, CheckinTemplate } from "@/services/checkinsService";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface Profile {
   id: string;
@@ -108,7 +109,7 @@ export default function Checkins() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-2" />Novo check-in</Button></DialogTrigger>
-          <DialogContent size="md">
+          <DialogContent aria-describedby={undefined} size="md">
             <DialogHeader><DialogTitle>Agendar Check-in 1:1</DialogTitle></DialogHeader>
             <div className="space-y-4">
               <div><Label htmlFor="checkins-1">Colaborador *</Label><Select value={newCheckin.employee_id} onValueChange={(v) => setNewCheckin({ ...newCheckin, employee_id: v })}><SelectTrigger id="checkins-1"><SelectValue placeholder="Selecione" /></SelectTrigger><SelectContent>{profiles?.map((p) => <SelectItem key={p.id} value={p.id}>{(p as Profile).display_name || (p as Profile).email}</SelectItem>)}</SelectContent></Select></div>
@@ -142,18 +143,18 @@ export default function Checkins() {
               <SkeletonList items={3} />
             </div>
           ) : upcomingCheckins.length === 0 ? (
-            <Card><CardContent className="py-12 text-center"><Calendar className="h-12 w-12 mx-auto mb-4 text-muted-foreground" /><h3 className="text-lg font-medium mb-2">Nenhum check-in agendado</h3><Button onClick={() => setIsDialogOpen(true)}><Plus className="h-4 w-4 mr-2" />Agendar</Button></CardContent></Card>
+            <Card><EmptyState icon={Calendar} title="Nenhum check-in agendado" description="Agende um 1:1 para alinhar expectativas." action={{ label: "Agendar", onClick: () => setIsDialogOpen(true) }} /></Card>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{upcomingCheckins.map((c) => <CheckinCard key={c.id} checkin={c} onSelect={setSelectedCheckin} onPrepare={handlePrepareOneOnOne} isPreparationLoading={isPreparationLoading} />)}</div>
           )}
         </TabsContent>
         <TabsContent value="all">
-          {checkins.length === 0 ? <Card><CardContent className="py-12 text-center"><Users className="h-12 w-12 mx-auto mb-4 text-muted-foreground" /><h3 className="text-lg font-medium">Nenhum check-in</h3></CardContent></Card> : (
+          {checkins.length === 0 ? <Card><EmptyState icon={Users} title="Nenhum check-in" description="O histórico começa no primeiro 1:1 agendado." action={{ label: "Agendar check-in", onClick: () => setIsDialogOpen(true) }} /></Card> : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{checkins.map((c) => <CheckinCard key={c.id} checkin={c} onSelect={setSelectedCheckin} onPrepare={handlePrepareOneOnOne} isPreparationLoading={isPreparationLoading} />)}</div>
           )}
         </TabsContent>
         <TabsContent value="templates">
-          {templates.length === 0 ? <Card><CardContent className="py-12 text-center"><MessageSquare className="h-12 w-12 mx-auto mb-4 text-muted-foreground" /><h3 className="text-lg font-medium">Nenhum template</h3></CardContent></Card> : (
+          {templates.length === 0 ? <Card><EmptyState icon={MessageSquare} title="Nenhum template" description="Sem modelo de perguntas, o check-in pode ser agendado mesmo assim." action={{ label: "Agendar check-in", onClick: () => setIsDialogOpen(true) }} /></Card> : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{templates.map((template) => { const t = template as CheckinTemplate; return (<Card key={t.id}><CardHeader><div className="flex items-center justify-between"><CardTitle className="text-base">{t.name}</CardTitle>{t.is_default && <Badge>Padrão</Badge>}</div>{t.description && <CardDescription>{t.description}</CardDescription>}</CardHeader><CardContent><p className="text-sm text-muted-foreground">{t.questions?.length || 0} perguntas</p></CardContent></Card>); })}</div>
           )}
         </TabsContent>
@@ -161,7 +162,7 @@ export default function Checkins() {
 
       {/* Detail Dialog */}
       <Dialog open={!!selectedCheckin} onOpenChange={() => setSelectedCheckin(null)}>
-        <DialogContent size="lg">
+        <DialogContent aria-describedby={undefined} size="lg">
           <DialogHeader><DialogTitle>Detalhes do check-in</DialogTitle></DialogHeader>
           {selectedCheckin && (
             <div className="space-y-6">
@@ -174,7 +175,7 @@ export default function Checkins() {
               </div>
               {selectedCheckin.status !== "completed" && (
                 <div>
-                  <span className="mb-2 block">Como você está se sentindo?</span>
+                  <span id="mood-label" className="mb-2 block">Como você está se sentindo?</span>
                   {/* Um emoji sozinho nao tem nome lido por leitor de tela, e a
                       selecao era comunicada apenas por cor. O grupo segue o
                       padrao de radio do ARIA APG. */}
@@ -215,7 +216,7 @@ export default function Checkins() {
       </Dialog>
 
       <Dialog open={isPreparationDialogOpen} onOpenChange={(open) => { setIsPreparationDialogOpen(open); if (!open) clearPreparation(); }}>
-        <DialogContent size="lg">
+        <DialogContent aria-describedby={undefined} size="lg">
           <DialogHeader><DialogTitle className="flex items-center gap-2"><Brain className="h-5 w-5 text-primary" />Preparação Inteligente para 1:1</DialogTitle></DialogHeader>
           <OneOnOnePreparationPanel preparation={preparation} isLoading={isPreparationLoading} />
         </DialogContent>

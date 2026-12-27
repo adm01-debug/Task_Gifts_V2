@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -10,6 +11,7 @@ import { Activity, AlertTriangle, CheckCircle2, Timer, TrendingDown } from "luci
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
 import { BackLink } from "@/components/navigation/BackLink";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface UnstableEndpoint {
   subscription_id: string;
@@ -47,7 +49,7 @@ function formatMttr(seconds: number | null): string {
   return `${(seconds / 3600).toFixed(1)}h`;
 }
 
-export default function WebhooksExecutive() {
+function WebhooksExecutive() {
   const { data, isLoading } = useQuery({
     queryKey: ["webhook-executive-7d"],
     queryFn: async () => {
@@ -152,6 +154,7 @@ export default function WebhooksExecutive() {
         </CardHeader>
         <CardContent className="h-72">
           {isLoading ? <Skeleton className="h-full w-full" /> : (
+            <>
             <ResponsiveContainer width="100%" height="100%">
               <LineChart accessibilityLayer data={data?.daily ?? []}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
@@ -162,6 +165,8 @@ export default function WebhooksExecutive() {
                 <Line type="monotone" dataKey="sla_pct" name="SLA %" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} />
               </LineChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="SLA diário (últimos 7 dias)" dados={data?.daily} rotulo="day" series={[{ chave: "sla_pct", nome: "SLA %" }]} />
+            </>
           )}
         </CardContent>
       </Card>
@@ -226,3 +231,5 @@ export default function WebhooksExecutive() {
     </PageContainer>
   );
 }
+
+export default comRegiaoPrincipal(WebhooksExecutive);

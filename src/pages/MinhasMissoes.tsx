@@ -15,6 +15,7 @@ import {
   useQuestSteps,
   useUpdateQuestProgress,
 } from "@/hooks/useQuests";
+import { useDestaqueDaUrl, useRealceDeNotificacao } from "@/hooks/useDestaqueDeNotificacao";
 import type { QuestAssignment } from "@/services/questsService";
 
 function CartaoDaMissao({ atribuicao }: { atribuicao: QuestAssignment }) {
@@ -27,9 +28,13 @@ function CartaoDaMissao({ atribuicao }: { atribuicao: QuestAssignment }) {
   const concluida = !!atribuicao.completed_at;
   const feitas = concluida ? total : Math.min(atribuicao.current_step, total);
   const naUltimaEtapa = total > 0 && atribuicao.current_step >= total - 1;
+  const { realcado, atributos } = useRealceDeNotificacao("quest", atribuicao.quest_id);
 
   return (
-    <Card className="glass-card">
+    <Card
+      {...atributos}
+      className={cn("glass-card", realcado && "ring-2 ring-primary ring-offset-2 ring-offset-background")}
+    >
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 flex-1 items-start gap-3">
@@ -138,7 +143,9 @@ function CartaoDaMissao({ atribuicao }: { atribuicao: QuestAssignment }) {
  * atribuída pelo gestor nunca aparecia nem podia ser concluída.
  */
 export default function MinhasMissoes() {
-  const { data: atribuicoes = [], isLoading, isError, refetch } = useMyAssignments();
+  const { data, isLoading, isFetching, isError, refetch } = useMyAssignments();
+  const atribuicoes = data ?? [];
+  useDestaqueDaUrl(!data || isFetching);
   const pendentes = atribuicoes.filter((a) => !a.completed_at);
   const concluidas = atribuicoes.filter((a) => a.completed_at);
 

@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useMemo } from "react";
 import {
   CartesianGrid,
@@ -157,6 +158,7 @@ export function OddsHistoryChart({ market }: OddsHistoryChartProps) {
             ))}
           </LineChart>
         </ResponsiveContainer>
+        <DadosDoGrafico titulo="Evolução das cotações" dados={chartData} rotulo="t" series={options.map((o) => ({ chave: o.id, nome: `${o.label} (%)` }))} />
       </div>
     </div>
   );

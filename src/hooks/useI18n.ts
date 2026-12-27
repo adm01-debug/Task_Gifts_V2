@@ -27,9 +27,9 @@ const LOCALE_STORAGE_KEY = 'app-locale';
  * Gets the stored locale from localStorage
  */
 function getStoredLocale(): SupportedLocale | null {
-  if (typeof localStorage === 'undefined') return null;
-  
   try {
+    // Dentro do try: com storage bloqueado ate o `typeof localStorage` lanca.
+    if (typeof localStorage === 'undefined') return null;
     const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
     if (stored && stored in translations) {
       return stored as SupportedLocale;

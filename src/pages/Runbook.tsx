@@ -1,4 +1,5 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { BookOpen, ShieldAlert, Wrench, LifeBuoy, ClipboardList, ExternalLink, CheckCircle2, Download, Filter } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -94,7 +95,7 @@ function StepList({
   );
 }
 
-export default function Runbook() {
+function Runbook() {
   const { type = "" } = useParams();
   const rb = getRunbook(type);
   const [params] = useSearchParams();
@@ -345,3 +346,5 @@ export default function Runbook() {
     </PageContainer>
   );
 }
+
+export default comRegiaoPrincipal(Runbook);

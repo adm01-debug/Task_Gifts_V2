@@ -1,9 +1,16 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MemoryRouter } from "react-router-dom";
 import { TrendingUp } from "lucide-react";
 import fs from "node:fs";
 import path from "node:path";
 import { StatCard } from "@/components/ui/stat-card";
+import CampaignHistory from "@/pages/CampaignHistory";
+
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: null }) }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
+vi.mock("@/hooks/useHaptics", () => ({ useHapticFeedback: () => ({ buttonPress: vi.fn() }) }));
 
 /**
  * E092 do PLANO-150: havia 16 copias de "numero com rotulo" desenhadas cada
@@ -57,8 +64,21 @@ describe("E092 cartao de indicador", () => {
     expect(cartao!.className).toContain("p-3");
   });
 
+  it("o resumo do historico de campanhas usa o cartao unico", () => {
+    const { getByText } = render(
+      <QueryClientProvider client={new QueryClient()}>
+        <MemoryRouter>
+          <CampaignHistory />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    for (const rotulo of ["Metas batidas", "XP conquistado", "Moedas", "Pódios (Top 3)"]) {
+      expect(getByText(rotulo).closest("[data-indicador]"), rotulo).not.toBeNull();
+    }
+  });
+
   it("nenhuma tela volta a desenhar o proprio cartao de numero", () => {
-    const copias = /^\s*(export\s+)?(const|function)\s+(KPICard|MetricCard|MiniStat|StatBox)\b/;
+    const copias = /^\s*(export\s+)?(const|function)\s+(KPICard|StatCard|MetricCard|Metric|Stat|Kpi|MiniStat|StatBox)\b/;
     const ofensores: string[] = [];
     const varrer = (dir: string) => {
       for (const entrada of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -70,9 +90,10 @@ describe("E092 cartao de indicador", () => {
           continue;
         }
         if (!/\.tsx?$/.test(entrada.name) || /\.test\./.test(entrada.name)) continue;
+        /* O StatsGrid da Home ficou fora da E092, por decisao do plano. */
+        if (entrada.name === "StatsGrid.tsx") continue;
         const rel = path.relative(RAIZ, completo).split(path.sep).join("/");
         const texto = fs.readFileSync(completo, "utf8");
-        if (rel === "src/pages/CampaignHistory.tsx") continue;
         for (const [indice, linha] of texto.split("\n").entries()) {
           if (copias.test(linha) && !texto.includes('from "@/components/ui/stat-card"')) {
             ofensores.push(`${rel}:${indice + 1}`);
