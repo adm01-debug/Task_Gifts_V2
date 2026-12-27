@@ -27,6 +27,13 @@ import {
 import type { FeedbackCycle, FeedbackRequest } from "@/services/feedbackService";
 import { ErrorState } from "@/components/ui/error-state";
 
+const SITUACAO_DO_CICLO: Record<FeedbackCycle["status"], string> = {
+  draft: "Rascunho",
+  active: "Em andamento",
+  review: "Em revisão",
+  completed: "Concluído",
+};
+
 export default function Feedback() {
   const { cycles, pendingRequests, isLoading, isError, refetch, submitFeedback, isSubmitting } = useFeedback360();
   const { isAdmin, isManager } = useRBAC();
@@ -94,11 +101,10 @@ export default function Feedback() {
     <PageShell title="Feedback 360°" icon={<MessageCircle className="h-6 w-6" />}>
       <div className="bg-background">
         <SEOHead {...seoData} />
-        <div className="flex h-16 shrink-0 items-center gap-2 px-4 md:px-6">
+        <div className="mb-2 flex shrink-0 items-center gap-2 px-4 pt-4 md:px-6">
           {canManageRequests && (
             <Button
               size="sm"
-              className="ml-auto"
               onClick={() => setIsRequestFormOpen(true)}
             >
               <UserPlus className="h-4 w-4 mr-2" />
@@ -125,7 +131,7 @@ export default function Feedback() {
                   <div key={cycle.id} className="p-4 border rounded-lg">
                     <div className="flex items-center justify-between">
                       <h3 className="font-medium">{cycle.name}</h3>
-                      <Badge>{cycle.status}</Badge>
+                      <Badge variant="secondary">{SITUACAO_DO_CICLO[cycle.status]}</Badge>
                     </div>
                     <p className="text-sm text-muted-foreground mt-1 break-words">{cycle.description}</p>
                   </div>
@@ -211,9 +217,9 @@ export default function Feedback() {
                 rows={3}
               />
             </div>
-            <div className="flex items-center justify-between">
-              <Label htmlFor="anonymous" className="cursor-pointer">Enviar anonimamente</Label>
+            <div className="flex items-center gap-3">
               <Switch id="anonymous" checked={isAnonymous} onCheckedChange={setIsAnonymous} />
+              <Label htmlFor="anonymous" className="cursor-pointer">Enviar anonimamente</Label>
             </div>
           </div>
           <DialogFooter>

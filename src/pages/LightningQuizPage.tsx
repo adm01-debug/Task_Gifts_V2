@@ -209,7 +209,7 @@ export default function LightningQuizPage() {
       />
 
       <SectionErrorBoundary sectionName="Verdadeiro ou falso relâmpago">
-        <div className="space-y-6">
+        <div className="mx-auto w-full max-w-2xl space-y-6">
           {phase === "idle" && (
             <Card className="border-border/60 bg-card/70 backdrop-blur">
               <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
@@ -272,7 +272,6 @@ export default function LightningQuizPage() {
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <Button
                         size="lg"
-                         className=""
                         onClick={() => handleAnswer(true)}
                         disabled={answerMutation.isPending}
                       >
@@ -281,7 +280,6 @@ export default function LightningQuizPage() {
                       <Button
                         size="lg"
                         variant="secondary"
-                         className=""
                         onClick={() => handleAnswer(false)}
                         disabled={answerMutation.isPending}
                       >
