@@ -26,7 +26,6 @@ import { CheckCircle2, ChevronDown, Clock, Download, KeyRound, RefreshCw, Rocket
 import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { getErrorMessage } from "@/lib/errorMessages";
-import { EmptyState } from "@/components/ui/empty-state";
 
 interface DeliveryLog {
   id: string;
@@ -406,19 +405,13 @@ function WebhookSubscriptionDetail() {
                 Não foi possível carregar os logs: {(error as Error).message}
               </p>
             ) : !logs || logs.length === 0 ? (
-              <EmptyState
-                compact
-                title="Nenhuma entrega registrada para esta assinatura"
-                description="As entregas aparecem aqui quando um evento assinado for disparado."
-              />
+              <p className="text-sm text-muted-foreground py-8 text-center">
+                Nenhuma entrega registrada para esta assinatura.
+              </p>
             ) : filteredLogs.length === 0 ? (
-              <EmptyState
-                compact
-                variant="no-results"
-                title="Nenhuma entrega corresponde aos filtros selecionados"
-                description="Limpe os filtros para ver todas as entregas."
-                action={{ label: "Limpar filtros", onClick: () => { setStatusFilter("all"); setEventFilter("all"); } }}
-              />
+              <p className="text-sm text-muted-foreground py-8 text-center">
+                Nenhuma entrega corresponde aos filtros selecionados.
+              </p>
             ) : (
               <ol className="relative border-l border-border/60 ml-3 space-y-3">
                 {filteredLogs.map((log) => (

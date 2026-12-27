@@ -21,7 +21,6 @@ import {
 import { useHaptics } from "@/hooks/useHaptics";
 import { useRBAC } from "@/hooks/useRBAC";
 import { buildMemoryBoard, type MemoryCard } from "@/lib/memoryGame";
-import { EmptyState } from "@/components/ui/empty-state";
 
 const FLIP_BACK_DELAY_MS = 900;
 
@@ -272,11 +271,7 @@ export default function MemoryGamePage() {
                     </button>
                   ))}
                   {!decks?.length && !loadingDecks && (
-                    <EmptyState
-                      compact className="min-h-0 py-3"
-                      title="Nenhum baralho ativo"
-                      description="Peça a um administrador para ativar um baralho."
-                    />
+                    <p className="text-sm text-muted-foreground">Nenhum baralho ativo.</p>
                   )}
                 </CardContent>
               </Card>
@@ -289,11 +284,9 @@ export default function MemoryGamePage() {
                 </CardHeader>
                 <CardContent className="space-y-2">
                   {(history ?? []).length === 0 ? (
-                    <EmptyState
-                      compact className="min-h-0 py-3"
-                      title="Você ainda não concluiu nenhuma partida"
-                      description="Escolha um baralho e jogue a primeira."
-                    />
+                    <p className="text-sm text-muted-foreground">
+                      Você ainda não concluiu nenhuma partida.
+                    </p>
                   ) : (
                     (history ?? []).map((session) => (
                       <div

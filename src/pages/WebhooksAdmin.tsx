@@ -111,7 +111,7 @@ function WebhooksAdmin() {
     refetchInterval: 60_000,
   });
 
-  const { data: rotations } = useQuery<Array<{ id: string; secret_next_expires_at: string | null }>>({
+  const { data: rotations, isLoading: rotationsLoading, isError: rotationsError } = useQuery<Array<{ id: string; secret_next_expires_at: string | null }>>({
     queryKey: ["webhook-pending-rotations"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -305,13 +305,25 @@ function WebhooksAdmin() {
           </div>
         </CardHeader>
         <CardContent>
-          {isLoading ? (
+          {isLoading || (onlyRotating && rotationsLoading) ? (
             <div className="space-y-2">
               {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}
             </div>
           ) : error ? (
             <p className="text-sm text-destructive">Não foi possível carregar as métricas: {(error as Error).message}</p>
-          ) : !filteredData || filteredData.length === 0 ? (
+          ) : onlyRotating && rotationsError && !rotations ? (
+            <p className="text-sm text-destructive">
+              Não foi possível verificar as rotações pendentes. Desligue o filtro para ver as assinaturas.
+            </p>
+          ) : filteredData.length === 0 && data?.length ? (
+            <EmptyState
+              compact
+              variant="no-results"
+              title="Nenhuma assinatura com rotação pendente nesta lista"
+              description="Há entregas nas últimas 24h em outras assinaturas."
+              action={{ label: "Desligar o filtro", onClick: () => setOnlyRotating(false) }}
+            />
+          ) : filteredData.length === 0 ? (
             <EmptyState
               compact
               title="Nenhuma entrega registrada nas últimas 24h"

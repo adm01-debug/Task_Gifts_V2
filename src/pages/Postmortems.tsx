@@ -18,7 +18,6 @@ import { SkeletonList } from "@/components/ui/skeleton";
 import { postmortemActionsService } from "@/services/postmortemActionsService";
 import { getErrorMessage } from "@/lib/errorMessages";
 import { Toggle } from "@/components/ui/toggle";
-import { EmptyState } from "@/components/ui/empty-state";
 
 type Postmortem = {
   id: string;
@@ -612,20 +611,8 @@ function Postmortems() {
                 <div aria-busy="true" aria-label="Carregando postmortems">
                   <SkeletonList items={3} />
                 </div>
-              ) : list.length === 0 ? (
-                <EmptyState
-                  compact
-                  title="Nenhum postmortem"
-                  description="O rascunho é criado sozinho quando uma violação de SLA é resolvida. Regressões no relatório executivo mensal também podem virar postmortem."
-                  action={{ label: "Ver relatório mensal", to: "/admin/executive-report" }}
-                />
               ) : filtered.length === 0 ? (
-                <EmptyState
-                  compact
-                  variant="no-results"
-                  title="Nenhum postmortem neste filtro"
-                  description="Ajuste a busca ou os filtros para ver os demais."
-                />
+                <div className="text-xs text-muted-foreground text-center py-6">Nenhum postmortem.</div>
               ) : filtered.map((p) => {
                 const sev = getSeverityMeta(p.severity);
                 return (

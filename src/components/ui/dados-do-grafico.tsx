@@ -49,33 +49,41 @@ function resumir(
   return `${partes.join(". ")}.`;
 }
 
+type TabelaProps = Pick<GraficoAcessivelProps, "titulo" | "dados" | "rotulo" | "series">;
+
+/** A tabela do invólucro. Sozinha, só nos gráficos ainda pendentes de entrar nele. */
+export function DadosDoGrafico({ titulo, dados, rotulo, series }: TabelaProps) {
+  if (!dados?.length) return null;
+  return (
+    <div className="sr-only">
+      <table>
+        <caption>Dados do gráfico: {titulo}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            {series.map((serie) => <th key={serie.chave} scope="col">{serie.nome}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {(dados as readonly Record<string, unknown>[]).map((item, linha) => (
+            <tr key={linha}>
+              <th scope="row">{texto(item[rotulo])}</th>
+              {series.map((serie) => <td key={serie.chave}>{texto(item[serie.chave])}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function GraficoAcessivel({ titulo, dados, rotulo, series, resumo, children }: GraficoAcessivelProps) {
   const itens = (dados ?? []) as readonly Record<string, unknown>[];
   return (
     <figure aria-label={titulo} className="contents">
       <span role="img" aria-label={`Gráfico: ${titulo}. ${resumo ?? resumir(itens, rotulo, series)}`} className="sr-only" />
       {children}
-      {itens.length > 0 && (
-        <div className="sr-only">
-          <table>
-            <caption>Dados do gráfico: {titulo}</caption>
-            <thead>
-              <tr>
-                <th scope="col">Item</th>
-                {series.map((serie) => <th key={serie.chave} scope="col">{serie.nome}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {itens.map((item, linha) => (
-                <tr key={linha}>
-                  <th scope="row">{texto(item[rotulo])}</th>
-                  {series.map((serie) => <td key={serie.chave}>{texto(item[serie.chave])}</td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <DadosDoGrafico titulo={titulo} dados={dados} rotulo={rotulo} series={series} />
     </figure>
   );
 }

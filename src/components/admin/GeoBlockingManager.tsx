@@ -164,7 +164,7 @@ export function GeoBlockingManager() {
           <div className="space-y-1">
             <Label htmlFor="geo-logs">Registrar todos os acessos verificados</Label>
             <p className="text-sm text-muted-foreground">
-              Sem isso, só as recusas ficam no histórico abaixo.
+              Ainda sem efeito: a verificação grava no histórico abaixo só as recusas.
             </p>
           </div>
           <Switch
@@ -320,9 +320,7 @@ export function GeoBlockingManager() {
         <div>
           <h3 className="font-medium">Últimos acessos ({accessLogs.length})</h3>
           <p className="text-sm text-muted-foreground">
-            {settings?.log_all_access
-              ? "Acessos liberados e recusas registrados pela verificação."
-              : "Hoje só as recusas são registradas."}
+            Só as recusas são registradas pela verificação de acesso.
           </p>
         </div>
         {logsError ? (
@@ -330,8 +328,12 @@ export function GeoBlockingManager() {
         ) : accessLogs.length === 0 ? (
           <EmptyState
             compact
-            title="Nenhum acesso geográfico registrado ainda"
-            description="As recusas aparecem aqui. Para ver também os acessos liberados, ligue o registro de todos os acessos."
+            title="Nenhuma recusa registrada ainda"
+            description={
+              ligado
+                ? "Aparece aqui quando a verificação barrar o acesso de um país fora da lista."
+                : "Com o bloqueio desligado, nenhum país é recusado. Ligue o bloqueio por país para registrar recusas."
+            }
           />
         ) : (
           <Table>

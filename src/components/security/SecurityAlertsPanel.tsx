@@ -60,7 +60,7 @@ export function SecurityAlertsPanel() {
   const [severityFilter, setSeverityFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("unresolved");
 
-  const { data: alerts, isLoading } = useQuery({
+  const { data: alerts, isLoading, isError, refetch } = useQuery({
     queryKey: ["security-alerts"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -255,9 +255,11 @@ export function SecurityAlertsPanel() {
               <Badge variant="destructive" className="ml-2">{luckyWheelPending}</Badge>
             )}
           </Button>
-          <span className="text-xs text-muted-foreground">
-            {filteredAlerts.length} de {alerts?.length || 0}
-          </span>
+          {alerts && (
+            <span className="text-xs text-muted-foreground">
+              {filteredAlerts.length} de {alerts.length}
+            </span>
+          )}
         </div>
         {isLoading ? (
           <div className="space-y-2">
@@ -265,6 +267,15 @@ export function SecurityAlertsPanel() {
               <Skeleton key={i} className="h-16 w-full" />
             ))}
           </div>
+        ) : isError && filteredAlerts.length === 0 ? (
+          // Consulta que falhou não é "sem alertas".
+          <EmptyState
+            compact
+            variant="error"
+            title="Não foi possível carregar os alertas"
+            description="Sem essa leitura, não dá para saber se há alerta pendente."
+            action={{ label: "Tentar de novo", onClick: () => void refetch() }}
+          />
         ) : filteredAlerts.length === 0 ? (
           <EmptyState
             compact

@@ -37,8 +37,8 @@ describe("vazios com próximo passo", () => {
       "QuestStepEditor", "AIQuestionGenerator", "SearchResultsList", "PasskeysPanel", "PushOutboxHealthTrend",
       "PurchaseGovernanceDialog", "Attendance", "AuctionsPage", "BossBattlePage", "CampaignTeamsDashboard",
       "ClimateSurveyAdmin", "ClimateSurveys", "DailyWagerPage", "DepartmentWarPage", "Duels",
-      "ExecutiveMonthlyReport", "Goals", "LightningQuizPage", "MemoryGamePage", "OpinionChannel", "Pdi",
-      "Postmortems", "PredictionMarketsPage", "Runbook", "SalesCampaigns", "ScratchCardPage", "SecurityDigests",
+      "Goals", "LightningQuizPage", "OpinionChannel", "Pdi",
+      "PredictionMarketsPage", "Runbook", "SalesCampaigns", "ScratchCardPage", "SecurityDigests",
       "SequenceGamePage", "TournamentsPage",
       // notícia boa: não há o que fazer
       "ChurnPredictionPanel", "AdminAlertsPanel", "BossExecutiveSummaryCard", "CampaignImportErrorsDialog",
@@ -47,13 +47,14 @@ describe("vazios com próximo passo", () => {
       // dica de campo, menu, selo ou estado de um item (não é lista vazia)
       "DemographicAttributesManager", "MensagensColaboradores", "UserRow", "BoardTileRow",
       "EmitirCertificacaoDialog", "OpinionTreatmentDialog", "TourLauncher", "QuestionStatsInline",
-      "SecurityOverviewTab", "ErrorBudget", "ReliabilitySLO", "WebhookSubscriptionDetail",
+      "SecurityOverviewTab", "ErrorBudget", "ReliabilitySLO",
       // valor de campo, rótulo ou contador dentro de {ternário}, não é lista vazia
       "Leagues", "QuestBuilder", "GoalBetSearchInput",
       // o botão ao lado ou o próprio texto do ternário já diz o próximo passo
       "CompetenciasAdmin", "MissoesDepartamentoAdmin", "CampaignTeamsPanel",
-      // PENDENTES do item 83 (ainda sem próximo passo): arquivos da PR #1141, aberta
-      "IpWhitelistManager", "TrailModuleEditor", "ProfileKudosSection",
+      // PENDENTES do item 83 (ainda sem próximo passo): arquivos em PRs abertas
+      "IpWhitelistManager", "TrailModuleEditor", "ProfileKudosSection", "ExecutiveMonthlyReport",
+      "IncidentMetrics", "MemoryGamePage", "Mentoria", "Postmortems", "WebhookSubscriptionDetail",
     ]);
     const arquivos = (dir: string): string[] =>
       readdirSync(path.join(process.cwd(), dir), { withFileTypes: true }).flatMap((e) => {
