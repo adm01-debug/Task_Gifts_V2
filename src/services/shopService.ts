@@ -483,7 +483,9 @@ export const shopService = {
     discountPercent: number | null,
     discountCoins: number | null
   ): number {
-    if (discountCoins) {
+    // Mesma precedência do banco (IS NOT NULL): com 0 em moedas o percentual não
+    // vale, e mostrar o desconto faria o resgate ser sempre recusado.
+    if (discountCoins != null) {
       return Math.max(0, originalPrice - discountCoins);
     }
     if (discountPercent) {
