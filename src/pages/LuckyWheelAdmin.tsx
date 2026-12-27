@@ -39,6 +39,7 @@ import {
 } from "@/lib/luckyWheelOdds";
 import type { LuckyWheelPrize, LuckyWheelPrizeType, LuckyWheelRarity } from "@/services/luckyWheelService";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
 
 const TYPE_LABEL: Record<LuckyWheelPrizeType, string> = {
   coins: "Moedas",
@@ -73,7 +74,7 @@ function toOddsPrize(draft: Draft): OddsPrize {
 }
 
 export default function LuckyWheelAdmin() {
-  const { data: prizes, isLoading } = useLuckyWheelAdminPrizes();
+  const { data: prizes, isLoading, isError, refetch } = useLuckyWheelAdminPrizes();
   const saveMutation = useSaveLuckyWheelPrizes();
   const createMutation = useCreateLuckyWheelPrize();
   const deleteMutation = useDeleteLuckyWheelPrize();
@@ -205,6 +206,15 @@ export default function LuckyWheelAdmin() {
                 {saveMutation.isPending ? "Salvando…" : "Salvar calibração"}
               </Button>
             </div>
+
+            {isError && (
+              <ErrorState
+                compact
+                title="N?o foi poss?vel carregar os pr?mios"
+                description="Sem a lista atual n?o d? para calibrar. Verifique a conex?o e tente de novo."
+                onRetry={() => void refetch()}
+              />
+            )}
 
             {issues.length > 0 && (
               <Alert variant={blocked ? "destructive" : "default"}>

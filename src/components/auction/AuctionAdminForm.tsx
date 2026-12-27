@@ -78,6 +78,8 @@ export function AuctionAdminForm() {
   const blocked = hasBlockingIssues(issues);
 
   // Etapa 123: falha de envio fica na tela, aponta o campo culpado e oferece nova tentativa.
+  // Etapa 124: só aponta pend?ncia depois que a pessoa come?a a preencher ou tenta publicar.
+  const [tocado, setTocado] = useState(false);
   const [falha, setFalha] = useState<string | null>(null);
   const falhaRef = useRef<HTMLDivElement | null>(null);
 
@@ -92,7 +94,8 @@ export function AuctionAdminForm() {
     return null;
   };
 
-  const handleSubmit = async () => {
+  const aoEnviar = async () => {
+    setTocado(true);
     if (blocked) return;
     setFalha(null);
     try {
@@ -118,7 +121,7 @@ export function AuctionAdminForm() {
         description: "O rascunho abaixo foi mantido. Corrija e tente de novo.",
         duration: Infinity,
         closeButton: true,
-        action: { label: "Tentar de novo", onClick: () => { void handleSubmit(); } },
+        action: { label: "Tentar de novo", onClick: () => { void aoEnviar(); } },
       });
     }
   };
@@ -230,7 +233,7 @@ export function AuctionAdminForm() {
           )}
         </div>
 
-        {issues.length > 0 && (
+        {tocado && issues.length > 0 && (
           <Alert variant={blocked ? "destructive" : "default"}>
             <AlertDescription>
               <ul className="list-inside list-disc space-y-1 text-sm">
@@ -257,7 +260,7 @@ export function AuctionAdminForm() {
               size="sm"
               variant="outline"
               className="mt-2 min-h-[44px]"
-              onClick={handleSubmit}
+              onClick={aoEnviar}
               disabled={blocked || createAuction.isPending}
             >
               Tentar de novo
@@ -266,7 +269,7 @@ export function AuctionAdminForm() {
         )}
 
         <Button
-          onClick={handleSubmit}
+          onClick={aoEnviar}
           disabled={blocked || createAuction.isPending}
           className="w-full"
         >
