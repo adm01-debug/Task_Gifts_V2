@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 279,
+ "total": 280,
  "por_camada": {
   "integrations": 3,
-  "lib": 153,
+  "lib": 154,
   "python": 3,
   "services": 117,
   "utils": 3
@@ -277,7 +277,7 @@
     "supabase"
    ],
    "export_default": null,
-   "linhas": 17,
+   "linhas": 18,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -373,6 +373,31 @@
     "contexts"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/armazenamentoSeguro.ts",
+   "camada": "lib",
+   "exports": [
+    "armazenamentoSeguro"
+   ],
+   "export_default": null,
+   "linhas": 35,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/accessibility",
+    "hooks",
+    "integrations/supabase"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -1989,7 +2014,7 @@
     "setEdgeSkillsDisabled"
    ],
    "export_default": null,
-   "linhas": 144,
+   "linhas": 148,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2273,7 +2298,7 @@
     "salvarPreferenciaDeApoio"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 109,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2712,11 +2737,10 @@
    "exports": [
     "erroDeChunk",
     "lazyWithRetry",
-    "limparMarcaLiberadaPorChunk",
     "monitorarPreloadQuebrado"
    ],
    "export_default": null,
-   "linhas": 86,
+   "linhas": 80,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -9062,7 +9086,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {

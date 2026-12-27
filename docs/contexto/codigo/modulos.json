@@ -1167,7 +1167,7 @@
    "modulo": "components/accessibility",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 695,
+   "linhas": 696,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10730,7 +10730,7 @@
    "modulo": "hooks",
    "arquivos": 162,
    "testes": 0,
-   "linhas": 18204,
+   "linhas": 18217,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12495,7 +12495,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 13683,
+   "linhas": 13684,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12533,16 +12533,18 @@
     "services",
     "services/behavioralBadges"
    ],
-   "depende_de_modulos": [],
+   "depende_de_modulos": [
+    "lib"
+   ],
    "pacotes_externos": [
     "@supabase/supabase-js"
    ]
   },
   {
    "modulo": "lib",
-   "arquivos": 152,
+   "arquivos": 153,
    "testes": 0,
-   "linhas": 26097,
+   "linhas": 26131,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13655,6 +13657,7 @@
     "components/war",
     "contexts",
     "hooks",
+    "integrations/supabase",
     "pages",
     "services",
     "stories"
@@ -13766,7 +13769,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 29300,
+   "linhas": 29289,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -17105,7 +17108,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 715,
+   "testes": 722,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

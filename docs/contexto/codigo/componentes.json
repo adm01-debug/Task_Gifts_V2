@@ -52,7 +52,7 @@
     "AccessibilityProvider"
    ],
    "export_default": null,
-   "linhas": 224,
+   "linhas": 225,
    "dominio": "components/accessibility",
    "hooks_locais": [
     "useAccessibility",
@@ -7542,7 +7542,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -8051,7 +8051,7 @@
     "ThemeProvider"
    ],
    "export_default": null,
-   "linhas": 80,
+   "linhas": 84,
    "dominio": "hooks",
    "hooks_locais": [
     "useTheme"
@@ -8408,7 +8408,7 @@
     "CampaignHistory"
    ],
    "export_default": "CampaignHistory",
-   "linhas": 213,
+   "linhas": 202,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"

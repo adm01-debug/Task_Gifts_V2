@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5370cfff630bb7a680b450d61d0cf04957eb09a1",
+  "sha": "4f865bca8d932f850d5f322fd0022cb51ac64e64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-27 16:13 UTC",
-  "files_total": 2572,
-  "code_files": 2412,
-  "code_lines": 399071
+  "generated_at": "2026-12-27 16:26 UTC",
+  "files_total": 2580,
+  "code_files": 2420,
+  "code_lines": 399543
  },
  "version": "1.3.2",
- "facts_hash": "c09397d253a48b48",
+ "facts_hash": "e0a405c881e8016e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,8 +211,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1029,
-   ".tsx": 903,
+   ".ts": 1032,
+   ".tsx": 908,
    ".sql": 444,
    ".mjs": 28,
    ".py": 5,
@@ -54661,7 +54661,7 @@
      "registrar_meu_acesso",
      "unlock_achievement_secure"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -54696,7 +54696,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -54723,7 +54723,7 @@
      "two_factor_status",
      "two_factor_verify"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -54736,7 +54736,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -54758,7 +54758,7 @@
      "two_factor_status",
      "two_factor_verify"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -54778,7 +54778,7 @@
      "increment_announcement_views",
      "registrar_meu_acesso"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -54797,7 +54797,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -54853,7 +54853,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 124
+    "deps_count": 125
    },
    {
     "path": "",
@@ -54893,7 +54893,7 @@
      "purchase_shop_reward",
      "registrar_meu_acesso"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -54933,7 +54933,7 @@
      "purchase_shop_reward",
      "registrar_meu_acesso"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -54955,7 +54955,7 @@
      "two_factor_verify",
      "user_has_passkeys"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "",
@@ -54985,7 +54985,7 @@
      "get_monthly_trends",
      "registrar_meu_acesso"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -55005,7 +55005,7 @@
      "registrar_meu_acesso",
      "sync_bingo_card"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -55038,7 +55038,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -55066,7 +55066,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -55092,7 +55092,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -55101,7 +55101,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -55115,7 +55115,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 35
+    "deps_count": 38
    },
    {
     "path": "",
@@ -55148,7 +55148,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "",
@@ -55176,7 +55176,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -55202,7 +55202,7 @@
      "registrar_meu_acesso",
      "respond_card_trade"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -55220,7 +55220,7 @@
     "rpc_transitive": [
      "verify_certificate"
     ],
-    "deps_count": 20
+    "deps_count": 21
    },
    {
     "path": "",
@@ -55263,7 +55263,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 125
+    "deps_count": 126
    },
    {
     "path": "",
@@ -55298,7 +55298,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 119
+    "deps_count": 120
    },
    {
     "path": "",
@@ -55330,7 +55330,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 125
+    "deps_count": 126
    },
    {
     "path": "",
@@ -55362,7 +55362,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -55384,7 +55384,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -55420,7 +55420,7 @@
      "registrar_meu_acesso",
      "submit_engagement_answer"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -55455,7 +55455,7 @@
      "registrar_meu_acesso",
      "settle_boss_battle"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -55476,7 +55476,7 @@
      "registrar_meu_acesso",
      "submit_daily_wager"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -55514,7 +55514,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -55544,7 +55544,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -55579,7 +55579,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 118
+    "deps_count": 119
    },
    {
     "path": "",
@@ -55606,7 +55606,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -55615,7 +55615,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 21
    },
    {
     "path": "",
@@ -55632,7 +55632,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -55641,7 +55641,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "",
@@ -55678,7 +55678,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -55692,7 +55692,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -55708,7 +55708,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -55717,7 +55717,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -55809,7 +55809,7 @@
      "start_trail_module",
      "sync_trail_progress"
     ],
-    "deps_count": 282
+    "deps_count": 283
    },
    {
     "path": "",
@@ -55828,7 +55828,7 @@
     "rpc_transitive": [
      "add_league_weekly_xp"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -55896,7 +55896,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 130
+    "deps_count": 131
    },
    {
     "path": "",
@@ -55917,7 +55917,7 @@
      "registrar_meu_acesso",
      "start_lightning_round"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -55945,7 +55945,7 @@
      "registrar_meu_acesso",
      "spin_lucky_wheel"
     ],
-    "deps_count": 118
+    "deps_count": 119
    },
    {
     "path": "",
@@ -55973,7 +55973,7 @@
      "registrar_meu_acesso",
      "spin_lucky_wheel"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -56057,7 +56057,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 178
+    "deps_count": 179
    },
    {
     "path": "",
@@ -56080,7 +56080,7 @@
      "registrar_meu_acesso",
      "start_memory_session"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -56103,7 +56103,7 @@
      "registrar_meu_acesso",
      "start_memory_session"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -56143,7 +56143,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 117
+    "deps_count": 118
    },
    {
     "path": "",
@@ -56192,7 +56192,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -56225,7 +56225,7 @@
      "registrar_meu_acesso",
      "settle_boss_battle"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -56268,7 +56268,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -56292,7 +56292,7 @@
      "registrar_meu_acesso",
      "zapp_colaboradores_do_departamento"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "",
@@ -56327,7 +56327,7 @@
      "get_nr1_summary",
      "registrar_meu_acesso"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -56353,7 +56353,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -56394,7 +56394,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -56415,7 +56415,7 @@
      "rbac_set_user_roles",
      "registrar_meu_acesso"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -56475,7 +56475,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 147
+    "deps_count": 148
    },
    {
     "path": "",
@@ -56484,7 +56484,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "",
@@ -56528,7 +56528,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 145
+    "deps_count": 146
    },
    {
     "path": "",
@@ -56580,7 +56580,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 158
+    "deps_count": 159
    },
    {
     "path": "",
@@ -56669,7 +56669,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 205
+    "deps_count": 206
    },
    {
     "path": "",
@@ -56743,7 +56743,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 129
+    "deps_count": 130
    },
    {
     "path": "",
@@ -56778,7 +56778,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 118
+    "deps_count": 119
    },
    {
     "path": "",
@@ -56787,7 +56787,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -56816,7 +56816,7 @@
      "registrar_meu_acesso",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "",
@@ -56836,7 +56836,7 @@
      "registrar_meu_acesso",
      "reveal_scratch_card"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -56873,7 +56873,7 @@
      "two_factor_verify",
      "user_has_passkeys"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -56882,7 +56882,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -56900,7 +56900,7 @@
      "get_alert_heatmap_30d",
      "registrar_meu_acesso"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -56923,7 +56923,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -56948,7 +56948,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -56991,7 +56991,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 125
+    "deps_count": 126
    },
    {
     "path": "",
@@ -57033,7 +57033,7 @@
      "review_purchase",
      "settle_duel"
     ],
-    "deps_count": 118
+    "deps_count": 119
    },
    {
     "path": "",
@@ -57054,7 +57054,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -57096,7 +57096,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -57162,7 +57162,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 127
+    "deps_count": 128
    },
    {
     "path": "",
@@ -57190,7 +57190,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 118
+    "deps_count": 119
    },
    {
     "path": "",
@@ -57199,7 +57199,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -57213,7 +57213,7 @@
      "promote_webhook_secret",
      "rotate_webhook_secret"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -57222,7 +57222,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "*, /resgates, /x",
@@ -57231,7 +57231,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "/admin/runbook/:type",
@@ -57240,7 +57240,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "/admin/webhooks/new",
@@ -57249,7 +57249,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "/audit",
@@ -57285,7 +57285,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 118
+    "deps_count": 119
    },
    {
     "path": "/campanhas/:id",
@@ -57334,7 +57334,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 120
+    "deps_count": 121
    },
    {
     "path": "/eventos/:eventId",
@@ -57369,7 +57369,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 42
+    "deps_count": 43
    },
    {
     "path": "/quest-builder",
@@ -57418,7 +57418,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "/reset-password",
@@ -57427,7 +57427,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    }
   ],
   "edge_functions": [
@@ -62082,7 +62082,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 857,
+   "lines": 852,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -62160,7 +62160,7 @@
   {
    "module": "public",
    "files": 1,
-   "lines": 42,
+   "lines": 45,
    "tables": [],
    "exports": [],
    "docs": [
@@ -62331,7 +62331,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 683,
+   "lines": 668,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -62365,7 +62365,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 91199,
+   "lines": 91200,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62605,7 +62605,7 @@
   {
    "module": "src/hooks",
    "files": 164,
-   "lines": 18547,
+   "lines": 18560,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -62795,7 +62795,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13722,
+   "lines": 13723,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -62810,7 +62810,9 @@
     "@lovable.dev/cloud-auth-js",
     "@supabase/supabase-js"
    ],
-   "imports_modules": [],
+   "imports_modules": [
+    "src/lib"
+   ],
    "file_list": [
     "src/integrations/lovable/index.ts",
     "src/integrations/supabase/client.ts",
@@ -62819,8 +62821,8 @@
   },
   {
    "module": "src/lib",
-   "files": 153,
-   "lines": 26194,
+   "files": 154,
+   "lines": 26228,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -62829,6 +62831,7 @@
    ],
    "exports": [
     "anuncioDeRota.ts: atualizarAnuncioDeRota, anunciarRota, navegacaoPorClique",
+    "armazenamentoSeguro.ts: armazenamentoSeguro",
     "auctionAdmin.ts: AuctionAdminStatus, AuctionDraft, IssueLevel, DraftIssue, MIN_WINDOW_MS, MAX_WINDOW_MS",
     "auctionEngine.ts: EngineBid, EngineAuction, minNextBid, escrowDelta, BidRejection, BidOutcome",
     "authSessao.ts: usuarioDaSessao",
@@ -62866,16 +62869,15 @@
     "certificatePdf.ts: CertificatePdfInput, buildVerificationUrl, buildCertificateFileName, generateCertificatePdf, downloadCertificatePdf",
     "climateBenchmark.ts: PillarBenchmarkRow, BenchmarkPosition, PillarBenchmarkComparison, BenchmarkSummary, BENCHMARK_POSITION_LABEL, BENCHMARK_POSITION_CLASS",
     "coletaDeEventos.ts: TABELA_DE_EVENTOS, INTERVALO_DE_FLUSH_MS, TAMANHO_MAXIMO_DO_LOTE, LinhaDeEvento, segmentoDeViewport, linhaDeEvento",
-    "conexaoOnline.ts: conectarOnlineManager",
-    "copy.ts: TERMS, Term"
+    "conexaoOnline.ts: conectarOnlineManager"
    ],
    "docs": [
     "anuncioDeRota.ts: Regiao viva unica da troca de rota (WCAG 2.2 4.1.3). O nó é persistente: quem cria/remove o `role=\"status\"` a cada anúncio deixa vários leitores de tela em silêncio, porque o nó nasce já com o texto. Aqui ele existe desde o primeiro quadro e só o conteúdo muda. Quem avisa o título é quem sabe o títu …",
+    "armazenamentoSeguro.ts: `localStorage` que nunca lança. Com cookies/storage bloqueados o próprio getter `window.localStorage` estoura SecurityError; aqui o valor fica em memória e vale até a aba ser fechada.",
     "auctionAdmin.ts: Motor puro de governança do Leilão de recompensas. Espelha, no cliente, as regras que o servidor aplica nas RPCs `close_auction` / `cancel_auction` / `settle_auction`. Nenhuma decisão econômica acontece aqui — este módulo só valida rascunhos e projeta indicadores, de modo que a UI nunca ofereça uma …",
     "auctionEngine.ts: Espelho puro das regras econômicas do leilão implementadas na RPC `place_auction_bid` / `settle_auction`. Serve para simulação e testes: qualquer divergência aqui indica risco de fraude ou vazamento de moedas.",
     "bingoEngine.ts: Motor puro do Bingo de missões. IMPORTANTE: a fonte de verdade da marcação e do crédito é a RPC `sync_bingo_card` (SECURITY DEFINER). Este módulo é um espelho determinístico usado para (a) renderizar linhas destacadas na UI e (b) permitir simulação exaustiva de cenários em teste. Nada aqui gera moed …",
-    "boardChallenge.ts: Motor puro de resolução das casas de desafio da Trilha tabuleiro. Invariantes de negócio (replicados na RPC `resolve_board_challenge`): - Recompensa só existe em acerto; erro nunca credita nem debita. - A segunda tentativa vale metade da recompensa (piso), nunca negativa. - Após esgotar as tentativa …",
-    "boardStats.ts: Camada pura de análise da Trilha tabuleiro. Responsabilidades: - Classificar a dificuldade de cada desafio a partir da taxa de acerto real. - Sinalizar desafios que precisam de recalibração (muito fáceis, muito difíceis, com amostra insuficiente ou com jogadores travados). - Derivar medalhas e desta …"
+    "boardChallenge.ts: Motor puro de resolução das casas de desafio da Trilha tabuleiro. Invariantes de negócio (replicados na RPC `resolve_board_challenge`): - Recompensa só existe em acerto; erro nunca credita nem debita. - A segunda tentativa vale metade da recompensa (piso), nunca negativa. - Após esgotar as tentativa …"
    ],
    "deps": [
     "@sentry/react",
@@ -62896,6 +62898,7 @@
    ],
    "file_list": [
     "src/lib/anuncioDeRota.ts",
+    "src/lib/armazenamentoSeguro.ts",
     "src/lib/auctionAdmin.ts",
     "src/lib/auctionEngine.ts",
     "src/lib/authSessao.ts",
@@ -62973,14 +62976,13 @@
     "src/lib/ligaBarra.ts",
     "src/lib/ligaPerks.ts",
     "src/lib/lightningQuizScoring.ts",
-    "src/lib/logoutCleanup.ts",
-    "src/lib/luckyWheelAudit.ts"
+    "src/lib/logoutCleanup.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29487,
+   "lines": 29476,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63556,8 +63558,8 @@
   },
   {
    "module": "src/test",
-   "files": 715,
-   "lines": 82276,
+   "files": 722,
+   "lines": 82727,
    "tables": [
     "enps_responses",
     "kudos",
@@ -74560,6 +74562,10 @@
     "text": "Anexo A19: o \"vendor\" catch-all juntava toda lib sem regra propria"
    },
    {
+    "file": "public/push-handlers.js",
+    "text": "Navega ANTES de focar: o clique da uma permissao so para focus() ou"
+   },
+   {
     "file": "src/App.tsx",
     "text": "key do pathname no RotasBase, por isso o PageTransition não pode ter key própria."
    },
@@ -75374,6 +75380,14 @@
    {
     "file": "src/lib/ipAccess.ts",
     "text": "Fail open continua (indisponibilidade não pode travar o acesso), mas com"
+   },
+   {
+    "file": "src/lib/lazyWithRetry.ts",
+    "text": "* No maximo uma recarga automatica a cada 30 s por aba: sem a trava, chunk"
+   },
+   {
+    "file": "src/lib/lazyWithRetry.ts",
+    "text": "sucesso nao pode libera-la."
    },
    {
     "file": "src/lib/lightningQuizScoring.ts",
@@ -88516,11 +88530,6 @@
   ],
   "params": [
    {
-    "file": "src/main.tsx",
-    "name": "CHAVE",
-    "value": "\"tg:chunk-reload\""
-   },
-   {
     "file": "src/components/ActivityHeatmap.tsx",
     "name": "DAYS_TO_SHOW",
     "value": "365"
@@ -89289,6 +89298,11 @@
     "file": "src/lib/lazyWithRetry.ts",
     "name": "CHAVE_RECARGA",
     "value": "\"recarga-por-chunk\""
+   },
+   {
+    "file": "src/lib/lazyWithRetry.ts",
+    "name": "JANELA_SEM_RECARGA_MS",
+    "value": "30"
    },
    {
     "file": "src/lib/lazyWithRetry.ts",
@@ -104505,6 +104519,14 @@
     "name": "unblockPlayers propaga erro de autorização"
    },
    {
+    "file": "src/test/bootStorageBloqueado35.test.tsx",
+    "name": "boot com o armazenamento do navegador bloqueado (etapa 35)"
+   },
+   {
+    "file": "src/test/bootStorageBloqueado35.test.tsx",
+    "name": "chega à tela de login em vez do erro global"
+   },
+   {
     "file": "src/test/bossAlerts.simulation.test.ts",
     "name": "bossAlerts — travessia de fases"
    },
@@ -106810,6 +106832,10 @@
    },
    {
     "file": "src/test/cartaoIndicador92.test.tsx",
+    "name": "o resumo do historico de campanhas usa o cartao unico"
+   },
+   {
+    "file": "src/test/cartaoIndicador92.test.tsx",
     "name": "nenhuma tela volta a desenhar o proprio cartao de numero"
    },
    {
@@ -107375,6 +107401,26 @@
    {
     "file": "src/test/chunkComRetry.test.tsx",
     "name": "erro comum continua na tela generica com Tentar novamente"
+   },
+   {
+    "file": "src/test/chunkComRetry.test.tsx",
+    "name": "evento vite:preloadError (etapas 60 e 186)"
+   },
+   {
+    "file": "src/test/chunkComRetry.test.tsx",
+    "name": "deixa o erro chegar ao retry e à tela de nova versão"
+   },
+   {
+    "file": "src/test/chunkComRetry.test.tsx",
+    "name": "recarrega no máximo uma vez a cada 30 s, mesmo com outro chunk carregando"
+   },
+   {
+    "file": "src/test/chunkComRetry.test.tsx",
+    "name": "offline não recarrega"
+   },
+   {
+    "file": "src/test/chunkComRetry.test.tsx",
+    "name": "falha de CSS do chunk também conta como erro de chunk"
    },
    {
     "file": "src/test/churnPredictionService.test.ts",
@@ -107943,6 +107989,14 @@
    {
     "file": "src/test/competenciasEmLote.test.ts",
     "name": "id repetido não vira consulta a mais nem entrada duplicada"
+   },
+   {
+    "file": "src/test/competencyAlertsStorageBloqueado35.test.tsx",
+    "name": "alertas de competência com o armazenamento bloqueado (etapa 35)"
+   },
+   {
+    "file": "src/test/competencyAlertsStorageBloqueado35.test.tsx",
+    "name": "monta sem lançar"
    },
    {
     "file": "src/test/competencyRecommendationsFonte.test.tsx",
@@ -114637,6 +114691,14 @@
     "name": "300 cenários aleatórios: colisão apenas quando entradas coincidem"
    },
    {
+    "file": "src/test/mainSemPreventDefault186.test.tsx",
+    "name": "boot não engole o erro de chunk (etapa 186)"
+   },
+   {
+    "file": "src/test/mainSemPreventDefault186.test.tsx",
+    "name": "importar o main não cancela o vite:preloadError"
+   },
+   {
     "file": "src/test/mainUnicoPorTela.test.tsx",
     "name": "um unico landmark principal por tela"
    },
@@ -114671,6 +114733,14 @@
    {
     "file": "src/test/manifestPwa.test.ts",
     "name": "manifest não trava a orientação e declara id/lang"
+   },
+   {
+    "file": "src/test/manifestPwa.test.ts",
+    "name": "favicon.ico não entra nos ícones do manifest (segue no <link rel=icon>)"
+   },
+   {
+    "file": "src/test/manifestPwa.test.ts",
+    "name": "index.html não declara o ícone 192 como se fosse 180x180"
    },
    {
     "file": "src/test/manifestPwa.test.ts",
@@ -115499,6 +115569,14 @@
    {
     "file": "src/test/modoOfflineExplicito.test.tsx",
     "name": "a faixa offline diz o que fica bloqueado, nao promete envio depois"
+   },
+   {
+    "file": "src/test/moduleViewerTemaClaro187.test.tsx",
+    "name": "texto da aula nos dois temas (etapa 187)"
+   },
+   {
+    "file": "src/test/moduleViewerTemaClaro187.test.tsx",
+    "name": "só inverte as cores no tema escuro (%s)"
    },
    {
     "file": "src/test/moduleViewerVoltar.test.tsx",
@@ -120013,6 +120091,30 @@
     "name": "suíte total roda >=900 asserções combinatórias"
    },
    {
+    "file": "src/test/pushHandlersCliqueEIcone.test.ts",
+    "name": "clique no push (etapa 62)"
+   },
+   {
+    "file": "src/test/pushHandlersCliqueEIcone.test.ts",
+    "name": "foca a aba do app que está em outra rota e navega até o destino"
+   },
+   {
+    "file": "src/test/pushHandlersCliqueEIcone.test.ts",
+    "name": "abre janela nova se a aba não aceita navegar"
+   },
+   {
+    "file": "src/test/pushHandlersCliqueEIcone.test.ts",
+    "name": "sem aba do app aberta, abre uma"
+   },
+   {
+    "file": "src/test/pushHandlersCliqueEIcone.test.ts",
+    "name": "ícone da notificação (etapa 146)"
+   },
+   {
+    "file": "src/test/pushHandlersCliqueEIcone.test.ts",
+    "name": "todo ícone citado na notificação existe em public/"
+   },
+   {
     "file": "src/test/pushHistoryService.test.ts",
     "name": "pushHistoryService — histórico"
    },
@@ -124169,6 +124271,14 @@
     "name": "avisa que as recomendações não são análise deste relatório"
    },
    {
+    "file": "src/test/temaValueEstavel117.test.tsx",
+    "name": "value estável do ThemeProvider (etapa 117)"
+   },
+   {
+    "file": "src/test/temaValueEstavel117.test.tsx",
+    "name": "só re-renderiza o consumidor quando o tema muda"
+   },
+   {
     "file": "src/test/templateMetaDesfazer.test.tsx",
     "name": "exclusao de template com desfazer (etapa 71)"
    },
@@ -124759,6 +124869,14 @@
    {
     "file": "src/test/trailModuloNaUrl.test.tsx",
     "name": "falha ao iniciar o modulo nao abre o viewer"
+   },
+   {
+    "file": "src/test/trailModuloNaUrl.test.tsx",
+    "name": "E038 colunas do detalhe da trilha"
+   },
+   {
+    "file": "src/test/trailModuloNaUrl.test.tsx",
+    "name": "as duas colunas da grade levam min-w-0"
    },
    {
     "file": "src/test/trailRecommendationsFonte.test.tsx",
@@ -125591,6 +125709,18 @@
    {
     "file": "src/test/validationLibraryContracts.test.ts",
     "name": "XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito"
+   },
+   {
+    "file": "src/test/vercelRewrite155.test.ts",
+    "name": "rewrite do SPA na Vercel (etapa 155)"
+   },
+   {
+    "file": "src/test/vercelRewrite155.test.ts",
+    "name": "rota do app continua servindo o index.html"
+   },
+   {
+    "file": "src/test/vercelRewrite155.test.ts",
+    "name": "arquivo estático inexistente não vira o HTML do app"
    },
    {
     "file": "src/test/viewTransitionNavegacao.test.tsx",
@@ -164971,7 +165101,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 265,
+   "lines": 260,
    "exports": [
     "default defineConfig"
    ],
@@ -165034,13 +165164,16 @@
   },
   "public/push-handlers.js": {
    "path": "public/push-handlers.js",
-   "lines": 42,
+   "lines": 45,
    "status_values": [
     {
      "field": "type",
      "value": "window",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "Navega ANTES de focar: o clique da uma permissao so para focus() ou"
    ],
    "doc": "Handlers de Web Push importados pelo service worker do PWA (workbox.importScripts em vite.config.ts). Não registre este arquivo como service worker: um escopo aceita um único script ativo e o registerSW.js do vite-plugin-pwa devolve o escopo \"/\" ao sw.js a cada carregamento de página."
   },
@@ -167057,18 +167190,12 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 204,
+   "lines": 189,
    "env": [
     "MODE",
     "VITE_APP_VERSION",
     "VITE_SENTRY_DSN",
     "VITE_VERCEL_ENV"
-   ],
-   "params": [
-    {
-     "name": "CHAVE",
-     "value": "\"tg:chunk-reload\""
-    }
    ]
   },
   "src/vite-env.d.ts": {
@@ -168914,7 +169041,7 @@
   },
   "src/components/accessibility/AccessibilityProvider.tsx": {
    "path": "src/components/accessibility/AccessibilityProvider.tsx",
-   "lines": 224,
+   "lines": 225,
    "exports": [
     "function useAccessibilityOpcoes",
     "const AccessibilityProvider",
@@ -177001,7 +177128,7 @@
   },
   "src/hooks/useCompetencyAlerts.ts": {
    "path": "src/hooks/useCompetencyAlerts.ts",
-   "lines": 99,
+   "lines": 108,
    "exports": [
     "function useCompetencyAlerts"
    ],
@@ -179518,7 +179645,7 @@
   },
   "src/hooks/useTheme.tsx": {
    "path": "src/hooks/useTheme.tsx",
-   "lines": 80,
+   "lines": 84,
    "exports": [
     "const ThemeProvider",
     "function useTheme"
@@ -179982,7 +180109,7 @@
   },
   "src/integrations/supabase/client.ts": {
    "path": "src/integrations/supabase/client.ts",
-   "lines": 17,
+   "lines": 18,
    "exports": [
     "const supabase"
    ],
@@ -180048,6 +180175,14 @@
     }
    ],
    "doc": "Regiao viva unica da troca de rota (WCAG 2.2 4.1.3). O nó é persistente: quem cria/remove o `role=\"status\"` a cada anúncio deixa vários leitores de tela em silêncio, porque o nó nasce já com o texto. Aqui ele existe desde o primeiro quadro e só o conteúdo muda. Quem avisa o título é quem sabe o títu …"
+  },
+  "src/lib/armazenamentoSeguro.ts": {
+   "path": "src/lib/armazenamentoSeguro.ts",
+   "lines": 35,
+   "exports": [
+    "const armazenamentoSeguro"
+   ],
+   "doc": "`localStorage` que nunca lança. Com cookies/storage bloqueados o próprio getter `window.localStorage` estoura SecurityError; aqui o valor fica em memória e vale até a aba ser fechada."
   },
   "src/lib/auctionAdmin.ts": {
    "path": "src/lib/auctionAdmin.ts",
@@ -182004,7 +182139,7 @@
   },
   "src/lib/edgeAvailability.ts": {
    "path": "src/lib/edgeAvailability.ts",
-   "lines": 144,
+   "lines": 148,
    "exports": [
     "function isFunctionDeployed",
     "function markEdgeAvailable",
@@ -182284,7 +182419,7 @@
   },
   "src/lib/gestosDoApp.ts": {
    "path": "src/lib/gestosDoApp.ts",
-   "lines": 108,
+   "lines": 109,
    "exports": [
     "interface PreferenciasDeApoio",
     "const EVENTO_PREFERENCIAS",
@@ -182736,10 +182871,9 @@
   },
   "src/lib/lazyWithRetry.ts": {
    "path": "src/lib/lazyWithRetry.ts",
-   "lines": 86,
+   "lines": 80,
    "exports": [
     "const erroDeChunk",
-    "const limparMarcaLiberadaPorChunk",
     "function lazyWithRetry",
     "function monitorarPreloadQuebrado"
    ],
@@ -182749,9 +182883,17 @@
      "value": "\"recarga-por-chunk\""
     },
     {
+     "name": "JANELA_SEM_RECARGA_MS",
+     "value": "30"
+    },
+    {
      "name": "ESPERA_RETRY_MS",
      "value": "800"
     }
+   ],
+   "rule_comments": [
+    "* No maximo uma recarga automatica a cada 30 s por aba: sem a trava, chunk",
+    "sucesso nao pode libera-la."
    ]
   },
   "src/lib/levels.ts": {
@@ -186520,7 +186662,7 @@
   },
   "src/pages/CampaignHistory.tsx": {
    "path": "src/pages/CampaignHistory.tsx",
-   "lines": 213,
+   "lines": 202,
    "exports": [
     "function CampaignHistory"
    ],
@@ -199456,6 +199598,18 @@
     "unblockPlayers propaga erro de autorização"
    ]
   },
+  "src/test/bootStorageBloqueado35.test.tsx": {
+   "path": "src/test/bootStorageBloqueado35.test.tsx",
+   "lines": 44,
+   "is_test": true,
+   "temporal": [
+    "expect(await screen.findByLabelText(/^senha$/i, undefined, { timeout: 30_000 })).toBeInTheDocument();"
+   ],
+   "tests": [
+    "boot com o armazenamento do navegador bloqueado (etapa 35)",
+    "chega à tela de login em vez do erro global"
+   ]
+  },
   "src/test/bossAlerts.simulation.test.ts": {
    "path": "src/test/bossAlerts.simulation.test.ts",
    "lines": 106,
@@ -200494,7 +200648,7 @@
   },
   "src/test/cartaoIndicador92.test.tsx": {
    "path": "src/test/cartaoIndicador92.test.tsx",
-   "lines": 86,
+   "lines": 107,
    "is_test": true,
    "rule_comments": [
     "continuam chamando pelo nome antigo. Aqui se garante o minimo do contrato e"
@@ -200506,6 +200660,7 @@
     "nao deixa a barra de meta passar de 0 a 100",
     "troca o numero por bloco vazio enquanto carrega",
     "variante plano continua sendo o mesmo indicador, so sem destaque",
+    "o resumo do historico de campanhas usa o cartao unico",
     "nenhuma tela volta a desenhar o proprio cartao de numero"
    ]
   },
@@ -200775,7 +200930,7 @@
   },
   "src/test/chunkComRetry.test.tsx": {
    "path": "src/test/chunkComRetry.test.tsx",
-   "lines": 107,
+   "lines": 200,
    "is_test": true,
    "tests": [
     "recuperacao de falha de chunk (etapa 58)",
@@ -200783,7 +200938,12 @@
     "tenta o import de novo apos 800 ms antes de desistir",
     "a tela de falha de chunk oferece atualizar, sem falar em equipe notificada",
     "offline mostra aviso de conexao em vez de recarregar",
-    "erro comum continua na tela generica com Tentar novamente"
+    "erro comum continua na tela generica com Tentar novamente",
+    "evento vite:preloadError (etapas 60 e 186)",
+    "deixa o erro chegar ao retry e à tela de nova versão",
+    "recarrega no máximo uma vez a cada 30 s, mesmo com outro chunk carregando",
+    "offline não recarrega",
+    "falha de CSS do chunk também conta como erro de chunk"
    ]
   },
   "src/test/churnPredictionService.test.ts": {
@@ -201022,6 +201182,15 @@
     "o caminho antigo, por comparação, custava 200 consultas",
     "lista vazia não consulta nada",
     "id repetido não vira consulta a mais nem entrada duplicada"
+   ]
+  },
+  "src/test/competencyAlertsStorageBloqueado35.test.tsx": {
+   "path": "src/test/competencyAlertsStorageBloqueado35.test.tsx",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "alertas de competência com o armazenamento bloqueado (etapa 35)",
+    "monta sem lançar"
    ]
   },
   "src/test/competencyRecommendationsFonte.test.tsx": {
@@ -204193,6 +204362,15 @@
     "300 cenários aleatórios: colisão apenas quando entradas coincidem"
    ]
   },
+  "src/test/mainSemPreventDefault186.test.tsx": {
+   "path": "src/test/mainSemPreventDefault186.test.tsx",
+   "lines": 18,
+   "is_test": true,
+   "tests": [
+    "boot não engole o erro de chunk (etapa 186)",
+    "importar o main não cancela o vite:preloadError"
+   ]
+  },
   "src/test/mainUnicoPorTela.test.tsx": {
    "path": "src/test/mainUnicoPorTela.test.tsx",
    "lines": 58,
@@ -204206,7 +204384,7 @@
   },
   "src/test/manifestPwa.test.ts": {
    "path": "src/test/manifestPwa.test.ts",
-   "lines": 55,
+   "lines": 69,
    "is_test": true,
    "tests": [
     "ícones do manifest PWA",
@@ -204214,6 +204392,8 @@
     "pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512",
     "existe um ícone maskable próprio, não o mesmo arquivo do ",
     "manifest não trava a orientação e declara id/lang",
+    "favicon.ico não entra nos ícones do manifest (segue no <link rel=icon>)",
+    "index.html não declara o ícone 192 como se fosse 180x180",
     "theme_color do manifest é o mesmo do index.html"
    ]
   },
@@ -204777,6 +204957,15 @@
     "modo offline explicito",
     "desabilita o resgate e diz que e por falta de conexao",
     "a faixa offline diz o que fica bloqueado, nao promete envio depois"
+   ]
+  },
+  "src/test/moduleViewerTemaClaro187.test.tsx": {
+   "path": "src/test/moduleViewerTemaClaro187.test.tsx",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "texto da aula nos dois temas (etapa 187)",
+    "só inverte as cores no tema escuro (%s)"
    ]
   },
   "src/test/moduleViewerVoltar.test.tsx": {
@@ -206870,6 +207059,31 @@
    ],
    "side_effects": [
     "fcm."
+   ]
+  },
+  "src/test/pushHandlersCliqueEIcone.test.ts": {
+   "path": "src/test/pushHandlersCliqueEIcone.test.ts",
+   "lines": 96,
+   "is_test": true,
+   "errors": [
+    "This service worker is not the client"
+   ],
+   "params": [
+    {
+     "name": "ORIGEM",
+     "value": "\"https://app.exemplo\""
+    }
+   ],
+   "rule_comments": [
+    "Resolve sem InvalidAccessError: o focus() não gastou a permissão antes."
+   ],
+   "tests": [
+    "clique no push (etapa 62)",
+    "foca a aba do app que está em outra rota e navega até o destino",
+    "abre janela nova se a aba não aceita navegar",
+    "sem aba do app aberta, abre uma",
+    "ícone da notificação (etapa 146)",
+    "todo ícone citado na notificação existe em public/"
    ]
   },
   "src/test/pushHistoryService.test.ts": {
@@ -209126,6 +209340,15 @@
     "avisa que as recomendações não são análise deste relatório"
    ]
   },
+  "src/test/temaValueEstavel117.test.tsx": {
+   "path": "src/test/temaValueEstavel117.test.tsx",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "value estável do ThemeProvider (etapa 117)",
+    "só re-renderiza o consumidor quando o tema muda"
+   ]
+  },
   "src/test/templateMetaDesfazer.test.tsx": {
    "path": "src/test/templateMetaDesfazer.test.tsx",
    "lines": 107,
@@ -209462,7 +209685,7 @@
   },
   "src/test/trailModuloNaUrl.test.tsx": {
    "path": "src/test/trailModuloNaUrl.test.tsx",
-   "lines": 143,
+   "lines": 159,
    "is_test": true,
    "routes": [
     {
@@ -209480,7 +209703,9 @@
     "modulo bloqueado nao abre o viewer",
     "fechar o viewer remove ?modulo= da URL",
     "o Voltar da propria pagina fecha o modulo antes de sair da trilha",
-    "falha ao iniciar o modulo nao abre o viewer"
+    "falha ao iniciar o modulo nao abre o viewer",
+    "E038 colunas do detalhe da trilha",
+    "as duas colunas da grade levam min-w-0"
    ]
   },
   "src/test/trailRecommendationsFonte.test.tsx": {
@@ -209963,6 +210188,16 @@
     "mantém mensagem obrigatória em entrada ausente",
     "validateData retorna mensagens Zod 4 sem lançar exceção",
     "XLSX preserva fórmulas/rich text e rejeita erros/booleanos como crédito"
+   ]
+  },
+  "src/test/vercelRewrite155.test.ts": {
+   "path": "src/test/vercelRewrite155.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "rewrite do SPA na Vercel (etapa 155)",
+    "rota do app continua servindo o index.html",
+    "arquivo estático inexistente não vira o HTML do app"
    ]
   },
   "src/test/viewTransitionNavegacao.test.tsx": {
@@ -219120,10 +219355,57 @@
   }
  },
  "git": {
-  "sha": "5370cfff630bb7a680b450d61d0cf04957eb09a1",
+  "sha": "4f865bca8d932f850d5f322fd0022cb51ac64e64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4f865bc",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "refactor(design): fecha os cinco aceites pendentes do plano de design (#1176)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/pages/CampaignHistory.tsx",
+     "src/pages/TrailDetail.tsx",
+     "src/test/cartaoIndicador92.test.tsx",
+     "src/test/trailModuloNaUrl.test.tsx"
+    ]
+   },
+   {
+    "sha": "5b6cd67",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(pwa): armazenamento bloqueado, ícones, boot e cabeçalhos de cache (#1174)",
+    "files": [
+     "docs/agentes/vercel-deploy.md",
+     "index.html",
+     "public/push-handlers.js",
+     "public/pwa-192x192.png",
+     "src/components/accessibility/AccessibilityProvider.tsx",
+     "src/components/lms/ModuleViewer.tsx",
+     "src/hooks/useCompetencyAlerts.ts",
+     "src/hooks/useI18n.ts",
+     "src/hooks/useTheme.tsx",
+     "src/integrations/supabase/client.ts",
+     "src/lib/armazenamentoSeguro.ts",
+     "src/lib/edgeAvailability.ts",
+     "src/lib/gestosDoApp.ts",
+     "src/lib/lazyWithRetry.ts",
+     "src/main.tsx",
+     "src/test/bootStorageBloqueado35.test.tsx",
+     "src/test/chunkComRetry.test.tsx",
+     "src/test/competencyAlertsStorageBloqueado35.test.tsx",
+     "src/test/mainSemPreventDefault186.test.tsx",
+     "src/test/manifestPwa.test.ts",
+     "src/test/moduleViewerTemaClaro187.test.tsx",
+     "src/test/pushHandlersCliqueEIcone.test.ts",
+     "src/test/temaValueEstavel117.test.tsx",
+     "src/test/vercelRewrite155.test.ts",
+     "vercel.json",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "5370cff",
     "date": "2026-12-27",
@@ -219486,26 +219768,6 @@
      "src/pages/ApiKeysAdmin.tsx",
      "src/test/avisosDeRotacaoDeChaves.test.ts"
     ]
-   },
-   {
-    "sha": "5e1b38b",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1145)",
-    "files": [
-     "src/pages/WebhookSubscriptionNew.tsx",
-     "src/test/barraDeAcaoNovaAssinatura.test.ts"
-    ]
-   },
-   {
-    "sha": "786f5f2",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(executivo): relatório mensal cabe em 375 px (#1143)",
-    "files": [
-     "src/pages/ExecutiveMonthlyReport.tsx",
-     "src/test/relatorioExecutivoCelular.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -219520,6 +219782,26 @@
    [
     "src/components/ProfileAvatarSection.tsx",
     3
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    2
+   ],
+   [
+    "src/pages/TrailDetail.tsx",
+    2
+   ],
+   [
+    "index.html",
+    2
+   ],
+   [
+    "src/components/lms/ModuleViewer.tsx",
+    2
+   ],
+   [
+    "vercel.json",
+    2
    ],
    [
     "src/components/Providers.tsx",
@@ -219558,35 +219840,15 @@
     2
    ],
    [
-    "src/pages/ExecutiveMonthlyReport.tsx",
-    2
-   ],
-   [
-    "src/test/relatorioExecutivoCelular.test.ts",
-    2
-   ],
-   [
-    "src/components/auth/SegundoFatorGate.tsx",
+    "src/pages/CampaignHistory.tsx",
     1
    ],
    [
-    "src/components/rbac/ProtectedRoute.tsx",
+    "src/test/cartaoIndicador92.test.tsx",
     1
    ],
    [
-    "src/hooks/useAICoach.ts",
-    1
-   ],
-   [
-    "src/hooks/useTwoFactor.ts",
-    1
-   ],
-   [
-    "src/lib/erroDeMutation.ts",
-    1
-   ],
-   [
-    "src/lib/realtimeStatus.ts",
+    "src/test/trailModuloNaUrl.test.tsx",
     1
    ]
   ]

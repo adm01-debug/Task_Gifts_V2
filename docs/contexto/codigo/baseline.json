@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5370cfff630bb7a680b450d61d0cf04957eb09a1",
+  "commit": "4f865bca8d932f850d5f322fd0022cb51ac64e64",
   "branch": "main",
-  "data_commit": "2026-12-27T13:07:07-03:00",
+  "data_commit": "2026-12-27T13:11:35-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4f865bc",
+    "data": "2026-12-27",
+    "assunto": "refactor(design): fecha os cinco aceites pendentes do plano de design (#1176)"
+   },
+   {
+    "sha": "5b6cd67",
+    "data": "2026-12-27",
+    "assunto": "fix(pwa): armazenamento bloqueado, ícones, boot e cabeçalhos de cache (#1174)"
+   },
    {
     "sha": "5370cff",
     "data": "2026-12-27",
@@ -121,19 +131,9 @@
     "sha": "75d4e43",
     "data": "2026-12-26",
     "assunto": "fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1152)"
-   },
-   {
-    "sha": "91143cb",
-    "data": "2026-12-26",
-    "assunto": "fix(bi): nome do departamento aparece inteiro no grafico e na exportacao (#1151)"
-   },
-   {
-    "sha": "4d2f1df",
-    "data": "2026-12-26",
-    "assunto": "fix(campanhas): nome e podio dos times legiveis no celular (#1149)"
    }
   ],
-  "arquivos_mudados_7d": 656,
+  "arquivos_mudados_7d": 678,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 116
+    "mudancas": 115
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -222,6 +222,10 @@
     "mudancas": 15
    },
    {
+    "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "mudancas": 15
+   },
+   {
     "arquivo": "src/pages/Goals.tsx",
     "mudancas": 15
    },
@@ -230,7 +234,7 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 14
    },
    {
@@ -239,10 +243,6 @@
    },
    {
     "arquivo": "src/index.css",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 13
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2557,
-  "arquivos_codigo": 1962,
-  "linhas_codigo": 336853,
+  "arquivos_total": 2565,
+  "arquivos_codigo": 1970,
+  "linhas_codigo": 337325,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 403,
   "cron_jobs": 46,
-  "testes": 746,
+  "testes": 753,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -348,7 +348,7 @@
   },
   "public/push-handlers.js": {
    "arquivos": 1,
-   "linhas": 42
+   "linhas": 45
   },
   "scripts/automation.mjs": {
    "arquivos": 1,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 91199
+   "linhas": 91200
   },
   "src/constants": {
    "arquivos": 1,
@@ -404,7 +404,7 @@
   },
   "src/hooks": {
    "arquivos": 164,
-   "linhas": 18547
+   "linhas": 18560
   },
   "src/i18n": {
    "arquivos": 2,
@@ -412,19 +412,19 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13722
+   "linhas": 13723
   },
   "src/lib": {
-   "arquivos": 153,
-   "linhas": 26194
+   "arquivos": 154,
+   "linhas": 26228
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 204
+   "linhas": 189
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29487
+   "linhas": 29476
   },
   "src/services": {
    "arquivos": 118,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 715,
-   "linhas": 82276
+   "arquivos": 722,
+   "linhas": 82727
   },
   "src/types": {
    "arquivos": 2,
@@ -464,7 +464,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 265
+   "linhas": 260
   },
   "vitest.config.ts": {
    "arquivos": 1,

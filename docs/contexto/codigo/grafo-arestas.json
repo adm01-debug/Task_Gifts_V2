@@ -803,6 +803,9 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/components/accessibility/AccessibilityProvider.tsx": [
+   "src/lib/armazenamentoSeguro.ts"
+  ],
   "src/components/accessibility/AccessibilitySettings.tsx": [
    "src/components/accessibility/AccessibilityProvider.tsx",
    "src/components/ui/button.tsx",
@@ -4649,6 +4652,9 @@
    "src/hooks/useOverlayHistory.ts",
    "src/lib/gestosDoApp.ts"
   ],
+  "src/hooks/useTheme.tsx": [
+   "src/lib/armazenamentoSeguro.ts"
+  ],
   "src/hooks/useTourNoServidor.ts": [
    "src/hooks/useAuth.tsx",
    "src/hooks/useProfiles.ts",
@@ -4743,7 +4749,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/integrations/supabase/client.ts": [
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/armazenamentoSeguro.ts"
   ],
   "src/lib/authSessao.ts": [
    "src/integrations/supabase/client.ts"
@@ -5411,6 +5418,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/stat-card.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/services/loggingService.ts"

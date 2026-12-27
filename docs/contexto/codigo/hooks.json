@@ -9,7 +9,7 @@
     "useAccessibility",
     "useAccessibilityOpcoes"
    ],
-   "linhas": 224,
+   "linhas": 225,
    "dominio": "components/accessibility",
    "tabelas": [],
    "rpcs": [],
@@ -1716,7 +1716,7 @@
    "hooks_exportados": [
     "useCompetencyAlerts"
    ],
-   "linhas": 99,
+   "linhas": 108,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1735,7 +1735,7 @@
    "usado_por_arquivos": [
     "src/pages/Index.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useContadoresAdmin.ts",
@@ -4755,14 +4755,16 @@
    "hooks_exportados": [
     "useTheme"
    ],
-   "linhas": 80,
+   "linhas": 84,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useCallback",
     "useContext",
-    "useEffect"
+    "useEffect",
+    "useMemo"
    ],
    "canais_realtime": [],
    "usado_por": 3,
@@ -4771,7 +4773,7 @@
     "src/components/Providers.tsx",
     "src/components/ThemeToggle.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useTournaments.ts",

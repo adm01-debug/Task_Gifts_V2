@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5370cfff63` · branch `main` · 2026-12-27 16:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f865bca8d` · branch `main` · 2026-12-27 16:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3220,7 +3220,6 @@ _nenhum item encontrado_
 
 | Constante | Valor | Arquivo |
 |---|---|---|
-| `CHAVE` | `"tg:chunk-reload"` | `src/main.tsx` |
 | `DAYS_TO_SHOW` | `365` | `src/components/ActivityHeatmap.tsx` |
 | `OCIOSO_PARA_ATUALIZAR_MS` | `2` | `src/components/AtualizacaoDoApp.tsx` |
 | `ESPERA_ANTES_DE_AVISAR_MS` | `3` | `src/components/AtualizacaoDoApp.tsx` |
@@ -3375,6 +3374,7 @@ _nenhum item encontrado_
 | `NO_WINNER_LABEL` | `"Ninguém bate a meta"` | `src/lib/goalBetting.ts` |
 | `LOCK_BUFFER_MS` | `24` | `src/lib/goalBetting.ts` |
 | `CHAVE_RECARGA` | `"recarga-por-chunk"` | `src/lib/lazyWithRetry.ts` |
+| `JANELA_SEM_RECARGA_MS` | `30` | `src/lib/lazyWithRetry.ts` |
 | `ESPERA_RETRY_MS` | `800` | `src/lib/lazyWithRetry.ts` |
 | `XP_PER_LEVEL` | `1000` | `src/lib/levels.ts` |
 | `LIGHTNING_ROUND_SECONDS` | `60` | `src/lib/lightningQuizScoring.ts` |
@@ -4228,7 +4228,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6705 testes em 729 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6734 testes em 736 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4404,6 +4404,7 @@ _nenhum item encontrado_
 | `src/test/announcementsService.test.ts` | 11 | announcementsService · marca como lida a que o usuário já leu e junta as reações por aviso · sem sessão não consulta leituras e retorna tudo como não lido · propaga a falha ao listar avisos … |
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
+| `src/test/chunkComRetry.test.tsx` | 11 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
 | `src/test/etiquetasDeOpiniao.test.ts` | 11 | normalização de etiqueta · tira acento, baixa a caixa e troca pontuação por espaço · só espaço ou só símbolo vira vazio · limita a 40 caracteres … |
 | `src/test/experimentoAB24.test.tsx` | 11 | sorteio do experimento (A24) · o mesmo sujeito cai sempre na mesma variante · chaves diferentes sorteiam de forma independente · divide a base perto de meio a meio … |
 | `src/test/ipWhitelistService.test.ts` | 11 | ipWhitelistService · lista vazia quando nenhum IP foi liberado · registra quem liberou o IP · erro ao liberar propaga … |
@@ -4433,6 +4434,7 @@ _nenhum item encontrado_
 | `src/test/pushHistoryService.test.ts` | 10 | pushHistoryService — histórico · listMine usa limite 100 por padrão · listMine filtra pelo dispositivo quando informado · listMine sem sessão devolve [] sem consultar … |
 | `src/test/pushNotificationGlobalToggle.test.tsx` | 10 | PushNotificationGlobalToggle · comeca ligado quando a conta nao tem linha (COALESCE default true) · reflete push_enabled=false salvo no banco · primeira gravacao cria a linha sem os padroes por tipo do banco … |
 | `src/test/tradingCardsService.test.ts` | 10 | tradingCardsService · abre o pacote pelo id informado · não inventa sucesso quando a abertura volta sem corpo · propõe a troca com a mensagem opcional … |
+| `src/test/trailModuloNaUrl.test.tsx` | 10 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
 | `src/test/weeklyChallengesService.test.ts` | 10 | weeklyChallengesService.startChallenge · cria o duelo da semana no servidor e devolve o desafio · devolve created=false quando o duelo da semana já existia · erro do servidor propaga … |
 | `src/test/unit-legado/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
 | `supabase/functions/_shared/contracts/registry.contract.spec.ts` | 10 | registro de contratos cobre TODAS as edge functions · cada pasta de supabase/functions tem contrato e fixtures (nenhum endpoint sem validação) · cada contrato é coerente (nome = chave, métodos, auth, schema) · funções com corpo obrigatório têm casos de campo ausente, tipo errado e valor vazio … |
@@ -4463,6 +4465,7 @@ _nenhum item encontrado_
 | `src/test/acessoNegadoRecuperacao.test.tsx` | 8 | acesso negado · diz qual papel a rota exige · explica permissao e nivel minimo quando e o caso · oferece sair da tela sem historico e pedir acesso … |
 | `src/test/anuncioDeRotaEFoco.test.tsx` | 8 | anuncio da troca de rota e foco no conteudo · a regiao viva existe desde o primeiro quadro e anuncia o titulo do PageShell · no primeiro carregamento o foco nao e roubado do navegador · ao navegar para outra tela o titulo e anunciado e o main continua focavel … |
 | `src/test/authFormAcessivel.test.tsx` | 8 | formulario de entrada acessivel · rotula email e senha e preenche o autocomplete do login · usa new-password no cadastro · liga o erro ao campo e leva o foco ao primeiro campo invalido … |
+| `src/test/cartaoIndicador92.test.tsx` | 8 | E092 cartao de indicador · mostra rotulo, valor e dica no mesmo bloco · pinta a variacao pelo tom pedido · nao deixa a barra de meta passar de 0 a 100 … |
 | `src/test/codigoSuporte192.test.tsx` | 8 | codigo de suporte (etapa 192) · reporta o erro uma unica vez mesmo sob StrictMode e mostra o codigo na tela · sem DSN nao promete notificacao e nao mostra codigo · Tentar novamente reenvia so porque houve crash novo … |
 | `src/test/colorContrastRoundTrip.test.ts` | 8 | toHexColor - normaliza cor do banco para o input type=color · converte uma tripla HSL gravada pelo save de volta para hex (tolerando arredondamento de h/s/l) · mantem um hex ja valido inalterado · usa o fallback quando o valor e nulo ou irreconhecivel … |
 | `src/test/competenciasAdmin.test.ts` | 8 | developmentPlanService — administração de competências · lista para o admin sem filtrar is_active (inclui as desativadas) · erro na lista do admin propaga · atualiza pela chave primária … |
@@ -4476,6 +4479,7 @@ _nenhum item encontrado_
 | `src/test/loggingRedacao.test.ts` | 8 | logger: redação de PII e envio ao Sentry · não guarda e-mail, senha nem token no buffer em memória · reporta o erro ao Sentry com o contexto como tag · envolve mensagem sem Error num Error, para o Sentry ter stack … |
 | `src/test/lojaDialogoResgateClaro.test.tsx` | 8 | diálogo de confirmação de resgate · diz quantas moedas serão gastas e o saldo que sobra · não usa jargão nem texto de 10px · botões falam Cancelar e Confirmar resgate … |
 | `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
+| `src/test/manifestPwa.test.ts` | 8 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/pdiGeneratorService.test.ts` | 8 | pdiGeneratorService.generatePDIFromNineBox · gera plano com as ações do quadrante · cita o quadrante e as áreas de desenvolvimento no texto do plano · não cita áreas quando nenhuma é informada … |
 | `src/test/perguntasDoDia115.test.ts` | 8 | E115 — Perguntas do dia · a página usa o contêiner de largura cheia · a grade de duas colunas alinha pelo topo · o campo de alternativa tem rótulo acessível … |
 | `src/test/pontoNoServidor.test.ts` | 8 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · a RPC credita o XP na mesma transação: o cliente não credita de novo … |
@@ -4485,7 +4489,6 @@ _nenhum item encontrado_
 | `src/test/shopPurchaseRpc.test.ts` | 8 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
 | `src/test/telemetriaVoltar183.test.tsx` | 8 | nav_back (etapa 183) · com historico: used_fallback=false, method button e navigate(-1) · sem historico: used_fallback=true e vai para a rota de reserva · gesto de borda gera method swipe, nao button … |
 | `src/test/tourOnboarding177.test.tsx` | 8 | tour de onboarding (etapa 177) · começa só depois do atraso e quando o perfil não diz concluído · não inicia se o perfil já tem o tour concluído (outro aparelho) · não inicia quando a chegada veio de push/deep link … |
-| `src/test/trailModuloNaUrl.test.tsx` | 8 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
 | `src/test/useAuth.test.tsx` | 8 | useAuth · sem sessão: user nulo e loading termina · com sessão: expõe user e session · getSession falhando NÃO deixa o app preso no spinner … |
 | `src/test/atalhosPorPapelA18.test.tsx` | 7 | atalhos respeitam o papel (A18) · sem papel de gestor, G + Q nao existe nem aparece na ajuda · gestor tem G + Q e o atalho leva ao construtor de missoes · atalhos de tela comum continuam disponiveis para todo mundo … |
 | `src/test/atualizacaoDoApp.test.tsx` | 7 | aviso de atualizacao do PWA (etapa 61) · nao mostra nada sem versao nova · mostra o aviso depois de 3 s e so recarrega no clique · com formulario sujo nao recarrega sozinho mesmo ocioso … |
@@ -4495,7 +4498,6 @@ _nenhum item encontrado_
 | `src/test/botoesDeIconeNomeados.test.tsx` | 7 | fechar de dialogs e sheets · Dialog expõe botão com nome  · Sheet expõe botão com nome  · sem  … |
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
 | `src/test/cardsEconomiaEEngajamento.test.tsx` | 7 | SinalDeEngajamento · mostra pontuacao, tendencia e sugestoes do motor puro · nao renderiza lista vazia quando nao ha sugestao · SaudeDaEconomia … |
-| `src/test/cartaoIndicador92.test.tsx` | 7 | E092 cartao de indicador · mostra rotulo, valor e dica no mesmo bloco · pinta a variacao pelo tom pedido · nao deixa a barra de meta passar de 0 a 100 … |
 | `src/test/cartoesClicaveisComTeclado.test.tsx` | 7 | sucessão: cartão de posição crítica abre pelo teclado · cada posição é um botão com nome acessível próprio · Enter e Espaço abrem o plano — não só o clique · a seta decorativa não é anunciada … |
 | `src/test/celebracoesBannerDismissPersistente.test.tsx` | 7 | CelebrationsBanner - dismiss persistente · some apos o X e nao reaparece num novo mount (reload simulado) · volta a aparecer quando o registro persistido e de outro dia · CelebrationsBanner - resgate do premio … |
 | `src/test/conquistasTexto140.test.ts` | 7 | E140 — Conquistas e medalhas em linguagem simples · a página abre como Conquistas · o resumo fala em progresso e conquistas, sem posto militar · as raridades usam nomes comuns … |
@@ -4530,9 +4532,7 @@ _nenhum item encontrado_
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
 | `src/test/unit-legado/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
 | `src/pages/__tests__/Auth.test.tsx` | 6 | Auth — login · submit válido chama supabase.auth.signInWithPassword (não o signIn do hook) · credencial inválida mostra erro inline e toast · senha curta é barrada pela validação local, sem chamar o Supabase … |
-| `src/test/actionPlanGeneratorService.test.ts` | 6 | actionPlanGeneratorService · envia os parâmetros e devolve o id do plano · encaminha departamento e janela informados · recusa fator vazio sem chamar a RPC … |
-| `src/test/alertasGestor108.test.ts` | 6 | Alertas do painel do gestor sem rolagem interna fixa (E108) · não há mais área de rolagem com 280 px fixos · cada listagem cresce com o conteúdo até 480 px · os dois cartões alinham no topo, então o menor não estica … |
-| … +429 linhas — lista completa em `context.json` | | |
+| … +436 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4602,6 +4602,7 @@ _nenhum item encontrado_
 | `eslint-suppressions.json` (baseline por arquivo e por regra). O script | `eslint.config.js` |
 | O retorno inline do objeto estourava o limite de profundidade de tipos do | `vite.config.ts` |
 | Anexo A19: o "vendor" catch-all juntava toda lib sem regra propria | `vite.config.ts` |
+| Navega ANTES de focar: o clique da uma permissao so para focus() ou | `public/push-handlers.js` |
 | key do pathname no RotasBase, por isso o PageTransition não pode ter key própria. | `src/App.tsx` |
 | O schema aplica o limite de 2000 caracteres e a sanetização antes de | `src/components/AICoachDialog.tsx` |
 | Limit to 5 trails | `src/components/AICoachDialog.tsx` |
@@ -4806,6 +4807,8 @@ _nenhum item encontrado_
 | * Rótulos únicos e dentro do limite de tamanho. Homônimos recebem sufixo | `src/lib/goalBetting.ts` |
 | de rede e risco de 429 no rate limit da edge. O resultado é o mesmo para toda | `src/lib/ipAccess.ts` |
 | Fail open continua (indisponibilidade não pode travar o acesso), mas com | `src/lib/ipAccess.ts` |
+| * No maximo uma recarga automatica a cada 30 s por aba: sem a trava, chunk | `src/lib/lazyWithRetry.ts` |
+| sucesso nao pode libera-la. | `src/lib/lazyWithRetry.ts` |
 | usado apenas para (a) prever a recompensa na UI e (b) permitir simulação | `src/lib/lightningQuizScoring.ts` |
 | * Segundos restantes até o prazo, nunca negativo. */ | `src/lib/lightningQuizScoring.ts` |
 | feito por trigger no servidor, de onde o cliente apenas LÊ. Assim o histórico | `src/lib/luckyWheelAudit.ts` |
@@ -4896,7 +4899,4 @@ _nenhum item encontrado_
 | * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
 | nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
 | * Partida com apenas um lado: avanço automático (bye). */ | `src/lib/tournamentBracket.ts` |
-| * Menor potência de 2 >= n (mínimo 2). */ | `src/lib/tournamentBracket.ts` |
-| `wins` conta apenas vitórias efetivas (byes não pagam), evitando inflação | `src/lib/tournamentBracket.ts` |
-| * Nunca lanca: telemetria com erro nao pode quebrar a navegacao. | `src/lib/trackEventos.ts` |
-| … +351 linhas — lista completa em `context.json` | |
+| … +354 linhas — lista completa em `context.json` | |

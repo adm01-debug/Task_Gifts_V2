@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1930)",
+   "TypeScript (1938)",
    "SQL (444)",
    "Markdown (93)",
    "JavaScript (28)",
@@ -783,6 +783,10 @@
     "arquivos": 1
    },
    {
+    "host": "app.exemplo",
+    "arquivos": 1
+   },
+   {
     "host": "app.local",
     "arquivos": 1
    },
@@ -820,6 +824,10 @@
    },
    {
     "host": "outro.com",
+    "arquivos": 1
+   },
+   {
+    "host": "outro.site",
     "arquivos": 1
    },
    {

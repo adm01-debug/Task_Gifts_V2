@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (153)",
+   "src/lib (154)",
    "src/services (117)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (718)",
+   "co-localizado (*.test) (725)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(design): fecha os cinco aceites pendentes do plano de design (#1176)",
+   "fix(pwa): armazenamento bloqueado, ícones, boot e cabeçalhos de cache (#1174)",
    "fix(sessao): sessão expirada, 2FA e providers sem estado preso (#1173)",
    "fix(front): quebra o laco infinito de refetch da sincronizacao entre abas (#1171)",
-   "fix(ui): acessos rapidos iguais, botao da loja na altura padrao e avatar do perfil compacto (#1169)",
-   "fix(ui): bloco do usuario compacto no menu, ajuda fora do conteudo e menos movimento de verdade (#1168)",
-   "fix(textos): abas administrativas em portugues, virgula decimal e capitalizacao dos formularios (#1167)"
+   "fix(ui): acessos rapidos iguais, botao da loja na altura padrao e avatar do perfil compacto (#1169)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
