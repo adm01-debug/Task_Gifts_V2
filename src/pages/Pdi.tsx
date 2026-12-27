@@ -393,11 +393,15 @@ export default function Pdi() {
                 }}
               />
             ) : mentors.length === 0 ? (
-              <Card>
-                <CardContent className="p-6 text-sm text-muted-foreground">
-                  Nenhum mentor vinculado a este PDI.
-                </CardContent>
-              </Card>
+              <EmptyState
+                compact
+                title="Nenhum mentor vinculado a este PDI"
+                description={
+                  canManageMentors
+                    ? 'Use "Adicionar mentor" para vincular quem vai acompanhar este plano.'
+                    : "Converse com seu gestor para indicar um mentor."
+                }
+              />
             ) : (
               <div className="grid gap-3 md:grid-cols-2">
                 {mentors.map((mentor) => {

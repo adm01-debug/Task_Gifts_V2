@@ -30,6 +30,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export function BlockedIPsPanel() {
   const queryClient = useQueryClient();
@@ -209,10 +210,13 @@ export function BlockedIPsPanel() {
             ))}
           </div>
         ) : filteredIPs?.length === 0 ? (
-          <div className="text-center py-8 text-muted-foreground">
-            <ShieldOff className="w-12 h-12 mx-auto mb-2 opacity-50" />
-            <p>Nenhum IP bloqueado</p>
-          </div>
+          <EmptyState
+            compact
+            icon={ShieldOff}
+            {...(search
+              ? { variant: "no-results" as const, title: "Nenhum IP corresponde à busca", description: "Limpe a busca para ver todos os bloqueios.", action: { label: "Limpar busca", onClick: () => setSearch("") } }
+              : { title: "Nenhum IP bloqueado", description: "Bloqueie um IP suspeito para ele aparecer aqui.", action: { label: "Bloquear IP", onClick: () => setIsAddDialogOpen(true) } })}
+          />
         ) : (
           <Table>
             <TableHeader>

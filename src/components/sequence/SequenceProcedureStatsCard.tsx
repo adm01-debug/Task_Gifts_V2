@@ -33,6 +33,7 @@ import {
 import { downloadCSV } from "@/lib/csvExport";
 import { StatCard } from "@/components/ui/stat-card";
 import { logger } from "@/services/loggingService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface SequenceProcedureStatsCardProps {
   procedureId: string | null;
@@ -189,9 +190,11 @@ export function SequenceProcedureStatsCard({
             </div>
 
             {data.summary.attempts === 0 ? (
-              <p className="rounded-lg border border-dashed border-border/60 p-6 text-center text-sm text-muted-foreground">
-                Ainda não há tentativas neste período.
-              </p>
+              <EmptyState
+                compact
+                title="Ainda não há tentativas neste período"
+                description={days === "90" ? "Aguarde a primeira tentativa." : "Escolha um período maior ou aguarde a primeira tentativa."}
+              />
             ) : (
               <>
                 <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
@@ -244,7 +247,11 @@ export function SequenceProcedureStatsCard({
                 <div className="space-y-2">
                   <p className="text-sm font-semibold text-foreground">Ranking do período</p>
                   {data.leaderboard.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">Nenhum participante ainda.</p>
+                    <EmptyState
+                      compact className="min-h-0 py-3"
+                      title="Nenhum participante ainda"
+                      description="O ranking aparece após a primeira tentativa no período."
+                    />
                   ) : (
                     data.leaderboard.map((leader, index) => (
                       <div

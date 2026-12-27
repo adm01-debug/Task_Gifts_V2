@@ -22,6 +22,7 @@ import { bossHistoryFileName, buildBossHistoryCsv } from "@/lib/bossHistoryExpor
 import { BossTrendChart } from "@/components/boss/BossTrendChart";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const ALL = "__all__";
 
@@ -127,9 +128,11 @@ export function BossHistoryCard({
       </CardHeader>
       <CardContent className="space-y-4">
         {summary.concluded === 0 ? (
-          <p className="py-6 text-center text-sm text-muted-foreground">
-            Nenhuma batalha concluída neste departamento ainda.
-          </p>
+          <EmptyState
+            compact
+            title="Nenhuma batalha concluída neste departamento ainda"
+            description="O histórico aparece quando a primeira batalha do departamento terminar."
+          />
         ) : (
         <>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">

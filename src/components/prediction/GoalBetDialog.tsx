@@ -37,6 +37,7 @@ import {
   suggestGoalBetLocksAt,
   type GoalBetCandidate,
 } from "@/lib/goalBetting";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface GoalBetDialogProps {
   open: boolean;
@@ -189,9 +190,12 @@ export function GoalBetDialog({ open, onOpenChange }: GoalBetDialogProps) {
             {loadingCampaigns ? (
               <Skeleton className="h-10 w-full rounded-md" />
             ) : campaigns.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                Nenhuma campanha ativa disponível para apostas.
-              </p>
+              <EmptyState
+                compact
+                className="min-h-0 py-3"
+                title="Nenhuma campanha ativa disponível para apostas"
+                description="Volte quando uma nova campanha de vendas estiver ativa."
+              />
             ) : (
               <Select value={campaignId} onValueChange={setCampaignId}>
                 <SelectTrigger id="goal-bet-campaign">

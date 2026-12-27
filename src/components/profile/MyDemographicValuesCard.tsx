@@ -31,6 +31,7 @@ import {
   type DemographicValue,
 } from "@/services/demographicsService";
 import { logger } from "@/services/loggingService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface Rascunho {
   value: string;
@@ -357,9 +358,11 @@ export function MyDemographicValuesCard() {
             </Button>
           </div>
         ) : visiveis.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            Nenhum atributo demográfico está ativo no momento.
-          </p>
+          <EmptyState
+            compact
+            title="Nenhum atributo demográfico está ativo no momento"
+            description="Quando o RH ativar um atributo, você poderá preenchê-lo aqui."
+          />
         ) : (
           <div className="space-y-4">
             {visiveis.map((atributo) => {

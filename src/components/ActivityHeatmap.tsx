@@ -20,6 +20,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 
 interface ActivityData {
   date: string;
@@ -197,100 +198,112 @@ export function ActivityHeatmap({
 
       {/* Heatmap */}
       <div className="overflow-x-auto">
-        <div className="min-w-[700px]">
-          {/* Month labels */}
-          <div className="flex mb-2 pl-8">
-            {monthLabels.map((label, i) => (
-              <div
-                key={i}
-                className="text-xs text-muted-foreground"
-                style={{
-                  position: "relative",
-                  left: `${label.index * 14}px`,
-                  marginRight: i === monthLabels.length - 1 ? 0 : -14,
-                }}
-              >
-                {label.month}
-              </div>
-            ))}
-          </div>
-
-          <div className="flex gap-0.5">
-            {/* Day labels */}
-            <div className="flex flex-col gap-0.5 mr-1">
-              {WEEK_DAYS.map((day, i) => (
+        <GraficoAcessivel
+          titulo={title}
+          dados={calendarData.weeks
+            .flat()
+            .filter((day) => day.count > 0)
+            .map((day) => ({ dia: format(day.date, "dd/MM/yyyy"), atividades: day.count }))}
+          rotulo="dia"
+          series={[{ chave: "atividades", nome: "Atividades" }]}
+          resumo={`${stats.totalActivities} atividades em ${stats.activeDays} dias. Melhor dia: ${stats.maxInDay}. Sequência atual, em dias: ${stats.streak}.`}
+        >
+          {/* As células não têm texto: quem usa leitor de tela fica com o resumo e a tabela. */}
+          <div className="min-w-[700px]" aria-hidden="true">
+            {/* Month labels */}
+            <div className="flex mb-2 pl-8">
+              {monthLabels.map((label, i) => (
                 <div
-                  key={day}
-                  className="h-3 flex items-center justify-end pr-1"
-                  style={{ visibility: i % 2 === 1 ? "visible" : "hidden" }}
+                  key={i}
+                  className="text-xs text-muted-foreground"
+                  style={{
+                    position: "relative",
+                    left: `${label.index * 14}px`,
+                    marginRight: i === monthLabels.length - 1 ? 0 : -14,
+                  }}
                 >
-                  <span className="text-caption text-muted-foreground">
-                    {day}
-                  </span>
+                  {label.month}
                 </div>
               ))}
             </div>
 
-            {/* Calendar grid */}
-            <TooltipProvider delayDuration={100}>
-              <div className="flex gap-0.5">
-                {calendarData.weeks.map((week, weekIndex) => (
-                  <div key={weekIndex} className="flex flex-col gap-0.5">
-                    {/* Fill empty days at start of first week */}
-                    {weekIndex === 0 &&
-                      Array.from({ length: week[0]?.dayOfWeek || 0 }).map(
-                        (_, i) => (
-                          <div key={`empty-${i}`} className="w-3 h-3" />
-                        ),
-                      )}
-
-                    {week.map((day, dayIndex) => {
-                      const level = getActivityLevel(day.count);
-                      const isToday = isSameDay(day.date, today);
-
-                      return (
-                        <Tooltip key={dayIndex}>
-                          <TooltipTrigger asChild>
-                            <motion.div
-                              initial={{ scale: 0, opacity: 0 }}
-                              animate={{ scale: 1, opacity: 1 }}
-                              transition={{
-                                delay: (weekIndex * 7 + dayIndex) * 0.001,
-                                type: "spring",
-                                stiffness: 300,
-                                damping: 20,
-                              }}
-                              whileHover={{ scale: 1.3, zIndex: 10 }}
-                              className={cn(
-                                "w-3 h-3 rounded-sm cursor-pointer transition-all",
-                                levelColors[level],
-                                levelGlow[level],
-                                isToday &&
-                                  "ring-1 ring-foreground ring-offset-1 ring-offset-background",
-                              )}
-                            />
-                          </TooltipTrigger>
-                          <TooltipContent side="top" className="text-xs">
-                            <p className="font-medium">
-                              {format(day.date, "d 'de' MMMM 'de' yyyy", {
-                                locale: ptBR,
-                              })}
-                            </p>
-                            <p className="text-muted-foreground">
-                              {day.count === 0
-                                ? "Sem atividade"
-                                : `${day.count} atividade${day.count > 1 ? "s" : ""}`}
-                            </p>
-                          </TooltipContent>
-                        </Tooltip>
-                      );
-                    })}
+            <div className="flex gap-0.5">
+              {/* Day labels */}
+              <div className="flex flex-col gap-0.5 mr-1">
+                {WEEK_DAYS.map((day, i) => (
+                  <div
+                    key={day}
+                    className="h-3 flex items-center justify-end pr-1"
+                    style={{ visibility: i % 2 === 1 ? "visible" : "hidden" }}
+                  >
+                    <span className="text-caption text-muted-foreground">
+                      {day}
+                    </span>
                   </div>
                 ))}
               </div>
-            </TooltipProvider>
+
+              {/* Calendar grid */}
+              <TooltipProvider delayDuration={100}>
+                <div className="flex gap-0.5">
+                  {calendarData.weeks.map((week, weekIndex) => (
+                    <div key={weekIndex} className="flex flex-col gap-0.5">
+                      {/* Fill empty days at start of first week */}
+                      {weekIndex === 0 &&
+                        Array.from({ length: week[0]?.dayOfWeek || 0 }).map(
+                          (_, i) => (
+                            <div key={`empty-${i}`} className="w-3 h-3" />
+                          ),
+                        )}
+
+                      {week.map((day, dayIndex) => {
+                        const level = getActivityLevel(day.count);
+                        const isToday = isSameDay(day.date, today);
+
+                        return (
+                          <Tooltip key={dayIndex}>
+                            <TooltipTrigger asChild>
+                              <motion.div
+                                initial={{ scale: 0, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                transition={{
+                                  delay: (weekIndex * 7 + dayIndex) * 0.001,
+                                  type: "spring",
+                                  stiffness: 300,
+                                  damping: 20,
+                                }}
+                                whileHover={{ scale: 1.3, zIndex: 10 }}
+                                className={cn(
+                                  "w-3 h-3 rounded-sm cursor-pointer transition-all",
+                                  levelColors[level],
+                                  levelGlow[level],
+                                  isToday &&
+                                    "ring-1 ring-foreground ring-offset-1 ring-offset-background",
+                                )}
+                              />
+                            </TooltipTrigger>
+                            <TooltipContent side="top" className="text-xs">
+                              <p className="font-medium">
+                                {format(day.date, "d 'de' MMMM 'de' yyyy", {
+                                  locale: ptBR,
+                                })}
+                              </p>
+                              <p className="text-muted-foreground">
+                                {day.count === 0
+                                  ? "Sem atividade"
+                                  : `${day.count} atividade${day.count > 1 ? "s" : ""}`}
+                              </p>
+                            </TooltipContent>
+                          </Tooltip>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+              </TooltipProvider>
+            </div>
           </div>
-        </div>
+        </GraficoAcessivel>
       </div>
 
       {/* Legend */}

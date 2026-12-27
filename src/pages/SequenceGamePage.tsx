@@ -22,6 +22,7 @@ import {
   shufflePlaySteps,
   type SequencePlayStep,
 } from "@/lib/sequenceGame";
+import { EmptyState } from "@/components/ui/empty-state";
 
 function formatDuration(ms: number): string {
   const total = Math.max(0, Math.round(ms / 1000));
@@ -251,9 +252,11 @@ export default function SequenceGamePage() {
             </CardHeader>
             <CardContent className="space-y-2">
               {(history ?? []).length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                  Você ainda não enviou nenhuma sequência.
-                </p>
+                <EmptyState
+                  compact className="min-h-0 py-3"
+                  title="Você ainda não enviou nenhuma sequência"
+                  description="Ordene os passos de um procedimento e envie a primeira."
+                />
               ) : (
                 (history ?? []).map((attempt) => (
                   <div

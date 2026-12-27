@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useStuckBoardPlayers, useUnblockBoardPlayers } from "@/hooks/useBoardTrail";
 import { getErrorMessage } from "@/lib/errorMessages";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const MIN_HOURS = 1;
 const MAX_HOURS = 720;
@@ -42,6 +43,8 @@ export function BoardStuckPlayersPanel({ trailId, trailTitle }: BoardStuckPlayer
   const unblockMutation = useUnblockBoardPlayers();
 
   const rows = data ?? [];
+  // Falha sem dado em cache: não dá para afirmar que ninguém está travado.
+  const semLeitura = isError && !data;
 
   const handleUnblock = async () => {
     try {
@@ -63,7 +66,7 @@ export function BoardStuckPlayersPanel({ trailId, trailTitle }: BoardStuckPlayer
           <LockOpen className="h-4 w-4" />
           Jogadores travados
         </CardTitle>
-        <Badge variant="secondary">{rows.length}</Badge>
+        {!semLeitura && <Badge variant="secondary">{rows.length}</Badge>}
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-xs text-muted-foreground">
@@ -119,10 +122,16 @@ export function BoardStuckPlayersPanel({ trailId, trailTitle }: BoardStuckPlayer
               <Skeleton key={index} className="h-10 w-full" />
             ))}
           </div>
-        ) : rows.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            Nenhum jogador travado acima do limite informado.
-          </p>
+        ) : semLeitura ? null : rows.length === 0 ? (
+          <EmptyState
+            compact
+            title="Nenhum jogador travado acima do limite informado"
+            description={
+              maxHours > MIN_HOURS
+                ? "Reduza o limite para ver quem está parado há menos tempo."
+                : 'Este já é o menor limite (1 hora). Use "Atualizar" para conferir de novo.'
+            }
+          />
         ) : (
           <ul className="divide-y divide-border rounded-lg border border-border">
             {rows.map((row) => (

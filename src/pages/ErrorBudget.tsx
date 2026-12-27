@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -269,19 +269,20 @@ function ErrorBudget() {
                 </CardHeader>
                 <CardContent>
                   <div className="h-72">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart accessibilityLayer data={chart}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                        <XAxis dataKey="day" tick={{ fontSize: 12 }} />
-                        <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
-                        <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
-                        <Legend wrapperStyle={{ fontSize: 12 }} />
-                        <ReferenceLine y={0} stroke="hsl(var(--border))" />
-                        <Area type="monotone" dataKey="webhook_fail" name="Webhooks (falhas)" stroke="hsl(var(--destructive))" fill="hsl(var(--destructive) / 0.25)" strokeWidth={2} />
-                        <Area type="monotone" dataKey="api_fail" name="API externa (falhas)" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.20)" strokeWidth={2} />
-                      </AreaChart>
-                    </ResponsiveContainer>
-                    <DadosDoGrafico titulo="Falhas diárias dos últimos 30 dias" dados={chart} rotulo="day" series={[{ chave: "webhook_fail", nome: "Webhooks (falhas)" }, { chave: "api_fail", nome: "API externa (falhas)" }]} />
+                    <GraficoAcessivel titulo="Falhas diárias dos últimos 30 dias" dados={chart} rotulo="day" series={[{ chave: "webhook_fail", nome: "Webhooks (falhas)" }, { chave: "api_fail", nome: "API externa (falhas)" }]}>
+                      <ResponsiveContainer width="100%" height="100%">
+                        <AreaChart accessibilityLayer data={chart}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                          <XAxis dataKey="day" tick={{ fontSize: 12 }} />
+                          <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
+                          <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
+                          <Legend wrapperStyle={{ fontSize: 12 }} />
+                          <ReferenceLine y={0} stroke="hsl(var(--border))" />
+                          <Area type="monotone" dataKey="webhook_fail" name="Webhooks (falhas)" stroke="hsl(var(--destructive))" fill="hsl(var(--destructive) / 0.25)" strokeWidth={2} />
+                          <Area type="monotone" dataKey="api_fail" name="API externa (falhas)" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.20)" strokeWidth={2} />
+                        </AreaChart>
+                      </ResponsiveContainer>
+                    </GraficoAcessivel>
                   </div>
                 </CardContent>
               </Card>

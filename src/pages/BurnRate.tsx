@@ -14,6 +14,7 @@ import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { getErrorMessage } from "@/lib/errorMessages";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface BurnResp {
   window_minutes: number;
@@ -212,7 +213,11 @@ function BurnRate() {
             </div>
           )}
           {alerts.data && alerts.data.length === 0 && (
-            <div className="text-sm text-muted-foreground">Nenhum alerta de burn-rate registrado.</div>
+            <EmptyState
+              compact
+              title="Nenhum alerta de burn-rate registrado"
+              description="Alertas aparecem aqui quando o consumo do orçamento de erros acelerar."
+            />
           )}
           <div className="space-y-2">
             {alerts.data?.map((a) => (

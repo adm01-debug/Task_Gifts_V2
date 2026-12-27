@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { formatNumber } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 
 type AdminPurchase = ShopPurchase & { profile?: { display_name: string; email: string } };
 
@@ -137,14 +138,12 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
           onRetry={() => { void refetch(); }}
         />
       ) : purchases?.length === 0 && !isPlaceholderData ? (
-        <Card>
-          <CardContent className="py-12 text-center">
-            <ShoppingCart className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
-            <p className="text-muted-foreground">
-              {filtro ? "Nenhum pedido com esse status" : "Nenhum pedido realizado ainda"}
-            </p>
-          </CardContent>
-        </Card>
+        <EmptyState
+          icon={ShoppingCart}
+          {...(filtro
+            ? { variant: "no-results" as const, title: "Nenhum pedido com esse status", description: "Volte à lista completa para ver os demais pedidos.", action: { label: "Ver todos os pedidos", onClick: () => filtrar(undefined) } }
+            : { title: "Nenhum pedido realizado ainda", description: "Os resgates feitos na loja aparecem aqui para aprovação." })}
+        />
       ) : (
         <div className="space-y-3" aria-busy={isPlaceholderData}>
           {purchases?.map((purchase, index) => {

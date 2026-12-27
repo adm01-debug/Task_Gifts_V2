@@ -24,6 +24,7 @@ import {
 import { type ShopPromotion, type CreatePromotionInput } from "@/services/shopService";
 import { format } from "date-fns";
 import { PromotionFormDialog, type PromotionFormData } from "./PromotionFormDialog";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsManager(_, ref) {
   const { data: promotions, isLoading } = useAdminPromotions();
@@ -108,12 +109,12 @@ export const PromotionsManager = forwardRef<HTMLDivElement>(function PromotionsM
       </div>
 
       {promotions?.length === 0 ? (
-        <Card>
-          <CardContent className="py-12 text-center">
-            <Zap className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
-            <p className="text-muted-foreground">Nenhuma promoção criada ainda</p>
-          </CardContent>
-        </Card>
+        <EmptyState
+          icon={Zap}
+          title="Nenhuma promoção criada ainda"
+          description="Crie a primeira promoção para destacar recompensas na loja."
+          action={{ label: "Criar promoção", onClick: handleCreate }}
+        />
       ) : (
         <div className="grid grid-cols-1 gap-3">
           <AnimatePresence mode="popLayout">

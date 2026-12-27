@@ -36,6 +36,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { isFunctionDeployed } from "@/lib/edgeAvailability";
 import { formatNumber } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface PurchaseGovernanceDialogProps {
   purchase: (ShopPurchase & { profile?: { display_name: string; email: string } }) | null;
@@ -288,9 +289,11 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
             {trailLoading ? (
               <p className="text-sm text-muted-foreground">Carregando histórico...</p>
             ) : !trail?.length ? (
-              <p className="text-sm text-muted-foreground">
-                Nenhuma ação registrada para este resgate ainda.
-              </p>
+              <EmptyState
+                compact className="min-h-0 py-3"
+                title="Nenhuma ação registrada para este resgate ainda"
+                description="Aprovações e recusas deste resgate aparecem aqui."
+              />
             ) : (
               <ScrollArea className="max-h-64 pr-3">
                 <ol className="space-y-3">

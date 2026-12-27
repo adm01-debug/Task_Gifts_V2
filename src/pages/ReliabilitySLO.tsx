@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { useState } from "react";
@@ -249,19 +249,20 @@ function ReliabilitySLO() {
                   </CardHeader>
                   <CardContent>
                     <div className="h-64">
-                      <ResponsiveContainer width="100%" height="100%">
-                        <LineChart accessibilityLayer data={chart}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                          <XAxis dataKey="time" tick={{ fontSize: 12 }} />
-                          <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 12 }} />
-                          <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} />
-                          <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
-                          <Legend wrapperStyle={{ fontSize: 12 }} />
-                          <Line yAxisId="left" type="monotone" dataKey="wh_rate" name="Sucesso %" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
-                          <Line yAxisId="right" type="monotone" dataKey="wh_p95" name="p95 (ms)" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
-                        </LineChart>
-                      </ResponsiveContainer>
-                      <DadosDoGrafico titulo="Webhooks: taxa de sucesso e p95" dados={chart} rotulo="time" series={[{ chave: "wh_rate", nome: "Sucesso %" }, { chave: "wh_p95", nome: "p95 (ms)" }]} />
+                      <GraficoAcessivel titulo="Webhooks: taxa de sucesso e p95" dados={chart} rotulo="time" series={[{ chave: "wh_rate", nome: "Sucesso %" }, { chave: "wh_p95", nome: "p95 (ms)" }]}>
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart accessibilityLayer data={chart}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                            <XAxis dataKey="time" tick={{ fontSize: 12 }} />
+                            <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 12 }} />
+                            <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} />
+                            <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
+                            <Legend wrapperStyle={{ fontSize: 12 }} />
+                            <Line yAxisId="left" type="monotone" dataKey="wh_rate" name="Sucesso %" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
+                            <Line yAxisId="right" type="monotone" dataKey="wh_p95" name="p95 (ms)" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      </GraficoAcessivel>
                     </div>
                   </CardContent>
                 </Card>
@@ -272,18 +273,19 @@ function ReliabilitySLO() {
                   </CardHeader>
                   <CardContent>
                     <div className="h-64">
-                      <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart accessibilityLayer data={chart}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                          <XAxis dataKey="time" tick={{ fontSize: 12 }} />
-                          <YAxis tick={{ fontSize: 12 }} />
-                          <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
-                          <Legend wrapperStyle={{ fontSize: 12 }} />
-                          <Area type="monotone" dataKey="api_total" name="Total" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.15)" strokeWidth={2} />
-                          <Area type="monotone" dataKey="api_errors" name="Erros" stroke="hsl(var(--destructive))" fill="hsl(var(--destructive) / 0.25)" strokeWidth={2} />
-                        </AreaChart>
-                      </ResponsiveContainer>
-                      <DadosDoGrafico titulo="API externa: volume e erros" dados={chart} rotulo="time" series={[{ chave: "api_total", nome: "Total" }, { chave: "api_errors", nome: "Erros" }]} />
+                      <GraficoAcessivel titulo="API externa: volume e erros" dados={chart} rotulo="time" series={[{ chave: "api_total", nome: "Total" }, { chave: "api_errors", nome: "Erros" }]}>
+                        <ResponsiveContainer width="100%" height="100%">
+                          <AreaChart accessibilityLayer data={chart}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                            <XAxis dataKey="time" tick={{ fontSize: 12 }} />
+                            <YAxis tick={{ fontSize: 12 }} />
+                            <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
+                            <Legend wrapperStyle={{ fontSize: 12 }} />
+                            <Area type="monotone" dataKey="api_total" name="Total" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.15)" strokeWidth={2} />
+                            <Area type="monotone" dataKey="api_errors" name="Erros" stroke="hsl(var(--destructive))" fill="hsl(var(--destructive) / 0.25)" strokeWidth={2} />
+                          </AreaChart>
+                        </ResponsiveContainer>
+                      </GraficoAcessivel>
                     </div>
                   </CardContent>
                 </Card>

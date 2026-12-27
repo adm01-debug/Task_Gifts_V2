@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { motion } from "framer-motion";
 import { Activity, Clock, TrendingUp } from "lucide-react";
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
@@ -46,27 +46,28 @@ export function AnalyticsChartTabs({ hourlyData, dailyData, categoryColors, cate
             </CardHeader>
             <CardContent>
               <div className="h-80">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart accessibilityLayer data={hourlyData}>
-                    <defs>
+                <GraficoAcessivel titulo="Atividade por hora (últimas 24h)" dados={hourlyData} rotulo="hour" series={Object.keys(categoryColors).map((cat) => ({ chave: cat, nome: categoryLabels[cat] }))}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart accessibilityLayer data={hourlyData}>
+                      <defs>
+                        {Object.entries(categoryColors).map(([cat, color]) => (
+                          <linearGradient key={cat} id={`color${cat}`} x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor={color} stopOpacity={0.4} />
+                            <stop offset="95%" stopColor={color} stopOpacity={0} />
+                          </linearGradient>
+                        ))}
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                      <XAxis dataKey="hour" stroke="hsl(var(--muted-foreground))" fontSize={12} interval={2} />
+                      <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                      <Tooltip content={<CustomTooltip />} />
+                      <Legend />
                       {Object.entries(categoryColors).map(([cat, color]) => (
-                        <linearGradient key={cat} id={`color${cat}`} x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor={color} stopOpacity={0.4} />
-                          <stop offset="95%" stopColor={color} stopOpacity={0} />
-                        </linearGradient>
+                        <Area key={cat} type="monotone" dataKey={cat} name={categoryLabels[cat]} stroke={color} fill={`url(#color${cat})`} stackId="1" />
                       ))}
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="hour" stroke="hsl(var(--muted-foreground))" fontSize={12} interval={2} />
-                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                    <Tooltip content={<CustomTooltip />} />
-                    <Legend />
-                    {Object.entries(categoryColors).map(([cat, color]) => (
-                      <Area key={cat} type="monotone" dataKey={cat} name={categoryLabels[cat]} stroke={color} fill={`url(#color${cat})`} stackId="1" />
-                    ))}
-                  </AreaChart>
-                </ResponsiveContainer>
-                <DadosDoGrafico titulo="Atividade por hora (últimas 24h)" dados={hourlyData} rotulo="hour" series={Object.keys(categoryColors).map((cat) => ({ chave: cat, nome: categoryLabels[cat] }))} />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </GraficoAcessivel>
               </div>
             </CardContent>
           </Card>
@@ -81,19 +82,20 @@ export function AnalyticsChartTabs({ hourlyData, dailyData, categoryColors, cate
             </CardHeader>
             <CardContent>
               <div className="h-80">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart accessibilityLayer data={dailyData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="date" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                    <Tooltip content={<CustomTooltip />} />
-                    <Legend />
-                    {Object.entries(categoryColors).map(([cat, color]) => (
-                      <Bar key={cat} dataKey={cat} name={categoryLabels[cat]} fill={color} radius={[2, 2, 0, 0]} stackId="stack" />
-                    ))}
-                  </BarChart>
-                </ResponsiveContainer>
-                <DadosDoGrafico titulo="Atividade por dia (7 dias)" dados={dailyData} rotulo="date" series={Object.keys(categoryColors).map((cat) => ({ chave: cat, nome: categoryLabels[cat] }))} />
+                <GraficoAcessivel titulo="Atividade por dia (7 dias)" dados={dailyData} rotulo="date" series={Object.keys(categoryColors).map((cat) => ({ chave: cat, nome: categoryLabels[cat] }))}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart accessibilityLayer data={dailyData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                      <XAxis dataKey="date" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                      <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                      <Tooltip content={<CustomTooltip />} />
+                      <Legend />
+                      {Object.entries(categoryColors).map(([cat, color]) => (
+                        <Bar key={cat} dataKey={cat} name={categoryLabels[cat]} fill={color} radius={[2, 2, 0, 0]} stackId="stack" />
+                      ))}
+                    </BarChart>
+                  </ResponsiveContainer>
+                </GraficoAcessivel>
               </div>
             </CardContent>
           </Card>

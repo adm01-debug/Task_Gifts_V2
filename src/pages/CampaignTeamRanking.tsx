@@ -279,9 +279,11 @@ function CampaignTeamRanking() {
                   </div>
 
                   {entry.members.length === 0 ? (
-                    <p className="p-6 text-center text-sm text-muted-foreground">
-                      Nenhum colaborador alocado nesta equipe.
-                    </p>
+                    <EmptyState
+                      compact
+                      title="Nenhum colaborador alocado nesta equipe"
+                      description="A alocação é feita no painel de equipes da campanha."
+                    />
                   ) : (
                     <div className="overflow-x-auto">
                       <Table>

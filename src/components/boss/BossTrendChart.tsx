@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useMemo } from "react";
 import { TrendingDown, TrendingUp, Minus } from "lucide-react";
 import {
@@ -55,48 +55,49 @@ export function BossTrendChart({
       </div>
 
       <div className="h-[160px] w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart accessibilityLayer data={trend.points} margin={{ top: 4, right: 4, bottom: 0, left: -22 }}>
-            <CartesianGrid strokeDasharray="3 3" className="stroke-border/50" vertical={false} />
-            <XAxis
-              dataKey="label"
-              tickLine={false}
-              axisLine={false}
-              fontSize={12}
-              className="fill-muted-foreground"
-            />
-            <YAxis
-              allowDecimals={false}
-              tickLine={false}
-              axisLine={false}
-              fontSize={12}
-              className="fill-muted-foreground"
-            />
-            <Tooltip
-              cursor={{ className: "fill-muted/40" }}
-              contentStyle={{
-                background: "hsl(var(--popover))",
-                border: "1px solid hsl(var(--border))",
-                borderRadius: 8,
-                fontSize: 12,
-                color: "hsl(var(--popover-foreground))",
-              }}
-              formatter={(value, _name, item) => {
-                const point = item?.payload as { defeats?: number } | undefined;
-                return [`${value} vitória(s) · ${point?.defeats ?? 0} derrota(s)`, "Resultado"];
-              }}
-            />
-            <Bar dataKey="victories" radius={[4, 4, 0, 0]}>
-              {trend.points.map((point) => (
-                <Cell
-                  key={point.month}
-                  className={point.battles > 0 ? "fill-primary" : "fill-muted"}
-                />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-        <DadosDoGrafico titulo="Tendência mensal" dados={trend.points} rotulo="label" series={[{ chave: "victories", nome: "Vitórias" }, { chave: "defeats", nome: "Derrotas" }]} />
+        <GraficoAcessivel titulo="Tendência mensal" dados={trend.points} rotulo="label" series={[{ chave: "victories", nome: "Vitórias" }, { chave: "defeats", nome: "Derrotas" }]}>
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart accessibilityLayer data={trend.points} margin={{ top: 4, right: 4, bottom: 0, left: -22 }}>
+              <CartesianGrid strokeDasharray="3 3" className="stroke-border/50" vertical={false} />
+              <XAxis
+                dataKey="label"
+                tickLine={false}
+                axisLine={false}
+                fontSize={12}
+                className="fill-muted-foreground"
+              />
+              <YAxis
+                allowDecimals={false}
+                tickLine={false}
+                axisLine={false}
+                fontSize={12}
+                className="fill-muted-foreground"
+              />
+              <Tooltip
+                cursor={{ className: "fill-muted/40" }}
+                contentStyle={{
+                  background: "hsl(var(--popover))",
+                  border: "1px solid hsl(var(--border))",
+                  borderRadius: 8,
+                  fontSize: 12,
+                  color: "hsl(var(--popover-foreground))",
+                }}
+                formatter={(value, _name, item) => {
+                  const point = item?.payload as { defeats?: number } | undefined;
+                  return [`${value} vitória(s) · ${point?.defeats ?? 0} derrota(s)`, "Resultado"];
+                }}
+              />
+              <Bar dataKey="victories" radius={[4, 4, 0, 0]}>
+                {trend.points.map((point) => (
+                  <Cell
+                    key={point.month}
+                    className={point.battles > 0 ? "fill-primary" : "fill-muted"}
+                  />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </GraficoAcessivel>
       </div>
 
       {trend.bestMonth && (

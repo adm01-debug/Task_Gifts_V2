@@ -24,6 +24,7 @@ import {
   type PillarBenchmarkRow,
 } from "@/lib/climateBenchmark";
 import { formatNumber } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface BenchmarkComparisonProps {
   rows: PillarBenchmarkRow[] | undefined;
@@ -103,9 +104,11 @@ export function BenchmarkComparison({
         </CardHeader>
         <CardContent className="space-y-3">
           {segmentControls}
-          <p className="text-sm text-muted-foreground">
-            Ainda não há respostas suficientes no recorte atual para comparar com o mercado.
-          </p>
+          <EmptyState
+            compact
+            title="Ainda não há respostas suficientes no recorte atual"
+            description="Amplie o recorte ou aguarde mais respostas para comparar com o mercado."
+          />
         </CardContent>
       </Card>
     );
