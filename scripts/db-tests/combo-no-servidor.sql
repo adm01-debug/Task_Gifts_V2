@@ -1,4 +1,5 @@
--- Prova de 20261301100100_combo_calculado_no_servidor.sql.
+-- Prova de 20261301100100_combo_calculado_no_servidor.sql e, na segunda parte, da
+-- proposta docs/pendencias/17-combo-pago-pelo-banco.sql (não é migration).
 --   PGPORT=55611 scripts/db-tests/rodar.sh supabase/migrations/20261301100100_combo_calculado_no_servidor.sql \
 --     scripts/db-tests/combo-no-servidor.sql esquema-combo-servidor.sql
 -- Controle (mesmo comando com /dev/null no lugar da migration): confirma o furo.
@@ -43,7 +44,42 @@ do $$ begin
 exception when insufficient_privilege then raise notice 'OK: DELETE recusado';
 end $$;
 
-\echo '=== 3) o banco calcula o combo: 1x, 1x, 1.5x, 1.5x, 2x, 2x (p_bonus do cliente nao soma) ==='
+\echo '=== 3) sem a proposta o XP segue em 1x, como hoje; p_bonus do cliente nao soma ==='
+do $$ declare v integer; r integer[] := '{}'; begin
+  for n in 1..5 loop
+    select amount into v from public.add_xp(auth.uid(), 'quest', 'f' || n, 100000);
+    r := r || v;
+  end loop;
+  if r <> array[100, 100, 100, 100, 100] then raise exception 'FALHOU: creditos %', r; end if;
+  raise notice 'OK: creditos %', r;
+end $$;
+
+\echo '=== 6) ponto: o bonus de sequencia continua sendo pago ==='
+reset role;
+delete from public.user_combos;
+insert into public.attendance_settings (work_start_time, tolerance_minutes, streak_milestone, xp_streak_bonus)
+values ('23:59', 0, 5, 50);
+insert into public.attendance_streaks (user_id, current_streak, last_punctual_date)
+values ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 4, :'hoje'::date - 1);
+set role authenticated;
+set request.jwt.claim.sub = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+select xp_credited, xp_base, bonus_xp from public.attendance_check_in() \gset
+\echo creditado :xp_credited base :xp_base bonus :bonus_xp
+reset role;
+do $$ begin
+  -- base 15 + bonus de marco limitado ao valor base (regra de economy_credit).
+  if (select xp from public.profiles where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb') <> 30 then
+    raise exception 'FALHOU: ponto com marco creditou %', (select xp from public.profiles where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb');
+  end if;
+  raise notice 'OK: ponto 15 + 15 de marco';
+end $$;
+
+\echo '=== 7) PROPOSTA: o banco calcula o combo: 1x, 1x, 1.5x, 1.5x, 2x, 2x ==='
+\ir ../../docs/pendencias/17-combo-pago-pelo-banco.sql
+delete from public.user_combos;
+delete from public.economy_grants;
+set role authenticated;
+set request.jwt.claim.sub = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
 do $$ declare v integer; r integer[] := '{}'; begin
   for n in 1..6 loop
     select amount into v from public.add_xp(auth.uid(), 'quest', 'f' || n, 100000);
@@ -60,14 +96,14 @@ do $$ declare c public.user_combos; begin
   raise notice 'OK: contador 6, 2x, bonus 300';
 end $$;
 
-\echo '=== 4) evento repetido nao conta acao ==='
+\echo '=== 8) evento repetido nao conta acao ==='
 select amount as deve_ser_0 from public.add_xp(auth.uid(), 'quest', 'f1', 0);
 do $$ begin
   if (select actions_count from public.user_combos where user_id = auth.uid()) <> 6 then raise exception 'FALHOU'; end if;
   raise notice 'OK';
 end $$;
 
-\echo '=== 5) sem linha previa o banco cria; multiplicador forjado antes e ignorado ==='
+\echo '=== 9) sem linha previa o banco cria; multiplicador forjado antes e ignorado ==='
 reset role;
 delete from public.user_combos;
 insert into public.user_combos (user_id, combo_date, max_multiplier_reached)
@@ -87,25 +123,6 @@ select count(*) as linhas, bool_and(combo_date = :'hoje') as no_dia_do_front fro
 do $$ begin
   if (select count(*) from public.user_combos where actions_count = 1) <> 1 then raise exception 'FALHOU: nao criou a linha'; end if;
   raise notice 'OK: linha criada pelo banco';
-end $$;
-
-\echo '=== 6) ponto: o bonus de sequencia continua sendo pago ==='
-delete from public.user_combos;
-insert into public.attendance_settings (work_start_time, tolerance_minutes, streak_milestone, xp_streak_bonus)
-values ('23:59', 0, 5, 50);
-insert into public.attendance_streaks (user_id, current_streak, last_punctual_date)
-values ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 4, :'hoje'::date - 1);
-set role authenticated;
-set request.jwt.claim.sub = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
-select xp_credited, xp_base, bonus_xp from public.attendance_check_in() \gset
-\echo creditado :xp_credited base :xp_base bonus :bonus_xp
-reset role;
-do $$ begin
-  -- base 15 + bonus de marco limitado ao valor base (regra de economy_credit).
-  if (select xp from public.profiles where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb') <> 30 then
-    raise exception 'FALHOU: ponto com marco creditou %', (select xp from public.profiles where id = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb');
-  end if;
-  raise notice 'OK: ponto 15 + 15 de marco';
 end $$;
 
 \else

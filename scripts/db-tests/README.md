@@ -96,7 +96,8 @@ scripts/db-tests/rodar.sh supabase/migrations/20261301100000_certificado_pelo_se
                           scripts/db-tests/certificado-pelo-servidor.sql esquema-certificado-servidor.sql
 ```
 
-Combo do dia calculado pelo banco (mesmo controle com `/dev/null`):
+Combo do dia sem gravação pelo cliente, e, na segunda parte, a proposta de pagá-lo pelo banco
+(`docs/pendencias/17-combo-pago-pelo-banco.md`; mesmo controle com `/dev/null`):
 
 ```bash
 scripts/db-tests/rodar.sh supabase/migrations/20261301100100_combo_calculado_no_servidor.sql \
