@@ -79,4 +79,32 @@ describe("resgate da loja com saldo em tela (etapa 65)", () => {
     expect(saldo(cliente)).toBe(1200);
     expect(String(avisos.erro.mock.calls[0][0])).toMatch(/moedas foram devolvidas/i);
   });
+
+  // Etapa 8 (plano 190): "Estoque insuficiente." contem "insuficiente" e caia no
+  // aviso de saldo, mandando a pessoa conferir moedas que nao faltavam.
+  it("estoque acabado avisa item esgotado, sem falar em saldo", async () => {
+    comprar.resposta = Promise.reject(new Error("Estoque insuficiente."));
+    const { hook } = cenario();
+
+    act(() => {
+      hook.result.current.mutate({ rewardId: "r1", requestId: "k1" });
+    });
+
+    await waitFor(() => expect(avisos.erro).toHaveBeenCalled());
+    const [titulo, opcoes] = avisos.erro.mock.calls[0];
+    expect(titulo).toBe("Item esgotado — suas moedas foram devolvidas.");
+    expect(opcoes.description).toBe("O item aparece como esgotado na loja.");
+  });
+
+  it("moedas insuficientes continua avisando sobre o saldo", async () => {
+    comprar.resposta = Promise.reject(new Error("Moedas insuficientes."));
+    const { hook } = cenario();
+
+    act(() => {
+      hook.result.current.mutate({ rewardId: "r1", requestId: "k1" });
+    });
+
+    await waitFor(() => expect(avisos.erro).toHaveBeenCalled());
+    expect(String(avisos.erro.mock.calls[0][0])).toMatch(/^Saldo insuficiente/);
+  });
 });

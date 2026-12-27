@@ -124,15 +124,16 @@ export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
       const motivo = error.message || "Erro ao resgatar recompensa";
       // Etapa 167: o RPC so diz "coins insuficientes". Se o saldo baixou em outra
       // aba, o numero em tela esta velho; o fetch do perfil ja foi refeito acima.
+      // "Estoque insuficiente" tambem tem "insuficiente": testar a frase inteira.
+      const faltamMoedas = /(moedas|coins) insuficientes/i.test(motivo);
+      const semEstoque = /estoque|esgotad/i.test(motivo);
       toast.error(
-        /insuficiente/i.test(motivo)
+        faltamMoedas
           ? "Saldo insuficiente — seu saldo foi atualizado. Confira o valor na tela."
-          : `Resgate não concluído — suas moedas foram devolvidas. ${motivo}`,
-        {
-          description: /estoque|esgotad/i.test(motivo)
-            ? "O item aparece como esgotado na loja."
-            : undefined,
-        },
+          : semEstoque
+            ? "Item esgotado — suas moedas foram devolvidas."
+            : `Resgate não concluído — suas moedas foram devolvidas. ${motivo}`,
+        { description: semEstoque ? "O item aparece como esgotado na loja." : undefined },
       );
     },
   });
