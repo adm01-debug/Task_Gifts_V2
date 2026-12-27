@@ -90,8 +90,10 @@ select confere(not has_role(auth.uid(), 'admin'), 'liberação expirada não val
 -- 4. Gestor de equipe: o reset de senha não passa por has_role.
 select entrar('92', 's-92');
 select confere(not pode_revisar_reset_senha('00000000-0000-0000-0000-0000000000e1'), 'gestor sem o código não revisa reset');
+select deve_recusar($q$insert into nine_box_evaluations (user_id, evaluator_id) values ('00000000-0000-0000-0000-0000000000e1', auth.uid())$q$, 'gestor sem o código não avalia a equipe (não passa por has_role)');
 select verificar('92', 's-92');
 select confere(pode_revisar_reset_senha('00000000-0000-0000-0000-0000000000e1'), 'gestor com o código revisa reset');
+insert into nine_box_evaluations (user_id, evaluator_id) values ('00000000-0000-0000-0000-0000000000e1', auth.uid());
 
 -- 5. Cron e service_role (sem usuário) não são afetados.
 select set_config('request.jwt.claims', '', false), set_config('request.jwt.claim.sub', '', false);

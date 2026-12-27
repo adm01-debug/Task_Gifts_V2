@@ -120,12 +120,14 @@ AS $$
      );
 $$;
 
--- Estas três têm policy de admin lendo user_roles direto, sem has_role.
+-- Portas que não passam por has_role: três têm policy de admin lendo user_roles
+-- direto, e nine_box_evaluations aceita gravação do gestor por
+-- team_members.is_manager.
 DO $$
 DECLARE
   v_tabela text;
 BEGIN
-  FOREACH v_tabela IN ARRAY ARRAY['goal_templates', 'geo_settings', 'geo_allowed_countries'] LOOP
+  FOREACH v_tabela IN ARRAY ARRAY['goal_templates', 'geo_settings', 'geo_allowed_countries', 'nine_box_evaluations'] LOOP
     IF to_regclass('public.' || v_tabela) IS NULL THEN
       CONTINUE;
     END IF;
@@ -140,6 +142,17 @@ BEGIN
 END;
 $$;
 
+-- Só troca o corpo que ainda tem o defeito (a troca do sub). Uma give_kudos mais
+-- nova, já sem ele (20261301300000 traz trava e contagem de elogio apagado), não
+-- é sobrescrita quando este arquivo é aplicado ou reaplicado depois dela.
+DO $guarda$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_proc
+     WHERE oid = to_regprocedure('public.give_kudos(uuid,text,uuid,boolean)')
+       AND prosrc LIKE '%request.jwt.claim.sub%'
+  ) THEN
+    EXECUTE $ddl$
 CREATE OR REPLACE FUNCTION public.give_kudos(p_to_user_id uuid, p_message text, p_badge_id uuid DEFAULT NULL::uuid, p_is_public boolean DEFAULT true)
  RETURNS TABLE(kudos_id uuid, enviados_hoje integer, xp_creditado integer, xp_repetido boolean)
  LANGUAGE plpgsql
@@ -217,3 +230,7 @@ BEGIN
   RETURN QUERY SELECT v_id, v_hoje + 1, COALESCE(v_xp, 0), COALESCE(v_already, false);
 END;
 $function$;
+    $ddl$;
+  END IF;
+END
+$guarda$;

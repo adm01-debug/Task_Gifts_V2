@@ -34,6 +34,7 @@ create table public.shop_promotions (id uuid primary key default gen_random_uuid
 create table public.goal_templates (id uuid primary key default gen_random_uuid(), title text);
 create table public.geo_settings (id uuid primary key default gen_random_uuid(), is_enabled boolean default false);
 create table public.geo_allowed_countries (id uuid primary key default gen_random_uuid(), country_code text);
+create table public.nine_box_evaluations (id uuid primary key default gen_random_uuid(), user_id uuid not null, evaluator_id uuid not null);
 create table public.password_reset_requests (id uuid primary key default gen_random_uuid(), user_id uuid not null, status text default 'pending');
 create table public.kudos (
   id uuid primary key default gen_random_uuid(), from_user_id uuid not null, to_user_id uuid not null,
@@ -603,9 +604,12 @@ begin
     execute format('create policy admin_direto on public.%I for all to authenticated using (exists (select 1 from user_roles ur where ur.user_id = auth.uid() and ur.role = ''admin''::app_role))', t);
   end loop;
 end $$;
+alter table public.nine_box_evaluations enable row level security;
+create policy "Admins and managers can create evaluations" on public.nine_box_evaluations for insert to public with check (has_role(auth.uid(), 'admin'::app_role) or exists (select 1 from team_members tm1 join team_members tm2 on tm1.department_id = tm2.department_id where tm1.user_id = auth.uid() and tm1.is_manager = true and tm2.user_id = nine_box_evaluations.user_id));
+grant select, insert, update, delete on public.nine_box_evaluations to authenticated;
 alter table public.password_reset_requests enable row level security;
 create policy "Managers can view team password reset requests" on public.password_reset_requests for select to authenticated using (pode_revisar_reset_senha(user_id));
 
 grant select, insert, update, delete on public.role_permissions, public.shop_promotions, public.goal_templates,
   public.geo_settings, public.geo_allowed_countries, public.user_roles to authenticated;
-grant select on public.password_reset_requests to authenticated;
+grant select on public.password_reset_requests, public.team_members to authenticated;
