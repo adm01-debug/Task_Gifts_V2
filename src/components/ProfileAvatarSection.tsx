@@ -93,8 +93,9 @@ export function ProfileAvatarSection({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-card/40 backdrop-blur-2xl rounded-3xl border border-white/5 overflow-hidden shadow-lg group"    >      {/* Header with Glassmorphism */}
-      <div className="p-4 sm:p-8 border-b border-white/5 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 relative overflow-hidden">
+      className="bg-card rounded-2xl border border-border/60 overflow-hidden shadow-sm group">
+      {/* Header */}
+      <div className="p-4 sm:p-6 border-b border-white/5 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 relative overflow-hidden">
         {/* Decorative elements */}
         <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full blur-[80px] -mr-16 -mt-16" />
         <div className="absolute bottom-0 left-0 w-24 h-24 bg-secondary/20 rounded-full blur-[60px] -ml-12 -mb-12" />
@@ -107,7 +108,7 @@ export function ProfileAvatarSection({
               </div>
               Avatar
             </h3>
-            <p className="text-caption font-semibold tracking-wider text-muted-foreground mt-1">Escolha como você aparece para os colegas</p>
+            <p className="text-sm text-muted-foreground mt-1">Escolha como você aparece para os colegas</p>
           </div>
           <Button
             onClick={openCustomizer}

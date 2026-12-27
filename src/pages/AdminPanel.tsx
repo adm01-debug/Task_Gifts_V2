@@ -107,18 +107,18 @@ const QuickLink = ({ icon: Icon, title, description, href, badge, color }: Quick
   const navigate = useNavigate();
   return (
     <motion.div whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}>
-      <Card className="cursor-pointer border-border/50 hover:border-primary/40 transition-all duration-300 group" onClick={() => navigate(href)}>
+      <Card className="h-full cursor-pointer border-border/50 transition-colors duration-200 hover:border-primary/40 group" onClick={() => navigate(href)}>
         <CardContent className="p-4">
           <div className="flex items-center gap-4">
-            <div className="p-3 rounded-xl transition-transform group-hover:scale-110" style={{ backgroundColor: `${color}15` }}>
-              <Icon className="w-5 h-5" style={{ color }} />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: `${color}15` }}>
+              <Icon className="h-4 w-4" style={{ color }} />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-foreground">{title}</h3>
+                <h3 className="truncate text-sm font-semibold text-foreground">{title}</h3>
                 {badge && <Badge variant="secondary" className="text-xs">{badge}</Badge>}
               </div>
-              <p className="text-sm text-muted-foreground truncate">{description}</p>
+              <p className="truncate text-xs text-muted-foreground">{description}</p>
             </div>
             <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
           </div>
