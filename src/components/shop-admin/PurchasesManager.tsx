@@ -1,4 +1,4 @@
-import { useState, useMemo, forwardRef } from "react";
+import { useEffect, useState, useMemo, forwardRef } from "react";
 import { motion } from "framer-motion";
 import {
   CheckCircle,
@@ -85,6 +85,12 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
     [purchases, selectedId]
   );
 
+  // Aprovado ou estornado sob um filtro, o pedido sai da lista: encerra a
+  // seleção, senão o diálogo reabriria sozinho se ele voltasse a aparecer.
+  useEffect(() => {
+    if (selectedId && purchases && !selectedPurchase) setSelectedId(null);
+  }, [selectedId, purchases, selectedPurchase]);
+
   const pendingCount = contagem?.pendentes ?? 0;
 
   const filtrar = (status: PurchaseStatus | undefined) => {
@@ -130,7 +136,7 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
           description="Não foi possível buscar os pedidos agora."
           onRetry={() => { void refetch(); }}
         />
-      ) : purchases?.length === 0 ? (
+      ) : purchases?.length === 0 && !isPlaceholderData ? (
         <Card>
           <CardContent className="py-12 text-center">
             <ShoppingCart className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -70,14 +70,17 @@ const pedido = (n: number, extra: Record<string, unknown> = {}) => ({
   ...extra,
 });
 
-const montar = (Tela: React.ComponentType = PurchaseHistory) =>
+const montar = (Tela: React.ComponentType = PurchaseHistory) => {
+  const cliente = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
-    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+    <QueryClientProvider client={cliente}>
       <MemoryRouter>
         <Tela />
       </MemoryRouter>
     </QueryClientProvider>,
   );
+  return cliente;
+};
 
 const pedidos = (quantos: number) => Array.from({ length: quantos }, (_, i) => pedido(i + 1));
 
@@ -123,6 +126,19 @@ describe("histórico de resgates", () => {
     expect(screen.getByText("Caneca 1")).toBeInTheDocument();
   });
 
+  // Um resgate novo desloca o range: a última linha da 1ª página volta na 2ª.
+  it("pedido novo entre duas páginas não duplica a linha da borda", async () => {
+    banco.linhas = pedidos(60);
+    montar();
+    await screen.findByText("Caneca 50");
+    banco.linhas = [pedido(61), ...banco.linhas];
+
+    fireEvent.click(screen.getByRole("button", { name: "Carregar mais" }));
+
+    expect(await screen.findByText("Caneca 55")).toBeInTheDocument();
+    expect(screen.getAllByText("Caneca 50")).toHaveLength(1);
+  });
+
   it("busca sem resultado avisa que há resgates antigos não carregados", async () => {
     banco.linhas = pedidos(60);
     montar();
@@ -158,6 +174,23 @@ describe("pedidos no painel da loja (etapa 132)", () => {
     expect(await screen.findByText("Caneca 111")).toBeInTheDocument();
     expect(screen.queryByText("Caneca 1")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Pendentes" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("pedido que sai do filtro fecha a revisão, que não reabre sozinha", async () => {
+    banco.linhas = [pedido(1, { status: "pending" })];
+    const cliente = montar(PurchasesManager);
+    fireEvent.click(await screen.findByRole("button", { name: "Pendentes" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Revisar" }));
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+
+    banco.linhas = [pedido(1, { status: "approved" })];
+    await cliente.invalidateQueries();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+
+    banco.linhas = [pedido(1, { status: "pending" })];
+    await cliente.invalidateQueries();
+    expect(await screen.findByText("Caneca 1")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("carregar mais traz a página seguinte", async () => {
