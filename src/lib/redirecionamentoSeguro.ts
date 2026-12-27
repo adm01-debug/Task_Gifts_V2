@@ -53,24 +53,45 @@ export function destinoSeguro(valor: string | null | undefined, padrao = "/"): s
 }
 
 /**
- * Chave em sessionStorage que guarda o destino de deep link atrav? s do
- * login com Google: o OAuth volta para `window.location.origin`, sem a query
- * `?redirect=`. Auth grava antes de sair, o App consome ao voltar.
+ * Chave em sessionStorage que guarda o destino de deep link através do login
+ * com Google: o OAuth volta para `window.location.origin`, sem a query
+ * `?redirect=`. O `Auth` grava antes de sair e o `ProtectedRoute` consome na
+ * volta em "/", já com sessão.
  */
 export const CHAVE_DESTINO_POS_LOGIN = "postLoginRedirect";
 
-/** Destino do login: `?redirect=` da URL; se ausente, o guardado pelo OAuth. */
-export function destinoPosLogin(search: string, padrao = "/"): string {
-  const daUrl = caminhoInternoSeguro(new URLSearchParams(search).get("redirect"));
-  if (daUrl) return daUrl;
+/** Depois disso o destino é sobra de uma tentativa abandonada. */
+export const VALIDADE_DESTINO_MS = 10 * 60_000;
+
+export function guardarDestinoOAuth(destino: string | null): void {
   try {
-    const guardado = sessionStorage.getItem(CHAVE_DESTINO_POS_LOGIN);
-    if (!guardado) return padrao;
-    sessionStorage.removeItem(CHAVE_DESTINO_POS_LOGIN);
-    return destinoSeguro(guardado, padrao);
+    if (!destino || destino === "/") sessionStorage.removeItem(CHAVE_DESTINO_POS_LOGIN);
+    else sessionStorage.setItem(CHAVE_DESTINO_POS_LOGIN, JSON.stringify({ p: destino, t: Date.now() }));
   } catch {
-    return padrao;
+    /* sessionStorage indisponível: cai no destino padrão */
   }
+}
+
+/** Só lê (seguro durante o render); quem usar chama `guardarDestinoOAuth(null)`. */
+export function lerDestinoOAuth(): string | null {
+  try {
+    const bruto = sessionStorage.getItem(CHAVE_DESTINO_POS_LOGIN);
+    if (!bruto) return null;
+    const { p, t } = JSON.parse(bruto) as { p?: string; t?: number };
+    if (typeof t !== "number" || Date.now() - t > VALIDADE_DESTINO_MS) return null;
+    return caminhoInternoSeguro(p);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Destino do login por `?redirect=`. Não toca no destino do OAuth: o `App`
+ * chama isto no render de qualquer rota, e consumir aqui apagava o deep link
+ * antes de alguém usá-lo.
+ */
+export function destinoPosLogin(search: string, padrao = "/"): string {
+  return destinoSeguro(new URLSearchParams(search).get("redirect"), padrao);
 }
 
 /**
