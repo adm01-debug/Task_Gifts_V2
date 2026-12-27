@@ -21,9 +21,30 @@ export interface OpinionResponseEntry {
   createdAt: string;
 }
 
+export interface OpinionTagEntry {
+  id: string;
+  opinionId: string;
+  tag: string;
+  createdAt: string;
+}
+
+/** Sem acento, só minúsculas e um espaço entre palavras; vazio vira `""`. */
+export function normalizarEtiqueta(tag: string): string {
+  return tag
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .slice(0, 40);
+}
+
 // As rPCs do canal ainda não constam nos tipos gerados do banco.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as any;
+
+/** Cliente tipado, para as tabelas que já estão nos tipos gerados. */
+const client = supabase;
 
 function toError(err: unknown, fallback: string): Error {
   return err instanceof Error ? err : new Error(fallback);
@@ -156,5 +177,64 @@ export const opinionsService = {
       isInternal: row.is_internal === true,
       createdAt: String(row.created_at),
     }));
+  },
+
+  /**
+   * Etiquetas de uma manifestação. A tabela `opinion_tags` existia desde a
+   * criação do canal com policy de leitura/escrita para quem trata a
+   * manifestação, mas nenhuma camada lia nem gravava — o RH não tinha como
+   * marcar um tema recorrente para juntar as manifestações.
+   */
+  async listTags(opinionId: string): Promise<OpinionTagEntry[]> {
+    const { data, error } = await client
+      .from("opinion_tags")
+      .select("id, opinion_id, tag, created_at")
+      .eq("opinion_id", opinionId)
+      .order("created_at", { ascending: true });
+    if (error) {
+      logger.apiError("opinion_tags", error, "opinionsService");
+      throw toError(error, "Não foi possível carregar as etiquetas");
+    }
+    return (data ?? [])
+      .map((row) => ({
+        id: String(row.id),
+        opinionId: String(row.opinion_id),
+        tag: String(row.tag ?? ""),
+        createdAt: String(row.created_at),
+      }))
+      .filter((entry) => entry.tag.length > 0);
+  },
+
+  /** Grava a etiqueta já normalizada; devolve `null` quando é repetida. */
+  async addTag(opinionId: string, tag: string): Promise<OpinionTagEntry | null> {
+    const normalizada = normalizarEtiqueta(tag);
+    if (!normalizada) return null;
+
+    const { data, error } = await client
+      .from("opinion_tags")
+      .insert({ opinion_id: opinionId, tag: normalizada })
+      .select("id, opinion_id, tag, created_at")
+      .maybeSingle();
+    if (error) {
+      // 23505 = a mesma etiqueta já está na manifestação; não é falha para quem marcou.
+      if (error.code === "23505") return null;
+      logger.apiError("opinion_tag_add", error, "opinionsService");
+      throw toError(error, "Não foi possível salvar a etiqueta");
+    }
+    if (!data) return null;
+    return {
+      id: String(data.id),
+      opinionId: String(data.opinion_id),
+      tag: String(data.tag ?? ""),
+      createdAt: String(data.created_at),
+    };
+  },
+
+  async removeTag(tagId: string): Promise<void> {
+    const { error } = await client.from("opinion_tags").delete().eq("id", tagId);
+    if (error) {
+      logger.apiError("opinion_tag_remove", error, "opinionsService");
+      throw toError(error, "Não foi possível remover a etiqueta");
+    }
   },
 };
