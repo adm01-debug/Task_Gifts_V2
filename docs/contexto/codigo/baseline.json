@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d9d80926d8bf9edaa9649b1af30b932addcdab36",
+  "commit": "8ed3eee3c8247e2788fa0d969b8ca6641d90259c",
   "branch": "main",
-  "data_commit": "2026-12-27T14:34:28-03:00",
+  "data_commit": "2026-12-27T15:47:54-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8ed3eee",
+    "data": "2026-12-27",
+    "assunto": "fix(design): telas sociais, de campanha e de jogo mais legíveis (#1185)"
+   },
    {
     "sha": "d9d8092",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "8a1d5a0",
     "data": "2026-12-26",
     "assunto": "feat(gamificacao): metas da semana com progresso calculado no servidor (#1157)"
-   },
-   {
-    "sha": "eac3c2c",
-    "data": "2026-12-26",
-    "assunto": "feat(seguranca): retira a exportação de dados das telas (#1139)"
    }
   ],
-  "arquivos_mudados_7d": 836,
+  "arquivos_mudados_7d": 838,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 142
+    "mudancas": 140
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/prediction",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "src/components/onboarding",
@@ -214,12 +214,12 @@
     "mudancas": 18
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 16
    },
    {
-    "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 16
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 15
    },
    {
     "arquivo": "src/components/ProfileAvatarSection.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2593,
   "arquivos_codigo": 1998,
-  "linhas_codigo": 340619,
+  "linhas_codigo": 340624,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 90876
+   "linhas": 90879
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29639
+   "linhas": 29641
   },
   "src/services": {
    "arquivos": 118,

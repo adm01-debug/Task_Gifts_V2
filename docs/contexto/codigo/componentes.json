@@ -1623,7 +1623,7 @@
     "PasskeyLogin"
    ],
    "export_default": null,
-   "linhas": 101,
+   "linhas": 104,
    "dominio": "components/auth",
    "hooks_locais": [],
    "tabelas": [],
@@ -8462,7 +8462,7 @@
     "ClimateSurveys"
    ],
    "export_default": "ClimateSurveys",
-   "linhas": 200,
+   "linhas": 198,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8648,7 +8648,7 @@
     "Feedback"
    ],
    "export_default": "Feedback",
-   "linhas": 237,
+   "linhas": 243,
    "dominio": "pages",
    "hooks_locais": [
     "useFeedback360",
@@ -8744,7 +8744,7 @@
     "LightningQuizPage"
    ],
    "export_default": "LightningQuizPage",
-   "linhas": 390,
+   "linhas": 388,
    "dominio": "pages",
    "hooks_locais": [
     "useAnswerLightningQuestion",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d9d80926d8bf9edaa9649b1af30b932addcdab36` (2026-12-27T14:34:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8ed3eee3c8247e2788fa0d969b8ca6641d90259c` (2026-12-27T15:47:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2593 |
 | arquivos_codigo | 1998 |
-| linhas_codigo | 340619 |
+| linhas_codigo | 340624 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16805 nós · 43548 arestas · 1176 comunidades · grafo do commit `d9d80926`
-- comunidades maiores: lucide-react (435), Button (390), vitest (353), react (280), cn (277), @tanstack/react-query (276), Mentoria.tsx (217), client.ts (182), react-router-dom (156), Shop.tsx (143), formatNumber (136), PageShell.tsx (129)
+- 16806 nós · 43549 arestas · 1210 comunidades · grafo do commit `8ed3eee3`
+- comunidades maiores: lucide-react (344), vitest (325), react (258), button.tsx (232), getErrorMessage (200), skeleton.tsx (191), client.ts (179), react-router-dom (175), cn (170), @testing-library/react (166), date-fns (151), Mentoria.tsx (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -322,8 +322,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Shop.tsx (20)
 - supabase/functions/zapp-mensagens/index.ts (19)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
-- docs/pendencias/_ordem.md (16)
 - src/pages/Goals.tsx (16)
+- docs/pendencias/_ordem.md (15)
 - src/components/ProfileAvatarSection.tsx (15)
 - src/components/lms/ModuleViewer.tsx (15)
 - src/components/LeagueCard.tsx (14)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `8ed3eee` fix(design): telas sociais, de campanha e de jogo mais legíveis (#1185)
 - 2026-12-27 `d9d8092` fix(mensagens): avisos sem erro cru, um aviso por falha e texto de tela em PT-BR (#1183)
 - 2026-12-27 `2808eee` fix(ui): missoes no painel do gestor, filtros de postmortem unicos, textos em portugues (#1182)
 - 2026-12-27 `6a85ea1` fix(loja): aviso de resgate, saldo e estoque na hora, 2ª aprovação e paginação (#1180)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `4ea4559` fix(front): quebra o laco infinito de refetch da sincronizacao entre abas (#1171)
 - 2026-12-27 `ed6f086` fix(ui): acessos rapidos iguais, botao da loja na altura padrao e avatar do perfil compacto (#1169)
 - 2026-12-27 `c79e55f` fix(ui): bloco do usuario compacto no menu, ajuda fora do conteudo e menos movimento de verdade (#1168)
-- 2026-12-27 `cca9a02` fix(textos): abas administrativas em portugues, virgula decimal e capitalizacao dos formularios (#1167)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
