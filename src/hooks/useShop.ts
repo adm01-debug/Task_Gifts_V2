@@ -54,30 +54,48 @@ export function useUserPurchases() {
   });
 }
 
-type ResgateEmAndamento = { rewardId: string; quantity: number; precoUnitario: number; saldoAntes: number };
+type ResgateEmAndamento = {
+  rewardId: string;
+  quantity: number;
+  precoUnitario: number;
+  saldoAntes: number;
+  estoqueAntes: number | null;
+};
 
 export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
   const { onVerResgates } = opcoes;
   const queryClient = useQueryClient();
   const { user } = useAuth();
+  const definirEstoque = (rewardId: string, stock: number) =>
+    queryClient.setQueryData<ShopReward[]>(shopKeys.rewards(), (lista) =>
+      lista?.map((r) => (r.id === rewardId ? { ...r, stock } : r)),
+    );
 
   return useMutation({
     mutationKey: ["shop", "resgate"],
-    mutationFn: ({ rewardId, quantity = 1, requestId }: { rewardId: string; quantity?: number; requestId?: string }) =>
+    // `precoUnitario` e' o preco em tela (com promocao) e so' serve ao cache:
+    // quem cobra e' o servidor.
+    mutationFn: ({ rewardId, quantity = 1, requestId }: { rewardId: string; quantity?: number; requestId?: string; precoUnitario?: number }) =>
       shopService.purchaseReward(user!.id, rewardId, quantity, requestId),
-    // O saldo cai na hora: com a API lenta (2 s) o contador nao fica parado.
-    // O servidor continua sendo a fonte da verdade (onSettled invalida).
-    onMutate: async ({ rewardId, quantity = 1 }) => {
+    // Saldo e estoque caem na hora: com a API lenta (2 s) a tela nao fica parada.
+    // O servidor continua sendo a fonte da verdade (sucesso e erro invalidam).
+    onMutate: async ({ rewardId, quantity = 1, precoUnitario: precoEmTela }) => {
       const chavePerfil = profileKeys.detail(user!.id);
-      await queryClient.cancelQueries({ queryKey: chavePerfil });
+      await Promise.all([
+        queryClient.cancelQueries({ queryKey: chavePerfil }),
+        queryClient.cancelQueries({ queryKey: shopKeys.rewards(), exact: true }),
+      ]);
       const perfil = queryClient.getQueryData<Profile>(chavePerfil);
-      const precoUnitario = queryClient
+      const recompensa = queryClient
         .getQueryData<ShopReward[]>(shopKeys.rewards())
-        ?.find((r) => r.id === rewardId)?.price_coins ?? 0;
+        ?.find((r) => r.id === rewardId);
+      const precoUnitario = precoEmTela ?? recompensa?.price_coins ?? 0;
+      const estoqueAntes = recompensa?.stock ?? null;
       if (perfil && typeof perfil.coins === "number") {
         queryClient.setQueryData<Profile>(chavePerfil, { ...perfil, coins: perfil.coins - precoUnitario * quantity });
       }
-      return { rewardId, quantity, precoUnitario, saldoAntes: perfil?.coins ?? 0 } satisfies ResgateEmAndamento;
+      if (estoqueAntes !== null) definirEstoque(rewardId, Math.max(0, estoqueAntes - quantity));
+      return { rewardId, quantity, precoUnitario, saldoAntes: perfil?.coins ?? 0, estoqueAntes } satisfies ResgateEmAndamento;
     },
     onSuccess: ({ purchase, alreadyProcessed }, _variaveis, contexto) => {
       queryClient.invalidateQueries({ queryKey: shopKeys.all });
@@ -108,6 +126,9 @@ export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
     onError: (error: Error, _variaveis, contexto) => {
       // Devolve o saldo debitado na hora e diz que ele voltou, para a pessoa nao
       // ficar em duvida sobre quanto tem.
+      if (contexto && contexto.estoqueAntes !== null) {
+        definirEstoque(contexto.rewardId, contexto.estoqueAntes);
+      }
       if (contexto && user) {
         const chavePerfil = profileKeys.detail(user.id);
         const perfil = queryClient.getQueryData<Profile>(chavePerfil);

@@ -107,4 +107,27 @@ describe("resgate da loja com saldo em tela (etapa 65)", () => {
     await waitFor(() => expect(avisos.erro).toHaveBeenCalled());
     expect(String(avisos.erro.mock.calls[0][0])).toMatch(/^Saldo insuficiente/);
   });
+
+  // Plano 200, etapa 65: o cache debitava o preco cheio mesmo com oferta ativa,
+  // e o estoque so mudava depois do refetch.
+  it("debita o preço com promoção e baixa o estoque na hora; em erro devolve os dois", async () => {
+    let recusar: (motivo: Error) => void = () => {};
+    comprar.resposta = new Promise((_, rejeitar) => {
+      recusar = rejeitar;
+    });
+    const { cliente, hook } = cenario();
+    const estoque = () => cliente.getQueryData<ShopReward[]>(shopKeys.rewards())?.[0]?.stock;
+
+    act(() => {
+      hook.result.current.mutate({ rewardId: "r1", requestId: "k1", precoUnitario: 200 });
+    });
+
+    await waitFor(() => expect(saldo(cliente)).toBe(1000));
+    expect(estoque()).toBe(4);
+
+    recusar(new Error("Falha no servidor"));
+    await waitFor(() => expect(avisos.erro).toHaveBeenCalled());
+    expect(saldo(cliente)).toBe(1200);
+    expect(estoque()).toBe(5);
+  });
 });

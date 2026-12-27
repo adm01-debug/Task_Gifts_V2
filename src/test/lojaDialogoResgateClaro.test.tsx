@@ -13,7 +13,7 @@ import Shop from "@/pages/Shop";
  * foco ao card que o abriu. Saldo insuficiente vira aviso ligado ao botao.
  */
 
-const estado = { moedas: 500, estoque: 10, pendente: false };
+const estado = { moedas: 500, estoque: 10, pendente: false, promocoes: [] as unknown[] };
 const mutate = vi.fn();
 
 vi.mock("@/hooks/useShop", () => ({
@@ -26,7 +26,7 @@ vi.mock("@/hooks/useShop", () => ({
     isError: false,
     refetch: vi.fn(),
   }),
-  useActivePromotions: () => ({ data: [] }),
+  useActivePromotions: () => ({ data: estado.promocoes }),
   usePurchaseReward: () => ({ mutate, isPending: estado.pendente }),
 }));
 vi.mock("@/hooks/useProfiles", () => ({
@@ -65,6 +65,7 @@ beforeEach(() => {
   estado.moedas = 500;
   estado.estoque = 10;
   estado.pendente = false;
+  estado.promocoes = [];
   window.localStorage.clear();
 });
 
@@ -126,5 +127,30 @@ describe("diálogo de confirmação de resgate", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Cancelar" }));
     // O clique programático não move o foco; a página devolve ao card que abriu.
     await waitFor(() => expect(card.contains(document.activeElement)).toBe(true), { timeout: 2000 });
+  });
+
+  it("envia ao resgate o preço com a promoção, o mesmo que a tela mostra", async () => {
+    estado.promocoes = [{ reward_id: "r1", is_active: true, discount_coins: 20, discount_percent: null }];
+    montar();
+    abrirDialogo();
+    fireEvent.click(await screen.findByRole("button", { name: "Confirmar resgate" }));
+    expect(mutate.mock.calls[0][0]).toMatchObject({ rewardId: "r1", precoUnitario: 30 });
+  });
+
+  it("durante o envio, o saldo já debitado não vira aviso de saldo nem de estoque", async () => {
+    estado.moedas = 60;
+    estado.estoque = 1;
+    mutate.mockImplementation(() => {
+      // O hook debita saldo e estoque no cache antes da resposta.
+      estado.pendente = true;
+      estado.moedas = 10;
+      estado.estoque = 0;
+    });
+    montar();
+    abrirDialogo();
+    fireEvent.click(await screen.findByRole("button", { name: "Confirmar resgate" }));
+    const dialogo = await screen.findByRole("dialog");
+    expect(dialogo.textContent).toMatch(/Saldo depois do resgate: 10 moedas/);
+    expect(dialogo.textContent).not.toMatch(/Saldo insuficiente|Sem estoque/);
   });
 });
