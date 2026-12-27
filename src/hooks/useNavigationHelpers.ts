@@ -118,13 +118,17 @@ function podeRolar(alvoWindow: number, alvoContainer: number): boolean {
 
 type Tela = { pathname: string; search: string; state: unknown };
 
-/** Mesmo pathname, mas query (fora `page`) ou state diferentes: e a mesma tela. */
+/** Parametros que trocam o conteudo inteiro: pagina de lista e perfil visitado. */
+const PARAMETROS_DE_OUTRA_TELA = ["page", "user"];
+
+/** Mesmo pathname, com query (fora os acima) ou state diferentes: e a mesma tela. */
 function mudouSoNaMesmaTela(antes: Tela, depois: Tela): boolean {
   if (antes.pathname !== depois.pathname) return false;
   // Link para a propria URL (nada mudou) segue levando ao topo.
   if (antes.search === depois.search && antes.state === depois.state) return false;
-  const pagina = (search: string) => new URLSearchParams(search).get("page");
-  return pagina(antes.search) === pagina(depois.search);
+  const a = new URLSearchParams(antes.search);
+  const d = new URLSearchParams(depois.search);
+  return PARAMETROS_DE_OUTRA_TELA.every((nome) => a.get(nome) === d.get(nome));
 }
 
 /**
@@ -136,8 +140,8 @@ function mudouSoNaMesmaTela(antes: Tela, depois: Tela): boolean {
  * - Restaura somente quando a navegacao e POP (Voltar/Avancar do navegador ou
  *   do app). Em PUSH/REPLACE abre no topo, para uma tela nova nao "nascer rolada".
  * - PUSH/REPLACE que so troca query ou state na MESMA tela (aba, filtro, modal
- *   com entrada no historico) nao mexe na rolagem. `?page=` e a excecao:
- *   pagina nova de uma lista comeca no topo.
+ *   com entrada no historico) nao mexe na rolagem. Excecoes: `?page=` (pagina
+ *   nova de uma lista) e `?user=` (perfil de outra pessoa) comecam no topo.
  * - Espera ate ~1s o conteudo assincrono crescer o suficiente antes de rolar.
  */
 export function useScrollRestoration() {

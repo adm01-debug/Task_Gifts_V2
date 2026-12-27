@@ -183,6 +183,22 @@ describe("restauracao de rolagem", () => {
     expect(globalComMap.__posicoesRolagem?.get(chave)?.window).toBe(640);
   });
 
+  it("perfil de outra pessoa (?user=) abre no topo", async () => {
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <Rotas />
+      </MemoryRouter>,
+    );
+    scrollTo.mockClear();
+
+    await act(async () => {
+      navegar("/?user=colega");
+    });
+    await proximoFrame();
+
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
+
   it("pagina nova de uma lista (?page=) continua abrindo no topo", async () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
