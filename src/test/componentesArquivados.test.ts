@@ -29,7 +29,15 @@ function arquivosDe(dir: string, acc: string[] = []): string[] {
   return acc;
 }
 
+/** Etapa 164: indicadores animados sem nenhum importador. */
+const EFEITOS_APAGADOS = ["AnimatedCoinsIndicator.tsx", "AnimatedFireIndicator.tsx", "AnimatedLevelIndicator.tsx"];
+
 describe("componentes arquivados nao voltam sem uso", () => {
+  it("os indicadores órfãos seguem fora de effects/", () => {
+    const presentes = arquivosDe(join(process.cwd(), "src/components/effects")).map((f) => basename(f));
+    for (const nome of EFEITOS_APAGADOS) expect(presentes).not.toContain(nome);
+  });
+
   it("nenhum arquivo foi reintroduzido com o mesmo nome", () => {
     const presentes = arquivosDe(join(process.cwd(), "src/components/ui")).map((f) => basename(f));
     for (const nome of ARQUIVADA) {

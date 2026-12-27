@@ -259,3 +259,19 @@ describe("auditService — eventos prontos", () => {
     expect(p).toMatchObject({ action: "profile_update", entity_type: "profile", old_data: { bio: "a" }, new_data: { bio: "b" } });
   });
 });
+
+describe("etapa 118: listas sem select('*')", () => {
+  it.each([
+    ["getRecent", () => auditService.getRecent(10)],
+    ["getByAction", () => auditService.getByAction("xp_gained", 10)],
+    ["getByDateRange", () => auditService.getByDateRange(new Date(0), new Date(1), 10)],
+  ])("%s pede só as colunas que as telas leem", async (_nome, chamar) => {
+    h.ler("audit_logs", { data: [], error: null });
+
+    await chamar();
+
+    expect(h.tabela("audit_logs").find((x: any) => x.op === "select").args[0]).toBe(
+      "id, user_id, action, entity_type, entity_id, metadata, created_at",
+    );
+  });
+});

@@ -41,6 +41,8 @@ export function useUserRank() {
     },
     enabled: !!user?.id,
     staleTime: 60000, // 1 minute
-    refetchInterval: 120000, // Refetch every 2 minutes
+    // São 3 contagens: polling espaçado; voltar à aba já atualiza (etapa 122).
+    refetchInterval: 5 * 60_000,
+    refetchOnWindowFocus: true,
   });
 }
