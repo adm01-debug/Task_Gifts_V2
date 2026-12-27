@@ -62,8 +62,10 @@ describe("Detalhe de evento sazonal (etapa 28)", () => {
   it("evento inexistente oferece Voltar seguro para Conquistas", async () => {
     const roteador = montar();
     render(<RouterProvider router={roteador} />);
-    const voltar = await screen.findByRole("link", { name: /Conquistas/ });
-    expect(voltar).toHaveAttribute("href", "/conquistas");
-    expect(screen.getByRole("button", { name: /Voltar ao início/ })).toBeInTheDocument();
+    expect(await screen.findByText(/Evento encerrado ou indispon.vel/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Ver eventos/ })).toHaveAttribute("href", "/conquistas");
+    expect(screen.getByRole("link", { name: /Conquistas/ })).toHaveAttribute("href", "/conquistas");
+    expect(await screen.findByText(/Evento encerrado ou indispon.vel/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Ver eventos/ })).toHaveAttribute("href", "/conquistas");
   });
 });

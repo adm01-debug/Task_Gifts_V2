@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Crown, UserPlus } from "lucide-react";
 import { CloseButton } from "@/components/ui/close-button";
 import { Spinner } from "@/components/ui/spinner";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface DeptMember {
   memberId: string;
@@ -47,9 +48,12 @@ export function DepartmentMembersList({
       </div>
 
       {members.length === 0 ? (
-        <p className="text-sm text-muted-foreground text-center py-4">
-          Nenhum membro neste departamento
-        </p>
+        <EmptyState
+          compact
+          title="Nenhum membro neste departamento"
+          description="Adicione o primeiro colaborador a este departamento."
+          action={{ label: "Adicionar membro", onClick: onAddMember }}
+        />
       ) : (
         <div className="grid gap-2">
           {members.map((member) => (

@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useCategoryStats } from "@/hooks/useQuizStats";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -117,46 +117,47 @@ export default function QuizCategoryStats() {
             transition={{ delay: 0.4 }}
             className="h-64"
           >
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart accessibilityLayer data={chartData} layout="vertical" margin={{ left: 20, right: 20 }}>
-                <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} />
-                <YAxis 
-                  type="category" 
-                  dataKey="name" 
-                  width={120} 
-                  tick={{ fontSize: 12 }}
-                />
-                <Tooltip
-                  content={({ active, payload }) => {
-                    if (active && payload?.length) {
-                      const data = payload[0].payload;
-                      return (
-                        <div className="bg-popover border rounded-lg p-3 shadow-lg">
-                          <p className="font-medium">{data.name}</p>
-                          <p className="text-sm text-muted-foreground">
-                            Taxa de Acerto: <span className="font-medium">{data.taxa}%</span>
-                          </p>
-                          <p className="text-sm text-muted-foreground">
-                            Respostas: <span className="font-medium">{data.respostas}</span>
-                          </p>
-                          <p className="text-sm text-muted-foreground flex items-center gap-1">
-                            <Clock className="h-3 w-3" />
-                            Tempo médio: <span className="font-medium">{data.tempo}s</span>
-                          </p>
-                        </div>
-                      );
-                    }
-                    return null;
-                  }}
-                />
-                <Bar dataKey="taxa" radius={[0, 4, 4, 0]}>
-                  {chartData.map((entry, index) => (
-                    <Cell key={index} fill={getAccuracyColor(entry.taxa)} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-            <DadosDoGrafico titulo="Taxa de acerto por categoria" dados={chartData} rotulo="name" series={[{ chave: "taxa", nome: "Taxa de acerto (%)" }, { chave: "respostas", nome: "Respostas" }, { chave: "tempo", nome: "Tempo médio (s)" }]} />
+            <GraficoAcessivel titulo="Taxa de acerto por categoria" dados={chartData} rotulo="name" series={[{ chave: "taxa", nome: "Taxa de acerto (%)" }, { chave: "respostas", nome: "Respostas" }, { chave: "tempo", nome: "Tempo médio (s)" }]}>
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart accessibilityLayer data={chartData} layout="vertical" margin={{ left: 20, right: 20 }}>
+                  <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} />
+                  <YAxis 
+                    type="category" 
+                    dataKey="name" 
+                    width={120} 
+                    tick={{ fontSize: 12 }}
+                  />
+                  <Tooltip
+                    content={({ active, payload }) => {
+                      if (active && payload?.length) {
+                        const data = payload[0].payload;
+                        return (
+                          <div className="bg-popover border rounded-lg p-3 shadow-lg">
+                            <p className="font-medium">{data.name}</p>
+                            <p className="text-sm text-muted-foreground">
+                              Taxa de Acerto: <span className="font-medium">{data.taxa}%</span>
+                            </p>
+                            <p className="text-sm text-muted-foreground">
+                              Respostas: <span className="font-medium">{data.respostas}</span>
+                            </p>
+                            <p className="text-sm text-muted-foreground flex items-center gap-1">
+                              <Clock className="h-3 w-3" />
+                              Tempo médio: <span className="font-medium">{data.tempo}s</span>
+                            </p>
+                          </div>
+                        );
+                      }
+                      return null;
+                    }}
+                  />
+                  <Bar dataKey="taxa" radius={[0, 4, 4, 0]}>
+                    {chartData.map((entry, index) => (
+                      <Cell key={index} fill={getAccuracyColor(entry.taxa)} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </GraficoAcessivel>
           </motion.div>
         ) : (
           <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">

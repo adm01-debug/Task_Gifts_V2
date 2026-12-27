@@ -26,6 +26,7 @@ import { useRBAC } from "@/hooks/useRBAC";
 import { useHaptics } from "@/hooks/useHaptics";
 import { boardProgressPercent, buildMoveDedupeKey, normalizeBoard } from "@/lib/boardTrail";
 import { getErrorMessage } from "@/lib/errorMessages";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export default function BoardTrailPage() {
   const { user } = useAuth();
@@ -133,11 +134,11 @@ export default function BoardTrailPage() {
               ))}
             </div>
           ) : (
-            <Card>
-              <CardContent className="py-10 text-center text-sm text-muted-foreground">
-                Nenhuma trilha de tabuleiro ativa no momento.
-              </CardContent>
-            </Card>
+            <EmptyState
+              compact
+              title="Nenhuma trilha de tabuleiro ativa no momento"
+              description="Volte em breve: a próxima trilha aparece aqui."
+            />
           )}
 
           {trailId ? (

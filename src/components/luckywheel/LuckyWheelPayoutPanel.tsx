@@ -20,6 +20,7 @@ import {
   type ReconciliationStatus,
 } from "@/lib/luckyWheelPayout";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const PERIODS = [
   { value: "7", label: "Últimos 7 dias" },
@@ -89,8 +90,12 @@ function SectorRow({ row }: { row: PrizeReconciliation }) {
 export function LuckyWheelPayoutPanel() {
   const [period, setPeriod] = useState<string>("30");
   const days = Number(period);
-  const { data: prizes, isLoading: loadingPrizes } = useLuckyWheelAdminPrizes();
-  const { data: spins, isLoading: loadingSpins } = useLuckyWheelSpins(days);
+  const prizesQuery = useLuckyWheelAdminPrizes();
+  const spinsQuery = useLuckyWheelSpins(days);
+  const { data: prizes, isLoading: loadingPrizes } = prizesQuery;
+  const { data: spins, isLoading: loadingSpins } = spinsQuery;
+  // Falha sem dado em cache: relatório vazio sairia como "Saudável".
+  const semLeitura = (prizesQuery.isError && !prizes) || (spinsQuery.isError && !spins);
 
   const report = useMemo(() => {
     const odds: OddsPrize[] = (prizes ?? []).map((p) => ({
@@ -128,6 +133,31 @@ export function LuckyWheelPayoutPanel() {
             ))}
           </div>
           <Skeleton className="h-40 rounded-xl" />
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (semLeitura) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Reconciliação de payout</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <EmptyState
+            compact
+            variant="error"
+            title="Não foi possível carregar o payout"
+            description="Sem essa leitura, não dá para conferir o que foi pago."
+            action={{
+              label: "Tentar de novo",
+              onClick: () => {
+                void prizesQuery.refetch();
+                void spinsQuery.refetch();
+              },
+            }}
+          />
         </CardContent>
       </Card>
     );
@@ -237,9 +267,15 @@ export function LuckyWheelPayoutPanel() {
             </span>
           </div>
           {report.prizes.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-border/60 p-6 text-center text-sm text-muted-foreground">
-              Nenhum giro registrado no período.
-            </p>
+            <EmptyState
+              compact
+              title="Nenhum giro registrado no período"
+              description={
+                period === PERIODS[PERIODS.length - 1].value
+                  ? "Este já é o maior período disponível. Os giros aparecem aqui quando alguém girar a roleta."
+                  : "Escolha um período maior para ver os giros."
+              }
+            />
           ) : (
             <div className="space-y-2">
               {report.prizes.map((row) => (

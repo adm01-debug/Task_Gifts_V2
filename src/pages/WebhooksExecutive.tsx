@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -155,17 +155,18 @@ function WebhooksExecutive() {
         <CardContent className="h-72">
           {isLoading ? <Skeleton className="h-full w-full" /> : (
             <>
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart accessibilityLayer data={data?.daily ?? []}>
-                <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                <XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} domain={[0, 100]} unit="%" />
-                <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))" }} />
-                <Legend />
-                <Line type="monotone" dataKey="sla_pct" name="SLA %" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} />
-              </LineChart>
-            </ResponsiveContainer>
-            <DadosDoGrafico titulo="SLA diário (últimos 7 dias)" dados={data?.daily} rotulo="day" series={[{ chave: "sla_pct", nome: "SLA %" }]} />
+            <GraficoAcessivel titulo="SLA diário (últimos 7 dias)" dados={data?.daily} rotulo="day" series={[{ chave: "sla_pct", nome: "SLA %" }]}>
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart accessibilityLayer data={data?.daily ?? []}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+                  <XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} domain={[0, 100]} unit="%" />
+                  <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))" }} />
+                  <Legend />
+                  <Line type="monotone" dataKey="sla_pct" name="SLA %" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </GraficoAcessivel>
             </>
           )}
         </CardContent>

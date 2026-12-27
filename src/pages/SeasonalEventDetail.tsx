@@ -109,12 +109,16 @@ function SeasonalEventDetail() {
 
   if (!event || !timeRemaining) {
     return (
-      <div className="container mx-auto px-4 py-8 text-center">
-        <p className="text-muted-foreground">Evento não encontrado</p>
-        <div className="mt-4 flex items-center justify-center gap-3">
-          <BackLink to="/conquistas" label="Conquistas" />
-          <Button onClick={() => navigate("/")}>Voltar ao início</Button>
-        </div>
+      <div className="container mx-auto max-w-4xl space-y-4 px-4 py-8">
+        <BackLink to="/conquistas" label="Conquistas" />
+        <ErrorState
+          variant="not-found"
+          compact
+          title="Evento encerrado ou indisponível"
+          description="Ele pode ter terminado ou saído do ar. Veja os eventos abertos em Conquistas."
+          homeTo="/conquistas"
+          homeLabel="Ver eventos abertos"
+        />
       </div>
     );
   }
@@ -148,24 +152,13 @@ function SeasonalEventDetail() {
         >
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
-              <motion.div
-                className="text-6xl"
-                animate={{
-                  scale: [1, 1.1, 1],
-                  rotate: [0, 10, -10, 0],
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  repeatType: "reverse",
-                }}
-              >
+              <div className="text-5xl" aria-hidden>
                 {event.icon}
-              </motion.div>
+              </div>
 
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <h1 className="break-words text-2xl md:text-3xl font-bold">{event.title}</h1>
+                  <h1 className="break-words text-2xl font-semibold md:text-3xl">{event.title}</h1>
                   <Badge
                     variant="secondary"
                     className="shrink-0 whitespace-nowrap text-sm"
@@ -203,10 +196,12 @@ function SeasonalEventDetail() {
               </div>
 
               <div className="text-center">
-                <div className="text-3xl font-bold" style={{ color: event.banner_color }}>
+                <div className="text-2xl font-semibold tabular-nums" style={{ color: event.banner_color }}>
                   {completedChallenges.length}/{totalChallenges}
                 </div>
-                <p className="text-sm text-muted-foreground">desafios</p>
+                <p className="text-sm text-muted-foreground">
+                  {totalChallenges === 1 ? "desafio" : "desafios"}
+                </p>
               </div>
             </div>
 

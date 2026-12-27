@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, PieChart, Pie, Cell } from "recharts";
 import { useMemo } from "react";
@@ -97,19 +97,20 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
           <CardTitle className="text-sm">Volume de consultas por severidade</CardTitle>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={240}>
-            <AreaChart accessibilityLayer data={timeline}>
-              <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
-              <XAxis dataKey="time" tick={{ fontSize: 12 }} />
-              <YAxis tick={{ fontSize: 12 }} />
-              <Tooltip />
-              <Area type="monotone" dataKey="normal" stackId="1" stroke="hsl(var(--primary))" fill="hsl(var(--primary))" fillOpacity={0.3} name="Normal" />
-              <Area type="monotone" dataKey="slow" stackId="1" stroke={CHART_COLORS[6]} fill={CHART_COLORS[6]} fillOpacity={0.4} name="Lenta" />
-              <Area type="monotone" dataKey="very_slow" stackId="1" stroke="hsl(var(--destructive))" fill="hsl(var(--destructive))" fillOpacity={0.4} name="Muito Lenta" />
-              <Area type="monotone" dataKey="error" stackId="1" stroke={CHART_COLORS[5]} fill={CHART_COLORS[5]} fillOpacity={0.5} name="Erro" />
-            </AreaChart>
-          </ResponsiveContainer>
-          <DadosDoGrafico titulo="Volume de consultas por severidade" dados={timeline} rotulo="time" series={[{ chave: "normal", nome: "Normal" }, { chave: "slow", nome: "Lenta" }, { chave: "very_slow", nome: "Muito lenta" }, { chave: "error", nome: "Erro" }]} />
+          <GraficoAcessivel titulo="Volume de consultas por severidade" dados={timeline} rotulo="time" series={[{ chave: "normal", nome: "Normal" }, { chave: "slow", nome: "Lenta" }, { chave: "very_slow", nome: "Muito lenta" }, { chave: "error", nome: "Erro" }]}>
+            <ResponsiveContainer width="100%" height={240}>
+              <AreaChart accessibilityLayer data={timeline}>
+                <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
+                <XAxis dataKey="time" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} />
+                <Tooltip />
+                <Area type="monotone" dataKey="normal" stackId="1" stroke="hsl(var(--primary))" fill="hsl(var(--primary))" fillOpacity={0.3} name="Normal" />
+                <Area type="monotone" dataKey="slow" stackId="1" stroke={CHART_COLORS[6]} fill={CHART_COLORS[6]} fillOpacity={0.4} name="Lenta" />
+                <Area type="monotone" dataKey="very_slow" stackId="1" stroke="hsl(var(--destructive))" fill="hsl(var(--destructive))" fillOpacity={0.4} name="Muito Lenta" />
+                <Area type="monotone" dataKey="error" stackId="1" stroke={CHART_COLORS[5]} fill={CHART_COLORS[5]} fillOpacity={0.5} name="Erro" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </GraficoAcessivel>
         </CardContent>
       </Card>
 
@@ -119,17 +120,18 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
           <CardTitle className="text-sm">Duração média e máxima por tabela (ms)</CardTitle>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={240}>
-            <BarChart accessibilityLayer data={durationByTable} layout="vertical">
-              <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
-              <XAxis type="number" tick={{ fontSize: 12 }} />
-              <YAxis dataKey="name" type="category" tick={{ fontSize: 12 }} width={100} />
-              <Tooltip />
-              <Bar dataKey="avgMs" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} name="Média (ms)" />
-              <Bar dataKey="maxMs" fill="hsl(var(--destructive))" radius={[0, 4, 4, 0]} name="Máxima (ms)" fillOpacity={0.5} />
-            </BarChart>
-          </ResponsiveContainer>
-          <DadosDoGrafico titulo="Duração média e máxima por tabela (ms)" dados={durationByTable} rotulo="name" series={[{ chave: "avgMs", nome: "Média (ms)" }, { chave: "maxMs", nome: "Máxima (ms)" }]} />
+          <GraficoAcessivel titulo="Duração média e máxima por tabela (ms)" dados={durationByTable} rotulo="name" series={[{ chave: "avgMs", nome: "Média (ms)" }, { chave: "maxMs", nome: "Máxima (ms)" }]}>
+            <ResponsiveContainer width="100%" height={240}>
+              <BarChart accessibilityLayer data={durationByTable} layout="vertical">
+                <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
+                <XAxis type="number" tick={{ fontSize: 12 }} />
+                <YAxis dataKey="name" type="category" tick={{ fontSize: 12 }} width={100} />
+                <Tooltip />
+                <Bar dataKey="avgMs" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} name="Média (ms)" />
+                <Bar dataKey="maxMs" fill="hsl(var(--destructive))" radius={[0, 4, 4, 0]} name="Máxima (ms)" fillOpacity={0.5} />
+              </BarChart>
+            </ResponsiveContainer>
+          </GraficoAcessivel>
         </CardContent>
       </Card>
 
@@ -139,17 +141,18 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
           <CardTitle className="text-sm">Distribuição por gravidade</CardTitle>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={240}>
-            <PieChart accessibilityLayer>
-              <Pie data={severityDistribution} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label={({ name, value }) => `${name}: ${value}`}>
-                {severityDistribution.map((_, i) => (
-                  <Cell key={i} fill={COLORS[i % COLORS.length]} />
-                ))}
-              </Pie>
-              <Tooltip />
-            </PieChart>
-          </ResponsiveContainer>
-          <DadosDoGrafico titulo="Distribuição por gravidade" dados={severityDistribution} rotulo="name" series={[{ chave: "value", nome: "Consultas" }]} />
+          <GraficoAcessivel titulo="Distribuição por gravidade" dados={severityDistribution} rotulo="name" series={[{ chave: "value", nome: "Consultas" }]}>
+            <ResponsiveContainer width="100%" height={240}>
+              <PieChart accessibilityLayer>
+                <Pie data={severityDistribution} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label={({ name, value }) => `${name}: ${value}`}>
+                  {severityDistribution.map((_, i) => (
+                    <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                  ))}
+                </Pie>
+                <Tooltip />
+              </PieChart>
+            </ResponsiveContainer>
+          </GraficoAcessivel>
         </CardContent>
       </Card>
     </div>

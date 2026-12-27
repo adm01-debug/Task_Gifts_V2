@@ -57,6 +57,7 @@ import {
   wagerScheduleFileName,
 } from "@/lib/wagerScheduleExport";
 import { getErrorMessage } from "@/lib/errorMessages";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const DIFFICULTY_LABEL: Record<string, string> = {
   easy: "Fácil",
@@ -628,9 +629,11 @@ export default function WagerQuestionAdminPage() {
                     </>
                   )}
                   {!isLoading && (questions?.length ?? 0) === 0 && (
-                    <p className="text-sm text-muted-foreground">
-                      Nenhuma pergunta agendada neste período.
-                    </p>
+                    <EmptyState
+                      compact
+                      title="Nenhuma pergunta agendada neste período"
+                      description="Cadastre uma pergunta no formulário desta página."
+                    />
                   )}
                   {(questions ?? []).map((question) => (
                     <button

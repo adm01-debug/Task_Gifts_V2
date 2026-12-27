@@ -170,13 +170,13 @@ function IncidentMetrics() {
         <div>
           <BackLink to="/admin/security-runbook" label="Security runbook" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
-            <Activity className="w-7 h-7 text-primary" /> Incident metrics
+            <Activity className="h-6 w-6 text-primary" aria-hidden /> Incident metrics
           </h1>
-          <p className="text-muted-foreground text-sm">MTTA · MTTR · P95 por semana e por tipo de alerta.</p>
+          <p className="text-muted-foreground text-sm">Tempo para reconhecer, tempo para resolver e P95, por semana e por tipo de alerta.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Select value={days} onValueChange={setDays}>
-            <SelectTrigger className="h-9 w-[140px]"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="h-9 w-[9.5rem]"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="7">Últimos 7 dias</SelectItem>
               <SelectItem value="30">Últimos 30 dias</SelectItem>
@@ -184,7 +184,7 @@ function IncidentMetrics() {
             </SelectContent>
           </Select>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="h-9 w-[200px]"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="h-9 w-[13rem]"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os tipos</SelectItem>
               {types.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
@@ -205,24 +205,24 @@ function IncidentMetrics() {
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         <Card><CardContent className="p-4">
           <div className="text-xs text-muted-foreground">Incidentes</div>
-          <div className="text-2xl font-bold">{totals.incidents}</div>
+          <div className="text-xl font-semibold tabular-nums md:text-2xl">{totals.incidents}</div>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <div className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" /> MTTA (média)</div>
-          <div className="text-2xl font-bold">{fmtDuration(totals.mtta)}</div>
+          <div className="text-xl font-semibold tabular-nums md:text-2xl">{fmtDuration(totals.mtta)}</div>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <div className="text-xs text-muted-foreground flex items-center gap-1"><Timer className="w-3 h-3" /> MTTR (média)</div>
-          <div className="text-2xl font-bold">{fmtDuration(totals.mttr)}</div>
+          <div className="text-xl font-semibold tabular-nums md:text-2xl">{fmtDuration(totals.mttr)}</div>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <div className="text-xs text-muted-foreground">Ack rate</div>
-          <div className="text-2xl font-bold">{totals.ackRate}%</div>
+          <div className="text-xl font-semibold tabular-nums md:text-2xl">{totals.ackRate}%</div>
         </CardContent></Card>
         <Card className={totals.breaches > 0 ? "border-destructive/40" : undefined}>
           <CardContent className="p-4">
             <div className="text-xs text-muted-foreground flex items-center gap-1"><AlertTriangle className="w-3 h-3" /> SLA breaches</div>
-            <div className={`text-2xl font-bold ${totals.breaches > 0 ? "text-destructive" : ""}`}>{totals.breaches}</div>
+            <div className={`text-xl font-semibold tabular-nums md:text-2xl ${totals.breaches > 0 ? "text-destructive" : ""}`}>{totals.breaches}</div>
             <div className="text-caption text-muted-foreground mt-0.5">Resolved rate: {totals.resRate}%</div>
           </CardContent>
         </Card>

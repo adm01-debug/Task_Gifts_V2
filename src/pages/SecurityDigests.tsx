@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -148,21 +148,22 @@ function SecurityDigests() {
             </CardHeader>
             <CardContent>
               <div className="h-72">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart accessibilityLayer data={chartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="week" tick={{ fontSize: 12 }} />
-                    <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 12 }} label={{ value: "SLA %", angle: -90, position: "insideLeft", fontSize: 12 }} />
-                    <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} label={{ value: "MTTR min", angle: 90, position: "insideRight", fontSize: 12 }} />
-                    <Tooltip
-                      contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }}
-                    />
-                    <Legend wrapperStyle={{ fontSize: 12 }} />
-                    <Line yAxisId="left" type="monotone" dataKey="sla" name="SLA %" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} />
-                    <Line yAxisId="right" type="monotone" dataKey="mttr" name="MTTR (min)" stroke="hsl(var(--destructive))" strokeWidth={2} dot={{ r: 3 }} />
-                  </LineChart>
-                </ResponsiveContainer>
-                <DadosDoGrafico titulo="Tendência de SLA e MTTR" dados={chartData} rotulo="week" series={[{ chave: "sla", nome: "SLA %" }, { chave: "mttr", nome: "MTTR (min)" }]} />
+                <GraficoAcessivel titulo="Tendência de SLA e MTTR" dados={chartData} rotulo="week" series={[{ chave: "sla", nome: "SLA %" }, { chave: "mttr", nome: "MTTR (min)" }]}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart accessibilityLayer data={chartData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                      <XAxis dataKey="week" tick={{ fontSize: 12 }} />
+                      <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 12 }} label={{ value: "SLA %", angle: -90, position: "insideLeft", fontSize: 12 }} />
+                      <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} label={{ value: "MTTR min", angle: 90, position: "insideRight", fontSize: 12 }} />
+                      <Tooltip
+                        contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }}
+                      />
+                      <Legend wrapperStyle={{ fontSize: 12 }} />
+                      <Line yAxisId="left" type="monotone" dataKey="sla" name="SLA %" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} />
+                      <Line yAxisId="right" type="monotone" dataKey="mttr" name="MTTR (min)" stroke="hsl(var(--destructive))" strokeWidth={2} dot={{ r: 3 }} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </GraficoAcessivel>
               </div>
             </CardContent>
           </Card>

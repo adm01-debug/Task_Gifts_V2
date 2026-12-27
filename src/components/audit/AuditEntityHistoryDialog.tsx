@@ -8,6 +8,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 import { actionLabels } from "@/components/audit/AuditFilters";
 import { useAuditLogsByEntity } from "@/hooks/useAudit";
+import { EmptyState } from "@/components/ui/empty-state";
 
 /** Registro de uma entidade clicada na tabela de auditoria. */
 export interface EntidadeDaAuditoria {
@@ -62,9 +63,11 @@ export function AuditEntityHistoryDialog({
             <Button variant="outline" size="sm" onClick={() => refetch()}>Tentar novamente</Button>
           </div>
         ) : eventos.length === 0 ? (
-          <p className="py-8 text-center text-sm text-muted-foreground">
-            Nenhum outro evento registrado para esta entidade.
-          </p>
+          <EmptyState
+            compact
+            title="Nenhum outro evento registrado para esta entidade"
+            description="Novas alterações feitas nela passam a aparecer aqui."
+          />
         ) : (
           <ScrollArea className="max-h-[400px]">
             <ul className="divide-y divide-border/50 pr-3">

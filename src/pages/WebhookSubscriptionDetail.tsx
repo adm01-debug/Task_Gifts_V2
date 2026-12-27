@@ -450,13 +450,13 @@ function TimelineItem({ log, onResend }: { log: DeliveryLog; onResend: () => Pro
     }
   };
   const statusColor = log.success
-    ? "bg-primary/10 text-primary border-primary/30"
+    ? "bg-success/10 text-success border-success/30"
     : "bg-destructive/10 text-destructive border-destructive/30";
   return (
     <li className="ml-4">
       <span
         className={`absolute -left-[7px] mt-2 w-3 h-3 rounded-full border-2 ${
-          log.success ? "bg-primary border-primary" : "bg-destructive border-destructive"
+          log.success ? "bg-success border-success" : "bg-destructive border-destructive"
         }`}
       />
       <Collapsible open={open} onOpenChange={setOpen}>

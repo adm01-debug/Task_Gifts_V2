@@ -26,6 +26,7 @@ import { ACTION_TYPES, PRIORITY_COLORS } from "@/services/developmentPlanService
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useNavigate } from "react-router-dom";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300",
@@ -186,10 +187,10 @@ function PlanCard({
 
               {actions.length === 0 ? (
                 <EmptyState
-                  compact
+                  compact className="min-h-0 py-3"
                   icon={Target}
-                  title="Nenhuma a??o definida ainda"
-                  description="As a??es s?o combinadas com quem lidera o seu time."
+                  title="Nenhuma ação definida ainda"
+                  description="As ações são combinadas com quem lidera o seu time."
                 />
               ) : (
                 <AnimatePresence>

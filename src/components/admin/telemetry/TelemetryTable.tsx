@@ -26,7 +26,7 @@ export function TelemetryTable({ rows, isLoading, getSeverityBadge }: TelemetryT
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow>
+                <TableRow className="bg-muted/30 hover:bg-muted/30">
                   <TableHead>Quando</TableHead>
                   <TableHead>Operação</TableHead>
                   <TableHead>Tabela ou função</TableHead>
@@ -42,7 +42,7 @@ export function TelemetryTable({ rows, isLoading, getSeverityBadge }: TelemetryT
                 {rows.map((row) => (
                   <TableRow key={row.id}>
                     <TableCell className="whitespace-nowrap font-mono text-xs text-muted-foreground">{formatTime(row.created_at)}</TableCell>
-                    <TableCell><Badge variant="outline" className="text-xs font-mono">{row.operation}</Badge></TableCell>
+                    <TableCell><Badge variant="outline" className="font-mono text-xs">{row.operation}</Badge></TableCell>
                     <TableCell className="font-mono text-xs font-medium">{row.rpc_name || row.table_name || "-"}</TableCell>
                     <TableCell className="text-right font-mono font-semibold tabular-nums">
                       <span className={row.duration_ms >= 8000 ? "text-destructive" : row.duration_ms >= 3000 ? "text-warning-strong" : ""}>{formatDuration(row.duration_ms)}</span>

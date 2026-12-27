@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { setLabel, type SetMilestone } from "@/lib/cardSetRewards";
 import type { SetMilestoneRow, SetRewardRow } from "@/services/tradingCardsService";
 import { Spinner } from "@/components/ui/spinner";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface SetRewardsPanelProps {
   sets: readonly SetRewardRow[];
@@ -46,14 +47,12 @@ export function SetRewardsPanel({
 
   if (sets.length === 0) {
     return (
-      <div className={cn("rounded-xl border border-dashed border-border p-6", className)}>
-        <EmptyState
-          compact
-          icon={Gift}
-          title="Nenhuma coleção ativa no momento"
-          description="Quando uma coleção abrir, as recompensas por completar cada conjunto aparecem aqui automaticamente."
-        />
-      </div>
+      <EmptyState
+        compact icon={Gift}
+        className={cn("rounded-xl border border-dashed border-border", className)}
+        title="Nenhuma coleção ativa no momento"
+        description="Quando uma coleção abrir, as recompensas por completar cada conjunto aparecem aqui automaticamente."
+      />
     );
   }
 
