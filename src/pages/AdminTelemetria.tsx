@@ -23,8 +23,6 @@ import { PageWrapper } from "@/components/PageWrapper";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
 
 export interface TelemetryRow {
   id: string;
@@ -97,7 +95,16 @@ export function exportTelemetryCSV(rows: TelemetryRow[]) {
   URL.revokeObjectURL(url);
 }
 
-export function exportTelemetryPDF(rows: TelemetryRow[]) {
+export async function exportTelemetryPDF(rows: TelemetryRow[]) {
+  // jsPDF + autotable sao ~358 kB. Com import estatico no topo, abrir
+  // /admin/telemetria baixava tudo isso so para ver os graficos, mesmo sem
+  // nunca clicar em exportar. Os outros seis exportadores de PDF do repo ja
+  // carregam sob demanda (ex.: src/lib/bossReportPdf.ts:31).
+  const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
+    import("jspdf"),
+    import("jspdf-autotable"),
+  ]);
+
   const doc = new jsPDF({ orientation: "landscape", format: "a4" });
   doc.setFontSize(16);
   doc.text("Telemetria de queries — Relatório", 14, 15);
@@ -242,7 +249,7 @@ function AdminTelemetriaContent() {
                  <Download className="h-3.5 w-3.5 mr-1.5" />
                  CSV
                </Button>
-               <Button variant="outline" size="sm" onClick={() => exportTelemetryPDF(rows)} disabled={rows.length === 0}>
+               <Button variant="outline" size="sm" onClick={() => { void exportTelemetryPDF(rows); }} disabled={rows.length === 0}>
                  <FileText className="h-3.5 w-3.5 mr-1.5" />
                  PDF
                </Button>
