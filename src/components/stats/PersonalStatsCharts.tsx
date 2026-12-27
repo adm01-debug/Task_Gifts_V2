@@ -93,7 +93,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
-                  <DadosDoGrafico titulo="Quests por dificuldade" dados={difficultyData} rotulo="name" series={[{ chave: "value", nome: "Quests" }]} />
+                  <DadosDoGrafico titulo="Missões por dificuldade" dados={difficultyData} rotulo="name" series={[{ chave: "value", nome: "Missões" }]} />
                 </div>
               ) : (
                 <div className="h-64 flex items-center justify-center text-muted-foreground">Nenhuma quest completada ainda</div>

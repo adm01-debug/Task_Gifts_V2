@@ -217,7 +217,7 @@ export default function EngagementReports() {
                       <Bar dataKey="hours" name="Horas" fill={CHART_COLORS[3]} radius={[4, 4, 0, 0]} /><Bar dataKey="quests" name="Quests" fill={CHART_COLORS[4]} radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
-                  <DadosDoGrafico titulo="Engajamento semanal" dados={weeklyEngagement} rotulo="day" series={[{ chave: "hours", nome: "Horas" }, { chave: "quests", nome: "Quests" }]} />
+                  <DadosDoGrafico titulo="Engajamento semanal" dados={weeklyEngagement} rotulo="day" series={[{ chave: "hours", nome: "Horas" }, { chave: "quests", nome: "Missões" }]} />
                 </div>
               </ChartCard>
             </div>
@@ -280,7 +280,7 @@ export default function EngagementReports() {
                         <Tooltip content={<EngagementCustomTooltip />} />
                       </RechartsPie>
                     </ResponsiveContainer>
-                    <DadosDoGrafico titulo="Distribuição por dificuldade" dados={difficultyDistribution} rotulo="name" series={[{ chave: "value", nome: "Quests" }]} />
+                    <DadosDoGrafico titulo="Distribuição por dificuldade" dados={difficultyDistribution} rotulo="name" series={[{ chave: "value", nome: "Missões" }]} />
                     </>
                   )}
                 </div>

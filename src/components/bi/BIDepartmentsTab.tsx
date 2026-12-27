@@ -64,7 +64,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                   <Bar dataKey="nivelMedio" name="Nível médio" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
-              <DadosDoGrafico titulo="Comparativo de departamentos" dados={deptData} rotulo="name" series={[{ chave: "funcionarios", nome: "Funcionários" }, { chave: "quests", nome: "Quests" }, { chave: "nivelMedio", nome: "Nível médio" }]} />
+              <DadosDoGrafico titulo="Comparativo de departamentos" dados={deptData} rotulo="name" series={[{ chave: "funcionarios", nome: "Funcionários" }, { chave: "quests", nome: "Missões" }, { chave: "nivelMedio", nome: "Nível médio" }]} />
             </CardContent>
           </Card>
         </SectionErrorBoundary>
@@ -127,7 +127,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                 <Tooltip content={<CustomTooltip />} />
               </RadarChart>
             </ResponsiveContainer>
-            <DadosDoGrafico titulo="Radar de competências" dados={radarData} rotulo="departamento" series={[{ chave: "pontualidade", nome: "Pontualidade (%)" }, { chave: "score", nome: "Score" }, { chave: "questsPorColaborador", nome: "Quests/colaborador (relativo)" }, { chave: "xpPorColaborador", nome: "XP/colaborador (relativo)" }]} />
+            <DadosDoGrafico titulo="Radar de competências" dados={radarData} rotulo="departamento" series={[{ chave: "pontualidade", nome: "Pontualidade (%)" }, { chave: "score", nome: "Score" }, { chave: "questsPorColaborador", nome: "Missões/colaborador (relativo)" }, { chave: "xpPorColaborador", nome: "XP/colaborador (relativo)" }]} />
           </CardContent>
         </Card>
       </SectionErrorBoundary>
