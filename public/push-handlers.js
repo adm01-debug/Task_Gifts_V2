@@ -13,8 +13,7 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body: message,
-      icon: "/icon-192.png",
-      badge: "/icon-192.png",
+      icon: "/pwa-192x192.png",
       data: { url, ...(data ?? {}) },
       vibrate: [80, 40, 80],
     }),
@@ -25,17 +24,19 @@ self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const target = event.notification.data?.url ?? "/";
   event.waitUntil((async () => {
+    const href = new URL(target, self.location.origin).href;
     const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    const existing = all.find((c) => c.url.includes(target));
-    // Etapa 62: focar sem navegar deixava a pessoa numa rota antiga. O padrao
+    // Etapa 62: qualquer aba do app serve, esteja em que rota estiver. O padrao
     // do web.dev foca a aba ja aberta e a leva para o destino do push.
+    const existing = all.find((c) => new URL(c.url).origin === self.location.origin);
     if (existing) {
-      await existing.focus();
-      if ("navigate" in existing) {
-        return existing.navigate(new URL(target, self.location.origin).href);
+      try {
+        await existing.focus();
+        return await existing.navigate(href);
+      } catch {
+        // navigate() rejeita em aba que o service worker ainda nao controla.
       }
-      return existing;
     }
-    return self.clients.openWindow(target);
+    return self.clients.openWindow(href);
   })());
 });
