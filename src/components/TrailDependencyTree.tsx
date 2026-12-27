@@ -258,6 +258,7 @@ function TreeVisualization({
     return (
       <EmptyState
         compact icon={GitBranch}
+        className="min-h-0 py-6"
         title="Nenhuma dependência configurada ainda"
         description="A árvore aparece quando houver trilhas publicadas."
       />
