@@ -150,16 +150,16 @@ export function BehavioralBadgesWidget() {
 
       <CardContent className="relative z-10">
         <Tabs defaultValue="progress" className="space-y-6">
-          <TabsList className="w-full bg-muted border border-border p-1 rounded-xl h-11">
+          <TabsList className="flex w-full flex-wrap bg-muted border border-border p-1 rounded-xl h-auto min-h-11">
             <TabsTrigger
               value="progress"
-              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold text-caption"
+              className="h-auto min-h-9 flex-1 basis-[calc(50%-0.125rem)] whitespace-normal leading-tight rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold text-caption"
             >
               Objetivos imediatos
             </TabsTrigger>
             <TabsTrigger
               value="all"
-              className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold text-caption"
+              className="h-auto min-h-9 flex-1 basis-[calc(50%-0.125rem)] whitespace-normal leading-tight rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-semibold text-caption"
             >
               Conquistadas
             </TabsTrigger>
