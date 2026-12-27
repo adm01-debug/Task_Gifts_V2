@@ -66,7 +66,7 @@ function getPublicar() {
   return botoes[botoes.length - 1];
 }
 
-const titulo = () => screen.getAllByLabelText(/Título da Quest/)[0] as HTMLInputElement;
+const titulo = () => screen.getAllByLabelText(/Título da Missão/)[0] as HTMLInputElement;
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -104,7 +104,7 @@ describe("QuestBuilder em etapas (etapa 157)", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Avançar/i }));
     await waitFor(() => expect(screen.getByRole("status", { name: /^Passo/ })).toHaveTextContent("Passo 2 de 3"));
-    expect(screen.queryByLabelText(/Título da Quest/)).toBeNull();
+    expect(screen.queryByLabelText(/Título da Missão/)).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: /Avançar/i }));
     await waitFor(() => expect(screen.getByRole("status", { name: /^Passo/ })).toHaveTextContent("Passo 3 de 3"));

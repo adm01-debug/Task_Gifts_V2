@@ -60,7 +60,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                   <Tooltip content={<CustomTooltip />} />
                   <Legend />
                   <Bar dataKey="funcionarios" name="Funcionários" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="quests" name="Quests" fill={CHART_COLORS[1]} radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="quests" name="Missões" fill={CHART_COLORS[1]} radius={[4, 4, 0, 0]} />
                   <Bar dataKey="nivelMedio" name="Nível médio" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -121,7 +121,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                 <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="hsl(var(--muted-foreground))" />
                 <Radar name="Pontualidade (%)" dataKey="pontualidade" stroke={CHART_COLORS[0]} fill={CHART_COLORS[0]} fillOpacity={0.3} />
                 <Radar name="Score" dataKey="score" stroke={CHART_COLORS[1]} fill={CHART_COLORS[1]} fillOpacity={0.3} />
-                <Radar name="Quests/colaborador (relativo)" dataKey="questsPorColaborador" stroke={CHART_COLORS[2]} fill={CHART_COLORS[2]} fillOpacity={0.3} />
+                <Radar name="Missões/colaborador (relativo)" dataKey="questsPorColaborador" stroke={CHART_COLORS[2]} fill={CHART_COLORS[2]} fillOpacity={0.3} />
                 <Radar name="XP/colaborador (relativo)" dataKey="xpPorColaborador" stroke={CHART_COLORS[3]} fill={CHART_COLORS[3]} fillOpacity={0.3} />
                 <Legend />
                 <Tooltip content={<CustomTooltip />} />

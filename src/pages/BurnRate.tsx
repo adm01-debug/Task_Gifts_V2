@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface BurnResp {
   window_minutes: number;
@@ -58,7 +59,7 @@ function BurnRate() {
       setAckOpen(null); setAckNote("");
       qc.invalidateQueries({ queryKey: ["burn-rate-alerts"] });
     },
-    onError: (e: unknown) => toast.error("Falha ao reconhecer: " + (e instanceof Error ? e.message : String(e))),
+    onError: (e: unknown) => toast.error("Falha ao reconhecer: " + (e instanceof Error ? getErrorMessage(e) : String(e))),
   });
 
   const results = useQuery({

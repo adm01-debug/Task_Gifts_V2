@@ -41,6 +41,7 @@ import {
 } from "@/lib/wagerIntegrityExport";
 import { downloadCSV } from "@/lib/csvExport";
 import { cn } from "@/lib/utils";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const WINDOWS: WagerLeaderboardWindow[] = [7, 30, 90];
 
@@ -184,7 +185,7 @@ export function WagerIntegrityCard({
     } catch (err: unknown) {
       const message =
         err instanceof Error
-          ? err.message
+          ? getErrorMessage(err)
           : "Não foi possível registrar a apuração.";
       toast.error(message);
     } finally {

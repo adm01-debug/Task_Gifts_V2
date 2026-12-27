@@ -323,7 +323,7 @@ describe("engagementReportsService.getTopQuests", () => {
 
     const [q] = await engagementReportsService.getTopQuests(1);
 
-    expect(q.name).toBe("Quest Desconhecida");
+    expect(q.name).toBe("Missão Desconhecida");
   });
 });
 

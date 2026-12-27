@@ -4,6 +4,7 @@ import {
   type CampaignTeamInsert,
 } from "@/services/campaignTeamsService";
 import { toast } from "@/components/ui/sonner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 /** Equipes, membros e rateio coletivo de uma campanha de vendas. */
 export function useCampaignTeams(campaignId: string | undefined) {
@@ -30,7 +31,7 @@ export function useCampaignTeams(campaignId: string | undefined) {
   };
 
   const failure = (fallback: string) => (err: unknown) => {
-    const msg = err instanceof Error ? err.message : fallback;
+    const msg = err instanceof Error ? getErrorMessage(err) : fallback;
     toast({ title: fallback, description: msg, variant: "destructive" });
   };
 

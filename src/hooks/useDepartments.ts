@@ -52,6 +52,8 @@ export function useCreateDepartment() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: departmentKeys.lists() });
     },
+    // O chamador mostra o toast; declarar `onError` cala o aviso global (etapa 86).
+    onError: () => {},
   });
 }
 
@@ -65,6 +67,8 @@ export function useUpdateDepartment() {
       queryClient.setQueryData(departmentKeys.detail(data.id), data);
       queryClient.invalidateQueries({ queryKey: departmentKeys.lists() });
     },
+    // O chamador mostra o toast; declarar `onError` cala o aviso global (etapa 86).
+    onError: () => {},
   });
 }
 
@@ -76,6 +80,8 @@ export function useDeleteDepartment() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: departmentKeys.lists() });
     },
+    // O chamador mostra o toast; declarar `onError` cala o aviso global (etapa 86).
+    onError: () => {},
   });
 }
 

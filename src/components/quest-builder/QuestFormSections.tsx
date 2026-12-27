@@ -53,7 +53,7 @@ export function BasicInfoSection({
         </div>
         <div className="flex-1 space-y-4">
           <div>
-            <Label htmlFor="title">Título da Quest *</Label>
+            <Label htmlFor="title">Título da Missão *</Label>
             <Input id="title" placeholder="Ex: onboarding de Novos Colaboradores" value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1" aria-invalid={!!erros.title} aria-describedby={erros.title ? "title-erro" : undefined} />
             {erros.title && <p id="title-erro" role="alert" className="mt-1 text-sm text-destructive">{erros.title}</p>}
           </div>

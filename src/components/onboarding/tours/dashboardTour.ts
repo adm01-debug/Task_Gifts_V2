@@ -32,7 +32,7 @@ export const dashboardTour: Tour = {
     {
       id: "micro-quests",
       target: "[data-tour='micro-quests']",
-      title: "Micro quests ⚡",
+      title: "Micromissões ⚡",
       content: "Tarefas rápidas de 2-5 minutos! Perfeitas para ganhar XP nos intervalos. Complete várias ao longo do dia!",
       placement: "right",
     },
@@ -46,8 +46,8 @@ export const dashboardTour: Tour = {
     {
       id: "quests",
       target: "[data-tour='quests']",
-      title: "Quests ativas",
-      content: "Quests são desafios maiores com recompensas especiais. Complete-as para subir de nível mais rápido!",
+      title: "Missões ativas",
+      content: "Missões são desafios maiores com recompensas especiais. Complete-as para subir de nível mais rápido!",
       placement: "right",
     },
     {

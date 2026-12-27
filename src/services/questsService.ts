@@ -72,7 +72,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Não foi possível criar a quest.");
+    if (!data) throw new Error("Não foi possível criar a missão.");
 
     // Audit quest creation
     try {
@@ -93,7 +93,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Quest não encontrada.");
+    if (!data) throw new Error("Missão não encontrada.");
     return data as unknown as Quest;
   },
 
@@ -134,7 +134,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Não foi possível criar a etapa da quest.");
+    if (!data) throw new Error("Não foi possível criar a etapa da missão.");
     return data;
   },
 
@@ -196,7 +196,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Não foi possível atribuir a quest.");
+    if (!data) throw new Error("Não foi possível atribuir a missão.");
 
     // Get quest details for notification
     try {
@@ -273,7 +273,7 @@ export const questsService = {
         await notificationsService.create({
           user_id: data.user_id,
           type: "quest_complete",
-          title: "🎉 Quest Completada!",
+          title: "🎉 Missão Completada!",
           message: `Você finalizou: ${quest.title}`,
           data: { 
             questId: quest.id, 

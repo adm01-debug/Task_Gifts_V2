@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Gift } from "lucide-react";
 import { useOrganization } from "@/hooks/useOrganization";
 import { useUrlDoArquivo } from "@/hooks/useArquivoDaOrganizacao";
+import { TERMS } from "@/lib/copy";
 
 interface SidebarLogoProps {
   collapsed: boolean;
@@ -11,7 +12,7 @@ interface SidebarLogoProps {
 export const SidebarLogo = memo(function SidebarLogo({ collapsed }: SidebarLogoProps) {
   const { data: org } = useOrganization();
   const name = org?.name ?? "Task Gifts";
-  const tagline = org?.tagline ?? "Gamifique o seu trabalho";
+  const tagline = org?.tagline ?? TERMS.tagline;
   const logoUrl = useUrlDoArquivo(org?.logo_url);
 
   return (

@@ -94,7 +94,7 @@ export function BITrainingTab({ completionTrend, metrics }: BITrainingTabProps) 
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center p-3 bg-muted/50 rounded-lg">
                   <p className="text-2xl font-bold text-primary">{metrics?.totalQuestsCompleted || 0}</p>
-                  <p className="text-xs text-muted-foreground">Quests feitas</p>
+                  <p className="text-xs text-muted-foreground">Missões feitas</p>
                 </div>
                 <div className="text-center p-3 bg-muted/50 rounded-lg">
                   <p className="text-2xl font-bold text-chart-2">

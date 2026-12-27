@@ -134,9 +134,10 @@ export const rbacService = {
       .update(updates)
       .eq("id", id)
       .select()
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+    if (!data) throw new Error("Permissão não encontrada ou sem permissão para alterar.");
     return data as Permission;
   },
 
@@ -189,9 +190,10 @@ export const rbacService = {
       .update(updates)
       .eq("id", id)
       .select()
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+    if (!data) throw new Error("Papel não encontrado ou sem permissão para alterar.");
     return data as Role;
   },
 

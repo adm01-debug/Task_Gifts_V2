@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Gift } from "lucide-react";
+import { TERMS } from "@/lib/copy";
 
 export function AuthBranding() {
   return (
@@ -16,7 +17,7 @@ export function AuthBranding() {
             </div>
             <div>
               <h1 className="text-2xl font-display font-bold">Task Gifts</h1>
-              <p className="text-sm text-muted-foreground">Gamifique o seu trabalho</p>
+              <p className="text-sm text-muted-foreground">{TERMS.tagline}</p>
             </div>
           </div>
 
@@ -25,13 +26,13 @@ export function AuthBranding() {
             <span className="gradient-text">diversão</span>
           </h2>
           <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-            Complete quests diárias, suba de nível, desbloqueie recompensas e 
+            Complete missões diárias, suba de nível, desbloqueie recompensas e 
             compita com sua equipe. Produtividade nunca foi tão divertida.
           </p>
 
           <div className="space-y-4">
             {[
-              { icon: "🎯", text: "Quests diárias personalizadas" },
+              { icon: "🎯", text: "Missões diárias personalizadas" },
               { icon: "🏆", text: "Leaderboards em tempo real" },
               { icon: "🎁", text: "Recompensas exclusivas" },
               { icon: "👥", text: "Desafios em equipe" },

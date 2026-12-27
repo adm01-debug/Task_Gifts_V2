@@ -33,7 +33,7 @@ const activityConfig: Record<string, { icon: string; color: string; getMessage: 
   quest_completed: {
     icon: "✅",
     color: "text-success",
-    getMessage: (data, userName) => `${userName} completou a quest "${data.quest_title || "Quest"}"`,
+    getMessage: (data, userName) => `${userName} completou a missão "${data.quest_title || "Missão"}"`,
   },
   kudos_given: {
     icon: "🌟",

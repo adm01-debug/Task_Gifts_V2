@@ -16,6 +16,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { postmortemActionsService } from "@/services/postmortemActionsService";
+import { getErrorMessage } from "@/lib/errorMessages";
 import { Toggle } from "@/components/ui/toggle";
 
 type Postmortem = {
@@ -738,7 +739,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
       await postmortemActionsService.create(postmortemId, { status: "open" });
     },
     onSuccess: () => { toast.success("Ação criada"); invalidate(); },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao criar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao criar"),
   });
 
   const update = useMutation({
@@ -747,7 +748,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
       await postmortemActionsService.update(id, rest);
     },
     onSuccess: () => invalidate(),
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao atualizar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao atualizar"),
   });
 
   // Etapa 120: a lixeira fica colada no campo de titulo em lista densa.
@@ -936,7 +937,7 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
       toast.success("Incidente marcado como resolvido");
       onSaved();
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao resolver"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao resolver"),
   });
 
   const save = useMutation({
@@ -958,7 +959,7 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
       if (error) throw error;
     },
     onSuccess: () => { toast.success("Postmortem salvo"); onSaved(); },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao salvar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao salvar"),
   });
 
   return (

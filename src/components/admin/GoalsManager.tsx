@@ -29,6 +29,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const CHAVE_TEMPLATES = ["goal_templates"] as const;
 
@@ -95,7 +96,7 @@ export function GoalsManager() {
       toast.success(variables.id ? "Template atualizado!" : "Template criado!");
       qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
     },
-    onError: (e) => toast.error(`Erro: ${(e as Error).message}`),
+    onError: (e) => toast.error(`Erro: ${getErrorMessage(e)}`),
   });
 
   const deleteMutation = useMutation({
@@ -111,7 +112,7 @@ export function GoalsManager() {
       qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
     },
     onError: (e) => {
-      toast.error(`Erro ao remover: ${(e as Error).message}`);
+      toast.error(`Erro ao remover: ${getErrorMessage(e)}`);
       // Falhou no banco: devolve o card para a lista.
       qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
     },
@@ -136,7 +137,7 @@ export function GoalsManager() {
       toast.success("Template duplicado!");
       qc.invalidateQueries({ queryKey: CHAVE_TEMPLATES });
     },
-    onError: (e) => toast.error(`Erro ao duplicar: ${(e as Error).message}`),
+    onError: (e) => toast.error(`Erro ao duplicar: ${getErrorMessage(e)}`),
   });
 
   const rascunhoSujo = Object.values(formData).some(

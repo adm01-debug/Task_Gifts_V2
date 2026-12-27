@@ -19,7 +19,7 @@ interface SEOHeadProps {
   jsonLd?: Record<string, unknown>;
 }
 
-const DEFAULT_DESCRIPTION = 'Plataforma de gamificação e treinamento corporativo. Engaje sua equipe com quests, conquistas, ligas e recompensas.';
+const DEFAULT_DESCRIPTION = 'Plataforma de gamificação e treinamento corporativo. Engaje sua equipe com missões, conquistas, ligas e recompensas.';
 const DEFAULT_KEYWORDS = [
   'gamificação',
   'gamification',

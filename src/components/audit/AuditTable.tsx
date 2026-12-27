@@ -19,8 +19,8 @@ import { ErrorState } from "@/components/ui/error-state";
 const actionLabels: Record<AuditAction, string> = {
   user_signup: "Cadastro", user_login: "Login", profile_update: "Atualização de Perfil",
   xp_gained: "XP ganho", level_up: "Subiu de Nível", coins_earned: "Moedas Ganhas",
-  coins_spent: "Moedas Gastas", quest_created: "Quest criada", quest_updated: "Quest atualizada",
-  quest_deleted: "Quest excluída", quest_assigned: "Quest Atribuída", quest_completed: "Quest Completa",
+  coins_spent: "Moedas Gastas", quest_created: "Missão criada", quest_updated: "Missão atualizada",
+  quest_deleted: "Missão excluída", quest_assigned: "Missão Atribuída", quest_completed: "Missão Completa",
   kudos_given: "Kudos Enviado", kudos_received: "Kudos Recebido",
   achievement_unlocked: "Conquista desbloqueada", streak_updated: "Streak atualizado",
   department_created: "Departamento Criado", department_updated: "Departamento Atualizado",

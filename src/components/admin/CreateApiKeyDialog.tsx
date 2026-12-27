@@ -16,6 +16,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { createApiKey, type IssuedApiCredential } from "@/services/apiKeysService";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const AVAILABLE_PERMISSIONS = ["read", "write", "webhook"] as const;
 
@@ -54,7 +55,7 @@ export function CreateApiKeyDialog({ onIssued }: CreateApiKeyDialogProps) {
       toast.success("Chave de API criada.");
     },
     onError: (err: unknown) => {
-      toast.error(err instanceof Error ? err.message : "Falha ao criar a chave de API.");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Falha ao criar a chave de API.");
     },
   });
 

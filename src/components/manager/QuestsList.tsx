@@ -51,8 +51,8 @@ export function QuestsList() {
       arquivarQuest.mutate(q.id, {
         onSuccess: () =>
           showUndoToast({
-            message: `Quest "${q.title}" arquivada`,
-            undoneMessage: `Quest "${q.title}" reativada`,
+            message: `Missão "${q.title}" arquivada`,
+            undoneMessage: `Missão "${q.title}" reativada`,
             onUndo: async () => {
               await ativarQuest.mutateAsync(q.id);
             },
@@ -66,8 +66,8 @@ export function QuestsList() {
       ativarQuest.mutate(q.id, {
         onSuccess: () =>
           showUndoToast({
-            message: `Quest "${q.title}" ativada`,
-            undoneMessage: `Quest "${q.title}" arquivada`,
+            message: `Missão "${q.title}" ativada`,
+            undoneMessage: `Missão "${q.title}" arquivada`,
             onUndo: async () => {
               await arquivarQuest.mutateAsync(q.id);
             },

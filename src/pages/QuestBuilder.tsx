@@ -44,6 +44,7 @@ import { useDraftAutosave } from "@/hooks/useDraftAutosave";
 import { useFlow } from "@/hooks/useFlow";
 import { useUnsavedChanges } from "@/hooks/useUnsavedChanges";
 import { questFormSchema } from "@/lib/validations";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface QuestStep {
   id: string;
@@ -528,7 +529,7 @@ export default function QuestBuilder() {
       }
       toast({
         title: "Erro ao salvar",
-        description: err instanceof Error ? err.message : "Ocorreu um erro.",
+        description: err instanceof Error ? getErrorMessage(err) : "Ocorreu um erro.",
         variant: "destructive",
       });
       return false;
@@ -556,7 +557,7 @@ export default function QuestBuilder() {
           <h2 className="text-xl font-semibold">Missão não encontrada</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {questError
-              ? "N\u00e3o foi poss\u00edvel carregar a quest."
+              ? "N\u00e3o foi poss\u00edvel carregar a missão."
               : "Ela pode ter sido exclu\u00edda ou voc\u00ea n\u00e3o tem permiss\u00e3o para edit\u00e1-la."}
           </p>
           <BackLink className="mt-6" to="/manager" label="missões" />
@@ -644,7 +645,7 @@ export default function QuestBuilder() {
                     onClick={() => navigate("/manager", { replace: true })}
                     className="gap-2"
                   >
-                    Ver quests
+                    Ver missões
                   </Button>
                   {!isEditing && (
                     <Button
@@ -968,7 +969,7 @@ export default function QuestBuilder() {
           <AlertDialogHeader>
             <AlertDialogTitle>Você tem alterações não salvas</AlertDialogTitle>
             <AlertDialogDescription>
-              Se sair agora, o que você preencheu nesta quest será perdido.
+              Se sair agora, o que você preencheu nesta missão será perdido.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

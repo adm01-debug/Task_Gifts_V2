@@ -13,7 +13,7 @@ const SOUND_OPTIONS = [
   { value: "levelUp", label: "⬆️ level up", icon: "⬆️" },
   { value: "coins", label: "💰 Moedas", icon: "💰" },
   { value: "combo", label: "🔥 Combo", icon: "🔥" },
-  { value: "quest", label: "🎯 Quest", icon: "🎯" },
+  { value: "quest", label: "🎯 Missão", icon: "🎯" },
   { value: "xp", label: "✨ XP", icon: "✨" },
   { value: "click", label: "👆 Clique", icon: "👆" },
 ];
@@ -153,7 +153,7 @@ export const SoundSettingsCard = () => {
               { icon: "🏆", label: "Top 3 ranking" },
               { icon: "💰", label: "Moedas acumuladas" },
               { icon: "✨", label: "XP ganho" },
-              { icon: "🎯", label: "Quest concluída" },
+              { icon: "🎯", label: "Missão concluída" },
             ].map((item) => (
               <div key={item.label} className="flex items-center gap-2 text-muted-foreground">
                 <span>{item.icon}</span>

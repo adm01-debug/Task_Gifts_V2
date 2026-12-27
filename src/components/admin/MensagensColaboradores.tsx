@@ -42,6 +42,7 @@ import {
   type ResultadoEnvioZapp,
   type StatusMensagemZapp,
 } from "@/services/zappMensagensService";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const LIMITE_TEXTO = 4096;
 
@@ -196,7 +197,7 @@ export function MensagensColaboradores() {
       queryClient.invalidateQueries({ queryKey: ["zapp-mensagens"] });
     },
     onError: (erro) =>
-      toast.error(erro instanceof Error ? erro.message : "Falha ao enviar."),
+      toast.error(erro instanceof Error ? getErrorMessage(erro) : "Falha ao enviar."),
   });
 
   const salvarGrupo = useMutation({
@@ -224,7 +225,7 @@ export function MensagensColaboradores() {
       queryClient.invalidateQueries({ queryKey: ["zapp-grupos"] });
     },
     onError: (erro) =>
-      toast.error(erro instanceof Error ? erro.message : "Falha ao salvar o grupo."),
+      toast.error(erro instanceof Error ? getErrorMessage(erro) : "Falha ao salvar o grupo."),
   });
 
   const excluirGrupo = useMutation({
@@ -234,7 +235,7 @@ export function MensagensColaboradores() {
       queryClient.invalidateQueries({ queryKey: ["zapp-grupos"] });
     },
     onError: (erro: unknown) =>
-      toast.error(erro instanceof Error ? erro.message : "Falha ao remover o grupo."),
+      toast.error(erro instanceof Error ? getErrorMessage(erro) : "Falha ao remover o grupo."),
   });
 
   const colaboradoresOrdenados = useMemo(() => {

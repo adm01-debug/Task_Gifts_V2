@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { zappMensagensService } from "@/services/zappMensagensService";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 /**
  * O colaborador decide se o aviso dele pode cair no grupo de trabalho do
@@ -31,7 +32,7 @@ export function AvisoNoGrupoCard() {
       queryClient.invalidateQueries({ queryKey: ["zapp-opt-out-grupo"] });
     },
     onError: (erro: unknown) =>
-      toast.error(erro instanceof Error ? erro.message : "Não foi possível salvar sua escolha."),
+      toast.error(erro instanceof Error ? getErrorMessage(erro) : "Não foi possível salvar sua escolha."),
   });
 
   return (

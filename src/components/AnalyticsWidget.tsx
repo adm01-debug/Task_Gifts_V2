@@ -121,7 +121,7 @@ export const AnalyticsWidget = () => {
       icon: TrendingUp,
     },
     {
-      label: "Quests/Usuário",
+      label: "Missões/Usuário",
       value: avgQuestsPerUser.toString(),
       change: `${totalQuests} total`,
       positive: avgQuestsPerUser > 0,

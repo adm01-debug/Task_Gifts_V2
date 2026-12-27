@@ -14,6 +14,7 @@ import { logger } from "@/services/loggingService";
 import { invokeEdgeSafe } from "@/lib/requestId";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface GeneratedQuestion {
   question: string;
@@ -60,7 +61,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
 
       if (error) {
         logger.apiError(`handleGenerate (requestId=${requestId})`, new Error(error.message), 'AIQuestionGenerator');
-        toast.error(error.message);
+        toast.error(getErrorMessage(error));
         return;
       }
 
@@ -76,7 +77,7 @@ export default function AIQuestionGenerator({ onQuestionsGenerated }: AIQuestion
       toast.success(`${data.questions?.length || 0} perguntas geradas!`);
     } catch (err: unknown) {
       logger.apiError('handleGenerate', err, 'AIQuestionGenerator');
-      toast.error(err instanceof Error ? err.message : "Falha ao gerar perguntas.");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Falha ao gerar perguntas.");
     } finally {
       setIsGenerating(false);
     }

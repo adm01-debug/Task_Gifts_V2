@@ -235,7 +235,7 @@ export function WeeklyPerformanceComparison() {
       iconColor: "text-warning-strong"
     },
     {
-      label: "Quests",
+      label: "Missões",
       icon: Target,
       current: currentWeek.questsCompleted,
       previous: previousWeek.questsCompleted,

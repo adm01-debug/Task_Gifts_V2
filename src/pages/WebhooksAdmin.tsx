@@ -20,6 +20,7 @@ import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianG
 import { EditWebhookDialog } from "@/components/webhooks/EditWebhookDialog";
 import { BulkRotateDialog } from "@/components/webhooks/BulkRotateDialog";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface WebhookStat {
   subscription_id: string;
@@ -165,7 +166,7 @@ function WebhooksAdmin() {
       if (error) throw new Error(error.message);
       toast.success("Ping enviado — verifique a timeline em alguns segundos", { id: t });
     } catch (e) {
-      toast.error(`Falha ao enviar ping: ${(e as Error).message}`, { id: t });
+      toast.error(`Falha ao enviar ping: ${getErrorMessage(e)}`, { id: t });
     } finally {
       setPingingId(null);
     }

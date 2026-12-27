@@ -106,8 +106,8 @@ export function SearchResultsList({
             compact
             variant="no-data"
             icon={Search}
-            title="Carregandoâ€¦"
-            description="Buscando trilhas, quests e pessoas."
+            title="Carregando…"
+            description="Buscando trilhas, missões e pessoas."
           />
         ) : estadoDaBusca?.tipo === "erro" ? (
           <EmptyState
@@ -255,8 +255,8 @@ export function SearchResultsList({
               const trail = result.item;
               const titleMatch = result.matches?.find(m => m.key === 'title');
               return (
-                <CommandItem key={trail.id} onSelect={() => handleSelect("trail", trail.id, trail.title, trail.icon || "ðŸ“š")} className="flex items-center gap-3 cursor-pointer">
-                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center"><span className="text-sm">{trail.icon || "ðŸ“š"}</span></div>
+                <CommandItem key={trail.id} onSelect={() => handleSelect("trail", trail.id, trail.title, trail.icon || "📚")} className="flex items-center gap-3 cursor-pointer">
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center"><span className="text-sm">{trail.icon || "📚"}</span></div>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate"><HighlightText text={trail.title} indices={titleMatch?.indices as [number, number][] | undefined} /></p>
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -275,13 +275,13 @@ export function SearchResultsList({
 
       {(categoryFilter === "all" || categoryFilter === "quests") && questSearchResults.length > 0 && (
         <>
-          <CommandGroup heading="Quests">
+          <CommandGroup heading="Missões">
             {questSearchResults.map((result) => {
               const quest = result.item;
               const titleMatch = result.matches?.find(m => m.key === 'title');
               return (
-                <CommandItem key={quest.id} onSelect={() => handleSelect("quest", quest.id, quest.title, quest.icon || "ðŸŽ¯")} className="flex items-center gap-3 cursor-pointer">
-                  <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center"><span className="text-sm">{quest.icon || "ðŸŽ¯"}</span></div>
+                <CommandItem key={quest.id} onSelect={() => handleSelect("quest", quest.id, quest.title, quest.icon || "🎯")} className="flex items-center gap-3 cursor-pointer">
+                  <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center"><span className="text-sm">{quest.icon || "🎯"}</span></div>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate"><HighlightText text={quest.title} indices={titleMatch?.indices as [number, number][] | undefined} /></p>
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">

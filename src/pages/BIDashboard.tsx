@@ -75,7 +75,7 @@ export default function BIDashboard() {
               { metrica: "Pontualidade", valor: `${metrics?.punctualityRate ?? 0}%` },
               { metrica: "Treinamentos concluídos", valor: `${metrics?.trainingCompletionRate ?? 0}%` },
               { metrica: "XP total distribuído", valor: metrics?.totalXpEarned ?? 0 },
-              { metrica: "Quests concluídas", valor: metrics?.totalQuestsCompleted ?? 0 },
+              { metrica: "Missões concluídas", valor: metrics?.totalQuestsCompleted ?? 0 },
               { metrica: "Kudos enviados", valor: metrics?.totalKudos ?? 0 },
               { metrica: "Nível 5+", valor: `${metrics?.level5Plus ?? 0} (${metrics?.level5PlusRate ?? 0}%)` },
             ],
@@ -224,7 +224,7 @@ export default function BIDashboard() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <SectionErrorBoundary sectionName="KPI XP total"><KPICard title="XP total distribuído" value={(metrics?.totalXpEarned || 0).toLocaleString('pt-BR')} subtitle="Pontos de experiência" icon={<Zap className="h-5 w-5 text-warning-strong" />} /></SectionErrorBoundary>
-            <SectionErrorBoundary sectionName="KPI Quests"><KPICard title="Quests concluídas" value={formatNumber(metrics?.totalQuestsCompleted || 0)} subtitle="Missões completadas" icon={<Trophy className="h-5 w-5 text-warning-strong" />} /></SectionErrorBoundary>
+            <SectionErrorBoundary sectionName="KPI Missões"><KPICard title="Missões concluídas" value={formatNumber(metrics?.totalQuestsCompleted || 0)} subtitle="Missões completadas" icon={<Trophy className="h-5 w-5 text-warning-strong" />} /></SectionErrorBoundary>
             <SectionErrorBoundary sectionName="KPI Kudos"><KPICard title="Kudos enviados" value={formatNumber(metrics?.totalKudos || 0)} subtitle="Reconhecimentos" icon={<Award className="h-5 w-5 text-pink-500" />} /></SectionErrorBoundary>
             <SectionErrorBoundary sectionName="KPI Nivel 5+"><KPICard title="Nível 5+" value={`${metrics?.level5Plus || 0}`} subtitle={`${metrics?.level5PlusRate || 0}% do total`} icon={<Flame className="h-5 w-5 text-warning-strong" />} target={50} current={metrics?.level5PlusRate || 0} /></SectionErrorBoundary>
           </div>
