@@ -196,9 +196,8 @@ export const certificationsService = {
 
     if (error) throw error;
 
-    // O certificado ja esta gravado: a RLS de `notifications` so deixa o
-    // proprio usuario ou o admin inserir, entao o gestor que emite para outra
-    // pessoa nao pode ver "erro ao emitir" por causa do aviso.
+    // O certificado ja esta gravado: falha no aviso (ex.: reemissao que repete
+    // o `data` e colide no indice unico de `notifications`) nao vira erro.
     try {
       await notificationsService.create({
         user_id: userId,

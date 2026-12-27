@@ -11,7 +11,8 @@
 --    exist" (pelo catalogo vivo).
 -- 2) Quando a matricula fecha (completed_at deixa de ser nulo), o banco emite
 --    os certificados vinculados a trilha e a notificacao.
--- 3) INSERT direto fica so para admin e gestor (emissao manual).
+-- 3) INSERT direto fica so para admin (emissao manual). O gestor continua sem
+--    emitir para a equipe, como antes: dar essa permissao e decisao do dono.
 --
 -- Front atual em producao: a emissao que ele tenta apos concluir a trilha passa
 -- a ser recusada pela RLS e ja e tratada (try/catch com log); o certificado ja
@@ -83,7 +84,4 @@ CREATE TRIGGER trg_certificado_ao_concluir_trilha
 DROP POLICY IF EXISTS "Authenticated insert certifications" ON public.user_certifications;
 CREATE POLICY "Authenticated insert certifications" ON public.user_certifications
   FOR INSERT TO authenticated
-  WITH CHECK (
-    public.has_role(auth.uid(), 'admin'::public.app_role)
-    OR public.has_role(auth.uid(), 'manager'::public.app_role)
-  );
+  WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role));

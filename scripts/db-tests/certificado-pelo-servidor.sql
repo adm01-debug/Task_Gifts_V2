@@ -88,12 +88,20 @@ do $$ begin
   raise notice 'OK';
 end $$;
 
-\echo '=== 6) gestor e admin seguem emitindo manualmente ==='
+\echo '=== 6) so o admin emite manualmente; gestor nao ganha permissao nova ==='
 set role authenticated;
 set request.jwt.claim.sub = 'cccccccc-cccc-cccc-cccc-cccccccccccc';
-insert into public.user_certifications (user_id, certification_id, issued_by)
-values ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'e2222222-2222-2222-2222-222222222222', auth.uid())
-returning status as gestor_emitiu;
+do $$ declare v_alvo uuid; begin
+  foreach v_alvo in array array[auth.uid(), 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'::uuid] loop
+    begin
+      insert into public.user_certifications (user_id, certification_id, issued_by)
+      values (v_alvo, 'e2222222-2222-2222-2222-222222222222', auth.uid());
+      raise exception 'FALHOU: gestor emitiu para %', v_alvo;
+    exception when insufficient_privilege then
+      raise notice 'OK: gestor nao emite (%)', v_alvo;
+    end;
+  end loop;
+end $$;
 set request.jwt.claim.sub = 'dddddddd-dddd-dddd-dddd-dddddddddddd';
 insert into public.user_certifications (user_id, certification_id, issued_by)
 values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'e2222222-2222-2222-2222-222222222222', auth.uid())

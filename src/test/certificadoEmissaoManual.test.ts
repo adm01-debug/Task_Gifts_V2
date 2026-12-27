@@ -39,7 +39,7 @@ const { certificationsService } = await import("@/services/certificationsService
 const { notificationsService } = await import("@/services/notificationsService");
 
 describe("emissão manual de certificação", () => {
-  it("o gestor não recebe erro quando só o aviso ao colaborador é recusado", async () => {
+  it("emitir não vira erro quando só o aviso ao colaborador é recusado", async () => {
     await expect(certificationsService.issueCertification("outro", "c1", "gestor")).resolves.toMatchObject({
       id: "uc1",
     });
