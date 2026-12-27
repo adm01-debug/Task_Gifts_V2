@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
@@ -28,12 +29,121 @@ import {
   type OpinionStatus,
 } from "@/lib/opinionChannel";
 import {
+  useAddOpinionTag,
   useGenerateOpinionActionPlan,
   useOpinionResponses,
+  useOpinionTags,
+  useRemoveOpinionTag,
   useRespondToOpinion,
   useSetOpinionStatus,
 } from "@/hooks/useOpinions";
 import { Spinner } from "@/components/ui/spinner";
+import { X } from "lucide-react";
+
+const ETIQUETAS_SUGERIDAS = ["clima", "sobrecarga", "remuneracao", "uniforme", "processo"] as const;
+
+/**
+ * Etiquetas de uma manifestação. Existe para juntar casos do mesmo tema e
+ * achar o padrão entre reclamações parecidas: a tabela `opinion_tags` já
+ * tinha permissão de escrita para quem trata, mas nenhuma tela gravava.
+ */
+function OpinionTagField({ opinionId }: { opinionId: string }) {
+  const [texto, setTexto] = useState("");
+  const tags = useOpinionTags(opinionId);
+  const addTag = useAddOpinionTag();
+  const removeTag = useRemoveOpinionTag();
+  const atuais = tags.data ?? [];
+
+  const enviar = (valor: string) => {
+    const limpo = valor.trim();
+    if (!limpo) return;
+    addTag.mutate(
+      { opinionId, tag: limpo },
+      { onSuccess: () => setTexto("") },
+    );
+  };
+
+  return (
+    <div className="space-y-2">
+      {tags.isLoading ? (
+        <div className="flex gap-2" aria-hidden>
+          <div className="h-6 w-16 animate-pulse rounded-full bg-muted" />
+          <div className="h-6 w-20 animate-pulse rounded-full bg-muted" />
+        </div>
+      ) : tags.isError ? (
+        <p className="text-xs text-destructive">
+          Não foi possível carregar as etiquetas.{" "}
+          <button
+            type="button"
+            className="underline underline-offset-2"
+            onClick={() => void tags.refetch()}
+          >
+            Tentar novamente
+          </button>
+        </p>
+      ) : atuais.length === 0 ? (
+        <p className="text-xs text-muted-foreground">Nenhuma etiqueta ainda.</p>
+      ) : (
+        <ul className="flex flex-wrap gap-2">
+          {atuais.map((tag) => (
+            <li key={tag.id}>
+              <Badge variant="secondary" className="gap-1 pr-1 text-caption">
+                {tag.tag}
+                <button
+                  type="button"
+                  className="rounded-full p-0.5 hover:bg-background/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label={`Remover etiqueta ${tag.tag}`}
+                  disabled={removeTag.isPending}
+                  onClick={() => removeTag.mutate({ tagId: tag.id, opinionId })}
+                >
+                  <X className="h-3 w-3" aria-hidden />
+                </button>
+              </Badge>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className="flex gap-2">
+        <Input
+          id="opinion-tag"
+          value={texto}
+          maxLength={40}
+          placeholder="Digite um tema e tecle Enter"
+          onChange={(e) => setTexto(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              enviar(texto);
+            }
+          }}
+        />
+        <Button
+          type="button"
+          variant="outline"
+          disabled={!texto.trim() || addTag.isPending}
+          onClick={() => enviar(texto)}
+        >
+          Adicionar
+        </Button>
+      </div>
+
+      <div className="flex flex-wrap gap-1.5">
+        {ETIQUETAS_SUGERIDAS.filter((s) => !atuais.some((t) => t.tag === s)).map((sugestao) => (
+          <button
+            key={sugestao}
+            type="button"
+            className="rounded-full border border-dashed border-border px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+            disabled={addTag.isPending}
+            onClick={() => enviar(sugestao)}
+          >
+            + {sugestao}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export interface OpinionTreatmentDialogProps {
   entry: OpinionFeedEntry | null;
@@ -119,6 +229,11 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
                 ))}
               </div>
             )}
+
+            <div className="space-y-2">
+              <Label htmlFor="opinion-tag">Etiquetas da manifestação</Label>
+              <OpinionTagField opinionId={entry.id} />
+            </div>
 
             <div className="space-y-2">
               <Label htmlFor="opinion-response">Resposta</Label>

@@ -97,3 +97,38 @@ export function useGenerateOpinionActionPlan() {
     onError: (err: unknown) => reportError(err, "Não foi possível gerar o plano de ação"),
   });
 }
+
+export function useOpinionTags(opinionId: string | null) {
+  return useQuery({
+    queryKey: [KEY, "tags", opinionId],
+    queryFn: () => opinionsService.listTags(opinionId as string),
+    enabled: !!opinionId,
+    staleTime: STALE,
+  });
+}
+
+export function useAddOpinionTag() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ opinionId, tag }: { opinionId: string; tag: string }) =>
+      opinionsService.addTag(opinionId, tag),
+    onSuccess: (entry, variables) => {
+      void queryClient.invalidateQueries({ queryKey: [KEY, "tags", variables.opinionId] });
+      if (!entry) {
+        toast.info("Essa etiqueta já está na manifestação");
+      }
+    },
+    onError: (err: unknown) => reportError(err, "Não foi possível salvar a etiqueta"),
+  });
+}
+
+export function useRemoveOpinionTag() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ tagId }: { tagId: string; opinionId: string }) => opinionsService.removeTag(tagId),
+    onSuccess: (_data, variables) => {
+      void queryClient.invalidateQueries({ queryKey: [KEY, "tags", variables.opinionId] });
+    },
+    onError: (err: unknown) => reportError(err, "Não foi possível remover a etiqueta"),
+  });
+}
