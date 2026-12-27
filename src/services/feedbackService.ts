@@ -362,9 +362,10 @@ export const feedbackService = {
       .update(payload)
       .eq("id", cycleId)
       .select()
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+    if (!data) throw new Error("Ciclo não encontrado ou sem permissão para alterar.");
     return {
       ...data,
       questions: data.questions as unknown as FeedbackQuestion[],

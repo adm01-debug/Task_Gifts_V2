@@ -139,8 +139,9 @@ export const demographicsService = {
       .update(updates)
       .eq("id", id)
       .select()
-      .single();
+      .maybeSingle();
     if (error) throw error;
+    if (!data) throw new Error("Atributo não encontrado ou sem permissão para alterar.");
     return data;
   },
 
