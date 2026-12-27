@@ -30,6 +30,7 @@ import { CheckinHistoryPanel } from "@/components/checkins/CheckinHistoryPanel";
 const nomesDeHumor = ["Muito mal", "Mal", "Neutro", "Bem", "Muito bem"];
 import type { Checkin, ActionItem, CheckinTemplate } from "@/services/checkinsService";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface Profile {
   id: string;
@@ -142,18 +143,18 @@ export default function Checkins() {
               <SkeletonList items={3} />
             </div>
           ) : upcomingCheckins.length === 0 ? (
-            <Card><CardContent className="py-12 text-center"><Calendar className="h-12 w-12 mx-auto mb-4 text-muted-foreground" /><h3 className="text-lg font-medium mb-2">Nenhum check-in agendado</h3><Button onClick={() => setIsDialogOpen(true)}><Plus className="h-4 w-4 mr-2" />Agendar</Button></CardContent></Card>
+            <Card><EmptyState icon={Calendar} title="Nenhum check-in agendado" description="Agende um 1:1 para alinhar expectativas." action={{ label: "Agendar", onClick: () => setIsDialogOpen(true) }} /></Card>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{upcomingCheckins.map((c) => <CheckinCard key={c.id} checkin={c} onSelect={setSelectedCheckin} onPrepare={handlePrepareOneOnOne} isPreparationLoading={isPreparationLoading} />)}</div>
           )}
         </TabsContent>
         <TabsContent value="all">
-          {checkins.length === 0 ? <Card><CardContent className="py-12 text-center"><Users className="h-12 w-12 mx-auto mb-4 text-muted-foreground" /><h3 className="text-lg font-medium">Nenhum check-in</h3></CardContent></Card> : (
+          {checkins.length === 0 ? <Card><EmptyState icon={Users} title="Nenhum check-in" description="O histórico começa no primeiro 1:1 agendado." action={{ label: "Agendar check-in", onClick: () => setIsDialogOpen(true) }} /></Card> : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{checkins.map((c) => <CheckinCard key={c.id} checkin={c} onSelect={setSelectedCheckin} onPrepare={handlePrepareOneOnOne} isPreparationLoading={isPreparationLoading} />)}</div>
           )}
         </TabsContent>
         <TabsContent value="templates">
-          {templates.length === 0 ? <Card><CardContent className="py-12 text-center"><MessageSquare className="h-12 w-12 mx-auto mb-4 text-muted-foreground" /><h3 className="text-lg font-medium">Nenhum template</h3></CardContent></Card> : (
+          {templates.length === 0 ? <Card><EmptyState icon={MessageSquare} title="Nenhum template" description="Sem modelo de perguntas, o check-in pode ser agendado mesmo assim." action={{ label: "Agendar check-in", onClick: () => setIsDialogOpen(true) }} /></Card> : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{templates.map((template) => { const t = template as CheckinTemplate; return (<Card key={t.id}><CardHeader><div className="flex items-center justify-between"><CardTitle className="text-base">{t.name}</CardTitle>{t.is_default && <Badge>Padrão</Badge>}</div>{t.description && <CardDescription>{t.description}</CardDescription>}</CardHeader><CardContent><p className="text-sm text-muted-foreground">{t.questions?.length || 0} perguntas</p></CardContent></Card>); })}</div>
           )}
         </TabsContent>

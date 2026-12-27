@@ -16,6 +16,7 @@ import { useCurrentProfile } from "@/hooks/useProfiles";
 import { DuelCard } from "@/components/duels/DuelCard";
 import { CreateDuelDialog } from "@/components/duels/CreateDuelDialog";
 import { SkeletonDuelList } from "@/components/ui/skeleton";
+import { lerDestaque, PARAMETRO_DESTAQUE, useDestaqueDaUrl } from "@/hooks/useDestaqueDeNotificacao";
 import { ErrorState } from "@/components/ui/error-state";
 
 const Duels = () => {
@@ -41,7 +42,13 @@ const Duels = () => {
   const [oponenteAtual, setOponenteAtual] = useState("");
   const [pendingAction, setPendingAction] = useState<{ duelId: string; type: 'accept' | 'decline' | 'cancel' | 'settle' } | null>(null);
 
-  const { data: duels, isLoading: loadingDuels, isError: erroDuels, refetch: refetchDuels } = useUserDuels(user?.id);
+  const { data: duels, isLoading: loadingDuels, isFetching: buscandoDuels, isError: erroDuels, refetch: refetchDuels } = useUserDuels(user?.id);
+  useDestaqueDaUrl(!duels || buscandoDuels);
+  // O duelo do aviso entra no historico mesmo que ja' esteja alem dos 6 recentes.
+  const destaqueDoLink = lerDestaque(searchParams.get(PARAMETRO_DESTAQUE));
+  const idNoLink = destaqueDoLink?.tipo === "duel" ? destaqueDoLink.id : null;
+  const [dueloDoAviso, setDueloDoAviso] = useState(idNoLink);
+  if (idNoLink && idNoLink !== dueloDoAviso) setDueloDoAviso(idNoLink);
   const { data: perfilAtual } = useCurrentProfile();
   const acceptDuel = useAcceptDuel();
   const declineDuel = useDeclineDuel({ oponente: oponenteAtual });
@@ -124,7 +131,7 @@ const Duels = () => {
              </SectionErrorBoundary>
              {completedDuels.length > 0 && (
                <SectionErrorBoundary sectionName="Histórico de Duelos">
-                 <section><h2 className="text-lg font-bold mb-4 flex items-center gap-2"><Trophy className="w-5 h-5 text-gold" />Histórico</h2><div className="grid gap-4 md:grid-cols-2">{completedDuels.slice(0, 6).map(duel => <DuelCard key={duel.id} duel={duel} userId={user!.id} />)}</div></section>
+                 <section><h2 className="text-lg font-bold mb-4 flex items-center gap-2"><Trophy className="w-5 h-5 text-gold" />Histórico</h2><div className="grid gap-4 md:grid-cols-2">{completedDuels.filter((duel, i) => i < 6 || duel.id === dueloDoAviso).map(duel => <DuelCard key={duel.id} duel={duel} userId={user!.id} />)}</div></section>
                </SectionErrorBoundary>
              )}
            </div>

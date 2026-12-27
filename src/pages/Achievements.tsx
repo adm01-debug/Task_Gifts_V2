@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
 import { AchievementGrid } from "@/components/achievements/AchievementGrid";
+import { useDestaqueDaUrl } from "@/hooks/useDestaqueDeNotificacao";
 
 const rarityConfig: Record<string, { 
   label: string; 
@@ -77,6 +78,8 @@ export default function Achievements() {
   const progressPercent = totalCount > 0 ? (unlockedCount / totalCount) * 100 : 0;
 
   const categories = [...new Set(allAchievements?.map((a) => a.category) || [])];
+
+  useDestaqueDaUrl(isLoading || erroAoCarregar);
 
   const getUnlockDate = (achievementId: string) => {
     const ua = userAchievements?.find((u) => u.achievement_id === achievementId);

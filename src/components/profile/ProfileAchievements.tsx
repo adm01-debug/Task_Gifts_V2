@@ -5,6 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAllAchievements, useUserAchievements } from "@/hooks/useAchievements";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const rarityConfig: Record<string, { colors: string; glow: string; label: string; icon: LucideIcon }> = {
   common: { 
@@ -77,12 +78,12 @@ export function ProfileAchievements() {
               ))}
             </div>
           ) : allAchievements.length === 0 ? (
-            <div className="text-center py-16">
-              <div className="w-20 h-20 rounded-full bg-muted/20 flex items-center justify-center mx-auto mb-6 opacity-20">
-                <Shield className="w-10 h-10 text-muted-foreground" />
-              </div>
-              <p className="font-bold uppercase tracking-wide text-muted-foreground">Nenhuma inteligência de conquista disponível</p>
-            </div>
+            <EmptyState
+              icon={Shield}
+              title="Nenhuma conquista disponível ainda"
+              description="O catálogo ainda está vazio. Suas missões continuam valendo XP."
+              action={{ label: "Ver minhas missões", to: "/minhas-missoes" }}
+            />
           ) : (
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6">
               {allAchievements.slice(0, 18).map((achievement, i) => {

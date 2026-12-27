@@ -48,6 +48,8 @@ export function useAuctionSummary(auctionId?: string) {
 export function usePlaceBid() {
   const queryClient = useQueryClient();
   return useMutation({
+    // Etapa 126: lance não fica na fila offline para sair sozinho na reconexão.
+    networkMode: "always",
     mutationFn: ({
       auctionId,
       amount,

@@ -15,6 +15,7 @@ import { DepartmentMembersList } from "./departments/DepartmentMembersList";
 import { DepartmentFormDialog, DeleteConfirmDialog, AddMemberDialog } from "./departments/DepartmentDialogs";
 import { EmptyState } from "@/components/ui/empty-state";
 import { departmentSchema } from "@/lib/validations";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 interface DepartmentFormData {
   name: string;
@@ -33,6 +34,7 @@ export function DepartmentsManager() {
   const [addMemberDialog, setAddMemberDialog] = useState<string | null>(null);
   const [selectedUserId, setSelectedUserId] = useState<string>("");
   const [removingMemberIds, setRemovingMemberIds] = useState<Set<string>>(new Set());
+  const [membroARemover, setMembroARemover] = useState<{ memberId: string; descricao: string } | null>(null);
   const [togglingManagerIds, setTogglingManagerIds] = useState<Set<string>>(new Set());
 
   const { data: departments, isLoading } = useDepartments();
@@ -163,7 +165,12 @@ export function DepartmentsManager() {
                       <DepartmentMembersList
                         members={members}
                         onAddMember={() => setAddMemberDialog(dept.id)}
-                        onRemoveMember={handleRemoveMember}
+                        onRemoveMember={(memberId) => {
+                          const membro = members.find((m) => m.memberId === memberId);
+                          const nome = membro?.profile?.display_name || membro?.profile?.email || "Usuário sem nome";
+                          const gestor = membro?.isManager ? " e perde o papel de gestor dele" : "";
+                          setMembroARemover({ memberId, descricao: `${nome} sai do departamento "${dept.name}"${gestor}.` });
+                        }}
                         onToggleManager={handleToggleManager}
                         removingMemberIds={removingMemberIds}
                         togglingManagerIds={togglingManagerIds}
@@ -192,6 +199,16 @@ export function DepartmentsManager() {
 
       <DepartmentFormDialog open={dialogOpen} onOpenChange={setDialogOpen} editingDept={editingDept} formData={formData} setFormData={setFormData} onSave={handleSave} isSaving={createDept.isPending || updateDept.isPending} />
       <DeleteConfirmDialog department={deleteConfirm} onClose={() => setDeleteConfirm(null)} onDelete={handleDelete} />
+      <ConfirmDialog
+        open={!!membroARemover}
+        onOpenChange={(aberto) => { if (!aberto) setMembroARemover(null); }}
+        variant="danger"
+        title="Remover do departamento?"
+        description={membroARemover?.descricao ?? ""}
+        confirmText="Remover"
+        cancelText="Manter"
+        onConfirm={() => { if (membroARemover) void handleRemoveMember(membroARemover.memberId); }}
+      />
       <AddMemberDialog open={!!addMemberDialog} onClose={() => setAddMemberDialog(null)} selectedUserId={selectedUserId} setSelectedUserId={setSelectedUserId} availableUsers={addMemberDialog ? getAvailableUsers(addMemberDialog) : []} onAdd={handleAddMember} isAdding={assignDepartment.isPending} />
     </div>
   );
