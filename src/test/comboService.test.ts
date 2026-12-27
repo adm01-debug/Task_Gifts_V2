@@ -95,10 +95,8 @@ describe("comboService — faixas", () => {
     [4, 1.5, "Aquecendo"],
     [5, 2.0, "Em Chamas!"],
     [7, 2.0, "Em Chamas!"],
-    [8, 2.5, "Imparável!"],
-    [11, 2.5, "Imparável!"],
-    [12, 3.0, "LENDÁRIO!"],
-    [999, 3.0, "LENDÁRIO!"],
+    [8, 2.0, "Em Chamas!"],
+    [999, 2.0, "Em Chamas!"],
   ])("%s ações → %s× (%s)", (acoes, multiplicador, rotulo) => {
     const tier = comboService.getComboTier(acoes);
     expect(tier.multiplier).toBe(multiplicador);
@@ -108,11 +106,10 @@ describe("comboService — faixas", () => {
   it("a próxima faixa aponta para a seguinte", () => {
     expect(comboService.getNextTier(0)?.minActions).toBe(3);
     expect(comboService.getNextTier(4)?.minActions).toBe(5);
-    expect(comboService.getNextTier(11)?.minActions).toBe(12);
   });
 
   it("no topo não existe próxima faixa", () => {
-    expect(comboService.getNextTier(12)).toBeNull();
+    expect(comboService.getNextTier(5)).toBeNull();
     expect(comboService.getNextTier(500)).toBeNull();
   });
 

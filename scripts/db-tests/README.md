@@ -95,3 +95,10 @@ Certificado de trilha emitido pelo banco (o colaborador não insere o próprio; 
 scripts/db-tests/rodar.sh supabase/migrations/20261301100000_certificado_pelo_servidor.sql \
                           scripts/db-tests/certificado-pelo-servidor.sql esquema-certificado-servidor.sql
 ```
+
+Combo do dia calculado pelo banco (mesmo controle com `/dev/null`):
+
+```bash
+scripts/db-tests/rodar.sh supabase/migrations/20261301100100_combo_calculado_no_servidor.sql \
+                          scripts/db-tests/combo-no-servidor.sql esquema-combo-servidor.sql
+```
