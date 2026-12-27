@@ -66,7 +66,7 @@ export default function AuctionsAdmin() {
                 <Card key={metric.label} className="border-border/60 bg-card/70 backdrop-blur">
                   <CardContent className="p-4">
                     <p className="text-xs text-muted-foreground">{metric.label}</p>
-                    <p className="text-2xl font-bold text-foreground">{metric.value}</p>
+                    <p className="text-xl font-semibold tabular-nums text-foreground">{metric.value}</p>
                   </CardContent>
                 </Card>
               ))}

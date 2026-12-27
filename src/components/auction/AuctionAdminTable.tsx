@@ -96,7 +96,7 @@ export function AuctionAdminTable({ auctions }: AuctionAdminTableProps) {
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="truncate font-semibold text-foreground">{auction.title}</span>
-                    <Badge variant={auction.status === "active" ? "default" : "secondary"}>
+                    <Badge variant={auction.status === "active" ? "default" : "outline"}>
                       {STATUS_LABEL[auction.status]}
                     </Badge>
                     {auction.status === "active" && new Date(auction.ends_at).getTime() <= now && (
@@ -111,13 +111,13 @@ export function AuctionAdminTable({ auctions }: AuctionAdminTableProps) {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex shrink-0 flex-nowrap items-center gap-2 self-start md:self-auto">
                   {actions.map((action) => (
                     <Button
                       key={action}
                       size="sm"
                       variant={action === "cancel" ? "destructive" : action === "close" ? "default" : "secondary"}
-                      className="min-h-[44px]"
+                      className="whitespace-nowrap"
                       disabled={isBusy}
                       onClick={() => setPending({ auction, action })}
                     >
