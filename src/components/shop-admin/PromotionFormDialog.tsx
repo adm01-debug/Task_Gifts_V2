@@ -1,5 +1,7 @@
 import { useState, useEffect, forwardRef } from "react";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
+import { useDirtyDialog } from "@/hooks/useUnsavedChanges";
+import { useGuardaDeSaida } from "@/hooks/useGuardaDeSaida";
 import { Percent } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -57,10 +59,12 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
   function PromotionFormDialog({ open, onOpenChange, editingPromotion, rewards, onSave, isSaving }, ref) {
   const [formData, setFormData] = useState<PromotionFormData>(emptyPromotionForm);
   const [discountType, setDiscountType] = useState<"percent" | "coins">("percent");
+  // Como o formulario abriu: so e "alteracao" o que difere disto.
+  const [inicial, setInicial] = useState<PromotionFormData>(emptyPromotionForm);
 
   useEffect(() => {
     if (editingPromotion) {
-      setFormData({
+      const dados: PromotionFormData = {
         reward_id: editingPromotion.reward_id,
         title: editingPromotion.title,
         description: editingPromotion.description || "",
@@ -70,10 +74,13 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
         ends_at: new Date(editingPromotion.ends_at).toISOString().slice(0, 16),
         is_active: editingPromotion.is_active,
         max_claims: editingPromotion.max_claims,
-      });
+      };
+      setFormData(dados);
+      setInicial(dados);
       setDiscountType(editingPromotion.discount_percent ? "percent" : "coins");
     } else {
       setFormData(emptyPromotionForm);
+      setInicial(emptyPromotionForm);
       setDiscountType("percent");
     }
   }, [editingPromotion, open]);
@@ -85,6 +92,13 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
     dirty: rascunhoSujo,
     ativo: open,
   });
+
+  // Etapas 20/40: Esc, clique fora, Cancelar e Voltar perguntam antes de descartar.
+  const alterado = open && JSON.stringify(formData) !== JSON.stringify(inicial);
+  const { onOpenChange: aoFechar, confirmDialog: avisoDeDescarte } = useDirtyDialog(alterado, {
+    close: () => onOpenChange(false),
+  });
+  const avisoDeSaida = useGuardaDeSaida(alterado, () => onOpenChange(false));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,7 +115,8 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
   const selectedReward = rewards.find((r) => r.id === formData.reward_id);
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <>
+    <Dialog open={open} onOpenChange={aoFechar}>
       <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>
@@ -277,7 +292,7 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
           </div>
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="outline" onClick={() => aoFechar(false)}>
               Cancelar
             </Button>
             <Button type="submit" disabled={isSaving || !formData.reward_id}>
@@ -287,5 +302,8 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
         </form>
       </DialogContent>
     </Dialog>
+    {avisoDeDescarte}
+    {avisoDeSaida}
+    </>
   );
 });
