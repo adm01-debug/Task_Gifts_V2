@@ -8,6 +8,7 @@ import {
 } from "recharts";
 import { Trophy, Target, Calendar, Award } from "lucide-react";
 import { formatNumber } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface RarityDataItem {
   name: string;
@@ -69,7 +70,14 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
                   </div>
                 </div>
               ) : (
-                <div className="h-64 flex items-center justify-center text-muted-foreground">Nenhuma conquista desbloqueada ainda</div>
+                <EmptyState
+                  compact
+                  className="h-64"
+                  icon={Trophy}
+                  title="Nenhuma conquista desbloqueada ainda"
+                  description="Veja o que falta para desbloquear a primeira."
+                  action={{ label: "Ver conquistas", to: "/conquistas" }}
+                />
               )}
             </CardContent>
           </Card>
@@ -93,7 +101,14 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
                   </ResponsiveContainer>
                 </div>
               ) : (
-                <div className="h-64 flex items-center justify-center text-muted-foreground">Nenhuma missão completada ainda</div>
+                <EmptyState
+                  compact
+                  className="h-64"
+                  icon={Target}
+                  title="Nenhuma missão completada ainda"
+                  description="As missões atribuídas a você ficam em Minhas missões."
+                  action={{ label: "Ver minhas missões", to: "/minhas-missoes" }}
+                />
               )}
             </CardContent>
           </Card>
@@ -115,7 +130,14 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
                   </ResponsiveContainer>
                 </ChartContainer>
               ) : (
-                <div className="h-64 flex items-center justify-center text-muted-foreground">Nenhuma conquista desbloqueada ainda</div>
+                <EmptyState
+                  compact
+                  className="h-64"
+                  icon={Trophy}
+                  title="Nenhuma conquista desbloqueada ainda"
+                  description="Veja o que falta para desbloquear a primeira."
+                  action={{ label: "Ver conquistas", to: "/conquistas" }}
+                />
               )}
             </CardContent>
           </Card>

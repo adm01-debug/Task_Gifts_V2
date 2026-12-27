@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
+import { useDirtyDialog } from "@/hooks/useUnsavedChanges";
+import { useGuardaDeSaida } from "@/hooks/useGuardaDeSaida";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -79,16 +81,27 @@ export function RewardFormDialog({
   const [formData, setFormData] = useState<RewardFormData>(() =>
     editingReward ? (duplicando ? dadosDaCopia(editingReward) : dadosDaRecompensa(editingReward)) : emptyFormData
   );
+  // Como o formulario abriu: so e "alteracao" o que difere disto.
+  const [inicial, setInicial] = useState(formData);
 
   // O dialogo fica montado o tempo todo em RewardsManager (`:215`, sem `key`),
   // entao o useState acima so rodava na primeira montagem: "Editar" abria com
   // o formulario vazio e salvar sobrescrevia a recompensa com os defaults.
   useEffect(() => {
     if (!open) return;
-    setFormData(
-      editingReward ? (duplicando ? dadosDaCopia(editingReward) : dadosDaRecompensa(editingReward)) : emptyFormData,
-    );
+    const dados = editingReward
+      ? (duplicando ? dadosDaCopia(editingReward) : dadosDaRecompensa(editingReward))
+      : emptyFormData;
+    setFormData(dados);
+    setInicial(dados);
   }, [open, editingReward, duplicando]);
+
+  // Etapas 20/40: Esc, clique fora, Cancelar e Voltar perguntam antes de descartar.
+  const alterado = open && JSON.stringify(formData) !== JSON.stringify(inicial);
+  const { onOpenChange: aoFechar, confirmDialog: avisoDeDescarte } = useDirtyDialog(alterado, {
+    close: () => onOpenChange(false),
+  });
+  const avisoDeSaida = useGuardaDeSaida(alterado, () => onOpenChange(false));
 
   const rascunhoSujo = Boolean(
     formData.name?.trim() || formData.description?.trim(),
@@ -111,7 +124,8 @@ export function RewardFormDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <>
+    <Dialog open={open} onOpenChange={aoFechar}>
       <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>
@@ -256,7 +270,7 @@ export function RewardFormDialog({
             <Button
               type="button"
               variant="outline"
-              onClick={() => onOpenChange(false)}
+              onClick={() => aoFechar(false)}
             >
               Cancelar
             </Button>
@@ -270,5 +284,8 @@ export function RewardFormDialog({
         </form>
       </DialogContent>
     </Dialog>
+    {avisoDeDescarte}
+    {avisoDeSaida}
+    </>
   );
 }

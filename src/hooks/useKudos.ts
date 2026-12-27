@@ -140,6 +140,9 @@ export function useGiveKudos(opcoes?: { onReenviar?: () => void }) {
   });
 
   return useMutation({
+    // Etapa 126: offline o envio falha na hora; o padrão do Query pausaria a
+    // mutation e a reenviaria sozinha na reconexão.
+    networkMode: "always",
     mutationFn: (kudos: KudosInsert & { toName?: string }) => kudosService.giveKudos(kudos),
     onSuccess: (result, variaveis) => {
       queryClient.invalidateQueries({ queryKey: kudosKeys.all });

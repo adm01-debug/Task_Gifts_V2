@@ -61,7 +61,7 @@ describe("etapa 174 - deep link de notificação com contexto", () => {
 
   it.each([
     ["achievement", { achievement_id: "a1" }, "/conquistas?highlight=achievement:a1"],
-    ["quest", { quest_id: "q1" }, "/estatisticas?highlight=quest:q1"],
+    ["quest", { quest_id: "q1" }, "/minhas-missoes?highlight=quest:q1"],
     ["duel", { duel_id: "d1" }, "/duelos?highlight=duel:d1"],
     ["kudos", { kudos_id: "k1" }, "/feed?highlight=kudos:k1"],
   ])("monta o destino com contexto para %s", (tipo, data, esperado) => {

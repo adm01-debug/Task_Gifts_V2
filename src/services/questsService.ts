@@ -157,6 +157,16 @@ export const questsService = {
     if (error) throw error;
   },
 
+  async deleteStepsByIds(stepIds: string[]): Promise<void> {
+    if (stepIds.length === 0) return;
+    const { error } = await supabase
+      .from("quest_steps")
+      .delete()
+      .in("id", stepIds);
+
+    if (error) throw error;
+  },
+
   // Quest Assignments
   async getAssignments(questId: string): Promise<QuestAssignment[]> {
     const { data, error } = await supabase

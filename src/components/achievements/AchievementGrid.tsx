@@ -60,6 +60,7 @@ const rarityConfig: Record<string, {
 
 interface Achievement {
   id: string;
+  key?: string;
   name: string;
   description: string | null;
   icon: string;
@@ -82,7 +83,8 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
   unlockDate: string | undefined;
   index: number;
 }) {
-  const { realcado, atributos } = useRealceDeNotificacao("achievement", achievement.id);
+  // Os avisos do servidor apontam a conquista pela `key`, nao pelo id.
+  const { realcado, atributos } = useRealceDeNotificacao("achievement", [achievement.id, achievement.key]);
   // O botao de compartilhar existia sem acao: so aparecia o icone e nada
   // acontecia no clique. Compartilha a conquista (share sheet no celular,
   // copia o link no desktop).

@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { SkeletonDuelList } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const TeamChallengesComponent = () => {
   const navigate = useNavigate();
@@ -27,10 +28,13 @@ const TeamChallengesComponent = () => {
       </CardHeader>
       <CardContent className="p-0 flex-1 overflow-y-auto max-h-[300px]">
         {activeChallenges.length === 0 ? (
-          <div className="p-4 text-center">
-            <Users className="w-6 h-6 text-muted-foreground mx-auto mb-2 opacity-20" />
-            <p className="text-caption text-muted-foreground">Sem duelos ativos</p>
-          </div>
+          <EmptyState
+            compact
+            icon={Users}
+            title="Sem duelos ativos"
+            description="Desafie um colega para uma disputa de XP."
+            action={{ label: "Criar duelo", to: "/duelos?novo=1" }}
+          />
         ) : (
           <div className="divide-y divide-border">
             {/* Cada item era <div onClick>: invisível para teclado e leitor de
