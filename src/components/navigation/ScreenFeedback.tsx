@@ -76,7 +76,7 @@ export function ScreenFeedback() {
 
   if (estado === "agradecendo") {
     return (
-      <p className="max-w-7xl mx-auto px-6 md:px-12 py-6 text-sm text-muted-foreground" role="status">
+      <p className="max-w-7xl mx-auto px-4 py-2 text-sm text-muted-foreground sm:px-6" role="status">
         Obrigado — isso ajuda a melhorar a próxima versão desta tela.
       </p>
     );
@@ -85,7 +85,7 @@ export function ScreenFeedback() {
   return (
     <section
       aria-label="Avaliação da tela"
-      className="max-w-7xl mx-auto px-6 md:px-12 py-6"
+      className="mx-auto max-w-7xl px-4 pb-4 pt-2 sm:px-6"
     >
       <div className="rounded-xl border border-border/60 bg-card/60 p-4">
         {estado === "perguntando" ? (
