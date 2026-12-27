@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider, useLocation } from "react-router-dom";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { createBrowserRouter, createMemoryRouter, RouterProvider, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NavigationGuardProvider } from "@/contexts/NavigationGuardContext";
 import { ClimateSurveyForm } from "@/components/climate/ClimateSurveyForm";
@@ -107,5 +107,54 @@ describe.each([
 
     fireEvent.click(screen.getByRole("button", { name: "Sair e descartar" }));
     await waitFor(() => expect(router.state.location.pathname).toBe("/painel"));
+  });
+});
+
+// O memory router nao tem window.history: a corrida entre o router desfazendo o
+// POP e o dialogo empilhando a propria entrada so aparece no browser router.
+describe("Voltar com o history real do navegador", () => {
+  it("a URL volta ao formulario antes de perguntar e continuar mantem a rota", async () => {
+    window.history.replaceState(null, "", "/painel");
+    const router = createBrowserRouter([
+      {
+        path: "*",
+        element: <NavigationGuardProvider><Rotas tela={<Clima />} /></NavigationGuardProvider>,
+      },
+    ]);
+    render(<RouterProvider router={router} />);
+    await act(async () => { await router.navigate("/formulario"); });
+    fireEvent.change(screen.getByLabelText("Título"), { target: { value: "Rascunho" } });
+
+    // No navegador o history.go que desfaz o POP chega depois dos efeitos do
+    // React; o jsdom entrega antes, entao o atraso reproduz a ordem real.
+    const andar = window.history.go.bind(window.history);
+    vi.spyOn(window.history, "go").mockImplementation((delta) => { setTimeout(() => andar(delta), 50); });
+
+    // Rota em que cada entrada de dialogo foi empilhada.
+    const empilhadas: string[] = [];
+    const original = window.history.pushState.bind(window.history);
+    vi.spyOn(window.history, "pushState").mockImplementation((estado, titulo, url) => {
+      if ((estado as { usr?: { overlayBack?: string[] } } | null)?.usr?.overlayBack?.length) {
+        empilhadas.push(window.location.pathname);
+      }
+      original(estado, titulo, url);
+    });
+
+    act(() => window.history.back());
+    expect(await screen.findByText("Sair sem salvar?")).toBeInTheDocument();
+    await waitFor(() => expect(window.location.pathname).toBe("/formulario"));
+    expect(empilhadas).toEqual(["/formulario"]);
+    vi.restoreAllMocks();
+
+    fireEvent.click(screen.getByRole("button", { name: "Continuar editando" }));
+    await waitFor(() => expect(screen.queryByText("Sair sem salvar?")).not.toBeInTheDocument());
+    await waitFor(() => expect(window.history.state?.usr?.overlayBack ?? []).toHaveLength(0));
+    expect(window.location.pathname).toBe("/formulario");
+
+    // A rota segue certa: o proximo Voltar pergunta de novo. Sair daqui fica
+    // fora deste teste: o jsdom nao acumula dois history.back() como o Chromium.
+    act(() => window.history.back());
+    expect(await screen.findByText("Sair sem salvar?")).toBeInTheDocument();
+    router.dispose();
   });
 });
