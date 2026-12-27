@@ -35,8 +35,19 @@ export function useLeagues() {
     queryFn: () => leaguesService.getMyLeagueHistory(),
   });
 
-  // Realtime subscription para league_members
+  // Posição e total reais: o placar traz só os 50 primeiros. A chave fica sob a
+  // do placar para as mesmas invalidações valerem.
+  const minhaLinha = myLeagueQuery.data;
+  const colocacaoQuery = useQuery({
+    queryKey: ["leagues", "leaderboard", "colocacao", minhaLinha?.league_id, minhaLinha?.weekly_xp],
+    queryFn: () => leaguesService.getColocacao(minhaLinha!),
+    enabled: !!minhaLinha,
+    retry: 1,
+  });
+
+  // Realtime da minha liga
   const minhaLigaId = myLeagueQuery.data?.league_id;
+  const meuId = myLeagueQuery.data?.user_id;
   useEffect(() => {
     let ativo = true;
     const channel = supabase
@@ -46,7 +57,7 @@ export function useLeagues() {
         {
           event: '*',
           schema: 'public',
-          table: 'league_members',
+          table: 'user_leagues',
           // Sem filtro, movimento de membro em QUALQUER liga invalidava a
           // minha liga e o placar. Ate' saber qual e' a minha, assina sem
           // filtro e o efeito reassina quando a liga chega (etapa 30).
@@ -64,9 +75,14 @@ export function useLeagues() {
           event: '*',
           schema: 'public',
           table: 'league_history',
+          ...(meuId ? { filter: `user_id=eq.${meuId}` } : {}),
         },
         () => {
           queryClient.invalidateQueries({ queryKey: ["leagues", "history"] });
+          // Promovido ou rebaixado, minha linha sai do filtro `league_id` da
+          // liga antiga: é o histórico que avisa da troca.
+          queryClient.invalidateQueries({ queryKey: ["leagues", "mine"] });
+          queryClient.invalidateQueries({ queryKey: ["leagues", "leaderboard"] });
         }
       )
       .subscribe(
@@ -81,7 +97,7 @@ export function useLeagues() {
       ativo = false;
       supabase.removeChannel(channel);
     };
-  }, [queryClient, minhaLigaId]);
+  }, [queryClient, minhaLigaId, meuId]);
 
   const createLeagueMutation = useMutation({
     mutationFn: (league: Omit<League, 'id' | 'created_at'>) => leaguesService.createLeague(league),
@@ -121,6 +137,7 @@ export function useLeagues() {
   const myLeague = myLeagueQuery.data;
   const leaderboard = useMemo(() => leaderboardQuery.data ?? [], [leaderboardQuery.data]);
   const history = useMemo(() => historyQuery.data ?? [], [historyQuery.data]);
+  const colocacao = colocacaoQuery.data;
   const isLoading = leaguesQuery.isLoading || myLeagueQuery.isLoading;
   const error = myLeagueQuery.error ?? leaguesQuery.error ?? null;
 
@@ -135,12 +152,14 @@ export function useLeagues() {
     void myLeagueQuery.refetch();
     void leaderboardQuery.refetch();
     void historyQuery.refetch();
-  }, [leaguesQuery, myLeagueQuery, leaderboardQuery, historyQuery]);
+    void colocacaoQuery.refetch();
+  }, [leaguesQuery, myLeagueQuery, leaderboardQuery, historyQuery, colocacaoQuery]);
 
   return useMemo(() => ({
     leagues,
     myLeague,
     leaderboard,
+    colocacao,
     history,
     isLoading,
     error,
@@ -155,6 +174,7 @@ export function useLeagues() {
     leagues,
     myLeague,
     leaderboard,
+    colocacao,
     history,
     isLoading,
     error,
