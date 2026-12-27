@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { notificationsService } from "./notificationsService";
+import { logger } from "./loggingService";
 
 export interface Certification {
   id: string;
@@ -195,14 +196,20 @@ export const certificationsService = {
 
     if (error) throw error;
 
-    // Create notification
-    await notificationsService.create({
-      user_id: userId,
-      title: '🎓 Nova Certificação!',
-      message: `Você obteve a certificação "${cert.name}"${expiresAt ? ` válida até ${new Date(expiresAt).toLocaleDateString('pt-BR')}` : ''}`,
-      type: 'achievement',
-      data: { certification_id: certificationId }
-    });
+    // O certificado ja esta gravado: a RLS de `notifications` so deixa o
+    // proprio usuario ou o admin inserir, entao o gestor que emite para outra
+    // pessoa nao pode ver "erro ao emitir" por causa do aviso.
+    try {
+      await notificationsService.create({
+        user_id: userId,
+        title: '🎓 Nova Certificação!',
+        message: `Você obteve a certificação "${cert.name}"${expiresAt ? ` válida até ${new Date(expiresAt).toLocaleDateString('pt-BR')}` : ''}`,
+        type: 'achievement',
+        data: { certification_id: certificationId }
+      });
+    } catch (e) {
+      logger.apiError("Failed to notify issued certification", e, "certificationsService");
+    }
 
     return { ...data, certification: cert as Certification } as UserCertification;
   },
