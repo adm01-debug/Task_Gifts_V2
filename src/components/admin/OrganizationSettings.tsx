@@ -96,8 +96,8 @@ export function OrganizationSettings() {
         primary_color: hexToHslString(primary),
         secondary_color: hexToHslString(secondary),
         accent_color: hexToHslString(accent),
-        // Só vai o que foi trocado nesta tela: o serviço apaga o arquivo substituído,
-        // e um formulário desatualizado desfaria (e apagaria) o envio de outra pessoa.
+        // Só vai o que foi trocado nesta tela: um formulário desatualizado
+        // desfaria o envio de outra pessoa.
         logo_url: logoUrl !== org.logo_url ? logoUrl : undefined,
         favicon_url: faviconUrl !== org.favicon_url ? faviconUrl : undefined,
       };

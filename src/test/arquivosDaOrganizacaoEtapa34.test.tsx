@@ -1,6 +1,6 @@
 /**
- * Etapa 34: o favicon é um caminho em bucket privado (precisa assinar) e a troca
- * de logo/favicon não pode deixar o arquivo anterior órfão.
+ * Etapa 34: o favicon é um caminho em bucket privado (precisa assinar). O arquivo
+ * substituído fica no bucket: `org_theme_history` ainda aponta para ele.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
@@ -69,26 +69,15 @@ describe("favicon", () => {
 });
 
 describe("arquivo substituído", () => {
-  it("é apagado depois de salvar, e só o que mudou", async () => {
-    await organizationService.updateOrganization("o1", { logo_url: "o1/logo-2.png", favicon_url: "o1/favicon-1.png" }, "u1");
-    expect(banco.apagar).toHaveBeenCalledWith(["o1/logo-1.png"]);
-  });
-
-  it("fica quando nada foi salvo (RLS filtrou a linha)", async () => {
-    banco.salvo = null;
-    await organizationService.updateOrganization("o1", { logo_url: "o1/logo-2.png" }, "u1");
-    expect(banco.apagar).not.toHaveBeenCalled();
-  });
-
-  it("não tenta apagar URL legada nem arquivo de outra organização", async () => {
-    banco.atual = { id: "o1", logo_url: "https://antigo/logo.png", favicon_url: "o2/favicon.png" };
+  it("continua no bucket depois da troca, porque o histórico aponta para ele", async () => {
     await organizationService.updateOrganization("o1", { logo_url: "o1/logo-2.png", favicon_url: null }, "u1");
+    expect(banco.patch).toEqual({ logo_url: "o1/logo-2.png", favicon_url: null });
     expect(banco.apagar).not.toHaveBeenCalled();
   });
 });
 
 describe("tela de identidade", () => {
-  it("formulário desatualizado não desfaz nem apaga o logo trocado por outra pessoa", async () => {
+  it("formulário desatualizado não desfaz o logo trocado por outra pessoa", async () => {
     // A tela carregou com logo-1; outra pessoa já salvou logo-2.
     banco.atual = { id: "o1", logo_url: "o1/logo-2.png", favicon_url: "o1/favicon-1.png" };
     render(
@@ -101,6 +90,5 @@ describe("tela de identidade", () => {
     await waitFor(() => expect(banco.patch).not.toBeNull());
     expect(banco.patch?.logo_url).toBeUndefined();
     expect(banco.patch?.favicon_url).toBeUndefined();
-    expect(banco.apagar).not.toHaveBeenCalled();
   });
 });
