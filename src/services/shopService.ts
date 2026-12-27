@@ -207,15 +207,17 @@ export const shopService = {
   },
 
   // Get user's purchases
-  // Limite + colunas explicitas (etapa 132): o historico crescia sem teto e
-  // `reward:*` repetia todas as colunas da recompensa em cada linha.
-  async getUserPurchases(userId: string, limite = 50): Promise<ShopPurchase[]> {
+  // Paginado + colunas explicitas (etapa 132): o historico crescia sem teto e
+  // `reward:*` repetia todas as colunas da recompensa em cada linha. O `id`
+  // desempata o created_at para a pagina nao trocar de ordem entre consultas.
+  async getUserPurchases(userId: string, inicio = 0, limite = 50): Promise<ShopPurchase[]> {
     const { data, error } = await supabase
       .from("shop_purchases")
-      .select("id, user_id, reward_id, status, quantity, total_coins, created_at, reward:shop_rewards(id, name, image_url, price_coins, category)")
+      .select("id, user_id, reward_id, status, quantity, total_coins, created_at, requires_dual_approval, first_approver_id, reward:shop_rewards(id, name, image_url, price_coins, category)")
       .eq("user_id", userId)
       .order("created_at", { ascending: false })
-      .limit(limite);
+      .order("id", { ascending: false })
+      .range(inicio, inicio + limite - 1);
 
     if (error) throw error;
     return (data || []).map((row) => {
@@ -376,13 +378,17 @@ export const shopService = {
     if (error) throw error;
   },
 
-  // Get all purchases (admin) with user profiles
-    async getAllPurchasesAdmin(limite = 50): Promise<(ShopPurchase & { profile?: { display_name: string; email: string | null } })[]> {
-    const { data, error } = await supabase
+  // Get all purchases (admin) with user profiles. O status filtra no banco: um
+  // pendente antigo nao pode sumir atras das paginas mais novas.
+    async getAllPurchasesAdmin({ status, inicio = 0, limite = 50 }: { status?: PurchaseStatus; inicio?: number; limite?: number } = {}): Promise<(ShopPurchase & { profile?: { display_name: string; email: string | null } })[]> {
+    let consulta = supabase
       .from("shop_purchases")
-        .select("id, user_id, reward_id, status, quantity, total_coins, notes, created_at, requires_dual_approval, first_approver_id, risk_level, risk_score, reward:shop_rewards(id, name, image_url, price_coins, category), profile:profiles(display_name)")
+        .select("id, user_id, reward_id, status, quantity, total_coins, notes, created_at, requires_dual_approval, first_approver_id, risk_level, risk_score, reward:shop_rewards(id, name, image_url, price_coins, category), profile:profiles(display_name)");
+    if (status) consulta = consulta.eq("status", status);
+    const { data, error } = await consulta
       .order("created_at", { ascending: false })
-      .limit(limite);
+      .order("id", { ascending: false })
+      .range(inicio, inicio + limite - 1);
 
     if (error) throw error;
 
@@ -399,6 +405,16 @@ export const shopService = {
           profile: purchase.profile ? { ...purchase.profile, email } : undefined,
       };
     });
+  },
+
+  /** Total de pedidos (ou de um status) contado no banco, sem trazer as linhas. */
+  async countPurchasesAdmin(status?: PurchaseStatus): Promise<number> {
+    let consulta = supabase.from("shop_purchases").select("id", { count: "exact", head: true });
+    if (status) consulta = consulta.eq("status", status);
+    const { count, error } = await consulta;
+
+    if (error) throw error;
+    return count ?? 0;
   },
 
   // ========== PROMOTIONS FUNCTIONS ==========

@@ -87,7 +87,7 @@ describe("useUserPurchases", () => {
   it("busca com o id do usuário quando há sessão", async () => {
     const { result } = montar(() => useUserPurchases());
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(getUserPurchases).toHaveBeenCalledWith("u1");
+    expect(getUserPurchases).toHaveBeenCalledWith("u1", 0, 50);
   });
 });
 
