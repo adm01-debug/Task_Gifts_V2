@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -53,15 +53,16 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
             <CardContent>
               {rarityData.length > 0 ? (
                 <div className="h-64">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart accessibilityLayer>
-                      <Pie data={rarityData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} paddingAngle={5} dataKey="value">
-                        {rarityData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                      </Pie>
-                      <ChartTooltip />
-                    </PieChart>
-                  </ResponsiveContainer>
-                  <DadosDoGrafico titulo="Conquistas por raridade" dados={rarityData} rotulo="name" series={[{ chave: "value", nome: "Conquistas" }]} />
+                  <GraficoAcessivel titulo="Conquistas por raridade" dados={rarityData} rotulo="name" series={[{ chave: "value", nome: "Conquistas" }]}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart accessibilityLayer>
+                        <Pie data={rarityData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} paddingAngle={5} dataKey="value">
+                          {rarityData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
+                        </Pie>
+                        <ChartTooltip />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </GraficoAcessivel>
                   <div className="flex flex-wrap justify-center gap-4 mt-2">
                     {rarityData.map((entry) => (
                       <div key={entry.name} className="flex items-center gap-2 text-sm">
@@ -91,17 +92,18 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
             <CardContent>
               {difficultyData.some((d) => d.value > 0) ? (
                 <div className="h-64">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart accessibilityLayer data={difficultyData} layout="vertical">
-                      <XAxis type="number" />
-                      <YAxis dataKey="name" type="category" width={60} />
-                      <ChartTooltip />
-                      <Bar dataKey="value" radius={[0, 4, 4, 0]}>
-                        {difficultyData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
-                  <DadosDoGrafico titulo="Missões por dificuldade" dados={difficultyData} rotulo="name" series={[{ chave: "value", nome: "Missões" }]} />
+                  <GraficoAcessivel titulo="Missões por dificuldade" dados={difficultyData} rotulo="name" series={[{ chave: "value", nome: "Missões" }]}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart accessibilityLayer data={difficultyData} layout="vertical">
+                        <XAxis type="number" />
+                        <YAxis dataKey="name" type="category" width={60} />
+                        <ChartTooltip />
+                        <Bar dataKey="value" radius={[0, 4, 4, 0]}>
+                          {difficultyData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </GraficoAcessivel>
                 </div>
               ) : (
                 <EmptyState
@@ -123,17 +125,18 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
             <CardContent>
               {achievementHistory && achievementHistory.length > 0 ? (
                 <>
-                <ChartContainer config={{ count: { label: "Conquistas", color: "hsl(var(--primary))" } }} className="aspect-auto h-64 w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart accessibilityLayer data={achievementHistory}>
-                      <XAxis dataKey="displayMonth" />
-                      <YAxis allowDecimals={false} />
-                      <ChartTooltip content={<ChartTooltipContent labelFormatter={(value) => `Mês: ${value}`} />} />
-                      <Line type="monotone" dataKey="count" stroke="hsl(var(--primary))" strokeWidth={3} dot={{ fill: "hsl(var(--primary))", strokeWidth: 2 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
-                </ChartContainer>
-                <DadosDoGrafico titulo="Conquistas ao longo do tempo" dados={achievementHistory} rotulo="displayMonth" series={[{ chave: "count", nome: "Conquistas" }]} />
+                <GraficoAcessivel titulo="Conquistas ao longo do tempo" dados={achievementHistory} rotulo="displayMonth" series={[{ chave: "count", nome: "Conquistas" }]}>
+                  <ChartContainer config={{ count: { label: "Conquistas", color: "hsl(var(--primary))" } }} className="aspect-auto h-64 w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart accessibilityLayer data={achievementHistory}>
+                        <XAxis dataKey="displayMonth" />
+                        <YAxis allowDecimals={false} />
+                        <ChartTooltip content={<ChartTooltipContent labelFormatter={(value) => `Mês: ${value}`} />} />
+                        <Line type="monotone" dataKey="count" stroke="hsl(var(--primary))" strokeWidth={3} dot={{ fill: "hsl(var(--primary))", strokeWidth: 2 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </ChartContainer>
+                </GraficoAcessivel>
                 </>
               ) : (
                 <EmptyState

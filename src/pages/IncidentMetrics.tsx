@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -232,20 +232,21 @@ function IncidentMetrics() {
         <CardHeader className="pb-2"><CardTitle className="text-base">Tendência semanal</CardTitle></CardHeader>
         <CardContent>
           <div className="w-full h-72">
-            <ResponsiveContainer>
-              <LineChart accessibilityLayer data={trend} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
-                <Legend />
-                <Line yAxisId="left" type="monotone" dataKey="incidents" stroke="hsl(var(--primary))" name="Incidentes" strokeWidth={2} />
-                <Line yAxisId="right" type="monotone" dataKey="mtta_min" stroke={CHART_COLORS[1]} name="MTTA (min)" strokeWidth={2} strokeDasharray="6 4" dot={{ r: 3, fill: CHART_COLORS[1] }} />
-                <Line yAxisId="right" type="monotone" dataKey="mttr_min" stroke={CHART_COLORS[0]} name="MTTR (min)" strokeWidth={2} />
-              </LineChart>
-            </ResponsiveContainer>
-            <DadosDoGrafico titulo="Tendência semanal" dados={trend} rotulo="week" series={[{ chave: "incidents", nome: "Incidentes" }, { chave: "mtta_min", nome: "MTTA (min)" }, { chave: "mttr_min", nome: "MTTR (min)" }]} />
+            <GraficoAcessivel titulo="Tendência semanal" dados={trend} rotulo="week" series={[{ chave: "incidents", nome: "Incidentes" }, { chave: "mtta_min", nome: "MTTA (min)" }, { chave: "mttr_min", nome: "MTTR (min)" }]}>
+              <ResponsiveContainer>
+                <LineChart accessibilityLayer data={trend} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+                  <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                  <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                  <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                  <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
+                  <Legend />
+                  <Line yAxisId="left" type="monotone" dataKey="incidents" stroke="hsl(var(--primary))" name="Incidentes" strokeWidth={2} />
+                  <Line yAxisId="right" type="monotone" dataKey="mtta_min" stroke={CHART_COLORS[1]} name="MTTA (min)" strokeWidth={2} strokeDasharray="6 4" dot={{ r: 3, fill: CHART_COLORS[1] }} />
+                  <Line yAxisId="right" type="monotone" dataKey="mttr_min" stroke={CHART_COLORS[0]} name="MTTR (min)" strokeWidth={2} />
+                </LineChart>
+              </ResponsiveContainer>
+            </GraficoAcessivel>
           </div>
         </CardContent>
       </Card>

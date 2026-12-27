@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -241,18 +241,19 @@ function WebhooksAdmin() {
               <Skeleton className="h-full w-full" />
             ) : (
               <>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart accessibilityLayer data={hourly || []}>
-                  <CartesianGrid strokeDasharray="3 3" className="stroke-border/40" />
-                  <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                  <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
-                  <Legend />
-                  <Bar dataKey="successful" name="Sucesso" stackId="a" fill="hsl(var(--primary))" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="failed" name="Falhas" stackId="a" fill="hsl(var(--destructive))" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-              <DadosDoGrafico titulo="Volume de entregas por hora" dados={hourly} rotulo="bucket" series={[{ chave: "successful", nome: "Sucesso" }, { chave: "failed", nome: "Falhas" }]} />
+              <GraficoAcessivel titulo="Volume de entregas por hora" dados={hourly} rotulo="bucket" series={[{ chave: "successful", nome: "Sucesso" }, { chave: "failed", nome: "Falhas" }]}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart accessibilityLayer data={hourly || []}>
+                    <CartesianGrid strokeDasharray="3 3" className="stroke-border/40" />
+                    <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                    <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
+                    <Legend />
+                    <Bar dataKey="successful" name="Sucesso" stackId="a" fill="hsl(var(--primary))" radius={[0, 0, 0, 0]} />
+                    <Bar dataKey="failed" name="Falhas" stackId="a" fill="hsl(var(--destructive))" radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </GraficoAcessivel>
               </>
             )}
           </CardContent>
@@ -264,18 +265,19 @@ function WebhooksAdmin() {
               <Skeleton className="h-full w-full" />
             ) : (
               <>
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart accessibilityLayer data={hourly || []}>
-                  <CartesianGrid strokeDasharray="3 3" className="stroke-border/40" />
-                  <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                  <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
-                  <Legend />
-                  <Line type="monotone" dataKey="avg_duration_ms" name="Média" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="p95_duration_ms" name="P95" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
-                </LineChart>
-              </ResponsiveContainer>
-              <DadosDoGrafico titulo="Latência por hora (ms)" dados={hourly} rotulo="bucket" series={[{ chave: "avg_duration_ms", nome: "Média" }, { chave: "p95_duration_ms", nome: "P95" }]} />
+              <GraficoAcessivel titulo="Latência por hora (ms)" dados={hourly} rotulo="bucket" series={[{ chave: "avg_duration_ms", nome: "Média" }, { chave: "p95_duration_ms", nome: "P95" }]}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart accessibilityLayer data={hourly || []}>
+                    <CartesianGrid strokeDasharray="3 3" className="stroke-border/40" />
+                    <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                    <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
+                    <Legend />
+                    <Line type="monotone" dataKey="avg_duration_ms" name="Média" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="p95_duration_ms" name="P95" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </GraficoAcessivel>
               </>
             )}
           </CardContent>

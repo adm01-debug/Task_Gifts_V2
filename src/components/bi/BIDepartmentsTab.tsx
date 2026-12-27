@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { motion } from "framer-motion";
 import { Building2, Target } from "lucide-react";
 import { PieChart as PieChartIcon } from "lucide-react";
@@ -52,19 +52,20 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
               <CardDescription>Métricas por área</CardDescription>
             </CardHeader>
             <CardContent>
-              <ResponsiveContainer width="100%" height={350}>
-                <BarChart accessibilityLayer data={deptData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                  <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" angle={-45} textAnchor="end" height={80} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" />
-                  <Tooltip content={<CustomTooltip />} />
-                  <Legend />
-                  <Bar dataKey="funcionarios" name="Funcionários" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="quests" name="Missões" fill={CHART_COLORS[1]} radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="nivelMedio" name="Nível médio" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-              <DadosDoGrafico titulo="Comparativo de departamentos" dados={deptData} rotulo="name" series={[{ chave: "funcionarios", nome: "Funcionários" }, { chave: "quests", nome: "Missões" }, { chave: "nivelMedio", nome: "Nível médio" }]} />
+              <GraficoAcessivel titulo="Comparativo de departamentos" dados={deptData} rotulo="name" series={[{ chave: "funcionarios", nome: "Funcionários" }, { chave: "quests", nome: "Missões" }, { chave: "nivelMedio", nome: "Nível médio" }]}>
+                <ResponsiveContainer width="100%" height={350}>
+                  <BarChart accessibilityLayer data={deptData}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                    <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" angle={-45} textAnchor="end" height={80} />
+                    <YAxis stroke="hsl(var(--muted-foreground))" />
+                    <Tooltip content={<CustomTooltip />} />
+                    <Legend />
+                    <Bar dataKey="funcionarios" name="Funcionários" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="quests" name="Missões" fill={CHART_COLORS[1]} radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="nivelMedio" name="Nível médio" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </GraficoAcessivel>
             </CardContent>
           </Card>
         </SectionErrorBoundary>
@@ -79,26 +80,27 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
               <CardDescription>Pontuação geral por área</CardDescription>
             </CardHeader>
             <CardContent>
-              <ResponsiveContainer width="100%" height={350}>
-                <RechartsPieChart>
-                  <Pie
-                    data={deptData}
-                    cx="50%"
-                    cy="50%"
-                    labelLine={false}
-                    label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
-                    outerRadius={120}
-                    fill={CHART_COLORS[0]}
-                    dataKey="score"
-                  >
-                    {deptData.map((_, index) => (
-                      <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
-                    ))}
-                  </Pie>
-                  <Tooltip content={<CustomTooltip />} />
-                </RechartsPieChart>
-              </ResponsiveContainer>
-              <DadosDoGrafico titulo="Score por departamento" dados={deptData} rotulo="name" series={[{ chave: "score", nome: "Score" }]} />
+              <GraficoAcessivel titulo="Score por departamento" dados={deptData} rotulo="name" series={[{ chave: "score", nome: "Score" }]}>
+                <ResponsiveContainer width="100%" height={350}>
+                  <RechartsPieChart>
+                    <Pie
+                      data={deptData}
+                      cx="50%"
+                      cy="50%"
+                      labelLine={false}
+                      label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
+                      outerRadius={120}
+                      fill={CHART_COLORS[0]}
+                      dataKey="score"
+                    >
+                      {deptData.map((_, index) => (
+                        <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
+                      ))}
+                    </Pie>
+                    <Tooltip content={<CustomTooltip />} />
+                  </RechartsPieChart>
+                </ResponsiveContainer>
+              </GraficoAcessivel>
             </CardContent>
           </Card>
         </SectionErrorBoundary>
@@ -114,20 +116,21 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
             <CardDescription>Pontualidade e score em escala 0–100; médias por colaborador normalizadas pelo maior departamento</CardDescription>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={400}>
-              <RadarChart accessibilityLayer data={radarData}>
-                <PolarGrid stroke="hsl(var(--border))" />
-                <PolarAngleAxis dataKey="departamento" stroke="hsl(var(--muted-foreground))" />
-                <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="hsl(var(--muted-foreground))" />
-                <Radar name="Pontualidade (%)" dataKey="pontualidade" stroke={CHART_COLORS[0]} fill={CHART_COLORS[0]} fillOpacity={0.3} />
-                <Radar name="Score" dataKey="score" stroke={CHART_COLORS[1]} fill={CHART_COLORS[1]} fillOpacity={0.3} />
-                <Radar name="Missões/colaborador (relativo)" dataKey="questsPorColaborador" stroke={CHART_COLORS[2]} fill={CHART_COLORS[2]} fillOpacity={0.3} />
-                <Radar name="XP/colaborador (relativo)" dataKey="xpPorColaborador" stroke={CHART_COLORS[3]} fill={CHART_COLORS[3]} fillOpacity={0.3} />
-                <Legend />
-                <Tooltip content={<CustomTooltip />} />
-              </RadarChart>
-            </ResponsiveContainer>
-            <DadosDoGrafico titulo="Radar de competências" dados={radarData} rotulo="departamento" series={[{ chave: "pontualidade", nome: "Pontualidade (%)" }, { chave: "score", nome: "Score" }, { chave: "questsPorColaborador", nome: "Missões/colaborador (relativo)" }, { chave: "xpPorColaborador", nome: "XP/colaborador (relativo)" }]} />
+            <GraficoAcessivel titulo="Radar de competências" dados={radarData} rotulo="departamento" series={[{ chave: "pontualidade", nome: "Pontualidade (%)" }, { chave: "score", nome: "Score" }, { chave: "questsPorColaborador", nome: "Missões/colaborador (relativo)" }, { chave: "xpPorColaborador", nome: "XP/colaborador (relativo)" }]}>
+              <ResponsiveContainer width="100%" height={400}>
+                <RadarChart accessibilityLayer data={radarData}>
+                  <PolarGrid stroke="hsl(var(--border))" />
+                  <PolarAngleAxis dataKey="departamento" stroke="hsl(var(--muted-foreground))" />
+                  <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="hsl(var(--muted-foreground))" />
+                  <Radar name="Pontualidade (%)" dataKey="pontualidade" stroke={CHART_COLORS[0]} fill={CHART_COLORS[0]} fillOpacity={0.3} />
+                  <Radar name="Score" dataKey="score" stroke={CHART_COLORS[1]} fill={CHART_COLORS[1]} fillOpacity={0.3} />
+                  <Radar name="Missões/colaborador (relativo)" dataKey="questsPorColaborador" stroke={CHART_COLORS[2]} fill={CHART_COLORS[2]} fillOpacity={0.3} />
+                  <Radar name="XP/colaborador (relativo)" dataKey="xpPorColaborador" stroke={CHART_COLORS[3]} fill={CHART_COLORS[3]} fillOpacity={0.3} />
+                  <Legend />
+                  <Tooltip content={<CustomTooltip />} />
+                </RadarChart>
+              </ResponsiveContainer>
+            </GraficoAcessivel>
           </CardContent>
         </Card>
       </SectionErrorBoundary>

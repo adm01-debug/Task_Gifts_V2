@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useState } from "react";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { format, differenceInDays, addDays } from "date-fns";
@@ -306,18 +306,19 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
               </p>
             ) : (
               <>
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart accessibilityLayer>
-                  <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} dataKey="value"
-                    label={({ percent }) => `${((percent ?? 0) * 100).toFixed(0)}%`}>
-                    {pieData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip />
-                </PieChart>
-              </ResponsiveContainer>
-              <DadosDoGrafico titulo="Distribuição de respostas" dados={pieData} rotulo="name" series={[{ chave: "value", nome: "Respostas" }]} />
+              <GraficoAcessivel titulo="Distribuição de respostas" dados={pieData} rotulo="name" series={[{ chave: "value", nome: "Respostas" }]}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart accessibilityLayer>
+                    <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} dataKey="value"
+                      label={({ percent }) => `${((percent ?? 0) * 100).toFixed(0)}%`}>
+                      {pieData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip />
+                  </PieChart>
+                </ResponsiveContainer>
+              </GraficoAcessivel>
               </>
             )}
           </div>

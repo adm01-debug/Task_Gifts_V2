@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { BookOpen, GraduationCap } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -40,18 +40,19 @@ export function BITrainingTab({ completionTrend, metrics }: BITrainingTabProps) 
             <CardDescription>Evolução mensal de treinamentos</CardDescription>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart accessibilityLayer data={completionTrend || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
-                <YAxis stroke="hsl(var(--muted-foreground))" />
-                <Tooltip content={<CustomTooltip />} />
-                <Legend />
-                <Line type="monotone" dataKey="completed" name="Concluídas" stroke={CHART_COLORS[0]} strokeWidth={2} dot={{ fill: CHART_COLORS[0] }} />
-                <Line type="monotone" dataKey="started" name="Iniciadas" stroke={CHART_COLORS[1]} strokeWidth={2} dot={{ fill: CHART_COLORS[1] }} />
-              </LineChart>
-            </ResponsiveContainer>
-            <DadosDoGrafico titulo="Taxa de conclusão" dados={completionTrend} rotulo="month" series={[{ chave: "completed", nome: "Concluídas" }, { chave: "started", nome: "Iniciadas" }]} />
+            <GraficoAcessivel titulo="Taxa de conclusão" dados={completionTrend} rotulo="month" series={[{ chave: "completed", nome: "Concluídas" }, { chave: "started", nome: "Iniciadas" }]}>
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart accessibilityLayer data={completionTrend || []}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                  <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
+                  <YAxis stroke="hsl(var(--muted-foreground))" />
+                  <Tooltip content={<CustomTooltip />} />
+                  <Legend />
+                  <Line type="monotone" dataKey="completed" name="Concluídas" stroke={CHART_COLORS[0]} strokeWidth={2} dot={{ fill: CHART_COLORS[0] }} />
+                  <Line type="monotone" dataKey="started" name="Iniciadas" stroke={CHART_COLORS[1]} strokeWidth={2} dot={{ fill: CHART_COLORS[1] }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </GraficoAcessivel>
           </CardContent>
         </Card>
       </SectionErrorBoundary>

@@ -1,4 +1,4 @@
-import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useComboHistory } from "@/hooks/useCombo";
 import { COMBO_TIERS } from "@/services/comboService";
@@ -136,72 +136,73 @@ export function ComboHistory() {
           </div>
 
           {/* Area Chart */}
-          <ChartContainer config={chartConfig} className="h-48 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart accessibilityLayer data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="comboGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.4} />
-                    <stop offset="50%" stopColor="hsl(25, 95%, 53%)" stopOpacity={0.2} />
-                    <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.05} />
-                  </linearGradient>
-                </defs>
-                <XAxis
-                  dataKey="displayDate"
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
-                />
-                <YAxis
-                  domain={[1, 3.5]}
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
-                  tickFormatter={(value) => `${value}x`}
-                />
-                <Tooltip
-                  content={
-                    <ChartTooltipContent
-                      formatter={(value, name, item) => (
-                        <div className="flex flex-col gap-1">
-                          <span className="font-bold text-foreground">
-                            {Number(value).toFixed(1)}x
-                          </span>
-                          <span className="text-xs text-muted-foreground">
-                            {item.payload.actions} ações • +{item.payload.bonusXp} XP bônus
-                          </span>
-                          <span className={`text-xs font-medium ${item.payload.tierColor}`}>
-                            {item.payload.tierLabel}
-                          </span>
-                        </div>
-                      )}
-                    />
-                  }
-                />
-                <Area
-                  type="monotone"
-                  dataKey="multiplier"
-                  stroke="hsl(25, 95%, 53%)"
-                  strokeWidth={2}
-                  fill="url(#comboGradient)"
-                  animationDuration={1000}
-                  dot={{
-                    fill: "hsl(25, 95%, 53%)",
-                    strokeWidth: 2,
-                    stroke: "hsl(var(--background))",
-                    r: 4,
-                  }}
-                  activeDot={{
-                    fill: "hsl(25, 95%, 53%)",
-                    strokeWidth: 3,
-                    stroke: "hsl(var(--background))",
-                    r: 6,
-                  }}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </ChartContainer>
-          <DadosDoGrafico titulo="Histórico de combos" dados={chartData} rotulo="displayDate" series={[{ chave: "multiplier", nome: "Multiplicador" }, { chave: "actions", nome: "Ações" }, { chave: "bonusXp", nome: "XP bônus" }]} />
+          <GraficoAcessivel titulo="Histórico de combos" dados={chartData} rotulo="displayDate" series={[{ chave: "multiplier", nome: "Multiplicador" }, { chave: "actions", nome: "Ações" }, { chave: "bonusXp", nome: "XP bônus" }]}>
+            <ChartContainer config={chartConfig} className="h-48 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart accessibilityLayer data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="comboGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.4} />
+                      <stop offset="50%" stopColor="hsl(25, 95%, 53%)" stopOpacity={0.2} />
+                      <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.05} />
+                    </linearGradient>
+                  </defs>
+                  <XAxis
+                    dataKey="displayDate"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
+                  />
+                  <YAxis
+                    domain={[1, 3.5]}
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
+                    tickFormatter={(value) => `${value}x`}
+                  />
+                  <Tooltip
+                    content={
+                      <ChartTooltipContent
+                        formatter={(value, name, item) => (
+                          <div className="flex flex-col gap-1">
+                            <span className="font-bold text-foreground">
+                              {Number(value).toFixed(1)}x
+                            </span>
+                            <span className="text-xs text-muted-foreground">
+                              {item.payload.actions} ações • +{item.payload.bonusXp} XP bônus
+                            </span>
+                            <span className={`text-xs font-medium ${item.payload.tierColor}`}>
+                              {item.payload.tierLabel}
+                            </span>
+                          </div>
+                        )}
+                      />
+                    }
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="multiplier"
+                    stroke="hsl(25, 95%, 53%)"
+                    strokeWidth={2}
+                    fill="url(#comboGradient)"
+                    animationDuration={1000}
+                    dot={{
+                      fill: "hsl(25, 95%, 53%)",
+                      strokeWidth: 2,
+                      stroke: "hsl(var(--background))",
+                      r: 4,
+                    }}
+                    activeDot={{
+                      fill: "hsl(25, 95%, 53%)",
+                      strokeWidth: 3,
+                      stroke: "hsl(var(--background))",
+                      r: 6,
+                    }}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </ChartContainer>
+          </GraficoAcessivel>
 
           {/* Tier Legend */}
           <div className="flex flex-wrap gap-2 justify-center pt-2 border-t border-border/50">
