@@ -307,6 +307,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -332,8 +333,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -922,6 +925,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -942,6 +946,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -1665,6 +1670,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -1727,7 +1733,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 961
+   "arquivos_puxados": 962
   },
   {
    "protegida": false,
@@ -2076,6 +2082,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -2101,8 +2108,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -2671,6 +2680,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -2691,6 +2701,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -3389,6 +3400,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -3442,7 +3454,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -3732,6 +3744,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -3757,8 +3770,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -4327,6 +4342,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -4347,6 +4363,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -5045,6 +5062,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -5098,7 +5116,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -5388,6 +5406,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -5413,8 +5432,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -5983,6 +6004,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -6003,6 +6025,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -6701,6 +6724,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -6754,7 +6778,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -7331,6 +7355,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -7356,8 +7381,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -7926,6 +7953,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -7946,6 +7974,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -8644,6 +8673,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -8697,7 +8727,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -9070,7 +9100,6 @@
    ],
    "tabelas": [
     "new_device_alerts",
-    "role_permissions",
     "roles",
     "sla_targets",
     "user_devices",
@@ -9675,6 +9704,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -9700,8 +9730,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -10270,6 +10302,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -10290,6 +10323,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -10988,6 +11022,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -11041,7 +11076,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -11331,6 +11366,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -11356,8 +11392,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -11926,6 +11964,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -11946,6 +11985,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -12644,6 +12684,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -12697,7 +12738,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -12987,6 +13028,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -13012,8 +13054,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -13582,6 +13626,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -13602,6 +13647,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -14300,6 +14346,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -14353,7 +14400,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -14643,6 +14690,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -14668,8 +14716,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -15238,6 +15288,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -15258,6 +15309,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -15956,6 +16008,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -16009,7 +16062,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -16338,6 +16391,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -16363,8 +16417,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -16933,6 +16989,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -16953,6 +17010,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -17651,6 +17709,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -17704,7 +17763,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -17994,6 +18053,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -18019,8 +18079,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -18589,6 +18651,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -18609,6 +18672,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -19307,6 +19371,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -19360,7 +19425,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -19453,7 +19518,6 @@
     "notification_preferences",
     "notifications",
     "profiles_public",
-    "role_permissions",
     "roles",
     "sales_campaigns",
     "team_members",
@@ -19628,7 +19692,6 @@
     "prediction_stakes",
     "profiles",
     "profiles_public",
-    "role_permissions",
     "roles",
     "sales_campaigns",
     "user_devices",
@@ -20237,6 +20300,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -20262,8 +20326,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -20832,6 +20898,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -20852,6 +20919,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -21550,6 +21618,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -21603,7 +21672,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -21893,6 +21962,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -21918,8 +21988,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -22488,6 +22560,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -22508,6 +22581,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -23206,6 +23280,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -23259,7 +23334,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -23549,6 +23624,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -23574,8 +23650,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -24144,6 +24222,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -24164,6 +24243,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -24862,6 +24942,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -24915,7 +24996,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -25205,6 +25286,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -25230,8 +25312,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -25800,6 +25884,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -25820,6 +25905,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -26518,6 +26604,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -26571,7 +26658,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -26861,6 +26948,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -26886,8 +26974,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -27456,6 +27546,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -27476,6 +27567,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -28174,6 +28266,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -28227,7 +28320,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -28517,6 +28610,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -28542,8 +28636,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -29112,6 +29208,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -29132,6 +29229,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -29830,6 +29928,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -29883,7 +29982,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -30173,6 +30272,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -30198,8 +30298,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -30768,6 +30870,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -30788,6 +30891,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -31486,6 +31590,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -31539,7 +31644,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -31829,6 +31934,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -31854,8 +31960,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -32424,6 +32532,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -32444,6 +32553,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -33142,6 +33252,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -33195,7 +33306,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -33485,6 +33596,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -33510,8 +33622,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -34080,6 +34194,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -34100,6 +34215,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -34798,6 +34914,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -34851,7 +34968,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -35141,6 +35258,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -35166,8 +35284,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -35736,6 +35856,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -35756,6 +35877,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -36454,6 +36576,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -36507,7 +36630,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -36797,6 +36920,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -36822,8 +36946,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -37392,6 +37518,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -37412,6 +37539,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -38110,6 +38238,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -38163,7 +38292,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -38453,6 +38582,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -38478,8 +38608,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -39048,6 +39180,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -39068,6 +39201,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -39766,6 +39900,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -39819,7 +39954,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -40219,6 +40354,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -40244,8 +40380,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -40814,6 +40952,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -40834,6 +40973,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -41532,6 +41672,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -41585,7 +41726,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -41962,6 +42103,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -41987,8 +42129,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -42557,6 +42701,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -42577,6 +42722,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -43275,6 +43421,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -43328,7 +43475,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -43657,6 +43804,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -43682,8 +43830,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -44252,6 +44402,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -44272,6 +44423,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -44970,6 +45122,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -45023,7 +45176,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -45313,6 +45466,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -45338,8 +45492,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -45908,6 +46064,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -45928,6 +46085,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -46626,6 +46784,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -46679,7 +46838,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -46969,6 +47128,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -46994,8 +47154,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -47564,6 +47726,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -47584,6 +47747,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -48282,6 +48446,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -48335,7 +48500,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -48625,6 +48790,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -48650,8 +48816,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -49220,6 +49388,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -49240,6 +49409,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -49938,6 +50108,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -49991,7 +50162,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -50281,6 +50452,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -50306,8 +50478,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -50876,6 +51050,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -50896,6 +51071,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -51594,6 +51770,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -51647,7 +51824,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -51937,6 +52114,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -51962,8 +52140,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -52532,6 +52712,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -52552,6 +52733,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -53250,6 +53432,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -53303,7 +53486,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -53593,6 +53776,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -53618,8 +53802,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -54188,6 +54374,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -54208,6 +54395,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -54906,6 +55094,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -54959,7 +55148,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -55249,6 +55438,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -55274,8 +55464,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -55844,6 +56036,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -55864,6 +56057,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -56562,6 +56756,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -56615,7 +56810,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -56905,6 +57100,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -56930,8 +57126,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -57500,6 +57698,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -57520,6 +57719,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -58218,6 +58418,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -58271,7 +58472,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -58561,6 +58762,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -58586,8 +58788,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -59156,6 +59360,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -59176,6 +59381,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -59874,6 +60080,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -59927,7 +60134,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -60217,6 +60424,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -60242,8 +60450,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -60812,6 +61022,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -60832,6 +61043,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -61530,6 +61742,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -61583,7 +61796,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -61873,6 +62086,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -61898,8 +62112,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -62468,6 +62684,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -62488,6 +62705,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -63186,6 +63404,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -63239,7 +63458,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -63529,6 +63748,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -63554,8 +63774,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -64124,6 +64346,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -64144,6 +64367,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -64842,6 +65066,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -64895,7 +65120,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -65185,6 +65410,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -65210,8 +65436,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -65780,6 +66008,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -65800,6 +66029,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -66498,6 +66728,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -66551,7 +66782,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -66841,6 +67072,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -66866,8 +67098,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -67436,6 +67670,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -67456,6 +67691,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -68154,6 +68390,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -68207,7 +68444,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -68497,6 +68734,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -68522,8 +68760,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -69092,6 +69332,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -69112,6 +69353,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -69810,6 +70052,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -69863,7 +70106,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -70153,6 +70396,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -70178,8 +70422,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -70748,6 +70994,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -70768,6 +71015,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -71466,6 +71714,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -71519,7 +71768,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -71809,6 +72058,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -71834,8 +72084,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -72404,6 +72656,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -72424,6 +72677,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -73122,6 +73376,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -73175,7 +73430,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -73465,6 +73720,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -73490,8 +73746,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -74060,6 +74318,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -74080,6 +74339,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -74778,6 +75038,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -74831,7 +75092,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -75121,6 +75382,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -75146,8 +75408,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -75716,6 +75980,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -75736,6 +76001,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -76434,6 +76700,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -76487,7 +76754,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -76777,6 +77044,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -76802,8 +77070,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -77372,6 +77642,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -77392,6 +77663,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -78090,6 +78362,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -78143,7 +78416,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -78433,6 +78706,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -78458,8 +78732,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -79028,6 +79304,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -79048,6 +79325,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -79746,6 +80024,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -79799,7 +80078,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -80089,6 +80368,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -80114,8 +80394,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -80684,6 +80966,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -80704,6 +80987,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -81402,6 +81686,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -81455,7 +81740,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -81745,6 +82030,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -81770,8 +82056,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -82340,6 +82628,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -82360,6 +82649,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -83058,6 +83348,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -83111,7 +83402,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -83401,6 +83692,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -83426,8 +83718,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -83996,6 +84290,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -84016,6 +84311,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -84714,6 +85010,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -84767,7 +85064,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -85057,6 +85354,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -85082,8 +85380,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -85652,6 +85952,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -85672,6 +85973,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -86370,6 +86672,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -86423,7 +86726,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -86713,6 +87016,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -86738,8 +87042,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -87308,6 +87614,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -87328,6 +87635,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -88026,6 +88334,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -88079,7 +88388,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -88369,6 +88678,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -88394,8 +88704,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -88964,6 +89276,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -88984,6 +89297,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -89682,6 +89996,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -89735,7 +90050,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -90025,6 +90340,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -90050,8 +90366,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -90620,6 +90938,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -90640,6 +90959,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -91338,6 +91658,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -91391,7 +91712,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -91720,6 +92041,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -91745,8 +92067,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -92315,6 +92639,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -92335,6 +92660,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -93033,6 +93359,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -93086,7 +93413,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -93376,6 +93703,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -93401,8 +93729,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -93971,6 +94301,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -93991,6 +94322,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -94689,6 +95021,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -94742,7 +95075,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -95176,6 +95509,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -95201,8 +95535,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -95771,6 +96107,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -95791,6 +96128,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -96489,6 +96827,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -96542,7 +96881,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -96832,6 +97171,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -96857,8 +97197,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -97427,6 +97769,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -97447,6 +97790,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -98145,6 +98489,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -98198,7 +98543,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -98488,6 +98833,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -98513,8 +98859,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -99083,6 +99431,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -99103,6 +99452,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -99801,6 +100151,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -99854,7 +100205,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -100144,6 +100495,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -100169,8 +100521,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -100739,6 +101093,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -100759,6 +101114,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -101457,6 +101813,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -101510,7 +101867,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": true,
@@ -101800,6 +102157,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -101825,8 +102183,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -102395,6 +102755,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -102415,6 +102776,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -103113,6 +103475,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -103166,7 +103529,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -103456,6 +103819,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -103481,8 +103845,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -104051,6 +104417,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -104071,6 +104438,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -104769,6 +105137,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -104822,7 +105191,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -105112,6 +105481,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -105137,8 +105507,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -105707,6 +106079,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -105727,6 +106100,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -106425,6 +106799,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -106478,7 +106853,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 887
+   "arquivos_puxados": 888
   },
   {
    "protegida": false,
@@ -106769,6 +107144,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -106794,8 +107170,10 @@
     "useIsMutating",
     "useIssueCertification",
     "useJoinTournament",
+    "useKudosAoVivo",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLarguraEstavel",
@@ -107364,6 +107742,7 @@
     "useGoalBetUrlSync",
     "useGoals",
     "useGrantScratchCard",
+    "useGuardaDeSaida",
     "useHapticFeedback",
     "useHaptics",
     "useHardestQuestions",
@@ -107384,6 +107763,7 @@
     "useJoinTournament",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosDoUltimoMes",
     "useKudosGiven",
     "useKudosReceived",
     "useLatestNineBoxEvaluation",
@@ -108082,6 +108462,7 @@
     "zapp-mensagens"
    ],
    "canais_realtime": [
+    "${minhaLigaId ? ",
     "activity-comments-${activityId}",
     "activity-reactions-realtime",
     "audit-realtime",
@@ -108135,7 +108516,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 893
+   "arquivos_puxados": 894
   },
   {
    "protegida": false,

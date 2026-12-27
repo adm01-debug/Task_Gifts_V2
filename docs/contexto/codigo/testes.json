@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 753,
+ "total": 768,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 740
+  "unit": 755
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 725
+   "arquivos": 740
   },
   {
    "padrao": "outro",
@@ -210,6 +210,16 @@
    "linhas": 19,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/abasNaUrl18.test.tsx",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/pages/ManagerDashboard.tsx",
+    "src/pages/ShopAdmin.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/acaoDestrutivaConfirma.test.tsx",
@@ -658,11 +668,11 @@
   {
    "arquivo": "src/test/auditService.test.ts",
    "tipo": "unit",
-   "linhas": 262,
+   "linhas": 278,
    "testa": [
     "src/services/auditService.ts"
    ],
-   "casos": 26
+   "casos": 27
   },
   {
    "arquivo": "src/test/auth2faFailClosed.test.tsx",
@@ -1741,9 +1751,9 @@
   {
    "arquivo": "src/test/componentesArquivados.test.ts",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 55,
    "testa": [],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/test/componentesBaseCalmos.test.ts",
@@ -2069,6 +2079,20 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/destaqueNasPaginas174.test.tsx",
+   "tipo": "unit",
+   "linhas": 216,
+   "testa": [
+    "src/lib/notificationUrl.ts",
+    "src/pages/Achievements.tsx",
+    "src/pages/Duels.tsx",
+    "src/pages/MinhasMissoes.tsx",
+    "src/pages/SocialFeed.tsx",
+    "src/services/socialFeedService.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/test/destaqueNotificacao174.test.tsx",
    "tipo": "unit",
    "linhas": 71,
@@ -2120,11 +2144,11 @@
   {
    "arquivo": "src/test/diaLocal.test.ts",
    "tipo": "unit",
-   "linhas": 56,
+   "linhas": 61,
    "testa": [
     "src/lib/diaLocal.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/test/dialogRolagem.test.tsx",
@@ -2386,13 +2410,6 @@
     "src/components/ui/tooltip.tsx"
    ],
    "casos": 4
-  },
-  {
-   "arquivo": "src/test/estadoErroPerfil85.test.ts",
-   "tipo": "unit",
-   "linhas": 30,
-   "testa": [],
-   "casos": 3
   },
   {
    "arquivo": "src/test/etiquetasDeOpiniao.test.ts",
@@ -2760,6 +2777,18 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/guardaDeSaidaFormularios40.test.tsx",
+   "tipo": "unit",
+   "linhas": 161,
+   "testa": [
+    "src/components/climate/ClimateSurveyForm.tsx",
+    "src/components/shop-admin/PromotionFormDialog.tsx",
+    "src/components/shop-admin/RewardFormDialog.tsx",
+    "src/contexts/NavigationGuardContext.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/guardaNavegacaoTelas156.test.tsx",
    "tipo": "unit",
    "linhas": 36,
@@ -3017,11 +3046,31 @@
    "casos": 1
   },
   {
+   "arquivo": "src/test/ligasDoisCanais30.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/hooks/useLeagues.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/test/ligasEmPortugues136.test.ts",
    "tipo": "unit",
    "linhas": 41,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/ligasPosicaoReal53.test.tsx",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "src/components/LeagueCard.tsx",
+    "src/hooks/useLeagues.ts",
+    "src/services/leaguesService.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/lightningQuiz.simulation.test.ts",
@@ -3524,7 +3573,7 @@
   {
    "arquivo": "src/test/missoesCurtas94.test.tsx",
    "tipo": "unit",
-   "linhas": 98,
+   "linhas": 101,
    "testa": [
     "src/pages/MinhasMissoes.tsx"
    ],
@@ -3953,6 +4002,20 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/offlineKudosELance126.test.tsx",
+   "tipo": "unit",
+   "linhas": 110,
+   "testa": [
+    "src/components/PeerRecognition.tsx",
+    "src/components/auction/AuctionCard.tsx",
+    "src/components/auction/BidDialog.tsx",
+    "src/hooks/useAuctions.ts",
+    "src/hooks/useKudos.ts",
+    "src/services/auctionService.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/onboardingService.test.ts",
    "tipo": "unit",
    "linhas": 228,
@@ -4020,11 +4083,11 @@
   {
    "arquivo": "src/test/overlayHistory.test.ts",
    "tipo": "unit",
-   "linhas": 96,
+   "linhas": 108,
    "testa": [
     "src/hooks/useOverlayHistory.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/test/pagina404Recuperacao.test.tsx",
@@ -4179,6 +4242,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/perfilSemDados85.test.tsx",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/pages/Profile.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/test/perguntasDoDia115.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -4258,6 +4330,16 @@
     "src/components/sidebar/sidebarNavigation.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/pollingEspacado122.test.tsx",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/hooks/useMyTeamChallenges.ts",
+    "src/hooks/useUserRank.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/test/pollingSemRealtime122.test.ts",
@@ -4455,6 +4537,15 @@
     "src/lib/routeChunks.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/preparacaoUmaConsulta128.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/services/oneOnOnePreparationService.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/test/primeiraTarefa93.test.tsx",
@@ -4680,7 +4771,7 @@
   {
    "arquivo": "src/test/questBuilderDescarte.test.tsx",
    "tipo": "unit",
-   "linhas": 152,
+   "linhas": 157,
    "testa": [
     "src/components/accessibility/AccessibilityProvider.tsx",
     "src/contexts/NavigationGuardContext.tsx",
@@ -4734,6 +4825,15 @@
     "src/hooks/useQuests.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/questEditaPassos164.test.tsx",
+   "tipo": "unit",
+   "linhas": 116,
+   "testa": [
+    "src/hooks/useQuests.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/questionFormDialogDepartamento.test.tsx",
@@ -4797,6 +4897,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/rankingKudosMesInteiro127.test.tsx",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "src/components/KudosRanking.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/test/raspadinhaConclusaoModulo.test.tsx",
    "tipo": "unit",
    "linhas": 141,
@@ -4825,6 +4934,15 @@
     "src/hooks/useRBAC.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/rbacSemCascata131.test.tsx",
+   "tipo": "unit",
+   "linhas": 57,
+   "testa": [
+    "src/hooks/useRBAC.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/test/rbacService.test.ts",
@@ -4919,6 +5037,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/relatorioE2eSemCredencial.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "playwright.config.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/relatorioExecutivoCelular.test.ts",
    "tipo": "unit",
    "linhas": 47,
@@ -4933,6 +5060,16 @@
     "src/services/engagementReportsService.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/test/removerVinculoConfirma120.test.tsx",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "src/components/admin/DepartmentsManager.tsx",
+    "src/components/admin/PositionsManager.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/resgateComprovante.test.tsx",
@@ -4969,11 +5106,11 @@
   {
    "arquivo": "src/test/restauracaoRolagem.test.tsx",
    "tipo": "unit",
-   "linhas": 161,
+   "linhas": 218,
    "testa": [
     "src/hooks/useNavigationHelpers.ts"
    ],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "src/test/retomadaSegundoPlano171.test.tsx",
@@ -5259,6 +5396,15 @@
    "tipo": "unit",
    "linhas": 32,
    "testa": [],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/test/selosDoGestor48.test.tsx",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/pages/ManagerDashboard.tsx"
+   ],
    "casos": 1
   },
   {
@@ -6461,6 +6607,21 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/vaziosColaborador83.test.tsx",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/components/DepartmentMissions.tsx",
+    "src/components/LiveLeaderboard.tsx",
+    "src/components/TeamChallenges.tsx",
+    "src/components/WeeklyChallengeCard.tsx",
+    "src/components/profile/ProfileAchievements.tsx",
+    "src/components/stats/PersonalStatsCharts.tsx",
+    "src/pages/Checkins.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/vercelRewrite155.test.ts",
    "tipo": "unit",
    "linhas": 42,
@@ -6835,6 +6996,7 @@
   "supabase/tests/climate/stubs.sql"
  ],
  "cobertura_por_arquivo": {
+  "playwright.config.ts": 1,
   "scripts/automation.mjs": 1,
   "scripts/ci/check-mcp-secret.mjs": 1,
   "scripts/ci/check-supabase-env.mjs": 1,
@@ -6852,25 +7014,31 @@
   "src/components/CommandPalette.tsx": 1,
   "src/components/ConfirmDialog.tsx": 2,
   "src/components/DailyQuests.tsx": 1,
+  "src/components/DepartmentMissions.tsx": 1,
   "src/components/DepartmentRankings.tsx": 1,
   "src/components/ErrorBoundary.tsx": 1,
   "src/components/GlobalErrorBoundary.tsx": 2,
   "src/components/GlobalSearch.tsx": 6,
+  "src/components/KudosRanking.tsx": 1,
   "src/components/LanguageSelector.tsx": 1,
+  "src/components/LeagueCard.tsx": 1,
+  "src/components/LiveLeaderboard.tsx": 1,
   "src/components/MobileDrawer.tsx": 2,
   "src/components/MobileHeader.tsx": 2,
   "src/components/NotificationCenter.tsx": 5,
   "src/components/NotificationQuietHoursCard.tsx": 1,
   "src/components/OfflineIndicator.tsx": 3,
   "src/components/PWAInstallPrompt.tsx": 1,
-  "src/components/PeerRecognition.tsx": 1,
+  "src/components/PeerRecognition.tsx": 2,
   "src/components/ProfileKudosSection.tsx": 1,
   "src/components/Providers.tsx": 1,
   "src/components/PushNotificationGlobalToggle.tsx": 1,
   "src/components/StatsGrid.tsx": 1,
   "src/components/SurveyNotificationPreferences.tsx": 1,
   "src/components/TeamCertificationsPanel.tsx": 1,
+  "src/components/TeamChallenges.tsx": 1,
   "src/components/TrailRecommendations.tsx": 1,
+  "src/components/WeeklyChallengeCard.tsx": 1,
   "src/components/accessibility/AccessibilityProvider.tsx": 20,
   "src/components/accessibility/AccessibilitySettings.tsx": 1,
   "src/components/accessibility/MotionProvider.tsx": 1,
@@ -6881,6 +7049,7 @@
   "src/components/admin/AnnouncementPublisher.tsx": 2,
   "src/components/admin/CelebrationManager.tsx": 2,
   "src/components/admin/DemographicValuesPanel.tsx": 1,
+  "src/components/admin/DepartmentsManager.tsx": 1,
   "src/components/admin/GeoBlockingManager.tsx": 1,
   "src/components/admin/GoalsManager.tsx": 1,
   "src/components/admin/MensagensColaboradores.tsx": 1,
@@ -6888,7 +7057,7 @@
   "src/components/admin/NineBoxMatrix.tsx": 2,
   "src/components/admin/OrganizationSettings.tsx": 1,
   "src/components/admin/PermissionsManager.tsx": 2,
-  "src/components/admin/PositionsManager.tsx": 2,
+  "src/components/admin/PositionsManager.tsx": 3,
   "src/components/admin/RolePermissionsManager.tsx": 2,
   "src/components/admin/TarefaPontuacaoManager.tsx": 1,
   "src/components/admin/UsersManager.tsx": 1,
@@ -6903,6 +7072,8 @@
   "src/components/analytics/FlowFunnelCard.tsx": 1,
   "src/components/attendance/TeamAttendanceCard.tsx": 1,
   "src/components/auction/AuctionAdminForm.tsx": 1,
+  "src/components/auction/AuctionCard.tsx": 1,
+  "src/components/auction/BidDialog.tsx": 1,
   "src/components/audit/AuditTable.tsx": 2,
   "src/components/auth/AuthFormContent.tsx": 3,
   "src/components/auth/SegundoFatorGate.tsx": 1,
@@ -6912,7 +7083,7 @@
   "src/components/checkins/CheckinCard.tsx": 1,
   "src/components/checkins/CheckinHistoryPanel.tsx": 1,
   "src/components/climate/ClimateSurveyAnswerForm.tsx": 1,
-  "src/components/climate/ClimateSurveyForm.tsx": 1,
+  "src/components/climate/ClimateSurveyForm.tsx": 2,
   "src/components/climate/ClimateSurveyQuestions.tsx": 1,
   "src/components/climate/ClimateSurveyResults.tsx": 1,
   "src/components/effects/MiniConfetti.tsx": 1,
@@ -6956,6 +7127,7 @@
   "src/components/prediction/CreateMarketDialog.tsx": 1,
   "src/components/prediction/PredictionAdminRow.tsx": 1,
   "src/components/profile/MyCelebrationDatesCard.tsx": 1,
+  "src/components/profile/ProfileAchievements.tsx": 1,
   "src/components/profile/ProfileActivityTimeline.tsx": 1,
   "src/components/quiz/QuestionFormDialog.tsx": 1,
   "src/components/rbac/ProtectedRoute.tsx": 4,
@@ -6968,14 +7140,16 @@
   "src/components/security/ReauthProvider.tsx": 1,
   "src/components/security/SecurityAlertsPanel.tsx": 1,
   "src/components/security/SecurityOverviewTab.tsx": 1,
+  "src/components/shop-admin/PromotionFormDialog.tsx": 1,
   "src/components/shop-admin/PurchaseGovernanceDialog.tsx": 1,
-  "src/components/shop-admin/RewardFormDialog.tsx": 3,
+  "src/components/shop-admin/RewardFormDialog.tsx": 4,
   "src/components/shop/PowerUpsPanel.tsx": 1,
   "src/components/shop/RewardCard.tsx": 3,
   "src/components/sidebar/SidebarFooter.tsx": 1,
   "src/components/sidebar/SidebarNavGroup.tsx": 1,
   "src/components/sidebar/menus.tsx": 4,
   "src/components/sidebar/sidebarNavigation.tsx": 2,
+  "src/components/stats/PersonalStatsCharts.tsx": 1,
   "src/components/stats/SinalDeEngajamento.tsx": 1,
   "src/components/succession/PositionsList.tsx": 1,
   "src/components/trails/AICourseBuilderDialog.tsx": 1,
@@ -7010,13 +7184,14 @@
   "src/components/wager/WagerBulkImportDialog.tsx": 1,
   "src/components/war/DepartmentWarConfigDialog.tsx": 1,
   "src/contexts/BreadcrumbLabelContext.tsx": 7,
-  "src/contexts/NavigationGuardContext.tsx": 4,
+  "src/contexts/NavigationGuardContext.tsx": 5,
   "src/contexts/OnboardingTourContext.tsx": 3,
   "src/contexts/SoundSettingsContext.tsx": 3,
   "src/hooks/use-mobile.tsx": 3,
   "src/hooks/useAICoach.ts": 1,
   "src/hooks/useAdminUsers.utils.ts": 1,
   "src/hooks/useAttendance.ts": 1,
+  "src/hooks/useAuctions.ts": 1,
   "src/hooks/useAudit.ts": 2,
   "src/hooks/useAuth.tsx": 6,
   "src/hooks/useBadgeNaoLidas.ts": 1,
@@ -7036,18 +7211,20 @@
   "src/hooks/useHistoryModal.ts": 1,
   "src/hooks/useI18n.ts": 3,
   "src/hooks/useKeyboardShortcuts.ts": 3,
-  "src/hooks/useKudos.ts": 3,
+  "src/hooks/useKudos.ts": 4,
+  "src/hooks/useLeagues.ts": 2,
   "src/hooks/useLoginLockout.ts": 1,
   "src/hooks/useMinimoVisivel.ts": 1,
   "src/hooks/useMissions.ts": 2,
   "src/hooks/useMoodTracker.ts": 1,
+  "src/hooks/useMyTeamChallenges.ts": 1,
   "src/hooks/useNavigationGuard.ts": 1,
   "src/hooks/useNavigationHelpers.ts": 3,
   "src/hooks/useNotifications.ts": 2,
   "src/hooks/useOverlayHistory.ts": 1,
   "src/hooks/useProfiles.ts": 3,
-  "src/hooks/useQuests.ts": 2,
-  "src/hooks/useRBAC.ts": 4,
+  "src/hooks/useQuests.ts": 3,
+  "src/hooks/useRBAC.ts": 5,
   "src/hooks/useRetomadaDoSegundoPlano.ts": 1,
   "src/hooks/useRouteTelemetry.ts": 1,
   "src/hooks/useRouteTitle.ts": 2,
@@ -7062,6 +7239,7 @@
   "src/hooks/useTypePreferences.ts": 1,
   "src/hooks/useUnsavedChanges.ts": 1,
   "src/hooks/useUrlState.ts": 2,
+  "src/hooks/useUserRank.ts": 1,
   "src/hooks/useViewTransition.ts": 1,
   "src/hooks/useWeeklyChallenge.ts": 1,
   "src/i18n/rotasDoMenu.ts": 1,
@@ -7156,7 +7334,7 @@
   "src/lib/navegacaoAtiva.ts": 1,
   "src/lib/niveis.ts": 1,
   "src/lib/notificationTypePrefs.ts": 2,
-  "src/lib/notificationUrl.ts": 2,
+  "src/lib/notificationUrl.ts": 3,
   "src/lib/npsHistory.ts": 1,
   "src/lib/nr1Export.ts": 1,
   "src/lib/opinionChannel.ts": 2,
@@ -7211,6 +7389,7 @@
   "src/lib/warLeadership.ts": 1,
   "src/lib/webVitals.ts": 1,
   "src/main.tsx": 5,
+  "src/pages/Achievements.tsx": 1,
   "src/pages/ActionPlans.tsx": 1,
   "src/pages/AdminTelemetria.tsx": 2,
   "src/pages/ApiKeysAdmin.tsx": 1,
@@ -7219,27 +7398,29 @@
   "src/pages/Auth.tsx": 3,
   "src/pages/BIDashboard.tsx": 1,
   "src/pages/CampaignHistory.tsx": 1,
-  "src/pages/Checkins.tsx": 1,
+  "src/pages/Checkins.tsx": 2,
   "src/pages/ClimateSurveys.tsx": 1,
-  "src/pages/Duels.tsx": 1,
+  "src/pages/Duels.tsx": 2,
   "src/pages/ErrorBudget.tsx": 1,
   "src/pages/IncidentMetrics.tsx": 1,
   "src/pages/Index.tsx": 1,
   "src/pages/Leagues.tsx": 3,
   "src/pages/LearningTrails.tsx": 2,
   "src/pages/LuckyWheelPage.tsx": 1,
+  "src/pages/ManagerDashboard.tsx": 2,
   "src/pages/MemoryDeckAdminPage.tsx": 1,
-  "src/pages/MinhasMissoes.tsx": 2,
+  "src/pages/MinhasMissoes.tsx": 3,
   "src/pages/MinhasTarefas.tsx": 2,
   "src/pages/NotFound.tsx": 5,
-  "src/pages/Profile.tsx": 2,
+  "src/pages/Profile.tsx": 3,
   "src/pages/QuestBuilder.tsx": 4,
   "src/pages/ResetPassword.tsx": 1,
   "src/pages/Runbook.tsx": 1,
   "src/pages/SalesCampaignDetail.tsx": 1,
   "src/pages/SeasonalEventDetail.tsx": 1,
   "src/pages/Shop.tsx": 8,
-  "src/pages/SocialFeed.tsx": 2,
+  "src/pages/ShopAdmin.tsx": 1,
+  "src/pages/SocialFeed.tsx": 3,
   "src/pages/TrailDetail.tsx": 1,
   "src/pages/WebhookSubscriptionNew.tsx": 2,
   "src/services/achievementsService.ts": 2,
@@ -7253,7 +7434,7 @@
   "src/services/announcementsService.ts": 1,
   "src/services/apiKeysService.ts": 1,
   "src/services/attendanceService.ts": 2,
-  "src/services/auctionService.ts": 1,
+  "src/services/auctionService.ts": 2,
   "src/services/auditService.ts": 5,
   "src/services/autoChallengesService.ts": 1,
   "src/services/avatarService.ts": 2,
@@ -7293,7 +7474,7 @@
   "src/services/highPotentialService.ts": 1,
   "src/services/ipWhitelistService.ts": 1,
   "src/services/kudosService.ts": 2,
-  "src/services/leaguesService.ts": 4,
+  "src/services/leaguesService.ts": 5,
   "src/services/lightningQuizService.ts": 1,
   "src/services/loggingService.ts": 5,
   "src/services/luckyDropService.ts": 1,
@@ -7307,7 +7488,7 @@
   "src/services/notificationsService.ts": 7,
   "src/services/nr1RiskService.ts": 4,
   "src/services/onboardingService.ts": 3,
-  "src/services/oneOnOnePreparationService.ts": 1,
+  "src/services/oneOnOnePreparationService.ts": 2,
   "src/services/opinionsService.ts": 2,
   "src/services/organizationService.ts": 1,
   "src/services/passwordResetService.ts": 1,
@@ -7338,7 +7519,7 @@
   "src/services/sequenceGameService.ts": 1,
   "src/services/shopService.ts": 9,
   "src/services/slaTargetsService.ts": 1,
-  "src/services/socialFeedService.ts": 1,
+  "src/services/socialFeedService.ts": 2,
   "src/services/successionService.ts": 3,
   "src/services/tarefaPontuacaoService.ts": 1,
   "src/services/teamChallengesService.ts": 1,
@@ -7371,7 +7552,6 @@
  "sem_teste": {
   "telas": [
    "src/components/SocialFeed.tsx",
-   "src/pages/Achievements.tsx",
    "src/pages/AdminPanel.tsx",
    "src/pages/Announcements.tsx",
    "src/pages/AuctionsAdmin.tsx",
@@ -7399,7 +7579,6 @@
    "src/pages/Goals.tsx",
    "src/pages/LightningQuizPage.tsx",
    "src/pages/LuckyWheelAdmin.tsx",
-   "src/pages/ManagerDashboard.tsx",
    "src/pages/MemoryGamePage.tsx",
    "src/pages/Mentoria.tsx",
    "src/pages/MissoesDepartamentoAdmin.tsx",
@@ -7422,7 +7601,6 @@
    "src/pages/SecurityRunbook.tsx",
    "src/pages/SequenceGamePage.tsx",
    "src/pages/SequenceProcedureAdminPage.tsx",
-   "src/pages/ShopAdmin.tsx",
    "src/pages/Surveys.tsx",
    "src/pages/TournamentsPage.tsx",
    "src/pages/WagerQuestionAdminPage.tsx",
@@ -7452,7 +7630,6 @@
    "src/hooks/useAdminUsers.ts",
    "src/hooks/useAnnouncements.ts",
    "src/hooks/useArquivoDaOrganizacao.ts",
-   "src/hooks/useAuctions.ts",
    "src/hooks/useAutoChallenges.ts",
    "src/hooks/useAvatar.ts",
    "src/hooks/useBehavioralBadges.ts",
@@ -7493,17 +7670,16 @@
    "src/hooks/useGoalBetSuggestion.ts",
    "src/hooks/useGoalBetUrlSync.ts",
    "src/hooks/useGoals.ts",
+   "src/hooks/useGuardaDeSaida.tsx",
    "src/hooks/useHaptics.ts",
    "src/hooks/useHighPotentials.ts",
    "src/hooks/useIpWhitelist.ts",
-   "src/hooks/useLeagues.ts",
    "src/hooks/useLightningQuiz.ts",
    "src/hooks/useListenToRankChanges.ts",
    "src/hooks/useLuckyDrop.ts",
    "src/hooks/useLuckyWheel.ts",
    "src/hooks/useMemoryGame.ts",
    "src/hooks/useMentorship.ts",
-   "src/hooks/useMyTeamChallenges.ts",
    "src/hooks/useNetworkStatus.ts",
    "src/hooks/useNineBox.ts",
    "src/hooks/useNivelCatalogo.ts",
@@ -7547,7 +7723,6 @@
    "src/hooks/useTourNoServidor.ts",
    "src/hooks/useTradingCards.ts",
    "src/hooks/useTwoFactor.ts",
-   "src/hooks/useUserRank.ts",
    "src/hooks/useWagerAdmin.ts",
    "src/hooks/useWagerIntegrityReviews.ts",
    "src/hooks/useWarLeadership.ts",

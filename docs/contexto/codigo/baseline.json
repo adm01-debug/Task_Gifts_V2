@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4f865bca8d932f850d5f322fd0022cb51ac64e64",
+  "commit": "6f81dc52a8f0c14df9916106cf0c049c1a766c68",
   "branch": "main",
-  "data_commit": "2026-12-27T13:11:35-03:00",
+  "data_commit": "2026-12-27T13:22:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6f81dc5",
+    "data": "2026-12-27",
+    "assunto": "fix(consultas): corrige ligas, perfil, ranking de kudos, permissões e polling (#1172)"
+   },
+   {
+    "sha": "0ef0365",
+    "data": "2026-12-27",
+    "assunto": "fix(navegacao): rolagem, voltar, links e fluxos incompletos (#1175)"
+   },
+   {
+    "sha": "fae0687",
+    "data": "2026-12-27",
+    "assunto": "security(ci): tira a senha de teste do relatório publicado do Playwright (#1178)"
+   },
    {
     "sha": "4f865bc",
     "data": "2026-12-27",
@@ -116,24 +131,9 @@
     "sha": "bbd7fc8",
     "data": "2026-12-26",
     "assunto": "fix(brilhos): tira glow das telas de trabalho e desfoque fora da escala (#1155)"
-   },
-   {
-    "sha": "fc2f813",
-    "data": "2026-12-26",
-    "assunto": "fix(brilhos): troca --primary-rgb inexistente pelo token --shadow-glow-primary (#1154)"
-   },
-   {
-    "sha": "b07ad66",
-    "data": "2026-12-26",
-    "assunto": "fix(conquistas): abas nao se sobrepoem e raridade usa as cores do tema (#1153)"
-   },
-   {
-    "sha": "75d4e43",
-    "data": "2026-12-26",
-    "assunto": "fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1152)"
    }
   ],
-  "arquivos_mudados_7d": 678,
+  "arquivos_mudados_7d": 729,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 115
+    "mudancas": 117
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -189,11 +189,11 @@
    },
    {
     "pasta": "src/components/profile",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
-    "pasta": "src/components/onboarding",
-    "mudancas": 22
+    "pasta": "src/components/shop-admin",
+    "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -206,16 +206,16 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 18
-   },
-   {
     "arquivo": "src/pages/Shop.tsx",
     "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 18
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/ProfileAvatarSection.tsx",
@@ -230,7 +230,7 @@
     "mudancas": 15
    },
    {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "arquivo": "src/components/LeagueCard.tsx",
     "mudancas": 14
    },
    {
@@ -238,7 +238,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/LeagueCard.tsx",
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/components/LiveLeaderboard.tsx",
     "mudancas": 13
    },
    {
@@ -250,7 +254,7 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/LiveLeaderboard.tsx",
+    "arquivo": "src/components/WeeklyChallengeCard.tsx",
     "mudancas": 12
    },
    {
@@ -258,11 +262,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/components/profile/ProfileAchievements.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/WeeklyChallengeCard.tsx",
+    "arquivo": "src/components/DepartmentMissions.tsx",
     "mudancas": 11
    },
    {
@@ -270,16 +278,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/profile/ProfileAchievements.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/ui/weekly-goals-tracker.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/DepartmentMissions.tsx",
-    "mudancas": 10
+    "arquivo": "src/pages/Achievements.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/shop/RewardCard.tsx",
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/ui/card.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 10
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2565,
-  "arquivos_codigo": 1970,
-  "linhas_codigo": 337325,
+  "arquivos_total": 2578,
+  "arquivos_codigo": 1983,
+  "linhas_codigo": 338444,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 76,
-  "componentes": 572,
-  "hooks": 188,
+  "componentes": 569,
+  "hooks": 189,
   "edge_functions": 25,
   "tabelas": 256,
   "migrations": 403,
   "cron_jobs": 46,
-  "testes": 753,
+  "testes": 768,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -340,7 +340,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 50
+   "linhas": 56
   },
   "postcss.config.js": {
    "arquivos": 1,
@@ -391,8 +391,8 @@
    "linhas": 469
   },
   "src/components": {
-   "arquivos": 510,
-   "linhas": 91200
+   "arquivos": 507,
+   "linhas": 90584
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,11 +400,11 @@
   },
   "src/contexts": {
    "arquivos": 6,
-   "linhas": 901
+   "linhas": 912
   },
   "src/hooks": {
-   "arquivos": 164,
-   "linhas": 18560
+   "arquivos": 165,
+   "linhas": 18699
   },
   "src/i18n": {
    "arquivos": 2,
@@ -416,7 +416,7 @@
   },
   "src/lib": {
    "arquivos": 154,
-   "linhas": 26228
+   "linhas": 26234
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -424,19 +424,19 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29476
+   "linhas": 29516
   },
   "src/services": {
    "arquivos": 118,
-   "linhas": 25832
+   "linhas": 25900
   },
   "src/stories": {
    "arquivos": 28,
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 722,
-   "linhas": 82727
+   "arquivos": 737,
+   "linhas": 84192
   },
   "src/types": {
    "arquivos": 2,
@@ -574,7 +574,7 @@
   }
  ],
  "qualidade": {
-  "any": 1507,
+  "any": 1508,
   "console_log": 89,
   "ts_ignore": 0,
   "eslint_disable": 0,
@@ -691,11 +691,7 @@
    "get_instance_token",
    "resolve_network_policy"
   ],
-  "componentes_orfaos": [
-   "src/components/effects/AnimatedCoinsIndicator.tsx",
-   "src/components/effects/AnimatedFireIndicator.tsx",
-   "src/components/effects/AnimatedLevelIndicator.tsx"
-  ],
+  "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [
    "LevelUpCelebration",
    "SkeletonList",

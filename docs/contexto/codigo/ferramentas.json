@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1938)",
+   "TypeScript (1951)",
    "SQL (444)",
    "Markdown (93)",
    "JavaScript (28)",
@@ -960,6 +960,7 @@
    "zapp-mensagens-canal"
   ],
   "realtime": [
+   "${minhaLigaId ? ",
    "activity-comments-${activityId}",
    "activity-reactions-realtime",
    "audit-realtime",
@@ -1004,7 +1005,7 @@
    },
    {
     "papel": "manager",
-    "ocorrencias": 12
+    "ocorrencias": 13
    },
    {
     "papel": "user",

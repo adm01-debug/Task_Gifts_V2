@@ -2829,8 +2829,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "components",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -3457,7 +3458,7 @@
     "resolveNotificationUrl"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 134,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3472,7 +3473,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -5788,7 +5789,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -5801,7 +5802,7 @@
     "auditService"
    ],
    "export_default": null,
-   "linhas": 264,
+   "linhas": 267,
    "tabelas": [
     "audit_logs"
    ],
@@ -7195,7 +7196,7 @@
     "kudosService"
    ],
    "export_default": null,
-   "linhas": 280,
+   "linhas": 302,
    "tabelas": [
     "kudos",
     "kudos_badges",
@@ -7228,7 +7229,7 @@
     "leaguesService"
    ],
    "export_default": null,
-   "linhas": 342,
+   "linhas": 370,
    "tabelas": [
     "league_history",
     "leagues",
@@ -7252,7 +7253,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -7760,7 +7761,7 @@
     "oneOnOnePreparationService"
    ],
    "export_default": null,
-   "linhas": 550,
+   "linhas": 551,
    "tabelas": [
     "checkins",
     "development_plan_actions",
@@ -7783,7 +7784,7 @@
     "components/checkins",
     "hooks"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -8353,7 +8354,7 @@
     "questsService"
    ],
    "export_default": null,
-   "linhas": 327,
+   "linhas": 337,
    "tabelas": [
     "custom_quests",
     "quest_assignments",
@@ -8838,7 +8839,7 @@
     "socialFeedService"
    ],
    "export_default": null,
-   "linhas": 166,
+   "linhas": 170,
    "tabelas": [
     "audit_logs",
     "profiles"
@@ -8850,12 +8851,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components",
-    "hooks"
+    "hooks",
+    "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

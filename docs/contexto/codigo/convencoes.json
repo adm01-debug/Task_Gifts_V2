@@ -7,12 +7,12 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (471)",
+   "src/components (468)",
    "src/pages (92)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (162)",
+   "src/hooks (163)",
    "src/components (20)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (725)",
+   "co-localizado (*.test) (740)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -40,7 +40,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (90%)",
+  "componentes": "PascalCase (89%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (100%)",
   "edge_functions": "kebab-case (100%)",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 20,
  "extensao_componentes": [
-  ".tsx (572)"
+  ".tsx (569)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(consultas): corrige ligas, perfil, ranking de kudos, permissões e polling (#1172)",
+   "fix(navegacao): rolagem, voltar, links e fluxos incompletos (#1175)",
+   "security(ci): tira a senha de teste do relatório publicado do Playwright (#1178)",
    "refactor(design): fecha os cinco aceites pendentes do plano de design (#1176)",
-   "fix(pwa): armazenamento bloqueado, ícones, boot e cabeçalhos de cache (#1174)",
-   "fix(sessao): sessão expirada, 2FA e providers sem estado preso (#1173)",
-   "fix(front): quebra o laco infinito de refetch da sincronizacao entre abas (#1171)",
-   "fix(ui): acessos rapidos iguais, botao da loja na altura padrao e avatar do perfil compacto (#1169)"
+   "fix(pwa): armazenamento bloqueado, ícones, boot e cabeçalhos de cache (#1174)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

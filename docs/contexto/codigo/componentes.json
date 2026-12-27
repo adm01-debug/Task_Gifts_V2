@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 572,
- "orfaos": 3,
+ "total": 569,
+ "orfaos": 0,
  "nomes_duplicados": {
   "LevelUpCelebration": [
    "src/components/AchievementSystem.tsx",
@@ -129,7 +129,7 @@
     "AchievementGrid"
    ],
    "export_default": null,
-   "linhas": 292,
+   "linhas": 294,
    "dominio": "components/achievements",
    "hooks_locais": [
     "useRealceDeNotificacao"
@@ -421,7 +421,7 @@
     "DepartmentsManager"
    ],
    "export_default": null,
-   "linhas": 199,
+   "linhas": 216,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAllTeamMembers",
@@ -943,7 +943,7 @@
     "PositionsManager"
    ],
    "export_default": null,
-   "linhas": 515,
+   "linhas": 533,
    "dominio": "components/admin",
    "hooks_locais": [
     "useActivePositions",
@@ -1467,9 +1467,11 @@
     "AuctionCard"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 99,
    "dominio": "components/auction",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useOnlineStatus"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -1495,9 +1497,10 @@
     "BidDialog"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 133,
    "dominio": "components/auction",
    "hooks_locais": [
+    "useOnlineStatus",
     "usePlaceBid"
    ],
    "tabelas": [],
@@ -2534,9 +2537,11 @@
     "NewClimateSurvey"
    ],
    "export_default": null,
-   "linhas": 188,
+   "linhas": 192,
    "dominio": "components/climate",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useGuardaDeSaida"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -2656,7 +2661,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 44,
    "orfao": false
   },
   {
@@ -2827,7 +2832,7 @@
     "DepartmentMissionsLazy"
    ],
    "export_default": "DepartmentMissionsLazy",
-   "linhas": 265,
+   "linhas": 262,
    "dominio": "components",
    "hooks_locais": [
     "useClaimMissionReward",
@@ -2890,55 +2895,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/effects/AnimatedCoinsIndicator.tsx",
-   "exports": [
-    "AnimatedCoinsIndicator"
-   ],
-   "export_default": null,
-   "linhas": 241,
-   "dominio": "components/effects",
-   "hooks_locais": [
-    "useSoundEffects"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/effects/AnimatedFireIndicator.tsx",
-   "exports": [
-    "AnimatedFireIndicator"
-   ],
-   "export_default": null,
-   "linhas": 228,
-   "dominio": "components/effects",
-   "hooks_locais": [
-    "useReducedMotion",
-    "useSoundEffects"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/effects/AnimatedLevelIndicator.tsx",
-   "exports": [
-    "AnimatedLevelIndicator"
-   ],
-   "export_default": null,
-   "linhas": 278,
-   "dominio": "components/effects",
-   "hooks_locais": [
-    "useSoundEffects"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/effects/AnimatedTrophyIndicator.tsx",
@@ -3645,12 +3601,12 @@
     "KudosRanking"
    ],
    "export_default": null,
-   "linhas": 288,
+   "linhas": 281,
    "dominio": "components",
    "hooks_locais": [
     "useKudosBadges",
-    "useProfiles",
-    "useRecentKudos"
+    "useKudosDoUltimoMes",
+    "useProfiles"
    ],
    "tabelas": [],
    "edges": [],
@@ -3679,7 +3635,7 @@
     "LeagueCard"
    ],
    "export_default": null,
-   "linhas": 347,
+   "linhas": 362,
    "dominio": "components",
    "hooks_locais": [
     "useLeagues",
@@ -3696,7 +3652,7 @@
     "LiveLeaderboard"
    ],
    "export_default": null,
-   "linhas": 308,
+   "linhas": 312,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -4763,7 +4719,7 @@
     "PeerRecognitionLazy"
    ],
    "export_default": null,
-   "linhas": 244,
+   "linhas": 248,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -4771,6 +4727,7 @@
     "useFuseSearch",
     "useGiveKudos",
     "useKudosBadges",
+    "useOnlineStatus",
     "useProfiles",
     "useRecentKudos"
    ],
@@ -5119,7 +5076,7 @@
     "ProfileAchievements"
    ],
    "export_default": null,
-   "linhas": 194,
+   "linhas": 195,
    "dominio": "components/profile",
    "hooks_locais": [
     "useAllAchievements",
@@ -6042,10 +5999,12 @@
     "PromotionFormDialog"
    ],
    "export_default": null,
-   "linhas": 292,
+   "linhas": 310,
    "dominio": "components/shop-admin",
    "hooks_locais": [
-    "useFormTelemetry"
+    "useDirtyDialog",
+    "useFormTelemetry",
+    "useGuardaDeSaida"
    ],
    "tabelas": [],
    "edges": [],
@@ -6114,10 +6073,12 @@
     "RewardFormDialog"
    ],
    "export_default": null,
-   "linhas": 275,
+   "linhas": 292,
    "dominio": "components/shop-admin",
    "hooks_locais": [
-    "useFormTelemetry"
+    "useDirtyDialog",
+    "useFormTelemetry",
+    "useGuardaDeSaida"
    ],
    "tabelas": [],
    "edges": [],
@@ -6345,7 +6306,7 @@
     "PersonalStatsCharts"
    ],
    "export_default": null,
-   "linhas": 143,
+   "linhas": 165,
    "dominio": "components/stats",
    "hooks_locais": [],
    "tabelas": [],
@@ -6473,7 +6434,7 @@
     "TeamChallengesLazy"
    ],
    "export_default": null,
-   "linhas": 61,
+   "linhas": 65,
    "dominio": "components",
    "hooks_locais": [
     "useActiveDuels",
@@ -7014,7 +6975,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 73,
+   "usado_por": 80,
    "orfao": false
   },
   {
@@ -7876,7 +7837,7 @@
     "WeeklyChallengeCard"
    ],
    "export_default": null,
-   "linhas": 330,
+   "linhas": 335,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -7983,14 +7944,14 @@
     "NavigationGuardProvider"
    ],
    "export_default": null,
-   "linhas": 134,
+   "linhas": 145,
    "dominio": "contexts",
    "hooks_locais": [
     "useNavigationGuardContext"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "orfao": false
   },
   {
@@ -8067,10 +8028,11 @@
     "Achievements"
    ],
    "export_default": "Achievements",
-   "linhas": 257,
+   "linhas": 260,
    "dominio": "pages",
    "hooks_locais": [
     "useAllAchievements",
+    "useDestaqueDaUrl",
     "useSEO",
     "useUserAchievements"
    ],
@@ -8497,7 +8459,7 @@
     "Checkins"
    ],
    "export_default": "Checkins",
-   "linhas": 240,
+   "linhas": 241,
    "dominio": "pages",
    "hooks_locais": [
     "useCheckins",
@@ -8707,7 +8669,7 @@
     "Duels"
    ],
    "export_default": "Duels",
-   "linhas": 138,
+   "linhas": 145,
    "dominio": "pages",
    "hooks_locais": [
     "useAcceptDuel",
@@ -8716,6 +8678,7 @@
     "useCompleteDuel",
     "useCurrentProfile",
     "useDeclineDuel",
+    "useDestaqueDaUrl",
     "useSEO",
     "useSettleDueDuels",
     "useUserDuels"
@@ -8995,7 +8958,7 @@
     "ManagerDashboard"
    ],
    "export_default": "ManagerDashboard",
-   "linhas": 329,
+   "linhas": 337,
    "dominio": "pages",
    "hooks_locais": [
     "useAllTeamMembers",
@@ -9006,7 +8969,8 @@
     "useProfiles",
     "useQuests",
     "useSEO",
-    "useScrollHeader"
+    "useScrollHeader",
+    "useUrlState"
    ],
    "tabelas": [],
    "edges": [],
@@ -9093,13 +9057,15 @@
     "MinhasMissoes"
    ],
    "export_default": "MinhasMissoes",
-   "linhas": 208,
+   "linhas": 215,
    "dominio": "pages",
    "hooks_locais": [
     "useCompleteQuest",
+    "useDestaqueDaUrl",
     "useMyAssignments",
     "useQuest",
     "useQuestSteps",
+    "useRealceDeNotificacao",
     "useUpdateQuestProgress"
    ],
    "tabelas": [],
@@ -9344,7 +9310,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 332,
+   "linhas": 334,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9671,9 +9637,11 @@
     "ShopAdmin"
    ],
    "export_default": "ShopAdmin",
-   "linhas": 52,
+   "linhas": 57,
    "dominio": "pages",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useUrlState"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -9685,12 +9653,13 @@
     "SocialFeedPage"
    ],
    "export_default": "SocialFeedPage",
-   "linhas": 283,
+   "linhas": 290,
    "dominio": "pages",
    "hooks_locais": [
     "useActivityReactions",
     "useAuth",
     "useCommentsCounts",
+    "useDestaqueDaUrl",
     "useRealceDeNotificacao",
     "useSEO",
     "useSocialFeed"

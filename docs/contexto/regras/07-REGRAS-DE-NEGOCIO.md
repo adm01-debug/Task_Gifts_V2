@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f865bca8d` · branch `main` · 2026-12-27 16:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f81dc52a8` · branch `main` · 2026-12-27 16:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1160,11 +1160,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `SHOW_NOTIFICATION` | escreve | `src/components/security/SecurityNotificationsToggle.tsx` |
 | `type` | `accept` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/pages/Duels.tsx` |
 | `type` | `achievement` | compara, escreve | `src/hooks/useFeedback.ts`<br>`src/lib/luckyWheelPayout.ts`<br>`src/lib/notificationUrl.ts`<br>`src/services/attendanceService.ts`<br>`src/services/certificationsService.ts`<br>… +2 |
+| `type` | `achievement_unlocked` | compara | `src/lib/notificationUrl.ts` |
 | `type` | `action` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `type` | `activity_spike` | escreve | `supabase/functions/admin-alerts/index.ts` |
 | `type` | `array` | escreve | `supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts` |
 | `type` | `attendance` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `authentication` | escreve, filtra | `supabase/functions/passkey-auth/index.ts` |
+| `type` | `badge_unlocked` | compara | `src/lib/notificationUrl.ts` |
 | `type` | `bonus` | compara, escreve | `src/lib/boardTrail.ts`<br>`src/lib/boardTrailAuthoring.ts` |
 | `type` | `boolean` | escreve | `supabase/functions/ai-course-builder/index.ts` |
 | `type` | `broken_streaks` | escreve | `supabase/functions/admin-alerts/index.ts` |
@@ -1394,6 +1396,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `zapp_indisponivel` | compara, escreve | `supabase/functions/zapp-mensagens/index.ts` |
 | `tipo` | `carregando` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `tipo` | `collaborative` | escreve | `src/services/teamChallengesService.ts` |
+| `tipo` | `duel` | compara | `src/pages/Duels.tsx` |
 | `tipo` | `erro` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `tipo` | `event` | compara | `src/lib/webVitals.ts` |
 | `tipo` | `largest-contentful-paint` | compara | `src/lib/webVitals.ts` |
@@ -3068,18 +3071,6 @@ _nenhum item encontrado_
 | `* Torna transparente a economia do chefão: o dano é 100% automático e` | `src/components/boss/BossDamageSourcesCard.tsx` |
 | `* permite apostar sem sair da página. A economia continua 100% no servidor.` | `src/components/campaigns/CampaignGoalBetPanel.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/components/copilot/CopilotSuggestions.tsx` |
-| `delay: i * 0.25,` | `src/components/effects/AnimatedCoinsIndicator.tsx` |
-| `delay: i * 0.3,` | `src/components/effects/AnimatedCoinsIndicator.tsx` |
-| `delay: i * 0.4,` | `src/components/effects/AnimatedCoinsIndicator.tsx` |
-| `duration: 2 + i * 0.2,` | `src/components/effects/AnimatedCoinsIndicator.tsx` |
-| `delay: i * 0.1,` | `src/components/effects/AnimatedFireIndicator.tsx` |
-| `delay: i * 0.3,` | `src/components/effects/AnimatedFireIndicator.tsx` |
-| `duration: 0.4 + i * 0.1,` | `src/components/effects/AnimatedFireIndicator.tsx` |
-| `delay: i * 0.2,` | `src/components/effects/AnimatedLevelIndicator.tsx` |
-| `delay: i * 0.4,` | `src/components/effects/AnimatedLevelIndicator.tsx` |
-| `delay: i * 0.5,` | `src/components/effects/AnimatedLevelIndicator.tsx` |
-| `duration: 2.5 + i * 0.3,` | `src/components/effects/AnimatedLevelIndicator.tsx` |
-| `duration: 3 + i * 0.3,` | `src/components/effects/AnimatedLevelIndicator.tsx` |
 | `delay: i * 0.1,` | `src/components/effects/AnimatedTrophyIndicator.tsx` |
 | `delay: i * 0.3,` | `src/components/effects/AnimatedTrophyIndicator.tsx` |
 | `delay: i * 0.4,` | `src/components/effects/AnimatedTrophyIndicator.tsx` |
@@ -3520,7 +3511,7 @@ _nenhum item encontrado_
 | `JANELA_DESFAZER_DUELO_MS` | `15000` | `src/services/duelsService.ts` |
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
 | `MINUTOS_PADRAO_POR_MODULO` | `15` | `src/services/engagementReportsService.ts` |
-| … +85 linhas — lista completa em `context.json` | | |
+| … +86 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3541,7 +3532,6 @@ _nenhum item encontrado_
 | `const timer = setTimeout(() => { setShowBurst(false); setParticles([]); onComplete?.(); }, 3000);` | `src/components/CelebrationEffect.tsx` |
 | `days: Math.floor(difference / (1000 * 60 * 60 * 24)),` | `src/components/FlashSalesBanner.tsx` |
 | `hours: Math.floor((difference / (1000 * 60 * 60)) % 24),` | `src/components/FlashSalesBanner.tsx` |
-| `const oneMonthAgo = subMonths(new Date(), 1);` | `src/components/KudosRanking.tsx` |
 | `const daysSinceDismissed = (now.getTime() - dismissedDate.getTime()) / (1000 * 60 * 60 * 24);` | `src/components/PWAInstallPrompt.tsx` |
 | `const timer = setTimeout(() => { setShowPrompt(true); }, 20000);` | `src/components/PWAInstallPrompt.tsx` |
 | `cutoffDate = subDays(now, 7);` | `src/components/ProfileKudosSection.tsx` |
@@ -3607,6 +3597,7 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useGamificationAppearance.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useHighPotentials.ts` |
 | `staleTime: 10 * 60 * 1000, // 10 minutes` | `src/hooks/useHighPotentials.ts` |
+| `queryFn: () => kudosService.getKudosDesde(subMonths(new Date(), 1).toISOString()),` | `src/hooks/useKudos.ts` |
 | `const JANELA_MS = 30 * 60 * 1000;` | `src/hooks/useLoginLockout.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLuckyWheel.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useMemoryGame.ts` |
@@ -4228,7 +4219,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6734 testes em 736 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6793 testes em 751 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4263,10 +4254,10 @@ _nenhum item encontrado_
 | `src/test/continuousEngagementService.test.ts` | 32 | normalizeAnswer · slider usa a própria nota de 0 a 10 · slider fora da faixa é preso · estrelas vão de 1 a 5 para 2 a 10 … |
 | `src/test/permissionsService.test.ts` | 32 | permissionsService — catálogo · ordena permissões por módulo e nome · filtra por módulo · lista vazia devolve [] e erro propaga com log … |
 | `src/test/predictionMarketService.test.ts` | 32 | predictionMarketService — leitura · list ordena as opções por sort_order · list tolera mercado sem options · list devolve [] com data null … |
+| `src/test/auditService.test.ts` | 31 | auditService.log · grava o evento com os campos informados · completa campos opcionais com null e objeto vazio · captura o navegador do usuário … |
 | `src/test/engagementDiagnostics.simulation.test.ts` | 31 | scoreZone — invariantes de classificação · nunca lança e sempre devolve zona conhecida, mesmo com entrada hostil · é monotônica não-decrescente ao longo de 0..10 em 1001 passos · valores não finitos caem sempre em neutro (nunca em crítico falso) … |
 | `src/test/twoFactorService.test.ts` | 31 | twoFactorService.getSettings · lê o estado pela RPC do servidor, sem tocar na tabela · sem configuração devolve null · erro propaga com registro … |
 | `src/test/wagerMonthlyExposure.test.ts` | 31 | monthKeyOf · extrai o mês de uma data ISO · rejeita datas inválidas ou vazias · aceita timestamp completo … |
-| `src/test/auditService.test.ts` | 30 | auditService.log · grava o evento com os campos informados · completa campos opcionais com null e objeto vazio · captura o navegador do usuário … |
 | `src/test/developmentPlanService.test.ts` | 30 | constantes de exibição · os 7 tipos de ação têm rótulo e ícone · as 4 prioridades têm cor · developmentPlanService — planos … |
 | `src/test/engagementDiagnosticsService.test.ts` | 30 | scoreZone · abaixo de 4 é crítico · de 4 até abaixo de 6 é atenção · de 6 até abaixo de 7,5 é neutro … |
 | `src/test/luckyWheelAudit.simulation.test.ts` | 30 | diffSnapshots — detecção de alterações · não reporta mudança quando os snapshots são idênticos · detecta exatamente o conjunto de campos alterados em 400 cenários · ignora ruído de serialização JSON (número como string, boolean como string) … |
@@ -4405,6 +4396,7 @@ _nenhum item encontrado_
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
 | `src/test/chunkComRetry.test.tsx` | 11 | recuperacao de falha de chunk (etapa 58) · reconhece o erro de chunk e ignora erro comum · tenta o import de novo apos 800 ms antes de desistir · a tela de falha de chunk oferece atualizar, sem falar em equipe notificada … |
+| `src/test/diaLocal.test.ts` | 11 | dia local em America/Sao_Paulo · às 22h locais o dia ainda é o dia corrente, não o dia UTC seguinte · à meia-noite e meia local o dia já virou · dia seguinte e anterior cruzam a virada de mês … |
 | `src/test/etiquetasDeOpiniao.test.ts` | 11 | normalização de etiqueta · tira acento, baixa a caixa e troca pontuação por espaço · só espaço ou só símbolo vira vazio · limita a 40 caracteres … |
 | `src/test/experimentoAB24.test.tsx` | 11 | sorteio do experimento (A24) · o mesmo sujeito cai sempre na mesma variante · chaves diferentes sorteiam de forma independente · divide a base perto de meio a meio … |
 | `src/test/ipWhitelistService.test.ts` | 11 | ipWhitelistService · lista vazia quando nenhum IP foi liberado · registra quem liberou o IP · erro ao liberar propaga … |
@@ -4423,7 +4415,6 @@ _nenhum item encontrado_
 | `src/test/campaignTeamSplitRevert.simulation.test.ts` | 10 | revertCampaignTeamSplit — casos de borda · recusa lote inexistente · é idempotente: segunda reversão não estorna de novo · não reverte lote sem linhas pagas … |
 | `src/test/competencyService.test.ts` | 10 | competencyService.getUserCompetencies · usuário sem histórico recebe as 6 áreas zeradas · conhecimento técnico soma aulas concluídas e nota média · nunca passa de 100 mesmo com muito histórico … |
 | `src/test/dadosReaisDashboard.test.tsx` | 10 | dashboard sem telemetria fabricada · o rodapé não inventa latência, segurança nem versão · o cabeçalho usa o streak do perfil atual · dashboard executivo sem números financeiros inventados … |
-| `src/test/diaLocal.test.ts` | 10 | dia local em America/Sao_Paulo · às 22h locais o dia ainda é o dia corrente, não o dia UTC seguinte · à meia-noite e meia local o dia já virou · dia seguinte e anterior cruzam a virada de mês … |
 | `src/test/goalBetSettlement.test.ts` | 10 | goalBetSettlement · S1: sem ninguém batendo a meta, vence a opção “ninguém” · S1b: sem opção “ninguém”, sugere reembolso · aponta o líder que bateu a meta … |
 | `src/test/lightningQuiz.simulation.test.ts` | 10 | Verdadeiro/Falso Relâmpago — motor de recompensa · cobre exaustivamente as 121 combinações de acertos x sequência · é monotônico: mais acertos nunca reduzem a recompensa · não paga nada em rodada zerada e respeita o teto na rodada perfeita … |
 | `src/test/luckyWheelComparisonAlerts.simulation.test.ts` | 10 | decideComparisonAlerts · não alerta em séries estáveis (200 sementes) · alerta regressão de custo quando o custo por giro dobra · alerta estouro de orçamento mesmo sem significância … |
@@ -4470,6 +4461,7 @@ _nenhum item encontrado_
 | `src/test/colorContrastRoundTrip.test.ts` | 8 | toHexColor - normaliza cor do banco para o input type=color · converte uma tripla HSL gravada pelo save de volta para hex (tolerando arredondamento de h/s/l) · mantem um hex ja valido inalterado · usa o fallback quando o valor e nulo ou irreconhecivel … |
 | `src/test/competenciasAdmin.test.ts` | 8 | developmentPlanService — administração de competências · lista para o admin sem filtrar is_active (inclui as desativadas) · erro na lista do admin propaga · atualiza pela chave primária … |
 | `src/test/conquistasTopo113.test.ts` | 8 | E113 · conquistas chegam mais rapido ao topo · nao sobrou nenhum dos enfeites grandes do resumo · o resumo usa padding e espacamento enxutos · o numero de conquistas e o anel ficam em tamanho de leitura … |
+| `src/test/destaqueNasPaginas174.test.tsx` | 8 | etapa 174: a página destino rola até o item do aviso · missão: rola, realça e tira o parâmetro da URL depois · só avisa que o item sumiu depois que os dados chegam · conquista apontada pela chave do servidor … |
 | `src/test/erroDeMutation194.test.ts` | 8 | etapa 194 - erro de mutation por rota · mutation que rejeita gera exatamente um evento, com a rota de window.location · o onError local continua rodando junto do global (toast preservado) · mutation sem chave vira  … |
 | `src/test/exportReports.test.ts` | 8 | exportReports · gera CSV com cabeçalho, título das seções e colunas declaradas · formata percentual e marca valores ausentes com - · infere colunas da primeira linha quando não declaradas … |
 | `src/test/focusTrapNosOverlays.test.tsx` | 8 | foco preso nos overlays base · dialog: Tab no ultimo elemento volta ao primeiro · dialog: Shift+Tab no primeiro vai ao ultimo · sheet: Tab cicla dentro da folha … |
@@ -4507,6 +4499,7 @@ _nenhum item encontrado_
 | `src/test/goalBetHistoryCsv.test.ts` | 7 | buildGoalBetHistoryCsv · gera cabeçalho, linhas e totais · neutraliza injeção de fórmula e escapa separador · data inválida vira campo vazio e anulado é rotulado … |
 | `src/test/goalBetOrdering.test.ts` | 7 | sortMarketsByUrgency · coloca abertos antes de travados, apurados, anulados e rascunhos · dentro dos abertos, quem fecha antes vem primeiro · encerrados saem do mais recente para o mais antigo … |
 | `src/test/goalBetting.test.ts` | 7 | goalBetting · ordena por percentual e ignora quem recusou a meta · gera rótulos únicos para homônimos (B1) · respeita o teto de opções do servidor (B2) … |
+| `src/test/guardaDeSaidaFormularios40.test.tsx` | 7 | diálogo de %s com alteração não salva · Cancelar sem digitar fecha direto · Cancelar com texto digitado pergunta antes · Voltar do navegador com %s preenchida … |
 | `src/test/historicoBuscaPorUsuario168.test.ts` | 7 | etapa 168 — historico de busca por usuario · dois usuarios no mesmo navegador nao veem o historico um do outro · logout limpa a chave da pessoa e a chave global antiga · nao lanca quando o localStorage esta bloqueado … |
 | `src/test/lojaQuizEmPortugues139.test.ts` | 7 | E139 — Loja e quiz falam em linguagem simples · a aba de prêmios não usa jargão de sistema · o nível aparece como  · o resumo do resgate usa Preço e Saldo depois do resgate … |
 | `src/test/manifestoRotas.test.ts` | 7 | manifesto unico de rotas · toda rota de App.tsx tem entrada no manifesto · toda entrada do manifesto corresponde a uma rota registrada · todo pai declarado existe no manifesto e nao forma ciclo … |
@@ -4516,6 +4509,7 @@ _nenhum item encontrado_
 | `src/test/navegacaoAtiva.test.ts` | 7 | navegacaoAtiva · casa por segmento, sem confundir prefixo de palavra · ignora query, hash e barra final · so o item de caminho mais longo fica ativo … |
 | `src/test/nomeInicio128.test.ts` | 7 | Tela inicial chamada de Início (etapa 128) · o manifesto da rota raiz usa Início · o título de SEO da raiz é Início · Index usa Início no título da página e no h1 acessível … |
 | `src/test/notificacoesAgrupadas175.test.tsx` | 7 | agrupamento de notificações (etapa 175) · separa Hoje, Ontem, Esta semana e Mais antigas · colapsa itens seguidos do mesmo tipo e título · painel e lista de notificações (etapa 175) … |
+| `src/test/overlayHistory.test.ts` | 7 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay que continua aberto depois do Voltar ignora os popstates seguintes … |
 | `src/test/pendingTwoFactor.test.ts` | 7 | login aguardando segundo fator · começa limpo · segura o redirecionamento desde ANTES de saber se há 2FA · sem 2FA, limpar libera o redirecionamento … |
 | `src/test/pontoEmPortugues142.test.ts` | 7 | E142 — Ponto fala em entrada e saída · os botões do ponto dizem Registrar entrada e Registrar saída · o aviso de saída usa a mesma palavra do registro · o calendário marca o dia pendente como Aguardando entrada … |
 | `src/test/postmortemActionsService.test.ts` | 7 | postmortemActionsService · create aplica título e prioridade padrão · create permite sobrescrever os padrões · create propaga erro … |
@@ -4525,14 +4519,11 @@ _nenhum item encontrado_
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
+| `src/test/restauracaoRolagem.test.tsx` | 7 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
 | `src/test/rotulosFormularios131.test.tsx` | 7 | Rótulo visível nos formulários (etapa 131) · os quatro arquivos do aceite têm Label ou aria-label(ledby) · o formulário de meta não deixa nenhum campo sem nome · o anúncio novo pede título, categoria e conteúdo por rótulo … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
 | `src/test/storybookAutodocs.test.ts` | 7 | catalogo visual do Storybook · encontra as stories no disco · a configuracao liga a documentacao por tag · a guarda acusa uma story sem a tag … |
-| `src/test/telasDiarias177.test.tsx` | 7 | Telas diárias renderizam com dados vazios (etapa 177) · Checkins renderiza as seções de check-in mesmo sem dados · Leagues renderiza a página de ligas · Attendance renderiza registro de hoje e recentes … |
-| `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
-| `src/test/unit-legado/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
-| `src/pages/__tests__/Auth.test.tsx` | 6 | Auth — login · submit válido chama supabase.auth.signInWithPassword (não o signIn do hook) · credencial inválida mostra erro inline e toast · senha curta é barrada pela validação local, sem chamar o Supabase … |
-| … +436 linhas — lista completa em `context.json` | | |
+| … +451 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4552,7 +4543,6 @@ _nenhum item encontrado_
 | `.add("screen-reader-mode"` | `src/components/accessibility/AccessibilityProvider.tsx` |
 | `publish(` | `src/hooks/useAuctions.ts` |
 | `publish(` | `src/hooks/useBossBattles.ts` |
-| `.add("ring-2"` | `src/hooks/useDestaqueDeNotificacao.ts` |
 | `notifyAchievement` | `src/hooks/usePushNotifications.ts` |
 | `notifyChallengeExpiring` | `src/hooks/usePushNotifications.ts` |
 | `notifyComboMultiplier` | `src/hooks/usePushNotifications.ts` |
@@ -4612,6 +4602,7 @@ _nenhum item encontrado_
 | Etapa 179: /manager exige papel manager; sem ele o grupo "Quests" nao pode | `src/components/GlobalSearch.tsx` |
 | Etapa 172: lista vazia por falha de rede nao pode parecer "nao encontrei". | `src/components/GlobalSearch.tsx` |
 | O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o | `src/components/LeagueCard.tsx` |
+| XP na semana e o mínimo de entrada da divisão de cima. | `src/components/LeagueCard.tsx` |
 | quando o aviso expira); as grandes continuam pedindo confirmacao. | `src/components/NotificationCenter.tsx` |
 | Campo de hora vazio nao pode virar `:00` no banco: o tipo `time` recusa e o | `src/components/NotificationQuietHoursCard.tsx` |
 | sem storage o convite apenas volta na proxima visita */ | `src/components/PWAInstallPrompt.tsx` |
@@ -4898,5 +4889,4 @@ _nenhum item encontrado_
 | * Limite inferior: 1 minuto (o CHECK do banco exige > 0 segundos). */ | `src/lib/slaTargets.ts` |
 | * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
 | nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
-| * Partida com apenas um lado: avanço automático (bye). */ | `src/lib/tournamentBracket.ts` |
-| … +354 linhas — lista completa em `context.json` | |
+| … +355 linhas — lista completa em `context.json` | |

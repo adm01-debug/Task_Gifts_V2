@@ -273,6 +273,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
@@ -433,10 +434,12 @@
    "src/hooks/useLeagues.ts",
    "src/hooks/useSoundEffects.tsx",
    "src/lib/format.ts",
+   "src/lib/ligaPerks.ts",
    "src/lib/semanaLiga.ts"
   ],
   "src/components/LiveLeaderboard.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useProfiles.ts",
@@ -562,6 +565,7 @@
    "src/hooks/useFlow.ts",
    "src/hooks/useFuseSearch.ts",
    "src/hooks/useKudos.ts",
+   "src/hooks/useOnlineStatus.ts",
    "src/hooks/useProfiles.ts",
    "src/lib/utils.ts",
    "src/lib/validations.ts",
@@ -750,6 +754,7 @@
   "src/components/TeamChallenges.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useDuels.ts"
@@ -786,6 +791,7 @@
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useSoundEffects.tsx",
@@ -957,6 +963,7 @@
    "src/services/demographicsService.ts"
   ],
   "src/components/admin/DepartmentsManager.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/admin/departments/DepartmentDialogs.tsx",
    "src/components/admin/departments/DepartmentMembersList.tsx",
    "src/components/ui/badge.tsx",
@@ -1564,6 +1571,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/hooks/useOnlineStatus.ts",
    "src/services/auctionService.ts"
   ],
   "src/components/auction/BidDialog.tsx": [
@@ -1572,6 +1580,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/hooks/useAuctions.ts",
+   "src/hooks/useOnlineStatus.ts",
    "src/services/auctionService.ts"
   ],
   "src/components/auction/index.ts": [
@@ -2062,6 +2071,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useGuardaDeSaida.tsx",
    "src/services/climateSurveyService.ts"
   ],
   "src/components/climate/ClimateSurveyQuestions.tsx": [
@@ -2194,15 +2204,6 @@
    "src/hooks/useDestaqueDeNotificacao.ts",
    "src/lib/format.ts",
    "src/services/duelsService.ts"
-  ],
-  "src/components/effects/AnimatedCoinsIndicator.tsx": [
-   "src/hooks/useSoundEffects.tsx"
-  ],
-  "src/components/effects/AnimatedFireIndicator.tsx": [
-   "src/hooks/useSoundEffects.tsx"
-  ],
-  "src/components/effects/AnimatedLevelIndicator.tsx": [
-   "src/hooks/useSoundEffects.tsx"
   ],
   "src/components/effects/AnimatedTrophyIndicator.tsx": [
    "src/hooks/useSoundEffects.tsx"
@@ -3064,6 +3065,7 @@
    "src/services/profilesService.ts"
   ],
   "src/components/profile/ProfileAchievements.tsx": [
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useAchievements.ts",
@@ -3505,6 +3507,8 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useFormTelemetry.ts",
+   "src/hooks/useGuardaDeSaida.tsx",
+   "src/hooks/useUnsavedChanges.ts",
    "src/services/shopService.ts"
   ],
   "src/components/shop-admin/PromotionsManager.tsx": [
@@ -3554,6 +3558,8 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useFormTelemetry.ts",
+   "src/hooks/useGuardaDeSaida.tsx",
+   "src/hooks/useUnsavedChanges.ts",
    "src/services/shopService.ts"
   ],
   "src/components/shop-admin/RewardsManager.tsx": [
@@ -3658,6 +3664,7 @@
   "src/components/stats/PersonalStatsCharts.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/chart.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/lib/format.ts"
   ],
   "src/components/stats/SinalDeEngajamento.tsx": [
@@ -4384,6 +4391,10 @@
    "src/components/ui/sonner.tsx",
    "src/services/goalsService.ts"
   ],
+  "src/hooks/useGuardaDeSaida.tsx": [
+   "src/components/ConfirmDialog.tsx",
+   "src/contexts/NavigationGuardContext.tsx"
+  ],
   "src/hooks/useHaptics.ts": [
    "src/components/accessibility/AccessibilityProvider.tsx"
   ],
@@ -5104,6 +5115,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useAchievements.ts",
+   "src/hooks/useDestaqueDeNotificacao.ts",
    "src/hooks/useSEO.ts",
    "src/lib/larguraDaPagina.ts",
    "src/lib/utils.ts"
@@ -5490,6 +5502,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -5668,6 +5681,7 @@
    "src/components/ui/error-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useDestaqueDeNotificacao.ts",
    "src/hooks/useDuels.ts",
    "src/hooks/useProfiles.ts",
    "src/hooks/useSEO.ts",
@@ -5957,6 +5971,7 @@
    "src/hooks/useQuests.ts",
    "src/hooks/useSEO.ts",
    "src/hooks/useScrollHeader.ts",
+   "src/hooks/useUrlState.ts",
    "src/lib/exportReports.ts",
    "src/lib/utils.ts"
   ],
@@ -6029,6 +6044,7 @@
    "src/components/ui/empty-state.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/useDestaqueDeNotificacao.ts",
    "src/hooks/useQuests.ts",
    "src/lib/utils.ts",
    "src/services/questsService.ts"
@@ -6563,7 +6579,8 @@
    "src/components/shop-admin/PromotionsManager.tsx",
    "src/components/shop-admin/PurchasesManager.tsx",
    "src/components/shop-admin/RewardsManager.tsx",
-   "src/components/ui/tabs.tsx"
+   "src/components/ui/tabs.tsx",
+   "src/hooks/useUrlState.ts"
   ],
   "src/pages/SocialFeed.tsx": [
    "src/components/ActivityComments.tsx",
@@ -6590,7 +6607,8 @@
    "src/hooks/useSEO.ts",
    "src/hooks/useSocialFeed.ts",
    "src/lib/format.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/services/socialFeedService.ts"
   ],
   "src/pages/Surveys.tsx": [
    "src/components/PageWrapper.tsx",
