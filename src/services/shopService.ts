@@ -189,7 +189,7 @@ export const shopService = {
   async getUserPurchases(userId: string, limite = 50): Promise<ShopPurchase[]> {
     const { data, error } = await supabase
       .from("shop_purchases")
-      .select("id, user_id, reward_id, status, quantity, total_coins, created_at, reward:shop_rewards(id, name, image_url, price_coins, category)")
+      .select("id, user_id, reward_id, status, quantity, total_coins, created_at, requires_dual_approval, first_approver_id, reward:shop_rewards(id, name, image_url, price_coins, category)")
       .eq("user_id", userId)
       .order("created_at", { ascending: false })
       .limit(limite);

@@ -7,7 +7,7 @@ import { formatNumber } from "@/lib/format";
  import { Input } from "@/components/ui/input";
  import { useState, useMemo } from "react";
 import { useUserPurchases } from "@/hooks/useShop";
-import { shopService } from "@/services/shopService";
+import { shopService, type ShopPurchase } from "@/services/shopService";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -28,8 +28,14 @@ type PurchaseStatusKey = keyof typeof statusConfig;
 
 // O enum do banco hoje só tem pending/approved/delivered/cancelled, mas o
 // registro é lido por tipo e um valor novo não pode virar "undefined.label".
-function statusDoPedido(status: string) {
-  return statusConfig[status as PurchaseStatusKey] ?? statusConfig.pending;
+// Na dupla aprovação a 1ª grava first_approver_id e o status segue "pending":
+// o "aguardando a 2ª" é derivado, não é um valor do enum.
+function statusDoPedido(pedido: Pick<ShopPurchase, "status" | "requires_dual_approval" | "first_approver_id">) {
+  const chave =
+    pedido.status === "pending" && pedido.requires_dual_approval && pedido.first_approver_id
+      ? "awaiting_second_approval"
+      : pedido.status;
+  return statusConfig[chave as PurchaseStatusKey] ?? statusConfig.pending;
 }
 
 export function PurchaseHistory() {
@@ -40,7 +46,7 @@ export function PurchaseHistory() {
      if (!purchases) return [];
      return purchases.filter(p => 
        p.reward?.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-       statusDoPedido(p.status).label.toLowerCase().includes(searchTerm.toLowerCase())
+       statusDoPedido(p).label.toLowerCase().includes(searchTerm.toLowerCase())
      );
    }, [purchases, searchTerm]);
 
@@ -97,7 +103,7 @@ export function PurchaseHistory() {
        <div className="space-y-4">
          <AnimatePresence mode="popLayout">
            {filteredPurchases.map((purchase, index) => {
-             const StatusIcon = statusDoPedido(purchase.status).icon;
+             const StatusIcon = statusDoPedido(purchase).icon;
              const categoryConfig = purchase.reward ? shopService.getCategoryConfig(purchase.reward.category) : null;
              
              return (
@@ -119,7 +125,7 @@ export function PurchaseHistory() {
                              {categoryConfig?.icon || "🎁"}
                            </div>
                            <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-lg bg-black border border-border flex items-center justify-center">
-                             <StatusIcon className={cn("w-3.5 h-3.5", statusDoPedido(purchase.status).color.split(' ')[1])} />
+                             <StatusIcon className={cn("w-3.5 h-3.5", statusDoPedido(purchase).color.split(' ')[1])} />
                            </div>
                          </div>
                          
@@ -152,9 +158,9 @@ export function PurchaseHistory() {
  
                          <Badge variant="outline" className={cn(
                            "h-10 px-4 rounded-xl text-caption font-semibold uppercase tracking-wider border-2",
-                           statusDoPedido(purchase.status).color
+                           statusDoPedido(purchase).color
                          )}>
-                           {statusDoPedido(purchase.status).label}
+                           {statusDoPedido(purchase).label}
                          </Badge>
                        </div>
                      </div>
