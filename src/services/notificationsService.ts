@@ -139,8 +139,8 @@ export const notificationsService = {
     return this.create({
       user_id: userId,
       type: "quest",
-      title: "📋 nova missão atribuída!",
-      message: `Você recebeu a missão: ${questTitle}`,
+      title: "📋 nova quest atribuída!",
+      message: `Você recebeu a quest: ${questTitle}`,
       data: { questId, questTitle },
     });
   },

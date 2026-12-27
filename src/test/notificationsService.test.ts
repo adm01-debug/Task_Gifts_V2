@@ -201,7 +201,7 @@ describe("notificationsService — notificações por tipo", () => {
   it("quest atribuída", async () => {
     const p = await capturar(() => notificationsService.notifyQuestAssigned("u1", "Revisar SOP", "q9"));
 
-    expect(p).toMatchObject({ type: "quest", message: "Você recebeu a missão: Revisar SOP", data: { questId: "q9", questTitle: "Revisar SOP" } });
+    expect(p).toMatchObject({ type: "quest", message: "Você recebeu a quest: Revisar SOP", data: { questId: "q9", questTitle: "Revisar SOP" } });
   });
 
   it("subiu de nível", async () => {

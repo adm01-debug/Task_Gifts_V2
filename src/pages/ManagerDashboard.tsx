@@ -164,7 +164,7 @@ export default function ManagerDashboard() {
               { key: "Nivel", label: "Nível" },
               { key: "XP", label: "XP", format: "number" },
               { key: "Quest_Concluidas", label: "Missões concluídas" },
-              { key: "Quest_Total", label: "Missões total" },
+              { key: "Quest_Total", label: "Total de missões" },
               { key: "Streak", label: "Streak (dias)" },
               { key: "Ultima_Atividade", label: "Última atividade" },
               { key: "Risco", label: "Risco" },

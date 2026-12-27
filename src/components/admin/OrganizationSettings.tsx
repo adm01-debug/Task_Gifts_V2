@@ -96,8 +96,10 @@ export function OrganizationSettings() {
         primary_color: hexToHslString(primary),
         secondary_color: hexToHslString(secondary),
         accent_color: hexToHslString(accent),
-        logo_url: logoUrl,
-        favicon_url: faviconUrl,
+        // Só vai o que foi trocado nesta tela: o serviço apaga o arquivo substituído,
+        // e um formulário desatualizado desfaria (e apagaria) o envio de outra pessoa.
+        logo_url: logoUrl !== org.logo_url ? logoUrl : undefined,
+        favicon_url: faviconUrl !== org.favicon_url ? faviconUrl : undefined,
       };
       return organizationService.updateOrganization(org.id, patch, user.id);
     },
