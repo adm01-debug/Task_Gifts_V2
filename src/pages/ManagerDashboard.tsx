@@ -266,7 +266,7 @@ export default function ManagerDashboard() {
                         <DialogTrigger asChild>
                           <Button variant="outline" className="w-full justify-start gap-2" size="sm"><Award className="w-4 h-4" />Enviar reconhecimento</Button>
                         </DialogTrigger>
-                        <DialogContent>
+                        <DialogContent aria-describedby={undefined}>
                           <DialogHeader>
                             <DialogTitle>Enviar reconhecimento</DialogTitle>
                           </DialogHeader>

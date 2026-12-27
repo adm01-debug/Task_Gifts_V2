@@ -29,8 +29,8 @@ export const CreateDuelDialog = forwardRef<HTMLDivElement, CreateDuelDialogProps
   return (
     <div className="space-y-6">
       <div>
-        <label className="text-sm font-medium mb-2 block">Duração do duelo</label>
-        <div className="grid grid-cols-3 gap-2">
+        <span id="duelo-duracao" className="text-sm font-medium mb-2 block">Duração do duelo</span>
+        <div role="group" aria-labelledby="duelo-duracao" className="grid grid-cols-3 gap-2">
           {[12, 24, 48].map(hours => (
             <Button key={hours} variant={duration === hours ? "default" : "outline"} onClick={() => setDuration(hours)} className="flex items-center gap-2"><Clock className="w-4 h-4" />{hours}h</Button>
           ))}
@@ -38,13 +38,13 @@ export const CreateDuelDialog = forwardRef<HTMLDivElement, CreateDuelDialogProps
       </div>
 
       <div>
-        <label className="text-sm font-medium mb-2 block">Mensagem (opcional)</label>
-        <Input placeholder="Prepare-se para perder! 😈" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={100} />
+        <label htmlFor="duelo-mensagem" className="text-sm font-medium mb-2 block">Mensagem (opcional)</label>
+        <Input id="duelo-mensagem" placeholder="Prepare-se para perder! 😈" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={100} />
       </div>
 
       <div>
-        <label className="text-sm font-medium mb-2 block">Escolha seu oponente</label>
-        <div className="space-y-2 max-h-[300px] overflow-y-auto">
+        <span id="duelo-oponente" className="text-sm font-medium mb-2 block">Escolha seu oponente</span>
+        <div role="group" aria-labelledby="duelo-oponente" className="space-y-2 max-h-[300px] overflow-y-auto">
           {isLoading ? (
             <div className="text-center py-4 text-muted-foreground">Carregando…</div>
           ) : opponents?.length === 0 ? (

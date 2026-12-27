@@ -6,6 +6,7 @@ import { useOnboardingTour, TourStep } from "@/contexts/OnboardingTourContext";
 import { cn } from "@/lib/utils";
 import { CloseButton } from "@/components/ui/close-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { FocusTrap } from "@/components/accessibility/FocusTrap";
 
 interface SpotlightPosition {
   top: number;
@@ -253,6 +254,7 @@ export const TourSpotlight = memo(function TourSpotlight() {
             <motion.div
               ref={cardRef}
               role="dialog"
+              aria-modal="true"
               aria-labelledby={tituloId}
               aria-describedby={conteudoId}
               initial={reduzirMovimento ? false : { opacity: 0, scale: 0.9 }}
@@ -267,84 +269,88 @@ export const TourSpotlight = memo(function TourSpotlight() {
               }}
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Header */}
-              <div className="flex items-start justify-between mb-3">
-                <div>
-                  <h3 id={tituloId} className="font-semibold text-foreground">{step.title}</h3>
-                  <span className="text-xs text-muted-foreground" aria-live="polite">
-                    Passo {currentStep + 1} de {activeTour?.steps.length}
-                  </span>
+              {/* Tab fica no cartao: a pagina atras do overlay nao e operavel.
+                  A devolucao do foco ja e feita por este componente. */}
+              <FocusTrap className="contents" returnFocus={false} initialFocus="[data-autofocus]">
+                {/* Header */}
+                <div className="flex items-start justify-between mb-3">
+                  <div>
+                    <h3 id={tituloId} className="font-semibold text-foreground">{step.title}</h3>
+                    <span className="text-xs text-muted-foreground" aria-live="polite">
+                      Passo {currentStep + 1} de {activeTour?.steps.length}
+                    </span>
+                  </div>
+                  <CloseButton className="-mr-1 -mt-1" onClick={skipTour} aria-label="Pular tour" />
                 </div>
-                <CloseButton className="-mr-1 -mt-1" onClick={skipTour} aria-label="Pular tour" />
-              </div>
 
-              {/* Content */}
-              <p id={conteudoId} className="text-sm text-muted-foreground mb-4">{step.content}</p>
+                {/* Content */}
+                <p id={conteudoId} className="text-sm text-muted-foreground mb-4">{step.content}</p>
 
-              {/* Progress dots */}
-              <div className="flex justify-center gap-1.5 mb-4">
-                {activeTour?.steps.map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className={cn(
-                      "w-2 h-2 rounded-full transition-colors",
-                      i === currentStep
-                        ? "bg-primary"
-                        : i < currentStep
-                        ? "bg-primary/50"
-                        : "bg-muted"
+                {/* Progress dots */}
+                <div className="flex justify-center gap-1.5 mb-4">
+                  {activeTour?.steps.map((_, i) => (
+                    <motion.div
+                      key={i}
+                      className={cn(
+                        "w-2 h-2 rounded-full transition-colors",
+                        i === currentStep
+                          ? "bg-primary"
+                          : i < currentStep
+                          ? "bg-primary/50"
+                          : "bg-muted"
+                      )}
+                      animate={i === currentStep ? { scale: [1, 1.2, 1] } : {}}
+                      transition={{ repeat: Infinity, duration: 2 }}
+                    />
+                  ))}
+                </div>
+
+                {/* Actions */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={skipTour}
+                      className="text-muted-foreground"
+                    >
+                      <SkipForward className="h-4 w-4 mr-1" />
+                      Pular tour
+                    </Button>
+                    {/* Etapa 177: adiar sem perder o tour para sempre. */}
+                    {isFirstStep && (
+                      <Button variant="ghost" size="sm" onClick={adiarTour} className="text-muted-foreground">
+                        Agora não
+                      </Button>
                     )}
-                    animate={i === currentStep ? { scale: [1, 1.2, 1] } : {}}
-                    transition={{ repeat: Infinity, duration: 2 }}
-                  />
-                ))}
-              </div>
+                  </div>
 
-              {/* Actions */}
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1">
+                  <div className="flex gap-2">
+                    {!isFirstStep && (
+                      <Button variant="outline" size="sm" onClick={prevStep}>
+                        <ChevronLeft className="h-4 w-4 mr-1" />
+                        Anterior
+                      </Button>
+                    )}
+                    <Button ref={proximoRef} data-autofocus size="sm" onClick={isLastStep ? endTour : nextStep}>
+                      {isLastStep ? "Concluir" : "Próximo"}
+                      {!isLastStep && <ChevronRight className="h-4 w-4 ml-1" />}
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Custom action */}
+                {step.action && (
                   <Button
-                    variant="ghost"
+                    variant="secondary"
                     size="sm"
-                    onClick={skipTour}
-                    className="text-muted-foreground"
+                    className="w-full mt-3"
+                    onClick={step.action.onClick}
                   >
-                    <SkipForward className="h-4 w-4 mr-1" />
-                    Pular tour
+                    {step.action.label}
                   </Button>
-                  {/* Etapa 177: adiar sem perder o tour para sempre. */}
-                  {isFirstStep && (
-                    <Button variant="ghost" size="sm" onClick={adiarTour} className="text-muted-foreground">
-                      Agora não
-                    </Button>
-                  )}
-                </div>
-
-                <div className="flex gap-2">
-                  {!isFirstStep && (
-                    <Button variant="outline" size="sm" onClick={prevStep}>
-                      <ChevronLeft className="h-4 w-4 mr-1" />
-                      Anterior
-                    </Button>
-                  )}
-                  <Button ref={proximoRef} size="sm" onClick={isLastStep ? endTour : nextStep}>
-                    {isLastStep ? "Concluir" : "Próximo"}
-                    {!isLastStep && <ChevronRight className="h-4 w-4 ml-1" />}
-                  </Button>
-                </div>
-              </div>
-
-              {/* Custom action */}
-              {step.action && (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  className="w-full mt-3"
-                  onClick={step.action.onClick}
-                >
-                  {step.action.label}
-                </Button>
-              )}
+                )}
+              </FocusTrap>
             </motion.div>
           )}
         </motion.div>

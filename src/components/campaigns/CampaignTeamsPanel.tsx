@@ -164,7 +164,7 @@ export function CampaignTeamsPanel({
                     <Plus className="h-4 w-4" /> Nova equipe
                   </Button>
                 </DialogTrigger>
-                <DialogContent size="md">
+                <DialogContent aria-describedby={undefined} size="md">
                   <DialogHeader>
                     <DialogTitle>Nova equipe da campanha</DialogTitle>
                   </DialogHeader>
