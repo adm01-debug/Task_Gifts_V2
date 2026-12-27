@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c79e55f0cbba125007956eb3d8c12b522b7c8214` (2026-12-27T12:24:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ed6f086ef6af1c917b1ce73cfd7a75cd977b20c5` (2026-12-27T12:58:36-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2551 |
 | arquivos_codigo | 1956 |
-| linhas_codigo | 336084 |
+| linhas_codigo | 336085 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16608 nós · 42613 arestas · 1192 comunidades · grafo do commit `c79e55f0`
+- 16608 nós · 42613 arestas · 1192 comunidades · grafo do commit `ed6f086e`
 - comunidades maiores: cn (438), card.tsx (377), vitest (346), react (335), select.tsx (318), @testing-library/react (149), client.ts (145), @tanstack/react-query (118), contracts/index.ts (115), react-router-dom (107), lucide-react (104), App.tsx (104)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -321,18 +321,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Leagues.tsx (20)
 - supabase/functions/zapp-mensagens/index.ts (19)
 - docs/pendencias/_ordem.md (18)
+- src/pages/Shop.tsx (18)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
-- src/pages/Shop.tsx (17)
+- src/components/ProfileAvatarSection.tsx (15)
 - src/pages/Goals.tsx (15)
 - scripts/db-audit/migration-pendentes.json (14)
-- src/components/ProfileAvatarSection.tsx (14)
 - src/components/lms/ModuleViewer.tsx (14)
 - src/components/LeagueCard.tsx (13)
 - src/index.css (13)
 - src/pages/TrailDetail.tsx (13)
 - tailwind.config.ts (13)
-- docs/estado/09-validacao-e-errata.md (12)
 - src/components/LiveLeaderboard.tsx (12)
+- src/components/goals/GoalCard.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `ed6f086` fix(ui): acessos rapidos iguais, botao da loja na altura padrao e avatar do perfil compacto (#1169)
 - 2026-12-27 `c79e55f` fix(ui): bloco do usuario compacto no menu, ajuda fora do conteudo e menos movimento de verdade (#1168)
 - 2026-12-27 `cca9a02` fix(textos): abas administrativas em portugues, virgula decimal e capitalizacao dos formularios (#1167)
 - 2026-12-27 `7574d04` fix(ui): erro das ligas com saida e vazio da pesquisa continua com significado (#1166)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `eac3c2c` feat(seguranca): retira a exportação de dados das telas (#1139)
 - 2026-12-26 `8a8fec3` ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)
 - 2026-12-26 `cfa14e3` fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)
-- 2026-12-26 `66e916e` fix: relatorio executivo mensal usa o cartao de indicador unico (E092) (#1156)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

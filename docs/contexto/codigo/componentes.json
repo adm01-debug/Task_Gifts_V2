@@ -5153,7 +5153,7 @@
     "ProfileAvatarSection"
    ],
    "export_default": null,
-   "linhas": 331,
+   "linhas": 332,
    "dominio": "components",
    "hooks_locais": [
     "useAvatarItems"

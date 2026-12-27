@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c79e55f0cbba125007956eb3d8c12b522b7c8214",
+  "sha": "ed6f086ef6af1c917b1ce73cfd7a75cd977b20c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-27 15:38 UTC",
+  "generated_at": "2026-12-27 16:07 UTC",
   "files_total": 2566,
   "code_files": 2406,
-  "code_lines": 398302
+  "code_lines": 398303
  },
  "version": "1.3.2",
- "facts_hash": "3109d918eebe07f6",
+ "facts_hash": "0d34c80f19d3bc07",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62334,7 +62334,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 91160,
+   "lines": 91161,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -168184,7 +168184,7 @@
   },
   "src/components/ProfileAvatarSection.tsx": {
    "path": "src/components/ProfileAvatarSection.tsx",
-   "lines": 331,
+   "lines": 332,
    "exports": [
     "function ProfileAvatarSection"
    ],
@@ -218769,10 +218769,21 @@
   }
  },
  "git": {
-  "sha": "c79e55f0cbba125007956eb3d8c12b522b7c8214",
+  "sha": "ed6f086ef6af1c917b1ce73cfd7a75cd977b20c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ed6f086",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ui): acessos rapidos iguais, botao da loja na altura padrao e avatar do perfil compacto (#1169)",
+    "files": [
+     "src/components/ProfileAvatarSection.tsx",
+     "src/pages/AdminPanel.tsx",
+     "src/pages/Shop.tsx"
+    ]
+   },
    {
     "sha": "c79e55f",
     "date": "2026-12-27",
@@ -219124,27 +219135,24 @@
      "src/pages/SecurityDigests.tsx",
      "src/test/cartoesDeResumoSemanal.test.ts"
     ]
-   },
-   {
-    "sha": "75626ae",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): célula do mapa de calor cabe o número e a legenda mostra as cores reais (#1138)",
-    "files": [
-     "eslint-suppressions.json",
-     "src/components/security/AlertHeatmap.tsx",
-     "src/test/mapaDeCalorAlertas.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "eslint-suppressions.json",
-    5
-   ],
-   [
     "src/pages/Leagues.tsx",
     4
+   ],
+   [
+    "eslint-suppressions.json",
+    4
+   ],
+   [
+    "src/components/ProfileAvatarSection.tsx",
+    3
+   ],
+   [
+    "src/pages/AdminPanel.tsx",
+    2
    ],
    [
     "src/index.css",
@@ -219160,10 +219168,6 @@
    ],
    [
     "src/components/LeagueCard.tsx",
-    2
-   ],
-   [
-    "src/components/ProfileAvatarSection.tsx",
     2
    ],
    [
@@ -219187,6 +219191,10 @@
     2
    ],
    [
+    "src/pages/Shop.tsx",
+    1
+   ],
+   [
     "src/components/effects/AnimatedFireIndicator.tsx",
     1
    ],
@@ -219208,14 +219216,6 @@
    ],
    [
     "src/pages/LuckyWheelAdmin.tsx",
-    1
-   ],
-   [
-    "src/components/engagement/ContinuousSurveyWidget.tsx",
-    1
-   ],
-   [
-    "src/components/DepartmentMissions.tsx",
     1
    ]
   ]

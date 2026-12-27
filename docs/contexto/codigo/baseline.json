@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c79e55f0cbba125007956eb3d8c12b522b7c8214",
+  "commit": "ed6f086ef6af1c917b1ce73cfd7a75cd977b20c5",
   "branch": "main",
-  "data_commit": "2026-12-27T12:24:30-03:00",
+  "data_commit": "2026-12-27T12:58:36-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ed6f086",
+    "data": "2026-12-27",
+    "assunto": "fix(ui): acessos rapidos iguais, botao da loja na altura padrao e avatar do perfil compacto (#1169)"
+   },
    {
     "sha": "c79e55f",
     "data": "2026-12-27",
@@ -126,11 +131,6 @@
     "sha": "4825fc3",
     "data": "2026-12-26",
     "assunto": "fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1147)"
-   },
-   {
-    "sha": "f3c273e",
-    "data": "2026-12-26",
-    "assunto": "fix(chaves): aviso de rotação mostra três nomes e resume o resto (#1146)"
    }
   ],
   "arquivos_mudados_7d": 637,
@@ -210,12 +210,16 @@
     "mudancas": 18
    },
    {
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 18
+   },
+   {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 18
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 17
+    "arquivo": "src/components/ProfileAvatarSection.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "src/pages/Goals.tsx",
@@ -223,10 +227,6 @@
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "src/components/ProfileAvatarSection.tsx",
     "mudancas": 14
    },
    {
@@ -250,16 +250,16 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/LiveLeaderboard.tsx",
     "mudancas": 12
    },
    {
     "arquivo": "src/components/goals/GoalCard.tsx",
     "mudancas": 12
+   },
+   {
+    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/WeeklyChallengeCard.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2551,
   "arquivos_codigo": 1956,
-  "linhas_codigo": 336084,
+  "linhas_codigo": 336085,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 91160
+   "linhas": 91161
   },
   "src/constants": {
    "arquivos": 1,
