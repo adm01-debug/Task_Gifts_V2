@@ -187,17 +187,18 @@ export const oneOnOnePreparationService = {
     const typedKudos = kudos || [];
     const typedPulses = (pulses || []) as MoodEntry[];
 
-    // Fetch display names for kudos senders
-    const kudosWithNames = await Promise.all(
-      typedKudos.map(async (k) => {
-        let fromName = "Alguém";
-        if (k.from_user_id) {
-          const { data: fromProfile } = await supabase.from("profiles").select("display_name").eq("id", k.from_user_id).maybeSingle();
-          fromName = fromProfile?.display_name || "Alguém";
-        }
-        return { message: k.message, from: fromName, date: k.created_at };
-      })
-    );
+    // Nomes de quem enviou os kudos, numa consulta só.
+    const remetentes = [...new Set(typedKudos.map((k) => k.from_user_id).filter(Boolean))];
+    const nomes = new Map<string, string | null>();
+    if (remetentes.length > 0) {
+      const { data: perfis } = await supabase.from("profiles").select("id, display_name").in("id", remetentes);
+      (perfis ?? []).forEach((p) => nomes.set(p.id, p.display_name));
+    }
+    const kudosWithNames = typedKudos.map((k) => ({
+      message: k.message,
+      from: nomes.get(k.from_user_id) || "Alguém",
+      date: k.created_at,
+    }));
 
     // Build context
     const context: OneOnOneContext = {
