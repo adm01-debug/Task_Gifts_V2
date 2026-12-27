@@ -642,6 +642,10 @@
   color: hsl(var(--foreground));
 }
 
+/* Print styles */
+@media print {
+}
+
 /* Reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -660,6 +664,17 @@
 /* Safe area insets for notch and home indicator */
 .safe-area-top {
   padding-top: env(safe-area-inset-top);
+}
+
+/* Bottom navigation spacing utility */
+
+/* Minimum touch target size (44x44px as per Apple/Google guidelines) */
+
+/* Touch feedback for mobile */
+@media (hover: none) and (pointer: coarse) {
+}
+
+@media (prefers-reduced-motion: reduce) {
 }
 
 /* Prevent zoom on input focus (iOS) */

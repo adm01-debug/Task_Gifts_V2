@@ -52,7 +52,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
          <div className="relative group cursor-pointer">
            <motion.div 
              whileHover={{ scale: 1.15, rotate: 5 }}
-             className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary via-primary/80 to-accent flex items-center justify-center text-sm font-semibold text-primary-foreground shadow-sm border-2 border-white/20"
+             className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary via-primary/80 to-accent flex items-center justify-center text-sm font-semibold text-primary-foreground shadow-glow-primary border-2 border-white/20"
            >
              {initials}
            </motion.div>
@@ -67,8 +67,10 @@ export const SidebarUserStats = memo(function SidebarUserStats({
           {streak > 0 && (
             <motion.div 
               className="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-gradient-to-br from-warning/10 to-destructive/10 flex items-center justify-center"
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{ duration: 2, repeat: Infinity }}
             >
-              <Flame className="w-3 h-3 text-warning-strong" />
+              <Flame className="w-3 h-3 text-white" />
             </motion.div>
           )}
         </div>
@@ -87,7 +89,7 @@ export const SidebarUserStats = memo(function SidebarUserStats({
          <div className="relative shrink-0 group">
            <motion.div 
              whileHover={{ scale: 1.1, rotate: 8 }}
-             className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center text-sm font-bold text-primary-foreground shadow-sm border-2 border-white/20"
+             className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center text-base font-bold text-primary-foreground shadow-glow-primary border-2 border-white/20"
            >
              {initials}
            </motion.div>
@@ -104,8 +106,8 @@ export const SidebarUserStats = memo(function SidebarUserStats({
          </div>
          
          <div className="flex-1 min-w-0">
-           <p className="font-semibold text-xs uppercase tracking-wider text-muted-foreground leading-none mb-1">Membro</p>
-           <p className="font-bold text-base truncate">{displayName}</p>
+           <p className="font-semibold text-xs uppercase tracking-wider text-muted-foreground leading-none mb-1">Elite member</p>
+           <p className="font-bold text-lg tracking-wide truncate">{displayName.toUpperCase()}</p>
            <div className="flex items-center gap-2 mt-1">
              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-warning/10 border border-warning/40">
                <motion.div
@@ -113,10 +115,11 @@ export const SidebarUserStats = memo(function SidebarUserStats({
                    scale: [1, 1.3, 1],
                    filter: ["brightness(1)", "brightness(1.5)", "brightness(1)"]
                  } : {}}
+                 transition={{ duration: 1, repeat: Infinity }}
                >
                  <Flame className="w-3.5 h-3.5 text-warning-strong fill-warning/20" />
                </motion.div>
-               <span className="text-caption font-semibold text-warning-strong uppercase tracking-wider">{streak} {streak === 1 ? "dia" : "dias"} seguidos</span>             </div>
+               <span className="text-caption font-semibold text-warning-strong uppercase tracking-wider">{streak} DAYS STREAK</span>             </div>
            </div>
          </div>
       </div>
@@ -147,6 +150,12 @@ export const SidebarUserStats = memo(function SidebarUserStats({
             animate={{ width: `${xpProgress}%` }}
             transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
           >
+            {/* Shine effect */}
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+              animate={{ x: ["-100%", "200%"] }}
+              transition={{ duration: 2, repeat: Infinity, repeatDelay: 1 }}
+            />
           </motion.div>
         </div>
         
