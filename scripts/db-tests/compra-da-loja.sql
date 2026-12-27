@@ -1,6 +1,6 @@
 \set ON_ERROR_STOP off
 -- dados
-insert into public.profiles values ('11111111-1111-1111-1111-111111111111', 100);
+insert into public.profiles values ('11111111-1111-1111-1111-111111111111', 180);
 insert into public.shop_rewards (id, name, price_coins, stock) values
   ('22222222-2222-2222-2222-222222222222', 'Caneca', 50, 1),
   ('33333333-3333-3333-3333-333333333333', 'Camiseta', 80, null);
