@@ -105,8 +105,8 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
                   compact
                   className="h-64"
                   icon={Target}
-                  title="Nenhuma quest completada ainda"
-                  description="As quests atribuídas a você ficam em Minhas missões."
+                  title="Nenhuma missão completada ainda"
+                  description="As missões atribuídas a você ficam em Minhas missões."
                   action={{ label: "Ver minhas missões", to: "/minhas-missoes" }}
                 />
               )}

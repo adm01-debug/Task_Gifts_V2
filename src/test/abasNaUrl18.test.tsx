@@ -58,7 +58,7 @@ describe("abas na URL (etapa 18)", () => {
     montar(<ManagerDashboard />, "/manager?tab=consolidated");
     expect(screen.getByText("consolidado")).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("tab", { name: /quests/i }));
+    await userEvent.click(screen.getByRole("tab", { name: /quests|missões/i }));
     expect(screen.getByTestId("busca")).toHaveTextContent("?tab=quests");
   });
 
