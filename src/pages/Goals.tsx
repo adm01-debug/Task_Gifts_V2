@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useUrlState } from "@/hooks/useUrlState";
 import { Target, Plus, CheckCircle2, Clock, Shield, Zap, LayoutGrid } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -26,6 +27,8 @@ export default function Goals() {
   const seoConfig = useSEO();
   const __isMobile = useIsMobile();
   const { goals, teamGoals, companyGoals, isLoading, isError, refetch, createGoal, updateGoal, createKeyResult, deleteGoal, isCreating } = useGoals();
+  // A aba vive na URL: F5, Voltar e link compartilhado devolvem a mesma visao.
+  const [abaMetas, setAbaMetas] = useUrlState("aba", "personal", ["personal", "team", "company"] as const);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
   const [newKeyResult, setNewKeyResult] = useState<{ title: string; target_value: number; metric_type: "percentage" | "number" | "currency" | "boolean"; unit: string }>({ title: "", target_value: 100, metric_type: "percentage", unit: "%" });
@@ -166,7 +169,7 @@ export default function Goals() {
             </Dialog>
           </div>
 
-          <Tabs defaultValue="personal" className="space-y-8">
+          <Tabs value={abaMetas} onValueChange={setAbaMetas} className="space-y-8">
             <div className="flex items-center justify-between border-b border-border pb-4 overflow-x-auto no-scrollbar">
               <TabsList className="bg-transparent h-auto p-0 flex gap-8">
                 {[

@@ -81,31 +81,24 @@ export const SidebarUserStats = memo(function SidebarUserStats({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="p-4 border-b border-sidebar-border"
+      className="px-3 pt-3 pb-2 border-b border-sidebar-border"
     >
-       <div className="flex items-center gap-4 mb-4">
-         <div className="relative shrink-0 group">
-           <motion.div 
-             whileHover={{ scale: 1.1, rotate: 8 }}
-             className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary via-primary/90 to-accent flex items-center justify-center text-sm font-bold text-primary-foreground shadow-sm border-2 border-white/20"
-           >
+       <div className="flex items-center gap-2.5 mb-2">
+         <div className="relative shrink-0">
+           <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-xs font-semibold text-primary-foreground">
              {initials}
-           </motion.div>
-           <motion.div 
-             className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-xl bg-gradient-to-br from-primary to-accent border-2 border-white/30 flex items-center justify-center shadow-lg z-10"
-             animate={xpDiff ? { 
-               scale: [1, 1.4, 1],
-               boxShadow: ["0 0 0px var(--primary)", "0 0 20px var(--primary)", "0 0 0px var(--primary)"]
-             } : {}}
+           </div>
+           <motion.div
+             className="absolute -bottom-1 -right-1 min-w-5 h-5 px-1 rounded-md bg-card border border-border flex items-center justify-center tabular-nums"
+             animate={xpDiff ? { scale: [1, 1.2, 1] } : {}}
            >
-             <span className="text-caption font-semibold text-primary-foreground">{level}</span>
+             <span className="text-caption font-semibold text-foreground">{level}</span>
            </motion.div>
-           <div className="absolute inset-0 bg-primary/20 blur-2xl opacity-0 group-hover:opacity-40 transition-opacity rounded-full" />
          </div>
          
          <div className="flex-1 min-w-0">
-           <p className="font-semibold text-xs uppercase tracking-wider text-muted-foreground leading-none mb-1">Membro</p>
-           <p className="font-bold text-base truncate">{displayName}</p>
+           <p className="text-xs text-muted-foreground leading-none mb-0.5">Membro</p>
+           <p className="text-sm font-semibold truncate">{displayName}</p>
            <div className="flex items-center gap-2 mt-1">
              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-warning/10 border border-warning/40">
                <motion.div

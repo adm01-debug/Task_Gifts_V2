@@ -1,11 +1,12 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
  import { Trophy, Zap, Star, Flame, Award, PartyPopper } from "lucide-react";
  import { Skeleton } from "@/components/ui/skeleton";
  import { useHaptics } from "@/hooks/useHaptics";
  import { useSoundEffects } from "@/hooks/useSoundEffects";
  import { CelebrationEffect } from "./CelebrationEffect";
  import { cn } from "@/lib/utils";
+import { useAccessibilityOpcoes } from "@/components/accessibility/AccessibilityProvider";
 
 interface Achievement {
   id: string;
@@ -40,6 +41,7 @@ interface AchievementToastProps {
    const Icon = iconMap[achievement.icon];
    const { vibrate } = useHaptics();
    const { playAchievementSound, playLegendaryCelebrationSound } = useSoundEffects();
+  const semBrilho = useAccessibilityOpcoes()?.settings.reducedMotion ?? false;
    // O toast remonta por conquista (`key={achievement.id}` no container), entao o
    // valor inicial ja basta: escrever no efeito re-renderizava sem necessidade.
    const [showCelebration, setShowCelebration] = useState(achievement.rarity === "legendary");
@@ -88,10 +90,8 @@ interface AchievementToastProps {
       {/* Animated background */}
       <motion.div
         className={`absolute inset-0 bg-gradient-to-r ${rarityColors[achievement.rarity]} opacity-20`}
-        animate={{ 
-          backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-        }}
-        transition={{ duration: 3, repeat: Infinity }}
+        animate={semBrilho ? undefined : { backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+        transition={semBrilho ? undefined : { duration: 3, repeat: Infinity }}
         style={{ backgroundSize: "200% 200%" }}
       />
 
@@ -210,6 +210,17 @@ interface LevelUpProps {
  export const LevelUpCelebration = ({ newLevel, onClose }: LevelUpProps) => {
    const { vibrate } = useHaptics();
    const { playLevelUpSound } = useSoundEffects();
+
+  // Etapa 236: a comemoração é uma janela modal — Esc fecha e o foco entra nela.
+  const dialogoRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    dialogoRef.current?.focus();
+    const aoTeclar = (evento: KeyboardEvent) => {
+      if (evento.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", aoTeclar);
+    return () => window.removeEventListener("keydown", aoTeclar);
+  }, [onClose]);
  
    // Explosao em circulo deterministico (mesmo motivo das particulas do toast).
    const explosao = Array.from({ length: 20 }, (_, i) => {
@@ -235,7 +246,12 @@ interface LevelUpProps {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Nível ${newLevel} alcançado`}
+      tabIndex={-1}
+      ref={dialogoRef}
       onClick={onClose}
     >
       {/* Radial burst */}

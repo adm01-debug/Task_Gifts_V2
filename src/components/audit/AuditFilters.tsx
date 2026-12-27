@@ -59,17 +59,17 @@ export function AuditFilters({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           <div className="relative lg:col-span-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input placeholder="Buscar..." value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} className="pl-9" />
+            <Input aria-label="Buscar no histórico de auditoria" placeholder="Buscar..." value={searchQuery} onChange={(e) => onSearchChange(e.target.value)} className="pl-9" />
           </div>
           <Select value={selectedAction} onValueChange={onActionChange}>
-            <SelectTrigger><SelectValue placeholder="Tipo de ação" /></SelectTrigger>
+            <SelectTrigger aria-label="Tipo de ação"><SelectValue placeholder="Tipo de ação" /></SelectTrigger>
             <SelectContent>
               <AllSelectItem label="Todas as ações" />
               {allActions.map((action) => <SelectItem key={action} value={action}>{actionLabels[action]}</SelectItem>)}
             </SelectContent>
           </Select>
           <Select value={selectedUserId} onValueChange={onUserChange}>
-            <SelectTrigger><SelectValue placeholder="Usuário" /></SelectTrigger>
+            <SelectTrigger aria-label="Usuário"><SelectValue placeholder="Usuário" /></SelectTrigger>
             <SelectContent>
               <AllSelectItem label="Todos os usuários" />
               {profiles.map((p) => <SelectItem key={p.id} value={p.id}>{p.display_name || p.email || "Sem nome"}</SelectItem>)}
