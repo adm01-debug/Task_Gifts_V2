@@ -76,7 +76,7 @@ export function WagerLeaderboardCard({ className, limit = 20 }: WagerLeaderboard
           <EmptyState
             compact
             title={`Nenhuma aposta registrada nos últimos ${windowLabel(days)}`}
-            description="Aumente o período ou aguarde novas apostas."
+            description={days === 90 ? "Aguarde novas apostas." : "Aumente o período ou aguarde novas apostas."}
           />
         ) : (
           rows.map((row, index) => (

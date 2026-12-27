@@ -262,7 +262,7 @@ export function ENPSTrendChart() {
             <EmptyState
               compact className="h-[350px]"
               title="Nenhum dado disponível"
-              description="O gráfico aparece depois que uma pesquisa eNPS receber respostas."
+              description="O gráfico usa os retratos do eNPS. Gere um novo retrato para o primeiro ponto aparecer."
             />
           ) : (
             <div className="h-[350px]">
@@ -320,7 +320,7 @@ export function ENPSTrendChart() {
             <EmptyState
               compact className="h-[300px]"
               title="Nenhum dado disponível"
-              description="O comparativo aparece depois que uma pesquisa eNPS receber respostas."
+              description="O comparativo usa os retratos do eNPS. Gere um novo retrato para o primeiro ponto aparecer."
             />
           ) : (
             <div className="h-[300px]">

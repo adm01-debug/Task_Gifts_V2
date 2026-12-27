@@ -193,7 +193,7 @@ export function SequenceProcedureStatsCard({
               <EmptyState
                 compact
                 title="Ainda não há tentativas neste período"
-                description="Escolha um período maior ou aguarde a primeira tentativa."
+                description={days === "90" ? "Aguarde a primeira tentativa." : "Escolha um período maior ou aguarde a primeira tentativa."}
               />
             ) : (
               <>
