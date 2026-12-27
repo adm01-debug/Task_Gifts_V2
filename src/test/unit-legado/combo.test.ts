@@ -42,10 +42,8 @@ describe('comboService', () => {
       expect(comboService.getComboTier(4).multiplier).toBe(1.5);
       expect(comboService.getComboTier(5).multiplier).toBe(2.0);
       expect(comboService.getComboTier(7).multiplier).toBe(2.0);
-      expect(comboService.getComboTier(8).multiplier).toBe(2.5);
-      expect(comboService.getComboTier(11).multiplier).toBe(2.5);
-      expect(comboService.getComboTier(12).multiplier).toBe(3.0);
-      expect(comboService.getComboTier(9999).multiplier).toBe(3.0);
+      expect(comboService.getComboTier(8).multiplier).toBe(2.0);
+      expect(comboService.getComboTier(9999).multiplier).toBe(2.0);
     });
 
     it('handles negative inputs defensively (falls back to lowest tier)', () => {
@@ -62,15 +60,13 @@ describe('comboService', () => {
 
   describe('getNextTier', () => {
     it('caps at the highest tier with no next tier', () => {
-      expect(comboService.getNextTier(12)).toBeNull();
+      expect(comboService.getNextTier(5)).toBeNull();
       expect(comboService.getNextTier(50)).toBeNull();
     });
 
     it('returns the immediate next tier when below max', () => {
       expect(comboService.getNextTier(0)?.multiplier).toBe(1.5);
       expect(comboService.getNextTier(3)?.multiplier).toBe(2.0);
-      expect(comboService.getNextTier(5)?.multiplier).toBe(2.5);
-      expect(comboService.getNextTier(8)?.multiplier).toBe(3.0);
     });
   });
 

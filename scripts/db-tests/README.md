@@ -87,3 +87,18 @@ PGPORT=55440 sudo -E scripts/db-tests/rodar.sh \
 
 O esquema é o terceiro argumento e é relativo a `scripts/db-tests/`. Precisa de
 `sudo` porque o script roda `su postgres` para subir o cluster.
+
+Certificado de trilha emitido pelo banco (o colaborador não insere o próprio; com
+`/dev/null` no lugar da migration o mesmo teste confirma o furo):
+
+```bash
+scripts/db-tests/rodar.sh supabase/migrations/20261301100000_certificado_pelo_servidor.sql \
+                          scripts/db-tests/certificado-pelo-servidor.sql esquema-certificado-servidor.sql
+```
+
+Combo do dia calculado pelo banco (mesmo controle com `/dev/null`):
+
+```bash
+scripts/db-tests/rodar.sh supabase/migrations/20261301100100_combo_calculado_no_servidor.sql \
+                          scripts/db-tests/combo-no-servidor.sql esquema-combo-servidor.sql
+```
