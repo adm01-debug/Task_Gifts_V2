@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `42f0b382c86905da70e1a7ae387bb3336c05f4f5` (2026-12-27T11:12:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cbac3aa51db54dddf8de29096b956d9e824fffa1` (2026-12-27T11:33:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16608 nós · 42611 arestas · 1192 comunidades · grafo do commit `42f0b382`
+- 16608 nós · 42611 arestas · 1192 comunidades · grafo do commit `cbac3aa5`
 - comunidades maiores: cn (438), card.tsx (377), vitest (346), react (335), select.tsx (318), @testing-library/react (149), client.ts (145), @tanstack/react-query (118), contracts/index.ts (115), react-router-dom (107), lucide-react (104), App.tsx (104)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -326,13 +326,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Goals.tsx (15)
 - docs/estado/09-validacao-e-errata.md (14)
 - scripts/db-audit/migration-pendentes.json (14)
-- src/components/ProfileAvatarSection.tsx (13)
-- src/components/lms/ModuleViewer.tsx (13)
+- src/components/ProfileAvatarSection.tsx (14)
+- src/components/lms/ModuleViewer.tsx (14)
+- src/components/LeagueCard.tsx (13)
+- src/pages/TrailDetail.tsx (13)
 - tailwind.config.ts (13)
-- src/components/LeagueCard.tsx (12)
 - src/components/LiveLeaderboard.tsx (12)
 - src/components/goals/GoalCard.tsx (12)
-- src/pages/TrailDetail.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `cbac3aa` fix(design): brilhos inválidos, glow fora das telas de trabalho e classes mortas (#1164)
 - 2026-12-27 `42f0b38` perf(telemetria): carrega o jsPDF so quando o admin exporta (#1165)
 - 2026-12-27 `3526b98` test(loja): saldo do cenario cobre a compra a preco cheio (#1163)
 - 2026-12-27 `3de663f` fix(ui): erros com saída, confirmação na limpeza e botões com estado de carregando (#1162)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `565d497` security(edge): mascara dado pessoal no envio de erro ao Sentry (#1144)
 - 2026-12-26 `bbd7fc8` fix(brilhos): tira glow das telas de trabalho e desfoque fora da escala (#1155)
 - 2026-12-26 `fc2f813` fix(brilhos): troca --primary-rgb inexistente pelo token --shadow-glow-primary (#1154)
-- 2026-12-26 `b07ad66` fix(conquistas): abas nao se sobrepoem e raridade usa as cores do tema (#1153)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

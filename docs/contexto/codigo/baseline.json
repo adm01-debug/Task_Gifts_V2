@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "42f0b382c86905da70e1a7ae387bb3336c05f4f5",
+  "commit": "cbac3aa51db54dddf8de29096b956d9e824fffa1",
   "branch": "main",
-  "data_commit": "2026-12-27T11:12:26-03:00",
+  "data_commit": "2026-12-27T11:33:03-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "cbac3aa",
+    "data": "2026-12-27",
+    "assunto": "fix(design): brilhos inválidos, glow fora das telas de trabalho e classes mortas (#1164)"
+   },
    {
     "sha": "42f0b38",
     "data": "2026-12-27",
@@ -126,18 +131,13 @@
     "sha": "0e5b8b5",
     "data": "2026-12-26",
     "assunto": "fix(burn-rate): selo, texto e ações do disparo deixam de se desalinhar no celular (#1142)"
-   },
-   {
-    "sha": "7d1c3b7",
-    "data": "2026-12-26",
-    "assunto": "fix(segurança): cartão do resumo semanal cabe em 375 px (#1140)"
    }
   ],
   "arquivos_mudados_7d": 635,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 181
+    "mudancas": 182
    },
    {
     "pasta": "src/components/admin",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "src/components/prediction",
@@ -231,19 +231,23 @@
    },
    {
     "arquivo": "src/components/ProfileAvatarSection.tsx",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "src/components/LeagueCard.tsx",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 13
    },
    {
     "arquivo": "tailwind.config.ts",
     "mudancas": 13
-   },
-   {
-    "arquivo": "src/components/LeagueCard.tsx",
-    "mudancas": 12
    },
    {
     "arquivo": "src/components/LiveLeaderboard.tsx",
@@ -254,11 +258,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
+    "arquivo": "src/index.css",
     "mudancas": 12
    },
    {
     "arquivo": "src/components/WeeklyChallengeCard.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/dashboard/DashboardHeader.tsx",
     "mudancas": 11
    },
    {
@@ -270,15 +278,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/index.css",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/dashboard/DashboardHeader.tsx",
+    "arquivo": "src/components/DepartmentMissions.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "src/components/shop/RewardCard.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/ui/card.tsx",
     "mudancas": 10
    },
    {
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/DailyQuests.tsx",
     "mudancas": 9
    }
   ],
