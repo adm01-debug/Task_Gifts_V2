@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { ReactNode, useEffect } from "react";
+import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useRBAC, type AccessCheckOptions } from "@/hooks/useRBAC";
 import { AppShellSkeleton } from "@/components/navigation/AppShellSkeleton";
@@ -13,6 +13,7 @@ import { useSmartBack } from "@/hooks/useNavigationHelpers";
 import { toast } from "@/components/ui/sonner";
 import { MARCA_APP } from "@/lib/routes";
 import { SegundoFatorGate } from "@/components/auth/SegundoFatorGate";
+import { guardarDestinoOAuth, lerDestinoOAuth } from "@/lib/redirecionamentoSeguro";
 
 const NOME_DO_PAPEL: Record<string, string> = {
   admin: "administrador",
@@ -95,6 +96,16 @@ export function ProtectedRoute({
   const carregando = authLoading || (precisaDeRBAC && rbacLoading);
   const segurando = useMinimoVisivel(carregando);
 
+  // O login com Google volta sempre em "/": leva ao deep link guardado antes de sair.
+  const { pathname } = useLocation();
+  const logado = !segurando && !!user;
+  const destinoOAuth = logado && pathname === "/" ? lerDestinoOAuth() : null;
+  // Qualquer tela protegida aberta com sessão encerra a tentativa: quem voltou do
+  // Google sem concluir e entrou com senha não pode ser puxado depois pelo "/".
+  useEffect(() => {
+    if (logado) guardarDestinoOAuth(null);
+  }, [logado, pathname]);
+
   if (segurando) {
     return (
       <IndicadorAtrasado>
@@ -107,6 +118,10 @@ export function ProtectedRoute({
   if (!user) {
     const currentPath = window.location.pathname + window.location.search;
     return <Navigate to={`${redirectTo}?redirect=${encodeURIComponent(currentPath)}`} replace />;
+  }
+
+  if (destinoOAuth) {
+    return <Navigate to={destinoOAuth} replace />;
   }
 
   // Sem exigência de RBAC a rota só depende da autenticação.

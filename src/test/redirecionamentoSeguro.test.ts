@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { CHAVE_DESTINO_POS_LOGIN, destinoPosLogin, destinoSeguro } from "@/lib/redirecionamentoSeguro";
+import {
+  CHAVE_DESTINO_POS_LOGIN,
+  VALIDADE_DESTINO_MS,
+  destinoPosLogin,
+  destinoSeguro,
+  guardarDestinoOAuth,
+  lerDestinoOAuth,
+} from "@/lib/redirecionamentoSeguro";
 
 /**
  * ProtectedRoute monta /auth?redirect=<caminho> e o Auth navega para esse
@@ -57,16 +64,26 @@ describe("destino depois do login", () => {
     expect(destinoPosLogin("")).toBe("/");
   });
 
-  it("volta do Google usa o destino guardado e o apaga", () => {
-    sessionStorage.setItem(CHAVE_DESTINO_POS_LOGIN, "/loja");
-    expect(destinoPosLogin("")).toBe("/loja");
-    expect(sessionStorage.getItem(CHAVE_DESTINO_POS_LOGIN)).toBeNull();
+  it("o App chama no render: não pode apagar o destino guardado pelo Google", () => {
+    guardarDestinoOAuth("/loja");
+    expect(destinoPosLogin("")).toBe("/");
+    expect(destinoPosLogin("?redirect=%2F")).toBe("/");
+    expect(lerDestinoOAuth()).toBe("/loja");
   });
 
-  it("valor guardado tambem passa pela validacao", () => {
-    sessionStorage.setItem(CHAVE_DESTINO_POS_LOGIN, "//evil.com");
-    expect(destinoPosLogin("")).toBe("/");
-    sessionStorage.setItem(CHAVE_DESTINO_POS_LOGIN, "/reset-password");
-    expect(destinoPosLogin("")).toBe("/");
+  it("destino do Google mantém a query, tem validade e passa pela validação", () => {
+    guardarDestinoOAuth("/pesquisas/12?aba=resultados");
+    expect(lerDestinoOAuth()).toBe("/pesquisas/12?aba=resultados");
+
+    sessionStorage.setItem(CHAVE_DESTINO_POS_LOGIN, JSON.stringify({ p: "/loja", t: Date.now() - VALIDADE_DESTINO_MS - 1 }));
+    expect(lerDestinoOAuth()).toBeNull();
+
+    guardarDestinoOAuth("//evil.com");
+    expect(lerDestinoOAuth()).toBeNull();
+    guardarDestinoOAuth("/reset-password");
+    expect(lerDestinoOAuth()).toBeNull();
+    guardarDestinoOAuth("/loja");
+    guardarDestinoOAuth("");
+    expect(sessionStorage.getItem(CHAVE_DESTINO_POS_LOGIN)).toBeNull();
   });
 });

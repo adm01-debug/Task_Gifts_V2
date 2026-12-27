@@ -12,7 +12,7 @@ import { logger } from "@/services/loggingService";
 
 import { twoFactorService } from "@/services/twoFactorService";
 import { aguardandoSegundoFator, iniciarVerificacao, limparPendencia, loginPendente, marcarPendente } from "@/lib/pendingTwoFactor";
-import { CHAVE_DESTINO_POS_LOGIN, destinoPosLogin, destinoSeguro } from "@/lib/redirecionamentoSeguro";
+import { destinoPosLogin, destinoSeguro, guardarDestinoOAuth } from "@/lib/redirecionamentoSeguro";
 import { getErrorMessage, mapAuthError } from "@/lib/errorMessages";
 import { lovable } from "@/integrations/lovable/index";
 import { loginSchema, signupSchema, checkPasswordLeaked, tentativasRestantes } from "@/lib/authValidations";
@@ -267,14 +267,12 @@ const Auth = () => {
   const handleGoogleLogin = async () => {
     setGoogleLoading(true);
     try {
-      // O OAuth volta para o origin, sem `?redirect=`: guarda o destino para o App ler.
+      // O OAuth volta para o origin, sem `?redirect=`: guarda o destino para a volta.
       // Caminho completo (com ? e #) para nao perder filtro/aba do deep link.
-      const destino = destinoSeguro(new URLSearchParams(window.location.search).get("redirect"), "");
-      try {
-        if (destino) sessionStorage.setItem(CHAVE_DESTINO_POS_LOGIN, destino);
-        else sessionStorage.removeItem(CHAVE_DESTINO_POS_LOGIN);
-      } catch { /* sessionStorage indispon?vel: cai no destino padr?o */ }
+      guardarDestinoOAuth(destinoSeguro(new URLSearchParams(window.location.search).get("redirect"), ""));
       const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+      // Sem sair da pagina (popup ou falha) nao ha volta: o destino guardado sobraria.
+      if (!("redirected" in result && result.redirected)) guardarDestinoOAuth(null);
       if (result.error) { toast.error("Erro ao fazer login com Google"); logger.apiError("Google OAuth", result.error, "Auth"); }
     } catch (err: unknown) {
       logger.apiError("Google OAuth", err, "Auth");

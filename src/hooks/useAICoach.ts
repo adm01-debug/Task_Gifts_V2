@@ -6,6 +6,7 @@ import { usePublishedTrails, useUserEnrollments } from "./useTrails";
 import { aiCoachService } from "@/services/aiCoachService";
 import { logger } from "@/services/loggingService";
 import { newRequestId } from "@/lib/requestId";
+import { describeEdgeError } from "@/lib/edgeErrors";
 import { supabase } from "@/integrations/supabase/client";
 import {
   isFunctionDeployed,
@@ -189,8 +190,9 @@ export function useAICoach() {
 
       if (!resp.ok) {
         if (resp.status === 404) markEdgeUnavailable("ai-coach");
-        const errData = await resp.json().catch(() => ({}));
-        throw new Error(errData.error || `Erro ${resp.status} (req ${requestId})`);
+        const info = await describeEdgeError({ context: resp });
+        logger.warn(`ai-coach respondeu ${resp.status} (req ${requestId})`, "AI Coach");
+        throw new Error(info.message);
       }
       markEdgeAvailable("ai-coach");
 
