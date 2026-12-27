@@ -63,8 +63,12 @@ export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
 
   return useMutation({
     mutationKey: ["shop", "resgate"],
-    mutationFn: ({ rewardId, quantity = 1, requestId }: { rewardId: string; quantity?: number; requestId?: string }) =>
-      shopService.purchaseReward(user!.id, rewardId, quantity, requestId),
+    mutationFn: ({ rewardId, quantity = 1, requestId, totalExibido }: {
+      rewardId: string;
+      quantity?: number;
+      requestId?: string;
+      totalExibido?: number;
+    }) => shopService.purchaseReward(user!.id, rewardId, quantity, requestId, totalExibido),
     // O saldo cai na hora: com a API lenta (2 s) o contador nao fica parado.
     // O servidor continua sendo a fonte da verdade (onSettled invalida).
     onMutate: async ({ rewardId, quantity = 1 }) => {
@@ -119,7 +123,7 @@ export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
         }
       }
       // Preco e estoque vem do servidor: o saldo/promocao em tela pode ter mudado.
-      queryClient.invalidateQueries({ queryKey: shopKeys.rewards() });
+      queryClient.invalidateQueries({ queryKey: shopKeys.all });
       queryClient.invalidateQueries({ queryKey: ["profiles"] });
       const motivo = error.message || "Erro ao resgatar recompensa";
       // Etapa 167: o RPC so diz "coins insuficientes". Se o saldo baixou em outra
