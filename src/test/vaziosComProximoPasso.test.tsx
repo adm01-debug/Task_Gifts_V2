@@ -48,15 +48,21 @@ describe("vazios com próximo passo", () => {
       "DemographicAttributesManager", "MensagensColaboradores", "UserRow", "BoardTileRow",
       "EmitirCertificacaoDialog", "OpinionTreatmentDialog", "TourLauncher", "QuestionStatsInline",
       "SecurityOverviewTab", "ErrorBudget", "ReliabilitySLO", "WebhookSubscriptionDetail",
-      // fora deste lote (arquivos de outra PR)
-      "IpWhitelistManager", "TrailModuleEditor",
+      // valor de campo, rótulo ou contador dentro de {ternário}, não é lista vazia
+      "Leagues", "QuestBuilder", "GoalBetSearchInput",
+      // o botão ao lado ou o próprio texto do ternário já diz o próximo passo
+      "CompetenciasAdmin", "MissoesDepartamentoAdmin", "CampaignTeamsPanel",
+      // PENDENTES do item 83 (ainda sem próximo passo): arquivos da PR #1141, aberta
+      "IpWhitelistManager", "TrailModuleEditor", "ProfileKudosSection",
     ]);
     const arquivos = (dir: string): string[] =>
       readdirSync(path.join(process.cwd(), dir), { withFileTypes: true }).flatMap((e) => {
         const rel = `${dir}/${e.name}`;
         return e.isDirectory() ? arquivos(rel) : rel.endsWith(".tsx") ? [rel] : [];
       });
-    const textoSolto = />\s*(Nenhum|Nenhuma|Ainda não há|Você ainda não|Sem (registros|dados|respostas|divisão|alertas|incidentes))\b/;
+    const inicio = "(Nenhum|Nenhuma|Ainda não há|Você ainda não|Sem (registros|dados|respostas|divisão|alertas|incidentes))\\b";
+    // Texto logo após a tag, ou string escolhida por ternário/&&/?? dentro de {chaves}.
+    const textoSolto = new RegExp(`>\\s*(\\{[^<>;]*?[?:&|]\\s*["'\`])?${inicio}`);
     const artesanais = [...arquivos("src/pages"), ...arquivos("src/components")]
       .filter((rel) => !rel.startsWith("src/components/ui/") && !conferidos.has(path.basename(rel, ".tsx")))
       .filter((rel) => textoSolto.test(readFileSync(path.join(process.cwd(), rel), "utf8")));

@@ -325,8 +325,8 @@ export default function DepartmentWarPage() {
                       {standings.length === 0 ? (
                         <EmptyState
                           compact
-                          title="Ainda não há pontos registrados nesta guerra"
-                          description="Conclua tarefas para pontuar pelo seu departamento."
+                          title="Nenhum departamento nesta guerra"
+                          description="Sem departamentos participantes, nenhuma ação pontua aqui."
                         />
                       ) : (
                         standings.map((standing, index) => {

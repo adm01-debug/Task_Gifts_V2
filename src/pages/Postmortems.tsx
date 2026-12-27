@@ -612,12 +612,19 @@ function Postmortems() {
                 <div aria-busy="true" aria-label="Carregando postmortems">
                   <SkeletonList items={3} />
                 </div>
-              ) : filtered.length === 0 ? (
+              ) : list.length === 0 ? (
                 <EmptyState
                   compact
                   title="Nenhum postmortem"
-                  description="Ajuste a busca e os filtros, ou parta dos incidentes para abrir um."
-                  action={{ label: "Ver incidentes", to: "/admin/incident-metrics" }}
+                  description="O rascunho é criado sozinho quando uma violação de SLA é resolvida. Regressões no relatório executivo mensal também podem virar postmortem."
+                  action={{ label: "Ver relatório mensal", to: "/admin/executive-report" }}
+                />
+              ) : filtered.length === 0 ? (
+                <EmptyState
+                  compact
+                  variant="no-results"
+                  title="Nenhum postmortem neste filtro"
+                  description="Ajuste a busca ou os filtros para ver os demais."
                 />
               ) : filtered.map((p) => {
                 const sev = getSeverityMeta(p.severity);

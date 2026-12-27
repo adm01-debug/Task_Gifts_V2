@@ -77,7 +77,11 @@ export function SuccessionPlanDetails({ plan, getReadinessColor, getReadinessLab
               compact
               icon={AlertTriangle}
               title="Sem candidatos identificados"
-              description="Nenhum potencial sucessor para esta posição. Avalie colaboradores no Nine Box para identificar candidatos."
+              description={
+                plan.position.departmentId
+                  ? "Os candidatos são os colaboradores do departamento do cargo, fora o ocupante atual. Nenhum foi encontrado; a lista aparece quando houver outra pessoa vinculada a esse departamento."
+                  : "Os candidatos são os colaboradores da empresa, fora o ocupante atual. Nenhum foi encontrado; a lista aparece quando houver outra pessoa cadastrada."
+              }
               className="rounded-xl border-2 border-dashed border-border"
             />
           ) : (
