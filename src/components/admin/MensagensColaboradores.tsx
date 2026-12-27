@@ -18,7 +18,6 @@ import {
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -297,11 +296,10 @@ export function MensagensColaboradores() {
         <Button
           variant="outline"
           onClick={() => diagnostico.mutate()}
-          disabled={diagnostico.isPending}
+          loading={diagnostico.isPending}
+          loadingText="Testando…"
         >
-          {diagnostico.isPending ? (
-            <Spinner className="mr-2 inline-block h-4 w-4" />
-          ) : diagnostico.data?.ok ? (
+          {diagnostico.data?.ok ? (
             <Wifi className="mr-2 h-4 w-4" />
           ) : (
             <WifiOff className="mr-2 h-4 w-4" />
@@ -429,13 +427,11 @@ export function MensagensColaboradores() {
 
           <Button
             onClick={() => enviar.mutate()}
-            disabled={enviar.isPending || !texto.trim()}
+            disabled={!texto.trim()}
+            loading={enviar.isPending}
+            loadingText="Enviando…"
           >
-            {enviar.isPending ? (
-              <Spinner className="mr-2 inline-block h-4 w-4" />
-            ) : (
-              <Send className="mr-2 h-4 w-4" />
-            )}
+            <Send className="mr-2 h-4 w-4" aria-hidden />
             Enviar pelo Zapp
           </Button>
 
@@ -539,12 +535,13 @@ export function MensagensColaboradores() {
               </div>
               <Button
                 onClick={() => salvarGrupo.mutate()}
-                disabled={salvarGrupo.isPending}
+                loading={salvarGrupo.isPending}
+                loadingText={editandoId ? "Salvando…" : "Cadastrando…"}
               >
                 {editandoId ? (
-                  <Pencil className="mr-2 h-4 w-4" />
+                  <Pencil className="mr-2 h-4 w-4" aria-hidden />
                 ) : (
-                  <Plus className="mr-2 h-4 w-4" />
+                  <Plus className="mr-2 h-4 w-4" aria-hidden />
                 )}
                 {editandoId ? "Salvar alterações" : "Cadastrar"}
               </Button>
