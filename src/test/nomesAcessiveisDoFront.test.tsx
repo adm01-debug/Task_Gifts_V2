@@ -103,16 +103,22 @@ describe("todo dialogo declara descricao ou a dispensa (etapa 102)", () => {
       if (!origem) return false;
       const base = origem.startsWith("@/") ? `src/${origem.slice(2)}` : `${path.dirname(rel)}/${origem}`;
       const alvo = path.normalize(`${base}.tsx`);
+      // As pecas de ui/ definem a descricao, nao a colocam no dialogo de ninguem.
+      if (alvo.startsWith(path.normalize("src/components/ui/"))) return false;
       return existsSync(path.join(RAIZ, alvo)) && ler(alvo).includes("<DialogDescription");
     });
+
+  // So a descricao do proprio dialogo vale: um CardDescription no corpo nao
+  // e ligado pelo Radix.
+  const DESCREVE = /(Dialog|Sheet|Drawer)Description\b|aria-describedby/;
 
   it("nenhum DialogContent sem DialogDescription nem aria-describedby", () => {
     const semDescricao = [...arquivos("src/pages"), ...arquivos("src/components")].flatMap((rel) => {
       const fonte = ler(rel);
-      return [...fonte.matchAll(/<(DialogContent|SheetContent|DrawerContent)\b/g)]
+      return [...fonte.matchAll(/<(DialogContent|SheetContent|DrawerContent|ResponsiveDialogContent)\b/g)]
         .filter((m) => {
           const bloco = fonte.slice(m.index, fonte.indexOf(`</${m[1]}>`, m.index));
-          return !/Description|aria-describedby/.test(bloco) && !filhoDescreve(rel, fonte, bloco);
+          return !DESCREVE.test(bloco) && !filhoDescreve(rel, fonte, bloco);
         })
         .map((m) => `${rel}:${fonte.slice(0, m.index).split("\n").length}`);
     });
