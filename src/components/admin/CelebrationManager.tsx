@@ -170,7 +170,7 @@ export function CelebrationManager() {
                       setFormData({ ...formData, celebration_type: value })
                     }
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="type">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
