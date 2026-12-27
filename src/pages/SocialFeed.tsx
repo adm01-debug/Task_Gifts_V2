@@ -43,7 +43,8 @@ import { useActivityReactions } from "@/hooks/useActivityReactions";
 import { ActivityComments } from "@/components/ActivityComments";
 import { ActivityReactions } from "@/components/ActivityReactions";
 import { cn } from "@/lib/utils";
-import { useRealceDeNotificacao } from "@/hooks/useDestaqueDeNotificacao";
+import { useDestaqueDaUrl, useRealceDeNotificacao } from "@/hooks/useDestaqueDeNotificacao";
+import type { FeedActivity } from "@/services/socialFeedService";
 import { useAuth } from "@/hooks/useAuth";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
@@ -61,6 +62,9 @@ export default function SocialFeedPage() {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const { activities, isLoading, isError, refetch } = useSocialFeed(100);
+  // Sem aviso de "item indisponivel": a RLS esconde o registro do remetente do
+  // destinatario comum, entao a ausencia nao prova que o kudos sumiu.
+  useDestaqueDaUrl(isLoading || isError, false);
   const [comentariosAbertos, setComentariosAbertos] = useState<string | null>(null);
   const seoData = useSEO();
   
@@ -265,8 +269,11 @@ export default function SocialFeedPage() {
  }
 
 /** Etapa 174: o item do feed apontado por ?highlight=kudos:<id> ganha realce. */
-function ItemDoFeed({ activity, index, children }: { activity: { id: string }; index: number; children: React.ReactNode }) {
-  const { realcado, atributos } = useRealceDeNotificacao("kudos", String(activity.id));
+function ItemDoFeed({ activity, index, children }: { activity: Pick<FeedActivity, "type" | "entityId">; index: number; children: React.ReactNode }) {
+  // O aviso aponta o id do kudos, nao o do registro de auditoria.
+  const { realcado, atributos } = useRealceDeNotificacao("kudos", [
+    activity.type === "kudos_received" ? activity.entityId ?? undefined : undefined,
+  ]);
   return (
     <motion.div
       initial={{ opacity: 0, x: -20 }}
