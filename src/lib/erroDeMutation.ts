@@ -9,7 +9,8 @@
  *
  * - So `MutationCache`. `QueryCache` ficou de fora: query dispara em refetch de
  *   background e nos curtos-circuitos de allowlist/404, e com retry multiplica
- *   eventos — ruido sem valor de UX.
+ *   eventos — ruido sem valor de UX. (O `QueryCache.onError` de `Providers`
+ *   nao manda nada ao Sentry: so trata sessao expirada e avisa refetch falho.)
  * - A rota vem de `window.location.pathname`: o `queryClient` e criado em
  *   escopo de modulo, onde nao existe `useLocation`.
  * - O sink e o Sentry que ja esta inicializado (`captureMessage` + tags, igual a

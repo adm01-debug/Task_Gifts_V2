@@ -1,7 +1,8 @@
 import { ReactNode, useEffect } from "react";
-import { MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { registrarErroDeMutation, mensagemDeErroDeMutation } from "@/lib/erroDeMutation";
 import { toast } from "sonner";
+import { erroDeSessao, renovarSessaoApos401 } from "@/lib/sessaoExpirada";
 import { escutarMudancas, publicarMudanca } from "@/lib/syncEntreAbas";
 import { conectarOnlineManager } from "@/lib/conexaoOnline";
 import { useRetomadaDoSegundoPlano } from "@/hooks/useRetomadaDoSegundoPlano";
@@ -22,6 +23,17 @@ import { ThemeInjector } from "@/components/theme/ThemeInjector";
 import { ReauthProvider } from "@/components/security/ReauthProvider";
 
 const queryClient = new QueryClient({
+  queryCache: new QueryCache({
+    onError: (erro, query) => {
+      // Etapa 29: JWT vencido renova o token ou encerra a sessão.
+      if (erroDeSessao(erro)) void renovarSessaoApos401();
+      // Etapa 83: com dado em cache a tela não muda; sem aviso a pessoa lê
+      // número velho achando que é o atual. Primeira carga já tem estado de erro.
+      if (query.state.data !== undefined) {
+        toast.error("Não foi possível atualizar os dados.", { id: "erro-atualizar-dados" });
+      }
+    },
+  }),
   // Etapa 194: um ponto de instrumentacao cobre todas as mutations do app e
   // registra a falha no Sentry por rota, sem tocar nos toasts locais.
   // Etapa 86: quando a mutation nao tem `onError` proprio, este mesmo ponto
@@ -29,6 +41,7 @@ const queryClient = new QueryClient({
   mutationCache: new MutationCache({
     onError: (erro, variaveis, contexto, mutation) => {
       registrarErroDeMutation(erro, variaveis, contexto, mutation);
+      if (erroDeSessao(erro)) void renovarSessaoApos401();
       const mensagem = mensagemDeErroDeMutation(erro, mutation);
       // Id fixo: varias falhas seguidas viram um aviso so, nao uma pilha.
       if (mensagem) toast.error(mensagem, { id: "erro-mutation-global" });
@@ -39,9 +52,10 @@ const queryClient = new QueryClient({
       staleTime: 1000 * 60 * 5,
       gcTime: 1000 * 60 * 30,
       refetchOnWindowFocus: false,
-      // Anexo A19: ao voltar online, refaz o que estava na tela. O
+      // Anexo A19 / etapa 37: ao voltar online, refaz o que estava na tela,
+      // mesmo dentro do staleTime (os eventos da queda nao sao reenviados). O
       // `onlineManager` e alimentado por `conectarOnlineManager` (abaixo).
-      refetchOnReconnect: true,
+      refetchOnReconnect: "always",
       // O default do TanStack Query é 3 tentativas para QUALQUER erro: sessão
       // expirada, RLS negando (42501) ou linha inexistente (PGRST116) viravam
       // 4 requisições e 3x o tempo até a tela mostrar o erro.
@@ -105,16 +119,16 @@ export function Providers({ children }: ProvidersProps) {
   return (
     <ErrorBoundary>
       {/*
-        O MotionConfig fica AQUI (acima do AccessibilityProvider) de proposito:
-        ele le o contexto de acessibilidade se existir e envolve a arvore, sem
-        remontar a aplicacao quando as configuracoes mudam.
+        O MotionConfig precisa ficar DENTRO do AccessibilityProvider (senao o
+        toggle "reduzir animacoes" nunca e lido) e no alto, para envolver tambem
+        os avisos do GlobalMessageProvider.
       */}
+      <AccessibilityProvider>
       <MotionProvider>
       <QueryClientProvider client={queryClient}>
         <SincronizacaoEntreAbas />
         <ThemeProvider>
           <GlobalMessageProvider>
-            <AccessibilityProvider>
               <SoundSettingsProvider>
                 <IpAccessGuard>
                   <AuthProvider>
@@ -139,11 +153,11 @@ export function Providers({ children }: ProvidersProps) {
                   </AuthProvider>
                 </IpAccessGuard>
               </SoundSettingsProvider>
-            </AccessibilityProvider>
           </GlobalMessageProvider>
         </ThemeProvider>
       </QueryClientProvider>
       </MotionProvider>
+      </AccessibilityProvider>
     </ErrorBoundary>
   );
 }
