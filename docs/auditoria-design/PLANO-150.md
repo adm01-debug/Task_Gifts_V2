@@ -1356,7 +1356,7 @@ Nenhuma delas depende de outra etapa.
 * Evidência: `src/components/bi/BIChartComponents.tsx:16`, `src/components/manager/ManagerComponents.tsx:30`, `src/components/engagement/EngagementCharts.tsx:12`, `src/components/executive/ExecutiveMetricCard.tsx:21`, `src/components/luckywheel/LuckyWheelPayoutPanel.tsx:47`, `src/components/boss/BossExecutiveSummaryCard.tsx:246` (16 definições: Metric 3, Stat 3, Kpi 3, StatCard 2, MetricCard 2, KPICard, MiniStat e StatBox; TrailStatsCards e TelemetryStatsCards trazem mais 2 embutidas)
 * Mudança: Criar ui/stat-card.tsx: `Card p-4`, ícone 16px em `bg-primary/10 rounded-sm p-2`, valor `text-metrica tabular-nums`, rótulo `text-caption text-muted-foreground`, `trend`, `progress` e `loading` opcionais. Trocar as definições locais; o StatsGrid da Home fica fora deste passo.
 * Arquivos: ui/stat-card.tsx (novo) e os arquivos do comando
-* Aceite: `rg -l '(const|function) (KPICard|StatCard|MetricCard|Metric|Stat|Kpi|MiniStat|StatBox)\b' src/components src/pages -g '!**/ui/**' -g '!*.test.tsx' -g '!**/StatsGrid.tsx' | xargs grep -L '@/components/ui/stat-card' | wc -l` retorna 0: os nomes locais podem continuar, desde que o arquivo desenhe o número com `ui/stat-card`. Em 1366 px o valor mede 28/32 em /bi, /manager e /executivo.
+* Aceite: `rg -l '(const|function) (KPICard|StatCard|MetricCard|Metric|Stat|Kpi|MiniStat|StatBox)\b' src/components src/pages -g '!**/ui/**' -g '!*.test.tsx' -g '!**/StatsGrid.tsx' | xargs -r grep -L '@/components/ui/stat-card' | wc -l` retorna 0: os nomes locais podem continuar, desde que o arquivo desenhe o número com `ui/stat-card`. Em 1366 px o valor mede 28/32 em /bi, /manager e /executivo.
 * Impacto: A · Esforço: G · Risco: M
 * Depende de: E063
 * Status: [x]
