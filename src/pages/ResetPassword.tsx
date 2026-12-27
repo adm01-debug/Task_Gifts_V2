@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -22,7 +23,7 @@ import { resetPasswordSchema } from "@/lib/validations";
 
 type ResetPasswordForm = z.infer<typeof resetPasswordSchema>;
 
-export default function ResetPassword() {
+function ResetPassword() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
@@ -365,3 +366,5 @@ export default function ResetPassword() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(ResetPassword);

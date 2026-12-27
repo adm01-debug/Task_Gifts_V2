@@ -205,17 +205,18 @@ export const PageShell = memo(function PageShell({
                           {icon}
                         </div>
                       )}
-                      {/* Mobile: o nome da tela ja esta no MobileHeader; aqui o
-                          h1 fica so para leitor de tela e sobra a dobra para o
-                          conteudo. Desktop mantem o titulo grande. */}
-                      <h1
-                        className={cn(
-                          "font-bold tracking-tight text-foreground leading-tight",
-                          isMobile ? "sr-only" : compacto ? "text-xl truncate" : density === "compact" ? "text-2xl" : "text-titulo",
-                        )}
-                      >
-                        {title}
-                      </h1>
+                      {/* Mobile: o h1 da tela e o do MobileHeader; um segundo
+                          aqui faria o leitor de tela ouvir o titulo duas vezes. */}
+                      {!isMobile && (
+                        <h1
+                          className={cn(
+                            "font-bold tracking-tight text-foreground leading-tight",
+                            compacto ? "text-xl truncate" : density === "compact" ? "text-2xl" : "text-titulo",
+                          )}
+                        >
+                          {title}
+                        </h1>
+                      )}
                     </div>
                     {subtitle && !compacto && (
                       <p

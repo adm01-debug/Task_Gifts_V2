@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, Clock } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Cell } from "recharts";
@@ -34,6 +35,7 @@ export function AttendanceCharts({ weeklyTrendData, checkInTimesData, targetMinu
                 <Line type="monotone" dataKey="rate" stroke="hsl(var(--primary))" strokeWidth={3} dot={{ fill: 'hsl(var(--primary))', strokeWidth: 2, r: 4 }} activeDot={{ r: 6 }} />
               </LineChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="Tendência semanal" dados={weeklyTrendData} rotulo="week" series={[{ chave: "rate", nome: "Pontualidade (%)" }, { chave: "punctual", nome: "Pontuais" }, { chave: "total", nome: "Total" }]} />
           </div>
         </CardContent>
       </Card>
@@ -61,6 +63,7 @@ export function AttendanceCharts({ weeklyTrendData, checkInTimesData, targetMinu
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="Horários de check-in (últimos 7 dias)" dados={checkInTimesData} rotulo="day" series={[{ chave: "displayTime", nome: "Check-in" }]} />
           </div>
         </CardContent>
       </Card>

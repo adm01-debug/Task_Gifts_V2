@@ -5,8 +5,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
  * Etapa 98 do plano de UX: no celular o nome da pagina aparecia no MobileHeader
- * e de novo no h1 grande do PageShell. Agora o MobileHeader e o unico titulo
- * visivel; o h1 do shell continua no DOM para leitor de tela.
+ * e de novo no h1 grande do PageShell. Agora o MobileHeader e o unico h1: o
+ * segundo h1 (em sr-only) era lido duas vezes pelo leitor de tela (PLANO-200
+ * etapa 78, PLANO-190 etapa 107).
  */
 const tela = { mobile: true };
 vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => tela.mobile }));
@@ -45,17 +46,12 @@ describe("Titulo da pagina no celular (etapa 98)", () => {
     tela.mobile = true;
   });
 
-  it("o nome da tela aparece uma unica vez de forma visivel", () => {
+  it("a tela tem um unico h1, o do MobileHeader", () => {
     const { container } = renderizar();
     const h1 = container.querySelectorAll("h1");
-    expect(h1).toHaveLength(2);
-    const shell = container.querySelector("main")?.previousElementSibling;
-    const h1DoShell = shell?.querySelector("h1");
-    expect(h1DoShell?.className).toContain("sr-only");
-    expect(screen.getByTestId("mobile-header").querySelector("h1")?.textContent).toBe(
-      "Administrar loja",
-    );
-    expect(shell).not.toBeNull();
+    expect(h1).toHaveLength(1);
+    expect(screen.getByTestId("mobile-header").contains(h1[0])).toBe(true);
+    expect(h1[0].textContent).toBe("Administrar loja");
   });
 
   it("o header da pagina nao e sticky e nao mostra icone no celular", () => {

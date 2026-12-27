@@ -267,7 +267,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
           </motion.button>
         )}
       </DialogTrigger>
-      <DialogContent
+      <DialogContent aria-describedby={undefined}
         size="md"
         className="h-[600px] flex flex-col gap-0"
         bodyClassName="p-0"

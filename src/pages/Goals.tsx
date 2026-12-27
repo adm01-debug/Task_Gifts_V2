@@ -125,7 +125,7 @@ export default function Goals() {
                   <Plus className="mr-2 h-4 w-4" /> Nova meta
                 </Button>
               </DialogTrigger>
-              <DialogContent size="md" className="bg-popover border-border rounded-2xl">
+              <DialogContent aria-describedby={undefined} size="md" className="bg-popover border-border rounded-2xl">
                 <DialogHeader className="mb-6">
                   <DialogTitle className="text-lg font-semibold">Nova meta</DialogTitle>
                 </DialogHeader>

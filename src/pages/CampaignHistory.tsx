@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { logger } from "@/services/loggingService";
 import { BackLink } from "@/components/navigation/BackLink";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface CompletedCampaignRow {
   id: string;
@@ -52,7 +53,7 @@ function rankMedal(position: number | null): string | null {
   return null;
 }
 
-export default function CampaignHistory() {
+function CampaignHistory() {
   const { user } = useAuth();
 
   const { data, isLoading, error } = useQuery({
@@ -200,3 +201,5 @@ function CampoDaLinha({ label, value, accent }: { label: string; value: string; 
     </div>
   );
 }
+
+export default comRegiaoPrincipal(CampaignHistory);

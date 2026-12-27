@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -305,6 +306,7 @@ export function CompetencyRadar({
                 <Tooltip content={renderCustomTooltip} />
               </RadarChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="Radar de competências" dados={chartData} rotulo="area" series={[{ chave: "value", nome: "Competência" }]} />
           </div>
         )}
       </motion.div>

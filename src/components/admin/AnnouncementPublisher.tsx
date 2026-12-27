@@ -191,7 +191,7 @@ export function AnnouncementPublisher() {
               Novo anúncio
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent aria-describedby={undefined}>
             <DialogHeader>
               <DialogTitle>
                 {editingId ? "Editar Anúncio" : "Novo anúncio"}

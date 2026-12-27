@@ -21,6 +21,7 @@ import { AuthBranding, AuthBackground } from "@/components/auth/AuthBranding";
 import { AuthFormContent } from "@/components/auth/AuthFormContent";
 import { GoogleOAuthButton } from "@/components/auth/GoogleOAuthButton";
 import { PasskeyLogin } from "@/components/auth/PasskeyLogin";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 type AuthView = "login" | "signup" | "2fa-verify";
 
@@ -370,4 +371,4 @@ const Auth = () => {
   );
 };
 
-export default Auth;
+export default comRegiaoPrincipal(Auth);

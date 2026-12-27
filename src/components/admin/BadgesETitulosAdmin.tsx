@@ -363,9 +363,9 @@ export function BadgesETitulosAdmin() {
             </CardHeader>
             <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-end">
               <div className="flex-1 space-y-1.5">
-                <Label>Pessoa</Label>
+                <Label htmlFor="concessao-pessoa">Pessoa</Label>
                 <Select value={concessao.userId} onValueChange={(valor) => setConcessao((atual) => ({ ...atual, userId: valor }))}>
-                  <SelectTrigger aria-label="Pessoa">
+                  <SelectTrigger id="concessao-pessoa" aria-label="Pessoa">
                     <SelectValue placeholder="Escolha a pessoa" />
                   </SelectTrigger>
                   <SelectContent>
@@ -378,9 +378,9 @@ export function BadgesETitulosAdmin() {
                 </Select>
               </div>
               <div className="flex-1 space-y-1.5">
-                <Label>Título</Label>
+                <Label htmlFor="concessao-titulo">Título</Label>
                 <Select value={concessao.titleId} onValueChange={(valor) => setConcessao((atual) => ({ ...atual, titleId: valor }))}>
-                  <SelectTrigger aria-label="Título">
+                  <SelectTrigger id="concessao-titulo" aria-label="Título">
                     <SelectValue placeholder="Escolha o título" />
                   </SelectTrigger>
                   <SelectContent>
@@ -468,9 +468,9 @@ export function BadgesETitulosAdmin() {
               <Input id="selo-cor" type="color" value={selo.color} onChange={(e) => setSelo({ ...selo, color: e.target.value })} />
             </div>
             <div className="space-y-1.5">
-              <Label>Raridade</Label>
+              <Label htmlFor="selo-raridade">Raridade</Label>
               <Select value={selo.rarity} onValueChange={(valor) => setSelo({ ...selo, rarity: valor })}>
-                <SelectTrigger aria-label="Raridade">
+                <SelectTrigger id="selo-raridade" aria-label="Raridade">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -483,8 +483,8 @@ export function BadgesETitulosAdmin() {
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label>Categoria</Label>
-              <Input value={selo.category} onChange={(e) => setSelo({ ...selo, category: e.target.value })} placeholder="Ex.: vendas" />
+              <Label htmlFor="selo-categoria">Categoria</Label>
+              <Input id="selo-categoria" value={selo.category} onChange={(e) => setSelo({ ...selo, category: e.target.value })} placeholder="Ex.: vendas" />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="selo-xp">XP de recompensa</Label>
@@ -495,9 +495,9 @@ export function BadgesETitulosAdmin() {
               <Input id="selo-moedas" type="number" min="0" value={selo.coin_reward} onChange={(e) => setSelo({ ...selo, coin_reward: e.target.value })} />
             </div>
             <div className="space-y-1.5 sm:col-span-2">
-              <Label>Tema</Label>
+              <Label htmlFor="selo-tema">Tema</Label>
               <Select value={selo.theme_id} onValueChange={(valor) => setSelo({ ...selo, theme_id: valor })}>
-                <SelectTrigger aria-label="Tema">
+                <SelectTrigger id="selo-tema" aria-label="Tema">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -573,9 +573,9 @@ export function BadgesETitulosAdmin() {
               <Input id="titulo-cor" type="color" value={titulo.color} onChange={(e) => setTitulo({ ...titulo, color: e.target.value })} />
             </div>
             <div className="space-y-1.5">
-              <Label>Como se ganha</Label>
+              <Label htmlFor="titulo-como-ganha">Como se ganha</Label>
               <Select value={titulo.unlock_type} onValueChange={(valor) => setTitulo({ ...titulo, unlock_type: valor })}>
-                <SelectTrigger aria-label="Como se ganha">
+                <SelectTrigger id="titulo-como-ganha" aria-label="Como se ganha">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -588,9 +588,9 @@ export function BadgesETitulosAdmin() {
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label>Tema</Label>
+              <Label htmlFor="titulo-tema">Tema</Label>
               <Select value={titulo.theme_id} onValueChange={(valor) => setTitulo({ ...titulo, theme_id: valor })}>
-                <SelectTrigger aria-label="Tema">
+                <SelectTrigger id="titulo-tema" aria-label="Tema">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
