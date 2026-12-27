@@ -79,4 +79,55 @@ describe("resgate da loja com saldo em tela (etapa 65)", () => {
     expect(saldo(cliente)).toBe(1200);
     expect(String(avisos.erro.mock.calls[0][0])).toMatch(/moedas foram devolvidas/i);
   });
+
+  // Etapa 8 (plano 190): "Estoque insuficiente." contem "insuficiente" e caia no
+  // aviso de saldo, mandando a pessoa conferir moedas que nao faltavam.
+  it("estoque acabado avisa item esgotado, sem falar em saldo", async () => {
+    comprar.resposta = Promise.reject(new Error("Estoque insuficiente."));
+    const { hook } = cenario();
+
+    act(() => {
+      hook.result.current.mutate({ rewardId: "r1", requestId: "k1" });
+    });
+
+    await waitFor(() => expect(avisos.erro).toHaveBeenCalled());
+    const [titulo, opcoes] = avisos.erro.mock.calls[0];
+    expect(titulo).toBe("Item esgotado — suas moedas foram devolvidas.");
+    expect(opcoes.description).toBe("O item aparece como esgotado na loja.");
+  });
+
+  it("moedas insuficientes continua avisando sobre o saldo", async () => {
+    comprar.resposta = Promise.reject(new Error("Moedas insuficientes."));
+    const { hook } = cenario();
+
+    act(() => {
+      hook.result.current.mutate({ rewardId: "r1", requestId: "k1" });
+    });
+
+    await waitFor(() => expect(avisos.erro).toHaveBeenCalled());
+    expect(String(avisos.erro.mock.calls[0][0])).toMatch(/^Saldo insuficiente/);
+  });
+
+  // Plano 200, etapa 65: o cache debitava o preco cheio mesmo com oferta ativa,
+  // e o estoque so mudava depois do refetch.
+  it("debita o preço com promoção e baixa o estoque na hora; em erro devolve os dois", async () => {
+    let recusar: (motivo: Error) => void = () => {};
+    comprar.resposta = new Promise((_, rejeitar) => {
+      recusar = rejeitar;
+    });
+    const { cliente, hook } = cenario();
+    const estoque = () => cliente.getQueryData<ShopReward[]>(shopKeys.rewards())?.[0]?.stock;
+
+    act(() => {
+      hook.result.current.mutate({ rewardId: "r1", requestId: "k1", precoUnitario: 200 });
+    });
+
+    await waitFor(() => expect(saldo(cliente)).toBe(1000));
+    expect(estoque()).toBe(4);
+
+    recusar(new Error("Falha no servidor"));
+    await waitFor(() => expect(avisos.erro).toHaveBeenCalled());
+    expect(saldo(cliente)).toBe(1200);
+    expect(estoque()).toBe(5);
+  });
 });
