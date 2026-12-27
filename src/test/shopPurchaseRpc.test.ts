@@ -119,4 +119,44 @@ describe("compra da loja", () => {
     estado.rpc = async () => ({ data: [], error: null });
     await expect(shopService.purchaseReward("u1", "r1", 1, "chave-123")).rejects.toThrow(/N.o foi poss.*registrar o resgate/);
   });
+
+  it("com o total exibido, pede ao banco que recuse cobrar acima dele", async () => {
+    estado.rpc = async () => ({
+      data: [{ purchase_id: "p1", total_coins: 40, unit_price: 40, coins_restantes: 10, promotion_id: null }],
+      error: null,
+    });
+
+    await shopService.purchaseReward("u1", "r1", 1, "chave-123", 40);
+
+    const rpcs = chamadas.filter((c) => c.nome.startsWith("rpc:"));
+    expect(rpcs).toEqual([
+      {
+        nome: "rpc:purchase_shop_reward_com_teto",
+        args: { p_reward_id: "r1", p_quantity: 1, p_request_id: "chave-123", p_total_maximo: 40 },
+      },
+    ]);
+  });
+
+  it("promoção vencida com o diálogo aberto: avisa o preço novo e não compra pelo cheio", async () => {
+    estado.rpc = async () => ({ data: null, error: { code: "22023", message: "preco mudou" } });
+
+    await expect(shopService.purchaseReward("u1", "r1", 1, "chave-123", 40))
+      .rejects.toThrow("O preço mudou desde que você abriu o resgate.");
+
+    expect(chamadas.filter((c) => c.nome.startsWith("rpc:")).map((c) => c.nome))
+      .toEqual(["rpc:purchase_shop_reward_com_teto"]);
+  });
+
+  it.each(["PGRST202", "42883"])("banco sem a função nova (%s) cai na compra de sempre", async (code) => {
+    estado.rpc = async (nome) =>
+      nome === "purchase_shop_reward_com_teto"
+        ? { data: null, error: { code, message: "função ausente" } }
+        : { data: [{ purchase_id: "p1", total_coins: 40 }], error: null };
+
+    const compra = await shopService.purchaseReward("u1", "r1", 1, "chave-123", 40);
+
+    expect(compra.purchase.id).toBe("p1");
+    expect(chamadas.find((c) => c.nome === "rpc:purchase_shop_reward")?.args)
+      .toEqual({ p_reward_id: "r1", p_quantity: 1, p_request_id: "chave-123" });
+  });
 });

@@ -252,7 +252,7 @@ export default function Shop() {
     setPurchasingRewardId(rewardId);
     const requestId = chaveDaCompraRef.current ?? chaveDoResgate(rewardId, saldoDaCompraRef.current);
     chaveDaCompraRef.current = requestId;
-    purchaseMutation.mutate({ rewardId, requestId }, {
+    purchaseMutation.mutate({ rewardId, requestId, totalExibido: selectedPrice }, {
       onSuccess: ({ purchase }) => {
         // Resgate efetivado: o proximo resgate da mesma recompensa e outra operacao.
         esquecerChaveDoResgate(rewardId, saldoDaCompraRef.current);

@@ -69,6 +69,13 @@ describe("resgate da loja", () => {
     expect(payload.requestId).toMatch(/[0-9a-f-]{36}/);
   });
 
+  it("manda o total que o diálogo mostrou, para o banco não cobrar acima dele", () => {
+    montar();
+    confirmar();
+
+    expect(mutate.mock.calls[0][0].totalExibido).toBe(50);
+  });
+
   it("recarregar a pagina e tentar de novo reusa a mesma chave", () => {
     const primeira = montar();
     confirmar();
