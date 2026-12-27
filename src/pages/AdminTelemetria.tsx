@@ -23,6 +23,7 @@ import { PageWrapper } from "@/components/PageWrapper";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { ErrorState } from "@/components/ui/error-state";
 
 export interface TelemetryRow {
   id: string;
@@ -152,7 +153,7 @@ function AdminTelemetriaContent() {
 
   const threshold = getTimeThreshold(timeFilter, customStartDate);
 
-  const { data: rows = [], isLoading, refetch, isRefetching } = useQuery<TelemetryRow[]>({
+  const { data: rows = [], isLoading, isError, refetch, isRefetching } = useQuery<TelemetryRow[]>({
     queryKey: ["query-telemetry", severityFilter, timeFilter, customStartDate?.toISOString(), customEndDate?.toISOString()],
     queryFn: async () => {
       let query = supabase
@@ -329,9 +330,18 @@ function AdminTelemetriaContent() {
             )}
 
             <span className="text-xs text-muted-foreground ml-auto">
-              {rows.length} registros · auto-refresh 30s
+              {rows.length} registros · atualiza sozinho a cada 30s
             </span>
           </div>
+
+          {isError && (
+            <ErrorState
+              compact
+              title="Não foi possível ler a telemetria"
+              description="A coleta continua rodando no banco; só a leitura falhou. Verifique a conexão."
+              onRetry={() => void refetch()}
+            />
+          )}
 
           <TelemetryTable
             rows={rows}
@@ -344,7 +354,7 @@ function AdminTelemetriaContent() {
            <ConfirmDialog
              open={limpezaAberta}
              onOpenChange={setLimpezaAberta}
-             title="Apagar a telemetria com mais de 7 dias?"
+             title="Apagar a telemetria com mais de 7 diasó"
              description="São consultas antigas registradas no banco. Elas saem do histórico de desempenho e não voltam."
              confirmText="Apagar telemetria antiga"
              variant="danger"

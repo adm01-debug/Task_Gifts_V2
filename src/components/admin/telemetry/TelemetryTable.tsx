@@ -21,17 +21,16 @@ export function TelemetryTable({ rows, isLoading, getSeverityBadge }: TelemetryT
             {Array.from({ length: 8 }).map((_, i) => (<Skeleton key={i} className="h-12 w-full" />))}
           </div>
         ) : rows.length === 0 ? (
-          <EmptyState compact icon={Gauge} title="Nenhuma consulta lenta" description="A coleta roda de 6 em 6 horas no banco. Vazio aqui significa que nenhuma query de tabela ou fun??o passou do limite no per?odo." />
-          </div>
+          <EmptyState compact icon={Gauge} title="Nenhuma consulta lenta" description="A coleta roda de 6 em 6 horas no banco. Vazio aqui quer dizer que nenhuma consulta de tabela ou função passou do limite no período — sinal bom." />
         ) : (
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Quando</TableHead>
-                  <TableHead>Opera??o</TableHead>
-                  <TableHead>Tabela ou fun??o</TableHead>
-                  <TableHead className="text-right">Dura??o</TableHead>
+                  <TableHead>Operação</TableHead>
+                  <TableHead>Tabela ou função</TableHead>
+                  <TableHead className="text-right">Duração</TableHead>
                   <TableHead className="text-right">Registros</TableHead>
                   <TableHead className="text-right">Limite</TableHead>
                   <TableHead className="text-right">Deslocamento</TableHead>

@@ -2,6 +2,7 @@ import { Gift, PackageOpen } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { RARITY_LABEL, type CardRarity } from "@/lib/tradingCards";
 import { useOpenCardPack } from "@/hooks/useTradingCards";
 import type { CardPackRow } from "@/services/tradingCardsService";
@@ -42,9 +43,13 @@ export function PackList({ packs, cardNames }: PackListProps) {
 
   if (packs.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-        Nenhum pacote por aqui. Conclua tarefas e trilhas para ganhar novos.
-      </div>
+      <EmptyState
+        compact
+        icon={PackageOpen}
+        title="Nenhum pacote por aqui"
+        description="Pacotes vêm de tarefas concluídas e trilhas finalizadas. Escolha uma missão e abra o primeiro pacote hoje."
+        action={{ label: "Ver minhas missões", to: "/missoes" }}
+      />
     );
   }
 
