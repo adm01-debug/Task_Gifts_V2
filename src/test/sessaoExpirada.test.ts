@@ -7,12 +7,18 @@ const sb = vi.hoisted(() => ({
   getSession: vi.fn(),
   refreshSession: vi.fn(),
   signOut: vi.fn(),
+  getUser: vi.fn(),
 }));
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     functions: { invoke: sb.invoke },
-    auth: { getSession: sb.getSession, refreshSession: sb.refreshSession, signOut: sb.signOut },
+    auth: {
+      getSession: sb.getSession,
+      refreshSession: sb.refreshSession,
+      signOut: sb.signOut,
+      getUser: sb.getUser,
+    },
   },
 }));
 vi.mock("@/lib/edgeAvailability", () => ({
@@ -36,6 +42,7 @@ beforeEach(() => {
   sb.getSession.mockResolvedValue({ data: { session: { access_token: "velho" } } });
   sb.refreshSession.mockResolvedValue({ error: null });
   sb.signOut.mockResolvedValue({ error: null });
+  sb.getUser.mockResolvedValue({ error: { name: "AuthApiError", status: 403 } });
 });
 
 describe("401 de edge function", () => {
@@ -57,6 +64,20 @@ describe("401 de edge function", () => {
     expect(resultado.error?.kind).toBe("unauthorized");
     expect(sb.invoke).toHaveBeenCalledTimes(2);
     expect(sb.signOut).toHaveBeenCalledWith({ scope: "local" });
+  });
+
+  it.each([
+    ["sessão viva", { error: null }],
+    ["Auth fora do ar", { error: { name: "AuthRetryableFetchError", status: 503 } }],
+  ])("401 persistente com %s não desloga (senão login vira laço)", async (_caso, resposta) => {
+    sb.invoke.mockImplementation(async () => recusa());
+    sb.getUser.mockResolvedValue(resposta);
+
+    const resultado = await invokeEdgeSafe("verify-ip");
+
+    expect(resultado.error?.kind).toBe("unauthorized");
+    expect(sb.invoke).toHaveBeenCalledTimes(2);
+    expect(sb.signOut).not.toHaveBeenCalled();
   });
 
   it("refresh recusado encerra a sessão sem reexecutar", async () => {

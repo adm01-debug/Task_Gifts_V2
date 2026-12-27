@@ -18,11 +18,12 @@ const Onde = () => {
   return <p data-testid="onde">{`${local.pathname}${local.search}`}</p>;
 };
 
-const abrirRaiz = () =>
+const abrirRaiz = (caminho = "/") =>
   render(
-    <MemoryRouter initialEntries={["/"]}>
+    <MemoryRouter initialEntries={[caminho]}>
       <Routes>
         <Route path="/" element={<ProtectedRoute><Onde /></ProtectedRoute>} />
+        <Route path="/loja" element={<ProtectedRoute><Onde /></ProtectedRoute>} />
         <Route path="*" element={<Onde />} />
       </Routes>
     </MemoryRouter>,
@@ -47,6 +48,13 @@ describe("deep link depois do login com Google", () => {
     abrirRaiz();
     expect(await screen.findByTestId("onde")).toHaveTextContent("/auth?redirect=");
     expect(lerDestinoOAuth()).toBe("/loja");
+  });
+
+  it("entrou por outro caminho: a sobra é descartada e não puxa o '/' depois", async () => {
+    guardarDestinoOAuth("/pesquisas/12");
+    abrirRaiz("/loja");
+    expect(await screen.findByText("/loja")).toBeInTheDocument();
+    expect(lerDestinoOAuth()).toBeNull();
   });
 
   it("sem destino a raiz abre normalmente", async () => {

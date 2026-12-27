@@ -12,13 +12,30 @@ export function erroDeSessao(erro: unknown): boolean {
   return e?.code === "PGRST301" || e?.status === 401 || /JWT expired/i.test(e?.message ?? "");
 }
 
-export async function encerrarSessao(): Promise<void> {
+async function encerrarSessao(): Promise<void> {
   try {
     // "local": só este aparelho. O padrão ("global") derrubaria todos.
     await supabase.auth.signOut({ scope: "local" });
     await limparCachesDoUsuario();
   } catch (err: unknown) {
     logger.apiError("signOut de sessão expirada", err, "sessaoExpirada");
+  }
+}
+
+/**
+ * 401 que sobreviveu a um refresh bem-sucedido: só sai se o Auth confirmar que a
+ * sessão morreu. Com sessão viva, quem recusa é a função (gateway ou segredo mal
+ * configurado) e sair criaria um laço login -> 401 -> logout.
+ */
+export async function encerrarSeSessaoMorta(): Promise<void> {
+  try {
+    const { error } = await supabase.auth.getUser();
+    if (!error) return;
+    if (error.name === "AuthSessionMissingError" || error.status === 401 || error.status === 403) {
+      await encerrarSessao();
+    }
+  } catch (err: unknown) {
+    logger.apiError("conferência de sessão", err, "sessaoExpirada");
   }
 }
 

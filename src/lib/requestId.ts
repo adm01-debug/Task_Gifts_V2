@@ -16,7 +16,7 @@ import {
   isEdgeSkillsDisabled,
   markEdgeUnavailable,
 } from "@/lib/edgeAvailability";
-import { encerrarSessao, renovarSessaoApos401 } from "@/lib/sessaoExpirada";
+import { encerrarSeSessaoMorta, renovarSessaoApos401 } from "@/lib/sessaoExpirada";
 import * as Sentry from "@sentry/react";
 
 /**
@@ -194,7 +194,7 @@ export async function invokeEdgeSafe<T = unknown>(
     // handler (ex.: passkey `challenge_invalido`) não é problema de sessão.
     if (lastError.kind === "unauthorized" && !lastError.payloadCode) {
       if (sessaoRenovada) {
-        await encerrarSessao();
+        await encerrarSeSessaoMorta();
         break;
       }
       if (!(await renovarSessaoApos401())) break;

@@ -98,10 +98,13 @@ export function ProtectedRoute({
 
   // O login com Google volta sempre em "/": leva ao deep link guardado antes de sair.
   const { pathname } = useLocation();
-  const destinoOAuth = !segurando && user && pathname === "/" ? lerDestinoOAuth() : null;
+  const logado = !segurando && !!user;
+  const destinoOAuth = logado && pathname === "/" ? lerDestinoOAuth() : null;
+  // Qualquer tela protegida aberta com sessão encerra a tentativa: quem voltou do
+  // Google sem concluir e entrou com senha não pode ser puxado depois pelo "/".
   useEffect(() => {
-    if (destinoOAuth) guardarDestinoOAuth(null);
-  }, [destinoOAuth]);
+    if (logado) guardarDestinoOAuth(null);
+  }, [logado, pathname]);
 
   if (segurando) {
     return (
