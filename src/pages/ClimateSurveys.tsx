@@ -53,15 +53,15 @@ export function ClimateSurveyCard({
           <div className="flex flex-wrap gap-1">
             {isAnswered ? (
               <Badge variant="secondary">Respondida</Badge>
-            ) : withinPeriod ? (
-              <Badge>Disponível</Badge>
-            ) : (
+            ) : !withinPeriod ? (
               <Badge variant="outline">Fora do período</Badge>
-            )}
+            ) : null}
             {survey.is_anonymous && <Badge variant="outline">Anônima</Badge>}
           </div>
         </div>
-        {survey.description && <CardDescription className="break-words">{survey.description}</CardDescription>}
+        {survey.description && !isAnswered && (
+          <CardDescription className="break-words">{survey.description}</CardDescription>
+        )}
         <p className="text-xs text-muted-foreground">
           {new Date(survey.starts_at).toLocaleDateString("pt-BR")} até{" "}
           {new Date(survey.ends_at).toLocaleString("pt-BR", {
@@ -71,13 +71,11 @@ export function ClimateSurveyCard({
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
-        {isAnswered && (
+        {isAnswered ? (
           <p className="text-xs text-muted-foreground">
             Sua resposta foi registrada. Obrigado por participar!
           </p>
-        )}
-
-        {isOpen ? (
+        ) : isOpen ? (
           isLoadingQuestions ? (
             <Skeleton className="h-40 w-full" />
           ) : isQuestionsError ? (

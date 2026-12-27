@@ -192,7 +192,7 @@ export default function SequenceProcedureAdminPage() {
         backFallback="/sequencia"
       >
         <SectionErrorBoundary sectionName="Procedimentos da Sequência">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start">
             <Card className="border-border/60 bg-card/70 backdrop-blur lg:col-span-1">
               <CardHeader className="flex flex-row items-center justify-between gap-2">
                 <CardTitle className="text-base">Procedimentos</CardTitle>
@@ -228,8 +228,8 @@ export default function SequenceProcedureAdminPage() {
                       >
                         <span className="font-medium">{procedure.title}</span>
                         <Badge
-                          variant={procedure.is_active ? "secondary" : "outline"}
-                          className="ml-2 text-caption"
+                          variant="outline"
+                          className="ml-2 text-xs"
                         >
                           {procedure.is_active ? "Ativo" : "Inativo"}
                         </Badge>

@@ -40,6 +40,7 @@ export const TourLauncher = memo(function TourLauncher({
   if (variant === "minimal") {
     return (
       <Button
+        data-tour-launcher
         variant="ghost"
         size="sm"
         className={cn("gap-2", className)}
@@ -62,6 +63,7 @@ export const TourLauncher = memo(function TourLauncher({
       <DropdownMenuTrigger asChild>
         {variant === "floating" ? (
           <motion.button
+            data-tour-launcher
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             whileHover={{ scale: 1.1 }}
@@ -85,7 +87,7 @@ export const TourLauncher = memo(function TourLauncher({
             )}
           </motion.button>
         ) : (
-          <Button variant="outline" size="sm" className={cn("gap-2", className)}>
+          <Button data-tour-launcher variant="outline" size="sm" className={cn("gap-2", className)}>
             <HelpCircle className="h-4 w-4" />
             Tours disponíveis
             {hasIncompleteTours && (

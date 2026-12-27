@@ -143,7 +143,14 @@ export const TourSpotlight = memo(function TourSpotlight() {
     if (!isActive) return;
     if (!gatilhoAnterior.current) gatilhoAnterior.current = document.activeElement as HTMLElement | null;
     return () => {
-      gatilhoAnterior.current?.focus?.();
+      // O TourLauncher sai do DOM enquanto o tour roda: o guardado vira o body
+      // (ou um no desconectado) e o gatilho que volta e um elemento novo.
+      const anterior = gatilhoAnterior.current;
+      const alvo =
+        anterior?.isConnected && anterior !== document.body
+          ? anterior
+          : document.querySelector<HTMLElement>("[data-tour-launcher]");
+      alvo?.focus?.();
       gatilhoAnterior.current = null;
     };
   }, [isActive]);
