@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cbac3aa51db54dddf8de29096b956d9e824fffa1",
+  "commit": "7574d049579e4e4a12a57e05062851b00eb5f3bf",
   "branch": "main",
-  "data_commit": "2026-12-27T11:33:03-03:00",
+  "data_commit": "2026-12-27T11:34:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7574d04",
+    "data": "2026-12-27",
+    "assunto": "fix(ui): erro das ligas com saida e vazio da pesquisa continua com significado (#1166)"
+   },
    {
     "sha": "cbac3aa",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "786f5f2",
     "data": "2026-12-26",
     "assunto": "fix(executivo): relatório mensal cabe em 375 px (#1143)"
-   },
-   {
-    "sha": "0e5b8b5",
-    "data": "2026-12-26",
-    "assunto": "fix(burn-rate): selo, texto e ações do disparo deixam de se desalinhar no celular (#1142)"
    }
   ],
-  "arquivos_mudados_7d": 635,
+  "arquivos_mudados_7d": 636,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "src/components/security",
@@ -198,11 +198,11 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 19
+    "arquivo": "src/pages/Leagues.tsx",
+    "mudancas": 20
    },
    {
-    "arquivo": "src/pages/Leagues.tsx",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 19
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2551,
   "arquivos_codigo": 1956,
-  "linhas_codigo": 336075,
+  "linhas_codigo": 336088,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 91147
+   "linhas": 91164
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29508
+   "linhas": 29504
   },
   "src/services": {
    "arquivos": 118,

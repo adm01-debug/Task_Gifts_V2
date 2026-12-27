@@ -5812,6 +5812,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/error-state.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useLeagues.ts",

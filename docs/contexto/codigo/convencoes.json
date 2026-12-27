@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ui): erro das ligas com saida e vazio da pesquisa continua com significado (#1166)",
    "fix(design): brilhos inválidos, glow fora das telas de trabalho e classes mortas (#1164)",
    "perf(telemetria): carrega o jsPDF so quando o admin exporta (#1165)",
    "test(loja): saldo do cenario cobre a compra a preco cheio (#1163)",
-   "fix(ui): erros com saída, confirmação na limpeza e botões com estado de carregando (#1162)",
-   "feat(opinioes): liga as etiquetas de manifestação e dá saída ao erro das ligas (#1161)"
+   "fix(ui): erros com saída, confirmação na limpeza e botões com estado de carregando (#1162)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

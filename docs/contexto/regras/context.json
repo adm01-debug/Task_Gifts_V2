@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cbac3aa51db54dddf8de29096b956d9e824fffa1",
+  "sha": "7574d049579e4e4a12a57e05062851b00eb5f3bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-27 14:40 UTC",
+  "generated_at": "2026-12-27 14:48 UTC",
   "files_total": 2566,
   "code_files": 2406,
-  "code_lines": 398293
+  "code_lines": 398306
  },
  "version": "1.3.2",
- "facts_hash": "c58091546be1f551",
+ "facts_hash": "8ce9fcb1867b9cb2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62334,7 +62334,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 91147,
+   "lines": 91164,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62949,7 +62949,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29508,
+   "lines": 29504,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -171708,7 +171708,7 @@
   },
   "src/components/engagement/ContinuousSurveyWidget.tsx": {
    "path": "src/components/engagement/ContinuousSurveyWidget.tsx",
-   "lines": 179,
+   "lines": 196,
    "exports": [
     "function ContinuousSurveyWidget"
    ]
@@ -186928,7 +186928,7 @@
   },
   "src/pages/Leagues.tsx": {
    "path": "src/pages/Leagues.tsx",
-   "lines": 299,
+   "lines": 295,
    "percents": [
     "transition={{ delay: 0.4 + i * 0.1 }}"
    ]
@@ -218769,10 +218769,20 @@
   }
  },
  "git": {
-  "sha": "cbac3aa51db54dddf8de29096b956d9e824fffa1",
+  "sha": "7574d049579e4e4a12a57e05062851b00eb5f3bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "7574d04",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ui): erro das ligas com saida e vazio da pesquisa continua com significado (#1166)",
+    "files": [
+     "src/components/engagement/ContinuousSurveyWidget.tsx",
+     "src/pages/Leagues.tsx"
+    ]
+   },
    {
     "sha": "cbac3aa",
     "date": "2026-12-27",
@@ -219122,16 +219132,6 @@
      "src/pages/DepartmentWarPage.tsx",
      "src/test/seletorDeRodada.test.ts"
     ]
-   },
-   {
-    "sha": "bb08407",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(apostas): filtro de mercados volta a rolar em vez de empilhar no celular (#1135)",
-    "files": [
-     "src/pages/PredictionAdminPage.tsx",
-     "src/test/barrasDeAbasRolam.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -219141,7 +219141,7 @@
    ],
    [
     "src/pages/Leagues.tsx",
-    3
+    4
    ],
    [
     "src/components/LeagueCard.tsx",
@@ -219170,6 +219170,10 @@
    [
     "src/test/relatorioExecutivoCelular.test.ts",
     2
+   ],
+   [
+    "src/components/engagement/ContinuousSurveyWidget.tsx",
+    1
    ],
    [
     "src/components/DepartmentMissions.tsx",
@@ -219209,10 +219213,6 @@
    ],
    [
     "src/test/external-db-bridge.test.ts",
-    1
-   ],
-   [
-    "src/test/telemetriaPdfSobDemanda.test.ts",
     1
    ]
   ]
