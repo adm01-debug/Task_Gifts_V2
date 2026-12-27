@@ -3,6 +3,7 @@
  import { useState } from "react";
  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
  import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
  import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useLeagues } from "@/hooks/useLeagues";
 
@@ -28,7 +29,7 @@ const CLASSES_DOS_PERKS = [
 ] as const;
  
  export default function Leagues() {
-    const { leagues, myLeague, leaderboard, history, isLoading, error } = useLeagues();
+    const { leagues, myLeague, leaderboard, history, isLoading, error, refetch } = useLeagues();
    const [analiseAberta, setAnaliseAberta] = useState(false);
  
    return (
@@ -66,6 +67,9 @@ const CLASSES_DOS_PERKS = [
                  <p className="mt-2 text-sm text-muted-foreground">
                    {getErrorMessage(error)}
                  </p>
+                 <Button variant="outline" className="mt-4" onClick={refetch}>
+                   Tentar novamente
+                 </Button>
                </div>
              ) : (
                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
