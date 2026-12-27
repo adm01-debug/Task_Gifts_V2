@@ -12,7 +12,7 @@ const src = (arquivo: string) => readFileSync(path.resolve(process.cwd(), "src",
 
 const TELAS = [
   "ActionPlans", "Attendance", "Checkins", "ClimateDiagnostics", "ClimateSurveyAdmin",
-  "ClimateSurveys", "ContinuousEngagement", "Nr1Risks", "OpinionChannel", "PersonalStats", "Profile",
+  "ClimateSurveys", "ContinuousEngagement", "Nr1Risks", "OpinionChannel", "Profile",
 ];
 
 describe("etapa 126 - titulo da pagina no computador", () => {
@@ -21,6 +21,12 @@ describe("etapa 126 - titulo da pagina no computador", () => {
     expect(texto).toMatch(/hideHeader=\{isMobile\}/);
     expect(texto, "hideHeader incondicional deixa a tela sem h1 no computador").not.toMatch(/hideHeader\s*>/);
     expect(texto).toContain("const isMobile = useIsMobile();");
+  });
+
+  // PersonalStats nao usa MobilePageLayout: escondendo o cabecalho no celular ela
+  // ficava sem titulo nem h1 (PLANO-190 etapa 107).
+  it("PersonalStats nao esconde o cabecalho em tela nenhuma", () => {
+    expect(src("PersonalStats.tsx")).not.toContain("hideHeader");
   });
 
   it("PersonalStats nao repete o titulo dentro do conteudo", () => {

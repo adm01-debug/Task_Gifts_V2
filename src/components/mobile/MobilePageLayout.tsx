@@ -189,7 +189,8 @@ export const MobilePageLayout = memo(function MobilePageLayout({
 
       {/* Main Content with swipe transform and PullToRefresh */}
       <PullToRefresh onRefresh={handleRefresh}>
-        <motion.main 
+        {/* div, nao main: este layout vive dentro do <main> do PageShell. */}
+        <motion.div 
           // pt-16 (h-16 do header fixo): antes o conteudo da primeira tela
           // ficava por baixo do cabecalho no mobile.
           className={cn("relative pt-16", className)}
@@ -199,7 +200,7 @@ export const MobilePageLayout = memo(function MobilePageLayout({
           }}
         >
           {children}
-        </motion.main>
+        </motion.div>
       </PullToRefresh>
 
       {/* Barra inferior e FAB vêm de MobileGlobalComponents (src/App.tsx:201),
