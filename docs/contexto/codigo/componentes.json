@@ -3264,11 +3264,14 @@
     "OpinionTreatmentDialogProps"
    ],
    "export_default": null,
-   "linhas": 221,
+   "linhas": 336,
    "dominio": "components/engagement",
    "hooks_locais": [
+    "useAddOpinionTag",
     "useGenerateOpinionActionPlan",
     "useOpinionResponses",
+    "useOpinionTags",
+    "useRemoveOpinionTag",
     "useRespondToOpinion",
     "useSetOpinionStatus"
    ],
@@ -6780,7 +6783,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 329,
+   "usado_por": 330,
    "orfao": false
   },
   {
@@ -7093,7 +7096,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 110,
+   "usado_por": 111,
    "orfao": false
   },
   {
@@ -8891,7 +8894,7 @@
     "Leagues"
    ],
    "export_default": "Leagues",
-   "linhas": 295,
+   "linhas": 299,
    "dominio": "pages",
    "hooks_locais": [
     "useLeagues"

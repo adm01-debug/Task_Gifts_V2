@@ -7733,12 +7733,15 @@
    "exports": [
     "OpinionResponseEntry",
     "OpinionScope",
+    "OpinionTagEntry",
+    "normalizarEtiqueta",
     "opinionsService"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 240,
    "tabelas": [
     "opinion_responses",
+    "opinion_tags",
     "opinions"
    ],
    "rpcs": [
@@ -7758,7 +7761,7 @@
    "usado_por_modulos": [
     "hooks"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

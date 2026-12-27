@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cb5e429728` · branch `main` · 2026-12-26 23:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7eb77b34a2` · branch `main` · 2026-12-27 12:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2154,6 +2154,7 @@ _nenhum item encontrado_
 | `climate-end` | type=date | `src/components/climate/ClimateSurveyForm.tsx` |
 | `opinion-subject` | max | `src/components/engagement/opinions/OpinionComposer.tsx` |
 | `opinion-content` | max | `src/components/engagement/opinions/OpinionComposer.tsx` |
+| `opinion-tag` | max | `src/components/engagement/opinions/OpinionTreatmentDialog.tsx` |
 | `opinion-response` | max | `src/components/engagement/opinions/OpinionTreatmentDialog.tsx` |
 | `due-date` | type=date | `src/components/feedback/FeedbackRequestForm.tsx` |
 | `goal-card-2` | type=number | `src/components/goals/GoalCard.tsx` |
@@ -4226,7 +4227,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6653 testes em 719 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6666 testes em 721 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4402,6 +4403,7 @@ _nenhum item encontrado_
 | `src/test/announcementsService.test.ts` | 11 | announcementsService · marca como lida a que o usuário já leu e junta as reações por aviso · sem sessão não consulta leituras e retorna tudo como não lido · propaga a falha ao listar avisos … |
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
+| `src/test/etiquetasDeOpiniao.test.ts` | 11 | normalização de etiqueta · tira acento, baixa a caixa e troca pontuação por espaço · só espaço ou só símbolo vira vazio · limita a 40 caracteres … |
 | `src/test/experimentoAB24.test.tsx` | 11 | sorteio do experimento (A24) · o mesmo sujeito cai sempre na mesma variante · chaves diferentes sorteiam de forma independente · divide a base perto de meio a meio … |
 | `src/test/ipWhitelistService.test.ts` | 11 | ipWhitelistService · lista vazia quando nenhum IP foi liberado · registra quem liberou o IP · erro ao liberar propaga … |
 | `src/test/mensagensColaboradoresZapp.test.tsx` | 11 | MensagensColaboradores — envio pelo Zapp Web V2 · envia ao colaborador escolhido e limpa o texto · avisa que o colaborador sem telefone nao recebe · diz para qual grupo vai o aviso do colaborador sem telefone … |
@@ -4529,8 +4531,7 @@ _nenhum item encontrado_
 | `src/test/alertasGestor108.test.ts` | 6 | Alertas do painel do gestor sem rolagem interna fixa (E108) · não há mais área de rolagem com 280 px fixos · cada listagem cresce com o conteúdo até 480 px · os dois cartões alinham no topo, então o menor não estica … |
 | `src/test/alturaBotoes83.test.ts` | 6 | E083: altura do botao por tipo de ponteiro · desktop: padrao 40 px e sm 32 px · icones: 40 px no padrao e 32 px nos pequenos · toque: todo tamanho sobe para 44 px … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
-| `src/test/auditoriaLinhas109.test.ts` | 6 | Tabela de auditoria cabe na primeira tela (E109) · a data não quebra em duas linhas · nome longo é cortado em 180 px e mantém o nome inteiro no title · as linhas ficam compactas e a área útil cresceu … |
-| … +419 linhas — lista completa em `context.json` | | |
+| … +421 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4635,6 +4636,7 @@ _nenhum item encontrado_
 | Passou do prazo e ainda está `active`: falta encerrar e pagar o prêmio. | `src/components/duels/DuelCard.tsx` |
 | * Exibido quando o recorte não atinge o mínimo de respondentes. */ | `src/components/engagement/diagnostics/AnonymityGuardNotice.tsx` |
 | * Grau máximo teórico da matriz (probabilidade 10 x severidade 3). */ | `src/components/engagement/nr1/Nr1RiskMatrix.tsx` |
+| tinha permissão de escrita para quem trata, mas nenhuma tela gravava. | `src/components/engagement/opinions/OpinionTreatmentDialog.tsx` |
 | `ui/stat-card`; a regra de "bateu a meta" continua aqui, porque e' de | `src/components/executive/ExecutiveMetricCard.tsx` |
 | negocio, nao de desenho. Quando a metrica e' inversa (quanto menor melhor), | `src/components/executive/ExecutiveMetricCard.tsx` |
 | e' a regra documentada na coluna `is_default`. Depois disso a pagina nao e' | `src/components/filters/SavedFiltersBar.tsx` |
@@ -4896,5 +4898,4 @@ _nenhum item encontrado_
 | `wins` conta apenas vitórias efetivas (byes não pagam), evitando inflação | `src/lib/tournamentBracket.ts` |
 | * Nunca lanca: telemetria com erro nao pode quebrar a navegacao. | `src/lib/trackEventos.ts` |
 | * Limite de memoria para o caso de o destino falhar ou nao existir. */ | `src/lib/trackEventos.ts` |
-| navegador. O .env.example traz "true" apenas como documentacao da flag; os | `src/lib/trackEventos.ts` |
-| … +349 linhas — lista completa em `context.json` | |
+| … +350 linhas — lista completa em `context.json` | |

@@ -28,7 +28,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 18
+   "coberto_por_testes": 19
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -2864,12 +2864,13 @@
    "hooks_exportados": [
     "useLeagues"
    ],
-   "linhas": 159,
+   "linhas": 170,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useCallback",
     "useEffect",
     "useMemo",
     "useMutation",
@@ -3480,15 +3481,18 @@
   {
    "arquivo": "src/hooks/useOpinions.ts",
    "hooks_exportados": [
+    "useAddOpinionTag",
     "useCreateOpinion",
     "useGenerateOpinionActionPlan",
     "useOpinionFeed",
     "useOpinionResponses",
+    "useOpinionTags",
+    "useRemoveOpinionTag",
     "useRespondToOpinion",
     "useSetOpinionStatus",
     "useToggleOpinionSupport"
    ],
-   "linhas": 99,
+   "linhas": 134,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cb5e4297283eada9539a35692429afdf6914d9c2",
+  "commit": "7eb77b34a2d4a60f21c7d0c0dc003e351abcbb54",
   "branch": "main",
-  "data_commit": "2026-12-26T20:06:42-03:00",
+  "data_commit": "2026-12-27T09:39:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7eb77b3",
+    "data": "2026-12-27",
+    "assunto": "feat(opinioes): liga as etiquetas de manifestação e dá saída ao erro das ligas (#1161)"
+   },
    {
     "sha": "cb5e429",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "a052cad",
     "data": "2026-12-26",
     "assunto": "fix(rodadas): tabuleiro, guerra e chefe usam o mesmo seletor de rodada (#1136)"
-   },
-   {
-    "sha": "bb08407",
-    "data": "2026-12-26",
-    "assunto": "fix(apostas): filtro de mercados volta a rolar em vez de empilhar no celular (#1135)"
    }
   ],
-  "arquivos_mudados_7d": 623,
+  "arquivos_mudados_7d": 629,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "src/components/security",
@@ -202,12 +202,12 @@
     "mudancas": 20
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+    "arquivo": "src/pages/Leagues.tsx",
     "mudancas": 19
    },
    {
-    "arquivo": "src/pages/Leagues.tsx",
-    "mudancas": 18
+    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2546,
-  "arquivos_codigo": 1951,
-  "linhas_codigo": 335426,
+  "arquivos_total": 2548,
+  "arquivos_codigo": 1953,
+  "linhas_codigo": 335851,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 403,
   "cron_jobs": 46,
-  "testes": 736,
+  "testes": 738,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 91035
+   "linhas": 91150
   },
   "src/constants": {
    "arquivos": 1,
@@ -404,7 +404,7 @@
   },
   "src/hooks": {
    "arquivos": 164,
-   "linhas": 18495
+   "linhas": 18541
   },
   "src/i18n": {
    "arquivos": 2,
@@ -424,19 +424,19 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29462
+   "linhas": 29466
   },
   "src/services": {
    "arquivos": 118,
-   "linhas": 25752
+   "linhas": 25832
   },
   "src/stories": {
    "arquivos": 28,
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 705,
-   "linhas": 81339
+   "arquivos": 707,
+   "linhas": 81519
   },
   "src/types": {
    "arquivos": 2,
@@ -574,7 +574,7 @@
   }
  ],
  "qualidade": {
-  "any": 1501,
+  "any": 1507,
   "console_log": 89,
   "ts_ignore": 0,
   "eslint_disable": 0,
