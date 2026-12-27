@@ -107,8 +107,12 @@ const QuickLink = ({ icon: Icon, title, description, href, badge, color }: Quick
   const navigate = useNavigate();
   return (
     <motion.div whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}>
-      <Card className="h-full cursor-pointer border-border/50 transition-colors duration-200 hover:border-primary/40 group" onClick={() => navigate(href)}>
-        <CardContent className="p-4">
+      <Card className="h-full border-border/50 transition-colors duration-200 hover:border-primary/40 group">
+        <button
+          type="button"
+          onClick={() => navigate(href)}
+          className="w-full rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
           <div className="flex items-center gap-4">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: `${color}15` }}>
               <Icon className="h-4 w-4" style={{ color }} />
@@ -122,7 +126,7 @@ const QuickLink = ({ icon: Icon, title, description, href, badge, color }: Quick
             </div>
             <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
           </div>
-        </CardContent>
+        </button>
       </Card>
     </motion.div>
   );
