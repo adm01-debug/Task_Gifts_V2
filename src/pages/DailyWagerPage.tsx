@@ -23,6 +23,7 @@ import {
 } from "@/lib/dailyWager";
 import { cn } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const DIFFICULTY_LABEL: Record<string, string> = {
   easy: "Fácil",
@@ -304,9 +305,11 @@ export default function DailyWagerPage() {
               </CardHeader>
               <CardContent className="space-y-3">
                 {!history?.length ? (
-                  <p className="text-sm text-muted-foreground">
-                    Nenhuma aposta registrada ainda.
-                  </p>
+                  <EmptyState
+                    compact
+                    title="Nenhuma aposta registrada ainda"
+                    description="Responda a pergunta do dia para começar seu histórico."
+                  />
                 ) : (
                   history.map((row) => (
                     <div

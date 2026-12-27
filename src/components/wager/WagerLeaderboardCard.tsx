@@ -14,6 +14,7 @@ import {
   type WagerLeaderboardWindow,
 } from "@/lib/wagerLeaderboard";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const WINDOWS: WagerLeaderboardWindow[] = [7, 30, 90];
 
@@ -72,9 +73,11 @@ export function WagerLeaderboardCard({ className, limit = 20 }: WagerLeaderboard
         {isLoading ? (
           [0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-12 w-full" />)
         ) : rows.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            Nenhuma aposta registrada nos últimos {windowLabel(days)}.
-          </p>
+          <EmptyState
+            compact
+            title={`Nenhuma aposta registrada nos últimos ${windowLabel(days)}`}
+            description="Aumente o período ou aguarde novas apostas."
+          />
         ) : (
           rows.map((row, index) => (
             <motion.div

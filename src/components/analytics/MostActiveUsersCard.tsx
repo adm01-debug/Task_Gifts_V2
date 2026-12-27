@@ -3,6 +3,7 @@ import { Users } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface ActiveUser {
   userId: string;
@@ -33,9 +34,11 @@ export function MostActiveUsersCard({ users }: MostActiveUsersCardProps) {
         </CardHeader>
         <CardContent className="space-y-3">
           {users.length === 0 ? (
-            <p className="text-center text-muted-foreground py-8">
-              Nenhuma atividade registrada
-            </p>
+            <EmptyState
+              compact
+              title="Nenhuma atividade registrada"
+              description="O ranking aparece assim que os colaboradores começarem a usar o app."
+            />
           ) : (
             users.map((user, index) => (
               <motion.div

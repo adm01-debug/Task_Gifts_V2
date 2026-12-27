@@ -37,6 +37,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 import { CHART_COLORS } from "@/hooks/useChartColors";
+import { EmptyState } from "@/components/ui/empty-state";
 export function ENPSTrendChart() {
   const [selectedDepartment, setSelectedDepartment] = useState<string>("");
   const [dataPoints, setDataPoints] = useState<string>("12");
@@ -258,9 +259,11 @@ export function ENPSTrendChart() {
               Carregando dados...
             </div>
           ) : chartData.length === 0 ? (
-            <div className="h-[350px] flex items-center justify-center text-muted-foreground">
-              Nenhum dado disponível
-            </div>
+            <EmptyState
+              compact className="h-[350px]"
+              title="Nenhum dado disponível"
+              description="O gráfico aparece depois que uma pesquisa eNPS receber respostas."
+            />
           ) : (
             <div className="h-[350px]">
               <GraficoAcessivel titulo="Evolução do eNPS" dados={chartData} rotulo="date" series={[{ chave: "enps", nome: "eNPS" }]}>
@@ -314,9 +317,11 @@ export function ENPSTrendChart() {
         </CardHeader>
         <CardContent>
           {chartData.length === 0 ? (
-            <div className="h-[300px] flex items-center justify-center text-muted-foreground">
-              Nenhum dado disponível
-            </div>
+            <EmptyState
+              compact className="h-[300px]"
+              title="Nenhum dado disponível"
+              description="O comparativo aparece depois que uma pesquisa eNPS receber respostas."
+            />
           ) : (
             <div className="h-[300px]">
               <GraficoAcessivel titulo="Comparativo de métricas" dados={chartData} rotulo="date" series={[{ chave: "enps", nome: "eNPS" }, { chave: "mood", nome: "Humor (%)" }, { chave: "participation", nome: "Participação (%)" }, { chave: "punctuality", nome: "Pontualidade (%)" }, { chave: "training", nome: "Treinamentos (%)" }]}>

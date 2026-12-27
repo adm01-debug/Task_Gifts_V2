@@ -20,6 +20,7 @@ import {
   type ReconciliationStatus,
 } from "@/lib/luckyWheelPayout";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const PERIODS = [
   { value: "7", label: "Últimos 7 dias" },
@@ -237,9 +238,11 @@ export function LuckyWheelPayoutPanel() {
             </span>
           </div>
           {report.prizes.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-border/60 p-6 text-center text-sm text-muted-foreground">
-              Nenhum giro registrado no período.
-            </p>
+            <EmptyState
+              compact
+              title="Nenhum giro registrado no período"
+              description="Escolha um período maior para ver os giros."
+            />
           ) : (
             <div className="space-y-2">
               {report.prizes.map((row) => (

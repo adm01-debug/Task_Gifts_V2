@@ -32,6 +32,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Globe, Plus, Trash2, RefreshCw, ShieldAlert, ShieldCheck } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { EmptyState } from "@/components/ui/empty-state";
 
 /**
  * Configuração do geobloqueio. A regra vive no banco (`geo_settings` +
@@ -252,11 +253,13 @@ export function GeoBlockingManager() {
         {countriesError ? (
           <p className="text-sm text-destructive">Não foi possível carregar os países.</p>
         ) : countries.length === 0 ? (
-          <div className="text-center py-8 text-muted-foreground">
-            <Globe className="h-12 w-12 mx-auto mb-4 opacity-50" />
-            <p>Nenhum país na lista</p>
-            <p className="text-sm">Com o bloqueio ligado, nenhum visitante identificado entraria.</p>
-          </div>
+          <EmptyState
+            compact
+            icon={Globe}
+            title="Nenhum país na lista"
+            description="Com o bloqueio ligado, nenhum visitante identificado entraria. Libere os países com acesso."
+            action={{ label: "Liberar país", onClick: () => setIsAddDialogOpen(true) }}
+          />
         ) : (
           <Table>
             <TableHeader>
@@ -325,7 +328,11 @@ export function GeoBlockingManager() {
         {logsError ? (
           <p className="text-sm text-destructive">Não foi possível carregar o histórico.</p>
         ) : accessLogs.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Nenhum acesso geográfico registrado ainda.</p>
+          <EmptyState
+            compact
+            title="Nenhum acesso geográfico registrado ainda"
+            description="As recusas aparecem aqui. Para ver também os acessos liberados, ligue o registro de todos os acessos."
+          />
         ) : (
           <Table>
             <TableHeader>

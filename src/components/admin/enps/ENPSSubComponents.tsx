@@ -47,6 +47,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "bg-gray-100 text-gray-700",
@@ -301,9 +302,11 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
         <div className="flex flex-col sm:flex-row sm:items-center gap-6">
           <div className="relative w-full sm:flex-1 min-w-0 min-h-[240px] aspect-square max-h-[280px]">
             {pieData.length === 0 ? (
-              <p className="flex h-full items-center justify-center text-sm text-muted-foreground">
-                Sem respostas para distribuir
-              </p>
+              <EmptyState
+                compact className="h-full min-h-0 py-0"
+                title="Sem respostas para distribuir"
+                description="A distribuição aparece quando a pesquisa receber respostas."
+              />
             ) : (
               <>
               <GraficoAcessivel titulo="Distribuição de respostas" dados={pieData} rotulo="name" series={[{ chave: "value", nome: "Respostas" }]}>

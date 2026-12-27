@@ -29,6 +29,7 @@ import {
 } from "@/lib/bingoEngine";
 import { cn } from "@/lib/utils";
 import { Spinner } from "@/components/ui/spinner";
+import { EmptyState } from "@/components/ui/empty-state";
 
 function formatWindow(startsAt?: string, endsAt?: string): string {
   if (!startsAt || !endsAt) return "";
@@ -162,16 +163,11 @@ export default function BingoPage() {
             </CardContent>
           </Card>
         ) : !card?.success ? (
-          <Card>
-            <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
-              <Grid3X3 className="h-10 w-10 text-muted-foreground" />
-              <p className="text-muted-foreground">
-                {card?.reason === "insufficient_tasks"
-                  ? "A rodada atual ainda não tem desafios suficientes configurados."
-                  : "Nenhuma rodada de bingo ativa no momento."}
-              </p>
-            </CardContent>
-          </Card>
+          <EmptyState
+            icon={Grid3X3}
+            title={card?.reason === "insufficient_tasks" ? "Rodada ainda sem desafios suficientes" : "Nenhuma rodada de bingo ativa no momento"}
+            description="Volte em breve: a cartela aparece aqui quando a rodada estiver pronta."
+          />
         ) : (
           <div className="space-y-6">
             <Card className="border-primary/20">

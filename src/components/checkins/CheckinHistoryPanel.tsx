@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { moodEmojis } from "@/components/checkins/CheckinCard";
 import { useCheckinHistory } from "@/hooks/useCheckins";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const nomesDeHumor = ["Muito mal", "Mal", "Neutro", "Bem", "Muito bem"];
 
@@ -42,7 +43,11 @@ export function CheckinHistoryPanel({ employeeId, excludeId, limit = 5 }: Checki
           <SkeletonList items={2} />
         </div>
       ) : anteriores.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Nenhum check-in concluído com este colaborador ainda.</p>
+        <EmptyState
+          compact className="min-h-0 py-3"
+          title="Nenhum check-in concluído com este colaborador ainda"
+          description="Ao concluir um 1:1, ele entra neste histórico."
+        />
       ) : (
         <ul className="space-y-2">
           {anteriores.map((c) => (

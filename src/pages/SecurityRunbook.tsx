@@ -17,6 +17,7 @@ import {
   Dices, Coins, Users,
 } from "lucide-react";
 import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface RunbookStep {
   action: string;
@@ -558,11 +559,12 @@ function SecurityRunbook() {
             );
           })}
           {filtered.length === 0 && (
-            <Card>
-              <CardContent className="py-8 text-center text-muted-foreground">
-                Nenhum runbook corresponde à busca.
-              </CardContent>
-            </Card>
+            <EmptyState
+              variant="no-results"
+              title="Nenhum runbook corresponde à busca"
+              description="Limpe a busca para ver todos os runbooks."
+              action={{ label: "Limpar busca", onClick: () => { setQuery(""); setFamily("all"); } }}
+            />
           )}
         </div>
       </PageContainer>

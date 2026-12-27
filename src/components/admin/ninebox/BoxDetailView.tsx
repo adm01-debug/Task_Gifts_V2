@@ -13,6 +13,7 @@ import { EditEvaluationDialog } from "./EditEvaluationDialog";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface Evaluation {
   id: string;
@@ -55,7 +56,11 @@ export function BoxDetailView({ box, evaluations, profiles }: BoxDetailViewProps
 
       <div className="mt-4 space-y-4">
         {evaluations.length === 0 ? (
-          <p className="text-center text-muted-foreground py-8">Nenhum colaborador nesta posição</p>
+          <EmptyState
+            compact
+            title="Nenhum colaborador nesta posição"
+            description="Novas avaliações Nine Box posicionam os colaboradores aqui."
+          />
         ) : (
           evaluations.map((evaluation) => {
             const profile = profiles.find((p) => p.id === evaluation.user_id);

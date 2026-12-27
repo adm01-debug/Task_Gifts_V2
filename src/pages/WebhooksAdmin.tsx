@@ -21,6 +21,7 @@ import { EditWebhookDialog } from "@/components/webhooks/EditWebhookDialog";
 import { BulkRotateDialog } from "@/components/webhooks/BulkRotateDialog";
 import { PageContainer } from "@/components/navigation/PageContainer";
 import { getErrorMessage } from "@/lib/errorMessages";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface WebhookStat {
   subscription_id: string;
@@ -311,7 +312,11 @@ function WebhooksAdmin() {
           ) : error ? (
             <p className="text-sm text-destructive">Não foi possível carregar as métricas: {(error as Error).message}</p>
           ) : !filteredData || filteredData.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-8 text-center">Nenhuma entrega registrada nas últimas 24h.</p>
+            <EmptyState
+              compact
+              title="Nenhuma entrega registrada nas últimas 24h"
+              description="As entregas aparecem aqui quando um evento assinado for disparado."
+            />
           ) : (
             <div className="overflow-x-auto">
               <Table>

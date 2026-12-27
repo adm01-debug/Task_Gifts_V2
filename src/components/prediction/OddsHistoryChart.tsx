@@ -20,6 +20,7 @@ import {
   type OddsStake,
 } from "@/lib/predictionOddsHistory";
 import type { PredictionMarketRow } from "@/services/predictionMarketService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface OddsHistoryChartProps {
   market: PredictionMarketRow;
@@ -87,9 +88,11 @@ export function OddsHistoryChart({ market }: OddsHistoryChartProps) {
 
   if (history.points.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-border/60 p-8 text-center text-sm text-muted-foreground">
-        Ainda não há aportes suficientes para desenhar a evolução das cotações.
-      </div>
+      <EmptyState
+        compact
+        title="Ainda não há aportes suficientes"
+        description="A evolução das cotações aparece conforme os palpites chegarem."
+      />
     );
   }
 

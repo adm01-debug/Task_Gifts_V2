@@ -22,6 +22,7 @@ import {
   type NpsHistoryPoint,
   type NpsTrend,
 } from "@/lib/npsHistory";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface NpsHistoryChartProps {
   rows: NpsHistoryPoint[] | undefined;
@@ -71,9 +72,11 @@ export function NpsHistoryChart({
   if (series.length === 0) {
     return (
       <Card className={className}>
-        <CardContent className="py-10 text-center text-sm text-muted-foreground">
-          Ainda não há períodos com respondentes suficientes para montar a série histórica.
-        </CardContent>
+        <EmptyState
+          compact
+          title="Ainda não há períodos com respondentes suficientes"
+          description="A série histórica aparece quando mais pessoas responderem às pesquisas."
+        />
       </Card>
     );
   }

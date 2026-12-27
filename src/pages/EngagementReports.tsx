@@ -227,7 +227,11 @@ export default function EngagementReports() {
             <ChartCard title="Missões mais populares" subtitle="Ranking por conclusões" delay={0.3} loading={loadingTop}>
               <div className="space-y-3">
                 {(topQuests || []).length === 0 ? (
-                  <p className="text-sm text-muted-foreground text-center py-8">Nenhuma missão completada ainda.</p>
+                  <EmptyState
+                    compact
+                    title="Nenhuma missão completada ainda"
+                    description="O ranking aparece após as primeiras conclusões."
+                  />
                 ) : topQuests?.map((quest, index) => (
                   <motion.div key={quest.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 + index * 0.05 }} className="flex items-center gap-4 p-3 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
                     <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm">{index + 1}</div>
@@ -272,7 +276,11 @@ export default function EngagementReports() {
               <ChartCard title="Distribuição por dificuldade" delay={0.2} loading={loadingDiff}>
                 <div className="h-80">
                   {(difficultyDistribution || []).every(d => d.value === 0) ? (
-                    <div className="flex items-center justify-center h-full text-muted-foreground">Nenhuma missão ativa.</div>
+                    <EmptyState
+                      compact className="h-full"
+                      title="Nenhuma missão ativa"
+                      description="Ative missões para ver a distribuição por dificuldade."
+                    />
                   ) : (
                     <>
                     <GraficoAcessivel titulo="Distribuição por dificuldade" dados={difficultyDistribution} rotulo="name" series={[{ chave: "value", nome: "Missões" }]}>

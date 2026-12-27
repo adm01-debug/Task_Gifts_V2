@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { GestureHandler } from "@/components/mobile/GestureHandler";
 import { usePublishedTrails, useUserEnrollments, useTrailPrerequisites } from "@/hooks/useTrails";
 import type { LearningTrail, TrailEnrollment, TrailPrerequisite } from "@/services/trailsService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface TreeNode {
   trail: LearningTrail;
@@ -255,10 +256,11 @@ function TreeVisualization({
 }) {
   if (roots.length === 0) {
     return (
-      <div className="text-center py-6 text-muted-foreground">
-        <GitBranch className="h-12 w-12 mx-auto mb-4 opacity-50" />
-        <p>Nenhuma dependência configurada ainda</p>
-      </div>
+      <EmptyState
+        compact icon={GitBranch}
+        title="Nenhuma dependência configurada ainda"
+        description="A árvore aparece quando houver trilhas publicadas."
+      />
     );
   }
 

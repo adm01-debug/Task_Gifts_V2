@@ -555,7 +555,11 @@ export default function Mentoria() {
                     Recebidas
                   </h3>
                   {incoming.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">Nenhuma solicitação pendente para você.</p>
+                    <EmptyState
+                      compact className="min-h-0 py-3"
+                      title="Nenhuma solicitação pendente para você"
+                      description="Novos pedidos de mentoria aparecem aqui."
+                    />
                   ) : (
                     incoming.map((request) => <RequestRow key={request.id} request={request} />)
                   )}
@@ -566,7 +570,11 @@ export default function Mentoria() {
                     Enviadas
                   </h3>
                   {sentRequests.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">Você ainda não enviou solicitações.</p>
+                    <EmptyState
+                      compact className="min-h-0 py-3"
+                      title="Você ainda não enviou solicitações"
+                      description="Escolha um mentor e peça a primeira mentoria."
+                    />
                   ) : (
                     sentRequests.map((request) => (
                       <Card key={request.id} className="border-white/5">

@@ -18,6 +18,7 @@ import { SkeletonList } from "@/components/ui/skeleton";
 import { postmortemActionsService } from "@/services/postmortemActionsService";
 import { getErrorMessage } from "@/lib/errorMessages";
 import { Toggle } from "@/components/ui/toggle";
+import { EmptyState } from "@/components/ui/empty-state";
 
 type Postmortem = {
   id: string;
@@ -612,7 +613,12 @@ function Postmortems() {
                   <SkeletonList items={3} />
                 </div>
               ) : filtered.length === 0 ? (
-                <div className="text-xs text-muted-foreground text-center py-6">Nenhum postmortem.</div>
+                <EmptyState
+                  compact
+                  title="Nenhum postmortem"
+                  description="Ajuste a busca e os filtros, ou parta dos incidentes para abrir um."
+                  action={{ label: "Ver incidentes", to: "/admin/incident-metrics" }}
+                />
               ) : filtered.map((p) => {
                 const sev = getSeverityMeta(p.severity);
                 return (

@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useStuckBoardPlayers, useUnblockBoardPlayers } from "@/hooks/useBoardTrail";
 import { getErrorMessage } from "@/lib/errorMessages";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const MIN_HOURS = 1;
 const MAX_HOURS = 720;
@@ -120,9 +121,11 @@ export function BoardStuckPlayersPanel({ trailId, trailTitle }: BoardStuckPlayer
             ))}
           </div>
         ) : rows.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            Nenhum jogador travado acima do limite informado.
-          </p>
+          <EmptyState
+            compact
+            title="Nenhum jogador travado acima do limite informado"
+            description="Reduza o limite para ver quem está parado há menos tempo."
+          />
         ) : (
           <ul className="divide-y divide-border rounded-lg border border-border">
             {rows.map((row) => (

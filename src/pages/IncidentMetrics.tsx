@@ -266,7 +266,11 @@ function IncidentMetrics() {
               onRetry={() => void refetch()}
             />
           ) : filtered.length === 0 ? (
-            <div className="text-sm text-muted-foreground py-6 text-center">Sem incidentes no período.</div>
+            <EmptyState
+              compact
+              title="Sem incidentes no período"
+              description="Amplie a janela ou troque o tipo de alerta para ver outros registros."
+            />
           ) : ehCelular ? (
             <ul className="space-y-3" aria-label="Detalhamento por semana e tipo">
               {filtered.map((r, i) => (

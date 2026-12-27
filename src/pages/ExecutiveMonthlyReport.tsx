@@ -21,6 +21,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { StatCard } from "@/components/ui/stat-card";
 import { getErrorMessage } from "@/lib/errorMessages";
+import { EmptyState } from "@/components/ui/empty-state";
 
 type Report = {
   id: string;
@@ -611,9 +612,12 @@ function ExecutiveMonthlyReport() {
                   )}
                 </>
               ) : (
-                <p className="text-sm text-muted-foreground">
-                  Nenhum comentário registrado para este período.
-                </p>
+                <EmptyState
+                  compact
+                  className="min-h-0 py-3"
+                  title="Nenhum comentário registrado para este período"
+                  description='Use "Adicionar" para registrar a narrativa do mês.'
+                />
               )}
             </CardContent>
           </Card>

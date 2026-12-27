@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { setLabel, type SetMilestone } from "@/lib/cardSetRewards";
 import type { SetMilestoneRow, SetRewardRow } from "@/services/tradingCardsService";
 import { Spinner } from "@/components/ui/spinner";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface SetRewardsPanelProps {
   sets: readonly SetRewardRow[];
@@ -45,12 +46,12 @@ export function SetRewardsPanel({
 
   if (sets.length === 0) {
     return (
-      <div className={cn("rounded-xl border border-dashed border-border p-6 text-center", className)}>
-        <Gift className="mx-auto mb-2 h-6 w-6 text-muted-foreground" aria-hidden />
-        <p className="text-sm text-muted-foreground">
-          Nenhuma coleção ativa no momento.
-        </p>
-      </div>
+      <EmptyState
+        compact icon={Gift}
+        className={cn("rounded-xl border border-dashed border-border", className)}
+        title="Nenhuma coleção ativa no momento"
+        description="Continue juntando cartas: novas coleções aparecem aqui."
+      />
     );
   }
 

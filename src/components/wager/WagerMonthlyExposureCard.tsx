@@ -13,6 +13,7 @@ import {
   type WagerMonthExposure,
 } from "@/lib/wagerMonthlyExposure";
 import type { AdminWagerQuestion } from "@/services/wagerAdminService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface WagerMonthlyExposureCardProps {
   questions: readonly AdminWagerQuestion[] | undefined;
@@ -156,9 +157,11 @@ export function WagerMonthlyExposureCard({
         </div>
 
         {summary.months.length === 0 && (
-          <p className="text-sm text-muted-foreground">
-            Nenhuma pergunta agendada para projetar exposição.
-          </p>
+          <EmptyState
+            compact
+            title="Nenhuma pergunta agendada para projetar exposição"
+            description="Agende perguntas do dia para ver a projeção."
+          />
         )}
 
         {summary.months.length > 0 && (

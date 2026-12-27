@@ -1,4 +1,5 @@
 import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
+import { EmptyState } from "@/components/ui/empty-state";
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
@@ -144,7 +145,7 @@ export function TeamCompetencyDashboard() {
   };
 
   if (loadingMembers || loadingCompetencies) return <div className="space-y-6"><div className="grid grid-cols-1 md:grid-cols-3 gap-4">{[1, 2, 3].map(i => <Skeleton key={i} className="h-32" />)}</div><Skeleton className="h-80" /></div>;
-  if (!teamStats || !teamCompetencies?.length) return <Card className="p-8 text-center bg-card/50 border-border/50"><Users className="w-12 h-12 mx-auto text-muted-foreground mb-4" /><h3 className="text-lg font-semibold text-foreground">Nenhum dado disponível</h3></Card>;
+  if (!teamStats || !teamCompetencies?.length) return <Card className="bg-card/50 border-border/50"><EmptyState icon={Users} title="Nenhum dado disponível" description="O painel aparece quando a equipe tiver colaboradores com competências avaliadas." /></Card>;
 
   return (
     <div className="space-y-6">
