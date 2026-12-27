@@ -102,7 +102,7 @@ export function ENPSTrendChart() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center flex-wrap gap-3">
           <Select value={selectedDepartment || "todos"} onValueChange={(v) => setSelectedDepartment(v === "todos" ? "" : v)}>
             <SelectTrigger className="w-full sm:w-[180px]">
               <SelectValue placeholder="Todos departamentos" />

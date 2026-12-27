@@ -67,10 +67,10 @@ export function DevelopmentPlanManager() {
           <h2 className="text-2xl font-bold flex items-center gap-2"><FileText className="w-6 h-6 text-primary" />Planos de Desenvolvimento Individual (PDI)</h2>
           <p className="text-muted-foreground">Gerencie os planos de desenvolvimento dos colaboradores</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center flex-wrap gap-3">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input placeholder="Buscar planos..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10 w-[200px]" />
+            <Input placeholder="Buscar planos..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10 w-full sm:w-[200px]" />
           </div>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="w-full sm:w-[140px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Status" /></SelectTrigger>

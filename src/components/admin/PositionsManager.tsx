@@ -194,7 +194,7 @@ export const PositionsManager = () => {
       </Card>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+        <TabsList className="grid h-auto w-full grid-cols-2 md:grid-cols-4">
           <TabsTrigger value="positions" className="gap-2">
             <Briefcase className="h-4 w-4" />
             Cargos ({positions.length})
