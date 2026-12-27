@@ -8,24 +8,20 @@
 | schemas expostos (PostgREST) | public,graphql_public |
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
-| PITR | não |
+| PITR |  |
 | branches | 1 |
 
 ```json
 {
-  "backups_config": {
-    "pitr_enabled": false,
-    "region": "us-east-2",
-    "walg_enabled": true
-  },
+  "backups_config": null,
   "branches": [
     {
-      "git_branch": "main",
+      "git_branch": "",
       "id": "369c2317-0f9a-48f1-b8ec-3f53e7f71e16",
       "is_default": true,
       "name": "main",
       "persistent": false,
-      "status": "CREATING_PROJECT"
+      "status": "FUNCTIONS_DEPLOYED"
     }
   ],
   "custom_hostname": null,

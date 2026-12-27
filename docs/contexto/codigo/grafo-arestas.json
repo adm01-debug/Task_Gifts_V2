@@ -589,6 +589,7 @@
    "src/components/ConfirmDialog.tsx",
    "src/components/ui/all-select-item.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
@@ -6254,6 +6255,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/textarea.tsx",
+   "src/components/ui/toggle.tsx",
    "src/integrations/supabase/client.ts",
    "src/services/postmortemActionsService.ts"
   ],

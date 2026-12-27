@@ -5126,7 +5126,7 @@
     "ProfileKudosSection"
    ],
    "export_default": null,
-   "linhas": 366,
+   "linhas": 368,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -7073,7 +7073,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 111,
+   "usado_por": 112,
    "orfao": false
   },
   {
@@ -7645,7 +7645,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {

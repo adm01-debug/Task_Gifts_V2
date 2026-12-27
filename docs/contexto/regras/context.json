@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6a85ea19591c54d28feebfd6650806f1311cf22b",
+  "sha": "2808eee7dd5aadaa579ff580612f68ed8e3460ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-27 16:56 UTC",
+  "generated_at": "2026-12-27 17:23 UTC",
   "files_total": 2603,
   "code_files": 2443,
-  "code_lines": 402314
+  "code_lines": 402297
  },
  "version": "1.3.2",
- "facts_hash": "099ba91a47d4d71a",
+ "facts_hash": "b83a274cbd81f4e8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56436,7 +56436,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -62316,7 +62316,7 @@
   {
    "module": "src/components",
    "files": 509,
-   "lines": 90843,
+   "lines": 90845,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62932,7 +62932,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29642,
+   "lines": 29623,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -168976,7 +168976,7 @@
   },
   "src/components/ProfileKudosSection.tsx": {
    "path": "src/components/ProfileKudosSection.tsx",
-   "lines": 366,
+   "lines": 368,
    "exports": [
     "const ProfileKudosSection"
    ],
@@ -188230,7 +188230,7 @@
   },
   "src/pages/Postmortems.tsx": {
    "path": "src/pages/Postmortems.tsx",
-   "lines": 1087,
+   "lines": 1068,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -220162,10 +220162,24 @@
   }
  },
  "git": {
-  "sha": "6a85ea19591c54d28feebfd6650806f1311cf22b",
+  "sha": "2808eee7dd5aadaa579ff580612f68ed8e3460ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2808eee",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ui): missoes no painel do gestor, filtros de postmortem unicos, textos em portugues (#1182)",
+    "files": [
+     "src/components/ProfileKudosSection.tsx",
+     "src/components/auction/AuctionCard.tsx",
+     "src/components/manager/QuestsList.tsx",
+     "src/components/navigation/ScreenFeedback.tsx",
+     "src/pages/PersonalStats.tsx",
+     "src/pages/Postmortems.tsx"
+    ]
+   },
    {
     "sha": "6a85ea1",
     "date": "2026-12-27",
@@ -220750,23 +220764,12 @@
      "src/pages/Leagues.tsx",
      "src/test/brilhosComVariavelValida.test.ts"
     ]
-   },
-   {
-    "sha": "b07ad66",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(conquistas): abas nao se sobrepoem e raridade usa as cores do tema (#1153)",
-    "files": [
-     "eslint-suppressions.json",
-     "src/components/BehavioralBadgesWidget.tsx",
-     "src/test/conquistasAbasECores.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "eslint-suppressions.json",
-    5
+    4
    ],
    [
     "src/pages/Leagues.tsx",
@@ -220783,6 +220786,18 @@
    [
     "src/components/ProfileAvatarSection.tsx",
     3
+   ],
+   [
+    "src/components/auction/AuctionCard.tsx",
+    2
+   ],
+   [
+    "src/pages/PersonalStats.tsx",
+    2
+   ],
+   [
+    "src/pages/Postmortems.tsx",
+    2
    ],
    [
     "src/pages/Shop.tsx",
@@ -220830,18 +220845,6 @@
    ],
    [
     "src/pages/ExecutiveMonthlyReport.tsx",
-    2
-   ],
-   [
-    "src/pages/IncidentMetrics.tsx",
-    2
-   ],
-   [
-    "src/pages/ResetPassword.tsx",
-    2
-   ],
-   [
-    "src/pages/Runbook.tsx",
     2
    ]
   ]

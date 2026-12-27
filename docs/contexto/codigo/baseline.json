@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6a85ea19591c54d28feebfd6650806f1311cf22b",
+  "commit": "2808eee7dd5aadaa579ff580612f68ed8e3460ac",
   "branch": "main",
-  "data_commit": "2026-12-27T13:31:20-03:00",
+  "data_commit": "2026-12-27T14:19:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2808eee",
+    "data": "2026-12-27",
+    "assunto": "fix(ui): missoes no painel do gestor, filtros de postmortem unicos, textos em portugues (#1182)"
+   },
    {
     "sha": "6a85ea1",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "8a8fec3",
     "data": "2026-12-26",
     "assunto": "ci: automação local e revisão de dependências só quando a mudança as alcança (#1158)"
-   },
-   {
-    "sha": "cfa14e3",
-    "data": "2026-12-26",
-    "assunto": "fix(permissoes): abas rolam em vez de espremer o rotulo no celular (#1150)"
    }
   ],
-  "arquivos_mudados_7d": 777,
+  "arquivos_mudados_7d": 779,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "src/components/mobile",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2588,
   "arquivos_codigo": 1993,
-  "linhas_codigo": 340096,
+  "linhas_codigo": 340079,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 90843
+   "linhas": 90845
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29642
+   "linhas": 29623
   },
   "src/services": {
    "arquivos": 118,
@@ -506,7 +506,7 @@
   },
   {
    "arquivo": "src/pages/Postmortems.tsx",
-   "linhas": 1087
+   "linhas": 1068
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",
