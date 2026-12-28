@@ -4973,7 +4973,8 @@
    "src/lib/trackEventos.ts"
   ],
   "src/lib/engagementInsights.ts": [
-   "src/lib/climateBenchmark.ts"
+   "src/lib/climateBenchmark.ts",
+   "src/services/climateSurveyService.ts"
   ],
   "src/lib/erroDeMutation.ts": [
    "src/lib/edgeErrors.ts",

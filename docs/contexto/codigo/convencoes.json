@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(textos): nomes de pilares, titulos em ingles e maiusculas trocadas (#1192)",
    "fix(navegacao): trilha acima do titulo nas 18 telas internas de admin (#1191)",
    "fix(a11y): retorno com proximo passo, dialogo de nivel com Esc e abas na URL (#1189)",
    "fix(design): leiloes, roleta, evento sazonal e duelos alinhados ao plano (#1188)",
-   "fix(design): tabelas do admin com o componente Table e métricas de incidentes legíveis (#1184)",
-   "fix(a11y): gráficos com nome e resumo, e telas vazias dizem o próximo passo (#1187)"
+   "fix(design): tabelas do admin com o componente Table e métricas de incidentes legíveis (#1184)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "94e44c43e587bd6e040286587e76189e1b2b6c8c",
+  "commit": "3d924fe9c25fad77808309a8b2f60f766b5ec407",
   "branch": "main",
-  "data_commit": "2026-12-28T17:02:31-03:00",
+  "data_commit": "2026-12-28T17:08:08-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3d924fe",
+    "data": "2026-12-28",
+    "assunto": "fix(textos): nomes de pilares, titulos em ingles e maiusculas trocadas (#1192)"
+   },
    {
     "sha": "94e44c4",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "cbac3aa",
     "data": "2026-12-27",
     "assunto": "fix(design): brilhos inválidos, glow fora das telas de trabalho e classes mortas (#1164)"
-   },
-   {
-    "sha": "42f0b38",
-    "data": "2026-12-27",
-    "assunto": "perf(telemetria): carrega o jsPDF so quando o admin exporta (#1165)"
    }
   ],
-  "arquivos_mudados_7d": 840,
+  "arquivos_mudados_7d": 841,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 153
+    "mudancas": 154
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -250,10 +250,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/WeeklyChallengeCard.tsx",
     "mudancas": 12
    },
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 11
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2602,
   "arquivos_codigo": 2007,
-  "linhas_codigo": 341957,
+  "linhas_codigo": 341963,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -416,7 +416,7 @@
   },
   "src/lib": {
    "arquivos": 155,
-   "linhas": 26328
+   "linhas": 26334
   },
   "src/main.tsx": {
    "arquivos": 1,

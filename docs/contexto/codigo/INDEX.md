@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `94e44c43e587bd6e040286587e76189e1b2b6c8c` (2026-12-28T17:02:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d924fe9c25fad77808309a8b2f60f766b5ec407` (2026-12-28T17:08:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2602 |
 | arquivos_codigo | 2007 |
-| linhas_codigo | 341957 |
+| linhas_codigo | 341963 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16840 nós · 43811 arestas · 1185 comunidades · grafo do commit `94e44c43`
-- comunidades maiores: vitest (369), card.tsx (275), badge.tsx (270), skeleton.tsx (257), cn (253), @testing-library/react (206), lucide-react (184), formatNumber (176), client.ts (169), @tanstack/react-query (166), dialog.tsx (157), select.tsx (150)
+- 16841 nós · 43816 arestas · 1193 comunidades · grafo do commit `3d924fe9`
+- comunidades maiores: vitest (325), react (322), lucide-react (320), sonner (234), button.tsx (217), client.ts (215), @testing-library/react (195), Profile.tsx (170), select.tsx (149), QuizAdmin.tsx (127), useAuth.tsx (118), AccessibilityProvider.tsx (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -331,8 +331,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/LiveLeaderboard.tsx (13)
 - src/index.css (13)
 - tailwind.config.ts (13)
-- docs/pendencias/_ordem.md (12)
 - src/components/WeeklyChallengeCard.tsx (12)
+- src/components/profile/ProfileAchievements.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-28 `3d924fe` fix(textos): nomes de pilares, titulos em ingles e maiusculas trocadas (#1192)
 - 2026-12-28 `94e44c4` fix(navegacao): trilha acima do titulo nas 18 telas internas de admin (#1191)
 - 2026-12-28 `6ab164a` fix(a11y): retorno com proximo passo, dialogo de nivel com Esc e abas na URL (#1189)
 - 2026-12-27 `bd58253` fix(design): leiloes, roleta, evento sazonal e duelos alinhados ao plano (#1188)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `339bb12` fix(a11y): região principal única e layout no celular (#1177)
 - 2026-12-27 `6f81dc5` fix(consultas): corrige ligas, perfil, ranking de kudos, permissões e polling (#1172)
 - 2026-12-27 `0ef0365` fix(navegacao): rolagem, voltar, links e fluxos incompletos (#1175)
-- 2026-12-27 `fae0687` security(ci): tira a senha de teste do relatório publicado do Playwright (#1178)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
