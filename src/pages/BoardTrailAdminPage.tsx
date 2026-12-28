@@ -245,8 +245,9 @@ export default function BoardTrailAdminPage() {
               </div>
 
               <div className="space-y-1">
-                <Label htmlFor="board-trail-admin-page-1">Departamento</Label>
+                <Label id="board-trail-admin-page-1">Departamento</Label>
                 <Select
+                  aria-labelledby="board-trail-admin-page-1"
                   value={draft.departmentId ?? NO_DEPARTMENT}
                   onValueChange={(value) =>
                     setDraft((prev) => ({
