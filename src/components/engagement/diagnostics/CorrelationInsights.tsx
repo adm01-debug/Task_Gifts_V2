@@ -2,6 +2,7 @@ import { Link2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PILLAR_LABELS } from "@/services/climateSurveyService";
 import type { PillarCorrelation } from "@/services/engagementDiagnosticsService";
+import { formatNumber } from "@/lib/format";
 
 function strengthLabel(value: number): string {
   const abs = Math.abs(value);

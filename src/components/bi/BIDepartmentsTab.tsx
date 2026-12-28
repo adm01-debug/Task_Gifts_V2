@@ -25,6 +25,7 @@ import {
 } from "recharts";
 import { CustomTooltip } from "./BIChartComponents";
 import { CHART_COLORS } from "@/hooks/useChartColors";
+import { formatNumber } from "@/lib/format";
 interface BIDepartmentsTabProps {
   deptData: Array<{
     name: string;
@@ -159,7 +160,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                       <TableCell className="font-medium">{dept.name}</TableCell>
                       <TableCell className="text-right">{dept.funcionarios}</TableCell>
                       <TableCell className="text-right">{dept.xpTotal.toLocaleString('pt-BR')}</TableCell>
-                      <TableCell className="text-right">{dept.nivelMedio.toFixed(1).replace('.', ',')}</TableCell>
+                      <TableCell className="text-right">{formatNumber(dept.nivelMedio, 1)}</TableCell>
                       <TableCell className="text-right">
                         <span className={dept.pontualidade >= 90 ? 'text-success' : dept.pontualidade >= 70 ? 'text-warning-strong' : 'text-destructive'}>
                           {dept.pontualidade}%

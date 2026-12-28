@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Coins } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,7 @@ import {
   type PredictionMarketRow,
   type PredictionStakeRow,
 } from "@/services/predictionMarketService";
+import { formatNumber } from "@/lib/format";
 
 export interface StakeDialogProps {
   market: PredictionMarketRow | null;
@@ -50,13 +51,15 @@ export function StakeDialog({
   const [amount, setAmount] = useState("");
   // Chave estável por abertura: retentativas nunca debitam duas vezes.
   const [dedupeKey, setDedupeKey] = useState(() => crypto.randomUUID());
+  // Abertura à qual o formulário atual pertence: quando open/market mudam, o
+  // valor exibido é recalculado na renderização em vez de setState no efeito.
+  const [aberturaDoFormulario, setAberturaDoFormulario] = useState<{ open: boolean; marketId: string } | null>(null);
 
-  useEffect(() => {
-    if (open && market) {
-      setAmount(String(market.min_stake));
-      setDedupeKey(crypto.randomUUID());
-    }
-  }, [open, market]);
+  if (open && market && (aberturaDoFormulario?.open !== open || aberturaDoFormulario.marketId !== market.id)) {
+    setAberturaDoFormulario({ open, marketId: market.id });
+    setAmount(String(market.min_stake));
+    setDedupeKey(crypto.randomUUID());
+  }
 
   const parsed = Number.parseInt(amount, 10);
   const preview = computeGoalBetStakePreview({
@@ -137,7 +140,7 @@ export function StakeDialog({
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Multiplicador estimado</span>
                 <span className="font-semibold text-foreground">
-                  {preview.multiplierAfter.toFixed(2)}x
+                  {formatNumber(preview.multiplierAfter, 2)}x
                 </span>
               </div>
               <div className="mt-1 flex items-center justify-between">
