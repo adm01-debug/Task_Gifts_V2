@@ -33,6 +33,7 @@ import type { DepartmentWar } from "@/services/departmentWarService";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
+import { formatNumber } from "@/lib/format";
 
 export interface DepartmentWarConfigDialogProps {
   open: boolean;
@@ -327,7 +328,7 @@ export function DepartmentWarConfigDialog({
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium leading-none">Fator de equilíbrio entre áreas</span>
-                  <Badge variant="secondary">{draft.fairness_alpha.toFixed(2)}</Badge>
+                  <Badge variant="secondary">{formatNumber(draft.fairness_alpha, 2)}</Badge>
                 </div>
                 <Slider
                   value={[draft.fairness_alpha]}

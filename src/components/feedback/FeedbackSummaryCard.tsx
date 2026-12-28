@@ -6,6 +6,7 @@ import { EmptyState, LoadingState } from "@/components/ui/states";
 import { useAuth } from "@/hooks/useAuth";
 import { useFeedbackSummary } from "@/hooks/useFeedback360";
 import { ErrorState } from "@/components/ui/error-state";
+import { formatNumber } from "@/lib/format";
 
 const RELATIONSHIP_LABELS: Record<string, string> = {
   self: "Autoavaliação",
@@ -57,7 +58,7 @@ export function FeedbackSummaryCard() {
         ) : (
           <div className="space-y-5">
             <div className="flex items-end gap-2">
-              <span className="text-3xl font-bold">{data.avgRating.toFixed(1)}</span>
+              <span className="text-3xl font-bold">{formatNumber(data.avgRating, 1)}</span>
               <span className="text-sm text-muted-foreground pb-1">
                 média em {data.totalResponses}{" "}
                 {data.totalResponses === 1 ? "avaliação" : "avaliações"}
@@ -71,7 +72,7 @@ export function FeedbackSummaryCard() {
                   {Object.entries(data.byRelationship).map(([relationship, info]) => (
                     <Badge key={relationship} variant="secondary">
                       {RELATIONSHIP_LABELS[relationship] ?? relationship}:{" "}
-                      {info.avgRating.toFixed(1)} ({info.count})
+                      {formatNumber(info.avgRating, 1)} ({info.count})
                     </Badge>
                   ))}
                 </div>

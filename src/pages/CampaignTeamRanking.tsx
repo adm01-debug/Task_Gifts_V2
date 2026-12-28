@@ -267,7 +267,7 @@ function CampaignTeamRanking() {
                       <p className="text-sm text-muted-foreground">
                         {formatAmount(entry.teamProgress, unit)} de{" "}
                         {formatAmount(entry.team.target_team, unit)} ·{" "}
-                        {entry.members.length} participante(s)
+                        {entry.members.length} {entry.members.length === 1 ? "participante" : "participantes"}
                       </p>
                     </div>
                     <div className="w-full sm:w-56">

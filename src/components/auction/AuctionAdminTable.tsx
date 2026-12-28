@@ -105,7 +105,7 @@ export function AuctionAdminTable({ auctions }: AuctionAdminTableProps) {
                   </div>
                   <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                     <AuctionCountdown endsAt={auction.ends_at} />
-                    <span>{auction.total_bids} participante(s)</span>
+                    <span>{auction.total_bids} {auction.total_bids === 1 ? "participante" : "participantes"}</span>
                     <span>inicial {auction.starting_bid} · incremento {auction.min_increment}</span>
                     {auction.winning_bid != null && <span>vencedor pagou {auction.winning_bid}</span>}
                   </p>

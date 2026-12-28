@@ -48,7 +48,7 @@ export function AuctionCard({ auction, myBid, isWinner, onBid }: AuctionCardProp
             <AuctionCountdown endsAt={auction.ends_at} />
             <span className="inline-flex items-center gap-1">
               <Users className="h-3.5 w-3.5" aria-hidden />
-              {auction.total_bids} participante(s)
+              {auction.total_bids} {auction.total_bids === 1 ? "participante" : "participantes"}
             </span>
             <span className="inline-flex items-center gap-1">
               <Coins className="h-3.5 w-3.5" aria-hidden />

@@ -14,6 +14,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { CustomTooltip, CHART_COLORS } from "./BIChartComponents";
+import { formatNumber } from "@/lib/format";
 
 interface BITrainingTabProps {
   completionTrend: Array<{ month: string; completed: number; started: number; abandoned: number }> | undefined;
@@ -86,7 +87,7 @@ export function BITrainingTab({ completionTrend, metrics }: BITrainingTabProps) 
             <div className="space-y-4">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Horas médias de treino</span>
-                <span className="font-bold">{(metrics?.avgTrainingHours || 0).toFixed(1)}h</span>
+                <span className="font-bold">{formatNumber(metrics?.avgTrainingHours || 0, 1)}h</span>
               </div>
               <Progress
             aria-label="Progresso: Horas médias de treino" value={Math.min(100, ((metrics?.avgTrainingHours || 0) / 20) * 100)} className="h-2" />
