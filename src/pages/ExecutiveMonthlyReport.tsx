@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { getErrorMessage } from "@/lib/errorMessages";
 import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -136,7 +137,7 @@ function ExecutiveMonthlyReport() {
       setEditingCommentary(false);
       qc.invalidateQueries({ queryKey: ["executive_monthly_reports"] });
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao salvar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao salvar"),
   });
 
   // Previous period = report immediately before the selected one in chronological order.
@@ -184,7 +185,7 @@ function ExecutiveMonthlyReport() {
       toast.success("Relatório gerado");
       qc.invalidateQueries({ queryKey: ["executive_monthly_reports"] });
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao gerar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao gerar"),
   });
 
   const exportCSV = () => {
@@ -310,7 +311,7 @@ function ExecutiveMonthlyReport() {
       toast.success("Postmortem criado a partir dos alertas");
       navigate(`/admin/postmortems?id=${id}&flash=1`);
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao criar postmortem"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao criar postmortem"),
   });
 
   return (
