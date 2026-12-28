@@ -169,7 +169,7 @@ export default function MissoesDepartamentoAdmin() {
               <CardTitle className="text-body">
                 {editandoId ? "Editar missão" : "Nova missão"}
               </CardTitle>
-              <Button variant="ghost" size="icon" onClick={fecharFormulario} aria-label="Fechar formulario">
+              <Button variant="ghost" size="icon" onClick={fecharFormulario} aria-label="Fechar formulário">
                 <X className="h-4 w-4" />
               </Button>
             </CardHeader>
