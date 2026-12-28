@@ -27,6 +27,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageContainer } from "@/components/navigation/PageContainer";
 import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
+import { formatNumber } from "@/lib/format";
 
 /** Estética de pódio para as três primeiras equipes. */
 const PODIUM = [
@@ -273,7 +274,7 @@ function CampaignTeamRanking() {
                       <Progress
             aria-label="Progresso da equipe no ranking" value={entry.percent} className="h-2" />
                       <div className="mt-1 text-right text-xs text-muted-foreground">
-                        {entry.percent.toFixed(1)}%
+                        {formatNumber(entry.percent, 1)}%
                       </div>
                     </div>
                   </div>
@@ -313,7 +314,7 @@ function CampaignTeamRanking() {
                                       {m.profile?.display_name ?? "Colaborador"}
                                     </div>
                                     <div className="text-xs text-muted-foreground">
-                                      {m.sharePercent.toFixed(1)}% do prêmio
+                                      {formatNumber(m.sharePercent, 1)}% do prêmio
                                     </div>
                                   </div>
                                 </div>

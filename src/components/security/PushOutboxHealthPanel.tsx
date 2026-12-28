@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { evaluateOutboxHealth, type OutboxHealthSnapshot } from "@/lib/pushOutboxHealth";
 import { Spinner } from "@/components/ui/spinner";
+import { formatNumber } from "@/lib/format";
 
 interface RawHealth {
   window_hours: number;
@@ -163,7 +164,7 @@ export function PushOutboxHealthPanel() {
             Fila de notificações push
           </CardTitle>
           <CardDescription>
-            Saúde do outbox nas últimas {data.window_hours}h · entrega {(report.deliveryRate * 100).toFixed(1)}%
+            Saúde do outbox nas últimas {data.window_hours}h · entrega {formatNumber(report.deliveryRate * 100, 1)}%
           </CardDescription>
         </div>
         <div className="flex gap-2">

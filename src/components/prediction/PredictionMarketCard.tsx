@@ -73,7 +73,7 @@ export function PredictionMarketCard({
             Fecha {new Date(market.locks_at).toLocaleString("pt-BR")}
           </span>
           {market.rake_bps > 0 ? (
-            <span>Taxa {(market.rake_bps / 100).toFixed(1)}%</span>
+            <span>Taxa {formatNumber(market.rake_bps / 100, 1)}%</span>
           ) : null}
         </div>
       </CardHeader>

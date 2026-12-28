@@ -15,6 +15,7 @@ import {
   type PredictionAdminAction,
   type PredictionStateView,
 } from "@/lib/predictionAdmin";
+import { formatNumber } from "@/lib/format";
 
 export interface PredictionAdminRowProps {
   market: PredictionMarketRow;
@@ -105,7 +106,7 @@ export function PredictionAdminRow({ market, onSettle, onDuplicate }: Prediction
           </div>
           <p className="text-xs text-muted-foreground">
             {(market.options ?? []).length} opções · pote {market.total_pool.toLocaleString("pt-BR")}{" "}
-            moedas · taxa {(market.rake_bps / 100).toFixed(1)}% · trava em{" "}
+            moedas · taxa {formatNumber(market.rake_bps / 100, 1)}% · trava em{" "}
             {new Date(market.locks_at).toLocaleString("pt-BR")}
           </p>
         </div>
