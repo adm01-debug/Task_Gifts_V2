@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6ab164a0937ea6a4f3192ce95848734330a92c29",
+  "commit": "94e44c43e587bd6e040286587e76189e1b2b6c8c",
   "branch": "main",
-  "data_commit": "2026-12-28T16:54:07-03:00",
+  "data_commit": "2026-12-28T17:02:31-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "94e44c4",
+    "data": "2026-12-28",
+    "assunto": "fix(navegacao): trilha acima do titulo nas 18 telas internas de admin (#1191)"
+   },
    {
     "sha": "6ab164a",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "42f0b38",
     "data": "2026-12-27",
     "assunto": "perf(telemetria): carrega o jsPDF so quando o admin exporta (#1165)"
-   },
-   {
-    "sha": "3526b98",
-    "data": "2026-12-27",
-    "assunto": "test(loja): saldo do cenario cobre a compra a preco cheio (#1163)"
    }
   ],
-  "arquivos_mudados_7d": 839,
+  "arquivos_mudados_7d": 840,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "src/components/mobile",
@@ -270,15 +270,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/DepartmentMissions.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/components/dashboard/DashboardHeader.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 11
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/admin/MensagensColaboradores.tsx",
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 10
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2601,
-  "arquivos_codigo": 2006,
-  "linhas_codigo": 341893,
+  "arquivos_total": 2602,
+  "arquivos_codigo": 2007,
+  "linhas_codigo": 341957,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 403,
   "cron_jobs": 46,
-  "testes": 788,
+  "testes": 789,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 91237
+   "linhas": 91246
   },
   "src/constants": {
    "arquivos": 1,
@@ -416,7 +416,7 @@
   },
   "src/lib": {
    "arquivos": 155,
-   "linhas": 26322
+   "linhas": 26328
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 757,
-   "linhas": 86527
+   "arquivos": 758,
+   "linhas": 86576
   },
   "src/types": {
    "arquivos": 2,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6ab164a0937ea6a4f3192ce95848734330a92c29",
+  "sha": "94e44c43e587bd6e040286587e76189e1b2b6c8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-28 19:55 UTC",
-  "files_total": 2616,
-  "code_files": 2456,
-  "code_lines": 404111
+  "generated_at": "2026-12-28 20:10 UTC",
+  "files_total": 2617,
+  "code_files": 2457,
+  "code_lines": 404175
  },
  "version": "1.3.2",
- "facts_hash": "7fa6555ffcbb719a",
+ "facts_hash": "b0b4953660a480d7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1036,
+   ".ts": 1037,
    ".tsx": 940,
    ".sql": 444,
    ".mjs": 28,
@@ -62316,7 +62316,7 @@
   {
    "module": "src/components",
    "files": 509,
-   "lines": 91237,
+   "lines": 91246,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62772,7 +62772,7 @@
   {
    "module": "src/lib",
    "files": 155,
-   "lines": 26322,
+   "lines": 26328,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -63508,8 +63508,8 @@
   },
   {
    "module": "src/test",
-   "files": 757,
-   "lines": 86527,
+   "files": 758,
+   "lines": 86576,
    "tables": [
     "enps_responses",
     "kudos",
@@ -125728,6 +125728,22 @@
     "name": "não se aplica a arquivos de teste, que montam className de propósito"
    },
    {
+    "file": "src/test/trilhaDeNavegacao18.test.ts",
+    "name": "trilha de navegacao no cabecalho"
+   },
+   {
+    "file": "src/test/trilhaDeNavegacao18.test.ts",
+    "name": "as 18 telas internas de admin tem trilha"
+   },
+   {
+    "file": "src/test/trilhaDeNavegacao18.test.ts",
+    "name": "a trilha comeca com a categoria, nao repete o nome da tela"
+   },
+   {
+    "file": "src/test/trilhaDeNavegacao18.test.ts",
+    "name": "telas irma usam a mesma categoria"
+   },
+   {
     "file": "src/test/trilhaDetalhe99.test.ts",
     "name": "topo do detalhe da trilha (E099)"
    },
@@ -173851,7 +173867,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 264,
+   "lines": 273,
    "exports": [
     "const PageShell"
    ],
@@ -185541,7 +185557,7 @@
   },
   "src/lib/routes.ts": {
    "path": "src/lib/routes.ts",
-   "lines": 304,
+   "lines": 310,
    "exports": [
     "type NivelRota",
     "interface RotaManifesto",
@@ -211054,6 +211070,17 @@
     "não se aplica a arquivos de teste, que montam className de propósito"
    ]
   },
+  "src/test/trilhaDeNavegacao18.test.ts": {
+   "path": "src/test/trilhaDeNavegacao18.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "trilha de navegacao no cabecalho",
+    "as 18 telas internas de admin tem trilha",
+    "a trilha comeca com a categoria, nao repete o nome da tela",
+    "telas irma usam a mesma categoria"
+   ]
+  },
   "src/test/trilhaDetalhe99.test.ts": {
    "path": "src/test/trilhaDetalhe99.test.ts",
    "lines": 26,
@@ -220617,10 +220644,21 @@
   }
  },
  "git": {
-  "sha": "6ab164a0937ea6a4f3192ce95848734330a92c29",
+  "sha": "94e44c43e587bd6e040286587e76189e1b2b6c8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "94e44c4",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): trilha acima do titulo nas 18 telas internas de admin (#1191)",
+    "files": [
+     "src/components/navigation/PageShell.tsx",
+     "src/lib/routes.ts",
+     "src/test/trilhaDeNavegacao18.test.ts"
+    ]
+   },
    {
     "sha": "6ab164a",
     "date": "2026-12-28",
@@ -221432,22 +221470,6 @@
     "files": [
      "docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md"
     ]
-   },
-   {
-    "sha": "8a1d5a0",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(gamificacao): metas da semana com progresso calculado no servidor (#1157)",
-    "files": [
-     "src/components/admin/AdminTabsList.tsx",
-     "src/components/admin/BadgesETitulosAdmin.tsx",
-     "src/hooks/useGamificationAppearance.ts",
-     "src/pages/AdminPanel.tsx",
-     "src/services/gamificationAppearanceService.ts",
-     "src/test/adminLazyPorAba129.test.ts",
-     "src/test/badgesETitulos.test.ts",
-     "src/test/barraAbasRolagemA23.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -221477,10 +221499,6 @@
    ],
    [
     "src/components/onboarding/TourLauncher.tsx",
-    3
-   ],
-   [
-    "src/pages/AdminPanel.tsx",
     3
    ],
    [
@@ -221529,6 +221547,10 @@
    ],
    [
     "src/pages/BurnRate.tsx",
+    3
+   ],
+   [
+    "src/pages/EngagementReports.tsx",
     3
    ]
   ]

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 788,
+ "total": 789,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 775
+  "unit": 776
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 760
+   "arquivos": 761
   },
   {
    "padrao": "outro",
@@ -6386,6 +6386,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/trilhaDeNavegacao18.test.ts",
+   "tipo": "unit",
+   "linhas": 49,
+   "testa": [
+    "src/lib/routes.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/trilhaDetalhe99.test.ts",
    "tipo": "unit",
    "linhas": 26,
@@ -7595,7 +7604,7 @@
   "src/lib/requestId.ts": 2,
   "src/lib/rotaSemelhante.ts": 3,
   "src/lib/routeChunks.ts": 1,
-  "src/lib/routes.ts": 9,
+  "src/lib/routes.ts": 10,
   "src/lib/runbooks.ts": 2,
   "src/lib/securityNotificationPrefs.ts": 1,
   "src/lib/semanaLiga.ts": 2,

@@ -4291,7 +4291,7 @@
     "tituloDaRota"
    ],
    "export_default": null,
-   "linhas": 304,
+   "linhas": 310,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4315,7 +4315,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 9,
+   "coberto_por_testes": 10,
    "orfao": false
   },
   {
