@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bd58253a8091d56a45e3587ff1dd6b4909001e5c",
+  "commit": "6ab164a0937ea6a4f3192ce95848734330a92c29",
   "branch": "main",
-  "data_commit": "2026-12-27T16:38:24-03:00",
+  "data_commit": "2026-12-28T16:54:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6ab164a",
+    "data": "2026-12-28",
+    "assunto": "fix(a11y): retorno com proximo passo, dialogo de nivel com Esc e abas na URL (#1189)"
+   },
    {
     "sha": "bd58253",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "3526b98",
     "data": "2026-12-27",
     "assunto": "test(loja): saldo do cenario cobre a compra a preco cheio (#1163)"
-   },
-   {
-    "sha": "3de663f",
-    "data": "2026-12-27",
-    "assunto": "fix(ui): erros com saída, confirmação na limpeza e botões com estado de carregando (#1162)"
    }
   ],
-  "arquivos_mudados_7d": 864,
+  "arquivos_mudados_7d": 839,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 152
+    "mudancas": 153
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -184,11 +184,11 @@
     "mudancas": 29
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 27
+    "pasta": "src/components/onboarding",
+    "mudancas": 28
    },
    {
-    "pasta": "src/components/onboarding",
+    "pasta": "src/components/dashboard",
     "mudancas": 27
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/ProfileAvatarSection.tsx",
@@ -254,10 +254,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/WeeklyChallengeCard.tsx",
     "mudancas": 12
    },
@@ -270,11 +266,23 @@
     "mudancas": 11
    },
    {
+    "arquivo": "eslint-suppressions.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/DepartmentMissions.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/components/dashboard/DashboardHeader.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/sidebar/SidebarUserStats.tsx",
     "mudancas": 11
    },
    {
@@ -286,15 +294,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "eslint-suppressions.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/admin/MensagensColaboradores.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 10
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2601,
   "arquivos_codigo": 2006,
-  "linhas_codigo": 341838,
+  "linhas_codigo": 341893,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 91216
+   "linhas": 91237
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29716
+   "linhas": 29750
   },
   "src/services": {
    "arquivos": 118,

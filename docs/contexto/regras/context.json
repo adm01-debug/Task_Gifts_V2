@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bd58253a8091d56a45e3587ff1dd6b4909001e5c",
+  "sha": "6ab164a0937ea6a4f3192ce95848734330a92c29",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-27 19:59 UTC",
+  "generated_at": "2026-12-28 19:55 UTC",
   "files_total": 2616,
   "code_files": 2456,
-  "code_lines": 404056
+  "code_lines": 404111
  },
  "version": "1.3.2",
- "facts_hash": "0e847cc199f7602d",
+ "facts_hash": "7fa6555ffcbb719a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -55678,7 +55678,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -57175,7 +57175,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "/admin/webhooks/new",
@@ -62316,7 +62316,7 @@
   {
    "module": "src/components",
    "files": 509,
-   "lines": 91216,
+   "lines": 91237,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62932,7 +62932,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29716,
+   "lines": 29750,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -168007,7 +168007,7 @@
   },
   "src/components/AchievementSystem.tsx": {
    "path": "src/components/AchievementSystem.tsx",
-   "lines": 400,
+   "lines": 416,
    "exports": [
     "const useAchievements",
     "const SkeletonAchievementSystem",
@@ -168123,7 +168123,7 @@
   },
   "src/components/AnnouncementsBoard.tsx": {
    "path": "src/components/AnnouncementsBoard.tsx",
-   "lines": 254,
+   "lines": 257,
    "exports": [
     "function AnnouncementsBoard"
    ]
@@ -169049,7 +169049,7 @@
   },
   "src/components/MyDevelopmentPlanWidget.tsx": {
    "path": "src/components/MyDevelopmentPlanWidget.tsx",
-   "lines": 250,
+   "lines": 251,
    "exports": [
     "function MyDevelopmentPlanWidget"
    ],
@@ -171028,7 +171028,7 @@
   },
   "src/components/admin/telemetry/TelemetryTable.tsx": {
    "path": "src/components/admin/telemetry/TelemetryTable.tsx",
-   "lines": 69,
+   "lines": 65,
    "exports": [
     "function TelemetryTable"
    ]
@@ -171139,7 +171139,7 @@
   },
   "src/components/auction/AuctionAdminForm.tsx": {
    "path": "src/components/auction/AuctionAdminForm.tsx",
-   "lines": 281,
+   "lines": 284,
    "exports": [
     "function AuctionAdminForm"
    ],
@@ -172071,7 +172071,7 @@
   },
   "src/components/cards/PackList.tsx": {
    "path": "src/components/cards/PackList.tsx",
-   "lines": 93,
+   "lines": 98,
    "exports": [
     "interface PackListProps",
     "function PackList"
@@ -172140,7 +172140,7 @@
   },
   "src/components/cards/TradeInbox.tsx": {
    "path": "src/components/cards/TradeInbox.tsx",
-   "lines": 124,
+   "lines": 129,
    "exports": [
     "interface TradeInboxProps",
     "function TradeInbox"
@@ -174024,7 +174024,7 @@
   },
   "src/components/onboarding/TourLauncher.tsx": {
    "path": "src/components/onboarding/TourLauncher.tsx",
-   "lines": 193,
+   "lines": 192,
    "exports": [
     "const TourLauncher"
    ],
@@ -175581,7 +175581,7 @@
   },
   "src/components/sidebar/SidebarUserStats.tsx": {
    "path": "src/components/sidebar/SidebarUserStats.tsx",
-   "lines": 195,
+   "lines": 188,
    "exports": [
     "const SidebarUserStats"
    ],
@@ -187003,7 +187003,7 @@
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 300,
+   "lines": 304,
    "exports": [
     "function AdminPanel"
    ],
@@ -187020,7 +187020,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 365,
+   "lines": 375,
    "exports": [
     "interface TelemetryRow",
     "type SeverityFilter",
@@ -187141,7 +187141,7 @@
   },
   "src/pages/AuctionsPage.tsx": {
    "path": "src/pages/AuctionsPage.tsx",
-   "lines": 91,
+   "lines": 96,
    "exports": [
     "function AuctionsPage"
    ]
@@ -187457,7 +187457,7 @@
   },
   "src/pages/CardAlbumPage.tsx": {
    "path": "src/pages/CardAlbumPage.tsx",
-   "lines": 197,
+   "lines": 209,
    "exports": [
     "function CardAlbumPage"
    ],
@@ -187994,7 +187994,7 @@
   },
   "src/pages/Goals.tsx": {
    "path": "src/pages/Goals.tsx",
-   "lines": 218,
+   "lines": 221,
    "exports": [
     "function Goals"
    ],
@@ -188130,7 +188130,7 @@
   },
   "src/pages/LuckyWheelAdmin.tsx": {
    "path": "src/pages/LuckyWheelAdmin.tsx",
-   "lines": 477,
+   "lines": 487,
    "exports": [
     "function LuckyWheelAdmin"
    ],
@@ -188809,7 +188809,7 @@
   },
   "src/pages/Runbook.tsx": {
    "path": "src/pages/Runbook.tsx",
-   "lines": 352,
+   "lines": 342,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -220617,10 +220617,38 @@
   }
  },
  "git": {
-  "sha": "bd58253a8091d56a45e3587ff1dd6b4909001e5c",
+  "sha": "6ab164a0937ea6a4f3192ce95848734330a92c29",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6ab164a",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): retorno com proximo passo, dialogo de nivel com Esc e abas na URL (#1189)",
+    "files": [
+     "eslint-suppressions.json",
+     "src/components/AchievementSystem.tsx",
+     "src/components/AnnouncementsBoard.tsx",
+     "src/components/MyDevelopmentPlanWidget.tsx",
+     "src/components/admin/telemetry/TelemetryTable.tsx",
+     "src/components/auction/AuctionAdminForm.tsx",
+     "src/components/audit/AuditFilters.tsx",
+     "src/components/cards/PackList.tsx",
+     "src/components/cards/SetRewardsPanel.tsx",
+     "src/components/cards/TradeInbox.tsx",
+     "src/components/onboarding/TourLauncher.tsx",
+     "src/components/sidebar/SidebarUserStats.tsx",
+     "src/pages/AdminPanel.tsx",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/AuctionsPage.tsx",
+     "src/pages/CardAlbumPage.tsx",
+     "src/pages/Goals.tsx",
+     "src/pages/LuckyWheelAdmin.tsx",
+     "src/pages/Runbook.tsx",
+     "src/services/engagementDiagnosticsService.ts"
+    ]
+   },
    {
     "sha": "bd58253",
     "date": "2026-12-27",
@@ -221420,42 +221448,16 @@
      "src/test/badgesETitulos.test.ts",
      "src/test/barraAbasRolagemA23.test.tsx"
     ]
-   },
-   {
-    "sha": "eac3c2c",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): retira a exportação de dados das telas (#1139)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "docs/ux/escala-tipografica.md",
-     "eslint-suppressions.json",
-     "index.html",
-     "src/components/WeeklyGoalsWidget.tsx",
-     "src/components/dashboard/DashboardLeftColumn.tsx",
-     "src/components/quiz/QuizDailyRanking.tsx",
-     "src/components/ui/daily-challenges.tsx",
-     "src/components/ui/loading-state.tsx",
-     "src/components/ui/micro-quest-card.tsx",
-     "src/components/ui/skeleton.tsx",
-     "src/components/ui/skeletons/catalogo.tsx",
-     "src/components/ui/skeletons/gamificacao.tsx",
-     "src/components/ui/toast.tsx",
-     "src/components/ui/weekly-goals-tracker.tsx",
-     "src/hooks/useWeeklyGoals.ts",
-     "src/integrations/supabase/types.ts",
-     "src/stories/foundations/Typography.stories.tsx",
-     "src/test/componentesArquivados.test.ts",
-     "src/test/coresDeJogoSeguemTema.test.ts",
-     "src/test/metasDaSemana.test.ts",
-     "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "eslint-suppressions.json",
     5
+   ],
+   [
+    "src/pages/Runbook.tsx",
+    4
    ],
    [
     "src/pages/IncidentMetrics.tsx",
@@ -221472,6 +221474,22 @@
    [
     "src/pages/ManagerDashboard.tsx",
     4
+   ],
+   [
+    "src/components/onboarding/TourLauncher.tsx",
+    3
+   ],
+   [
+    "src/pages/AdminPanel.tsx",
+    3
+   ],
+   [
+    "src/pages/AdminTelemetria.tsx",
+    3
+   ],
+   [
+    "src/pages/LuckyWheelAdmin.tsx",
+    3
    ],
    [
     "src/pages/Duels.tsx",
@@ -221511,26 +221529,6 @@
    ],
    [
     "src/pages/BurnRate.tsx",
-    3
-   ],
-   [
-    "src/pages/EngagementReports.tsx",
-    3
-   ],
-   [
-    "src/pages/ExecutiveDashboard.tsx",
-    3
-   ],
-   [
-    "src/pages/SecurityDigests.tsx",
-    3
-   ],
-   [
-    "src/pages/WebhooksAdmin.tsx",
-    3
-   ],
-   [
-    "src/pages/PersonalStats.tsx",
     3
    ]
   ]

@@ -21,8 +21,9 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
+    "src/components/AchievementSystem.tsx",
     "src/components/accessibility/AccessibilitySettings.tsx",
     "src/components/accessibility/MotionProvider.tsx",
     "src/components/accessibility/index.ts",
@@ -55,12 +56,13 @@
    "hooks_exportados": [
     "useAchievements"
    ],
-   "linhas": 400,
+   "linhas": 416,
    "dominio": "components",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useAccessibilityOpcoes",
     "useCallback",
     "useEffect",
     "useHaptics",
@@ -5045,10 +5047,11 @@
     "useSearchParams"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/pages/AdminPanel.tsx",
     "src/pages/AuditLogs.tsx",
+    "src/pages/Goals.tsx",
     "src/pages/LearningTrails.tsx",
     "src/pages/ManagerDashboard.tsx",
     "src/pages/Shop.tsx",

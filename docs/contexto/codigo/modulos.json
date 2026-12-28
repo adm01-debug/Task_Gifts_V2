@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 85,
    "testes": 0,
-   "linhas": 19904,
+   "linhas": 19924,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -1272,7 +1272,7 @@
    "modulo": "components/admin",
    "arquivos": 57,
    "testes": 0,
-   "linhas": 15004,
+   "linhas": 15000,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2532,7 +2532,7 @@
    "modulo": "components/auction",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 835,
+   "linhas": 838,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2642,6 +2642,7 @@
    "flags": [],
    "papeis": [
     "alert",
+    "dialog",
     "status"
    ],
    "diretos": {
@@ -3181,6 +3182,7 @@
    "flags": [],
    "papeis": [
     "alert",
+    "dialog",
     "group",
     "img",
     "status"
@@ -3220,7 +3222,7 @@
    "modulo": "components/cards",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 474,
+   "linhas": 484,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3390,6 +3392,7 @@
    ],
    "flags": [],
    "papeis": [
+    "dialog",
     "status"
    ],
    "diretos": {
@@ -3959,6 +3962,7 @@
     "button",
     "combobox",
     "contentinfo",
+    "dialog",
     "img",
     "listbox",
     "menu",
@@ -4077,6 +4081,7 @@
    ],
    "flags": [],
    "papeis": [
+    "dialog",
     "group"
    ],
    "diretos": {
@@ -4361,7 +4366,9 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -4866,6 +4873,7 @@
    ],
    "flags": [],
    "papeis": [
+    "dialog",
     "img",
     "status"
    ],
@@ -7249,7 +7257,7 @@
    "modulo": "components/onboarding",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 1178,
+   "linhas": 1177,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7506,6 +7514,7 @@
    ],
    "flags": [],
    "papeis": [
+    "dialog",
     "group",
     "img"
    ],
@@ -7644,6 +7653,7 @@
    "flags": [],
    "papeis": [
     "alert",
+    "dialog",
     "progressbar"
    ],
    "diretos": {
@@ -8448,6 +8458,7 @@
    "flags": [],
    "papeis": [
     "alert",
+    "dialog",
     "progressbar"
    ],
    "diretos": {
@@ -8580,6 +8591,7 @@
    ],
    "papeis": [
     "alert",
+    "dialog",
     "group",
     "status"
    ],
@@ -8609,7 +8621,7 @@
    "modulo": "components/sidebar",
    "arquivos": 8,
    "testes": 0,
-   "linhas": 884,
+   "linhas": 877,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10279,6 +10291,7 @@
    "papeis": [
     "alert",
     "button",
+    "dialog",
     "img",
     "link",
     "navigation",
@@ -13840,7 +13853,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 29529,
+   "linhas": 29563,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",

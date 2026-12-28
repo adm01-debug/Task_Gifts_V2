@@ -60,7 +60,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -147,9 +147,10 @@
     "SkeletonAchievementSystem"
    ],
    "export_default": null,
-   "linhas": 400,
+   "linhas": 416,
    "dominio": "components",
    "hooks_locais": [
+    "useAccessibilityOpcoes",
     "useHaptics",
     "useSoundEffects"
    ],
@@ -1085,7 +1086,7 @@
     "TelemetryTable"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 65,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1299,7 +1300,7 @@
     "AnnouncementsBoard"
    ],
    "export_default": null,
-   "linhas": 254,
+   "linhas": 257,
    "dominio": "components",
    "hooks_locais": [
     "useAnnouncements"
@@ -1416,7 +1417,7 @@
     "AuctionAdminForm"
    ],
    "export_default": null,
-   "linhas": 281,
+   "linhas": 284,
    "dominio": "components/auction",
    "hooks_locais": [
     "useCreateAuction",
@@ -2326,7 +2327,7 @@
     "PackListProps"
    ],
    "export_default": null,
-   "linhas": 93,
+   "linhas": 98,
    "dominio": "components/cards",
    "hooks_locais": [
     "useOpenCardPack"
@@ -2358,7 +2359,7 @@
     "TradeInboxProps"
    ],
    "export_default": null,
-   "linhas": 124,
+   "linhas": 129,
    "dominio": "components/cards",
    "hooks_locais": [
     "useRespondCardTrade"
@@ -4284,7 +4285,7 @@
     "MyDevelopmentPlanWidget"
    ],
    "export_default": null,
-   "linhas": 250,
+   "linhas": 251,
    "dominio": "components",
    "hooks_locais": [
     "useDevelopmentPlan",
@@ -4654,7 +4655,7 @@
     "TourLauncher"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 192,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useOnboardingTour"
@@ -6208,7 +6209,7 @@
     "SidebarUserStats"
    ],
    "export_default": null,
-   "linhas": 195,
+   "linhas": 188,
    "dominio": "components/sidebar",
    "hooks_locais": [
     "useCurrentProfile"
@@ -6991,7 +6992,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 126,
+   "usado_por": 130,
    "orfao": false
   },
   {
@@ -7006,7 +7007,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 52,
+   "usado_por": 55,
    "orfao": false
   },
   {
@@ -8086,7 +8087,7 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 300,
+   "linhas": 304,
    "dominio": "pages",
    "hooks_locais": [
     "useContadoresAdmin",
@@ -8122,7 +8123,7 @@
     "TimeFilter"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 365,
+   "linhas": 375,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -8210,7 +8211,7 @@
     "AuctionsPage"
    ],
    "export_default": "AuctionsPage",
-   "linhas": 91,
+   "linhas": 96,
    "dominio": "pages",
    "hooks_locais": [
     "useAuctions",
@@ -8353,7 +8354,7 @@
     "CardAlbumPage"
    ],
    "export_default": "CardAlbumPage",
-   "linhas": 197,
+   "linhas": 209,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8667,12 +8668,13 @@
     "Goals"
    ],
    "export_default": "Goals",
-   "linhas": 218,
+   "linhas": 221,
    "dominio": "pages",
    "hooks_locais": [
     "useGoals",
     "useIsMobile",
-    "useSEO"
+    "useSEO",
+    "useUrlState"
    ],
    "tabelas": [],
    "edges": [],
@@ -8765,7 +8767,7 @@
     "LuckyWheelAdmin"
    ],
    "export_default": "LuckyWheelAdmin",
-   "linhas": 477,
+   "linhas": 487,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateLuckyWheelPrize",
