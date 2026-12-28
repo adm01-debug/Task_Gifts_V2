@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { formatNumber } from "@/lib/format";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -56,7 +57,7 @@ export function getTimeThreshold(timeFilter: TimeFilter, customStart?: Date): st
 }
 
 export function formatDuration(ms: number) {
-  if (ms >= 1000) return `${(ms / 1000).toFixed(1)}s`;
+  if (ms >= 1000) return `${formatNumber(ms / 1000, 1)}s`;
   return `${ms}ms`;
 }
 
