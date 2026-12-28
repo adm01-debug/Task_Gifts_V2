@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useQuery } from "@tanstack/react-query";
 import { PageShell } from "@/components/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableCaption, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { StatCard } from "@/components/ui/stat-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
   carregarNavegacao,
@@ -51,43 +52,39 @@ function TabelaProblematicas({ linhas }: { linhas: LinhaDeNavegacao[] }) {
     return <p className="text-sm text-muted-foreground">Nenhuma rota com problema no período.</p>;
   }
   return (
-    <div className="overflow-x-auto">
-      <Table>
-        <TableCaption className="sr-only">Top 10 rotas com problema</TableCaption>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Rota</TableHead>
-            <TableHead>Visitas</TableHead>
-            <TableHead>404</TableHead>
-            <TableHead>Voltar rápido</TableHead>
-            <TableHead>Abandono de formulário</TableHead>
+    <Table>
+      <TableCaption className="sr-only">Top 10 rotas com problema</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Rota</TableHead>
+          <TableHead>Visitas</TableHead>
+          <TableHead>404</TableHead>
+          <TableHead>Voltar rápido</TableHead>
+          <TableHead>Abandono de form.</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {linhas.map((linha) => (
+          <TableRow key={linha.rota}>
+            <TableCell><code className="text-xs">{linha.rota}</code></TableCell>
+            <TableCell>{linha.views}</TableCell>
+            <TableCell>{linha.naoEncontradas}</TableCell>
+            <TableCell>
+              <Badge variant="secondary">
+                {porcentagem(linha.voltasRapidas, linha.views) ?? "n<5"}
+              </Badge>
+            </TableCell>
+            <TableCell>
+              {porcentagem(linha.abandonoDeFormulario, linha.iniciouFormulario) ?? "n<5"}
+            </TableCell>
           </TableRow>
-        </TableHeader>
-        <TableBody>
-          {linhas.map((linha) => (
-            <TableRow key={linha.rota}>
-              <TableCell>
-                <code className="text-xs">{linha.rota}</code>
-              </TableCell>
-              <TableCell>{linha.views}</TableCell>
-              <TableCell>{linha.naoEncontradas}</TableCell>
-              <TableCell>
-                <Badge variant="secondary">
-                  {porcentagem(linha.voltasRapidas, linha.views) ?? "n<5"}
-                </Badge>
-              </TableCell>
-              <TableCell>
-                {porcentagem(linha.abandonoDeFormulario, linha.iniciouFormulario) ?? "n<5"}
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
+        ))}
+      </TableBody>
+    </Table>
   );
 }
 
-export default function AdminSaudeNavegacao() {
+function AdminSaudeNavegacao() {
   const [horas, setHoras] = useState<"1" | "6" | "24" | "168">("24");
 
   const { data, isLoading, isError, refetch } = useQuery({
@@ -186,3 +183,5 @@ export default function AdminSaudeNavegacao() {
     </PageShell>
   );
 }
+
+export default comRegiaoPrincipal(AdminSaudeNavegacao);
