@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3d924fe9c25fad77808309a8b2f60f766b5ec407",
+  "sha": "9fa2acddf47c5bfd8311828baece0e06050a5ed7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-28 20:22 UTC",
+  "generated_at": "2026-12-28 20:58 UTC",
   "files_total": 2617,
   "code_files": 2457,
-  "code_lines": 404181
+  "code_lines": 404180
  },
  "version": "1.3.2",
- "facts_hash": "fb19dea14a2ffdcc",
+ "facts_hash": "51b0424ec5489a62",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62316,7 +62316,7 @@
   {
    "module": "src/components",
    "files": 509,
-   "lines": 91246,
+   "lines": 91245,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -176266,12 +176266,11 @@
   },
   "src/components/ui/loading-state.tsx": {
    "path": "src/components/ui/loading-state.tsx",
-   "lines": 383,
+   "lines": 367,
    "exports": [
     "function LoadingState",
     "function LoadingStateCard",
     "function AdaptiveLoading",
-    "function SkeletonGrid",
     "function SkeletonStats",
     "function StatCardSkeleton",
     "function StatsGridSkeleton",
@@ -176427,7 +176426,7 @@
   },
   "src/components/ui/skeleton.tsx": {
    "path": "src/components/ui/skeleton.tsx",
-   "lines": 195,
+   "lines": 210,
    "exports": [
     "const skeletonVariants",
     "interface SkeletonProps",
@@ -176438,7 +176437,8 @@
     "function SkeletonStatCard",
     "function SkeletonTable",
     "function SkeletonList",
-    "function SkeletonChart"
+    "function SkeletonChart",
+    "function SkeletonGrid"
    ]
   },
   "src/components/ui/slider.tsx": {
@@ -220644,10 +220644,23 @@
   }
  },
  "git": {
-  "sha": "3d924fe9c25fad77808309a8b2f60f766b5ec407",
+  "sha": "9fa2acddf47c5bfd8311828baece0e06050a5ed7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9fa2acd",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "chore(ui): unifica esqueletos de carregamento e atualiza a escala de texto (#1193)",
+    "files": [
+     "docs/ux/escala-tipografica.md",
+     "eslint-suppressions.json",
+     "src/components/ui/loading-state.tsx",
+     "src/components/ui/skeleton.tsx",
+     "src/pages/IncidentMetrics.tsx"
+    ]
+   },
    {
     "sha": "3d924fe",
     "date": "2026-12-28",
@@ -221464,25 +221477,16 @@
      "src/test/ligasComSaidaDeErro.test.tsx",
      "src/test/opiniaoMudaSituacao.test.tsx"
     ]
-   },
-   {
-    "sha": "cb5e429",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1160)",
-    "files": [
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/pages/IncidentMetrics.tsx",
-    5
+    "eslint-suppressions.json",
+    6
    ],
    [
-    "eslint-suppressions.json",
-    5
+    "src/pages/IncidentMetrics.tsx",
+    6
    ],
    [
     "src/pages/Runbook.tsx",

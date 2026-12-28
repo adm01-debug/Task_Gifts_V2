@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d924fe9c25fad77808309a8b2f60f766b5ec407` (2026-12-28T17:08:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9fa2acddf47c5bfd8311828baece0e06050a5ed7` (2026-12-28T17:41:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2602 |
 | arquivos_codigo | 2007 |
-| linhas_codigo | 341963 |
+| linhas_codigo | 341962 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -305,15 +305,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_com_drift_migration_vs_types: 17 — ex.: achievements, economy_grants, engagement_factors
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
-- componentes_com_nome_duplicado: 4 — ex.: LevelUpCelebration, SkeletonList, StatCard
+- componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
 - scripts_orfaos: 12 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16841 nós · 43816 arestas · 1193 comunidades · grafo do commit `3d924fe9`
-- comunidades maiores: vitest (325), react (322), lucide-react (320), sonner (234), button.tsx (217), client.ts (215), @testing-library/react (195), Profile.tsx (170), select.tsx (149), QuizAdmin.tsx (127), useAuth.tsx (118), AccessibilityProvider.tsx (116)
+- 16841 nós · 43817 arestas · 1261 comunidades · grafo do commit `9fa2acdd`
+- comunidades maiores: card.tsx (322), button.tsx (295), vitest (271), client.ts (245), lucide-react (233), react (224), cn (190), @testing-library/react (171), empty-state.tsx (169), @tanstack/react-query (153), react-router-dom (131), useIsMobile (131)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -331,8 +331,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/LiveLeaderboard.tsx (13)
 - src/index.css (13)
 - tailwind.config.ts (13)
+- eslint-suppressions.json (12)
 - src/components/WeeklyChallengeCard.tsx (12)
-- src/components/profile/ProfileAchievements.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-28 `9fa2acd` chore(ui): unifica esqueletos de carregamento e atualiza a escala de texto (#1193)
 - 2026-12-28 `3d924fe` fix(textos): nomes de pilares, titulos em ingles e maiusculas trocadas (#1192)
 - 2026-12-28 `94e44c4` fix(navegacao): trilha acima do titulo nas 18 telas internas de admin (#1191)
 - 2026-12-28 `6ab164a` fix(a11y): retorno com proximo passo, dialogo de nivel com Esc e abas na URL (#1189)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `a431f05` fix(notificacoes): uma so assinatura de tempo real para a tela nao cair (#1170)
 - 2026-12-27 `339bb12` fix(a11y): região principal única e layout no celular (#1177)
 - 2026-12-27 `6f81dc5` fix(consultas): corrige ligas, perfil, ranking de kudos, permissões e polling (#1172)
-- 2026-12-27 `0ef0365` fix(navegacao): rolagem, voltar, links e fluxos incompletos (#1175)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

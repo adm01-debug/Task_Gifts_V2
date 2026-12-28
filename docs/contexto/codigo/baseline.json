@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d924fe9c25fad77808309a8b2f60f766b5ec407",
+  "commit": "9fa2acddf47c5bfd8311828baece0e06050a5ed7",
   "branch": "main",
-  "data_commit": "2026-12-28T17:08:08-03:00",
+  "data_commit": "2026-12-28T17:41:21-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9fa2acd",
+    "data": "2026-12-28",
+    "assunto": "chore(ui): unifica esqueletos de carregamento e atualiza a escala de texto (#1193)"
+   },
    {
     "sha": "3d924fe",
     "data": "2026-12-28",
@@ -126,18 +131,13 @@
     "sha": "7574d04",
     "data": "2026-12-27",
     "assunto": "fix(ui): erro das ligas com saida e vazio da pesquisa continua com significado (#1166)"
-   },
-   {
-    "sha": "cbac3aa",
-    "data": "2026-12-27",
-    "assunto": "fix(design): brilhos inválidos, glow fora das telas de trabalho e classes mortas (#1164)"
    }
   ],
-  "arquivos_mudados_7d": 841,
+  "arquivos_mudados_7d": 836,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 186
+    "mudancas": 188
    },
    {
     "pasta": "src/components/admin",
@@ -250,24 +250,16 @@
     "mudancas": 13
    },
    {
+    "arquivo": "eslint-suppressions.json",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/components/WeeklyChallengeCard.tsx",
     "mudancas": 12
    },
    {
     "arquivo": "src/components/profile/ProfileAchievements.tsx",
     "mudancas": 12
-   },
-   {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "eslint-suppressions.json",
-    "mudancas": 11
    },
    {
     "arquivo": "src/components/DepartmentMissions.tsx",
@@ -294,6 +286,14 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 10
    }
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2602,
   "arquivos_codigo": 2007,
-  "linhas_codigo": 341963,
+  "linhas_codigo": 341962,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 91246
+   "linhas": 91245
   },
   "src/constants": {
    "arquivos": 1,
@@ -715,6 +715,7 @@
   "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [
    "LevelUpCelebration",
+   "SkeletonGrid",
    "SkeletonList",
    "StatCard",
    "TeamChallenges"

@@ -8,6 +8,10 @@
    "src/components/AchievementSystem.tsx",
    "src/components/ui/level-up-celebration.tsx"
   ],
+  "SkeletonGrid": [
+   "src/components/ui/loading-state.tsx",
+   "src/components/ui/skeleton.tsx"
+  ],
   "SkeletonList": [
    "src/components/ui/loading-state.tsx",
    "src/components/ui/skeleton.tsx"
@@ -7134,7 +7138,7 @@
     "TrailCardSkeleton"
    ],
    "export_default": null,
-   "linhas": 383,
+   "linhas": 367,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7392,6 +7396,7 @@
     "SkeletonAvatar",
     "SkeletonCard",
     "SkeletonChart",
+    "SkeletonGrid",
     "SkeletonList",
     "SkeletonProps",
     "SkeletonStatCard",
@@ -7399,7 +7404,7 @@
     "SkeletonText"
    ],
    "export_default": null,
-   "linhas": 195,
+   "linhas": 210,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
