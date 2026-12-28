@@ -495,3 +495,11 @@ SELECT coalesce(p.full_name, p.nome, p.id::text) AS colaborador,
 FROM public.profiles p
 LEFT JOIN auth.users u ON u.id = p.id
 ORDER BY 1;
+
+-- nome: dois_fatores_ativos
+-- Quantas contas de admin e gestor tem 2FA ligado (so contagem: o log do workflow e publico).
+SELECT
+  (SELECT count(*) FROM public.user_two_factor WHERE is_enabled) AS contas_com_2fa,
+  (SELECT count(*) FROM public.user_two_factor f JOIN public.user_roles r ON r.user_id = f.user_id
+    WHERE f.is_enabled AND r.role::text IN ('admin','manager')) AS admins_e_gestores_com_2fa,
+  (SELECT count(*) FROM public.user_roles WHERE role::text = 'admin') AS admins

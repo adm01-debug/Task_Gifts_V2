@@ -83,6 +83,18 @@ guarda sai no primeiro `IF NOT EXISTS`).
 - Frontend: `bun vitest run` 80/80 nas suítes de 2FA/`ProtectedRoute`/`Auth`; teste novo
   `src/test/segundoFatorGate.test.tsx` (5 casos).
 
+## Ações de admin e gestor (`20261301200000`)
+
+O escopo de 6 tabelas deixava o resto da administração aberto a quem tivesse só a senha.
+`has_role()` passa a negar `admin`/`manager` **do próprio chamador** enquanto a sessão dele não
+estiver verificada, o que cobre as RPCs e policies que perguntam por ele; `pode_revisar_reset_senha`,
+`is_org_admin`, as três tabelas com policy lendo `user_roles` direto (`goal_templates`,
+`geo_settings`, `geo_allowed_countries`) e a gravação de `nine_box_evaluations` pelo gestor de equipe
+foram tratadas à parte. Consulta sobre o papel de outra pessoa, cron e `service_role` não mudam.
+**Fica de fora:** edge functions que leem `user_roles` com `service_role`, e a **leitura** de gestor
+decidida só por `team_members.is_manager` (`development_plans`, `engagement_snapshots`,
+`nine_box_evaluations`, `team_members`). Prova: `scripts/db-tests/dois-fatores-admin.sql`.
+
 ## Risco e rollback
 
 Hoje não há fator ativo em produção (0 linhas), então aplicar a migration não tranca ninguém.
