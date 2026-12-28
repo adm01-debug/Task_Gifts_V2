@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,6 +13,9 @@ import { toast } from "sonner";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { getErrorMessage } from "@/lib/errorMessages";
+import { EmptyState } from "@/components/ui/empty-state";
+import { formatNumber } from "@/lib/format";
 
 interface BurnResp {
   window_minutes: number;
@@ -40,7 +44,7 @@ function burnBadge(burn: number, threshold: number) {
   return "bg-success/10 text-success border-success/40";
 }
 
-export default function BurnRate() {
+function BurnRate() {
   const qc = useQueryClient();
   const [ackOpen, setAckOpen] = useState<string | null>(null);
   const [ackNote, setAckNote] = useState("");
@@ -57,7 +61,7 @@ export default function BurnRate() {
       setAckOpen(null); setAckNote("");
       qc.invalidateQueries({ queryKey: ["burn-rate-alerts"] });
     },
-    onError: (e: unknown) => toast.error("Falha ao reconhecer: " + (e instanceof Error ? e.message : String(e))),
+    onError: (e: unknown) => toast.error("Falha ao reconhecer: " + (e instanceof Error ? getErrorMessage(e) : String(e))),
   });
 
   const results = useQuery({
@@ -171,7 +175,7 @@ export default function BurnRate() {
                         <div className="text-xs">
                           <div className="text-muted-foreground">Integrações</div>
                           <Badge variant="outline" className={burnBadge(d.webhooks.burn_rate, w.threshold)}>
-                            {d.webhooks.total === 0 ? "—" : `${d.webhooks.burn_rate.toFixed(2)}x`}
+                            {d.webhooks.total === 0 ? "—" : `${formatNumber(d.webhooks.burn_rate, 2)}x`}
                           </Badge>
                           <div className="text-muted-foreground mt-0.5">
                             {d.webhooks.total === 0 ? "sem eventos" : `${d.webhooks.failures}/${d.webhooks.total} falhas`}
@@ -183,7 +187,7 @@ export default function BurnRate() {
                         <div className="text-xs">
                           <div className="text-muted-foreground">API externa</div>
                           <Badge variant="outline" className={burnBadge(d.api_external.burn_rate, w.threshold)}>
-                            {d.api_external.total === 0 ? "—" : `${d.api_external.burn_rate.toFixed(2)}x`}
+                            {d.api_external.total === 0 ? "—" : `${formatNumber(d.api_external.burn_rate, 2)}x`}
                           </Badge>
                           <div className="text-muted-foreground mt-0.5">
                             {d.api_external.total === 0 ? "sem eventos" : `${d.api_external.failures}/${d.api_external.total} falhas`}
@@ -210,7 +214,11 @@ export default function BurnRate() {
             </div>
           )}
           {alerts.data && alerts.data.length === 0 && (
-            <div className="text-sm text-muted-foreground">Nenhum alerta de burn-rate registrado.</div>
+            <EmptyState
+              compact
+              title="Nenhum alerta de burn-rate registrado"
+              description="Alertas aparecem aqui quando o consumo do orçamento de erros acelerar."
+            />
           )}
           <div className="space-y-2">
             {alerts.data?.map((a) => (
@@ -273,3 +281,5 @@ export default function BurnRate() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(BurnRate);
