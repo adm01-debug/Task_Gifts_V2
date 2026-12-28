@@ -7,6 +7,7 @@ import { usuarioDaSessao } from "@/lib/authSessao";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FileBarChart2, RefreshCw, Download, ExternalLink, FileText } from "lucide-react";
 import { MessageSquareText, Save, Pencil, X } from "lucide-react";
@@ -20,8 +21,6 @@ import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { StatCard } from "@/components/ui/stat-card";
-import { getErrorMessage } from "@/lib/errorMessages";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 type Report = {
   id: string;
@@ -137,7 +136,7 @@ function ExecutiveMonthlyReport() {
       setEditingCommentary(false);
       qc.invalidateQueries({ queryKey: ["executive_monthly_reports"] });
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao salvar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao salvar"),
   });
 
   // Previous period = report immediately before the selected one in chronological order.
@@ -185,7 +184,7 @@ function ExecutiveMonthlyReport() {
       toast.success("Relatório gerado");
       qc.invalidateQueries({ queryKey: ["executive_monthly_reports"] });
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao gerar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao gerar"),
   });
 
   const exportCSV = () => {
@@ -311,7 +310,7 @@ function ExecutiveMonthlyReport() {
       toast.success("Postmortem criado a partir dos alertas");
       navigate(`/admin/postmortems?id=${id}&flash=1`);
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao criar postmortem"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao criar postmortem"),
   });
 
   return (
