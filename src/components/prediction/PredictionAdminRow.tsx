@@ -15,6 +15,7 @@ import {
   type PredictionAdminAction,
   type PredictionStateView,
 } from "@/lib/predictionAdmin";
+import { formatNumber } from "@/lib/format";
 
 export interface PredictionAdminRowProps {
   market: PredictionMarketRow;
@@ -54,7 +55,8 @@ export function PredictionAdminRow({ market, onSettle, onDuplicate }: Prediction
     optionCount: market.options?.length ?? 0,
     totalPool: market.total_pool,
   };
-  const now = Date.now();
+  // O relogio e lido no clique: Date.now() durante o render e impuro.
+  const acoesDisponiveis = () => actions.filter((action) => canPerform(action, view, Date.now()));
 
   const run = async (action: "publish" | "lock" | "void") => {
     try {
@@ -105,15 +107,13 @@ export function PredictionAdminRow({ market, onSettle, onDuplicate }: Prediction
           </div>
           <p className="text-xs text-muted-foreground">
             {(market.options ?? []).length} opções · pote {market.total_pool.toLocaleString("pt-BR")}{" "}
-            moedas · taxa {(market.rake_bps / 100).toFixed(1)}% · trava em{" "}
+            moedas · taxa {formatNumber(market.rake_bps / 100, 1)}% · trava em{" "}
             {new Date(market.locks_at).toLocaleString("pt-BR")}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {actions
-            .filter((action) => canPerform(action, view, now))
-            .map((action) => (
+          {acoesDisponiveis().map((action) => (
               <Button
                 key={action}
                 size="sm"
@@ -126,7 +126,7 @@ export function PredictionAdminRow({ market, onSettle, onDuplicate }: Prediction
               >
                 {ACTION_LABEL[action]}
               </Button>
-            ))}
+          ))}
           {onDuplicate && (
             <Button
               size="sm"

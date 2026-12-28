@@ -22,6 +22,7 @@ import { BulkRotateDialog } from "@/components/webhooks/BulkRotateDialog";
 import { PageContainer } from "@/components/navigation/PageContainer";
 import { getErrorMessage } from "@/lib/errorMessages";
 import { EmptyState } from "@/components/ui/empty-state";
+import { formatNumber } from "@/lib/format";
 
 interface WebhookStat {
   subscription_id: string;
@@ -210,7 +211,7 @@ function WebhooksAdmin() {
                 <li key={d.subscription_id} className="flex items-center justify-between gap-3">
                   <span className="font-medium truncate">{d.subscription_name || d.subscription_url || d.subscription_id}</span>
                   <span className="tabular-nums whitespace-nowrap">
-                    {Number(d.success_rate_pct ?? 0).toFixed(1)}% · {d.failed_deliveries}/{d.total_deliveries} falhas
+                    {formatNumber(Number(d.success_rate_pct ?? 0), 1)}% · {d.failed_deliveries}/{d.total_deliveries} falhas
                   </span>
                 </li>
               ))}
@@ -405,11 +406,11 @@ function WebhooksAdmin() {
                           )}
                         </TableCell>
                         <TableCell className="text-right tabular-nums">{row.total_deliveries}</TableCell>
-                        <TableCell className="text-right"><Badge variant={rateVariant}>{rate.toFixed(1)}%</Badge></TableCell>
+                        <TableCell className="text-right"><Badge variant={rateVariant}>{formatNumber(rate, 1)}%</Badge></TableCell>
                         <TableCell className="text-right tabular-nums">{row.p50_duration_ms ?? "—"}</TableCell>
                         <TableCell className="text-right tabular-nums">{row.p95_duration_ms ?? "—"}</TableCell>
                         <TableCell className="text-right tabular-nums">{row.p99_duration_ms ?? "—"}</TableCell>
-                        <TableCell className="text-right tabular-nums">{Number(row.avg_attempts ?? 0).toFixed(2)}</TableCell>
+                        <TableCell className="text-right tabular-nums">{formatNumber(Number(row.avg_attempts ?? 0), 2)}</TableCell>
                         <TableCell className="text-right">
                           <Button
                             variant="ghost"
