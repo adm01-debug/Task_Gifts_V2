@@ -243,7 +243,7 @@ function CampaignTeamsDashboard() {
                             )}
                           </div>
                           <div className="text-xs text-muted-foreground">
-                            {row.membersCount} participante(s)
+                            {row.membersCount} {row.membersCount === 1 ? "participante" : "participantes"}
                           </div>
                         </TableCell>
                         <TableCell className="max-w-[220px]">
