@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(campanhas): escreve participante no singular quando ha so um (#1196)",
    "fix(a11y): rotulo de departamento volta a apontar para o campo (#1195)",
    "chore(ui): unifica esqueletos de carregamento e atualiza a escala de texto (#1193)",
    "fix(textos): nomes de pilares, titulos em ingles e maiusculas trocadas (#1192)",
-   "fix(navegacao): trilha acima do titulo nas 18 telas internas de admin (#1191)",
-   "fix(a11y): retorno com proximo passo, dialogo de nivel com Esc e abas na URL (#1189)"
+   "fix(navegacao): trilha acima do titulo nas 18 telas internas de admin (#1191)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

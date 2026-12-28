@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a0b8f48c9518058d2d3eec9bd08e60bd9f9db517",
+  "sha": "e7d5a86b9220440ea132a683563b9fa4c3d03569",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-28 21:09 UTC",
+  "generated_at": "2026-12-28 21:16 UTC",
   "files_total": 2617,
   "code_files": 2457,
   "code_lines": 404181
@@ -220644,10 +220644,19 @@
   }
  },
  "git": {
-  "sha": "a0b8f48c9518058d2d3eec9bd08e60bd9f9db517",
+  "sha": "e7d5a86b9220440ea132a683563b9fa4c3d03569",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e7d5a86",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(campanhas): escreve participante no singular quando ha so um (#1196)",
+    "files": [
+     "src/pages/CampaignTeamsDashboard.tsx"
+    ]
+   },
    {
     "sha": "a0b8f48",
     "date": "2026-12-28",
@@ -221455,20 +221464,6 @@
     "files": [
      "scripts/db-tests/compra-da-loja.sql"
     ]
-   },
-   {
-    "sha": "3de663f",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ui): erros com saída, confirmação na limpeza e botões com estado de carregando (#1162)",
-    "files": [
-     "src/components/admin/MensagensColaboradores.tsx",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/IncidentMetrics.tsx",
-     "src/pages/Runbook.tsx",
-     "src/test/incidentesComSaidaDeErro.test.tsx",
-     "src/test/limpezaTelemetriaConfirmada.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -221478,11 +221473,7 @@
    ],
    [
     "src/pages/IncidentMetrics.tsx",
-    6
-   ],
-   [
-    "src/pages/Runbook.tsx",
-    4
+    5
    ],
    [
     "src/components/stats/PersonalStatsCharts.tsx",
@@ -221497,15 +221488,19 @@
     4
    ],
    [
+    "src/pages/CampaignTeamsDashboard.tsx",
+    3
+   ],
+   [
     "src/components/onboarding/TourLauncher.tsx",
     3
    ],
    [
-    "src/pages/AdminTelemetria.tsx",
+    "src/pages/LuckyWheelAdmin.tsx",
     3
    ],
    [
-    "src/pages/LuckyWheelAdmin.tsx",
+    "src/pages/Runbook.tsx",
     3
    ],
    [

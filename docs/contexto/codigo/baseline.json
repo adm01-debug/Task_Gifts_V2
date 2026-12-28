@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a0b8f48c9518058d2d3eec9bd08e60bd9f9db517",
+  "commit": "e7d5a86b9220440ea132a683563b9fa4c3d03569",
   "branch": "main",
-  "data_commit": "2026-12-28T17:46:31-03:00",
+  "data_commit": "2026-12-28T18:05:08-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e7d5a86",
+    "data": "2026-12-28",
+    "assunto": "fix(campanhas): escreve participante no singular quando ha so um (#1196)"
+   },
    {
     "sha": "a0b8f48",
     "data": "2026-12-28",
@@ -126,11 +131,6 @@
     "sha": "c79e55f",
     "data": "2026-12-27",
     "assunto": "fix(ui): bloco do usuario compacto no menu, ajuda fora do conteudo e menos movimento de verdade (#1168)"
-   },
-   {
-    "sha": "cca9a02",
-    "data": "2026-12-27",
-    "assunto": "fix(textos): abas administrativas em portugues, virgula decimal e capitalizacao dos formularios (#1167)"
    }
   ],
   "arquivos_mudados_7d": 836,
@@ -286,15 +286,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 10
    },
    {
     "arquivo": "src/components/admin/MensagensColaboradores.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 10
    }
   ],
