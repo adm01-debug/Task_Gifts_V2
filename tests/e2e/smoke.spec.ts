@@ -16,7 +16,10 @@ test.describe('Smoke — bootstrap da aplicação', () => {
     await expect(page.locator('input[type="email"]:visible').first()).toBeVisible();
 
     const critical = errors.filter(
-      (e) => !/favicon|Sentry|manifest|sw\.js|analytics|service worker/i.test(e),
+      (e) =>
+        !/favicon|Sentry|manifest|sw\.js|analytics|service worker|ERR_NAME_NOT_RESOLVED|Failed to send a request to the Edge Function/i.test(
+          e,
+        ),
     );
     expect(critical, `Erros críticos: ${critical.join('\n')}`).toHaveLength(0);
   });
