@@ -28,7 +28,7 @@ const tabs = [
   { value: "pdi", label: "PDI", icon: FileText },
   { value: "enps", label: "eNPS", icon: Gauge },
   { value: "ip-whitelist", label: "IPs permitidos", icon: Globe },
-  { value: "badges", label: "Badges e títulos", icon: Award },
+  { value: "badges", label: "Selos e títulos", icon: Award },
   { value: "notificacoes", label: "Notificações", icon: Bell },
   { value: "mensagens", label: "Mensagens", icon: Send },
   { value: "tarefas", label: "Tarefas", icon: ListChecks },
