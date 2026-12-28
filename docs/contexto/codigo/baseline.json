@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9fa2acddf47c5bfd8311828baece0e06050a5ed7",
+  "commit": "a0b8f48c9518058d2d3eec9bd08e60bd9f9db517",
   "branch": "main",
-  "data_commit": "2026-12-28T17:41:21-03:00",
+  "data_commit": "2026-12-28T17:46:31-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a0b8f48",
+    "data": "2026-12-28",
+    "assunto": "fix(a11y): rotulo de departamento volta a apontar para o campo (#1195)"
+   },
    {
     "sha": "9fa2acd",
     "data": "2026-12-28",
@@ -126,11 +131,6 @@
     "sha": "cca9a02",
     "data": "2026-12-27",
     "assunto": "fix(textos): abas administrativas em portugues, virgula decimal e capitalizacao dos formularios (#1167)"
-   },
-   {
-    "sha": "7574d04",
-    "data": "2026-12-27",
-    "assunto": "fix(ui): erro das ligas com saida e vazio da pesquisa continua com significado (#1166)"
    }
   ],
   "arquivos_mudados_7d": 836,
@@ -290,11 +290,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "arquivo": "src/components/admin/MensagensColaboradores.tsx",
     "mudancas": 10
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2602,
   "arquivos_codigo": 2007,
-  "linhas_codigo": 341962,
+  "linhas_codigo": 341963,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29750
+   "linhas": 29751
   },
   "src/services": {
    "arquivos": 118,

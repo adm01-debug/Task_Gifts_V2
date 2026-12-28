@@ -8295,7 +8295,7 @@
     "BoardTrailAdminPage"
    ],
    "export_default": "BoardTrailAdminPage",
-   "linhas": 440,
+   "linhas": 441,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminBoardTrails",
