@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,9 +12,6 @@ import { toast } from "sonner";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
-import { getErrorMessage } from "@/lib/errorMessages";
-import { EmptyState } from "@/components/ui/empty-state";
-import { formatNumber } from "@/lib/format";
 
 interface BurnResp {
   window_minutes: number;
@@ -44,7 +40,7 @@ function burnBadge(burn: number, threshold: number) {
   return "bg-success/10 text-success border-success/40";
 }
 
-function BurnRate() {
+export default function BurnRate() {
   const qc = useQueryClient();
   const [ackOpen, setAckOpen] = useState<string | null>(null);
   const [ackNote, setAckNote] = useState("");
@@ -61,7 +57,7 @@ function BurnRate() {
       setAckOpen(null); setAckNote("");
       qc.invalidateQueries({ queryKey: ["burn-rate-alerts"] });
     },
-    onError: (e: unknown) => toast.error("Falha ao reconhecer: " + (e instanceof Error ? getErrorMessage(e) : String(e))),
+    onError: (e: unknown) => toast.error("Falha ao reconhecer: " + (e instanceof Error ? e.message : String(e))),
   });
 
   const results = useQuery({
@@ -150,9 +146,9 @@ function BurnRate() {
           return (
             <Card key={pair}>
               <CardHeader>
-                <CardTitle className="flex items-center justify-between">
-                  <span className="capitalize">Par {pair === "fast" ? "Rápido (1h ∧ 5min)" : "Lento (6h ∧ 30min)"}</span>
-                  <div className="flex items-center gap-2">
+                <CardTitle className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="min-w-0 capitalize">Par {pair === "fast" ? "Rápido (1h ∧ 5min)" : "Lento (6h ∧ 30min)"}</span>
+                  <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="outline">≥ {threshold}x → {pair === "fast" ? "critical" : "high"}</Badge>
                     <Link to={`/admin/runbook/burn-rate-${pair}`}>
                       <Button variant="outline" size="sm" className="h-7">
@@ -175,7 +171,7 @@ function BurnRate() {
                         <div className="text-xs">
                           <div className="text-muted-foreground">Integrações</div>
                           <Badge variant="outline" className={burnBadge(d.webhooks.burn_rate, w.threshold)}>
-                            {d.webhooks.total === 0 ? "—" : `${formatNumber(d.webhooks.burn_rate, 2)}x`}
+                            {d.webhooks.total === 0 ? "—" : `${d.webhooks.burn_rate.toFixed(2)}x`}
                           </Badge>
                           <div className="text-muted-foreground mt-0.5">
                             {d.webhooks.total === 0 ? "sem eventos" : `${d.webhooks.failures}/${d.webhooks.total} falhas`}
@@ -187,7 +183,7 @@ function BurnRate() {
                         <div className="text-xs">
                           <div className="text-muted-foreground">API externa</div>
                           <Badge variant="outline" className={burnBadge(d.api_external.burn_rate, w.threshold)}>
-                            {d.api_external.total === 0 ? "—" : `${formatNumber(d.api_external.burn_rate, 2)}x`}
+                            {d.api_external.total === 0 ? "—" : `${d.api_external.burn_rate.toFixed(2)}x`}
                           </Badge>
                           <div className="text-muted-foreground mt-0.5">
                             {d.api_external.total === 0 ? "sem eventos" : `${d.api_external.failures}/${d.api_external.total} falhas`}
@@ -214,11 +210,7 @@ function BurnRate() {
             </div>
           )}
           {alerts.data && alerts.data.length === 0 && (
-            <EmptyState
-              compact
-              title="Nenhum alerta de burn-rate registrado"
-              description="Alertas aparecem aqui quando o consumo do orçamento de erros acelerar."
-            />
+            <div className="text-sm text-muted-foreground">Nenhum alerta de burn-rate registrado.</div>
           )}
           <div className="space-y-2">
             {alerts.data?.map((a) => (
@@ -281,5 +273,3 @@ function BurnRate() {
     </div>
   );
 }
-
-export default comRegiaoPrincipal(BurnRate);
