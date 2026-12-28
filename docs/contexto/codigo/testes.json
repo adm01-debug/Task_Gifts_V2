@@ -7212,7 +7212,7 @@
   {
    "arquivo": "tests/e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 108,
+   "linhas": 111,
    "testa": [],
    "casos": 10
   }

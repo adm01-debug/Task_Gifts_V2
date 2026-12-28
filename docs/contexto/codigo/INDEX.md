@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `30448efb52cccaa7033918e70f0e639c7c28e943` (2026-12-28T18:13:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c5188d4227c7cb6b7b0b8bfdbda36de34d9def3` (2026-12-28T19:10:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2602 |
 | arquivos_codigo | 2007 |
-| linhas_codigo | 341969 |
+| linhas_codigo | 341982 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,9 +312,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16841 nós · 43838 arestas · 1259 comunidades · grafo do commit `30448efb`
-- comunidades maiores: framer-motion (337), card.tsx (335), button.tsx (293), vitest (271), react (265), client.ts (245), cn (222), @testing-library/react (171), @tanstack/react-query (153), react-router-dom (131), useIsMobile (131), useAuth (121)
-- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), showErrorToast() (src/lib/errorMessages.ts), formatNumber() (src/lib/format.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
+- 16841 nós · 43858 arestas · 1237 comunidades · grafo do commit `8c5188d4`
+- comunidades maiores: lucide-react (365), react (297), vitest (287), client.ts (248), select.tsx (239), formatNumber (211), Mentoria.tsx (188), react-router-dom (170), @testing-library/react (163), cn (162), Shop.tsx (136), useProfiles.ts (125)
+- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -322,13 +322,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Shop.tsx (19)
 - supabase/functions/zapp-mensagens/index.ts (19)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
-- src/pages/Goals.tsx (17)
+- src/pages/Goals.tsx (16)
 - src/components/ProfileAvatarSection.tsx (15)
 - src/components/lms/ModuleViewer.tsx (15)
+- eslint-suppressions.json (14)
 - src/components/LeagueCard.tsx (14)
 - src/components/goals/GoalCard.tsx (14)
 - src/pages/TrailDetail.tsx (14)
-- eslint-suppressions.json (13)
 - src/components/LiveLeaderboard.tsx (13)
 - src/index.css (13)
 - tailwind.config.ts (13)
@@ -411,6 +411,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-28 `8c5188d` fix(formatos): decimais e plurais restantes passam pelo formatador pt-BR (#1198)
+- 2026-12-28 `ec3ebf6` fix(e2e): smoke ignora falha de rede do verificador de IP no CI (#1197)
 - 2026-12-28 `30448ef` fix(formatos): decimais com virgula nas telas de metrica (#1194)
 - 2026-12-28 `e7d5a86` fix(campanhas): escreve participante no singular quando ha so um (#1196)
 - 2026-12-28 `a0b8f48` fix(a11y): rotulo de departamento volta a apontar para o campo (#1195)
@@ -424,8 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `40c45c5` fix(ux): foco do tour, rótulos, título do 404 e confirmação ao tirar pessoa do departamento (#1186)
 - 2026-12-27 `8ed3eee` fix(design): telas sociais, de campanha e de jogo mais legíveis (#1185)
 - 2026-12-27 `d9d8092` fix(mensagens): avisos sem erro cru, um aviso por falha e texto de tela em PT-BR (#1183)
-- 2026-12-27 `2808eee` fix(ui): missoes no painel do gestor, filtros de postmortem unicos, textos em portugues (#1182)
-- 2026-12-27 `6a85ea1` fix(loja): aviso de resgate, saldo e estoque na hora, 2ª aprovação e paginação (#1180)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

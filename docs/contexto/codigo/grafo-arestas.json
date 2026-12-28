@@ -1739,7 +1739,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/useChartColors.ts"
+   "src/hooks/useChartColors.ts",
+   "src/lib/format.ts"
   ],
   "src/components/bi/BIOKRsTab.tsx": [
    "src/components/SectionErrorBoundary.tsx",
@@ -1759,7 +1760,8 @@
    "src/components/bi/BIChartComponents.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dados-do-grafico.tsx",
-   "src/components/ui/progress.tsx"
+   "src/components/ui/progress.tsx",
+   "src/lib/format.ts"
   ],
   "src/components/board/BoardChallengeDialog.tsx": [
    "src/components/ui/badge.tsx",
@@ -2319,6 +2321,7 @@
   ],
   "src/components/engagement/diagnostics/CorrelationInsights.tsx": [
    "src/components/ui/card.tsx",
+   "src/lib/format.ts",
    "src/services/climateSurveyService.ts",
    "src/services/engagementDiagnosticsService.ts"
   ],
@@ -2449,7 +2452,8 @@
    "src/components/ui/error-state.tsx",
    "src/components/ui/states.ts",
    "src/hooks/useAuth.tsx",
-   "src/hooks/useFeedback360.ts"
+   "src/hooks/useFeedback360.ts",
+   "src/lib/format.ts"
   ],
   "src/components/filters/SavedFiltersBar.tsx": [
    "src/components/ui/alert-dialog.tsx",
@@ -3089,6 +3093,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/hooks/usePredictionMarkets.ts",
+   "src/lib/format.ts",
    "src/lib/goalBetExposure.ts",
    "src/lib/goalBetStakePreview.ts",
    "src/services/predictionMarketService.ts"
@@ -4151,6 +4156,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/progress.tsx",
+   "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/lib/wagerMonthlyExposure.ts",
    "src/services/wagerAdminService.ts"
@@ -4169,6 +4175,7 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useDepartmentWars.ts",
    "src/lib/departmentWarConfig.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/services/departmentWarAdminService.ts",
    "src/services/departmentWarService.ts"

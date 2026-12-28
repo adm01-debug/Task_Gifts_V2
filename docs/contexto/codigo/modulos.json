@@ -2822,7 +2822,7 @@
    "modulo": "components/bi",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 591,
+   "linhas": 593,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2860,7 +2860,8 @@
    "depende_de_modulos": [
     "components",
     "components/ui",
-    "hooks"
+    "hooks",
+    "lib"
    ],
    "pacotes_externos": [
     "framer-motion",
@@ -4146,7 +4147,7 @@
    "modulo": "components/engagement",
    "arquivos": 20,
    "testes": 0,
-   "linhas": 2536,
+   "linhas": 2537,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4292,7 +4293,7 @@
    "modulo": "components/feedback",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 400,
+   "linhas": 402,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4380,6 +4381,7 @@
    "depende_de_modulos": [
     "components/ui",
     "hooks",
+    "lib",
     "services"
    ],
    "pacotes_externos": [
@@ -7413,7 +7415,7 @@
    "modulo": "components/prediction",
    "arquivos": 17,
    "testes": 0,
-   "linhas": 2217,
+   "linhas": 2220,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10412,7 +10414,7 @@
    "modulo": "components/wager",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 1143,
+   "linhas": 1144,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10499,7 +10501,7 @@
    "modulo": "components/war",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 732,
+   "linhas": 733,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13698,6 +13700,7 @@
     "components/auction",
     "components/audit",
     "components/auth",
+    "components/bi",
     "components/board",
     "components/boss",
     "components/campaigns",
@@ -13709,6 +13712,7 @@
     "components/duels",
     "components/engagement",
     "components/executive",
+    "components/feedback",
     "components/goals",
     "components/lms",
     "components/luckywheel",

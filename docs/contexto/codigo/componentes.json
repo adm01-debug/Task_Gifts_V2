@@ -1778,7 +1778,7 @@
     "BIDepartmentsTab"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 181,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
@@ -1820,7 +1820,7 @@
     "BITrainingTab"
    ],
    "export_default": null,
-   "linhas": 114,
+   "linhas": 115,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
@@ -3057,7 +3057,7 @@
     "CorrelationInsights"
    ],
    "export_default": null,
-   "linhas": 55,
+   "linhas": 56,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -3374,7 +3374,7 @@
     "FeedbackSummaryCard"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 127,
    "dominio": "components/feedback",
    "hooks_locais": [
     "useAuth",
@@ -5016,7 +5016,7 @@
     "StakeDialogProps"
    ],
    "export_default": null,
-   "linhas": 177,
+   "linhas": 180,
    "dominio": "components/prediction",
    "hooks_locais": [
     "usePlacePredictionStake"
@@ -7762,7 +7762,7 @@
     "WagerMonthlyExposureCardProps"
    ],
    "export_default": null,
-   "linhas": 205,
+   "linhas": 206,
    "dominio": "components/wager",
    "hooks_locais": [],
    "tabelas": [],
@@ -7777,7 +7777,7 @@
     "DepartmentWarConfigDialogProps"
    ],
    "export_default": null,
-   "linhas": 539,
+   "linhas": 540,
    "dominio": "components/war",
    "hooks_locais": [
     "useCreateDepartmentWar",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "30448efb52cccaa7033918e70f0e639c7c28e943",
+  "sha": "8c5188d4227c7cb6b7b0b8bfdbda36de34d9def3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-28 21:23 UTC",
+  "generated_at": "2026-12-28 22:20 UTC",
   "files_total": 2617,
   "code_files": 2457,
-  "code_lines": 404187
+  "code_lines": 404200
  },
  "version": "1.3.2",
- "facts_hash": "5afdb07742eb30b5",
+ "facts_hash": "7871ff64b6e1b687",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -55519,7 +55519,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -55649,7 +55649,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 111
+    "deps_count": 112
    },
    {
     "path": "",
@@ -57125,7 +57125,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "",
@@ -62316,7 +62316,7 @@
   {
    "module": "src/components",
    "files": 509,
-   "lines": 91246,
+   "lines": 91256,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -64011,7 +64011,7 @@
   {
    "module": "tests",
    "files": 6,
-   "lines": 415,
+   "lines": 418,
    "tables": [],
    "exports": [
     "sessao.ts: E2E_EMAIL, E2E_PASSWORD, HAS_CREDENTIALS, entrar, signOutFromServer"
@@ -171410,7 +171410,7 @@
   },
   "src/components/bi/BIDepartmentsTab.tsx": {
    "path": "src/components/bi/BIDepartmentsTab.tsx",
-   "lines": 180,
+   "lines": 181,
    "exports": [
     "function BIDepartmentsTab"
    ]
@@ -171435,7 +171435,7 @@
   },
   "src/components/bi/BITrainingTab.tsx": {
    "path": "src/components/bi/BITrainingTab.tsx",
-   "lines": 114,
+   "lines": 115,
    "exports": [
     "function BITrainingTab"
    ]
@@ -172792,7 +172792,7 @@
   },
   "src/components/engagement/diagnostics/CorrelationInsights.tsx": {
    "path": "src/components/engagement/diagnostics/CorrelationInsights.tsx",
-   "lines": 55,
+   "lines": 56,
    "exports": [
     "function CorrelationInsights"
    ]
@@ -173012,7 +173012,7 @@
   },
   "src/components/feedback/FeedbackSummaryCard.tsx": {
    "path": "src/components/feedback/FeedbackSummaryCard.tsx",
-   "lines": 125,
+   "lines": 127,
    "exports": [
     "function FeedbackSummaryCard"
    ],
@@ -174357,7 +174357,7 @@
   },
   "src/components/prediction/StakeDialog.tsx": {
    "path": "src/components/prediction/StakeDialog.tsx",
-   "lines": 177,
+   "lines": 180,
    "exports": [
     "interface StakeDialogProps",
     "function StakeDialog"
@@ -176672,7 +176672,7 @@
   },
   "src/components/wager/WagerMonthlyExposureCard.tsx": {
    "path": "src/components/wager/WagerMonthlyExposureCard.tsx",
-   "lines": 205,
+   "lines": 206,
    "exports": [
     "interface WagerMonthlyExposureCardProps",
     "function WagerMonthlyExposureCard"
@@ -176689,7 +176689,7 @@
   },
   "src/components/war/DepartmentWarConfigDialog.tsx": {
    "path": "src/components/war/DepartmentWarConfigDialog.tsx",
-   "lines": 539,
+   "lines": 540,
    "exports": [
     "interface DepartmentWarConfigDialogProps",
     "function DepartmentWarConfigDialog"
@@ -220593,7 +220593,7 @@
   },
   "tests/e2e/smoke.spec.ts": {
    "path": "tests/e2e/smoke.spec.ts",
-   "lines": 108,
+   "lines": 111,
    "is_test": true,
    "rule_comments": [
     "SPA: status nao deve ser 5xx; rota protegida redireciona para /auth deslogado",
@@ -220644,10 +220644,40 @@
   }
  },
  "git": {
-  "sha": "30448efb52cccaa7033918e70f0e639c7c28e943",
+  "sha": "8c5188d4227c7cb6b7b0b8bfdbda36de34d9def3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8c5188d",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(formatos): decimais e plurais restantes passam pelo formatador pt-BR (#1198)",
+    "files": [
+     "eslint-suppressions.json",
+     "src/components/auction/AuctionAdminTable.tsx",
+     "src/components/auction/AuctionCard.tsx",
+     "src/components/bi/BIDepartmentsTab.tsx",
+     "src/components/bi/BITrainingTab.tsx",
+     "src/components/engagement/diagnostics/CorrelationInsights.tsx",
+     "src/components/feedback/FeedbackSummaryCard.tsx",
+     "src/components/prediction/PredictionMarketCard.tsx",
+     "src/components/prediction/StakeDialog.tsx",
+     "src/components/wager/WagerMonthlyExposureCard.tsx",
+     "src/components/war/DepartmentWarConfigDialog.tsx",
+     "src/pages/CampaignTeamRanking.tsx",
+     "src/test/feedback360Flow.test.tsx"
+    ]
+   },
+   {
+    "sha": "ec3ebf6",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): smoke ignora falha de rede do verificador de IP no CI (#1197)",
+    "files": [
+     "tests/e2e/smoke.spec.ts"
+    ]
+   },
    {
     "sha": "30448ef",
     "date": "2026-12-28",
@@ -221443,37 +221473,6 @@
      "src/components/engagement/ContinuousSurveyWidget.tsx",
      "src/pages/Leagues.tsx"
     ]
-   },
-   {
-    "sha": "cbac3aa",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(design): brilhos inválidos, glow fora das telas de trabalho e classes mortas (#1164)",
-    "files": [
-     "eslint-suppressions.json",
-     "src/components/DepartmentMissions.tsx",
-     "src/components/LeagueCard.tsx",
-     "src/components/ProfileAvatarSection.tsx",
-     "src/components/achievements/AchievementGrid.tsx",
-     "src/components/dashboard/DashboardHeader.tsx",
-     "src/components/lms/ModuleViewer.tsx",
-     "src/components/trails/TrailCard.tsx",
-     "src/components/ui/card.tsx",
-     "src/index.css",
-     "src/pages/TrailDetail.tsx",
-     "src/stories/animations/FramerMotion.stories.tsx"
-    ]
-   },
-   {
-    "sha": "42f0b38",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "perf(telemetria): carrega o jsPDF so quando o admin exporta (#1165)",
-    "files": [
-     "src/pages/AdminTelemetria.tsx",
-     "src/test/external-db-bridge.test.ts",
-     "src/test/telemetriaPdfSobDemanda.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -221484,6 +221483,18 @@
    [
     "src/pages/IncidentMetrics.tsx",
     5
+   ],
+   [
+    "src/components/bi/BIDepartmentsTab.tsx",
+    4
+   ],
+   [
+    "src/components/bi/BITrainingTab.tsx",
+    4
+   ],
+   [
+    "src/pages/CampaignTeamRanking.tsx",
+    4
    ],
    [
     "src/pages/BurnRate.tsx",
@@ -221510,11 +221521,11 @@
     4
    ],
    [
-    "src/pages/AdminTelemetria.tsx",
+    "src/components/auction/AuctionAdminTable.tsx",
     3
    ],
    [
-    "src/pages/CampaignTeamRanking.tsx",
+    "src/components/auction/AuctionCard.tsx",
     3
    ],
    [
@@ -221538,23 +221549,11 @@
     3
    ],
    [
-    "src/components/bi/BIDepartmentsTab.tsx",
-    3
-   ],
-   [
     "src/pages/ExecutiveMonthlyReport.tsx",
     3
    ],
    [
     "src/pages/WebhookSubscriptionDetail.tsx",
-    3
-   ],
-   [
-    "src/components/AnalyticsWidget.tsx",
-    3
-   ],
-   [
-    "src/components/CompetencyRadar.tsx",
     3
    ]
   ]
