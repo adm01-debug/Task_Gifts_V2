@@ -192,3 +192,18 @@ export function SkeletonChart({ className, ...props }: SkeletonProps) {
 
 export * from "./skeletons/gamificacao";
 export * from "./skeletons/catalogo";
+
+// A grade de cartoes e a mesma familia: um so desenho de esqueleto no app.
+export function SkeletonGrid({ count = 6, className }: { count?: number; className?: string }) {
+  return (
+    <div className={cn("grid grid-cols-2 md:grid-cols-3 gap-4", className)}>
+      {Array.from({ length: count }).map((_, i) => (
+        <div key={i} className="rounded-xl border border-border bg-card p-4 space-y-3">
+          <Skeleton className="h-20 w-full rounded-lg" />
+          <Skeleton className="h-4 w-3/4" />
+          <Skeleton className="h-3 w-1/2" />
+        </div>
+      ))}
+    </div>
+  );
+}
