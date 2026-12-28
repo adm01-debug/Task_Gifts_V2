@@ -698,11 +698,6 @@
       "count": 1
     }
   },
-  "src/components/prediction/StakeDialog.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "src/components/profile/MyCelebrationDatesCard.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
