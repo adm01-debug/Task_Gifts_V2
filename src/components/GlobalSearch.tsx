@@ -129,12 +129,12 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   }, [selectedDepartments]);
 
   const quickActions = useMemo(() => [
-    { id: "dashboard", label: rotuloDoMenu("/"), icon: "ðŸ ", route: "/" },
-    { id: "trails", label: rotuloDoMenu("/trails"), icon: "ðŸ“š", route: rotaDasTrilhas },
-    { id: "quiz", label: rotuloDoMenu("/quiz"), icon: "ðŸŽ¯", route: "/quiz" },
-    { id: "shop", label: rotuloDoMenu("/loja"), icon: "ðŸ›ï¸", route: "/loja" },
-    { id: "achievements", label: rotuloDoMenu("/conquistas"), icon: "ðŸ†", route: "/conquistas" },
-    { id: "profile", label: rotuloDoMenu("/profile"), icon: "ðŸ‘¤", route: "/profile" },
+    { id: "dashboard", label: rotuloDoMenu("/"), icon: "🏠", route: "/" },
+    { id: "trails", label: rotuloDoMenu("/trails"), icon: "📚", route: rotaDasTrilhas },
+    { id: "quiz", label: rotuloDoMenu("/quiz"), icon: "🎯", route: "/quiz" },
+    { id: "shop", label: rotuloDoMenu("/loja"), icon: "🛍️", route: "/loja" },
+    { id: "achievements", label: rotuloDoMenu("/conquistas"), icon: "🏆", route: "/conquistas" },
+    { id: "profile", label: rotuloDoMenu("/profile"), icon: "👤", route: "/profile" },
   ], [rotaDasTrilhas]);
 
   const handleRecentSelect = useCallback((recent: RecentSearch) => {
@@ -323,12 +323,12 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
 
       <CommandDialog
         label="Buscar no Task Gifts"
-        description="Busque trilhas, missoes e pessoas. Use as setas para escolher e Enter para abrir."
+        description="Busque trilhas, missões e pessoas. Use as setas para escolher e Enter para abrir."
         open={open}
         onOpenChange={(aberto) => (aberto ? setOpen(true) : fecharBusca())}
       >
         <div className="flex items-center border-b border-border">
-          <CommandInput id="search-input" placeholder="Buscar trilhas, quests, usuários..." className="flex-1" value={searchQuery} onValueChange={setSearchQuery} />
+          <CommandInput id="search-input" placeholder="Buscar trilhas, missões, usuários..." className="flex-1" value={searchQuery} onValueChange={setSearchQuery} />
           <Button
             variant="ghost" size="sm"
             onClick={() => setShowFilters(!showFilters)}

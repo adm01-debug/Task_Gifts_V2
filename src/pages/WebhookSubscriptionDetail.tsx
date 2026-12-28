@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useParams } from "react-router-dom";
 import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { useQuery } from "@tanstack/react-query";
@@ -24,6 +25,7 @@ import {
 import { CheckCircle2, ChevronDown, Clock, Download, KeyRound, RefreshCw, Rocket, Webhook, XCircle } from "lucide-react";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface DeliveryLog {
   id: string;
@@ -55,7 +57,7 @@ interface RotationHistoryEntry {
   promoted: Array<{ id: string; name: string | null; url: string | null }>;
 }
 
-export default function WebhookSubscriptionDetail() {
+function WebhookSubscriptionDetail() {
   const { id } = useParams<{ id: string }>();
   const [statusFilter, setStatusFilter] = useState<"all" | "success" | "failed">("all");
   const [eventFilter, setEventFilter] = useState<string>("all");
@@ -161,7 +163,7 @@ export default function WebhookSubscriptionDetail() {
       setTimeout(() => refetch(), 1500);
       return true;
     } catch (e) {
-      toast.error(`Falha ao reenviar: ${(e as Error).message}`, { id: t });
+      toast.error(`Falha ao reenviar: ${getErrorMessage(e)}`, { id: t });
       return false;
     }
   };
@@ -448,13 +450,13 @@ function TimelineItem({ log, onResend }: { log: DeliveryLog; onResend: () => Pro
     }
   };
   const statusColor = log.success
-    ? "bg-primary/10 text-primary border-primary/30"
+    ? "bg-success/10 text-success border-success/30"
     : "bg-destructive/10 text-destructive border-destructive/30";
   return (
     <li className="ml-4">
       <span
         className={`absolute -left-[7px] mt-2 w-3 h-3 rounded-full border-2 ${
-          log.success ? "bg-primary border-primary" : "bg-destructive border-destructive"
+          log.success ? "bg-success border-success" : "bg-destructive border-destructive"
         }`}
       />
       <Collapsible open={open} onOpenChange={setOpen}>
@@ -526,3 +528,5 @@ function TimelineItem({ log, onResend }: { log: DeliveryLog; onResend: () => Pro
     </li>
   );
 }
+
+export default comRegiaoPrincipal(WebhookSubscriptionDetail);

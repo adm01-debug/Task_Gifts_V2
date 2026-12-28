@@ -97,7 +97,7 @@ describe("QuestBuilder em modo edicao", () => {
 
     expect(useQuestMock).toHaveBeenCalledWith("quest-1");
     expect(await screen.findByText("Monte uma missão para sua equipe")).toBeInTheDocument();
-    expect(campo(/T\u00edtulo da Quest/).value).toBe("Onboarding seguro");
+    expect(campo(/T\u00edtulo da Missão/).value).toBe("Onboarding seguro");
 
     fireEvent.click(screen.getByRole("button", { name: /Salvar rascunho/i }));
 
@@ -138,7 +138,7 @@ describe("QuestBuilder em modo edicao", () => {
     montar("/quest-builder");
 
     expect(await screen.findByText("Monte uma missão para sua equipe")).toBeInTheDocument();
-    fireEvent.change(campo(/T\u00edtulo da Quest/), { target: { value: "Nova" } });
+    fireEvent.change(campo(/T\u00edtulo da Missão/), { target: { value: "Nova" } });
     fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Descri\u00e7\u00e3o nova" } });
     fireEvent.click(screen.getByRole("button", { name: /Salvar rascunho/i }));
 
@@ -152,7 +152,7 @@ describe("QuestBuilder em modo edicao", () => {
     montar("/quest-builder");
 
     expect(await screen.findByText("Monte uma missão para sua equipe")).toBeInTheDocument();
-    fireEvent.change(campo(/T\u00edtulo da Quest/), { target: { value: "Nova" } });
+    fireEvent.change(campo(/T\u00edtulo da Missão/), { target: { value: "Nova" } });
     fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Descri\u00e7\u00e3o nova" } });
 
     const publicar = await abrirPublicacao();
@@ -169,7 +169,7 @@ describe("QuestBuilder em modo edicao", () => {
     expect(painel.textContent).toContain("Missão publicada");
     expect(navigate).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole("button", { name: /Ver quests/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Ver missões/i }));
     await waitFor(() => expect(navigate).toHaveBeenCalledWith("/manager", { replace: true }));
   });
 
@@ -178,14 +178,14 @@ describe("QuestBuilder em modo edicao", () => {
     montar("/quest-builder");
 
     expect(await screen.findByText("Monte uma missão para sua equipe")).toBeInTheDocument();
-    fireEvent.change(campo(/T\u00edtulo da Quest/), { target: { value: "Nova" } });
+    fireEvent.change(campo(/T\u00edtulo da Missão/), { target: { value: "Nova" } });
     fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Descri\u00e7\u00e3o nova" } });
     fireEvent.click(await abrirPublicacao());
     await screen.findByTestId("quest-publicada");
 
     fireEvent.click(screen.getByRole("button", { name: /^Criar outra$/i }));
     await waitFor(() => expect(screen.queryByTestId("quest-publicada")).not.toBeInTheDocument());
-    expect((screen.getByLabelText(/T\u00edtulo da Quest/) as HTMLInputElement).value).toBe("");
+    expect((screen.getByLabelText(/T\u00edtulo da Missão/) as HTMLInputElement).value).toBe("");
     expect(navigate).not.toHaveBeenCalled();
   });
 
@@ -195,7 +195,7 @@ describe("QuestBuilder em modo edicao", () => {
       mutateCreate.mockResolvedValue({ id: "nova-1" });
       const { unmount } = montar("/quest-builder");
       expect(await screen.findByText("Monte uma missão para sua equipe")).toBeInTheDocument();
-      fireEvent.change(campo(/T\u00edtulo da Quest/), { target: { value: "Nova" } });
+      fireEvent.change(campo(/T\u00edtulo da Missão/), { target: { value: "Nova" } });
       fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Descri\u00e7\u00e3o nova" } });
       fireEvent.click(await abrirPublicacao());
       await waitFor(() => expect(mutateCreate).toHaveBeenCalledTimes(1));

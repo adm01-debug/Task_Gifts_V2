@@ -1,3 +1,4 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useMemo } from "react";
 import {
   CartesianGrid,
@@ -19,6 +20,7 @@ import {
   type OddsStake,
 } from "@/lib/predictionOddsHistory";
 import type { PredictionMarketRow } from "@/services/predictionMarketService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface OddsHistoryChartProps {
   market: PredictionMarketRow;
@@ -86,9 +88,11 @@ export function OddsHistoryChart({ market }: OddsHistoryChartProps) {
 
   if (history.points.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-border/60 p-8 text-center text-sm text-muted-foreground">
-        Ainda não há aportes suficientes para desenhar a evolução das cotações.
-      </div>
+      <EmptyState
+        compact
+        title="Ainda não há aportes suficientes"
+        description="A evolução das cotações aparece conforme os palpites chegarem."
+      />
     );
   }
 
@@ -115,48 +119,50 @@ export function OddsHistoryChart({ market }: OddsHistoryChartProps) {
       </div>
 
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart accessibilityLayer data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-            <XAxis
-              dataKey="t"
-              tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
-              minTickGap={32}
-            />
-            <YAxis
-              domain={[0, 100]}
-              unit="%"
-              tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
-            />
-            <Tooltip
-              contentStyle={{
-                background: "hsl(var(--card))",
-                border: "1px solid hsl(var(--border))",
-                borderRadius: "0.75rem",
-                fontSize: "0.8rem",
-              }}
-              formatter={(value, name) => [
-                `${typeof value === "number" ? value.toFixed(1) : String(value ?? "")}%`,
-                options.find((o) => o.id === name)?.label ?? name,
-              ]}
-            />
-            <Legend
-              formatter={(name: string) => options.find((o) => o.id === name)?.label ?? name}
-              wrapperStyle={{ fontSize: "0.75rem" }}
-            />
-            {options.map((option, index) => (
-              <Line
-                key={option.id}
-                type="monotone"
-                dataKey={option.id}
-                stroke={SERIES_COLORS[index % SERIES_COLORS.length]}
-                strokeWidth={2}
-                dot={false}
-                isAnimationActive={false}
+        <GraficoAcessivel titulo="Evolução das cotações" dados={chartData} rotulo="t" series={options.map((o) => ({ chave: o.id, nome: `${o.label} (%)` }))}>
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart accessibilityLayer data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+              <XAxis
+                dataKey="t"
+                tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+                minTickGap={32}
               />
-            ))}
-          </LineChart>
-        </ResponsiveContainer>
+              <YAxis
+                domain={[0, 100]}
+                unit="%"
+                tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+              />
+              <Tooltip
+                contentStyle={{
+                  background: "hsl(var(--card))",
+                  border: "1px solid hsl(var(--border))",
+                  borderRadius: "0.75rem",
+                  fontSize: "0.8rem",
+                }}
+                formatter={(value, name) => [
+                  `${typeof value === "number" ? value.toFixed(1) : String(value ?? "")}%`,
+                  options.find((o) => o.id === name)?.label ?? name,
+                ]}
+              />
+              <Legend
+                formatter={(name: string) => options.find((o) => o.id === name)?.label ?? name}
+                wrapperStyle={{ fontSize: "0.75rem" }}
+              />
+              {options.map((option, index) => (
+                <Line
+                  key={option.id}
+                  type="monotone"
+                  dataKey={option.id}
+                  stroke={SERIES_COLORS[index % SERIES_COLORS.length]}
+                  strokeWidth={2}
+                  dot={false}
+                  isAnimationActive={false}
+                />
+              ))}
+            </LineChart>
+          </ResponsiveContainer>
+        </GraficoAcessivel>
       </div>
     </div>
   );

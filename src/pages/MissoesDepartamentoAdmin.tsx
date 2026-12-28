@@ -208,14 +208,14 @@ export default function MissoesDepartamentoAdmin() {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="space-y-2">
-                  <Label>Departamento</Label>
+                  <Label htmlFor="missao-departamento">Departamento</Label>
                   <Select
                     value={formulario.department_id ?? "geral"}
                     onValueChange={(v) =>
                       setFormulario({ ...formulario, department_id: v === "geral" ? null : v })
                     }
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="missao-departamento">
                       <SelectValue placeholder="Todos" />
                     </SelectTrigger>
                     <SelectContent>
@@ -230,14 +230,14 @@ export default function MissoesDepartamentoAdmin() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Frequencia</Label>
+                  <Label htmlFor="missao-frequencia">Frequencia</Label>
                   <Select
                     value={formulario.frequency}
                     onValueChange={(v) =>
                       setFormulario({ ...formulario, frequency: v as MissionAdminInput["frequency"] })
                     }
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="missao-frequencia">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -251,12 +251,12 @@ export default function MissoesDepartamentoAdmin() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Metrica que conta</Label>
+                  <Label htmlFor="missao-metrica">Metrica que conta</Label>
                   <Select
                     value={formulario.metric_key}
                     onValueChange={(v) => setFormulario({ ...formulario, metric_key: v })}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="missao-metrica">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

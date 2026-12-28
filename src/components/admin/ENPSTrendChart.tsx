@@ -1,3 +1,4 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -36,6 +37,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 import { CHART_COLORS } from "@/hooks/useChartColors";
+import { EmptyState } from "@/components/ui/empty-state";
 export function ENPSTrendChart() {
   const [selectedDepartment, setSelectedDepartment] = useState<string>("");
   const [dataPoints, setDataPoints] = useState<string>("12");
@@ -102,7 +104,7 @@ export function ENPSTrendChart() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center flex-wrap gap-3">
           <Select value={selectedDepartment || "todos"} onValueChange={(v) => setSelectedDepartment(v === "todos" ? "" : v)}>
             <SelectTrigger className="w-full sm:w-[180px]">
               <SelectValue placeholder="Todos departamentos" />
@@ -257,47 +259,51 @@ export function ENPSTrendChart() {
               Carregando dados...
             </div>
           ) : chartData.length === 0 ? (
-            <div className="h-[350px] flex items-center justify-center text-muted-foreground">
-              Nenhum dado disponível
-            </div>
+            <EmptyState
+              compact className="h-[350px]"
+              title="Nenhum dado disponível"
+              description="O gráfico usa os retratos do eNPS. Gere um novo retrato para o primeiro ponto aparecer."
+            />
           ) : (
             <div className="h-[350px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart accessibilityLayer data={chartData}>
-                  <defs>
-                    <linearGradient id="colorEnps" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#6366f1" stopOpacity={0.4} />
-                      <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                  <XAxis dataKey="date" className="text-xs" />
-                  <YAxis domain={[-100, 100]} className="text-xs" />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "hsl(var(--card))",
-                      border: "1px solid hsl(var(--border))",
-                      borderRadius: "8px",
-                    }}
-                    labelFormatter={(label) => `Data: ${label}`}
-                  />
-                  {/* Reference lines for zones */}
-                  <ReferenceLine y={50} stroke={CHART_COLORS[2]} strokeDasharray="5 5" label={{ value: "Excelente (50+)", fill: CHART_COLORS[2], fontSize: 12 }} />
-                  <ReferenceLine y={0} stroke={CHART_COLORS[7]} strokeDasharray="5 5" label={{ value: "Neutro (0)", fill: CHART_COLORS[7], fontSize: 12 }} />
-                  <ReferenceLine y={-50} stroke={CHART_COLORS[5]} strokeDasharray="5 5" />
-                  <Area
-                    type="monotone"
-                    dataKey="enps"
-                    stroke={CHART_COLORS[0]}
-                    strokeWidth={2}
-                    fillOpacity={1}
-                    fill="url(#colorEnps)"
-                    name="eNPS Score"
-                    dot={{ fill: "#6366f1", strokeWidth: 2 }}
-                    activeDot={{ r: 6, fill: "#6366f1" }}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
+              <GraficoAcessivel titulo="Evolução do eNPS" dados={chartData} rotulo="date" series={[{ chave: "enps", nome: "eNPS" }]}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart accessibilityLayer data={chartData}>
+                    <defs>
+                      <linearGradient id="colorEnps" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#6366f1" stopOpacity={0.4} />
+                        <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                    <XAxis dataKey="date" className="text-xs" />
+                    <YAxis domain={[-100, 100]} className="text-xs" />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "hsl(var(--card))",
+                        border: "1px solid hsl(var(--border))",
+                        borderRadius: "8px",
+                      }}
+                      labelFormatter={(label) => `Data: ${label}`}
+                    />
+                    {/* Reference lines for zones */}
+                    <ReferenceLine y={50} stroke={CHART_COLORS[2]} strokeDasharray="5 5" label={{ value: "Excelente (50+)", fill: CHART_COLORS[2], fontSize: 12 }} />
+                    <ReferenceLine y={0} stroke={CHART_COLORS[7]} strokeDasharray="5 5" label={{ value: "Neutro (0)", fill: CHART_COLORS[7], fontSize: 12 }} />
+                    <ReferenceLine y={-50} stroke={CHART_COLORS[5]} strokeDasharray="5 5" />
+                    <Area
+                      type="monotone"
+                      dataKey="enps"
+                      stroke={CHART_COLORS[0]}
+                      strokeWidth={2}
+                      fillOpacity={1}
+                      fill="url(#colorEnps)"
+                      name="eNPS Score"
+                      dot={{ fill: "#6366f1", strokeWidth: 2 }}
+                      activeDot={{ r: 6, fill: "#6366f1" }}
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </GraficoAcessivel>
             </div>
           )}
         </CardContent>
@@ -311,31 +317,35 @@ export function ENPSTrendChart() {
         </CardHeader>
         <CardContent>
           {chartData.length === 0 ? (
-            <div className="h-[300px] flex items-center justify-center text-muted-foreground">
-              Nenhum dado disponível
-            </div>
+            <EmptyState
+              compact className="h-[300px]"
+              title="Nenhum dado disponível"
+              description="O comparativo usa os retratos do eNPS. Gere um novo retrato para o primeiro ponto aparecer."
+            />
           ) : (
             <div className="h-[300px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart accessibilityLayer data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                  <XAxis dataKey="date" className="text-xs" />
-                  <YAxis className="text-xs" />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "hsl(var(--card))",
-                      border: "1px solid hsl(var(--border))",
-                      borderRadius: "8px",
-                    }}
-                  />
-                  <Legend />
-                  <Line type="monotone" dataKey="enps" name="eNPS" stroke={CHART_COLORS[0]} strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="mood" name="Humor (%)" stroke={CHART_COLORS[2]} strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="participation" name="Participação (%)" stroke={CHART_COLORS[7]} strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="punctuality" name="Pontualidade (%)" stroke={CHART_COLORS[5]} strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="training" name="Treinamentos (%)" stroke={CHART_COLORS[3]} strokeWidth={2} dot={false} />
-                </LineChart>
-              </ResponsiveContainer>
+              <GraficoAcessivel titulo="Comparativo de métricas" dados={chartData} rotulo="date" series={[{ chave: "enps", nome: "eNPS" }, { chave: "mood", nome: "Humor (%)" }, { chave: "participation", nome: "Participação (%)" }, { chave: "punctuality", nome: "Pontualidade (%)" }, { chave: "training", nome: "Treinamentos (%)" }]}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart accessibilityLayer data={chartData}>
+                    <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                    <XAxis dataKey="date" className="text-xs" />
+                    <YAxis className="text-xs" />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "hsl(var(--card))",
+                        border: "1px solid hsl(var(--border))",
+                        borderRadius: "8px",
+                      }}
+                    />
+                    <Legend />
+                    <Line type="monotone" dataKey="enps" name="eNPS" stroke={CHART_COLORS[0]} strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="mood" name="Humor (%)" stroke={CHART_COLORS[2]} strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="participation" name="Participação (%)" stroke={CHART_COLORS[7]} strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="punctuality" name="Pontualidade (%)" stroke={CHART_COLORS[5]} strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="training" name="Treinamentos (%)" stroke={CHART_COLORS[3]} strokeWidth={2} dot={false} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </GraficoAcessivel>
             </div>
           )}
         </CardContent>

@@ -36,6 +36,7 @@ import { PERIOD_OPTIONS } from "@/lib/campaignTeamMetrics";
 import { StatCard } from "@/components/ui/stat-card";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 // Selo do pódio: antes o 1o lugar usava text-warning-strong sobre gradiente de
 // ouro e o 2o usava slate-200/400 (fora da paleta, ilegivel no tema escuro).
@@ -68,7 +69,7 @@ function MetricCard({ label, value, hint, icon }: MetricCardProps) {
  * Dashboard consolidado de ranking por equipe: contribuição, atingimento e
  * pagamentos já realizados, com filtros por campanha e por período.
  */
-export default function CampaignTeamsDashboard() {
+function CampaignTeamsDashboard() {
   const {
     campaignId,
     setCampaignId,
@@ -242,7 +243,7 @@ export default function CampaignTeamsDashboard() {
                             )}
                           </div>
                           <div className="text-xs text-muted-foreground">
-                            {row.membersCount} participante(s)
+                            {row.membersCount} {row.membersCount === 1 ? "participante" : "participantes"}
                           </div>
                         </TableCell>
                         <TableCell className="max-w-[220px]">
@@ -294,3 +295,5 @@ export default function CampaignTeamsDashboard() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(CampaignTeamsDashboard);

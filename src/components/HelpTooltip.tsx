@@ -48,11 +48,11 @@ export function HelpTooltip({
 // Predefined help texts for common features
 export const helpTexts = {
   xp: "XP (Pontos de Experiência) são ganhos ao completar atividades. Acumule XP para subir de nível!",
-  coins: "Moedas são usadas para comprar recompensas na loja. Ganhe através de quests e desafios.",
+  coins: "Moedas são usadas para comprar recompensas na loja. Ganhe através de missões e desafios.",
   streak: "Streak representa seus dias consecutivos de atividade. Mantenha a sequência para bônus!",
   level: "Seu nível aumenta conforme ganha XP. Níveis mais altos desbloqueiam itens especiais.",
   combo: "Combo multiplica seu XP quando executa ações consecutivas no mesmo dia.",
-  quests: "Quests são tarefas diárias que você pode completar para ganhar recompensas.",
+  quests: "Missões são tarefas diárias que você pode completar para ganhar recompensas.",
   trails: "Trilhas são caminhos de aprendizado com módulos e certificações.",
   kudos: "Kudos são reconhecimentos que você pode enviar para colegas por bom trabalho.",
   duels: "Duelos são desafios 1v1 contra colegas para ver quem ganha mais XP.",

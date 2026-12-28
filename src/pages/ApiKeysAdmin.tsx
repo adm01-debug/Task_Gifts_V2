@@ -31,6 +31,7 @@ import {
 } from "@/services/apiKeysService";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 function formatDate(value: string | null): string {
   if (!value) return "—";
@@ -63,7 +64,7 @@ export default function ApiKeysAdmin() {
       toast.success("Segredo rotacionado. atualize a integração.");
     },
     onError: (err: unknown) =>
-      toast.error(err instanceof Error ? err.message : "Falha ao rotacionar o segredo."),
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Falha ao rotacionar o segredo."),
   });
 
   const toggleMutation = useMutation({
@@ -73,7 +74,7 @@ export default function ApiKeysAdmin() {
       toast.success("Status atualizado.");
     },
     onError: (err: unknown) =>
-      toast.error(err instanceof Error ? err.message : "Falha ao atualizar o status."),
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Falha ao atualizar o status."),
   });
 
   const deleteMutation = useMutation({
@@ -83,7 +84,7 @@ export default function ApiKeysAdmin() {
       toast.success("Chave removida.");
     },
     onError: (err: unknown) =>
-      toast.error(err instanceof Error ? err.message : "Falha ao remover a chave."),
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Falha ao remover a chave."),
   });
 
   return (

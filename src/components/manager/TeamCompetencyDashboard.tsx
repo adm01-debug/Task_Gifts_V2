@@ -1,3 +1,5 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
+import { EmptyState } from "@/components/ui/empty-state";
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
@@ -21,6 +23,7 @@ import { useProfiles } from "@/hooks/useProfiles";
 import { invokeEdgeSafe } from "@/lib/requestId";
 import { CompetencyRecommendationsDialog, type RecommendationsResponse } from "./CompetencyRecommendationsDialog";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface TeamMemberCompetency {
   userId: string; displayName: string; level: number;
@@ -102,7 +105,7 @@ export function TeamCompetencyDashboard() {
         toast.info("A IA está indisponível: sugestões geradas pelas regras locais.");
       }
     },
-    onError: (error) => { toast.error(error instanceof Error ? error.message : "Erro ao buscar recomendações"); },
+    onError: (error) => { toast.error(error instanceof Error ? getErrorMessage(error) : "Erro ao buscar recomendações"); },
   });
 
   const handleGetRecommendations = (member: TeamMemberCompetency) => {
@@ -142,7 +145,7 @@ export function TeamCompetencyDashboard() {
   };
 
   if (loadingMembers || loadingCompetencies) return <div className="space-y-6"><div className="grid grid-cols-1 md:grid-cols-3 gap-4">{[1, 2, 3].map(i => <Skeleton key={i} className="h-32" />)}</div><Skeleton className="h-80" /></div>;
-  if (!teamStats || !teamCompetencies?.length) return <Card className="p-8 text-center bg-card/50 border-border/50"><Users className="w-12 h-12 mx-auto text-muted-foreground mb-4" /><h3 className="text-lg font-semibold text-foreground">Nenhum dado disponível</h3></Card>;
+  if (!teamStats || !teamCompetencies?.length) return <Card className="bg-card/50 border-border/50"><EmptyState icon={Users} title="Nenhum dado disponível" description="O painel aparece quando houver colaboradores vinculados à equipe." /></Card>;
 
   return (
     <div className="space-y-6">
@@ -163,10 +166,10 @@ export function TeamCompetencyDashboard() {
       {/* Charts */}
       <div className="grid lg:grid-cols-2 gap-6">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}>
-          <Card className="p-6 bg-card/50 border-border/50"><h3 className="text-lg font-semibold text-foreground mb-4">Radar de competências</h3><div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><RadarChart accessibilityLayer data={teamStats.teamAverage}><PolarGrid stroke="hsl(var(--border))" /><PolarAngleAxis dataKey="area" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }} /><PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }} /><Radar name="Média" dataKey="value" stroke="hsl(var(--primary))" fill="hsl(var(--primary))" fillOpacity={0.4} strokeWidth={2} /></RadarChart></ResponsiveContainer></div></Card>
+          <Card className="p-6 bg-card/50 border-border/50"><h3 className="text-lg font-semibold text-foreground mb-4">Radar de competências</h3><div className="h-[300px]"><GraficoAcessivel titulo="Radar de competências" dados={teamStats.teamAverage} rotulo="area" series={[{ chave: "value", nome: "Média" }]}><ResponsiveContainer width="100%" height="100%"><RadarChart accessibilityLayer data={teamStats.teamAverage}><PolarGrid stroke="hsl(var(--border))" /><PolarAngleAxis dataKey="area" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }} /><PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }} /><Radar name="Média" dataKey="value" stroke="hsl(var(--primary))" fill="hsl(var(--primary))" fillOpacity={0.4} strokeWidth={2} /></RadarChart></ResponsiveContainer></GraficoAcessivel></div></Card>
         </motion.div>
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 }}>
-          <Card className="p-6 bg-card/50 border-border/50"><h3 className="text-lg font-semibold text-foreground mb-4">Distribuição por competência</h3><div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><BarChart accessibilityLayer data={teamStats.teamAverage} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" domain={[0, 100]} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }} /><YAxis type="category" dataKey="area" width={120} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }} /><Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} /><Bar dataKey="value" radius={[0, 4, 4, 0]}>{teamStats.teamAverage.map((entry, index) => <Cell key={`cell-${index}`} fill={getCompetencyColor(entry.area)} />)}</Bar></BarChart></ResponsiveContainer></div></Card>
+          <Card className="p-6 bg-card/50 border-border/50"><h3 className="text-lg font-semibold text-foreground mb-4">Distribuição por competência</h3><div className="h-[300px]"><GraficoAcessivel titulo="Distribuição por competência" dados={teamStats.teamAverage} rotulo="area" series={[{ chave: "value", nome: "Média" }]}><ResponsiveContainer width="100%" height="100%"><BarChart accessibilityLayer data={teamStats.teamAverage} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" domain={[0, 100]} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }} /><YAxis type="category" dataKey="area" width={120} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }} /><Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} /><Bar dataKey="value" radius={[0, 4, 4, 0]}>{teamStats.teamAverage.map((entry, index) => <Cell key={`cell-${index}`} fill={getCompetencyColor(entry.area)} />)}</Bar></BarChart></ResponsiveContainer></GraficoAcessivel></div></Card>
         </motion.div>
       </div>
 

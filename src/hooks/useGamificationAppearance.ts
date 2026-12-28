@@ -7,6 +7,7 @@ import {
   type ThemeInput,
   type TitleInput,
 } from "@/services/gamificationAppearanceService";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const CHAVE = ["gamificacao-aparencia"];
 
@@ -36,7 +37,7 @@ export function useGamificationAppearance() {
       invalidar();
       toast.success(variavel.id ? "Tema atualizado" : "Tema criado");
     },
-    onError: (error: Error) => toast.error("Não foi possível salvar o tema", { description: error.message }),
+    onError: (error: Error) => toast.error("Não foi possível salvar o tema", { description: getErrorMessage(error) }),
   });
 
   const excluirTema = useMutation({
@@ -45,7 +46,7 @@ export function useGamificationAppearance() {
       invalidar();
       toast.success("Tema excluído");
     },
-    onError: (error: Error) => toast.error("Não foi possível excluir o tema", { description: error.message }),
+    onError: (error: Error) => toast.error("Não foi possível excluir o tema", { description: getErrorMessage(error) }),
   });
 
   const salvarSelo = useMutation({
@@ -54,7 +55,7 @@ export function useGamificationAppearance() {
       invalidar();
       toast.success(variavel.id ? "Selo atualizado" : "Selo criado");
     },
-    onError: (error: Error) => toast.error("Não foi possível salvar o selo", { description: error.message }),
+    onError: (error: Error) => toast.error("Não foi possível salvar o selo", { description: getErrorMessage(error) }),
   });
 
   const excluirSelo = useMutation({
@@ -63,7 +64,7 @@ export function useGamificationAppearance() {
       invalidar();
       toast.success("Selo excluído");
     },
-    onError: (error: Error) => toast.error("Não foi possível excluir o selo", { description: error.message }),
+    onError: (error: Error) => toast.error("Não foi possível excluir o selo", { description: getErrorMessage(error) }),
   });
 
   const salvarTitulo = useMutation({
@@ -72,7 +73,7 @@ export function useGamificationAppearance() {
       invalidar();
       toast.success(variavel.id ? "Título atualizado" : "Título criado");
     },
-    onError: (error: Error) => toast.error("Não foi possível salvar o título", { description: error.message }),
+    onError: (error: Error) => toast.error("Não foi possível salvar o título", { description: getErrorMessage(error) }),
   });
 
   const excluirTitulo = useMutation({
@@ -81,7 +82,7 @@ export function useGamificationAppearance() {
       invalidar();
       toast.success("Título excluído");
     },
-    onError: (error: Error) => toast.error("Não foi possível excluir o título", { description: error.message }),
+    onError: (error: Error) => toast.error("Não foi possível excluir o título", { description: getErrorMessage(error) }),
   });
 
   const concederTitulo = useMutation({
@@ -92,7 +93,7 @@ export function useGamificationAppearance() {
       queryClient.invalidateQueries({ queryKey: [...CHAVE, "concedidos"] });
       toast.success("Título concedido");
     },
-    onError: (error: Error) => toast.error("Não foi possível conceder o título", { description: error.message }),
+    onError: (error: Error) => toast.error("Não foi possível conceder o título", { description: getErrorMessage(error) }),
   });
 
   const revogarTitulo = useMutation({
@@ -102,7 +103,7 @@ export function useGamificationAppearance() {
       queryClient.invalidateQueries({ queryKey: [...CHAVE, "concedidos"] });
       toast.success("Título revogado");
     },
-    onError: (error: Error) => toast.error("Não foi possível revogar o título", { description: error.message }),
+    onError: (error: Error) => toast.error("Não foi possível revogar o título", { description: getErrorMessage(error) }),
   });
 
   return {

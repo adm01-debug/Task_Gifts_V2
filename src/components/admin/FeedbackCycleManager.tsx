@@ -150,7 +150,7 @@ export function FeedbackCycleManager() {
                 Novo ciclo
               </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent aria-describedby={undefined}>
               <DialogHeader>
                 <DialogTitle>{editingId ? "Editar Ciclo de Feedback" : "Novo ciclo de Feedback"}</DialogTitle>
               </DialogHeader>
@@ -184,7 +184,7 @@ export function FeedbackCycleManager() {
                     value={formData.cycle_type}
                     onValueChange={(value: "360" | "manager" | "peer" | "self") => setFormData({ ...formData, cycle_type: value })}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="cycle_type">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

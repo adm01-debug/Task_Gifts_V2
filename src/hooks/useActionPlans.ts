@@ -6,6 +6,7 @@ import {
   type ActionPlanStatus,
 } from "@/services/actionPlansService";
 import { logger } from "@/services/loggingService";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const STALE = 60 * 1000;
 
@@ -27,7 +28,7 @@ export function useActionPlanItems(planId: string | null) {
 }
 
 function reportError(err: unknown, fallback: string) {
-  const message = err instanceof Error ? err.message : fallback;
+  const message = err instanceof Error ? getErrorMessage(err) : fallback;
   logger.error(fallback, message);
   toast.error(fallback, { description: message });
 }

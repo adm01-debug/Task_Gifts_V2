@@ -23,6 +23,20 @@ linha e peso, então a tela escreve só o papel e não pode divergir.
 | Legenda | `text-caption` | metadado, contador | 12px / 400 |
 | Rótulo | `text-label` | rótulo de campo, eyebrow | 12px / 0,05em |
 
+Onde os papéis são aplicados hoje (medido em 27/12/2026, `grep -ro "text-<papel>" src`):
+
+| Papel | Usos |
+| --- | --- |
+| `text-caption` | 464 |
+| `text-bloco` | 33 |
+| `text-metrica` | 31 |
+| `text-corpo` | 16 |
+| `text-secao` | 12 |
+| `text-titulo` | 4 |
+| `text-vitrine`, `text-leitura`, `text-label` | 1 cada |
+
+`text-caption` (12px) carrega a maior parte da tela porque legenda e metadado são o que mais aparece. `text-bloco` e `text-metrica` cobrem cartões e números. `text-titulo` fica no `PageShell` (h1) e nas telas técnicas que desenham o próprio cabeçalho, como métricas de incidentes. `text-vitrine` só na abertura de campanha e no login, e `text-leitura` só em texto corrido longo: o número baixo não é pendência, é onde o papel faz sentido.
+
 Regra prática: **se a tela precisa escrever `text-xl font-semibold`, o papel
 está faltando no `tailwind.config.ts`** — acrescente o papel em vez de
 recompor classes na tela. Os degraus antigos por utilitário continuam

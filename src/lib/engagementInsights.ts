@@ -11,6 +11,12 @@
 
 import { safeNumber } from "@/lib/climateBenchmark";
 import type { PillarBenchmarkComparison } from "@/lib/climateBenchmark";
+import { PILLAR_LABELS, type ClimatePillar } from "@/services/climateSurveyService";
+
+/** Nome legível do pilar; chave desconhecida volta como veio. */
+function nomeDoPilar(pilar: string): string {
+  return PILLAR_LABELS[pilar as ClimatePillar]?.pt ?? pilar;
+}
 
 /** Respondentes mínimos para que um recorte gere recomendação. */
 export const INSIGHT_MIN_RESPONDENTS = 5;
@@ -160,7 +166,7 @@ function pillarInsights(pillars: InsightPillarInput[]): EngagementInsight[] {
         kind: "pillar_critical",
         severity: severityForScore(score),
         pillar,
-        title: `Pilar "${pillar}" abaixo do aceitável`,
+        title: `Pilar "${nomeDoPilar(pillar)}" abaixo do aceitável`,
         description: `Score ${round1(score).toFixed(1)}/10 com ${respondents} respondentes no recorte.`,
         recommendation:
           "Priorize um plano de ação 5W2H para este pilar e valide as causas com escuta qualificada antes do próximo ciclo.",
@@ -172,7 +178,7 @@ function pillarInsights(pillars: InsightPillarInput[]): EngagementInsight[] {
         kind: "strength",
         severity: "positive",
         pillar,
-        title: `Pilar "${pillar}" é um ponto forte`,
+        title: `Pilar "${nomeDoPilar(pillar)}" é um ponto forte`,
         description: `Score ${round1(score).toFixed(1)}/10 com ${respondents} respondentes.`,
         recommendation:
           "Documente as práticas deste pilar e replique-as nas áreas com menor pontuação.",

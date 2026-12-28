@@ -338,7 +338,7 @@ export const engagementReportsService = {
 
       return {
         id,
-        name: quest?.title || "Quest Desconhecida",
+        name: quest?.title || "Missão Desconhecida",
         completions: stats.completions,
         avgTime: avgTimeHours > 0 ? `${avgTimeHours.toFixed(1)}h` : "N/A",
         // Não existe nota de quest no banco: nem `custom_quests` nem

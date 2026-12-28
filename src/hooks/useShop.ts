@@ -1,9 +1,11 @@
-import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { profileKeys } from "./useProfiles";
 import type { Profile } from "@/services/profilesService";
 import {
   shopService,
+  type PurchaseStatus,
   type RewardCategory,
+  type ShopPurchase,
   type ShopReward,
   type ShopPromotion,
   type CreateRewardInput,
@@ -13,6 +15,7 @@ import {
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
 import { showErrorToast } from "@/lib/errorMessages";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export const shopKeys = {
   all: ["shop"] as const,
@@ -43,41 +46,73 @@ export function useShopRewardsByCategory(category: RewardCategory) {
   });
 }
 
+export const PEDIDOS_POR_PAGINA = 50;
+
+/** A proxima pagina comeca onde as anteriores pararam; pagina incompleta encerra. */
+const proximoInicio = (ultima: unknown[], paginas: unknown[][]) =>
+  ultima.length === PEDIDOS_POR_PAGINA ? paginas.reduce((n, p) => n + p.length, 0) : undefined;
+
+/** Um pedido novo entre duas paginas desloca o range: a linha da borda viria duas vezes. */
+const juntarPaginas = <T extends { id: string }>(dados: { pages: T[][] }): T[] => [
+  ...new Map(dados.pages.flat().map((p) => [p.id, p])).values(),
+];
+
 export function useUserPurchases() {
   const { user } = useAuth();
 
-  return useQuery({
+  return useInfiniteQuery({
     queryKey: shopKeys.purchases(user?.id ?? ""),
-    queryFn: () => shopService.getUserPurchases(user!.id),
+    queryFn: ({ pageParam }) => shopService.getUserPurchases(user!.id, pageParam, PEDIDOS_POR_PAGINA),
+    initialPageParam: 0,
+    getNextPageParam: proximoInicio,
+    select: juntarPaginas<ShopPurchase>,
     enabled: !!user,
     staleTime: 30000,
   });
 }
 
-type ResgateEmAndamento = { rewardId: string; quantity: number; precoUnitario: number; saldoAntes: number };
+type ResgateEmAndamento = {
+  rewardId: string;
+  quantity: number;
+  precoUnitario: number;
+  saldoAntes: number;
+  estoqueAntes: number | null;
+};
 
 export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
   const { onVerResgates } = opcoes;
   const queryClient = useQueryClient();
   const { user } = useAuth();
+  const definirEstoque = (rewardId: string, stock: number) =>
+    queryClient.setQueryData<ShopReward[]>(shopKeys.rewards(), (lista) =>
+      lista?.map((r) => (r.id === rewardId ? { ...r, stock } : r)),
+    );
 
   return useMutation({
     mutationKey: ["shop", "resgate"],
-    mutationFn: ({ rewardId, quantity = 1, requestId }: { rewardId: string; quantity?: number; requestId?: string }) =>
+    // `precoUnitario` e' o preco em tela (com promocao) e so' serve ao cache:
+    // quem cobra e' o servidor.
+    mutationFn: ({ rewardId, quantity = 1, requestId }: { rewardId: string; quantity?: number; requestId?: string; precoUnitario?: number }) =>
       shopService.purchaseReward(user!.id, rewardId, quantity, requestId),
-    // O saldo cai na hora: com a API lenta (2 s) o contador nao fica parado.
-    // O servidor continua sendo a fonte da verdade (onSettled invalida).
-    onMutate: async ({ rewardId, quantity = 1 }) => {
+    // Saldo e estoque caem na hora: com a API lenta (2 s) a tela nao fica parada.
+    // O servidor continua sendo a fonte da verdade (sucesso e erro invalidam).
+    onMutate: async ({ rewardId, quantity = 1, precoUnitario: precoEmTela }) => {
       const chavePerfil = profileKeys.detail(user!.id);
-      await queryClient.cancelQueries({ queryKey: chavePerfil });
+      await Promise.all([
+        queryClient.cancelQueries({ queryKey: chavePerfil }),
+        queryClient.cancelQueries({ queryKey: shopKeys.rewards(), exact: true }),
+      ]);
       const perfil = queryClient.getQueryData<Profile>(chavePerfil);
-      const precoUnitario = queryClient
+      const recompensa = queryClient
         .getQueryData<ShopReward[]>(shopKeys.rewards())
-        ?.find((r) => r.id === rewardId)?.price_coins ?? 0;
+        ?.find((r) => r.id === rewardId);
+      const precoUnitario = precoEmTela ?? recompensa?.price_coins ?? 0;
+      const estoqueAntes = recompensa?.stock ?? null;
       if (perfil && typeof perfil.coins === "number") {
         queryClient.setQueryData<Profile>(chavePerfil, { ...perfil, coins: perfil.coins - precoUnitario * quantity });
       }
-      return { rewardId, quantity, precoUnitario, saldoAntes: perfil?.coins ?? 0 } satisfies ResgateEmAndamento;
+      if (estoqueAntes !== null) definirEstoque(rewardId, Math.max(0, estoqueAntes - quantity));
+      return { rewardId, quantity, precoUnitario, saldoAntes: perfil?.coins ?? 0, estoqueAntes } satisfies ResgateEmAndamento;
     },
     onSuccess: ({ purchase, alreadyProcessed }, _variaveis, contexto) => {
       queryClient.invalidateQueries({ queryKey: shopKeys.all });
@@ -108,6 +143,9 @@ export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
     onError: (error: Error, _variaveis, contexto) => {
       // Devolve o saldo debitado na hora e diz que ele voltou, para a pessoa nao
       // ficar em duvida sobre quanto tem.
+      if (contexto && contexto.estoqueAntes !== null) {
+        definirEstoque(contexto.rewardId, contexto.estoqueAntes);
+      }
       if (contexto && user) {
         const chavePerfil = profileKeys.detail(user.id);
         const perfil = queryClient.getQueryData<Profile>(chavePerfil);
@@ -121,18 +159,19 @@ export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
       // Preco e estoque vem do servidor: o saldo/promocao em tela pode ter mudado.
       queryClient.invalidateQueries({ queryKey: shopKeys.rewards() });
       queryClient.invalidateQueries({ queryKey: ["profiles"] });
-      const motivo = error.message || "Erro ao resgatar recompensa";
+      const motivo = error.message ? getErrorMessage(error) : "Erro ao resgatar recompensa";
       // Etapa 167: o RPC so diz "coins insuficientes". Se o saldo baixou em outra
       // aba, o numero em tela esta velho; o fetch do perfil ja foi refeito acima.
+      // "Estoque insuficiente" tambem tem "insuficiente": testar a frase inteira.
+      const faltamMoedas = /(moedas|coins) insuficientes/i.test(motivo);
+      const semEstoque = /estoque|esgotad/i.test(motivo);
       toast.error(
-        /insuficiente/i.test(motivo)
+        faltamMoedas
           ? "Saldo insuficiente — seu saldo foi atualizado. Confira o valor na tela."
-          : `Resgate não concluído — suas moedas foram devolvidas. ${motivo}`,
-        {
-          description: /estoque|esgotad/i.test(motivo)
-            ? "O item aparece como esgotado na loja."
-            : undefined,
-        },
+          : semEstoque
+            ? "Item esgotado — suas moedas foram devolvidas."
+            : `Resgate não concluído — suas moedas foram devolvidas. ${motivo}`,
+        { description: semEstoque ? "O item aparece como esgotado na loja." : undefined },
       );
     },
   });
@@ -148,11 +187,30 @@ export function useAdminRewards() {
   });
 }
 
-export function useAdminPurchases() {
-  return useQuery({
-    queryKey: shopKeys.adminPurchases(),
-    queryFn: () => shopService.getAllPurchasesAdmin(),
+export function useAdminPurchases(status?: PurchaseStatus) {
+  return useInfiniteQuery({
+    queryKey: [...shopKeys.adminPurchases(), status ?? "todos"],
+    queryFn: ({ pageParam }) =>
+      shopService.getAllPurchasesAdmin({ status, inicio: pageParam, limite: PEDIDOS_POR_PAGINA }),
+    initialPageParam: 0,
+    getNextPageParam: proximoInicio,
+    select: juntarPaginas<Awaited<ReturnType<typeof shopService.getAllPurchasesAdmin>>[number]>,
     placeholderData: keepPreviousData,
+    staleTime: 30000,
+  });
+}
+
+/** Totais do painel: contados no banco, nao no que ja foi carregado. */
+export function useAdminPurchaseCounts() {
+  return useQuery({
+    queryKey: [...shopKeys.adminPurchases(), "contagem"],
+    queryFn: async () => {
+      const [total, pendentes] = await Promise.all([
+        shopService.countPurchasesAdmin(),
+        shopService.countPurchasesAdmin("pending"),
+      ]);
+      return { total, pendentes };
+    },
     staleTime: 30000,
   });
 }

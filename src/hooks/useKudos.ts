@@ -1,15 +1,18 @@
 import { useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { subMonths } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
 import { tratarStatusRealtime } from "@/lib/realtimeStatus";
 import { kudosService, type KudosInsert } from "@/services/kudosService";
 import { useAuth } from "./useAuth";
 import { toast } from "@/components/ui/sonner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export const kudosKeys = {
   all: ["kudos"] as const,
   badges: () => [...kudosKeys.all, "badges"] as const,
   recent: (limit: number) => [...kudosKeys.all, "recent", limit] as const,
+  ultimoMes: () => [...kudosKeys.all, "ultimo-mes"] as const,
   received: (userId: string) => [...kudosKeys.all, "received", userId] as const,
   given: (userId: string) => [...kudosKeys.all, "given", userId] as const,
   count: (userId: string) => [...kudosKeys.all, "count", userId] as const,
@@ -78,7 +81,8 @@ function assinaturaDeKudos(userId: string, invalidar: () => void, avisar: () => 
   };
 }
 
-export function useRecentKudos(limit = 20) {
+/** Mantém as consultas de kudos atualizadas pelo canal compartilhado. */
+function useKudosAoVivo() {
   const queryClient = useQueryClient();
   const { user } = useAuth();
 
@@ -99,11 +103,25 @@ export function useRecentKudos(limit = 20) {
     });
 
     return assinar;
-  }, [user?.id, queryClient, toast]);
+  }, [user?.id, queryClient]);
+}
+
+export function useRecentKudos(limit = 20) {
+  useKudosAoVivo();
 
   return useQuery({
     queryKey: kudosKeys.recent(limit),
     queryFn: () => kudosService.getRecentKudos(limit),
+  });
+}
+
+/** Kudos do último mês, completos, para o ranking. */
+export function useKudosDoUltimoMes() {
+  useKudosAoVivo();
+
+  return useQuery({
+    queryKey: kudosKeys.ultimoMes(),
+    queryFn: () => kudosService.getKudosDesde(subMonths(new Date(), 1).toISOString()),
   });
 }
 
@@ -139,6 +157,9 @@ export function useGiveKudos(opcoes?: { onReenviar?: () => void }) {
   });
 
   return useMutation({
+    // Etapa 126: offline o envio falha na hora; o padrão do Query pausaria a
+    // mutation e a reenviaria sozinha na reconexão.
+    networkMode: "always",
     mutationFn: (kudos: KudosInsert & { toName?: string }) => kudosService.giveKudos(kudos),
     onSuccess: (result, variaveis) => {
       queryClient.invalidateQueries({ queryKey: kudosKeys.all });
@@ -184,7 +205,7 @@ export function useGiveKudos(opcoes?: { onReenviar?: () => void }) {
       toast.error("Não enviamos seu reconhecimento.", {
         description: limite
           ? "Você já usou o limite de hoje. O texto digitado foi mantido."
-          : `${mensagem || "A conexão falhou."} Seu texto foi mantido.`,
+          : `${mensagem ? getErrorMessage(error) : "A conexão falhou."} Seu texto foi mantido.`,
         action: reenviar.current ? { label: "Tentar de novo", onClick: () => reenviar.current?.() } : undefined,
         // Etapa 123: erro acionável não pode sumir sozinho; só sai quando a pessoa dispensa.
         duration: Infinity,

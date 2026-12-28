@@ -459,7 +459,7 @@ export function createTeamPerformanceReport(
           { metric: "Total de Membros", value: members.length },
           { metric: "XP total da Equipe", value: totalXP },
           { metric: "Nível médio", value: avgLevel.toFixed(1) },
-          { metric: "Quests completadas", value: members.reduce((sum, m) => sum + m.questsCompleted, 0) },
+          { metric: "Missões completadas", value: members.reduce((sum, m) => sum + m.questsCompleted, 0) },
         ],
         columns: [
           { key: "metric", label: "Métrica" },
@@ -481,7 +481,7 @@ export function createTeamPerformanceReport(
           { key: "nome", label: "Nome" },
           { key: "nivel", label: "Nível", format: "number" },
           { key: "xp", label: "XP", format: "number" },
-          { key: "quests", label: "Quests", format: "number" },
+          { key: "quests", label: "Missões", format: "number" },
           { key: "streak", label: "Streak (dias)", format: "number" },
           { key: "moedas", label: "Moedas", format: "number" },
         ],

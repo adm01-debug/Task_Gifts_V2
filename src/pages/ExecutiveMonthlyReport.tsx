@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -19,6 +20,8 @@ import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { StatCard } from "@/components/ui/stat-card";
+import { getErrorMessage } from "@/lib/errorMessages";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 type Report = {
   id: string;
@@ -50,7 +53,7 @@ const fmtMin = (n: number | null) => (n == null ? "—" : n < 60 ? `${n.toFixed(
 // CSV-safe: wrap in quotes and escape embedded quotes/newlines per RFC 4180.
 const csvEscape = (s: string) => `"${s.replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
 
-export default function ExecutiveMonthlyReport() {
+function ExecutiveMonthlyReport() {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -134,7 +137,7 @@ export default function ExecutiveMonthlyReport() {
       setEditingCommentary(false);
       qc.invalidateQueries({ queryKey: ["executive_monthly_reports"] });
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao salvar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao salvar"),
   });
 
   // Previous period = report immediately before the selected one in chronological order.
@@ -182,7 +185,7 @@ export default function ExecutiveMonthlyReport() {
       toast.success("Relatório gerado");
       qc.invalidateQueries({ queryKey: ["executive_monthly_reports"] });
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao gerar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao gerar"),
   });
 
   const exportCSV = () => {
@@ -308,7 +311,7 @@ export default function ExecutiveMonthlyReport() {
       toast.success("Postmortem criado a partir dos alertas");
       navigate(`/admin/postmortems?id=${id}&flash=1`);
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao criar postmortem"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao criar postmortem"),
   });
 
   return (
@@ -630,39 +633,41 @@ export default function ExecutiveMonthlyReport() {
                 </div>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b text-xs text-muted-foreground text-left">
-                        <th className="py-2 pr-3">Tipo</th>
-                        <th className="py-2 pr-3 text-right">Total</th>
-                        <th className="py-2 pr-3 text-right">Resolvidos</th>
-                        <th className="py-2 pr-3 text-right">MTTR</th>
-                        <th className="py-2 pr-3"></th>
-                      </tr>
-                    </thead>
-                    <tbody>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Tipo</TableHead>
+                        <TableHead className="text-right">Total</TableHead>
+                        <TableHead className="text-right">Resolvidos</TableHead>
+                        <TableHead className="text-right">Tempo de resolução</TableHead>
+                        <TableHead>
+                          <span className="sr-only">Ações</span>
+                        </TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
                       {selected.breakdown_by_type.map((row) => (
-                        <tr key={row.alert_type} className="border-b last:border-0">
-                          <td className="py-2 pr-3 font-mono text-xs">{row.alert_type}</td>
-                          <td className="py-2 pr-3 text-right">{row.total}</td>
-                          <td className="py-2 pr-3 text-right">
-                            <Badge variant="outline" className="text-caption">
+                        <TableRow key={row.alert_type}>
+                          <TableCell className="font-mono text-xs">{row.alert_type}</TableCell>
+                          <TableCell className="text-right">{row.total}</TableCell>
+                          <TableCell className="text-right">
+                            <Badge variant="outline" className="text-xs">
                               {row.total > 0 ? Math.round((row.resolved / row.total) * 100) : 0}%
                             </Badge>
-                          </td>
-                          <td className="py-2 pr-3 text-right">{fmtMin(row.mttr_minutes)}</td>
-                          <td className="py-2 pr-3 text-right">
+                          </TableCell>
+                          <TableCell className="text-right">{fmtMin(row.mttr_minutes)}</TableCell>
+                          <TableCell className="text-right">
                             <Link
                               to={`/admin/incident-metrics?type=${encodeURIComponent(row.alert_type)}`}
                               className="inline-flex min-h-6 items-center gap-1 text-xs text-primary hover:underline"
                             >
-                              <ExternalLink className="w-3 h-3" /> métricas
+                              <ExternalLink className="h-3 w-3" aria-hidden /> métricas
                             </Link>
-                          </td>
-                        </tr>
+                          </TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </div>
               )}
             </CardContent>
@@ -758,3 +763,5 @@ function Kpi({ label, value, hint, tone = "neutral", delta, spark, sparkLowerIsB
     />
   );
 }
+
+export default comRegiaoPrincipal(ExecutiveMonthlyReport);

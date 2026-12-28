@@ -1,3 +1,4 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useMemo, useState } from "react";
 import { Activity, AlertTriangle, Coins, Download, LineChart as LineChartIcon, TrendingDown, TrendingUp } from "lucide-react";
 import {
@@ -218,59 +219,61 @@ export function LuckyWheelPayoutTrend() {
         ) : null}
 
         <div className="h-72 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart accessibilityLayer data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
-              <CartesianGrid strokeDasharray="3 3" className="stroke-border/50" />
-              <XAxis dataKey="date" tick={{ fontSize: 12 }} interval="preserveStartEnd" />
-              <YAxis yAxisId="left" tick={{ fontSize: 12 }} />
-              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} />
-              <Tooltip
-                contentStyle={{
-                  background: "hsl(var(--card))",
-                  border: "1px solid hsl(var(--border))",
-                  borderRadius: 12,
-                  fontSize: 12,
-                }}
-                formatter={(value, name) =>
-                  typeof value === "number"
-                    ? [numberFormat.format(value), String(name)]
-                    : ["sem dados", String(name)]
-                }
-              />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
-              <Line
-                yAxisId="left"
-                type="monotone"
-                dataKey="coins"
-                name="Moedas pagas"
-                stroke="hsl(var(--primary))"
-                strokeWidth={2}
-                dot={false}
-                connectNulls={false}
-              />
-              <Line
-                yAxisId="left"
-                type="monotone"
-                dataKey="projected"
-                name="Projetado"
-                stroke="hsl(var(--muted-foreground))"
-                strokeDasharray="4 4"
-                strokeWidth={1.5}
-                dot={false}
-                connectNulls={false}
-              />
-              <Line
-                yAxisId="right"
-                type="monotone"
-                dataKey="chiRatio"
-                name="χ² / limite crítico"
-                stroke="hsl(var(--destructive))"
-                strokeWidth={2}
-                dot={false}
-                connectNulls={false}
-              />
-            </LineChart>
-          </ResponsiveContainer>
+          <GraficoAcessivel titulo="Tendência de payout" dados={chartData} rotulo="date" series={[{ chave: "coins", nome: "Moedas pagas" }, { chave: "projected", nome: "Projetado" }, { chave: "chiRatio", nome: "χ² / limite crítico" }]}>
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart accessibilityLayer data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+                <CartesianGrid strokeDasharray="3 3" className="stroke-border/50" />
+                <XAxis dataKey="date" tick={{ fontSize: 12 }} interval="preserveStartEnd" />
+                <YAxis yAxisId="left" tick={{ fontSize: 12 }} />
+                <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} />
+                <Tooltip
+                  contentStyle={{
+                    background: "hsl(var(--card))",
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: 12,
+                    fontSize: 12,
+                  }}
+                  formatter={(value, name) =>
+                    typeof value === "number"
+                      ? [numberFormat.format(value), String(name)]
+                      : ["sem dados", String(name)]
+                  }
+                />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
+                <Line
+                  yAxisId="left"
+                  type="monotone"
+                  dataKey="coins"
+                  name="Moedas pagas"
+                  stroke="hsl(var(--primary))"
+                  strokeWidth={2}
+                  dot={false}
+                  connectNulls={false}
+                />
+                <Line
+                  yAxisId="left"
+                  type="monotone"
+                  dataKey="projected"
+                  name="Projetado"
+                  stroke="hsl(var(--muted-foreground))"
+                  strokeDasharray="4 4"
+                  strokeWidth={1.5}
+                  dot={false}
+                  connectNulls={false}
+                />
+                <Line
+                  yAxisId="right"
+                  type="monotone"
+                  dataKey="chiRatio"
+                  name="χ² / limite crítico"
+                  stroke="hsl(var(--destructive))"
+                  strokeWidth={2}
+                  dot={false}
+                  connectNulls={false}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </GraficoAcessivel>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">

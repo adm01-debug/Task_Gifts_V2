@@ -27,6 +27,7 @@ import { cn } from "@/lib/utils";
 import { StatCard } from "@/components/ui/stat-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export interface CampaignImportDialogProps {
   campaignId: string;
@@ -108,7 +109,7 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
           reset();
           return;
         }
-        const msg = err instanceof Error ? err.message : "Nao foi possivel ler o arquivo.";
+        const msg = err instanceof Error ? getErrorMessage(err) : "Nao foi possivel ler o arquivo.";
         setFatalError(msg);
         setStage("idle");
       }
@@ -160,7 +161,7 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
       setOpen(false);
       reset();
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Erro ao aplicar a importacao.";
+      const msg = err instanceof Error ? getErrorMessage(err) : "Erro ao aplicar a importacao.";
       sonner.error("Falha na importação", { id: "importacao-campanha", description: msg });
       setProgresso(null);
       setStage("preview");

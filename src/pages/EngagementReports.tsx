@@ -1,3 +1,4 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useState } from "react";
 import { motion } from "framer-motion";
 
@@ -77,11 +78,11 @@ export default function EngagementReports() {
     }
     if ((topQuests ?? []).length > 0) {
       sections.push({
-        title: "Top quests",
+        title: "Top missões",
         type: "table",
         data: (topQuests ?? []) as unknown as Record<string, unknown>[],
         columns: [
-          { key: "name", label: "Quest" },
+          { key: "name", label: "Missão" },
           { key: "completions", label: "Conclusões" },
           { key: "avgTime", label: "Tempo médio" },
         ],
@@ -191,44 +192,52 @@ export default function EngagementReports() {
             <div className="grid lg:grid-cols-2 gap-6">
               <ChartCard title="Tendência de conclusões" subtitle="Trilhas completadas vs iniciadas" delay={0.1} loading={loadingTrend}>
                 <div className="h-72">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart accessibilityLayer data={completionTrend || []}>
-                      <defs>
-                        <linearGradient id="colorCompleted" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#10b981" stopOpacity={0.3} /><stop offset="95%" stopColor="#10b981" stopOpacity={0} /></linearGradient>
-                        <linearGradient id="colorStarted" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#6366f1" stopOpacity={0.3} /><stop offset="95%" stopColor="#6366f1" stopOpacity={0} /></linearGradient>
-                      </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                      <Tooltip content={<EngagementCustomTooltip />} /><Legend />
-                      <Area type="monotone" dataKey="started" name="Iniciadas" stroke={CHART_COLORS[0]} fillOpacity={1} fill="url(#colorStarted)" />
-                      <Area type="monotone" dataKey="completed" name="Completadas" stroke={CHART_COLORS[2]} fillOpacity={1} fill="url(#colorCompleted)" />
-                    </AreaChart>
-                  </ResponsiveContainer>
+                  <GraficoAcessivel titulo="Tendência de conclusões" dados={completionTrend} rotulo="month" series={[{ chave: "started", nome: "Iniciadas" }, { chave: "completed", nome: "Completadas" }]}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart accessibilityLayer data={completionTrend || []}>
+                        <defs>
+                          <linearGradient id="colorCompleted" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#10b981" stopOpacity={0.3} /><stop offset="95%" stopColor="#10b981" stopOpacity={0} /></linearGradient>
+                          <linearGradient id="colorStarted" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#6366f1" stopOpacity={0.3} /><stop offset="95%" stopColor="#6366f1" stopOpacity={0} /></linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                        <Tooltip content={<EngagementCustomTooltip />} /><Legend />
+                        <Area type="monotone" dataKey="started" name="Iniciadas" stroke={CHART_COLORS[0]} fillOpacity={1} fill="url(#colorStarted)" />
+                        <Area type="monotone" dataKey="completed" name="Completadas" stroke={CHART_COLORS[2]} fillOpacity={1} fill="url(#colorCompleted)" />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  </GraficoAcessivel>
                 </div>
               </ChartCard>
 
               <ChartCard title="Engajamento semanal" subtitle="Distribuição por dia da semana" delay={0.2} loading={loadingWeekly}>
                 <div className="h-72">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart accessibilityLayer data={weeklyEngagement || []}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                      <Tooltip content={<EngagementCustomTooltip />} /><Legend />
-                      <Bar dataKey="hours" name="Horas" fill={CHART_COLORS[3]} radius={[4, 4, 0, 0]} /><Bar dataKey="quests" name="Quests" fill={CHART_COLORS[4]} radius={[4, 4, 0, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
+                  <GraficoAcessivel titulo="Engajamento semanal" dados={weeklyEngagement} rotulo="day" series={[{ chave: "hours", nome: "Horas" }, { chave: "quests", nome: "Missões" }]}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart accessibilityLayer data={weeklyEngagement || []}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                        <Tooltip content={<EngagementCustomTooltip />} /><Legend />
+                        <Bar dataKey="hours" name="Horas" fill={CHART_COLORS[3]} radius={[4, 4, 0, 0]} /><Bar dataKey="quests" name="Missões" fill={CHART_COLORS[4]} radius={[4, 4, 0, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </GraficoAcessivel>
                 </div>
               </ChartCard>
             </div>
 
-            <ChartCard title="Quests mais populares" subtitle="Ranking por conclusões" delay={0.3} loading={loadingTop}>
+            <ChartCard title="Missões mais populares" subtitle="Ranking por conclusões" delay={0.3} loading={loadingTop}>
               <div className="space-y-3">
                 {(topQuests || []).length === 0 ? (
-                  <p className="text-sm text-muted-foreground text-center py-8">Nenhuma quest completada ainda.</p>
+                  <EmptyState
+                    compact
+                    title="Nenhuma missão completada ainda"
+                    description="O ranking aparece após as primeiras conclusões."
+                  />
                 ) : topQuests?.map((quest, index) => (
                   <motion.div key={quest.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 + index * 0.05 }} className="flex items-center gap-4 p-3 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
                     <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm">{index + 1}</div>
                     <div className="flex-1 min-w-0"><p className="font-medium text-foreground truncate">{quest.name}</p><p className="text-sm text-muted-foreground">Tempo médio: {quest.avgTime}</p></div>
                     <div className="text-right"><p className="font-semibold text-foreground">{quest.completions}</p><p className="text-xs text-muted-foreground">conclusões</p></div>
-                    {quest.rating != null && (<Badge variant="outline" className="bg-warning/10 text-warning-strong border-warning/40">★ {quest.rating.toFixed(1)}</Badge>)}
+                    {quest.rating != null && (<Badge variant="outline" className="bg-warning/10 text-warning-strong border-warning/40">★ {formatNumber(quest.rating, 1)}</Badge>)}
                   </motion.div>
                 ))}
               </div>
@@ -248,13 +257,17 @@ export default function EngagementReports() {
                         description="Os gráficos aparecem quando houver colaboradores com departamento e atividade registrada."
                       />
                     ) : (
-                      <ResponsiveContainer width="100%" height="100%">
-                        <BarChart accessibilityLayer data={departmentPerformance || []} layout="vertical">
-                          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis dataKey="name" type="category" stroke="hsl(var(--muted-foreground))" fontSize={12} width={80} />
-                          <Tooltip content={<EngagementCustomTooltip />} /><Legend />
-                          <Bar dataKey="completion" name="Conclusão %" fill={CHART_COLORS[2]} radius={[0, 4, 4, 0]} /><Bar dataKey="engagement" name="Engajamento" fill={CHART_COLORS[0]} radius={[0, 4, 4, 0]} />
-                        </BarChart>
-                      </ResponsiveContainer>
+                      <>
+                      <GraficoAcessivel titulo="Performance por departamento" dados={departmentPerformance} rotulo="name" series={[{ chave: "completion", nome: "Conclusão %" }, { chave: "engagement", nome: "Engajamento" }]}>
+                        <ResponsiveContainer width="100%" height="100%">
+                          <BarChart accessibilityLayer data={departmentPerformance || []} layout="vertical">
+                            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis dataKey="name" type="category" stroke="hsl(var(--muted-foreground))" fontSize={12} width={80} />
+                            <Tooltip content={<EngagementCustomTooltip />} /><Legend />
+                            <Bar dataKey="completion" name="Conclusão %" fill={CHART_COLORS[2]} radius={[0, 4, 4, 0]} /><Bar dataKey="engagement" name="Engajamento" fill={CHART_COLORS[0]} radius={[0, 4, 4, 0]} />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      </GraficoAcessivel>
+                      </>
                     )}
                   </div>
                 </ChartCard>
@@ -263,16 +276,24 @@ export default function EngagementReports() {
               <ChartCard title="Distribuição por dificuldade" delay={0.2} loading={loadingDiff}>
                 <div className="h-80">
                   {(difficultyDistribution || []).every(d => d.value === 0) ? (
-                    <div className="flex items-center justify-center h-full text-muted-foreground">Nenhuma quest ativa.</div>
+                    <EmptyState
+                      compact className="h-full"
+                      title="Nenhuma missão ativa"
+                      description="Ative missões para ver a distribuição por dificuldade."
+                    />
                   ) : (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <RechartsPie>
-                        <Pie data={difficultyDistribution || []} cx="50%" cy="50%" innerRadius={60} outerRadius={100} paddingAngle={4} dataKey="value" label={({ name, value }) => value > 0 ? `${name}: ${value}%` : ""}>
-                          {(difficultyDistribution || []).map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                        </Pie>
-                        <Tooltip content={<EngagementCustomTooltip />} />
-                      </RechartsPie>
-                    </ResponsiveContainer>
+                    <>
+                    <GraficoAcessivel titulo="Distribuição por dificuldade" dados={difficultyDistribution} rotulo="name" series={[{ chave: "value", nome: "Missões" }]}>
+                      <ResponsiveContainer width="100%" height="100%">
+                        <RechartsPie>
+                          <Pie data={difficultyDistribution || []} cx="50%" cy="50%" innerRadius={60} outerRadius={100} paddingAngle={4} dataKey="value" label={({ name, value }) => value > 0 ? `${name}: ${value}%` : ""}>
+                            {(difficultyDistribution || []).map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
+                          </Pie>
+                          <Tooltip content={<EngagementCustomTooltip />} />
+                        </RechartsPie>
+                      </ResponsiveContainer>
+                    </GraficoAcessivel>
+                    </>
                   )}
                 </div>
               </ChartCard>

@@ -1,3 +1,4 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -265,46 +266,48 @@ export function CompetencyRadar({
           </div>
         ) : (
           <div className={compact ? "h-48" : "h-72"}>
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart accessibilityLayer data={chartData} cx="50%" cy="50%" outerRadius="75%">
-                <PolarGrid
-                  stroke="hsl(var(--border))"
-                  strokeOpacity={0.3}
-                />
-                <PolarAngleAxis
-                  dataKey="area"
-                  tick={{
-                    fill: "hsl(var(--muted-foreground))",
-                    fontSize: compact ? 10 : 12,
-                  }}
-                  tickLine={false}
-                />
-                <PolarRadiusAxis
-                  angle={30}
-                  domain={[0, 100]}
-                  tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
-                  tickCount={5}
-                  axisLine={false}
-                />
-                <Radar
-                  name="Competência"
-                  dataKey="value"
-                  stroke="hsl(var(--primary))"
-                  fill="hsl(var(--primary))"
-                  fillOpacity={0.3}
-                  strokeWidth={2}
-                  dot={{
-                    r: 4,
-                    fill: "hsl(var(--primary))",
-                    stroke: "hsl(var(--background))",
-                    strokeWidth: 2,
-                  }}
-                  animationDuration={1000}
-                  animationEasing="ease-out"
-                />
-                <Tooltip content={renderCustomTooltip} />
-              </RadarChart>
-            </ResponsiveContainer>
+            <GraficoAcessivel titulo="Radar de competências" dados={chartData} rotulo="area" series={[{ chave: "value", nome: "Competência" }]}>
+              <ResponsiveContainer width="100%" height="100%">
+                <RadarChart accessibilityLayer data={chartData} cx="50%" cy="50%" outerRadius="75%">
+                  <PolarGrid
+                    stroke="hsl(var(--border))"
+                    strokeOpacity={0.3}
+                  />
+                  <PolarAngleAxis
+                    dataKey="area"
+                    tick={{
+                      fill: "hsl(var(--muted-foreground))",
+                      fontSize: compact ? 10 : 12,
+                    }}
+                    tickLine={false}
+                  />
+                  <PolarRadiusAxis
+                    angle={30}
+                    domain={[0, 100]}
+                    tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
+                    tickCount={5}
+                    axisLine={false}
+                  />
+                  <Radar
+                    name="Competência"
+                    dataKey="value"
+                    stroke="hsl(var(--primary))"
+                    fill="hsl(var(--primary))"
+                    fillOpacity={0.3}
+                    strokeWidth={2}
+                    dot={{
+                      r: 4,
+                      fill: "hsl(var(--primary))",
+                      stroke: "hsl(var(--background))",
+                      strokeWidth: 2,
+                    }}
+                    animationDuration={1000}
+                    animationEasing="ease-out"
+                  />
+                  <Tooltip content={renderCustomTooltip} />
+                </RadarChart>
+              </ResponsiveContainer>
+            </GraficoAcessivel>
           </div>
         )}
       </motion.div>
@@ -374,7 +377,7 @@ export function CompetencyRadar({
               </div>
               <p className="text-xs text-muted-foreground mt-3 flex items-start gap-1">
                 <Info className="w-3 h-3 mt-0.5 flex-shrink-0" />
-                Complete trilhas e quests relacionadas para desenvolver estas competências.
+                Complete trilhas e missões relacionadas para desenvolver estas competências.
               </p>
             </div>
           )}

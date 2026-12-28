@@ -8,10 +8,12 @@ import { useAuth } from "@/hooks/useAuth";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { StatCard } from "@/components/ui/stat-card";
 import { Button } from "@/components/ui/button";
 import { logger } from "@/services/loggingService";
 import { BackLink } from "@/components/navigation/BackLink";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface CompletedCampaignRow {
   id: string;
@@ -51,7 +53,7 @@ function rankMedal(position: number | null): string | null {
   return null;
 }
 
-export default function CampaignHistory() {
+function CampaignHistory() {
   const { user } = useAuth();
 
   const { data, isLoading, error } = useQuery({
@@ -104,10 +106,10 @@ export default function CampaignHistory() {
 
       {/* Resumo */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-        <SummaryCard icon={<Trophy className="h-5 w-5" />} label="Metas batidas" value={totals.count} />
-        <SummaryCard icon={<Sparkles className="h-5 w-5" />} label="XP conquistado" value={totals.xp.toLocaleString("pt-BR")} />
-        <SummaryCard icon={<Coins className="h-5 w-5" />} label="Moedas" value={totals.coins.toLocaleString("pt-BR")} />
-        <SummaryCard icon={<Medal className="h-5 w-5" />} label="Pódios (Top 3)" value={totals.podium} />
+        <StatCard icon={<Trophy />} label="Metas batidas" value={totals.count} />
+        <StatCard icon={<Sparkles />} label="XP conquistado" value={totals.xp.toLocaleString("pt-BR")} />
+        <StatCard icon={<Coins />} label="Moedas" value={totals.coins.toLocaleString("pt-BR")} />
+        <StatCard icon={<Medal />} label="Pódios (Top 3)" value={totals.podium} />
       </div>
 
       {isLoading ? (
@@ -169,10 +171,10 @@ export default function CampaignHistory() {
                           )}
                         </div>
                         <div className="mt-3 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
-                          <Stat label="Progresso" value={`${row.progress}${row.campaign?.metric_unit ? ` ${row.campaign.metric_unit}` : ""}`} />
-                          <Stat label="Meta" value={`${row.target_adjusted}${row.campaign?.metric_unit ? ` ${row.campaign.metric_unit}` : ""}`} />
-                          <Stat label="XP" value={`+${row.xp_earned}`} accent="text-primary" />
-                          <Stat label="Moedas" value={`+${row.coins_earned}`} accent="text-warning-strong" />
+                          <CampoDaLinha label="Progresso" value={`${row.progress}${row.campaign?.metric_unit ? ` ${row.campaign.metric_unit}` : ""}`} />
+                          <CampoDaLinha label="Meta" value={`${row.target_adjusted}${row.campaign?.metric_unit ? ` ${row.campaign.metric_unit}` : ""}`} />
+                          <CampoDaLinha label="XP" value={`+${row.xp_earned}`} accent="text-primary" />
+                          <CampoDaLinha label="Moedas" value={`+${row.coins_earned}`} accent="text-warning-strong" />
                         </div>
                         <div className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
                           <Calendar className="h-3 w-3" />
@@ -191,19 +193,7 @@ export default function CampaignHistory() {
   );
 }
 
-function SummaryCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: number | string }) {
-  return (
-    <Card className="p-4">
-      <div className="flex items-center gap-2 text-muted-foreground text-xs mb-1">
-        {icon}
-        <span>{label}</span>
-      </div>
-      <div className="text-2xl font-bold tracking-tight">{value}</div>
-    </Card>
-  );
-}
-
-function Stat({ label, value, accent }: { label: string; value: string; accent?: string }) {
+function CampoDaLinha({ label, value, accent }: { label: string; value: string; accent?: string }) {
   return (
     <div>
       <div className="text-muted-foreground">{label}</div>
@@ -211,3 +201,5 @@ function Stat({ label, value, accent }: { label: string; value: string; accent?:
     </div>
   );
 }
+
+export default comRegiaoPrincipal(CampaignHistory);

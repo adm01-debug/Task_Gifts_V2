@@ -84,7 +84,7 @@ export function useKeyboardShortcuts(papeis: PapeisDoUsuario = SEM_PAPEIS) {
   // oferecia "Ir para quests" a quem nao e gestor e o destino era Acesso Negado.
   const navegacaoPermitida = [
     { key: "h", description: "Ir para home", action: () => navigate("/"), rota: "/" },
-    { key: "q", description: "Ir para quests", action: () => navigate("/quest-builder"), rota: "/quest-builder" },
+    { key: "q", description: "Ir para missões", action: () => navigate("/quest-builder"), rota: "/quest-builder" },
     { key: "t", description: "Ir para trilhas", action: () => navigate("/trails"), rota: "/trails" },
     { key: "p", description: "Ir para perfil", action: () => navigate("/profile"), rota: "/profile" },
     { key: "l", description: "Ir para loja", action: () => navigate("/loja"), rota: "/loja" },

@@ -82,6 +82,8 @@ export function useUpdateProfile() {
       queryClient.invalidateQueries({ queryKey: profileKeys.lists() });
       queryClient.invalidateQueries({ queryKey: profileKeys.leaderboard(10) });
     },
+    // O chamador mostra o toast; declarar `onError` cala o aviso global (etapa 86).
+    onError: () => {},
   });
 }
 

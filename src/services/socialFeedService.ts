@@ -8,6 +8,8 @@ export interface FeedActivity {
   id: string;
   type: "xp_gained" | "level_up" | "quest_completed" | "kudos_given" | "kudos_received" | "achievement_unlocked" | "streak_updated";
   userId: string;
+  /** Id do registro que originou a atividade (ex.: o kudos), quando houver. */
+  entityId?: string | null;
   userName: string;
   avatarUrl: string | null;
   message: string;
@@ -31,7 +33,7 @@ const activityConfig: Record<string, { icon: string; color: string; getMessage: 
   quest_completed: {
     icon: "✅",
     color: "text-success",
-    getMessage: (data, userName) => `${userName} completou a quest "${data.quest_title || "Quest"}"`,
+    getMessage: (data, userName) => `${userName} completou a missão "${data.quest_title || "Missão"}"`,
   },
   kudos_given: {
     icon: "🌟",
@@ -69,7 +71,7 @@ export const socialFeedService = {
 
     const { data: logs, error } = await supabase
       .from("audit_logs")
-      .select("id, user_id, action, metadata, created_at")
+      .select("id, user_id, action, entity_id, metadata, created_at")
       .in("action", relevantActions)
       .order("created_at", { ascending: false })
       .limit(limit);
@@ -101,6 +103,7 @@ export const socialFeedService = {
         id: log.id,
         type: log.action as FeedActivity["type"],
         userId: log.user_id,
+        entityId: log.entity_id,
          userName: profile?.display_name || "Usuário",
          avatarUrl: profile?.avatar_url || null,
          message: config.getMessage(metadata, profile?.display_name || "Usuário"),
@@ -125,7 +128,7 @@ export const socialFeedService = {
 
     const { data: logs, error } = await supabase
       .from("audit_logs")
-      .select("id, user_id, action, metadata, created_at")
+      .select("id, user_id, action, entity_id, metadata, created_at")
       .eq("user_id", userId)
       .in("action", relevantActions)
       .order("created_at", { ascending: false })
@@ -152,6 +155,7 @@ export const socialFeedService = {
         id: log.id,
         type: log.action as FeedActivity["type"],
         userId: log.user_id,
+        entityId: log.entity_id,
          userName: profile?.display_name || "Usuário",
          avatarUrl: profile?.avatar_url || null,
          message: config.getMessage(metadata, profile?.display_name || "Usuário"),

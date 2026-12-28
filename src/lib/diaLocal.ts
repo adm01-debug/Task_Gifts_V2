@@ -39,7 +39,7 @@ export function inicioDoDia(dia: string): string {
 }
 
 /**
- * Quanto falta para a virada do dia em São Paulo, já formatado (`5H` / `47M`).
+ * Quanto falta para a virada do dia em São Paulo, já formatado (`5H 09M` / `47M`).
  * As missões diárias zeram nessa virada, não na meia-noite do relógio do
  * aparelho: quem acessa de outro fuso via o contador do próprio fuso e achava
  * que ainda tinha o dia inteiro.
@@ -48,5 +48,5 @@ export function tempoAteViradaDoDia(agora: Date = new Date()): string {
   const virada = new Date(inicioDoDia(diaSeguinte(agora))).getTime();
   const minutos = Math.max(0, Math.round((virada - agora.getTime()) / 60000));
   const horas = Math.floor(minutos / 60);
-  return horas > 0 ? `${horas}H` : `${minutos}M`;
+  return horas > 0 ? `${horas}H ${String(minutos % 60).padStart(2, "0")}M` : `${minutos}M`;
 }

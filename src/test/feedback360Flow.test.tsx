@@ -142,8 +142,8 @@ describe("FeedbackSummaryCard", () => {
 
     render(<FeedbackSummaryCard />);
 
-    expect(screen.getByText("4.5")).toBeInTheDocument();
-    expect(screen.getByText(/Pares: 5.0 \(2\)/)).toBeInTheDocument();
+    expect(screen.getByText("4,5")).toBeInTheDocument();
+    expect(screen.getByText(/Pares: 5,0 \(2\)/)).toBeInTheDocument();
     expect(screen.getByText("Comunica bem")).toBeInTheDocument();
     expect(screen.getByText("Delegar mais")).toBeInTheDocument();
   });

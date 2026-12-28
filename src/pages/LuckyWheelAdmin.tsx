@@ -39,6 +39,7 @@ import {
 } from "@/lib/luckyWheelOdds";
 import type { LuckyWheelPrize, LuckyWheelPrizeType, LuckyWheelRarity } from "@/services/luckyWheelService";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
 
 const TYPE_LABEL: Record<LuckyWheelPrizeType, string> = {
   coins: "Moedas",
@@ -73,7 +74,7 @@ function toOddsPrize(draft: Draft): OddsPrize {
 }
 
 export default function LuckyWheelAdmin() {
-  const { data: prizes, isLoading } = useLuckyWheelAdminPrizes();
+  const { data: prizes, isLoading, isError, refetch } = useLuckyWheelAdminPrizes();
   const saveMutation = useSaveLuckyWheelPrizes();
   const createMutation = useCreateLuckyWheelPrize();
   const deleteMutation = useDeleteLuckyWheelPrize();
@@ -191,20 +192,29 @@ export default function LuckyWheelAdmin() {
       >
         <SectionErrorBoundary sectionName="Calibração da roleta">
           <div className="space-y-6">
-          <div className="flex flex-wrap justify-end gap-2">
-          <Button variant="outline" onClick={handleCreate} disabled={createMutation.isPending}>
-            <Plus className="mr-2 h-4 w-4" aria-hidden />
-            Novo prêmio
-          </Button>
-          <Button variant="ghost" onClick={() => setEdits({})} disabled={!isDirty}>
-            <RotateCcw className="mr-2 h-4 w-4" aria-hidden />
-            Descartar
-          </Button>
-          <Button onClick={handleSave} disabled={!isDirty || blocked || saveMutation.isPending}>
-            <Save className="mr-2 h-4 w-4" aria-hidden />
-            {saveMutation.isPending ? "Salvando…" : "Salvar calibração"}
-          </Button>
-          </div>
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <Button variant="outline" onClick={handleCreate} disabled={createMutation.isPending}>
+                <Plus className="mr-2 h-4 w-4" aria-hidden />
+                Novo prêmio
+              </Button>
+              <Button variant="ghost" onClick={() => setEdits({})} disabled={!isDirty}>
+                <RotateCcw className="mr-2 h-4 w-4" aria-hidden />
+                Descartar
+              </Button>
+              <Button onClick={handleSave} disabled={!isDirty || blocked || saveMutation.isPending}>
+                <Save className="mr-2 h-4 w-4" aria-hidden />
+                {saveMutation.isPending ? "Salvando…" : "Salvar calibração"}
+              </Button>
+            </div>
+
+            {isError && (
+              <ErrorState
+                compact
+                title="N?o foi poss?vel carregar os pr?mios"
+                description="Sem a lista atual n?o d? para calibrar. Verifique a conex?o e tente de novo."
+                onRetry={() => void refetch()}
+              />
+            )}
 
             {issues.length > 0 && (
               <Alert variant={blocked ? "destructive" : "default"}>
@@ -226,7 +236,7 @@ export default function LuckyWheelAdmin() {
               <Card className="bg-card/70 backdrop-blur">
                 <CardHeader className="pb-2">
                   <CardDescription>Setores ativos</CardDescription>
-                  <CardTitle className="text-2xl">{projection.activeCount}</CardTitle>
+                  <CardTitle className="text-2xl tabular-nums">{projection.activeCount}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-xs text-muted-foreground">
                   Peso total: {projection.totalWeight}
@@ -235,24 +245,24 @@ export default function LuckyWheelAdmin() {
               <Card className="bg-card/70 backdrop-blur">
                 <CardHeader className="pb-2">
                   <CardDescription>Moedas por giro</CardDescription>
-                  <CardTitle className="text-2xl">{projection.expectedCoinsPerSpin.toFixed(1).replace(".", ",")}</CardTitle>
+                  <CardTitle className="text-2xl tabular-nums">{projection.expectedCoinsPerSpin.toFixed(1).replace(".", ",")}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-xs text-muted-foreground">Valor esperado (média)</CardContent>
               </Card>
               <Card className="bg-card/70 backdrop-blur">
                 <CardHeader className="pb-2">
                   <CardDescription>XP por giro</CardDescription>
-                  <CardTitle className="text-2xl">{projection.expectedXpPerSpin.toFixed(1).replace(".", ",")}</CardTitle>
+                  <CardTitle className="text-2xl tabular-nums">{projection.expectedXpPerSpin.toFixed(1).replace(".", ",")}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-xs text-muted-foreground">Valor esperado (média)</CardContent>
               </Card>
               <Card className="bg-card/70 backdrop-blur">
                 <CardHeader className="pb-2">
                   <CardDescription>Giros sem prêmio</CardDescription>
-                  <CardTitle className="text-2xl">{(projection.emptyProbability * 100).toFixed(1).replace(".", ",")}%</CardTitle>
+                  <CardTitle className="text-2xl tabular-nums">{(projection.emptyProbability * 100).toFixed(1).replace(".", ",")}%</CardTitle>
                 </CardHeader>
                 <CardContent className="text-xs text-muted-foreground">
-                  Recompensa variável saudável: 15% a 40%
+                  Faixa saudável: 15% a 40% sem prêmio
                 </CardContent>
               </Card>
             </div>

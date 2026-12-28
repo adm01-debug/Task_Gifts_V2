@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { KeyRound, RotateCw, ShieldCheck, X, Copy } from "lucide-react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const COMMON_EVENTS = [
   "task.completed",
@@ -61,7 +62,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
         .maybeSingle();
       if (cancelled) return;
       if (error) {
-        toast.error(`Erro ao carregar: ${error.message}`);
+        toast.error(`Erro ao carregar: ${getErrorMessage(error)}`);
         onOpenChange(false);
       } else if (data) {
         setName(data.name ?? "");
@@ -98,7 +99,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
       await navigator.clipboard.writeText(secret).catch(() => {});
       toast.success("Novo segredo gerado e copiado — atualize seu endereço antes de promover.");
     } catch (e) {
-      toast.error(`Falha ao rotacionar: ${(e as Error).message}`);
+      toast.error(`Falha ao rotacionar: ${getErrorMessage(e)}`);
     } finally {
       setRotationBusy(false);
     }
@@ -117,7 +118,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
       setNewSecretVisible(null);
       toast.success("Rotação promovida — novo secret agora é o primário.");
     } catch (e) {
-      toast.error(`Falha ao promover: ${(e as Error).message}`);
+      toast.error(`Falha ao promover: ${getErrorMessage(e)}`);
     } finally {
       setRotationBusy(false);
     }
@@ -135,7 +136,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
       setNewSecretVisible(null);
       toast.success("Rotação cancelada.");
     } catch (e) {
-      toast.error(`Falha ao cancelar: ${(e as Error).message}`);
+      toast.error(`Falha ao cancelar: ${getErrorMessage(e)}`);
     } finally {
       setRotationBusy(false);
     }
@@ -167,7 +168,7 @@ export function EditWebhookDialog({ subscriptionId, open, onOpenChange }: EditWe
       await qc.invalidateQueries({ queryKey: ["webhook-delivery-stats-1h"] });
       onOpenChange(false);
     } catch (e) {
-      toast.error(`Falha ao salvar: ${(e as Error).message}`);
+      toast.error(`Falha ao salvar: ${getErrorMessage(e)}`);
     } finally {
       setSaving(false);
     }

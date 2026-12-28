@@ -1,11 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { SegundoFatorGate } from "@/components/auth/SegundoFatorGate";
 import type { TwoFactorSettings } from "@/services/twoFactorService";
 
 const verifyToken = vi.fn();
 
-let settings: TwoFactorSettings | undefined;
+let settings: TwoFactorSettings | null | undefined;
+let consulta = { isError: false, isPaused: false };
+const refetch = vi.fn();
 
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ user: { id: "u1", email: "a@b.c" } }),
@@ -14,6 +17,8 @@ vi.mock("@/hooks/useAuth", () => ({
 vi.mock("@/hooks/useTwoFactor", () => ({
   useTwoFactor: () => ({
     settings,
+    ...consulta,
+    refetch,
     verifyToken,
     isVerifyingToken: false,
   }),
@@ -41,6 +46,45 @@ function settingsDe(over: Partial<TwoFactorSettings>): TwoFactorSettings {
 describe("SegundoFatorGate", () => {
   beforeEach(() => {
     verifyToken.mockReset();
+    refetch.mockReset();
+    consulta = { isError: false, isPaused: false };
+  });
+
+  const montar = () =>
+    render(
+      <MemoryRouter>
+        <SegundoFatorGate>
+          <p>conteudo protegido</p>
+        </SegundoFatorGate>
+      </MemoryRouter>,
+    );
+
+  it("enquanto a consulta carrega a tela protegida nao renderiza", () => {
+    settings = undefined;
+    montar();
+    expect(screen.queryByText("conteudo protegido")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("error-state")).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["erro na consulta", { isError: true, isPaused: false }, undefined],
+    ["sem conexao", { isError: false, isPaused: true }, undefined],
+    ["resposta sem estado", { isError: false, isPaused: false }, null],
+  ])("%s: falha fechado com 'tentar de novo' e 'sair'", (_nome, estado, resposta) => {
+    settings = resposta;
+    consulta = estado;
+    montar();
+    expect(screen.queryByText("conteudo protegido")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Tentar de novo/ }));
+    expect(refetch).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("button", { name: "Sair" })).toBeInTheDocument();
+  });
+
+  it("refetch que falha com resposta em cache nao bloqueia a tela", () => {
+    settings = settingsDe({ session_verified: true });
+    consulta = { isError: true, isPaused: false };
+    montar();
+    expect(screen.getByText("conteudo protegido")).toBeInTheDocument();
   });
 
   it("conta sem fator inscrito ve a tela normalmente", () => {

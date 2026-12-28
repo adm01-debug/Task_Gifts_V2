@@ -1,3 +1,4 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
@@ -144,72 +145,74 @@ export function CampaignProgressChart({
     <Card className="p-6">
       {header}
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart accessibilityLayer data={chartData} margin={{ top: 8, right: 12, bottom: 8, left: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-            <XAxis
-              dataKey="label"
-              stroke="hsl(var(--muted-foreground))"
-              fontSize={12}
-              tickLine={false}
-            />
-            <YAxis
-              stroke="hsl(var(--muted-foreground))"
-              fontSize={12}
-              tickLine={false}
-              tickFormatter={(v) => (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : String(v))}
-            />
-            <Tooltip
-              contentStyle={{
-                background: "hsl(var(--card))",
-                border: "1px solid hsl(var(--border))",
-                borderRadius: 8,
-                fontSize: 12,
-              }}
-              formatter={(value, name) => [
-                `${Number(value).toLocaleString("pt-BR")} ${metricUnit}`,
-                name === "global" ? "Global" : "Você",
-              ]}
-            />
-            <Legend
-              formatter={(v) => (v === "global" ? "Global" : "Você")}
-              wrapperStyle={{ fontSize: 12 }}
-            />
-            {currentUserId &&
-              milestones.map((m) => (
-                <ReferenceLine
-                  key={m.label}
-                  y={m.value}
-                  stroke="hsl(var(--muted-foreground))"
-                  strokeDasharray="2 4"
-                  strokeOpacity={0.6}
-                  label={{
-                    value: m.label,
-                    position: "right",
-                    fill: "hsl(var(--muted-foreground))",
-                    fontSize: 12,
-                  }}
-                />
-              ))}
-            <Line
-              type="monotone"
-              dataKey="global"
-              stroke="hsl(var(--primary))"
-              strokeWidth={2.5}
-              dot={false}
-            />
-            {currentUserId && (
+        <GraficoAcessivel titulo="Evolução do progresso" dados={chartData} rotulo="label" series={currentUserId ? [{ chave: "global", nome: "Global" }, { chave: "me", nome: "Você" }] : [{ chave: "global", nome: "Global" }]}>
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart accessibilityLayer data={chartData} margin={{ top: 8, right: 12, bottom: 8, left: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+              <XAxis
+                dataKey="label"
+                stroke="hsl(var(--muted-foreground))"
+                fontSize={12}
+                tickLine={false}
+              />
+              <YAxis
+                stroke="hsl(var(--muted-foreground))"
+                fontSize={12}
+                tickLine={false}
+                tickFormatter={(v) => (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : String(v))}
+              />
+              <Tooltip
+                contentStyle={{
+                  background: "hsl(var(--card))",
+                  border: "1px solid hsl(var(--border))",
+                  borderRadius: 8,
+                  fontSize: 12,
+                }}
+                formatter={(value, name) => [
+                  `${Number(value).toLocaleString("pt-BR")} ${metricUnit}`,
+                  name === "global" ? "Global" : "Você",
+                ]}
+              />
+              <Legend
+                formatter={(v) => (v === "global" ? "Global" : "Você")}
+                wrapperStyle={{ fontSize: 12 }}
+              />
+              {currentUserId &&
+                milestones.map((m) => (
+                  <ReferenceLine
+                    key={m.label}
+                    y={m.value}
+                    stroke="hsl(var(--muted-foreground))"
+                    strokeDasharray="2 4"
+                    strokeOpacity={0.6}
+                    label={{
+                      value: m.label,
+                      position: "right",
+                      fill: "hsl(var(--muted-foreground))",
+                      fontSize: 12,
+                    }}
+                  />
+                ))}
               <Line
                 type="monotone"
-                dataKey="me"
-                stroke="hsl(var(--accent-foreground))"
-                strokeWidth={2}
-                strokeDasharray="4 3"
+                dataKey="global"
+                stroke="hsl(var(--primary))"
+                strokeWidth={2.5}
                 dot={false}
               />
-            )}
-          </LineChart>
-        </ResponsiveContainer>
+              {currentUserId && (
+                <Line
+                  type="monotone"
+                  dataKey="me"
+                  stroke="hsl(var(--accent-foreground))"
+                  strokeWidth={2}
+                  strokeDasharray="4 3"
+                  dot={false}
+                />
+              )}
+            </LineChart>
+          </ResponsiveContainer>
+        </GraficoAcessivel>
       </div>
     </Card>
   );

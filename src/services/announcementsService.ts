@@ -145,9 +145,10 @@ export const announcementsService = {
         *,
         author:profiles(display_name, avatar_url)
       `)
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+    if (!data) throw new Error("Comunicado não encontrado ou sem permissão para alterar.");
     return data as unknown as Announcement;
   },
 

@@ -227,7 +227,7 @@ export function CommandPalette() {
             variant="no-results"
             icon={Search}
             title="Nenhum resultado para essa busca"
-            description="Tente outra palavra: nome de tela, quest, pessoa ou ação."
+            description="Tente outra palavra: nome de tela, missão, pessoa ou ação."
           />
         </CommandEmpty>
         

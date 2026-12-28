@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { AnimatePresence } from "framer-motion";
 import { Users, Target, Award, AlertTriangle, BarChart3, BookOpen, Flame, Filter, Brain, Crown, TrendingUp, KeyRound, ClipboardList } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { useUrlState } from "@/hooks/useUrlState";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -39,6 +40,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { useGiveKudos, useKudosBadges } from "@/hooks/useKudos";
 import { toast } from "sonner";
 
+const ABAS_GESTOR = [
+  "copilot", "consolidated", "team", "churn", "competencies",
+  "certifications", "hipotentials", "succession", "quests", "password-reset",
+];
+
 export default function ManagerDashboard() {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -51,6 +57,8 @@ export default function ManagerDashboard() {
   // destaque ficaria escondido atras do painel de IA.
   const [searchParams] = useSearchParams();
   const abrirNaAbaDeQuests = searchParams.has("quest");
+  // Etapa 18: a aba vive na URL, para F5 e Voltar devolverem a mesma visao.
+  const [aba, setAba] = useUrlState("tab", abrirNaAbaDeQuests ? "quests" : "copilot", ABAS_GESTOR);
 
   const { data: activeQuests = [] } = useQuests("active");
   const __isScrolled = useScrollHeader(10);
@@ -129,7 +137,7 @@ export default function ManagerDashboard() {
     }
     const rows = teamMembers.map(m => ({
       Nome: m.name, Departamento: m.department, Nivel: m.level,
-      XP: m.xp, Quest_Concluidas: m.questsAssigned === null ? "sem quests atribuídas" : m.questsCompleted,
+      XP: m.xp, Quest_Concluidas: m.questsAssigned === null ? "sem missões atribuídas" : m.questsCompleted,
       Quest_Total: m.questsAssigned === null ? "—" : m.questsTotal,
       Streak: m.streak, Ultima_Atividade: m.lastActive, Risco: m.riskLevel,
     }));
@@ -145,7 +153,7 @@ export default function ManagerDashboard() {
             type: "summary",
             data: [
               { metrica: "Membros", valor: teamMembers.length },
-              { metrica: "Conclusão média de quests", valor: avgCompletionLabel },
+              { metrica: "Conclusão média de missões", valor: avgCompletionLabel },
               { metrica: "Streak médio", valor: `${avgStreak} dias` },
               { metrica: "Membros em risco alto", valor: atRiskCount },
             ],
@@ -163,8 +171,8 @@ export default function ManagerDashboard() {
               { key: "Departamento", label: "Departamento" },
               { key: "Nivel", label: "Nível" },
               { key: "XP", label: "XP", format: "number" },
-              { key: "Quest_Concluidas", label: "Quests concluídas" },
-              { key: "Quest_Total", label: "Quests total" },
+              { key: "Quest_Concluidas", label: "Missões concluídas" },
+              { key: "Quest_Total", label: "Total de missões" },
               { key: "Streak", label: "Streak (dias)" },
               { key: "Ultima_Atividade", label: "Última atividade" },
               { key: "Risco", label: "Risco" },
@@ -233,7 +241,7 @@ export default function ManagerDashboard() {
             <StatCard icon={Flame} label="Streak médio" value={`${avgStreak} dias`} color="#f59e0b" delay={0.2} />
             <StatCard icon={AlertTriangle} label="Precisam atenção" value={atRiskCount.toString()} change={atRiskCount > 0 ? "Agir" : "OK"} changeType={atRiskCount > 0 ? "negative" : "neutral"} color="#ef4444" delay={0.3} />
           </div>
-          <Tabs defaultValue={abrirNaAbaDeQuests ? "quests" : "copilot"} className="space-y-6">
+          <Tabs value={aba} onValueChange={setAba} className="space-y-6">
             <TabsList className="bg-muted/50">
               <TabsTrigger value="copilot" className="gap-2"><Brain className="h-4 w-4" />IA copilot</TabsTrigger>
               <TabsTrigger value="consolidated" className="gap-2"><BarChart3 className="h-4 w-4" />Consolidado</TabsTrigger>
@@ -243,7 +251,7 @@ export default function ManagerDashboard() {
               <TabsTrigger value="certifications" className="gap-2"><Award className="h-4 w-4" />Certificações</TabsTrigger>
               <TabsTrigger value="hipotentials" className="gap-2"><TrendingUp className="h-4 w-4" />High potentials</TabsTrigger>
               <TabsTrigger value="succession" className="gap-2"><Crown className="h-4 w-4" />Sucessão</TabsTrigger>
-              <TabsTrigger value="quests" className="gap-2"><Target className="h-4 w-4" />Quests</TabsTrigger>
+              <TabsTrigger value="quests" className="gap-2"><Target className="h-4 w-4" />Missões</TabsTrigger>
               <TabsTrigger value="password-reset" className="gap-2"><KeyRound className="h-4 w-4" />Senhas</TabsTrigger>
             </TabsList>
             <TabsContent value="copilot"><SectionErrorBoundary sectionName="IA copilot"><AICopilotDashboard /></SectionErrorBoundary></TabsContent>
@@ -266,13 +274,13 @@ export default function ManagerDashboard() {
                         <DialogTrigger asChild>
                           <Button variant="outline" className="w-full justify-start gap-2" size="sm"><Award className="w-4 h-4" />Enviar reconhecimento</Button>
                         </DialogTrigger>
-                        <DialogContent>
+                        <DialogContent aria-describedby={undefined}>
                           <DialogHeader>
                             <DialogTitle>Enviar reconhecimento</DialogTitle>
                           </DialogHeader>
                           <div className="space-y-4">
-                            <div className="grid grid-cols-4 gap-2">
-                              {kudosBadges.slice(0, 4).map(badge => (
+                            <div className="grid grid-cols-4 gap-2 max-h-44 overflow-y-auto">
+                              {kudosBadges.map(badge => (
                                 <button key={badge.id} type="button" onClick={() => setKudosBadge(badge.id)} aria-label={`Selo ${badge.name}`} aria-pressed={kudosBadge === badge.id} className={cn("p-2 rounded border text-center", kudosBadge === badge.id ? "bg-primary/10 border-primary" : "border-border")}>
                                   <span className="text-xl">{badge.icon}</span>
                                 </button>
@@ -316,7 +324,7 @@ export default function ManagerDashboard() {
             <TabsContent value="certifications"><SectionErrorBoundary sectionName="Certificações"><TeamCertificationsPanel /></SectionErrorBoundary></TabsContent>
             <TabsContent value="hipotentials"><SectionErrorBoundary sectionName="High potentials"><HighPotentialsPanel /></SectionErrorBoundary></TabsContent>
             <TabsContent value="succession"><SectionErrorBoundary sectionName="Sucessão Inteligente"><SuccessionPanel /></SectionErrorBoundary></TabsContent>
-            <TabsContent value="quests"><SectionErrorBoundary sectionName="Quests"><QuestsList /></SectionErrorBoundary></TabsContent>
+            <TabsContent value="quests"><SectionErrorBoundary sectionName="Missões"><QuestsList /></SectionErrorBoundary></TabsContent>
             <TabsContent value="password-reset"><SectionErrorBoundary sectionName="Redefinição de senha"><PasswordResetApprovalPanel /></SectionErrorBoundary></TabsContent>
           </Tabs>
             </>

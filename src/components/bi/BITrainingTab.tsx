@@ -1,3 +1,4 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { BookOpen, GraduationCap } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -13,6 +14,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { CustomTooltip, CHART_COLORS } from "./BIChartComponents";
+import { formatNumber } from "@/lib/format";
 
 interface BITrainingTabProps {
   completionTrend: Array<{ month: string; completed: number; started: number; abandoned: number }> | undefined;
@@ -39,17 +41,19 @@ export function BITrainingTab({ completionTrend, metrics }: BITrainingTabProps) 
             <CardDescription>Evolução mensal de treinamentos</CardDescription>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart accessibilityLayer data={completionTrend || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
-                <YAxis stroke="hsl(var(--muted-foreground))" />
-                <Tooltip content={<CustomTooltip />} />
-                <Legend />
-                <Line type="monotone" dataKey="completed" name="Concluídas" stroke={CHART_COLORS[0]} strokeWidth={2} dot={{ fill: CHART_COLORS[0] }} />
-                <Line type="monotone" dataKey="started" name="Iniciadas" stroke={CHART_COLORS[1]} strokeWidth={2} dot={{ fill: CHART_COLORS[1] }} />
-              </LineChart>
-            </ResponsiveContainer>
+            <GraficoAcessivel titulo="Taxa de conclusão" dados={completionTrend} rotulo="month" series={[{ chave: "completed", nome: "Concluídas" }, { chave: "started", nome: "Iniciadas" }]}>
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart accessibilityLayer data={completionTrend || []}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                  <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
+                  <YAxis stroke="hsl(var(--muted-foreground))" />
+                  <Tooltip content={<CustomTooltip />} />
+                  <Legend />
+                  <Line type="monotone" dataKey="completed" name="Concluídas" stroke={CHART_COLORS[0]} strokeWidth={2} dot={{ fill: CHART_COLORS[0] }} />
+                  <Line type="monotone" dataKey="started" name="Iniciadas" stroke={CHART_COLORS[1]} strokeWidth={2} dot={{ fill: CHART_COLORS[1] }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </GraficoAcessivel>
           </CardContent>
         </Card>
       </SectionErrorBoundary>
@@ -83,7 +87,7 @@ export function BITrainingTab({ completionTrend, metrics }: BITrainingTabProps) 
             <div className="space-y-4">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Horas médias de treino</span>
-                <span className="font-bold">{(metrics?.avgTrainingHours || 0).toFixed(1)}h</span>
+                <span className="font-bold">{formatNumber(metrics?.avgTrainingHours || 0, 1)}h</span>
               </div>
               <Progress
             aria-label="Progresso: Horas médias de treino" value={Math.min(100, ((metrics?.avgTrainingHours || 0) / 20) * 100)} className="h-2" />
@@ -92,7 +96,7 @@ export function BITrainingTab({ completionTrend, metrics }: BITrainingTabProps) 
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center p-3 bg-muted/50 rounded-lg">
                   <p className="text-2xl font-bold text-primary">{metrics?.totalQuestsCompleted || 0}</p>
-                  <p className="text-xs text-muted-foreground">Quests feitas</p>
+                  <p className="text-xs text-muted-foreground">Missões feitas</p>
                 </div>
                 <div className="text-center p-3 bg-muted/50 rounded-lg">
                   <p className="text-2xl font-bold text-chart-2">

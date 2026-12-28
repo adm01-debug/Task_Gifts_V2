@@ -31,6 +31,7 @@ import { PurchaseHistory } from "@/components/shop/PurchaseHistory";
 import { PowerUpsPanel } from "@/components/shop/PowerUpsPanel";
 import { ErrorState } from "@/components/ui/error-state";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { TERMS } from "@/lib/copy";
  import { SkeletonShopCard } from "@/components/ui/skeleton";
  import { EmptyState } from "@/components/ui/empty-state";
 
@@ -176,6 +177,10 @@ export default function Shop() {
   const { isOffline } = useOnlineStatus();
   const podeConfirmar = !!selectedReward && !semEstoque && !saldoInsuficiente && !isOffline;
   const travadoPeloEnvio = purchaseMutation.isPending && !envioDemorouDemais;
+  // Durante o envio o cache ja esta debitado: nao descontar de novo nem avisar
+  // falta de saldo/estoque por causa do proprio resgate.
+  const saldoDepois = purchaseMutation.isPending ? userCoins : userCoins - selectedPrice;
+  const mostrarAviso = !purchaseMutation.isPending && !podeConfirmar && (semEstoque || saldoInsuficiente || isOffline);
   // Aviso de saldo/estoque fica ligado ao botao por aria-describedby.
   const avisoDoResgateId = useId();
   // Quem abriu o dialogo volta para o card no fim (foco devolvido).
@@ -252,7 +257,7 @@ export default function Shop() {
     setPurchasingRewardId(rewardId);
     const requestId = chaveDaCompraRef.current ?? chaveDoResgate(rewardId, saldoDaCompraRef.current);
     chaveDaCompraRef.current = requestId;
-    purchaseMutation.mutate({ rewardId, requestId }, {
+    purchaseMutation.mutate({ rewardId, requestId, precoUnitario: selectedPrice }, {
       onSuccess: ({ purchase }) => {
         // Resgate efetivado: o proximo resgate da mesma recompensa e outra operacao.
         esquecerChaveDoResgate(rewardId, saldoDaCompraRef.current);
@@ -280,7 +285,7 @@ export default function Shop() {
    return (
      <PageShell 
        title={rotuloDoMenu("/loja")} 
-       subtitle="Troque suas moedas por produtos e benefícios exclusivos"
+       subtitle={`Troque suas ${TERMS.currencyPlural} por produtos e benefícios exclusivos`}
        icon={<Sparkles className="w-6 h-6 text-warning-strong" />}
      >
        <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />
@@ -474,7 +479,7 @@ export default function Shop() {
                   </Button>
                   <Button
                     onClick={() => { setAba("history"); fecharRecibo(); }}
-                    className="h-14 flex-1 rounded-2xl font-semibold uppercase text-xs tracking-wider bg-primary text-primary-foreground hover:bg-primary/90"
+                    className="h-11 flex-1 rounded-xl font-semibold bg-primary text-primary-foreground hover:bg-primary/90"
                   >
                     Ver meus resgates
                   </Button>
@@ -486,7 +491,7 @@ export default function Shop() {
                 <DialogTitle className="text-2xl font-bold text-foreground">Confirmar resgate</DialogTitle>
                 <DialogDescription className="text-sm text-muted-foreground">
                   {selectedReward
-                    ? `Você vai usar ${formatNumber(selectedPrice)} moedas para resgatar ${selectedReward.name}. Saldo depois do resgate: ${formatNumber(Math.max(userCoins - selectedPrice, 0))} moedas.`
+                    ? `Você vai usar ${formatNumber(selectedPrice)} moedas para resgatar ${selectedReward.name}. Saldo depois do resgate: ${formatNumber(Math.max(saldoDepois, 0))} moedas.`
                     : "Confira o prêmio e o custo antes de confirmar."}
                 </DialogDescription>
               </DialogHeader>
@@ -527,14 +532,14 @@ export default function Shop() {
                       <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Saldo depois do resgate</span>
                       <div className="flex items-center gap-2">
                         <Coins className="w-4 h-4 text-muted-foreground" />
-                        <span className={cn("text-xl font-bold tracking-wide", saldoInsuficiente ? "text-destructive" : "text-foreground")}>{formatNumber(userCoins - selectedPrice)}</span>
+                        <span className={cn("text-xl font-bold tracking-wide", saldoInsuficiente && !purchaseMutation.isPending ? "text-destructive" : "text-foreground")}>{formatNumber(saldoDepois)}</span>
                       </div>
                     </div>
                   </div>
                 </div>
               )}
 
-              {selectedReward && !podeConfirmar && (semEstoque || saldoInsuficiente || isOffline) && (
+              {selectedReward && mostrarAviso && (
                 <p
                   id={avisoDoResgateId}
                   className="text-sm font-medium text-destructive"
@@ -577,7 +582,7 @@ export default function Shop() {
                 <Button size="xl" 
                   onClick={confirmPurchase} 
                   disabled={purchaseMutation.isPending || !podeConfirmar}
-                  aria-describedby={!podeConfirmar && (semEstoque || saldoInsuficiente || isOffline) ? avisoDoResgateId : undefined}
+                  aria-describedby={mostrarAviso ? avisoDoResgateId : undefined}
                    className="flex-1 rounded-2xl font-bold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-all active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.1)] disabled:opacity-40 disabled:shadow-none"
                 >
                   {purchaseMutation.isPending ? "Resgatando…" : isOffline ? "Sem conexão" : "Confirmar resgate"}

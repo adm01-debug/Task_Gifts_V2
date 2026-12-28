@@ -29,13 +29,16 @@ export const ROTA_POR_TIPO: Record<string, string> = {
   development_tip: "/profile",
   competency_celebration: "/profile",
   achievement: "/conquistas",
+  // Tipos gravados pelo servidor ao liberar conquista e badge.
+  achievement_unlocked: "/conquistas",
+  badge_unlocked: "/conquistas",
   // Kudos sao publicados no feed social; a notificacao de reconhecimento antes
   // caia em `null` e o clique nao fazia nada.
   kudos: "/feed",
   duel: "/duelos",
   level_up: "/estatisticas",
   xp: "/estatisticas",
-  quest: "/estatisticas",
+  quest: "/minhas-missoes",
   auction: "/leilao",
   campaign_enrolled: "/campanhas",
   campaign_progress: "/campanhas",
@@ -60,7 +63,7 @@ function texto(valor: unknown): string | null {
  *
  * Caminho interno passa pelas regras de `caminhoInternoSeguro`. URL absoluta
  * so' passa quando aponta para o proprio app (producao ou preview), e volta
- * como caminho â€” assim o clique navega dentro da SPA em vez de recarregar.
+ * como caminho — assim o clique navega dentro da SPA em vez de recarregar.
  */
 function destinoConfiavel(valor: unknown): string | null {
   const cru = texto(valor);
@@ -113,6 +116,8 @@ export function resolveNotificationUrl(
  */
 const CHAVE_DO_ID_POR_TIPO: Record<string, string[]> = {
   achievement: ["achievement_id", "achievementId"],
+  achievement_unlocked: ["achievement_id", "achievementKey"],
+  badge_unlocked: ["achievement_id", "achievementKey"],
   quest: ["quest_id", "questId"],
   duel: ["duel_id", "duelId"],
   kudos: ["kudos_id", "kudosId"],
@@ -124,5 +129,6 @@ export function comDestaque(destino: string, type: string, data?: Record<string,
   const id = chaves.map((chave) => texto(data?.[chave])).find(Boolean);
   if (!id) return destino;
   const separador = destino.includes("?") ? "&" : "?";
-  return `${destino}${separador}highlight=${encodeURIComponent(type)}:${encodeURIComponent(id)}`;
+  const tipo = type === "achievement_unlocked" || type === "badge_unlocked" ? "achievement" : type;
+  return `${destino}${separador}highlight=${encodeURIComponent(tipo)}:${encodeURIComponent(id)}`;
 }

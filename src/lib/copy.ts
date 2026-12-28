@@ -8,9 +8,9 @@ export const TERMS = {
   currency: "moedas",
   currencyPlural: "moedas",
   xp: "XP",
-  quest: "missao",
+  quest: "missão",
   role: "perfil de acesso",
-  streak: "sequencia",
+  streak: "sequência",
   kudos: "kudos",
 } as const;
 

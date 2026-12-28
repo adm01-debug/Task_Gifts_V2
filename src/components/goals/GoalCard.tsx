@@ -14,6 +14,7 @@ import type { Goal, KeyResult } from "@/types/goals";
 import { cn } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface GoalCardProps {
   goal: Goal;
@@ -188,7 +189,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                     <Plus className="h-3 w-3 mr-1" /> Adicionar resultado
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="bg-card border-border/60 rounded-2xl">
+                <DialogContent aria-describedby={undefined} className="bg-card border-border/60 rounded-2xl">
                   <DialogHeader>
                     <DialogTitle className="text-lg font-semibold text-foreground">Novo resultado</DialogTitle>
                   </DialogHeader>
@@ -255,10 +256,11 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                 })}
               </div>
             ) : (
-              <div className="py-6 flex flex-col items-center justify-center border-2 border-dashed border-border/50 rounded-2xl">
-                <Target className="w-8 h-8 text-muted-foreground mb-2 opacity-30" />
-                <p className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Nenhum resultado vinculado</p>
-              </div>
+              <EmptyState
+                compact className="min-h-0 py-3"
+                title="Nenhum resultado vinculado"
+                description='Use "Adicionar resultado" para acompanhar o progresso da meta.'
+              />
             )}
           </div>
 

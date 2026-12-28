@@ -106,7 +106,7 @@ describe("predictEngagement", () => {
   it("sugere quests quando há menos de 3 na semana", () => {
     const r = predictEngagement(sinal({ questsCompleted7d: 2 }));
 
-    expect(r.suggestions).toContain("Complete ao menos 3 quests esta semana para ganhar bônus.");
+    expect(r.suggestions).toContain("Complete ao menos 3 missões esta semana para ganhar bônus.");
   });
 
   it("sugere trilhas curtas com menos de 100 XP", () => {
@@ -121,7 +121,7 @@ describe("predictEngagement", () => {
     expect(r.suggestions).toEqual([
       "Faça o check-in de hoje para reativar seu streak.",
       "Melhore sua pontualidade — impacta direto no ranking.",
-      "Complete ao menos 3 quests esta semana para ganhar bônus.",
+      "Complete ao menos 3 missões esta semana para ganhar bônus.",
     ]);
   });
 

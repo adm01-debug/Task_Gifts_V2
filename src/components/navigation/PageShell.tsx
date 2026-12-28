@@ -124,6 +124,9 @@ export const PageShell = memo(function PageShell({
   // Celular: o MobileHeader mostra a trilha (nome da secao acima, ou o rotulo
   // da aba atual) em uma linha. E o unico lugar com navegacao em texto no topo.
   const rotaAtual = encontrarRota(location.pathname)?.rota;
+  // A trilha vem do manifesto: no celular substitui o nome do pai (que, nas
+  // telas de admin, repetia "Painel admin" em dezoito telas).
+  const avisoTrilha = rotaAtual?.trail;
   const contextoMobile = rotaAtual?.parent
     ? encontrarRota(rotaAtual.parent)?.rota.label
     : rotaAtual?.label;
@@ -149,7 +152,10 @@ export const PageShell = memo(function PageShell({
        {isMobile && !hideHeader && (
         <MobileHeader
           title={title}
-          context={contextoMobile && contextoMobile !== title ? contextoMobile : undefined}
+          context={
+            avisoTrilha ??
+            (contextoMobile && contextoMobile !== title ? contextoMobile : undefined)
+          }
           backFallback={backPath || backFallback}
           onBack={onBack}
         />
@@ -183,6 +189,9 @@ export const PageShell = memo(function PageShell({
                     <BackLink to={backPath || backFallback} compacto onBack={onBack} />
                   )}
                   <div className="flex min-w-0 flex-1 flex-col">
+                    {!isMobile && !compacto && avisoTrilha && (
+                      <p className="mb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">{avisoTrilha}</p>
+                    )}
                     {!isMobile && !hideBreadcrumbs && !compacto && <GlobalBreadcrumbs className="mb-3" />}
                     {/* Celular: a trilha vira um link compacto para o nivel de cima,
                         acima do titulo. Alvo de toque do BackLink e >= 44px.
@@ -205,17 +214,18 @@ export const PageShell = memo(function PageShell({
                           {icon}
                         </div>
                       )}
-                      {/* Mobile: o nome da tela ja esta no MobileHeader; aqui o
-                          h1 fica so para leitor de tela e sobra a dobra para o
-                          conteudo. Desktop mantem o titulo grande. */}
-                      <h1
-                        className={cn(
-                          "font-bold tracking-tight text-foreground leading-tight",
-                          isMobile ? "sr-only" : compacto ? "text-xl truncate" : density === "compact" ? "text-2xl" : "text-titulo",
-                        )}
-                      >
-                        {title}
-                      </h1>
+                      {/* Mobile: o h1 da tela e o do MobileHeader; um segundo
+                          aqui faria o leitor de tela ouvir o titulo duas vezes. */}
+                      {!isMobile && (
+                        <h1
+                          className={cn(
+                            "font-bold tracking-tight text-foreground leading-tight",
+                            compacto ? "text-xl truncate" : density === "compact" ? "text-2xl" : "text-titulo",
+                          )}
+                        >
+                          {title}
+                        </h1>
+                      )}
                     </div>
                     {subtitle && !compacto && (
                       <p

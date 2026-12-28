@@ -10,6 +10,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { useTeamCertificationStatus, useMandatoryCertifications } from '@/hooks/useCertifications';
 import { useRBAC } from '@/hooks/useRBAC';
 import { EmitirCertificacaoDialog } from '@/components/certifications/EmitirCertificacaoDialog';
+import { EmptyState } from "@/components/ui/empty-state";
 
 export function TeamCertificationsPanel() {
   const { data: teamStatus, isLoading } = useTeamCertificationStatus();
@@ -282,10 +283,11 @@ export function TeamCertificationsPanel() {
         )}
 
         {teamSize === 0 && (
-          <div className="text-center py-8 text-muted-foreground">
-            <Users className="w-12 h-12 mx-auto mb-2 opacity-50" />
-            <p>Nenhum membro na equipe</p>
-          </div>
+          <EmptyState
+            compact icon={Users}
+            title="Nenhum membro na equipe"
+            description="Peça a um administrador para vincular colaboradores à sua equipe."
+          />
         )}
       </CardContent>
 

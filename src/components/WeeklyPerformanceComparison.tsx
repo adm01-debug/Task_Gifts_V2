@@ -1,3 +1,4 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, TrendingDown, Minus, Zap, Target, Award, Flame, Users } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -128,53 +129,55 @@ interface ChartDataItem {
 function ComparisonBarChart({ data }: { data: ChartDataItem[] }) {
   return (
     <div className="h-64 w-full">
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart
-          data={data}
-          layout="vertical"
-          margin={{ top: 5, right: 30, left: 60, bottom: 5 }}
-          barGap={2}
-        >
-          <XAxis type="number" tick={{ fontSize: 12 }} />
-          <YAxis 
-            type="category" 
-            dataKey="name" 
-            tick={{ fontSize: 12 }}
-            width={55}
-          />
-          <Tooltip 
-            contentStyle={{ 
-              backgroundColor: 'hsl(var(--card))', 
-              border: '1px solid hsl(var(--border))',
-              borderRadius: '8px',
-              fontSize: '12px'
-            }}
-            formatter={(value, name) => [
-              typeof value === 'number' ? value.toLocaleString('pt-BR') : String(value ?? ''),
-              name === 'atual' ? 'Esta semana' : 'Semana anterior'
-            ]}
-          />
-          <Bar 
-            dataKey="anterior" 
-            fill="hsl(var(--muted-foreground))" 
-            radius={[0, 4, 4, 0]}
-            opacity={0.5}
-            name="anterior"
-          />
-          <Bar 
-            dataKey="atual" 
-            radius={[0, 4, 4, 0]}
-            name="atual"
+      <GraficoAcessivel titulo="Comparativo semanal" dados={data} rotulo="name" series={[{ chave: "atual", nome: "Esta semana" }, { chave: "anterior", nome: "Semana anterior" }]}>
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart
+            data={data}
+            layout="vertical"
+            margin={{ top: 5, right: 30, left: 60, bottom: 5 }}
+            barGap={2}
           >
-            {data.map((entry, index) => (
-              <Cell 
-                key={`cell-${index}`} 
-                fill={entry.atual >= entry.anterior ? 'hsl(142, 76%, 36%)' : 'hsl(0, 84%, 60%)'}
-              />
-            ))}
-          </Bar>
-        </BarChart>
-      </ResponsiveContainer>
+            <XAxis type="number" tick={{ fontSize: 12 }} />
+            <YAxis 
+              type="category" 
+              dataKey="name" 
+              tick={{ fontSize: 12 }}
+              width={55}
+            />
+            <Tooltip 
+              contentStyle={{ 
+                backgroundColor: 'hsl(var(--card))', 
+                border: '1px solid hsl(var(--border))',
+                borderRadius: '8px',
+                fontSize: '12px'
+              }}
+              formatter={(value, name) => [
+                typeof value === 'number' ? value.toLocaleString('pt-BR') : String(value ?? ''),
+                name === 'atual' ? 'Esta semana' : 'Semana anterior'
+              ]}
+            />
+            <Bar 
+              dataKey="anterior" 
+              fill="hsl(var(--muted-foreground))" 
+              radius={[0, 4, 4, 0]}
+              opacity={0.5}
+              name="anterior"
+            />
+            <Bar 
+              dataKey="atual" 
+              radius={[0, 4, 4, 0]}
+              name="atual"
+            >
+              {data.map((entry, index) => (
+                <Cell 
+                  key={`cell-${index}`} 
+                  fill={entry.atual >= entry.anterior ? 'hsl(142, 76%, 36%)' : 'hsl(0, 84%, 60%)'}
+                />
+              ))}
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </GraficoAcessivel>
     </div>
   );
 }
@@ -233,7 +236,7 @@ export function WeeklyPerformanceComparison() {
       iconColor: "text-warning-strong"
     },
     {
-      label: "Quests",
+      label: "Missões",
       icon: Target,
       current: currentWeek.questsCompleted,
       previous: previousWeek.questsCompleted,

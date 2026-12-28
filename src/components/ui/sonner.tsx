@@ -17,7 +17,10 @@ const Toaster = ({ ...props }: ToasterProps) => {
       mobileOffset={{ top: "max(env(safe-area-inset-top), 12px)" }}
       visibleToasts={3}
       closeButton
+      containerAriaLabel="Notificações"
       toastOptions={{
+        // O padrao do Sonner e "Close toast", em ingles.
+        closeButtonAriaLabel: "Fechar notificação",
         classNames: {
           toast:
             "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg",

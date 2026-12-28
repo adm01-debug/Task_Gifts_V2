@@ -35,6 +35,7 @@ import {
 } from "@/lib/luckyWheelPayoutComparison";
 import { buildPayoutTrend } from "@/lib/luckyWheelPayoutHistory";
 import { cn } from "@/lib/utils";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const WINDOWS = [
   { value: "7", label: "Semana atual × anterior" },
@@ -137,7 +138,7 @@ export function LuckyWheelWindowComparison() {
       toast.success("Simulação registrada para auditoria.");
       setWhatIfHistory(await fetchWhatIfSnapshots(5));
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Falha ao registrar a simulação";
+      const message = err instanceof Error ? getErrorMessage(err) : "Falha ao registrar a simulação";
       logger.error(`Erro ao registrar simulação what-if: ${message}`, "LuckyWheelWindowComparison");
       toast.error(message);
     } finally {

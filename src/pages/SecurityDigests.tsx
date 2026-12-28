@@ -1,3 +1,5 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,6 +13,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { SkeletonList } from "@/components/ui/skeleton";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface DigestRow {
   week_key: string;
@@ -41,7 +44,7 @@ function trendIcon(curr: number | null, prev: number | null) {
   return <Minus className="w-4 h-4 text-muted-foreground" />;
 }
 
-export default function SecurityDigests() {
+function SecurityDigests() {
   const qc = useQueryClient();
   const { data, isLoading, error } = useQuery({
     queryKey: ["security-digest-history", 12],
@@ -65,7 +68,7 @@ export default function SecurityDigests() {
       qc.invalidateQueries({ queryKey: ["security-digest-history", 12] });
     },
     onError: (err: unknown) => {
-      toast.error(err instanceof Error ? err.message : "Falha ao registrar revisão");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Falha ao registrar revisão");
     },
   });
 
@@ -145,20 +148,22 @@ export default function SecurityDigests() {
             </CardHeader>
             <CardContent>
               <div className="h-72">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart accessibilityLayer data={chartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="week" tick={{ fontSize: 12 }} />
-                    <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 12 }} label={{ value: "SLA %", angle: -90, position: "insideLeft", fontSize: 12 }} />
-                    <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} label={{ value: "MTTR min", angle: 90, position: "insideRight", fontSize: 12 }} />
-                    <Tooltip
-                      contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }}
-                    />
-                    <Legend wrapperStyle={{ fontSize: 12 }} />
-                    <Line yAxisId="left" type="monotone" dataKey="sla" name="SLA %" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} />
-                    <Line yAxisId="right" type="monotone" dataKey="mttr" name="MTTR (min)" stroke="hsl(var(--destructive))" strokeWidth={2} dot={{ r: 3 }} />
-                  </LineChart>
-                </ResponsiveContainer>
+                <GraficoAcessivel titulo="Tendência de SLA e MTTR" dados={chartData} rotulo="week" series={[{ chave: "sla", nome: "SLA %" }, { chave: "mttr", nome: "MTTR (min)" }]}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart accessibilityLayer data={chartData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                      <XAxis dataKey="week" tick={{ fontSize: 12 }} />
+                      <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 12 }} label={{ value: "SLA %", angle: -90, position: "insideLeft", fontSize: 12 }} />
+                      <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 12 }} label={{ value: "MTTR min", angle: 90, position: "insideRight", fontSize: 12 }} />
+                      <Tooltip
+                        contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }}
+                      />
+                      <Legend wrapperStyle={{ fontSize: 12 }} />
+                      <Line yAxisId="left" type="monotone" dataKey="sla" name="SLA %" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} />
+                      <Line yAxisId="right" type="monotone" dataKey="mttr" name="MTTR (min)" stroke="hsl(var(--destructive))" strokeWidth={2} dot={{ r: 3 }} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </GraficoAcessivel>
               </div>
             </CardContent>
           </Card>
@@ -252,3 +257,5 @@ export default function SecurityDigests() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(SecurityDigests);

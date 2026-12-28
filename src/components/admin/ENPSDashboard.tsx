@@ -1,3 +1,4 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { BarChart3, Plus, TrendingUp, TrendingDown, Send, MessageSquare, Filter, RefreshCw, LineChart, ClipboardList } from "lucide-react";
@@ -143,15 +144,17 @@ export function ENPSDashboard() {
               <CardHeader><CardTitle className="text-lg">Evolução do engajamento</CardTitle><CardDescription>Últimos 12 períodos</CardDescription></CardHeader>
               <CardContent>
                 <div className="h-[300px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart accessibilityLayer data={trendData}>
-                      <defs><linearGradient id="colorEnps" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#6366f1" stopOpacity={0.3} /><stop offset="95%" stopColor="#6366f1" stopOpacity={0} /></linearGradient></defs>
-                      <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                      <XAxis dataKey="date" className="text-xs" /><YAxis domain={[-100, 100]} className="text-xs" />
-                      <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} />
-                      <Area type="monotone" dataKey="enps" stroke={CHART_COLORS[0]} fillOpacity={1} fill="url(#colorEnps)" name="eNPS" />
-                    </AreaChart>
-                  </ResponsiveContainer>
+                  <GraficoAcessivel titulo="Evolução do engajamento" dados={trendData} rotulo="date" series={[{ chave: "enps", nome: "eNPS" }]}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart accessibilityLayer data={trendData}>
+                        <defs><linearGradient id="colorEnps" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#6366f1" stopOpacity={0.3} /><stop offset="95%" stopColor="#6366f1" stopOpacity={0} /></linearGradient></defs>
+                        <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                        <XAxis dataKey="date" className="text-xs" /><YAxis domain={[-100, 100]} className="text-xs" />
+                        <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} />
+                        <Area type="monotone" dataKey="enps" stroke={CHART_COLORS[0]} fillOpacity={1} fill="url(#colorEnps)" name="eNPS" />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  </GraficoAcessivel>
                 </div>
               </CardContent>
             </Card>
@@ -198,16 +201,18 @@ export function ENPSDashboard() {
             <CardHeader><CardTitle className="text-lg">Métricas de engajamento</CardTitle><CardDescription>Comparativo de indicadores ao longo do tempo</CardDescription></CardHeader>
             <CardContent>
               <div className="h-[400px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart accessibilityLayer data={trendData}>
-                    <CartesianGrid strokeDasharray="3 3" className="stroke-muted" /><XAxis dataKey="date" className="text-xs" /><YAxis className="text-xs" />
-                    <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} />
-                    <Legend />
-                    <Bar dataKey="enps" name="eNPS" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="mood" name="Humor (%)" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="participation" name="Participação (%)" fill={CHART_COLORS[1]} radius={[4, 4, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
+                <GraficoAcessivel titulo="Métricas de engajamento" dados={trendData} rotulo="date" series={[{ chave: "enps", nome: "eNPS" }, { chave: "mood", nome: "Humor (%)" }, { chave: "participation", nome: "Participação (%)" }]}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart accessibilityLayer data={trendData}>
+                      <CartesianGrid strokeDasharray="3 3" className="stroke-muted" /><XAxis dataKey="date" className="text-xs" /><YAxis className="text-xs" />
+                      <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }} />
+                      <Legend />
+                      <Bar dataKey="enps" name="eNPS" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="mood" name="Humor (%)" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="participation" name="Participação (%)" fill={CHART_COLORS[1]} radius={[4, 4, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </GraficoAcessivel>
               </div>
             </CardContent>
           </Card>

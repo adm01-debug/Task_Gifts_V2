@@ -23,7 +23,7 @@ describe("ícones do manifest PWA", () => {
     const i = infoPng("public/pwa-192x192.png");
     expect(i.png).toBe(true);
     expect([i.largura, i.altura]).toEqual([192, 192]);
-    expect(i.bytes).toBeLessThan(120_000);
+    expect(i.bytes).toBeLessThan(20_000);
   });
 
   it("pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512", () => {
@@ -43,6 +43,20 @@ describe("ícones do manifest PWA", () => {
     expect(vite).toMatch(/orientation: "any"/);
     expect(vite).toMatch(/id: "\/"/);
     expect(vite).toMatch(/lang: "pt-BR"/);
+  });
+
+  it("favicon.ico não entra nos ícones do manifest (segue no <link rel=icon>)", () => {
+    const icones = /icons: \[([\s\S]*?)\n {8}\],/.exec(vite)?.[1];
+    expect(icones).toContain("/pwa-192x192.png");
+    expect(icones).not.toContain("favicon.ico");
+    const html = readFileSync(resolve(raiz, "index.html"), "utf8");
+    expect(html).toMatch(/<link rel="icon"[^>]*href="\/favicon\.ico"/);
+  });
+
+  it("index.html não declara o ícone 192 como se fosse 180x180", () => {
+    const html = readFileSync(resolve(raiz, "index.html"), "utf8");
+    expect(html).not.toMatch(/sizes="180x180"/);
+    expect(html).toMatch(/<link rel="apple-touch-icon" href="\/pwa-192x192\.png" \/>/);
   });
 
   it("theme_color do manifest é o mesmo do index.html", () => {

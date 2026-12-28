@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
-import { useAuth } from "@/hooks/useAuth";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
@@ -20,26 +20,13 @@ import { PasswordStrengthIndicator } from "@/components/PasswordStrengthIndicato
 import { destinoAposRedefinirSenha } from "@/lib/redirecionamentoSeguro";
 import { Spinner } from "@/components/ui/spinner";
 import { resetPasswordSchema } from "@/lib/validations";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 type ResetPasswordForm = z.infer<typeof resetPasswordSchema>;
 
-export default function ResetPassword() {
+function ResetPassword() {
   const navigate = useNavigate();
-  const { user, loading: authLoading } = useAuth();
   const [searchParams] = useSearchParams();
-
-  useEffect(() => {
-    // Only redirect if authenticated AND not in a recovery session
-    const checkAuth = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      const isRecovery = session?.user && (new URLSearchParams(window.location.hash.substring(1)).get("type") === "recovery" || session.user.recovery_sent_at);
-      
-      if (!authLoading && user && !isRecovery) {
-        navigate("/", { replace: true });
-      }
-    };
-    checkAuth();
-  }, [user, authLoading, navigate]);
 
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -156,7 +143,7 @@ export default function ResetPassword() {
         } else if (error.message.includes("weak")) {
           toast.error("Senha muito fraca. Use uma combinação mais forte.");
         } else {
-          toast.error("Erro ao redefinir senha: " + error.message);
+          toast.error("Erro ao redefinir senha: " + getErrorMessage(error));
         }
         return;
       }
@@ -380,3 +367,5 @@ export default function ResetPassword() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(ResetPassword);

@@ -8,6 +8,7 @@ import { Fingerprint } from "lucide-react";
 import { toast } from "sonner";
 import { logger } from "@/services/loggingService";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface PasskeyLoginProps {
   onSuccess: () => void;
@@ -49,7 +50,7 @@ export function PasskeyLogin({ onSuccess, defaultEmail = "" }: PasskeyLoginProps
       onSuccess();
     } catch (error: unknown) {
       logger.apiError("Passkey login", error, "PasskeyLogin");
-      const errorMessage = error instanceof Error ? error.message : "Erro ao fazer login";
+      const errorMessage = error instanceof Error ? getErrorMessage(error) : "Erro ao fazer login";
       toast.error(errorMessage);
     } finally {
       setIsLoading(false);
@@ -61,7 +62,10 @@ export function PasskeyLogin({ onSuccess, defaultEmail = "" }: PasskeyLoginProps
   }
 
   return (
-    <div className="space-y-3">
+    <section aria-labelledby="passkey-login-titulo" className="space-y-3 rounded-xl border border-border/60 p-4">
+      <h2 id="passkey-login-titulo" className="text-sm font-semibold text-foreground">
+        Entrar sem senha
+      </h2>
       <div className="space-y-2">
         <Label htmlFor="passkey-email">E-mail (opcional)</Label>
         <Input
@@ -95,6 +99,6 @@ export function PasskeyLogin({ onSuccess, defaultEmail = "" }: PasskeyLoginProps
         A passkey precisa estar cadastrada antes em <strong>Perfil → Passkeys</strong>{" "}
         (na sua conta, com a sessão aberta); sem cadastro prévio, entre com e-mail e senha.
       </p>
-    </div>
+    </section>
   );
 }

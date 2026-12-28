@@ -92,7 +92,7 @@ describe("questsService", () => {
   it("create falha alto quando o insert não devolve linha", async () => {
     db.enqueue("custom_quests:insert", ok(null));
     await expect(questsService.create({ title: "x", created_by: "u1" } as never)).rejects.toThrow(
-      /Não foi possível criar a quest/,
+      /Não foi possível criar a missão/,
     );
     expect(audit.logQuestCreated).not.toHaveBeenCalled();
   });

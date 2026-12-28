@@ -1,3 +1,4 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useMemo } from "react";
 import { TrendingDown, TrendingUp, Minus, HelpCircle } from "lucide-react";
 import {
@@ -21,6 +22,7 @@ import {
   type NpsHistoryPoint,
   type NpsTrend,
 } from "@/lib/npsHistory";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface NpsHistoryChartProps {
   rows: NpsHistoryPoint[] | undefined;
@@ -70,9 +72,11 @@ export function NpsHistoryChart({
   if (series.length === 0) {
     return (
       <Card className={className}>
-        <CardContent className="py-10 text-center text-sm text-muted-foreground">
-          Ainda não há períodos com respondentes suficientes para montar a série histórica.
-        </CardContent>
+        <EmptyState
+          compact
+          title="Ainda não há períodos com respondentes suficientes"
+          description="A série histórica aparece quando mais pessoas responderem às pesquisas."
+        />
       </Card>
     );
   }
@@ -116,48 +120,50 @@ export function NpsHistoryChart({
               </div>
 
               <div className="h-44 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart
-                    data={serie.points}
-                    margin={{ top: 8, right: 8, bottom: 0, left: -20 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis
-                      dataKey="label"
-                      tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
-                      tickLine={false}
-                      axisLine={false}
-                    />
-                    <YAxis
-                      domain={[-100, 100]}
-                      ticks={[-100, -50, 0, 50, 100]}
-                      tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
-                      tickLine={false}
-                      axisLine={false}
-                    />
-                    <ReferenceLine y={0} stroke="hsl(var(--border))" />
-                    <Tooltip
-                      contentStyle={{
-                        background: "hsl(var(--popover))",
-                        border: "1px solid hsl(var(--border))",
-                        borderRadius: "0.5rem",
-                        fontSize: "0.75rem",
-                        color: "hsl(var(--popover-foreground))",
-                      }}
-                      formatter={(value) => [String(value), "Score"]}
-                      labelFormatter={(label) => `Período ${label}`}
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="score"
-                      stroke="hsl(var(--primary))"
-                      strokeWidth={2}
-                      dot={{ r: 3 }}
-                      activeDot={{ r: 5 }}
-                      connectNulls
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
+                <GraficoAcessivel titulo={METRIC_TITLE[serie.metric] ?? serie.metric} dados={serie.points} rotulo="label" series={[{ chave: "score", nome: "Score" }]}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart
+                      data={serie.points}
+                      margin={{ top: 8, right: 8, bottom: 0, left: -20 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                      <XAxis
+                        dataKey="label"
+                        tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+                        tickLine={false}
+                        axisLine={false}
+                      />
+                      <YAxis
+                        domain={[-100, 100]}
+                        ticks={[-100, -50, 0, 50, 100]}
+                        tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+                        tickLine={false}
+                        axisLine={false}
+                      />
+                      <ReferenceLine y={0} stroke="hsl(var(--border))" />
+                      <Tooltip
+                        contentStyle={{
+                          background: "hsl(var(--popover))",
+                          border: "1px solid hsl(var(--border))",
+                          borderRadius: "0.5rem",
+                          fontSize: "0.75rem",
+                          color: "hsl(var(--popover-foreground))",
+                        }}
+                        formatter={(value) => [String(value), "Score"]}
+                        labelFormatter={(label) => `Período ${label}`}
+                      />
+                      <Line
+                        type="monotone"
+                        dataKey="score"
+                        stroke="hsl(var(--primary))"
+                        strokeWidth={2}
+                        dot={{ r: 3 }}
+                        activeDot={{ r: 5 }}
+                        connectNulls
+                      />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </GraficoAcessivel>
               </div>
 
               <dl className="grid grid-cols-3 gap-2 text-center text-xs">

@@ -73,7 +73,7 @@ export function PredictionMarketCard({
             Fecha {new Date(market.locks_at).toLocaleString("pt-BR")}
           </span>
           {market.rake_bps > 0 ? (
-            <span>Taxa {(market.rake_bps / 100).toFixed(1)}%</span>
+            <span>Taxa {formatNumber(market.rake_bps / 100, 1)}%</span>
           ) : null}
         </div>
       </CardHeader>
@@ -98,7 +98,7 @@ export function PredictionMarketCard({
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                   <TrendingUp className="h-3.5 w-3.5" aria-hidden />
                   {odds(market, option.pool) > 0
-                    ? `${odds(market, option.pool).toFixed(2)}x`
+                    ? `${formatNumber(odds(market, option.pool), 2)}x`
                     : "—"}
                 </span>
               </div>
@@ -106,7 +106,7 @@ export function PredictionMarketCard({
             aria-label="Participação do palpite" value={share} className="mt-2 h-1.5" />
               <div className="mt-2 flex items-center justify-between gap-2">
                 <span className="text-xs text-muted-foreground">
-                  {formatNumber(option.pool)} moedas · {share.toFixed(0)}%
+                  {formatNumber(option.pool)} moedas · {formatNumber(share, 0)}%
                 </span>
                 <Button
                   size="sm"

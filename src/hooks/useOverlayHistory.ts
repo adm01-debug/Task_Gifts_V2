@@ -64,6 +64,9 @@ export function useOverlayHistory(aberto: boolean, aoFechar: () => void, id?: st
     // Se o overlay empilhou por cima, o popstate volta para a entrada dele e
     // a nossa marcacao continua na pilha: nada a fechar neste nivel.
     const aoVoltar = () => {
+      // Entrada ja consumida e overlay ainda aberto (formulario que pediu
+      // confirmacao): outro popstate reabriria a confirmacao sem parar.
+      if (marcador.current !== minhaMarcacao) return;
       if (pilhaDeOverlays().includes(minhaMarcacao)) return;
       // A entrada ja saiu: a limpeza do effect nao precisa desfazer nada.
       saidaFeita.current = true;

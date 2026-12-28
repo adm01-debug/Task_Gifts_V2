@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
+  ResponsiveDialogDescription,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
   ResponsiveDialogTrigger,
@@ -24,6 +25,7 @@ import { ptBR } from "date-fns/locale";
 import { kudosMessageSchema } from "@/lib/validations";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
 import { useFlow } from "@/hooks/useFlow";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import type { KudosBadge } from "@/services/kudosService";
 
 interface GiveKudosFormProps {
@@ -32,6 +34,7 @@ interface GiveKudosFormProps {
 
 const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSuccess }, ref) => {
   const { user } = useAuth();
+  const { isOffline } = useOnlineStatus();
   // Etapa 199: funil do kudos — do envio ate' o reconhecimento publicado.
   const funilDoKudos = useFlow("kudos");
   const { data: badges = [] } = useKudosBadges();
@@ -182,14 +185,16 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
       )}
       <Button
         onClick={handleSubmit}
-        disabled={!selectedUser || !message.trim() || giveKudos.isPending}
+        disabled={isOffline || !selectedUser || !message.trim() || giveKudos.isPending}
         className="w-full"
       >
-        {giveKudos.isPending
-          ? "Enviando…"
-          : selectedName
-            ? `Enviar kudos para ${selectedName} (visível no feed)`
-            : "Escolha um colega para enviar"}
+        {isOffline
+          ? "Sem conexão"
+          : giveKudos.isPending
+            ? "Enviando…"
+            : selectedName
+              ? `Enviar kudos para ${selectedName} (visível no feed)`
+              : "Escolha um colega para enviar"}
       </Button>
     </div>
   );
@@ -217,6 +222,7 @@ const PeerRecognitionComponent = () => {
           <ResponsiveDialogContent>
             <ResponsiveDialogHeader>
               <ResponsiveDialogTitle>Dar kudos</ResponsiveDialogTitle>
+              <ResponsiveDialogDescription className="sr-only">Escolha a pessoa e escreva o reconhecimento.</ResponsiveDialogDescription>
             </ResponsiveDialogHeader>
             <GiveKudosForm onSuccess={() => setDialogOpen(false)} />
           </ResponsiveDialogContent>

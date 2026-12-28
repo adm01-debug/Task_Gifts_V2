@@ -1,3 +1,5 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -23,6 +25,7 @@ import { SkeletonList } from "@/components/ui/skeleton";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { slaTargetsService } from "@/services/slaTargetsService";
+import { getErrorMessage } from "@/lib/errorMessages";
 type SlaTarget = {
   id: string;
   alert_type: string;
@@ -66,7 +69,7 @@ function fmtDuration(sec: number | null | undefined) {
   return m > 0 ? `${h}h ${m}min` : `${h}h`;
 }
 
-export default function IncidentMetrics() {
+function IncidentMetrics() {
   const [days, setDays] = useState("30");
   const [typeFilter, setTypeFilter] = useState("all");
   const [slaOpen, setSlaOpen] = useState(false);
@@ -165,15 +168,15 @@ export default function IncidentMetrics() {
     <div className="container mx-auto p-6 max-w-7xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <BackLink to="/admin/security-runbook" label="Security runbook" />
-          <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
-            <Activity className="w-7 h-7 text-primary" /> Incident metrics
+          <BackLink to="/admin/security-runbook" label="Runbook de segurança" />
+          <h1 className="text-titulo mt-1 flex items-center gap-2">
+            <Activity className="h-6 w-6 text-primary" aria-hidden /> Métricas de incidentes
           </h1>
-          <p className="text-muted-foreground text-sm">MTTA · MTTR · P95 por semana e por tipo de alerta.</p>
+          <p className="text-muted-foreground text-sm">Tempo para reconhecer, tempo para resolver e P95, por semana e por tipo de alerta.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Select value={days} onValueChange={setDays}>
-            <SelectTrigger className="h-9 w-[140px]"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="h-9 w-[9.5rem]"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="7">Últimos 7 dias</SelectItem>
               <SelectItem value="30">Últimos 30 dias</SelectItem>
@@ -181,7 +184,7 @@ export default function IncidentMetrics() {
             </SelectContent>
           </Select>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="h-9 w-[200px]"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="h-9 w-[13rem]"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os tipos</SelectItem>
               {types.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
@@ -202,24 +205,24 @@ export default function IncidentMetrics() {
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         <Card><CardContent className="p-4">
           <div className="text-xs text-muted-foreground">Incidentes</div>
-          <div className="text-2xl font-bold">{totals.incidents}</div>
+          <div className="text-xl font-semibold tabular-nums md:text-2xl">{totals.incidents}</div>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <div className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" /> MTTA (média)</div>
-          <div className="text-2xl font-bold">{fmtDuration(totals.mtta)}</div>
+          <div className="text-xl font-semibold tabular-nums md:text-2xl">{fmtDuration(totals.mtta)}</div>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <div className="text-xs text-muted-foreground flex items-center gap-1"><Timer className="w-3 h-3" /> MTTR (média)</div>
-          <div className="text-2xl font-bold">{fmtDuration(totals.mttr)}</div>
+          <div className="text-xl font-semibold tabular-nums md:text-2xl">{fmtDuration(totals.mttr)}</div>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <div className="text-xs text-muted-foreground">Ack rate</div>
-          <div className="text-2xl font-bold">{totals.ackRate}%</div>
+          <div className="text-xl font-semibold tabular-nums md:text-2xl">{totals.ackRate}%</div>
         </CardContent></Card>
         <Card className={totals.breaches > 0 ? "border-destructive/40" : undefined}>
           <CardContent className="p-4">
             <div className="text-xs text-muted-foreground flex items-center gap-1"><AlertTriangle className="w-3 h-3" /> SLA breaches</div>
-            <div className={`text-2xl font-bold ${totals.breaches > 0 ? "text-destructive" : ""}`}>{totals.breaches}</div>
+            <div className={`text-xl font-semibold tabular-nums md:text-2xl ${totals.breaches > 0 ? "text-destructive" : ""}`}>{totals.breaches}</div>
             <div className="text-caption text-muted-foreground mt-0.5">Resolved rate: {totals.resRate}%</div>
           </CardContent>
         </Card>
@@ -242,6 +245,7 @@ export default function IncidentMetrics() {
                 <Line yAxisId="right" type="monotone" dataKey="mttr_min" stroke={CHART_COLORS[0]} name="MTTR (min)" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
+            <DadosDoGrafico titulo="Tendência semanal" dados={trend} rotulo="semana" series={[{ chave: "incidents", nome: "Incidentes" }, { chave: "mtta_min", nome: "MTTA (min)" }, { chave: "mttr_min", nome: "MTTR (min)" }]} />
           </div>
         </CardContent>
       </Card>
@@ -410,7 +414,7 @@ function SlaTargetsDrawer({
       qc.invalidateQueries({ queryKey: ["sla-targets"] });
       onSaved();
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao salvar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao salvar"),
   });
 
   const deleteMutation = useMutation({
@@ -422,7 +426,7 @@ function SlaTargetsDrawer({
       qc.invalidateQueries({ queryKey: ["sla-targets"] });
       onSaved();
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao remover"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao remover"),
   });
 
   const createMutation = useMutation({
@@ -446,7 +450,7 @@ function SlaTargetsDrawer({
       qc.invalidateQueries({ queryKey: ["sla-targets"] });
       onSaved();
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao criar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao criar"),
   });
 
   const existingTypes = new Set(targets.map((t) => t.alert_type));
@@ -575,3 +579,5 @@ function SlaTargetsDrawer({
   </>
   );
 }
+
+export default comRegiaoPrincipal(IncidentMetrics);

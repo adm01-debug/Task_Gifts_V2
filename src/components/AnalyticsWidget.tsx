@@ -1,3 +1,4 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { motion } from "framer-motion";
 import {
   TrendingUp,
@@ -120,7 +121,7 @@ export const AnalyticsWidget = () => {
       icon: TrendingUp,
     },
     {
-      label: "Quests/Usuário",
+      label: "Missões/Usuário",
       value: avgQuestsPerUser.toString(),
       change: `${totalQuests} total`,
       positive: avgQuestsPerUser > 0,
@@ -254,40 +255,42 @@ export const AnalyticsWidget = () => {
         <div className="p-4">
           <p className="text-sm font-medium mb-3">Top usuários por XP</p>
           <div className="h-32">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart accessibilityLayer data={engagementData}>
-                <defs>
-                  <linearGradient id="xpGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop
-                      offset="5%"
-                      stopColor="hsl(var(--success))"
-                      stopOpacity={0.3}
-                    />
-                    <stop
-                      offset="95%"
-                      stopColor="hsl(var(--success))"
-                      stopOpacity={0}
-                    />
-                  </linearGradient>
-                </defs>
-                <XAxis
-                  dataKey="day"
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
-                />
-                <YAxis hide />
-                <Tooltip content={renderCustomTooltip} />
-                <Area
-                  type="monotone"
-                  dataKey="xp"
-                  stroke="hsl(var(--success))"
-                  strokeWidth={2}
-                  fill="url(#xpGradient)"
-                  name="XP"
-                />
-              </AreaChart>
-            </ResponsiveContainer>
+            <GraficoAcessivel titulo="Top usuários por XP" dados={engagementData} rotulo="day" series={[{ chave: "xp", nome: "XP" }]}>
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart accessibilityLayer data={engagementData}>
+                  <defs>
+                    <linearGradient id="xpGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop
+                        offset="5%"
+                        stopColor="hsl(var(--success))"
+                        stopOpacity={0.3}
+                      />
+                      <stop
+                        offset="95%"
+                        stopColor="hsl(var(--success))"
+                        stopOpacity={0}
+                      />
+                    </linearGradient>
+                  </defs>
+                  <XAxis
+                    dataKey="day"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+                  />
+                  <YAxis hide />
+                  <Tooltip content={renderCustomTooltip} />
+                  <Area
+                    type="monotone"
+                    dataKey="xp"
+                    stroke="hsl(var(--success))"
+                    strokeWidth={2}
+                    fill="url(#xpGradient)"
+                    name="XP"
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </GraficoAcessivel>
           </div>
         </div>
       )}
@@ -297,26 +300,28 @@ export const AnalyticsWidget = () => {
         <div className="p-4 border-t border-border">
           <p className="text-sm font-medium mb-3">XP por nível</p>
           <div className="h-24">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart accessibilityLayer data={levelGroups} layout="vertical">
-                <XAxis type="number" hide />
-                <YAxis
-                  type="category"
-                  dataKey="team"
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
-                  width={50}
-                />
-                <Tooltip content={renderCustomTooltip} />
-                <Bar
-                  dataKey="score"
-                  fill="hsl(var(--secondary))"
-                  radius={[0, 4, 4, 0]}
-                  name="XP total"
-                />
-              </BarChart>
-            </ResponsiveContainer>
+            <GraficoAcessivel titulo="XP por nível" dados={levelGroups} rotulo="team" series={[{ chave: "score", nome: "XP total" }]}>
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart accessibilityLayer data={levelGroups} layout="vertical">
+                  <XAxis type="number" hide />
+                  <YAxis
+                    type="category"
+                    dataKey="team"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+                    width={50}
+                  />
+                  <Tooltip content={renderCustomTooltip} />
+                  <Bar
+                    dataKey="score"
+                    fill="hsl(var(--secondary))"
+                    radius={[0, 4, 4, 0]}
+                    name="XP total"
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </GraficoAcessivel>
           </div>
         </div>
       )}

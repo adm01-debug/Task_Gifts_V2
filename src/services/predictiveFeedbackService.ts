@@ -72,7 +72,7 @@ function buildSuggestions(s: EngagementSignals, trend: EngagementTrend): string[
   const out: string[] = [];
   if (s.daysInactive >= 3) out.push("Faça o check-in de hoje para reativar seu streak.");
   if (s.punctualityRate < 0.7) out.push("Melhore sua pontualidade — impacta direto no ranking.");
-  if (s.questsCompleted7d < 3) out.push("Complete ao menos 3 quests esta semana para ganhar bônus.");
+  if (s.questsCompleted7d < 3) out.push("Complete ao menos 3 missões esta semana para ganhar bônus.");
   if (s.recentXpGain < 100) out.push("Explore trilhas curtas de aprendizagem para XP rápido.");
   if (trend === "rising" && out.length === 0) out.push("Excelente ritmo — mantenha para subir de liga!");
   return out.slice(0, 3);

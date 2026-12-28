@@ -3,6 +3,7 @@ import { motion, useAnimation } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { LuckyWheelPrizeDisplay } from "@/services/luckyWheelService";
 import { Spinner } from "@/components/ui/spinner";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface LuckyWheelProps {
   prizes: LuckyWheelPrizeDisplay[];
@@ -75,7 +76,11 @@ export function LuckyWheel({ prizes, targetIndex, spinning, onSpinEnd, className
   if (prizes.length === 0) {
     return (
       <div className={cn("mx-auto flex aspect-square w-full max-w-[320px] items-center justify-center rounded-full border-2 border-dashed border-border", className)}>
-        <p className="px-8 text-center text-sm text-muted-foreground">Nenhum prêmio configurado ainda.</p>
+        <EmptyState
+          compact className="min-h-0 py-3"
+          title="Nenhum prêmio configurado ainda"
+          description="Volte mais tarde para girar a roleta."
+        />
       </div>
     );
   }

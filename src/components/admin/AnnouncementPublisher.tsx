@@ -191,7 +191,7 @@ export function AnnouncementPublisher() {
               Novo anúncio
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent aria-describedby={undefined}>
             <DialogHeader>
               <DialogTitle>
                 {editingId ? "Editar Anúncio" : "Novo anúncio"}
@@ -236,7 +236,7 @@ export function AnnouncementPublisher() {
                       setFormData({ ...formData, category: value })
                     }
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="category">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

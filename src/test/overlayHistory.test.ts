@@ -42,6 +42,18 @@ describe("useOverlayHistory: Voltar do sistema fecha o overlay", () => {
     expect(voltar).toHaveBeenCalledTimes(1);
   });
 
+  it("overlay que continua aberto depois do Voltar ignora os popstates seguintes", () => {
+    // Formulario com texto: o Voltar pede confirmacao e o dialogo segue aberto.
+    // Fechar a confirmacao gera outro popstate, que nao pode pedir de novo.
+    renderHook(() => useOverlayHistory(true, voltar));
+
+    window.history.replaceState({ usr: { chave: "pagina" }, key: "k0", idx: 0 }, "");
+    act(() => window.dispatchEvent(new PopStateEvent("popstate")));
+    act(() => window.dispatchEvent(new PopStateEvent("popstate")));
+
+    expect(voltar).toHaveBeenCalledTimes(1);
+  });
+
   it("overlay aninhado: o popstate do filho nao fecha o pai", () => {
     const pai = vi.fn();
     renderHook(({ aberto }) => useOverlayHistory(aberto, pai, "pai"), { initialProps: { aberto: true } });

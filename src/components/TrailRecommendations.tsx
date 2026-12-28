@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { logger } from "@/services/loggingService";
 import { invokeEdgeSafe } from "@/lib/requestId";
 import { aoPressionarTecla } from "@/lib/teclado";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface TrailRecommendation {
   trailId: string;
@@ -66,7 +67,7 @@ export function TrailRecommendations() {
           "TrailRecommendations",
         );
         setError(fnError.message);
-        toast.error(fnError.message);
+        toast.error(getErrorMessage(fnError));
         return;
       }
 
@@ -88,7 +89,7 @@ export function TrailRecommendations() {
         toast.success("Recomendações geradas com sucesso!");
       }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Falha ao gerar recomendações.";
+      const message = err instanceof Error ? getErrorMessage(err) : "Falha ao gerar recomendações.";
       logger.apiError(
         "fetchRecommendations",
         err instanceof Error ? err : new Error(message),

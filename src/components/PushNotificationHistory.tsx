@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { usePushHistory } from "@/hooks/usePushHistory";
 import { cn } from "@/lib/utils";
 import type { PushLogStatus } from "@/services/pushHistoryService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 function deviceLabelFromUA(ua: string | null | undefined): string {
   if (!ua) return "Dispositivo desconhecido";
@@ -111,9 +112,17 @@ export function PushNotificationHistory() {
             {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-16 w-full rounded-lg" />)}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-            Nenhum envio registrado ainda para este filtro.
-          </div>
+          <EmptyState
+            compact
+            {...(deviceId === "all" && status === "all"
+              ? { title: "Nenhum envio registrado ainda", description: "Os envios aparecem aqui quando houver uma notificação para os seus aparelhos." }
+              : {
+                  variant: "no-results" as const,
+                  title: "Nenhum envio registrado ainda para este filtro",
+                  description: "Limpe os filtros para ver todos os envios.",
+                  action: { label: "Limpar filtros", onClick: () => { setDeviceId("all"); setStatus("all"); } },
+                })}
+          />
         ) : (
           <ScrollArea className="h-[420px] pr-2">
             <ul className="space-y-2">

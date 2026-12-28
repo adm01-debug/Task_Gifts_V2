@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect, useRef } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,12 +10,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FileText, Save, ExternalLink, Search, Plus, Trash2, AlertTriangle, Sparkles, X, CircleDot, Flame, CheckCircle2, Clock, Pencil, Check, ArrowDownWideNarrow } from "lucide-react";
+import { FileText, Save, ExternalLink, Search, Plus, Trash2, AlertTriangle, Sparkles, CircleDot, Flame, CheckCircle2, Clock, Pencil, Check, ArrowDownWideNarrow } from "lucide-react";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SkeletonList } from "@/components/ui/skeleton";
 import { postmortemActionsService } from "@/services/postmortemActionsService";
+import { getErrorMessage } from "@/lib/errorMessages";
+import { Toggle } from "@/components/ui/toggle";
 
 type Postmortem = {
   id: string;
@@ -68,13 +71,13 @@ const SEVERITY_META: Record<SeverityKey, { label: string; dot: string; badge: st
   high: {
     label: "Alta",
     dot: "bg-warning/10",
-    badge: "border-warning/40 text-warning-strong dark:text-warning-strong bg-warning/10",
+    badge: "border-warning/40 text-warning-strong bg-warning/10",
     ring: "border-l-orange-500",
   },
   medium: {
     label: "Média",
     dot: "bg-warning/10",
-    badge: "border-warning/40 text-warning-strong dark:text-warning-strong bg-warning/10",
+    badge: "border-warning/40 text-warning-strong bg-warning/10",
     ring: "border-l-amber-500",
   },
   low: {
@@ -236,7 +239,7 @@ function loadFilters(): PersistedFilters {
   }
 }
 
-export default function Postmortems() {
+function Postmortems() {
   const qc = useQueryClient();
   const [search, setSearch] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
@@ -444,11 +447,11 @@ export default function Postmortems() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <BackLink to="/admin/incident-metrics" label="Incident metrics" />
-          <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
-            <FileText className="w-7 h-7 text-primary" /> Postmortems
+          <h1 className="mt-1 flex items-center gap-2 text-2xl font-semibold md:text-3xl">
+            <FileText className="h-6 w-6 text-primary" aria-hidden /> Postmortems
           </h1>
-          <p className="text-muted-foreground text-sm">
-            Análises pós-incidente. Rascunhos são criados automaticamente ao resolver uma violação de SLA.
+          <p className="text-sm text-muted-foreground">
+            Análises depois do incidente. Os rascunhos são criados sozinhos quando uma violação de SLA é resolvida.
           </p>
         </div>
       </div>
@@ -465,7 +468,7 @@ export default function Postmortems() {
                 aria-label="Resumo agregado dos postmortems"
                 title="Somatório em todos os postmortems visíveis"
               >
-                <span className="flex items-center gap-1 text-warning-strong dark:text-warning-strong" title="Ações pendentes (abertas ou em progresso)">
+                <span className="flex items-center gap-1 text-warning-strong" title="Ações pendentes (abertas ou em progresso)">
                   <span className="font-mono tabular-nums">{totalPendingActions}</span>
                   <span className="text-muted-foreground">pend.</span>
                 </span>
@@ -507,15 +510,12 @@ export default function Postmortems() {
                 <SelectItem value="published">Publicado</SelectItem>
               </SelectContent>
             </Select>
-            <button
-              type="button"
-              onClick={() => setAnomalyOnly((v) => !v)}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
-                anomalyOnly
-                  ? "bg-destructive/10 border-destructive/40 text-destructive"
-                  : "border-border hover:bg-muted/50 text-muted-foreground"
-              }`}
-              aria-pressed={anomalyOnly}
+            <Toggle
+              variant="outline"
+              size="sm"
+              pressed={anomalyOnly}
+              onPressedChange={setAnomalyOnly}
+              className="w-full justify-between gap-2 px-2.5 text-xs data-[state=on]:border-destructive/40 data-[state=on]:bg-destructive/10 data-[state=on]:text-destructive"
             >
               <span className="flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5" />
@@ -529,35 +529,27 @@ export default function Postmortems() {
                   {anomalyCount}
                 </Badge>
               </span>
-              {anomalyOnly ? <X className="w-3.5 h-3.5" /> : null}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSortBySeverity((v) => !v)}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
-                sortBySeverity
-                  ? "bg-primary/10 border-primary/40 text-primary"
-                  : "border-border hover:bg-muted/50 text-muted-foreground"
-              }`}
-              aria-pressed={sortBySeverity}
-              title="Ordena crítica → alta → média → baixa → sem severidade"
+            </Toggle>
+            <Toggle
+              variant="outline"
+              size="sm"
+              pressed={sortBySeverity}
+              onPressedChange={setSortBySeverity}
+              className="w-full justify-between gap-2 px-2.5 text-xs data-[state=on]:border-primary/40 data-[state=on]:bg-primary/10 data-[state=on]:text-primary"
+              title="Ordena crítica, alta, média, baixa e sem severidade"
             >
               <span className="flex items-center gap-1.5">
                 <ArrowDownWideNarrow className="w-3.5 h-3.5" />
                 Ordenar por severidade
               </span>
-              {sortBySeverity ? <X className="w-3.5 h-3.5" /> : null}
-            </button>
-            <button
-              type="button"
-              onClick={() => setPendingOnly((v) => !v)}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
-                pendingOnly
-                  ? "bg-warning/10 border-warning/40 text-warning-strong dark:text-warning-strong"
-                  : "border-border hover:bg-muted/50 text-muted-foreground"
-              }`}
-              aria-pressed={pendingOnly}
-              title="Mostra apenas postmortems com action items em aberto ou em progresso"
+            </Toggle>
+            <Toggle
+              variant="outline"
+              size="sm"
+              pressed={pendingOnly}
+              onPressedChange={setPendingOnly}
+              className="w-full justify-between gap-2 px-2.5 text-xs data-[state=on]:border-warning/40 data-[state=on]:bg-warning/10 data-[state=on]:text-warning-strong"
+              title="Mostra apenas postmortems com ações em aberto ou em progresso"
             >
               <span className="flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5" />
@@ -565,23 +557,19 @@ export default function Postmortems() {
                 <Badge
                   variant="outline"
                   className={`text-caption font-mono px-1.5 py-0 ${
-                    pendingOnly ? "border-warning/40 text-warning-strong dark:text-warning-strong" : ""
+                    pendingOnly ? "border-warning/40 text-warning-strong" : ""
                   }`}
                 >
                   {pendingCount}
                 </Badge>
               </span>
-              {pendingOnly ? <X className="w-3.5 h-3.5" /> : null}
-            </button>
-            <button
-              type="button"
-              onClick={() => setNoPlanOnly((v) => !v)}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
-                noPlanOnly
-                  ? "bg-destructive/10 border-destructive/40 text-destructive"
-                  : "border-border hover:bg-muted/50 text-muted-foreground"
-              }`}
-              aria-pressed={noPlanOnly}
+            </Toggle>
+            <Toggle
+              variant="outline"
+              size="sm"
+              pressed={noPlanOnly}
+              onPressedChange={setNoPlanOnly}
+              className="w-full justify-between gap-2 px-2.5 text-xs"
               title="Mostra apenas postmortems publicados sem nenhum action item registrado"
             >
               <span className="flex items-center gap-1.5">
@@ -596,17 +584,13 @@ export default function Postmortems() {
                   {noPlanCount}
                 </Badge>
               </span>
-              {noPlanOnly ? <X className="w-3.5 h-3.5" /> : null}
-            </button>
-            <button
-              type="button"
-              onClick={() => setOverdueOnly((v) => !v)}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
-                overdueOnly
-                  ? "bg-destructive/10 border-destructive/40 text-destructive"
-                  : "border-border hover:bg-muted/50 text-muted-foreground"
-              }`}
-              aria-pressed={overdueOnly}
+            </Toggle>
+            <Toggle
+              variant="outline"
+              size="sm"
+              pressed={overdueOnly}
+              onPressedChange={setOverdueOnly}
+              className="w-full justify-between gap-2 px-2.5 text-xs"
               title="Mostra apenas postmortems com planos de ação vencidos por SLA"
             >
               <span className="flex items-center gap-1.5">
@@ -621,8 +605,7 @@ export default function Postmortems() {
                   {overdueCountGlobal}
                 </Badge>
               </span>
-              {overdueOnly ? <X className="w-3.5 h-3.5" /> : null}
-            </button>
+            </Toggle>
             <div className="space-y-1 max-h-[70vh] overflow-y-auto">
               {isLoading ? (
                 <div aria-busy="true" aria-label="Carregando postmortems">
@@ -676,7 +659,7 @@ export default function Postmortems() {
                           {(pendingByPostmortem[p.id] ?? 0) > 0 && (
                             <Badge
                               variant="outline"
-                              className="text-caption font-mono border-warning/40 bg-warning/10 text-warning-strong dark:text-warning-strong"
+                              className="text-caption font-mono border-warning/40 bg-warning/10 text-warning-strong"
                               title={`${pendingByPostmortem[p.id]} ação(ões) pendente(s)`}
                             >
                               {pendingByPostmortem[p.id]} pendente(s)
@@ -756,7 +739,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
       await postmortemActionsService.create(postmortemId, { status: "open" });
     },
     onSuccess: () => { toast.success("Ação criada"); invalidate(); },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao criar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao criar"),
   });
 
   const update = useMutation({
@@ -765,7 +748,7 @@ function ActionsPanel({ postmortemId }: { postmortemId: string }) {
       await postmortemActionsService.update(id, rest);
     },
     onSuccess: () => invalidate(),
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao atualizar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao atualizar"),
   });
 
   // Etapa 120: a lixeira fica colada no campo de titulo em lista densa.
@@ -954,7 +937,7 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
       toast.success("Incidente marcado como resolvido");
       onSaved();
     },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao resolver"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao resolver"),
   });
 
   const save = useMutation({
@@ -976,7 +959,7 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
       if (error) throw error;
     },
     onSuccess: () => { toast.success("Postmortem salvo"); onSaved(); },
-    onError: (e: unknown) => toast.error(e instanceof Error ? e.message : "Falha ao salvar"),
+    onError: (e: unknown) => toast.error(e instanceof Error ? getErrorMessage(e) : "Falha ao salvar"),
   });
 
   return (
@@ -1081,3 +1064,5 @@ function Editor({ initial, onSaved }: { initial: Postmortem; onSaved: () => void
     </Card>
   );
 }
+
+export default comRegiaoPrincipal(Postmortems);

@@ -16,10 +16,11 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
 import { forgotPasswordSchema } from "@/lib/validations";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 type ForgotPasswordForm = z.infer<typeof forgotPasswordSchema>;
 
-export default function ForgotPassword() {
+function ForgotPassword() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
 
@@ -169,3 +170,5 @@ export default function ForgotPassword() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(ForgotPassword);

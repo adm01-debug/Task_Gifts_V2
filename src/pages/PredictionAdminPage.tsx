@@ -158,9 +158,11 @@ export default function PredictionAdminPage() {
                 </h2>
                 <div className="divide-y divide-border/60 rounded-xl border border-border/60 bg-card/40">
                   {(events ?? []).length === 0 ? (
-                    <p className="p-6 text-center text-sm text-muted-foreground">
-                      Nenhuma ação registrada ainda.
-                    </p>
+                    <EmptyState
+                      compact
+                      title="Nenhuma ação registrada ainda"
+                      description="Criar ou apurar um mercado gera o primeiro registro."
+                    />
                   ) : (
                     (events ?? []).map((event) => (
                       <div key={event.id} className="flex items-center justify-between gap-3 p-3">

@@ -14,6 +14,8 @@ import { cn } from "@/lib/utils";
 import { SEOHead } from "@/components/SEOHead";
 import { useSEO } from "@/hooks/useSEO";
 import { AchievementGrid } from "@/components/achievements/AchievementGrid";
+import { useDestaqueDaUrl } from "@/hooks/useDestaqueDeNotificacao";
+import { formatNumber } from "@/lib/format";
 
 const rarityConfig: Record<string, { 
   label: string; 
@@ -77,6 +79,8 @@ export default function Achievements() {
   const progressPercent = totalCount > 0 ? (unlockedCount / totalCount) * 100 : 0;
 
   const categories = [...new Set(allAchievements?.map((a) => a.category) || [])];
+
+  useDestaqueDaUrl(isLoading || erroAoCarregar);
 
   const getUnlockDate = (achievementId: string) => {
     const ua = userAchievements?.find((u) => u.achievement_id === achievementId);
@@ -143,7 +147,7 @@ export default function Achievements() {
                       
                       <div className="flex flex-wrap gap-2 pt-2 justify-center lg:justify-start">
                         <Badge variant="outline" className="bg-muted border-border text-foreground font-semibold tracking-wider text-caption py-1 px-3">
-                          Você completou {progressPercent.toFixed(1)}%
+                          Você completou {formatNumber(progressPercent, 1)}%
                         </Badge>
                       </div>
                     </div>

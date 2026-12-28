@@ -77,6 +77,7 @@ export const PositionsManager = () => {
   // historico) e nao volta. Por isso o clique pede confirmacao com o que se perde.
   const [excluirCargo, setExcluirCargo] = useState<Position | null>(null);
   const [excluirTemplate, setExcluirTemplate] = useState<PositionTaskTemplate | null>(null);
+  const [removerVinculo, setRemoverVinculo] = useState<(typeof userPositions)[number] | null>(null);
   const [positionForm, setPositionForm] = useState({ name: "", description: "", department_id: "", level: 1, is_active: true });
   const [templateForm, setTemplateForm] = useState({ ...TEMPLATE_FORM_PADRAO });
   const [assignForm, setAssignForm] = useState({ user_id: "", position_id: "", is_primary: true });
@@ -194,7 +195,7 @@ export const PositionsManager = () => {
       </Card>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+        <TabsList className="grid h-auto w-full grid-cols-2 md:grid-cols-4">
           <TabsTrigger value="positions" className="gap-2">
             <Briefcase className="h-4 w-4" />
             Cargos ({positions.length})
@@ -425,7 +426,7 @@ export const PositionsManager = () => {
             onAssign={async (data) => {
               await assignPosition.mutateAsync({ userId: data.user_id, positionId: data.position_id, isPrimary: data.is_primary });
             }}
-            onRemove={(id) => removeUserPosition.mutate(id)}
+            onRemove={(id) => setRemoverVinculo(userPositions.find((v) => v.id === id) ?? null)}
             isAssigning={assignPosition.isPending}
           />
         </TabsContent>
@@ -493,6 +494,23 @@ export const PositionsManager = () => {
         }}
         onCancel={() => setExcluirCargo(null)}
       />
+      <ConfirmDialog
+        open={!!removerVinculo}
+        onOpenChange={(aberto) => { if (!aberto) setRemoverVinculo(null); }}
+        variant="danger"
+        title="Remover atribuição?"
+        description={`${removerVinculo?.profiles?.display_name || removerVinculo?.profiles?.email || "Usuário"} deixa de ocupar o cargo "${removerVinculo?.positions?.name || "Cargo desconhecido"}".`}
+        confirmText="Remover atribuição"
+        cancelText="Manter"
+        loading={removeUserPosition.isPending}
+        loadingText="Removendo…"
+        onConfirm={() => {
+          if (!removerVinculo) return;
+          removeUserPosition.mutate(removerVinculo.id);
+          setRemoverVinculo(null);
+        }}
+      />
+
       <ConfirmDialog
         open={!!excluirTemplate}
         onOpenChange={(aberto) => { if (!aberto) setExcluirTemplate(null); }}

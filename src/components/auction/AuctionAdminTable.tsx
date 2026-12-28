@@ -21,6 +21,7 @@ import { canPerform, describeAction, type AdminAction } from "@/lib/auctionAdmin
 import type { Auction } from "@/services/auctionService";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const STATUS_LABEL: Record<Auction["status"], string> = {
   draft: "Rascunho",
@@ -56,7 +57,7 @@ export function AuctionAdminTable({ auctions }: AuctionAdminTableProps) {
       if (action === "cancel") await cancel.mutateAsync(auction.id);
       toast.success(`Leilão "${auction.title}" atualizado.`);
     } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "A operação não pôde ser concluída.");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "A operação não pôde ser concluída.");
     } finally {
       setPending(null);
     }
@@ -95,7 +96,7 @@ export function AuctionAdminTable({ auctions }: AuctionAdminTableProps) {
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="truncate font-semibold text-foreground">{auction.title}</span>
-                    <Badge variant={auction.status === "active" ? "default" : "secondary"}>
+                    <Badge variant={auction.status === "active" ? "default" : "outline"}>
                       {STATUS_LABEL[auction.status]}
                     </Badge>
                     {auction.status === "active" && new Date(auction.ends_at).getTime() <= now && (
@@ -104,19 +105,19 @@ export function AuctionAdminTable({ auctions }: AuctionAdminTableProps) {
                   </div>
                   <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                     <AuctionCountdown endsAt={auction.ends_at} />
-                    <span>{auction.total_bids} participante(s)</span>
+                    <span>{auction.total_bids} {auction.total_bids === 1 ? "participante" : "participantes"}</span>
                     <span>inicial {auction.starting_bid} · incremento {auction.min_increment}</span>
                     {auction.winning_bid != null && <span>vencedor pagou {auction.winning_bid}</span>}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex shrink-0 flex-nowrap items-center gap-2 self-start md:self-auto">
                   {actions.map((action) => (
                     <Button
                       key={action}
                       size="sm"
                       variant={action === "cancel" ? "destructive" : action === "close" ? "default" : "secondary"}
-                      className="min-h-[44px]"
+                      className="whitespace-nowrap"
                       disabled={isBusy}
                       onClick={() => setPending({ auction, action })}
                     >

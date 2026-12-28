@@ -32,6 +32,7 @@ import { SecurityOverviewTab } from "@/components/security/SecurityOverviewTab";
 import { SecurityAdminTab } from "@/components/security/SecurityAdminTab";
 import { userDevicesService } from "@/services/userDevicesService";
 import { calcularPontuacaoSeguranca } from "@/lib/pontuacaoSeguranca";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 interface SecurityStats {
   rate_limit_violations: number;
@@ -43,7 +44,7 @@ interface SecurityStats {
   recent_alerts: Array<{ id: string; alert_type: string; severity: string; title: string; created_at: string }>;
 }
 
-export default function SecurityDashboard() {
+function SecurityDashboard() {
   const queryClient = useQueryClient();
   const { user } = useAuth();
   const { isEnabled: is2FAEnabled, isLoading: is2FALoading } = useTwoFactor();
@@ -151,3 +152,5 @@ export default function SecurityDashboard() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(SecurityDashboard);

@@ -44,6 +44,7 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { useDirtyDialog } from "@/hooks/useUnsavedChanges";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export function SurveyCreator() {
   const {
@@ -260,7 +261,7 @@ export function SurveyCreator() {
               Nova pesquisa
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent aria-describedby={undefined}>
             <DialogHeader>
               <DialogTitle>Nova pesquisa</DialogTitle>
             </DialogHeader>
@@ -496,7 +497,7 @@ export function SurveyCreator() {
           }
         }}
       >
-        <DialogContent size="lg">
+        <DialogContent aria-describedby={undefined} size="lg">
           <DialogHeader>
             <DialogTitle>Resultados · {analyticsSurvey?.title}</DialogTitle>
           </DialogHeader>
@@ -568,9 +569,11 @@ export function SurveyCreator() {
               )}
 
               {analytics.total_responses === 0 ? (
-                <p className="text-sm text-muted-foreground text-center py-4">
-                  Nenhuma resposta coletada ainda.
-                </p>
+                <EmptyState
+                  compact className="min-h-0 py-3"
+                  title="Nenhuma resposta coletada ainda"
+                  description="Os resultados aparecem quando os colaboradores responderem à pesquisa."
+                />
               ) : (
                 Object.values(analytics.question_stats).map((stat) => (
                   <Card key={stat.question_id}>

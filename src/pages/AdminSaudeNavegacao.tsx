@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { PageShell } from "@/components/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableCaption, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { StatCard } from "@/components/ui/stat-card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -51,37 +52,37 @@ function TabelaProblematicas({ linhas }: { linhas: LinhaDeNavegacao[] }) {
   }
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm">
-        <caption className="sr-only">Top 10 rotas problematicas</caption>
-        <thead>
-          <tr className="border-b border-border/60 text-left text-xs text-muted-foreground">
-            <th className="py-2 pr-3">Rota</th>
-            <th className="py-2 pr-3">Views</th>
-            <th className="py-2 pr-3">404</th>
-            <th className="py-2 pr-3">Voltar rápido</th>
-            <th className="py-2">Abandono de form.</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table>
+        <TableCaption className="sr-only">Top 10 rotas com problema</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Rota</TableHead>
+            <TableHead>Visitas</TableHead>
+            <TableHead>404</TableHead>
+            <TableHead>Voltar rápido</TableHead>
+            <TableHead>Abandono de formulário</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {linhas.map((linha) => (
-            <tr key={linha.rota} className="border-b border-border/30">
-              <td className="py-2 pr-3">
+            <TableRow key={linha.rota}>
+              <TableCell>
                 <code className="text-xs">{linha.rota}</code>
-              </td>
-              <td className="py-2 pr-3">{linha.views}</td>
-              <td className="py-2 pr-3">{linha.naoEncontradas}</td>
-              <td className="py-2 pr-3">
+              </TableCell>
+              <TableCell>{linha.views}</TableCell>
+              <TableCell>{linha.naoEncontradas}</TableCell>
+              <TableCell>
                 <Badge variant="secondary">
                   {porcentagem(linha.voltasRapidas, linha.views) ?? "n<5"}
                 </Badge>
-              </td>
-              <td className="py-2">
+              </TableCell>
+              <TableCell>
                 {porcentagem(linha.abandonoDeFormulario, linha.iniciouFormulario) ?? "n<5"}
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </div>
   );
 }

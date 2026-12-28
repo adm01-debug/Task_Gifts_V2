@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { webauthnService, isWebAuthnSupported, isBiometricAvailable } from "@/services/webauthnService";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export function useWebAuthn() {
   const { user } = useAuth();
@@ -54,7 +55,7 @@ export function useWebAuthn() {
       }
     },
     onError: (error: Error) => {
-      toast.error(error.message || "Erro ao registrar passkey");
+      toast.error(error.message ? getErrorMessage(error) : "Erro ao registrar passkey");
     }
   });
 

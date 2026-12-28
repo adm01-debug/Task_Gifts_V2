@@ -4,6 +4,7 @@ import { useAuth } from "./useAuth";
 import { toast } from "sonner";
 import { logger } from "@/services/loggingService";
 import { format, parseISO } from "date-fns";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export const attendanceKeys = {
   all: ['attendance'] as const,
@@ -64,7 +65,7 @@ function avisarFalhaDoPonto(acao: "entrada" | "saída", error: unknown, tentar: 
       ? `Sem conexão — seu registro de ${acao} não foi gravado.`
       : `Não registramos seu ${acao} de hoje. Nada foi gravado.`,
     {
-      description: semRede ? "Assim que o sinal voltar, tente de novo." : mensagem || undefined,
+      description: semRede ? "Assim que o sinal voltar, tente de novo." : mensagem ? getErrorMessage(error) : undefined,
       duration: 8000,
       action: { label: "Tentar de novo", onClick: () => tentar() },
     }

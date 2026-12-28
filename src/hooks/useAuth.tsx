@@ -7,6 +7,7 @@ import { logger } from "@/services/loggingService";
 import { useGlobalMessage } from "@/components/GlobalMessageProvider";
 import { limparHistoricoDeBusca } from "@/components/search/searchUtils";
 import { limparCachesDoUsuario } from "@/lib/logoutCleanup";
+import { mapAuthError } from "@/lib/errorMessages";
 
 interface AuthContextType {
   user: User | null;
@@ -120,7 +121,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       });
       
       if (error) {
-        showMessage(error.message, "error", "Falha na Autenticação");
+        showMessage(mapAuthError(error), "error", "Falha na Autenticação");
         return { error };
       }
 
@@ -132,7 +133,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       return { error: null };
     } catch (err: unknown) {
       const error = err as Error;
-      showMessage(error.message, "error", "Erro Inesperado");
+      showMessage(mapAuthError(error), "error", "Erro Inesperado");
       return { error };
     }
    }, [registerDevice, showMessage]);
@@ -153,7 +154,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       });
 
       if (error) {
-        showMessage(error.message, "error", "Falha no Cadastro");
+        showMessage(mapAuthError(error), "error", "Falha no Cadastro");
         return { error };
       }
 
@@ -165,7 +166,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       return { error: null };
     } catch (err: unknown) {
       const error = err as Error;
-      showMessage(error.message, "error", "Erro Inesperado");
+      showMessage(mapAuthError(error), "error", "Erro Inesperado");
       return { error };
     }
    }, [registerDevice, showMessage]);

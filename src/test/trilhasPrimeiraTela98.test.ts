@@ -11,7 +11,7 @@ describe("trilhas no começo da página (E098)", () => {
   it("não reserva altura fixa quando não há dependências", () => {
     expect(arvore).not.toContain('className="h-[500px] pr-4"');
     expect(arvore).toContain('className={treeRoots.length === 0 ? "pr-4" : "h-[500px] pr-4"}');
-    expect(arvore).toContain('<div className="text-center py-6 text-muted-foreground">');
+    expect(arvore).toContain('className="min-h-0 py-6"');
   });
 
   it("indicador de trilha cabe em uma linha", () => {

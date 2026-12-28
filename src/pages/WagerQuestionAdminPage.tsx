@@ -56,6 +56,8 @@ import {
   buildWagerScheduleCsv,
   wagerScheduleFileName,
 } from "@/lib/wagerScheduleExport";
+import { getErrorMessage } from "@/lib/errorMessages";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const DIFFICULTY_LABEL: Record<string, string> = {
   easy: "Fácil",
@@ -182,7 +184,7 @@ export default function WagerQuestionAdminPage() {
     } catch (err: unknown) {
       toast.error(
         err instanceof Error
-          ? err.message
+          ? getErrorMessage(err)
           : "Falha ao salvar os parâmetros de orçamento.",
       );
     }
@@ -268,7 +270,7 @@ export default function WagerQuestionAdminPage() {
       setDraft(emptyDraft());
     } catch (err: unknown) {
       toast.error(
-        err instanceof Error ? err.message : "Falha ao salvar a pergunta.",
+        err instanceof Error ? getErrorMessage(err) : "Falha ao salvar a pergunta.",
       );
     }
   };
@@ -304,7 +306,7 @@ export default function WagerQuestionAdminPage() {
       toast.success("Pergunta removida.");
     } catch (err: unknown) {
       toast.error(
-        err instanceof Error ? err.message : "Falha ao remover a pergunta.",
+        err instanceof Error ? getErrorMessage(err) : "Falha ao remover a pergunta.",
       );
     }
   };
@@ -627,9 +629,11 @@ export default function WagerQuestionAdminPage() {
                     </>
                   )}
                   {!isLoading && (questions?.length ?? 0) === 0 && (
-                    <p className="text-sm text-muted-foreground">
-                      Nenhuma pergunta agendada neste período.
-                    </p>
+                    <EmptyState
+                      compact
+                      title="Nenhuma pergunta agendada neste período"
+                      description="Cadastre uma pergunta no formulário desta página."
+                    />
                   )}
                   {(questions ?? []).map((question) => (
                     <button

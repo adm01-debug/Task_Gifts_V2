@@ -29,6 +29,7 @@ import { useProfiles } from "@/hooks/useProfiles";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 interface ProfileOption {
   id: string;
@@ -132,7 +133,7 @@ export default function Pdi() {
           setTemplateDialogOpen(false);
         },
         onError: (error) => {
-          toast.error("Não foi possível criar o template.", { description: error.message });
+          toast.error("Não foi possível criar o template.", { description: getErrorMessage(error) });
         },
       },
     );
@@ -344,7 +345,7 @@ export default function Pdi() {
                             {
                               onError: (error: unknown) =>
                                 toast.error("Não foi possível aplicar o template", {
-                                  description: error instanceof Error ? error.message : undefined,
+                                  description: error instanceof Error ? getErrorMessage(error) : undefined,
                                 }),
                             },
                           )
@@ -370,7 +371,7 @@ export default function Pdi() {
                     { ...payload, plan_id: activePlan.id, status: "active" },
                     { onSuccess: onDone, onError: (error: unknown) => {
                       toast.error("Não foi possível adicionar o mentor", {
-                        description: error instanceof Error ? error.message : undefined,
+                        description: error instanceof Error ? getErrorMessage(error) : undefined,
                       });
                       onDone();
                     } },
@@ -392,11 +393,15 @@ export default function Pdi() {
                 }}
               />
             ) : mentors.length === 0 ? (
-              <Card>
-                <CardContent className="p-6 text-sm text-muted-foreground">
-                  Nenhum mentor vinculado a este PDI.
-                </CardContent>
-              </Card>
+              <EmptyState
+                compact
+                title="Nenhum mentor vinculado a este PDI"
+                description={
+                  canManageMentors
+                    ? 'Use "Adicionar mentor" para vincular quem vai acompanhar este plano.'
+                    : "Converse com seu gestor para indicar um mentor."
+                }
+              />
             ) : (
               <div className="grid gap-3 md:grid-cols-2">
                 {mentors.map((mentor) => {
@@ -421,7 +426,7 @@ export default function Pdi() {
                                 removeMentor(mentor.id, {
                                   onError: (error: unknown) =>
                                     toast.error("Não foi possível remover o mentor", {
-                                      description: error instanceof Error ? error.message : undefined,
+                                      description: error instanceof Error ? getErrorMessage(error) : undefined,
                                     }),
                                 })
                               }
@@ -445,7 +450,7 @@ export default function Pdi() {
                     { ...payload, plan_id: activePlan.id, created_by: user?.id ?? "" },
                     { onSuccess: onDone, onError: (error: unknown) => {
                       toast.error("Não foi possível registrar o check-in", {
-                        description: error instanceof Error ? error.message : undefined,
+                        description: error instanceof Error ? getErrorMessage(error) : undefined,
                       });
                       onDone();
                     } },

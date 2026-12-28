@@ -36,7 +36,7 @@ const categoryColors: Record<string, string> = {
 };
 
 const categoryLabels: Record<string, string> = {
-  auth: "Autenticação", quests: "Quests", kudos: "Kudos", progression: "Progressão",
+  auth: "Autenticação", quests: "Missões", kudos: "Kudos", progression: "Progressão",
   achievements: "Conquistas", team: "Equipes", roles: "Cargos",
 };
 

@@ -41,6 +41,7 @@ import {
   type TeamSplitBatch,
 } from "@/services/campaignTeamsService";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 /** Motivos determinísticos gravados pela RPC, traduzidos para o operador. */
 const REASON_LABELS: Record<string, string> = {
@@ -207,9 +208,11 @@ export function CampaignTeamSplitTrail({ campaignId }: Props) {
           {batches.isLoading ? (
             <Skeleton className="h-40" />
           ) : (batches.data ?? []).length === 0 ? (
-            <Card className="border-dashed p-8 text-center text-sm text-muted-foreground">
-              Nenhuma execução de rateio registrada nesta campanha.
-            </Card>
+            <EmptyState
+              compact className="rounded-xl border border-dashed border-border"
+              title="Nenhuma execução de rateio registrada nesta campanha"
+              description="As execuções do rateio por equipe aparecem aqui."
+            />
           ) : (
             <div className="space-y-2">
               {(batches.data ?? []).map((batch) => (

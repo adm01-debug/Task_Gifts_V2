@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/collapsible";
 import { Spinner } from "@/components/ui/spinner";
 import { alertTypeToRunbookSlug, getRunbook } from "@/lib/runbooks";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface AlertMetadata {
   request_count?: number;
@@ -59,7 +60,7 @@ export function SecurityAlertsPanel() {
   const [severityFilter, setSeverityFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("unresolved");
 
-  const { data: alerts, isLoading } = useQuery({
+  const { data: alerts, isLoading, isError, refetch } = useQuery({
     queryKey: ["security-alerts"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -254,9 +255,11 @@ export function SecurityAlertsPanel() {
               <Badge variant="destructive" className="ml-2">{luckyWheelPending}</Badge>
             )}
           </Button>
-          <span className="text-xs text-muted-foreground">
-            {filteredAlerts.length} de {alerts?.length || 0}
-          </span>
+          {alerts && (
+            <span className="text-xs text-muted-foreground">
+              {filteredAlerts.length} de {alerts.length}
+            </span>
+          )}
         </div>
         {isLoading ? (
           <div className="space-y-2">
@@ -264,11 +267,28 @@ export function SecurityAlertsPanel() {
               <Skeleton key={i} className="h-16 w-full" />
             ))}
           </div>
+        ) : isError && filteredAlerts.length === 0 ? (
+          // Consulta que falhou não é "sem alertas".
+          <EmptyState
+            compact
+            variant="error"
+            title="Não foi possível carregar os alertas"
+            description="Sem essa leitura, não dá para saber se há alerta pendente."
+            action={{ label: "Tentar de novo", onClick: () => void refetch() }}
+          />
         ) : filteredAlerts.length === 0 ? (
-          <div className="text-center py-8 text-muted-foreground">
-            <CheckCircle className="w-12 h-12 mx-auto mb-2 text-success opacity-50" />
-            <p>Nenhum alerta corresponde aos filtros</p>
-          </div>
+          <EmptyState
+            compact
+            icon={CheckCircle}
+            {...(alerts?.length
+              ? {
+                  variant: "no-results" as const,
+                  title: "Nenhum alerta corresponde aos filtros",
+                  description: "Limpe os filtros para ver todos os alertas.",
+                  action: { label: "Limpar filtros", onClick: () => { setTypeFilter("all"); setSeverityFilter("all"); setStatusFilter("all"); } },
+                }
+              : { title: "Nenhum alerta de segurança", description: "Novos alertas aparecem aqui assim que forem detectados." })}
+          />
         ) : (
           <div className="space-y-2">
             {filteredAlerts.map((alert) => (

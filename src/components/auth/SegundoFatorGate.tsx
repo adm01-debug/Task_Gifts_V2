@@ -5,6 +5,10 @@ import { TwoFactorVerify } from "@/components/auth/TwoFactorVerify";
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/services/loggingService";
 import { toast } from "@/components/ui/sonner";
+import { ErrorState } from "@/components/ui/error-state";
+import { Button } from "@/components/ui/button";
+import { AppShellSkeleton } from "@/components/navigation/AppShellSkeleton";
+import { IndicadorAtrasado } from "@/components/navigation/IndicadorAtrasado";
 
 /**
  * Porta do segundo fator no app já aberto.
@@ -16,14 +20,15 @@ import { toast } from "@/components/ui/sonner";
  * veria só "verificação em duas etapas necessária" ao tentar resgatar ou salvar.
  *
  * Conta sem fator inscrito passa direto: `session_verified` vem `true`.
+ *
+ * Falha fechado: sem a resposta do servidor (carregando, erro ou offline)
+ * nenhuma tela protegida renderiza.
  */
 export function SegundoFatorGate({ children }: { children: ReactNode }) {
   const { user } = useAuth();
-  const { settings, verifyToken, isVerifyingToken } = useTwoFactor();
+  const { settings, isError, isPaused, refetch, verifyToken, isVerifyingToken } = useTwoFactor();
 
-  const precisaVerificar = settings?.is_enabled === true && settings.session_verified === false;
-
-  if (!precisaVerificar || !user) return <>{children}</>;
+  if (!user) return <>{children}</>;
 
   const verificar = async (codigo: string): Promise<boolean> => {
     // "negar": se a linha do 2FA não puder ser lida agora, recusa em vez de
@@ -40,6 +45,30 @@ export function SegundoFatorGate({ children }: { children: ReactNode }) {
       logger.apiError("signOut no gate do 2FA", err, "SegundoFatorGate");
     }
   };
+
+  if (!settings) {
+    // `null` é o servidor respondendo sem o estado da conta: também é falha.
+    if (!isError && !isPaused && settings !== null) {
+      return (
+        <IndicadorAtrasado>
+          <AppShellSkeleton />
+        </IndicadorAtrasado>
+      );
+    }
+    return (
+      <ErrorState
+        variant={isPaused ? "offline" : "error"}
+        title="Não foi possível confirmar sua sessão"
+        description="Precisamos checar a verificação em duas etapas antes de abrir esta tela. Confira a conexão e tente de novo."
+        onRetry={() => { void refetch(); }}
+        retryLabel="Tentar de novo"
+      >
+        <Button variant="ghost" className="mt-2" onClick={sair}>Sair</Button>
+      </ErrorState>
+    );
+  }
+
+  if (!(settings.is_enabled && settings.session_verified === false)) return <>{children}</>;
 
   return (
     <div className="flex min-h-[60vh] items-center justify-center p-4">

@@ -26,6 +26,8 @@ import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/navigation/BackLink";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
+import { formatNumber } from "@/lib/format";
 
 /** Estética de pódio para as três primeiras equipes. */
 const PODIUM = [
@@ -60,7 +62,7 @@ function initials(name: string | null | undefined): string {
  * Ranking coletivo com projeção de rateio e desempenho individual consolidado
  * a partir dos lotes de resultados já aplicados na campanha.
  */
-export default function CampaignTeamRanking() {
+function CampaignTeamRanking() {
   const { id } = useParams<{ id: string }>();
   const { campaign, participants, isLoading } = useSalesCampaign(id);
   const { teams, members, isLoading: isLoadingTeams } = useCampaignTeams(id);
@@ -265,22 +267,24 @@ export default function CampaignTeamRanking() {
                       <p className="text-sm text-muted-foreground">
                         {formatAmount(entry.teamProgress, unit)} de{" "}
                         {formatAmount(entry.team.target_team, unit)} ·{" "}
-                        {entry.members.length} participante(s)
+                        {entry.members.length} {entry.members.length === 1 ? "participante" : "participantes"}
                       </p>
                     </div>
                     <div className="w-full sm:w-56">
                       <Progress
             aria-label="Progresso da equipe no ranking" value={entry.percent} className="h-2" />
                       <div className="mt-1 text-right text-xs text-muted-foreground">
-                        {entry.percent.toFixed(1)}%
+                        {formatNumber(entry.percent, 1)}%
                       </div>
                     </div>
                   </div>
 
                   {entry.members.length === 0 ? (
-                    <p className="p-6 text-center text-sm text-muted-foreground">
-                      Nenhum colaborador alocado nesta equipe.
-                    </p>
+                    <EmptyState
+                      compact
+                      title="Nenhum colaborador alocado nesta equipe"
+                      description="A alocação é feita no painel de equipes da campanha."
+                    />
                   ) : (
                     <div className="overflow-x-auto">
                       <Table>
@@ -310,7 +314,7 @@ export default function CampaignTeamRanking() {
                                       {m.profile?.display_name ?? "Colaborador"}
                                     </div>
                                     <div className="text-xs text-muted-foreground">
-                                      {m.sharePercent.toFixed(1)}% do prêmio
+                                      {formatNumber(m.sharePercent, 1)}% do prêmio
                                     </div>
                                   </div>
                                 </div>
@@ -389,3 +393,5 @@ export default function CampaignTeamRanking() {
     </PageContainer>
   );
 }
+
+export default comRegiaoPrincipal(CampaignTeamRanking);

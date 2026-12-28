@@ -19,6 +19,8 @@ import { toast } from "sonner";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { aiCourseBuilderService, type AICourseJob } from "@/services/aiCourseBuilderService";
 import { Spinner } from "@/components/ui/spinner";
+import { getErrorMessage } from "@/lib/errorMessages";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const ACCEPT = ".pdf,.txt,.md";
 const MAX_SIZE = 10 * 1024 * 1024; // 10 MB
@@ -120,13 +122,13 @@ export function AICourseBuilderDialog() {
       // Fire-and-forget: the edge function processes asynchronously; polling picks up the result.
       aiCourseBuilderService.triggerBuild(created.id).catch((err) => {
         toast.error("Falha ao iniciar processamento", {
-          description: err instanceof Error ? err.message : String(err),
+          description: err instanceof Error ? getErrorMessage(err) : String(err),
         });
       });
       toast.info("Upload concluído — processando com IA…");
     } catch (err) {
       toast.error("Falha ao enviar", {
-        description: err instanceof Error ? err.message : String(err),
+        description: err instanceof Error ? getErrorMessage(err) : String(err),
       });
     } finally {
       setSubmitting(false);
@@ -240,7 +242,11 @@ export function AICourseBuilderDialog() {
             ) : jobsQuery.isError ? (
               <p className="text-xs text-destructive">Nao foi possivel carregar as geracoes anteriores.</p>
             ) : historico.length === 0 ? (
-              <p className="text-xs text-muted-foreground">Nenhuma outra geracao de trilha por IA.</p>
+              <EmptyState
+                compact className="min-h-0 py-3"
+                title="Nenhuma outra geração de trilha por IA"
+                description="Gere uma trilha para ela entrar neste histórico."
+              />
             ) : (
               <ul className="space-y-1">
                 {historico.map((j) => (

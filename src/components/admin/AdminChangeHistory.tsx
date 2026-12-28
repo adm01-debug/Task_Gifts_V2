@@ -64,9 +64,9 @@ const actionConfig: Record<string, { label: string; color: string; icon: React.E
   department_updated: { label: "Depto atualizado", color: "bg-warning/10 text-warning-strong", icon: Building2 },
   team_member_added: { label: "Membro adicionado", color: "bg-success/10 text-success", icon: User },
   team_member_removed: { label: "Membro removido", color: "bg-warning/10 text-warning-strong", icon: User },
-  quest_created: { label: "Quest criada", color: "bg-purple-500/20 text-purple-500", icon: Calendar },
-  quest_updated: { label: "Quest atualizada", color: "bg-indigo-500/20 text-indigo-500", icon: Calendar },
-  quest_deleted: { label: "Quest excluída", color: "bg-destructive/20 text-destructive", icon: Calendar },
+  quest_created: { label: "Missão criada", color: "bg-purple-500/20 text-purple-500", icon: Calendar },
+  quest_updated: { label: "Missão atualizada", color: "bg-indigo-500/20 text-indigo-500", icon: Calendar },
+  quest_deleted: { label: "Missão excluída", color: "bg-destructive/20 text-destructive", icon: Calendar },
   api_key_created: { label: "Chave de API criada", color: "bg-cyan-500/20 text-cyan-500", icon: KeyRound },
   api_key_rotated: { label: "Chave de API rotacionada", color: "bg-warning/10 text-warning-strong", icon: KeyRound },
   api_key_status_changed: { label: "Chave de API Ativada/Desativada", color: "bg-sky-500/20 text-sky-500", icon: KeyRound },
@@ -78,7 +78,7 @@ const entityFilters: { value: string; label: string }[] = [
   { value: "external_api_key", label: "Chaves de API" },
   { value: "user_roles", label: "Papéis de usuário" },
   { value: "departments", label: "Departamentos" },
-  { value: "quests", label: "Quests" },
+  { value: "quests", label: "Missões" },
 ];
 
 interface AuditLog {
@@ -202,7 +202,7 @@ export function AdminChangeHistory() {
             <History className="w-5 h-5" />
             Histórico de alterações
           </CardTitle>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center flex-wrap gap-2">
             <Select value={actionFilter} onValueChange={setActionFilter}>
               <SelectTrigger className="w-full sm:w-[180px]">
                 <Filter className="w-4 h-4 mr-2" />

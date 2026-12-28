@@ -1,9 +1,8 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Heart, Crown, Medal, TrendingUp, Award } from "lucide-react";
-import { useRecentKudos, useKudosBadges } from "@/hooks/useKudos";
+import { useKudosDoUltimoMes, useKudosBadges } from "@/hooks/useKudos";
 import { useProfiles } from "@/hooks/useProfiles";
-import { subMonths, isAfter } from "date-fns";
 import { Skeleton, SkeletonRankingList } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 
@@ -24,15 +23,9 @@ interface BadgeStats {
 }
 
 export const KudosRanking = () => {
-  const { data: allKudos = [], isLoading } = useRecentKudos(100);
+  const { data: monthlyKudos = [], isLoading } = useKudosDoUltimoMes();
   const { data: badges = [] } = useKudosBadges();
   const { data: profiles = [] } = useProfiles();
-
-  // Filter kudos from the last month
-  const monthlyKudos = useMemo(() => {
-    const oneMonthAgo = subMonths(new Date(), 1);
-    return allKudos.filter(k => isAfter(new Date(k.created_at), oneMonthAgo));
-  }, [allKudos]);
 
   // Calculate user rankings
   const rankedUsers = useMemo(() => {

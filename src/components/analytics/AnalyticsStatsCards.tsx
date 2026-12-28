@@ -20,7 +20,7 @@ export function AnalyticsStatsCards({ stats }: AnalyticsStatsCardsProps) {
     { icon: Clock, value: stats.logsLastHour, label: "Última hora", colorClass: "bg-success/10 text-success" },
     { icon: TrendingUp, value: stats.logsToday, label: "Hoje", colorClass: "bg-warning/10 text-warning-strong" },
     { icon: Users, value: stats.uniqueUsersToday, label: "Usuários ativos", colorClass: "bg-info/10 text-info" },
-    { icon: Zap, value: stats.questsCompletedToday, label: "Quests completas", colorClass: "bg-accent/10 text-accent-foreground" },
+    { icon: Zap, value: stats.questsCompletedToday, label: "Missões completas", colorClass: "bg-accent/10 text-accent-foreground" },
   ];
 
   return (

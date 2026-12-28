@@ -13,6 +13,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { SuccessionPlan, SuccessorCandidate } from "@/services/successionService";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface SuccessionPlanDetailsProps {
   plan: SuccessionPlan;
@@ -72,15 +73,17 @@ export function SuccessionPlanDetails({ plan, getReadinessColor, getReadinessLab
             Candidatos à Sucessão ({plan.successors.length})
           </h4>
           {plan.successors.length === 0 ? (
-            <Card className="border-dashed border-2">
-              <CardContent className="p-8 text-center">
-                <AlertTriangle className="h-12 w-12 text-warning-strong mx-auto mb-3" />
-                <h5 className="font-semibold text-lg mb-2">Sem candidatos identificados</h5>
-                <p className="text-muted-foreground">
-                  Nenhum colaborador foi identificado como potencial sucessor para esta posição.
-                </p>
-              </CardContent>
-            </Card>
+            <EmptyState
+              compact
+              icon={AlertTriangle}
+              title="Sem candidatos identificados"
+              description={
+                plan.position.departmentId
+                  ? "Os candidatos são os colaboradores do departamento do cargo, fora o ocupante atual. Nenhum foi encontrado; a lista aparece quando houver outra pessoa vinculada a esse departamento."
+                  : "Os candidatos são os colaboradores da empresa, fora o ocupante atual. Nenhum foi encontrado; a lista aparece quando houver outra pessoa cadastrada."
+              }
+              className="rounded-xl border-2 border-dashed border-border"
+            />
           ) : (
             <div className="space-y-4">
               {plan.successors.map((candidate, index) => (

@@ -87,8 +87,19 @@ export function NavigationGuardProvider({ children }: { children: ReactNode }) {
   // tela abre a confirmacao registrada em registrarInterceptador.
   useEffect(() => {
     if (bloqueador.state !== "blocked") return;
-    interceptadorRef.current?.();
-  }, [bloqueador.state]);
+    const abrir = () => interceptadorRef.current?.();
+    // No Voltar do navegador o router ainda esta desfazendo o POP (history.go,
+    // assincrono). O dialogo empilha uma entrada ao abrir: antes da hora ela
+    // cairia sobre a rota de destino e o historico ficaria trocado.
+    // Sem `idx` o router nao usa o history da janela (memory router).
+    const usaHistoryDaJanela = typeof window.history.state?.idx === "number";
+    if (!usaHistoryDaJanela || window.location.pathname !== bloqueador.location.pathname) {
+      abrir();
+      return;
+    }
+    window.addEventListener("popstate", abrir, { once: true });
+    return () => window.removeEventListener("popstate", abrir);
+  }, [bloqueador]);
 
   // Fechar/recarregar a aba nao passa pelo router.
   useBeforeUnload(

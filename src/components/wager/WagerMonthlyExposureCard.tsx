@@ -13,6 +13,8 @@ import {
   type WagerMonthExposure,
 } from "@/lib/wagerMonthlyExposure";
 import type { AdminWagerQuestion } from "@/services/wagerAdminService";
+import { EmptyState } from "@/components/ui/empty-state";
+import { formatNumber } from "@/lib/format";
 
 export interface WagerMonthlyExposureCardProps {
   questions: readonly AdminWagerQuestion[] | undefined;
@@ -63,7 +65,7 @@ function MonthRow({
       </p>
       {month.accuracy !== null && (
         <p className="text-xs text-muted-foreground">
-          Acurácia observada: {(month.accuracy * 100).toFixed(0)}% em{" "}
+          Acurácia observada: {formatNumber(month.accuracy * 100, 0)}% em{" "}
           {NUMBER.format(month.entries)} aposta(s)
         </p>
       )}
@@ -75,7 +77,7 @@ function MonthRow({
             className="h-1.5"
           />
           <p className={cn("text-caption", usageTone(usage))}>
-            {(usage * 100).toFixed(0)}% do orçamento mensal
+            {formatNumber(usage * 100, 0)}% do orçamento mensal
             {usage >= 1 && " — acima do limite definido"}
           </p>
         </div>
@@ -131,7 +133,7 @@ export function WagerMonthlyExposureCard({
           />
           <p className="text-xs text-muted-foreground">
             Pior caso considera {NUMBER.format(Math.max(0, expectedPlayers))}{" "}
-            participante(s) apostando o teto e acertando.
+            {Math.max(0, expectedPlayers) === 1 ? "participante apostando" : "participantes apostando"} o teto e acertando.
           </p>
           {onPersist && (
             <div className="flex flex-wrap items-center gap-2">
@@ -156,9 +158,11 @@ export function WagerMonthlyExposureCard({
         </div>
 
         {summary.months.length === 0 && (
-          <p className="text-sm text-muted-foreground">
-            Nenhuma pergunta agendada para projetar exposição.
-          </p>
+          <EmptyState
+            compact
+            title="Nenhuma pergunta agendada para projetar exposição"
+            description="Agende perguntas do dia para ver a projeção."
+          />
         )}
 
         {summary.months.length > 0 && (

@@ -98,7 +98,7 @@ export function SaudeDaEconomia() {
 
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            { rotulo: "Multiplicador de quests", valor: fmtMultiplicador(recomendacao.questMultiplierSuggestion) },
+            { rotulo: "Multiplicador de missões", valor: fmtMultiplicador(recomendacao.questMultiplierSuggestion) },
             { rotulo: "Multiplicador de penalidades", valor: fmtMultiplicador(recomendacao.penaltyMultiplierSuggestion) },
             { rotulo: "Ajuste de preço da loja", valor: fmtPercentual(recomendacao.shopPriceAdjustment) },
           ].map((item) => (

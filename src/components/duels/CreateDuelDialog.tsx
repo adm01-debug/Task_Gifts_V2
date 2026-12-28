@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { usePotentialOpponents, useCreateDuel } from "@/hooks/useDuels";
 import { formatNumber } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface CreateDuelDialogProps {
   userId: string;
@@ -29,8 +30,8 @@ export const CreateDuelDialog = forwardRef<HTMLDivElement, CreateDuelDialogProps
   return (
     <div className="space-y-6">
       <div>
-        <label className="text-sm font-medium mb-2 block">Duração do duelo</label>
-        <div className="grid grid-cols-3 gap-2">
+        <span id="duelo-duracao" className="text-sm font-medium mb-2 block">Duração do duelo</span>
+        <div role="group" aria-labelledby="duelo-duracao" className="grid grid-cols-3 gap-2">
           {[12, 24, 48].map(hours => (
             <Button key={hours} variant={duration === hours ? "default" : "outline"} onClick={() => setDuration(hours)} className="flex items-center gap-2"><Clock className="w-4 h-4" />{hours}h</Button>
           ))}
@@ -38,17 +39,21 @@ export const CreateDuelDialog = forwardRef<HTMLDivElement, CreateDuelDialogProps
       </div>
 
       <div>
-        <label className="text-sm font-medium mb-2 block">Mensagem (opcional)</label>
-        <Input placeholder="Prepare-se para perder! 😈" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={100} />
+        <label htmlFor="duelo-mensagem" className="text-sm font-medium mb-2 block">Mensagem (opcional)</label>
+        <Input id="duelo-mensagem" placeholder="Prepare-se para perder! 😈" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={100} />
       </div>
 
       <div>
-        <label className="text-sm font-medium mb-2 block">Escolha seu oponente</label>
-        <div className="space-y-2 max-h-[300px] overflow-y-auto">
+        <span id="duelo-oponente" className="text-sm font-medium mb-2 block">Escolha seu oponente</span>
+        <div role="group" aria-labelledby="duelo-oponente" className="space-y-2 max-h-[300px] overflow-y-auto">
           {isLoading ? (
             <div className="text-center py-4 text-muted-foreground">Carregando…</div>
           ) : opponents?.length === 0 ? (
-            <div className="text-center py-4 text-muted-foreground">Nenhum oponente disponível</div>
+            <EmptyState
+              compact className="min-h-0 py-3"
+              title="Nenhum oponente disponível"
+              description="Tente de novo quando outros colaboradores estiverem cadastrados."
+            />
           ) : (
             opponents?.map(opp => (
               <motion.button key={opp.id} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => setSelectedOpponent(opp.id)}

@@ -59,13 +59,13 @@ export function EditEvaluationDialog({ evaluation, personName, onClose }: EditEv
 
       <form onSubmit={handleSubmit} className="space-y-5 mt-4">
         <div className="space-y-2">
-          <Label>Desempenho: {performance[0]}%</Label>
-          <Slider value={performance} onValueChange={setPerformance} max={100} step={1} />
+          <Label id="revisao-desempenho">Desempenho: {performance[0]}%</Label>
+          <Slider aria-labelledby="revisao-desempenho" value={performance} onValueChange={setPerformance} max={100} step={1} />
         </div>
 
         <div className="space-y-2">
-          <Label>Potencial: {potential[0]}%</Label>
-          <Slider value={potential} onValueChange={setPotential} max={100} step={1} />
+          <Label id="revisao-potencial">Potencial: {potential[0]}%</Label>
+          <Slider aria-labelledby="revisao-potencial" value={potential} onValueChange={setPotential} max={100} step={1} />
         </div>
 
         <div className="space-y-2">

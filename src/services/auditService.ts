@@ -68,6 +68,9 @@ async function resolverAtor(userIdPedido: string): Promise<{ userId: string; met
   return { userId: atorId, metadata: { subject_user_id: userIdPedido } };
 }
 
+// As listas não leem old_data, new_data, ip_address nem user_agent.
+const COLUNAS_DA_LISTA = "id, user_id, action, entity_type, entity_id, metadata, created_at";
+
 export const auditService = {
   async log(data: AuditLogInsert): Promise<void> {
     try {
@@ -114,7 +117,7 @@ export const auditService = {
   async getByAction(action: AuditAction, limit = 50): Promise<AuditLog[]> {
     const { data, error } = await supabase
       .from("audit_logs")
-      .select("*")
+      .select(COLUNAS_DA_LISTA)
       .eq("action", action)
       .order("created_at", { ascending: false })
       .limit(limit);
@@ -139,7 +142,7 @@ export const auditService = {
   async getRecent(limit = 100): Promise<AuditLog[]> {
     const { data, error } = await supabase
       .from("audit_logs")
-      .select("*")
+      .select(COLUNAS_DA_LISTA)
       .order("created_at", { ascending: false })
       .limit(limit);
     
@@ -150,7 +153,7 @@ export const auditService = {
   async getByDateRange(startDate: Date, endDate: Date, limit = 500): Promise<AuditLog[]> {
     const { data, error } = await supabase
       .from("audit_logs")
-      .select("*")
+      .select(COLUNAS_DA_LISTA)
       .gte("created_at", startDate.toISOString())
       .lte("created_at", endDate.toISOString())
       .order("created_at", { ascending: false })

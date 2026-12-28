@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { differenceInDays, differenceInHours } from "date-fns";
 import { WeeklyChallengeVictory } from "@/components/effects/WeeklyChallengeVictory";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export function WeeklyChallengeCard() {
   const { user } = useAuth();
@@ -92,9 +93,13 @@ export function WeeklyChallengeCard() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground text-sm text-center py-4">
-            Nenhum desafio disponível no momento
-          </p>
+          <EmptyState
+            compact
+            icon={Swords}
+            title="Nenhum desafio disponível no momento"
+            description="Enquanto o desafio da semana não aparece, desafie um colega para um duelo."
+            action={{ label: "Criar duelo", to: "/duelos?novo=1" }}
+          />
         </CardContent>
       </Card>
     );

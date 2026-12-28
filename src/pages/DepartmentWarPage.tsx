@@ -41,6 +41,7 @@ import { WarLeadershipAlert } from "@/components/war/WarLeadershipAlert";
 import { warProgress } from "@/lib/departmentWar";
 import type { DepartmentWarStatus } from "@/services/departmentWarService";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const STATUS_LABEL: Record<DepartmentWarStatus, string> = {
   draft: "Rascunho",
@@ -322,9 +323,11 @@ export default function DepartmentWarPage() {
                     </CardHeader>
                     <CardContent className="space-y-3">
                       {standings.length === 0 ? (
-                        <p className="py-6 text-center text-sm text-muted-foreground">
-                          Ainda não há pontos registrados nesta guerra.
-                        </p>
+                        <EmptyState
+                          compact
+                          title="Nenhum departamento nesta guerra"
+                          description="Sem departamentos participantes, nenhuma ação pontua aqui."
+                        />
                       ) : (
                         standings.map((standing, index) => {
                           const leader = standings[0]?.score || 1;
@@ -466,9 +469,11 @@ export default function DepartmentWarPage() {
                       </CardHeader>
                       <CardContent className="space-y-2">
                         {!metrics || metrics.length === 0 ? (
-                          <p className="text-sm text-muted-foreground">
-                            Nenhuma métrica configurada para esta guerra.
-                          </p>
+                          <EmptyState
+                            compact className="min-h-0 py-3"
+                            title="Nenhuma métrica configurada para esta guerra"
+                            description="Um administrador precisa definir o que conta pontos."
+                          />
                         ) : (
                           metrics.map((metric) => (
                             <div

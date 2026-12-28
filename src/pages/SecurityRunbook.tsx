@@ -16,6 +16,8 @@ import {
   ExternalLink, ArrowRight, AlertTriangle, TrendingUp, TrendingDown, Minus, Download,
   Dices, Coins, Users,
 } from "lucide-react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
+import { EmptyState } from "@/components/ui/empty-state";
 
 interface RunbookStep {
   action: string;
@@ -250,7 +252,7 @@ const SEVERITY_BADGE: Record<string, string> = {
   low: "bg-blue-500 text-white",
 };
 
-export default function SecurityRunbook() {
+function SecurityRunbook() {
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState<"all" | "lucky_wheel">("all");
   const location = useLocation();
@@ -557,14 +559,17 @@ export default function SecurityRunbook() {
             );
           })}
           {filtered.length === 0 && (
-            <Card>
-              <CardContent className="py-8 text-center text-muted-foreground">
-                Nenhum runbook corresponde à busca.
-              </CardContent>
-            </Card>
+            <EmptyState
+              variant="no-results"
+              title="Nenhum runbook corresponde à busca"
+              description="Limpe a busca para ver todos os runbooks."
+              action={{ label: "Limpar busca", onClick: () => { setQuery(""); setFamily("all"); } }}
+            />
           )}
         </div>
       </PageContainer>
     </div>
   );
 }
+
+export default comRegiaoPrincipal(SecurityRunbook);

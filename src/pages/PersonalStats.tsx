@@ -1,3 +1,4 @@
+import { DadosDoGrafico } from "@/components/ui/dados-do-grafico";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
@@ -9,7 +10,6 @@ import { ErrorState } from "@/components/ui/error-state";
 import { formatNumber } from "@/lib/format";
  import { AppSidebar } from "@/components/AppSidebar";
 import { PageShell } from "@/components/navigation";
-import { MobilePageLayout } from "@/components/mobile";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { WeeklyPerformanceComparison } from "@/components/WeeklyPerformanceComparison";
 import { ComboHistory } from "@/components/ComboHistory";
@@ -155,21 +155,21 @@ export default function PersonalStats() {
   const difficultyData = questStats ? Object.entries(questStats.byDifficulty).map(([diff, count]) => ({ name: diff.charAt(0).toUpperCase() + diff.slice(1), value: count, color: DIFFICULTY_COLORS[diff as keyof typeof DIFFICULTY_COLORS] })) : [];
   const stats = [
     { label: "XP total", value: formatNumber(profile?.xp) || "0", icon: Zap, color: "from-warning/10 to-warning/10" },
-    { label: "Nível atual", value: profile?.level || 1, icon: TrendingUp, color: "from-blue-500 to-cyan-500" },
-    { label: "Conquistas", value: userAchievements?.length || 0, icon: Trophy, color: "from-purple-500 to-pink-500" },
-    { label: "Quests completas", value: questStats?.completed || 0, icon: Target, color: "from-success/10 to-success/10" },
-    { label: "Melhor streak", value: profile?.best_streak || 0, icon: Flame, color: "from-destructive/10 to-warning/10" },
+    { label: "Nível atual", value: profile?.level || 1, icon: TrendingUp, color: "from-primary/10 to-primary/5" },
+    { label: "Conquistas", value: userAchievements?.length || 0, icon: Trophy, color: "from-accent/10 to-accent/5" },
+    { label: "Missões concluídas", value: questStats?.completed || 0, icon: Target, color: "from-success/10 to-success/10" },
+    { label: "Melhor sequência", value: profile?.best_streak || 0, icon: Flame, color: "from-destructive/10 to-warning/10" },
     { label: "Moedas", value: formatNumber(profile?.coins) || "0", icon: Star, color: "from-warning/10 to-warning/10" },
   ];
 
    const content = (
-     <div className="flex-1 overflow-auto p-4 md:p-8 space-y-6">
+     <div className="flex-1 space-y-6 overflow-auto p-4 md:p-8">
        <SEOHead {...seoData} />
        
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {stats.map((stat, index) => (
             <motion.div key={stat.label} className="min-w-0" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }}>
-              <Card className="relative overflow-hidden"><div className={`absolute inset-0 bg-gradient-to-br ${stat.color} opacity-10`} /><CardContent className="p-4 relative"><div className="flex items-center gap-2 mb-2"><stat.icon className="h-4 w-4 text-muted-foreground" /><span className="text-xs text-muted-foreground">{stat.label}</span></div><div className="truncate text-xl font-bold tabular-nums md:text-2xl" title={String(stat.value)}>{stat.value}</div></CardContent></Card>
+              <Card className="relative h-full overflow-hidden"><div className={`absolute inset-0 bg-gradient-to-br ${stat.color}`} aria-hidden /><CardContent className="relative p-4"><div className="mb-2 flex items-center gap-2"><stat.icon className="h-4 w-4 text-muted-foreground" aria-hidden /><span className="text-xs text-muted-foreground">{stat.label}</span></div><div className="truncate text-xl font-semibold tabular-nums md:text-2xl" title={String(stat.value)}>{stat.value}</div></CardContent></Card>
             </motion.div>
           ))}
         </div>
@@ -183,6 +183,7 @@ export default function PersonalStats() {
             <CardHeader><CardTitle className="flex items-center gap-2"><Zap className="h-5 w-5 text-warning-strong" />Evolução de XP - Últimos 30 Dias</CardTitle></CardHeader>
             <CardContent>
               {xpLoading ? <Skeleton className="h-64 w-full" /> : (
+                <>
                 <ChartContainer config={{ xp: { label: "XP", color: "hsl(var(--primary))" } }} className="aspect-auto h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart accessibilityLayer data={xpHistory}>
@@ -193,6 +194,8 @@ export default function PersonalStats() {
                     </AreaChart>
                   </ResponsiveContainer>
                 </ChartContainer>
+                <DadosDoGrafico titulo="Evolução de XP" dados={xpHistory} rotulo="displayDate" series={[{ chave: "xp", nome: "XP" }]} />
+                </>
               )}
             </CardContent>
           </Card>
@@ -213,6 +216,9 @@ export default function PersonalStats() {
        hideHeader={isMobile}
      >
        <SEOHead title={seoData.title} description={seoData.description} keywords={seoData.keywords} />
+       {/* Sem o cabecalho do celular: o sino dele assina de novo o canal de
+           notificacoes que a barra inferior ja assinou e derruba a tela. */}
+       {isMobile && <h1 className="px-4 pt-4 text-xl font-bold">Estatísticas</h1>}
        <div className="container max-w-7xl mx-auto pb-24">
          <PageWrapper pageName="Estatísticas">
            {content}

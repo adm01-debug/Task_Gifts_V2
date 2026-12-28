@@ -148,8 +148,9 @@ export function useUpdateQuest() {
       const updatedQuest = await questsService.update(id, updates);
       
       if (steps) {
-        // Delete old steps and create new ones
-        await questsService.deleteSteps(id);
+        // Grava as etapas novas antes de apagar as antigas: se o insert falhar,
+        // a quest (que pode estar ativa) nao fica sem nenhum passo.
+        const antigas = await questsService.getSteps(id);
         if (steps.length > 0) {
           const stepsWithQuestId = steps.map((step, index) => ({
             ...step,
@@ -158,6 +159,7 @@ export function useUpdateQuest() {
           }));
           await questsService.createSteps(stepsWithQuestId);
         }
+        await questsService.deleteStepsByIds(antigas.map((etapa) => etapa.id));
       }
       
       return updatedQuest;
@@ -250,7 +252,7 @@ export function useCompleteQuest() {
           ? ` (${data.comboResult.finalXp - data.comboResult.bonusXp} + ${data.comboResult.bonusXp} combo ${data.comboResult.multiplier}x)`
           : '';
         
-        toast.success(`🎉 Quest completada! +${data.comboResult.finalXp} XP${comboText}`, {
+        toast.success(`🎉 Missão completada! +${data.comboResult.finalXp} XP${comboText}`, {
           duration: 5000,
         });
       }

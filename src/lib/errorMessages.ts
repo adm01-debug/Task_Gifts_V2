@@ -32,6 +32,19 @@ const ERROR_MESSAGES: Record<string, string> = {
   "PGRST116": "Registro não encontrado.",
   "violates foreign key": "Este item está vinculado a outros registros.",
   "null value in column": "Preencha todos os campos obrigatórios.",
+  "violates check constraint": "Um dos valores informados não é aceito.",
+  "invalid input syntax": "Um dos campos está em formato inválido.",
+  "value too long": "Um dos campos passou do tamanho máximo.",
+  "schema cache": "Este recurso está indisponível no momento.",
+  "does not exist": "Este recurso está indisponível no momento.",
+
+  // Edge Functions
+  "non-2xx status code": "O servidor não concluiu a operação. Tente novamente.",
+  "send a request to the Edge Function": "Erro de conexão. Verifique sua internet e tente novamente.",
+
+  // Sessão e senha
+  "Auth session missing": "Sua sessão expirou. Faça login novamente.",
+  "New password should be different": "Escolha uma senha diferente da atual.",
   
   // Rate limiting
   "too many requests": "Muitas tentativas. Aguarde um momento.",
@@ -44,21 +57,28 @@ const ERROR_MESSAGES: Record<string, string> = {
 export function getErrorMessage(error: unknown): string {
   if (!error) return "Ocorreu um erro inesperado.";
   
-  const errorString = error instanceof Error 
-    ? error.message 
-    : typeof error === "string" 
-      ? error 
+  // `PostgrestError` sem `throwOnError` chega como objeto puro, fora de `Error`:
+  // o texto está em `message`, e o código (`PGRST116`) em `code`.
+  const { message, code } = error as { message?: unknown; code?: unknown };
+  const errorString = typeof error === "string"
+    ? error
+    : typeof message === "string"
+      ? message
       : JSON.stringify(error);
+  const alvo = `${errorString} ${typeof code === "string" ? code : ""}`.toLowerCase();
   
   // Check for known error patterns
-  for (const [pattern, message] of Object.entries(ERROR_MESSAGES)) {
-    if (errorString.toLowerCase().includes(pattern.toLowerCase())) {
-      return message;
+  for (const [pattern, traducao] of Object.entries(ERROR_MESSAGES)) {
+    if (alvo.includes(pattern.toLowerCase())) {
+      return traducao;
     }
   }
   
-  // Return original message if it's user-friendly (short and no technical terms)
-  if (errorString.length < 100 && !errorString.includes("Error:") && !errorString.includes("undefined")) {
+  // Return original message if it's user-friendly (short and no technical terms).
+  // Texto em PT-BR (com acento) foi escrito de propósito para o usuário e pode
+  // ser mais longo que o limite usado para mensagem técnica.
+  const limite = /[áàâãéêíóôõúç]/i.test(errorString) ? 300 : 100;
+  if (errorString.length < limite && !errorString.includes("Error:") && !errorString.includes("undefined")) {
     return errorString;
   }
   

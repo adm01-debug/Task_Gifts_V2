@@ -40,6 +40,7 @@ export const TourLauncher = memo(function TourLauncher({
   if (variant === "minimal") {
     return (
       <Button
+        data-tour-launcher
         variant="ghost"
         size="sm"
         className={cn("gap-2", className)}
@@ -62,16 +63,16 @@ export const TourLauncher = memo(function TourLauncher({
       <DropdownMenuTrigger asChild>
         {variant === "floating" ? (
           <motion.button
+            data-tour-launcher
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
             aria-label={hasIncompleteTours ? `Ajuda e tours (${incompleteTours.length} pendentes)` : "Ajuda e tours"}
             className={cn(
               // Deixa de flutuar sobre o conteudo: fica ancorado no rodape da area,
               // sem cobrir botoes e cards das telas.
               "relative w-11 h-11 rounded-full",
               "bg-primary text-primary-foreground shadow-sm",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
               "flex items-center justify-center",
               "hover:shadow-md transition-shadow",
               className
@@ -85,7 +86,7 @@ export const TourLauncher = memo(function TourLauncher({
             )}
           </motion.button>
         ) : (
-          <Button variant="outline" size="sm" className={cn("gap-2", className)}>
+          <Button data-tour-launcher variant="outline" size="sm" className={cn("gap-2", className)}>
             <HelpCircle className="h-4 w-4" />
             Tours disponíveis
             {hasIncompleteTours && (

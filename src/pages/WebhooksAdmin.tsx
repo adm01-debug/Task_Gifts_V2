@@ -1,3 +1,5 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { invokeEdgeSafe } from "@/lib/requestId";
@@ -18,6 +20,9 @@ import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianG
 import { EditWebhookDialog } from "@/components/webhooks/EditWebhookDialog";
 import { BulkRotateDialog } from "@/components/webhooks/BulkRotateDialog";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { getErrorMessage } from "@/lib/errorMessages";
+import { EmptyState } from "@/components/ui/empty-state";
+import { formatNumber } from "@/lib/format";
 
 interface WebhookStat {
   subscription_id: string;
@@ -58,7 +63,7 @@ interface HourlyBySubscription {
 const HEALTH_THRESHOLD = 90;
 const HEALTH_MIN_SAMPLE = 5;
 
-export default function WebhooksAdmin() {
+function WebhooksAdmin() {
   const [pingingId, setPingingId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editOpen, setEditOpen] = useState(false);
@@ -107,7 +112,7 @@ export default function WebhooksAdmin() {
     refetchInterval: 60_000,
   });
 
-  const { data: rotations } = useQuery<Array<{ id: string; secret_next_expires_at: string | null }>>({
+  const { data: rotations, isLoading: rotationsLoading, isError: rotationsError } = useQuery<Array<{ id: string; secret_next_expires_at: string | null }>>({
     queryKey: ["webhook-pending-rotations"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -163,7 +168,7 @@ export default function WebhooksAdmin() {
       if (error) throw new Error(error.message);
       toast.success("Ping enviado — verifique a timeline em alguns segundos", { id: t });
     } catch (e) {
-      toast.error(`Falha ao enviar ping: ${(e as Error).message}`, { id: t });
+      toast.error(`Falha ao enviar ping: ${getErrorMessage(e)}`, { id: t });
     } finally {
       setPingingId(null);
     }
@@ -206,7 +211,7 @@ export default function WebhooksAdmin() {
                 <li key={d.subscription_id} className="flex items-center justify-between gap-3">
                   <span className="font-medium truncate">{d.subscription_name || d.subscription_url || d.subscription_id}</span>
                   <span className="tabular-nums whitespace-nowrap">
-                    {Number(d.success_rate_pct ?? 0).toFixed(1)}% · {d.failed_deliveries}/{d.total_deliveries} falhas
+                    {formatNumber(Number(d.success_rate_pct ?? 0), 1)}% · {d.failed_deliveries}/{d.total_deliveries} falhas
                   </span>
                 </li>
               ))}
@@ -237,17 +242,21 @@ export default function WebhooksAdmin() {
             {hourlyLoading ? (
               <Skeleton className="h-full w-full" />
             ) : (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart accessibilityLayer data={hourly || []}>
-                  <CartesianGrid strokeDasharray="3 3" className="stroke-border/40" />
-                  <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                  <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
-                  <Legend />
-                  <Bar dataKey="successful" name="Sucesso" stackId="a" fill="hsl(var(--primary))" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="failed" name="Falhas" stackId="a" fill="hsl(var(--destructive))" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
+              <>
+              <GraficoAcessivel titulo="Volume de entregas por hora" dados={hourly} rotulo="bucket" series={[{ chave: "successful", nome: "Sucesso" }, { chave: "failed", nome: "Falhas" }]}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart accessibilityLayer data={hourly || []}>
+                    <CartesianGrid strokeDasharray="3 3" className="stroke-border/40" />
+                    <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                    <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
+                    <Legend />
+                    <Bar dataKey="successful" name="Sucesso" stackId="a" fill="hsl(var(--primary))" radius={[0, 0, 0, 0]} />
+                    <Bar dataKey="failed" name="Falhas" stackId="a" fill="hsl(var(--destructive))" radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </GraficoAcessivel>
+              </>
             )}
           </CardContent>
         </Card>
@@ -257,17 +266,21 @@ export default function WebhooksAdmin() {
             {hourlyLoading ? (
               <Skeleton className="h-full w-full" />
             ) : (
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart accessibilityLayer data={hourly || []}>
-                  <CartesianGrid strokeDasharray="3 3" className="stroke-border/40" />
-                  <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                  <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
-                  <Legend />
-                  <Line type="monotone" dataKey="avg_duration_ms" name="Média" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="p95_duration_ms" name="P95" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
-                </LineChart>
-              </ResponsiveContainer>
+              <>
+              <GraficoAcessivel titulo="Latência por hora (ms)" dados={hourly} rotulo="bucket" series={[{ chave: "avg_duration_ms", nome: "Média" }, { chave: "p95_duration_ms", nome: "P95" }]}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart accessibilityLayer data={hourly || []}>
+                    <CartesianGrid strokeDasharray="3 3" className="stroke-border/40" />
+                    <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                    <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} />
+                    <Legend />
+                    <Line type="monotone" dataKey="avg_duration_ms" name="Média" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="p95_duration_ms" name="P95" stroke="hsl(var(--destructive))" strokeWidth={2} dot={false} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </GraficoAcessivel>
+              </>
             )}
           </CardContent>
         </Card>
@@ -293,14 +306,30 @@ export default function WebhooksAdmin() {
           </div>
         </CardHeader>
         <CardContent>
-          {isLoading ? (
+          {isLoading || (onlyRotating && rotationsLoading) ? (
             <div className="space-y-2">
               {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}
             </div>
           ) : error ? (
             <p className="text-sm text-destructive">Não foi possível carregar as métricas: {(error as Error).message}</p>
-          ) : !filteredData || filteredData.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-8 text-center">Nenhuma entrega registrada nas últimas 24h.</p>
+          ) : onlyRotating && rotationsError && !rotations ? (
+            <p className="text-sm text-destructive">
+              Não foi possível verificar as rotações pendentes. Desligue o filtro para ver as assinaturas.
+            </p>
+          ) : filteredData.length === 0 && data?.length ? (
+            <EmptyState
+              compact
+              variant="no-results"
+              title="Nenhuma assinatura com rotação pendente nesta lista"
+              description="Há entregas nas últimas 24h em outras assinaturas."
+              action={{ label: "Desligar o filtro", onClick: () => setOnlyRotating(false) }}
+            />
+          ) : filteredData.length === 0 ? (
+            <EmptyState
+              compact
+              title="Nenhuma entrega registrada nas últimas 24h"
+              description="As entregas aparecem aqui quando um evento assinado for disparado."
+            />
           ) : (
             <div className="overflow-x-auto">
               <Table>
@@ -377,11 +406,11 @@ export default function WebhooksAdmin() {
                           )}
                         </TableCell>
                         <TableCell className="text-right tabular-nums">{row.total_deliveries}</TableCell>
-                        <TableCell className="text-right"><Badge variant={rateVariant}>{rate.toFixed(1)}%</Badge></TableCell>
+                        <TableCell className="text-right"><Badge variant={rateVariant}>{formatNumber(rate, 1)}%</Badge></TableCell>
                         <TableCell className="text-right tabular-nums">{row.p50_duration_ms ?? "—"}</TableCell>
                         <TableCell className="text-right tabular-nums">{row.p95_duration_ms ?? "—"}</TableCell>
                         <TableCell className="text-right tabular-nums">{row.p99_duration_ms ?? "—"}</TableCell>
-                        <TableCell className="text-right tabular-nums">{Number(row.avg_attempts ?? 0).toFixed(2)}</TableCell>
+                        <TableCell className="text-right tabular-nums">{formatNumber(Number(row.avg_attempts ?? 0), 2)}</TableCell>
                         <TableCell className="text-right">
                           <Button
                             variant="ghost"
@@ -426,3 +455,5 @@ export default function WebhooksAdmin() {
     </PageContainer>
   );
 }
+
+export default comRegiaoPrincipal(WebhooksAdmin);

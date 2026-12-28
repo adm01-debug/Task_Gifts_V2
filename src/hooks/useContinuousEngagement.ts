@@ -4,6 +4,7 @@ import {
   continuousEngagementService,
   type SubmitAnswerInput,
 } from "@/services/continuousEngagementService";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export function useActiveEngagementCycle() {
   return useQuery({
@@ -40,7 +41,7 @@ export function useSubmitEngagementAnswer() {
       queryClient.invalidateQueries({ queryKey: ["engagement-progress", variables.cycleId] });
     },
     onError: (err: unknown) => {
-      const message = err instanceof Error ? err.message : "Erro desconhecido";
+      const message = err instanceof Error ? getErrorMessage(err) : "Erro desconhecido";
       toast.error("Não foi possível registrar sua resposta", { description: message });
     },
   });

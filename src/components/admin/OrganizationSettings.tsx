@@ -13,6 +13,7 @@ import { useUrlDoArquivo } from "@/hooks/useArquivoDaOrganizacao";
 import { useAuth } from "@/hooks/useAuth";
 import { organizationService, type OrganizationUpdate } from "@/services/organizationService";
 import { getContrastRatio, hexToHslString, meetsWCAG_AA, toHexColor } from "@/utils/colorContrast";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 function ColorField({
   label,
@@ -95,8 +96,10 @@ export function OrganizationSettings() {
         primary_color: hexToHslString(primary),
         secondary_color: hexToHslString(secondary),
         accent_color: hexToHslString(accent),
-        logo_url: logoUrl,
-        favicon_url: faviconUrl,
+        // Só vai o que foi trocado nesta tela: um formulário desatualizado
+        // desfaria o envio de outra pessoa.
+        logo_url: logoUrl !== org.logo_url ? logoUrl : undefined,
+        favicon_url: faviconUrl !== org.favicon_url ? faviconUrl : undefined,
       };
       return organizationService.updateOrganization(org.id, patch, user.id);
     },
@@ -105,11 +108,13 @@ export function OrganizationSettings() {
       qc.invalidateQueries({ queryKey: ["organization"] });
     },
     onError: (err: unknown) => {
-      const mensagem = err instanceof Error ? err.message : "Falha ao salvar";
-      if (/dom[ií]nio/i.test(mensagem)) {
+      // O campo com problema é descoberto no texto original; o que se mostra é o traduzido.
+      const bruto = err instanceof Error ? err.message : "";
+      const mensagem = bruto ? getErrorMessage(err) : "Falha ao salvar";
+      if (/dom[ií]nio/i.test(bruto)) {
         setErroCampo({ campo: "dominio", mensagem });
         window.setTimeout(() => dominioRef.current?.focus(), 0);
-      } else if (/contraste|cor/i.test(mensagem)) {
+      } else if (/contraste|cor/i.test(bruto)) {
         setErroCampo({ campo: "cor", mensagem });
         window.setTimeout(() => corRef.current?.focus(), 0);
       } else {
@@ -135,7 +140,7 @@ export function OrganizationSettings() {
       else setFaviconUrl(url);
       toast.success(`${kind === "logo" ? "Logo" : "Favicon"} enviado`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Upload falhou");
+      toast.error(err instanceof Error ? getErrorMessage(err) : "Upload falhou");
     }
   };
 

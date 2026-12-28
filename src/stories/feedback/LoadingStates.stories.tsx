@@ -148,9 +148,9 @@ export const SkeletonTable: StoryObj = {
 export const LoadingButtons: StoryObj = {
   render: () => (
     <div className="flex flex-wrap gap-4">
-      <Button loading loadingText="Carregando…" />
-      <Button variant="outline" loading loadingText="Salvando…" />
-      <Button loading loadingText="Sincronizando…" />
+      <Button loading loadingText="Carregando…" aria-label="Carregando…" />
+      <Button variant="outline" loading loadingText="Salvando…" aria-label="Salvando…" />
+      <Button loading loadingText="Sincronizando…" aria-label="Sincronizando…" />
     </div>
   ),
 };

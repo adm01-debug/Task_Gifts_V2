@@ -1,3 +1,4 @@
+import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { useState } from "react";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { format, differenceInDays, addDays } from "date-fns";
@@ -46,6 +47,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import { EmptyState } from "@/components/ui/empty-state";
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "bg-gray-100 text-gray-700",
@@ -300,21 +302,27 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
         <div className="flex flex-col sm:flex-row sm:items-center gap-6">
           <div className="relative w-full sm:flex-1 min-w-0 min-h-[240px] aspect-square max-h-[280px]">
             {pieData.length === 0 ? (
-              <p className="flex h-full items-center justify-center text-sm text-muted-foreground">
-                Sem respostas para distribuir
-              </p>
+              <EmptyState
+                compact className="h-full min-h-0 py-0"
+                title="Sem respostas para distribuir"
+                description="A distribuição aparece quando a pesquisa receber respostas."
+              />
             ) : (
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart accessibilityLayer>
-                  <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} dataKey="value"
-                    label={({ percent }) => `${((percent ?? 0) * 100).toFixed(0)}%`}>
-                    {pieData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip />
-                </PieChart>
-              </ResponsiveContainer>
+              <>
+              <GraficoAcessivel titulo="Distribuição de respostas" dados={pieData} rotulo="name" series={[{ chave: "value", nome: "Respostas" }]}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart accessibilityLayer>
+                    <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} dataKey="value"
+                      label={({ percent }) => `${((percent ?? 0) * 100).toFixed(0)}%`}>
+                      {pieData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip />
+                  </PieChart>
+                </ResponsiveContainer>
+              </GraficoAcessivel>
+              </>
             )}
           </div>
           <div className="flex-1 space-y-4">

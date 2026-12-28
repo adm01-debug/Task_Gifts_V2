@@ -5,6 +5,7 @@ import {
   type NotificationTemplate,
   type NotificationTemplateUpdate,
 } from "@/services/notificationTemplatesService";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 export function useNotificationTemplates() {
   const queryClient = useQueryClient();
@@ -22,7 +23,7 @@ export function useNotificationTemplates() {
       toast.success("Modelo de notificação salvo");
     },
     onError: (error: Error) => {
-      toast.error("Não foi possível salvar o modelo", { description: error.message });
+      toast.error("Não foi possível salvar o modelo", { description: getErrorMessage(error) });
     },
   });
 
@@ -34,7 +35,7 @@ export function useNotificationTemplates() {
       toast.success(atualizado.is_active ? "Modelo reativado" : "Modelo desativado");
     },
     onError: (error: Error) => {
-      toast.error("Não foi possível alterar o modelo", { description: error.message });
+      toast.error("Não foi possível alterar o modelo", { description: getErrorMessage(error) });
     },
   });
 

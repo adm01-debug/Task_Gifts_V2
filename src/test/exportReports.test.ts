@@ -137,7 +137,7 @@ describe("exportReports", () => {
       expect.arrayContaining([
         { metric: "Total de Membros", value: 2 },
         { metric: "XP total da Equipe", value: 2000 },
-        { metric: "Quests completadas", value: 14 },
+        { metric: "Missões completadas", value: 14 },
       ]),
     );
 

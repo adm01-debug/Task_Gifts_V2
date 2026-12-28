@@ -3,12 +3,13 @@ import { toast } from "sonner";
 import { opinionsService, type OpinionScope } from "@/services/opinionsService";
 import { logger } from "@/services/loggingService";
 import type { OpinionDraft, OpinionStatus } from "@/lib/opinionChannel";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const STALE = 30 * 1000;
 const KEY = "opinions";
 
 function reportError(err: unknown, fallback: string) {
-  const message = err instanceof Error ? err.message : fallback;
+  const message = err instanceof Error ? getErrorMessage(err) : fallback;
   logger.error(fallback, message);
   toast.error(fallback, { description: message });
 }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,6 +15,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
 import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { getErrorMessage } from "@/lib/errorMessages";
 
 const COMMON_EVENTS = [
   "task.completed",
@@ -32,7 +34,7 @@ function generateSecret(bytes = 32): string {
   return Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export default function WebhookSubscriptionNew() {
+function WebhookSubscriptionNew() {
   const navigate = useNavigate();
   const { goBack } = useSmartBack("/admin/webhooks");
   const [name, setName] = useState("");
@@ -152,7 +154,7 @@ export default function WebhookSubscriptionNew() {
       // replace: o formulario de criacao nao deve voltar com o Voltar.
       navigate(`/admin/webhooks/${data.id}`, { replace: true });
     } catch (e) {
-      toast.error(`Falha ao criar: ${(e as Error).message}`);
+      toast.error(`Falha ao criar: ${getErrorMessage(e)}`);
     } finally {
       setSaving(false);
     }
@@ -317,3 +319,5 @@ export default function WebhookSubscriptionNew() {
     </section>
   );
 }
+
+export default comRegiaoPrincipal(WebhookSubscriptionNew);

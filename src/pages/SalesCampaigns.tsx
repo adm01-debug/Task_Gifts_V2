@@ -11,6 +11,7 @@ import { useRBAC } from "@/hooks/useRBAC";
 import { useDepartments } from "@/hooks/useDepartments";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { SalesCampaign } from "@/services/salesCampaignsService";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 
 const TABS: Array<{ value: SalesCampaign["status"] | "all"; label: string }> = [
   { value: "all", label: "Todas" },
@@ -19,7 +20,7 @@ const TABS: Array<{ value: SalesCampaign["status"] | "all"; label: string }> = [
   { value: "completed", label: "Concluídas" },
 ];
 
-export default function SalesCampaigns() {
+function SalesCampaigns() {
   const [tab, setTab] = useState<SalesCampaign["status"] | "all">("all");
   const [departmentFilter, setDepartmentFilter] = useState<string>("all");
   const { campaigns, isLoading } = useSalesCampaigns(tab === "all" ? undefined : tab);
@@ -35,15 +36,15 @@ export default function SalesCampaigns() {
 
   return (
     <div className="container mx-auto max-w-7xl px-4 py-8 pb-24">
-      <header className="mb-8">
+      <header className="mb-6">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-1">
-              <Sparkles className="h-4 w-4" />
-              Incentivo & reconhecimento
+            <div className="mb-1 flex items-center gap-2 text-sm font-medium text-muted-foreground">
+              <Megaphone className="h-4 w-4" aria-hidden />
+              Incentivo e reconhecimento
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Campanhas de vendas</h1>
-            <p className="text-muted-foreground mt-2 max-w-2xl">
+            <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">Campanhas de vendas</h1>
+            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               Acompanhe metas individuais, coletivas e globais. Aceite sua meta, avance no ranking e conquiste XP + moedas.
             </p>
           </div>
@@ -60,7 +61,6 @@ export default function SalesCampaigns() {
                 Histórico
               </Link>
             </Button>
-            {canCreate && <CreateCampaignDialog />}
           </div>
         </div>
       </header>
@@ -73,6 +73,7 @@ export default function SalesCampaigns() {
             ))}
           </TabsList>
         </Tabs>
+        {canCreate && <CreateCampaignDialog />}
         <Select value={departmentFilter} onValueChange={setDepartmentFilter}>
           <SelectTrigger className="w-full sm:w-[220px]">
             <SelectValue placeholder="Filtrar por departamento" />
@@ -115,3 +116,5 @@ export default function SalesCampaigns() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(SalesCampaigns);
