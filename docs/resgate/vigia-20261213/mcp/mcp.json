@@ -1,7 +1,0 @@
-{
-  "mcpServers": {
-    "supabase": {
-      "url": "https://<GATEWAY-MCP-REMOVIDO>/<TOKEN-REMOVIDO>/mcp"
-    }
-  }
-}
