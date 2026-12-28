@@ -55,7 +55,8 @@ export function PredictionAdminRow({ market, onSettle, onDuplicate }: Prediction
     optionCount: market.options?.length ?? 0,
     totalPool: market.total_pool,
   };
-  const now = Date.now();
+  // O relogio e lido no clique: Date.now() durante o render e impuro.
+  const acoesDisponiveis = () => actions.filter((action) => canPerform(action, view, Date.now()));
 
   const run = async (action: "publish" | "lock" | "void") => {
     try {
@@ -112,9 +113,7 @@ export function PredictionAdminRow({ market, onSettle, onDuplicate }: Prediction
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {actions
-            .filter((action) => canPerform(action, view, now))
-            .map((action) => (
+          {acoesDisponiveis().map((action) => (
               <Button
                 key={action}
                 size="sm"
@@ -127,7 +126,7 @@ export function PredictionAdminRow({ market, onSettle, onDuplicate }: Prediction
               >
                 {ACTION_LABEL[action]}
               </Button>
-            ))}
+          ))}
           {onDuplicate && (
             <Button
               size="sm"
