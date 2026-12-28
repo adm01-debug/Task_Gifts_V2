@@ -55,6 +55,12 @@ export interface RotaManifesto {
   /** Nome generico usado enquanto o titulo real nao e registrado pela pagina. */
   placeholder?: string;
   /**
+   * Aviso curto acima do titulo, no formato "Categoria: ação" (ex.: "Reliability:
+   * webhooks"). Não é um segundo nome da tela: o título e a busca seguem usando
+   * `label`, e o aviso é o mesmo em toda tela irmã.
+   */
+  trail?: string;
+  /**
    * Nome curto no menu (Loja, Ponto). Fica so no menu; titulo, breadcrumb e
    * busca usam `label`, para a tela ter um nome so.
    */
@@ -157,29 +163,29 @@ export const routeManifest: Record<string, RotaManifesto> = {
 
   // Administracao
   "/admin": { label: "Painel admin", parent: "/", nivel: "tab", icon: Settings, group: "admin", minRole: "admin" },
-  "/admin/permissions": { label: "Permissões", parent: "/admin", nivel: "section", icon: Shield, group: "admin", minRole: "admin" },
-  "/admin/api-keys": { label: "Chaves de API", parent: "/admin", nivel: "section", icon: Shield, group: "admin", minRole: "admin" },
+  "/admin/permissions": { label: "Permissões", parent: "/admin", nivel: "section", icon: Shield, group: "admin", minRole: "admin" , trail: "Segurança: permissões" },
+  "/admin/api-keys": { label: "Chaves de API", parent: "/admin", nivel: "section", icon: Shield, group: "admin", minRole: "admin" , trail: "Segurança: chaves de API" },
   "/admin/atributos-demograficos": { label: "Atributos demograficos", parent: "/admin", nivel: "section", icon: Users, group: "admin", minRole: "manager" },
-  "/admin/telemetria": { label: "Telemetria", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin", minRole: "admin" },
-  "/admin/saude-navegacao": { label: "Saúde da navegação", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin", minRole: "admin" },
-  "/admin/webhooks": { label: "Integrações", parent: "/admin", nivel: "section", icon: Zap, group: "admin", minRole: "admin" },
-  "/admin/webhooks/new": { label: "Nova assinatura", parent: "/admin/webhooks", nivel: "detail", icon: Zap, group: "admin", minRole: "admin" },
-  "/admin/webhooks/executive": { label: "Painel executivo", parent: "/admin/webhooks", nivel: "detail", icon: BarChart3, group: "admin", minRole: "admin" },
-  "/admin/webhooks/:id": { label: "Assinatura", parent: "/admin/webhooks", nivel: "detail", icon: Zap, group: "admin", placeholder: "Detalhes da assinatura", minRole: "admin" },
+  "/admin/telemetria": { label: "Telemetria", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin", minRole: "admin" , trail: "Confiabilidade: telemetria" },
+  "/admin/saude-navegacao": { label: "Saúde da navegação", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin", minRole: "admin" , trail: "Navegação: saúde" },
+  "/admin/webhooks": { label: "Integrações", parent: "/admin", nivel: "section", icon: Zap, group: "admin", minRole: "admin" , trail: "Integrações: assinaturas" },
+  "/admin/webhooks/new": { label: "Nova assinatura", parent: "/admin/webhooks", nivel: "detail", icon: Zap, group: "admin", minRole: "admin" , trail: "Integrações: nova assinatura" },
+  "/admin/webhooks/executive": { label: "Painel executivo", parent: "/admin/webhooks", nivel: "detail", icon: BarChart3, group: "admin", minRole: "admin" , trail: "Integrações: painel executivo" },
+  "/admin/webhooks/:id": { label: "Assinatura", parent: "/admin/webhooks", nivel: "detail", icon: Zap, group: "admin", placeholder: "Detalhes da assinatura", minRole: "admin" , trail: "Integrações: assinatura" },
   "/manager": { label: "Painel gestor", parent: "/", nivel: "tab", icon: Building2, group: "admin", minRole: "manager" },
   "/quest-builder": { label: "Criar missão", parent: "/manager", nivel: "section", icon: Zap, group: "admin", minRole: "manager" },
-  "/audit": { label: "Logs de auditoria", parent: "/admin", nivel: "section", icon: FileText, group: "admin", minRole: "admin" },
+  "/audit": { label: "Logs de auditoria", parent: "/admin", nivel: "section", icon: FileText, group: "admin", minRole: "admin" , trail: "Segurança: auditoria" },
   "/security": { label: "Segurança", parent: "/", nivel: "tab", icon: Shield, group: "admin", minRole: "admin" },
   "/security-dashboard": { label: "Segurança", parent: "/security", nivel: "detail", icon: Shield, group: "admin", minRole: "admin" },
-  "/admin/security-runbook": { label: "Runbook de seguranca", parent: "/admin", nivel: "section", icon: BookOpen, group: "admin", minRole: "admin" },
-  "/admin/runbook/:type": { label: "Runbook", parent: "/admin/security-runbook", nivel: "detail", icon: BookOpen, group: "admin", placeholder: "Runbook", minRole: "admin" },
-  "/admin/burn-rate": { label: "Burn Rate", parent: "/admin", nivel: "section", icon: TrendingUp, group: "admin", minRole: "admin" },
-  "/admin/reliability": { label: "Confiabilidade", parent: "/admin", nivel: "section", icon: Shield, group: "admin", minRole: "admin" },
-  "/admin/error-budget": { label: "Orcamento de erro", parent: "/admin", nivel: "section", icon: TrendingUp, group: "admin", minRole: "admin" },
-  "/admin/incident-metrics": { label: "Metricas de incidentes", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin", minRole: "admin" },
-  "/admin/postmortems": { label: "Postmortems", parent: "/admin", nivel: "section", icon: FileText, group: "admin", minRole: "admin" },
-  "/admin/security-digests": { label: "Resumos de seguranca", parent: "/admin", nivel: "section", icon: FileText, group: "admin", minRole: "admin" },
-  "/admin/executive-report": { label: "Relatorio executivo SRE", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin", minRole: "admin" },
+  "/admin/security-runbook": { label: "Runbook de seguranca", parent: "/admin", nivel: "section", icon: BookOpen, group: "admin", minRole: "admin" , trail: "Confiabilidade: runbooks" },
+  "/admin/runbook/:type": { label: "Runbook", parent: "/admin/security-runbook", nivel: "detail", icon: BookOpen, group: "admin", placeholder: "Runbook", minRole: "admin" , trail: "Confiabilidade: runbook" },
+  "/admin/burn-rate": { label: "Burn Rate", parent: "/admin", nivel: "section", icon: TrendingUp, group: "admin", minRole: "admin" , trail: "Error budget: taxa de queima" },
+  "/admin/reliability": { label: "Confiabilidade", parent: "/admin", nivel: "section", icon: Shield, group: "admin", minRole: "admin" , trail: "Confiabilidade: visão geral" },
+  "/admin/error-budget": { label: "Orcamento de erro", parent: "/admin", nivel: "section", icon: TrendingUp, group: "admin", minRole: "admin" , trail: "Error budget: orçamento" },
+  "/admin/incident-metrics": { label: "Metricas de incidentes", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin", minRole: "admin" , trail: "Incidentes: métricas" },
+  "/admin/postmortems": { label: "Postmortems", parent: "/admin", nivel: "section", icon: FileText, group: "admin", minRole: "admin" , trail: "Incidentes: postmortems" },
+  "/admin/security-digests": { label: "Resumos de seguranca", parent: "/admin", nivel: "section", icon: FileText, group: "admin", minRole: "admin" , trail: "Confiabilidade: resumos" },
+  "/admin/executive-report": { label: "Relatorio executivo SRE", parent: "/admin", nivel: "section", icon: BarChart3, group: "admin", minRole: "admin" , trail: "Confiabilidade: relatório executivo" },
 
   // Autenticacao (sem casca de navegacao)
   "/auth": { label: "Entrar", parent: null, nivel: "section", icon: User, group: "principal" },
