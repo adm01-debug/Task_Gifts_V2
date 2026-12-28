@@ -7,7 +7,6 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { setLabel, type SetMilestone } from "@/lib/cardSetRewards";
 import type { SetMilestoneRow, SetRewardRow } from "@/services/tradingCardsService";
 import { Spinner } from "@/components/ui/spinner";
-import { EmptyState } from "@/components/ui/empty-state";
 
 export interface SetRewardsPanelProps {
   sets: readonly SetRewardRow[];
