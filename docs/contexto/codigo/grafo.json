@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1220,
- "arestas": 5955,
+ "arestas": 5962,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -73,12 +73,12 @@
    "importado_por": 69
   },
   {
-   "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 63
+   "arquivo": "src/lib/format.ts",
+   "importado_por": 65
   },
   {
-   "arquivo": "src/lib/format.ts",
-   "importado_por": 58
+   "arquivo": "src/components/ui/spinner.tsx",
+   "importado_por": 63
   },
   {
    "arquivo": "src/components/ui/error-state.tsx",

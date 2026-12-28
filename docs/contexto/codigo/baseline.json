@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e7d5a86b9220440ea132a683563b9fa4c3d03569",
+  "commit": "30448efb52cccaa7033918e70f0e639c7c28e943",
   "branch": "main",
-  "data_commit": "2026-12-28T18:05:08-03:00",
+  "data_commit": "2026-12-28T18:13:34-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "30448ef",
+    "data": "2026-12-28",
+    "assunto": "fix(formatos): decimais com virgula nas telas de metrica (#1194)"
+   },
    {
     "sha": "e7d5a86",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "ed6f086",
     "data": "2026-12-27",
     "assunto": "fix(ui): acessos rapidos iguais, botao da loja na altura padrao e avatar do perfil compacto (#1169)"
-   },
-   {
-    "sha": "c79e55f",
-    "data": "2026-12-27",
-    "assunto": "fix(ui): bloco do usuario compacto no menu, ajuda fora do conteudo e menos movimento de verdade (#1168)"
    }
   ],
-  "arquivos_mudados_7d": 836,
+  "arquivos_mudados_7d": 838,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "src/components/engagement",
@@ -172,11 +172,11 @@
     "mudancas": 32
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 29
+    "pasta": "src/components/prediction",
+    "mudancas": 31
    },
    {
-    "pasta": "src/components/prediction",
+    "pasta": "src/components/mobile",
     "mudancas": 29
    },
    {
@@ -238,6 +238,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "eslint-suppressions.json",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/components/LiveLeaderboard.tsx",
     "mudancas": 13
    },
@@ -250,15 +254,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "eslint-suppressions.json",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/WeeklyChallengeCard.tsx",
     "mudancas": 12
    },
    {
     "arquivo": "src/components/profile/ProfileAchievements.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 12
    },
    {
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "src/components/ui/weekly-goals-tracker.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 11
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2602,
   "arquivos_codigo": 2007,
-  "linhas_codigo": 341963,
+  "linhas_codigo": 341969,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 91245
+   "linhas": 91246
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29751
+   "linhas": 29756
   },
   "src/services": {
    "arquivos": 118,

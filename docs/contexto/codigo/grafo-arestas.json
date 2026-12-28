@@ -3046,6 +3046,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/usePredictionMarkets.ts",
+   "src/lib/format.ts",
    "src/lib/predictionAdmin.ts",
    "src/services/predictionMarketService.ts"
   ],
@@ -3447,6 +3448,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/spinner.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/format.ts",
    "src/lib/pushOutboxHealth.ts",
    "src/lib/utils.ts"
   ],
@@ -5242,6 +5244,7 @@
    "src/hooks/useAchievements.ts",
    "src/hooks/useDestaqueDeNotificacao.ts",
    "src/hooks/useSEO.ts",
+   "src/lib/format.ts",
    "src/lib/larguraDaPagina.ts",
    "src/lib/utils.ts"
   ],
@@ -5334,6 +5337,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/Announcements.tsx": [
@@ -5556,7 +5560,8 @@
    "src/components/ui/textarea.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/csvExport.ts",
-   "src/lib/errorMessages.ts"
+   "src/lib/errorMessages.ts",
+   "src/lib/format.ts"
   ],
   "src/pages/CampaignHistory.tsx": [
    "src/components/navigation/BackLink.tsx",
@@ -5586,6 +5591,7 @@
    "src/hooks/useCampaignTeams.ts",
    "src/hooks/useSalesCampaigns.ts",
    "src/lib/campaignTeamSplit.ts",
+   "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/services/campaignImportService.ts"
   ],
@@ -6915,6 +6921,7 @@
    "src/components/webhooks/EditWebhookDialog.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
+   "src/lib/format.ts",
    "src/lib/requestId.ts"
   ],
   "src/pages/WebhooksExecutive.tsx": [

@@ -2294,7 +2294,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 57,
+   "usado_por": 64,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -2309,6 +2309,7 @@
     "components/profile",
     "components/quiz",
     "components/search",
+    "components/security",
     "components/shop",
     "components/shop-admin",
     "components/sidebar",

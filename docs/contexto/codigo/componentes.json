@@ -5814,7 +5814,7 @@
     "PushOutboxHealthPanel"
    ],
    "export_default": null,
-   "linhas": 276,
+   "linhas": 277,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [
@@ -8050,7 +8050,7 @@
     "Achievements"
    ],
    "export_default": "Achievements",
-   "linhas": 260,
+   "linhas": 261,
    "dominio": "pages",
    "hooks_locais": [
     "useAllAchievements",
@@ -8128,7 +8128,7 @@
     "TimeFilter"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 375,
+   "linhas": 376,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
