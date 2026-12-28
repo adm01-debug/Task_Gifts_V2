@@ -168,9 +168,9 @@ function IncidentMetrics() {
     <div className="container mx-auto p-6 max-w-7xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <BackLink to="/admin/security-runbook" label="Security runbook" />
+          <BackLink to="/admin/security-runbook" label="Runbook de segurança" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
-            <Activity className="h-6 w-6 text-primary" aria-hidden /> Incident metrics
+            <Activity className="h-6 w-6 text-primary" aria-hidden /> Métricas de incidentes
           </h1>
           <p className="text-muted-foreground text-sm">Tempo para reconhecer, tempo para resolver e P95, por semana e por tipo de alerta.</p>
         </div>
@@ -245,7 +245,7 @@ function IncidentMetrics() {
                 <Line yAxisId="right" type="monotone" dataKey="mttr_min" stroke={CHART_COLORS[0]} name="MTTR (min)" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
-            <DadosDoGrafico titulo="Tendência semanal" dados={trend} rotulo="week" series={[{ chave: "incidents", nome: "Incidentes" }, { chave: "mtta_min", nome: "MTTA (min)" }, { chave: "mttr_min", nome: "MTTR (min)" }]} />
+            <DadosDoGrafico titulo="Tendência semanal" dados={trend} rotulo="semana" series={[{ chave: "incidents", nome: "Incidentes" }, { chave: "mtta_min", nome: "MTTA (min)" }, { chave: "mttr_min", nome: "MTTR (min)" }]} />
           </div>
         </CardContent>
       </Card>
