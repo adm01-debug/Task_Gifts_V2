@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): acentua o rotulo do botao fechar formulario (#1199)",
    "fix(formatos): decimais e plurais restantes passam pelo formatador pt-BR (#1198)",
    "fix(e2e): smoke ignora falha de rede do verificador de IP no CI (#1197)",
    "fix(formatos): decimais com virgula nas telas de metrica (#1194)",
-   "fix(campanhas): escreve participante no singular quando ha so um (#1196)",
-   "fix(a11y): rotulo de departamento volta a apontar para o campo (#1195)"
+   "fix(campanhas): escreve participante no singular quando ha so um (#1196)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

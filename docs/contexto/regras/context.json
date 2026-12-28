@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "8c5188d4227c7cb6b7b0b8bfdbda36de34d9def3",
+  "sha": "d0a29250664275196f36da3a54a9088d64c475b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-28 22:21 UTC",
+  "generated_at": "2026-12-28 23:12 UTC",
   "files_total": 2617,
   "code_files": 2457,
   "code_lines": 404200
@@ -220644,10 +220644,19 @@
   }
  },
  "git": {
-  "sha": "8c5188d4227c7cb6b7b0b8bfdbda36de34d9def3",
+  "sha": "d0a29250664275196f36da3a54a9088d64c475b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d0a2925",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): acentua o rotulo do botao fechar formulario (#1199)",
+    "files": [
+     "src/pages/MissoesDepartamentoAdmin.tsx"
+    ]
+   },
    {
     "sha": "8c5188d",
     "date": "2026-12-28",
@@ -221462,16 +221471,6 @@
      "src/components/admin/PenaltyRulesManager.tsx",
      "src/pages/CampaignTeamsDashboard.tsx",
      "src/pages/LuckyWheelAdmin.tsx"
-    ]
-   },
-   {
-    "sha": "7574d04",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ui): erro das ligas com saida e vazio da pesquisa continua com significado (#1166)",
-    "files": [
-     "src/components/engagement/ContinuousSurveyWidget.tsx",
-     "src/pages/Leagues.tsx"
     ]
    }
   ],
