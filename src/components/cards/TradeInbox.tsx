@@ -3,6 +3,7 @@ import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { useRespondCardTrade } from "@/hooks/useTradingCards";
 import type { CardTradeRow } from "@/services/tradingCardsService";
 
@@ -47,9 +48,13 @@ export function TradeInbox({ trades, currentUserId, cardNames }: TradeInboxProps
 
   if (trades.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-        Nenhuma proposta de troca. Só é possível oferecer cartas repetidas.
-      </div>
+      <EmptyState
+        compact
+        icon={ArrowLeftRight}
+        title="Nenhuma proposta de troca"
+        description="Só é possível oferecer cartas repetidas. Abra pacotes e, quando vier uma duplicada, proponha a troca com quem tem a que falta."
+        action={{ label: "Abrir meus pacotes", to: "/album" }}
+      />
     );
   }
 

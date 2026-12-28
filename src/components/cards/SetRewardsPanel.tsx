@@ -3,10 +3,10 @@ import { Coins, Gift, Lock, Sparkles, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 import { setLabel, type SetMilestone } from "@/lib/cardSetRewards";
 import type { SetMilestoneRow, SetRewardRow } from "@/services/tradingCardsService";
 import { Spinner } from "@/components/ui/spinner";
-import { EmptyState } from "@/components/ui/empty-state";
 
 export interface SetRewardsPanelProps {
   sets: readonly SetRewardRow[];
@@ -50,7 +50,7 @@ export function SetRewardsPanel({
         compact icon={Gift}
         className={cn("rounded-xl border border-dashed border-border", className)}
         title="Nenhuma coleção ativa no momento"
-        description="Continue juntando cartas: novas coleções aparecem aqui."
+        description="Quando uma coleção abrir, as recompensas por completar cada conjunto aparecem aqui automaticamente."
       />
     );
   }

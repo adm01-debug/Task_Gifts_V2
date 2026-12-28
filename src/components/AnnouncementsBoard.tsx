@@ -45,9 +45,12 @@ export function AnnouncementsBoard({ compacto = false }: AnnouncementsBoardProps
   const handleCreate = () => {
     if (!newAnnouncement.title || !newAnnouncement.content) return;
     
-    createAnnouncement(newAnnouncement);
-    setIsDialogOpen(false);
-    setNewAnnouncement({ title: "", content: "", category: "general" });
+    createAnnouncement(newAnnouncement, {
+      onSuccess: () => {
+        setIsDialogOpen(false);
+        setNewAnnouncement({ title: "", content: "", category: "general" });
+      },
+    });
   };
 
   const renderAnnouncement = (announcement: Announcement) => {

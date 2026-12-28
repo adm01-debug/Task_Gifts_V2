@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Activity, Gauge } from "lucide-react";
+import { Gauge } from "lucide-react";
 import { type TelemetryRow, formatDuration, formatTime } from "@/pages/AdminTelemetria";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -21,11 +21,7 @@ export function TelemetryTable({ rows, isLoading, getSeverityBadge }: TelemetryT
             {Array.from({ length: 8 }).map((_, i) => (<Skeleton key={i} className="h-12 w-full" />))}
           </div>
         ) : rows.length === 0 ? (
-          <div className="text-center py-16 text-muted-foreground">
-            <Activity className="h-12 w-12 mx-auto mb-3 opacity-30" />
-            <EmptyState compact icon={Gauge} title="Nenhuma consulta lenta" description="A coleta roda de 6 em 6 horas no banco. Vazio aqui significa que nenhuma query de tabela ou função passou do limite no período." />
-            <p className="text-sm mt-1">Isso é bom! O sistema está performando bem.</p>
-          </div>
+          <EmptyState compact icon={Gauge} title="Nenhuma consulta lenta" description="A coleta roda de 6 em 6 horas no banco. Vazio aqui quer dizer que nenhuma consulta de tabela ou função passou do limite no período — sinal bom." />
         ) : (
           <div className="overflow-x-auto">
             <Table>

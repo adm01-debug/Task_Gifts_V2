@@ -16,6 +16,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { EmptyState } from "@/components/ui/empty-state";
 import {
   useMyDevelopmentPlans,
   useDevelopmentPlan,
@@ -25,7 +26,6 @@ import { ACTION_TYPES, PRIORITY_COLORS } from "@/services/developmentPlanService
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useNavigate } from "react-router-dom";
-import { EmptyState } from "@/components/ui/empty-state";
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300",
@@ -187,8 +187,9 @@ function PlanCard({
               {actions.length === 0 ? (
                 <EmptyState
                   compact className="min-h-0 py-3"
+                  icon={Target}
                   title="Nenhuma ação definida ainda"
-                  description="As ações do plano aparecem aqui. Combine o primeiro passo com seu gestor."
+                  description="As ações são combinadas com quem lidera o seu time."
                 />
               ) : (
                 <AnimatePresence>
