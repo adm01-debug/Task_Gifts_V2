@@ -95,27 +95,11 @@ export function AdaptiveLoading({
 
 // A lista de carregamento vive em ui/skeleton (familia unica do app).
 // Fica reexportada aqui para nao quebrar quem ja importa deste arquivo.
-export { SkeletonList } from "@/components/ui/skeleton";
+export { SkeletonGrid, SkeletonList } from "@/components/ui/skeleton";
 
 interface SkeletonListProps {
   count?: number;
   className?: string;
-}
-
-export function SkeletonGrid({ count = 6, className }: SkeletonListProps) {
-  return (
-    <div className={cn("grid grid-cols-2 md:grid-cols-3 gap-4", className)}>
-      {Array.from({ length: count }).map((_, i) => (
-        <Card key={i}>
-          <CardContent className="p-4 space-y-3">
-            <Skeleton className="h-20 w-full rounded-lg" />
-            <Skeleton className="h-4 w-3/4" />
-            <Skeleton className="h-3 w-1/2" />
-          </CardContent>
-        </Card>
-      ))}
-    </div>
-  );
 }
 
 export function SkeletonStats({ count = 4, className }: SkeletonListProps) {

@@ -169,7 +169,7 @@ function IncidentMetrics() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <BackLink to="/admin/security-runbook" label="Runbook de segurança" />
-          <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
+          <h1 className="text-titulo mt-1 flex items-center gap-2">
             <Activity className="h-6 w-6 text-primary" aria-hidden /> Métricas de incidentes
           </h1>
           <p className="text-muted-foreground text-sm">Tempo para reconhecer, tempo para resolver e P95, por semana e por tipo de alerta.</p>
