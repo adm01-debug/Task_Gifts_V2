@@ -24,7 +24,6 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorState } from "@/components/ui/error-state";
-import { formatNumber } from "@/lib/format";
 
 export interface TelemetryRow {
   id: string;
@@ -57,7 +56,7 @@ export function getTimeThreshold(timeFilter: TimeFilter, customStart?: Date): st
 }
 
 export function formatDuration(ms: number) {
-  if (ms >= 1000) return `${formatNumber(ms / 1000, 1)}s`;
+  if (ms >= 1000) return `${(ms / 1000).toFixed(1)}s`;
   return `${ms}ms`;
 }
 
