@@ -194,7 +194,6 @@ function Runbook() {
         <BackLink to="/admin/security-runbook" label="Security runbook" />
         <div className="mt-4">
           <ErrorState
-            variant="not-found"
             title="Runbook não encontrado"
             description={`O tipo ${type} ainda não tem playbook cadastrado. Sem playbook, o plantão improvisa na hora do incidente.`}
             detail="Abra o índice de runbooks e use o tipo que mais se parece com a ocorrência; se nenhum servir, peça o cadastro ao time de segurança."
