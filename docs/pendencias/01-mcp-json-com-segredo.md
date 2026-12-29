@@ -1,6 +1,6 @@
 # Pendencias — .mcp.json versionado com segredo (risco #0)
 
-Estado: **ABERTO — so a rotacao do token falta** (mudanca de infra/seguranca = regra 8)
+Estado: **CODIGO FECHADO (2026-12-29); so a rotacao do token falta** — a rotacao e mudanca de infra/seguranca (regra 8)
 
 ## Causa
 `.mcp.json` esta versionado no repo (`git ls-files .mcp.json`) e contem URL com token de 32 hex com acesso total ao Supabase (`supabase-eidsaqymo-mcp.adm01.workers.dev/<hex32>/mcp`). Qualquer pessoa com acesso ao repo tem o token do canal de administracao MCP do projeto.
@@ -31,3 +31,14 @@ Remover `.mcp.json` e rotacionar segredo afeta a infratestrutura de automacao da
 ## Pendente de acao humana (nao resolvivel por codigo)
 - **Rotacionar o token do Worker.** O token saiu da ponta (HEAD) mas continua no historico do Git a partir de df2d2d5d; quem tem clone antigo ainda o possui. Enquanto nao for trocado no Worker, ele segue valido.
 - Opcional: reescrever o historico (git filter-repo) se o repositorio ja foi compartilhado externamente.
+## Fechamento do lado do repositorio (2026-12-29) — verificado
+
+| Item | Prova |
+| --- | --- |
+| `.mcp.json` fora do controle de versao | `git ls-files .mcp.json` devolve vazio |
+| Bloqueio para nao voltar | `.gitignore:58` contem `.mcp.json` |
+| Configuracao documentada sem segredo | `.mcp.example.json` versionado |
+| CI recusa o segredo voltar | job `quality` roda `scripts/ci/check-mcp-secret.mjs` (guarda GA02, com teste `check-mcp-secret.unit.mjs`) |
+
+O que resta e **rotacionar o token** que ja circulou no historico (regra 8: segredo/infra, so o dono libera).
+Ate a rotacao, tratar esse token como comprometido.
