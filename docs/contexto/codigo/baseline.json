@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "90d0611f8f98a44e3598e585fe40fd9292b422f0",
+  "commit": "3c9cd05b44ae25979bb566091bb65f5136eb6f1a",
   "branch": "main",
-  "data_commit": "2026-12-29T14:22:42-03:00",
+  "data_commit": "2026-12-29T17:07:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3c9cd05",
+    "data": "2026-12-29",
+    "assunto": "fix(exclusao): telas apontam para Registros excluidos em vez de prometer irreversibilidade (#1243)"
+   },
    {
     "sha": "90d0611",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "5b2b043",
     "data": "2026-12-29",
     "assunto": "fix(campanhas): podio com contraste garantido nos tres lugares (#1220)"
-   },
-   {
-    "sha": "9a09d57",
-    "data": "2026-12-29",
-    "assunto": "fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1222)"
    }
   ],
-  "arquivos_mudados_7d": 900,
+  "arquivos_mudados_7d": 901,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 138
+    "mudancas": 140
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 36
+    "mudancas": 38
    },
    {
     "pasta": "src/components/manager",
@@ -188,7 +188,7 @@
     "mudancas": 27
    },
    {
-    "pasta": "supabase/functions/zapp-mensagens",
+    "pasta": "src/components/shop-admin",
     "mudancas": 27
    },
    {
@@ -239,10 +239,6 @@
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 13
    },
    {
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "src/pages/Achievements.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 12
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2642,
-  "arquivos_codigo": 2018,
-  "linhas_codigo": 342716,
+  "arquivos_total": 2643,
+  "arquivos_codigo": 2019,
+  "linhas_codigo": 342768,
   "rotas": 96,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 257,
   "migrations": 415,
   "cron_jobs": 48,
-  "testes": 797,
+  "testes": 798,
   "workflows": 8,
   "scripts": 72,
   "docs_md": 96
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 766,
-   "linhas": 87080
+   "arquivos": 767,
+   "linhas": 87132
   },
   "src/types": {
    "arquivos": 2,

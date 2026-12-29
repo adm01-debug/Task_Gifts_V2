@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 797,
+ "total": 798,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 784
+  "unit": 785
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 769
+   "arquivos": 770
   },
   {
    "padrao": "outro",
@@ -6180,6 +6180,13 @@
     "src/lib/copy.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "src/test/textosExclusaoTrilha183.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/test/textosInicio135.test.ts",

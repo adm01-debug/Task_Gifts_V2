@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "90d0611f8f98a44e3598e585fe40fd9292b422f0",
+  "sha": "3c9cd05b44ae25979bb566091bb65f5136eb6f1a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 18:16 UTC",
-  "files_total": 2658,
-  "code_files": 2494,
-  "code_lines": 409975
+  "generated_at": "2026-12-29 20:10 UTC",
+  "files_total": 2659,
+  "code_files": 2495,
+  "code_lines": 410027
  },
  "version": "1.3.2",
- "facts_hash": "551954282f72b14c",
+ "facts_hash": "236f3f1821e425e8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1044,
+   ".ts": 1045,
    ".tsx": 944,
    ".sql": 470,
    ".mjs": 28,
@@ -64203,8 +64203,8 @@
   },
   {
    "module": "src/test",
-   "files": 766,
-   "lines": 87080,
+   "files": 767,
+   "lines": 87132,
    "tables": [
     "enps_responses",
     "kudos",
@@ -125847,6 +125847,22 @@
    {
     "file": "src/test/textosDeTelaEtapas85e93.test.tsx",
     "name": "nenhuma tela chama missão de Quest"
+   },
+   {
+    "file": "src/test/textosExclusaoTrilha183.test.ts",
+    "name": "textos de exclusão (E183)"
+   },
+   {
+    "file": "src/test/textosExclusaoTrilha183.test.ts",
+    "name": "nenhuma tela afirma que a exclusão não pode ser desfeita"
+   },
+   {
+    "file": "src/test/textosExclusaoTrilha183.test.ts",
+    "name": "as telas de dados apontam para a restauração"
+   },
+   {
+    "file": "src/test/textosExclusaoTrilha183.test.ts",
+    "name": "passkey, que é credencial, não promete restauração"
    },
    {
     "file": "src/test/textosInicio135.test.ts",
@@ -212351,6 +212367,17 @@
     "nenhuma tela chama missão de Quest"
    ]
   },
+  "src/test/textosExclusaoTrilha183.test.ts": {
+   "path": "src/test/textosExclusaoTrilha183.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "textos de exclusão (E183)",
+    "nenhuma tela afirma que a exclusão não pode ser desfeita",
+    "as telas de dados apontam para a restauração",
+    "passkey, que é credencial, não promete restauração"
+   ]
+  },
   "src/test/textosInicio135.test.ts": {
    "path": "src/test/textosInicio135.test.ts",
    "lines": 39,
@@ -222464,10 +222491,26 @@
   }
  },
  "git": {
-  "sha": "90d0611f8f98a44e3598e585fe40fd9292b422f0",
+  "sha": "3c9cd05b44ae25979bb566091bb65f5136eb6f1a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3c9cd05",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(exclusao): telas apontam para Registros excluidos em vez de prometer irreversibilidade (#1243)",
+    "files": [
+     "src/components/ProfileKudosSection.tsx",
+     "src/components/admin/IpWhitelistManager.tsx",
+     "src/components/admin/departments/DepartmentDialogs.tsx",
+     "src/components/security/PasskeysPanel.tsx",
+     "src/components/security/RateLimitRulesPanel.tsx",
+     "src/components/shop-admin/RewardsManager.tsx",
+     "src/pages/QuizAdmin.tsx",
+     "src/test/textosExclusaoTrilha183.test.ts"
+    ]
+   },
    {
     "sha": "90d0611",
     "date": "2026-12-29",
@@ -222768,13 +222811,6 @@
     "files": [
      "docs/auditoria-design/PLANO-150.md"
     ]
-   },
-   {
-    "sha": "eb60502",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(estados): retorno com proximo passo nas telas restantes (#1201)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -222811,6 +222847,38 @@
     2
    ],
    [
+    "src/components/ProfileKudosSection.tsx",
+    1
+   ],
+   [
+    "src/components/admin/IpWhitelistManager.tsx",
+    1
+   ],
+   [
+    "src/components/admin/departments/DepartmentDialogs.tsx",
+    1
+   ],
+   [
+    "src/components/security/PasskeysPanel.tsx",
+    1
+   ],
+   [
+    "src/components/security/RateLimitRulesPanel.tsx",
+    1
+   ],
+   [
+    "src/components/shop-admin/RewardsManager.tsx",
+    1
+   ],
+   [
+    "src/pages/QuizAdmin.tsx",
+    1
+   ],
+   [
+    "src/test/textosExclusaoTrilha183.test.ts",
+    1
+   ],
+   [
     "src/test/nomesDeTabelaNasMigrations.test.ts",
     1
    ],
@@ -222824,38 +222892,6 @@
    ],
    [
     "src/services/notificationTemplatesService.ts",
-    1
-   ],
-   [
-    "src/test/modelosNotificacaoLigados.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261229150000_modelos_de_notificacao_ligados_ao_evento.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261229160000_corrige_tipo_dos_avisos_de_pesquisa.sql",
-    1
-   ],
-   [
-    "src/test/sementeMissoesDepartamento.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261229140000_semente_das_missoes_de_departamento.sql",
-    1
-   ],
-   [
-    "src/test/ponteNotificacaoPush.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261229120000_ponte_notificacao_push.sql",
-    1
-   ],
-   [
-    "docs/pendencias/01-mcp-json-com-segredo.md",
     1
    ]
   ]
