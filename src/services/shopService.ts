@@ -13,6 +13,7 @@ function traduzErroDeCompra(mensagem: string): string {
     "recompensa nao encontrada": "Recompensa não encontrada.",
     "quantidade invalida": "Quantidade inválida.",
     "promocao esgotada": "A promoção terminou. O desconto não está mais disponível.",
+    "preco mudou": "O preço mudou desde que você abriu o resgate. Confira o novo valor e confirme de novo.",
     "nao autenticado": "Sessão expirada. Entre novamente para continuar.",
   };
   for (const [chave, texto] of Object.entries(mapa)) {
@@ -24,6 +25,28 @@ function traduzErroDeCompra(mensagem: string): string {
   return /function .* does not exist|failed to fetch|network/i.test(mensagem)
     ? "Não foi possível concluir o resgate."
     : mensagem;
+}
+
+type ArgsDoResgate = { p_reward_id: string; p_quantity: number; p_request_id: string | null };
+
+/** RPC que ainda não está nos tipos gerados do banco. */
+type RpcSemTipo = (
+  nome: string,
+  args: Record<string, unknown>,
+) => PromiseLike<{ data: unknown; error: { code?: string; message: string } | null }>;
+
+/**
+ * Com o total que a tela mostrou, o banco recusa a compra que cobraria mais
+ * (promoção venceu com o diálogo aberto). O valor só serve para recusar: preço
+ * nunca vem do cliente. Sem a migration 20261301200200, cai na compra de sempre.
+ */
+async function chamarResgate(args: ArgsDoResgate, totalExibido?: number) {
+  if (totalExibido !== undefined) {
+    const rpc = supabase.rpc.bind(supabase) as unknown as RpcSemTipo;
+    const resposta = await rpc("purchase_shop_reward_com_teto", { ...args, p_total_maximo: totalExibido });
+    if (resposta.error?.code !== "PGRST202" && resposta.error?.code !== "42883") return resposta;
+  }
+  return supabase.rpc("purchase_shop_reward", args);
 }
 
 /** Auditoria e notificação da compra. */
@@ -211,19 +234,19 @@ export const shopService = {
     userId: string,
     rewardId: string,
     quantity: number = 1,
-    requestId?: string
+    requestId?: string,
+    totalExibido?: number
   ): Promise<PurchaseResult> {
     // Uma transacao no banco decide preco, promocao, estoque, debito e
     // registro da compra (supabase/migrations/20261232000000). O cliente manda
-    // so a recompensa e a quantidade: preco nunca vem daqui.
+    // a recompensa e a quantidade: preco nunca vem daqui.
     // request_id e a chave de idempotencia: repetir a mesma operacao devolve a
     // compra original em vez de cobrar duas vezes.
      
-    const { data: viaRpc, error: erroRpc } = await supabase.rpc("purchase_shop_reward", {
-      p_reward_id: rewardId,
-      p_quantity: quantity,
-      p_request_id: requestId ?? null,
-    });
+    const { data: viaRpc, error: erroRpc } = await chamarResgate(
+      { p_reward_id: rewardId, p_quantity: quantity, p_request_id: requestId ?? null },
+      totalExibido,
+    );
 
     if (!erroRpc) {
       const resultado = (Array.isArray(viaRpc) ? viaRpc[0] : viaRpc) as
@@ -476,7 +499,9 @@ export const shopService = {
     discountPercent: number | null,
     discountCoins: number | null
   ): number {
-    if (discountCoins) {
+    // Mesma precedência do banco (IS NOT NULL): com 0 em moedas o percentual não
+    // vale, e mostrar o desconto faria o resgate ser sempre recusado.
+    if (discountCoins != null) {
       return Math.max(0, originalPrice - discountCoins);
     }
     if (discountPercent) {
