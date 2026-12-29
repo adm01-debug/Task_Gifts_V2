@@ -13001,6 +13001,103 @@ export type Database = {
         }[]
       }
       get_webhook_executive_metrics_7d: { Args: never; Returns: Json }
+      abrir_atraso_do_gestor: {
+        Args: {
+          p_sistema: string
+          p_tipo: string
+          p_tarefa_dono_id: string
+          p_user_id: string
+          p_titulo: string
+          p_horas_uteis: number
+          p_dano?: number
+          p_origem?: string
+        }
+        Returns: Json
+      }
+      atrasos_a_classificar: {
+        Args: { p_limite?: number }
+        Returns: {
+          id: string
+          sistema: string
+          tipo: string
+          titulo: string
+          user_id: string
+          peso: number
+          valor_pontos: number
+          atraso_horas_uteis: number
+          fator_tempo: number
+          dano: number
+          grau_decidido: string
+          classificar_ate: string
+          perda_simulada: number
+        }[]
+      }
+      bonus_da_entrega: {
+        Args: {
+          p_peso: number
+          p_usou_ate_metade_do_prazo?: boolean
+          p_aceita_antecipacao?: boolean
+          p_sequencia?: number
+          p_tarefa_critica_salva?: boolean
+        }
+        Returns: Json
+      }
+      cadastrar_peso_tarefa: {
+        Args: {
+          p_sistema: string
+          p_tipo: string
+          p_rotulo: string
+          p_nota_data?: number
+          p_nota_dinheiro?: number
+          p_nota_cliente?: number
+          p_nota_cascata?: number
+          p_nota_irreversivel?: number
+          p_conta_na_mae?: boolean
+          p_ajuste_resposta_rapida?: boolean
+          p_aceita_bonus_antecipacao?: boolean
+          p_pontua_por?: string
+          p_prazo_minutos?: number | null
+        }
+        Returns: Json
+      }
+      classificar_atraso_da_tarefa: {
+        Args: { p_atraso_id: string; p_grau: string; p_motivo?: string | null }
+        Returns: Json
+      }
+      listar_pesos_tarefa: {
+        Args: { p_sistema?: string | null }
+        Returns: {
+          id: string
+          sistema: string
+          tipo: string
+          rotulo: string
+          nota_data: number
+          nota_dinheiro: number
+          nota_cliente: number
+          nota_cascata: number
+          nota_irreversivel: number
+          conta_na_mae: boolean
+          ajuste_resposta_rapida: boolean
+          pontua_por: string
+          prazo_minutos: number | null
+          peso: number
+          valor_pontos: number
+          vigente_de: string
+        }[]
+      }
+      meu_extrato_de_pontos: { Args: { p_dias?: number }; Returns: Json }
+      simular_atraso_da_tarefa: {
+        Args: {
+          p_sistema: string
+          p_tipo: string
+          p_horas_uteis: number
+          p_dano?: number
+          p_grau?: string
+          p_circunstancia?: number
+          p_ganho_no_mes?: number
+        }
+        Returns: Json
+      }
       grade_quiz_answer: {
         Args: { p_option_id: string; p_question_id: string; p_time_spent_ms?: number | null }
         Returns: Json
