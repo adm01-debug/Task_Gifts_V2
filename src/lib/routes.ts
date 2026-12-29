@@ -8,6 +8,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   ArchiveRestore,
+  Database,
   Award,
   BarChart3,
   Bell,
@@ -180,6 +181,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
   "/quest-builder": { label: "Criar missão", parent: "/manager", nivel: "section", icon: Zap, group: "admin", minRole: "manager" },
   "/admin/registros-excluidos": { label: "Registros excluídos", parent: "/admin", nivel: "section", icon: ArchiveRestore, group: "admin", minRole: "admin" },
   "/admin/pesos-de-tarefa": { label: "Peso das tarefas", parent: "/admin", nivel: "section", icon: Scale, group: "admin", minRole: "manager", keywords: ["peso", "pontuacao", "atraso", "natureza", "dano"] },
+  "/admin/liberacoes-de-banco": { label: "Liberações de banco", parent: "/admin", nivel: "section", icon: Database, group: "admin", minRole: "admin" },
   "/audit": { label: "Logs de auditoria", parent: "/admin", nivel: "section", icon: FileText, group: "admin", minRole: "admin" , trail: "Segurança: auditoria" },
   "/security": { label: "Segurança", parent: "/", nivel: "tab", icon: Shield, group: "admin", minRole: "admin" },
   "/security-dashboard": { label: "Segurança", parent: "/security", nivel: "detail", icon: Shield, group: "admin", minRole: "admin" },

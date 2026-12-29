@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Users, Building2, HelpCircle, ShoppingBag, BookOpen, Settings, Shield, LayoutDashboard, Award, ChevronRight, Search, Activity, BarChart3, Lock, KeyRound, Gavel, ListOrdered, CalendarDays, FileWarning, ClipboardList, ArchiveRestore } from "lucide-react";
+import { Users, Building2, HelpCircle, ShoppingBag, BookOpen, Settings, Shield, LayoutDashboard, Award, ChevronRight, Search, Activity, BarChart3, Lock, KeyRound, Gavel, ListOrdered, CalendarDays, FileWarning, ClipboardList, ArchiveRestore, Database } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -199,6 +199,7 @@ function AdminPanelContent() {
     { icon: Award, title: "Dashboard executivo", description: "Métricas e kPIs c-Level", href: "/executivo", color: "#ec4899" },
     { icon: Shield, title: "Logs de auditoria", description: "Histórico de ações do sistema", href: "/audit", color: "#64748b" },
     { icon: ArchiveRestore, title: "Registros excluídos", description: "O que foi apagado, por quem, e voltar atrás", href: "/admin/registros-excluidos", color: "#64748b" },
+    { icon: Database, title: "Liberações de banco", description: "Quem liberou cada mudança de estrutura em produção", href: "/admin/liberacoes-de-banco", color: "#64748b" },
     { icon: Activity, title: "Monitoramento de integrações", description: "Métricas de entrega, latência P95/P99 (24h)", href: "/admin/webhooks", color: "#0ea5e9" },
     { icon: BarChart3, title: "Telemetria", description: "Queries lentas e métricas de performance", href: "/admin/telemetria", color: "#14b8a6" },
     { icon: BarChart3, title: "Saúde da navegação", description: "Onde as pessoas se perdem entre as telas", href: "/admin/saude-navegacao", color: "#0ea5e9" },
