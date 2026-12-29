@@ -23,6 +23,7 @@ import { PushNotificationGlobalToggle } from "@/components/PushNotificationGloba
 import { NotificationQuietHoursCard } from "@/components/NotificationQuietHoursCard";
 import { MyDemographicValuesCard } from "@/components/profile/MyDemographicValuesCard";
 import { MyCelebrationDatesCard } from "@/components/profile/MyCelebrationDatesCard";
+import { MyTitlesCard } from "@/components/profile/MyTitlesCard";
 import { PushNotificationHistory } from "@/components/PushNotificationHistory";
 import { PushSyncHistory } from "@/components/push/PushSyncHistory";
 import { PushDeviceList } from "@/components/push/PushDeviceList";
@@ -297,6 +298,7 @@ const Profile = () => {
         {user?.id && profile && <SectionErrorBoundary sectionName="Coleção de Avatar"><ProfileAvatarSection userId={user.id} userLevel={profile.level} userStreak={profile.streak} userCoins={profile.coins} displayName={profile.display_name || "Jogador"} /></SectionErrorBoundary>}
         <SectionErrorBoundary sectionName="Metas de Campanha"><MyCampaignBadgeCard /></SectionErrorBoundary>
         <SectionErrorBoundary sectionName="Conquistas"><ProfileAchievements /></SectionErrorBoundary>
+        <SectionErrorBoundary sectionName="Meus títulos"><MyTitlesCard /></SectionErrorBoundary>
         <SectionErrorBoundary sectionName="Competências"><CompetencyRadar /></SectionErrorBoundary>
         <SectionErrorBoundary sectionName="Certificações"><CertificationsPanel /></SectionErrorBoundary>
         <SectionErrorBoundary sectionName="Kudos"><ProfileKudosSection userId={user?.id as string} /></SectionErrorBoundary>
