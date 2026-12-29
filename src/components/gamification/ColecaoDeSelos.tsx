@@ -67,7 +67,11 @@ export function ColecaoDeSelos() {
                 <li key={selo.id} className="flex items-start gap-3 rounded-xl border border-border bg-muted/40 p-4">
                   <span
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xl"
-                    style={{ backgroundColor: `${selo.color ?? "#fbbf24"}1a` }}
+                    style={
+                      selo.color
+                        ? { backgroundColor: `color-mix(in srgb, ${selo.color} 10%, transparent)` }
+                        : undefined
+                    }
                     aria-hidden
                   >
                     {selo.icon ?? "🏆"}
@@ -102,7 +106,11 @@ export function ColecaoDeSelos() {
                   >
                     <span
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xl"
-                      style={{ backgroundColor: `${titulo.color ?? "#fbbf24"}1a` }}
+                      style={
+                      titulo.color
+                        ? { backgroundColor: `color-mix(in srgb, ${titulo.color} 10%, transparent)` }
+                        : undefined
+                    }
                       aria-hidden
                     >
                       {tem ? (titulo.icon ?? "👑") : <Lock className="h-4 w-4 text-muted-foreground" />}

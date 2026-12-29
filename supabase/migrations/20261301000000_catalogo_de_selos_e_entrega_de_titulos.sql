@@ -17,13 +17,17 @@
 -- 1. Catalogo inicial
 -- ---------------------------------------------------------------------------
 
-insert into public.gamification_themes (name, description, icon, color_primary, color_secondary, created_by)
-select 'Geral', 'Identidade padrao dos selos e titulos da empresa.', '🎮', '#6366f1', '#8b5cf6', p.id
-  from public.profiles p
- where public.has_role(p.id, 'admin')
-   and not exists (select 1 from public.gamification_themes where name = 'Geral')
- order by p.created_at
- limit 1;
+insert into public.gamification_themes (id, name, description, icon, color_primary, color_secondary, created_by)
+select '00000000-0000-4000-8000-0000000000f1'::uuid,
+       'Geral',
+       'Identidade padrao dos selos e titulos da empresa.',
+       '🎮', '#6366f1', '#8b5cf6',
+       coalesce(
+         (select p.id from public.profiles p
+           where public.has_role(p.id, 'admin')
+           order by p.created_at limit 1),
+         '00000000-0000-4000-8000-000000000001'::uuid)
+ where not exists (select 1 from public.gamification_themes where name = 'Geral');
 
 insert into public.custom_badges (theme_id, name, description, icon, color, rarity, category, xp_reward, coin_reward, order_index)
 select t.id, v.name, v.description, v.icon, v.color, v.rarity, v.category, v.xp, v.coins, v.ordem
@@ -39,16 +43,16 @@ select t.id, v.name, v.description, v.icon, v.color, v.rarity, v.category, v.xp,
  ) as v(name, description, icon, color, rarity, category, xp, coins, ordem)
  where not exists (select 1 from public.custom_badges where custom_badges.name = v.name);
 
-insert into public.custom_titles (theme_id, name, prefix, description, icon, color, unlock_type, is_limited, order_index)
-select t.id, v.name, v.prefix, v.description, v.icon, v.color, v.unlock_type, false, v.ordem
+insert into public.custom_titles (theme_id, name, prefix, description, icon, color, unlock_type, unlock_requirement, is_limited, order_index)
+select t.id, v.name, v.prefix, v.description, v.icon, v.color, v.unlock_type, v.requisito::jsonb, false, v.ordem
   from (select id from public.gamification_themes where name = 'Geral' order by created_at limit 1) t
  cross join (values
-   ('Explorador',       null,        'Chegou ao nivel 5.',                          '🧭', '#38bdf8', 'level',       10),
-   ('Veterano',         null,        'Chegou ao nivel 10.',                         '⚔️', '#6366f1', 'level',       20),
-   ('Colecionador',     null,        'Desbloqueou 10 conquistas.',                  '🎖️', '#a78bfa', 'achievement', 30),
-   ('Lenda do time',    null,        'Desbloqueou 25 conquistas.',                  '👑', '#fbbf24', 'achievement', 40),
-   ('Cliente da casa',  null,        'Fez a primeira compra na loja de recompensas.', '🛒', '#34d399', 'purchase',  50)
- ) as v(name, prefix, description, icon, color, unlock_type, ordem)
+   ('Explorador',       null,        'Chegou ao nivel 5.',                          '🧭', '#38bdf8', 'level',       '{"level":5}', 10),
+   ('Veterano',         null,        'Chegou ao nivel 10.',                         '⚔️', '#6366f1', 'level',       '{"level":10}', 20),
+   ('Colecionador',     null,        'Desbloqueou 10 conquistas.',                  '🎖️', '#a78bfa', 'achievement', '{"count":10}', 30),
+   ('Lenda do time',    null,        'Desbloqueou 25 conquistas.',                  '👑', '#fbbf24', 'achievement', '{"count":25}', 40),
+   ('Cliente da casa',  null,        'Fez a primeira compra na loja de recompensas.', '🛒', '#34d399', 'purchase',    '{}', 50)
+ ) as v(name, prefix, description, icon, color, unlock_type, requisito, ordem)
  where not exists (select 1 from public.custom_titles where custom_titles.name = v.name);
 
 -- ---------------------------------------------------------------------------
@@ -88,9 +92,11 @@ begin
        and ct.unlock_type in ('level', 'achievement', 'purchase')
        and (
              (ct.unlock_type = 'level'
-               and v_nivel >= coalesce((ct.unlock_requirement ->> 'level')::int, 0))
+               and (ct.unlock_requirement ->> 'level') is not null
+               and v_nivel >= (ct.unlock_requirement ->> 'level')::int)
           or (ct.unlock_type = 'achievement'
-               and v_conquistas >= coalesce((ct.unlock_requirement ->> 'count')::int, 0))
+               and (ct.unlock_requirement ->> 'count') is not null
+               and v_conquistas >= (ct.unlock_requirement ->> 'count')::int)
           or ct.unlock_type = 'purchase'
            )
        -- Titulo limitado respeita o teto de donos.
