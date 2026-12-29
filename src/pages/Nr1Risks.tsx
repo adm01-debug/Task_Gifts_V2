@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Download, FileText, ShieldAlert } from "lucide-react";
+import { FileText, ShieldAlert } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -19,7 +19,7 @@ import { useGenerateNr1ActionPlan, useNr1RiskMatrix, useNr1Summary } from "@/hoo
 import { Nr1RiskMatrix } from "@/components/engagement/nr1/Nr1RiskMatrix";
 import { AnonymityGuardNotice } from "@/components/engagement/diagnostics/AnonymityGuardNotice";
 import { ErrorState } from "@/components/ui/error-state";
-import { exportNr1Csv, exportNr1Pdf } from "@/lib/nr1Export";
+import { exportNr1Pdf } from "@/lib/nr1Export";
 import { logger } from "@/services/loggingService";
 import { toast } from "sonner";
 import { formatNumber } from "@/lib/format";
@@ -67,16 +67,6 @@ export default function Nr1Risks() {
     departmentId === ALL_DEPARTMENTS
       ? "Toda a empresa"
       : ((departments ?? []).find((d) => d.id === departmentId)?.name ?? "Departamento");
-
-  const handleExportCsv = () => {
-    try {
-      exportNr1Csv(rows, { scope: scopeLabel, days: filters.days });
-    } catch (err: unknown) {
-      const message = err instanceof Error ? getErrorMessage(err) : "Erro desconhecido";
-      logger.error("Falha ao exportar inventário NR-1 em CSV", message);
-      toast.error("Não foi possível exportar o CSV", { description: message });
-    }
-  };
 
   const handleExportPdf = async () => {
     try {
@@ -157,15 +147,6 @@ export default function Nr1Risks() {
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="text-lg font-semibold">Inventário de riscos psicossociais</h2>
               <div className="flex gap-2">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="min-h-11 sm:min-h-9"
-                  onClick={handleExportCsv}
-                >
-                  <Download className="mr-2 h-4 w-4" aria-hidden />
-                  CSV
-                </Button>
                 <Button
                   size="sm"
                   variant="outline"

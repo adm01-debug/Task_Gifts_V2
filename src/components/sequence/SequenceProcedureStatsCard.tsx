@@ -4,7 +4,6 @@ import {
   BarChart3,
   Clock,
   Coins,
-  Download,
   FileText,
   Target,
   Trophy,
@@ -30,7 +29,6 @@ import {
   exportSequenceStatsPdf,
   sequenceStatsFileName,
 } from "@/lib/sequenceProcedureStatsExport";
-import { downloadCSV } from "@/lib/csvExport";
 import { StatCard } from "@/components/ui/stat-card";
 import { logger } from "@/services/loggingService";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -85,20 +83,6 @@ export function SequenceProcedureStatsCard({
     days: Number(days),
   };
 
-  const handleCsv = () => {
-    if (!data) return;
-    try {
-      downloadCSV(
-        sequenceStatsFileName(exportMeta, "csv"),
-        buildSequenceStatsCsv(data, exportMeta),
-      );
-      toast.success("CSV gerado com sucesso");
-    } catch (err: unknown) {
-      logger.error("Falha ao exportar CSV do SOP", "SequenceProcedureStatsCard", err);
-      toast.error("Não foi possível gerar o CSV");
-    }
-  };
-
   const handlePdf = async () => {
     if (!data) return;
     setExportingPdf(true);
@@ -133,15 +117,6 @@ export function SequenceProcedureStatsCard({
               ))}
             </SelectContent>
           </Select>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={handleCsv}
-            disabled={!data || data.summary.attempts === 0}
-          >
-            <Download className="mr-1.5 h-4 w-4" aria-hidden />
-            CSV
-          </Button>
           <Button
             size="sm"
             variant="outline"

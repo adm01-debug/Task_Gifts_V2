@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { Download, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,6 @@ import {
 } from "@/components/ui/select";
 import { useDepartments } from "@/hooks/useDepartments";
 import { formatDuration, type BossHistoryInput } from "@/lib/bossHistory";
-import { downloadCSV } from "@/lib/csvExport";
 import {
   GOAL_STATUS_LABEL,
   buildBossReport,
@@ -75,16 +74,6 @@ export function BossConsolidatedReportCard({
     [battles, department, window, target, nameById],
   );
 
-  const handleCsv = useCallback(() => {
-    try {
-      const csv = buildBossReportCsv(report, nameById);
-      downloadCSV(bossReportFileName(report.meta, "csv"), csv.replace(/^\uFEFF/, ""));
-      toast.success("Relatório CSV exportado");
-    } catch {
-      toast.error("Não foi possível exportar o CSV");
-    }
-  }, [report, nameById]);
-
   const handlePdf = useCallback(async () => {
     setExportingPdf(true);
     try {
@@ -145,10 +134,6 @@ export function BossConsolidatedReportCard({
               ))}
             </SelectContent>
           </Select>
-          <Button size="sm" variant="outline" onClick={handleCsv} disabled={history.concluded === 0}>
-            <Download className="mr-2 h-4 w-4" />
-            CSV
-          </Button>
           <Button size="sm" onClick={handlePdf} disabled={history.concluded === 0 || exportingPdf}>
             {exportingPdf ? (
               <Spinner className="h-4 w-4" />
