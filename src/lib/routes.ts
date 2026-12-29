@@ -7,6 +7,7 @@
  */
 import type { LucideIcon } from "lucide-react";
 import {
+  ArchiveRestore,
   Award,
   BarChart3,
   Bell,
@@ -174,6 +175,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
   "/admin/webhooks/:id": { label: "Assinatura", parent: "/admin/webhooks", nivel: "detail", icon: Zap, group: "admin", placeholder: "Detalhes da assinatura", minRole: "admin" , trail: "Integrações: assinatura" },
   "/manager": { label: "Painel gestor", parent: "/", nivel: "tab", icon: Building2, group: "admin", minRole: "manager" },
   "/quest-builder": { label: "Criar missão", parent: "/manager", nivel: "section", icon: Zap, group: "admin", minRole: "manager" },
+  "/admin/registros-excluidos": { label: "Registros excluídos", parent: "/admin", nivel: "section", icon: ArchiveRestore, group: "admin", minRole: "admin" },
   "/audit": { label: "Logs de auditoria", parent: "/admin", nivel: "section", icon: FileText, group: "admin", minRole: "admin" , trail: "Segurança: auditoria" },
   "/security": { label: "Segurança", parent: "/", nivel: "tab", icon: Shield, group: "admin", minRole: "admin" },
   "/security-dashboard": { label: "Segurança", parent: "/security", nivel: "detail", icon: Shield, group: "admin", minRole: "admin" },

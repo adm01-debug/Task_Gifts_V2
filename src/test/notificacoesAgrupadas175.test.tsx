@@ -118,13 +118,12 @@ describe("painel e lista de notificações (etapa 175)", () => {
     expect(within(lista2).getByText("Você recebeu um kudos")).toBeInTheDocument();
   });
 
-  it("limpar tudo pede confirmação e não apaga no primeiro clique", async () => {
+  it("limpar tudo sai das telas: exclusão é uma por vez, com trilha no admin", async () => {
     lista = [aviso("n1")];
     const user = userEvent.setup();
     render(<NotificationCenter />);
     await user.click(screen.getByRole("button", { name: /Notificações/ }));
-    await user.click(await screen.findByRole("button", { name: /Limpar todas/ }));
-    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
-    expect(screen.getByText(/Não dá para desfazer/)).toBeInTheDocument();
+    expect(await screen.findByText(/Você recebeu um kudos/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Limpar todas/ })).not.toBeInTheDocument();
   });
 });
