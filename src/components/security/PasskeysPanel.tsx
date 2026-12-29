@@ -357,7 +357,7 @@ export function PasskeysPanel() {
           <AlertDialogHeader>
             <AlertDialogTitle>Remover Passkey?</AlertDialogTitle>
             <AlertDialogDescription>
-              Você não poderá mais usar esta passkey para fazer login. Esta ação não pode ser desfeita.
+              Você não poderá mais usar esta passkey para fazer login. Ela fica registrada na trilha de exclusões, mas não volta: será preciso cadastrar outra.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

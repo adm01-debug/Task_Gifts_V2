@@ -264,6 +264,14 @@ describe("trailsService", () => {
     expect(issueCertification).not.toHaveBeenCalled();
   });
 
+  it("certificado já emitido pelo banco não é emitido de novo pelo cliente", async () => {
+    db.rpcOk("sync_trail_progress", { success: true, just_completed: true, enrollment: { id: "e1", completed_at: null } });
+    db.set("certifications", ok({ id: "c1" }));
+    db.set("user_certifications", ok({ id: "uc1" }));
+    await trailsService.updateEnrollmentProgress("u1", "t1", 100);
+    expect(issueCertification).not.toHaveBeenCalled();
+  });
+
   it("falha ao checar conquistas não derruba a conclusão", async () => {
     db.rpcOk("sync_trail_progress", {
       success: true,

@@ -186,10 +186,10 @@ function PlanCard({
 
               {actions.length === 0 ? (
                 <EmptyState
-                  compact className="min-h-0 py-3"
+                  compact
                   icon={Target}
-                  title="Nenhuma ação definida ainda"
-                  description="As ações são combinadas com quem lidera o seu time."
+                  title="Nenhuma a??o definida ainda"
+                  description="As a??es s?o combinadas com quem lidera o seu time."
                 />
               ) : (
                 <AnimatePresence>

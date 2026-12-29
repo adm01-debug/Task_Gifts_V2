@@ -91,3 +91,20 @@ Caminhos do front que ainda precisavam do e-mail foram migrados para
 `admin_profile_directory()` (RBAC, compras da loja, solicitacoes de reset de senha) e para
 `supabase.auth` (tela de perfil). O rotulo de ranking cai em `display_name` quando o e-mail
 nao esta acessivel.
+## Risco residual FECHADO — prova em producao (2026-12-29)
+
+Medido no banco real (`eidsaqymojyuhprobfpn`), nao inferido do codigo:
+
+| Checagem no banco | Resultado |
+| --- | --- |
+| Assinatura de `add_xp` | `p_user_id uuid, p_kind text, p_source_id text, p_bonus integer` — **sem `p_amount`** |
+| Assinatura de `add_coins` | `p_user_id uuid, p_kind text, p_source_id text` — **sem `p_amount`** |
+| Sobrou alguma sobrecarga aceitando valor livre? | consulta por `pg_get_function_identity_arguments(...) like '%amount%'` devolve **zero linhas** |
+| Colunas de `profiles` que `authenticated` pode gravar | `avatar_url`, `birth_date`, `display_name`, `hire_date`, `tour_completed` — nenhuma de economia |
+
+Conclusao: `rpc('add_xp', {p_amount: 999999})` nao existe mais; o cliente informa apenas **o que aconteceu**
+(`p_kind` + id do fato) e o banco resolve o valor pela tabela de dominio, exigindo o fato previo e gravando a
+trava de idempotencia em `economy_grants`. A pendencia fica **encerrada** do lado do banco.
+
+`spend_coins` continua recebendo `p_amount` de proposito (e o preco do item, conferido contra o catalogo
+no servidor pela migration `20261301200200`). Ver #1210.

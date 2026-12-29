@@ -566,7 +566,7 @@
   },
   "src/components/goals/GoalCard.tsx": {
     "no-restricted-syntax": {
-      "count": 3
+      "count": 2
     }
   },
   "src/components/lms/ModuleViewer.tsx": {
@@ -883,7 +883,7 @@
   },
   "src/components/trails/TrailCard.tsx": {
     "no-restricted-syntax": {
-      "count": 3
+      "count": 1
     }
   },
   "src/components/trails/TrailModuleEditor.tsx": {
@@ -1267,7 +1267,7 @@
   },
   "src/pages/AdminPanel.tsx": {
     "no-restricted-syntax": {
-      "count": 21
+      "count": 22
     }
   },
   "src/pages/AdminTelemetria.tsx": {

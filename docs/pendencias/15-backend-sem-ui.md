@@ -102,8 +102,24 @@ Sobre a divergencia antiga: o modelo `achievement_unlocked` casa com o `type` `a
 | `feedback_request` | existe formulario, sem emissao de notificacao |
 | `survey_reminder` | existe preferencia, sem emissao |
 
-Ligar isso muda o texto que o usuario recebe e exige uma tela de administracao dos modelos
-? decisao de produto, nao de codigo. Fica registrado e intacto.
+Ligar isso muda o texto que o usuario recebe e exige uma tela de administracao dos modelos.
+A tela ja existe (`NotificationTemplatesAdmin.tsx`, com `CHAVES_EMITIDAS` e `textoDoModelo`).
+
+**Verificado em 2026-12-29 e corrigido.** O diagnostico acima estava incompleto: nao bastava
+emitir as notificacoes. Nenhum gatilho ligava `public.notifications` a `push_outbox`, entao
+mesmo os dois templates que tinham emissor (`achievement_unlocked`, `level_up`) chegavam so
+como aviso dentro do app, nunca ao aparelho. A infraestrutura inteira ja existia
+(`enqueue_push`, `push-outbox-dispatcher`, `user_wants_push_notification`) e ninguem a chamava.
+
+A migration `20261229120000_ponte_notificacao_push.sql` (PR #1236) criou
+`trg_notifications_enfileira_push`: toda notificacao cujo `type` nao seja tratado pela rotina
+de origem passa a enfileirar o push. `tipo_ja_enfileira_push()` lista os sete tipos que ja
+enfileiravam (`achievement`, `achievement_unlocked`, `level_up`, `auction`,
+`engagement_survey_reminder`, `climate_survey_reminder`, `campaign_team_award`) para nao
+duplicar. Os quatro templates orfaos (`welcome`, `pdi_action_due`, `survey_reminder`,
+`checkin_reminder`) passam a chegar no aparelho assim que a rotina que grava a notificacao
+existir. Verificado em Postgres descartavel com 9 cenarios e guardado por
+`src/test/ponteNotificacaoPush.test.ts`.
 
 ### Por que Bitrix24 nao e integracao perdida
 
@@ -114,6 +130,44 @@ de integracao e as unicas mencoes a "bitrix" em `src/` sao exemplos em `runbooks
 Nenhuma credencial foi gravada (0 linhas).
 
 **Removidas em 2026-12-21 (RB-190).** A migration `20261300700000` apagou as tres tabelas (0 linhas), as colunas `bitrix_task_id`/`bitrix_metadata` de `task_scores` e o trecho de `cleanup_old_security_logs` que limpava `bitrix24_webhook_logs`. No codigo sairam `createBitrixTaskScore`/`getBitrixTaskScore` (`positionsService.ts`), os 5 tipos `Bitrix*` (`charts.ts`) e as 3 tabelas de `integrations/supabase/types.ts`. Nenhum dado foi perdido: 0 linhas. A tarefa externa pontuada agora e do kit `promo-tarefas` (`external_tasks`).
+
+## Veredito das tabelas sem tela (2026-12-29)
+
+A lista acima cruzou 243 tabelas de `public` com as quatro camadas (servico, hook, tela,
+edge function). As treze candidatas a orfa tinham **0 linhas** em producao. Cada uma foi
+reaberta em 2026-12-29 para decidir entre ligar e considerar obsoleta. O criterio: **so entra
+tela se a funcionalidade nao tiver equivalente funcionando**. Criar uma segunda versao do
+mesmo recurso seria regressao, nao implementacao.
+
+### Ja ligadas (o cruzamento anterior nao viu o importador)
+
+| tabela | onde e usada |
+| --- | --- |
+| `department_rankings` | 3 referencias em `src/` |
+| `custom_badges` | 3 referencias em `src/` |
+| `user_titles` | 3 referencias em `src/` |
+| `opinion_tags` | 4 referencias em `src/` |
+
+### Modelo abandonado: o equivalente ja funciona
+
+| tabela | por que nao vira tela |
+| --- | --- |
+| `feedback_questions`, `feedback_evaluations`, `feedback_results` | Nasceram na migration `20251225225354` como um modelo de feedback 360 por tabela. O feedback em producao usa `feedback_cycles.questions` (JSONB) + `feedback_requests` + `feedback_responses`: `feedbackService.ts` (494 linhas), `useFeedback360.ts` e a pagina `/feedback` (`Feedback.tsx`, rota em `App.tsx`). As tres tem **0 linhas** contra 1 ciclo e 8 pedidos no modelo vivo. Ligar criaria dois sistemas de feedback concorrentes. |
+| `user_permission_groups`, `permission_groups` | O RBAC em producao e `user_roles` + `has_role()`, com `PermissionsAdmin.tsx` e `UserRolesTab.tsx`. `permission_groups` tem **0 linhas**. |
+| `entity_versions` | O historico de alteracao em producao e `audit_logs`, lido por `AdminChangeHistory.tsx` e `AuditLogs.tsx`. |
+| `geo_blocking_rules` | Bloqueio por IP ja e feito por `verify-ip` (edge function) e `IpAccessGuard.tsx`; a tabela tem 0 linhas e nenhuma policy de leitura escrita. |
+
+### Funcoes de diagnostico
+
+`db_health_check()`, `detect_long_running_queries(int)` e `search_all(text, int)` confirmadas
+sem chamador e com `EXECUTE` **so** para `service_role` (medido com `has_function_privilege` em
+2026-12-29): o navegador autenticado nao consegue chama-las. `search_all` nao substitui
+`GlobalSearch.tsx`, que usa Fuse local sobre trilhas, missoes, perfis, departamentos, loja e
+menu — trocar por busca no servidor perderia categorias. `exec_sql` e ferramenta de
+administracao e continua exclusiva de `service_role`.
+
+Conclusao: nenhuma das treze tabelas orfas recebeu tela porque o recurso que prometem ja existe
+em outro lugar do sistema. Ficam registradas como modelo antigo, sem dado a migrar.
 
 ## O que ficou de fora
 
@@ -185,3 +239,27 @@ Resultado: **nenhuma das 22 esta orfa**. As 5 sem referencia no front (`burn-rat
 `webhook-health-monitor`) + `dispatch-critical-alert` sao jobs de servidor; o `webhook-dispatcher`
 e alcancado pelo `webhook-ping`. A contagem de 22 bate com `docs/estado/05-edge-functions.md:38`
 e com a lista ACTIVE do projeto.
+
+## Reverificacao de 2026-12-29 — o que sobrou de verdade
+
+Varredura das 10 tabelas da lista contra `src/`. **Quatro que estavam como "vazias" ja tem camada
+completa** — a linha "0 linhas" era dado, nao ausencia de funcionalidade:
+
+| Tabela | Camada que existe hoje | Veredito |
+| --- | --- | --- |
+| `custom_badges` | `gamificationAppearanceService.ts:109-157` (listar, editar, criar, excluir) + tela de gestao + `badgesETitulos.test.ts` | ligada |
+| `user_titles` | `gamificationAppearanceService.ts:181-219` (meus titulos, conceder, remover) + `MyTitlesCard` no perfil + mesma suite | ligada |
+| `department_rankings` | **nao precisa de tela**: a leitura correta e `get_department_rankings`, que calcula o XP real por equipe a partir de `economy_grants` (`missionsService.ts:304-316`); a tabela de snapshot nunca e lida de proposito | superada por decisao |
+| `opinion_tags` | `opinionsService.ts:190-234` + `OpinionTreatmentDialog` (etiquetar manifestacao para achar padrao) | ligada |
+
+O que **continua pendente e nao e tela, e decisao de produto**: `entity_versions`, `feedback_questions`,
+`feedback_evaluations`, `feedback_results`, `geo_blocking_rules`, `position_competencies`,
+`user_competency_assessments`, `permission_groups`, `user_permission_groups`. Cada uma delas precisa que o
+dono defina a regra antes de qualquer codigo: qual ciclo de avaliacao, quem avalia quem, por qual cargo, qual
+politica de bloqueio geografico e quais grupos de permissao existem. Construir a tela sem essa definicao
+produziria interface que ninguem usa — e o oposto de entregar funcionalidade.
+
+`position_competencies` e `user_competency_assessments` tem uma dependencia dura adicional: `competencies`
+tem **0 linhas**, ou seja, o catalogo de competencias nunca foi cadastrado. A tela de administracao
+(`CompetenciasAdmin.tsx`) ja existe e e o caminho para popular esse catalogo; com ele preenchido, as duas
+tabelas de cargo passam a ter o que exibir.

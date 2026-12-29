@@ -150,9 +150,9 @@ function BurnRate() {
           return (
             <Card key={pair}>
               <CardHeader>
-                <CardTitle className="flex items-center justify-between">
-                  <span className="capitalize">Par {pair === "fast" ? "Rápido (1h ∧ 5min)" : "Lento (6h ∧ 30min)"}</span>
-                  <div className="flex items-center gap-2">
+                <CardTitle className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="min-w-0 capitalize">Par {pair === "fast" ? "Rápido (1h ∧ 5min)" : "Lento (6h ∧ 30min)"}</span>
+                  <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="outline">≥ {threshold}x → {pair === "fast" ? "critical" : "high"}</Badge>
                     <Link to={`/admin/runbook/burn-rate-${pair}`}>
                       <Button variant="outline" size="sm" className="h-7">

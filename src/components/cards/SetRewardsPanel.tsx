@@ -46,12 +46,14 @@ export function SetRewardsPanel({
 
   if (sets.length === 0) {
     return (
-      <EmptyState
-        compact icon={Gift}
-        className={cn("rounded-xl border border-dashed border-border", className)}
-        title="Nenhuma coleção ativa no momento"
-        description="Quando uma coleção abrir, as recompensas por completar cada conjunto aparecem aqui automaticamente."
-      />
+      <div className={cn("rounded-xl border border-dashed border-border p-6", className)}>
+        <EmptyState
+          compact
+          icon={Gift}
+          title="Nenhuma coleção ativa no momento"
+          description="Quando uma coleção abrir, as recompensas por completar cada conjunto aparecem aqui automaticamente."
+        />
+      </div>
     );
   }
 

@@ -50,6 +50,9 @@ export function useGoals(departmentId?: string) {
       queryClient.invalidateQueries({ queryKey: ["goals"] });
       toast({ title: "Key Result adicionado!" });
     },
+    onError: () => {
+      toast({ title: "Erro ao adicionar Key Result", variant: "destructive" });
+    },
   });
 
   const updateKeyResultMutation = useMutation({
@@ -59,6 +62,9 @@ export function useGoals(departmentId?: string) {
       queryClient.invalidateQueries({ queryKey: ["goals"] });
       toast({ title: "Progresso atualizado!" });
     },
+    onError: () => {
+      toast({ title: "Erro ao atualizar o progresso", variant: "destructive" });
+    },
   });
 
   const deleteGoalMutation = useMutation({
@@ -66,6 +72,9 @@ export function useGoals(departmentId?: string) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["goals"] });
       toast({ title: "Meta removida" });
+    },
+    onError: () => {
+      toast({ title: "Erro ao remover a meta", variant: "destructive" });
     },
   });
 

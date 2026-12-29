@@ -339,7 +339,16 @@ export const trailsService = {
           .maybeSingle();
 
         if (linkedCert) {
-          await certificationsService.issueCertification(userId, linkedCert.id);
+          // O banco emite ao fechar a matricula (20261301100000). O cliente so
+          // emite se o certificado nao existe: banco ainda sem a migration.
+          const { data: jaEmitido } = await supabase
+            .from('user_certifications')
+            .select('id')
+            .eq('user_id', userId)
+            .eq('certification_id', linkedCert.id)
+            .maybeSingle();
+
+          if (!jaEmitido) await certificationsService.issueCertification(userId, linkedCert.id);
         }
       } catch (e) {
         logger.apiError("Failed to issue trail certification", e, "trailsService");

@@ -99,3 +99,23 @@ comparados por `sha256` e cada linha `+` do patch procurada na `main`.
 
 **Nenhuma linha de codigo de agente ficou so em PR fechada.** Fechar uma PR nao apaga o ref
 `refs/pull/<N>/head`, entao o conteudo continua recuperavel mesmo que a branch seja apagada.
+
+## Reverificacao de 2026-12-29
+
+As 8 PRs fechadas sem merge depois de 2026-12-15 foram conferidas pelo mesmo metodo (ref
+`refs/pull/<N>/head` + merge-base real + conteudo, nunca historico).
+
+| PR | O que tinha | Veredito |
+| --- | --- | --- |
+| `#1200` | 26 arquivos (migrations + testes) | **todos identicos** a `main` — comparacao arquivo por arquivo |
+| `#1181` | 25 arquivos + 6 migrations | 25 identicos a `main`; as 6 migrations byte a byte iguais as da **#1210** (a de certificado so mudou de nome, sha `0463a537903e`) — tag `arquivo/20261229/pr-1181` |
+| `#1141` | exclusao logica (draft) | `esquema-exclusao-logica.sql`, `registrosExcluidosService.ts` e o teste identicos a **#1208**; o resto e versao **mais nova** na #1208 |
+| `#1179` | 6 arquivos (tabelas, Progress, virgula) | a `main` esta **a frente** nos 6: a tabela de telemetria tem as mesmas colunas com rotulo melhor ("Tabela ou função"), o score usa `formatNumber` e o MTTR virou KPI |
+| `#1035` | 54 arquivos de sombra (E075) | nenhum arquivo criado pela PR; todos os tocados existem na `main` |
+| `#1100` | grafo do Graphify (2 arquivos) | artefato gerado de novo a cada execucao do bot; a branch `automation/graphify` continua viva e atualiza sozinha |
+| `#1017` | 11 arquivos em `_arquivo-agentes/2026-12-15/task-zappmsg/` | 2 dos 4 arquivos de codigo (`_shared/zapp-mensagens.ts` e o teste) identicos a `main`; os outros 2 (`MensagensColaboradores.tsx`, `zappMensagensService.ts`) estavam **mais simples** que a `main` — a tela evoluiu (status, grupo, RPC `zapp_colaboradores_do_departamento`, opt-out) |
+| `#1190` | bump de dependencias (Dependabot) | dependencia, nao trabalho de agente |
+
+**Nenhuma linha de codigo de agente ficou so em PR fechada.** Como fechar nao apaga `refs/pull/<N>/head`,
+todo esse conteudo continua recuperavel; as branches `claude/` correspondentes ficaram sob tags
+`arquivo/20261229/*` antes de qualquer remocao.
