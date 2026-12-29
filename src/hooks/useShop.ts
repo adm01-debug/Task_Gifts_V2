@@ -14,7 +14,7 @@ import {
 } from "@/services/shopService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
-import { getErrorMessage, showErrorToast } from "@/lib/errorMessages";
+import { showErrorToast } from "@/lib/errorMessages";
 
 export const shopKeys = {
   all: ["shop"] as const,
@@ -164,8 +164,7 @@ export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
       // Preco e estoque vem do servidor: o saldo/promocao em tela pode ter mudado.
       queryClient.invalidateQueries({ queryKey: shopKeys.all });
       queryClient.invalidateQueries({ queryKey: ["profiles"] });
-      // O texto do servidor passa pelo tradutor antes de ir para a tela.
-      const motivo = getErrorMessage(error) || "Erro ao resgatar recompensa";
+      const motivo = error.message || "Erro ao resgatar recompensa";
       // Etapa 167: o RPC so diz "coins insuficientes". Se o saldo baixou em outra
       // aba, o numero em tela esta velho; o fetch do perfil ja foi refeito acima.
       // "Estoque insuficiente" tambem tem "insuficiente": testar a frase inteira.

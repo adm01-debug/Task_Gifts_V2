@@ -7,7 +7,7 @@ e onde está; a publicação de cada uma é uma PR própria, porque todas são D
 
 | Migration | Origem | O que faz |
 |---|---|---|
-| `20261301100000_certificado_pelo_servidor.sql` | `fa1eeee58` | certificado de trilha passa a ser emitido pelo banco |
+| `20261301400000_certificado_pelo_servidor.sql` | `fa1eeee58` | certificado de trilha passa a ser emitido pelo banco |
 | `20261301100000_combo_calculado_no_servidor.sql` | `474c45deb` | multiplicador do combo do dia calculado no banco |
 | `20261301100000_missao_e_kudos_sem_forja.sql` | `a28eba489` | progresso de missão, limite e XP do elogio decididos no banco |
 | `20261301200000_dois_fatores_nas_acoes_de_admin.sql` | `26267e9fe` | exige 2FA verificado nas ações de admin |

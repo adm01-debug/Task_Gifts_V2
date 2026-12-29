@@ -1,4 +1,4 @@
--- Esquema mínimo para 20261301100000_certificado_pelo_servidor.sql.
+-- Esquema mínimo para 20261301400000_certificado_pelo_servidor.sql.
 -- Funções REAIS do catálogo vivo (branch `contexto`): has_role,
 -- generate_certificate_code, set_certificate_identity, verify_certificate,
 -- trail_enrollment_progresso_real, complete_trail_module e sync_trail_progress.
