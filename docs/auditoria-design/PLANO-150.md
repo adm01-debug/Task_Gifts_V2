@@ -12,6 +12,8 @@
 
 **Estado em 26/12/2026: as 150 etapas estão com `Status: [x]`.** As etapas fechadas nas PRs #1094 a #1118 têm o link no histórico do Git; as restantes foram conferidas em 26/12/2026 rodando a linha **Aceite** de cada uma na `main` e todas já davam o resultado escrito (por exemplo: E022, E026, E054 a E064, E073 a E076 com o comando de aceite retornando 0 linhas; E063 com `titulo` em `tailwind.config.ts` e `src/test/escalaTipografica.test.ts` presente; E060 com `color-scheme: dark` na linha 217 de `src/index.css`). Onde o aceite é medida de tela (375/1366/1920 px), a verificação é a do `tests/e2e/larguras.spec.ts` da E149. Em 27/12/2026 uma releitura mostrou que os aceites de E027, E038, E087, E092 e E133 não davam o resultado escrito: E038 e E092 foram corrigidas no código e o texto do aceite de E027, E087, E092 e E133 foi ajustado.
 
+**Reverificação de 29/12/2026.** As 150 etapas foram rodadas de novo na `main` `eb60502`: só a **E027** ainda não dava o resultado escrito (quadro de incentivos do card de meta com `uppercase` e sem quebra própria), e foi fechada pela PR #1205 — o par XP/moedas agora quebra entre os dois valores e nunca dentro do valor. Com isso as 150 etapas estão fechadas no código, e a lista de contagem deste documento (93 `text-3xl`) mede o código de 26/12; na `main` de 29/12 há 84 `text-3xl`, 22 `text-4xl` e 217 `text-2xl`.
+
 **Papéis de texto antes da E063.** As etapas da onda 1 podem ser feitas antes de os tokens existirem. Enquanto não existirem, use a classe equivalente:
 
 | Papel | Classe até lá |
