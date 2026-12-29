@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(e183): nenhuma tela exporta dado de negocio para CSV (#1248)",
    "fix(dashboard): performance por departamento usa o score do banco, sem formula inventada (#1246)",
    "feat: peso por tarefa e natureza do atraso com bonus (E456) (#1245)",
    "feat: porta de numeros indicadores-360 para o Promo 360 (#1244)",
-   "fix(exclusao): telas apontam para Registros excluidos em vez de prometer irreversibilidade (#1243)",
-   "docs(estado): fecha a auditoria de resgate com o que foi aplicado em producao (#1241)"
+   "fix(exclusao): telas apontam para Registros excluidos em vez de prometer irreversibilidade (#1243)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

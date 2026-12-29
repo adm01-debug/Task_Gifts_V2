@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1223,
- "arestas": 5985,
+ "arestas": 5978,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -227,6 +227,8 @@
   "src/lib/auctionEngine.ts",
   "src/lib/bossAlerts.ts",
   "src/lib/bossAutoHooks.ts",
+  "src/lib/bossDepartmentComparisonExport.ts",
+  "src/lib/bossHistoryExport.ts",
   "src/lib/campaignTeamSplitRevert.ts",
   "src/lib/cardPackNotifications.ts",
   "src/lib/pushOutbox.ts",

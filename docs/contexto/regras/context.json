@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "64a3109400c6866b97b3576412fc3fa4c21d44c9",
+  "sha": "aaa5e610a87e5050993e2c9e9409f5f444a98945",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 22:22 UTC",
+  "generated_at": "2026-12-29 23:31 UTC",
   "files_total": 2667,
   "code_files": 2502,
-  "code_lines": 411550
+  "code_lines": 411185
  },
  "version": "1.3.2",
- "facts_hash": "c71a62518576b6a0",
+ "facts_hash": "bfd6459573b2e956",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56680,7 +56680,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 127
+    "deps_count": 124
    },
    {
     "path": "",
@@ -57514,7 +57514,7 @@
      "registrar_meu_acesso",
      "spin_lucky_wheel"
     ],
-    "deps_count": 121
+    "deps_count": 120
    },
    {
     "path": "",
@@ -57541,7 +57541,7 @@
      "registrar_meu_acesso",
      "spin_lucky_wheel"
     ],
-    "deps_count": 117
+    "deps_count": 116
    },
    {
     "path": "",
@@ -58511,7 +58511,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 109
+    "deps_count": 108
    },
    {
     "path": "",
@@ -58746,7 +58746,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 122
+    "deps_count": 121
    },
    {
     "path": "",
@@ -63948,7 +63948,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 91297,
+   "lines": 91045,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -64564,7 +64564,7 @@
   {
    "module": "src/pages",
    "files": 94,
-   "lines": 29877,
+   "lines": 29764,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -74040,19 +74040,7 @@
    },
    {
     "file": "src/components/boss/BossConsolidatedReportCard.tsx",
-    "msg": "Não foi possível exportar o CSV"
-   },
-   {
-    "file": "src/components/boss/BossConsolidatedReportCard.tsx",
     "msg": "Não foi possível gerar o PDF"
-   },
-   {
-    "file": "src/components/boss/BossDepartmentComparisonCard.tsx",
-    "msg": "Não foi possível exportar o comparativo."
-   },
-   {
-    "file": "src/components/boss/BossHistoryCard.tsx",
-    "msg": "Não foi possível exportar o histórico."
    },
    {
     "file": "src/components/campaigns/CampaignImportDialog.tsx",
@@ -74313,10 +74301,6 @@
    {
     "file": "src/components/security/SessionsPanel.tsx",
     "msg": "Erro ao encerrar sessões"
-   },
-   {
-    "file": "src/components/sequence/SequenceProcedureStatsCard.tsx",
-    "msg": "Não foi possível gerar o CSV"
    },
    {
     "file": "src/components/sequence/SequenceProcedureStatsCard.tsx",
@@ -75080,10 +75064,6 @@
    },
    {
     "file": "src/pages/Nr1Risks.tsx",
-    "msg": "Não foi possível exportar o CSV"
-   },
-   {
-    "file": "src/pages/Nr1Risks.tsx",
     "msg": "Não foi possível exportar o PDF"
    },
    {
@@ -75245,10 +75225,6 @@
    {
     "file": "src/pages/TrailDetail.tsx",
     "msg": "Não foi possível abrir o módulo. Tente novamente."
-   },
-   {
-    "file": "src/pages/WagerQuestionAdminPage.tsx",
-    "msg": "Não há perguntas agendadas para exportar."
    },
    {
     "file": "src/pages/WagerQuestionAdminPage.tsx",
@@ -76365,10 +76341,6 @@
    {
     "file": "src/components/boss/BossExecutiveSummaryCard.tsx",
     "text": "* Visível apenas para gestores e administradores — a leitura consolidada de"
-   },
-   {
-    "file": "src/components/boss/BossHistoryCard.tsx",
-    "text": "Libera a memória apenas após o download ser iniciado pelo browser."
    },
    {
     "file": "src/components/boss/BossWinRateGoalsCard.tsx",
@@ -101541,14 +101513,6 @@
    {
     "file": "src/components/auth/TwoFactorSetup.tsx",
     "line": "setTimeout(() => setCopiedSecret(false), 2000);"
-   },
-   {
-    "file": "src/components/boss/BossDepartmentComparisonCard.tsx",
-    "line": "setTimeout(() => URL.revokeObjectURL(url), 1000);"
-   },
-   {
-    "file": "src/components/boss/BossHistoryCard.tsx",
-    "line": "setTimeout(() => URL.revokeObjectURL(url), 1000);"
    },
    {
     "file": "src/components/campaigns/CampaignCard.tsx",
@@ -174965,13 +174929,12 @@
   },
   "src/components/boss/BossConsolidatedReportCard.tsx": {
    "path": "src/components/boss/BossConsolidatedReportCard.tsx",
-   "lines": 218,
+   "lines": 203,
    "exports": [
     "interface BossConsolidatedReportCardProps",
     "function BossConsolidatedReportCard"
    ],
    "errors": [
-    "Não foi possível exportar o CSV",
     "Não foi possível gerar o PDF"
    ],
    "params": [
@@ -175005,16 +174968,10 @@
   },
   "src/components/boss/BossDepartmentComparisonCard.tsx": {
    "path": "src/components/boss/BossDepartmentComparisonCard.tsx",
-   "lines": 176,
+   "lines": 141,
    "exports": [
     "interface BossDepartmentComparisonCardProps",
     "function BossDepartmentComparisonCard"
-   ],
-   "errors": [
-    "Não foi possível exportar o comparativo."
-   ],
-   "temporal": [
-    "setTimeout(() => URL.revokeObjectURL(url), 1000);"
    ]
   },
   "src/components/boss/BossExecutiveSummaryCard.tsx": {
@@ -175042,25 +174999,16 @@
   },
   "src/components/boss/BossHistoryCard.tsx": {
    "path": "src/components/boss/BossHistoryCard.tsx",
-   "lines": 215,
+   "lines": 183,
    "exports": [
     "interface BossHistoryCardProps",
     "function BossHistoryCard"
-   ],
-   "errors": [
-    "Não foi possível exportar o histórico."
    ],
    "params": [
     {
      "name": "ALL",
      "value": "\"__all__\""
     }
-   ],
-   "rule_comments": [
-    "Libera a memória apenas após o download ser iniciado pelo browser."
-   ],
-   "temporal": [
-    "setTimeout(() => URL.revokeObjectURL(url), 1000);"
    ]
   },
   "src/components/boss/BossTrendChart.tsx": {
@@ -175334,7 +175282,7 @@
   },
   "src/components/campaigns/CampaignTeamSplitTrail.tsx": {
    "path": "src/components/campaigns/CampaignTeamSplitTrail.tsx",
-   "lines": 376,
+   "lines": 318,
    "exports": [
     "function CampaignTeamSplitTrail"
    ],
@@ -176549,7 +176497,7 @@
   },
   "src/components/luckywheel/LuckyWheelPayoutPanel.tsx": {
    "path": "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
-   "lines": 290,
+   "lines": 273,
    "exports": [
     "function LuckyWheelPayoutPanel"
    ],
@@ -176559,7 +176507,7 @@
   },
   "src/components/luckywheel/LuckyWheelPayoutTrend.tsx": {
    "path": "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
-   "lines": 292,
+   "lines": 275,
    "exports": [
     "function LuckyWheelPayoutTrend"
    ],
@@ -177615,7 +177563,7 @@
   },
   "src/components/prediction/GoalBetHistoryPanel.tsx": {
    "path": "src/components/prediction/GoalBetHistoryPanel.tsx",
-   "lines": 133,
+   "lines": 109,
    "exports": [
     "interface GoalBetHistoryPanelProps",
     "function GoalBetHistoryPanel"
@@ -178730,13 +178678,12 @@
   },
   "src/components/sequence/SequenceProcedureStatsCard.tsx": {
    "path": "src/components/sequence/SequenceProcedureStatsCard.tsx",
-   "lines": 301,
+   "lines": 276,
    "exports": [
     "interface SequenceProcedureStatsCardProps",
     "function SequenceProcedureStatsCard"
    ],
    "errors": [
-    "Não foi possível gerar o CSV",
     "Não foi possível gerar o PDF"
    ]
   },
@@ -180041,7 +179988,7 @@
   },
   "src/components/wager/WagerIntegrityCard.tsx": {
    "path": "src/components/wager/WagerIntegrityCard.tsx",
-   "lines": 492,
+   "lines": 463,
    "exports": [
     "interface WagerIntegrityCardProps",
     "function WagerIntegrityCard"
@@ -191279,7 +191226,7 @@
   },
   "src/pages/ExecutiveMonthlyReport.tsx": {
    "path": "src/pages/ExecutiveMonthlyReport.tsx",
-   "lines": 768,
+   "lines": 744,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -191815,7 +191762,7 @@
   },
   "src/pages/Nr1Risks.tsx": {
    "path": "src/pages/Nr1Risks.tsx",
-   "lines": 243,
+   "lines": 224,
    "exports": [
     "function Nr1Risks"
    ],
@@ -191823,7 +191770,6 @@
     "/planos-acao"
    ],
    "errors": [
-    "Não foi possível exportar o CSV",
     "Não foi possível exportar o PDF"
    ],
    "params": [
@@ -192261,7 +192207,7 @@
   },
   "src/pages/SalesCampaignDetail.tsx": {
    "path": "src/pages/SalesCampaignDetail.tsx",
-   "lines": 431,
+   "lines": 391,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -192591,12 +192537,11 @@
   },
   "src/pages/WagerQuestionAdminPage.tsx": {
    "path": "src/pages/WagerQuestionAdminPage.tsx",
-   "lines": 731,
+   "lines": 701,
    "exports": [
     "function WagerQuestionAdminPage"
    ],
    "errors": [
-    "Não há perguntas agendadas para exportar.",
     "Perguntas com apostas registradas não podem ser excluídas."
    ],
    "html_constraints": [
@@ -224318,10 +224263,31 @@
   }
  },
  "git": {
-  "sha": "64a3109400c6866b97b3576412fc3fa4c21d44c9",
+  "sha": "aaa5e610a87e5050993e2c9e9409f5f444a98945",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "aaa5e61",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(e183): nenhuma tela exporta dado de negocio para CSV (#1248)",
+    "files": [
+     "src/components/boss/BossConsolidatedReportCard.tsx",
+     "src/components/boss/BossDepartmentComparisonCard.tsx",
+     "src/components/boss/BossHistoryCard.tsx",
+     "src/components/campaigns/CampaignTeamSplitTrail.tsx",
+     "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
+     "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
+     "src/components/prediction/GoalBetHistoryPanel.tsx",
+     "src/components/sequence/SequenceProcedureStatsCard.tsx",
+     "src/components/wager/WagerIntegrityCard.tsx",
+     "src/pages/ExecutiveMonthlyReport.tsx",
+     "src/pages/Nr1Risks.tsx",
+     "src/pages/SalesCampaignDetail.tsx",
+     "src/pages/WagerQuestionAdminPage.tsx"
+    ]
+   },
    {
     "sha": "64a3109",
     "date": "2026-12-29",
@@ -224625,13 +224591,6 @@
     "author": "adm01-debug",
     "subject": "fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1222)",
     "files": []
-   },
-   {
-    "sha": "d81d1cd",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1219)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -224656,63 +224615,63 @@
     2
    ],
    [
+    "src/components/boss/BossConsolidatedReportCard.tsx",
+    1
+   ],
+   [
+    "src/components/boss/BossDepartmentComparisonCard.tsx",
+    1
+   ],
+   [
+    "src/components/boss/BossHistoryCard.tsx",
+    1
+   ],
+   [
+    "src/components/campaigns/CampaignTeamSplitTrail.tsx",
+    1
+   ],
+   [
+    "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
+    1
+   ],
+   [
+    "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
+    1
+   ],
+   [
+    "src/components/prediction/GoalBetHistoryPanel.tsx",
+    1
+   ],
+   [
+    "src/components/sequence/SequenceProcedureStatsCard.tsx",
+    1
+   ],
+   [
+    "src/components/wager/WagerIntegrityCard.tsx",
+    1
+   ],
+   [
+    "src/pages/ExecutiveMonthlyReport.tsx",
+    1
+   ],
+   [
+    "src/pages/Nr1Risks.tsx",
+    1
+   ],
+   [
+    "src/pages/SalesCampaignDetail.tsx",
+    1
+   ],
+   [
+    "src/pages/WagerQuestionAdminPage.tsx",
+    1
+   ],
+   [
     "src/pages/ExecutiveDashboard.tsx",
     1
    ],
    [
     "src/test/dashboardSemFormulaFicticia.test.ts",
-    1
-   ],
-   [
-    "src/test/executiveService.test.ts",
-    1
-   ],
-   [
-    "src/test/pesoDeTarefa.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
-    1
-   ],
-   [
-    "docs/contratos/indicadores-360/gifts.md",
-    1
-   ],
-   [
-    "src/test/portaIndicadores360.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
-    1
-   ],
-   [
-    "src/components/ProfileKudosSection.tsx",
-    1
-   ],
-   [
-    "src/components/admin/IpWhitelistManager.tsx",
-    1
-   ],
-   [
-    "src/components/admin/departments/DepartmentDialogs.tsx",
-    1
-   ],
-   [
-    "src/components/security/PasskeysPanel.tsx",
-    1
-   ],
-   [
-    "src/components/security/RateLimitRulesPanel.tsx",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `64a3109400c6866b97b3576412fc3fa4c21d44c9` (2026-12-29T19:16:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `aaa5e610a87e5050993e2c9e9409f5f444a98945` (2026-12-29T20:29:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2651 |
 | arquivos_codigo | 2022 |
-| linhas_codigo | 343251 |
+| linhas_codigo | 342886 |
 | rotas | 96 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -315,8 +315,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17197 nós · 44293 arestas · 1239 comunidades · grafo do commit `64a31094`
-- comunidades maiores: lucide-react (357), vitest (344), react (343), Badge (252), getErrorMessage (233), @testing-library/react (181), @tanstack/react-query (179), CardDescription (165), framer-motion (130), badge.tsx (122), MobileDrawer.tsx (118), requestId.ts (117)
+- 17196 nós · 44246 arestas · 1220 comunidades · grafo do commit `aaa5e610`
+- comunidades maiores: vitest (396), react (340), @testing-library/react (293), lucide-react (262), skeleton.tsx (241), card.tsx (230), cn (209), LuckyWheelWindowComparison.tsx (164), @tanstack/react-query (142), Mentoria.tsx (132), trackEventos.ts (122), contracts/index.ts (119)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -414,6 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `aaa5e61` feat(e183): nenhuma tela exporta dado de negocio para CSV (#1248)
 - 2026-12-29 `64a3109` fix(dashboard): performance por departamento usa o score do banco, sem formula inventada (#1246)
 - 2026-12-29 `ecdd4c2` feat: peso por tarefa e natureza do atraso com bonus (E456) (#1245)
 - 2026-12-29 `70c7835` feat: porta de numeros indicadores-360 para o Promo 360 (#1244)
@@ -428,7 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `2952ed2` docs(pendencias): registra o veredito das treze tabelas sem tela (#1237)
 - 2026-12-29 `cd78264` fix(gamificacao): alinha o tipo dos titulos com a tabela real (#1211)
 - 2026-12-29 `ed40f4d` fix(metas): tela de metas em portugues simples (#1235)
-- 2026-12-29 `b8cfee1` fix(design): E074 fecha a escala de cantos em quatro degraus (#1234)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

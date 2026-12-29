@@ -1952,7 +1952,7 @@
     "BossConsolidatedReportCardProps"
    ],
    "export_default": null,
-   "linhas": 218,
+   "linhas": 203,
    "dominio": "components/boss",
    "hooks_locais": [
     "useDepartments"
@@ -2002,7 +2002,7 @@
     "BossDepartmentComparisonCardProps"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 141,
    "dominio": "components/boss",
    "hooks_locais": [
     "useDepartments"
@@ -2038,7 +2038,7 @@
     "BossHistoryCardProps"
    ],
    "export_default": null,
-   "linhas": 215,
+   "linhas": 183,
    "dominio": "components/boss",
    "hooks_locais": [
     "useDepartments"
@@ -2251,7 +2251,7 @@
     "CampaignTeamSplitTrail"
    ],
    "export_default": null,
-   "linhas": 376,
+   "linhas": 318,
    "dominio": "components/campaigns",
    "hooks_locais": [],
    "tabelas": [],
@@ -3738,7 +3738,7 @@
     "LuckyWheelPayoutPanel"
    ],
    "export_default": null,
-   "linhas": 290,
+   "linhas": 273,
    "dominio": "components/luckywheel",
    "hooks_locais": [
     "useLuckyWheelAdminPrizes",
@@ -3755,7 +3755,7 @@
     "LuckyWheelPayoutTrend"
    ],
    "export_default": null,
-   "linhas": 292,
+   "linhas": 275,
    "dominio": "components/luckywheel",
    "hooks_locais": [
     "useLuckyWheelPayoutSnapshots"
@@ -4854,7 +4854,7 @@
     "GoalBetHistoryPanelProps"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 109,
    "dominio": "components/prediction",
    "hooks_locais": [],
    "tabelas": [],
@@ -5986,7 +5986,7 @@
     "SequenceProcedureStatsCardProps"
    ],
    "export_default": "SequenceProcedureStatsCard",
-   "linhas": 301,
+   "linhas": 276,
    "dominio": "components/sequence",
    "hooks_locais": [
     "useSequenceProcedureStats"
@@ -7739,7 +7739,7 @@
     "WagerIntegrityCardProps"
    ],
    "export_default": null,
-   "linhas": 492,
+   "linhas": 463,
    "dominio": "components/wager",
    "hooks_locais": [
     "useSaveWagerIntegrityReview",
@@ -9008,7 +9008,7 @@
     "Nr1Risks"
    ],
    "export_default": "Nr1Risks",
-   "linhas": 243,
+   "linhas": 224,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartments",
@@ -9421,7 +9421,7 @@
     "WagerQuestionAdminPage"
    ],
    "export_default": "WagerQuestionAdminPage",
-   "linhas": 731,
+   "linhas": 701,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminWagerQuestions",

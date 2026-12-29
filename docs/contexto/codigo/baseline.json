@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "64a3109400c6866b97b3576412fc3fa4c21d44c9",
+  "commit": "aaa5e610a87e5050993e2c9e9409f5f444a98945",
   "branch": "main",
-  "data_commit": "2026-12-29T19:16:34-03:00",
+  "data_commit": "2026-12-29T20:29:18-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "aaa5e61",
+    "data": "2026-12-29",
+    "assunto": "feat(e183): nenhuma tela exporta dado de negocio para CSV (#1248)"
+   },
    {
     "sha": "64a3109",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "e9c49bb",
     "data": "2026-12-29",
     "assunto": "fix(design): ponto fala em entrada e saída (E142) (#1226)"
-   },
-   {
-    "sha": "52a96dd",
-    "data": "2026-12-29",
-    "assunto": "chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1225)"
    }
   ],
-  "arquivos_mudados_7d": 907,
+  "arquivos_mudados_7d": 906,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -156,19 +156,19 @@
     "mudancas": 38
    },
    {
+    "pasta": "src/components/campaigns",
+    "mudancas": 32
+   },
+   {
     "pasta": "src/components/manager",
     "mudancas": 32
    },
    {
-    "pasta": "src/components/campaigns",
+    "pasta": "src/components/prediction",
     "mudancas": 31
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 30
-   },
-   {
-    "pasta": "src/components/prediction",
     "mudancas": 30
    },
    {
@@ -266,6 +266,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
     "mudancas": 11
    },
@@ -290,10 +294,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 10
    }
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2651,
   "arquivos_codigo": 2022,
-  "linhas_codigo": 343251,
+  "linhas_codigo": 342886,
   "rotas": 96,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 91297
+   "linhas": 91045
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 94,
-   "linhas": 29877
+   "linhas": 29764
   },
   "src/services": {
    "arquivos": 119,
@@ -541,16 +541,12 @@
    "linhas": 796
   },
   {
-   "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
-   "linhas": 768
-  },
-  {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
    "linhas": 767
   },
   {
-   "arquivo": "src/pages/WagerQuestionAdminPage.tsx",
-   "linhas": 731
+   "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
+   "linhas": 744
   },
   {
    "arquivo": "src/components/admin/MensagensColaboradores.tsx",
@@ -563,6 +559,10 @@
   {
    "arquivo": "src/hooks/useSoundEffects.tsx",
    "linhas": 705
+  },
+  {
+   "arquivo": "src/pages/WagerQuestionAdminPage.tsx",
+   "linhas": 701
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",

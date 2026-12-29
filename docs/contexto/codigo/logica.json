@@ -1011,12 +1011,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "components/boss"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 1,
-   "orfao": false
+   "orfao": true
   },
   {
    "arquivo": "src/lib/bossExecutiveSummary.ts",
@@ -1099,12 +1097,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "components/boss"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 1,
-   "orfao": false
+   "orfao": true
   },
   {
    "arquivo": "src/lib/bossHistoryTrend.ts",
@@ -1728,14 +1724,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/board",
-    "components/boss",
-    "components/luckywheel",
     "components/security",
-    "components/sequence",
-    "components/wager",
     "lib",
     "pages"
    ],

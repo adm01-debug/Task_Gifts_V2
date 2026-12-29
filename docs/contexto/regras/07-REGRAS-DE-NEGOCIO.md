@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `64a3109400` · branch `main` · 2026-12-29 22:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aaa5e610a8` · branch `main` · 2026-12-29 23:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3561,8 +3561,6 @@ _nenhum item encontrado_
 | `const desde = new Date(Date.now() - DIAS[periodo] * 24 * 60 * 60 * 1000).toISOString();` | `src/components/admin/telemetry/TelemetriaDeNavegacao.tsx` |
 | `setTimeout(() => setCopiedBackup(false), 2000);` | `src/components/auth/TwoFactorSetup.tsx` |
 | `setTimeout(() => setCopiedSecret(false), 2000);` | `src/components/auth/TwoFactorSetup.tsx` |
-| `setTimeout(() => URL.revokeObjectURL(url), 1000);` | `src/components/boss/BossDepartmentComparisonCard.tsx` |
-| `setTimeout(() => URL.revokeObjectURL(url), 1000);` | `src/components/boss/BossHistoryCard.tsx` |
 | `Date.now() - new Date(campaign.created_at).getTime() < 48 * 60 * 60 * 1000;` | `src/components/campaigns/CampaignCard.tsx` |
 | `: Date.now() - Number(period) * 24 * 60 * 60 * 1000;` | `src/components/campaigns/CampaignProgressChart.tsx` |
 | `setTimeout(() => setCopied(false), 2000);` | `src/components/certifications/CertificateActions.tsx` |
@@ -3981,10 +3979,7 @@ _nenhum item encontrado_
 |  className= | `src/components/auth/TwoFactorSetup.tsx` |
 | Resposta incorreta. A casa foi liberada, mas sem recompensa. | `src/components/board/BoardChallengeDialog.tsx` |
 | Resposta incorreta. Você ainda tem ${result.attempts_left} tentativa(s) — valendo metade do prêmio. | `src/components/board/BoardChallengeDialog.tsx` |
-| Não foi possível exportar o CSV | `src/components/boss/BossConsolidatedReportCard.tsx` |
 | Não foi possível gerar o PDF | `src/components/boss/BossConsolidatedReportCard.tsx` |
-| Não foi possível exportar o comparativo. | `src/components/boss/BossDepartmentComparisonCard.tsx` |
-| Não foi possível exportar o histórico. | `src/components/boss/BossHistoryCard.tsx` |
 | ; import { AlertTriangle, CheckCircle2, FileSpreadsheet, Upload } from  | `src/components/campaigns/CampaignImportDialog.tsx` |
 | Não foi possível reverter o rateio. Verifique suas permissões. | `src/components/campaigns/CampaignTeamSplitTrail.tsx` |
 | Falha ao abrir o pacote. Tente novamente. | `src/components/cards/PackList.tsx` |
@@ -4050,7 +4045,6 @@ _nenhum item encontrado_
 | Ative as notificações primeiro | `src/components/security/SecurityNotificationsToggle.tsx` |
 | Erro ao encerrar sessão | `src/components/security/SessionsPanel.tsx` |
 | Erro ao encerrar sessões | `src/components/security/SessionsPanel.tsx` |
-| Não foi possível gerar o CSV | `src/components/sequence/SequenceProcedureStatsCard.tsx` |
 | Não foi possível gerar o PDF | `src/components/sequence/SequenceProcedureStatsCard.tsx` |
 |  className= | `src/components/shop/PurchaseHistory.tsx` |
 |  : undefined}                 className={cn( | `src/components/shop-admin/PurchaseGovernanceDialog.tsx` |
@@ -4154,7 +4148,11 @@ _nenhum item encontrado_
 | Este IP já está na whitelist | `src/hooks/useIpWhitelist.ts` |
 | Não enviamos seu reconhecimento. | `src/hooks/useKudos.ts` |
 | Erro ao atualizar liga | `src/hooks/useLeagues.ts` |
-| … +297 linhas — lista completa em `context.json` | |
+| Erro ao criar liga | `src/hooks/useLeagues.ts` |
+| Erro ao remover liga | `src/hooks/useLeagues.ts` |
+| Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
+| Não foi possível alterar o modelo | `src/hooks/useNotificationTemplates.ts` |
+| … +291 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4643,7 +4641,6 @@ _nenhum item encontrado_
 | Quem tem a sessao aberta num aparelho alheio nao pode desligar | `src/components/auth/TwoFactorSetup.tsx` |
 | e direciona o comportamento (entregar no prazo vale mais que entregar). | `src/components/boss/BossDamageSourcesCard.tsx` |
 | * Visível apenas para gestores e administradores — a leitura consolidada de | `src/components/boss/BossExecutiveSummaryCard.tsx` |
-| Libera a memória apenas após o download ser iniciado pelo browser. | `src/components/boss/BossHistoryCard.tsx` |
 | Hidrata os controles com o padrão global persistido apenas uma vez, para | `src/components/boss/BossWinRateGoalsCard.tsx` |
 | e cópia do link público de validação. | `src/components/certifications/CertificateActions.tsx` |
 | Passou do prazo e ainda está `active`: falta encerrar e pagar o prêmio. | `src/components/duels/DuelCard.tsx` |
@@ -4910,4 +4907,5 @@ _nenhum item encontrado_
 | * Limite superior defensivo: 30 dias em minutos. */ | `src/lib/slaTargets.ts` |
 | * Limite inferior: 1 minuto (o CHECK do banco exige > 0 segundos). */ | `src/lib/slaTargets.ts` |
 | * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
-| … +357 linhas — lista completa em `context.json` | |
+| nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
+| … +356 linhas — lista completa em `context.json` | |

@@ -1841,7 +1841,6 @@
    "src/lib/bossHistory.ts",
    "src/lib/bossReport.ts",
    "src/lib/bossReportPdf.ts",
-   "src/lib/csvExport.ts",
    "src/lib/utils.ts"
   ],
   "src/components/boss/BossContributorsCard.tsx": [
@@ -1866,7 +1865,6 @@
    "src/components/ui/select.tsx",
    "src/hooks/useDepartments.ts",
    "src/lib/bossDepartmentComparison.ts",
-   "src/lib/bossDepartmentComparisonExport.ts",
    "src/lib/bossHistory.ts",
    "src/lib/utils.ts"
   ],
@@ -1894,7 +1892,6 @@
    "src/components/ui/stat-card.tsx",
    "src/hooks/useDepartments.ts",
    "src/lib/bossHistory.ts",
-   "src/lib/bossHistoryExport.ts",
    "src/lib/utils.ts"
   ],
   "src/components/boss/BossTrendChart.tsx": [
@@ -2523,7 +2520,6 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/stat-card.tsx",
    "src/hooks/useLuckyWheel.ts",
-   "src/lib/csvExport.ts",
    "src/lib/luckyWheelOdds.ts",
    "src/lib/luckyWheelPayout.ts",
    "src/lib/utils.ts"
@@ -2538,7 +2534,6 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/stat-card.tsx",
    "src/hooks/useLuckyWheel.ts",
-   "src/lib/csvExport.ts",
    "src/lib/luckyWheelPayoutHistory.ts",
    "src/lib/utils.ts"
   ],
@@ -3581,7 +3576,6 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/stat-card.tsx",
    "src/hooks/useSequenceGame.ts",
-   "src/lib/csvExport.ts",
    "src/lib/sequenceProcedureStats.ts",
    "src/lib/sequenceProcedureStatsExport.ts",
    "src/services/loggingService.ts"
@@ -4131,7 +4125,6 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useDailyWager.ts",
    "src/hooks/useWagerIntegrityReviews.ts",
-   "src/lib/csvExport.ts",
    "src/lib/errorMessages.ts",
    "src/lib/utils.ts",
    "src/lib/wagerIntegrity.ts",
