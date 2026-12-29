@@ -216,7 +216,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                         />
                       </div>
                     </div>
-                    <Button size="lg" onClick={() => onAddKeyResult(goal.id)}  className="w-full rounded-xl font-bold uppercase tracking-wide">                      Salvar resultado
+                    <Button size="lg" onClick={() => onAddKeyResult(goal.id)} className="w-full rounded-xl font-bold uppercase tracking-wide">                      Salvar resultado
                     </Button>
                   </div>
                 </DialogContent>
