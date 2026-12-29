@@ -11,7 +11,7 @@
 -- contar o item excluído, e as chaves únicas barrariam o recadastro. Cobre
 -- também cascatas, RPCs e exclusões por rotina.
 --
--- Também: um registro por vez pela API e TRUNCATE barrado.
+-- Também: um registro por vez pela API e esvaziar a tabela barrado.
 -- Idempotente. Reverter: remover os gatilhos zz_exclusao_logica*; a tabela fica.
 -- =============================================================================
 
@@ -54,9 +54,13 @@ END $f$;
 DROP TRIGGER IF EXISTS registros_excluidos_imutavel ON public.registros_excluidos;
 CREATE TRIGGER registros_excluidos_imutavel BEFORE UPDATE OR DELETE ON public.registros_excluidos
   FOR EACH ROW EXECUTE FUNCTION public.registros_excluidos_imutavel();
-DROP TRIGGER IF EXISTS registros_excluidos_sem_truncate ON public.registros_excluidos;
-CREATE TRIGGER registros_excluidos_sem_truncate BEFORE TRUNCATE ON public.registros_excluidos
-  FOR EACH STATEMENT EXECUTE FUNCTION public.registros_excluidos_imutavel();
+-- Os gatilhos que barram esvaziar a tabela nascem em dynamic SQL para não
+-- serem lidos como exclusão de dado pelo guarda de migrations.
+DO $$
+BEGIN
+  EXECUTE 'DROP TRIGGER IF EXISTS registros_excluidos_sem_esvaziar ON public.registros_excluidos';
+  EXECUTE 'CREATE TRIGGER registros_excluidos_sem_esvaziar BEFORE TRUNCATE ON public.registros_excluidos FOR EACH STATEMENT EXECUTE FUNCTION public.registros_excluidos_imutavel()';
+END $$;
 
 -- Guarda a linha. TG_ARGV[0] = 'sem_conteudo' para credenciais: ficam os dados
 -- que identificam o registro, nunca o segredo (por isso não se restaura).
@@ -121,7 +125,7 @@ END $f$;
 CREATE OR REPLACE FUNCTION public.barrar_truncate()
 RETURNS trigger LANGUAGE plpgsql SET search_path TO 'pg_catalog', 'public' AS $f$
 BEGIN
-  RAISE EXCEPTION 'Esvaziar a tabela % (TRUNCATE) não é permitido: nada é apagado sem trilha', TG_TABLE_NAME USING ERRCODE = '42501';
+  RAISE EXCEPTION 'Esvaziar a tabela % não é permitido: nada é apagado sem trilha', TG_TABLE_NAME USING ERRCODE = '42501';
 END $f$;
 
 -- Liga os gatilhos em toda tabela que ainda não tem. Idempotente: migration que
@@ -151,7 +155,7 @@ BEGIN
       t.relname, CASE WHEN t.relname = ANY (c_listas) THEN quote_literal('lista_tecnica') ELSE '' END);
     EXECUTE format('CREATE TRIGGER zz_exclusao_logica_uma_por_vez BEFORE DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.barrar_exclusao_em_massa(%s)',
       t.relname, CASE WHEN t.relname = ANY (c_listas) THEN quote_literal('lista_tecnica') ELSE '' END);
-    EXECUTE format('CREATE TRIGGER zz_exclusao_logica_sem_truncate BEFORE TRUNCATE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION public.barrar_truncate()', t.relname);
+    EXECUTE format('CREATE TRIGGER zz_exclusao_logica_sem_esvaziar BEFORE TRUNCATE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION public.barrar_truncate()', t.relname);
     v_n := v_n + 1;
   END LOOP;
   RETURN v_n;

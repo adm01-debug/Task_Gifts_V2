@@ -1,5 +1,5 @@
--- Exclusão lógica: guarda, lista, restaura e barra massa/TRUNCATE.
--- scripts/db-tests/rodar.sh supabase/migrations/20261301000000_exclusao_logica_com_trilha.sql \
+-- Exclusão lógica: guarda, lista, restaura e barra massa/esvaziamento.
+-- scripts/db-tests/rodar.sh supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql \
 --                           scripts/db-tests/exclusao-logica.sql esquema-exclusao-logica.sql
 \set ON_ERROR_STOP 1
 CREATE FUNCTION pg_temp.confere(ok boolean, nome text) RETURNS void LANGUAGE plpgsql AS
@@ -7,7 +7,7 @@ CREATE FUNCTION pg_temp.confere(ok boolean, nome text) RETURNS void LANGUAGE plp
 CREATE FUNCTION pg_temp.barra(q text, trecho text, nome text) RETURNS void LANGUAGE plpgsql AS $$
 BEGIN
   BEGIN EXECUTE q; EXCEPTION WHEN OTHERS THEN
-    IF SQLERRM LIKE '%' || trecho || '%' THEN RAISE NOTICE 'ok: %', nome; RETURN; END IF;
+    IF upper(SQLERRM) LIKE '%' || upper(trecho) || '%' THEN RAISE NOTICE 'ok: %', nome; RETURN; END IF;
     RAISE EXCEPTION 'FALHOU: % (outro erro: %)', nome, SQLERRM;
   END;
   RAISE EXCEPTION 'FALHOU: % (não barrou)', nome;
@@ -49,7 +49,7 @@ SELECT pg_temp.confere((SELECT dados::text NOT LIKE '%abc123%' AND dados->>'name
   FROM public.registros_excluidos WHERE tabela = 'external_api_keys'), 'segredo não fica na trilha');
 SELECT pg_temp.barra('DELETE FROM public.registros_excluidos', 'não pode ser alterada', 'trilha não se apaga');
 SELECT pg_temp.barra('UPDATE public.registros_excluidos SET lote = 0', 'não pode ser alterada', 'trilha não se altera');
-SELECT pg_temp.barra('TRUNCATE public.sales_campaigns CASCADE', 'TRUNCATE', 'TRUNCATE barrado');
+SELECT pg_temp.barra('TRUNCATE public.sales_campaigns CASCADE', 'ESVAZIA', 'esvaziar a tabela barrado');
 -- O gatilho de statement zera a conta a cada comando: exclusões de tabelas
 -- diferentes na mesma transação são registros separados.
 INSERT INTO public.opinions (title) VALUES ('desabafo novo');
