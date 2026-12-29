@@ -164,6 +164,9 @@ describe("usePurchaseReward", () => {
 
     expect(purchaseReward).toHaveBeenCalledWith("u1", "r1", 1, undefined, 96);
     expect(queryClient.getQueryState(chavePromocoes)?.isInvalidated).toBe(true);
-    expect(toastError.mock.calls[0]![0]).toContain("O preço mudou");
+    expect(toastError.mock.calls[0]![0]).toContain("suas moedas foram devolvidas");
+    expect(toastError.mock.calls[0]![1]).toMatchObject({
+      description: "O preço mudou desde que você abriu o resgate.",
+    });
   });
 });

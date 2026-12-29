@@ -14,7 +14,7 @@ import {
 } from "@/services/shopService";
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
-import { showErrorToast } from "@/lib/errorMessages";
+import { getErrorMessage, showErrorToast } from "@/lib/errorMessages";
 
 export const shopKeys = {
   all: ["shop"] as const,
@@ -165,18 +165,23 @@ export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
       queryClient.invalidateQueries({ queryKey: shopKeys.all });
       queryClient.invalidateQueries({ queryKey: ["profiles"] });
       const motivo = error.message || "Erro ao resgatar recompensa";
+      console.error("[useShop] resgate falhou", error);
       // Etapa 167: o RPC so diz "coins insuficientes". Se o saldo baixou em outra
       // aba, o numero em tela esta velho; o fetch do perfil ja foi refeito acima.
       // "Estoque insuficiente" tambem tem "insuficiente": testar a frase inteira.
       const faltamMoedas = /(moedas|coins) insuficientes/i.test(motivo);
       const semEstoque = /estoque|esgotad/i.test(motivo);
+      // O recado que explica a recusa (preco mudou, por exemplo) vai como descricao.
+      const explicacao = getErrorMessage(error);
       toast.error(
         faltamMoedas
           ? "Saldo insuficiente — seu saldo foi atualizado. Confira o valor na tela."
           : semEstoque
             ? "Item esgotado — suas moedas foram devolvidas."
-            : `Resgate não concluído — suas moedas foram devolvidas. ${motivo}`,
-        { description: semEstoque ? "O item aparece como esgotado na loja." : undefined },
+            : "Resgate não concluído — suas moedas foram devolvidas. Tente de novo em instantes.",
+        {
+          description: semEstoque ? "O item aparece como esgotado na loja." : explicacao,
+        },
       );
     },
   });
