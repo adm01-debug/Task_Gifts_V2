@@ -5156,6 +5156,39 @@ export type Database = {
           },
         ]
       }
+      indicadores_360_chaves: {
+        Row: {
+          ativo: boolean
+          chave_hash: string
+          criado_em: string
+          criado_por: string | null
+          empresa_id: string | null
+          expira_em: string | null
+          id: string
+          nome: string
+          ultimo_acesso_em: string | null
+        }
+        Insert: {
+          ativo?: boolean
+          chave_hash: string
+          criado_em?: string
+          criado_por?: string | null
+          empresa_id?: string | null
+          expira_em?: string | null
+          id?: string
+          nome: string
+          ultimo_acesso_em?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          chave_hash?: string
+          criado_em?: string
+          criado_por?: string | null
+          empresa_id?: string | null
+          expira_em?: string | null
+          id?: string
+          nome?: string
+          ultimo_acesso_em?: string | null
       atraso_pendente_do_gestor: {
         Row: {
           atraso_horas_uteis: number
@@ -13152,6 +13185,16 @@ export type Database = {
         Returns: undefined
       }
       increment_push_failures: { Args: { _ids: string[] }; Returns: undefined }
+      indicadores_360_cadastrar_chave: {
+        Args: {
+          p_chave: string
+          p_empresa_id?: string
+          p_expira_em?: string
+          p_nome: string
+        }
+        Returns: Json
+      }
+      indicadores_360_gifts: { Args: { p_chave: string }; Returns: Json }
       ingest_war_event: {
         Args: {
           p_amount: number
