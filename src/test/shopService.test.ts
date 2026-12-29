@@ -289,6 +289,10 @@ describe("shopService — promoções", () => {
     expect(shopService.getDiscountedPrice(100, 50, 30)).toBe(70);
   });
 
+  it("getDiscountedPrice com 0 em moedas não aplica o percentual, como o banco", () => {
+    expect(shopService.getDiscountedPrice(100, 20, 0)).toBe(100);
+  });
+
   it("getDiscountedPrice arredonda o percentual", () => {
     expect(shopService.getDiscountedPrice(99, 15, null)).toBe(84);
     expect(shopService.getDiscountedPrice(100, 33, null)).toBe(67);

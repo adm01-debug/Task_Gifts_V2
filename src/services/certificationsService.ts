@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { notificationsService } from "./notificationsService";
+import { logger } from "./loggingService";
 
 export interface Certification {
   id: string;
@@ -195,14 +196,19 @@ export const certificationsService = {
 
     if (error) throw error;
 
-    // Create notification
-    await notificationsService.create({
-      user_id: userId,
-      title: '🎓 Nova Certificação!',
-      message: `Você obteve a certificação "${cert.name}"${expiresAt ? ` válida até ${new Date(expiresAt).toLocaleDateString('pt-BR')}` : ''}`,
-      type: 'achievement',
-      data: { certification_id: certificationId }
-    });
+    // O certificado ja esta gravado: falha no aviso (ex.: reemissao que repete
+    // o `data` e colide no indice unico de `notifications`) nao vira erro.
+    try {
+      await notificationsService.create({
+        user_id: userId,
+        title: '🎓 Nova Certificação!',
+        message: `Você obteve a certificação "${cert.name}"${expiresAt ? ` válida até ${new Date(expiresAt).toLocaleDateString('pt-BR')}` : ''}`,
+        type: 'achievement',
+        data: { certification_id: certificationId }
+      });
+    } catch (e) {
+      logger.apiError("Failed to notify issued certification", e, "certificationsService");
+    }
 
     return { ...data, certification: cert as Certification } as UserCertification;
   },
@@ -240,14 +246,19 @@ export const certificationsService = {
 
     if (error) throw error;
 
-    // Create notification
-    await notificationsService.create({
-      user_id: current.user_id,
-      title: '🔄 Certificação Renovada!',
-      message: `Sua certificação "${cert.name}" foi renovada${newExpiresAt ? ` até ${new Date(newExpiresAt).toLocaleDateString('pt-BR')}` : ''}`,
-      type: 'achievement',
-      data: { certification_id: current.certification_id }
-    });
+    // A renovacao ja esta gravada: falha no aviso nao vira erro. `renewal_count`
+    // no data evita colidir com o aviso da emissao (indice unico user/type/data).
+    try {
+      await notificationsService.create({
+        user_id: current.user_id,
+        title: '🔄 Certificação Renovada!',
+        message: `Sua certificação "${cert.name}" foi renovada${newExpiresAt ? ` até ${new Date(newExpiresAt).toLocaleDateString('pt-BR')}` : ''}`,
+        type: 'achievement',
+        data: { certification_id: current.certification_id, renewal_count: current.renewal_count + 1 }
+      });
+    } catch (e) {
+      logger.apiError("Failed to notify renewed certification", e, "certificationsService");
+    }
 
     return data as unknown as UserCertification;
   },

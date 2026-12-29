@@ -1,5 +1,6 @@
 import { keepPreviousData, useInfiniteQuery, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { profileKeys } from "./useProfiles";
+import { getErrorMessage } from "@/lib/errorMessages";
 import type { Profile } from "@/services/profilesService";
 import {
   shopService,
@@ -15,7 +16,6 @@ import {
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
 import { showErrorToast } from "@/lib/errorMessages";
-import { getErrorMessage } from "@/lib/errorMessages";
 
 export const shopKeys = {
   all: ["shop"] as const,
@@ -90,10 +90,16 @@ export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
 
   return useMutation({
     mutationKey: ["shop", "resgate"],
-    // `precoUnitario` e' o preco em tela (com promocao) e so' serve ao cache:
-    // quem cobra e' o servidor.
-    mutationFn: ({ rewardId, quantity = 1, requestId }: { rewardId: string; quantity?: number; requestId?: string; precoUnitario?: number }) =>
-      shopService.purchaseReward(user!.id, rewardId, quantity, requestId),
+    // `precoUnitario` e' o preco em tela (com promocao) e so' serve ao cache.
+    // `totalExibido` so' serve para o banco recusar cobranca acima do mostrado:
+    // quem decide o preco e' o servidor.
+    mutationFn: ({ rewardId, quantity = 1, requestId, totalExibido }: {
+      rewardId: string;
+      quantity?: number;
+      requestId?: string;
+      totalExibido?: number;
+      precoUnitario?: number;
+    }) => shopService.purchaseReward(user!.id, rewardId, quantity, requestId, totalExibido),
     // Saldo e estoque caem na hora: com a API lenta (2 s) a tela nao fica parada.
     // O servidor continua sendo a fonte da verdade (sucesso e erro invalidam).
     onMutate: async ({ rewardId, quantity = 1, precoUnitario: precoEmTela }) => {
@@ -157,14 +163,17 @@ export function usePurchaseReward(opcoes: { onVerResgates?: () => void } = {}) {
         }
       }
       // Preco e estoque vem do servidor: o saldo/promocao em tela pode ter mudado.
-      queryClient.invalidateQueries({ queryKey: shopKeys.rewards() });
+      queryClient.invalidateQueries({ queryKey: shopKeys.all });
       queryClient.invalidateQueries({ queryKey: ["profiles"] });
-      const motivo = error.message ? getErrorMessage(error) : "Erro ao resgatar recompensa";
+      const bruto = error.message || "Erro ao resgatar recompensa";
+      // O texto do servidor decide o caminho (saldo, estoque); o aviso mostra a
+      // traducao, nunca o erro tecnico.
+      const motivo = error.message ? getErrorMessage(error) : bruto;
       // Etapa 167: o RPC so diz "coins insuficientes". Se o saldo baixou em outra
       // aba, o numero em tela esta velho; o fetch do perfil ja foi refeito acima.
       // "Estoque insuficiente" tambem tem "insuficiente": testar a frase inteira.
-      const faltamMoedas = /(moedas|coins) insuficientes/i.test(motivo);
-      const semEstoque = /estoque|esgotad/i.test(motivo);
+      const faltamMoedas = /(moedas|coins) insuficientes/i.test(bruto);
+      const semEstoque = /estoque|esgotad/i.test(bruto);
       toast.error(
         faltamMoedas
           ? "Saldo insuficiente — seu saldo foi atualizado. Confira o valor na tela."
