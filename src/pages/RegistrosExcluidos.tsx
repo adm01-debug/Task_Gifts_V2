@@ -3,6 +3,7 @@ import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-q
 import { ArchiveRestore } from "lucide-react";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
+import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
@@ -24,7 +25,7 @@ const nomeDaOrigem = (tabela: string) => {
 };
 
 /** Tudo o que foi excluído continua guardado: aqui se vê quem excluiu e se restaura. */
-export default function RegistrosExcluidos() {
+function RegistrosExcluidos() {
   const queryClient = useQueryClient();
   const [tabela, setTabela] = useState("");
   const filtro = tabela.trim().toLowerCase().replace(/\s+/g, "_");
@@ -152,3 +153,5 @@ export default function RegistrosExcluidos() {
     </div>
   );
 }
+
+export default comRegiaoPrincipal(RegistrosExcluidos);
