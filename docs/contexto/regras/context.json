@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "cd78264cb78efb18e731649ca37786bfc43b4185",
+  "sha": "2952ed2c5ce82934409e264095510eb08867f2bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 13:59 UTC",
+  "generated_at": "2026-12-29 15:22 UTC",
   "files_total": 2635,
   "code_files": 2472,
   "code_lines": 407753
@@ -220890,10 +220890,19 @@
   }
  },
  "git": {
-  "sha": "cd78264cb78efb18e731649ca37786bfc43b4185",
+  "sha": "2952ed2c5ce82934409e264095510eb08867f2bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2952ed2",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra o veredito das treze tabelas sem tela (#1237)",
+    "files": [
+     "docs/pendencias/15-backend-sem-ui.md"
+    ]
+   },
    {
     "sha": "cd78264",
     "date": "2026-12-29",
@@ -221180,34 +221189,15 @@
     "files": [
      "tests/e2e/smoke.spec.ts"
     ]
-   },
-   {
-    "sha": "30448ef",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(formatos): decimais com virgula nas telas de metrica (#1194)",
-    "files": [
-     "eslint-suppressions.json",
-     "src/components/prediction/PredictionAdminRow.tsx",
-     "src/components/prediction/PredictionMarketCard.tsx",
-     "src/components/security/PushOutboxHealthPanel.tsx",
-     "src/pages/Achievements.tsx",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/BurnRate.tsx",
-     "src/pages/CampaignTeamRanking.tsx",
-     "src/pages/EngagementReports.tsx",
-     "src/pages/WebhooksAdmin.tsx",
-     "src/test/external-db-bridge.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "eslint-suppressions.json",
-    4
+    "src/components/goals/GoalCard.tsx",
+    3
    ],
    [
-    "src/components/goals/GoalCard.tsx",
+    "eslint-suppressions.json",
     3
    ],
    [
@@ -221215,24 +221205,12 @@
     2
    ],
    [
-    "src/pages/AdminTelemetria.tsx",
-    2
-   ],
-   [
     "src/components/bi/BIDepartmentsTab.tsx",
     2
    ],
    [
-    "src/pages/BurnRate.tsx",
-    2
-   ],
-   [
-    "src/components/prediction/PredictionMarketCard.tsx",
-    2
-   ],
-   [
-    "src/pages/CampaignTeamRanking.tsx",
-    2
+    "docs/pendencias/15-backend-sem-ui.md",
+    1
    ],
    [
     ".impeccable/hook.cache.json",
@@ -221280,6 +221258,18 @@
    ],
    [
     "scripts/db-tests/combo-no-servidor.sql",
+    1
+   ],
+   [
+    "scripts/db-tests/dois-fatores-admin.sql",
+    1
+   ],
+   [
+    "scripts/db-tests/esquema-certificado-servidor.sql",
+    1
+   ],
+   [
+    "scripts/db-tests/esquema-combo-servidor.sql",
     1
    ]
   ]

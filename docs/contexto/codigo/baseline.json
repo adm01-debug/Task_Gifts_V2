@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cd78264cb78efb18e731649ca37786bfc43b4185",
+  "commit": "2952ed2c5ce82934409e264095510eb08867f2bd",
   "branch": "main",
-  "data_commit": "2026-12-29T10:55:08-03:00",
+  "data_commit": "2026-12-29T11:30:18-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2952ed2",
+    "data": "2026-12-29",
+    "assunto": "docs(pendencias): registra o veredito das treze tabelas sem tela (#1237)"
+   },
    {
     "sha": "cd78264",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "3d95d9a",
     "data": "2026-12-28",
     "assunto": "fix(metas): premio do card de meta quebra linha sem partir o valor (E027) (#1205)"
-   },
-   {
-    "sha": "73c8b13",
-    "data": "2026-12-28",
-    "assunto": "fix(ui): tabelas em componente unico e meta de equipe com Progress (resgate da #1179) (#1203)"
    }
   ],
   "arquivos_mudados_7d": 863,

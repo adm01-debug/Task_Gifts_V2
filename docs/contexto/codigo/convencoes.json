@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(pendencias): registra o veredito das treze tabelas sem tela (#1237)",
    "fix(gamificacao): alinha o tipo dos titulos com a tabela real (#1211)",
    "fix(metas): tela de metas em portugues simples (#1235)",
    "fix(design): E074 fecha a escala de cantos em quatro degraus (#1234)",
-   "fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1231)",
-   "fix(campanhas): nome e podio dos times legiveis no celular (#1218)"
+   "fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1231)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
