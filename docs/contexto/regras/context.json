@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3d95d9ae3c7f8c1816a019f9134e29863949c8a0",
+  "sha": "50b7915d8ad7f56de10b4a7ae9441e084c3e74e0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 00:55 UTC",
-  "files_total": 2618,
-  "code_files": 2458,
-  "code_lines": 404219
+  "generated_at": "2026-12-29 01:01 UTC",
+  "files_total": 2620,
+  "code_files": 2459,
+  "code_lines": 404406
  },
  "version": "1.3.2",
- "facts_hash": "82371b34eaff2826",
+ "facts_hash": "07046b94ff4b6b13",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1037,
+   ".ts": 1038,
    ".tsx": 941,
    ".sql": 444,
    ".mjs": 28,
@@ -55737,6 +55737,7 @@
      "trail_enrollments",
      "trail_modules",
      "trail_prerequisites",
+     "user_certifications",
      "user_combos",
      "user_devices",
      "user_leagues",
@@ -56932,7 +56933,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 127
+    "deps_count": 126
    },
    {
     "path": "",
@@ -62316,7 +62317,7 @@
   {
    "module": "src/components",
    "files": 509,
-   "lines": 91245,
+   "lines": 91247,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62556,7 +62557,7 @@
   {
    "module": "src/hooks",
    "files": 165,
-   "lines": 18784,
+   "lines": 18808,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -62932,7 +62933,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29755,
+   "lines": 29753,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63103,7 +63104,7 @@
   {
    "module": "src/services",
    "files": 118,
-   "lines": 25921,
+   "lines": 25966,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -63508,8 +63509,8 @@
   },
   {
    "module": "src/test",
-   "files": 759,
-   "lines": 86607,
+   "files": 760,
+   "lines": 86725,
    "tables": [
     "enps_responses",
     "kudos",
@@ -65989,6 +65990,7 @@
      "src/services/certificationsService.ts",
      "src/services/engagementReportsService.ts",
      "src/services/highPotentialService.ts",
+     "src/services/trailsService.ts",
      "supabase/functions/admin-alerts/index.ts"
     ],
     "upsert": [
@@ -76246,6 +76248,10 @@
    {
     "file": "src/services/shopService.ts",
     "text": "pendente antigo nao pode sumir atras das paginas mais novas."
+   },
+   {
+    "file": "src/services/shopService.ts",
+    "text": "vale, e mostrar o desconto faria o resgate ser sempre recusado."
    },
    {
     "file": "src/services/tournamentService.ts",
@@ -101231,7 +101237,7 @@
    },
    {
     "file": "src/pages/LuckyWheelAdmin.tsx",
-    "line": "Faixa saudável: 15% a 40% sem prêmio"
+    "line": "Recompensa variável saudável: 15% a 40%"
    },
    {
     "file": "src/pages/SeasonalEventDetail.tsx",
@@ -101482,6 +101488,10 @@
    {
     "file": "src/hooks/__tests__/useShop.test.tsx",
     "name": "erro devolve o saldo debitado na hora e avisa"
+   },
+   {
+    "file": "src/hooks/__tests__/useShop.test.tsx",
+    "name": "recusa do servidor refaz também as promoções da tela"
    },
    {
     "file": "src/pages/__tests__/Auth.test.tsx",
@@ -107230,6 +107240,18 @@
    {
     "file": "src/test/certificacaoEmitida.test.tsx",
     "name": "o atalho de emitir so aparece para admin (RLS exige admin para emitir a outro usuario)"
+   },
+   {
+    "file": "src/test/certificadoEmissaoManual.test.ts",
+    "name": "emissão manual de certificação"
+   },
+   {
+    "file": "src/test/certificadoEmissaoManual.test.ts",
+    "name": "emitir não vira erro quando só o aviso ao colaborador é recusado"
+   },
+   {
+    "file": "src/test/certificadoEmissaoManual.test.ts",
+    "name": "renovar não vira erro pelo aviso, e o aviso não repete o data da emissão"
    },
    {
     "file": "src/test/certificates.simulation.test.ts",
@@ -114110,6 +114132,10 @@
    {
     "file": "src/test/lojaResgateIdempotente.test.tsx",
     "name": "manda uma chave de operacao junto com a recompensa"
+   },
+   {
+    "file": "src/test/lojaResgateIdempotente.test.tsx",
+    "name": "manda o total que o diálogo mostrou, para o banco não cobrar acima dele"
    },
    {
     "file": "src/test/lojaResgateIdempotente.test.tsx",
@@ -123496,6 +123522,18 @@
     "name": "compra sem id de registro é tratada como falha"
    },
    {
+    "file": "src/test/shopPurchaseRpc.test.ts",
+    "name": "com o total exibido, pede ao banco que recuse cobrar acima dele"
+   },
+   {
+    "file": "src/test/shopPurchaseRpc.test.ts",
+    "name": "promoção vencida com o diálogo aberto: avisa o preço novo e não compra pelo cheio"
+   },
+   {
+    "file": "src/test/shopPurchaseRpc.test.ts",
+    "name": "banco sem a função nova (%s) cai na compra de sempre"
+   },
+   {
     "file": "src/test/shopService.test.ts",
     "name": "shopService — catálogo"
    },
@@ -123622,6 +123660,10 @@
    {
     "file": "src/test/shopService.test.ts",
     "name": "getDiscountedPrice aplica desconto em moedas antes do percentual"
+   },
+   {
+    "file": "src/test/shopService.test.ts",
+    "name": "getDiscountedPrice com 0 em moedas não aplica o percentual, como o banco"
    },
    {
     "file": "src/test/shopService.test.ts",
@@ -125634,6 +125676,10 @@
    {
     "file": "src/test/trailsService.test.ts",
     "name": "trilha sem certificado vinculado não emite certificado"
+   },
+   {
+    "file": "src/test/trailsService.test.ts",
+    "name": "certificado já emitido pelo banco não é emitido de novo pelo cliente"
    },
    {
     "file": "src/test/trailsService.test.ts",
@@ -129134,6 +129180,10 @@
    {
     "file": "src/services/bossBattleService.ts",
     "call": "publish("
+   },
+   {
+    "file": "src/services/certificationsService.ts",
+    "call": "notify"
    },
    {
     "file": "src/services/externalTaskService.ts",
@@ -172127,7 +172177,7 @@
   },
   "src/components/cards/SetRewardsPanel.tsx": {
    "path": "src/components/cards/SetRewardsPanel.tsx",
-   "lines": 152,
+   "lines": 154,
    "exports": [
     "interface SetRewardsPanelProps",
     "function SetRewardsPanel"
@@ -180235,7 +180285,7 @@
   },
   "src/hooks/useShop.ts": {
    "path": "src/hooks/useShop.ts",
-   "lines": 330,
+   "lines": 339,
    "exports": [
     "const shopKeys",
     "function useShopRewards",
@@ -180809,7 +180859,7 @@
   },
   "src/hooks/__tests__/useShop.test.tsx": {
    "path": "src/hooks/__tests__/useShop.test.tsx",
-   "lines": 155,
+   "lines": 170,
    "is_test": true,
    "tests": [
     "useShopRewards",
@@ -180820,7 +180870,8 @@
     "usePurchaseReward",
     "sucesso invalida loja e perfis, e o aviso mostra o saldo e o próximo passo",
     "repetição do mesmo resgate avisa sem cobrar de novo",
-    "erro devolve o saldo debitado na hora e avisa"
+    "erro devolve o saldo debitado na hora e avisa",
+    "recusa do servidor refaz também as promoções da tela"
    ]
   },
   "src/i18n/rotasDoMenu.ts": {
@@ -188184,7 +188235,7 @@
     }
    ],
    "percents": [
-    "Faixa saudável: 15% a 40% sem prêmio"
+    "Recompensa variável saudável: 15% a 40%"
    ]
   },
   "src/pages/LuckyWheelPage.tsx": {
@@ -188841,7 +188892,7 @@
   },
   "src/pages/Runbook.tsx": {
    "path": "src/pages/Runbook.tsx",
-   "lines": 342,
+   "lines": 341,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -189037,7 +189088,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 598,
+   "lines": 597,
    "exports": [
     "function Shop"
    ],
@@ -191031,7 +191082,7 @@
   },
   "src/services/certificationsService.ts": {
    "path": "src/services/certificationsService.ts",
-   "lines": 415,
+   "lines": 426,
    "exports": [
     "interface Certification",
     "interface UserCertification",
@@ -191226,6 +191277,9 @@
     "(new Date(uc.expires_at).getTime() - Date.now()) / (1000 * 60 * 60 * 24)",
     "? new Date(Date.now() + (cert.validity_months || 0) * 30 * 24 * 60 * 60 * 1000).toISOString()",
     "? new Date(Date.now() + cert.validity_months * 30 * 24 * 60 * 60 * 1000).toISOString()"
+   ],
+   "side_effects": [
+    "notify"
    ],
    "pagination": [
     "10"
@@ -196912,7 +196966,7 @@
   },
   "src/services/shopService.ts": {
    "path": "src/services/shopService.ts",
-   "lines": 488,
+   "lines": 513,
    "exports": [
     "type RewardCategory",
     "type RewardRarity",
@@ -197059,7 +197113,8 @@
     }
    ],
    "rule_comments": [
-    "pendente antigo nao pode sumir atras das paginas mais novas."
+    "pendente antigo nao pode sumir atras das paginas mais novas.",
+    "vale, e mostrar o desconto faria o resgate ser sempre recusado."
    ]
   },
   "src/services/slaTargetsService.ts": {
@@ -197480,7 +197535,7 @@
   },
   "src/services/trailsService.ts": {
    "path": "src/services/trailsService.ts",
-   "lines": 551,
+   "lines": 560,
    "exports": [
     "interface LearningTrail",
     "interface TrailModule",
@@ -197519,6 +197574,10 @@
     },
     {
      "table": "certifications",
+     "op": "select"
+    },
+    {
+     "table": "user_certifications",
      "op": "select"
     },
     {
@@ -197596,6 +197655,11 @@
     "certifications": [
      "id",
      "trail_id"
+    ],
+    "user_certifications": [
+     "certification_id",
+     "id",
+     "user_id"
     ],
     "trail_prerequisites": [
      "prerequisite_trail_id",
@@ -201713,6 +201777,19 @@
     "o atalho de emitir so aparece para admin (RLS exige admin para emitir a outro usuario)"
    ]
   },
+  "src/test/certificadoEmissaoManual.test.ts": {
+   "path": "src/test/certificadoEmissaoManual.test.ts",
+   "lines": 58,
+   "is_test": true,
+   "errors": [
+    "new row violates row-level security policy"
+   ],
+   "tests": [
+    "emissão manual de certificação",
+    "emitir não vira erro quando só o aviso ao colaborador é recusado",
+    "renovar não vira erro pelo aviso, e o aviso não repete o data da emissão"
+   ]
+  },
   "src/test/certificates.simulation.test.ts": {
    "path": "src/test/certificates.simulation.test.ts",
    "lines": 63,
@@ -204996,11 +205073,12 @@
   },
   "src/test/lojaResgateIdempotente.test.tsx": {
    "path": "src/test/lojaResgateIdempotente.test.tsx",
-   "lines": 100,
+   "lines": 107,
    "is_test": true,
    "tests": [
     "resgate da loja",
     "manda uma chave de operacao junto com a recompensa",
+    "manda o total que o diálogo mostrou, para o banco não cobrar acima dele",
     "recarregar a pagina e tentar de novo reusa a mesma chave",
     "depois do sucesso a proxima compra usa outra chave"
    ]
@@ -209889,7 +209967,7 @@
   },
   "src/test/shopPurchaseRpc.test.ts": {
    "path": "src/test/shopPurchaseRpc.test.ts",
-   "lines": 122,
+   "lines": 163,
    "is_test": true,
    "tests": [
     "compra da loja",
@@ -209899,12 +209977,15 @@
     "estoque insuficiente também é traduzido",
     "promocao esgotada e recusada, nunca cobrada pelo preco cheio",
     "reconhece a repeticao da chave e nao repete efeitos colaterais",
-    "compra sem id de registro é tratada como falha"
+    "compra sem id de registro é tratada como falha",
+    "com o total exibido, pede ao banco que recuse cobrar acima dele",
+    "promoção vencida com o diálogo aberto: avisa o preço novo e não compra pelo cheio",
+    "banco sem a função nova (%s) cai na compra de sempre"
    ]
   },
   "src/test/shopService.test.ts": {
    "path": "src/test/shopService.test.ts",
-   "lines": 352,
+   "lines": 356,
    "is_test": true,
    "tests": [
     "shopService — catálogo",
@@ -209939,6 +210020,7 @@
     "updatePromotion lança quando a promoção não existe",
     "deletePromotion propaga erro e resolve sem erro",
     "getDiscountedPrice aplica desconto em moedas antes do percentual",
+    "getDiscountedPrice com 0 em moedas não aplica o percentual, como o banco",
     "getDiscountedPrice arredonda o percentual",
     "getDiscountedPrice não fica negativo",
     "getDiscountedPrice sem desconto mantém o preço",
@@ -210991,7 +211073,7 @@
   },
   "src/test/trailsService.test.ts": {
    "path": "src/test/trailsService.test.ts",
-   "lines": 320,
+   "lines": 328,
    "is_test": true,
    "rule_comments": [
     "`module_progress` e somente leitura para o cliente; a RPC cria a linha"
@@ -211016,6 +211098,7 @@
     "trilha já concluída não repete missão nem auditoria",
     "conclusão da trilha é auditada pelo banco e libera certificado",
     "trilha sem certificado vinculado não emite certificado",
+    "certificado já emitido pelo banco não é emitido de novo pelo cliente",
     "falha ao checar conquistas não derruba a conclusão",
     "reordenar módulos grava cada posição e não chama o banco sem mudanças",
     "trilha sem pré-requisito está liberada",
@@ -220671,10 +220754,37 @@
   }
  },
  "git": {
-  "sha": "3d95d9ae3c7f8c1816a019f9134e29863949c8a0",
+  "sha": "50b7915d8ad7f56de10b4a7ae9441e084c3e74e0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "50b7915",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "docs(design): registra a reverificacao de 28/12 das 150 etapas (#1204)",
+    "files": [
+     ".storybook/storybook.lock",
+     "playwright-report/index.html",
+     "src/components/MyDevelopmentPlanWidget.tsx",
+     "src/components/cards/SetRewardsPanel.tsx",
+     "src/hooks/__tests__/useShop.test.tsx",
+     "src/hooks/useShop.ts",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/LuckyWheelAdmin.tsx",
+     "src/pages/Runbook.tsx",
+     "src/pages/Shop.tsx",
+     "src/services/certificationsService.ts",
+     "src/services/shopService.ts",
+     "src/services/trailsService.ts",
+     "src/test/certificadoEmissaoManual.test.ts",
+     "src/test/lojaResgateIdempotente.test.tsx",
+     "src/test/shopPurchaseRpc.test.ts",
+     "src/test/shopService.test.ts",
+     "src/test/trailsService.test.ts",
+     "test-results/.last-run.json"
+    ]
+   },
    {
     "sha": "3d95d9a",
     "date": "2026-12-28",
@@ -221487,17 +221597,6 @@
      "src/test/segundoFatorGate.test.tsx",
      "src/test/sessaoExpirada.test.ts"
     ]
-   },
-   {
-    "sha": "4ea4559",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(front): quebra o laco infinito de refetch da sincronizacao entre abas (#1171)",
-    "files": [
-     "src/components/Providers.tsx",
-     "src/lib/syncEntreAbas.ts",
-     "src/test/syncEntreAbasSemLaco.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -221516,6 +221615,10 @@
    [
     "src/pages/IncidentMetrics.tsx",
     5
+   ],
+   [
+    "src/pages/Runbook.tsx",
+    4
    ],
    [
     "src/components/goals/GoalCard.tsx",
@@ -221554,31 +221657,27 @@
     4
    ],
    [
-    "src/components/auction/AuctionAdminTable.tsx",
+    "src/components/MyDevelopmentPlanWidget.tsx",
     3
    ],
    [
-    "src/components/auction/AuctionCard.tsx",
+    "src/components/cards/SetRewardsPanel.tsx",
     3
    ],
    [
-    "src/pages/Runbook.tsx",
+    "src/hooks/useShop.ts",
     3
    ],
    [
-    "src/pages/Duels.tsx",
+    "src/pages/AdminTelemetria.tsx",
     3
    ],
    [
-    "src/pages/WebhookSubscriptionDetail.tsx",
+    "src/pages/LuckyWheelAdmin.tsx",
     3
    ],
    [
-    "src/components/AnalyticsWidget.tsx",
-    3
-   ],
-   [
-    "src/components/CompetencyRadar.tsx",
+    "src/pages/Shop.tsx",
     3
    ]
   ]

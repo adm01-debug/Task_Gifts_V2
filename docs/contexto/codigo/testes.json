@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 790,
+ "total": 791,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 777
+  "unit": 778
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 762
+   "arquivos": 763
   },
   {
    "padrao": "outro",
@@ -172,11 +172,11 @@
   {
    "arquivo": "src/hooks/__tests__/useShop.test.tsx",
    "tipo": "unit",
-   "linhas": 155,
+   "linhas": 170,
    "testa": [
     "src/hooks/useShop.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/pages/__tests__/Auth.test.tsx",
@@ -1583,6 +1583,16 @@
    "testa": [
     "src/components/TeamCertificationsPanel.tsx",
     "src/components/certifications/EmitirCertificacaoDialog.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/certificadoEmissaoManual.test.ts",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "src/services/certificationsService.ts",
+    "src/services/notificationsService.ts"
    ],
    "casos": 2
   },
@@ -3243,12 +3253,12 @@
   {
    "arquivo": "src/test/lojaResgateIdempotente.test.tsx",
    "tipo": "unit",
-   "linhas": 100,
+   "linhas": 107,
    "testa": [
     "src/components/accessibility/AccessibilityProvider.tsx",
     "src/pages/Shop.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/test/lojaRewardNaUrl176.test.tsx",
@@ -5709,22 +5719,22 @@
   {
    "arquivo": "src/test/shopPurchaseRpc.test.ts",
    "tipo": "unit",
-   "linhas": 122,
+   "linhas": 163,
    "testa": [
     "src/services/shopService.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "src/test/shopService.test.ts",
    "tipo": "unit",
-   "linhas": 352,
+   "linhas": 356,
    "testa": [
     "src/services/auditService.ts",
     "src/services/notificationsService.ts",
     "src/services/shopService.ts"
    ],
-   "casos": 38
+   "casos": 39
   },
   {
    "arquivo": "src/test/sidebarDisclosure.test.tsx",
@@ -6346,11 +6356,11 @@
   {
    "arquivo": "src/test/trailsService.test.ts",
    "tipo": "unit",
-   "linhas": 320,
+   "linhas": 328,
    "testa": [
     "src/services/trailsService.ts"
    ],
-   "casos": 25
+   "casos": 26
   },
   {
    "arquivo": "src/test/transicaoDirecional.test.tsx",
@@ -7707,7 +7717,7 @@
   "src/services/campaignImportService.ts": 2,
   "src/services/campaignTeamsService.ts": 1,
   "src/services/celebrationsService.ts": 2,
-  "src/services/certificationsService.ts": 1,
+  "src/services/certificationsService.ts": 2,
   "src/services/checkinsService.ts": 2,
   "src/services/churnPredictionService.ts": 1,
   "src/services/climateSurveyService.ts": 3,
@@ -7744,7 +7754,7 @@
   "src/services/moodTrackerService.ts": 1,
   "src/services/nineBoxService.ts": 3,
   "src/services/notificationTemplatesService.ts": 1,
-  "src/services/notificationsService.ts": 7,
+  "src/services/notificationsService.ts": 8,
   "src/services/nr1RiskService.ts": 4,
   "src/services/onboardingService.ts": 3,
   "src/services/oneOnOnePreparationService.ts": 2,

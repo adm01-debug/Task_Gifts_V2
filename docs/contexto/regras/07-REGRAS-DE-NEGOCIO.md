@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d95d9ae3c` · branch `main` · 2026-12-29 00:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `50b7915d8a` · branch `main` · 2026-12-29 01:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3177,7 +3177,7 @@ _nenhum item encontrado_
 | `{/* Eram dois elementos de 40-50% da viewport com blur de 120-150px` | `src/pages/Index.tsx` |
 | `transition={{ delay: 0.4 + i * 0.1 }}` | `src/pages/Leagues.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/LearningTrails.tsx` |
-| `Faixa saudável: 15% a 40% sem prêmio` | `src/pages/LuckyWheelAdmin.tsx` |
+| `Recompensa variável saudável: 15% a 40%` | `src/pages/LuckyWheelAdmin.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/pages/SeasonalEventDetail.tsx` |
 | `transition={{ duration: 0.2, delay: Math.min(index * 0.03, 0.5) }}` | `src/pages/SocialFeed.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/TrailDetail.tsx` |
@@ -4223,7 +4223,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6919 testes em 773 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6929 testes em 774 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4234,8 +4234,8 @@ _nenhum item encontrado_
 | `src/test/profilesService.test.ts` | 48 | profilesService.update — 0 linhas nao e erro generico (etapa 36) · diz que o perfil nao existe/sem permissao em vez de PGRST116 · devolve o perfil quando o UPDATE atinge a linha · profilesService — leitura pública … |
 | `src/test/campaignImportService.test.ts` | 47 | campaignImportService.loadDirectory · usa a RPC administrativa (dados pessoais não são lidos direto em profiles) · lista vazia vira array vazio · erro da RPC é propagado … |
 | `src/test/wagerIntegrity.test.ts` | 45 | accuracyZScore · retorna 0 sem amostra · retorna 0 para baseline degenerada · é zero quando a acurácia bate exatamente o acaso … |
+| `src/test/shopService.test.ts` | 44 | shopService — catálogo · getRewards só traz ativas, ordenadas por raridade e preço · getRewards devolve [] com data null · getRewardsByCategory filtra categoria … |
 | `src/test/moodTrackerService.test.ts` | 43 | constantes de humor · são cinco níveis de 1 a 5 · cada nível tem emoji, rótulo e cor distintos · há dez fatores pré-definidos … |
-| `src/test/shopService.test.ts` | 43 | shopService — catálogo · getRewards só traz ativas, ordenadas por raridade e preço · getRewards devolve [] com data null · getRewardsByCategory filtra categoria … |
 | `src/test/duelsService.test.ts` | 42 | duelsService — placar em andamento · leva o XP atual para todos os duelos ativos do usuário · sem duelo ativo não grava nada · duelsService — leitura com perfis … |
 | `src/test/pushDevices.simulation.test.ts` | 42 | buildDeviceList — saneamento de linhas · descarta linhas sem id ou sem endpoint · nunca quebra com entrada nula/indefinida · deduplica ids repetidos mantendo a primeira ocorrência … |
 | `src/test/engagementReportsService.test.ts` | 41 | engagementReportsService.getCompletionTrend · devolve um ponto por mês, do mais antigo ao atual · abandono são as tarefas iniciadas e não concluídas no mês · nunca reporta abandono negativo … |
@@ -4274,9 +4274,9 @@ _nenhum item encontrado_
 | `src/test/departmentWarAdminService.test.ts` | 28 | departmentWarAdminService.departmentOptions · mapeia departamentos em ordem alfabética com efetivo zerado · lista vazia vira array vazio · conta o efetivo pela regra do servidor: vinculo aberto, cargo com area e perfil confirmado … |
 | `src/test/edgeErrors.simulation.test.ts` | 28 | normalizeRetryAfter · usa 60s como padrão para valores inválidos · aceita números e strings numéricas, arredondando para cima · limita a 1h para evitar mensagens absurdas … |
 | `src/test/onboardingService.test.ts` | 28 | catálogo de passos · tem 11 passos com id único · todo passo tem título, descrição, ícone e recompensas positivas · as rotas informadas começam com barra … |
+| `src/test/trailsService.test.ts` | 28 | trailsService · lista só trilhas publicadas e devolve lista vazia quando não há linhas · devolve null quando a trilha não existe em vez de estourar · junta módulos na trilha e devolve lista vazia se a trilha não tiver módulos … |
 | `src/test/autoChallengesService.test.ts` | 27 | autoChallengesService.generateWeeklyChallenges · gera uma escolha de cada dificuldade disponível · sem desafios difíceis gera só easy + medium · lista vazia não quebra … |
 | `src/test/leaguesService.test.ts` | 27 | leaguesService · getAllLeagues ordena por tier · getAllLeagues devolve [] com data null · getMyLeague sem usuário logado devolve null … |
-| `src/test/trailsService.test.ts` | 27 | trailsService · lista só trilhas publicadas e devolve lista vazia quando não há linhas · devolve null quando a trilha não existe em vez de estourar · junta módulos na trilha e devolve lista vazia se a trilha não tiver módulos … |
 | `src/test/predictiveFeedbackService.test.ts` | 26 | computeEngagementScore · sinal máximo vale 100 · sinal zerado vale 0 · pondera cada sinal conforme os pesos documentados … |
 | `src/test/bossReport.edgecases.test.ts` | 25 | buildBossReport — fronteiras da janela · inclui os extremos exatos e exclui 1 ms fora · janela 0 traz todo o histórico, inclusive o futuro registrado · normaliza dias inválidos (NaN, negativo, fracionário) … |
 | `src/test/bossWinRateGoalService.test.ts` | 25 | bossWinRateGoalService — leitura · converte a meta de porcentagem para fração · aceita meta em texto vindo do banco · prende valores fora da faixa … |
@@ -4414,10 +4414,12 @@ _nenhum item encontrado_
 | `src/test/redirecionamentoSeguro.test.ts` | 11 | destino seguro do ?redirect= · aceita caminho interno, com query e hash · recusa URL absoluta e protocol-relative · recusa esquema perigoso e barra invertida … |
 | `src/test/scratchCardService.test.ts` | 11 | scratchCardService — listagem · list ordena por criação e limita a 50 · list devolve [] sem dado e propaga erro · scratchCardService — concessão … |
 | `src/test/seasonalEventsService.test.ts` | 11 | seasonalEventsService.incrementProgress · delega o incremento à RPC do banco · não escreve progresso pelo cliente · evento fora da janela não gera erro … |
+| `src/test/shopPurchaseRpc.test.ts` | 11 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
 | `src/test/tradingCards.simulation.test.ts` | 11 | Álbum de cartas — simulação massiva · preserva invariantes de sorteio, garantia e contabilidade em 800 cenários · é determinístico e indiferente à ordem de chegada do pool · resiste a pool corrompido sem lançar exceção … |
 | `src/test/vaziosVerdadeirosEFalhas.test.tsx` | 11 | vazios verdadeiros e falhas de consulta · geo: ligado=%s, registrar tudo=%s não promete acesso liberado · alertas: consulta que falha não diz que não há alerta · integrações: filtro de rotação sem resultado não diz que não houve entrega … |
 | `src/test/xpBalancing.test.ts` | 11 | xpBalancingService · computeGini retorna 0 para distribuição uniforme · computeGini retorna alto para distribuição desigual · median e mean funcionam … |
 | `tests/e2e/smoke.spec.ts` | 11 | Smoke — bootstrap da aplicação · carrega /auth sem erros de console críticos · rota protegida redireciona para /auth quando deslogado · rota /previsoes da gamificacao e protegida e navega de verdade … |
+| `src/hooks/__tests__/useShop.test.tsx` | 10 | useShopRewards · busca a lista de recompensas · useUserPurchases · não busca sem usuário autenticado … |
 | `src/test/boardChallenge.simulation.test.ts` | 10 | resolveChallenge · credita a recompensa integral no acerto de primeira · credita metade na segunda tentativa · mantém travado com tentativa restante … |
 | `src/test/campaignTeamSplitRevert.simulation.test.ts` | 10 | revertCampaignTeamSplit — casos de borda · recusa lote inexistente · é idempotente: segunda reversão não estorna de novo · não reverte lote sem linhas pagas … |
 | `src/test/competencyService.test.ts` | 10 | competencyService.getUserCompetencies · usuário sem histórico recebe as 6 áreas zeradas · conhecimento técnico soma aulas concluídas e nota média · nunca passa de 100 mesmo com muito histórico … |
@@ -4437,7 +4439,6 @@ _nenhum item encontrado_
 | `src/test/weeklyChallengesService.test.ts` | 10 | weeklyChallengesService.startChallenge · cria o duelo da semana no servidor e devolve o desafio · devolve created=false quando o duelo da semana já existia · erro do servidor propaga … |
 | `src/test/unit-legado/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
 | `supabase/functions/_shared/contracts/registry.contract.spec.ts` | 10 | registro de contratos cobre TODAS as edge functions · cada pasta de supabase/functions tem contrato e fixtures (nenhum endpoint sem validação) · cada contrato é coerente (nome = chave, métodos, auth, schema) · funções com corpo obrigatório têm casos de campo ausente, tipo errado e valor vazio … |
-| `src/hooks/__tests__/useShop.test.tsx` | 9 | useShopRewards · busca a lista de recompensas · useUserPurchases · não busca sem usuário autenticado … |
 | `src/test/aiCoachService.test.ts` | 9 | aiCoachService — leitura · getMessages ordena do mais antigo e aplica o limite · getMessages aceita limite customizado e devolve [] sem dado · getMessages engole o erro, avisa e devolve [] … |
 | `src/test/auctionDelivery.simulation.test.ts` | 9 | resolveAuctionDelivery — casos determinísticos · não entrega nada quando ninguém deu lance · leilão simbólico não mexe em estoque · estoque ilimitado sempre reserva … |
 | `src/test/cabecalhoMobile.test.ts` | 9 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
@@ -4486,7 +4487,6 @@ _nenhum item encontrado_
 | `src/test/pullToRefreshResultado.test.tsx` | 8 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
 | `src/test/screenFeedback196.test.tsx` | 8 | ScreenFeedback (etapa 196) · aparece depois de 2 s e some com  · nao aparece em /loja nem em /auth · nao aparece dentro dos 14 dias do ultimo prompt … |
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
-| `src/test/shopPurchaseRpc.test.ts` | 8 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
 | `src/test/telemetriaVoltar183.test.tsx` | 8 | nav_back (etapa 183) · com historico: used_fallback=false, method button e navigate(-1) · sem historico: used_fallback=true e vai para a rota de reserva · gesto de borda gera method swipe, nao button … |
 | `src/test/textosDeTelaEtapas85e93.test.tsx` | 8 | codificação · os atalhos da busca mostram emojis de verdade · nenhum arquivo de src tem UTF-8 gravado duas vezes · power-ups … |
 | `src/test/tourOnboarding177.test.tsx` | 8 | tour de onboarding (etapa 177) · começa só depois do atraso e quando o perfil não diz concluído · não inicia se o perfil já tem o tour concluído (outro aparelho) · não inicia quando a chegada veio de push/deep link … |
@@ -4527,7 +4527,7 @@ _nenhum item encontrado_
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
-| … +473 linhas — lista completa em `context.json` | | |
+| … +474 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4563,6 +4563,7 @@ _nenhum item encontrado_
 | `notify` | `src/hooks/useWarLeadership.ts` |
 | `publish(` | `src/services/auctionService.ts` |
 | `publish(` | `src/services/bossBattleService.ts` |
+| `notify` | `src/services/certificationsService.ts` |
 | `invoke(` | `src/services/externalTaskService.ts` |
 | `notifyAchievement` | `src/services/notificationsService.ts` |
 | `notifyCompetencyGap` | `src/services/notificationsService.ts` |
@@ -4893,4 +4894,4 @@ _nenhum item encontrado_
 | em insights determinísticos que a UI apenas renderiza. | `src/lib/sequenceProcedureStats.ts` |
 | - Garantir invariantes de negócio (MTTA <= MTTR, limites máximos sãos). | `src/lib/slaTargets.ts` |
 | * Limite superior defensivo: 30 dias em minutos. */ | `src/lib/slaTargets.ts` |
-| … +358 linhas — lista completa em `context.json` | |
+| … +359 linhas — lista completa em `context.json` | |

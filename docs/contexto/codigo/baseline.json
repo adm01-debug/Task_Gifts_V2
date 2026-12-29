@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d95d9ae3c7f8c1816a019f9134e29863949c8a0",
+  "commit": "50b7915d8ad7f56de10b4a7ae9441e084c3e74e0",
   "branch": "main",
-  "data_commit": "2026-12-28T21:35:28-03:00",
+  "data_commit": "2026-12-28T21:55:22-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "50b7915",
+    "data": "2026-12-28",
+    "assunto": "docs(design): registra a reverificacao de 28/12 das 150 etapas (#1204)"
+   },
    {
     "sha": "3d95d9a",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "6f81dc5",
     "data": "2026-12-27",
     "assunto": "fix(consultas): corrige ligas, perfil, ranking de kudos, permissões e polling (#1172)"
-   },
-   {
-    "sha": "0ef0365",
-    "data": "2026-12-27",
-    "assunto": "fix(navegacao): rolagem, voltar, links e fluxos incompletos (#1175)"
    }
   ],
-  "arquivos_mudados_7d": 840,
+  "arquivos_mudados_7d": 848,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -202,12 +202,12 @@
     "mudancas": 19
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 19
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 18
+    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2603,
-  "arquivos_codigo": 2008,
-  "linhas_codigo": 342001,
+  "arquivos_total": 2604,
+  "arquivos_codigo": 2009,
+  "linhas_codigo": 342188,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 403,
   "cron_jobs": 46,
-  "testes": 790,
+  "testes": 791,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 91245
+   "linhas": 91247
   },
   "src/constants": {
    "arquivos": 1,
@@ -404,7 +404,7 @@
   },
   "src/hooks": {
    "arquivos": 165,
-   "linhas": 18784
+   "linhas": 18808
   },
   "src/i18n": {
    "arquivos": 2,
@@ -424,19 +424,19 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29755
+   "linhas": 29753
   },
   "src/services": {
    "arquivos": 118,
-   "linhas": 25921
+   "linhas": 25966
   },
   "src/stories": {
    "arquivos": 28,
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 759,
-   "linhas": 86607
+   "arquivos": 760,
+   "linhas": 86725
   },
   "src/types": {
    "arquivos": 2,
@@ -579,7 +579,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 6,
-  "arquivos_acima_500_linhas": 45
+  "arquivos_acima_500_linhas": 46
  },
  "todos": [
   {

@@ -2348,7 +2348,7 @@
     "SetRewardsPanelProps"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 154,
    "dominio": "components/cards",
    "hooks_locais": [],
    "tabelas": [],
@@ -9280,7 +9280,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 598,
+   "linhas": 597,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",

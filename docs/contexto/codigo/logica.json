@@ -1702,12 +1702,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components",
     "components/auth",
-    "components/sidebar",
-    "pages"
+    "components/sidebar"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -6305,7 +6304,7 @@
     "certificationsService"
    ],
    "export_default": null,
-   "linhas": 415,
+   "linhas": 426,
    "tabelas": [
     "certifications",
     "profiles",
@@ -6329,7 +6328,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -7357,7 +7356,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 118,
+   "usado_por": 119,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -7682,7 +7681,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -8820,7 +8819,7 @@
     "shopService"
    ],
    "export_default": null,
-   "linhas": 488,
+   "linhas": 513,
    "tabelas": [
     "shop_promotions",
     "shop_purchases",
@@ -9104,14 +9103,15 @@
     "trailsService"
    ],
    "export_default": null,
-   "linhas": 551,
+   "linhas": 560,
    "tabelas": [
     "certifications",
     "learning_trails",
     "module_progress",
     "trail_enrollments",
     "trail_modules",
-    "trail_prerequisites"
+    "trail_prerequisites",
+    "user_certifications"
    ],
    "rpcs": [
     "complete_trail_module",

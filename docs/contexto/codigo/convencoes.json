@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (762)",
+   "co-localizado (*.test) (763)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(design): registra a reverificacao de 28/12 das 150 etapas (#1204)",
    "fix(metas): premio do card de meta quebra linha sem partir o valor (E027) (#1205)",
    "fix(ui): tabelas em componente unico e meta de equipe com Progress (resgate da #1179) (#1203)",
    "fix(ui): abas das medalhas sem sobreposicao, trilha compacta e burn rate com quebra (#1202)",
-   "fix(a11y): acentua o rotulo do botao fechar formulario (#1199)",
-   "fix(formatos): decimais e plurais restantes passam pelo formatador pt-BR (#1198)"
+   "fix(a11y): acentua o rotulo do botao fechar formulario (#1199)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

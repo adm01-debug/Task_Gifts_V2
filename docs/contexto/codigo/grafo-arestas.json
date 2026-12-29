@@ -6759,7 +6759,6 @@
    "src/hooks/useSoundEffects.tsx",
    "src/hooks/useTempoEsgotado.ts",
    "src/hooks/useUrlState.ts",
-   "src/lib/copy.ts",
    "src/lib/format.ts",
    "src/lib/routes.ts",
    "src/lib/utils.ts",
@@ -7071,6 +7070,7 @@
   ],
   "src/services/certificationsService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/services/loggingService.ts",
    "src/services/notificationsService.ts"
   ],
   "src/services/checkinsService.ts": [
