@@ -8,6 +8,7 @@ import { useAllAchievements, useUserAchievements } from "@/hooks/useAchievements
 import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/ui/error-state";
 import { BehavioralBadgesWidget } from "@/components/BehavioralBadgesWidget";
+import { ColecaoDeSelos } from "@/components/gamification/ColecaoDeSelos";
 import { PageWrapper } from "@/components/PageWrapper";
 import { LARGURAS_DA_PAGINA } from "@/lib/larguraDaPagina";
 import { cn } from "@/lib/utils";
@@ -209,6 +210,15 @@ export default function Achievements() {
               transition={{ delay: 0.2 }}
             >
               <BehavioralBadgesWidget />
+            </motion.div>
+
+            {/* Selos e titulos cadastrados pelo admin */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+            >
+              <ColecaoDeSelos />
             </motion.div>
 
             {/* Tactical Tabs Navigation */}
