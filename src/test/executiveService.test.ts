@@ -63,4 +63,22 @@ describe("executiveService", () => {
     await expect(executiveService.getDepartmentMetrics()).rejects.toThrow("boom");
     expect(dep.apiError).toHaveBeenCalled();
   });
+
+  it("getDepartmentMetrics devolve o score do banco intacto, sem recalcular", async () => {
+    // O banco ja entrega o score pronto em 0-100. A tela somava nivel com
+    // assiduidade quando o score vinha zero, e o grafico mostrava numero inventado.
+    db.state.resp = {
+      data: [
+        { id: "d1", name: "Comercial", score: 0, avgLevel: 3, punctualityRate: 80, employeeCount: 4 },
+        { id: "d2", name: "Operacoes", score: 63, avgLevel: 5, punctualityRate: 100, employeeCount: 2 },
+      ],
+      error: null,
+    };
+
+    const r = await executiveService.getDepartmentMetrics();
+
+    const data = r as unknown as Array<{ name: string; score: number }>;
+    expect(data.map((d) => d.score)).toEqual([0, 63]);
+    expect(data[0].score).not.toBe(Math.round(3 * 10 + 80 * 0.5));
+  });
 });
