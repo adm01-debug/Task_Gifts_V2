@@ -12575,7 +12575,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 13745,
+   "linhas": 14027,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -17186,7 +17186,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 768,
+   "testes": 769,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

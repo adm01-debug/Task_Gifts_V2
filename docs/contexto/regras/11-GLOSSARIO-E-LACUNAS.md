@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `70c7835f74` · branch `main` · 2026-12-29 21:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ecdd4c2ae2` · branch `main` · 2026-12-29 22:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -21,6 +21,7 @@
 | `announcement_reads` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `announcements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `api_request_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `atraso_pendente_do_gestor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | types.ts |
 | `attendance_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `attendance_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `attendance_streaks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -102,6 +103,7 @@
 | `executive_monthly_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `external_api_keys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `external_tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `extrato_pontos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | types.ts |
 | `feedback_cycles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `feedback_evaluations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `feedback_questions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -169,6 +171,7 @@
 | `penalty_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `permission_groups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `pesos_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | types.ts |
 | `position_competencies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `position_task_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `positions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -304,10 +307,7 @@
 | `MetodoDeVoltar` (TS) | button \| swipe \| browser |  | `src/hooks/useNavigationHelpers.ts` |
 | `AppRole` (TS) | admin \| manager \| employee |  | `src/hooks/useRBAC.ts` |
 | `SupportedLocale` (TS) | pt-BR \| en-US \| es-ES |  | `src/i18n/translations.ts` |
-| `AuctionAdminStatus` (TS) | draft \| active \| closed \| cancelled |  | `src/lib/auctionAdmin.ts` |
-| `IssueLevel` (TS) | error \| warning |  | `src/lib/auctionAdmin.ts` |
-| `AdminAction` (TS) | publish \| close \| cancel |  | `src/lib/auctionAdmin.ts` |
-| … +173 linhas — lista completa em `context.json` | | | |
+| … +176 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -454,7 +454,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 241/259 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 244/262 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 799,
+ "total": 800,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 786
+  "unit": 787
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 771
+   "arquivos": 772
   },
   {
    "padrao": "outro",
@@ -4423,6 +4423,13 @@
     "src/services/permissionsService.ts"
    ],
    "casos": 28
+  },
+  {
+   "arquivo": "src/test/pesoDeTarefa.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [],
+   "casos": 10
   },
   {
    "arquivo": "src/test/pisoFonteLegivel.test.ts",

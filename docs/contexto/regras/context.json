@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "70c7835f749b7062ad949e7ffe99d58c69e3e743",
+  "sha": "ecdd4c2ae2d361a8352e38cda9d918740e8c3af5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 21:29 UTC",
-  "files_total": 2663,
-  "code_files": 2498,
-  "code_lines": 410372
+  "generated_at": "2026-12-29 22:09 UTC",
+  "files_total": 2666,
+  "code_files": 2501,
+  "code_lines": 411508
  },
  "version": "1.3.2",
- "facts_hash": "9d708bda0e60832e",
+ "facts_hash": "c5b71e6e5f60a09d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,9 +211,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1046,
+   ".ts": 1047,
    ".tsx": 944,
-   ".sql": 472,
+   ".sql": 474,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -21323,6 +21323,274 @@
     "comment": "Trilha imutável de exclusões. Sem acesso direto pela API: leitura por listar_registros_excluidos, volta por restaurar_registro_excluido. Sem FK de propósito: a trilha sobrevive ao que foi excluído.",
     "origin": "migration"
    },
+   "atraso_pendente_do_gestor": {
+    "columns": [
+     {
+      "name": "atraso_horas_uteis",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "circunstancia",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "classificar_ate",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "criado_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "dano",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "decidido_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "decidido_por",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "dias_uteis_atraso",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "fator_tempo",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "grau_decidido",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "motivo",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "natureza",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "origem_atraso",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "peso",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "peso_tarefa_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sistema",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tarefa_dono_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tipo",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "titulo",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "valor_pontos",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "extrato_pontos": {
+    "columns": [
+     {
+      "name": "atraso_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "conta_aberta",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "criado_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "estorna_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "explicacao",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "pontos",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "pontos_brutos",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "pontos_cortados_pelo_teto",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "referencia",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sistema",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tipo",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "vale_de_verdade",
+      "type": "boolean not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
    "indicadores_360_chaves": {
     "columns": [
      {
@@ -21476,6 +21744,133 @@
      {
       "name": "weight",
       "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "pesos_tarefa": {
+    "columns": [
+     {
+      "name": "aceita_bonus_antecipacao",
+      "type": "boolean not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ajuste_resposta_rapida",
+      "type": "boolean not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "atualizado_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "atualizado_por",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "conta_na_mae",
+      "type": "boolean not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "nota_cascata",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "nota_cliente",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "nota_data",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "nota_dinheiro",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "nota_irreversivel",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "pontua_por",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "prazo_minutos",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "rotulo",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sistema",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tipo",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "vigente_de",
+      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -27313,6 +27708,36 @@
     "src": "supabase/migrations/20261301400000_certificado_pelo_servidor.sql"
    },
    {
+    "name": "pesos_tarefa_leitura",
+    "table": "pesos_tarefa",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "name": "atraso_pendente_dono_le",
+    "table": "atraso_pendente_do_gestor",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "name": "extrato_pontos_do_dono",
+    "table": "extrato_pontos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -28731,6 +29156,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261301400000_certificado_pelo_servidor.sql"
+   },
+   {
+    "name": "pesos_tarefa_guarda",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "pesos_tarefa",
+    "function": "pesos_tarefa_antes_de_gravar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "name": "extrato_pontos_sem_update",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "extrato_pontos",
+    "function": "extrato_pontos_imutavel",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
    }
   ],
   "functions": {
@@ -35251,6 +35694,17 @@
      "user_certifications"
     ]
    },
+   "abrir_atraso_do_gestor": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -35262,7 +35716,73 @@
     "raises": [],
     "tables": []
    },
+   "atrasos_a_classificar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "Returns": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "bonus_da_entrega": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "cadastrar_peso_tarefa": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "classificar_atraso_da_tarefa": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "listar_pesos_tarefa": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "simular_atraso_da_tarefa": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -40213,6 +40733,22 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "name": "atraso_pendente_do_gestor_idx",
+    "table": "atraso_pendente_do_gestor",
+    "columns": "sistema, tarefa_dono_id",
+    "unique": true,
+    "where": "WHERE tarefa_dono_id IS NOT NULL",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "name": "extrato_pontos_user_idx",
+    "table": "extrato_pontos",
+    "columns": "user_id, criado_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
    }
   ],
   "cron_jobs": [
@@ -40888,7 +41424,9 @@
    "supabase/migrations/20261301400000_certificado_pelo_servidor.sql",
    "supabase/migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql",
    "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
+   "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
    "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
+   "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -41150,7 +41688,10 @@
    "colaborador_grupo_suprimento": "enabled",
    "colaboradores_sem_conta": "enabled",
    "registros_excluidos": "enabled",
-   "indicadores_360_chaves": "enabled"
+   "indicadores_360_chaves": "enabled",
+   "pesos_tarefa": "enabled",
+   "atraso_pendente_do_gestor": "enabled",
+   "extrato_pontos": "enabled"
   },
   "grants": [
    {
@@ -53770,6 +54311,174 @@
     "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pesos_tarefa",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pesos_tarefa",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "pesos_tarefa",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "atraso_pendente_do_gestor",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "atraso_pendente_do_gestor",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "atraso_pendente_do_gestor",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "extrato_pontos",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "extrato_pontos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "extrato_pontos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cadastrar_peso_tarefa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cadastrar_peso_tarefa",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "listar_pesos_tarefa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "listar_pesos_tarefa",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "abrir_atraso_do_gestor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "abrir_atraso_do_gestor",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "atrasos_a_classificar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "atrasos_a_classificar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_atraso_da_tarefa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_atraso_da_tarefa",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "meu_extrato_de_pontos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "meu_extrato_de_pontos",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -55393,6 +56102,71 @@
     "function": "indicadores_360_cadastrar_chave",
     "msg": "chave precisa de pelo menos 32 caracteres",
     "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "function": "pesos_tarefa_antes_de_gravar",
+    "msg": "somente admin ou gestor cadastra peso de tarefa",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "pesos_tarefa_antes_de_gravar",
+    "msg": "sistema, tipo e rotulo sao obrigatorios",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "extrato_pontos_imutavel",
+    "msg": "extrato de pontos nao se altera: registre um lancamento de correcao (estorna_id)",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "cadastrar_peso_tarefa",
+    "msg": "entre na sua conta para cadastrar peso de tarefa",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "cadastrar_peso_tarefa",
+    "msg": "somente admin ou gestor cadastra peso de tarefa",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "cadastrar_peso_tarefa",
+    "msg": "sistema e tipo sao obrigatorios",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "abrir_atraso_do_gestor",
+    "msg": "tarefa_dono_id obrigatorio",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "classificar_atraso_da_tarefa",
+    "msg": "entre na sua conta para classificar atraso",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "classificar_atraso_da_tarefa",
+    "msg": "somente admin ou gestor classifica atraso",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "classificar_atraso_da_tarefa",
+    "msg": "grau invalido: use G0, G1, G2a, G2b, G2c, G3 ou G4",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "classificar_atraso_da_tarefa",
+    "msg": "atraso nao encontrado",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "classificar_atraso_da_tarefa",
+    "msg": "reincidencia e caso intencional exigem motivo escrito",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "meu_extrato_de_pontos",
+    "msg": "entre na sua conta para ver o extrato",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
    }
   ],
   "seed": [],
@@ -55447,7 +56221,13 @@
    "column:user_challenges.completed_by": "Quem fechou o desafio. Nulo quando o fechamento veio de trigger (conclusao de aula, checkin, kudos) sem sessao ativa.",
    "column:task_scores.source": "internal = tarefa atribuida pelo gestor no Task Gifts; outro valor = sistema dono que gerou a linha. Tarefa externa do kit promo-tarefas mora em external_tasks (external_system + tarefa_dono_id). Bitrix24 removido (RB-190, DEC-15; migration 20261300700000).",
    "table:registros_excluidos": "Trilha imutável de exclusões. Sem acesso direto pela API: leitura por listar_registros_excluidos, volta por restaurar_registro_excluido. Sem FK de propósito: a trilha sobrevive ao que foi excluído.",
-   "table:indicadores_360_chaves": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda só o hash sha256."
+   "table:indicadores_360_chaves": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda só o hash sha256.",
+   "table:pesos_tarefa": "E456: peso de 1 a 5 por tipo de tarefa (ESPEC-PESO §2.1 e §3). Vigencia por data: mudanca de regra nunca recalcula o passado.",
+   "column:pesos_tarefa.conta_na_mae": "Tarefas que contam dentro de outra (ex.: arte-final dentro do fechamento da O.S.) nao recebem peso proprio.",
+   "column:pesos_tarefa.ajuste_resposta_rapida": "Primeira resposta ao cliente vale +1 de peso (diretriz do dono sobre atendimento rapido).",
+   "table:atraso_pendente_do_gestor": "E456: dossie de cada atraso e o rito que decide a natureza da falha (ESPEC-PESO §2.3). O sistema sozinho nunca passa de atraso simples (G1).",
+   "table:extrato_pontos": "E456: extrato de pontos so de acrescimo. Correcao e lancamento novo com estorna_id; nada e apagado nem alterado.",
+   "column:extrato_pontos.vale_de_verdade": "false = simulacao (nao abate saldo). So vira true quando a fase de perdas da especificacao for liberada."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -63597,7 +64377,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13784,
+   "lines": 14066,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -64360,8 +65140,8 @@
   },
   {
    "module": "src/test",
-   "files": 768,
-   "lines": 87173,
+   "files": 769,
+   "lines": 87245,
    "tables": [
     "enps_responses",
     "kudos",
@@ -64756,8 +65536,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 416,
-   "lines": 57603,
+   "files": 417,
+   "lines": 58360,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -64848,15 +65628,16 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 1,
-   "lines": 7,
+   "files": 2,
+   "lines": 32,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
-    "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql"
+    "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
+    "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql"
    ]
   },
   {
@@ -70039,6 +70820,7 @@
   ],
   "tables_only_in_schema": [
    "api_request_logs",
+   "atraso_pendente_do_gestor",
    "bingo_board_tasks",
    "bingo_boards",
    "bingo_cards",
@@ -70064,6 +70846,7 @@
    "evento_inbox",
    "external_api_keys",
    "external_tasks",
+   "extrato_pontos",
    "feedback_evaluations",
    "feedback_questions",
    "feedback_results",
@@ -70076,6 +70859,7 @@
    "nr1_risk_categories",
    "opinion_supports",
    "permission_groups",
+   "pesos_tarefa",
    "position_competencies",
    "prediction_options",
    "push_outbox_health_snapshots",
@@ -75439,6 +76223,14 @@
    {
     "file": "supabase/migrations/20261301200100_loja_admin_volta_a_gravar.sql",
     "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+    "value": "manager"
    }
   ],
   "comments": [
@@ -89388,6 +90180,121 @@
     "rule": "default '{}'::jsonb"
    },
    {
+    "table": "atraso_pendente_do_gestor",
+    "column": "atraso_horas_uteis",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "circunstancia",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "criado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "dano",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "dias_uteis_atraso",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "fator_tempo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "grau_decidido",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "natureza",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "origem_atraso",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "peso",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "sistema",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "tipo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "user_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "atraso_pendente_do_gestor",
+    "column": "valor_pontos",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "extrato_pontos",
+    "column": "criado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "extrato_pontos",
+    "column": "explicacao",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "extrato_pontos",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "extrato_pontos",
+    "column": "pontos",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "extrato_pontos",
+    "column": "pontos_cortados_pelo_teto",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "extrato_pontos",
+    "column": "tipo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "extrato_pontos",
+    "column": "user_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "extrato_pontos",
+    "column": "vale_de_verdade",
+    "rule": "obrigatório"
+   },
+   {
     "table": "indicadores_360_chaves",
     "column": "ativo",
     "rule": "obrigatório"
@@ -89465,6 +90372,81 @@
    {
     "table": "lucky_wheel_prizes",
     "column": "weight",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "aceita_bonus_antecipacao",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "ajuste_resposta_rapida",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "atualizado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "conta_na_mae",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "nota_cascata",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "nota_cliente",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "nota_data",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "nota_dinheiro",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "nota_irreversivel",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "pontua_por",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "rotulo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "sistema",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "tipo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pesos_tarefa",
+    "column": "vigente_de",
     "rule": "obrigatório"
    },
    {
@@ -101447,6 +102429,14 @@
    {
     "file": "supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql",
     "line": "WHERE e.created_at >= now() - interval '7 days';"
+   },
+   {
+    "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+    "line": "AND a.criado_em > now() - interval '30 days'"
+   },
+   {
+    "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+    "line": "classificar_ate timestamptz NOT NULL DEFAULT (now() + interval '2 days'),"
    }
   ],
   "percents": [
@@ -119597,6 +120587,50 @@
     "name": "super_admin interrompe a coleta e usa o catálogo completo"
    },
    {
+    "file": "src/test/pesoDeTarefa.test.ts",
+    "name": "peso por tarefa e natureza do atraso (E456)"
+   },
+   {
+    "file": "src/test/pesoDeTarefa.test.ts",
+    "name": "as tres tabelas nascem fechadas para escrita direta"
+   },
+   {
+    "file": "src/test/pesoDeTarefa.test.ts",
+    "name": "o extrato nao se altera: so acrescimo com lancamento de correcao"
+   },
+   {
+    "file": "src/test/pesoDeTarefa.test.ts",
+    "name": "as cinco notas vao de 0 a 2 e somam ate 10 pontos"
+   },
+   {
+    "file": "src/test/pesoDeTarefa.test.ts",
+    "name": "a faixa do peso segue a especificacao: 0-1=1, 2-3=2, 4-5=3, 6-7=4, 8-10=5"
+   },
+   {
+    "file": "src/test/pesoDeTarefa.test.ts",
+    "name": "G0 nao gera lancamento e o resto entra como simulacao"
+   },
+   {
+    "file": "src/test/pesoDeTarefa.test.ts",
+    "name": "G3 e G4 exigem motivo escrito"
+   },
+   {
+    "file": "src/test/pesoDeTarefa.test.ts",
+    "name": "teto por tarefa e teto do mes estao implementados"
+   },
+   {
+    "file": "src/test/pesoDeTarefa.test.ts",
+    "name": "tipo sem peso cadastrado entra com peso 2 e avisa"
+   },
+   {
+    "file": "src/test/pesoDeTarefa.test.ts",
+    "name": "quem cadastra e quem classifica e admin ou gestor"
+   },
+   {
+    "file": "src/test/pesoDeTarefa.test.ts",
+    "name": "a migration fecha com a trilha de exclusao"
+   },
+   {
     "file": "src/test/pisoFonteLegivel.test.ts",
     "name": "piso de fonte de 12px (etapa 109)"
    },
@@ -135915,6 +136949,36 @@
     "src": "supabase/migrations/20261301400000_certificado_pelo_servidor.sql"
    },
    {
+    "name": "pesos_tarefa_leitura",
+    "table": "pesos_tarefa",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "name": "atraso_pendente_dono_le",
+    "table": "atraso_pendente_do_gestor",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "name": "extrato_pontos_do_dono",
+    "table": "extrato_pontos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -137333,6 +138397,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261301400000_certificado_pelo_servidor.sql"
+   },
+   {
+    "name": "pesos_tarefa_guarda",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "pesos_tarefa",
+    "function": "pesos_tarefa_antes_de_gravar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "name": "extrato_pontos_sem_update",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "extrato_pontos",
+    "function": "extrato_pontos_imutavel",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
    }
   ],
   "db_functions": {
@@ -143853,6 +144935,17 @@
      "user_certifications"
     ]
    },
+   "abrir_atraso_do_gestor": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -143864,7 +144957,73 @@
     "raises": [],
     "tables": []
    },
+   "atrasos_a_classificar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "Returns": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "bonus_da_entrega": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "cadastrar_peso_tarefa": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "classificar_atraso_da_tarefa": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "listar_pesos_tarefa": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "simular_atraso_da_tarefa": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -145806,6 +146965,71 @@
     "function": "indicadores_360_cadastrar_chave",
     "msg": "chave precisa de pelo menos 32 caracteres",
     "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "function": "pesos_tarefa_antes_de_gravar",
+    "msg": "somente admin ou gestor cadastra peso de tarefa",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "pesos_tarefa_antes_de_gravar",
+    "msg": "sistema, tipo e rotulo sao obrigatorios",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "extrato_pontos_imutavel",
+    "msg": "extrato de pontos nao se altera: registre um lancamento de correcao (estorna_id)",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "cadastrar_peso_tarefa",
+    "msg": "entre na sua conta para cadastrar peso de tarefa",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "cadastrar_peso_tarefa",
+    "msg": "somente admin ou gestor cadastra peso de tarefa",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "cadastrar_peso_tarefa",
+    "msg": "sistema e tipo sao obrigatorios",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "abrir_atraso_do_gestor",
+    "msg": "tarefa_dono_id obrigatorio",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "classificar_atraso_da_tarefa",
+    "msg": "entre na sua conta para classificar atraso",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "classificar_atraso_da_tarefa",
+    "msg": "somente admin ou gestor classifica atraso",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "classificar_atraso_da_tarefa",
+    "msg": "grau invalido: use G0, G1, G2a, G2b, G2c, G3 ou G4",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "classificar_atraso_da_tarefa",
+    "msg": "atraso nao encontrado",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "classificar_atraso_da_tarefa",
+    "msg": "reincidencia e caso intencional exigem motivo escrito",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "meu_extrato_de_pontos",
+    "msg": "entre na sua conta para ver o extrato",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
    }
   ],
   "db_generated": [
@@ -148545,6 +149769,15 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "atraso_pendente_do_gestor": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: user_id = auth.uid() OR public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "attendance_records": {
     "rls": "enabled",
     "SELECT": [
@@ -149749,6 +150982,15 @@
      "authenticated: has_role(auth.uid(), 'admin'::app_role)"
     ]
    },
+   "extrato_pontos": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "feedback_cycles": {
     "rls": "enabled",
     "SELECT": [
@@ -150682,6 +151924,15 @@
     "DELETE": [
      "public: has_role(auth.uid(), 'admin'::app_role)"
     ]
+   },
+   "pesos_tarefa": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: true"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "position_competencies": {
     "rls": "enabled",
@@ -152365,7 +153616,8 @@
    "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql",
    "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql",
    "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
-   "supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql"
+   "supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql",
+   "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -165353,6 +166605,174 @@
     "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pesos_tarefa",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pesos_tarefa",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "pesos_tarefa",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "atraso_pendente_do_gestor",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "atraso_pendente_do_gestor",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "atraso_pendente_do_gestor",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "extrato_pontos",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "extrato_pontos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "extrato_pontos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cadastrar_peso_tarefa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cadastrar_peso_tarefa",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "listar_pesos_tarefa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "listar_pesos_tarefa",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "abrir_atraso_do_gestor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "abrir_atraso_do_gestor",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "atrasos_a_classificar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "atrasos_a_classificar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_atraso_da_tarefa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_atraso_da_tarefa",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "meu_extrato_de_pontos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "meu_extrato_de_pontos",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -166568,6 +167988,12 @@
    ],
    "_internal.migration_log": [],
    "registros_excluidos": [],
+   "atraso_pendente_do_gestor": [
+    "criado_em"
+   ],
+   "extrato_pontos": [
+    "criado_em"
+   ],
    "indicadores_360_chaves": [
     "criado_em",
     "criado_por"
@@ -166575,6 +168001,9 @@
    "lucky_wheel_prizes": [
     "created_at",
     "updated_at"
+   ],
+   "pesos_tarefa": [
+    "atualizado_em"
    ],
    "demographic_values_panel": [
     "created_at",
@@ -166816,6 +168245,11 @@
     "user_power_ups",
     "cost_coins",
     "integer"
+   ],
+   [
+    "atraso_pendente_do_gestor",
+    "valor_pontos",
+    "number"
    ],
    [
     "lucky_wheel_prizes",
@@ -167641,7 +169075,7 @@
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "241/259 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "244/262 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -182795,7 +184229,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13727,
+   "lines": 14009,
    "exports": [
     "type Json",
     "type Database",
@@ -209303,6 +210737,24 @@
     "super_admin interrompe a coleta e usa o catálogo completo"
    ]
   },
+  "src/test/pesoDeTarefa.test.ts": {
+   "path": "src/test/pesoDeTarefa.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "peso por tarefa e natureza do atraso (E456)",
+    "as tres tabelas nascem fechadas para escrita direta",
+    "o extrato nao se altera: so acrescimo com lancamento de correcao",
+    "as cinco notas vao de 0 a 2 e somam ate 10 pontos",
+    "a faixa do peso segue a especificacao: 0-1=1, 2-3=2, 4-5=3, 6-7=4, 8-10=5",
+    "G0 nao gera lancamento e o resto entra como simulacao",
+    "G3 e G4 exigem motivo escrito",
+    "teto por tarefa e teto do mes estao implementados",
+    "tipo sem peso cadastrado entra com peso 2 e avisa",
+    "quem cadastra e quem classifica e admin ou gestor",
+    "a migration fecha com a trilha de exclusao"
+   ]
+  },
   "src/test/pisoFonteLegivel.test.ts": {
    "path": "src/test/pisoFonteLegivel.test.ts",
    "lines": 40,
@@ -222687,9 +224139,26 @@
    "path": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
    "lines": 251
   },
+  "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql": {
+   "path": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+   "lines": 757,
+   "role_checks": [
+    "admin",
+    "manager"
+   ],
+   "temporal": [
+    "AND a.criado_em > now() - interval '30 days'",
+    "classificar_ate timestamptz NOT NULL DEFAULT (now() + interval '2 days'),"
+   ],
+   "uses_service_role": true
+  },
   "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql": {
    "path": "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
    "lines": 7
+  },
+  "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql": {
+   "path": "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
+   "lines": 25
   },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
@@ -222829,10 +224298,23 @@
   }
  },
  "git": {
-  "sha": "70c7835f749b7062ad949e7ffe99d58c69e3e743",
+  "sha": "ecdd4c2ae2d361a8352e38cda9d918740e8c3af5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ecdd4c2",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat: peso por tarefa e natureza do atraso com bonus (E456) (#1245)",
+    "files": [
+     "scripts/db-audit/migration-pendentes.json",
+     "src/integrations/supabase/types.ts",
+     "src/test/pesoDeTarefa.test.ts",
+     "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+     "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql"
+    ]
+   },
    {
     "sha": "70c7835",
     "date": "2026-12-29",
@@ -223144,26 +224626,16 @@
      "scripts/db-tests/resgate-com-teto.sql",
      "src/hooks/useShop.ts"
     ]
-   },
-   {
-    "sha": "787be0f",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(metas): aviso de erro ao adicionar key result, atualizar progresso e remover meta (#1207)",
-    "files": [
-     "src/hooks/useGoals.ts",
-     "src/test/metasComErroVisivel86.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db-audit/migration-pendentes.json",
-    3
+    4
    ],
    [
     "src/integrations/supabase/types.ts",
-    2
+    3
    ],
    [
     "docs/estado/22-auditoria-de-resgate-20261229.md",
@@ -223192,6 +224664,18 @@
    [
     "src/hooks/useShop.ts",
     2
+   ],
+   [
+    "src/test/pesoDeTarefa.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
+    1
    ],
    [
     "docs/contratos/indicadores-360/gifts.md",
@@ -223223,18 +224707,6 @@
    ],
    [
     "src/components/security/PasskeysPanel.tsx",
-    1
-   ],
-   [
-    "src/components/security/RateLimitRulesPanel.tsx",
-    1
-   ],
-   [
-    "src/components/shop-admin/RewardsManager.tsx",
-    1
-   ],
-   [
-    "src/pages/QuizAdmin.tsx",
     1
    ]
   ]

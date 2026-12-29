@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `70c7835f74` · branch `main` · 2026-12-29 21:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ecdd4c2ae2` · branch `main` · 2026-12-29 22:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `nine_box_evaluations` | Users can view their own evaluations | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `notification_preferences` | Users can manage own notification preferences | ALL | public | permissive | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
 | `notifications` | Authenticated insert notifications | INSERT | authenticated | permissive |  | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
-| … +266 linhas — lista completa em `context.json` | | | | | | |
+| … +269 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +1984 linhas — lista completa em `context.json` | | |
+| … +2022 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -765,6 +765,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_user_combo_do_cliente_zerado | BEFORE INSERT | `user_combos` | `user_combo_do_cliente_zerado` |  |
 | trg_kudos_apagado | AFTER INSERT OR DELETE | `kudos` | `tg_kudos_apagado` |  |
 | trg_certificado_ao_concluir_trilha | AFTER INSERT OR UPDATE | `trail_enrollments` | `certificado_ao_concluir_trilha` |  |
+| pesos_tarefa_guarda | BEFORE INSERT OR UPDATE | `pesos_tarefa` | `pesos_tarefa_antes_de_gravar` |  |
+| extrato_pontos_sem_update | BEFORE UPDATE OR DELETE | `extrato_pontos` | `extrato_pontos_imutavel` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1070,7 +1072,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `cleanup_old_security_logs` | p_days_to_keep deve ser >= 1 | `supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql` |
 | `get_weekly_goals` | get_weekly_goals: sessao expirada | `supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql` |
 | `registros_excluidos_imutavel` | A trilha de exclusões não pode ser alterada nem apagada | `supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql` |
-| … +23 linhas — lista completa em `context.json` | | |
+| … +36 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3782,6 +3784,8 @@ _nenhum item encontrado_
 | `v_stuck_cutoff timestamptz := now() - interval '5 minutes';` | `supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql` |
 | `AND k.created_at >= now() - interval '7 days';` | `supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql` |
 | `WHERE e.created_at >= now() - interval '7 days';` | `supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql` |
+| `AND a.criado_em > now() - interval '30 days'` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
+| `classificar_ate timestamptz NOT NULL DEFAULT (now() + interval '2 days'),` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 
 ### H.3 Limites de paginação
 
@@ -4233,8 +4237,10 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql` |
 | `manager` | `supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql` |
 | `admin` | `supabase/migrations/20261301200100_loja_admin_volta_a_gravar.sql` |
+| `admin` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
+| `manager` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 
-## K. Testes como especificação (6964 testes em 782 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6975 testes em 783 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4418,6 +4424,7 @@ _nenhum item encontrado_
 | `src/test/experimentoAB24.test.tsx` | 11 | sorteio do experimento (A24) · o mesmo sujeito cai sempre na mesma variante · chaves diferentes sorteiam de forma independente · divide a base perto de meio a meio … |
 | `src/test/ipWhitelistService.test.ts` | 11 | ipWhitelistService · lista vazia quando nenhum IP foi liberado · registra quem liberou o IP · erro ao liberar propaga … |
 | `src/test/mensagensColaboradoresZapp.test.tsx` | 11 | MensagensColaboradores — envio pelo Zapp Web V2 · envia ao colaborador escolhido e limpa o texto · avisa que o colaborador sem telefone nao recebe · diz para qual grupo vai o aviso do colaborador sem telefone … |
+| `src/test/pesoDeTarefa.test.ts` | 11 | peso por tarefa e natureza do atraso (E456) · as tres tabelas nascem fechadas para escrita direta · o extrato nao se altera: so acrescimo com lancamento de correcao · as cinco notas vao de 0 a 2 e somam ate 10 pontos … |
 | `src/test/predictiveFeedback.test.ts` | 11 | predictiveFeedbackService — pure logic · returns a bounded score between 0 and 100 · classifies critical when inactive for a week or more · classifies critical for very low score regardless of inactivity … |
 | `src/test/pushOutboxHealth.simulation.test.ts` | 11 | pushOutboxHealth — invariantes · fila saudável recebe score 100 e severidade ok · fila vazia sem histórico não acusa despachante parado · backlog crítico rebaixa severidade e score … |
 | `src/test/quizStatsService.test.ts` | 11 | quizStatsService · não grava resposta sem sessão · grava pela RPC que decide o acerto no servidor, sem mandar is_correct · grava o tempo como zero quando não informado e a opção como nula … |
@@ -4537,8 +4544,7 @@ _nenhum item encontrado_
 | `src/test/progressoAcessivel.test.tsx` | 7 | Progress acessível (etapa 99) · repassa value ao Radix e expõe aria-valuenow · limita valor fora do intervalo entre 0 e 100 · sem valor fica indeterminado e não inventa número … |
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
-| `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
-| … +482 linhas — lista completa em `context.json` | | |
+| … +483 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 416,
+ "migrations": 417,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -196,6 +196,7 @@
   "_two_factor_registrar_sessao",
   "_two_factor_sessao_atual",
   "_two_factor_sessao_liberada",
+  "abrir_atraso_do_gestor",
   "accept_campaign_goal",
   "achievement_condition_met",
   "acknowledge_security_alert",
@@ -218,6 +219,8 @@
   "approve_password_reset",
   "arquivar_registro_excluido",
   "assign_engagement_questions",
+  "atraso_do_dia_util",
+  "atrasos_a_classificar",
   "attendance_check_in",
   "attendance_check_out",
   "auto_block_ip",
@@ -232,12 +235,14 @@
   "barrar_exclusao_em_massa",
   "barrar_truncate",
   "bingo_metric_value",
+  "bonus_da_entrega",
   "boss_hook_attendance_streaks",
   "boss_hook_task_scores",
   "boss_hook_trail_enrollments",
   "boss_phase_alert_hook",
   "bulk_enroll_campaign",
   "bulk_rotate_webhook_secrets",
+  "cadastrar_peso_tarefa",
   "calculate_enps_score",
   "can_handle_opinion",
   "cancel_auction",
@@ -263,6 +268,7 @@
   "claim_onboarding_step_reward",
   "claim_push_outbox",
   "claim_seasonal_reward",
+  "classificar_atraso_da_tarefa",
   "cleanup_expired_challenges",
   "cleanup_expired_idempotency_keys",
   "cleanup_old_security_logs",
@@ -302,6 +308,10 @@
   "erf_inverse",
   "expire_card_trades",
   "expire_climate_surveys",
+  "extrato_pontos_imutavel",
+  "faixa_do_peso",
+  "fator_da_natureza",
+  "fator_do_dano",
   "fechar_ciclo_ligas",
   "finish_lightning_round",
   "finish_memory_session",
@@ -405,6 +415,7 @@
   "list_stuck_board_players",
   "list_tournaments",
   "list_wager_questions",
+  "listar_pesos_tarefa",
   "listar_registros_excluidos",
   "log_auction_admin_event",
   "log_campaign_progress",
@@ -420,6 +431,7 @@
   "lucky_drop_limite_diario",
   "lucky_drop_rewards",
   "mark_mentorship_mission_part",
+  "meu_extrato_de_pontos",
   "minhas_tarefas_externas",
   "mission_period",
   "modelos_de_notificacao_com_emissor",
@@ -432,6 +444,8 @@
   "open_lucky_drop",
   "open_mission_progress",
   "penalidade_da_regra",
+  "peso_do_caso",
+  "pesos_tarefa_antes_de_gravar",
   "place_auction_bid",
   "place_prediction_stake",
   "pode_revisar_reset_senha",
@@ -499,6 +513,7 @@
   "settle_duel",
   "settle_prediction_market",
   "settle_tournament_rewards",
+  "simular_atraso_da_tarefa",
   "skip_onboarding",
   "snapshot_lucky_wheel_payout",
   "snapshot_push_outbox_health",
@@ -956,6 +971,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "extrato_pontos_sem_update",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "extrato_pontos",
+   "funcao": "extrato_pontos_imutavel"
+  },
+  {
    "nome": "update_feedback_cycles_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1227,6 +1249,13 @@
    "evento": "update",
    "tabela": "permission_groups",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "pesos_tarefa_guarda",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "pesos_tarefa",
+   "funcao": "pesos_tarefa_antes_de_gravar"
   },
   {
    "nome": "update_position_task_templates_updated_at",
@@ -3623,6 +3652,227 @@
    },
    "drift": {
     "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "atraso_pendente_do_gestor": {
+   "colunas": {
+    "atraso_horas_uteis": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "circunstancia": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "classificar_ate": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "(now() + interval '2 days')",
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dano": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "decidido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "decidido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dias_uteis_atraso": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "fator_tempo": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "grau_decidido": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "grau_proposto": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "natureza": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "origem_atraso": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'medido'",
+     "ref": null
+    },
+    "peso": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "peso_tarefa_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "pesos_tarefa"
+    },
+    "sistema": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tarefa_dono_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "titulo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "valor_pontos": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "atraso_pendente_dono_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "atraso_pendente_do_gestor_idx",
+     "colunas": "sistema, tarefa_dono_id",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "peso_tarefa_id->pesos_tarefa",
+    "user_id->profiles"
+   ],
+   "criada_em": "20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+   "colunas_types": {
+    "atraso_horas_uteis": "number",
+    "circunstancia": "number",
+    "classificar_ate": "string | null",
+    "criado_em": "string",
+    "dano": "number",
+    "decidido_em": "string | null",
+    "decidido_por": "string | null",
+    "dias_uteis_atraso": "number",
+    "fator_tempo": "number",
+    "grau_decidido": "string",
+    "id": "string",
+    "motivo": "string | null",
+    "natureza": "number",
+    "origem_atraso": "string",
+    "peso": "number",
+    "peso_tarefa_id": "string | null",
+    "sistema": "string",
+    "tarefa_dono_id": "string | null",
+    "tipo": "string",
+    "titulo": "string | null",
+    "user_id": "string",
+    "valor_pontos": "number"
+   },
+   "drift": {
+    "so_na_migration": [
+     "grau_proposto"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -14750,6 +15000,146 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "extrato_pontos": {
+   "colunas": {
+    "atraso_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "atraso_pendente_do_gestor"
+    },
+    "conta_aberta": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "estorna_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "extrato_pontos"
+    },
+    "explicacao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "pontos": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pontos_brutos": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pontos_cortados_pelo_teto": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "vale_de_verdade": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "extrato_pontos_do_dono",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "extrato_pontos_user_idx",
+     "colunas": "user_id, criado_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "atraso_id->atraso_pendente_do_gestor",
+    "estorna_id->extrato_pontos",
+    "user_id->profiles"
+   ],
+   "criada_em": "20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+   "colunas_types": {
+    "atraso_id": "string | null",
+    "conta_aberta": "Json | null",
+    "criado_em": "string",
+    "estorna_id": "string | null",
+    "explicacao": "string",
+    "id": "string",
+    "pontos": "number",
+    "pontos_brutos": "number | null",
+    "pontos_cortados_pelo_teto": "number",
+    "referencia": "string | null",
+    "sistema": "string | null",
+    "tipo": "string",
+    "user_id": "string",
+    "vale_de_verdade": "boolean"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": [
+     "referencia",
+     "sistema"
+    ]
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "extrato_pontos_sem_update"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "feedback_cycles": {
    "colunas": {
     "created_at": {
@@ -23041,6 +23431,171 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "pesos_tarefa": {
+   "colunas": {
+    "aceita_bonus_antecipacao": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "ajuste_resposta_rapida": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "atualizado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "conta_na_mae": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "nota_cascata": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "nota_cliente": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "nota_data": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "nota_dinheiro": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "nota_irreversivel": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "pontua_por": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pessoa'",
+     "ref": null
+    },
+    "prazo_minutos": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "rotulo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sistema": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "vigente_de": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "pesos_tarefa_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+   "colunas_types": {
+    "aceita_bonus_antecipacao": "boolean",
+    "ajuste_resposta_rapida": "boolean",
+    "atualizado_em": "string",
+    "atualizado_por": "string | null",
+    "conta_na_mae": "boolean",
+    "id": "string",
+    "nota_cascata": "number",
+    "nota_cliente": "number",
+    "nota_data": "number",
+    "nota_dinheiro": "number",
+    "nota_irreversivel": "number",
+    "pontua_por": "string",
+    "prazo_minutos": "number | null",
+    "rotulo": "string",
+    "sistema": "string",
+    "tipo": "string",
+    "vigente_de": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "pesos_tarefa_guarda"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "position_competencies": {
    "colunas": {

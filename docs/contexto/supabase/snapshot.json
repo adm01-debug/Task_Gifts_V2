@@ -56530,9 +56530,13 @@
             {
               "file": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64814,7 +64818,7 @@
               "hits": 15
             }
           ],
-          "code_total_files": 177,
+          "code_total_files": 178,
           "cron": [],
           "db": [
             "public._require_admin",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `70c7835f749b7062ad949e7ffe99d58c69e3e743` (2026-12-29T18:28:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ecdd4c2ae2d361a8352e38cda9d918740e8c3af5` (2026-12-29T19:08:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1988), SQL (472), Markdown (97), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1989), SQL (474), Markdown (97), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2647 |
-| arquivos_codigo | 2020 |
-| linhas_codigo | 342855 |
+| arquivos_total | 2650 |
+| arquivos_codigo | 2021 |
+| linhas_codigo | 343209 |
 | rotas | 96 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -45,10 +45,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 546 |
 | hooks | 189 |
 | edge_functions | 25 |
-| tabelas | 258 |
-| migrations | 416 |
+| tabelas | 261 |
+| migrations | 417 |
 | cron_jobs | 48 |
-| testes | 799 |
+| testes | 800 |
 | workflows | 8 |
 | scripts | 72 |
 | docs_md | 97 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (470), src/pages (67), src/contexts (6)
 - hooks: src/hooks (163), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (155), src/services (118), src/integrations (3)
-- testes: co-localizado (*.test) (771), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (772), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (49), scripts/ci (7), scripts/db-audit (4)
@@ -305,7 +305,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 3 — ex.: evolution-webhook, external-send-message, x
 - tabelas_sem_rls: 1 — ex.: lucky_wheel_prizes
 - tabelas_usadas_sem_definicao: 12 — ex.: avatars, contacts, external_channel_routing
-- tabelas_com_drift_migration_vs_types: 18 — ex.: achievements, economy_grants, engagement_factors
+- tabelas_com_drift_migration_vs_types: 20 — ex.: achievements, atraso_pendente_do_gestor, economy_grants
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
@@ -315,8 +315,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17164 nós · 44246 arestas · 1218 comunidades · grafo do commit `70c7835f`
-- comunidades maiores: vitest (423), react (336), lucide-react (328), cn (287), badge.tsx (284), client.ts (248), skeleton.tsx (244), @testing-library/react (241), Providers.tsx (167), PageShell.tsx (143), react-router-dom (138), @tanstack/react-query (135)
+- 17194 nós · 44288 arestas · 1230 comunidades · grafo do commit `ecdd4c2a`
+- comunidades maiores: vitest (391), react (386), skeleton.tsx (373), card.tsx (366), cn (353), @testing-library/react (221), AdminPanel.tsx (180), lucide-react (172), MobileDrawer.tsx (155), getErrorMessage (146), assinaturaUnicaNotificacoes.test.tsx (141), client.ts (123)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -414,6 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `ecdd4c2` feat: peso por tarefa e natureza do atraso com bonus (E456) (#1245)
 - 2026-12-29 `70c7835` feat: porta de numeros indicadores-360 para o Promo 360 (#1244)
 - 2026-12-29 `3c9cd05` fix(exclusao): telas apontam para Registros excluidos em vez de prometer irreversibilidade (#1243)
 - 2026-12-29 `90d0611` docs(estado): fecha a auditoria de resgate com o que foi aplicado em producao (#1241)
@@ -428,7 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `ed40f4d` fix(metas): tela de metas em portugues simples (#1235)
 - 2026-12-29 `b8cfee1` fix(design): E074 fecha a escala de cantos em quatro degraus (#1234)
 - 2026-12-29 `40e7b30` fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1231)
-- 2026-12-29 `576b537` fix(campanhas): nome e podio dos times legiveis no celular (#1218)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

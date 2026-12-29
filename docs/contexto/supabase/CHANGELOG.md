@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 22:09 UTC
+
+- **functions** alterado (2): `public.aplicar_trilha_exclusao()`, `public.has_role(_user_id uuid, _role app_role)`
+
 ## 2026-12-29 21:29 UTC
 
 - **functions** alterado (2): `public.aplicar_trilha_exclusao()`, `public.has_role(_user_id uuid, _role app_role)`
