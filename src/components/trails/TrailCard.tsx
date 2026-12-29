@@ -37,11 +37,11 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: isLocked ? 0 : -4 }} transition={{ duration: 0.2 }}>
        <Card variant={isLocked ? "subtle" : "interactive"} className={`overflow-hidden transition-all duration-300 h-full flex flex-col ${isLocked ? 'bg-muted/40' : hasCertification ? 'ring-1 ring-warning/30 hover:border-primary/30' : ''}`}>
-        <div className="relative group/card-img h-40 overflow-hidden bg-muted/20 flex items-center justify-center">
+        <div className="relative group/card-img h-32 overflow-hidden bg-muted/20 flex items-center justify-center">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-black/40 z-10" />
           <motion.div 
             whileHover={{ scale: 1.2, rotate: 5 }}
-            className={`text-6xl z-20 transition-all duration-500 ${isLocked ? 'opacity-30 grayscale' : ''}`}
+            className={`text-4xl z-20 transition-all duration-500 ${isLocked ? 'opacity-30 grayscale' : 'drop-shadow-lg'}`}
           >
             {trail.icon}
           </motion.div>
@@ -68,7 +68,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
 
         <CardHeader className="pb-2 pt-4">
            <CardTitle className="text-xl font-bold tracking-tight leading-tight group-hover:text-primary transition-colors">{trail.title}</CardTitle>
-           <p className="text-sm text-muted-foreground mt-2 line-clamp-2 min-h-[40px] leading-relaxed">{trail.description}</p>
+           <p className="text-sm text-muted-foreground mt-2 line-clamp-2 min-h-[2.5rem] leading-relaxed">{trail.description}</p>
         </CardHeader>
         <CardContent className="flex-1 flex flex-col justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
@@ -102,7 +102,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
                 <motion.div 
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
-                  className="h-full bg-primary shadow-[0_0_10px_hsl(var(--primary) /0.5)]" 
+                  className="h-full bg-primary shadow-glow-primary" 
                 />
               </div>
             </div>
@@ -115,7 +115,7 @@ export function TrailCard({ trail, enrollment, hasCertification, certificationNa
                   ? "bg-success/10 text-success border border-success/40 hover:bg-success/10" 
                   : status === "locked" 
                     ? "bg-muted text-muted-foreground cursor-not-allowed" 
-                    : "shadow-[0_10px_20px_hsl(var(--primary) /0.2)] hover:shadow-[0_15px_30px_hsl(var(--primary) /0.3)] hover:-translate-y-0.5"
+                    : "shadow-md hover:shadow-lg hover:-translate-y-0.5"
               }`}
               variant={status === "completed" ? "outline" : "default"}
               onClick={isLocked ? undefined : (enrollment ? onContinue : onEnroll)} 
