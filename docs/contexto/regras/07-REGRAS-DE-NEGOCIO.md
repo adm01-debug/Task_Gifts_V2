@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ecdd4c2ae2` · branch `main` · 2026-12-29 22:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `64a3109400` · branch `main` · 2026-12-29 22:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3178,7 +3178,6 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.05 }}` | `src/pages/DailyWagerPage.tsx` |
 | `delay: Math.min(index * 0.04, 0.4),` | `src/pages/DepartmentWarPage.tsx` |
 | `Queima do orçamento de erros vs SLO. Alertas em 50% / 75% / 90%.` | `src/pages/ErrorBudget.tsx` |
-| `const departmentChartData = departments?.map(d => ({ name: d.name, score: d.score \|\| Math.round(d.avgLevel * 10 + d.punctualityRate * 0.5), employees: d.employe …` | `src/pages/ExecutiveDashboard.tsx` |
 | `// - Countable/duration metrics (lowerIsBetter): relative regression ≥ 30%.` | `src/pages/ExecutiveMonthlyReport.tsx` |
 | `const DEFAULT_REL_PCT = 30; // 30% MoM em métricas contáveis/duração` | `src/pages/ExecutiveMonthlyReport.tsx` |
 | `transition={{ delay: i * 0.1 }}` | `src/pages/Goals.tsx` |
@@ -4240,7 +4239,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 | `manager` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 
-## K. Testes como especificação (6975 testes em 783 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6979 testes em 784 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4491,6 +4490,7 @@ _nenhum item encontrado_
 | `src/test/conquistasTopo113.test.ts` | 8 | E113 · conquistas chegam mais rapido ao topo · nao sobrou nenhum dos enfeites grandes do resumo · o resumo usa padding e espacamento enxutos · o numero de conquistas e o anel ficam em tamanho de leitura … |
 | `src/test/destaqueNasPaginas174.test.tsx` | 8 | etapa 174: a página destino rola até o item do aviso · missão: rola, realça e tira o parâmetro da URL depois · só avisa que o item sumiu depois que os dados chegam · conquista apontada pela chave do servidor … |
 | `src/test/erroDeMutation194.test.ts` | 8 | etapa 194 - erro de mutation por rota · mutation que rejeita gera exatamente um evento, com a rota de window.location · o onError local continua rodando junto do global (toast preservado) · mutation sem chave vira  … |
+| `src/test/executiveService.test.ts` | 8 | executiveService · getMetrics devolve o objeto da RPC · getMetrics propaga e registra erro · getMonthlyTrends devolve a lista e tolera data null … |
 | `src/test/exportReports.test.ts` | 8 | exportReports · gera CSV com cabeçalho, título das seções e colunas declaradas · formata percentual e marca valores ausentes com - · infere colunas da primeira linha quando não declaradas … |
 | `src/test/focusTrapNosOverlays.test.tsx` | 8 | foco preso nos overlays base · dialog: Tab no ultimo elemento volta ao primeiro · dialog: Shift+Tab no primeiro vai ao ultimo · sheet: Tab cicla dentro da folha … |
 | `src/test/formTelemetry195.test.tsx` | 8 | useFormTelemetry (etapa 195) · digitar sem enviar e desmontar gera um form_abandon com o ultimo campo · submit ok gera form_submit_ok e nenhum abandon · erro de validacao registra o nome do campo, nunca o valor … |
@@ -4520,7 +4520,6 @@ _nenhum item encontrado_
 | `src/test/cartoesClicaveisComTeclado.test.tsx` | 7 | sucessão: cartão de posição crítica abre pelo teclado · cada posição é um botão com nome acessível próprio · Enter e Espaço abrem o plano — não só o clique · a seta decorativa não é anunciada … |
 | `src/test/celebracoesBannerDismissPersistente.test.tsx` | 7 | CelebrationsBanner - dismiss persistente · some apos o X e nao reaparece num novo mount (reload simulado) · volta a aparecer quando o registro persistido e de outro dia · CelebrationsBanner - resgate do premio … |
 | `src/test/conquistasTexto140.test.ts` | 7 | E140 — Conquistas e medalhas em linguagem simples · a página abre como Conquistas · o resumo fala em progresso e conquistas, sem posto militar · as raridades usam nomes comuns … |
-| `src/test/executiveService.test.ts` | 7 | executiveService · getMetrics devolve o objeto da RPC · getMetrics propaga e registra erro · getMonthlyTrends devolve a lista e tolera data null … |
 | `src/test/feedAcoes93.test.ts` | 7 | Ações do feed alcançáveis no toque e no teclado (etapa 93) · o item do feed usa as reações persistidas, não botões decorativos · comentar abre os comentários da atividade, com a contagem real · não sobrou botão de curtir com estado local que não gravava nada … |
 | `src/test/goalBetCountdown.test.ts` | 7 | computeGoalBetCountdown · ignora mercados que não estão abertos · marca como fechado quando o prazo já passou · classifica urgência por faixas … |
 | `src/test/goalBetHistoryCsv.test.ts` | 7 | buildGoalBetHistoryCsv · gera cabeçalho, linhas e totais · neutraliza injeção de fórmula e escapa separador · data inválida vira campo vazio e anulado é rotulado … |
@@ -4544,7 +4543,7 @@ _nenhum item encontrado_
 | `src/test/progressoAcessivel.test.tsx` | 7 | Progress acessível (etapa 99) · repassa value ao Radix e expõe aria-valuenow · limita valor fora do intervalo entre 0 e 100 · sem valor fica indeterminado e não inventa número … |
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
-| … +483 linhas — lista completa em `context.json` | | |
+| … +484 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

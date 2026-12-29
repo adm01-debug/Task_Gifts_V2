@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ecdd4c2ae2d361a8352e38cda9d918740e8c3af5",
+  "sha": "64a3109400c6866b97b3576412fc3fa4c21d44c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 22:11 UTC",
-  "files_total": 2666,
-  "code_files": 2501,
-  "code_lines": 411508
+  "generated_at": "2026-12-29 22:22 UTC",
+  "files_total": 2667,
+  "code_files": 2502,
+  "code_lines": 411550
  },
  "version": "1.3.2",
- "facts_hash": "c5b71e6e5f60a09d",
+ "facts_hash": "c71a62518576b6a0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1047,
+   ".ts": 1048,
    ".tsx": 944,
    ".sql": 474,
    ".mjs": 28,
@@ -64564,7 +64564,7 @@
   {
    "module": "src/pages",
    "files": 94,
-   "lines": 29875,
+   "lines": 29877,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -65140,8 +65140,8 @@
   },
   {
    "module": "src/test",
-   "files": 769,
-   "lines": 87245,
+   "files": 770,
+   "lines": 87285,
    "tables": [
     "enps_responses",
     "kudos",
@@ -103165,10 +103165,6 @@
     "line": "Queima do orçamento de erros vs SLO. Alertas em 50% / 75% / 90%."
    },
    {
-    "file": "src/pages/ExecutiveDashboard.tsx",
-    "line": "const departmentChartData = departments?.map(d => ({ name: d.name, score: d.score || Math.round(d.avgLevel * 10 + d.punctualityRate * 0.5), employees: d.employe …"
-   },
-   {
     "file": "src/pages/ExecutiveMonthlyReport.tsx",
     "line": "// - Countable/duration metrics (lowerIsBetter): relative regression ≥ 30%."
    },
@@ -110999,6 +110995,18 @@
     "name": "registra o log e propaga o erro"
    },
    {
+    "file": "src/test/dashboardSemFormulaFicticia.test.ts",
+    "name": "dashboard executivo nao inventa numero (E513)"
+   },
+   {
+    "file": "src/test/dashboardSemFormulaFicticia.test.ts",
+    "name": "o score do grafico vem do banco, sem soma de nivel com assiduidade"
+   },
+   {
+    "file": "src/test/dashboardSemFormulaFicticia.test.ts",
+    "name": "o eixo do grafico vai de 0 a 100 e a dica escreve a mesma escala"
+   },
+   {
     "file": "src/test/datasDeCelebracao.test.tsx",
     "name": "Card de datas de celebração"
    },
@@ -113397,6 +113405,10 @@
    {
     "file": "src/test/executiveService.test.ts",
     "name": "getDepartmentMetrics propaga erro"
+   },
+   {
+    "file": "src/test/executiveService.test.ts",
+    "name": "getDepartmentMetrics devolve o score do banco intacto, sem recalcular"
    },
    {
     "file": "src/test/experimentoAB24.test.tsx",
@@ -191243,7 +191255,7 @@
   },
   "src/pages/ExecutiveDashboard.tsx": {
    "path": "src/pages/ExecutiveDashboard.tsx",
-   "lines": 189,
+   "lines": 191,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -191263,9 +191275,6 @@
      "params": "metrics: ExecutiveMetricsData | undefined",
      "body": "punctualCheckin: { value: metrics?.punctualityRate || 0, target: 95 }, absenteeism: { value: null as number | null, target: 3 }, trainingCompletion: { value: metrics?.trainingCompletionRate || 0, target: 95 }, avgTrainingHours: { value: metrics?.avgTrainingHours || 0, target: 20 }, certifications: { value: metrics?.completedTrails || 0, target: 30 }, totalQuestsCompleted: metrics?.totalQuestsCompleted || 0, totalXpEarned: metrics?.totalXpEarned || 0,"
     }
-   ],
-   "percents": [
-    "const departmentChartData = departments?.map(d => ({ name: d.name, score: d.score || Math.round(d.avgLevel * 10 + d.punctualityRate * 0.5), employees: d.employe …"
    ]
   },
   "src/pages/ExecutiveMonthlyReport.tsx": {
@@ -205970,6 +205979,16 @@
     "registra o log e propaga o erro"
    ]
   },
+  "src/test/dashboardSemFormulaFicticia.test.ts": {
+   "path": "src/test/dashboardSemFormulaFicticia.test.ts",
+   "lines": 22,
+   "is_test": true,
+   "tests": [
+    "dashboard executivo nao inventa numero (E513)",
+    "o score do grafico vem do banco, sem soma de nivel com assiduidade",
+    "o eixo do grafico vai de 0 a 100 e a dica escreve a mesma escala"
+   ]
+  },
   "src/test/datasDeCelebracao.test.tsx": {
    "path": "src/test/datasDeCelebracao.test.tsx",
    "lines": 84,
@@ -207042,7 +207061,7 @@
   },
   "src/test/executiveService.test.ts": {
    "path": "src/test/executiveService.test.ts",
-   "lines": 67,
+   "lines": 85,
    "is_test": true,
    "tests": [
     "executiveService",
@@ -207051,7 +207070,8 @@
     "getMonthlyTrends devolve a lista e tolera data null",
     "getMonthlyTrends propaga erro",
     "getDepartmentMetrics devolve a lista e tolera data null",
-    "getDepartmentMetrics propaga erro"
+    "getDepartmentMetrics propaga erro",
+    "getDepartmentMetrics devolve o score do banco intacto, sem recalcular"
    ]
   },
   "src/test/experimentoAB24.test.tsx": {
@@ -224298,10 +224318,21 @@
   }
  },
  "git": {
-  "sha": "ecdd4c2ae2d361a8352e38cda9d918740e8c3af5",
+  "sha": "64a3109400c6866b97b3576412fc3fa4c21d44c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "64a3109",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): performance por departamento usa o score do banco, sem formula inventada (#1246)",
+    "files": [
+     "src/pages/ExecutiveDashboard.tsx",
+     "src/test/dashboardSemFormulaFicticia.test.ts",
+     "src/test/executiveService.test.ts"
+    ]
+   },
    {
     "sha": "ecdd4c2",
     "date": "2026-12-29",
@@ -224601,31 +224632,6 @@
     "author": "adm01-debug",
     "subject": "fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1219)",
     "files": []
-   },
-   {
-    "sha": "fc57d5d",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(banco): traz para a main os testes e a guarda de resgate da fila de migrations (#1209)",
-    "files": [
-     "docs/auditoria-migrations/MIGRATIONS-PRESAS.md",
-     "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
-     "docs/pendencias/17-combo-pago-pelo-banco.md",
-     "docs/pendencias/17-combo-pago-pelo-banco.sql",
-     "scripts/db-audit/consultas.sql",
-     "scripts/db-tests/certificado-pelo-servidor.sql",
-     "scripts/db-tests/combo-no-servidor.sql",
-     "scripts/db-tests/dois-fatores-admin.sql",
-     "scripts/db-tests/esquema-certificado-servidor.sql",
-     "scripts/db-tests/esquema-combo-servidor.sql",
-     "scripts/db-tests/esquema-dois-fatores-admin.sql",
-     "scripts/db-tests/esquema-loja-admin-e-teto.sql",
-     "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
-     "scripts/db-tests/loja-admin-grava.sql",
-     "scripts/db-tests/missao-e-kudos-sem-forja.sql",
-     "scripts/db-tests/resgate-com-teto.sql",
-     "src/hooks/useShop.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -224646,24 +224652,20 @@
     2
    ],
    [
-    "docs/auditoria-migrations/MIGRATIONS-PRESAS.md",
-    2
-   ],
-   [
     "docs/pendencias/15-backend-sem-ui.md",
     2
    ],
    [
-    "scripts/db-tests/certificado-pelo-servidor.sql",
-    2
+    "src/pages/ExecutiveDashboard.tsx",
+    1
    ],
    [
-    "scripts/db-tests/esquema-certificado-servidor.sql",
-    2
+    "src/test/dashboardSemFormulaFicticia.test.ts",
+    1
    ],
    [
-    "src/hooks/useShop.ts",
-    2
+    "src/test/executiveService.test.ts",
+    1
    ],
    [
     "src/test/pesoDeTarefa.test.ts",
@@ -224707,6 +224709,10 @@
    ],
    [
     "src/components/security/PasskeysPanel.tsx",
+    1
+   ],
+   [
+    "src/components/security/RateLimitRulesPanel.tsx",
     1
    ]
   ]

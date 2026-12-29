@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 800,
+ "total": 801,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 787
+  "unit": 788
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 772
+   "arquivos": 773
   },
   {
    "padrao": "outro",
@@ -2036,6 +2036,13 @@
    "casos": 13
   },
   {
+   "arquivo": "src/test/dashboardSemFormulaFicticia.test.ts",
+   "tipo": "unit",
+   "linhas": 22,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/datasDeCelebracao.test.tsx",
    "tipo": "unit",
    "linhas": 84,
@@ -2490,11 +2497,11 @@
   {
    "arquivo": "src/test/executiveService.test.ts",
    "tipo": "unit",
-   "linhas": 67,
+   "linhas": 85,
    "testa": [
     "src/services/executiveService.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/test/experimentoAB24.test.tsx",

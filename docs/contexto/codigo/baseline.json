@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ecdd4c2ae2d361a8352e38cda9d918740e8c3af5",
+  "commit": "64a3109400c6866b97b3576412fc3fa4c21d44c9",
   "branch": "main",
-  "data_commit": "2026-12-29T19:08:29-03:00",
+  "data_commit": "2026-12-29T19:16:34-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "64a3109",
+    "data": "2026-12-29",
+    "assunto": "fix(dashboard): performance por departamento usa o score do banco, sem formula inventada (#1246)"
+   },
    {
     "sha": "ecdd4c2",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "52a96dd",
     "data": "2026-12-29",
     "assunto": "chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1225)"
-   },
-   {
-    "sha": "64c7570",
-    "data": "2026-12-29",
-    "assunto": "security(edge): mascara dado pessoal no envio de erro ao Sentry (#1224)"
    }
   ],
-  "arquivos_mudados_7d": 905,
+  "arquivos_mudados_7d": 907,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -254,10 +254,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/WeeklyChallengeCard.tsx",
     "mudancas": 11
    },
@@ -270,7 +266,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
     "mudancas": 11
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2650,
-  "arquivos_codigo": 2021,
-  "linhas_codigo": 343209,
+  "arquivos_total": 2651,
+  "arquivos_codigo": 2022,
+  "linhas_codigo": 343251,
   "rotas": 96,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 261,
   "migrations": 417,
   "cron_jobs": 48,
-  "testes": 800,
+  "testes": 801,
   "workflows": 8,
   "scripts": 72,
   "docs_md": 97
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 94,
-   "linhas": 29875
+   "linhas": 29877
   },
   "src/services": {
    "arquivos": 119,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 769,
-   "linhas": 87245
+   "arquivos": 770,
+   "linhas": 87285
   },
   "src/types": {
    "arquivos": 2,

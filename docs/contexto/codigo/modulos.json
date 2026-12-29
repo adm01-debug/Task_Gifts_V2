@@ -13856,7 +13856,7 @@
    "modulo": "pages",
    "arquivos": 93,
    "testes": 0,
-   "linhas": 29688,
+   "linhas": 29690,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -17186,7 +17186,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 769,
+   "testes": 770,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

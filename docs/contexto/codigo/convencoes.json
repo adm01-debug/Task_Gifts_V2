@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (772)",
+   "co-localizado (*.test) (773)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(dashboard): performance por departamento usa o score do banco, sem formula inventada (#1246)",
    "feat: peso por tarefa e natureza do atraso com bonus (E456) (#1245)",
    "feat: porta de numeros indicadores-360 para o Promo 360 (#1244)",
    "fix(exclusao): telas apontam para Registros excluidos em vez de prometer irreversibilidade (#1243)",
-   "docs(estado): fecha a auditoria de resgate com o que foi aplicado em producao (#1241)",
-   "fix(notificacoes): lembrete de ponto aponta para a tabela que existe (#1240)"
+   "docs(estado): fecha a auditoria de resgate com o que foi aplicado em producao (#1241)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
