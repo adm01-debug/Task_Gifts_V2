@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(estado): fecha a auditoria de resgate com o que foi aplicado em producao (#1241)",
    "fix(notificacoes): lembrete de ponto aponta para a tabela que existe (#1240)",
    "fix(notificacoes): liga os cinco modelos que nao tinham emissor (#1239)",
    "feat(missoes): semeia as missoes de departamento que o motor ja sabia medir (#1238)",
-   "fix(notificacao): liga a notificacao a fila de push do aparelho (#1236)",
-   "security(banco): fecha no servidor certificado, combo, 2FA, loja, missão e elogio (#1210)"
+   "fix(notificacao): liga a notificacao a fila de push do aparelho (#1236)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

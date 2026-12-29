@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "de39c58a35f326b05226075e9a575bda2df66837",
+  "sha": "90d0611f8f98a44e3598e585fe40fd9292b422f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 17:18 UTC",
+  "generated_at": "2026-12-29 18:16 UTC",
   "files_total": 2658,
   "code_files": 2494,
   "code_lines": 409975
@@ -222464,10 +222464,19 @@
   }
  },
  "git": {
-  "sha": "de39c58a35f326b05226075e9a575bda2df66837",
+  "sha": "90d0611f8f98a44e3598e585fe40fd9292b422f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "90d0611",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "docs(estado): fecha a auditoria de resgate com o que foi aplicado em producao (#1241)",
+    "files": [
+     "docs/estado/22-auditoria-de-resgate-20261229.md"
+    ]
+   },
    {
     "sha": "de39c58",
     "date": "2026-12-29",
@@ -222766,39 +222775,12 @@
     "author": "adm01-debug",
     "subject": "fix(estados): retorno com proximo passo nas telas restantes (#1201)",
     "files": []
-   },
-   {
-    "sha": "50b7915",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "docs(design): registra a reverificacao de 28/12 das 150 etapas (#1204)",
-    "files": [
-     ".storybook/storybook.lock",
-     "playwright-report/index.html",
-     "src/components/MyDevelopmentPlanWidget.tsx",
-     "src/components/cards/SetRewardsPanel.tsx",
-     "src/hooks/__tests__/useShop.test.tsx",
-     "src/hooks/useShop.ts",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/LuckyWheelAdmin.tsx",
-     "src/pages/Runbook.tsx",
-     "src/pages/Shop.tsx",
-     "src/services/certificationsService.ts",
-     "src/services/shopService.ts",
-     "src/services/trailsService.ts",
-     "src/test/certificadoEmissaoManual.test.ts",
-     "src/test/lojaResgateIdempotente.test.tsx",
-     "src/test/shopPurchaseRpc.test.ts",
-     "src/test/shopService.test.ts",
-     "src/test/trailsService.test.ts",
-     "test-results/.last-run.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/hooks/useShop.ts",
-    3
+    "docs/estado/22-auditoria-de-resgate-20261229.md",
+    2
    ],
    [
     "scripts/db-audit/migration-pendentes.json",
@@ -222825,7 +222807,7 @@
     2
    ],
    [
-    "src/hooks/__tests__/useShop.test.tsx",
+    "src/hooks/useShop.ts",
     2
    ],
    [
@@ -222834,10 +222816,6 @@
    ],
    [
     "supabase/migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql",
-    1
-   ],
-   [
-    "docs/estado/22-auditoria-de-resgate-20261229.md",
     1
    ],
    [
@@ -222874,6 +222852,10 @@
    ],
    [
     "supabase/migrations/20261229120000_ponte_notificacao_push.sql",
+    1
+   ],
+   [
+    "docs/pendencias/01-mcp-json-com-segredo.md",
     1
    ]
   ]

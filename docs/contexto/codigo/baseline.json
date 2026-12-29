@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "de39c58a35f326b05226075e9a575bda2df66837",
+  "commit": "90d0611f8f98a44e3598e585fe40fd9292b422f0",
   "branch": "main",
-  "data_commit": "2026-12-29T14:03:24-03:00",
+  "data_commit": "2026-12-29T14:22:42-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "90d0611",
+    "data": "2026-12-29",
+    "assunto": "docs(estado): fecha a auditoria de resgate com o que foi aplicado em producao (#1241)"
+   },
    {
     "sha": "de39c58",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "9a09d57",
     "data": "2026-12-29",
     "assunto": "fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1222)"
-   },
-   {
-    "sha": "d81d1cd",
-    "data": "2026-12-29",
-    "assunto": "fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1219)"
    }
   ],
   "arquivos_mudados_7d": 900,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 139
+    "mudancas": 138
    },
    {
     "pasta": "supabase/functions/_shared",
