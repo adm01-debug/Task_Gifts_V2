@@ -7,7 +7,7 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (469)",
+   "src/components (470)",
    "src/pages (67)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (764)",
+   "co-localizado (*.test) (768)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 20,
  "extensao_componentes": [
-  ".tsx (545)"
+  ".tsx (546)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(banco): exclusão lógica com trilha, restauração e sem exclusão em massa (#1208)",
-   "docs(pendencias): registra o veredito das treze tabelas sem tela (#1237)",
-   "fix(gamificacao): alinha o tipo dos titulos com a tabela real (#1211)",
-   "fix(metas): tela de metas em portugues simples (#1235)",
-   "fix(design): E074 fecha a escala de cantos em quatro degraus (#1234)"
+   "fix(notificacoes): liga os cinco modelos que nao tinham emissor (#1239)",
+   "feat(missoes): semeia as missoes de departamento que o motor ja sabia medir (#1238)",
+   "fix(notificacao): liga a notificacao a fila de push do aparelho (#1236)",
+   "security(banco): fecha no servidor certificado, combo, 2FA, loja, missão e elogio (#1210)",
+   "feat(banco): exclusão lógica com trilha, restauração e sem exclusão em massa (#1208)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

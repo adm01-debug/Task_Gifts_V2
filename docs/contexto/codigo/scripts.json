@@ -207,7 +207,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/combo-no-servidor.sql",
@@ -270,7 +270,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/esquema-combo-servidor.sql",
@@ -279,7 +279,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/esquema-dois-fatores-admin.sql",
@@ -297,7 +297,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/esquema-fora-bitrix24.sql",
@@ -450,7 +450,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/fora-bitrix24.sql",

@@ -4924,7 +4924,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 215,
+   "usado_por": 216,
    "usado_por_modulos": [
     "components",
     "components/accessibility",
@@ -6983,11 +6983,12 @@
     "feedbackService"
    ],
    "export_default": null,
-   "linhas": 495,
+   "linhas": 509,
    "tabelas": [
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "notifications",
     "profiles"
    ],
    "rpcs": [],
@@ -7697,7 +7698,7 @@
     "textoDoModelo"
    ],
    "export_default": null,
-   "linhas": 112,
+   "linhas": 117,
    "tabelas": [
     "notification_templates"
    ],
@@ -7714,7 +7715,7 @@
     "hooks",
     "services"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

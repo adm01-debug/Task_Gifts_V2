@@ -21,7 +21,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.notifications | ~140 | 344.0 KB | 136.0 KB | 168.0 KB | 0 | ~1k | ~18.7k | 2026-12-29 |
 | public.query_telemetry | ~1k | 320.0 KB | 144.0 KB | 144.0 KB | 0 | ~170 | ~10 |  |
 | public.profiles | 8 | 296.0 KB | 8.0 KB | 248.0 KB | ~20 | ~123.3k | ~150 | 2026-12-16 |
-| public.push_outbox | ~170 | 272.0 KB | 120.0 KB | 112.0 KB | ~40 | ~106.7k | ~587.5k | 2026-12-13 |
+| public.push_outbox | ~170 | 272.0 KB | 120.0 KB | 112.0 KB | ~40 | ~106.7k | ~587.7k | 2026-12-13 |
 | public.security_alerts | 1 | 192.0 KB | 8.0 KB | 176.0 KB | ~20 | ~7.3k | 0 |  |
 | public.zapp_mensagens | ~40 | 160.0 KB | 40.0 KB | 80.0 KB | ~40 | ~4.3k | ~8.5k | 2026-12-29 |
 | public.achievements | ~60 | 144.0 KB | 16.0 KB | 96.0 KB | 0 | ~7.8k | ~530 |  |
@@ -36,7 +36,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | copilot.plan_status | ~390 | 104.0 KB | 56.0 KB | 16.0 KB | 0 | 3 | ~390 |  |
 | public.board_player_states | 1 | 104.0 KB | 8.0 KB | 88.0 KB | 3 | ~490 | ~20 |  |
 | public.audit_logs | 4 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~2.1k | ~2.2k |  |
-| public.blocked_ips | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 5 | ~17.7k | 0 |  |
+| public.blocked_ips | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 5 | ~17.8k | 0 |  |
 | public.climate_pillar_scores | 0 | 96.0 KB | 8.0 KB | 80.0 KB | ~20 | ~70 | ~20 |  |
 | public.departments | 8 | 96.0 KB | 8.0 KB | 80.0 KB | 6 | ~11.6k | ~5.7k |  |
 | public.geo_access_logs | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 1 | ~80 | 1 |  |
@@ -81,14 +81,14 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.climate_benchmarks | ~20 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~60 | 0 |  |
 | public.department_war_metrics | 4 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~40 | 2 |  |
 | public.department_wars | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~100 | ~30 |  |
-| public.economy_grants | ~20 | 64.0 KB | 8.0 KB | 48.0 KB | ~40 | ~490 | ~30 |  |
+| public.economy_grants | ~20 | 64.0 KB | 8.0 KB | 48.0 KB | ~40 | ~500 | ~30 |  |
 | public.engagement_cycles | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~100 | ~50 |  |
 | public.engagement_factors | ~30 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~70 | ~30 |  |
 | public.executive_monthly_reports | 3 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~40 | 3 |  |
 | public.lucky_drop_claims | 2 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~2.8k | ~2.1k |  |
 | public.lucky_wheel_prize_audit | ~10 | 64.0 KB | 8.0 KB | 48.0 KB | ~20 | ~50 | 8 |  |
 | public.memory_sessions | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~90 | 5 |  |
-| public.permissions | ~40 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~71.8k | ~130 |  |
+| public.permissions | ~40 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~72k | ~130 |  |
 | public.prediction_stakes | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~70 | 0 |  |
 | public.quiz_questions | ~10 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~150 | 5 |  |
 | public.quiz_scores | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~80 | 0 |  |
@@ -118,7 +118,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.campaign_teams | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~70 | 1 |  |
 | public.challenge_templates | ~10 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~70 | ~10 |  |
 | public.climate_survey_questions | ~10 | 48.0 KB | 8.0 KB | 32.0 KB | ~30 | ~180 | ~90 |  |
-| public.department_missions | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~5.1k | 0 |  |
+| public.department_missions | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~5.1k | 1 |  |
 | public.external_tasks | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~50 | 0 |  |
 | public.feedback_cycles | 1 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~80 | 0 |  |
 | public.feedback_requests | 8 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~60 | 0 |  |
@@ -305,32 +305,30 @@ _nenhum_
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
 | postgres | ~153.3k | ~1M | 6.84 | `SELECT net.http_post(url:=$1,headers:=$2::jsonb,body:=$3::jsonb)` |
-| postgres | ~1.1k | ~832k | 773.27 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| postgres | ~1.1k | ~663.1k | 611.71 | `SELECT cp.table_schema AS schema, cp.table_name AS "table", cp.column_name AS "column", cp.grantee, string_agg(cp.privilege_type, $1 ORDER BY cp.privilege_type) AS privileges FROM information_schema.column_privileges cp ` |
-| postgres | ~34.3k | ~546.9k | 15.95 | `SELECT public.close_expired_auctions()` |
+| postgres | ~1.1k | ~832.8k | 773.28 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~1.1k | ~663.7k | 611.74 | `SELECT cp.table_schema AS schema, cp.table_name AS "table", cp.column_name AS "column", cp.grantee, string_agg(cp.privilege_type, $1 ORDER BY cp.privilege_type) AS privileges FROM information_schema.column_privileges cp ` |
+| postgres | ~34.3k | ~547.1k | 15.95 | `SELECT public.close_expired_auctions()` |
 | postgres | ~40.2k | ~515.3k | 12.81 | `SELECT net.http_post( url := (SELECT value FROM _internal.dispatch_config WHERE key = $1) \|\| $2, headers := jsonb_build_object( $3, $4, $5, (SELECT value FROM _internal.dispatch_config WHERE key = $6) ), body := $7::json` |
-| postgres | ~1.1k | ~481.2k | 439.05 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| postgres | ~34.3k | ~464.9k | 13.56 | `SELECT public.auto_lock_prediction_markets()` |
-| service_role | ~52.2k | ~450.3k | 8.63 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_limit" FROM json_to_record(pgrst_payload.json_data) AS _("p_limit" integer) LIMIT $4) pgrst_body , LATERAL "publ` |
+| postgres | ~1.1k | ~481.4k | 438.80 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| postgres | ~34.3k | ~465k | 13.56 | `SELECT public.auto_lock_prediction_markets()` |
+| service_role | ~52.2k | ~450.4k | 8.63 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_limit" FROM json_to_record(pgrst_payload.json_data) AS _("p_limit" integer) LIMIT $4) pgrst_body , LATERAL "publ` |
 | authenticator | ~900 | ~446.9k | 498.81 | `SELECT name FROM pg_timezone_names` |
-| postgres | ~27.9k | ~405.9k | 14.53 | `select net.http_post( url := (SELECT value FROM _internal.dispatch_config WHERE key = $1) \|\| $2, headers := jsonb_build_object($3,$4,$5,(SELECT value FROM _internal.dispatch_config WHERE key = $6)), body := $7::jsonb, ti` |
-| service_role | ~42.4k | ~376.5k | 8.89 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_minutes", "_slo" FROM json_to_record(pgrst_payload.json_data) AS _("_minutes" integer, "_slo" numeric) L` |
-| postgres | ~4.4k | ~363.2k | 82.44 | `SELECT public.snapshot_push_outbox_health()` |
-| postgres | ~1.1k | ~352.9k | 322.01 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~28k | ~406.2k | 14.53 | `select net.http_post( url := (SELECT value FROM _internal.dispatch_config WHERE key = $1) \|\| $2, headers := jsonb_build_object($3,$4,$5,(SELECT value FROM _internal.dispatch_config WHERE key = $6)), body := $7::jsonb, ti` |
+| service_role | ~42.4k | ~376.6k | 8.88 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_minutes", "_slo" FROM json_to_record(pgrst_payload.json_data) AS _("_minutes" integer, "_slo" numeric) L` |
+| postgres | ~4.4k | ~363.3k | 82.43 | `SELECT public.snapshot_push_outbox_health()` |
+| postgres | ~1.1k | ~353.2k | 322.01 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
 | postgres | ~11.4k | ~246.4k | 21.56 | `SELECT public.check_prediction_markets_health()` |
-| postgres | ~1.1k | ~220.3k | 201.02 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| postgres | ~1.1k | ~220.4k | 200.88 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
 
 
 ## Conexões
 | usuário | estado | n |
 |---|---|---|
-| authenticator | idle | 5 |
-| pgbouncer | idle | 2 |
+| authenticator | idle | 7 |
+| pgbouncer | idle | 1 |
 | postgres | active | 1 |
-| supabase_admin | active | 1 |
-| supabase_admin | idle | 9 |
+| supabase_admin | idle | 3 |
 | supabase_admin |  | 1 |
-| supabase_storage_admin | idle | 1 |
 
 
 ## Saúde dos serviços
@@ -360,11 +358,11 @@ _nenhum_
     "healthy": true,
     "info": {
       "connected_cluster": 0,
-      "db_connected": true,
+      "db_connected": false,
       "healthy": true,
-      "node": "realtime@2600:1f18:67fc:ac00:cf0:8e9e:e5dc:d487",
+      "node": "realtime@2600:1f18:67fc:ac00:5a5c:4271:252f:2953",
       "region": "us-east-1",
-      "replication_connected": true
+      "replication_connected": false
     },
     "name": "realtime",
     "status": "ACTIVE_HEALTHY"

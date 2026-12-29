@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 404,
+ "migrations": 414,
  "seeds": [
   "supabase/seed.sql"
  ],
  "avisos": [
-  "28 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "31 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -195,6 +195,7 @@
   "_two_factor_limpar_sessoes",
   "_two_factor_registrar_sessao",
   "_two_factor_sessao_atual",
+  "_two_factor_sessao_liberada",
   "accept_campaign_goal",
   "achievement_condition_met",
   "acknowledge_security_alert",
@@ -245,6 +246,7 @@
   "card_pack_hook_task_scores",
   "card_pack_hook_trail_enrollments",
   "card_pack_notify",
+  "certificado_ao_concluir_trilha",
   "check_api_key_rotation_overdue",
   "check_boss_win_rate_alerts",
   "check_boss_win_rate_alerts_impl",
@@ -418,8 +420,10 @@
   "mark_mentorship_mission_part",
   "minhas_tarefas_externas",
   "mission_period",
+  "modelos_de_notificacao_com_emissor",
   "my_active_power_up",
   "nome_de_perfil_a_partir_do_email",
+  "notifications_enfileira_push",
   "notify_admins_of_monthly_report",
   "onboarding_step_rewards",
   "open_card_pack",
@@ -434,6 +438,7 @@
   "propose_card_trade",
   "publish_auction",
   "purchase_shop_reward",
+  "purchase_shop_reward_com_teto",
   "push_quiet_hours_until",
   "quiz_fifty_fifty",
   "quiz_registrar_resposta",
@@ -477,8 +482,10 @@
   "save_sequence_procedure",
   "save_wager_question",
   "search_all",
+  "send_checkin_reminders",
   "send_climate_survey_reminders",
   "send_engagement_reminders",
+  "send_pdi_due_reminders",
   "set_certificate_identity",
   "set_external_api_key_active",
   "set_goal_templates_updated_at",
@@ -509,6 +516,8 @@
   "tarefa_pontuacao_salvar",
   "tg_desafio_feedback",
   "tg_desafio_semanal",
+  "tg_kudos_apagado",
+  "tipo_ja_enfileira_push",
   "toggle_opinion_support",
   "tournament_place_winner",
   "tournament_propagate_byes",
@@ -530,6 +539,7 @@
   "update_notification_prefs_updated_at",
   "update_saved_filters_updated_at",
   "update_updated_at_column",
+  "user_combo_do_cliente_zerado",
   "user_has_passkeys",
   "user_wants_email_notification",
   "user_wants_in_app_notification",
@@ -1014,6 +1024,13 @@
    "funcao": "tg_desafio_semanal"
   },
   {
+   "nome": "trg_kudos_apagado",
+   "quando": "after",
+   "evento": "insert or delete",
+   "tabela": "kudos",
+   "funcao": "tg_kudos_apagado"
+  },
+  {
    "nome": "trg_war_hook_kudos",
    "quando": "after",
    "evento": "insert",
@@ -1145,6 +1162,13 @@
    "evento": "update",
    "tabela": "notification_templates",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_notifications_enfileira_push",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "notifications",
+   "funcao": "notifications_enfileira_push"
   },
   {
    "nome": "trg_nr1_categories_updated",
@@ -1504,6 +1528,13 @@
    "funcao": "card_pack_hook_trail_enrollments"
   },
   {
+   "nome": "trg_certificado_ao_concluir_trilha",
+   "quando": "after",
+   "evento": "insert or update",
+   "tabela": "trail_enrollments",
+   "funcao": "certificado_ao_concluir_trilha"
+  },
+  {
    "nome": "trg_war_hook_trail_enrollments",
    "quando": "after",
    "evento": "insert or update of completed_at",
@@ -1544,6 +1575,13 @@
    "evento": "update",
    "tabela": "user_challenges",
    "funcao": "handle_updated_at"
+  },
+  {
+   "nome": "trg_user_combo_do_cliente_zerado",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "user_combos",
+   "funcao": "user_combo_do_cliente_zerado"
   },
   {
    "nome": "update_user_combos_updated_at",
@@ -1679,6 +1717,11 @@
    "migration": "20260728115201_58fcd8a8-c7ad-4a49-863c-74e07cdbc8e5.sql"
   },
   {
+   "nome": "checkin_reminder_diario",
+   "agenda": "0 11 * * 1-5",
+   "migration": "20261229150000_modelos_de_notificacao_ligados_ao_evento.sql"
+  },
+  {
    "nome": "cleanup-expired-challenges",
    "agenda": "0 * * * *",
    "migration": "20261228120000_cron_jobs_e_leaderboard_cache.sql"
@@ -1792,6 +1835,11 @@
    "nome": "lucky-wheel-window-alerts",
    "agenda": "5 6 * * *",
    "migration": "20260727213924_1ac322ab-1677-4094-96a8-c1ad0812647f.sql"
+  },
+  {
+   "nome": "pdi_due_reminder_diario",
+   "agenda": "0 12 * * 1-5",
+   "migration": "20261229150000_modelos_de_notificacao_ligados_ao_evento.sql"
   },
   {
    "nome": "postmortem_overdue_daily_check",
@@ -17072,6 +17120,7 @@
    ],
    "triggers": [
     "trg_desafio_kudos",
+    "trg_kudos_apagado",
     "trg_war_hook_kudos"
    ],
    "sem_rls": false,
@@ -20980,14 +21029,16 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "competency-alerts",
     "dispatch-critical-alert",
     "security-weekly-digest",
     "zapp-mensagens"
    ],
-   "triggers": [],
+   "triggers": [
+    "trg_notifications_enfileira_push"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -30768,6 +30819,7 @@
     "trail_enrollments_progresso_real",
     "trg_boss_damage_trail_enrollments",
     "trg_card_pack_trail_enrollments",
+    "trg_certificado_ao_concluir_trilha",
     "trg_war_hook_trail_enrollments"
    ],
    "sem_rls": false,
@@ -31908,6 +31960,7 @@
     "churn-prediction"
    ],
    "triggers": [
+    "trg_user_combo_do_cliente_zerado",
     "update_user_combos_updated_at"
    ],
    "sem_rls": false,

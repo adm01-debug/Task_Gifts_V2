@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 545,
+ "total": 546,
  "orfaos": 0,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -5060,6 +5060,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/profile/MyTitlesCard.tsx",
+   "exports": [
+    "MyTitlesCard"
+   ],
+   "export_default": null,
+   "linhas": 103,
+   "dominio": "components/profile",
+   "hooks_locais": [
+    "useMyTitles"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/profile/PerfilDeOutraPessoa.tsx",
    "exports": [
     "PerfilDeOutraPessoa"
@@ -6784,7 +6800,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 318,
+   "usado_por": 319,
    "orfao": false
   },
   {
@@ -7407,7 +7423,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 198,
+   "usado_por": 199,
    "orfao": false
   },
   {
@@ -9129,7 +9145,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 334,
+   "linhas": 336,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

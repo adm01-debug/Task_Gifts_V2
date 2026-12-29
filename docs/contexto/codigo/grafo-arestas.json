@@ -3138,6 +3138,12 @@
    "src/services/demographicsService.ts",
    "src/services/loggingService.ts"
   ],
+  "src/components/profile/MyTitlesCard.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useGamificationAppearance.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/profile/PerfilDeOutraPessoa.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -6445,6 +6451,7 @@
    "src/components/navigation/index.ts",
    "src/components/profile/MyCelebrationDatesCard.tsx",
    "src/components/profile/MyDemographicValuesCard.tsx",
+   "src/components/profile/MyTitlesCard.tsx",
    "src/components/profile/PerfilDeOutraPessoa.tsx",
    "src/components/profile/ProfileAchievements.tsx",
    "src/components/profile/ProfileActivityTimeline.tsx",

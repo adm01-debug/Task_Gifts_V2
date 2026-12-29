@@ -2535,9 +2535,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/admin/BadgesETitulosAdmin.tsx"
+    "src/components/admin/BadgesETitulosAdmin.tsx",
+    "src/components/profile/MyTitlesCard.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -4612,7 +4613,7 @@
     "useUpdateReward",
     "useUserPurchases"
    ],
-   "linhas": 336,
+   "linhas": 340,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

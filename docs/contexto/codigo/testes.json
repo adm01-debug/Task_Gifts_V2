@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 792,
+ "total": 796,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 779
+  "unit": 783
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 764
+   "arquivos": 768
   },
   {
    "padrao": "outro",
@@ -172,7 +172,7 @@
   {
    "arquivo": "src/hooks/__tests__/useShop.test.tsx",
    "tipo": "unit",
-   "linhas": 170,
+   "linhas": 173,
    "testa": [
     "src/hooks/useShop.ts"
    ],
@@ -3636,6 +3636,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/meusTitulosNoPerfil.test.tsx",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "src/components/profile/MyTitlesCard.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/milharValores143.test.ts",
    "tipo": "unit",
    "linhas": 37,
@@ -3734,6 +3743,15 @@
     "src/components/mobile/MobilePageLayout.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/modelosNotificacaoLigados.test.ts",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "src/services/notificationTemplatesService.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/test/modoLeitorDeTela.test.ts",
@@ -4459,6 +4477,13 @@
    "arquivo": "src/test/pollingSemRealtime122.test.ts",
    "tipo": "unit",
    "linhas": 46,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/ponteNotificacaoPush.test.ts",
+   "tipo": "unit",
+   "linhas": 68,
    "testa": [],
    "casos": 4
   },
@@ -5590,6 +5615,13 @@
     "src/services/leaguesService.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/test/sementeMissoesDepartamento.test.ts",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "src/test/semItalicoNaInterface.test.ts",
@@ -7389,6 +7421,7 @@
   "src/components/prediction/CreateMarketDialog.tsx": 1,
   "src/components/prediction/PredictionAdminRow.tsx": 1,
   "src/components/profile/MyCelebrationDatesCard.tsx": 1,
+  "src/components/profile/MyTitlesCard.tsx": 1,
   "src/components/profile/ProfileAchievements.tsx": 1,
   "src/components/profile/ProfileActivityTimeline.tsx": 1,
   "src/components/quiz/QuestionFormDialog.tsx": 1,
@@ -7761,7 +7794,7 @@
   "src/services/missionsService.ts": 4,
   "src/services/moodTrackerService.ts": 1,
   "src/services/nineBoxService.ts": 3,
-  "src/services/notificationTemplatesService.ts": 1,
+  "src/services/notificationTemplatesService.ts": 2,
   "src/services/notificationsService.ts": 7,
   "src/services/nr1RiskService.ts": 4,
   "src/services/onboardingService.ts": 3,

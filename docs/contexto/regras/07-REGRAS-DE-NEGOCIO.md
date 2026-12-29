@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f88978d0b6` · branch `main` · 2026-12-29 16:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d1663275f` · branch `main` · 2026-12-29 16:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -740,7 +740,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | update_board_player_states_updated_at | BEFORE UPDATE | `board_player_states` | `update_updated_at_column` |  |
 | trg_goal_templates_updated_at | BEFORE UPDATE | `goal_templates` | `set_goal_templates_updated_at` |  |
 | trg_guard_engagement_answer_assignment | BEFORE INSERT OR UPDATE | `engagement_answers` | `guard_engagement_answer_assignment` |  |
-| on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
 | department_wars_updated_at | BEFORE UPDATE | `department_wars` | `update_updated_at_column` |  |
 | department_war_metrics_updated_at | BEFORE UPDATE | `department_war_metrics` | `update_updated_at_column` |  |
 | dept_war_departments_updated_at | BEFORE UPDATE | `department_war_departments` | `update_updated_at_column` |  |
@@ -753,6 +752,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_card_pack_trail_enrollments | AFTER INSERT OR UPDATE OF COMPLETED_AT | `trail_enrollments` | `card_pack_hook_trail_enrollments` |  |
 | trg_card_pack_attendance_streaks | AFTER INSERT OR UPDATE OF CURRENT_STREAK | `attendance_streaks` | `card_pack_hook_attendance_streaks` |  |
 | trg_log_wager_integrity_review_event | AFTER INSERT OR UPDATE | `wager_integrity_reviews` | `log_wager_integrity_review_event` |  |
+| trg_notifications_enfileira_push | AFTER INSERT | `notifications` | `notifications_enfileira_push` |  |
+| on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
 | trail_enrollments_progresso_real | BEFORE INSERT OR UPDATE | `trail_enrollments` | `trail_enrollment_progresso_real` |  |
 | direct_duels_guarda_cliente | BEFORE INSERT OR UPDATE | `direct_duels` | `direct_duels_guarda_cliente` |  |
 | badge_hook_trail_enrollments | AFTER INSERT OR UPDATE OF COMPLETED_AT | `trail_enrollments` | `badge_hook_trail_enrollments` |  |
@@ -761,6 +762,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_zapp_mensagens_updated_at | BEFORE UPDATE | `zapp_mensagens` | `update_updated_at_column` |  |
 | colaboradores_sem_conta_touch | BEFORE UPDATE | `colaboradores_sem_conta` | `colaboradores_sem_conta_touch` |  |
 | registros_excluidos_imutavel | BEFORE UPDATE OR DELETE | `registros_excluidos` | `registros_excluidos_imutavel` |  |
+| trg_user_combo_do_cliente_zerado | BEFORE INSERT | `user_combos` | `user_combo_do_cliente_zerado` |  |
+| trg_kudos_apagado | AFTER INSERT OR DELETE | `kudos` | `tg_kudos_apagado` |  |
+| trg_certificado_ao_concluir_trilha | AFTER INSERT OR UPDATE | `trail_enrollments` | `certificado_ao_concluir_trilha` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -952,12 +956,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `complete_quest_assignment` | atribuicao de quest nao encontrada | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `claim_seasonal_reward` | progresso do desafio nao encontrado | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `attendance_check_out` | sessao obrigatoria | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
-| `give_kudos` | nao autenticado | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
-| `give_kudos` | destinatario invalido | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
-| `give_kudos` | mensagem muito curta | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
-| `give_kudos` | mensagem muito longa | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
-| `give_kudos` | limite diario de kudos atingido (%) | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
-| `give_kudos` | limite semanal de kudos para esta pessoa atingido (%) | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `purchase_shop_reward` | nao autenticado | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
 | `purchase_shop_reward` | quantidade invalida | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
 | `purchase_shop_reward` | recompensa nao encontrada | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
@@ -1028,8 +1026,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `varrer_brute_force_e_bloquear` | p_min_falhas e p_janela_minutos precisam ser >= 1 | `supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql` |
 | `claim_mission_reward` | nao autenticado | `supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql` |
 | `claim_mission_reward` | missao nao concluida ou recompensa ja resgatada | `supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql` |
-| `attendance_check_in` | sessao obrigatoria | `supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql` |
-| `attendance_check_in` | Você já registrou o ponto de hoje. | `supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql` |
 | `quiz_registrar_resposta` | sessao ausente | `supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql` |
 | `quiz_registrar_resposta` | questao inexistente | `supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql` |
 | `quiz_registrar_resposta` | opcao nao pertence a questao | `supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql` |
@@ -1042,7 +1038,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `weekly_challenge_settle` | semana ainda em andamento | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 | `claim_celebration_reward` | sessao ausente | `supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql` |
 | `get_error_budget_30d` | insufficient_privilege | `supabase/migrations/20261274000000_error_budget_mede_automacao.sql` |
-| `two_factor_exigir_sessao_verificada` | verificação em duas etapas necessária para esta sessão | `supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql` |
 | `two_factor_verify` | não autenticado | `supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql` |
 | `two_factor_confirm_setup` | não autenticado | `supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql` |
 | `two_factor_disable` | não autenticado | `supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql` |
@@ -1066,7 +1061,16 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `colaborador_vinculo_salvar` | somente admin ou manager vincula colaborador | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `colaborador_vinculo_salvar` | nenhum perfil com o e-mail % | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `aplicar_evento_tarefa` | envelope sem ids.tarefa_dono_id ou dados.versao_dono | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
-| … +18 linhas — lista completa em `context.json` | | |
+| `zapp_destinos_do_colaborador` | somente administracao consulta destinos de outro colaborador | `supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql` |
+| `zapp_destinos_do_sem_conta` | somente administracao consulta destinos | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
+| `zapp_definir_opt_out_sem_conta` | sem e-mail na sessao | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
+| `zapp_definir_opt_out_sem_conta` | nenhum colaborador sem conta com o e-mail da sessao | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
+| `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql` |
+| `add_coins` | add_coins so credita na propria economia | `supabase/migrations/20261300500000_guarda_do_add_coins.sql` |
+| `cleanup_old_security_logs` | p_days_to_keep deve ser >= 1 | `supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql` |
+| `get_weekly_goals` | get_weekly_goals: sessao expirada | `supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql` |
+| `registros_excluidos_imutavel` | A trilha de exclusões não pode ser alterada nem apagada | `supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql` |
+| … +19 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1196,6 +1200,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `expiring_certifications` | escreve | `supabase/functions/admin-alerts/index.ts` |
 | `type` | `failed_login` | escreve | `src/hooks/useSecurityPushNotifications.ts` |
 | `type` | `feedback` | escreve | `src/services/autoChallengesService.ts` |
+| `type` | `feedback_request` | escreve | `src/services/feedbackService.ts` |
 | `type` | `finish` | compara, escreve | `src/lib/boardTrail.ts`<br>`src/lib/boardTrailAuthoring.ts`<br>`src/pages/BoardTrailAdminPage.tsx` |
 | `type` | `function` | escreve | `supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>`supabase/functions/reward-approval-review/index.ts` |
 | `type` | `generic` | escreve | `src/components/security/SecurityAlertsPanel.tsx` |
@@ -3775,6 +3780,8 @@ _nenhum item encontrado_
 | `AND created_at > now() - interval '1 hour'` | `supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql` |
 | `v_since timestamptz := now() - interval '24 hours';` | `supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql` |
 | `v_stuck_cutoff timestamptz := now() - interval '5 minutes';` | `supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql` |
+| `AND k.created_at >= now() - interval '7 days';` | `supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql` |
+| `WHERE e.created_at >= now() - interval '7 days';` | `supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql` |
 
 ### H.3 Limites de paginação
 
@@ -4223,8 +4230,11 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
+| `admin` | `supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql` |
+| `manager` | `supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql` |
+| `admin` | `supabase/migrations/20261301200100_loja_admin_volta_a_gravar.sql` |
 
-## K. Testes como especificação (6932 testes em 775 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6951 testes em 779 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4528,7 +4538,7 @@ _nenhum item encontrado_
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
-| … +475 linhas — lista completa em `context.json` | | |
+| … +479 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f88978d0b6d30be12e842f1fe740858b136e99f8` (2026-12-29T13:14:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8d1663275ff85e5266133820806dc04203319822` (2026-12-29T13:16:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1980), SQL (459), Markdown (95), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1985), SQL (469), Markdown (96), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2624 |
-| arquivos_codigo | 2012 |
-| linhas_codigo | 342221 |
+| arquivos_total | 2640 |
+| arquivos_codigo | 2017 |
+| linhas_codigo | 342668 |
 | rotas | 96 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 30 |
 | modulos | 76 |
-| componentes | 545 |
+| componentes | 546 |
 | hooks | 189 |
 | edge_functions | 25 |
 | tabelas | 257 |
-| migrations | 404 |
-| cron_jobs | 46 |
-| testes | 792 |
+| migrations | 414 |
+| cron_jobs | 48 |
+| testes | 796 |
 | workflows | 8 |
 | scripts | 72 |
-| docs_md | 95 |
+| docs_md | 96 |
 
 ## Onde ficam as coisas
 - telas: src/pages (63), src/components (2)
-- componentes: src/components (469), src/pages (67), src/contexts (6)
+- componentes: src/components (470), src/pages (67), src/contexts (6)
 - hooks: src/hooks (163), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (155), src/services (118), src/integrations (3)
-- testes: co-localizado (*.test) (764), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (768), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (49), scripts/ci (7), scripts/db-audit (4)
@@ -89,7 +89,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/navigation | 0 | 7 | 15 | 565 | 16 | 195 |
 | components/onboarding | 0 | 0 | 7 | 30 | 2 | 12 |
 | components/prediction | 0 | 0 | 17 | 35 | 3 | 17 |
-| components/profile | 0 | 0 | 5 | 46 | 2 | 21 |
+| components/profile | 0 | 0 | 6 | 48 | 2 | 25 |
 | components/quiz | 0 | 0 | 9 | 44 | 3 | 31 |
 | components/rbac | 0 | 0 | 10 | 28 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 18 | 4 | 14 |
@@ -244,6 +244,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `boss-win-rate-critical-alerts` 0 12 * * * (20261228120000_cron_jobs_e_leaderboard_cache.sql)
 - `check-overdue-postmortems` 0 9 * * * (20261228120000_cron_jobs_e_leaderboard_cache.sql)
 - `check-prediction-markets-health` */15 * * * * (20260728115201_58fcd8a8-c7ad-4a49-863c-74e07cdbc8e5.sql)
+- `checkin_reminder_diario` 0 11 * * 1-5 (20261229150000_modelos_de_notificacao_ligados_ao_evento.sql)
 - `cleanup-expired-challenges` 0 * * * * (20261228120000_cron_jobs_e_leaderboard_cache.sql)
 - `cleanup-idempotency-keys` 0 */2 * * * (20261228120000_cron_jobs_e_leaderboard_cache.sql)
 - `cleanup-job-run-details-7d` 30 4 * * * (20261228120000_cron_jobs_e_leaderboard_cache.sql)
@@ -267,6 +268,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `liga-fechamento-semanal` 0 7 * * 1 (20261237070000_fechamento_semanal_de_ligas.sql)
 - `lucky-wheel-payout-snapshot` 0 7 * * * (20260727211017_30d9a02a-0c84-4b45-8702-4bab7e71f005.sql)
 - `lucky-wheel-window-alerts` 5 6 * * * (20260727213924_1ac322ab-1677-4094-96a8-c1ad0812647f.sql)
+- `pdi_due_reminder_diario` 0 12 * * 1-5 (20261229150000_modelos_de_notificacao_ligados_ao_evento.sql)
 - `postmortem_overdue_daily_check` 0 9 * * * (20260712222316_d8f7eabc-3e3b-437f-b041-70b9f3b88f9b.sql)
 - `push-outbox-dispatcher` * * * * * → edge push-outbox-dispatcher (20260728112123_ea25bb13-aa3c-4f75-9892-c58e2785e70b.sql)
 - `push-outbox-health-snapshot` */15 * * * * (20260728112815_fd49db87-3ae3-448d-b394-dfe7f248adae.sql)
@@ -307,14 +309,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
-- scripts_orfaos: 23 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/certificado-pelo-servidor.sql, scripts/db-tests/esquema-auditoria-ator.sql
+- scripts_orfaos: 18 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17046 nós · 44099 arestas · 1196 comunidades · grafo do commit `f88978d0`
-- comunidades maiores: vitest (399), lucide-react (363), @tanstack/react-query (323), react (278), formatNumber (261), utils.ts (212), empty-state.tsx (202), badge.tsx (191), cn (191), IncidentMetrics.tsx (181), PageShell.tsx (158), react-router-dom (141)
+- 17134 nós · 44213 arestas · 1213 comunidades · grafo do commit `8d166327`
+- comunidades maiores: vitest (372), button.tsx (337), lucide-react (323), card.tsx (316), react (308), cn (288), client.ts (216), @testing-library/react (208), empty-state.tsx (148), @tanstack/react-query (148), requestId.ts (142), usuarioDaSessao (129)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -324,13 +326,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - eslint-suppressions.json (17)
 - src/components/goals/GoalCard.tsx (17)
 - src/pages/Goals.tsx (16)
-- supabase/functions/zapp-mensagens/index.ts (16)
 - src/components/ProfileAvatarSection.tsx (15)
 - src/components/lms/ModuleViewer.tsx (15)
-- supabase/functions/zapp-mensagens/index_test.ts (15)
+- supabase/functions/zapp-mensagens/index.ts (15)
 - src/components/LeagueCard.tsx (14)
 - src/index.css (14)
 - src/pages/TrailDetail.tsx (14)
+- supabase/functions/zapp-mensagens/index_test.ts (14)
 - tailwind.config.ts (13)
 - src/components/LiveLeaderboard.tsx (12)
 - src/components/profile/ProfileAchievements.tsx (12)
@@ -408,10 +410,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
 - `docs/resgate-limpeza-segredo-20261222.md` — Resgate das fotos do vigia e do Estoki (2026-12-22) (95 linhas)
 - `docs/zapp-aviso-colaboradores.md` — Aviso aos colaboradores pelo Zapp Web V2 (148 linhas)
-- subpastas de docs/: docs/pendencias (23), docs/estado (12), docs/agentes (8), docs/auditoria-design (6), docs/ux (3), docs/contexto (2), docs/planos (2), docs/auditoria-migrations (1), docs/resgate (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (23), docs/estado (13), docs/agentes (8), docs/auditoria-design (6), docs/ux (3), docs/contexto (2), docs/planos (2), docs/auditoria-migrations (1), docs/resgate (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-29 `8d16632` fix(notificacoes): liga os cinco modelos que nao tinham emissor (#1239)
+- 2026-12-29 `3b91a5d` feat(missoes): semeia as missoes de departamento que o motor ja sabia medir (#1238)
+- 2026-12-29 `ce9e7f2` fix(notificacao): liga a notificacao a fila de push do aparelho (#1236)
+- 2026-12-29 `0a2ff24` security(banco): fecha no servidor certificado, combo, 2FA, loja, missão e elogio (#1210)
 - 2026-12-29 `f88978d` feat(banco): exclusão lógica com trilha, restauração e sem exclusão em massa (#1208)
 - 2026-12-29 `2952ed2` docs(pendencias): registra o veredito das treze tabelas sem tela (#1237)
 - 2026-12-29 `cd78264` fix(gamificacao): alinha o tipo dos titulos com a tabela real (#1211)
@@ -423,10 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `56b597f` fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1232)
 - 2026-12-29 `4db613b` fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1229)
 - 2026-12-29 `7dfbe71` fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1221)
-- 2026-12-29 `fc728f9` fix(design): E048 grades das telas de admin param de estourar o celular (#1230)
-- 2026-12-29 `c7e5f15` resgate: feat-sentry-privacidade-261225-1010 (#1227)
-- 2026-12-29 `e9c49bb` fix(design): ponto fala em entrada e saída (E142) (#1226)
-- 2026-12-29 `52a96dd` chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1225)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
