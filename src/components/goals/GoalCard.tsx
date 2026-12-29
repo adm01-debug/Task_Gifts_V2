@@ -4,6 +4,7 @@ import { Target, Plus, TrendingUp, Calendar, CheckCircle2, Clock, AlertCircle, L
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -14,7 +15,6 @@ import type { Goal, KeyResult } from "@/types/goals";
 import { cn } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
-import { EmptyState } from "@/components/ui/empty-state";
 
 interface GoalCardProps {
   goal: Goal;
@@ -141,18 +141,11 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
               </span>
               <span className="text-lg font-semibold text-foreground">{goal.progress_percent}%</span>
             </div>
-            <div className="relative h-2 w-full bg-muted/50 rounded-full overflow-hidden">
-              <motion.div 
-                initial={{ width: 0 }}
-                animate={{ width: `${goal.progress_percent}%` }}
-                transition={{ duration: 1, ease: "circOut" }}
-                className={cn(
-                  "absolute inset-y-0 left-0 rounded-full",
-                  isCompleted ? "bg-success shadow-[0_0_10px_rgba(16,185,129,0.5)]" : "bg-primary"
-                )}
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-foreground/10 to-transparent animate-shimmer" />
-            </div>
+            <Progress
+              value={goal.progress_percent}
+              aria-label={`Progresso da meta de equipe ${goal.progress_percent}%`}
+              className="h-2"
+            />
           </div>
 
           <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
