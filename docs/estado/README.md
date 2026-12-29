@@ -14,6 +14,7 @@ Documento executivo: [`../../ESTADO_ATUAL.md`](../../ESTADO_ATUAL.md)
 | 08 | [Migrations](./08-migrations.md) | 350 arquivos SQL |
 | 09 | [Validação e errata](./09-validacao-e-errata.md) | revisão adversarial da própria auditoria |
 | — | [Anexo: citações inexistentes](./anexo-citacoes-inexistentes.md) | 81 caminhos citados que não existem |
+| 23 | [Registro de liberações de banco](./23-registro-de-liberacoes-de-banco.md) | trilha permanente de DDL em produção: autor, PR, commit, motivo e prova |
 
 **Legenda:** ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU_INICIADO · ⬛ MORTO_OU_ABANDONADO
 

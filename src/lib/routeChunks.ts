@@ -34,6 +34,7 @@ export const carregadoresPorRota: Record<string, CarregadorDeRota> = {
   "/announcements": () => import("../pages/Announcements"),
   "/audit": () => import("../pages/AuditLogs"),
   "/admin/registros-excluidos": () => import("../pages/RegistrosExcluidos"),
+  "/admin/liberacoes-de-banco": () => import("../pages/LiberacoesDeBanco"),
   "/bi": () => import("../pages/BIDashboard"),
   "/bingo": () => import("../pages/BingoPage"),
   "/campanhas": () => import("../pages/CampaignTeamRanking"),
