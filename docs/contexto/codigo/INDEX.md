@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `40e7b305d43302156c84af5ad247b94de2749b46` (2026-12-29T09:03:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b8cfee17bbc4e2d35c93c9691e4ecb853670d6ff` (2026-12-29T10:06:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2619 |
 | arquivos_codigo | 2010 |
-| linhas_codigo | 342213 |
+| linhas_codigo | 342217 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17007 nós · 44057 arestas · 1195 comunidades · grafo do commit `40e7b305`
+- 17007 nós · 44057 arestas · 1195 comunidades · grafo do commit `b8cfee17`
 - comunidades maiores: vitest (349), lucide-react (337), Button (292), react (221), select.tsx (200), @tanstack/react-query (196), cn (170), spinner.tsx (161), client.ts (159), useAuth (124), NotificationCenter.tsx (118), profilesService.ts (118)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -320,19 +320,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/pages/Leagues.tsx (19)
 - src/pages/Shop.tsx (19)
-- supabase/functions/zapp-mensagens/index.ts (18)
-- supabase/functions/zapp-mensagens/index_test.ts (17)
+- supabase/functions/zapp-mensagens/index.ts (17)
 - eslint-suppressions.json (16)
 - src/components/goals/GoalCard.tsx (16)
+- supabase/functions/zapp-mensagens/index_test.ts (16)
 - src/components/ProfileAvatarSection.tsx (15)
 - src/components/lms/ModuleViewer.tsx (15)
 - src/pages/Goals.tsx (15)
 - src/components/LeagueCard.tsx (14)
+- src/index.css (14)
 - src/pages/TrailDetail.tsx (14)
-- src/index.css (13)
+- tailwind.config.ts (13)
 - src/components/LiveLeaderboard.tsx (12)
 - src/components/profile/ProfileAchievements.tsx (12)
-- src/pages/Achievements.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `b8cfee1` fix(design): E074 fecha a escala de cantos em quatro degraus (#1234)
 - 2026-12-29 `40e7b30` fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1231)
 - 2026-12-29 `576b537` fix(campanhas): nome e podio dos times legiveis no celular (#1218)
 - 2026-12-29 `2d606a0` fix(design): corrige contadores e cabecalho da Central de seguranca (#1233)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `34d1d21` fix(chaves): aviso de rotação mostra três nomes e resume o resto (#1223)
 - 2026-12-29 `5b2b043` fix(campanhas): podio com contraste garantido nos tres lugares (#1220)
 - 2026-12-29 `9a09d57` fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1222)
-- 2026-12-29 `d81d1cd` fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1219)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "40e7b305d43302156c84af5ad247b94de2749b46",
+  "commit": "b8cfee17bbc4e2d35c93c9691e4ecb853670d6ff",
   "branch": "main",
-  "data_commit": "2026-12-29T09:03:06-03:00",
+  "data_commit": "2026-12-29T10:06:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b8cfee1",
+    "data": "2026-12-29",
+    "assunto": "fix(design): E074 fecha a escala de cantos em quatro degraus (#1234)"
+   },
    {
     "sha": "40e7b30",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "d0a2925",
     "data": "2026-12-28",
     "assunto": "fix(a11y): acentua o rotulo do botao fechar formulario (#1199)"
-   },
-   {
-    "sha": "8c5188d",
-    "data": "2026-12-28",
-    "assunto": "fix(formatos): decimais e plurais restantes passam pelo formatador pt-BR (#1198)"
    }
   ],
   "arquivos_mudados_7d": 863,
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
-    "mudancas": 35
+    "mudancas": 33
    },
    {
     "pasta": "src/components/manager",
@@ -207,10 +207,6 @@
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 17
    },
    {
@@ -219,6 +215,10 @@
    },
    {
     "arquivo": "src/components/goals/GoalCard.tsx",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 16
    },
    {
@@ -238,11 +238,15 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/index.css",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 14
    },
    {
-    "arquivo": "src/index.css",
+    "arquivo": "tailwind.config.ts",
     "mudancas": 13
    },
    {
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "src/pages/Achievements.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "tailwind.config.ts",
     "mudancas": 12
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2619,
   "arquivos_codigo": 2010,
-  "linhas_codigo": 342213,
+  "linhas_codigo": 342217,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -452,7 +452,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 271
+   "linhas": 275
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,

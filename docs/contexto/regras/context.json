@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "40e7b305d43302156c84af5ad247b94de2749b46",
+  "sha": "b8cfee17bbc4e2d35c93c9691e4ecb853670d6ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 12:22 UTC",
+  "generated_at": "2026-12-29 13:09 UTC",
   "files_total": 2635,
   "code_files": 2472,
-  "code_lines": 407749
+  "code_lines": 407753
  },
  "version": "1.3.2",
- "facts_hash": "a7173808a9ec4d3c",
+ "facts_hash": "75fda085b7dbb970",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62034,7 +62034,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 862,
+   "lines": 866,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -165938,7 +165938,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 271
+   "lines": 275
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -220890,10 +220890,20 @@
   }
  },
  "git": {
-  "sha": "40e7b305d43302156c84af5ad247b94de2749b46",
+  "sha": "b8cfee17bbc4e2d35c93c9691e4ecb853670d6ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b8cfee1",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(design): E074 fecha a escala de cantos em quatro degraus (#1234)",
+    "files": [
+     "src/index.css",
+     "tailwind.config.ts"
+    ]
+   },
    {
     "sha": "40e7b30",
     "date": "2026-12-29",
@@ -221187,25 +221197,12 @@
     "files": [
      "src/pages/BoardTrailAdminPage.tsx"
     ]
-   },
-   {
-    "sha": "9fa2acd",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "chore(ui): unifica esqueletos de carregamento e atualiza a escala de texto (#1193)",
-    "files": [
-     "docs/ux/escala-tipografica.md",
-     "eslint-suppressions.json",
-     "src/components/ui/loading-state.tsx",
-     "src/components/ui/skeleton.tsx",
-     "src/pages/IncidentMetrics.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "eslint-suppressions.json",
-    5
+    4
    ],
    [
     "src/hooks/useShop.ts",
@@ -221234,6 +221231,14 @@
    [
     "src/pages/CampaignTeamRanking.tsx",
     2
+   ],
+   [
+    "src/index.css",
+    1
+   ],
+   [
+    "tailwind.config.ts",
+    1
    ],
    [
     "docs/auditoria-migrations/MIGRATIONS-PRESAS.md",
@@ -221273,14 +221278,6 @@
    ],
    [
     "scripts/db-tests/esquema-combo-servidor.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/esquema-dois-fatores-admin.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/esquema-loja-admin-e-teto.sql",
     1
    ]
   ]
