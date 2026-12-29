@@ -2,7 +2,7 @@
   "version": 1,
   "sessions": {
     "de4e73be-5076-4bed-9040-78993396b4e2": {
-      "updatedAt": 1798555125654,
+      "updatedAt": 1798577125564,
       "files": {
         "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Task_Gifts_V2\\trilha\\src\\App.tsx": {
           "editCount": 2,
@@ -163,6 +163,10 @@
         },
         "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Task_Gifts_V2\\missoes\\src\\test\\sementeMissoesDepartamento.test.ts": {
           "editCount": 2,
+          "findings": []
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Task_Gifts_V2\\e456\\src\\test\\pesoDeTarefa.test.ts": {
+          "editCount": 1,
           "findings": []
         }
       }
