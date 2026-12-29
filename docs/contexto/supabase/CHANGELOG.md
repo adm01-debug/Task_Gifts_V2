@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 17:18 UTC
+
+- **functions** alterado (1): `public.send_checkin_reminders()`
+- **migrations** adicionado (1): `20261301500000_lembrete_de_ponto_na_tabela_real`
+
 ## 2026-12-29 17:07 UTC
 
 - **functions** alterado (1): `public.user_wants_in_app_notification(_user_id uuid, _type text)`

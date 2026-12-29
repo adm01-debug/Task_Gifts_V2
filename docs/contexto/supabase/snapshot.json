@@ -68838,12 +68838,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Avisa quem ainda nao registrou o ponto no dia (tabela attendance_records). Idempotente por usuario e dia.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9b593bba650bed67",
+        "definition_sha": "49f987eecb93e5e5",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": true,
         "is_trigger_fn": false,
@@ -93352,6 +93352,11 @@
         "name": "certificado_pelo_servidor",
         "statements": null,
         "version": "20261301400000"
+      },
+      {
+        "name": "lembrete_de_ponto_na_tabela_real",
+        "statements": null,
+        "version": "20261301500000"
       }
     ],
     "policies": [

@@ -14,9 +14,9 @@ BEGIN
        AND public.user_wants_in_app_notification(p.id, 'checkin_reminder')
        AND NOT EXISTS (
              SELECT 1
-               FROM public.attendances a
+               FROM public.attendance_records a
               WHERE a.user_id = p.id
-                AND (a.check_in_at AT TIME ZONE 'America/Sao_Paulo')::date
+                AND (a.check_in AT TIME ZONE 'America/Sao_Paulo')::date
                     = (now() AT TIME ZONE 'America/Sao_Paulo')::date
            )
        AND NOT EXISTS (
@@ -34,10 +34,8 @@ BEGIN
          'Registre seu ponto',
          'Voce ainda nao registrou o ponto hoje. O registro leva alguns segundos e mantem seu historico em dia.',
          jsonb_build_object('url', '/ponto')
-    FROM pendentes d
-  ON CONFLICT DO NOTHING;
+    FROM pendentes d;
 
   GET DIAGNOSTICS v_rows = ROW_COUNT;
   RETURN v_rows;
-END;
-$function$
+END $function$

@@ -418,3 +418,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261301200200 | [resgate_nao_cobra_acima_do_exibido](migrations/20261301200200_resgate_nao_cobra_acima_do_exibido.sql) | 0 |
 | 20261301300000 | [missao_e_kudos_sem_forja](migrations/20261301300000_missao_e_kudos_sem_forja.sql) | 0 |
 | 20261301400000 | [certificado_pelo_servidor](migrations/20261301400000_certificado_pelo_servidor.sql) | 0 |
+| 20261301500000 | [lembrete_de_ponto_na_tabela_real](migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql) | 0 |
