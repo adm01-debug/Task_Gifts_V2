@@ -162,10 +162,10 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
               <TrendingUp className="h-4 w-4 text-warning-strong" />
               <div className="flex min-w-0 flex-col">
                 <span className="text-caption font-semibold text-muted-foreground uppercase tracking-wider">Incentivos</span>
-                <span className="flex flex-wrap items-center gap-x-1 text-caption font-bold text-foreground uppercase">
-                  +{formatNumber(goal.xp_reward)} <span className="text-primary">XP</span>
+                <span className="flex flex-wrap items-center gap-x-1 text-caption font-bold leading-tight text-foreground">
+                  <span className="whitespace-nowrap">+{formatNumber(goal.xp_reward)} <span className="text-primary">XP</span></span>
                   <span aria-hidden="true">|</span>
-                  +{formatNumber(goal.coin_reward)} <span className="text-warning-strong">moedas</span>
+                  <span className="whitespace-nowrap">+{formatNumber(goal.coin_reward)} <span className="text-warning-strong">moedas</span></span>
                 </span>
               </div>
             </div>
