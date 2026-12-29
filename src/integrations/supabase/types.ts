@@ -5587,6 +5587,45 @@ export type Database = {
           },
         ]
       }
+      liberacoes_de_banco: {
+        Row: {
+          ambiente: string
+          autor: string
+          autor_id: string | null
+          commit_sha: string
+          criado_em: string
+          evidencia: string
+          id: string
+          migrations_aplicadas: string[]
+          motivo: string
+          pr_numero: number
+        }
+        Insert: {
+          ambiente?: string
+          autor: string
+          autor_id?: string | null
+          commit_sha: string
+          criado_em?: string
+          evidencia: string
+          id?: string
+          migrations_aplicadas?: string[]
+          motivo: string
+          pr_numero: number
+        }
+        Update: {
+          ambiente?: string
+          autor?: string
+          autor_id?: string | null
+          commit_sha?: string
+          criado_em?: string
+          evidencia?: string
+          id?: string
+          migrations_aplicadas?: string[]
+          motivo?: string
+          pr_numero?: number
+        }
+        Relationships: []
+      }
       lightning_quiz_answers: {
         Row: {
           answered_true: boolean
@@ -11569,6 +11608,15 @@ export type Database = {
           rotulo: string
           tabela: string
         }[]
+      }
+      registrar_liberacao_de_banco: {
+        Args: {
+          p_pr_numero: number
+          p_commit_sha: string
+          p_motivo: string
+          p_evidencia: string
+        }
+        Returns: string
       }
       restaurar_registro_excluido: { Args: { p_id: number }; Returns: number }
       accept_campaign_goal: {
