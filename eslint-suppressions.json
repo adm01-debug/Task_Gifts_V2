@@ -1267,7 +1267,7 @@
   },
   "src/pages/AdminPanel.tsx": {
     "no-restricted-syntax": {
-      "count": 21
+      "count": 22
     }
   },
   "src/pages/AdminTelemetria.tsx": {

@@ -87,9 +87,9 @@ REVOKE ALL ON FUNCTION public.arquivar_registro_excluido() FROM PUBLIC, anon, au
 
 -- Um registro por vez pela API. Funções do servidor (SECURITY DEFINER) e
 -- cascatas rodam como dono da tabela e não contam.
--- O contador guarda a tabela em que a exclusão começou: na mesma transação
--- cabem o pai e as linhas levadas pela cascata dele (que é outra tabela), mas
--- não duas exclusões na mesma tabela nem exclusão numa segunda tabela.
+-- O gatilho de statement recomeça a conta a cada comando: cabem o pai e as
+-- linhas levadas pela cascata dele, e cada comando da API apaga em uma tabela
+-- só. O segundo DELETE da mesma tabela no mesmo comando é massa.
 -- 'lista_tecnica' = detalhe que o dono regrava inteiro (passos, opções, pares):
 -- a tela filha pode apagar vários de uma vez, e a trilha continua sendo feita.
 CREATE OR REPLACE FUNCTION public.barrar_exclusao_em_massa()
@@ -100,15 +100,22 @@ BEGIN
   IF current_user NOT IN ('anon', 'authenticated') OR (TG_NARGS > 0 AND TG_ARGV[0] = 'lista_tecnica') THEN
     RETURN CASE WHEN TG_LEVEL = 'ROW' THEN OLD END;
   END IF;
+  -- Só a linha conta. O gatilho de statement (que zera a conta antes do
+  -- comando) roda antes e não pode marcar a tabela: marcaria toda exclusão.
   v_conta := 'app.exclusao_' || pg_catalog.txid_current()::text;
   v_tabela := COALESCE(NULLIF(current_setting(v_conta, true), ''), TG_TABLE_NAME);
   v_linhas := COALESCE(NULLIF(current_setting(v_conta || '_n', true), ''), '0')::integer;
   IF v_tabela <> TG_TABLE_NAME OR v_linhas >= 1 THEN
     RAISE EXCEPTION 'Exclusão em massa não é permitida: exclua um registro por vez' USING ERRCODE = '42501';
   END IF;
-  PERFORM set_config(v_conta, v_tabela, true);
-  PERFORM set_config(v_conta || '_n', '1', true);
-  RETURN CASE WHEN TG_LEVEL = 'ROW' THEN OLD END;
+  IF TG_LEVEL = 'ROW' THEN
+    PERFORM set_config(v_conta, v_tabela, true);
+    PERFORM set_config(v_conta || '_n', '1', true);
+    RETURN OLD;
+  END IF;
+  PERFORM set_config(v_conta, TG_TABLE_NAME, true);
+  PERFORM set_config(v_conta || '_n', '0', true);
+  RETURN NULL;
 END $f$;
 
 CREATE OR REPLACE FUNCTION public.barrar_truncate()

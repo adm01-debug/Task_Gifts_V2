@@ -50,3 +50,12 @@ SELECT pg_temp.confere((SELECT dados::text NOT LIKE '%abc123%' AND dados->>'name
 SELECT pg_temp.barra('DELETE FROM public.registros_excluidos', 'não pode ser alterada', 'trilha não se apaga');
 SELECT pg_temp.barra('UPDATE public.registros_excluidos SET lote = 0', 'não pode ser alterada', 'trilha não se altera');
 SELECT pg_temp.barra('TRUNCATE public.sales_campaigns CASCADE', 'TRUNCATE', 'TRUNCATE barrado');
+-- O gatilho de statement zera a conta a cada comando: exclusões de tabelas
+-- diferentes na mesma transação são registros separados.
+INSERT INTO public.opinions (title) VALUES ('desabafo novo');
+BEGIN;
+DELETE FROM public.campaign_teams WHERE name = 'time 1';
+DELETE FROM public.opinions WHERE title = 'desabafo novo';
+COMMIT;
+SELECT pg_temp.confere((SELECT count(*) = 1 FROM public.registros_excluidos WHERE tabela = 'opinions'
+  AND dados->>'title' = 'desabafo novo'), 'tabelas diferentes na mesma transação');
