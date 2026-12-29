@@ -239,3 +239,27 @@ Resultado: **nenhuma das 22 esta orfa**. As 5 sem referencia no front (`burn-rat
 `webhook-health-monitor`) + `dispatch-critical-alert` sao jobs de servidor; o `webhook-dispatcher`
 e alcancado pelo `webhook-ping`. A contagem de 22 bate com `docs/estado/05-edge-functions.md:38`
 e com a lista ACTIVE do projeto.
+
+## Reverificacao de 2026-12-29 — o que sobrou de verdade
+
+Varredura das 10 tabelas da lista contra `src/`. **Quatro que estavam como "vazias" ja tem camada
+completa** — a linha "0 linhas" era dado, nao ausencia de funcionalidade:
+
+| Tabela | Camada que existe hoje | Veredito |
+| --- | --- | --- |
+| `custom_badges` | `gamificationAppearanceService.ts:109-157` (listar, editar, criar, excluir) + tela de gestao + `badgesETitulos.test.ts` | ligada |
+| `user_titles` | `gamificationAppearanceService.ts:181-219` (meus titulos, conceder, remover) + `MyTitlesCard` no perfil + mesma suite | ligada |
+| `department_rankings` | **nao precisa de tela**: a leitura correta e `get_department_rankings`, que calcula o XP real por equipe a partir de `economy_grants` (`missionsService.ts:304-316`); a tabela de snapshot nunca e lida de proposito | superada por decisao |
+| `opinion_tags` | `opinionsService.ts:190-234` + `OpinionTreatmentDialog` (etiquetar manifestacao para achar padrao) | ligada |
+
+O que **continua pendente e nao e tela, e decisao de produto**: `entity_versions`, `feedback_questions`,
+`feedback_evaluations`, `feedback_results`, `geo_blocking_rules`, `position_competencies`,
+`user_competency_assessments`, `permission_groups`, `user_permission_groups`. Cada uma delas precisa que o
+dono defina a regra antes de qualquer codigo: qual ciclo de avaliacao, quem avalia quem, por qual cargo, qual
+politica de bloqueio geografico e quais grupos de permissao existem. Construir a tela sem essa definicao
+produziria interface que ninguem usa — e o oposto de entregar funcionalidade.
+
+`position_competencies` e `user_competency_assessments` tem uma dependencia dura adicional: `competencies`
+tem **0 linhas**, ou seja, o catalogo de competencias nunca foi cadastrado. A tela de administracao
+(`CompetenciasAdmin.tsx`) ja existe e e o caminho para popular esse catalogo; com ele preenchido, as duas
+tabelas de cargo passam a ter o que exibir.

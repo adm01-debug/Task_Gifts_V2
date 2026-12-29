@@ -1,5 +1,5 @@
--- Prova de 20261301100000_certificado_pelo_servidor.sql.
---   PGPORT=55611 scripts/db-tests/rodar.sh supabase/migrations/20261301100000_certificado_pelo_servidor.sql \
+-- Prova de 20261301400000_certificado_pelo_servidor.sql.
+--   PGPORT=55611 scripts/db-tests/rodar.sh supabase/migrations/20261301400000_certificado_pelo_servidor.sql \
 --     scripts/db-tests/certificado-pelo-servidor.sql esquema-certificado-servidor.sql
 -- Controle (mesmo comando com /dev/null no lugar da migration): confirma o furo.
 \set ON_ERROR_STOP on

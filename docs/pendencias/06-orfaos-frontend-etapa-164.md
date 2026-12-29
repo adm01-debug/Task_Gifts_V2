@@ -216,3 +216,23 @@ Resta uma observa??o de risco, n?o de bug: a allowlist ? **compilada no bundle**
 `push-outbox-dispatcher`, `security-weekly-digest`, `webhook-health-monitor` n?o est?o no exemplo),
 o bot?o correspondente aparece desabilitado sem erro. Nenhuma tela do front chama essas seis hoje,
 ent?o o efeito pr?tico ? nulo.
+
+## Motores puros de `src/lib`: veredito (2026-12-29)
+
+A varredura de importacoes apontou 7 modulos de `src/lib` sem consumidor de runtime — so os testes
+`*.simulation.test.ts` os importam. Conferidos um a um contra o SQL: **nenhum e orfao a ligar**. Sao
+espelhos deterministicos de regras que ja rodam no banco, mantidos para que a decisao seja testada no CI
+sem subir Postgres. Qualquer divergencia entre o espelho e o SQL e bug de entrega.
+
+| Modulo | Espelha no banco | Veredito |
+| --- | --- | --- |
+| `warAutoHooks.ts` | `ingest_war_event` + 6 triggers de `20260727231914_e85bd74f-…sql` | completo |
+| `bossAlerts.ts` | `boss_phase_alert_hook()` + `trg_boss_phase_alert` (`20260728131404_…sql`) | completo |
+| `bossAutoHooks.ts` | `trg_boss_damage_task_scores`, `…_trail_enrollments`, `…_attendance_streaks` | completo |
+| `auctionEngine.ts` | RPCs `place_auction_bid` / `settle_auction` | completo |
+| `campaignTeamSplitRevert.ts` | RPC `revert_campaign_team_split` | completo |
+| `cardPackNotifications.ts` | trigger `trg_card_pack_notify` | completo |
+| `pushOutbox.ts` | `claim_push_outbox` + Edge Function `push-outbox-dispatcher` | completo |
+
+Ligar qualquer um deles na UI seria duplicar a regra: o banco ja e a fonte da verdade e o push sai pelo
+`enqueue_push`. O papel deles e travar a regressao no CI — e e o que fazem hoje.
