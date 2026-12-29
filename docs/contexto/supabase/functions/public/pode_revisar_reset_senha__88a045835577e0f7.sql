@@ -6,6 +6,7 @@ CREATE OR REPLACE FUNCTION public.pode_revisar_reset_senha(p_alvo uuid)
 AS $function$
   SELECT auth.uid() IS NOT NULL
      AND p_alvo IS NOT NULL
+     AND public._two_factor_sessao_liberada()
      AND (
        public.has_role(auth.uid(), 'admin'::app_role)
        OR (

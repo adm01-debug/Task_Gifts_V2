@@ -29,7 +29,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 21
+   "coberto_por_testes": 22
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -3359,14 +3359,12 @@
   {
    "arquivo": "src/hooks/useNotifications.ts",
    "hooks_exportados": [
-    "useClearAllNotifications",
     "useDeleteNotification",
-    "useExclusaoAdiadaDeNotificacoes",
     "useMarkAllAsRead",
     "useMarkAsRead",
     "useNotifications"
    ],
-   "linhas": 363,
+   "linhas": 283,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3393,7 +3391,7 @@
     "src/hooks/useBadgeNaoLidas.ts",
     "src/pages/Notifications.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useNotificationTemplates.ts",

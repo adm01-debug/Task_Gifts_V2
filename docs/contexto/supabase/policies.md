@@ -408,6 +408,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.quiz_scores | Authenticated users can view scores | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.rate_limit_logs | Admins can view rate limit logs | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.rate_limit_rules | Admins can manage rate_limit_rules | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.registros_excluidos | registros_excluidos_sem_acesso_direto | ALL | PERMISSIVE | authenticated | `false` | `false` |
 | public.role_permissions | Admins can manage role permissions | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.role_permissions | Everyone can view role permissions | SELECT | PERMISSIVE | public | `true` |  |
 | public.roles | roles_select | SELECT | PERMISSIVE | public | `true` |  |
@@ -479,7 +480,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_avatar_items | Authenticated users can view own avatar items | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.user_cards | user_cards_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.user_cards | user_cards_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
-| public.user_certifications | Authenticated insert certifications | INSERT | PERMISSIVE | authenticated |  | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
+| public.user_certifications | Authenticated insert certifications | INSERT | PERMISSIVE | authenticated |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.user_certifications | Managers can update certifications | UPDATE | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.user_certifications | Managers can view team certifications | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.user_certifications | Users can view own certifications | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |

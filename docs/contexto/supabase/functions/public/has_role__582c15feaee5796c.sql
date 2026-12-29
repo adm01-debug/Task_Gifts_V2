@@ -10,4 +10,10 @@ AS $function$
     WHERE user_id = _user_id
       AND role = _role
   )
+  -- Papel privilegiado do próprio chamador exige o segundo fator, se ele tiver.
+  AND (
+    _role NOT IN ('admin', 'manager')
+    OR _user_id IS DISTINCT FROM auth.uid()
+    OR public._two_factor_sessao_liberada()
+  )
 $function$

@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.set_certificate_identity()
  RETURNS trigger
  LANGUAGE plpgsql
- SET search_path TO 'public'
+ SET search_path TO 'public', 'extensions'
 AS $function$
 BEGIN
   IF NEW.certificate_code IS NULL THEN

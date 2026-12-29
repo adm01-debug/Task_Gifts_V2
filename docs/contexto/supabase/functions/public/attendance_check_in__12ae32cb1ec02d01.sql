@@ -102,10 +102,11 @@ BEGIN
       FROM public.economy_reward_source('checkin', v_id::text) r;
 
     SELECT c.amount INTO v_xp
-      FROM public.add_xp(
+      FROM public.economy_credit(
         v_uid,
         'checkin',
         v_id::text,
+        'xp',
         CASE WHEN v_atingiu_marco THEN GREATEST(COALESCE(v_bonus_marco, 0), 0) ELSE 0 END
       ) c;
   END IF;

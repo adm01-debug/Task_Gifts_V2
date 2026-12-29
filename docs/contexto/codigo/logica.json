@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 281,
+ "total": 282,
  "por_camada": {
   "integrations": 3,
   "lib": 155,
   "python": 3,
-  "services": 117,
+  "services": 118,
   "utils": 3
  },
  "arquivos": [
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 189,
+   "usado_por": 190,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13666,
+   "linhas": 13681,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4259,7 +4259,7 @@
     "prefetchRoute"
    ],
    "export_default": null,
-   "linhas": 164,
+   "linhas": 165,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4295,7 +4295,7 @@
     "tituloDaRota"
    ],
    "export_default": null,
-   "linhas": 310,
+   "linhas": 312,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7659,7 +7659,7 @@
     "notificationsService"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 189,
    "tabelas": [
     "notifications"
    ],
@@ -7681,7 +7681,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 8,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {
@@ -8564,6 +8564,34 @@
     "components/rbac"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/registrosExcluidosService.ts",
+   "camada": "services",
+   "exports": [
+    "RegistroExcluido",
+    "TAMANHO_PAGINA_EXCLUIDOS",
+    "registrosExcluidosService"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [
+    "listar_registros_excluidos",
+    "restaurar_registro_excluido"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

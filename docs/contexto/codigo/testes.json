@@ -3957,23 +3957,13 @@
   {
    "arquivo": "src/test/notificacoesAgrupadas175.test.tsx",
    "tipo": "unit",
-   "linhas": 131,
+   "linhas": 130,
    "testa": [
     "src/components/NotificationCenter.tsx",
     "src/components/notifications/ListaDeNotificacoes.tsx",
     "src/components/notifications/agruparNotificacoes.ts"
    ],
    "casos": 5
-  },
-  {
-   "arquivo": "src/test/notificacoesDesfazer.test.tsx",
-   "tipo": "unit",
-   "linhas": 88,
-   "testa": [
-    "src/hooks/useNotifications.ts",
-    "src/services/notificationsService.ts"
-   ],
-   "casos": 2
   },
   {
    "arquivo": "src/test/notificacoesHierarquia107.test.ts",
@@ -4021,11 +4011,11 @@
   {
    "arquivo": "src/test/notificationsService.test.ts",
    "tipo": "unit",
-   "linhas": 259,
+   "linhas": 251,
    "testa": [
     "src/services/notificationsService.ts"
    ],
-   "casos": 27
+   "casos": 26
   },
   {
    "arquivo": "src/test/notificationTemplatesLigados.test.ts",
@@ -5170,6 +5160,16 @@
    "linhas": 46,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/registrosExcluidos.test.tsx",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/components/accessibility/AccessibilityProvider.tsx",
+    "src/pages/RegistrosExcluidos.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/regraDeNomeELimiteDeLogin.test.ts",
@@ -7292,7 +7292,7 @@
   "src/components/TeamChallenges.tsx": 1,
   "src/components/TrailRecommendations.tsx": 1,
   "src/components/WeeklyChallengeCard.tsx": 1,
-  "src/components/accessibility/AccessibilityProvider.tsx": 21,
+  "src/components/accessibility/AccessibilityProvider.tsx": 22,
   "src/components/accessibility/AccessibilitySettings.tsx": 1,
   "src/components/accessibility/MotionProvider.tsx": 1,
   "src/components/accessibility/SkipLinks.tsx": 1,
@@ -7491,7 +7491,7 @@
   "src/hooks/useMyTeamChallenges.ts": 1,
   "src/hooks/useNavigationGuard.ts": 1,
   "src/hooks/useNavigationHelpers.ts": 3,
-  "src/hooks/useNotifications.ts": 2,
+  "src/hooks/useNotifications.ts": 1,
   "src/hooks/useOverlayHistory.ts": 1,
   "src/hooks/useProfiles.ts": 4,
   "src/hooks/useQuests.ts": 3,
@@ -7689,6 +7689,7 @@
   "src/pages/Postmortems.tsx": 1,
   "src/pages/Profile.tsx": 3,
   "src/pages/QuestBuilder.tsx": 4,
+  "src/pages/RegistrosExcluidos.tsx": 1,
   "src/pages/ResetPassword.tsx": 1,
   "src/pages/Runbook.tsx": 1,
   "src/pages/SalesCampaignDetail.tsx": 1,
@@ -7761,7 +7762,7 @@
   "src/services/moodTrackerService.ts": 1,
   "src/services/nineBoxService.ts": 3,
   "src/services/notificationTemplatesService.ts": 1,
-  "src/services/notificationsService.ts": 8,
+  "src/services/notificationsService.ts": 7,
   "src/services/nr1RiskService.ts": 4,
   "src/services/onboardingService.ts": 3,
   "src/services/oneOnOnePreparationService.ts": 2,
@@ -8016,6 +8017,7 @@
    "src/services/adminContadoresService.ts",
    "src/services/behavioralBadgesService.ts",
    "src/services/geoBlockingService.ts",
+   "src/services/registrosExcluidosService.ts",
    "src/services/zappMensagensService.ts"
   ]
  }

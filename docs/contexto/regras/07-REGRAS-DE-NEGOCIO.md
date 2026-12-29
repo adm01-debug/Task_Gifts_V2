@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2952ed2c5c` · branch `main` · 2026-12-29 15:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f88978d0b6` · branch `main` · 2026-12-29 16:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `nine_box_evaluations` | Users can view their own evaluations | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `notification_preferences` | Users can manage own notification preferences | ALL | public | permissive | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
 | `notifications` | Authenticated insert notifications | INSERT | authenticated | permissive |  | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
-| … +265 linhas — lista completa em `context.json` | | | | | | |
+| … +266 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +1972 linhas — lista completa em `context.json` | | |
+| … +1979 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -760,6 +760,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_zapp_grupos_trabalho_updated_at | BEFORE UPDATE | `zapp_grupos_trabalho` | `update_updated_at_column` |  |
 | trg_zapp_mensagens_updated_at | BEFORE UPDATE | `zapp_mensagens` | `update_updated_at_column` |  |
 | colaboradores_sem_conta_touch | BEFORE UPDATE | `colaboradores_sem_conta` | `colaboradores_sem_conta_touch` |  |
+| registros_excluidos_imutavel | BEFORE UPDATE OR DELETE | `registros_excluidos` | `registros_excluidos_imutavel` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1065,7 +1066,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `colaborador_vinculo_salvar` | somente admin ou manager vincula colaborador | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `colaborador_vinculo_salvar` | nenhum perfil com o e-mail % | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `aplicar_evento_tarefa` | envelope sem ids.tarefa_dono_id ou dados.versao_dono | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
-| … +9 linhas — lista completa em `context.json` | | |
+| … +18 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3291,7 +3292,6 @@ _nenhum item encontrado_
 | `JANELA_MS` | `30` | `src/hooks/useLoginLockout.ts` |
 | `ESPERA_CONTEUDO_MS` | `1000` | `src/hooks/useNavigationHelpers.ts` |
 | `JANELA_AGRUPAMENTO_MS` | `10` | `src/hooks/useNotifications.ts` |
-| `TEMPO_DESFAZER_MS` | `8000` | `src/hooks/useNotifications.ts` |
 | `STALE` | `5` | `src/hooks/useNr1Risk.ts` |
 | `STALE` | `30` | `src/hooks/useOpinions.ts` |
 | `MINIMO_OCULTO_MS` | `60` | `src/hooks/useRetomadaDoSegundoPlano.ts` |
@@ -3515,6 +3515,7 @@ _nenhum item encontrado_
 | `RESULT_PAGE_SIZE` | `1000` | `src/services/campaignImportService.ts` |
 | `PREFER_NOT_ANSWER` | `"__prefer_not_answer__"` | `src/services/demographicsService.ts` |
 | `JANELA_DESFAZER_DUELO_MS` | `15000` | `src/services/duelsService.ts` |
+| `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
 | … +88 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
@@ -4143,7 +4144,7 @@ _nenhum item encontrado_
 | Este IP já está na whitelist | `src/hooks/useIpWhitelist.ts` |
 | Não enviamos seu reconhecimento. | `src/hooks/useKudos.ts` |
 | Erro ao atualizar liga | `src/hooks/useLeagues.ts` |
-| … +296 linhas — lista completa em `context.json` | |
+| … +297 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4254,8 +4255,8 @@ _nenhum item encontrado_
 | `src/test/wagerAdminService.test.ts` | 34 | wagerAdminService.list · mapeia o payload do banco para o formato do painel · passa o intervalo de datas para a RPC · sem intervalo envia undefined … |
 | `src/test/campaignImport.simulation.test.ts` | 33 | normalizeHeader · remove acentos, caixa e espacos redundantes · nunca lanca para entradas nao textuais · detectColumns … |
 | `src/test/checkinsService.test.ts` | 33 | checkinsService — templates · lista templates com o padrão primeiro · devolve as perguntas do template · sem templates devolve [] … |
-| `src/test/notificationsService.test.ts` | 33 | notificationsService — leitura · lista as notificações do usuário, mais recentes primeiro, com limite padrão 50 · respeita o limite pedido · sem notificações devolve [] … |
 | `src/test/continuousEngagementService.test.ts` | 32 | normalizeAnswer · slider usa a própria nota de 0 a 10 · slider fora da faixa é preso · estrelas vão de 1 a 5 para 2 a 10 … |
+| `src/test/notificationsService.test.ts` | 32 | notificationsService — leitura · lista as notificações do usuário, mais recentes primeiro, com limite padrão 50 · respeita o limite pedido · sem notificações devolve [] … |
 | `src/test/permissionsService.test.ts` | 32 | permissionsService — catálogo · ordena permissões por módulo e nome · filtra por módulo · lista vazia devolve [] e erro propaga com log … |
 | `src/test/predictionMarketService.test.ts` | 32 | predictionMarketService — leitura · list ordena as opções por sort_order · list tolera mercado sem options · list devolve [] com data null … |
 | `src/test/auditService.test.ts` | 31 | auditService.log · grava o evento com os campos informados · completa campos opcionais com null e objeto vazio · captura o navegador do usuário … |
@@ -4608,7 +4609,6 @@ _nenhum item encontrado_
 | Etapa 172: lista vazia por falha de rede nao pode parecer "nao encontrei". | `src/components/GlobalSearch.tsx` |
 | O prazo do ciclo vem de `week_start` (segunda 00:00 em São Paulo) e o | `src/components/LeagueCard.tsx` |
 | XP na semana e o mínimo de entrada da divisão de cima. | `src/components/LeagueCard.tsx` |
-| quando o aviso expira); as grandes continuam pedindo confirmacao. | `src/components/NotificationCenter.tsx` |
 | Campo de hora vazio nao pode virar `:00` no banco: o tipo `time` recusa e o | `src/components/NotificationQuietHoursCard.tsx` |
 | sem storage o convite apenas volta na proxima visita */ | `src/components/PWAInstallPrompt.tsx` |
 | Duplo toque nao pode publicar dois kudos: o flag fecha a janela antes do render. | `src/components/PeerRecognition.tsx` |
@@ -4713,7 +4713,6 @@ _nenhum item encontrado_
 | * Tempo maximo esperando o conteudo assincrono (react-query) crescer o suficiente. */ | `src/hooks/useNavigationHelpers.ts` |
 | (conteudo curto) nao pode segurar a restauracao ate o timeout. | `src/hooks/useNavigationHelpers.ts` |
 | - Restaura somente quando a navegacao e POP (Voltar/Avancar do navegador ou | `src/hooks/useNavigationHelpers.ts` |
-| tocado quando o aviso expira. Para isso a lista é esvaziada aqui (não por | `src/hooks/useNotifications.ts` |
 | abertura (navegacao no mesmo clique), entao ele nao pode depender de refs | `src/hooks/useOverlayHistory.ts` |
 | * Trilha auditável das ações administrativas (RLS: apenas admin). */ | `src/hooks/usePredictionMarkets.ts` |
 | If requireAll, all checks must pass; otherwise any check passing is enough | `src/hooks/useRBAC.ts` |
@@ -4894,4 +4893,6 @@ _nenhum item encontrado_
 | em insights determinísticos que a UI apenas renderiza. | `src/lib/sequenceProcedureStats.ts` |
 | - Garantir invariantes de negócio (MTTA <= MTTR, limites máximos sãos). | `src/lib/slaTargets.ts` |
 | * Limite superior defensivo: 30 dias em minutos. */ | `src/lib/slaTargets.ts` |
-| … +359 linhas — lista completa em `context.json` | |
+| * Limite inferior: 1 minuto (o CHECK do banco exige > 0 segundos). */ | `src/lib/slaTargets.ts` |
+| * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
+| … +357 linhas — lista completa em `context.json` | |

@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 403,
+ "migrations": 404,
  "seeds": [
   "supabase/seed.sql"
  ],
  "avisos": [
-  "25 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "28 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -210,10 +210,12 @@
   "advance_seasonal_challenge",
   "answer_lightning_question",
   "aplicar_evento_tarefa",
+  "aplicar_trilha_exclusao",
   "apply_boss_damage_internal",
   "apply_campaign_import",
   "apply_task_penalty",
   "approve_password_reset",
+  "arquivar_registro_excluido",
   "assign_engagement_questions",
   "attendance_check_in",
   "attendance_check_out",
@@ -226,6 +228,8 @@
   "award_campaign_team_split",
   "badge_hook_trail_enrollments",
   "badge_hook_user_seasonal_progress",
+  "barrar_exclusao_em_massa",
+  "barrar_truncate",
   "bingo_metric_value",
   "boss_hook_attendance_streaks",
   "boss_hook_task_scores",
@@ -397,6 +401,7 @@
   "list_stuck_board_players",
   "list_tournaments",
   "list_wager_questions",
+  "listar_registros_excluidos",
   "log_auction_admin_event",
   "log_campaign_progress",
   "log_geo_access",
@@ -444,6 +449,7 @@
   "register_device",
   "register_war_contribution",
   "registrar_meu_acesso",
+  "registros_excluidos_imutavel",
   "reject_password_reset",
   "report_tournament_match",
   "request_password_reset",
@@ -456,6 +462,7 @@
   "resolve_board_challenge",
   "respond_card_trade",
   "respond_to_opinion",
+  "restaurar_registro_excluido",
   "reveal_scratch_card",
   "revert_campaign_import",
   "revert_campaign_team_split",
@@ -1259,6 +1266,34 @@
    "funcao": "_two_factor_guarda_porta_de_valor"
   },
   {
+   "nome": "zz_exclusao_logica",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "public",
+   "funcao": "arquivar_registro_excluido"
+  },
+  {
+   "nome": "zz_exclusao_logica_inicio",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "public",
+   "funcao": "barrar_exclusao_em_massa"
+  },
+  {
+   "nome": "zz_exclusao_logica_sem_esvaziar",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "public",
+   "funcao": "barrar_truncate"
+  },
+  {
+   "nome": "zz_exclusao_logica_uma_por_vez",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "public",
+   "funcao": "barrar_exclusao_em_massa"
+  },
+  {
    "nome": "update_pulse_surveys_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1299,6 +1334,20 @@
    "evento": "insert",
    "tabela": "quiz_scores",
    "funcao": "war_hook_quiz_scores"
+  },
+  {
+   "nome": "registros_excluidos_imutavel",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "registros_excluidos",
+   "funcao": "registros_excluidos_imutavel"
+  },
+  {
+   "nome": "registros_excluidos_sem_esvaziar",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "registros_excluidos",
+   "funcao": "registros_excluidos_imutavel"
   },
   {
    "nome": "trg_sales_campaigns_updated_at",
@@ -26686,6 +26735,118 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "registros_excluidos": {
+   "colunas": {
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "excluido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "excluido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "lote": {
+     "tipo": "bigint",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "registro_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "restaurado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "restaurado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sem_conteudo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "tabela": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "registros_excluidos_sem_acesso_direto",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_registros_excluidos_lote",
+     "colunas": "lote",
+     "unico": false
+    },
+    {
+     "nome": "idx_registros_excluidos_tabela",
+     "colunas": "tabela, id DESC",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261301100000_exclusao_logica_com_trilha.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "registros_excluidos_imutavel",
+    "registros_excluidos_sem_esvaziar"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "role_permissions": {
    "colunas": {
     "created_at": {
@@ -35855,6 +36016,11 @@
    "usada_em": 1
   },
   {
+   "nome": "listar_registros_excluidos",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "log_campaign_progress",
    "definida": true,
    "usada_em": 1
@@ -36041,6 +36207,11 @@
   },
   {
    "nome": "respond_to_opinion",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "restaurar_registro_excluido",
    "definida": true,
    "usada_em": 1
   },

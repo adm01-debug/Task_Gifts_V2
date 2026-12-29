@@ -13,7 +13,8 @@ begin
 
   RETURN QUERY
     SELECT c.id, c.xp, c.level, c.amount, c.already
-      FROM public.economy_credit(p_user_id, p_kind, p_source_id, 'xp',
-                                 GREATEST(COALESCE(p_bonus, 0), 0)) c;
+      -- p_bonus fica na assinatura por compatibilidade, mas vem do cliente:
+      -- nao entra no credito.
+      FROM public.economy_credit(p_user_id, p_kind, p_source_id, 'xp', 0) c;
 end;
 $function$

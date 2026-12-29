@@ -33,7 +33,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 469,
+   "linhas": 471,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -4348,7 +4348,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -4519,12 +4519,10 @@
     "NotificationItemProps"
    ],
    "export_default": null,
-   "linhas": 528,
+   "linhas": 474,
    "dominio": "components",
    "hooks_locais": [
-    "useClearAllNotifications",
     "useDeleteNotification",
-    "useExclusaoAdiadaDeNotificacoes",
     "useIsMobile",
     "useMarkAllAsRead",
     "useMarkAsRead",
@@ -6653,7 +6651,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -6714,7 +6712,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 263,
+   "usado_por": 264,
    "orfao": false
   },
   {
@@ -6751,7 +6749,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 331,
+   "usado_por": 332,
    "orfao": false
   },
   {
@@ -6786,7 +6784,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 317,
+   "usado_por": 318,
    "orfao": false
   },
   {
@@ -6996,7 +6994,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 130,
+   "usado_por": 131,
    "orfao": false
   },
   {
@@ -7011,7 +7009,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "orfao": false
   },
   {
@@ -7079,7 +7077,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 112,
+   "usado_por": 113,
    "orfao": false
   },
   {
@@ -7093,7 +7091,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 108,
+   "usado_por": 109,
    "orfao": false
   },
   {
@@ -7409,7 +7407,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 197,
+   "usado_por": 198,
    "orfao": false
   },
   {
@@ -7699,7 +7697,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -8092,7 +8090,7 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 304,
+   "linhas": 305,
    "dominio": "pages",
    "hooks_locais": [
     "useContadoresAdmin",
@@ -8976,13 +8974,11 @@
     "Notifications"
    ],
    "export_default": "Notifications",
-   "linhas": 109,
+   "linhas": 68,
    "dominio": "pages",
    "hooks_locais": [
-    "useClearAllNotifications",
     "useDeleteNotification",
     "useMarkAsRead",
-    "useNotifications",
     "useSEO"
    ],
    "tabelas": [],

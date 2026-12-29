@@ -408,6 +408,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.rate_limit_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.rate_limit_rules | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.rate_limit_rules | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.registros_excluidos | service_role | SELECT |
 | public.role_permissions | anon | SELECT |
 | public.role_permissions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.role_permissions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -438,11 +439,11 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.sequence_steps | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.session_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.session_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.shop_promotions | authenticated | SELECT |
+| public.shop_promotions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.shop_promotions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.shop_purchases | authenticated | SELECT |
 | public.shop_purchases | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.shop_rewards | authenticated | SELECT |
+| public.shop_rewards | authenticated | INSERT, SELECT, UPDATE |
 | public.shop_rewards | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.sla_targets | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.sla_targets | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -484,7 +485,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.user_certifications | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_challenges | authenticated | SELECT |
 | public.user_challenges | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.user_combos | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.user_combos | authenticated | INSERT, SELECT |
 | public.user_combos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_competency_assessments | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.user_competency_assessments | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -616,6 +617,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | sequence | role | privilégios |
 |---|---|---|
+| public.registros_excluidos_id_seq | anon | USAGE, SELECT, UPDATE |
+| public.registros_excluidos_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.registros_excluidos_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.ux_events_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.ux_events_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.ux_events_id_seq | service_role | USAGE, SELECT, UPDATE |

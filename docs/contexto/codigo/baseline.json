@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2952ed2c5ce82934409e264095510eb08867f2bd",
+  "commit": "f88978d0b6d30be12e842f1fe740858b136e99f8",
   "branch": "main",
-  "data_commit": "2026-12-29T11:30:18-03:00",
+  "data_commit": "2026-12-29T13:14:32-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f88978d",
+    "data": "2026-12-29",
+    "assunto": "feat(banco): exclusão lógica com trilha, restauração e sem exclusão em massa (#1208)"
+   },
    {
     "sha": "2952ed2",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "50b7915",
     "data": "2026-12-28",
     "assunto": "docs(design): registra a reverificacao de 28/12 das 150 etapas (#1204)"
-   },
-   {
-    "sha": "3d95d9a",
-    "data": "2026-12-28",
-    "assunto": "fix(metas): premio do card de meta quebra linha sem partir o valor (E027) (#1205)"
    }
   ],
-  "arquivos_mudados_7d": 863,
+  "arquivos_mudados_7d": 876,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -206,12 +206,12 @@
     "mudancas": 19
    },
    {
-    "arquivo": "src/components/goals/GoalCard.tsx",
+    "arquivo": "eslint-suppressions.json",
     "mudancas": 17
    },
    {
-    "arquivo": "eslint-suppressions.json",
-    "mudancas": 16
+    "arquivo": "src/components/goals/GoalCard.tsx",
+    "mudancas": 17
    },
    {
     "arquivo": "src/pages/Goals.tsx",
@@ -310,10 +310,10 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2619,
-  "arquivos_codigo": 2010,
-  "linhas_codigo": 342217,
-  "rotas": 95,
+  "arquivos_total": 2624,
+  "arquivos_codigo": 2012,
+  "linhas_codigo": 342221,
+  "rotas": 96,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
@@ -321,12 +321,12 @@
   "componentes": 545,
   "hooks": 189,
   "edge_functions": 25,
-  "tabelas": 256,
-  "migrations": 403,
+  "tabelas": 257,
+  "migrations": 404,
   "cron_jobs": 46,
   "testes": 792,
   "workflows": 8,
-  "scripts": 70,
+  "scripts": 72,
   "docs_md": 95
  },
  "por_pasta": {
@@ -388,11 +388,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 469
+   "linhas": 471
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 91247
+   "linhas": 91194
   },
   "src/constants": {
    "arquivos": 1,
@@ -404,7 +404,7 @@
   },
   "src/hooks": {
    "arquivos": 165,
-   "linhas": 18814
+   "linhas": 18734
   },
   "src/i18n": {
    "arquivos": 2,
@@ -412,23 +412,23 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13723
+   "linhas": 13738
   },
   "src/lib": {
    "arquivos": 155,
-   "linhas": 26334
+   "linhas": 26337
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 189
   },
   "src/pages": {
-   "arquivos": 93,
-   "linhas": 29753
+   "arquivos": 94,
+   "linhas": 29873
   },
   "src/services": {
-   "arquivos": 118,
-   "linhas": 25966
+   "arquivos": 119,
+   "linhas": 25991
   },
   "src/stories": {
    "arquivos": 28,
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 761,
-   "linhas": 86744
+   "linhas": 86716
   },
   "src/types": {
    "arquivos": 2,
@@ -474,7 +474,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13666
+   "linhas": 13681
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -574,12 +574,12 @@
   }
  ],
  "qualidade": {
-  "any": 1511,
+  "any": 1510,
   "console_log": 89,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 6,
-  "arquivos_acima_500_linhas": 46
+  "arquivos_acima_500_linhas": 45
  },
  "todos": [
   {
@@ -627,6 +627,7 @@
    "/admin/executive-report",
    "/admin/incident-metrics",
    "/admin/postmortems",
+   "/admin/registros-excluidos",
    "/admin/reliability",
    "/admin/runbook/:type",
    "/admin/security-digests",
@@ -728,6 +729,7 @@
    "scripts/db-tests/esquema-certificado-servidor.sql",
    "scripts/db-tests/esquema-combo-servidor.sql",
    "scripts/db-tests/esquema-dois-fatores-admin.sql",
+   "scripts/db-tests/esquema-exclusao-logica.sql",
    "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
    "scripts/db-tests/esquema-kit-legado.sql",
    "scripts/db-tests/esquema-kudos-rls.sql",
@@ -736,6 +738,7 @@
    "scripts/db-tests/esquema-loja-admin-e-teto.sql",
    "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",
+   "scripts/db-tests/exclusao-logica.sql",
    "scripts/db-tests/kudos-so-pela-rpc.sql",
    "scripts/db-tests/liga-xp-no-servidor.sql",
    "scripts/db-tests/loja-admin-grava.sql",

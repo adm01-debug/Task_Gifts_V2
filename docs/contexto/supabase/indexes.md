@@ -588,6 +588,9 @@ Uso e tamanho em `stats.md`.
 | public.rate_limit_logs | idx_rate_limit_logs_user_id | btree | user_id | não | sim |  |
 | public.rate_limit_logs | rate_limit_logs_pkey | btree | id | sim | sim |  |
 | public.rate_limit_rules | rate_limit_rules_pkey | btree | id | sim | sim |  |
+| public.registros_excluidos | idx_registros_excluidos_lote | btree | lote | não | sim |  |
+| public.registros_excluidos | idx_registros_excluidos_tabela | btree | tabela, id | não | sim |  |
+| public.registros_excluidos | registros_excluidos_pkey | btree | id | sim | sim |  |
 | public.role_permissions | idx_role_permissions_permission | btree | permission_id | não | sim |  |
 | public.role_permissions | idx_role_permissions_role | btree | role_id | não | sim |  |
 | public.role_permissions | role_permissions_pkey | btree | id | sim | sim |  |

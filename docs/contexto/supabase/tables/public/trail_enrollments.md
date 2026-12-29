@@ -63,7 +63,12 @@
 | trail_enrollments_progresso_real | BEFORE | INSERT OR UPDATE | ROW | enabled | public.trail_enrollment_progresso_real |
 | trg_boss_damage_trail_enrollments | AFTER | INSERT OR UPDATE | ROW | enabled | public.boss_hook_trail_enrollments |
 | trg_card_pack_trail_enrollments | AFTER | INSERT OR UPDATE | ROW | enabled | public.card_pack_hook_trail_enrollments |
+| trg_certificado_ao_concluir_trilha | AFTER | INSERT OR UPDATE | ROW | enabled | public.certificado_ao_concluir_trilha |
 | trg_war_hook_trail_enrollments | AFTER | INSERT OR UPDATE | ROW | enabled | public.war_hook_trail_enrollments |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_esvaziar | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

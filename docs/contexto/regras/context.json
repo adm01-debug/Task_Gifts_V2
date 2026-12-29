@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2952ed2c5ce82934409e264095510eb08867f2bd",
+  "sha": "f88978d0b6d30be12e842f1fe740858b136e99f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 15:22 UTC",
-  "files_total": 2635,
-  "code_files": 2472,
-  "code_lines": 407753
+  "generated_at": "2026-12-29 16:28 UTC",
+  "files_total": 2640,
+  "code_files": 2477,
+  "code_lines": 408099
  },
  "version": "1.3.2",
- "facts_hash": "75fda085b7dbb970",
+ "facts_hash": "3a776793679899fb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,9 +211,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1039,
-   ".tsx": 941,
-   ".sql": 456,
+   ".ts": 1040,
+   ".tsx": 942,
+   ".sql": 459,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -21238,6 +21238,91 @@
     "comment": "Quais migrations foram aplicadas fora do fluxo automatico, com data e origem.",
     "origin": "migration"
    },
+   "registros_excluidos": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+     },
+     {
+      "name": "lote",
+      "type": "bigint NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+     },
+     {
+      "name": "tabela",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+     },
+     {
+      "name": "registro_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+     },
+     {
+      "name": "dados",
+      "type": "jsonb NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+     },
+     {
+      "name": "sem_conteudo",
+      "type": "boolean NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+     },
+     {
+      "name": "excluido_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+     },
+     {
+      "name": "excluido_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+     },
+     {
+      "name": "origem",
+      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+     },
+     {
+      "name": "restaurado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+     },
+     {
+      "name": "restaurado_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "comment": "Trilha imutável de exclusões. Sem acesso direto pela API: leitura por listar_registros_excluidos, volta por restaurar_registro_excluido. Sem FK de propósito: a trilha sobrevive ao que foi excluído.",
+    "origin": "migration"
+   },
    "lucky_wheel_prizes": {
     "columns": [
      {
@@ -27147,6 +27232,16 @@
     "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
    },
    {
+    "name": "registros_excluidos_sem_acesso_direto",
+    "table": "registros_excluidos",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "false",
+    "check": "false",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -28520,6 +28615,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "name": "registros_excluidos_imutavel",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "registros_excluidos",
+    "function": "registros_excluidos_imutavel",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
    }
   ],
   "functions": {
@@ -34790,6 +34894,115 @@
      "v_xp"
     ]
    },
+   "registros_excluidos_imutavel": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP = 'UPDATE' AND OLD.restaurado_em IS NULL AND NEW.restaurado_em IS NOT NULL AND (to_jsonb(NEW) - 'restaurado_em' - 'restaurado_por') = (to_jsonb(OLD) - 'restaurado_em' - 'restaurado_por') THEN RETURN NEW; END IF; RAISE EXCEPTION 'A trilha de exclusões não pode ser alterada nem apagada' USING ERRCODE = '42501'; END",
+    "raises": [
+     "A trilha de exclusões não pode ser alterada nem apagada"
+    ],
+    "tables": []
+   },
+   "arquivar_registro_excluido": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_dados jsonb := to_jsonb(OLD); v_omitir boolean := TG_NARGS > 0 AND TG_ARGV[0] = 'sem_conteudo'; BEGIN IF v_omitir THEN SELECT COALESCE(jsonb_object_agg(k.key, k.value), '{}'::jsonb) INTO v_dados FROM jsonb_each(v_dados) k WHERE k.key !~* '(secret|segredo|token|hash|key|chave|pass|senha|pin|cod|endpoint|auth|p256dh|cred|public|challenge|backup|valu|valor|config)'; END IF; INSERT INTO public.registros_excluidos (lote, tabela, registro_id, dados, sem_conteudo, excluido_por, origem) VALUES ( pg_catalog.txid_current(), TG_TABLE_NAME, v_dados->>'id', v_dados, v_omitir, auth.uid(), jsonb_strip_nulls(jsonb_build_object( 'papel', COALESCE(auth.role(), session_user::text), 'metodo', NULLIF(c …",
+    "raises": [],
+    "tables": [
+     "jsonb_each",
+     "registros_excluidos",
+     "v_dados"
+    ]
+   },
+   "barrar_exclusao_em_massa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_conta text; v_tabela text; v_linhas integer; BEGIN IF current_user NOT IN ('anon', 'authenticated') OR (TG_NARGS > 0 AND TG_ARGV[0] = 'lista_tecnica') THEN RETURN CASE WHEN TG_LEVEL = 'ROW' THEN OLD END; END IF; v_conta := 'app.exclusao_' || pg_catalog.txid_current()::text; v_tabela := COALESCE(NULLIF(current_setting(v_conta, true), ''), TG_TABLE_NAME); v_linhas := COALESCE(NULLIF(current_setting(v_conta || '_n', true), ''), '0')::integer; IF v_tabela <> TG_TABLE_NAME OR v_linhas >= 1 THEN RAISE EXCEPTION 'Exclusão em massa não é permitida: exclua um registro por vez' USING ERRCODE = '42501'; END IF; IF TG_LEVEL = 'ROW' THEN PERFORM set_config(v_conta, v_tabela, true); PERFORM set_ …",
+    "raises": [
+     "Exclusão em massa não é permitida: exclua um registro por vez"
+    ],
+    "tables": []
+   },
+   "barrar_truncate": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN RAISE EXCEPTION 'Esvaziar a tabela % não é permitido: nada é apagado sem trilha', TG_TABLE_NAME USING ERRCODE = '42501'; END",
+    "raises": [
+     "Esvaziar a tabela % não é permitido: nada é apagado sem trilha"
+    ],
+    "tables": []
+   },
+   "aplicar_trilha_exclusao": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_tecnicas CONSTANT text[] := ARRAY['webauthn_challenges','webhook_idempotency','query_telemetry','registros_excluidos']; c_segredos CONSTANT text[] := ARRAY['webauthn_credentials','password_reset_requests','two_factor_sessions', 'user_two_factor','push_subscriptions','external_api_keys','webhook_subscriptions']; c_listas CONSTANT text[] := ARRAY['memory_pairs','quest_steps','quiz_options','ai_coach_messages']; t record; v_n integer := 0; BEGIN FOR t IN SELECT c.oid, c.relname FROM pg_class c WHERE c.relnamespace = 'public'::regnamespace AND c.relkind IN ('r','p') AND NOT c.relispartition AND c.relname <> ALL (c_tecnicas) AND NOT EXISTS (SELECT 1 FROM pg_trigger g WHERE g.tgrelid = c …",
+    "raises": [],
+    "tables": [
+     "pg_class",
+     "pg_trigger"
+    ]
+   },
+   "listar_registros_excluidos": {
+    "args": "p_tabela text DEFAULT NULL, p_antes_de bigint DEFAULT NULL, p_limite integer DEFAULT 50",
+    "returns": "TABLE (id bigint, tabela text, registro_id text, rotulo text, excluido_em timestamptz,\n               excluido_por_nome text, em_cascata boolean, restauravel boolean, restaurado_em timestamptz)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_anonimas CONSTANT text[] := ARRAY['opinions','opinion_supports','opinion_responses','enps_responses', 'pulse_responses','climate_survey_responses','climate_question_answers','climate_pillar_scores', 'engagement_answers','mood_entries','user_demographic_values','feedback_responses','feedback_evaluations']; BEGIN IF auth.uid() IS NULL OR NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Sem permissão para ver registros excluídos' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT r.id, r.tabela, CASE WHEN r.tabela = ANY (c_anonimas) THEN NULL ELSE r.registro_id END, CASE WHEN r.tabela = ANY (c_anonimas) THEN '' ELSE left(COALESCE(r.dados->>'display_name', r.dados->>'na …",
+    "raises": [
+     "Sem permissão para ver registros excluídos"
+    ],
+    "tables": [
+     "profiles",
+     "registros_excluidos"
+    ]
+   },
+   "restaurar_registro_excluido": {
+    "args": "p_id bigint",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_alvo public.registros_excluidos; r public.registros_excluidos; v_cols text; v_n integer := 0; v_passada integer; v_erro text; BEGIN IF auth.uid() IS NULL OR NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Sem permissão para restaurar registros' USING ERRCODE = '42501'; END IF; SELECT * INTO v_alvo FROM public.registros_excluidos WHERE id = p_id FOR UPDATE; IF v_alvo.id IS NULL THEN RAISE EXCEPTION 'Registro não encontrado' USING ERRCODE = 'P0002'; END IF; IF v_alvo.sem_conteudo THEN RAISE EXCEPTION 'Credencial excluída não volta: cadastre uma nova' USING ERRCODE = 'P0001'; END IF; IF v_alvo.restaurado_em IS NOT NULL THEN RAISE EXCEPTION 'Este registro já foi restaura …",
+    "raises": [
+     "Sem permissão para restaurar registros",
+     "Registro não encontrado",
+     "Credencial excluída não volta: cadastre uma nova",
+     "Este registro já foi restaurado",
+     "%"
+    ],
+    "tables": [
+     "LOOP",
+     "jsonb_populate_record",
+     "pg_attribute",
+     "public",
+     "registros_excluidos",
+     "v_alvo",
+     "v_cols"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -39714,6 +39927,22 @@
     "unique": true,
     "where": "",
     "src": "supabase/migrations/20261300100000_ledger_das_aplicacoes_manuais.sql"
+   },
+   {
+    "name": "idx_registros_excluidos_tabela",
+    "table": "registros_excluidos",
+    "columns": "tabela, id DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "name": "idx_registros_excluidos_lote",
+    "table": "registros_excluidos",
+    "columns": "lote",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
    }
   ],
   "cron_jobs": [
@@ -40364,6 +40593,7 @@
    "supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql",
    "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql",
+   "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -40623,7 +40853,8 @@
    "colaborador_vinculo": "enabled",
    "tarefa_penalidade_aplicada": "enabled",
    "colaborador_grupo_suprimento": "enabled",
-   "colaboradores_sem_conta": "enabled"
+   "colaboradores_sem_conta": "enabled",
+   "registros_excluidos": "enabled"
   },
   "grants": [
    {
@@ -53019,6 +53250,70 @@
     "src": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registros_excluidos",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "registros_excluidos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_registro_excluido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_trilha_exclusao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "listar_registros_excluidos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "listar_registros_excluidos",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "restaurar_registro_excluido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "restaurar_registro_excluido",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -54572,6 +54867,51 @@
     "function": "get_weekly_goals",
     "msg": "get_weekly_goals: sessao expirada",
     "src": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
+   },
+   {
+    "function": "registros_excluidos_imutavel",
+    "msg": "A trilha de exclusões não pode ser alterada nem apagada",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "barrar_exclusao_em_massa",
+    "msg": "Exclusão em massa não é permitida: exclua um registro por vez",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "barrar_truncate",
+    "msg": "Esvaziar a tabela % não é permitido: nada é apagado sem trilha",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "listar_registros_excluidos",
+    "msg": "Sem permissão para ver registros excluídos",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "restaurar_registro_excluido",
+    "msg": "Sem permissão para restaurar registros",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "restaurar_registro_excluido",
+    "msg": "Registro não encontrado",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "restaurar_registro_excluido",
+    "msg": "Credencial excluída não volta: cadastre uma nova",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "restaurar_registro_excluido",
+    "msg": "Este registro já foi restaurado",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "restaurar_registro_excluido",
+    "msg": "%",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
    }
   ],
   "seed": [],
@@ -54624,7 +54964,8 @@
    "table:_internal.migration_log": "Quais migrations foram aplicadas fora do fluxo automatico, com data e origem.",
    "column:zapp_mensagens.saiu_do_servidor": "true: a requisicao chegou ao Zapp (envio aceito ou recusado por ele). false: parou antes (cadastro/validacao) e nao volta sozinho na fila. NULL: linha anterior a 20261300300000.",
    "column:user_challenges.completed_by": "Quem fechou o desafio. Nulo quando o fechamento veio de trigger (conclusao de aula, checkin, kudos) sem sessao ativa.",
-   "column:task_scores.source": "internal = tarefa atribuida pelo gestor no Task Gifts; outro valor = sistema dono que gerou a linha. Tarefa externa do kit promo-tarefas mora em external_tasks (external_system + tarefa_dono_id). Bitrix24 removido (RB-190, DEC-15; migration 20261300700000)."
+   "column:task_scores.source": "internal = tarefa atribuida pelo gestor no Task Gifts; outro valor = sistema dono que gerou a linha. Tarefa externa do kit promo-tarefas mora em external_tasks (external_system + tarefa_dono_id). Bitrix24 removido (RB-190, DEC-15; migration 20261300700000).",
+   "table:registros_excluidos": "Trilha imutável de exclusões. Sem acesso direto pela API: leitura por listar_registros_excluidos, volta por restaurar_registro_excluido. Sem FK de propósito: a trilha sobrevive ao que foi excluído."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -55779,7 +56120,7 @@
      "start_trail_module",
      "sync_trail_progress"
     ],
-    "deps_count": 287
+    "deps_count": 286
    },
    {
     "path": "",
@@ -56249,7 +56590,7 @@
      "registrar_meu_acesso",
      "zapp_colaboradores_do_departamento"
     ],
-    "deps_count": 113
+    "deps_count": 111
    },
    {
     "path": "",
@@ -56727,6 +57068,18 @@
      "settle_duel"
     ],
     "deps_count": 121
+   },
+   {
+    "path": "",
+    "file": "src/pages/RegistrosExcluidos.tsx",
+    "component": "RegistrosExcluidos",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "listar_registros_excluidos",
+     "restaurar_registro_excluido"
+    ],
+    "deps_count": 31
    },
    {
     "path": "",
@@ -58427,6 +58780,13 @@
    },
    {
     "path": "/admin/postmortems",
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "/admin/registros-excluidos",
     "component": "RotaProtegida",
     "guard": "",
     "roles": [],
@@ -61014,14 +61374,6 @@
     "file": "src/hooks/useNotifications.ts"
    },
    {
-    "name": "useClearAllNotifications",
-    "file": "src/hooks/useNotifications.ts"
-   },
-   {
-    "name": "useExclusaoAdiadaDeNotificacoes",
-    "file": "src/hooks/useNotifications.ts"
-   },
-   {
     "name": "useNr1RiskMatrix",
     "file": "src/hooks/useNr1Risk.ts"
    },
@@ -62127,8 +62479,8 @@
   },
   {
    "module": "scripts",
-   "files": 80,
-   "lines": 24528,
+   "files": 82,
+   "lines": 24613,
    "tables": [
     "a",
     "contacts",
@@ -62248,6 +62600,7 @@
     "scripts/db-tests/esquema-certificado-servidor.sql",
     "scripts/db-tests/esquema-combo-servidor.sql",
     "scripts/db-tests/esquema-dois-fatores-admin.sql",
+    "scripts/db-tests/esquema-exclusao-logica.sql",
     "scripts/db-tests/esquema-fora-bitrix24.sql",
     "scripts/db-tests/esquema-forjas-criticas.sql",
     "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
@@ -62264,6 +62617,7 @@
     "scripts/db-tests/esquema-ponto-no-servidor.sql",
     "scripts/db-tests/esquema-privilegios.sql",
     "scripts/db-tests/esquema-segunda-leva.sql",
+    "scripts/db-tests/exclusao-logica.sql",
     "scripts/db-tests/fora-bitrix24.sql",
     "scripts/db-tests/forjas-criticas.sql",
     "scripts/db-tests/funcoes-antigas-do-kit.sql",
@@ -62287,15 +62641,13 @@
     "scripts/maintenance/typecheck.mjs",
     "scripts/regras_negocio/generate.py",
     "scripts/regras_negocio/indice.py",
-    "scripts/regras_negocio/test_generate.py",
-    "scripts/supabase_snapshot/snapshot.py",
-    "scripts/supabase_snapshot/test_snapshot.py"
+    "scripts/regras_negocio/test_generate.py"
    ]
   },
   {
    "module": "src",
    "files": 3,
-   "lines": 668,
+   "lines": 670,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -62329,7 +62681,7 @@
   {
    "module": "src/components",
    "files": 509,
-   "lines": 91247,
+   "lines": 91194,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62569,7 +62921,7 @@
   {
    "module": "src/hooks",
    "files": 165,
-   "lines": 18814,
+   "lines": 18734,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -62758,7 +63110,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13723,
+   "lines": 13738,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -62785,7 +63137,7 @@
   {
    "module": "src/lib",
    "files": 155,
-   "lines": 26334,
+   "lines": 26337,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -62944,8 +63296,8 @@
   },
   {
    "module": "src/pages",
-   "files": 93,
-   "lines": 29753,
+   "files": 94,
+   "lines": 29873,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63100,6 +63452,7 @@
     "src/pages/QuestBuilder.tsx",
     "src/pages/QuizAdmin.tsx",
     "src/pages/RealTimeAnalytics.tsx",
+    "src/pages/RegistrosExcluidos.tsx",
     "src/pages/ReliabilitySLO.tsx",
     "src/pages/ResetPassword.tsx",
     "src/pages/Runbook.tsx",
@@ -63109,14 +63462,13 @@
     "src/pages/SeasonalEventDetail.tsx",
     "src/pages/SecurityDashboard.tsx",
     "src/pages/SecurityDigests.tsx",
-    "src/pages/SecurityRunbook.tsx",
-    "src/pages/SequenceGamePage.tsx"
+    "src/pages/SecurityRunbook.tsx"
    ]
   },
   {
    "module": "src/services",
-   "files": 118,
-   "lines": 25966,
+   "files": 119,
+   "lines": 25991,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -63522,7 +63874,7 @@
   {
    "module": "src/test",
    "files": 761,
-   "lines": 86744,
+   "lines": 86716,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63917,8 +64269,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 403,
-   "lines": 55714,
+   "files": 404,
+   "lines": 55971,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68402,6 +68754,9 @@
    "list_wager_questions": [
     "src/services/wagerAdminService.ts"
    ],
+   "listar_registros_excluidos": [
+    "src/services/registrosExcluidosService.ts"
+   ],
    "log_campaign_progress": [
     "src/services/salesCampaignsService.ts"
    ],
@@ -68522,6 +68877,9 @@
    ],
    "respond_to_opinion": [
     "src/services/opinionsService.ts"
+   ],
+   "restaurar_registro_excluido": [
+    "src/services/registrosExcluidosService.ts"
    ],
    "reveal_scratch_card": [
     "src/services/scratchCardService.ts"
@@ -69220,6 +69578,7 @@
    "prediction_options",
    "push_outbox_health_snapshots",
    "rate_limit_logs",
+   "registros_excluidos",
    "scratch_card_prizes",
    "sequence_steps",
    "tarefa_evento_estado",
@@ -73522,6 +73881,10 @@
     "msg": "Selecione a alternativa correta"
    },
    {
+    "file": "src/pages/RegistrosExcluidos.tsx",
+    "msg": "Não foi possível restaurar. Tente de novo em instantes."
+   },
+   {
     "file": "src/pages/ResetPassword.tsx",
     "msg": ";\nimport { Lock, CheckCircle2, Eye, EyeOff, Shield, XCircle } from "
    },
@@ -74622,10 +74985,6 @@
     "text": "XP na semana e o mínimo de entrada da divisão de cima."
    },
    {
-    "file": "src/components/NotificationCenter.tsx",
-    "text": "quando o aviso expira); as grandes continuam pedindo confirmacao."
-   },
-   {
     "file": "src/components/NotificationQuietHoursCard.tsx",
     "text": "Campo de hora vazio nao pode virar `:00` no banco: o tipo `time` recusa e o"
    },
@@ -75040,10 +75399,6 @@
    {
     "file": "src/hooks/useNavigationHelpers.ts",
     "text": "- Restaura somente quando a navegacao e POP (Voltar/Avancar do navegador ou"
-   },
-   {
-    "file": "src/hooks/useNotifications.ts",
-    "text": "tocado quando o aviso expira. Para isso a lista é esvaziada aqui (não por"
    },
    {
     "file": "src/hooks/useOverlayHistory.ts",
@@ -88484,6 +88839,41 @@
     "rule": "default 'manual'"
    },
    {
+    "table": "registros_excluidos",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "registros_excluidos",
+    "column": "lote",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "registros_excluidos",
+    "column": "tabela",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "registros_excluidos",
+    "column": "dados",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "registros_excluidos",
+    "column": "sem_conteudo",
+    "rule": "default false"
+   },
+   {
+    "table": "registros_excluidos",
+    "column": "excluido_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "registros_excluidos",
+    "column": "origem",
+    "rule": "default '{}'::jsonb"
+   },
+   {
     "table": "lucky_wheel_prizes",
     "column": "amount",
     "rule": "obrigatório"
@@ -88944,11 +89334,6 @@
     "file": "src/hooks/useNotifications.ts",
     "name": "JANELA_AGRUPAMENTO_MS",
     "value": "10"
-   },
-   {
-    "file": "src/hooks/useNotifications.ts",
-    "name": "TEMPO_DESFAZER_MS",
-    "value": "8000"
    },
    {
     "file": "src/hooks/useNr1Risk.ts",
@@ -90119,6 +90504,11 @@
     "file": "src/services/quizQuestionsService.ts",
     "name": "COLUNAS_OPTION",
     "value": "'id, question_id, text, order_index'"
+   },
+   {
+    "file": "src/services/registrosExcluidosService.ts",
+    "name": "TAMANHO_PAGINA_EXCLUIDOS",
+    "value": "50"
    },
    {
     "file": "src/services/saudeDaNavegacaoService.ts",
@@ -116579,19 +116969,7 @@
    },
    {
     "file": "src/test/notificacoesAgrupadas175.test.tsx",
-    "name": "limpar tudo pede confirmação e não apaga no primeiro clique"
-   },
-   {
-    "file": "src/test/notificacoesDesfazer.test.tsx",
-    "name": "limpar todas as notificações"
-   },
-   {
-    "file": "src/test/notificacoesDesfazer.test.tsx",
-    "name": "some da tela na hora, mas o banco só é tocado depois do aviso"
-   },
-   {
-    "file": "src/test/notificacoesDesfazer.test.tsx",
-    "name": "desfazer cancela o commit e a lista volta idêntica"
+    "name": "limpar tudo sai das telas: exclusão é uma por vez, com trilha no admin"
    },
    {
     "file": "src/test/notificacoesHierarquia107.test.ts",
@@ -116615,7 +116993,7 @@
    },
    {
     "file": "src/test/notificacoesHierarquia107.test.ts",
-    "name": "Limpar todas não é mais a primeira ação em vermelho"
+    "name": "a exclusão em massa saiu da tela: cada aviso é apagado um por vez"
    },
    {
     "file": "src/test/notificacoesLidasNoToque.test.tsx",
@@ -116940,10 +117318,6 @@
    {
     "file": "src/test/notificationsService.test.ts",
     "name": "apaga uma notificação pelo id"
-   },
-   {
-    "file": "src/test/notificationsService.test.ts",
-    "name": "apaga todas as notificações do usuário"
    },
    {
     "file": "src/test/notificationsService.test.ts",
@@ -121952,6 +122326,22 @@
    {
     "file": "src/test/registrarMeuAcesso.test.ts",
     "name": "o app chama a RPC uma vez por sessão"
+   },
+   {
+    "file": "src/test/registrosExcluidos.test.tsx",
+    "name": "Registros excluídos"
+   },
+   {
+    "file": "src/test/registrosExcluidos.test.tsx",
+    "name": "mostra quem excluiu e só restaura depois de confirmar"
+   },
+   {
+    "file": "src/test/registrosExcluidos.test.tsx",
+    "name": "vazio e erro são estados diferentes"
+   },
+   {
+    "file": "src/test/registrosExcluidos.test.tsx",
+    "name": "erro de carga não vira lista vazia"
    },
    {
     "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
@@ -134834,6 +135224,16 @@
     "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
    },
    {
+    "name": "registros_excluidos_sem_acesso_direto",
+    "table": "registros_excluidos",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "false",
+    "check": "false",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -136207,6 +136607,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "name": "registros_excluidos_imutavel",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "registros_excluidos",
+    "function": "registros_excluidos_imutavel",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
    }
   ],
   "db_functions": {
@@ -142477,6 +142886,115 @@
      "v_xp"
     ]
    },
+   "registros_excluidos_imutavel": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP = 'UPDATE' AND OLD.restaurado_em IS NULL AND NEW.restaurado_em IS NOT NULL AND (to_jsonb(NEW) - 'restaurado_em' - 'restaurado_por') = (to_jsonb(OLD) - 'restaurado_em' - 'restaurado_por') THEN RETURN NEW; END IF; RAISE EXCEPTION 'A trilha de exclusões não pode ser alterada nem apagada' USING ERRCODE = '42501'; END",
+    "raises": [
+     "A trilha de exclusões não pode ser alterada nem apagada"
+    ],
+    "tables": []
+   },
+   "arquivar_registro_excluido": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_dados jsonb := to_jsonb(OLD); v_omitir boolean := TG_NARGS > 0 AND TG_ARGV[0] = 'sem_conteudo'; BEGIN IF v_omitir THEN SELECT COALESCE(jsonb_object_agg(k.key, k.value), '{}'::jsonb) INTO v_dados FROM jsonb_each(v_dados) k WHERE k.key !~* '(secret|segredo|token|hash|key|chave|pass|senha|pin|cod|endpoint|auth|p256dh|cred|public|challenge|backup|valu|valor|config)'; END IF; INSERT INTO public.registros_excluidos (lote, tabela, registro_id, dados, sem_conteudo, excluido_por, origem) VALUES ( pg_catalog.txid_current(), TG_TABLE_NAME, v_dados->>'id', v_dados, v_omitir, auth.uid(), jsonb_strip_nulls(jsonb_build_object( 'papel', COALESCE(auth.role(), session_user::text), 'metodo', NULLIF(c …",
+    "raises": [],
+    "tables": [
+     "jsonb_each",
+     "registros_excluidos",
+     "v_dados"
+    ]
+   },
+   "barrar_exclusao_em_massa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_conta text; v_tabela text; v_linhas integer; BEGIN IF current_user NOT IN ('anon', 'authenticated') OR (TG_NARGS > 0 AND TG_ARGV[0] = 'lista_tecnica') THEN RETURN CASE WHEN TG_LEVEL = 'ROW' THEN OLD END; END IF; v_conta := 'app.exclusao_' || pg_catalog.txid_current()::text; v_tabela := COALESCE(NULLIF(current_setting(v_conta, true), ''), TG_TABLE_NAME); v_linhas := COALESCE(NULLIF(current_setting(v_conta || '_n', true), ''), '0')::integer; IF v_tabela <> TG_TABLE_NAME OR v_linhas >= 1 THEN RAISE EXCEPTION 'Exclusão em massa não é permitida: exclua um registro por vez' USING ERRCODE = '42501'; END IF; IF TG_LEVEL = 'ROW' THEN PERFORM set_config(v_conta, v_tabela, true); PERFORM set_ …",
+    "raises": [
+     "Exclusão em massa não é permitida: exclua um registro por vez"
+    ],
+    "tables": []
+   },
+   "barrar_truncate": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN RAISE EXCEPTION 'Esvaziar a tabela % não é permitido: nada é apagado sem trilha', TG_TABLE_NAME USING ERRCODE = '42501'; END",
+    "raises": [
+     "Esvaziar a tabela % não é permitido: nada é apagado sem trilha"
+    ],
+    "tables": []
+   },
+   "aplicar_trilha_exclusao": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_tecnicas CONSTANT text[] := ARRAY['webauthn_challenges','webhook_idempotency','query_telemetry','registros_excluidos']; c_segredos CONSTANT text[] := ARRAY['webauthn_credentials','password_reset_requests','two_factor_sessions', 'user_two_factor','push_subscriptions','external_api_keys','webhook_subscriptions']; c_listas CONSTANT text[] := ARRAY['memory_pairs','quest_steps','quiz_options','ai_coach_messages']; t record; v_n integer := 0; BEGIN FOR t IN SELECT c.oid, c.relname FROM pg_class c WHERE c.relnamespace = 'public'::regnamespace AND c.relkind IN ('r','p') AND NOT c.relispartition AND c.relname <> ALL (c_tecnicas) AND NOT EXISTS (SELECT 1 FROM pg_trigger g WHERE g.tgrelid = c …",
+    "raises": [],
+    "tables": [
+     "pg_class",
+     "pg_trigger"
+    ]
+   },
+   "listar_registros_excluidos": {
+    "args": "p_tabela text DEFAULT NULL, p_antes_de bigint DEFAULT NULL, p_limite integer DEFAULT 50",
+    "returns": "TABLE (id bigint, tabela text, registro_id text, rotulo text, excluido_em timestamptz,\n               excluido_por_nome text, em_cascata boolean, restauravel boolean, restaurado_em timestamptz)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_anonimas CONSTANT text[] := ARRAY['opinions','opinion_supports','opinion_responses','enps_responses', 'pulse_responses','climate_survey_responses','climate_question_answers','climate_pillar_scores', 'engagement_answers','mood_entries','user_demographic_values','feedback_responses','feedback_evaluations']; BEGIN IF auth.uid() IS NULL OR NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Sem permissão para ver registros excluídos' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT r.id, r.tabela, CASE WHEN r.tabela = ANY (c_anonimas) THEN NULL ELSE r.registro_id END, CASE WHEN r.tabela = ANY (c_anonimas) THEN '' ELSE left(COALESCE(r.dados->>'display_name', r.dados->>'na …",
+    "raises": [
+     "Sem permissão para ver registros excluídos"
+    ],
+    "tables": [
+     "profiles",
+     "registros_excluidos"
+    ]
+   },
+   "restaurar_registro_excluido": {
+    "args": "p_id bigint",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_alvo public.registros_excluidos; r public.registros_excluidos; v_cols text; v_n integer := 0; v_passada integer; v_erro text; BEGIN IF auth.uid() IS NULL OR NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Sem permissão para restaurar registros' USING ERRCODE = '42501'; END IF; SELECT * INTO v_alvo FROM public.registros_excluidos WHERE id = p_id FOR UPDATE; IF v_alvo.id IS NULL THEN RAISE EXCEPTION 'Registro não encontrado' USING ERRCODE = 'P0002'; END IF; IF v_alvo.sem_conteudo THEN RAISE EXCEPTION 'Credencial excluída não volta: cadastre uma nova' USING ERRCODE = 'P0001'; END IF; IF v_alvo.restaurado_em IS NOT NULL THEN RAISE EXCEPTION 'Este registro já foi restaura …",
+    "raises": [
+     "Sem permissão para restaurar registros",
+     "Registro não encontrado",
+     "Credencial excluída não volta: cadastre uma nova",
+     "Este registro já foi restaurado",
+     "%"
+    ],
+    "tables": [
+     "LOOP",
+     "jsonb_populate_record",
+     "pg_attribute",
+     "public",
+     "registros_excluidos",
+     "v_alvo",
+     "v_cols"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -144338,6 +144856,51 @@
     "function": "get_weekly_goals",
     "msg": "get_weekly_goals: sessao expirada",
     "src": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
+   },
+   {
+    "function": "registros_excluidos_imutavel",
+    "msg": "A trilha de exclusões não pode ser alterada nem apagada",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "barrar_exclusao_em_massa",
+    "msg": "Exclusão em massa não é permitida: exclua um registro por vez",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "barrar_truncate",
+    "msg": "Esvaziar a tabela % não é permitido: nada é apagado sem trilha",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "listar_registros_excluidos",
+    "msg": "Sem permissão para ver registros excluídos",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "restaurar_registro_excluido",
+    "msg": "Sem permissão para restaurar registros",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "restaurar_registro_excluido",
+    "msg": "Registro não encontrado",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "restaurar_registro_excluido",
+    "msg": "Credencial excluída não volta: cadastre uma nova",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "restaurar_registro_excluido",
+    "msg": "Este registro já foi restaurado",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "function": "restaurar_registro_excluido",
+    "msg": "%",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
    }
   ],
   "db_generated": [
@@ -149606,6 +150169,21 @@
      "authenticated: has_role(auth.uid(), 'admin'::app_role)"
     ]
    },
+   "registros_excluidos": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: false"
+    ],
+    "INSERT": [
+     "authenticated: false"
+    ],
+    "UPDATE": [
+     "authenticated: false"
+    ],
+    "DELETE": [
+     "authenticated: false"
+    ]
+   },
    "role_permissions": {
     "rls": "enabled",
     "SELECT": [
@@ -150651,6 +151229,7 @@
    "scripts/ai-context/gerar.unit.mjs",
    "scripts/db-tests/dois-fatores-admin.sql",
    "scripts/db-tests/esquema-campanha-e-mentoria.sql",
+   "scripts/db-tests/esquema-exclusao-logica.sql",
    "scripts/db-tests/esquema-forjas-criticas.sql",
    "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
    "scripts/db-tests/esquema-kit-legado.sql",
@@ -150868,7 +151447,8 @@
    "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
    "supabase/migrations/20261300500000_guarda_do_add_coins.sql",
    "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql",
-   "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql"
+   "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql",
+   "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -150896,10 +151476,12 @@
    "advance_seasonal_challenge",
    "answer_lightning_question",
    "aplicar_evento_tarefa",
+   "aplicar_trilha_exclusao",
    "apply_boss_damage_internal",
    "apply_campaign_import",
    "apply_task_penalty",
    "approve_password_reset",
+   "arquivar_registro_excluido",
    "assign_engagement_questions",
    "attendance_check_in",
    "attendance_check_out",
@@ -151075,6 +151657,7 @@
    "list_stuck_board_players",
    "list_tournaments",
    "list_wager_questions",
+   "listar_registros_excluidos",
    "log_auction_admin_event",
    "log_campaign_progress",
    "log_geo_access",
@@ -151129,6 +151712,7 @@
    "resolve_board_challenge",
    "respond_card_trade",
    "respond_to_opinion",
+   "restaurar_registro_excluido",
    "reveal_scratch_card",
    "revert_campaign_import",
    "revert_campaign_team_split",
@@ -163621,6 +164205,70 @@
     "src": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registros_excluidos",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "registros_excluidos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_registro_excluido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_trilha_exclusao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "listar_registros_excluidos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "listar_registros_excluidos",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "restaurar_registro_excluido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "restaurar_registro_excluido",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -164831,6 +165479,7 @@
     "updated_at"
    ],
    "_internal.migration_log": [],
+   "registros_excluidos": [],
    "lucky_wheel_prizes": [
     "created_at",
     "updated_at"
@@ -165900,7 +166549,7 @@
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "240/257 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "240/258 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -166919,6 +167568,11 @@
     "AND k.created_at >= now() - interval '7 days';"
    ]
   },
+  "scripts/db-tests/esquema-exclusao-logica.sql": {
+   "path": "scripts/db-tests/esquema-exclusao-logica.sql",
+   "lines": 23,
+   "uses_service_role": true
+  },
   "scripts/db-tests/esquema-fora-bitrix24.sql": {
    "path": "scripts/db-tests/esquema-fora-bitrix24.sql",
    "lines": 49,
@@ -167012,6 +167666,13 @@
     "where user_id = v_user_id and created_at > now() - interval '1 hour';"
    ],
    "uses_service_role": true
+  },
+  "scripts/db-tests/exclusao-logica.sql": {
+   "path": "scripts/db-tests/exclusao-logica.sql",
+   "lines": 62,
+   "rule_comments": [
+    "FROM public.registros_excluidos', 'permission denied', 'sem leitura direta');"
+   ]
   },
   "scripts/db-tests/fora-bitrix24.sql": {
    "path": "scripts/db-tests/fora-bitrix24.sql",
@@ -167518,7 +168179,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 469,
+   "lines": 471,
    "exports": [
     "default App"
    ],
@@ -167594,6 +168255,12 @@
     },
     {
      "path": "/audit",
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/registros-excluidos",
      "component": "RotaProtegida",
      "guard": "",
      "roles": []
@@ -169286,7 +169953,7 @@
   },
   "src/components/NotificationCenter.tsx": {
    "path": "src/components/NotificationCenter.tsx",
-   "lines": 528,
+   "lines": 474,
    "exports": [
     "interface NotificationItemProps",
     "const NotificationItem",
@@ -169296,9 +169963,6 @@
    ],
    "navigates": [
     "/notificacoes"
-   ],
-   "rule_comments": [
-    "quando o aviso expira); as grandes continuam pedindo confirmacao."
    ]
   },
   "src/components/NotificationQuietHoursCard.tsx": {
@@ -175076,7 +175740,7 @@
   },
   "src/components/search/destinosDaBusca.ts": {
    "path": "src/components/search/destinosDaBusca.ts",
-   "lines": 146,
+   "lines": 147,
    "exports": [
     "type PapelMinimo",
     "interface DestinoDaBusca",
@@ -179486,17 +180150,14 @@
   },
   "src/hooks/useNotifications.ts": {
    "path": "src/hooks/useNotifications.ts",
-   "lines": 363,
+   "lines": 283,
    "exports": [
     "const JANELA_AGRUPAMENTO_MS",
     "const notificationKeys",
     "function useNotifications",
     "function useMarkAsRead",
     "function useMarkAllAsRead",
-    "function useDeleteNotification",
-    "const TEMPO_DESFAZER_MS",
-    "function useClearAllNotifications",
-    "function useExclusaoAdiadaDeNotificacoes"
+    "function useDeleteNotification"
    ],
    "channels": [
     "notifications-realtime"
@@ -179508,10 +180169,6 @@
     {
      "name": "JANELA_AGRUPAMENTO_MS",
      "value": "10"
-    },
-    {
-     "name": "TEMPO_DESFAZER_MS",
-     "value": "8000"
     }
    ],
    "status_values": [
@@ -179521,16 +180178,11 @@
      "kind": "compara"
     }
    ],
-   "rule_comments": [
-    "tocado quando o aviso expira. Para isso a lista é esvaziada aqui (não por"
-   ],
    "hooks": [
     "useNotifications",
     "useMarkAsRead",
     "useMarkAllAsRead",
-    "useDeleteNotification",
-    "useClearAllNotifications",
-    "useExclusaoAdiadaDeNotificacoes"
+    "useDeleteNotification"
    ]
   },
   "src/hooks/useNr1Risk.ts": {
@@ -181044,7 +181696,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13666,
+   "lines": 13681,
    "exports": [
     "type Json",
     "type Database",
@@ -185727,7 +186379,7 @@
   },
   "src/lib/routeChunks.ts": {
    "path": "src/lib/routeChunks.ts",
-   "lines": 164,
+   "lines": 165,
    "exports": [
     "type CarregadorDeRota",
     "const carregadoresPorRota",
@@ -185743,7 +186395,7 @@
   },
   "src/lib/routes.ts": {
    "path": "src/lib/routes.ts",
-   "lines": 310,
+   "lines": 312,
    "exports": [
     "type NivelRota",
     "interface RotaManifesto",
@@ -187205,7 +187857,7 @@
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 304,
+   "lines": 305,
    "exports": [
     "function AdminPanel"
    ],
@@ -188614,7 +189266,7 @@
   },
   "src/pages/Notifications.tsx": {
    "path": "src/pages/Notifications.tsx",
-   "lines": 109,
+   "lines": 68,
    "exports": [
     "default Notifications"
    ]
@@ -188972,6 +189624,16 @@
    "temporal": [
     "const days = eachDayOfInterval({ start: subDays(now, 6), end: now });",
     "const hours = eachHourOfInterval({ start: subDays(now, 1), end: now });"
+   ]
+  },
+  "src/pages/RegistrosExcluidos.tsx": {
+   "path": "src/pages/RegistrosExcluidos.tsx",
+   "lines": 160,
+   "exports": [
+    "default comRegiaoPrincipal"
+   ],
+   "errors": [
+    "Não foi possível restaurar. Tente de novo em instantes."
    ]
   },
   "src/pages/ReliabilitySLO.tsx": {
@@ -194675,7 +195337,7 @@
   },
   "src/services/notificationsService.ts": {
    "path": "src/services/notificationsService.ts",
-   "lines": 198,
+   "lines": 189,
    "exports": [
     "interface Notification",
     "interface NotificationInsert",
@@ -194701,10 +195363,6 @@
     {
      "table": "notifications",
      "op": "update"
-    },
-    {
-     "table": "notifications",
-     "op": "delete"
     },
     {
      "table": "notifications",
@@ -196627,6 +197285,25 @@
     "* Matriz completa role x permissao em UMA consulta (a tela de matriz fazia",
     "ficava sem permissão alguma (janela entre as duas operações).",
     "Extract unique permission keys"
+   ]
+  },
+  "src/services/registrosExcluidosService.ts": {
+   "path": "src/services/registrosExcluidosService.ts",
+   "lines": 34,
+   "exports": [
+    "const TAMANHO_PAGINA_EXCLUIDOS",
+    "interface RegistroExcluido",
+    "const registrosExcluidosService"
+   ],
+   "rpc": [
+    "listar_registros_excluidos",
+    "restaurar_registro_excluido"
+   ],
+   "params": [
+    {
+     "name": "TAMANHO_PAGINA_EXCLUIDOS",
+     "value": "50"
+    }
    ]
   },
   "src/services/salesCampaignsService.ts": {
@@ -206575,7 +207252,7 @@
   },
   "src/test/notificacoesAgrupadas175.test.tsx": {
    "path": "src/test/notificacoesAgrupadas175.test.tsx",
-   "lines": 131,
+   "lines": 130,
    "is_test": true,
    "tests": [
     "agrupamento de notificações (etapa 175)",
@@ -206584,17 +207261,7 @@
     "painel e lista de notificações (etapa 175)",
     "no celular o sino abre a folha com o link Ver todas",
     "a página tem abas Todas/Não lidas e esconde as lidas no filtro",
-    "limpar tudo pede confirmação e não apaga no primeiro clique"
-   ]
-  },
-  "src/test/notificacoesDesfazer.test.tsx": {
-   "path": "src/test/notificacoesDesfazer.test.tsx",
-   "lines": 88,
-   "is_test": true,
-   "tests": [
-    "limpar todas as notificações",
-    "some da tela na hora, mas o banco só é tocado depois do aviso",
-    "desfazer cancela o commit e a lista volta idêntica"
+    "limpar tudo sai das telas: exclusão é uma por vez, com trilha no admin"
    ]
   },
   "src/test/notificacoesHierarquia107.test.ts": {
@@ -206607,7 +207274,7 @@
     "a mensagem não é mais 12 px fora de escala",
     "a data perdeu o caixa alta espaçado",
     "a página usa a largura de leitura do container único",
-    "Limpar todas não é mais a primeira ação em vermelho"
+    "a exclusão em massa saiu da tela: cada aviso é apagado um por vez"
    ]
   },
   "src/test/notificacoesLidasNoToque.test.tsx": {
@@ -206748,7 +207415,7 @@
   },
   "src/test/notificationsService.test.ts": {
    "path": "src/test/notificationsService.test.ts",
-   "lines": 259,
+   "lines": 251,
    "is_test": true,
    "tests": [
     "notificationsService — leitura",
@@ -206765,7 +207432,6 @@
     "erro ao marcar propaga",
     "notificationsService — exclusão",
     "apaga uma notificação pelo id",
-    "apaga todas as notificações do usuário",
     "erro ao apagar propaga",
     "notificationsService — criação direta",
     "insere e devolve a notificação criada",
@@ -209088,6 +209754,17 @@
     "não executa para anônimo e é SECURITY DEFINER com search_path fixo",
     "backfill usa o último login real de auth.users",
     "o app chama a RPC uma vez por sessão"
+   ]
+  },
+  "src/test/registrosExcluidos.test.tsx": {
+   "path": "src/test/registrosExcluidos.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "Registros excluídos",
+    "mostra quem excluiu e só restaura depois de confirmar",
+    "vazio e erro são estados diferentes",
+    "erro de carga não vira lista vazia"
    ]
   },
   "src/test/regraDeNomeELimiteDeLogin.test.ts": {
@@ -220752,6 +221429,11 @@
    "path": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql",
    "lines": 90
   },
+  "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql": {
+   "path": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+   "lines": 257,
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -220890,10 +221572,40 @@
   }
  },
  "git": {
-  "sha": "2952ed2c5ce82934409e264095510eb08867f2bd",
+  "sha": "f88978d0b6d30be12e842f1fe740858b136e99f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f88978d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(banco): exclusão lógica com trilha, restauração e sem exclusão em massa (#1208)",
+    "files": [
+     "eslint-suppressions.json",
+     "scripts/db-audit/migration-pendentes.json",
+     "scripts/db-tests/esquema-exclusao-logica.sql",
+     "scripts/db-tests/exclusao-logica.sql",
+     "src/App.tsx",
+     "src/components/NotificationCenter.tsx",
+     "src/components/search/destinosDaBusca.ts",
+     "src/hooks/useNotifications.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/routeChunks.ts",
+     "src/lib/routes.ts",
+     "src/pages/AdminPanel.tsx",
+     "src/pages/Notifications.tsx",
+     "src/pages/RegistrosExcluidos.tsx",
+     "src/services/notificationsService.ts",
+     "src/services/registrosExcluidosService.ts",
+     "src/test/notificacoesAgrupadas175.test.tsx",
+     "src/test/notificacoesDesfazer.test.tsx",
+     "src/test/notificacoesHierarquia107.test.ts",
+     "src/test/notificationsService.test.ts",
+     "src/test/registrosExcluidos.test.tsx",
+     "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
+    ]
+   },
    {
     "sha": "2952ed2",
     "date": "2026-12-29",
@@ -221180,24 +221892,15 @@
      "src/pages/CampaignTeamRanking.tsx",
      "src/test/feedback360Flow.test.tsx"
     ]
-   },
-   {
-    "sha": "ec3ebf6",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): smoke ignora falha de rede do verificador de IP no CI (#1197)",
-    "files": [
-     "tests/e2e/smoke.spec.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/components/goals/GoalCard.tsx",
-    3
+    "eslint-suppressions.json",
+    4
    ],
    [
-    "eslint-suppressions.json",
+    "src/components/goals/GoalCard.tsx",
     3
    ],
    [
@@ -221209,67 +221912,67 @@
     2
    ],
    [
-    "docs/pendencias/15-backend-sem-ui.md",
+    "scripts/db-audit/migration-pendentes.json",
     1
    ],
    [
-    ".impeccable/hook.cache.json",
+    "scripts/db-tests/esquema-exclusao-logica.sql",
     1
    ],
    [
-    "src/services/gamificationAppearanceService.ts",
+    "scripts/db-tests/exclusao-logica.sql",
     1
    ],
    [
-    "src/pages/Goals.tsx",
+    "src/App.tsx",
     1
    ],
    [
-    "src/index.css",
+    "src/components/NotificationCenter.tsx",
     1
    ],
    [
-    "tailwind.config.ts",
+    "src/components/search/destinosDaBusca.ts",
     1
    ],
    [
-    "docs/auditoria-migrations/MIGRATIONS-PRESAS.md",
+    "src/hooks/useNotifications.ts",
     1
    ],
    [
-    "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
+    "src/integrations/supabase/types.ts",
     1
    ],
    [
-    "docs/pendencias/17-combo-pago-pelo-banco.md",
+    "src/lib/routeChunks.ts",
     1
    ],
    [
-    "docs/pendencias/17-combo-pago-pelo-banco.sql",
+    "src/lib/routes.ts",
     1
    ],
    [
-    "scripts/db-audit/consultas.sql",
+    "src/pages/AdminPanel.tsx",
     1
    ],
    [
-    "scripts/db-tests/certificado-pelo-servidor.sql",
+    "src/pages/Notifications.tsx",
     1
    ],
    [
-    "scripts/db-tests/combo-no-servidor.sql",
+    "src/pages/RegistrosExcluidos.tsx",
     1
    ],
    [
-    "scripts/db-tests/dois-fatores-admin.sql",
+    "src/services/notificationsService.ts",
     1
    ],
    [
-    "scripts/db-tests/esquema-certificado-servidor.sql",
+    "src/services/registrosExcluidosService.ts",
     1
    ],
    [
-    "scripts/db-tests/esquema-combo-servidor.sql",
+    "src/test/notificacoesAgrupadas175.test.tsx",
     1
    ]
   ]

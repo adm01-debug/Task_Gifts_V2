@@ -75,6 +75,10 @@
 | trg_desafio_checkin_insert | AFTER | INSERT | ROW | enabled | public.tg_desafio_semanal |
 | trg_desafio_streak | AFTER | UPDATE | ROW | enabled | public.tg_desafio_semanal |
 | trg_desafio_streak_insert | AFTER | INSERT | ROW | enabled | public.tg_desafio_semanal |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_esvaziar | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

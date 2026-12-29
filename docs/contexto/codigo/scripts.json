@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 70,
+ "total": 72,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -291,6 +291,15 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/db-tests/esquema-exclusao-logica.sql",
+   "descricao": null,
+   "linhas": 23,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/esquema-fora-bitrix24.sql",
    "descricao": null,
    "linhas": 49,
@@ -433,6 +442,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/exclusao-logica.sql",
+   "descricao": null,
+   "linhas": 62,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/db-tests/fora-bitrix24.sql",

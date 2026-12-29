@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1220,
- "arestas": 5969,
+ "nos": 1222,
+ "arestas": 5980,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 334
+   "importado_por": 335
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 318
+   "importado_por": 319
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 265
+   "importado_por": 266
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,15 +22,15 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 203
+   "importado_por": 204
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 197
+   "importado_por": 198
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 131
+   "importado_por": 132
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -42,15 +42,15 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 114
+   "importado_por": 115
+  },
+  {
+   "arquivo": "src/components/ui/label.tsx",
+   "importado_por": 110
   },
   {
    "arquivo": "src/components/ui/select.tsx",
    "importado_por": 110
-  },
-  {
-   "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 109
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "src/components/ui/error-state.tsx",
-   "importado_por": 56
+   "importado_por": 57
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -157,12 +157,12 @@
    "importado_por": 29
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/components/navigation/BackLink.tsx",
    "importado_por": 28
   },
   {
-   "arquivo": "src/components/navigation/BackLink.tsx",
-   "importado_por": 27
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 28
   }
  ],
  "ciclos": {

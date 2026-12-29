@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2952ed2c5ce82934409e264095510eb08867f2bd` (2026-12-29T11:30:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f88978d0b6d30be12e842f1fe740858b136e99f8` (2026-12-29T13:14:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1978), SQL (456), Markdown (95), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1980), SQL (459), Markdown (95), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,10 +34,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2619 |
-| arquivos_codigo | 2010 |
-| linhas_codigo | 342217 |
-| rotas | 95 |
+| arquivos_total | 2624 |
+| arquivos_codigo | 2012 |
+| linhas_codigo | 342221 |
+| rotas | 96 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 30 |
@@ -45,23 +45,23 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 545 |
 | hooks | 189 |
 | edge_functions | 25 |
-| tabelas | 256 |
-| migrations | 403 |
+| tabelas | 257 |
+| migrations | 404 |
 | cron_jobs | 46 |
 | testes | 792 |
 | workflows | 8 |
-| scripts | 70 |
+| scripts | 72 |
 | docs_md | 95 |
 
 ## Onde ficam as coisas
 - telas: src/pages (63), src/components (2)
 - componentes: src/components (469), src/pages (67), src/contexts (6)
 - hooks: src/hooks (163), src/components (20), src/contexts (6)
-- servicos_logica: src/lib (155), src/services (117), src/integrations (3)
+- servicos_logica: src/lib (155), src/services (118), src/integrations (3)
 - testes: co-localizado (*.test) (764), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (47), scripts/ci (7), scripts/db-audit (4)
+- scripts: scripts/db-tests (49), scripts/ci (7), scripts/db-audit (4)
 - docs: (raiz) (15), docs (9), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -69,9 +69,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 1 | 1 | 85 | 579 | 17 | 197 |
+| components | 1 | 1 | 85 | 577 | 17 | 197 |
 | components/accessibility | 0 | 0 | 6 | 4 | 0 | 0 |
-| components/admin | 0 | 0 | 57 | 567 | 16 | 195 |
+| components/admin | 0 | 0 | 57 | 565 | 16 | 195 |
 | components/analytics | 0 | 0 | 5 | 5 | 0 | 1 |
 | components/auction | 0 | 0 | 7 | 47 | 2 | 17 |
 | components/auth | 0 | 0 | 8 | 17 | 2 | 4 |
@@ -80,13 +80,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/boss | 0 | 0 | 9 | 32 | 1 | 9 |
 | components/campaigns | 0 | 0 | 12 | 48 | 3 | 26 |
 | components/cards | 0 | 0 | 6 | 15 | 1 | 6 |
-| components/dashboard | 0 | 0 | 8 | 182 | 3 | 65 |
+| components/dashboard | 0 | 0 | 8 | 180 | 3 | 65 |
 | components/effects | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/engagement | 0 | 0 | 20 | 20 | 0 | 10 |
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
 | components/manager | 0 | 0 | 11 | 90 | 4 | 43 |
-| components/mobile | 0 | 0 | 16 | 567 | 16 | 195 |
-| components/navigation | 0 | 7 | 15 | 567 | 16 | 195 |
+| components/mobile | 0 | 0 | 16 | 565 | 16 | 195 |
+| components/navigation | 0 | 7 | 15 | 565 | 16 | 195 |
 | components/onboarding | 0 | 0 | 7 | 30 | 2 | 12 |
 | components/prediction | 0 | 0 | 17 | 35 | 3 | 17 |
 | components/profile | 0 | 0 | 5 | 46 | 2 | 21 |
@@ -94,15 +94,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/rbac | 0 | 0 | 10 | 28 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 18 | 4 | 14 |
 | components/shop-admin | 0 | 0 | 7 | 46 | 3 | 15 |
-| components/sidebar | 0 | 0 | 8 | 567 | 16 | 195 |
+| components/sidebar | 0 | 0 | 8 | 565 | 16 | 195 |
 | components/trails | 0 | 0 | 6 | 45 | 3 | 31 |
 | components/ui | 0 | 0 | 63 | 30 | 2 | 13 |
 | contexts | 0 | 0 | 6 | 30 | 2 | 12 |
-| hooks | 0 | 0 | 163 | 576 | 11 | 173 |
-| lib | 0 | 0 | 154 | 567 | 17 | 195 |
-| pages | 12 | 63 | 92 | 590 | 17 | 200 |
-| services | 0 | 0 | 114 | 8 | 11 | 185 |
-| stories | 0 | 0 | 28 | 567 | 16 | 195 |
+| hooks | 0 | 0 | 163 | 574 | 11 | 173 |
+| lib | 0 | 0 | 154 | 565 | 17 | 195 |
+| pages | 12 | 63 | 93 | 588 | 17 | 200 |
+| services | 0 | 0 | 115 | 8 | 11 | 185 |
+| stories | 0 | 0 | 28 | 565 | 16 | 195 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx
@@ -117,6 +117,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/admin/incident-metrics` [tela] → **ARQUIVO NÃO RESOLVIDO**
 - `/admin/permissions` [tela] → src/pages/PermissionsAdmin.tsx (protegida)
 - `/admin/postmortems` [tela] → **ARQUIVO NÃO RESOLVIDO**
+- `/admin/registros-excluidos` [tela] → **ARQUIVO NÃO RESOLVIDO**
 - `/admin/reliability` [tela] → **ARQUIVO NÃO RESOLVIDO**
 - `/admin/runbook/:type` [tela] → **ARQUIVO NÃO RESOLVIDO**
 - `/admin/saude-navegacao` [tela] → src/components/navigation/PageTransition.tsx (protegida)
@@ -291,11 +292,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Permissões / papéis
 - papéis no código: alert (29), status (23), admin (21), button (17), dialog (15), manager (13), user (11), alertdialog (6), progressbar (6), system (6), assistant (5), group (4), radiogroup (4), combobox (3), employee (3), listbox (3), mentor (3), menu (3), radio (3), tablist (3), tooltip (3), grid (2), img (2), slider (2), tab (2), Cargos (1), banner (1), checkbox (1), contentinfo (1), gridcell (1), link (1), list (1), listitem (1), long (1), menubar (1), menuitem (1), navigation (1), option (1), papel_fantasma (1), presentation (1), region (1), robot (1), role_assigned (1), searchbox (1), separator (1), short (1), super_admin (1), textbox (1)
 - enums de papel: app_role: admin|manager|employee
-- guards: src/components/IpAccessGuard.tsx, src/components/engagement/diagnostics/AnonymityGuardNotice.tsx, src/components/rbac/AccessControl.tsx, src/components/rbac/ProtectedRoute.tsx, src/contexts/NavigationGuardContext.tsx · rotas protegidas: 20 · públicas: /, /*, /*, /admin/burn-rate, /admin/error-budget, /admin/executive-report, /admin/incident-metrics, /admin/postmortems, /admin/reliability, /admin/runbook/:type, /admin/security-digests, /admin/security-runbook, /admin/webhooks/:id, /admin/webhooks/executive, /admin/webhooks/new, /album, /analytics, /announcements, /audit, /bi, /bingo, /campanhas, /campanhas/:id, /campanhas/:id/ranking-equipes, /campanhas/equipes, /campanhas/historico, /checkins, /chefao, /clima, /conquistas, /duelos, /engajamento, /engajamento/diagnostico, /engajamento/nr1, /engajamento/opinioes, /estatisticas, /eventos/:eventId, /executivo, /feed, /feedback, /forgot-password, /goals, /guerra-departamentos, /leagues, /leilao, /loja, /manager, /memoria, /mentoria, /minhas-missoes, /minhas-tarefas, /notificacoes, /pdi, /pergunta-do-dia, /planos-acao, /ponto, /previsoes, /profile, /quest-builder, /quiz, /raspadinha, /relampago, /reports, /reset-password, /roleta, /security, /sequencia, /surveys, /tabuleiro, /torneios, /trails, /trails/:id, /verificar, /verificar/:code
+- guards: src/components/IpAccessGuard.tsx, src/components/engagement/diagnostics/AnonymityGuardNotice.tsx, src/components/rbac/AccessControl.tsx, src/components/rbac/ProtectedRoute.tsx, src/contexts/NavigationGuardContext.tsx · rotas protegidas: 20 · públicas: /, /*, /*, /admin/burn-rate, /admin/error-budget, /admin/executive-report, /admin/incident-metrics, /admin/postmortems, /admin/registros-excluidos, /admin/reliability, /admin/runbook/:type, /admin/security-digests, /admin/security-runbook, /admin/webhooks/:id, /admin/webhooks/executive, /admin/webhooks/new, /album, /analytics, /announcements, /audit, /bi, /bingo, /campanhas, /campanhas/:id, /campanhas/:id/ranking-equipes, /campanhas/equipes, /campanhas/historico, /checkins, /chefao, /clima, /conquistas, /duelos, /engajamento, /engajamento/diagnostico, /engajamento/nr1, /engajamento/opinioes, /estatisticas, /eventos/:eventId, /executivo, /feed, /feedback, /forgot-password, /goals, /guerra-departamentos, /leagues, /leilao, /loja, /manager, /memoria, /mentoria, /minhas-missoes, /minhas-tarefas, /notificacoes, /pdi, /pergunta-do-dia, /planos-acao, /ponto, /previsoes, /profile, /quest-builder, /quiz, /raspadinha, /relampago, /reports, /reset-password, /roleta, /security, /sequencia, /surveys, /tabuleiro, /torneios, /trails, /trails/:id, /verificar, /verificar/:code
 - feature flags: ENABLE_ANALYTICS
 
 ## Alertas (baseline.json → alertas)
-- rotas_sem_arquivo: 23 — ex.: /*, /admin/burn-rate, /admin/error-budget
+- rotas_sem_arquivo: 24 — ex.: /*, /admin/burn-rate, /admin/error-budget
 - componentes_ambiguos: 0
 - menu_sem_destino: 17 — ex.: Ações rápidas -> quick-actions, Acompanhe o progresso -> goal-progress, Boas-vindas ao Task Gifts -> welcome
 - edges_orfas: 0
@@ -306,22 +307,22 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
-- scripts_orfaos: 21 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/certificado-pelo-servidor.sql, scripts/db-tests/esquema-auditoria-ator.sql
+- scripts_orfaos: 23 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/certificado-pelo-servidor.sql, scripts/db-tests/esquema-auditoria-ator.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17011 nós · 44062 arestas · 1220 comunidades · grafo do commit `2952ed2c`
-- comunidades maiores: lucide-react (397), vitest (366), react (361), skeleton.tsx (263), cn (233), @testing-library/react (188), badge.tsx (185), getErrorMessage (181), client.ts (146), AccessibilityProvider.tsx (137), useDepartments (133), formatNumber (128)
+- 17046 nós · 44099 arestas · 1196 comunidades · grafo do commit `f88978d0`
+- comunidades maiores: vitest (399), lucide-react (363), @tanstack/react-query (323), react (278), formatNumber (261), utils.ts (212), empty-state.tsx (202), badge.tsx (191), cn (191), IncidentMetrics.tsx (181), PageShell.tsx (158), react-router-dom (141)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/pages/Leagues.tsx (19)
 - src/pages/Shop.tsx (19)
+- eslint-suppressions.json (17)
 - src/components/goals/GoalCard.tsx (17)
-- eslint-suppressions.json (16)
 - src/pages/Goals.tsx (16)
 - supabase/functions/zapp-mensagens/index.ts (16)
 - src/components/ProfileAvatarSection.tsx (15)
@@ -411,6 +412,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `f88978d` feat(banco): exclusão lógica com trilha, restauração e sem exclusão em massa (#1208)
 - 2026-12-29 `2952ed2` docs(pendencias): registra o veredito das treze tabelas sem tela (#1237)
 - 2026-12-29 `cd78264` fix(gamificacao): alinha o tipo dos titulos com a tabela real (#1211)
 - 2026-12-29 `ed40f4d` fix(metas): tela de metas em portugues simples (#1235)
@@ -425,7 +427,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `c7e5f15` resgate: feat-sentry-privacidade-261225-1010 (#1227)
 - 2026-12-29 `e9c49bb` fix(design): ponto fala em entrada e saída (E142) (#1226)
 - 2026-12-29 `52a96dd` chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1225)
-- 2026-12-29 `64c7570` security(edge): mascara dado pessoal no envio de erro ao Sentry (#1224)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -514,8 +514,6 @@
    "src/services/nineBoxService.ts"
   ],
   "src/components/NotificationCenter.tsx": [
-   "src/components/UndoToast.tsx",
-   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/popover.tsx",
@@ -5169,6 +5167,7 @@
    "src/pages/QuestBuilder.tsx",
    "src/pages/QuizAdmin.tsx",
    "src/pages/RealTimeAnalytics.tsx",
+   "src/pages/RegistrosExcluidos.tsx",
    "src/pages/ReliabilitySLO.tsx",
    "src/pages/ResetPassword.tsx",
    "src/pages/Runbook.tsx",
@@ -6267,7 +6266,6 @@
    "src/components/navigation/index.ts",
    "src/components/notifications/AvisoNoGrupoCard.tsx",
    "src/components/notifications/ListaDeNotificacoes.tsx",
-   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/useNotifications.ts",
    "src/hooks/useSEO.ts",
@@ -6533,6 +6531,20 @@
    "src/hooks/useProfiles.ts",
    "src/hooks/useSEO.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/pages/RegistrosExcluidos.tsx": [
+   "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/error-state.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/services/registrosExcluidosService.ts"
   ],
   "src/pages/ReliabilitySLO.tsx": [
    "src/components/navigation/BackLink.tsx",
@@ -7371,6 +7383,9 @@
    "src/hooks/useRBAC.ts",
    "src/integrations/supabase/client.ts",
    "src/services/loggingService.ts"
+  ],
+  "src/services/registrosExcluidosService.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/salesCampaignsService.ts": [
    "src/integrations/supabase/client.ts",

@@ -193,6 +193,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.quiz_scores](tables/public/quiz_scores.md) | table | sim | 1 | 10 | não |  |
 | [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 1 | 12 | não |  |
 | [public.rate_limit_rules](tables/public/rate_limit_rules.md) | table | sim | 1 | 11 | não |  |
+| [public.registros_excluidos](tables/public/registros_excluidos.md) | table | sim | 1 | 11 | não | Trilha imutável de exclusões. Sem acesso direto pela API: leitura por listar_registros_excluidos, volta por restaurar_registro_excluido. Sem FK de propósito: a trilha sobrevive ao que foi excluído. |
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 2 | 4 | não |  |
 | [public.roles](tables/public/roles.md) | table | sim | 1 | 10 | não |  |
 | [public.runbook_executions](tables/public/runbook_executions.md) | table | sim | 1 | 9 | não |  |

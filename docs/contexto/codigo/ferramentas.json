@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1978)",
-   "SQL (456)",
+   "TypeScript (1980)",
+   "SQL (459)",
    "Markdown (95)",
    "JavaScript (28)",
    "JSON (19)",
@@ -1223,6 +1223,7 @@
    "/admin/executive-report",
    "/admin/incident-metrics",
    "/admin/postmortems",
+   "/admin/registros-excluidos",
    "/admin/reliability",
    "/admin/runbook/:type",
    "/admin/security-digests",
