@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b8cfee17bbc4e2d35c93c9691e4ecb853670d6ff",
+  "commit": "ed40f4dfab59343447b4f2131968b4def6574255",
   "branch": "main",
-  "data_commit": "2026-12-29T10:06:01-03:00",
+  "data_commit": "2026-12-29T10:24:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ed40f4d",
+    "data": "2026-12-29",
+    "assunto": "fix(metas): tela de metas em portugues simples (#1235)"
+   },
    {
     "sha": "b8cfee1",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "18f6c08",
     "data": "2026-12-28",
     "assunto": "fix(ui): abas das medalhas sem sobreposicao, trilha compacta e burn rate com quebra (#1202)"
-   },
-   {
-    "sha": "d0a2925",
-    "data": "2026-12-28",
-    "assunto": "fix(a11y): acentua o rotulo do botao fechar formulario (#1199)"
    }
   ],
   "arquivos_mudados_7d": 863,
@@ -206,6 +206,10 @@
     "mudancas": 19
    },
    {
+    "arquivo": "src/components/goals/GoalCard.tsx",
+    "mudancas": 17
+   },
+   {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
     "mudancas": 17
    },
@@ -214,7 +218,7 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/goals/GoalCard.tsx",
+    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 16
    },
    {
@@ -227,10 +231,6 @@
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 15
    },
    {
