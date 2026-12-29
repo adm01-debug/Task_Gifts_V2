@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ed40f4dfab59343447b4f2131968b4def6574255",
+  "sha": "cd78264cb78efb18e731649ca37786bfc43b4185",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 13:31 UTC",
+  "generated_at": "2026-12-29 13:59 UTC",
   "files_total": 2635,
   "code_files": 2472,
   "code_lines": 407753
@@ -220890,10 +220890,20 @@
   }
  },
  "git": {
-  "sha": "ed40f4dfab59343447b4f2131968b4def6574255",
+  "sha": "cd78264cb78efb18e731649ca37786bfc43b4185",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "cd78264",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(gamificacao): alinha o tipo dos titulos com a tabela real (#1211)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/services/gamificationAppearanceService.ts"
+    ]
+   },
    {
     "sha": "ed40f4d",
     "date": "2026-12-29",
@@ -221189,15 +221199,6 @@
      "src/pages/WebhooksAdmin.tsx",
      "src/test/external-db-bridge.test.ts"
     ]
-   },
-   {
-    "sha": "e7d5a86",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(campanhas): escreve participante no singular quando ha so um (#1196)",
-    "files": [
-     "src/pages/CampaignTeamsDashboard.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -221232,6 +221233,14 @@
    [
     "src/pages/CampaignTeamRanking.tsx",
     2
+   ],
+   [
+    ".impeccable/hook.cache.json",
+    1
+   ],
+   [
+    "src/services/gamificationAppearanceService.ts",
+    1
    ],
    [
     "src/pages/Goals.tsx",
@@ -221271,14 +221280,6 @@
    ],
    [
     "scripts/db-tests/combo-no-servidor.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/dois-fatores-admin.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/esquema-certificado-servidor.sql",
     1
    ]
   ]
