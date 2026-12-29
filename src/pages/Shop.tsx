@@ -31,7 +31,6 @@ import { PurchaseHistory } from "@/components/shop/PurchaseHistory";
 import { PowerUpsPanel } from "@/components/shop/PowerUpsPanel";
 import { ErrorState } from "@/components/ui/error-state";
 import { PageContainer } from "@/components/navigation/PageContainer";
-import { TERMS } from "@/lib/copy";
  import { SkeletonShopCard } from "@/components/ui/skeleton";
  import { EmptyState } from "@/components/ui/empty-state";
 
@@ -257,7 +256,7 @@ export default function Shop() {
     setPurchasingRewardId(rewardId);
     const requestId = chaveDaCompraRef.current ?? chaveDoResgate(rewardId, saldoDaCompraRef.current);
     chaveDaCompraRef.current = requestId;
-    purchaseMutation.mutate({ rewardId, requestId, precoUnitario: selectedPrice }, {
+    purchaseMutation.mutate({ rewardId, requestId, precoUnitario: selectedPrice, totalExibido: selectedPrice }, {
       onSuccess: ({ purchase }) => {
         // Resgate efetivado: o proximo resgate da mesma recompensa e outra operacao.
         esquecerChaveDoResgate(rewardId, saldoDaCompraRef.current);
@@ -285,7 +284,7 @@ export default function Shop() {
    return (
      <PageShell 
        title={rotuloDoMenu("/loja")} 
-       subtitle={`Troque suas ${TERMS.currencyPlural} por produtos e benefícios exclusivos`}
+       subtitle="Troque suas moedas por produtos e benefícios exclusivos"
        icon={<Sparkles className="w-6 h-6 text-warning-strong" />}
      >
        <SEOHead title={seoConfig.title} description={seoConfig.description} keywords={seoConfig.keywords} />

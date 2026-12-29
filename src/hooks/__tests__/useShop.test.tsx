@@ -111,7 +111,7 @@ describe("usePurchaseReward", () => {
       await result.current.mutateAsync({ rewardId: "r1", quantity: 1 });
     });
 
-    expect(purchaseReward).toHaveBeenCalledWith("u1", "r1", 1, undefined);
+    expect(purchaseReward).toHaveBeenCalledWith("u1", "r1", 1, undefined, undefined);
     const chaves = invalidar.mock.calls.map((c) => JSON.stringify(c[0]!.queryKey));
     expect(chaves).toContain(JSON.stringify(["shop"]));
     expect(chaves).toContain(JSON.stringify(["profiles"]));
@@ -150,5 +150,20 @@ describe("usePurchaseReward", () => {
     expect(toastError).toHaveBeenCalledTimes(1);
     expect(toastError.mock.calls[0]![0]).toContain("Saldo insuficiente");
     expect(toastSuccess).not.toHaveBeenCalled();
+  });
+
+  it("recusa do servidor refaz também as promoções da tela", async () => {
+    purchaseReward.mockRejectedValue(new Error("O preço mudou desde que você abriu o resgate."));
+    const { result, queryClient } = montarResgate();
+    const chavePromocoes = ["shop", "promotions", "active"];
+    queryClient.setQueryData(chavePromocoes, []);
+
+    await act(async () => {
+      await result.current.mutateAsync({ rewardId: "r1", totalExibido: 96 }).catch(() => undefined);
+    });
+
+    expect(purchaseReward).toHaveBeenCalledWith("u1", "r1", 1, undefined, 96);
+    expect(queryClient.getQueryState(chavePromocoes)?.isInvalidated).toBe(true);
+    expect(toastError.mock.calls[0]![0]).toContain("O preço mudou");
   });
 });
