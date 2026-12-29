@@ -3,6 +3,9 @@
   "_quando_adicionar": "Ao abrir PR com CREATE TABLE nova (DDL de producao, regra 8) cujo merge ainda depende de autorizacao do dono. A tabela entra aqui para o CI medir o resto do drift, e sai na mesma PR que aplica a migration.",
   "_formato": "chave = schema.tabela (minusculo, como no catalogo); valor = motivo legivel + referencia da branch/PR",
   "tabelas": {
-    "public.indicadores_360_chaves": "porta de numeros do Promo 360 (E338) — PR claude/feat-porta-360-gifts-291229-2110"
+    "public.indicadores_360_chaves": "porta de numeros do Promo 360 (E338) - PR #1244",
+    "public.pesos_tarefa": "E456 peso por tarefa (ESPEC-PESO 2.1) - PR #1245",
+    "public.atraso_pendente_do_gestor": "E456 fila de atrasos a classificar (ESPEC-PESO 2.2/2.3)",
+    "public.extrato_pontos": "E456 extrato de pontos so de acrescimo, imutavel (ESPEC-PESO 2.7)"
   }
 }
