@@ -121,7 +121,7 @@ export const gamificationAppearanceService = {
       .order("order_index", { ascending: true })
       .order("name", { ascending: true });
     if (error) throw error;
-    return data ?? [];
+    return (data ?? []) as CustomTitle[];
   },
 
   async saveTheme(input: ThemeInput & { id?: string }): Promise<GamificationTheme> {
