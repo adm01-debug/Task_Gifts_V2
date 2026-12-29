@@ -37,10 +37,19 @@ DROP FUNCTION IF EXISTS public.restaurar_registro_excluido(bigint);
 DROP FUNCTION IF EXISTS public.listar_registros_excluidos(text, bigint, integer);
 DROP FUNCTION IF EXISTS public.nada_se_perde_pode_administrar();
 DROP FUNCTION IF EXISTS public.nada_se_perde_tabela_nova();
-DROP FUNCTION IF EXISTS public.aplicar_trilha_exclusao();
-DROP FUNCTION IF EXISTS public.barrar_truncate();
-DROP FUNCTION IF EXISTS public.barrar_exclusao_em_massa();
-DROP FUNCTION IF EXISTS public.arquivar_registro_excluido();
+-- CASCADE porque a versao antiga (sem argumentos) pode ter sido trocada por
+-- uma de 5 argumentos e a de TRUNCATE e chamada pela de arquivamento.
+DROP FUNCTION IF EXISTS public.aplicar_trilha_exclusao() CASCADE;
+DROP FUNCTION IF EXISTS public.aplicar_trilha_exclusao(text[], text[], text[]) CASCADE;
+DROP FUNCTION IF EXISTS public.aplicar_trilha_exclusao(text[], text[], text[], boolean, boolean) CASCADE;
+DROP FUNCTION IF EXISTS public.barrar_truncate() CASCADE;
+DROP FUNCTION IF EXISTS public.barrar_exclusao_em_massa() CASCADE;
+DROP FUNCTION IF EXISTS public.arquivar_registro_excluido() CASCADE;
+DROP FUNCTION IF EXISTS public.nada_se_perde_listas() CASCADE;
 
--- 4. Conferencia: deve voltar 0
+-- 4. Conferencia: os dois contadores devem voltar 0
 SELECT count(*) AS gatilhos_restantes FROM pg_trigger WHERE tgname LIKE 'zz_nada_se_perde_%';
+SELECT count(*) AS funcoes_restantes FROM pg_proc
+ WHERE proname IN ('aplicar_trilha_exclusao','barrar_truncate','barrar_exclusao_em_massa',
+                   'arquivar_registro_excluido','nada_se_perde_listas','nada_se_perde_pode_administrar',
+                   'nada_se_perde_tabela_nova','restaurar_registro_excluido','listar_registros_excluidos');

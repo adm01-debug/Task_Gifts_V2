@@ -84,6 +84,37 @@ generalizado e provado nos tres sistemas.
   `service_role`/`postgres`; e recusa credencial (`sem_conteudo`).
   Nao e obrigatorio ter tela: so ligar o modelo ja impede perda.
 
+## Ligar as protecoes mais duras (por sistema)
+
+As duas que mais quebram rotina **nascem desligadas**, porque tela que troca a lista inteira
+de itens ou rotina que esvazia tabela de apoio pararia de funcionar. Ligue uma por vez, olhando
+o `antes.sql`:
+
+```sql
+-- tabela de apoio: esvaziar e rotina -> NAO ligue o TRUNCATE em sistema que faz isso
+select public.aplicar_trilha_exclusao(p_barrar_truncate => true);
+-- tela que apaga e regrava a lista de itens de uma vez -> NAO ligue o um-por-vez nela
+select public.aplicar_trilha_exclusao(p_uma_por_vez => true);
+```
+
+Rodar de novo so troca as opcoes: a trilha e o historico nao sao tocados.
+
+## Lista tecnica por padrao de nome
+
+Tabela de descarte rotineiro (fila, cache, metrica, log de apoio) nao precisa de trilha e sai
+sozinha pelo **nome**: `rate_limit`, `_cache`, `health`, `metrics`, `telemetry`, `performance`,
+`snapshot`, `processing_log`. Depois de aplicar, o `RAISE NOTICE` **mostra** quantas e quais
+caíram por nome ? ninguem descobre depois que uma tabela ficou de fora:
+
+```
+NOTICE: nada-se-perde: 7 tabela(s) cobertas por padrao de nome: department_war_metrics, ...
+```
+
+**Trava de seguranca:** nome com cara de dinheiro, saude ou gente (`pagament`, `payment`,
+`financ`, `salari`, `saude`, `funcionario`, `colaborador`, `cliente`, `usuario`, `fatura`,
+`saldo`, `transac`, `ledger`, `lancamento`) **nunca** cai no padrao, mesmo que tenha a palavra.
+`performance_do_pagamento` continua protegida; ha prova disso no `teste.sql`.
+
 ## Como estender as listas sem reescrever a regra
 
 O modelo e compartilhado: nao edite `modelo.sql` no repositorio para adaptar um sistema.
@@ -119,9 +150,10 @@ ou ser passado em `p_segredos`.
 
 ## Checklist antes de dizer "adotado"
 
-- [ ] `teste.sql` deu `39|39|0` no banco de ensaio com a estrutura **real** do sistema
+- [ ] `antes.sql` lido (mostra o que ja apaga/esvazia e o que parece segredo) antes de ligar
+- [ ] `teste.sql` deu `51|51|0` no banco de ensaio com a estrutura **real** do sistema
 - [ ] `volta.sql` rodou e preservou o historico
-- [ ] rodou 2x no mesmo banco e continuou `39|39|0` e sem erro
+- [ ] rodou 2x no mesmo banco e continuou `51|51|0` e sem erro
 - [ ] banco de ensaio apagado (`pg-descartavel apagar <nome>`)
 - [ ] migration no repositorio do sistema (nao colada direto em producao)
 - [ ] PR aberta e liberacao do coordenador pedida
@@ -133,9 +165,10 @@ Provado com a **estrutura real** de cada sistema (copiada por leitura), no banco
 
 | Sistema | Tabelas em public | Resultado | Ciclo provado |
 |---|---|---|---|
-| Singu_V2 | 475 | **39/39** | aplicar -> testar 3x -> desfazer -> reaplicar -> testar |
-| Promo_Champions_V2.1 | 446 | **39/39** | aplicar -> testar 2x no mesmo banco |
-| Lalamove_V2 | 102 | **39/39** | aplicar -> testar 2x no mesmo banco |
+| Singu_V2 | 475 | 39/39 | aplicar -> testar 3x -> desfazer -> reaplicar -> testar |
+| Promo_Champions_V2.1 | 446 | 39/39 | aplicar -> testar 2x no mesmo banco |
+| Lalamove_V2 | 102 | 39/39 | aplicar -> testar 2x no mesmo banco |
+| Task_Gifts_V2 (apos os 5 ajustes) | 253 | **51/51** | aplicar -> testar -> desfazer (0 gatilho, 0 funcao) -> reaplicar -> testar |
 
 No Singu, depois de `volta.sql` + reaplicacao: 481 tabelas cobertas, 0 sem gatilho, e o
 historico de exclusoes **preservado** (92 linhas na trilha continuaram la).
