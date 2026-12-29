@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(banco): traz para a main os testes e a guarda de resgate da fila de migrations (#1209)",
-   "fix(metas): aviso de erro ao adicionar key result, atualizar progresso e remover meta (#1207)",
-   "docs(design): registra a reverificação de 29/12 e o fecho da E027 na PR #1205 (#1206)",
-   "fix(estados): retorno com proximo passo nas telas restantes (#1201)",
-   "docs(design): registra a reverificacao de 28/12 das 150 etapas (#1204)"
+   "fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1231)",
+   "fix(campanhas): nome e podio dos times legiveis no celular (#1218)",
+   "fix(design): corrige contadores e cabecalho da Central de seguranca (#1233)",
+   "fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1232)",
+   "fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1229)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

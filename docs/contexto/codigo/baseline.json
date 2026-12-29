@@ -2,11 +2,86 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fc57d5d192d7b34357806de417eb28fbd4520f3b",
+  "commit": "40e7b305d43302156c84af5ad247b94de2749b46",
   "branch": "main",
-  "data_commit": "2026-12-29T00:34:26-03:00",
+  "data_commit": "2026-12-29T09:03:06-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "40e7b30",
+    "data": "2026-12-29",
+    "assunto": "fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1231)"
+   },
+   {
+    "sha": "576b537",
+    "data": "2026-12-29",
+    "assunto": "fix(campanhas): nome e podio dos times legiveis no celular (#1218)"
+   },
+   {
+    "sha": "2d606a0",
+    "data": "2026-12-29",
+    "assunto": "fix(design): corrige contadores e cabecalho da Central de seguranca (#1233)"
+   },
+   {
+    "sha": "56b597f",
+    "data": "2026-12-29",
+    "assunto": "fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1232)"
+   },
+   {
+    "sha": "4db613b",
+    "data": "2026-12-29",
+    "assunto": "fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1229)"
+   },
+   {
+    "sha": "7dfbe71",
+    "data": "2026-12-29",
+    "assunto": "fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1221)"
+   },
+   {
+    "sha": "fc728f9",
+    "data": "2026-12-29",
+    "assunto": "fix(design): E048 grades das telas de admin param de estourar o celular (#1230)"
+   },
+   {
+    "sha": "c7e5f15",
+    "data": "2026-12-29",
+    "assunto": "resgate: feat-sentry-privacidade-261225-1010 (#1227)"
+   },
+   {
+    "sha": "e9c49bb",
+    "data": "2026-12-29",
+    "assunto": "fix(design): ponto fala em entrada e saída (E142) (#1226)"
+   },
+   {
+    "sha": "52a96dd",
+    "data": "2026-12-29",
+    "assunto": "chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1225)"
+   },
+   {
+    "sha": "64c7570",
+    "data": "2026-12-29",
+    "assunto": "security(edge): mascara dado pessoal no envio de erro ao Sentry (#1224)"
+   },
+   {
+    "sha": "34d1d21",
+    "data": "2026-12-29",
+    "assunto": "fix(chaves): aviso de rotação mostra três nomes e resume o resto (#1223)"
+   },
+   {
+    "sha": "5b2b043",
+    "data": "2026-12-29",
+    "assunto": "fix(campanhas): podio com contraste garantido nos tres lugares (#1220)"
+   },
+   {
+    "sha": "9a09d57",
+    "data": "2026-12-29",
+    "assunto": "fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1222)"
+   },
+   {
+    "sha": "d81d1cd",
+    "data": "2026-12-29",
+    "assunto": "fix(planos de acao): texto longo quebra linha em vez de estourar a tela (#1219)"
+   },
    {
     "sha": "fc57d5d",
     "data": "2026-12-29",
@@ -56,108 +131,33 @@
     "sha": "8c5188d",
     "data": "2026-12-28",
     "assunto": "fix(formatos): decimais e plurais restantes passam pelo formatador pt-BR (#1198)"
-   },
-   {
-    "sha": "ec3ebf6",
-    "data": "2026-12-28",
-    "assunto": "fix(e2e): smoke ignora falha de rede do verificador de IP no CI (#1197)"
-   },
-   {
-    "sha": "30448ef",
-    "data": "2026-12-28",
-    "assunto": "fix(formatos): decimais com virgula nas telas de metrica (#1194)"
-   },
-   {
-    "sha": "e7d5a86",
-    "data": "2026-12-28",
-    "assunto": "fix(campanhas): escreve participante no singular quando ha so um (#1196)"
-   },
-   {
-    "sha": "a0b8f48",
-    "data": "2026-12-28",
-    "assunto": "fix(a11y): rotulo de departamento volta a apontar para o campo (#1195)"
-   },
-   {
-    "sha": "9fa2acd",
-    "data": "2026-12-28",
-    "assunto": "chore(ui): unifica esqueletos de carregamento e atualiza a escala de texto (#1193)"
-   },
-   {
-    "sha": "3d924fe",
-    "data": "2026-12-28",
-    "assunto": "fix(textos): nomes de pilares, titulos em ingles e maiusculas trocadas (#1192)"
-   },
-   {
-    "sha": "94e44c4",
-    "data": "2026-12-28",
-    "assunto": "fix(navegacao): trilha acima do titulo nas 18 telas internas de admin (#1191)"
-   },
-   {
-    "sha": "6ab164a",
-    "data": "2026-12-28",
-    "assunto": "fix(a11y): retorno com proximo passo, dialogo de nivel com Esc e abas na URL (#1189)"
-   },
-   {
-    "sha": "bd58253",
-    "data": "2026-12-27",
-    "assunto": "fix(design): leiloes, roleta, evento sazonal e duelos alinhados ao plano (#1188)"
-   },
-   {
-    "sha": "b0cdc44",
-    "data": "2026-12-27",
-    "assunto": "fix(design): tabelas do admin com o componente Table e métricas de incidentes legíveis (#1184)"
-   },
-   {
-    "sha": "6cf1634",
-    "data": "2026-12-27",
-    "assunto": "fix(a11y): gráficos com nome e resumo, e telas vazias dizem o próximo passo (#1187)"
-   },
-   {
-    "sha": "40c45c5",
-    "data": "2026-12-27",
-    "assunto": "fix(ux): foco do tour, rótulos, título do 404 e confirmação ao tirar pessoa do departamento (#1186)"
-   },
-   {
-    "sha": "8ed3eee",
-    "data": "2026-12-27",
-    "assunto": "fix(design): telas sociais, de campanha e de jogo mais legíveis (#1185)"
-   },
-   {
-    "sha": "d9d8092",
-    "data": "2026-12-27",
-    "assunto": "fix(mensagens): avisos sem erro cru, um aviso por falha e texto de tela em PT-BR (#1183)"
-   },
-   {
-    "sha": "2808eee",
-    "data": "2026-12-27",
-    "assunto": "fix(ui): missoes no painel do gestor, filtros de postmortem unicos, textos em portugues (#1182)"
    }
   ],
-  "arquivos_mudados_7d": 865,
+  "arquivos_mudados_7d": 863,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 179
+    "mudancas": 165
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 143
+    "mudancas": 142
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 87
+    "mudancas": 83
    },
    {
     "pasta": "src/components/engagement",
     "mudancas": 38
    },
    {
-    "pasta": "supabase/functions/zapp-mensagens",
-    "mudancas": 37
-   },
-   {
     "pasta": "src/components/security",
     "mudancas": 36
+   },
+   {
+    "pasta": "supabase/functions/zapp-mensagens",
+    "mudancas": 35
    },
    {
     "pasta": "src/components/manager",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "eslint-suppressions.json",
@@ -222,15 +222,15 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/components/ProfileAvatarSection.tsx",
     "mudancas": 15
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 15
    },
    {
@@ -246,10 +246,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "tailwind.config.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/components/LiveLeaderboard.tsx",
     "mudancas": 12
    },
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "src/pages/Achievements.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "tailwind.config.ts",
     "mudancas": 12
    },
    {
@@ -272,10 +272,6 @@
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
-    "mudancas": 10
    },
    {
     "arquivo": "src/components/BehavioralBadgesWidget.tsx",
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/ui/card.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/ui/weekly-goals-tracker.tsx",
     "mudancas": 10
    }
   ],
