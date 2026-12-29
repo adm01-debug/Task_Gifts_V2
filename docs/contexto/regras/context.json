@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "787be0f733551720e79be63a86a25cfe9540f9f7",
+  "sha": "fc57d5d192d7b34357806de417eb28fbd4520f3b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 01:42 UTC",
-  "files_total": 2621,
-  "code_files": 2460,
-  "code_lines": 404434
+  "generated_at": "2026-12-29 03:35 UTC",
+  "files_total": 2635,
+  "code_files": 2472,
+  "code_lines": 407749
  },
  "version": "1.3.2",
- "facts_hash": "b53bba4586d836f6",
+ "facts_hash": "a7173808a9ec4d3c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -213,7 +213,7 @@
   "languages": {
    ".ts": 1039,
    ".tsx": 941,
-   ".sql": 444,
+   ".sql": 456,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -62094,8 +62094,8 @@
   },
   {
    "module": "docs",
-   "files": 3,
-   "lines": 52,
+   "files": 4,
+   "lines": 211,
    "tables": [],
    "exports": [],
    "docs": [
@@ -62104,6 +62104,7 @@
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "docs/pendencias/17-combo-pago-pelo-banco.sql",
     "docs/resgate/vigia-20261213/migrate-helper/index.ts",
     "docs/resgate-bd-docker/bc52c50e0ad5.sql",
     "docs/resgate-bd-docker/c87c60e1ccac.sql"
@@ -62126,8 +62127,8 @@
   },
   {
    "module": "scripts",
-   "files": 69,
-   "lines": 21369,
+   "files": 80,
+   "lines": 24528,
    "tables": [
     "a",
     "contacts",
@@ -62237,10 +62238,16 @@
     "scripts/db-tests/auditoria-ator.sql",
     "scripts/db-tests/auditoria-lucky-wheel.sql",
     "scripts/db-tests/campanha-e-mentoria.sql",
+    "scripts/db-tests/certificado-pelo-servidor.sql",
+    "scripts/db-tests/combo-no-servidor.sql",
     "scripts/db-tests/compra-da-loja.sql",
+    "scripts/db-tests/dois-fatores-admin.sql",
     "scripts/db-tests/esquema-auditoria-ator.sql",
     "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
     "scripts/db-tests/esquema-campanha-e-mentoria.sql",
+    "scripts/db-tests/esquema-certificado-servidor.sql",
+    "scripts/db-tests/esquema-combo-servidor.sql",
+    "scripts/db-tests/esquema-dois-fatores-admin.sql",
     "scripts/db-tests/esquema-fora-bitrix24.sql",
     "scripts/db-tests/esquema-forjas-criticas.sql",
     "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
@@ -62249,7 +62256,9 @@
     "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
     "scripts/db-tests/esquema-liga-xp.sql",
     "scripts/db-tests/esquema-liga.sql",
+    "scripts/db-tests/esquema-loja-admin-e-teto.sql",
     "scripts/db-tests/esquema-minimo.sql",
+    "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
     "scripts/db-tests/esquema-missao-kudos.sql",
     "scripts/db-tests/esquema-ponto-e-trilha.sql",
     "scripts/db-tests/esquema-ponto-no-servidor.sql",
@@ -62263,11 +62272,14 @@
     "scripts/db-tests/leitura-de-dados-de-usuario.sql",
     "scripts/db-tests/liga-fechamento.sql",
     "scripts/db-tests/liga-xp-no-servidor.sql",
+    "scripts/db-tests/loja-admin-grava.sql",
+    "scripts/db-tests/missao-e-kudos-sem-forja.sql",
     "scripts/db-tests/missao-e-kudos.sql",
     "scripts/db-tests/ponto-no-servidor.sql",
     "scripts/db-tests/ponto-unico-por-dia.sql",
     "scripts/db-tests/privilegios-minimos.sql",
     "scripts/db-tests/progresso-de-trilha.sql",
+    "scripts/db-tests/resgate-com-teto.sql",
     "scripts/db-tests/segunda-leva.sql",
     "scripts/maintenance/lib.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
@@ -62557,7 +62569,7 @@
   {
    "module": "src/hooks",
    "files": 165,
-   "lines": 18817,
+   "lines": 18814,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -150637,10 +150649,12 @@
    "docs/resgate/vigia-20261213/migrate-helper/index.ts",
    "scripts/ai-context/cenarios.mjs",
    "scripts/ai-context/gerar.unit.mjs",
+   "scripts/db-tests/dois-fatores-admin.sql",
    "scripts/db-tests/esquema-campanha-e-mentoria.sql",
    "scripts/db-tests/esquema-forjas-criticas.sql",
    "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
    "scripts/db-tests/esquema-kit-legado.sql",
+   "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
    "scripts/db-tests/esquema-privilegios.sql",
    "scripts/db-tests/esquema-segunda-leva.sql",
    "scripts/db-tests/forjas-criticas.sql",
@@ -165968,6 +165982,10 @@
     "default preview"
    ]
   },
+  "docs/pendencias/17-combo-pago-pelo-banco.sql": {
+   "path": "docs/pendencias/17-combo-pago-pelo-banco.sql",
+   "lines": 159
+  },
   "docs/resgate/vigia-20261213/migrate-helper/index.ts": {
    "path": "docs/resgate/vigia-20261213/migrate-helper/index.ts",
    "lines": 32,
@@ -166822,7 +166840,7 @@
   },
   "scripts/db-audit/consultas.sql": {
    "path": "scripts/db-audit/consultas.sql",
-   "lines": 498,
+   "lines": 506,
    "temporal": [
     "AND d.start_time > now() - interval '1 hour') AS execucoes_ultima_hora,",
     "WHERE created > now() - interval '1 hour'",
@@ -166843,12 +166861,31 @@
    "path": "scripts/db-tests/campanha-e-mentoria.sql",
    "lines": 267
   },
+  "scripts/db-tests/certificado-pelo-servidor.sql": {
+   "path": "scripts/db-tests/certificado-pelo-servidor.sql",
+   "lines": 151,
+   "temporal": [
+    "if c.expires_at::date <> (now() + interval '360 days')::date then raise exception 'FALHOU: validade %', c.expires_at; end if;"
+   ]
+  },
+  "scripts/db-tests/combo-no-servidor.sql": {
+   "path": "scripts/db-tests/combo-no-servidor.sql",
+   "lines": 156
+  },
   "scripts/db-tests/compra-da-loja.sql": {
    "path": "scripts/db-tests/compra-da-loja.sql",
    "lines": 35,
    "temporal": [
     "values ('33333333-3333-3333-3333-333333333333', 'Relampago 50%', 50, now() + interval '1 hour', 1, 0);"
    ]
+  },
+  "scripts/db-tests/dois-fatores-admin.sql": {
+   "path": "scripts/db-tests/dois-fatores-admin.sql",
+   "lines": 128,
+   "role_checks": [
+    "admin"
+   ],
+   "uses_service_role": true
   },
   "scripts/db-tests/esquema-auditoria-ator.sql": {
    "path": "scripts/db-tests/esquema-auditoria-ator.sql",
@@ -166862,6 +166899,25 @@
    "path": "scripts/db-tests/esquema-campanha-e-mentoria.sql",
    "lines": 153,
    "uses_service_role": true
+  },
+  "scripts/db-tests/esquema-certificado-servidor.sql": {
+   "path": "scripts/db-tests/esquema-certificado-servidor.sql",
+   "lines": 359
+  },
+  "scripts/db-tests/esquema-combo-servidor.sql": {
+   "path": "scripts/db-tests/esquema-combo-servidor.sql",
+   "lines": 344
+  },
+  "scripts/db-tests/esquema-dois-fatores-admin.sql": {
+   "path": "scripts/db-tests/esquema-dois-fatores-admin.sql",
+   "lines": 616,
+   "role_checks": [
+    "admin",
+    "manager"
+   ],
+   "temporal": [
+    "AND k.created_at >= now() - interval '7 days';"
+   ]
   },
   "scripts/db-tests/esquema-fora-bitrix24.sql": {
    "path": "scripts/db-tests/esquema-fora-bitrix24.sql",
@@ -166907,9 +166963,25 @@
    "path": "scripts/db-tests/esquema-liga.sql",
    "lines": 59
   },
+  "scripts/db-tests/esquema-loja-admin-e-teto.sql": {
+   "path": "scripts/db-tests/esquema-loja-admin-e-teto.sql",
+   "lines": 262,
+   "temporal": [
+    "starts_at timestamptz not null default now() - interval '1 day', ends_at timestamptz not null default now() + interval '1 day',"
+   ]
+  },
   "scripts/db-tests/esquema-minimo.sql": {
    "path": "scripts/db-tests/esquema-minimo.sql",
    "lines": 28
+  },
+  "scripts/db-tests/esquema-missao-kudos-sem-forja.sql": {
+   "path": "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
+   "lines": 742,
+   "temporal": [
+    "AND k.created_at >= now() - interval '7 days';",
+    "when p_cadence = 'weekly' then (date_trunc('week', (now() at time zone 'America/Sao_Paulo')) + interval '6 days')::date"
+   ],
+   "uses_service_role": true
   },
   "scripts/db-tests/esquema-missao-kudos.sql": {
    "path": "scripts/db-tests/esquema-missao-kudos.sql",
@@ -166988,6 +167060,18 @@
     "('11111111-1111-1111-1111-111111111111', 'trail', 'mod_1', 'xp', 50, now() - interval '2 hour'),"
    ]
   },
+  "scripts/db-tests/loja-admin-grava.sql": {
+   "path": "scripts/db-tests/loja-admin-grava.sql",
+   "lines": 82
+  },
+  "scripts/db-tests/missao-e-kudos-sem-forja.sql": {
+   "path": "scripts/db-tests/missao-e-kudos-sem-forja.sql",
+   "lines": 246,
+   "temporal": [
+    "insert into public.attendance_records (user_id, check_in, is_punctual) values (:m, now() - interval '45 days', true);",
+    "insert into public.two_factor_sessions values (:s, 'uid:' || :s, now() + interval '1 hour');"
+   ]
+  },
   "scripts/db-tests/missao-e-kudos.sql": {
    "path": "scripts/db-tests/missao-e-kudos.sql",
    "lines": 99,
@@ -167011,6 +167095,14 @@
   "scripts/db-tests/progresso-de-trilha.sql": {
    "path": "scripts/db-tests/progresso-de-trilha.sql",
    "lines": 98
+  },
+  "scripts/db-tests/resgate-com-teto.sql": {
+   "path": "scripts/db-tests/resgate-com-teto.sql",
+   "lines": 65,
+   "temporal": [
+    "update shop_promotions set ends_at = now() + interval '1 day';",
+    "values ('00000000-0000-0000-0000-0000000000b1', 20, now() - interval '1 second');"
+   ]
   },
   "scripts/db-tests/segunda-leva.sql": {
    "path": "scripts/db-tests/segunda-leva.sql",
@@ -180312,7 +180404,7 @@
   },
   "src/hooks/useShop.ts": {
    "path": "src/hooks/useShop.ts",
-   "lines": 339,
+   "lines": 336,
    "exports": [
     "const shopKeys",
     "function useShopRewards",
@@ -220798,10 +220890,35 @@
   }
  },
  "git": {
-  "sha": "787be0f733551720e79be63a86a25cfe9540f9f7",
+  "sha": "fc57d5d192d7b34357806de417eb28fbd4520f3b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "fc57d5d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(banco): traz para a main os testes e a guarda de resgate da fila de migrations (#1209)",
+    "files": [
+     "docs/auditoria-migrations/MIGRATIONS-PRESAS.md",
+     "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
+     "docs/pendencias/17-combo-pago-pelo-banco.md",
+     "docs/pendencias/17-combo-pago-pelo-banco.sql",
+     "scripts/db-audit/consultas.sql",
+     "scripts/db-tests/certificado-pelo-servidor.sql",
+     "scripts/db-tests/combo-no-servidor.sql",
+     "scripts/db-tests/dois-fatores-admin.sql",
+     "scripts/db-tests/esquema-certificado-servidor.sql",
+     "scripts/db-tests/esquema-combo-servidor.sql",
+     "scripts/db-tests/esquema-dois-fatores-admin.sql",
+     "scripts/db-tests/esquema-loja-admin-e-teto.sql",
+     "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
+     "scripts/db-tests/loja-admin-grava.sql",
+     "scripts/db-tests/missao-e-kudos-sem-forja.sql",
+     "scripts/db-tests/resgate-com-teto.sql",
+     "src/hooks/useShop.ts"
+    ]
+   },
    {
     "sha": "787be0f",
     "date": "2026-12-28",
@@ -221580,17 +221697,6 @@
      "src/test/restauracaoRolagem.test.tsx",
      "src/test/vaziosColaborador83.test.tsx"
     ]
-   },
-   {
-    "sha": "fae0687",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "security(ci): tira a senha de teste do relatório publicado do Playwright (#1178)",
-    "files": [
-     "docs/agentes/github-ci.md",
-     "playwright.config.ts",
-     "src/test/relatorioE2eSemCredencial.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -221609,6 +221715,10 @@
    [
     "src/pages/IncidentMetrics.tsx",
     5
+   ],
+   [
+    "src/hooks/useShop.ts",
+    4
    ],
    [
     "src/pages/Runbook.tsx",
@@ -221656,10 +221766,6 @@
    ],
    [
     "src/components/cards/SetRewardsPanel.tsx",
-    3
-   ],
-   [
-    "src/hooks/useShop.ts",
     3
    ],
    [

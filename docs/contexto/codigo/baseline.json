@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "787be0f733551720e79be63a86a25cfe9540f9f7",
+  "commit": "fc57d5d192d7b34357806de417eb28fbd4520f3b",
   "branch": "main",
-  "data_commit": "2026-12-28T22:41:06-03:00",
+  "data_commit": "2026-12-29T00:34:26-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fc57d5d",
+    "data": "2026-12-29",
+    "assunto": "fix(banco): traz para a main os testes e a guarda de resgate da fila de migrations (#1209)"
+   },
    {
     "sha": "787be0f",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "2808eee",
     "data": "2026-12-27",
     "assunto": "fix(ui): missoes no painel do gestor, filtros de postmortem unicos, textos em portugues (#1182)"
-   },
-   {
-    "sha": "6a85ea1",
-    "data": "2026-12-27",
-    "assunto": "fix(loja): aviso de resgate, saldo e estoque na hora, 2ª aprovação e paginação (#1180)"
    }
   ],
-  "arquivos_mudados_7d": 849,
+  "arquivos_mudados_7d": 865,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2605,
+  "arquivos_total": 2619,
   "arquivos_codigo": 2010,
-  "linhas_codigo": 342216,
+  "linhas_codigo": 342213,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,8 +326,8 @@
   "cron_jobs": 46,
   "testes": 792,
   "workflows": 8,
-  "scripts": 59,
-  "docs_md": 93
+  "scripts": 70,
+  "docs_md": 95
  },
  "por_pasta": {
   "docs/resgate": {
@@ -404,7 +404,7 @@
   },
   "src/hooks": {
    "arquivos": 165,
-   "linhas": 18817
+   "linhas": 18814
   },
   "src/i18n": {
    "arquivos": 2,
@@ -722,17 +722,26 @@
   ],
   "scripts_orfaos": [
    "scripts/db-tests/auditoria-lucky-wheel.sql",
+   "scripts/db-tests/certificado-pelo-servidor.sql",
    "scripts/db-tests/esquema-auditoria-ator.sql",
    "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
+   "scripts/db-tests/esquema-certificado-servidor.sql",
+   "scripts/db-tests/esquema-combo-servidor.sql",
+   "scripts/db-tests/esquema-dois-fatores-admin.sql",
    "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
    "scripts/db-tests/esquema-kit-legado.sql",
    "scripts/db-tests/esquema-kudos-rls.sql",
    "scripts/db-tests/esquema-liga-xp.sql",
    "scripts/db-tests/esquema-liga.sql",
+   "scripts/db-tests/esquema-loja-admin-e-teto.sql",
+   "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",
    "scripts/db-tests/kudos-so-pela-rpc.sql",
    "scripts/db-tests/liga-xp-no-servidor.sql",
-   "scripts/db-tests/ponto-no-servidor.sql"
+   "scripts/db-tests/loja-admin-grava.sql",
+   "scripts/db-tests/missao-e-kudos-sem-forja.sql",
+   "scripts/db-tests/ponto-no-servidor.sql",
+   "scripts/db-tests/resgate-com-teto.sql"
   ],
   "env_usadas_nao_declaradas": [
    "DEV",

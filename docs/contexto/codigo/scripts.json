@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 59,
+ "total": 70,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -167,7 +167,7 @@
   {
    "arquivo": "scripts/db-audit/consultas.sql",
    "descricao": null,
-   "linhas": 498,
+   "linhas": 506,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -201,9 +201,36 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-tests/certificado-pelo-servidor.sql",
+   "descricao": null,
+   "linhas": 151,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/db-tests/combo-no-servidor.sql",
+   "descricao": null,
+   "linhas": 156,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-tests/compra-da-loja.sql",
    "descricao": null,
    "linhas": 35,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/dois-fatores-admin.sql",
+   "descricao": null,
+   "linhas": 128,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -235,6 +262,33 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/esquema-certificado-servidor.sql",
+   "descricao": null,
+   "linhas": 359,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/db-tests/esquema-combo-servidor.sql",
+   "descricao": null,
+   "linhas": 344,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/db-tests/esquema-dois-fatores-admin.sql",
+   "descricao": null,
+   "linhas": 616,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/db-tests/esquema-fora-bitrix24.sql",
@@ -309,6 +363,15 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/db-tests/esquema-loja-admin-e-teto.sql",
+   "descricao": null,
+   "linhas": 262,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/esquema-minimo.sql",
    "descricao": null,
    "linhas": 28,
@@ -316,6 +379,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
+   "descricao": null,
+   "linhas": 742,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/db-tests/esquema-missao-kudos.sql",
@@ -435,6 +507,24 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/db-tests/loja-admin-grava.sql",
+   "descricao": null,
+   "linhas": 82,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/db-tests/missao-e-kudos-sem-forja.sql",
+   "descricao": null,
+   "linhas": 246,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/missao-e-kudos.sql",
    "descricao": null,
    "linhas": 99,
@@ -478,6 +568,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/resgate-com-teto.sql",
+   "descricao": null,
+   "linhas": 65,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/db-tests/rodar.sh",

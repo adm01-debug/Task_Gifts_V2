@@ -4614,7 +4614,7 @@
     "useUpdateReward",
     "useUserPurchases"
    ],
-   "linhas": 339,
+   "linhas": 336,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

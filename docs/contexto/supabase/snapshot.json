@@ -55429,11 +55429,23 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-dois-fatores-admin.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/esquema-loja-admin-e-teto.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -55547,11 +55559,23 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-dois-fatores-admin.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/esquema-loja-admin-e-teto.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
               "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public._two_factor_limpar_sessoes",
@@ -55771,6 +55795,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-certificado-servidor.sql",
+              "hits": 1
+            },
+            {
               "file": "scripts/db-tests/guarda-do-add-coins.sql",
               "hits": 4
             },
@@ -55811,7 +55839,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.advance_challenge",
@@ -55893,6 +55921,22 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/combo-no-servidor.sql",
+              "hits": 8
+            },
+            {
+              "file": "scripts/db-tests/esquema-certificado-servidor.sql",
+              "hits": 2
+            },
+            {
+              "file": "scripts/db-tests/esquema-combo-servidor.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/missao-e-kudos-sem-forja.sql",
+              "hits": 6
+            },
+            {
               "file": "src/services/profilesService.ts",
               "hits": 1
             },
@@ -55925,7 +55969,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.advance_challenge",
@@ -56099,11 +56143,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/missao-e-kudos-sem-forja.sql",
+              "hits": 2
+            },
+            {
               "file": "src/services/missionsService.ts",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56426,6 +56474,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/combo-no-servidor.sql",
+              "hits": 1
+            },
+            {
               "file": "scripts/db-tests/ponto-no-servidor.sql",
               "hits": 5
             },
@@ -56442,7 +56494,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -58773,11 +58825,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/certificado-pelo-servidor.sql",
+              "hits": 2
+            },
+            {
               "file": "src/services/trailsService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -59150,7 +59206,23 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-combo-servidor.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/esquema-dois-fatores-admin.sql",
+              "hits": 1
+            },
+            {
               "file": "scripts/db-tests/esquema-kudos-rls.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
+              "hits": 2
+            },
+            {
+              "file": "scripts/db-tests/missao-e-kudos-sem-forja.sql",
               "hits": 1
             },
             {
@@ -59186,7 +59258,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 13,
           "cron": [],
           "db": [
             "public.add_coins",
@@ -59232,6 +59304,18 @@
               "hits": 1
             },
             {
+              "file": "scripts/db-tests/esquema-combo-servidor.sql",
+              "hits": 2
+            },
+            {
+              "file": "scripts/db-tests/esquema-dois-fatores-admin.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
               "hits": 1
             },
@@ -59264,7 +59348,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.aplicar_evento_tarefa",
@@ -59525,11 +59609,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.advance_mission",
@@ -60009,6 +60097,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-certificado-servidor.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20260726185808_e7a57694-09ab-46fd-8b63-6dd2149b5517.sql",
               "hits": 2
             },
@@ -60021,7 +60113,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.set_certificate_identity"
@@ -62804,8 +62896,16 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/dois-fatores-admin.sql",
+              "hits": 4
+            },
+            {
               "file": "scripts/db-tests/kudos-so-pela-rpc.sql",
               "hits": 3
+            },
+            {
+              "file": "scripts/db-tests/missao-e-kudos-sem-forja.sql",
+              "hits": 1
             },
             {
               "file": "scripts/db-tests/missao-e-kudos.sql",
@@ -62820,7 +62920,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -63130,12 +63230,28 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/dois-fatores-admin.sql",
+              "hits": 7
+            },
+            {
+              "file": "scripts/db-tests/esquema-certificado-servidor.sql",
+              "hits": 5
+            },
+            {
+              "file": "scripts/db-tests/esquema-dois-fatores-admin.sql",
+              "hits": 7
+            },
+            {
               "file": "scripts/db-tests/esquema-liga-xp.sql",
               "hits": 1
             },
             {
               "file": "scripts/db-tests/esquema-liga.sql",
               "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/esquema-loja-admin-e-teto.sql",
+              "hits": 3
             },
             {
               "file": "scripts/db-tests/esquema-segunda-leva.sql",
@@ -63232,25 +63348,9 @@
             {
               "file": "supabase/migrations/20251223002456_a5001762-a7bf-4e65-a1be-b366060925b7.sql",
               "hits": 15
-            },
-            {
-              "file": "supabase/migrations/20251223004907_a86e0107-2f15-44d6-a578-ac74fe6e8679.sql",
-              "hits": 6
-            },
-            {
-              "file": "supabase/migrations/20251223013914_4514f2b9-d08c-4a33-86e1-5d6cc0278616.sql",
-              "hits": 10
-            },
-            {
-              "file": "supabase/migrations/20251223123126_bc9dcc3a-7d2a-4205-99b0-3dc91ca837b0.sql",
-              "hits": 13
-            },
-            {
-              "file": "supabase/migrations/20251225192828_0004b3a0-0a25-47a3-a965-13e4afaef232.sql",
-              "hits": 5
             }
           ],
-          "code_total_files": 168,
+          "code_total_files": 172,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -63865,6 +63965,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/dois-fatores-admin.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260723101331_463fe946-3615-4294-ad69-fb70cdde9cf2.sql",
               "hits": 7
             },
@@ -63877,7 +63981,7 @@
               "hits": 7
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64753,11 +64857,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.ensure_mission_progress"
@@ -64899,6 +65007,14 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-dois-fatores-admin.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
               "hits": 2
             },
@@ -64927,7 +65043,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.claim_onboarding_step_reward",
@@ -65186,6 +65302,14 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/dois-fatores-admin.sql",
+              "hits": 2
+            },
+            {
+              "file": "scripts/db-tests/esquema-dois-fatores-admin.sql",
+              "hits": 1
+            },
+            {
               "file": "scripts/db-tests/segunda-leva.sql",
               "hits": 1
             },
@@ -65194,7 +65318,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.approve_password_reset",
@@ -65377,6 +65501,10 @@
               "hits": 6
             },
             {
+              "file": "scripts/db-tests/resgate-com-teto.sql",
+              "hits": 1
+            },
+            {
               "file": "src/services/shopService.ts",
               "hits": 1
             },
@@ -65393,7 +65521,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -65689,11 +65817,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/dois-fatores-admin.sql",
+              "hits": 3
+            },
+            {
               "file": "src/services/rbacService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -67100,6 +67232,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-certificado-servidor.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260726185808_e7a57694-09ab-46fd-8b63-6dd2149b5517.sql",
               "hits": 1
             },
@@ -67108,7 +67244,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -68059,6 +68195,14 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/certificado-pelo-servidor.sql",
+              "hits": 2
+            },
+            {
+              "file": "scripts/db-tests/esquema-certificado-servidor.sql",
+              "hits": 1
+            },
+            {
               "file": "src/services/trailsService.ts",
               "hits": 1
             },
@@ -68067,7 +68211,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.complete_trail_module"
@@ -68364,11 +68508,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-certificado-servidor.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261232030000_progresso_de_trilha_no_servidor.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -68619,11 +68767,23 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-dois-fatores-admin.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/esquema-loja-admin-e-teto.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public._two_factor_guarda_porta_de_valor"
@@ -69597,11 +69757,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/certificado-pelo-servidor.sql",
+              "hits": 2
+            },
+            {
               "file": "src/services/certificationsService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

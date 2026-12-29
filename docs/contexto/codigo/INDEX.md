@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `787be0f733551720e79be63a86a25cfe9540f9f7` (2026-12-28T22:41:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fc57d5d192d7b34357806de417eb28fbd4520f3b` (2026-12-29T00:34:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1978), SQL (444), Markdown (93), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1978), SQL (456), Markdown (95), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2605 |
+| arquivos_total | 2619 |
 | arquivos_codigo | 2010 |
-| linhas_codigo | 342216 |
+| linhas_codigo | 342213 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -50,8 +50,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | cron_jobs | 46 |
 | testes | 792 |
 | workflows | 8 |
-| scripts | 59 |
-| docs_md | 93 |
+| scripts | 70 |
+| docs_md | 95 |
 
 ## Onde ficam as coisas
 - telas: src/pages (63), src/components (2)
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (*.test) (764), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (36), scripts/ci (7), scripts/db-audit (4)
+- scripts: scripts/db-tests (47), scripts/ci (7), scripts/db-audit (4)
 - docs: (raiz) (15), docs (9), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -306,14 +306,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
-- scripts_orfaos: 12 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
+- scripts_orfaos: 21 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/certificado-pelo-servidor.sql, scripts/db-tests/esquema-auditoria-ator.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16853 nós · 43876 arestas · 1236 comunidades · grafo do commit `787be0f7`
-- comunidades maiores: lucide-react (388), button.tsx (339), vitest (289), client.ts (269), cn (256), getErrorMessage (231), react-router-dom (190), badge.tsx (178), @testing-library/react (163), react (153), LearningTrails.tsx (134), @tanstack/react-query (122)
+- 17007 nós · 44057 arestas · 1195 comunidades · grafo do commit `fc57d5d1`
+- comunidades maiores: vitest (349), lucide-react (337), Button (292), react (221), select.tsx (200), @tanstack/react-query (196), cn (170), spinner.tsx (161), client.ts (159), useAuth (124), NotificationCenter.tsx (118), profilesService.ts (118)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -407,10 +407,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
 - `docs/resgate-limpeza-segredo-20261222.md` — Resgate das fotos do vigia e do Estoki (2026-12-22) (95 linhas)
 - `docs/zapp-aviso-colaboradores.md` — Aviso aos colaboradores pelo Zapp Web V2 (148 linhas)
-- subpastas de docs/: docs/pendencias (22), docs/estado (12), docs/agentes (8), docs/auditoria-design (6), docs/ux (3), docs/contexto (2), docs/planos (2), docs/resgate (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (23), docs/estado (12), docs/agentes (8), docs/auditoria-design (6), docs/ux (3), docs/contexto (2), docs/planos (2), docs/auditoria-migrations (1), docs/resgate (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-29 `fc57d5d` fix(banco): traz para a main os testes e a guarda de resgate da fila de migrations (#1209)
 - 2026-12-28 `787be0f` fix(metas): aviso de erro ao adicionar key result, atualizar progresso e remover meta (#1207)
 - 2026-12-28 `54fde8c` docs(design): registra a reverificação de 29/12 e o fecho da E027 na PR #1205 (#1206)
 - 2026-12-28 `eb60502` fix(estados): retorno com proximo passo nas telas restantes (#1201)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `e7d5a86` fix(campanhas): escreve participante no singular quando ha so um (#1196)
 - 2026-12-28 `a0b8f48` fix(a11y): rotulo de departamento volta a apontar para o campo (#1195)
 - 2026-12-28 `9fa2acd` chore(ui): unifica esqueletos de carregamento e atualiza a escala de texto (#1193)
-- 2026-12-28 `3d924fe` fix(textos): nomes de pilares, titulos em ingles e maiusculas trocadas (#1192)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

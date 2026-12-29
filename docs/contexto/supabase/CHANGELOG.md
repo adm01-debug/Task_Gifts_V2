@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 03:35 UTC
+
+- **functions** alterado (24): `public._two_factor_guarda_porta_de_valor()`, `public._two_factor_sessao_atual()`, `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.advance_mission(p_user_id uuid, p_metric_key text, p_increment integer)`, `public.attendance_check_in()`, `public.complete_trail_module(p_module_id uuid, p_score integer)`, `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.ensure_mission_progress(p_user_id uuid, p_mission_id uuid)`, `public.generate_certificate_code()`, `public.give_kudos(p_to_user_id uuid, p_message text, p_badge_id uuid, p_is_public boolean)`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_org_admin(_user_id uuid, _org_id uuid)`, `public.mission_period(p_cadence text)`, `public.onboarding_step_rewards()`, `public.pode_revisar_reset_senha(p_alvo uuid)`, `public.purchase_shop_reward(p_reward_id uuid, p_quantity integer, p_request_id uuid)`, `public.rbac_set_role_permissions(p_role_id uuid, p_permission_ids uuid[])`, `public.set_certificate_identity()`, `public.sync_trail_progress(p_trail_id uuid)`, `public.trail_enrollment_progresso_real()`, `public.two_factor_exigir_sessao_verificada()`, `public.verify_certificate(_code text)`
+
 ## 2026-12-27 17:39 UTC
 
 - **config: auth_config** adicionado (1): `auth_config`
