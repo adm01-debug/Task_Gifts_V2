@@ -45,3 +45,41 @@ usar uma `metric_key` que o front não dispara.
 
 Cinco PRs com `quality` verde aplicam DDL em produção e por isso não foram mergeadas
 automaticamente: `#1239`, `#1238`, `#1236`, `#1210`, `#1208`.
+
+## Fechamento do dia — banco aplicado e verificado ao vivo
+
+Estado final: `main` em `de39c58a3`, CI verde, **zero PRs abertas**, zero branches de trabalho
+sobrando (`main`, `contexto`, `automation/graphify`).
+
+### O que entrou e foi aplicado em producao (12 migrations)
+
+| PR | Conteudo | Verificacao |
+|---|---|---|
+| #1208 | Exclusao logica com trilha e restauracao (`registros_excluidos`) | tabela existe, RLS ligada |
+| #1210 | Combo, 2FA, loja, missao e elogio no servidor | 6 funcoes existem e recusam chamada sem sessao (`28000`) |
+| #1236 | Ponte `notifications` -> `push_outbox` | 8 itens do ponto enfileirados |
+| #1238 | Semente das missoes de departamento | tabelas fonte existem |
+| #1239 | 5 modelos ligados ao evento + 94 avisos corrigidos | 7 modelos ativos, 94 convertidos |
+| #1240 | Lembrete de ponto na tabela real | **8 avisos criados, 2a rodada 0** |
+
+### Licao que vira regra
+
+A funcao `send_checkin_reminders` foi escrita apontando para `public.attendances`, tabela que
+nunca existiu (a real e `public.attendance_records`, coluna `check_in`). O CI passou, o merge
+passou, e o defeito so apareceu ao **executar a funcao em producao** (`42P01`).
+
+Regra: **funcao nova em migration so conta como entregue depois de executada uma vez contra o
+banco real.** Estatica (lint, drift, typecheck) nao pega nome de tabela inventado.
+
+### Fluxo de banco deste repositorio
+
+A trava `Liberacao de banco` e um **status de commit** exigido pelo ruleset, nao um check-run.
+O aplicador oficial e o workflow `.github/workflows/db-migrate.yml`:
+
+```bash
+gh workflow run db-migrate.yml -f mode=check   # lista pendentes
+gh workflow run db-migrate.yml -f mode=apply   # aplica
+```
+
+Aplicou a migration -> **a tabela sai de `scripts/db-audit/migration-pendentes.json` na mesma
+PR**, senao a guarda de drift quebra o CI de quem vier depois.
