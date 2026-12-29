@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "18f6c0808da1425ada82d0e1d580396f419e8e9f",
+  "sha": "3d95d9ae3c7f8c1816a019f9134e29863949c8a0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 00:44 UTC",
-  "files_total": 2617,
-  "code_files": 2457,
-  "code_lines": 404200
+  "generated_at": "2026-12-29 00:55 UTC",
+  "files_total": 2618,
+  "code_files": 2458,
+  "code_lines": 404219
  },
  "version": "1.3.2",
- "facts_hash": "7871ff64b6e1b687",
+ "facts_hash": "82371b34eaff2826",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1037,
-   ".tsx": 940,
+   ".tsx": 941,
    ".sql": 444,
    ".mjs": 28,
    ".py": 5,
@@ -54732,7 +54732,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -62316,7 +62316,7 @@
   {
    "module": "src/components",
    "files": 509,
-   "lines": 91256,
+   "lines": 91245,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62932,7 +62932,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 29756,
+   "lines": 29755,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -62949,7 +62949,7 @@
     "Achievements.tsx: Achievements",
     "ActionPlans.tsx: ActionPlans",
     "AdminPanel.tsx: AdminPanel",
-    "AdminSaudeNavegacao.tsx: AdminSaudeNavegacao",
+    "AdminSaudeNavegacao.tsx: comRegiaoPrincipal",
     "AdminTelemetria.tsx: TelemetryRow, SeverityFilter, TimeFilter, getTimeThreshold, formatDuration, formatTime",
     "Announcements.tsx: Announcements",
     "ApiKeysAdmin.tsx: ApiKeysAdmin",
@@ -63508,8 +63508,8 @@
   },
   {
    "module": "src/test",
-   "files": 758,
-   "lines": 86576,
+   "files": 759,
+   "lines": 86607,
    "tables": [
     "enps_responses",
     "kudos",
@@ -115458,6 +115458,22 @@
    {
     "file": "src/test/mercadoConfirmaAcao.test.tsx",
     "name": "cancelar o dialogo nao chama a mutation"
+   },
+   {
+    "file": "src/test/metasComProgressoAcessivel180.test.tsx",
+    "name": "meta de equipe com barra acess\\u00edvel e vazio explicado"
+   },
+   {
+    "file": "src/test/metasComProgressoAcessivel180.test.tsx",
+    "name": "barra da meta usa Progress com r\\u00f3tulo lido por leitor de tela"
+   },
+   {
+    "file": "src/test/metasComProgressoAcessivel180.test.tsx",
+    "name": "sem resultado vinculado mostra orienta\\u00e7\\u00e3o em vez de caixa vazia"
+   },
+   {
+    "file": "src/test/metasComProgressoAcessivel180.test.tsx",
+    "name": "telas de relat\\u00f3rio continuam em portugu\\u00eas e com n\\u00famero formatado"
    },
    {
     "file": "src/test/metasDaSemana.test.ts",
@@ -171410,7 +171426,7 @@
   },
   "src/components/bi/BIDepartmentsTab.tsx": {
    "path": "src/components/bi/BIDepartmentsTab.tsx",
-   "lines": 181,
+   "lines": 177,
    "exports": [
     "function BIDepartmentsTab"
    ]
@@ -173049,7 +173065,7 @@
   },
   "src/components/goals/GoalCard.tsx": {
    "path": "src/components/goals/GoalCard.tsx",
-   "lines": 304,
+   "lines": 297,
    "exports": [
     "function GoalCard"
    ],
@@ -187029,9 +187045,9 @@
   },
   "src/pages/AdminSaudeNavegacao.tsx": {
    "path": "src/pages/AdminSaudeNavegacao.tsx",
-   "lines": 189,
+   "lines": 188,
    "exports": [
-    "function AdminSaudeNavegacao"
+    "default comRegiaoPrincipal"
    ]
   },
   "src/pages/AdminTelemetria.tsx": {
@@ -205622,6 +205638,17 @@
     "cancelar o dialogo nao chama a mutation"
    ]
   },
+  "src/test/metasComProgressoAcessivel180.test.tsx": {
+   "path": "src/test/metasComProgressoAcessivel180.test.tsx",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "meta de equipe com barra acess\\u00edvel e vazio explicado",
+    "barra da meta usa Progress com r\\u00f3tulo lido por leitor de tela",
+    "sem resultado vinculado mostra orienta\\u00e7\\u00e3o em vez de caixa vazia",
+    "telas de relat\\u00f3rio continuam em portugu\\u00eas e com n\\u00famero formatado"
+   ]
+  },
   "src/test/metasDaSemana.test.ts": {
    "path": "src/test/metasDaSemana.test.ts",
    "lines": 52,
@@ -220644,10 +220671,33 @@
   }
  },
  "git": {
-  "sha": "18f6c0808da1425ada82d0e1d580396f419e8e9f",
+  "sha": "3d95d9ae3c7f8c1816a019f9134e29863949c8a0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3d95d9a",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(metas): premio do card de meta quebra linha sem partir o valor (E027) (#1205)",
+    "files": [
+     "src/components/goals/GoalCard.tsx"
+    ]
+   },
+   {
+    "sha": "73c8b13",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(ui): tabelas em componente unico e meta de equipe com Progress (resgate da #1179) (#1203)",
+    "files": [
+     "eslint-suppressions.json",
+     "src/components/bi/BIDepartmentsTab.tsx",
+     "src/components/goals/GoalCard.tsx",
+     "src/pages/AdminSaudeNavegacao.tsx",
+     "src/pages/ExecutiveMonthlyReport.tsx",
+     "src/test/metasComProgressoAcessivel180.test.tsx"
+    ]
+   },
    {
     "sha": "18f6c08",
     "date": "2026-12-28",
@@ -221448,35 +221498,16 @@
      "src/lib/syncEntreAbas.ts",
      "src/test/syncEntreAbasSemLaco.test.tsx"
     ]
-   },
-   {
-    "sha": "ed6f086",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ui): acessos rapidos iguais, botao da loja na altura padrao e avatar do perfil compacto (#1169)",
-    "files": [
-     "src/components/ProfileAvatarSection.tsx",
-     "src/pages/AdminPanel.tsx",
-     "src/pages/Shop.tsx"
-    ]
-   },
-   {
-    "sha": "c79e55f",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ui): bloco do usuario compacto no menu, ajuda fora do conteudo e menos movimento de verdade (#1168)",
-    "files": [
-     "src/components/effects/AnimatedFireIndicator.tsx",
-     "src/components/onboarding/TourLauncher.tsx",
-     "src/components/sidebar/SidebarUserStats.tsx",
-     "src/index.css"
-    ]
    }
   ],
   "hot_files": [
    [
     "eslint-suppressions.json",
-    8
+    9
+   ],
+   [
+    "src/components/bi/BIDepartmentsTab.tsx",
+    5
    ],
    [
     "src/pages/BurnRate.tsx",
@@ -221487,7 +221518,11 @@
     5
    ],
    [
-    "src/components/bi/BIDepartmentsTab.tsx",
+    "src/components/goals/GoalCard.tsx",
+    4
+   ],
+   [
+    "src/pages/ExecutiveMonthlyReport.tsx",
     4
    ],
    [
@@ -221527,19 +221562,11 @@
     3
    ],
    [
-    "src/components/onboarding/TourLauncher.tsx",
-    3
-   ],
-   [
     "src/pages/Runbook.tsx",
     3
    ],
    [
     "src/pages/Duels.tsx",
-    3
-   ],
-   [
-    "src/pages/ExecutiveMonthlyReport.tsx",
     3
    ],
    [

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 789,
+ "total": 790,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 776
+  "unit": 777
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 761
+   "arquivos": 762
   },
   {
    "padrao": "outro",
@@ -3589,6 +3589,13 @@
     "src/services/predictionMarketService.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/metasComProgressoAcessivel180.test.tsx",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/test/metasDaSemana.test.ts",

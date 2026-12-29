@@ -8,7 +8,7 @@
   ],
   "componentes": [
    "src/components (469)",
-   "src/pages (68)",
+   "src/pages (67)",
    "src/contexts (6)"
   ],
   "hooks": [
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (761)",
+   "co-localizado (*.test) (762)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 20,
  "extensao_componentes": [
-  ".tsx (546)"
+  ".tsx (545)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(metas): premio do card de meta quebra linha sem partir o valor (E027) (#1205)",
+   "fix(ui): tabelas em componente unico e meta de equipe com Progress (resgate da #1179) (#1203)",
    "fix(ui): abas das medalhas sem sobreposicao, trilha compacta e burn rate com quebra (#1202)",
    "fix(a11y): acentua o rotulo do botao fechar formulario (#1199)",
-   "fix(formatos): decimais e plurais restantes passam pelo formatador pt-BR (#1198)",
-   "fix(e2e): smoke ignora falha de rede do verificador de IP no CI (#1197)",
-   "fix(formatos): decimais com virgula nas telas de metrica (#1194)"
+   "fix(formatos): decimais e plurais restantes passam pelo formatador pt-BR (#1198)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

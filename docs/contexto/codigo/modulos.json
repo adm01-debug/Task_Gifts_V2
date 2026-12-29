@@ -2822,7 +2822,7 @@
    "modulo": "components/bi",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 593,
+   "linhas": 589,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4449,7 +4449,7 @@
    "modulo": "components/goals",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 304,
+   "linhas": 297,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13857,7 +13857,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 29569,
+   "linhas": 29568,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -13938,7 +13938,7 @@
     "/trails/:id"
    ],
    "rotas_http": [],
-   "componentes": 68,
+   "componentes": 67,
    "hooks_locais": [
     "useAICoach",
     "useAberturasDoLuckyDropHoje",
@@ -17183,7 +17183,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 758,
+   "testes": 759,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

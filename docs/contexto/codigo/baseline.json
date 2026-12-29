@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "18f6c0808da1425ada82d0e1d580396f419e8e9f",
+  "commit": "3d95d9ae3c7f8c1816a019f9134e29863949c8a0",
   "branch": "main",
-  "data_commit": "2026-12-28T21:35:14-03:00",
+  "data_commit": "2026-12-28T21:35:28-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3d95d9a",
+    "data": "2026-12-28",
+    "assunto": "fix(metas): premio do card de meta quebra linha sem partir o valor (E027) (#1205)"
+   },
+   {
+    "sha": "73c8b13",
+    "data": "2026-12-28",
+    "assunto": "fix(ui): tabelas em componente unico e meta de equipe com Progress (resgate da #1179) (#1203)"
+   },
    {
     "sha": "18f6c08",
     "data": "2026-12-28",
@@ -121,19 +131,9 @@
     "sha": "0ef0365",
     "data": "2026-12-27",
     "assunto": "fix(navegacao): rolagem, voltar, links e fluxos incompletos (#1175)"
-   },
-   {
-    "sha": "fae0687",
-    "data": "2026-12-27",
-    "assunto": "security(ci): tira a senha de teste do relatório publicado do Playwright (#1178)"
-   },
-   {
-    "sha": "4f865bc",
-    "data": "2026-12-27",
-    "assunto": "refactor(design): fecha os cinco aceites pendentes do plano de design (#1176)"
    }
   ],
-  "arquivos_mudados_7d": 839,
+  "arquivos_mudados_7d": 840,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "pasta": "src/components/campaigns",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "pasta": "src/components/navigation",
@@ -214,12 +214,16 @@
     "mudancas": 18
    },
    {
-    "arquivo": "src/pages/Goals.tsx",
+    "arquivo": "eslint-suppressions.json",
     "mudancas": 16
    },
    {
-    "arquivo": "eslint-suppressions.json",
-    "mudancas": 15
+    "arquivo": "src/components/goals/GoalCard.tsx",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/pages/Goals.tsx",
+    "mudancas": 16
    },
    {
     "arquivo": "src/components/ProfileAvatarSection.tsx",
@@ -231,10 +235,6 @@
    },
    {
     "arquivo": "src/components/LeagueCard.tsx",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "src/components/goals/GoalCard.tsx",
     "mudancas": 14
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2602,
-  "arquivos_codigo": 2007,
-  "linhas_codigo": 341982,
+  "arquivos_total": 2603,
+  "arquivos_codigo": 2008,
+  "linhas_codigo": 342001,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 76,
-  "componentes": 546,
+  "componentes": 545,
   "hooks": 189,
   "edge_functions": 25,
   "tabelas": 256,
   "migrations": 403,
   "cron_jobs": 46,
-  "testes": 789,
+  "testes": 790,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 91256
+   "linhas": 91245
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 29756
+   "linhas": 29755
   },
   "src/services": {
    "arquivos": 118,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 758,
-   "linhas": 86576
+   "arquivos": 759,
+   "linhas": 86607
   },
   "src/types": {
    "arquivos": 2,

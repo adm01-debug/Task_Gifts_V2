@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 546,
+ "total": 545,
  "orfaos": 0,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -1778,7 +1778,7 @@
     "BIDepartmentsTab"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 177,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
@@ -3513,7 +3513,7 @@
     "GoalCard"
    ],
    "export_default": null,
-   "linhas": 304,
+   "linhas": 297,
    "dominio": "components/goals",
    "hooks_locais": [],
    "tabelas": [],
@@ -6887,7 +6887,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 34,
+   "usado_por": 33,
    "orfao": false
   },
   {
@@ -8100,20 +8100,6 @@
     "useSEO",
     "useUrlState"
    ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/AdminSaudeNavegacao.tsx",
-   "exports": [
-    "AdminSaudeNavegacao"
-   ],
-   "export_default": "AdminSaudeNavegacao",
-   "linhas": 189,
-   "dominio": "pages",
-   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
