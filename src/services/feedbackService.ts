@@ -406,6 +406,20 @@ export const feedbackService = {
       .maybeSingle();
 
     if (error) throw error;
+
+    // Avisa quem precisa responder. Sem isto o pedido existia no banco e a
+    // pessoa nunca ficava sabendo: o ciclo fechava sem a resposta dela.
+    if (data) {
+      await supabase.from("notifications").insert({
+        user_id: fromUserId,
+        type: "feedback_request",
+        title: "Pedido de feedback",
+        message: "Um pedido de feedback foi aberto para voce"
+          + (dueDate ? ` e vence em ${dueDate}.` : "."),
+        data: { url: "/feedback", request_id: (data as FeedbackRequest).id },
+      });
+    }
+
     return (data as FeedbackRequest | null) ?? null;
   },
 
