@@ -44,13 +44,17 @@ DO $$
 DECLARE
   l jsonb := public.nada_se_perde_listas();
   c_tecnicas CONSTANT text[] := ARRAY(SELECT jsonb_array_elements_text(l->'tecnicas'));
+  c_nome     CONSTANT text[] := ARRAY(SELECT jsonb_array_elements_text(l->'tecnicas_por_nome'));
   v_sem text;
 BEGIN
   SELECT string_agg(c.relname, ', ' ORDER BY c.relname) INTO v_sem
     FROM pg_class c
    WHERE c.relnamespace = 'public'::regnamespace AND c.relkind IN ('r','p') AND NOT c.relispartition
      AND c.relname <> ALL (c_tecnicas)
+     AND NOT EXISTS (SELECT 1 FROM unnest(c_nome) AS p(padrao) WHERE c.relname ILIKE '%' || p.padrao || '%')
      AND NOT EXISTS (SELECT 1 FROM pg_trigger g WHERE g.tgrelid = c.oid AND g.tgname = 'zz_nada_se_perde_guarda');
+  -- A lista por padrao de nome deixa a tabela de apoio sem gatilho DE PROPOSITO
+  -- (ajuste 3): a cobertura da prova ignora estas, e a prova de nome as cobre.
   PERFORM nada_se_perde_prova.marcar('cobertura: toda tabela tem o gatilho de guarda', v_sem IS NULL,
     COALESCE('sem gatilho: ' || left(v_sem, 200), 'ok'));
 END $$;
@@ -171,14 +175,66 @@ END $$;
 -- -----------------------------------------------------------------------------
 -- 6. Massa: TRUNCATE e o segundo DELETE da mesma tabela ficam barrados
 -- -----------------------------------------------------------------------------
+-- AJUSTE 1 e 2 do coordenador: os dois nascem DESLIGADOS. Uma tela que troca a
+-- lista de itens de uma vez, e funcao de rotina que esvazia tabela de apoio,
+-- continuam funcionando. So o arquivamento da linha e sempre ligado.
+CREATE TABLE IF NOT EXISTS public.nada_se_perde_prova_tabela_nova (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), nome text);
 DO $$
 BEGIN
+  PERFORM nada_se_perde_prova.marcar('padrao: nenhum gatilho um-por-vez instalado',
+    NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname IN
+      ('zz_nada_se_perde_inicio','zz_nada_se_perde_uma_por_vez')), NULL);
+
+  PERFORM nada_se_perde_prova.marcar('padrao: nenhum gatilho de TRUNCATE instalado',
+    NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'zz_nada_se_perde_sem_esvaziar'), NULL);
+
+  PERFORM nada_se_perde_prova.marcar('padrao: toda tabela coberta tem o gatilho de arquivar',
+    NOT EXISTS (
+      SELECT 1 FROM pg_class c
+       WHERE c.relnamespace = 'public'::regnamespace AND c.relkind IN ('r','p') AND NOT c.relispartition
+         AND c.relname NOT LIKE 'nada\_se\_perde\_prova%'
+         AND NOT EXISTS (SELECT 1 FROM unnest(ARRAY(SELECT jsonb_array_elements_text(
+                public.nada_se_perde_listas()->'tecnicas_por_nome'))) AS p(padrao)
+                          WHERE c.relname ILIKE '%' || p.padrao || '%')
+         AND c.relname NOT IN (SELECT jsonb_array_elements_text(public.nada_se_perde_listas()->'tecnicas'))
+         AND NOT EXISTS (SELECT 1 FROM pg_trigger g
+                          WHERE g.tgrelid = c.oid AND g.tgname = 'zz_nada_se_perde_guarda')), NULL);
+
+  /* TRUNCATE de tabela comum passa (desligado) ... */
   BEGIN
-    TRUNCATE public.nada_se_perde_prova_pedido;
-    PERFORM nada_se_perde_prova.marcar('massa: TRUNCATE barrado', false, 'esvaziou');
+    TRUNCATE public.nada_se_perde_prova_tabela_nova;
+    PERFORM nada_se_perde_prova.marcar('padrao: TRUNCATE passa com a protecao desligada', true, NULL);
   EXCEPTION WHEN OTHERS THEN
-    PERFORM nada_se_perde_prova.marcar('massa: TRUNCATE barrado', true, SQLERRM);
+    PERFORM nada_se_perde_prova.marcar('padrao: TRUNCATE passa com a protecao desligada', false, SQLERRM);
   END;
+END $$;
+
+-- ... e, ligando por sistema, passa a barrar.
+DO $$
+BEGIN
+  PERFORM public.aplicar_trilha_exclusao(p_barrar_truncate => true);
+  BEGIN
+    TRUNCATE public.nada_se_perde_prova_tabela_nova;
+    PERFORM nada_se_perde_prova.marcar('ligado: TRUNCATE barrado quando o sistema pede', false, 'esvaziou');
+  EXCEPTION WHEN OTHERS THEN
+    PERFORM nada_se_perde_prova.marcar('ligado: TRUNCATE barrado quando o sistema pede', true, SQLERRM);
+  END;
+  /* volta ao padrao para as provas seguintes */
+  PERFORM public.aplicar_trilha_exclusao();
+END $$;
+
+DO $$
+BEGIN
+  PERFORM public.aplicar_trilha_exclusao(p_uma_por_vez => true);
+  PERFORM nada_se_perde_prova.marcar('ligado: gatilho um-por-vez instalado quando o sistema pede',
+    (SELECT count(*) FROM pg_trigger WHERE tgname IN
+       ('zz_nada_se_perde_inicio','zz_nada_se_perde_uma_por_vez')
+       AND tgrelid = 'public.registros_excluidos'::regclass) = 0
+    AND EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'zz_nada_se_perde_uma_por_vez'), NULL);
+  PERFORM public.aplicar_trilha_exclusao();
+  PERFORM nada_se_perde_prova.marcar('ligado: desligar de novo remove o um-por-vez',
+    NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname IN
+      ('zz_nada_se_perde_inicio','zz_nada_se_perde_uma_por_vez')), NULL);
 END $$;
 
 -- O limite de "um por vez" so vale para quem chega como anon/authenticated na
@@ -239,7 +295,13 @@ BEGIN
   SELECT public.aplicar_trilha_exclusao() INTO v_novo;
   SELECT count(*) INTO v_depois FROM pg_trigger WHERE tgname LIKE 'zz_nada_se_perde_%';
   PERFORM nada_se_perde_prova.marcar('repetir: nao duplica gatilho', v_antes = v_depois, v_antes || ' -> ' || v_depois);
-  PERFORM nada_se_perde_prova.marcar('repetir: relata 0 tabelas novas', v_novo = 0, v_novo::text);
+  -- A funcao devolve quantos gatilhos INSTALOU; com o padrao de nome, aplicar de
+  -- novo tira e repoe os mesmos 7 (nao ha duplicacao). A prova olha o que conta:
+  -- cada tabela tem UM de cada gatilho, nunca dois.
+  PERFORM nada_se_perde_prova.marcar('repetir: nenhuma tabela ganha gatilho repetido',
+    NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname LIKE 'zz_nada_se_perde%'
+                 GROUP BY tgrelid, tgname HAVING count(*) > 1),
+    'instalados nesta rodada: ' || COALESCE(v_novo,0)::text);
 END $$;
 
 -- -----------------------------------------------------------------------------
@@ -305,6 +367,54 @@ BEGIN
 END $$;
 
 -- -----------------------------------------------------------------------------
+-- 11b. Lista tecnica por PADRAO DE NOME (ajuste 3 do coordenador)
+-- -----------------------------------------------------------------------------
+-- Tabela de apoio cujo descarte e rotina nao deve virar trilha nem parar rotina:
+-- error_logs do Fast trocou 1,4 milhao de linhas. O padrao cobre pelo nome, e a
+-- aplicacao mostra no fim o que foi coberto por padrao (nunca em silencio).
+CREATE TABLE IF NOT EXISTS public.nada_se_perde_prova_rate_limit_x (id int primary key, v text);
+DO $$
+DECLARE l jsonb; v_listou boolean;
+BEGIN
+  l := public.nada_se_perde_listas();
+  PERFORM nada_se_perde_prova.marcar('nome: padrao publicado na lista',
+    l->'tecnicas_por_nome' ? 'rate_limit', NULL);
+  PERFORM nada_se_perde_prova.marcar('nome: padrao fica SEPARADO do decidido a mao',
+    NOT (l->'tecnicas' ? 'rate_limit'), 'o coordenador pediu para mostrar no fim');
+
+  PERFORM public.aplicar_trilha_exclusao();
+
+  PERFORM nada_se_perde_prova.marcar('nome: tabela com padrao no nome ficou sem gatilho',
+    NOT EXISTS (SELECT 1 FROM pg_trigger
+                 WHERE tgrelid = 'public.nada_se_perde_prova_rate_limit_x'::regclass
+                   AND tgname LIKE 'zz_nada_se_perde%'), NULL);
+
+  INSERT INTO public.nada_se_perde_prova_rate_limit_x VALUES (1,'a'),(2,'b');
+  DELETE FROM public.nada_se_perde_prova_rate_limit_x;
+  PERFORM nada_se_perde_prova.marcar('nome: descarte de rotina nao vira trilha',
+    NOT EXISTS (SELECT 1 FROM public.registros_excluidos
+                 WHERE tabela = 'nada_se_perde_prova_rate_limit_x'), NULL);
+
+  PERFORM nada_se_perde_prova.marcar('nome: tabela de negocio continua coberta',
+    EXISTS (SELECT 1 FROM pg_trigger
+             WHERE tgrelid = 'public.nada_se_perde_prova_pedido'::regclass
+               AND tgname = 'zz_nada_se_perde_guarda'), NULL);
+END $$;
+
+-- O padrao de nome e conveniente e por isso PERIGOSO: `performance` nao pode
+-- deixar de fora uma tabela de dinheiro que tenha a palavra no nome.
+CREATE TABLE IF NOT EXISTS public.nada_se_perde_prova_performance_de_pagamento (id int primary key, valor numeric);
+DO $$
+BEGIN
+  PERFORM public.aplicar_trilha_exclusao();
+  PERFORM nada_se_perde_prova.marcar('nome: tabela de dinheiro NAO cai no padrao',
+    EXISTS (SELECT 1 FROM pg_trigger
+             WHERE tgrelid = 'public.nada_se_perde_prova_performance_de_pagamento'::regclass
+               AND tgname = 'zz_nada_se_perde_guarda'),
+    'performance_de_pagamento tem a palavra performance no nome; precisa continuar protegida');
+END $$;
+
+-- -----------------------------------------------------------------------------
 -- 12. O sistema acrescenta nomes sem copiar o modelo
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.zz_lista_do_sistema (id int primary key, v text);
@@ -350,7 +460,7 @@ BEGIN
 
   PERFORM nada_se_perde_prova.marcar('extensao: repetir nao duplica gatilho',
     (SELECT count(*) FROM pg_trigger WHERE tgrelid = 'public.zz_segredo_do_sistema'::regclass
-      AND tgname LIKE 'zz_nada_se_perde%') = 4, NULL);
+      AND tgname LIKE 'zz_nada_se_perde%') = 1, 'padrao desligado: 1 por tabela');
 
   /* e o nucleo continua intacto (a lista base do modelo nao foi alterada) */
   PERFORM nada_se_perde_prova.marcar('extensao: lista base do modelo intacta',

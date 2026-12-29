@@ -87,6 +87,11 @@ END $$;
 -- que precise acrescentar tabela propria (ex.: outro contador tecnico) NAO edita
 -- este arquivo: cria a funcao `nada_se_perde_listas()` antes, com as listas
 -- somadas, e este modelo respeita a versao do sistema.
+-- A lista tecnica por PADRAO DE NOME responde a pergunta que o nome nao responde:
+-- tabela de apoio (fila, cache, telemetria) cujo descarte faz parte do uso. So o
+-- Fast trocou 1,4 milhao de linhas de error_logs -- coberta por este padrao.
+-- `nada_se_perde_listas()` devolve estas como 'tecnicas_por_nome', sempre
+-- SEPARADAS do que foi decidido a mao, para a aplicacao poder mostrar no fim.
 CREATE OR REPLACE FUNCTION public.nada_se_perde_listas()
 RETURNS jsonb LANGUAGE sql IMMUTABLE SET search_path TO 'pg_catalog', 'public' AS $f$
 SELECT jsonb_build_object(
@@ -104,6 +109,9 @@ SELECT jsonb_build_object(
      'memory_pairs','quest_steps','quiz_options','ai_coach_messages','form_fields',
      'checklist_items','order_items','invoice_items','proposal_items','line_items'),
   -- Resposta anonima (clima, eNPS, opiniao): nao aparece nem rotulo nem autor.
+  -- Padrao de nome: o descarte e rotina (fila, cache, metrica, log de apoio).
+  'tecnicas_por_nome', jsonb_build_array(
+     'rate_limit','_cache','health','metrics','telemetry','performance','snapshot','processing_log'),
   'anonimas', jsonb_build_array(
      'opinions','opinion_supports','opinion_responses','enps_responses','pulse_responses',
      'climate_survey_responses','climate_question_answers','climate_pillar_scores',
@@ -208,15 +216,30 @@ REVOKE ALL ON FUNCTION public.barrar_truncate() FROM PUBLIC, anon, authenticated
 --   * repetir nao duplica: a lista considera gatilho existente.
 -- p_excecoes / p_segredos / p_listas: nomes que ESTE sistema acrescenta em cima
 -- do que ja vem pronto. Assim o sistema nao precisa copiar o modelo para adaptar.
+-- CREATE OR REPLACE nao troca a ASSINATURA: se o sistema ja tinha a versao de
+-- 3 argumentos, ela sobrevive e a chamada sem argumento fica ambigua. Remove a
+-- antiga antes -- o modelo nasce sabendo disso, e a repeticao nao duplica.
+-- A versao de 0 argumentos nasceu num modelo anterior: a chamada sem parametro
+-- fica ambigua entre ela e a nova (todos os 5 com DEFAULT). Tira as duas.
+DROP FUNCTION IF EXISTS public.aplicar_trilha_exclusao();
+DROP FUNCTION IF EXISTS public.aplicar_trilha_exclusao(text[], text[], text[]);
+
+-- p_uma_por_vez (padrao false): liga o limite de um registro por vez. Nasce
+-- DESLIGADO porque tela que troca a lista de itens de uma vez pararia.
+-- p_barrar_truncate (padrao false): liga o bloqueio de TRUNCATE. Nasce DESLIGADO
+-- porque funcao de rotina esvazia tabela de apoio de proposito.
 CREATE OR REPLACE FUNCTION public.aplicar_trilha_exclusao(
-  p_excecoes text[] DEFAULT NULL, p_segredos text[] DEFAULT NULL, p_listas text[] DEFAULT NULL)
+  p_excecoes text[] DEFAULT NULL, p_segredos text[] DEFAULT NULL, p_listas text[] DEFAULT NULL,
+  p_uma_por_vez boolean DEFAULT false, p_barrar_truncate boolean DEFAULT false)
 RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'pg_catalog', 'public' AS $f$
 DECLARE
   l jsonb := public.nada_se_perde_listas();
   c_tecnicas text[] := ARRAY(SELECT jsonb_array_elements_text(l->'tecnicas'));
   c_segredos text[] := ARRAY(SELECT jsonb_array_elements_text(l->'segredos'));
   c_listas   text[] := ARRAY(SELECT jsonb_array_elements_text(l->'listas'));
-  t record; v_n integer := 0; v_segredo boolean;
+  c_nome     text[] := ARRAY(SELECT jsonb_array_elements_text(l->'tecnicas_por_nome'));
+  c_por_nome text[] := '{}';
+  t record; v_n integer := 0; v_segredo boolean; v_lista boolean;
 BEGIN
   -- soma o que o sistema passou, sem duplicar
   IF p_excecoes IS NOT NULL THEN
@@ -231,6 +254,20 @@ BEGIN
     c_listas := c_listas || ARRAY(SELECT x FROM unnest(p_listas) x
                                    WHERE x <> ALL (c_listas));
   END IF;
+  -- padrao de nome -> excecao automatica, guardando o que casou para mostrar
+  IF cardinality(c_nome) > 0 THEN
+    SELECT COALESCE(ARRAY_AGG(c.relname ORDER BY c.relname), '{}') INTO c_por_nome
+      FROM pg_class c
+     WHERE c.relnamespace = 'public'::regnamespace AND c.relkind IN ('r','p') AND NOT c.relispartition
+       AND c.relname <> ALL (c_tecnicas)
+       AND EXISTS (SELECT 1 FROM unnest(c_nome) AS p(padrao) WHERE c.relname ILIKE '%' || p.padrao || '%');
+    IF cardinality(c_por_nome) > 0 THEN
+      c_tecnicas := c_tecnicas || c_por_nome;
+    END IF;
+  END IF;
+  RAISE NOTICE 'nada-se-perde: % tabela(s) cobertas por padrao de nome: %',
+    COALESCE(cardinality(c_por_nome), 0), COALESCE(array_to_string(c_por_nome, ', '), '(nenhuma)');
+
   -- excecao tambem tira o gatilho de tabela que ja tinha sido coberta antes
   FOR t IN
     SELECT c.oid, c.relname FROM pg_class c
@@ -265,16 +302,21 @@ BEGIN
     EXECUTE format('DROP TRIGGER IF EXISTS zz_nada_se_perde_sem_esvaziar ON public.%I', t.relname);
     EXECUTE format('CREATE TRIGGER zz_nada_se_perde_guarda BEFORE DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.arquivar_registro_excluido(%s)',
       t.relname, CASE WHEN v_segredo THEN quote_literal('sem_conteudo') ELSE '' END);
-    EXECUTE format('CREATE TRIGGER zz_nada_se_perde_inicio BEFORE DELETE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION public.barrar_exclusao_em_massa(%s)',
-      t.relname, CASE WHEN t.relname = ANY (c_listas) THEN quote_literal('lista_tecnica') ELSE '' END);
-    EXECUTE format('CREATE TRIGGER zz_nada_se_perde_uma_por_vez BEFORE DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.barrar_exclusao_em_massa(%s)',
-      t.relname, CASE WHEN t.relname = ANY (c_listas) THEN quote_literal('lista_tecnica') ELSE '' END);
-    EXECUTE format('CREATE TRIGGER zz_nada_se_perde_sem_esvaziar BEFORE TRUNCATE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION public.barrar_truncate()', t.relname);
+    v_lista := t.relname = ANY (c_listas) OR t.relname = ANY (c_tecnicas);
+    -- AJUSTE 1: o limite de um por vez so existe se o sistema ligou.
+    IF p_uma_por_vez AND NOT v_lista THEN
+      EXECUTE format('CREATE TRIGGER zz_nada_se_perde_inicio BEFORE DELETE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION public.barrar_exclusao_em_massa()', t.relname);
+      EXECUTE format('CREATE TRIGGER zz_nada_se_perde_uma_por_vez BEFORE DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.barrar_exclusao_em_massa()', t.relname);
+    END IF;
+    -- AJUSTE 2: TRUNCATE so e barrado se o sistema ligou.
+    IF p_barrar_truncate THEN
+      EXECUTE format('CREATE TRIGGER zz_nada_se_perde_sem_esvaziar BEFORE TRUNCATE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION public.barrar_truncate()', t.relname);
+    END IF;
     v_n := v_n + 1;
   END LOOP;
   RETURN v_n;
 END $f$;
-REVOKE ALL ON FUNCTION public.aplicar_trilha_exclusao(text[], text[], text[]) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.aplicar_trilha_exclusao(text[], text[], text[], boolean, boolean) FROM PUBLIC, anon, authenticated;
 
 -- Tabela nova ja nasce coberta: em vez de depender de cada migration lembrar,
 -- o evento de criacao de tabela em public aplica a trilha sozinho.
