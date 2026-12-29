@@ -2632,7 +2632,7 @@
    "hooks_exportados": [
     "useGoals"
    ],
-   "linhas": 93,
+   "linhas": 102,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

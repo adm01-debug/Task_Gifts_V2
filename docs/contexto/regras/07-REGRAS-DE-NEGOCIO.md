@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb60502b28` · branch `main` · 2026-12-29 01:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `787be0f733` · branch `main` · 2026-12-29 01:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4130,8 +4130,11 @@ _nenhum item encontrado_
 | Erro ao remover o país | `src/hooks/useGeoBlocking.ts` |
 | Erro ao salvar a configuração de geobloqueio | `src/hooks/useGeoBlocking.ts` |
 | Este país já está na lista | `src/hooks/useGeoBlocking.ts` |
+| Erro ao adicionar Key Result | `src/hooks/useGoals.ts` |
 | Erro ao atualizar meta | `src/hooks/useGoals.ts` |
+| Erro ao atualizar o progresso | `src/hooks/useGoals.ts` |
 | Erro ao criar meta | `src/hooks/useGoals.ts` |
+| Erro ao remover a meta | `src/hooks/useGoals.ts` |
 | useI18nContext must be used within an I18nProvider | `src/hooks/useI18n.ts` |
 | Erro ao adicionar IP | `src/hooks/useIpWhitelist.ts` |
 | Erro ao alterar status | `src/hooks/useIpWhitelist.ts` |
@@ -4140,10 +4143,7 @@ _nenhum item encontrado_
 | Este IP já está na whitelist | `src/hooks/useIpWhitelist.ts` |
 | Não enviamos seu reconhecimento. | `src/hooks/useKudos.ts` |
 | Erro ao atualizar liga | `src/hooks/useLeagues.ts` |
-| Erro ao criar liga | `src/hooks/useLeagues.ts` |
-| Erro ao remover liga | `src/hooks/useLeagues.ts` |
-| Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
-| … +293 linhas — lista completa em `context.json` | |
+| … +296 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4223,7 +4223,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6929 testes em 774 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6932 testes em 775 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4527,7 +4527,7 @@ _nenhum item encontrado_
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
-| … +474 linhas — lista completa em `context.json` | | |
+| … +475 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

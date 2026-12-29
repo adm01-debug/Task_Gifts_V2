@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eb60502b28a5bdf00e86d1241e3c6e1aab7c023e",
+  "sha": "787be0f733551720e79be63a86a25cfe9540f9f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 01:23 UTC",
-  "files_total": 2620,
-  "code_files": 2459,
-  "code_lines": 404406
+  "generated_at": "2026-12-29 01:42 UTC",
+  "files_total": 2621,
+  "code_files": 2460,
+  "code_lines": 404434
  },
  "version": "1.3.2",
- "facts_hash": "07046b94ff4b6b13",
+ "facts_hash": "b53bba4586d836f6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1038,
+   ".ts": 1039,
    ".tsx": 941,
    ".sql": 444,
    ".mjs": 28,
@@ -62557,7 +62557,7 @@
   {
    "module": "src/hooks",
    "files": 165,
-   "lines": 18808,
+   "lines": 18817,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -63509,8 +63509,8 @@
   },
   {
    "module": "src/test",
-   "files": 760,
-   "lines": 86725,
+   "files": 761,
+   "lines": 86744,
    "tables": [
     "enps_responses",
     "kudos",
@@ -73023,11 +73023,23 @@
    },
    {
     "file": "src/hooks/useGoals.ts",
+    "msg": "Erro ao adicionar Key Result"
+   },
+   {
+    "file": "src/hooks/useGoals.ts",
     "msg": "Erro ao atualizar meta"
    },
    {
     "file": "src/hooks/useGoals.ts",
+    "msg": "Erro ao atualizar o progresso"
+   },
+   {
+    "file": "src/hooks/useGoals.ts",
     "msg": "Erro ao criar meta"
+   },
+   {
+    "file": "src/hooks/useGoals.ts",
+    "msg": "Erro ao remover a meta"
    },
    {
     "file": "src/hooks/useI18n.ts",
@@ -115484,6 +115496,18 @@
    {
     "file": "src/test/mercadoConfirmaAcao.test.tsx",
     "name": "cancelar o dialogo nao chama a mutation"
+   },
+   {
+    "file": "src/test/metasComErroVisivel86.test.ts",
+    "name": "mutação de meta avisa quando falha"
+   },
+   {
+    "file": "src/test/metasComErroVisivel86.test.ts",
+    "name": "criar, atualizar e remover meta mantêm o aviso de erro"
+   },
+   {
+    "file": "src/test/metasComErroVisivel86.test.ts",
+    "name": "key result e progresso também avisam: clicar sem retorno era o defeito da etapa 86"
    },
    {
     "file": "src/test/metasComProgressoAcessivel180.test.tsx",
@@ -178761,13 +178785,16 @@
   },
   "src/hooks/useGoals.ts": {
    "path": "src/hooks/useGoals.ts",
-   "lines": 93,
+   "lines": 102,
    "exports": [
     "function useGoals"
    ],
    "errors": [
+    "Erro ao adicionar Key Result",
     "Erro ao atualizar meta",
-    "Erro ao criar meta"
+    "Erro ao atualizar o progresso",
+    "Erro ao criar meta",
+    "Erro ao remover a meta"
    ],
    "hooks": [
     "useGoals"
@@ -205716,6 +205743,23 @@
     "cancelar o dialogo nao chama a mutation"
    ]
   },
+  "src/test/metasComErroVisivel86.test.ts": {
+   "path": "src/test/metasComErroVisivel86.test.ts",
+   "lines": 19,
+   "is_test": true,
+   "errors": [
+    "Erro ao adicionar Key Result",
+    "Erro ao atualizar meta",
+    "Erro ao atualizar o progresso",
+    "Erro ao criar meta",
+    "Erro ao remover a meta"
+   ],
+   "tests": [
+    "mutação de meta avisa quando falha",
+    "criar, atualizar e remover meta mantêm o aviso de erro",
+    "key result e progresso também avisam: clicar sem retorno era o defeito da etapa 86"
+   ]
+  },
   "src/test/metasComProgressoAcessivel180.test.tsx": {
    "path": "src/test/metasComProgressoAcessivel180.test.tsx",
    "lines": 31,
@@ -220754,10 +220798,29 @@
   }
  },
  "git": {
-  "sha": "eb60502b28a5bdf00e86d1241e3c6e1aab7c023e",
+  "sha": "787be0f733551720e79be63a86a25cfe9540f9f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "787be0f",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(metas): aviso de erro ao adicionar key result, atualizar progresso e remover meta (#1207)",
+    "files": [
+     "src/hooks/useGoals.ts",
+     "src/test/metasComErroVisivel86.test.ts"
+    ]
+   },
+   {
+    "sha": "54fde8c",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "docs(design): registra a reverificação de 29/12 e o fecho da E027 na PR #1205 (#1206)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "eb60502",
     "date": "2026-12-28",
@@ -221527,53 +221590,6 @@
      "docs/agentes/github-ci.md",
      "playwright.config.ts",
      "src/test/relatorioE2eSemCredencial.test.ts"
-    ]
-   },
-   {
-    "sha": "4f865bc",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "refactor(design): fecha os cinco aceites pendentes do plano de design (#1176)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/pages/CampaignHistory.tsx",
-     "src/pages/TrailDetail.tsx",
-     "src/test/cartaoIndicador92.test.tsx",
-     "src/test/trailModuloNaUrl.test.tsx"
-    ]
-   },
-   {
-    "sha": "5b6cd67",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(pwa): armazenamento bloqueado, ícones, boot e cabeçalhos de cache (#1174)",
-    "files": [
-     "docs/agentes/vercel-deploy.md",
-     "index.html",
-     "public/push-handlers.js",
-     "public/pwa-192x192.png",
-     "src/components/accessibility/AccessibilityProvider.tsx",
-     "src/components/lms/ModuleViewer.tsx",
-     "src/hooks/useCompetencyAlerts.ts",
-     "src/hooks/useI18n.ts",
-     "src/hooks/useTheme.tsx",
-     "src/integrations/supabase/client.ts",
-     "src/lib/armazenamentoSeguro.ts",
-     "src/lib/edgeAvailability.ts",
-     "src/lib/gestosDoApp.ts",
-     "src/lib/lazyWithRetry.ts",
-     "src/main.tsx",
-     "src/test/bootStorageBloqueado35.test.tsx",
-     "src/test/chunkComRetry.test.tsx",
-     "src/test/competencyAlertsStorageBloqueado35.test.tsx",
-     "src/test/mainSemPreventDefault186.test.tsx",
-     "src/test/manifestPwa.test.ts",
-     "src/test/moduleViewerTemaClaro187.test.tsx",
-     "src/test/pushHandlersCliqueEIcone.test.ts",
-     "src/test/temaValueEstavel117.test.tsx",
-     "src/test/vercelRewrite155.test.ts",
-     "vercel.json",
-     "vite.config.ts"
     ]
    }
   ],

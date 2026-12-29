@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (763)",
+   "co-localizado (*.test) (764)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(metas): aviso de erro ao adicionar key result, atualizar progresso e remover meta (#1207)",
+   "docs(design): registra a reverificação de 29/12 e o fecho da E027 na PR #1205 (#1206)",
    "fix(estados): retorno com proximo passo nas telas restantes (#1201)",
    "docs(design): registra a reverificacao de 28/12 das 150 etapas (#1204)",
-   "fix(metas): premio do card de meta quebra linha sem partir o valor (E027) (#1205)",
-   "fix(ui): tabelas em componente unico e meta de equipe com Progress (resgate da #1179) (#1203)",
-   "fix(ui): abas das medalhas sem sobreposicao, trilha compacta e burn rate com quebra (#1202)"
+   "fix(metas): premio do card de meta quebra linha sem partir o valor (E027) (#1205)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eb60502b28a5bdf00e86d1241e3c6e1aab7c023e",
+  "commit": "787be0f733551720e79be63a86a25cfe9540f9f7",
   "branch": "main",
-  "data_commit": "2026-12-28T21:55:28-03:00",
+  "data_commit": "2026-12-28T22:41:06-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "787be0f",
+    "data": "2026-12-28",
+    "assunto": "fix(metas): aviso de erro ao adicionar key result, atualizar progresso e remover meta (#1207)"
+   },
+   {
+    "sha": "54fde8c",
+    "data": "2026-12-28",
+    "assunto": "docs(design): registra a reverificação de 29/12 e o fecho da E027 na PR #1205 (#1206)"
+   },
    {
     "sha": "eb60502",
     "data": "2026-12-28",
@@ -121,19 +131,9 @@
     "sha": "6a85ea1",
     "data": "2026-12-27",
     "assunto": "fix(loja): aviso de resgate, saldo e estoque na hora, 2ª aprovação e paginação (#1180)"
-   },
-   {
-    "sha": "a431f05",
-    "data": "2026-12-27",
-    "assunto": "fix(notificacoes): uma so assinatura de tempo real para a tela nao cair (#1170)"
-   },
-   {
-    "sha": "339bb12",
-    "data": "2026-12-27",
-    "assunto": "fix(a11y): região principal única e layout no celular (#1177)"
    }
   ],
-  "arquivos_mudados_7d": 848,
+  "arquivos_mudados_7d": 849,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -176,10 +176,6 @@
     "mudancas": 30
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 29
-   },
-   {
     "pasta": "supabase/functions/zapp-mensagens-canal",
     "mudancas": 29
    },
@@ -189,6 +185,10 @@
    },
    {
     "pasta": "src/components/dashboard",
+    "mudancas": 27
+   },
+   {
+    "pasta": "src/components/mobile",
     "mudancas": 27
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2604,
-  "arquivos_codigo": 2009,
-  "linhas_codigo": 342188,
+  "arquivos_total": 2605,
+  "arquivos_codigo": 2010,
+  "linhas_codigo": 342216,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 256,
   "migrations": 403,
   "cron_jobs": 46,
-  "testes": 791,
+  "testes": 792,
   "workflows": 8,
   "scripts": 59,
   "docs_md": 93
@@ -404,7 +404,7 @@
   },
   "src/hooks": {
    "arquivos": 165,
-   "linhas": 18808
+   "linhas": 18817
   },
   "src/i18n": {
    "arquivos": 2,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 760,
-   "linhas": 86725
+   "arquivos": 761,
+   "linhas": 86744
   },
   "src/types": {
    "arquivos": 2,
