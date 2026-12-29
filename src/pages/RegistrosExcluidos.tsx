@@ -44,8 +44,10 @@ function RegistrosExcluidos() {
       void queryClient.invalidateQueries();
       toast.success(quantidade > 1 ? `Restaurado com ${quantidade - 1} itens vinculados` : "Registro restaurado");
     },
-    onError: (e) =>
-      toast.error("Não foi possível restaurar", { description: e instanceof Error ? e.message : undefined }),
+    onError: (e) => {
+      console.error("[registrosExcluidos] restauração falhou", e);
+      toast.error("Não foi possível restaurar. Tente de novo em instantes.");
+    },
   });
 
   const registros = lista.data?.pages.flat() ?? [];
