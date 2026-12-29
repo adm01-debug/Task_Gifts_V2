@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 796,
+ "total": 797,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 783
+  "unit": 784
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 768
+   "arquivos": 769
   },
   {
    "padrao": "outro",
@@ -3920,6 +3920,13 @@
     "src/pages/Checkins.tsx"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/test/nomesDeTabelaNasMigrations.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/test/nomesDoDepartamentoNoBI.test.ts",

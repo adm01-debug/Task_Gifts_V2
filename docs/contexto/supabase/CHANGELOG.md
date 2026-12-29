@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 17:07 UTC
+
+- **functions** alterado (1): `public.user_wants_in_app_notification(_user_id uuid, _type text)`
+
 ## 2026-12-29 16:40 UTC
 
 - **functions** alterado (21): `public._two_factor_guarda_porta_de_valor()`, `public._two_factor_sessao_atual()`, `public._two_factor_sessao_liberada()`, `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.certificado_ao_concluir_trilha()`, `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.enqueue_push(p_user_id uuid, p_type text, p_title text, p_message text, p_dedupe_key text, p_url text, p_data jsonb)`, `public.ensure_mission_progress(p_user_id uuid, p_mission_id uuid)`, `public.give_kudos(p_to_user_id uuid, p_message text, p_badge_id uuid, p_is_public boolean)`, `public.handle_new_user()`, `public.has_role(_user_id uuid, _role app_role)`, `public.notifications_enfileira_push()`, `public.purchase_shop_reward(p_reward_id uuid, p_quantity integer, p_request_id uuid)`, `public.send_checkin_reminders()`, `public.send_pdi_due_reminders()`, `public.tg_kudos_apagado()`, `public.tipo_ja_enfileira_push(_type text)`, `public.two_factor_exigir_sessao_verificada()`, `public.user_combo_do_cliente_zerado()`, `public.user_wants_in_app_notification(_user_id uuid, _type text)`

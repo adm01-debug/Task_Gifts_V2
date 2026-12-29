@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (768)",
+   "co-localizado (*.test) (769)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(notificacoes): lembrete de ponto aponta para a tabela que existe (#1240)",
    "fix(notificacoes): liga os cinco modelos que nao tinham emissor (#1239)",
    "feat(missoes): semeia as missoes de departamento que o motor ja sabia medir (#1238)",
    "fix(notificacao): liga a notificacao a fila de push do aparelho (#1236)",
-   "security(banco): fecha no servidor certificado, combo, 2FA, loja, missão e elogio (#1210)",
-   "feat(banco): exclusão lógica com trilha, restauração e sem exclusão em massa (#1208)"
+   "security(banco): fecha no servidor certificado, combo, 2FA, loja, missão e elogio (#1210)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

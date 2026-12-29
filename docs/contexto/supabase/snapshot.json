@@ -71370,9 +71370,13 @@
             {
               "file": "supabase/migrations/20261229150000_modelos_de_notificacao_ligados_ao_evento.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 13,
           "cron": [],
           "db": [
             "public.close_expired_sales_campaigns",
