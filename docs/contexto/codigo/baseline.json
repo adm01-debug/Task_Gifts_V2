@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3c9cd05b44ae25979bb566091bb65f5136eb6f1a",
+  "commit": "70c7835f749b7062ad949e7ffe99d58c69e3e743",
   "branch": "main",
-  "data_commit": "2026-12-29T17:07:07-03:00",
+  "data_commit": "2026-12-29T18:28:57-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "70c7835",
+    "data": "2026-12-29",
+    "assunto": "feat: porta de numeros indicadores-360 para o Promo 360 (#1244)"
+   },
    {
     "sha": "3c9cd05",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "34d1d21",
     "data": "2026-12-29",
     "assunto": "fix(chaves): aviso de rotação mostra três nomes e resume o resto (#1223)"
-   },
-   {
-    "sha": "5b2b043",
-    "data": "2026-12-29",
-    "assunto": "fix(campanhas): podio com contraste garantido nos tres lugares (#1220)"
    }
   ],
-  "arquivos_mudados_7d": 901,
+  "arquivos_mudados_7d": 905,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 140
+    "mudancas": 139
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -238,10 +238,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "tailwind.config.ts",
     "mudancas": 13
    },
@@ -258,7 +254,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
     "mudancas": 12
    },
    {
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 11
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2643,
-  "arquivos_codigo": 2019,
-  "linhas_codigo": 342768,
+  "arquivos_total": 2647,
+  "arquivos_codigo": 2020,
+  "linhas_codigo": 342855,
   "rotas": 96,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -321,13 +321,13 @@
   "componentes": 546,
   "hooks": 189,
   "edge_functions": 25,
-  "tabelas": 257,
-  "migrations": 415,
+  "tabelas": 258,
+  "migrations": 416,
   "cron_jobs": 48,
-  "testes": 798,
+  "testes": 799,
   "workflows": 8,
   "scripts": 72,
-  "docs_md": 96
+  "docs_md": 97
  },
  "por_pasta": {
   "docs/resgate": {
@@ -412,7 +412,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13738
+   "linhas": 13784
   },
   "src/lib": {
    "arquivos": 155,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 767,
-   "linhas": 87132
+   "arquivos": 768,
+   "linhas": 87173
   },
   "src/types": {
    "arquivos": 2,
@@ -474,7 +474,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13681
+   "linhas": 13727
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -695,6 +695,7 @@
    "engagement_factors",
    "external_api_keys",
    "external_tasks",
+   "indicadores_360_chaves",
    "lucky_wheel_prizes",
    "lucky_wheel_spins",
    "notification_templates",

@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1987)",
-   "SQL (470)",
-   "Markdown (96)",
+   "TypeScript (1988)",
+   "SQL (472)",
+   "Markdown (97)",
    "JavaScript (28)",
    "JSON (19)",
    "YAML (11)",
@@ -549,6 +549,10 @@
   },
   {
    "pasta": "docs/auditoria-migrations",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/contratos",
    "arquivos_md": 1
   },
   {

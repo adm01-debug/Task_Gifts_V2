@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 798,
+ "total": 799,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 785
+  "unit": 786
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 770
+   "arquivos": 771
   },
   {
    "padrao": "outro",
@@ -4555,6 +4555,13 @@
     "src/lib/pontuacaoSeguranca.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/portaIndicadores360.test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "src/test/positionsService.test.ts",

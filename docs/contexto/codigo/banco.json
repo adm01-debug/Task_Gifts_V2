@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 415,
+ "migrations": 416,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -389,6 +389,8 @@
   "increment_quests_completed",
   "increment_streak",
   "increment_user_xp_coins",
+  "indicadores_360_cadastrar_chave",
+  "indicadores_360_gifts",
   "ingest_war_event",
   "init_onboarding_progress",
   "initialize_avatar_defaults",
@@ -16640,6 +16642,87 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "indicadores_360_chaves": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "chave_hash": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "expira_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261302110000_porta_indicadores_360_gifts.sql",
+   "colunas_types": {
+    "ativo": "boolean",
+    "chave_hash": "string",
+    "criado_em": "string",
+    "criado_por": "string | null",
+    "empresa_id": "string | null",
+    "expira_em": "string | null",
+    "id": "string",
+    "nome": "string",
+    "ultimo_acesso_em": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": [
+     "criado_por",
+     "ultimo_acesso_em"
+    ]
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "ip_access_logs": {
    "colunas": {

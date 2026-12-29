@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3c9cd05b44ae25979bb566091bb65f5136eb6f1a` (2026-12-29T17:07:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `70c7835f749b7062ad949e7ffe99d58c69e3e743` (2026-12-29T18:28:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1987), SQL (470), Markdown (96), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1988), SQL (472), Markdown (97), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2643 |
-| arquivos_codigo | 2019 |
-| linhas_codigo | 342768 |
+| arquivos_total | 2647 |
+| arquivos_codigo | 2020 |
+| linhas_codigo | 342855 |
 | rotas | 96 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -45,20 +45,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 546 |
 | hooks | 189 |
 | edge_functions | 25 |
-| tabelas | 257 |
-| migrations | 415 |
+| tabelas | 258 |
+| migrations | 416 |
 | cron_jobs | 48 |
-| testes | 798 |
+| testes | 799 |
 | workflows | 8 |
 | scripts | 72 |
-| docs_md | 96 |
+| docs_md | 97 |
 
 ## Onde ficam as coisas
 - telas: src/pages (63), src/components (2)
 - componentes: src/components (470), src/pages (67), src/contexts (6)
 - hooks: src/hooks (163), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (155), src/services (118), src/integrations (3)
-- testes: co-localizado (*.test) (770), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (771), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (49), scripts/ci (7), scripts/db-audit (4)
@@ -305,7 +305,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 3 — ex.: evolution-webhook, external-send-message, x
 - tabelas_sem_rls: 1 — ex.: lucky_wheel_prizes
 - tabelas_usadas_sem_definicao: 12 — ex.: avatars, contacts, external_channel_routing
-- tabelas_com_drift_migration_vs_types: 17 — ex.: achievements, economy_grants, engagement_factors
+- tabelas_com_drift_migration_vs_types: 18 — ex.: achievements, economy_grants, engagement_factors
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
@@ -315,8 +315,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17146 nós · 44229 arestas · 1244 comunidades · grafo do commit `3c9cd05b`
-- comunidades maiores: vitest (361), lucide-react (313), card.tsx (311), Button (310), react (269), empty-state.tsx (241), cn (217), client.ts (214), @testing-library/react (195), react-router-dom (142), AdminPanel.tsx (138), @testing-library/user-event (118)
+- 17164 nós · 44246 arestas · 1218 comunidades · grafo do commit `70c7835f`
+- comunidades maiores: vitest (423), react (336), lucide-react (328), cn (287), badge.tsx (284), client.ts (248), skeleton.tsx (244), @testing-library/react (241), Providers.tsx (167), PageShell.tsx (143), react-router-dom (138), @tanstack/react-query (135)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -331,11 +331,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/LeagueCard.tsx (14)
 - src/index.css (14)
 - src/pages/TrailDetail.tsx (14)
-- supabase/functions/zapp-mensagens/index.ts (13)
 - tailwind.config.ts (13)
 - src/components/LiveLeaderboard.tsx (12)
 - src/components/profile/ProfileAchievements.tsx (12)
 - src/pages/Achievements.tsx (12)
+- supabase/functions/zapp-mensagens/index.ts (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -410,10 +410,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
 - `docs/resgate-limpeza-segredo-20261222.md` — Resgate das fotos do vigia e do Estoki (2026-12-22) (95 linhas)
 - `docs/zapp-aviso-colaboradores.md` — Aviso aos colaboradores pelo Zapp Web V2 (148 linhas)
-- subpastas de docs/: docs/pendencias (23), docs/estado (13), docs/agentes (8), docs/auditoria-design (6), docs/ux (3), docs/contexto (2), docs/planos (2), docs/auditoria-migrations (1), docs/resgate (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (23), docs/estado (13), docs/agentes (8), docs/auditoria-design (6), docs/ux (3), docs/contexto (2), docs/planos (2), docs/auditoria-migrations (1), docs/contratos (1), docs/resgate (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-29 `70c7835` feat: porta de numeros indicadores-360 para o Promo 360 (#1244)
 - 2026-12-29 `3c9cd05` fix(exclusao): telas apontam para Registros excluidos em vez de prometer irreversibilidade (#1243)
 - 2026-12-29 `90d0611` docs(estado): fecha a auditoria de resgate com o que foi aplicado em producao (#1241)
 - 2026-12-29 `de39c58` fix(notificacoes): lembrete de ponto aponta para a tabela que existe (#1240)
@@ -428,7 +429,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `b8cfee1` fix(design): E074 fecha a escala de cantos em quatro degraus (#1234)
 - 2026-12-29 `40e7b30` fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1231)
 - 2026-12-29 `576b537` fix(campanhas): nome e podio dos times legiveis no celular (#1218)
-- 2026-12-29 `2d606a0` fix(design): corrige contadores e cabecalho da Central de seguranca (#1233)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

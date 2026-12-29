@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3c9cd05b44` · branch `main` · 2026-12-29 20:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `70c7835f74` · branch `main` · 2026-12-29 21:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +1979 linhas — lista completa em `context.json` | | |
+| … +1984 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1070,7 +1070,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `cleanup_old_security_logs` | p_days_to_keep deve ser >= 1 | `supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql` |
 | `get_weekly_goals` | get_weekly_goals: sessao expirada | `supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql` |
 | `registros_excluidos_imutavel` | A trilha de exclusões não pode ser alterada nem apagada | `supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql` |
-| … +19 linhas — lista completa em `context.json` | | |
+| … +23 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4234,7 +4234,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql` |
 | `admin` | `supabase/migrations/20261301200100_loja_admin_volta_a_gravar.sql` |
 
-## K. Testes como especificação (6958 testes em 781 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6964 testes em 782 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4538,7 +4538,7 @@ _nenhum item encontrado_
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
-| … +481 linhas — lista completa em `context.json` | | |
+| … +482 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

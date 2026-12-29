@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3c9cd05b44` · branch `main` · 2026-12-29 20:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `70c7835f74` · branch `main` · 2026-12-29 21:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -116,6 +116,7 @@
 | `goal_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `goal_updates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `goals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
+| `indicadores_360_chaves` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `ip_access_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `ip_whitelist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `key_results` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -306,8 +307,7 @@
 | `AuctionAdminStatus` (TS) | draft \| active \| closed \| cancelled |  | `src/lib/auctionAdmin.ts` |
 | `IssueLevel` (TS) | error \| warning |  | `src/lib/auctionAdmin.ts` |
 | `AdminAction` (TS) | publish \| close \| cancel |  | `src/lib/auctionAdmin.ts` |
-| `AuctionNotificationOutcome` (TS) | won \| refunded \| stock_unavailable |  | `src/lib/auctionAdmin.ts` |
-| … +172 linhas — lista completa em `context.json` | | | |
+| … +173 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -454,7 +454,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 240/258 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 241/259 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

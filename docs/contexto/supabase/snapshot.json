@@ -56526,9 +56526,13 @@
             {
               "file": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64810,7 +64814,7 @@
               "hits": 15
             }
           ],
-          "code_total_files": 176,
+          "code_total_files": 177,
           "cron": [],
           "db": [
             "public._require_admin",

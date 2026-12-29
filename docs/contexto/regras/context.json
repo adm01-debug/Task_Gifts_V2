@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3c9cd05b44ae25979bb566091bb65f5136eb6f1a",
+  "sha": "70c7835f749b7062ad949e7ffe99d58c69e3e743",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 20:10 UTC",
-  "files_total": 2659,
-  "code_files": 2495,
-  "code_lines": 410027
+  "generated_at": "2026-12-29 21:29 UTC",
+  "files_total": 2663,
+  "code_files": 2498,
+  "code_lines": 410372
  },
  "version": "1.3.2",
- "facts_hash": "236f3f1821e425e8",
+ "facts_hash": "9d708bda0e60832e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,9 +211,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1045,
+   ".ts": 1046,
    ".tsx": 944,
-   ".sql": 470,
+   ".sql": 472,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -21323,6 +21323,77 @@
     "comment": "Trilha imutável de exclusões. Sem acesso direto pela API: leitura por listar_registros_excluidos, volta por restaurar_registro_excluido. Sem FK de propósito: a trilha sobrevive ao que foi excluído.",
     "origin": "migration"
    },
+   "indicadores_360_chaves": {
+    "columns": [
+     {
+      "name": "ativo",
+      "type": "boolean not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "chave_hash",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "criado_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "criado_por",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "empresa_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "expira_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "nome",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ultimo_acesso_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
    "lucky_wheel_prizes": {
     "columns": [
      {
@@ -35323,6 +35394,28 @@
     "raises": [],
     "tables": []
    },
+   "indicadores_360_cadastrar_chave": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "indicadores_360_gifts": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "recalc_campaign_progress_impl": {
     "args": "",
     "returns": "?",
@@ -40794,6 +40887,8 @@
    "supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql",
    "supabase/migrations/20261301400000_certificado_pelo_servidor.sql",
    "supabase/migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql",
+   "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
+   "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -41054,7 +41149,8 @@
    "tarefa_penalidade_aplicada": "enabled",
    "colaborador_grupo_suprimento": "enabled",
    "colaboradores_sem_conta": "enabled",
-   "registros_excluidos": "enabled"
+   "registros_excluidos": "enabled",
+   "indicadores_360_chaves": "enabled"
   },
   "grants": [
    {
@@ -53634,6 +53730,46 @@
     "src": "supabase/migrations/20261301400000_certificado_pelo_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_chaves",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_gifts",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_gifts",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_cadastrar_chave",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_cadastrar_chave",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -55237,6 +55373,26 @@
     "function": "give_kudos",
     "msg": "limite semanal de kudos para esta pessoa atingido (%)",
     "src": "supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql"
+   },
+   {
+    "function": "indicadores_360_gifts",
+    "msg": "chave invalida para indicadores-360",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "function": "indicadores_360_cadastrar_chave",
+    "msg": "somente admin cadastra chave da porta 360",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "function": "indicadores_360_cadastrar_chave",
+    "msg": "nome da chave obrigatorio",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "function": "indicadores_360_cadastrar_chave",
+    "msg": "chave precisa de pelo menos 32 caracteres",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
    }
   ],
   "seed": [],
@@ -55290,7 +55446,8 @@
    "column:zapp_mensagens.saiu_do_servidor": "true: a requisicao chegou ao Zapp (envio aceito ou recusado por ele). false: parou antes (cadastro/validacao) e nao volta sozinho na fila. NULL: linha anterior a 20261300300000.",
    "column:user_challenges.completed_by": "Quem fechou o desafio. Nulo quando o fechamento veio de trigger (conclusao de aula, checkin, kudos) sem sessao ativa.",
    "column:task_scores.source": "internal = tarefa atribuida pelo gestor no Task Gifts; outro valor = sistema dono que gerou a linha. Tarefa externa do kit promo-tarefas mora em external_tasks (external_system + tarefa_dono_id). Bitrix24 removido (RB-190, DEC-15; migration 20261300700000).",
-   "table:registros_excluidos": "Trilha imutável de exclusões. Sem acesso direto pela API: leitura por listar_registros_excluidos, volta por restaurar_registro_excluido. Sem FK de propósito: a trilha sobrevive ao que foi excluído."
+   "table:registros_excluidos": "Trilha imutável de exclusões. Sem acesso direto pela API: leitura por listar_registros_excluidos, volta por restaurar_registro_excluido. Sem FK de propósito: a trilha sobrevive ao que foi excluído.",
+   "table:indicadores_360_chaves": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda só o hash sha256."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -63440,7 +63597,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13738,
+   "lines": 13784,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -64203,8 +64360,8 @@
   },
   {
    "module": "src/test",
-   "files": 767,
-   "lines": 87132,
+   "files": 768,
+   "lines": 87173,
    "tables": [
     "enps_responses",
     "kudos",
@@ -64599,8 +64756,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 415,
-   "lines": 57352,
+   "files": 416,
+   "lines": 57603,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -64687,6 +64844,19 @@
     "supabase/migrations/20260522144401_4396f719-927b-4c72-ad5a-2ed5fd187d0c.sql",
     "supabase/migrations/20260522200427_b6b2928a-137a-42cb-9484-ad82508d6a18.sql",
     "supabase/migrations/20260711153125_3080af6a-d23d-4b9b-ba1f-02dba6d44dd4.sql"
+   ]
+  },
+  {
+   "module": "supabase/rollbacks",
+   "files": 1,
+   "lines": 7,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql"
    ]
   },
   {
@@ -69898,6 +70068,7 @@
    "feedback_questions",
    "feedback_results",
    "geo_blocking_rules",
+   "indicadores_360_chaves",
    "lightning_quiz_answers",
    "lightning_quiz_questions",
    "migration_log",
@@ -89215,6 +89386,31 @@
     "table": "registros_excluidos",
     "column": "origem",
     "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "ativo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "chave_hash",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "criado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "nome",
+    "rule": "obrigatório"
    },
    {
     "table": "lucky_wheel_prizes",
@@ -119717,6 +119913,30 @@
     "name": "soma os controles ativos e satura em 100"
    },
    {
+    "file": "src/test/portaIndicadores360.test.ts",
+    "name": "porta indicadores-360 (E338)"
+   },
+   {
+    "file": "src/test/portaIndicadores360.test.ts",
+    "name": "autentica pela chave e recusa quando não encontra"
+   },
+   {
+    "file": "src/test/portaIndicadores360.test.ts",
+    "name": "guarda só o hash e fecha a tabela para leitura por API"
+   },
+   {
+    "file": "src/test/portaIndicadores360.test.ts",
+    "name": "respeita a data de estreia em todo indicador com janela"
+   },
+   {
+    "file": "src/test/portaIndicadores360.test.ts",
+    "name": "devolve o envelope do contrato versão 1 com fonte gifts"
+   },
+   {
+    "file": "src/test/portaIndicadores360.test.ts",
+    "name": "só administrador cadastra chave, e chave curta é recusada"
+   },
+   {
     "file": "src/test/positionsService.test.ts",
     "name": "positionsService — cargos"
    },
@@ -143776,6 +143996,28 @@
     "raises": [],
     "tables": []
    },
+   "indicadores_360_cadastrar_chave": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "indicadores_360_gifts": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "recalc_campaign_progress_impl": {
     "args": "",
     "returns": "?",
@@ -145544,6 +145786,26 @@
     "function": "give_kudos",
     "msg": "limite semanal de kudos para esta pessoa atingido (%)",
     "src": "supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql"
+   },
+   {
+    "function": "indicadores_360_gifts",
+    "msg": "chave invalida para indicadores-360",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "function": "indicadores_360_cadastrar_chave",
+    "msg": "somente admin cadastra chave da porta 360",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "function": "indicadores_360_cadastrar_chave",
+    "msg": "nome da chave obrigatorio",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "function": "indicadores_360_cadastrar_chave",
+    "msg": "chave precisa de pelo menos 32 caracteres",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
    }
   ],
   "db_generated": [
@@ -149684,6 +149946,13 @@
      "public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
      "public: ((user_id = auth.uid()) AND (status = 'draft'::text))"
     ]
+   },
+   "indicadores_360_chaves": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "ip_access_logs": {
     "rls": "enabled",
@@ -165044,6 +165313,46 @@
     "src": "supabase/migrations/20261301400000_certificado_pelo_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_chaves",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_gifts",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_gifts",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_cadastrar_chave",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_cadastrar_chave",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -165369,6 +165678,10 @@
    ],
    [
     "colaboradores_sem_conta",
+    "ativo"
+   ],
+   [
+    "indicadores_360_chaves",
     "ativo"
    ],
    [
@@ -166255,6 +166568,10 @@
    ],
    "_internal.migration_log": [],
    "registros_excluidos": [],
+   "indicadores_360_chaves": [
+    "criado_em",
+    "criado_por"
+   ],
    "lucky_wheel_prizes": [
     "created_at",
     "updated_at"
@@ -167324,7 +167641,7 @@
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "240/258 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "241/259 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -182478,7 +182795,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13681,
+   "lines": 13727,
    "exports": [
     "type Json",
     "type Database",
@@ -209186,6 +209503,19 @@
     "soma os controles ativos e satura em 100"
    ]
   },
+  "src/test/portaIndicadores360.test.ts": {
+   "path": "src/test/portaIndicadores360.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "porta indicadores-360 (E338)",
+    "autentica pela chave e recusa quando não encontra",
+    "guarda só o hash e fecha a tabela para leitura por API",
+    "respeita a data de estreia em todo indicador com janela",
+    "devolve o envelope do contrato versão 1 com fonte gifts",
+    "só administrador cadastra chave, e chave curta é recusada"
+   ]
+  },
   "src/test/positionsService.test.ts": {
    "path": "src/test/positionsService.test.ts",
    "lines": 345,
@@ -222353,6 +222683,14 @@
    "path": "supabase/migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql",
    "lines": 49
   },
+  "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql": {
+   "path": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
+   "lines": 251
+  },
+  "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql": {
+   "path": "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
+   "lines": 7
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -222491,10 +222829,24 @@
   }
  },
  "git": {
-  "sha": "3c9cd05b44ae25979bb566091bb65f5136eb6f1a",
+  "sha": "70c7835f749b7062ad949e7ffe99d58c69e3e743",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "70c7835",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat: porta de numeros indicadores-360 para o Promo 360 (#1244)",
+    "files": [
+     "docs/contratos/indicadores-360/gifts.md",
+     "scripts/db-audit/migration-pendentes.json",
+     "src/integrations/supabase/types.ts",
+     "src/test/portaIndicadores360.test.ts",
+     "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
+     "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql"
+    ]
+   },
    {
     "sha": "3c9cd05",
     "date": "2026-12-29",
@@ -222802,24 +223154,19 @@
      "src/hooks/useGoals.ts",
      "src/test/metasComErroVisivel86.test.ts"
     ]
-   },
-   {
-    "sha": "54fde8c",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "docs(design): registra a reverificação de 29/12 e o fecho da E027 na PR #1205 (#1206)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/estado/22-auditoria-de-resgate-20261229.md",
+    "scripts/db-audit/migration-pendentes.json",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     2
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
+    "docs/estado/22-auditoria-de-resgate-20261229.md",
     2
    ],
    [
@@ -222847,6 +223194,22 @@
     2
    ],
    [
+    "docs/contratos/indicadores-360/gifts.md",
+    1
+   ],
+   [
+    "src/test/portaIndicadores360.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
+    1
+   ],
+   [
     "src/components/ProfileKudosSection.tsx",
     1
    ],
@@ -222872,26 +223235,6 @@
    ],
    [
     "src/pages/QuizAdmin.tsx",
-    1
-   ],
-   [
-    "src/test/textosExclusaoTrilha183.test.ts",
-    1
-   ],
-   [
-    "src/test/nomesDeTabelaNasMigrations.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql",
-    1
-   ],
-   [
-    "src/services/feedbackService.ts",
-    1
-   ],
-   [
-    "src/services/notificationTemplatesService.ts",
     1
    ]
   ]
