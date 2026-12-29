@@ -86,27 +86,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 00:40:00 | succeeded | 0.26 | REFRESH MATERIALIZED VIEW |
 | 2026-12-29 00:35:00 | succeeded | 0.34 | REFRESH MATERIALIZED VIEW |
 | 2026-12-29 00:30:00 | succeeded | 0.29 | REFRESH MATERIALIZED VIEW |
-| 2026-12-29 00:25:00 | succeeded | 0.36 | REFRESH MATERIALIZED VIEW |
 
 
 ## 13 · auto-lock-prediction-markets
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 00:40:00 | succeeded | 0.05 | 1 row |
 | 2026-12-29 00:35:00 | succeeded | 0.06 | 1 row |
 | 2026-12-29 00:30:00 | succeeded | 0.06 | 1 row |
-| 2026-12-29 00:25:00 | succeeded | 0.03 | 1 row |
 
 
 ## 14 · close-expired-auctions
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 00:40:00 | succeeded | 0.07 | 1 row |
 | 2026-12-29 00:35:00 | succeeded | 0.05 | 1 row |
 | 2026-12-29 00:30:00 | succeeded | 0.07 | 1 row |
-| 2026-12-29 00:25:00 | succeeded | 0.05 | 1 row |
 
 
 ## 15 · push-outbox-health-snapshot
@@ -231,18 +231,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-29 00:39:00 | succeeded | 0.01 | 1 row |
-| 2026-12-29 00:38:00 | succeeded | 0.02 | 1 row |
-| 2026-12-29 00:37:00 | succeeded | 0.01 | 1 row |
+| 2026-12-29 00:43:00 | succeeded | 0.01 | 1 row |
+| 2026-12-29 00:42:00 | succeeded | 0.03 | 1 row |
+| 2026-12-29 00:41:04 | succeeded | 0.30 | 1 row |
 
 
 ## 31 · burn-rate-monitor-5min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 00:40:00 | succeeded | 0.07 | 1 row |
 | 2026-12-29 00:35:00 | succeeded | 0.01 | 1 row |
 | 2026-12-29 00:30:00 | succeeded | 0.07 | 1 row |
-| 2026-12-29 00:25:00 | succeeded | 0.06 | 1 row |
 
 
 ## 32 · error-budget-monitor-daily
@@ -342,6 +342,6 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 00:40:00 | succeeded | 0.09 | 1 row |
 | 2026-12-29 00:35:00 | succeeded | 0.01 | 1 row |
 | 2026-12-29 00:30:00 | succeeded | 0.09 | 1 row |
-| 2026-12-29 00:25:00 | succeeded | 0.06 | 1 row |

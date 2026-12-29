@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0a29250664275196f36da3a54a9088d64c475b0` (2026-12-28T19:52:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `18f6c0808da1425ada82d0e1d580396f419e8e9f` (2026-12-28T21:35:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,27 +312,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16841 nós · 43858 arestas · 1237 comunidades · grafo do commit `d0a29250`
+- 16841 nós · 43858 arestas · 1237 comunidades · grafo do commit `18f6c080`
 - comunidades maiores: lucide-react (365), react (297), vitest (287), client.ts (248), select.tsx (239), formatNumber (211), Mentoria.tsx (188), react-router-dom (170), @testing-library/react (163), cn (162), Shop.tsx (136), useProfiles.ts (125)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/pages/Leagues.tsx (20)
-- src/pages/Shop.tsx (19)
+- src/pages/Leagues.tsx (19)
 - supabase/functions/zapp-mensagens/index.ts (19)
+- src/pages/Shop.tsx (18)
 - supabase/functions/zapp-mensagens/index_test.ts (18)
 - src/pages/Goals.tsx (16)
+- eslint-suppressions.json (15)
 - src/components/ProfileAvatarSection.tsx (15)
 - src/components/lms/ModuleViewer.tsx (15)
-- eslint-suppressions.json (14)
 - src/components/LeagueCard.tsx (14)
 - src/components/goals/GoalCard.tsx (14)
 - src/pages/TrailDetail.tsx (14)
-- src/components/LiveLeaderboard.tsx (13)
 - src/index.css (13)
 - tailwind.config.ts (13)
-- src/components/WeeklyChallengeCard.tsx (12)
+- src/components/LiveLeaderboard.tsx (12)
+- src/components/profile/ProfileAchievements.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -411,6 +411,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-28 `18f6c08` fix(ui): abas das medalhas sem sobreposicao, trilha compacta e burn rate com quebra (#1202)
 - 2026-12-28 `d0a2925` fix(a11y): acentua o rotulo do botao fechar formulario (#1199)
 - 2026-12-28 `8c5188d` fix(formatos): decimais e plurais restantes passam pelo formatador pt-BR (#1198)
 - 2026-12-28 `ec3ebf6` fix(e2e): smoke ignora falha de rede do verificador de IP no CI (#1197)
@@ -425,7 +426,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `b0cdc44` fix(design): tabelas do admin com o componente Table e métricas de incidentes legíveis (#1184)
 - 2026-12-27 `6cf1634` fix(a11y): gráficos com nome e resumo, e telas vazias dizem o próximo passo (#1187)
 - 2026-12-27 `40c45c5` fix(ux): foco do tour, rótulos, título do 404 e confirmação ao tirar pessoa do departamento (#1186)
-- 2026-12-27 `8ed3eee` fix(design): telas sociais, de campanha e de jogo mais legíveis (#1185)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

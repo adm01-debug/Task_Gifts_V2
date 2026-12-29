@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d0a29250664275196f36da3a54a9088d64c475b0",
+  "sha": "18f6c0808da1425ada82d0e1d580396f419e8e9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-28 23:23 UTC",
+  "generated_at": "2026-12-29 00:44 UTC",
   "files_total": 2617,
   "code_files": 2457,
   "code_lines": 404200
@@ -220644,10 +220644,22 @@
   }
  },
  "git": {
-  "sha": "d0a29250664275196f36da3a54a9088d64c475b0",
+  "sha": "18f6c0808da1425ada82d0e1d580396f419e8e9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "18f6c08",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(ui): abas das medalhas sem sobreposicao, trilha compacta e burn rate com quebra (#1202)",
+    "files": [
+     "eslint-suppressions.json",
+     "src/components/BehavioralBadgesWidget.tsx",
+     "src/components/trails/TrailCard.tsx",
+     "src/pages/BurnRate.tsx"
+    ]
+   },
    {
     "sha": "d0a2925",
     "date": "2026-12-28",
@@ -221459,25 +221471,16 @@
      "src/components/sidebar/SidebarUserStats.tsx",
      "src/index.css"
     ]
-   },
-   {
-    "sha": "cca9a02",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(textos): abas administrativas em portugues, virgula decimal e capitalizacao dos formularios (#1167)",
-    "files": [
-     "src/components/StatsGrid.tsx",
-     "src/components/admin/AdminTabsList.tsx",
-     "src/components/admin/PenaltyRulesManager.tsx",
-     "src/pages/CampaignTeamsDashboard.tsx",
-     "src/pages/LuckyWheelAdmin.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "eslint-suppressions.json",
-    7
+    8
+   ],
+   [
+    "src/pages/BurnRate.tsx",
+    5
    ],
    [
     "src/pages/IncidentMetrics.tsx",
@@ -221493,10 +221496,6 @@
    ],
    [
     "src/pages/CampaignTeamRanking.tsx",
-    4
-   ],
-   [
-    "src/pages/BurnRate.tsx",
     4
    ],
    [
@@ -221528,15 +221527,7 @@
     3
    ],
    [
-    "src/pages/CampaignTeamsDashboard.tsx",
-    3
-   ],
-   [
     "src/components/onboarding/TourLauncher.tsx",
-    3
-   ],
-   [
-    "src/pages/LuckyWheelAdmin.tsx",
     3
    ],
    [
@@ -221553,6 +221544,14 @@
    ],
    [
     "src/pages/WebhookSubscriptionDetail.tsx",
+    3
+   ],
+   [
+    "src/components/AnalyticsWidget.tsx",
+    3
+   ],
+   [
+    "src/components/CompetencyRadar.tsx",
     3
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d0a29250664275196f36da3a54a9088d64c475b0",
+  "commit": "18f6c0808da1425ada82d0e1d580396f419e8e9f",
   "branch": "main",
-  "data_commit": "2026-12-28T19:52:32-03:00",
+  "data_commit": "2026-12-28T21:35:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "18f6c08",
+    "data": "2026-12-28",
+    "assunto": "fix(ui): abas das medalhas sem sobreposicao, trilha compacta e burn rate com quebra (#1202)"
+   },
    {
     "sha": "d0a2925",
     "data": "2026-12-28",
@@ -126,53 +131,48 @@
     "sha": "4f865bc",
     "data": "2026-12-27",
     "assunto": "refactor(design): fecha os cinco aceites pendentes do plano de design (#1176)"
-   },
-   {
-    "sha": "5b6cd67",
-    "data": "2026-12-27",
-    "assunto": "fix(pwa): armazenamento bloqueado, ícones, boot e cabeçalhos de cache (#1174)"
    }
   ],
   "arquivos_mudados_7d": 839,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 188
+    "mudancas": 179
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 154
+    "mudancas": 143
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 87
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 41
-   },
-   {
     "pasta": "src/components/engagement",
-    "mudancas": 39
-   },
-   {
-    "pasta": "src/components/manager",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
     "mudancas": 37
    },
    {
-    "pasta": "src/components/campaigns",
-    "mudancas": 35
+    "pasta": "src/components/security",
+    "mudancas": 36
    },
    {
-    "pasta": "src/components/prediction",
+    "pasta": "src/components/manager",
     "mudancas": 33
    },
    {
+    "pasta": "src/components/campaigns",
+    "mudancas": 32
+   },
+   {
     "pasta": "src/components/navigation",
+    "mudancas": 30
+   },
+   {
+    "pasta": "src/components/prediction",
     "mudancas": 30
    },
    {
@@ -193,21 +193,21 @@
    },
    {
     "pasta": "src/components/shop-admin",
-    "mudancas": 27
+    "mudancas": 26
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/pages/Leagues.tsx",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
     "mudancas": 19
+   },
+   {
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
@@ -218,16 +218,16 @@
     "mudancas": 16
    },
    {
+    "arquivo": "eslint-suppressions.json",
+    "mudancas": 15
+   },
+   {
     "arquivo": "src/components/ProfileAvatarSection.tsx",
     "mudancas": 15
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
     "mudancas": 15
-   },
-   {
-    "arquivo": "eslint-suppressions.json",
-    "mudancas": 14
    },
    {
     "arquivo": "src/components/LeagueCard.tsx",
@@ -242,10 +242,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/LiveLeaderboard.tsx",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/index.css",
     "mudancas": 13
    },
@@ -254,7 +250,7 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/WeeklyChallengeCard.tsx",
+    "arquivo": "src/components/LiveLeaderboard.tsx",
     "mudancas": 12
    },
    {
@@ -266,7 +262,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/DepartmentMissions.tsx",
+    "arquivo": "src/components/WeeklyChallengeCard.tsx",
     "mudancas": 11
    },
    {
@@ -278,15 +274,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/sidebar/SidebarUserStats.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/ui/weekly-goals-tracker.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/DepartmentMissions.tsx",
     "mudancas": 10
    },
    {
@@ -294,7 +290,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
+    "arquivo": "src/components/sidebar/SidebarUserStats.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/ui/card.tsx",
     "mudancas": 10
    }
   ],
