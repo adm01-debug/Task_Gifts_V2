@@ -19,10 +19,6 @@ import {
   lastDaysWindow,
   NO_DEPARTMENT,
 } from "@/lib/bossDepartmentComparison";
-import {
-  buildBossComparisonCsv,
-  bossComparisonFileName,
-} from "@/lib/bossDepartmentComparisonExport";
 import { cn } from "@/lib/utils";
 
 const WINDOWS = [
@@ -68,26 +64,6 @@ export function BossDepartmentComparisonCard({
   const windowLabel =
     WINDOWS.find((option) => option.value === window)?.label ?? "";
 
-  const handleExport = useCallback(() => {
-    try {
-      const csv = buildBossComparisonCsv(battles, {
-        ...range,
-        departmentNames: nameById,
-      });
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = bossComparisonFileName(windowLabel);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch {
-      toast.error("Não foi possível exportar o comparativo.");
-    }
-  }, [battles, range, nameById, windowLabel]);
-
   if (result.rows.length < 2) return null;
 
   return (
@@ -110,17 +86,6 @@ export function BossDepartmentComparisonCard({
               ))}
             </SelectContent>
           </Select>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="h-9 gap-2"
-            onClick={handleExport}
-            aria-label="Exportar comparativo em CSV"
-          >
-            <Download className="h-4 w-4" />
-            <span className="hidden sm:inline">Exportar CSV</span>
-          </Button>
         </div>
       </CardHeader>
       <CardContent className="space-y-3">
