@@ -5184,49 +5184,49 @@ export type Database = {
         Insert: {
           atraso_horas_uteis: number
           circunstancia: number
-          classificar_ate: string | null?
-          criado_em: string?
+          classificar_ate?: string | null
+          criado_em?: string
           dano: number
-          decidido_em: string | null?
-          decidido_por: string | null?
+          decidido_em?: string | null
+          decidido_por?: string | null
           dias_uteis_atraso: number
           fator_tempo: number
-          grau_decidido: string?
-          id: string?
-          motivo: string | null?
+          grau_decidido?: string
+          id?: string
+          motivo?: string | null
           natureza: number
-          origem_atraso: string?
+          origem_atraso?: string
           peso: number
-          peso_tarefa_id: string | null?
-          sistema: string?
-          tarefa_dono_id: string | null?
-          tipo: string?
-          titulo: string | null?
-          user_id: string?
+          peso_tarefa_id?: string | null
+          sistema?: string
+          tarefa_dono_id?: string | null
+          tipo?: string
+          titulo?: string | null
+          user_id?: string
           valor_pontos: number
         }
         Update: {
           atraso_horas_uteis: number
           circunstancia: number
-          classificar_ate: string | null?
-          criado_em: string?
+          classificar_ate?: string | null
+          criado_em?: string
           dano: number
-          decidido_em: string | null?
-          decidido_por: string | null?
+          decidido_em?: string | null
+          decidido_por?: string | null
           dias_uteis_atraso: number
           fator_tempo: number
-          grau_decidido: string?
-          id: string?
-          motivo: string | null?
+          grau_decidido?: string
+          id?: string
+          motivo?: string | null
           natureza: number
-          origem_atraso: string?
+          origem_atraso?: string
           peso: number
-          peso_tarefa_id: string | null?
-          sistema: string?
-          tarefa_dono_id: string | null?
-          tipo: string?
-          titulo: string | null?
-          user_id: string?
+          peso_tarefa_id?: string | null
+          sistema?: string
+          tarefa_dono_id?: string | null
+          tipo?: string
+          titulo?: string | null
+          user_id?: string
           valor_pontos: number
         }
         Relationships: []
@@ -5249,36 +5249,36 @@ export type Database = {
           vale_de_verdade: boolean
         }
         Insert: {
-          atraso_id: string | null?
-          conta_aberta: Json | null?
-          criado_em: string?
-          estorna_id: string | null?
-          explicacao: string?
-          id: string?
+          atraso_id?: string | null
+          conta_aberta?: Json | null
+          criado_em?: string
+          estorna_id?: string | null
+          explicacao?: string
+          id?: string
           pontos: number
-          pontos_brutos: number | null?
+          pontos_brutos?: number | null
           pontos_cortados_pelo_teto: number
-          referencia: string | null?
-          sistema: string | null?
-          tipo: string?
-          user_id: string?
-          vale_de_verdade: boolean?
+          referencia?: string | null
+          sistema?: string | null
+          tipo?: string
+          user_id?: string
+          vale_de_verdade?: boolean
         }
         Update: {
-          atraso_id: string | null?
-          conta_aberta: Json | null?
-          criado_em: string?
-          estorna_id: string | null?
-          explicacao: string?
-          id: string?
+          atraso_id?: string | null
+          conta_aberta?: Json | null
+          criado_em?: string
+          estorna_id?: string | null
+          explicacao?: string
+          id?: string
           pontos: number
-          pontos_brutos: number | null?
+          pontos_brutos?: number | null
           pontos_cortados_pelo_teto: number
-          referencia: string | null?
-          sistema: string | null?
-          tipo: string?
-          user_id: string?
-          vale_de_verdade: boolean?
+          referencia?: string | null
+          sistema?: string | null
+          tipo?: string
+          user_id?: string
+          vale_de_verdade?: boolean
         }
         Relationships: []
       }
@@ -7934,42 +7934,42 @@ export type Database = {
           vigente_de: string
         }
         Insert: {
-          aceita_bonus_antecipacao: boolean?
-          ajuste_resposta_rapida: boolean?
-          atualizado_em: string?
-          atualizado_por: string | null?
-          conta_na_mae: boolean?
-          id: string?
+          aceita_bonus_antecipacao?: boolean
+          ajuste_resposta_rapida?: boolean
+          atualizado_em?: string
+          atualizado_por?: string | null
+          conta_na_mae?: boolean
+          id?: string
           nota_cascata: number
           nota_cliente: number
           nota_data: number
           nota_dinheiro: number
           nota_irreversivel: number
-          pontua_por: string?
-          prazo_minutos: number | null?
-          rotulo: string?
-          sistema: string?
-          tipo: string?
-          vigente_de: string?
+          pontua_por?: string
+          prazo_minutos?: number | null
+          rotulo?: string
+          sistema?: string
+          tipo?: string
+          vigente_de?: string
         }
         Update: {
-          aceita_bonus_antecipacao: boolean?
-          ajuste_resposta_rapida: boolean?
-          atualizado_em: string?
-          atualizado_por: string | null?
-          conta_na_mae: boolean?
-          id: string?
+          aceita_bonus_antecipacao?: boolean
+          ajuste_resposta_rapida?: boolean
+          atualizado_em?: string
+          atualizado_por?: string | null
+          conta_na_mae?: boolean
+          id?: string
           nota_cascata: number
           nota_cliente: number
           nota_data: number
           nota_dinheiro: number
           nota_irreversivel: number
-          pontua_por: string?
-          prazo_minutos: number | null?
-          rotulo: string?
-          sistema: string?
-          tipo: string?
-          vigente_de: string?
+          pontua_por?: string
+          prazo_minutos?: number | null
+          rotulo?: string
+          sistema?: string
+          tipo?: string
+          vigente_de?: string
         }
         Relationships: []
       }
