@@ -1,4 +1,4 @@
-﻿import { motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { GraficoAcessivel } from "@/components/ui/dados-do-grafico";
 import { TrendingUp, Users, DollarSign, Target, Award, Clock, BookOpen, BarChart3, Activity, Smile, RefreshCw, Building2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -84,7 +84,7 @@ const ExecutiveDashboard = () => {
   const handleRefresh = () => { queryClient.invalidateQueries({ queryKey: ['executive'] }); };
 
   const chartTrendData = trends?.map(t => ({ month: t.month, adoption: t.adoption, punctuality: t.punctualityRate, training: t.trainingRate, xp: Math.round(t.totalXp / 100), users: t.totalUsers })) || [];
-  // `score` vem pronto de get_department_metrics (0–100, no maximo 100 pelo formato do banco).
+  // `score` vem pronto de get_department_metrics, na escala 0 a 100.
   // Nao recalcular aqui: soma de nivel com assiduidade dava um numero sem significado.
   const departmentChartData = departments?.map(d => ({ name: d.name, score: Number(d.score) || 0, employees: d.employeeCount })) || [];
 
