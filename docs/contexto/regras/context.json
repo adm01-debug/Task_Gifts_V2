@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "50b7915d8ad7f56de10b4a7ae9441e084c3e74e0",
+  "sha": "eb60502b28a5bdf00e86d1241e3c6e1aab7c023e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 01:01 UTC",
+  "generated_at": "2026-12-29 01:23 UTC",
   "files_total": 2620,
   "code_files": 2459,
   "code_lines": 404406
@@ -220754,10 +220754,17 @@
   }
  },
  "git": {
-  "sha": "50b7915d8ad7f56de10b4a7ae9441e084c3e74e0",
+  "sha": "eb60502b28a5bdf00e86d1241e3c6e1aab7c023e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "eb60502",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(estados): retorno com proximo passo nas telas restantes (#1201)",
+    "files": []
+   },
    {
     "sha": "50b7915",
     "date": "2026-12-28",
@@ -221567,35 +221574,6 @@
      "src/test/vercelRewrite155.test.ts",
      "vercel.json",
      "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "5370cff",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(sessao): sessão expirada, 2FA e providers sem estado preso (#1173)",
-    "files": [
-     "src/components/Providers.tsx",
-     "src/components/auth/SegundoFatorGate.tsx",
-     "src/components/rbac/ProtectedRoute.tsx",
-     "src/hooks/useAICoach.ts",
-     "src/hooks/useTwoFactor.ts",
-     "src/lib/erroDeMutation.ts",
-     "src/lib/realtimeStatus.ts",
-     "src/lib/redirecionamentoSeguro.ts",
-     "src/lib/requestId.ts",
-     "src/lib/sessaoExpirada.ts",
-     "src/pages/Auth.tsx",
-     "src/pages/ResetPassword.tsx",
-     "src/test/aiCoachSessaoExpirada.test.tsx",
-     "src/test/destinoDoGoogle.test.tsx",
-     "src/test/destinoRedefinirSenha.test.tsx",
-     "src/test/providersGlobais.test.tsx",
-     "src/test/realtimeStatusReconexao.test.ts",
-     "src/test/reconexaoA19.test.ts",
-     "src/test/redirecionamentoSeguro.test.ts",
-     "src/test/segundoFatorGate.test.tsx",
-     "src/test/sessaoExpirada.test.ts"
     ]
    }
   ],

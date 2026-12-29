@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "50b7915d8ad7f56de10b4a7ae9441e084c3e74e0",
+  "commit": "eb60502b28a5bdf00e86d1241e3c6e1aab7c023e",
   "branch": "main",
-  "data_commit": "2026-12-28T21:55:22-03:00",
+  "data_commit": "2026-12-28T21:55:28-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "eb60502",
+    "data": "2026-12-28",
+    "assunto": "fix(estados): retorno com proximo passo nas telas restantes (#1201)"
+   },
    {
     "sha": "50b7915",
     "data": "2026-12-28",
@@ -126,11 +131,6 @@
     "sha": "339bb12",
     "data": "2026-12-27",
     "assunto": "fix(a11y): região principal única e layout no celular (#1177)"
-   },
-   {
-    "sha": "6f81dc5",
-    "data": "2026-12-27",
-    "assunto": "fix(consultas): corrige ligas, perfil, ranking de kudos, permissões e polling (#1172)"
    }
   ],
   "arquivos_mudados_7d": 848,
