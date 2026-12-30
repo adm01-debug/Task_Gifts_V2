@@ -45,6 +45,16 @@ BEGIN
 END
 $vazio$;
 
+-- peso_do_caso e listar_pesos_tarefa (migracao anterior) mostram a coluna codigo:
+-- saem antes, senao apagar a coluna quebra as duas.
+DROP FUNCTION IF EXISTS public.listar_pesos_tarefa(text);
+DO $pc$ DECLARE r record; BEGIN
+  FOR r IN SELECT pg_get_function_identity_arguments(p.oid) a FROM pg_proc p
+           WHERE p.pronamespace='public'::regnamespace AND p.proname='peso_do_caso' LOOP
+    EXECUTE 'DROP FUNCTION public.peso_do_caso(' || r.a || ') CASCADE';
+  END LOOP;
+END $pc$;
+
 ALTER TABLE public.pesos_tarefa
   DROP COLUMN IF EXISTS causa_externa,
   DROP COLUMN IF EXISTS dano_tipico,
@@ -87,6 +97,23 @@ AS $fn$
     'total', (valor + antecipacao + sequencia + critica)::integer
   )
   FROM partes;
+$fn$;
+
+-- Devolve peso_do_caso identica a versao da 20261302120000 (o drop acima a levou junto).
+CREATE OR REPLACE FUNCTION public.peso_do_caso(p_linha public.pesos_tarefa)
+RETURNS integer
+LANGUAGE sql
+IMMUTABLE
+SET search_path TO 'public'
+AS $fn$
+  SELECT CASE
+           WHEN p_linha.conta_na_mae THEN 0
+           ELSE public.faixa_do_peso(
+                  LEAST(10,
+                    p_linha.nota_data + p_linha.nota_dinheiro + p_linha.nota_cliente
+                    + p_linha.nota_cascata + p_linha.nota_irreversivel
+                    + CASE WHEN p_linha.ajuste_resposta_rapida THEN 1 ELSE 0 END))
+         END;
 $fn$;
 
 -- Devolve listar_pesos_tarefa identica a versao da 20261302120000.

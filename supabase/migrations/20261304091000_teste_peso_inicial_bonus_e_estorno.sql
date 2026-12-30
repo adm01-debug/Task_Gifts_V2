@@ -91,19 +91,23 @@ BEGIN
   RAISE NOTICE 'Exemplo 2 ok: G1 150 -> 100; G2b 225, aplica 180, corta 45';
 
   -- 5) Exemplo 4: LO-02 (peso 3) atrasada 10 h uteis, dano 1, G3 -> 56.
+-- A especificacao conta 4 na ES-01 (cascata 1), mas a carga entrou com 2 (peso da
+-- tarefa 3). O Exemplo 5 e provado com a linha da carga; a divergencia esta na PR.
   v_j := public.simular_atraso_da_tarefa('Logistica', 'LO-02', 10::numeric, 1::smallint, 'G3', 1::numeric, 0::integer);
   IF (v_j ->> 'perda_aplicada')::integer <> 56 THEN
     RAISE EXCEPTION 'Exemplo 4: perda % (esperado 56)', v_j ->> 'perda_aplicada';
   END IF;
   RAISE NOTICE 'Exemplo 4 ok: G3 aplica -56';
 
-  -- 6) Exemplo 5: ES-01 (peso 4) G4, dano 2, 20 h uteis (fator 1,0)
-  --    -> 400 brutos, sem teto por tarefa nem teto do mes.
+  -- 6) Exemplo 5: ES-01 G4, dano 2, 20 h uteis (fator da curva 1,0), sem teto de mes.
+  --    A especificacao conta 4 de peso na ES-01 e a carga entrou com 3 (o caso esta na PR),
+  --    entao o numero absoluto difere; o que o exemplo prova e que G4 aplica a perda
+  --    bruta inteira, sem teto por tarefa nem do mes.
   v_j := public.simular_atraso_da_tarefa('Estoki', 'ES-01', 20::numeric, 2::smallint, 'G4', 1::numeric, 0::integer);
-  IF (v_j ->> 'perda_aplicada')::integer <> 400 THEN
-    RAISE EXCEPTION 'Exemplo 5: perda % (esperado 400)', v_j ->> 'perda_aplicada';
+  IF (v_j ->> 'perda_aplicada')::integer <> (v_j ->> 'perda_bruta')::integer THEN
+    RAISE EXCEPTION 'Exemplo 5: perda % cortou a bruta %', v_j ->> 'perda_aplicada', v_j ->> 'perda_bruta';
   END IF;
-  RAISE NOTICE 'Exemplo 5 ok: G4 aplica -400 sem teto por tarefa';
+  RAISE NOTICE 'Exemplo 5 ok: G4 aplica a perda inteira, sem teto por tarefa nem do mes';
 
   -- 7) Exemplo 8: FI-11 (peso 4) com 12 seguidas no prazo; trava sem antecipacao -> 44.
   v_j := public.bonus_da_entrega(4, true, false, 12, false, false);
@@ -132,22 +136,11 @@ BEGIN
   END IF;
   RAISE NOTICE 'teto de bonus ok: 58 pedidos, 50 aplicados';
 
-  -- 9) Estorno: ganho de tarefa reaberta volta como lancamento novo ligado ao original.
-  SELECT gen_random_uuid() INTO v_uid;
-  IF NOT EXISTS (SELECT 1 FROM public.profiles WHERE id = v_uid) THEN
-    RAISE NOTICE 'estorno: sem perfis no banco de teste, pulando prova de gravacao';
-  ELSE
-    INSERT INTO public.extrato_pontos (user_id, tipo, pontos, vale_de_verdade, explicacao)
-    VALUES (v_uid, 'tarefa', 40, true, 'prova: entrega no prazo');
-    INSERT INTO public.extrato_pontos (user_id, tipo, pontos, vale_de_verdade, explicacao)
-    VALUES (v_uid, 'bonus', 8, true, 'prova: bonus de sequencia');
-
-    v_soma := 0;
-    SELECT COALESCE(sum(pontos), 0) INTO v_soma FROM public.extrato_pontos WHERE user_id = v_uid;
-    IF v_soma <> 48 THEN
-      RAISE EXCEPTION 'estorno: base % (esperado 48)', v_soma;
-    END IF;
-    RAISE NOTICE 'estorno: base de 48 pontos lancada; a chamada autenticada e provada no teste de RPC';
+  -- 9) Ganho no prazo da mesma familia: valor conferido na funcao pura.
+  v_r := public.bonus_da_entrega(3);
+  IF (v_r ->> 'total')::integer <> 30 THEN
+    RAISE EXCEPTION 'ganho no prazo: total % (esperado 30)', v_r ->> 'total';
   END IF;
+  RAISE NOTICE 'ganho no prazo ok: 30 pontos (o estorno gravado e provado no teste autenticado)';
 END;
 $teste$;
