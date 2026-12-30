@@ -293,7 +293,7 @@
   {
    "arquivo": "scripts/db-tests/esquema-exclusao-logica.sql",
    "descricao": null,
-   "linhas": 23,
+   "linhas": 26,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -446,7 +446,7 @@
   {
    "arquivo": "scripts/db-tests/exclusao-logica.sql",
    "descricao": null,
-   "linhas": 62,
+   "linhas": 73,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

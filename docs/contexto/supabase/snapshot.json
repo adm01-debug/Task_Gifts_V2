@@ -58040,9 +58040,13 @@
             {
               "file": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.aplicar_trilha_exclusao"
@@ -58889,9 +58893,13 @@
             {
               "file": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.aplicar_trilha_exclusao"
@@ -59433,9 +59441,13 @@
             {
               "file": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.aplicar_trilha_exclusao"

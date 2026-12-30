@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fcdf0a18409eaea72686ab8683b5c2d6e55b70e8",
+  "commit": "0522c853c38fa8f6c0eb1c55acc846b30e078b82",
   "branch": "main",
-  "data_commit": "2026-12-30T00:14:10-03:00",
+  "data_commit": "2026-12-30T06:45:54-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0522c85",
+    "data": "2026-12-30",
+    "assunto": "fix(banco): trilha de exclusao nas duas tabelas tecnicas (E183) (#1250)"
+   },
    {
     "sha": "fcdf0a1",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "4db613b",
     "data": "2026-12-29",
     "assunto": "fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1229)"
-   },
-   {
-    "sha": "7dfbe71",
-    "data": "2026-12-29",
-    "assunto": "fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1221)"
    }
   ],
-  "arquivos_mudados_7d": 927,
+  "arquivos_mudados_7d": 929,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2654,
+  "arquivos_total": 2656,
   "arquivos_codigo": 2020,
   "linhas_codigo": 341472,
   "rotas": 97,
@@ -322,7 +322,7 @@
   "hooks": 190,
   "edge_functions": 25,
   "tabelas": 261,
-  "migrations": 417,
+  "migrations": 418,
   "cron_jobs": 48,
   "testes": 798,
   "workflows": 8,

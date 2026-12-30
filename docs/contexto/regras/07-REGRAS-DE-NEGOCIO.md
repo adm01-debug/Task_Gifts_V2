@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fcdf0a1840` · branch `main` · 2026-12-30 03:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0522c853c3` · branch `main` · 2026-12-30 09:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1072,7 +1072,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `cleanup_old_security_logs` | p_days_to_keep deve ser >= 1 | `supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql` |
 | `get_weekly_goals` | get_weekly_goals: sessao expirada | `supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql` |
 | `registros_excluidos_imutavel` | A trilha de exclusões não pode ser alterada nem apagada | `supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql` |
-| … +36 linhas — lista completa em `context.json` | | |
+| … +38 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3785,6 +3785,7 @@ _nenhum item encontrado_
 | `WHERE e.created_at >= now() - interval '7 days';` | `supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql` |
 | `AND a.criado_em > now() - interval '30 days'` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 | `classificar_ate timestamptz NOT NULL DEFAULT (now() + interval '2 days'),` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
+| `IF p_antes_de IS NULL OR p_antes_de < interval '1 day' THEN` | `supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql` |
 
 ### H.3 Limites de paginação
 

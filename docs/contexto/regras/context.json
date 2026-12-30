@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fcdf0a18409eaea72686ab8683b5c2d6e55b70e8",
+  "sha": "0522c853c38fa8f6c0eb1c55acc846b30e078b82",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-30 03:24 UTC",
-  "files_total": 2670,
-  "code_files": 2504,
-  "code_lines": 410849
+  "generated_at": "2026-12-30 09:46 UTC",
+  "files_total": 2672,
+  "code_files": 2506,
+  "code_lines": 411004
  },
  "version": "1.3.2",
- "facts_hash": "6321c3b348155d7c",
+ "facts_hash": "c1c682761e642be3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -213,7 +213,7 @@
   "languages": {
    ".ts": 1045,
    ".tsx": 945,
-   ".sql": 478,
+   ".sql": 480,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -35572,7 +35572,7 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "src": "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_tecnicas CONSTANT text[] := ARRAY['webauthn_challenges','webhook_idempotency','query_telemetry','registros_excluidos']; c_segredos CONSTANT text[] := ARRAY['webauthn_credentials','password_reset_requests','two_factor_sessions', 'user_two_factor','push_subscriptions','external_api_keys','webhook_subscriptions']; c_listas CONSTANT text[] := ARRAY['memory_pairs','quest_steps','quiz_options','ai_coach_messages']; t record; v_n integer := 0; BEGIN FOR t IN SELECT c.oid, c.relname FROM pg_class c WHERE c.relnamespace = 'public'::regnamespace AND c.relkind IN ('r','p') AND NOT c.relispartition AND c.relname <> ALL (c_tecnicas) AND NOT EXISTS (SELECT 1 FROM pg_trigger g WHERE g.tgrelid = c …",
@@ -41425,8 +41425,10 @@
    "supabase/migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql",
    "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
    "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+   "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
    "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
    "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
+   "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -54479,6 +54481,38 @@
     "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "descartar_registro_tecnico",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "descartar_registro_tecnico",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_trilha_exclusao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_trilha_exclusao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -56167,6 +56201,16 @@
     "function": "meu_extrato_de_pontos",
     "msg": "entre na sua conta para ver o extrato",
     "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "descartar_registro_tecnico",
+    "msg": "Tabela % nao e descarte tecnico",
+    "src": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql"
+   },
+   {
+    "function": "descartar_registro_tecnico",
+    "msg": "Prazo minimo de 1 dia: descarte so o que ja perdeu a validade",
+    "src": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql"
    }
   ],
   "seed": [],
@@ -63790,7 +63834,7 @@
   {
    "module": "scripts",
    "files": 82,
-   "lines": 24613,
+   "lines": 24627,
    "tables": [
     "a",
     "contacts",
@@ -65578,8 +65622,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 417,
-   "lines": 58360,
+   "files": 418,
+   "lines": 58456,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -65670,8 +65714,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 2,
-   "lines": 32,
+   "files": 3,
+   "lines": 77,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -65679,7 +65723,8 @@
    "imports_modules": [],
    "file_list": [
     "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
-    "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql"
+    "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
+    "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql"
    ]
   },
   {
@@ -102362,6 +102407,10 @@
    {
     "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
     "line": "classificar_ate timestamptz NOT NULL DEFAULT (now() + interval '2 days'),"
+   },
+   {
+    "file": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
+    "line": "IF p_antes_de IS NULL OR p_antes_de < interval '1 day' THEN"
    }
   ],
   "percents": [
@@ -144606,7 +144655,7 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
+    "src": "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_tecnicas CONSTANT text[] := ARRAY['webauthn_challenges','webhook_idempotency','query_telemetry','registros_excluidos']; c_segredos CONSTANT text[] := ARRAY['webauthn_credentials','password_reset_requests','two_factor_sessions', 'user_two_factor','push_subscriptions','external_api_keys','webhook_subscriptions']; c_listas CONSTANT text[] := ARRAY['memory_pairs','quest_steps','quiz_options','ai_coach_messages']; t record; v_n integer := 0; BEGIN FOR t IN SELECT c.oid, c.relname FROM pg_class c WHERE c.relnamespace = 'public'::regnamespace AND c.relkind IN ('r','p') AND NOT c.relispartition AND c.relname <> ALL (c_tecnicas) AND NOT EXISTS (SELECT 1 FROM pg_trigger g WHERE g.tgrelid = c …",
@@ -146823,6 +146872,16 @@
     "function": "meu_extrato_de_pontos",
     "msg": "entre na sua conta para ver o extrato",
     "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "function": "descartar_registro_tecnico",
+    "msg": "Tabela % nao e descarte tecnico",
+    "src": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql"
+   },
+   {
+    "function": "descartar_registro_tecnico",
+    "msg": "Prazo minimo de 1 dia: descarte so o que ja perdeu a validade",
+    "src": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql"
    }
   ],
   "db_generated": [
@@ -153399,7 +153458,8 @@
    "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql",
    "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
    "supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql",
-   "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+   "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -166555,6 +166615,38 @@
     "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "descartar_registro_tecnico",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "descartar_registro_tecnico",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_trilha_exclusao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_trilha_exclusao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -169901,7 +169993,7 @@
   },
   "scripts/db-tests/esquema-exclusao-logica.sql": {
    "path": "scripts/db-tests/esquema-exclusao-logica.sql",
-   "lines": 23,
+   "lines": 26,
    "uses_service_role": true
   },
   "scripts/db-tests/esquema-fora-bitrix24.sql": {
@@ -170000,9 +170092,13 @@
   },
   "scripts/db-tests/exclusao-logica.sql": {
    "path": "scripts/db-tests/exclusao-logica.sql",
-   "lines": 62,
+   "lines": 73,
    "rule_comments": [
     "FROM public.registros_excluidos', 'permission denied', 'sem leitura direta');"
+   ],
+   "temporal": [
+    "'desafio-secreto-xyz', now() - interval '30 days', now() - interval '29 days');",
+    "SELECT public.descartar_registro_tecnico('webauthn_challenges', interval '1 day', 10);"
    ]
   },
   "scripts/db-tests/fora-bitrix24.sql": {
@@ -223808,6 +223904,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql": {
+   "path": "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
+   "lines": 96,
+   "temporal": [
+    "IF p_antes_de IS NULL OR p_antes_de < interval '1 day' THEN"
+   ],
+   "uses_service_role": true
+  },
   "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql": {
    "path": "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
    "lines": 7
@@ -223815,6 +223919,10 @@
   "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql": {
    "path": "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
    "lines": 25
+  },
+  "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql": {
+   "path": "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
+   "lines": 45
   },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
@@ -223954,10 +224062,22 @@
   }
  },
  "git": {
-  "sha": "fcdf0a18409eaea72686ab8683b5c2d6e55b70e8",
+  "sha": "0522c853c38fa8f6c0eb1c55acc846b30e078b82",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "0522c85",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(banco): trilha de exclusao nas duas tabelas tecnicas (E183) (#1250)",
+    "files": [
+     "scripts/db-tests/esquema-exclusao-logica.sql",
+     "scripts/db-tests/exclusao-logica.sql",
+     "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
+     "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql"
+    ]
+   },
    {
     "sha": "fcdf0a1",
     "date": "2026-12-30",
@@ -224325,13 +224445,6 @@
     "author": "adm01-debug",
     "subject": "chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1225)",
     "files": []
-   },
-   {
-    "sha": "64c7570",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "security(edge): mascara dado pessoal no envio de erro ao Sentry (#1224)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -224342,6 +224455,14 @@
    [
     "src/integrations/supabase/types.ts",
     3
+   ],
+   [
+    "scripts/db-tests/esquema-exclusao-logica.sql",
+    2
+   ],
+   [
+    "scripts/db-tests/exclusao-logica.sql",
+    2
    ],
    [
     "src/App.tsx",
@@ -224380,6 +224501,14 @@
     2
    ],
    [
+    "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
+    1
+   ],
+   [
     "src/components/sidebar/menus.tsx",
     1
    ],
@@ -224397,22 +224526,6 @@
    ],
    [
     "src/components/board/BoardChallengeReport.tsx",
-    1
-   ],
-   [
-    "src/components/campaigns/CampaignImportDialog.tsx",
-    1
-   ],
-   [
-    "src/components/security/AlertHeatmap.tsx",
-    1
-   ],
-   [
-    "src/components/wager/WagerBulkImportDialog.tsx",
-    1
-   ],
-   [
-    "src/lib/boardStatsExport.ts",
     1
    ]
   ]
