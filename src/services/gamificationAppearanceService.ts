@@ -46,6 +46,7 @@ export interface CustomTitle {
   icon: string | null;
   color: string | null;
   unlock_type: string | null;
+  unlock_requirement: Record<string, number> | null;
   is_limited: boolean | null;
   max_holders: number | null;
   is_active: boolean | null;

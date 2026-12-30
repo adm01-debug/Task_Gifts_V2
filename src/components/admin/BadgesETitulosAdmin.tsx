@@ -72,7 +72,7 @@ export function BadgesETitulosAdmin() {
   const [abrirTitulo, setAbrirTitulo] = useState(false);
   const [tema, setTema] = useState({ name: "", description: "", color_primary: "", color_secondary: "", icon: "" });
   const [selo, setSelo] = useState({ name: "", description: "", icon: "🏆", color: COR_SELO_PADRAO, rarity: "common", category: "", xp_reward: "0", coin_reward: "0", theme_id: SEM_TEMA });
-  const [titulo, setTitulo] = useState({ name: "", prefix: "", suffix: "", description: "", icon: "👑", color: COR_TITULO_PADRAO, unlock_type: "manual", is_limited: false, max_holders: "", theme_id: SEM_TEMA });
+  const [titulo, setTitulo] = useState({ name: "", prefix: "", suffix: "", description: "", icon: "👑", color: COR_TITULO_PADRAO, unlock_type: "manual", unlock_amount: "", is_limited: false, max_holders: "", theme_id: SEM_TEMA });
   const [confirmar, setConfirmar] = useState<{ titulo: string; texto: string; acao: () => void } | null>(null);
   const [concessao, setConcessao] = useState({ userId: "", titleId: "" });
 
@@ -125,7 +125,7 @@ export function BadgesETitulosAdmin() {
 
   const abrirNovoTitulo = () => {
     setEditandoTitulo(null);
-    setTitulo({ name: "", prefix: "", suffix: "", description: "", icon: "👑", color: COR_TITULO_PADRAO, unlock_type: "manual", is_limited: false, max_holders: "", theme_id: SEM_TEMA });
+    setTitulo({ name: "", prefix: "", suffix: "", description: "", icon: "👑", color: COR_TITULO_PADRAO, unlock_type: "manual", unlock_amount: "", is_limited: false, max_holders: "", theme_id: SEM_TEMA });
     setAbrirTitulo(true);
   };
 
@@ -139,6 +139,7 @@ export function BadgesETitulosAdmin() {
       icon: item.icon ?? "👑",
       color: item.color ?? COR_TITULO_PADRAO,
       unlock_type: item.unlock_type ?? "manual",
+      unlock_amount: item.unlock_requirement ? String(item.unlock_requirement.level ?? item.unlock_requirement.count ?? "") : "",
       is_limited: item.is_limited ?? false,
       max_holders: item.max_holders == null ? "" : String(item.max_holders),
       theme_id: item.theme_id ?? SEM_TEMA,
@@ -268,6 +269,11 @@ export function BadgesETitulosAdmin() {
                         {item.description && <p className="text-caption text-muted-foreground">{item.description}</p>}
                       </div>
                       <Badge variant="neutral">{rotuloOrigem(item.unlock_type)}</Badge>
+                      {(item.unlock_requirement?.level || item.unlock_requirement?.count) && (
+                        <Badge variant="neutral">
+                          {item.unlock_requirement.level ? `Nível ${item.unlock_requirement.level}` : `${item.unlock_requirement.count} conquistas`}
+                        </Badge>
+                      )}
                       {item.is_limited && <Badge variant="warning">Limitado</Badge>}
                       <Badge variant={item.is_active ? "success" : "neutral"}>{item.is_active ? "Ativo" : "Inativo"}</Badge>
                       <div className="flex gap-1">
@@ -587,6 +593,23 @@ export function BadgesETitulosAdmin() {
                 </SelectContent>
               </Select>
             </div>
+            {(titulo.unlock_type === "level" || titulo.unlock_type === "achievement") && (
+              <div className="space-y-1.5">
+                <Label htmlFor="titulo-requisito">
+                  {titulo.unlock_type === "level" ? "Nível que libera" : "Quantas conquistas liberam"}
+                </Label>
+                <Input
+                  id="titulo-requisito"
+                  type="number"
+                  min="1"
+                  value={titulo.unlock_amount}
+                  onChange={(e) => setTitulo({ ...titulo, unlock_amount: e.target.value })}
+                />
+                <p className="text-caption text-muted-foreground">
+                  Sem este número o título não é entregue sozinho — só pelo botão Conceder.
+                </p>
+              </div>
+            )}
             <div className="space-y-1.5">
               <Label htmlFor="titulo-tema">Tema</Label>
               <Select value={titulo.theme_id} onValueChange={(valor) => setTitulo({ ...titulo, theme_id: valor })}>
@@ -631,7 +654,12 @@ export function BadgesETitulosAdmin() {
                     icon: titulo.icon || null,
                     color: titulo.color || null,
                     unlock_type: titulo.unlock_type,
-                    is_limited: titulo.is_limited,
+                    unlock_requirement:
+                      titulo.unlock_amount && Number(titulo.unlock_amount) > 0
+                        ? titulo.unlock_type === "level"
+                          ? { level: Number(titulo.unlock_amount) }
+                          : { count: Number(titulo.unlock_amount) }
+                        : {},
                     max_holders: titulo.is_limited && titulo.max_holders ? Number(titulo.max_holders) : null,
                     theme_id: titulo.theme_id === SEM_TEMA ? null : titulo.theme_id,
                     is_active: editandoTitulo ? editandoTitulo.is_active ?? true : true,
