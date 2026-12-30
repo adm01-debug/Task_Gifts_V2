@@ -42,9 +42,12 @@ REVOKE ALL ON FUNCTION public.descartar_registro_tecnico(text, interval, integer
 GRANT EXECUTE ON FUNCTION public.descartar_registro_tecnico(text, interval, integer) TO service_role;
 
 -- Entra na trilha. O mesmo laco de `aplicar_trilha_exclusao`, sem as listas
--- tecnicas: aqui as duas tabelas recebem os gatilhos de verdade.
+-- tecnicas: aqui as duas tabelas recebem os gatilhos de verdade. A de desafio
+-- guarda segredo e vai na lista de baixo, para a copia sair sem o valor.
 DO $d$
-DECLARE t record;
+DECLARE
+  t record;
+  c_segredos CONSTANT text[] := ARRAY['webauthn_challenges'];
 BEGIN
   FOR t IN
     SELECT c.relname FROM pg_class c
@@ -52,7 +55,8 @@ BEGIN
        AND c.relname IN ('query_telemetry','webauthn_challenges')
        AND NOT EXISTS (SELECT 1 FROM pg_trigger g WHERE g.tgrelid = c.oid AND g.tgname = 'zz_exclusao_logica')
   LOOP
-    EXECUTE format('CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.arquivar_registro_excluido()', t.relname);
+    EXECUTE format('CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.arquivar_registro_excluido(%s)',
+      t.relname, CASE WHEN t.relname = ANY (c_segredos) THEN quote_literal('sem_conteudo') ELSE '' END);
     EXECUTE format('CREATE TRIGGER zz_exclusao_logica_inicio BEFORE DELETE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION public.barrar_exclusao_em_massa()', t.relname);
     EXECUTE format('CREATE TRIGGER zz_exclusao_logica_uma_por_vez BEFORE DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.barrar_exclusao_em_massa(%s)', t.relname, quote_literal('lista_tecnica'));
 -- A saida: apaga o antigo, guardando a linha inteira. Vai por gatilho de
