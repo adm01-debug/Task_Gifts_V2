@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aaa5e610a87e5050993e2c9e9409f5f444a98945",
+  "commit": "b3bcd3440eb69df68a37f1d5a3e5543b8b360488",
   "branch": "main",
-  "data_commit": "2026-12-29T20:29:18-03:00",
+  "data_commit": "2026-12-29T20:41:31-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b3bcd34",
+    "data": "2026-12-29",
+    "assunto": "feat: modelo 'nada se perde' generico para adotar em qualquer sistema (E768) (#1247)"
+   },
    {
     "sha": "aaa5e61",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "c7e5f15",
     "data": "2026-12-29",
     "assunto": "resgate: feat-sentry-privacidade-261225-1010 (#1227)"
-   },
-   {
-    "sha": "e9c49bb",
-    "data": "2026-12-29",
-    "assunto": "fix(design): ponto fala em entrada e saída (E142) (#1226)"
    }
   ],
-  "arquivos_mudados_7d": 906,
+  "arquivos_mudados_7d": 911,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -270,10 +270,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/BehavioralBadgesWidget.tsx",
     "mudancas": 10
    },
@@ -294,8 +290,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 9
    }
   ],
   "autores_30d": [
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2651,
+  "arquivos_total": 2656,
   "arquivos_codigo": 2022,
   "linhas_codigo": 342886,
   "rotas": 96,
@@ -327,7 +327,7 @@
   "testes": 801,
   "workflows": 8,
   "scripts": 72,
-  "docs_md": 97
+  "docs_md": 98
  },
  "por_pasta": {
   "docs/resgate": {

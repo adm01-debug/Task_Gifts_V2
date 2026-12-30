@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aaa5e610a8` · branch `main` · 2026-12-29 23:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b3bcd3440e` · branch `main` · 2026-12-30 00:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -281,8 +281,9 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 228 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 229 arquivo(s)
 
+- `docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/modelo.sql`
 - `docs/resgate/vigia-20261213/migrate-helper/index.ts`
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -432,8 +433,7 @@
 - `supabase/migrations/20260728172534_0b59fa61-90b1-4878-be78-a0c609c9de50.sql`
 - `supabase/migrations/20260728175346_9062e6fd-34a2-4490-82cd-d4877f2beafd.sql`
 - `supabase/migrations/20260728175639_4829adee-3359-462f-b265-1cf27ef5c185.sql`
-- `supabase/migrations/20260728175939_0f953042-aabe-4edb-922a-c597cbb1f05a.sql`
-- … +78 (lista completa em `context.json`)
+- … +79 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aaa5e610a87e5050993e2c9e9409f5f444a98945",
+  "sha": "b3bcd3440eb69df68a37f1d5a3e5543b8b360488",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-29 23:31 UTC",
-  "files_total": 2667,
-  "code_files": 2502,
-  "code_lines": 411185
+  "generated_at": "2026-12-30 00:31 UTC",
+  "files_total": 2672,
+  "code_files": 2506,
+  "code_lines": 412263
  },
  "version": "1.3.2",
- "facts_hash": "bfd6459573b2e956",
+ "facts_hash": "46d0b11e09eb7e4f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -213,7 +213,7 @@
   "languages": {
    ".ts": 1048,
    ".tsx": 944,
-   ".sql": 474,
+   ".sql": 478,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -63713,8 +63713,8 @@
   },
   {
    "module": "docs",
-   "files": 4,
-   "lines": 211,
+   "files": 8,
+   "lines": 1289,
    "tables": [],
    "exports": [],
    "docs": [
@@ -63723,6 +63723,10 @@
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/antes.sql",
+    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/modelo.sql",
+    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/teste.sql",
+    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/volta.sql",
     "docs/pendencias/17-combo-pago-pelo-banco.sql",
     "docs/resgate/vigia-20261213/migrate-helper/index.ts",
     "docs/resgate-bd-docker/bc52c50e0ad5.sql",
@@ -153366,6 +153370,7 @@
    }
   ],
   "service_role_files": [
+   "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/modelo.sql",
    "docs/resgate/vigia-20261213/migrate-helper/index.ts",
    "scripts/ai-context/cenarios.mjs",
    "scripts/ai-context/gerar.unit.mjs",
@@ -169132,6 +169137,29 @@
    "exports": [
     "default preview"
    ]
+  },
+  "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/antes.sql": {
+   "path": "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/antes.sql",
+   "lines": 80
+  },
+  "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/modelo.sql": {
+   "path": "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/modelo.sql",
+   "lines": 461,
+   "role_checks": [
+    "admin"
+   ],
+   "uses_service_role": true
+  },
+  "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/teste.sql": {
+   "path": "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/teste.sql",
+   "lines": 481,
+   "rule_comments": [
+    "INTO v_lin FROM public.registros_excluidos WHERE tabela = 'nada_se_perde_prova_pedido' ORDER BY id DESC LIMIT 1;"
+   ]
+  },
+  "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/volta.sql": {
+   "path": "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/volta.sql",
+   "lines": 56
   },
   "docs/pendencias/17-combo-pago-pelo-banco.sql": {
    "path": "docs/pendencias/17-combo-pago-pelo-banco.sql",
@@ -224263,10 +224291,23 @@
   }
  },
  "git": {
-  "sha": "aaa5e610a87e5050993e2c9e9409f5f444a98945",
+  "sha": "b3bcd3440eb69df68a37f1d5a3e5543b8b360488",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b3bcd34",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat: modelo 'nada se perde' generico para adotar em qualquer sistema (E768) (#1247)",
+    "files": [
+     "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/ADOCAO.md",
+     "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/antes.sql",
+     "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/modelo.sql",
+     "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/teste.sql",
+     "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/volta.sql"
+    ]
+   },
    {
     "sha": "aaa5e61",
     "date": "2026-12-29",
@@ -224584,13 +224625,6 @@
     "author": "adm01-debug",
     "subject": "fix(campanhas): podio com contraste garantido nos tres lugares (#1220)",
     "files": []
-   },
-   {
-    "sha": "9a09d57",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(webhooks): barra Cancelar/Criar para de cobrir o último campo da assinatura (#1222)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -224613,6 +224647,26 @@
    [
     "docs/pendencias/15-backend-sem-ui.md",
     2
+   ],
+   [
+    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/ADOCAO.md",
+    1
+   ],
+   [
+    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/antes.sql",
+    1
+   ],
+   [
+    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/modelo.sql",
+    1
+   ],
+   [
+    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/teste.sql",
+    1
+   ],
+   [
+    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/volta.sql",
+    1
    ],
    [
     "src/components/boss/BossConsolidatedReportCard.tsx",
@@ -224652,26 +224706,6 @@
    ],
    [
     "src/pages/ExecutiveMonthlyReport.tsx",
-    1
-   ],
-   [
-    "src/pages/Nr1Risks.tsx",
-    1
-   ],
-   [
-    "src/pages/SalesCampaignDetail.tsx",
-    1
-   ],
-   [
-    "src/pages/WagerQuestionAdminPage.tsx",
-    1
-   ],
-   [
-    "src/pages/ExecutiveDashboard.tsx",
-    1
-   ],
-   [
-    "src/test/dashboardSemFormulaFicticia.test.ts",
     1
    ]
   ]
