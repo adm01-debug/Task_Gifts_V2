@@ -10,6 +10,7 @@ DROP FUNCTION IF EXISTS public.estornar_ganho_da_tarefa(uuid, text, text);
 DROP FUNCTION IF EXISTS public.listar_pesos_tarefa(text);
 
 DROP FUNCTION IF EXISTS public.bonus_da_entrega(integer, boolean, boolean, integer, boolean, boolean);
+-- A assinatura de 5 volta sem grant; o anon continua sem executa-la.
 
 ALTER TABLE public.pesos_tarefa DISABLE TRIGGER pesos_tarefa_guarda;
 
@@ -36,12 +37,21 @@ ALTER TABLE public.pesos_tarefa ENABLE TRIGGER pesos_tarefa_guarda;
 
 DROP INDEX IF EXISTS public.pesos_tarefa_codigo_uk;
 
+DO $vazio$
+BEGIN
+  IF EXISTS (SELECT 1 FROM public.pesos_tarefa WHERE codigo IS NOT NULL) THEN
+    RAISE EXCEPTION 'a tabela de pesos mudou depois da carga inicial: resolva a mao antes de tirar as colunas';
+  END IF;
+END
+$vazio$;
+
 ALTER TABLE public.pesos_tarefa
   DROP COLUMN IF EXISTS causa_externa,
   DROP COLUMN IF EXISTS dano_tipico,
   DROP COLUMN IF EXISTS cargo,
   DROP COLUMN IF EXISTS codigo;
 
+-- Devolve bonus_da_entrega identica a versao da 20261302120000.
 CREATE OR REPLACE FUNCTION public.bonus_da_entrega(
   p_peso integer,
   p_usou_ate_metade_do_prazo boolean DEFAULT false,
@@ -70,6 +80,7 @@ AS $fn$
   )
   SELECT jsonb_build_object(
     'valor_pontos', valor::integer,
+    -- Nao valem para travas e conferencia: a tela passa p_aceita_antecipacao=false.
     'bonus_antecipacao', antecipacao::integer,
     'bonus_sequencia', sequencia::integer,
     'bonus_critica_salva', critica::integer,
@@ -78,7 +89,7 @@ AS $fn$
   FROM partes;
 $fn$;
 
--- Devolve listar_pesos_tarefa ao retorno sem as colunas novas.
+-- Devolve listar_pesos_tarefa identica a versao da 20261302120000.
 CREATE OR REPLACE FUNCTION public.listar_pesos_tarefa(p_sistema text DEFAULT NULL)
 RETURNS TABLE (
   id uuid,
@@ -103,15 +114,24 @@ STABLE
 SECURITY DEFINER
 SET search_path TO 'public'
 AS $fn$
-  SELECT p.id, p.sistema, p.tipo, p.rotulo, p.nota_data, p.nota_dinheiro, p.nota_cliente,
-         p.nota_cascata, p.nota_irreversivel, p.conta_na_mae, p.ajuste_resposta_rapida,
-         p.pontua_por, p.prazo_minutos, public.peso_do_caso(p),
-         public.peso_do_caso(p) * 10, p.vigente_de
-  FROM public.pesos_tarefa p
-  WHERE p_sistema IS NULL OR p.sistema = p_sistema;
+  SELECT pt.id, pt.sistema, pt.tipo, pt.rotulo,
+         pt.nota_data, pt.nota_dinheiro, pt.nota_cliente, pt.nota_cascata, pt.nota_irreversivel,
+         pt.conta_na_mae, pt.ajuste_resposta_rapida, pt.pontua_por, pt.prazo_minutos,
+         public.peso_do_caso(pt) AS peso,
+         public.peso_do_caso(pt) * 10 AS valor_pontos,
+         pt.vigente_de
+  FROM (
+    SELECT DISTINCT ON (sistema, tipo) *
+    FROM public.pesos_tarefa
+    ORDER BY sistema, tipo, vigente_de DESC
+  ) pt
+  WHERE p_sistema IS NULL OR pt.sistema = p_sistema
+  ORDER BY pt.sistema, public.peso_do_caso(pt) DESC, pt.rotulo;
 $fn$;
-
 REVOKE ALL ON FUNCTION public.listar_pesos_tarefa(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.listar_pesos_tarefa(text) TO authenticated;
+
+REVOKE ALL ON FUNCTION public.bonus_da_entrega(integer, boolean, boolean, integer, boolean) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.bonus_da_entrega(integer, boolean, boolean, integer, boolean) TO authenticated;
 
 COMMIT;
