@@ -53,3 +53,11 @@ verify_jwt = false
 # demais funcoes chamadas por servidor: o gateway exige `Authorization` antes de a
 # funcao rodar.
 verify_jwt = false
+
+[functions.indicadores-360]
+# Porta de numeros do Promo 360 (E338). Auth propria dentro da funcao: a chave de
+# consumidor criada em /admin/chaves-360, conferida pela RPC `indicadores_360_gifts`
+# (so o hash mora no banco). `false` porque o consumidor e outro sistema, sem sessao
+# de usuario no Supabase - com `true` o gateway responderia 401 antes de a chave
+# chegar em quem sabe valida-la.
+verify_jwt = false

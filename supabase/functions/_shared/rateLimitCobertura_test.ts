@@ -15,6 +15,7 @@ const FUNCOES_COM_LIMITE = [
   "churn-prediction",
   "competency-alerts",
   "generate-quiz-questions",
+  "indicadores-360",
   "reward-approval-review",
   "send-campaign-push",
   "trail-recommendations",
