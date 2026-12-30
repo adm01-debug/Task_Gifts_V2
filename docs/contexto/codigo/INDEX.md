@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9774315c021a54ef728d713fa302fa5a87571866` (2026-12-30T09:49:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d3c42e4962af478f26888409b70c7a466afca935` (2026-12-30T15:09:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -316,7 +316,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17171 nós · 44026 arestas · 1246 comunidades · grafo do commit `9774315c`
+- 17171 nós · 44026 arestas · 1246 comunidades · grafo do commit `d3c42e49`
 - comunidades maiores: vitest (368), card.tsx (360), react (306), cn (238), getErrorMessage (214), skeleton.tsx (209), client.ts (194), formatNumber (167), useAuth (157), @testing-library/react (151), Providers.tsx (133), AccessibilityProvider.tsx (128)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -415,6 +415,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `d3c42e4` chore(e338): consulta pronta para conferir a porta depois do apply (#1261)
 - 2026-12-30 `9774315` chore(e183): tira a exportacao de relatorio do sistema (#1256)
 - 2026-12-30 `535a5ea` fix(ci): db-migrate recusa apply fora da main (#1253)
 - 2026-12-30 `0522c85` fix(banco): trilha de exclusao nas duas tabelas tecnicas (E183) (#1250)
@@ -429,7 +430,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `90d0611` docs(estado): fecha a auditoria de resgate com o que foi aplicado em producao (#1241)
 - 2026-12-29 `de39c58` fix(notificacoes): lembrete de ponto aponta para a tabela que existe (#1240)
 - 2026-12-29 `8d16632` fix(notificacoes): liga os cinco modelos que nao tinham emissor (#1239)
-- 2026-12-29 `3b91a5d` feat(missoes): semeia as missoes de departamento que o motor ja sabia medir (#1238)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

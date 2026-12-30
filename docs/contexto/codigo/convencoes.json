@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(e338): consulta pronta para conferir a porta depois do apply (#1261)",
    "chore(e183): tira a exportacao de relatorio do sistema (#1256)",
    "fix(ci): db-migrate recusa apply fora da main (#1253)",
    "fix(banco): trilha de exclusao nas duas tabelas tecnicas (E183) (#1250)",
-   "feat(e456): tela de peso das tarefas ligada ao banco (#1251)",
-   "fix: retirar a exportacao de relatorio (CSV/Excel) das telas restantes (#1249)"
+   "feat(e456): tela de peso das tarefas ligada ao banco (#1251)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
