@@ -21,10 +21,12 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `nome` | `text` | não |  |  |  |
 | 3 | `empresa_id` | `text` | sim |  |  |  |
-| 4 | `chave_hash` | `text` | não |  |  |  |
+| 4 | `chave_hash` | `text` | não |  |  | sha256 do segredo. O valor em claro nunca entra no banco deste sistema. |
 | 5 | `ativo` | `boolean` | não | `true` |  |  |
 | 6 | `expira_em` | `timestamp with time zone` | sim |  |  |  |
 | 7 | `criado_em` | `timestamp with time zone` | não | `now()` |  |  |
+| 8 | `revogada_em` | `timestamp with time zone` | sim |  |  |  |
+| 9 | `ultimo_acesso_em` | `timestamp with time zone` | sim |  |  | Ultima chamada aceita da porta indicadores-360 com esta chave (E338). |
 
 
 ## Constraints

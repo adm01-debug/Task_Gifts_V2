@@ -115,7 +115,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.goal_templates](tables/public/goal_templates.md) | table | sim | 4 | 10 | não |  |
 | [public.goal_updates](tables/public/goal_updates.md) | table | sim | 2 | 8 | não |  |
 | [public.goals](tables/public/goals.md) | table | sim | 7 | 16 | não |  |
-| [public.indicadores_360_chaves](tables/public/indicadores_360_chaves.md) | table | sim | 0 | 7 | não | Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda só o hash sha256. |
+| [public.indicadores_360_chaves](tables/public/indicadores_360_chaves.md) | table | sim | 0 | 9 | não | Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda só o hash sha256. |
 | [public.ip_access_logs](tables/public/ip_access_logs.md) | table | sim | 1 | 8 | não |  |
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 4 | 8 | não |  |
 | [public.key_results](tables/public/key_results.md) | table | sim | 2 | 12 | não |  |

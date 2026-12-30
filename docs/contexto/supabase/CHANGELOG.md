@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 21:11 UTC
+
+- **colunas** adicionado (2): `public.indicadores_360_chaves.revogada_em`, `public.indicadores_360_chaves.ultimo_acesso_em`
+- **colunas** alterado (1): `public.indicadores_360_chaves.chave_hash`
+- **functions** adicionado (4): `public.indicadores_360_definir_chave_ativa(p_id uuid, p_ativo boolean)`, `public.indicadores_360_listar_chaves()`, `public.indicadores_360_registrar_uso(p_chave text)`, `public.indicadores_360_revogar_chave(p_id uuid)`
+- **functions** alterado (7): `public.aplicar_trilha_exclusao()`, `public.get_department_metrics()`, `public.get_executive_metrics()`, `public.get_monthly_trends()`, `public.has_role(_user_id uuid, _role app_role)`, `public.indicadores_360_cadastrar_chave(p_nome text, p_chave text, p_empresa_id text, p_expira_em timestamp with time zone)`, `public.indicadores_360_gifts(p_chave text)`
+- **migrations** adicionado (3): `20261230124500_e513_horas_de_treino_reais`, `20261230132000_e513_relatorio_sem_formula`, `20261230140000_gestao_chaves_indicadores_360`
+- **triggers** alterado (1): `public.indicadores_360_chaves.zz_exclusao_logica`
+
 ## 2026-12-30 19:30 UTC
 
 - **edge functions** adicionado (1): `indicadores-360`

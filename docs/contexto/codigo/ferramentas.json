@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (1987)",
-   "SQL (490)",
-   "Markdown (98)",
+   "SQL (492)",
+   "Markdown (99)",
    "JavaScript (28)",
    "JSON (19)",
    "YAML (11)",
@@ -557,6 +557,10 @@
   },
   {
    "pasta": "docs/contratos",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/garimpo",
    "arquivos_md": 1
   },
   {

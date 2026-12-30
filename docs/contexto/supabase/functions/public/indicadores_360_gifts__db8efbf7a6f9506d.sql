@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.indicadores_360_gifts(p_chave text)
  RETURNS jsonb
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ SECURITY DEFINER
  SET search_path TO 'pg_catalog', 'public'
 AS $function$
 DECLARE
@@ -29,6 +29,11 @@ BEGIN
   IF v_nome IS NULL THEN
     RAISE EXCEPTION 'chave invalida para indicadores-360' USING ERRCODE = '42501';
   END IF;
+
+  -- ---- 1b. a chave e' valida: marca o uso (E338) ----
+  -- A tela de chaves mostra "ultimo acesso"; sem esta linha o administrador
+  -- nao teria como provar que o Promo 360 le. A marca nao bloqueia a leitura.
+  PERFORM public.indicadores_360_registrar_uso(p_chave);
 
   -- ---- 2. P10.F5.I01 tarefas concluídas no mês, por pessoa ----
   -- Só conta tarefa que a pessoa concluiu (quest_assignments.completed_at).

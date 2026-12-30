@@ -16,6 +16,7 @@ DECLARE
   month_total integer;
   month_enrollments integer;
   month_completed integer;
+  month_active integer;
 BEGIN
   PERFORM public._require_admin();
   FOR i IN 0..5 LOOP
@@ -31,6 +32,13 @@ BEGIN
       INTO month_completed, month_enrollments
       FROM trail_enrollments
       WHERE DATE(started_at) <= month_end;
+    -- Adesao: quem aparece em algum registro de ponto do mes / pessoas
+    -- cadastradas ate o fim do mes. Sem pessoa, zero.
+    SELECT COUNT(DISTINCT ar.user_id) INTO month_active
+      FROM attendance_records ar
+      JOIN profiles p ON p.id = ar.user_id
+      WHERE DATE(ar.check_in) >= month_start AND DATE(ar.check_in) <= month_end
+      AND DATE(p.created_at) <= month_end;
     month_data := jsonb_build_object(
       'month', TO_CHAR(month_start, 'Mon'),
       'monthFull', TO_CHAR(month_start, 'YYYY-MM'),
@@ -38,7 +46,7 @@ BEGIN
       'totalXp', month_xp,
       'punctualityRate', CASE WHEN month_total > 0 THEN ROUND((month_punctual::numeric / month_total) * 100, 1) ELSE 0 END,
       'trainingRate', CASE WHEN month_enrollments > 0 THEN ROUND((month_completed::numeric / month_enrollments) * 100, 1) ELSE 0 END,
-      'adoption', CASE WHEN month_users > 0 THEN LEAST(100, ROUND((month_users::numeric / GREATEST(month_users, 1)) * 100 + (i * 5), 1)) ELSE 0 END
+      'adoption', CASE WHEN month_users > 0 THEN ROUND((month_active::numeric / month_users) * 100, 1) ELSE 0 END
     );
     result := result || month_data;
   END LOOP;

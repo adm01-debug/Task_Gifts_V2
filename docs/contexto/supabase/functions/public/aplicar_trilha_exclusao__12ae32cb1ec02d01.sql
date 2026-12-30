@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.aplicar_trilha_exclusao()
 AS $function$
 DECLARE
   c_tecnicas CONSTANT text[] := ARRAY['webhook_idempotency','registros_excluidos'];
-  c_segredos CONSTANT text[] := ARRAY['webauthn_challenges','webauthn_credentials','password_reset_requests','two_factor_sessions',
+  c_segredos CONSTANT text[] := ARRAY['indicadores_360_chaves','webauthn_challenges','webauthn_credentials','password_reset_requests','two_factor_sessions',
     'user_two_factor','push_subscriptions','external_api_keys','webhook_subscriptions'];
   c_listas CONSTANT text[] := ARRAY['memory_pairs','quest_steps','quiz_options','ai_coach_messages'];
   t record; v_n integer := 0;

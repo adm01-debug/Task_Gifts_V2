@@ -17509,7 +17509,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "sha256 do segredo. O valor em claro nunca entra no banco deste sistema.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -17556,6 +17556,32 @@
         "name": "criado_em",
         "nullable": false,
         "position": 7,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revogada_em",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Ultima chamada aceita da porta indicadores-360 com esta chave (E338).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_acesso_em",
+        "nullable": true,
+        "position": 9,
         "schema": "public",
         "table": "indicadores_360_chaves",
         "type": "timestamp with time zone"
@@ -57886,7 +57912,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "9825bcde539195ca",
+        "definition_sha": "8c28b1e36bbd62d6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -63884,7 +63910,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9a6de88d731c1e6e",
+        "definition_sha": "e6e68d3ff33501ec",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -64638,7 +64664,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2bf90d8725df9c0f",
+        "definition_sha": "5adc8ecb4faff76b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -64864,7 +64890,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "27d31b1c0141bf7e",
+        "definition_sha": "20a50be41628a95c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -66653,6 +66679,9 @@
             "public.grant_card_pack",
             "public.guard_engagement_answer_assignment",
             "public.indicadores_360_cadastrar_chave",
+            "public.indicadores_360_definir_chave_ativa",
+            "public.indicadores_360_listar_chaves",
+            "public.indicadores_360_revogar_chave",
             "public.list_stuck_board_players",
             "public.list_tournaments",
             "public.list_wager_questions",
@@ -66916,11 +66945,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/porta-indicadores-360.sql",
+              "hits": 1
+            },
+            {
               "file": "src/services/chavesIndicadores360Service.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -66947,11 +66980,11 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_chave text",
+        "args": "p_id uuid, p_ativo boolean",
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/indicadores-360/index.ts",
+              "file": "src/services/chavesIndicadores360Service.ts",
               "hits": 1
             }
           ],
@@ -66966,7 +66999,46 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "9f7a4e5b63096899",
+        "definition_sha": "c126b1ade63ab305",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "indicadores_360_definir_chave_ativa",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_chave text",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/porta-indicadores-360.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/functions/indicadores-360/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "4698b74a07ed750c",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -66979,7 +67051,114 @@
         "schema": "public",
         "security_definer": true,
         "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/chavesIndicadores360Service.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "1b87b1bce5a5d5c0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "indicadores_360_listar_chaves",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, nome text, empresa_id text, ativo boolean, expira_em timestamp with time zone, criado_em timestamp with time zone, ultimo_acesso_em timestamp with time zone, revogada_em timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_chave text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.indicadores_360_gifts"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "c02b54582b36e1b6",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "indicadores_360_registrar_uso",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/chavesIndicadores360Service.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "660ba77e02e95946",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "indicadores_360_revogar_chave",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_user_id uuid, p_metric_key text, p_amount numeric, p_dedupe_key text",
@@ -95110,6 +95289,21 @@
         "version": "20261230090000"
       },
       {
+        "name": "e513_horas_de_treino_reais",
+        "statements": null,
+        "version": "20261230124500"
+      },
+      {
+        "name": "e513_relatorio_sem_formula",
+        "statements": null,
+        "version": "20261230132000"
+      },
+      {
+        "name": "gestao_chaves_indicadores_360",
+        "statements": null,
+        "version": "20261230140000"
+      },
+      {
         "name": "vigia_dos_jobs_do_cron",
         "statements": null,
         "version": "20261231100000"
@@ -112038,7 +112232,7 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON indicadores_360_chaves FOR EACH ROW EXECUTE FUNCTION arquivar_registro_excluido()",
+        "definition": "CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON indicadores_360_chaves FOR EACH ROW EXECUTE FUNCTION arquivar_registro_excluido('sem_conteudo')",
         "events": "DELETE",
         "function": "public.arquivar_registro_excluido",
         "level": "ROW",

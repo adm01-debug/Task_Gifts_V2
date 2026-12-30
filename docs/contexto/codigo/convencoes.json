@@ -29,7 +29,7 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-tests (53)",
+   "scripts/db-tests (55)",
    "scripts/ci (7)",
    "scripts/db-audit (4)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(e338): prova da porta 360 vira teste de banco descartavel, sem criar admin em producao (#1265)",
+   "chore(garimpo): inventario das 6 fontes de trabalho descartado (#1264)",
    "fix(e513): relatorio executivo sem formula inventada (#1259)",
    "fix(e513): horas de treino vem da duracao real do modulo, nao de constante (#1258)",
-   "feat(e338): tela para administrar a chave da porta de números do Promo 360 (#1257)",
-   "chore(e338): consulta pronta para conferir a porta depois do apply (#1261)",
-   "chore(e183): tira a exportacao de relatorio do sistema (#1256)"
+   "feat(e338): tela para administrar a chave da porta de números do Promo 360 (#1257)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

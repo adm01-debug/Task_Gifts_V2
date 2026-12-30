@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "98407db7c9c6cd4e507f4e05ff12460f79813c43",
+  "commit": "47a22d3c809c67ecf3e84bd57f3ead47dd400cc3",
   "branch": "main",
-  "data_commit": "2026-12-30T16:25:51-03:00",
+  "data_commit": "2026-12-30T18:08:51-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "47a22d3",
+    "data": "2026-12-30",
+    "assunto": "test(e338): prova da porta 360 vira teste de banco descartavel, sem criar admin em producao (#1265)"
+   },
+   {
+    "sha": "11ec562",
+    "data": "2026-12-30",
+    "assunto": "chore(garimpo): inventario das 6 fontes de trabalho descartado (#1264)"
+   },
    {
     "sha": "98407db",
     "data": "2026-12-30",
@@ -121,19 +131,9 @@
     "sha": "2952ed2",
     "data": "2026-12-29",
     "assunto": "docs(pendencias): registra o veredito das treze tabelas sem tela (#1237)"
-   },
-   {
-    "sha": "cd78264",
-    "data": "2026-12-29",
-    "assunto": "fix(gamificacao): alinha o tipo dos titulos com a tabela real (#1211)"
-   },
-   {
-    "sha": "ed40f4d",
-    "data": "2026-12-29",
-    "assunto": "fix(metas): tela de metas em portugues simples (#1235)"
    }
   ],
-  "arquivos_mudados_7d": 940,
+  "arquivos_mudados_7d": 942,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -294,7 +294,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "src/components/NotificationCenter.tsx",
     "mudancas": 9
    }
   ],
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2665,
+  "arquivos_total": 2668,
   "arquivos_codigo": 2019,
   "linhas_codigo": 341021,
   "rotas": 98,
@@ -326,8 +326,8 @@
   "cron_jobs": 48,
   "testes": 796,
   "workflows": 8,
-  "scripts": 76,
-  "docs_md": 98
+  "scripts": 78,
+  "docs_md": 99
  },
  "por_pasta": {
   "docs/resgate": {
@@ -738,6 +738,7 @@
    "scripts/db-tests/esquema-metricas-executivas.sql",
    "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",
+   "scripts/db-tests/esquema-porta-360.sql",
    "scripts/db-tests/esquema-relatorio-executivo.sql",
    "scripts/db-tests/kudos-so-pela-rpc.sql",
    "scripts/db-tests/liga-xp-no-servidor.sql",
@@ -745,6 +746,7 @@
    "scripts/db-tests/metricas-executivas.sql",
    "scripts/db-tests/missao-e-kudos-sem-forja.sql",
    "scripts/db-tests/ponto-no-servidor.sql",
+   "scripts/db-tests/porta-indicadores-360.sql",
    "scripts/db-tests/relatorio-executivo.sql",
    "scripts/db-tests/resgate-com-teto.sql"
   ],

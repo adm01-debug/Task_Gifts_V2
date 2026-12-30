@@ -330,6 +330,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229160000 | [corrige_tipo_dos_avisos_de_pesquisa](migrations/20261229160000_corrige_tipo_dos_avisos_de_pesquisa.sql) | 0 |
 | 20261230000000 | [economia_valor_no_servidor](migrations/20261230000000_economia_valor_no_servidor.sql) | 0 |
 | 20261230090000 | [backfill_janela_de_silencio_dos_avisos](migrations/20261230090000_backfill_janela_de_silencio_dos_avisos.sql) | 0 |
+| 20261230124500 | [e513_horas_de_treino_reais](migrations/20261230124500_e513_horas_de_treino_reais.sql) | 0 |
+| 20261230132000 | [e513_relatorio_sem_formula](migrations/20261230132000_e513_relatorio_sem_formula.sql) | 0 |
+| 20261230140000 | [gestao_chaves_indicadores_360](migrations/20261230140000_gestao_chaves_indicadores_360.sql) | 0 |
 | 20261231100000 | [vigia_dos_jobs_do_cron](migrations/20261231100000_vigia_dos_jobs_do_cron.sql) | 0 |
 | 20261232000000 | [compra_da_loja_atomica](migrations/20261232000000_compra_da_loja_atomica.sql) | 4 |
 | 20261232010000 | [missao_e_kudos_no_servidor](migrations/20261232010000_missao_e_kudos_no_servidor.sql) | 0 |

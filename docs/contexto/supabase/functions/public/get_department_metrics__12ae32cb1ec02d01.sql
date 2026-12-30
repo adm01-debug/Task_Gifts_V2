@@ -5,10 +5,14 @@ CREATE OR REPLACE FUNCTION public.get_department_metrics()
  SET search_path TO 'public'
 AS $function$
 DECLARE
-  result jsonb := '[]'::jsonb;
+  v_total_pessoas integer;
+  v_result jsonb := '[]'::jsonb;
 BEGIN
   PERFORM public._require_admin();
-  SELECT COALESCE(jsonb_agg(dept_data), '[]'::jsonb) INTO result
+  -- Base do percentual: as pessoas do proprio quadro de departamentos. Usar
+  -- todas as profiles faria o departamento medir contra gente de fora dele.
+  SELECT COUNT(DISTINCT tm.user_id) INTO v_total_pessoas FROM team_members tm;
+  SELECT COALESCE(jsonb_agg(dept_data), '[]'::jsonb) INTO v_result
   FROM (
     SELECT jsonb_build_object(
       'id', d.id,
@@ -18,36 +22,35 @@ BEGIN
       'totalXp', COALESCE((
         SELECT SUM(p.xp) FROM team_members tm JOIN profiles p ON p.id = tm.user_id WHERE tm.department_id = d.id
       ), 0),
-      'avgLevel', COALESCE((
-        SELECT ROUND(AVG(p.level), 1) FROM team_members tm JOIN profiles p ON p.id = tm.user_id WHERE tm.department_id = d.id
-      ), 0),
-      'punctualityRate', COALESCE((
-        SELECT ROUND(
+      'avgLevel', (
+        SELECT COALESCE(ROUND(AVG(p.level), 1), 0) FROM profiles p
+        WHERE p.id IN (SELECT tm.user_id FROM team_members tm WHERE tm.department_id = d.id)
+      ),
+      'punctualityRate', (
+        SELECT COALESCE(ROUND(
           (COUNT(*) FILTER (WHERE ar.is_punctual = true)::numeric / NULLIF(COUNT(*), 0)) * 100, 1
-        )
-        FROM team_members tm
-        JOIN attendance_records ar ON ar.user_id = tm.user_id
-        WHERE tm.department_id = d.id
+        ), 0)
+        FROM attendance_records ar
+        WHERE ar.user_id IN (SELECT tm.user_id FROM team_members tm WHERE tm.department_id = d.id)
         AND ar.check_in >= DATE_TRUNC('month', CURRENT_DATE)
-      ), 0),
+      ),
       'questsCompleted', COALESCE((
-        SELECT SUM(p.quests_completed) FROM team_members tm JOIN profiles p ON p.id = tm.user_id WHERE tm.department_id = d.id
+        SELECT SUM(p.quests_completed) FROM profiles p
+        WHERE p.id IN (SELECT tm.user_id FROM team_members tm WHERE tm.department_id = d.id)
       ), 0),
-      'score', COALESCE((
-        SELECT ROUND(
-          (AVG(p.level) * 10 +
-           (COUNT(*) FILTER (WHERE ar.is_punctual = true)::numeric / NULLIF(COUNT(ar.*), 0)) * 50 +
-           AVG(p.quests_completed) * 2), 0
-        )
-        FROM team_members tm
-        LEFT JOIN profiles p ON p.id = tm.user_id
-        LEFT JOIN attendance_records ar ON ar.user_id = tm.user_id
-        WHERE tm.department_id = d.id
-      ), 0)
+      -- Score de 0 a 100: adesao da semana entre as pessoas do departamento.
+      'score', (
+        SELECT COALESCE(ROUND(
+          (COUNT(DISTINCT ar.user_id)::numeric / NULLIF(v_total_pessoas, 0)) * 100, 0
+        ), 0)
+        FROM attendance_records ar
+        WHERE ar.user_id IN (SELECT tm.user_id FROM team_members tm WHERE tm.department_id = d.id)
+        AND ar.check_in >= DATE_TRUNC('week', CURRENT_DATE)
+      )
     ) as dept_data
     FROM departments d
     ORDER BY d.name
   ) AS departments;
-  RETURN result;
+  RETURN v_result;
 END;
 $function$

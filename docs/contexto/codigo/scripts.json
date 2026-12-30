@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 76,
+ "total": 78,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -435,6 +435,15 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/db-tests/esquema-porta-360.sql",
+   "descricao": null,
+   "linhas": 57,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/esquema-privilegios.sql",
    "descricao": null,
    "linhas": 60,
@@ -595,6 +604,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/porta-indicadores-360.sql",
+   "descricao": null,
+   "linhas": 110,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/db-tests/privilegios-minimos.sql",

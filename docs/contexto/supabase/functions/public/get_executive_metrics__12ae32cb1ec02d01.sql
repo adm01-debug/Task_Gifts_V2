@@ -10,6 +10,7 @@ DECLARE
   level_5_plus integer; total_xp_earned integer; total_quests_completed integer;
   total_kudos integer; punctual_checkins integer; total_checkins integer;
   completed_trails integer; total_enrollments integer; avg_training_hours numeric;
+  minutos_capacitacao integer; pessoas_em_capacitacao integer;
 BEGIN
   PERFORM public._require_admin();
   SELECT COUNT(*) INTO total_users FROM profiles;
@@ -21,7 +22,17 @@ BEGIN
   SELECT COUNT(*) INTO total_kudos FROM kudos;
   SELECT COUNT(*) FILTER (WHERE is_punctual = true), COUNT(*) INTO punctual_checkins, total_checkins FROM attendance_records WHERE check_in >= DATE_TRUNC('month', CURRENT_DATE);
   SELECT COUNT(*) FILTER (WHERE completed_at IS NOT NULL), COUNT(*) INTO completed_trails, total_enrollments FROM trail_enrollments;
-  SELECT COALESCE((SELECT COUNT(*) FROM module_progress WHERE completed_at IS NOT NULL) * 0.25, 0) INTO avg_training_hours;
+  SELECT
+    COALESCE(SUM(COALESCE(tm.duration_minutes, 0)), 0),
+    COUNT(DISTINCT mp.user_id)
+  INTO minutos_capacitacao, pessoas_em_capacitacao
+  FROM module_progress mp
+  JOIN trail_modules tm ON tm.id = mp.module_id
+  WHERE mp.completed_at IS NOT NULL;
+  avg_training_hours := CASE
+    WHEN pessoas_em_capacitacao > 0 THEN ROUND((minutos_capacitacao::numeric / 60) / pessoas_em_capacitacao, 1)
+    ELSE 0
+  END;
   result := jsonb_build_object(
     'totalUsers', total_users, 'activeUsersToday', active_users_today, 'activeUsersWeek', active_users_week,
     'level5Plus', level_5_plus, 'totalXpEarned', total_xp_earned, 'totalQuestsCompleted', total_quests_completed,
