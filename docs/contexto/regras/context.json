@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b3bcd3440eb69df68a37f1d5a3e5543b8b360488",
+  "sha": "11873dea235e0c0ff0411e0b53705240c850a015",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-30 00:31 UTC",
-  "files_total": 2672,
-  "code_files": 2506,
-  "code_lines": 412263
+  "generated_at": "2026-12-30 01:41 UTC",
+  "files_total": 2667,
+  "code_files": 2501,
+  "code_lines": 410039
  },
  "version": "1.3.2",
- "facts_hash": "46d0b11e09eb7e4f",
+ "facts_hash": "78481de70a6b6961",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1048,
+   ".ts": 1043,
    ".tsx": 944,
    ".sql": 478,
    ".mjs": 28,
@@ -56577,7 +56577,7 @@
      "get_monthly_trends",
      "registrar_meu_acesso"
     ],
-    "deps_count": 113
+    "deps_count": 111
    },
    {
     "path": "",
@@ -56655,7 +56655,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 109
+    "deps_count": 107
    },
    {
     "path": "",
@@ -56689,7 +56689,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 27
    },
    {
     "path": "",
@@ -57182,7 +57182,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 101
+    "deps_count": 99
    },
    {
     "path": "",
@@ -57191,7 +57191,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 22
    },
    {
     "path": "",
@@ -57624,7 +57624,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 181
+    "deps_count": 179
    },
    {
     "path": "",
@@ -57886,7 +57886,7 @@
      "get_nr1_summary",
      "registrar_meu_acesso"
     ],
-    "deps_count": 106
+    "deps_count": 105
    },
    {
     "path": "",
@@ -58355,7 +58355,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 24
    },
    {
     "path": "",
@@ -58448,7 +58448,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 25
    },
    {
     "path": "",
@@ -58465,7 +58465,7 @@
      "get_alert_heatmap_30d",
      "registrar_meu_acesso"
     ],
-    "deps_count": 41
+    "deps_count": 40
    },
    {
     "path": "",
@@ -58746,7 +58746,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "",
@@ -58888,7 +58888,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "/eventos/:eventId",
@@ -63553,6 +63553,10 @@
     "file": "src/hooks/useWidgetsDoDashboard.ts"
    },
    {
+    "name": "useBaixarModelo",
+    "file": "src/lib/modeloImportacao.ts"
+   },
+   {
     "name": "useRegisterSW",
     "file": "src/test/stubs/pwaRegister.ts"
    }
@@ -63952,7 +63956,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 91045,
+   "lines": 90950,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -64407,8 +64411,8 @@
   },
   {
    "module": "src/lib",
-   "files": 155,
-   "lines": 26337,
+   "files": 154,
+   "lines": 25426,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -64426,7 +64430,7 @@
     "bingoEngine.ts: BINGO_SIZE, BINGO_CELLS, BINGO_FREE_POSITION, BINGO_TOTAL_LINES, BingoCell, BingoRewardRules",
     "boardChallenge.ts: BOARD_CHALLENGE_MAX_ATTEMPTS, BoardChallengeInput, BoardChallengeOutcome, challengeRewardFactor, resolveChallenge, buildChallengeDedupeKey",
     "boardStats.ts: BoardChallengeStatRow, ChallengeDifficulty, ChallengeFlag, AnalyzedChallenge, BoardChallengeReport, MIN_SAMPLE_FOR_CALIBRATION",
-    "boardStatsExport.ts: BOARD_CHALLENGE_CSV_HEADERS, BoardChallengeCsvOptions, buildBoardChallengeCsv, boardChallengeFileName",
+    "boardStatsExport.ts: boardChallengeFileName",
     "boardStatsPdf.ts: BoardChallengePdfModel, BoardChallengePdfOptions, buildBoardChallengePdfModel, exportBoardChallengePdf",
     "boardTrail.ts: BOARD_MIN_TILES, BOARD_MAX_TILES, BOARD_DICE_FACES, BOARD_MAX_COINS_PER_MOVE, BOARD_MAX_XP_PER_MOVE, BoardTileType",
     "boardTrailAuthoring.ts: BOARD_TITLE_MAX, BOARD_DESCRIPTION_MAX, BOARD_LABEL_MAX, BOARD_MIN_MOVES_PER_DAY, BOARD_MAX_MOVES_PER_DAY, BOARD_TILE_TYPES",
@@ -64479,8 +64483,7 @@
    ],
    "imports_modules": [
     "src/integrations",
-    "src/services",
-    "src/utils"
+    "src/services"
    ],
    "file_list": [
     "src/lib/anuncioDeRota.ts",
@@ -64525,7 +64528,6 @@
     "src/lib/coletaDeEventos.ts",
     "src/lib/conexaoOnline.ts",
     "src/lib/copy.ts",
-    "src/lib/csvExport.ts",
     "src/lib/dailyWager.ts",
     "src/lib/deepLink.ts",
     "src/lib/departmentWar.ts",
@@ -64540,7 +64542,6 @@
     "src/lib/envDeExecucao.ts",
     "src/lib/erroDeMutation.ts",
     "src/lib/errorMessages.ts",
-    "src/lib/exportReports.ts",
     "src/lib/format.ts",
     "src/lib/gestosDoApp.ts",
     "src/lib/goalBetCountdown.ts",
@@ -64562,13 +64563,15 @@
     "src/lib/levels.ts",
     "src/lib/ligaBarra.ts",
     "src/lib/ligaPerks.ts",
-    "src/lib/lightningQuizScoring.ts"
+    "src/lib/lightningQuizScoring.ts",
+    "src/lib/logoutCleanup.ts",
+    "src/lib/luckyWheelAudit.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 94,
-   "lines": 29764,
+   "lines": 29307,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -65144,8 +65147,8 @@
   },
   {
    "module": "src/test",
-   "files": 770,
-   "lines": 87285,
+   "files": 766,
+   "lines": 86524,
    "tables": [
     "enps_responses",
     "kudos",
@@ -72693,11 +72696,6 @@
     "values": "ouro | prata | bronze"
    },
    {
-    "file": "src/lib/boardStatsExport.ts",
-    "name": "BOARD_CHALLENGE_CSV_HEADERS",
-    "values": "\"casa\", \"pergunta\", \"tentativas\", \"acertos\", \"acerto_pct\", \"jogadores\", \"travados\", \"dificuldade\", \"alertas\","
-   },
-   {
     "file": "src/lib/boardTrail.ts",
     "name": "BoardTileType",
     "values": "start | bonus | penalty | challenge | neutral | checkpoint | finish"
@@ -74895,10 +74893,6 @@
     "msg": "Verificação expirada. Entre novamente."
    },
    {
-    "file": "src/pages/BIDashboard.tsx",
-    "msg": "Nenhum indicador carregado para exportar."
-   },
-   {
     "file": "src/pages/BingoPage.tsx",
     "msg": "Falha ao sincronizar a cartela."
    },
@@ -74953,10 +74947,6 @@
    {
     "file": "src/pages/DepartmentWarPage.tsx",
     "msg": "Falha ao sincronizar o efetivo."
-   },
-   {
-    "file": "src/pages/EngagementReports.tsx",
-    "msg": "Nenhum dado disponível para exportar."
    },
    {
     "file": "src/pages/ExecutiveMonthlyReport.tsx",
@@ -75037,10 +75027,6 @@
    {
     "file": "src/pages/LuckyWheelPage.tsx",
     "msg": "Não foi possível girar a roleta. Tente novamente."
-   },
-   {
-    "file": "src/pages/ManagerDashboard.tsx",
-    "msg": "Nenhum membro disponível para exportar."
    },
    {
     "file": "src/pages/MemoryDeckAdminPage.tsx",
@@ -75241,10 +75227,6 @@
    {
     "file": "src/pages/WebhookSubscriptionDetail.tsx",
     "msg": "Falha ao reenviar: ${getErrorMessage(e)}"
-   },
-   {
-    "file": "src/pages/WebhookSubscriptionDetail.tsx",
-    "msg": "Nada para exportar com os filtros atuais"
    },
    {
     "file": "src/pages/WebhookSubscriptionNew.tsx",
@@ -77109,10 +77091,6 @@
    {
     "file": "src/lib/luckyWheelOdds.ts",
     "text": "* Número máximo de setores legíveis na roleta. */"
-   },
-   {
-    "file": "src/lib/luckyWheelPayout.ts",
-    "text": "negativo como -2.5 não pode ser prefixado, senão vira texto na planilha."
    },
    {
     "file": "src/lib/luckyWheelPayoutAlerts.ts",
@@ -91143,11 +91121,6 @@
     "value": "30"
    },
    {
-    "file": "src/lib/exportReports.ts",
-    "name": "BOM",
-    "value": "\"\\uFEFF\""
-   },
-   {
     "file": "src/lib/format.ts",
     "name": "LOCALE",
     "value": "\"pt-BR\""
@@ -91836,11 +91809,6 @@
     "file": "src/lib/dashboard/adaptadoresDosWidgets.ts",
     "name": "BONUS_DO_SETIMO_DIA",
     "value": "7"
-   },
-   {
-    "file": "src/pages/AdminTelemetria.tsx",
-    "name": "BOM",
-    "value": "\"\\uFEFF\""
    },
    {
     "file": "src/pages/AuditLogs.tsx",
@@ -95875,42 +95843,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/lib/exportReports.ts",
-    "field": "type",
-    "value": "table",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/exportReports.ts",
-    "field": "type",
-    "value": "summary",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/exportReports.ts",
-    "field": "type",
-    "value": "table",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/exportReports.ts",
-    "field": "type",
-    "value": "summary",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/exportReports.ts",
-    "field": "type",
-    "value": "table",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/exportReports.ts",
-    "field": "type",
-    "value": "table",
-    "kind": "escreve"
-   },
-   {
     "file": "src/lib/goalBetCountdown.ts",
     "field": "status",
     "value": "open",
@@ -96565,30 +96497,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/pages/BIDashboard.tsx",
-    "field": "type",
-    "value": "summary",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/BIDashboard.tsx",
-    "field": "type",
-    "value": "table",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/BIDashboard.tsx",
-    "field": "type",
-    "value": "table",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/BIDashboard.tsx",
-    "field": "type",
-    "value": "table",
-    "kind": "escreve"
-   },
-   {
     "file": "src/pages/BoardTrailAdminPage.tsx",
     "field": "status",
     "value": "draft",
@@ -96817,36 +96725,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/pages/EngagementReports.tsx",
-    "field": "type",
-    "value": "summary",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/EngagementReports.tsx",
-    "field": "type",
-    "value": "table",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/EngagementReports.tsx",
-    "field": "type",
-    "value": "table",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/EngagementReports.tsx",
-    "field": "type",
-    "value": "table",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/EngagementReports.tsx",
-    "field": "type",
-    "value": "table",
-    "kind": "escreve"
-   },
-   {
     "file": "src/pages/ErrorBudget.tsx",
     "field": "status",
     "value": "critical",
@@ -96971,18 +96849,6 @@
     "field": "phase",
     "value": "result",
     "kind": "compara"
-   },
-   {
-    "file": "src/pages/ManagerDashboard.tsx",
-    "field": "type",
-    "value": "summary",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/ManagerDashboard.tsx",
-    "field": "type",
-    "value": "table",
-    "kind": "escreve"
    },
    {
     "file": "src/pages/Mentoria.tsx",
@@ -100705,12 +100571,6 @@
     "name": "round1",
     "params": "value: number",
     "body": "// Arredondamento simétrico: evita viés em valores negativos. return Math.sign(value) * Math.round(Math.abs(value) * 10) / 10;"
-   },
-   {
-    "file": "src/lib/exportReports.ts",
-    "name": "generatePDFHTML",
-    "params": "report: ReportData",
-    "body": "const sectionsHTML = report.sections.map((section) => { let tableHTML = \"\"; if (section.columns && section.data.length > 0) { const headerRow = section.columns .map((col) => `<th>${escapeHTML(col.label)}</th>`) .join(\"\"); const dataRows = section.data .map((row) => { const cells = section.columns! .map((col) => { const value = row[col.key]; return `<td>${escapeHTML(formatValue(value, col.format))}</td>`; }) .join(\"\"); return `<tr>${cells}</tr>`; }) .join(\"\"); tableHTML = ` <table> <thead><tr>${h …"
    },
    {
     "file": "src/lib/goalBetExposure.ts",
@@ -106239,34 +106099,6 @@
     "name": "calcula progresso sem estourar limites"
    },
    {
-    "file": "src/test/boardStatsExport.simulation.test.ts",
-    "name": "boardStatsExport — invariantes"
-   },
-   {
-    "file": "src/test/boardStatsExport.simulation.test.ts",
-    "name": "mantém cabeçalho estável e uma linha por desafio"
-   },
-   {
-    "file": "src/test/boardStatsExport.simulation.test.ts",
-    "name": "neutraliza CSV injection e escapa aspas/vírgulas/quebras"
-   },
-   {
-    "file": "src/test/boardStatsExport.simulation.test.ts",
-    "name": "não quebra com payload vazio, nulo ou corrompido"
-   },
-   {
-    "file": "src/test/boardStatsExport.simulation.test.ts",
-    "name": "nome do arquivo é slug seguro e determinístico"
-   },
-   {
-    "file": "src/test/boardStatsExport.simulation.test.ts",
-    "name": "boardStatsExport — simulação em massa"
-   },
-   {
-    "file": "src/test/boardStatsExport.simulation.test.ts",
-    "name": "500 relatórios aleatórios permanecem consistentes com o motor"
-   },
-   {
     "file": "src/test/boardStatsPdf.simulation.test.ts",
     "name": "boardStatsPdf — invariantes"
    },
@@ -107369,10 +107201,6 @@
    {
     "file": "src/test/botoesAcaoReal.test.tsx",
     "name": "Analyze All Divisions abre a analise com a divisao e o placar"
-   },
-   {
-    "file": "src/test/botoesAcaoReal.test.tsx",
-    "name": "Exportar do BI gera o relatorio em CSV"
    },
    {
     "file": "src/test/botoesDeIconeNomeados.test.tsx",
@@ -113423,38 +113251,6 @@
     "name": "sem usuario nao conta exposicao e fica no controle"
    },
    {
-    "file": "src/test/exportReports.test.ts",
-    "name": "exportReports"
-   },
-   {
-    "file": "src/test/exportReports.test.ts",
-    "name": "gera CSV com cabeçalho, título das seções e colunas declaradas"
-   },
-   {
-    "file": "src/test/exportReports.test.ts",
-    "name": "formata percentual e marca valores ausentes com -"
-   },
-   {
-    "file": "src/test/exportReports.test.ts",
-    "name": "infere colunas da primeira linha quando não declaradas"
-   },
-   {
-    "file": "src/test/exportReports.test.ts",
-    "name": "não quebra quando o relatório não tem seções"
-   },
-   {
-    "file": "src/test/exportReports.test.ts",
-    "name": "createTeamPerformanceReport monta resumo e performance individual"
-   },
-   {
-    "file": "src/test/exportReports.test.ts",
-    "name": "createEngagementReport monta as três seções esperadas"
-   },
-   {
-    "file": "src/test/exportReports.test.ts",
-    "name": "escapa HTML vindo dos dados no PDF (nome de usuário malicioso não executa)"
-   },
-   {
     "file": "src/test/external-db-bridge.test.ts",
     "name": "formatDuration"
    },
@@ -113489,26 +113285,6 @@
    {
     "file": "src/test/external-db-bridge.test.ts",
     "name": "custom sem data cai no padrao de 24h"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "exportTelemetryCSV"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "gera CSV com BOM, cabecalho em portugues e separador ponto e virgula"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "usa rpc_name quando existe, senao table_name, senao travessao"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "escreve travessao para campos nulos"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "revoga a URL do blob depois do download"
    },
    {
     "file": "src/test/external-db-bridge.test.ts",
@@ -116687,62 +116463,6 @@
     "name": "sanitiza opções hostis"
    },
    {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "buildPayoutCsv — estrutura"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "emite as quatro seções na ordem esperada"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "é determinístico para o mesmo relatório e metadados"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "suporta relatório totalmente vazio sem quebrar as seções"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "buildPayoutCsv — hostilidade de dados"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "neutraliza e preserva o rótulo %j"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "nenhuma célula exportada inicia com caractere de fórmula ativa"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "não emite NaN, Infinity ou undefined em nenhuma célula"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "buildPayoutCsv — round-trip contábil"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "reconstrói totais idênticos ao relatório em 200 cenários aleatórios"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "exporta todos os alertas do relatório"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "payoutCsvFilename"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "normaliza %s"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-    "name": "tolera data inválida"
-   },
-   {
     "file": "src/test/luckyWheelPayoutHistory.simulation.test.ts",
     "name": "buildPayoutTrend — invariantes estruturais"
    },
@@ -116813,38 +116533,6 @@
    {
     "file": "src/test/luckyWheelPayoutHistory.simulation.test.ts",
     "name": "limita a janela solicitada a 365 dias"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts",
-    "name": "buildPayoutTrendCsv — simulação massiva"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts",
-    "name": "mantém uma linha por dia da janela em 200 cenários aleatórios"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts",
-    "name": "nunca emite quebras de linha extras dentro das células"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts",
-    "name": "neutraliza tentativas de CSV injection no rótulo do período"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts",
-    "name": "escapa vírgulas e aspas preservando o número de colunas"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts",
-    "name": "registra lacunas explicitamente e soma dias com snapshot"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts",
-    "name": "é determinístico com generatedAt fixo"
-   },
-   {
-    "file": "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts",
-    "name": "tolera janela vazia sem quebrar o cabeçalho"
    },
    {
     "file": "src/test/luckyWheelService.test.ts",
@@ -129696,7 +129384,7 @@
    },
    {
     "file": "src/test/wagerReenvioFalhas154.test.tsx",
-    "name": "oferece o CSV das falhas com o motivo"
+    "name": "mostra na tela o motivo de cada falha mesmo quando todas falham"
    },
    {
     "file": "src/test/wagerScheduleExport.test.ts",
@@ -148383,18 +148071,6 @@
       "compara:src/lib/boardTrailAuthoring.ts",
       "escreve:src/lib/boardTrailAuthoring.ts",
       "escreve:src/pages/BoardTrailAdminPage.tsx"
-     ],
-     "table": [
-      "escreve:src/lib/exportReports.ts",
-      "escreve:src/pages/BIDashboard.tsx",
-      "escreve:src/pages/EngagementReports.tsx",
-      "escreve:src/pages/ManagerDashboard.tsx"
-     ],
-     "summary": [
-      "escreve:src/lib/exportReports.ts",
-      "escreve:src/pages/BIDashboard.tsx",
-      "escreve:src/pages/EngagementReports.tsx",
-      "escreve:src/pages/ManagerDashboard.tsx"
      ],
      "coins": [
       "compara:src/lib/luckyWheelPayout.ts",
@@ -174830,7 +174506,7 @@
   },
   "src/components/board/BoardChallengeReport.tsx": {
    "path": "src/components/board/BoardChallengeReport.tsx",
-   "lines": 170,
+   "lines": 150,
    "exports": [
     "interface BoardChallengeReportProps",
     "function BoardChallengeReport"
@@ -175095,7 +174771,7 @@
   },
   "src/components/campaigns/CampaignImportDialog.tsx": {
    "path": "src/components/campaigns/CampaignImportDialog.tsx",
-   "lines": 404,
+   "lines": 399,
    "exports": [
     "interface CampaignImportDialogProps",
     "function CampaignImportDialog"
@@ -176525,7 +176201,7 @@
   },
   "src/components/luckywheel/LuckyWheelPayoutPanel.tsx": {
    "path": "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
-   "lines": 273,
+   "lines": 271,
    "exports": [
     "function LuckyWheelPayoutPanel"
    ],
@@ -178350,7 +178026,7 @@
   },
   "src/components/security/AlertHeatmap.tsx": {
    "path": "src/components/security/AlertHeatmap.tsx",
-   "lines": 169,
+   "lines": 146,
    "exports": [
     "function AlertHeatmap"
    ],
@@ -180003,7 +179679,7 @@
   },
   "src/components/wager/WagerBulkImportDialog.tsx": {
    "path": "src/components/wager/WagerBulkImportDialog.tsx",
-   "lines": 312,
+   "lines": 267,
    "exports": [
     "function WagerBulkImportDialog"
    ],
@@ -184708,19 +184384,11 @@
   },
   "src/lib/boardStatsExport.ts": {
    "path": "src/lib/boardStatsExport.ts",
-   "lines": 131,
+   "lines": 16,
    "exports": [
-    "const BOARD_CHALLENGE_CSV_HEADERS",
-    "interface BoardChallengeCsvOptions",
-    "function buildBoardChallengeCsv",
     "function boardChallengeFileName"
    ],
-   "enums": [
-    {
-     "name": "BOARD_CHALLENGE_CSV_HEADERS",
-     "values": "\"casa\", \"pergunta\", \"tentativas\", \"acertos\", \"acerto_pct\", \"jogadores\", \"travados\", \"dificuldade\", \"alertas\","
-    }
-   ]
+   "doc": "Nome de arquivo estável e seguro para o sistema de arquivos."
   },
   "src/lib/boardStatsPdf.ts": {
    "path": "src/lib/boardStatsPdf.ts",
@@ -186042,15 +185710,6 @@
    ],
    "doc": "Vocabulario unico de gamificacao (etapa 85). Texto de tela sai daqui; ao mudar um termo, mude tambem docs/agentes/regras-dominio.md."
   },
-  "src/lib/csvExport.ts": {
-   "path": "src/lib/csvExport.ts",
-   "lines": 31,
-   "exports": [
-    "function toCSV",
-    "function downloadCSV"
-   ],
-   "doc": "Utilitário de exportação CSV client-side sem dependências externas. Escapa aspas duplas e envolve campos com vírgula, quebra de linha ou aspas."
-  },
   "src/lib/dailyWager.ts": {
    "path": "src/lib/dailyWager.ts",
    "lines": 212,
@@ -186439,67 +186098,6 @@
     "ser mais longo que o limite usado para mensagem técnica."
    ],
    "doc": "@fileoverview Centralized error message handling for consistent user feedback @module lib/errorMessages"
-  },
-  "src/lib/exportReports.ts": {
-   "path": "src/lib/exportReports.ts",
-   "lines": 545,
-   "exports": [
-    "interface ReportData",
-    "interface ReportSection",
-    "interface ExportOptions",
-    "function exportToCSV",
-    "function exportToExcel",
-    "function exportToPDF",
-    "function exportReport",
-    "function createTeamPerformanceReport",
-    "function createEngagementReport"
-   ],
-   "params": [
-    {
-     "name": "BOM",
-     "value": "\"\\uFEFF\""
-    }
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "table",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "summary",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "table",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "summary",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "table",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "table",
-     "kind": "escreve"
-    }
-   ],
-   "doc": "Export Reports Utility Generates PDF and Excel reports for managers",
-   "calc_fns": [
-    {
-     "name": "generatePDFHTML",
-     "params": "report: ReportData",
-     "body": "const sectionsHTML = report.sections.map((section) => { let tableHTML = \"\"; if (section.columns && section.data.length > 0) { const headerRow = section.columns .map((col) => `<th>${escapeHTML(col.label)}</th>`) .join(\"\"); const dataRows = section.data .map((row) => { const cells = section.columns! .map((col) => { const value = row[col.key]; return `<td>${escapeHTML(formatValue(value, col.format))}</td>`; }) .join(\"\"); return `<tr>${cells}</tr>`; }) .join(\"\"); tableHTML = ` <table> <thead><tr>${h …"
-    }
-   ]
   },
   "src/lib/format.ts": {
    "path": "src/lib/format.ts",
@@ -187357,7 +186955,7 @@
   },
   "src/lib/luckyWheelPayout.ts": {
    "path": "src/lib/luckyWheelPayout.ts",
-   "lines": 540,
+   "lines": 418,
    "exports": [
     "interface PayoutSpin",
     "interface PayoutTotals",
@@ -187369,10 +186967,7 @@
     "interface PayoutReport",
     "interface PayoutOptions",
     "function buildPayoutReport",
-    "function payoutSeverity",
-    "interface PayoutCsvMeta",
-    "function buildPayoutCsv",
-    "function payoutCsvFilename"
+    "function payoutSeverity"
    ],
    "enums": [
     {
@@ -187420,9 +187015,6 @@
      "value": "anomaly",
      "kind": "compara"
     }
-   ],
-   "rule_comments": [
-    "negativo como -2.5 não pode ser prefixado, senão vira texto na planilha."
    ],
    "doc": "Motor puro de reconciliação de payout da Roleta da sorte. Responde à pergunta de governança econômica: **o que a roleta realmente pagou bate com o que a calibração projetou?** Nenhuma função aqui toca no banco nem decide prêmio — recebe os giros já lidos (`lucky_wheel_spins`) e a projeção de `projec …"
   },
@@ -187485,7 +187077,7 @@
   },
   "src/lib/luckyWheelPayoutHistory.ts": {
    "path": "src/lib/luckyWheelPayoutHistory.ts",
-   "lines": 441,
+   "lines": 318,
    "exports": [
     "interface PayoutSnapshotRow",
     "type PayoutTrendStatus",
@@ -187494,9 +187086,7 @@
     "interface PayoutTrendResult",
     "interface PayoutTrendOptions",
     "function isValidDay",
-    "function buildPayoutTrend",
-    "interface PayoutTrendCsvMeta",
-    "function buildPayoutTrendCsv"
+    "function buildPayoutTrend"
    ],
    "enums": [
     {
@@ -187697,6 +187287,18 @@
    ],
    "doc": "Anexo A17: um atalho global (Ctrl/Cmd+K) nao pode abrir o painel de comandos por cima de um dialogo que a pessoa ja esta usando — o painel roubava o foco e o Esc do dialogo passava a fechar a coisa errada. Todo overlay do app e Radix: marcam `role=\"dialog\"`/`role=\"alertdialog\"` e `data-state=\"open\"` …"
   },
+  "src/lib/modeloImportacao.ts": {
+   "path": "src/lib/modeloImportacao.ts",
+   "lines": 31,
+   "exports": [
+    "function baixarCsv",
+    "function useBaixarModelo",
+    "function baixarModelo"
+   ],
+   "hooks": [
+    "useBaixarModelo"
+   ]
+  },
   "src/lib/motionPreference.ts": {
    "path": "src/lib/motionPreference.ts",
    "lines": 20,
@@ -187854,13 +187456,12 @@
   },
   "src/lib/nr1Export.ts": {
    "path": "src/lib/nr1Export.ts",
-   "lines": 126,
+   "lines": 120,
    "exports": [
     "interface Nr1ExportContext",
     "interface Nr1ExportRow",
     "function buildNr1ExportRows",
     "function nr1ExportFilename",
-    "function exportNr1Csv",
     "function exportNr1Pdf"
    ]
   },
@@ -190394,7 +189995,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 376,
+   "lines": 346,
    "exports": [
     "interface TelemetryRow",
     "type SeverityFilter",
@@ -190402,7 +190003,6 @@
     "function getTimeThreshold",
     "function formatDuration",
     "function formatTime",
-    "function exportTelemetryCSV",
     "function exportTelemetryPDF",
     "function AdminTelemetriaPage"
    ],
@@ -190432,12 +190032,6 @@
     {
      "name": "TimeFilter",
      "values": "1h | 6h | 24h | 7d | custom"
-    }
-   ],
-   "params": [
-    {
-     "name": "BOM",
-     "value": "\"\\uFEFF\""
     }
    ],
    "guards": [
@@ -190569,34 +190163,9 @@
   },
   "src/pages/BIDashboard.tsx": {
    "path": "src/pages/BIDashboard.tsx",
-   "lines": 250,
+   "lines": 197,
    "exports": [
     "function BIDashboard"
-   ],
-   "errors": [
-    "Nenhum indicador carregado para exportar."
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "summary",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "table",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "table",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "table",
-     "kind": "escreve"
-    }
    ]
   },
   "src/pages/BingoPage.tsx": {
@@ -190706,7 +190275,7 @@
   },
   "src/pages/BurnRate.tsx": {
    "path": "src/pages/BurnRate.tsx",
-   "lines": 286,
+   "lines": 268,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -191111,44 +190680,14 @@
   },
   "src/pages/EngagementReports.tsx": {
    "path": "src/pages/EngagementReports.tsx",
-   "lines": 329,
+   "lines": 230,
    "exports": [
     "function EngagementReports"
-   ],
-   "errors": [
-    "Nenhum dado disponível para exportar."
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "summary",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "table",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "table",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "table",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "table",
-     "kind": "escreve"
-    }
    ]
   },
   "src/pages/ErrorBudget.tsx": {
    "path": "src/pages/ErrorBudget.tsx",
-   "lines": 302,
+   "lines": 281,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -191396,7 +190935,7 @@
   },
   "src/pages/IncidentMetrics.tsx": {
    "path": "src/pages/IncidentMetrics.tsx",
-   "lines": 584,
+   "lines": 567,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -191541,28 +191080,13 @@
   },
   "src/pages/ManagerDashboard.tsx": {
    "path": "src/pages/ManagerDashboard.tsx",
-   "lines": 337,
+   "lines": 269,
    "exports": [
     "function ManagerDashboard"
    ],
    "navigates": [
     "/admin/atributos-demograficos",
     "/quest-builder"
-   ],
-   "errors": [
-    "Nenhum membro disponível para exportar."
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "summary",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "table",
-     "kind": "escreve"
-    }
    ],
    "rule_comments": [
     "acumulado e não pode ser dividido pela contagem atual de quests ativas."
@@ -192154,7 +191678,7 @@
   },
   "src/pages/ReliabilitySLO.tsx": {
    "path": "src/pages/ReliabilitySLO.tsx",
-   "lines": 306,
+   "lines": 282,
    "exports": [
     "default comRegiaoPrincipal"
    ]
@@ -192189,7 +191713,7 @@
   },
   "src/pages/Runbook.tsx": {
    "path": "src/pages/Runbook.tsx",
-   "lines": 341,
+   "lines": 316,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -192312,7 +191836,7 @@
   },
   "src/pages/SecurityDigests.tsx": {
    "path": "src/pages/SecurityDigests.tsx",
-   "lines": 262,
+   "lines": 241,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -192325,7 +191849,7 @@
   },
   "src/pages/SecurityRunbook.tsx": {
    "path": "src/pages/SecurityRunbook.tsx",
-   "lines": 576,
+   "lines": 550,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -192597,7 +192121,7 @@
   },
   "src/pages/WebhookSubscriptionDetail.tsx": {
    "path": "src/pages/WebhookSubscriptionDetail.tsx",
-   "lines": 533,
+   "lines": 478,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -192631,8 +192155,7 @@
    },
    "errors": [
     "Evento desconhecido — não é possível reenviar",
-    "Falha ao reenviar: ${getErrorMessage(e)}",
-    "Nada para exportar com os filtros atuais"
+    "Falha ao reenviar: ${getErrorMessage(e)}"
    ],
    "rule_comments": [
     "o dispatcher ja controla o limite de tentativas da assinatura",
@@ -203754,23 +203277,6 @@
     "calcula progresso sem estourar limites"
    ]
   },
-  "src/test/boardStatsExport.simulation.test.ts": {
-   "path": "src/test/boardStatsExport.simulation.test.ts",
-   "lines": 105,
-   "is_test": true,
-   "rule_comments": [
-    "propositalmente pode exceder attempts: o motor deve saturar"
-   ],
-   "tests": [
-    "boardStatsExport — invariantes",
-    "mantém cabeçalho estável e uma linha por desafio",
-    "neutraliza CSV injection e escapa aspas/vírgulas/quebras",
-    "não quebra com payload vazio, nulo ou corrompido",
-    "nome do arquivo é slug seguro e determinístico",
-    "boardStatsExport — simulação em massa",
-    "500 relatórios aleatórios permanecem consistentes com o motor"
-   ]
-  },
   "src/test/boardStatsPdf.simulation.test.ts": {
    "path": "src/test/boardStatsPdf.simulation.test.ts",
    "lines": 68,
@@ -204241,13 +203747,12 @@
   },
   "src/test/botoesAcaoReal.test.tsx": {
    "path": "src/test/botoesAcaoReal.test.tsx",
-   "lines": 185,
+   "lines": 165,
    "is_test": true,
    "tests": [
     "Botoes com acao real",
     "AtRiskAlert abre os detalhes do membro em risco",
-    "Analyze All Divisions abre a analise com a divisao e o placar",
-    "Exportar do BI gera o relatorio em CSV"
+    "Analyze All Divisions abre a analise com a divisao e o placar"
    ]
   },
   "src/test/botoesDeIconeNomeados.test.tsx": {
@@ -207065,24 +206570,9 @@
     "sem usuario nao conta exposicao e fica no controle"
    ]
   },
-  "src/test/exportReports.test.ts": {
-   "path": "src/test/exportReports.test.ts",
-   "lines": 212,
-   "is_test": true,
-   "tests": [
-    "exportReports",
-    "gera CSV com cabeçalho, título das seções e colunas declaradas",
-    "formata percentual e marca valores ausentes com -",
-    "infere colunas da primeira linha quando não declaradas",
-    "não quebra quando o relatório não tem seções",
-    "createTeamPerformanceReport monta resumo e performance individual",
-    "createEngagementReport monta as três seções esperadas",
-    "escapa HTML vindo dos dados no PDF (nome de usuário malicioso não executa)"
-   ]
-  },
   "src/test/external-db-bridge.test.ts": {
    "path": "src/test/external-db-bridge.test.ts",
-   "lines": 161,
+   "lines": 124,
    "is_test": true,
    "tests": [
     "formatDuration",
@@ -207094,11 +206584,6 @@
     "%s fica no passado correspondente",
     "custom usa a data inicial fornecida",
     "custom sem data cai no padrao de 24h",
-    "exportTelemetryCSV",
-    "gera CSV com BOM, cabecalho em portugues e separador ponto e virgula",
-    "usa rpc_name quando existe, senao table_name, senao travessao",
-    "escreve travessao para campos nulos",
-    "revoga a URL do blob depois do download",
     "exportTelemetryPDF",
     "monta a tabela com uma linha por registro e salva o arquivo",
     "trunca a mensagem de erro em 40 caracteres"
@@ -208656,30 +208141,6 @@
     "sanitiza opções hostis"
    ]
   },
-  "src/test/luckyWheelPayoutCsv.simulation.test.ts": {
-   "path": "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-   "lines": 232,
-   "is_test": true,
-   "rule_comments": [
-    "* Parser CSV mínimo (RFC 4180) usado só para validar o round-trip do export. */"
-   ],
-   "tests": [
-    "buildPayoutCsv — estrutura",
-    "emite as quatro seções na ordem esperada",
-    "é determinístico para o mesmo relatório e metadados",
-    "suporta relatório totalmente vazio sem quebrar as seções",
-    "buildPayoutCsv — hostilidade de dados",
-    "neutraliza e preserva o rótulo %j",
-    "nenhuma célula exportada inicia com caractere de fórmula ativa",
-    "não emite NaN, Infinity ou undefined em nenhuma célula",
-    "buildPayoutCsv — round-trip contábil",
-    "reconstrói totais idênticos ao relatório em 200 cenários aleatórios",
-    "exporta todos os alertas do relatório",
-    "payoutCsvFilename",
-    "normaliza %s",
-    "tolera data inválida"
-   ]
-  },
   "src/test/luckyWheelPayoutHistory.simulation.test.ts": {
    "path": "src/test/luckyWheelPayoutHistory.simulation.test.ts",
    "lines": 241,
@@ -208704,27 +208165,6 @@
     "calcula desvio agregado corretamente",
     "não divide por zero quando não há projeção",
     "limita a janela solicitada a 365 dias"
-   ]
-  },
-  "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts": {
-   "path": "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts",
-   "lines": 150,
-   "is_test": true,
-   "params": [
-    {
-     "name": "HEADER_COLUMNS",
-     "value": "18"
-    }
-   ],
-   "tests": [
-    "buildPayoutTrendCsv — simulação massiva",
-    "mantém uma linha por dia da janela em 200 cenários aleatórios",
-    "nunca emite quebras de linha extras dentro das células",
-    "neutraliza tentativas de CSV injection no rótulo do período",
-    "escapa vírgulas e aspas preservando o número de colunas",
-    "registra lacunas explicitamente e soma dias com snapshot",
-    "é determinístico com generatedAt fixo",
-    "tolera janela vazia sem quebrar o cabeçalho"
    ]
   },
   "src/test/luckyWheelService.test.ts": {
@@ -215425,12 +214865,12 @@
   },
   "src/test/wagerReenvioFalhas154.test.tsx": {
    "path": "src/test/wagerReenvioFalhas154.test.tsx",
-   "lines": 82,
+   "lines": 77,
    "is_test": true,
    "tests": [
     "importação em lote de perguntas (etapa 154)",
     "falha parcial remove as salvas, mostra motivo e reenvia só as falhas",
-    "oferece o CSV das falhas com o motivo"
+    "mostra na tela o motivo de cada falha mesmo quando todas falham"
    ]
   },
   "src/test/wagerScheduleExport.test.ts": {
@@ -224291,10 +223731,52 @@
   }
  },
  "git": {
-  "sha": "b3bcd3440eb69df68a37f1d5a3e5543b8b360488",
+  "sha": "11873dea235e0c0ff0411e0b53705240c850a015",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "11873de",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix: retirar a exportacao de relatorio (CSV/Excel) das telas restantes (#1249)",
+    "files": [
+     "eslint-suppressions.json",
+     "src/components/board/BoardChallengeReport.tsx",
+     "src/components/campaigns/CampaignImportDialog.tsx",
+     "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
+     "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
+     "src/components/security/AlertHeatmap.tsx",
+     "src/components/wager/WagerBulkImportDialog.tsx",
+     "src/lib/boardStatsExport.ts",
+     "src/lib/csvExport.ts",
+     "src/lib/exportReports.ts",
+     "src/lib/luckyWheelPayout.ts",
+     "src/lib/luckyWheelPayoutHistory.ts",
+     "src/lib/modeloImportacao.ts",
+     "src/lib/nr1Export.ts",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/BIDashboard.tsx",
+     "src/pages/BurnRate.tsx",
+     "src/pages/EngagementReports.tsx",
+     "src/pages/ErrorBudget.tsx",
+     "src/pages/IncidentMetrics.tsx",
+     "src/pages/ManagerDashboard.tsx",
+     "src/pages/ReliabilitySLO.tsx",
+     "src/pages/Runbook.tsx",
+     "src/pages/SecurityDigests.tsx",
+     "src/pages/SecurityRunbook.tsx",
+     "src/pages/WebhookSubscriptionDetail.tsx",
+     "src/test/boardStatsExport.simulation.test.ts",
+     "src/test/botoesAcaoReal.test.tsx",
+     "src/test/exportReports.test.ts",
+     "src/test/external-db-bridge.test.ts",
+     "src/test/luckyWheelPayoutCsv.simulation.test.ts",
+     "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts",
+     "src/test/nr1Export.simulation.test.ts",
+     "src/test/wagerReenvioFalhas154.test.tsx"
+    ]
+   },
    {
     "sha": "b3bcd34",
     "date": "2026-12-29",
@@ -224618,13 +224100,6 @@
     "author": "adm01-debug",
     "subject": "fix(chaves): aviso de rotação mostra três nomes e resume o resto (#1223)",
     "files": []
-   },
-   {
-    "sha": "5b2b043",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(campanhas): podio com contraste garantido nos tres lugares (#1220)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -224635,6 +224110,18 @@
    [
     "src/integrations/supabase/types.ts",
     3
+   ],
+   [
+    "eslint-suppressions.json",
+    2
+   ],
+   [
+    "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
+    2
+   ],
+   [
+    "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
+    2
    ],
    [
     "docs/estado/22-auditoria-de-resgate-20261229.md",
@@ -224649,63 +224136,51 @@
     2
    ],
    [
-    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/ADOCAO.md",
+    "src/components/board/BoardChallengeReport.tsx",
     1
    ],
    [
-    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/antes.sql",
+    "src/components/campaigns/CampaignImportDialog.tsx",
     1
    ],
    [
-    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/modelo.sql",
+    "src/components/security/AlertHeatmap.tsx",
     1
    ],
    [
-    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/teste.sql",
+    "src/components/wager/WagerBulkImportDialog.tsx",
     1
    ],
    [
-    "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/volta.sql",
+    "src/lib/boardStatsExport.ts",
     1
    ],
    [
-    "src/components/boss/BossConsolidatedReportCard.tsx",
+    "src/lib/csvExport.ts",
     1
    ],
    [
-    "src/components/boss/BossDepartmentComparisonCard.tsx",
+    "src/lib/exportReports.ts",
     1
    ],
    [
-    "src/components/boss/BossHistoryCard.tsx",
+    "src/lib/luckyWheelPayout.ts",
     1
    ],
    [
-    "src/components/campaigns/CampaignTeamSplitTrail.tsx",
+    "src/lib/luckyWheelPayoutHistory.ts",
     1
    ],
    [
-    "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
+    "src/lib/modeloImportacao.ts",
     1
    ],
    [
-    "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
+    "src/lib/nr1Export.ts",
     1
    ],
    [
-    "src/components/prediction/GoalBetHistoryPanel.tsx",
-    1
-   ],
-   [
-    "src/components/sequence/SequenceProcedureStatsCard.tsx",
-    1
-   ],
-   [
-    "src/components/wager/WagerIntegrityCard.tsx",
-    1
-   ],
-   [
-    "src/pages/ExecutiveMonthlyReport.tsx",
+    "src/pages/AdminTelemetria.tsx",
     1
    ]
   ]

@@ -44,6 +44,8 @@ Uso e tamanho em `stats.md`.
 | public.announcements | idx_announcements_title_trgm | gin | title | não | sim |  |
 | public.api_request_logs | api_request_logs_pkey | btree | id | sim | sim |  |
 | public.api_request_logs | idx_api_request_logs_api_key_id | btree | api_key_id | não | sim |  |
+| public.atraso_pendente_do_gestor | atraso_pendente_do_gestor_idx | btree | sistema, tarefa_dono_id | sim | sim | `(tarefa_dono_id IS NOT NULL)` |
+| public.atraso_pendente_do_gestor | atraso_pendente_do_gestor_pkey | btree | id | sim | sim |  |
 | public.attendance_records | attendance_records_pkey | btree | id | sim | sim |  |
 | public.attendance_records | attendance_records_usuario_dia_uniq | btree | user_id | sim | sim |  |
 | public.attendance_records | idx_attendance_user_checkin | btree | user_id, check_in | não | sim |  |
@@ -305,6 +307,8 @@ Uso e tamanho em `stats.md`.
 | public.external_tasks | external_tasks_pkey | btree | id | sim | sim |  |
 | public.external_tasks | idx_external_tasks_api_key_id | btree | api_key_id | não | sim |  |
 | public.external_tasks | idx_external_tasks_status | btree | status | não | sim |  |
+| public.extrato_pontos | extrato_pontos_pkey | btree | id | sim | sim |  |
+| public.extrato_pontos | extrato_pontos_user_idx | btree | user_id, criado_em | não | sim |  |
 | public.feedback_cycles | feedback_cycles_pkey | btree | id | sim | sim |  |
 | public.feedback_cycles | idx_feedback_cycles_department_id | btree | department_id | não | sim |  |
 | public.feedback_evaluations | feedback_evaluations_pkey | btree | id | sim | sim |  |
@@ -342,6 +346,8 @@ Uso e tamanho em `stats.md`.
 | public.goal_updates | idx_goal_updates_key_result_id | btree | key_result_id | não | sim |  |
 | public.goals | goals_pkey | btree | id | sim | sim |  |
 | public.goals | idx_goals_department_id | btree | department_id | não | sim |  |
+| public.indicadores_360_chaves | indicadores_360_chaves_chave_hash_key | btree | chave_hash | sim | sim |  |
+| public.indicadores_360_chaves | indicadores_360_chaves_pkey | btree | id | sim | sim |  |
 | public.ip_access_logs | idx_ip_access_logs_user_id | btree | user_id | não | sim |  |
 | public.ip_access_logs | ip_access_logs_pkey | btree | id | sim | sim |  |
 | public.ip_whitelist | idx_ip_whitelist_active | btree | is_active | não | sim | `(is_active = true)` |
@@ -496,6 +502,8 @@ Uso e tamanho em `stats.md`.
 | public.permissions | idx_permissions_module | btree | module | não | sim |  |
 | public.permissions | permissions_key_key | btree | key | sim | sim |  |
 | public.permissions | permissions_pkey | btree | id | sim | sim |  |
+| public.pesos_tarefa | pesos_tarefa_pkey | btree | id | sim | sim |  |
+| public.pesos_tarefa | pesos_tarefa_sistema_tipo_vigente_de_key | btree | sistema, tipo, vigente_de | sim | sim |  |
 | public.position_competencies | idx_position_competencies_competency_id | btree | competency_id | não | sim |  |
 | public.position_competencies | idx_position_competencies_position_id | btree | position_id | não | sim |  |
 | public.position_competencies | position_competencies_pkey | btree | id | sim | sim |  |

@@ -19,6 +19,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.announcement_reads](tables/public/announcement_reads.md) | table | sim | 2 | 4 | não |  |
 | [public.announcements](tables/public/announcements.md) | table | sim | 4 | 13 | não |  |
 | [public.api_request_logs](tables/public/api_request_logs.md) | table | sim | 1 | 11 | não |  |
+| [public.atraso_pendente_do_gestor](tables/public/atraso_pendente_do_gestor.md) | table | sim | 1 | 23 | não | E456: dossie de cada atraso e o rito que decide a natureza da falha (ESPEC-PESO §2.3). O sistema sozinho nunca passa de atraso simples (G1). |
 | [public.attendance_records](tables/public/attendance_records.md) | table | sim | 2 | 8 | não |  |
 | [public.attendance_settings](tables/public/attendance_settings.md) | table | sim | 2 | 10 | não |  |
 | [public.attendance_streaks](tables/public/attendance_streaks.md) | table | sim | 2 | 7 | não |  |
@@ -99,6 +100,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.executive_monthly_reports](tables/public/executive_monthly_reports.md) | table | sim | 2 | 22 | não |  |
 | [public.external_api_keys](tables/public/external_api_keys.md) | table | sim | 1 | 16 | não |  |
 | [public.external_tasks](tables/public/external_tasks.md) | table | sim | 2 | 28 | não |  |
+| [public.extrato_pontos](tables/public/extrato_pontos.md) | table | sim | 1 | 12 | não | E456: extrato de pontos so de acrescimo. Correcao e lancamento novo com estorna_id; nada e apagado nem alterado. |
 | [public.feedback_cycles](tables/public/feedback_cycles.md) | table | sim | 2 | 19 | não |  |
 | [public.feedback_evaluations](tables/public/feedback_evaluations.md) | table | sim | 3 | 11 | não |  |
 | [public.feedback_questions](tables/public/feedback_questions.md) | table | sim | 1 | 15 | não |  |
@@ -113,6 +115,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.goal_templates](tables/public/goal_templates.md) | table | sim | 4 | 10 | não |  |
 | [public.goal_updates](tables/public/goal_updates.md) | table | sim | 2 | 8 | não |  |
 | [public.goals](tables/public/goals.md) | table | sim | 7 | 16 | não |  |
+| [public.indicadores_360_chaves](tables/public/indicadores_360_chaves.md) | table | sim | 0 | 7 | não | Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda só o hash sha256. |
 | [public.ip_access_logs](tables/public/ip_access_logs.md) | table | sim | 1 | 8 | não |  |
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 4 | 8 | não |  |
 | [public.key_results](tables/public/key_results.md) | table | sim | 2 | 12 | não |  |
@@ -165,6 +168,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.penalty_rules](tables/public/penalty_rules.md) | table | sim | 2 | 14 | não |  |
 | [public.permission_groups](tables/public/permission_groups.md) | table | sim | 2 | 7 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 8 | não |  |
+| [public.pesos_tarefa](tables/public/pesos_tarefa.md) | table | sim | 1 | 17 | não | E456: peso de 1 a 5 por tipo de tarefa (ESPEC-PESO §2.1 e §3). Vigencia por data: mudanca de regra nunca recalcula o passado. |
 | [public.position_competencies](tables/public/position_competencies.md) | table | sim | 2 | 8 | não |  |
 | [public.position_task_templates](tables/public/position_task_templates.md) | table | sim | 2 | 16 | não |  |
 | [public.positions](tables/public/positions.md) | table | sim | 2 | 8 | não |  |

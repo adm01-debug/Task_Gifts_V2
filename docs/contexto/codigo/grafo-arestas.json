@@ -1779,9 +1779,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useBoardTrail.ts",
    "src/lib/boardStats.ts",
-   "src/lib/boardStatsExport.ts",
-   "src/lib/boardStatsPdf.ts",
-   "src/lib/csvExport.ts"
+   "src/lib/boardStatsPdf.ts"
   ],
   "src/components/board/BoardLeaderboard.tsx": [
    "src/components/ui/avatar.tsx",
@@ -1943,6 +1941,7 @@
    "src/components/ui/stat-card.tsx",
    "src/lib/campaignImport.ts",
    "src/lib/errorMessages.ts",
+   "src/lib/modeloImportacao.ts",
    "src/lib/utils.ts",
    "src/services/campaignImportService.ts"
   ],
@@ -3391,12 +3390,10 @@
    "src/lib/routes.ts"
   ],
   "src/components/security/AlertHeatmap.tsx": [
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/lib/csvExport.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/security/BlockedIPsPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -4113,6 +4110,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useWagerAdmin.ts",
    "src/lib/errorMessages.ts",
+   "src/lib/modeloImportacao.ts",
    "src/lib/utils.ts",
    "src/lib/wagerBulkImport.ts"
   ],
@@ -4898,9 +4896,6 @@
   "src/lib/boardChallenge.ts": [
    "src/lib/boardTrail.ts"
   ],
-  "src/lib/boardStatsExport.ts": [
-   "src/lib/boardStats.ts"
-  ],
   "src/lib/boardStatsPdf.ts": [
    "src/lib/boardStats.ts",
    "src/lib/boardStatsExport.ts"
@@ -4984,9 +4979,6 @@
   "src/lib/erroDeMutation.ts": [
    "src/lib/edgeErrors.ts",
    "src/lib/trackEventos.ts"
-  ],
-  "src/lib/exportReports.ts": [
-   "src/utils/formatters.ts"
   ],
   "src/lib/goalBetCountdown.ts": [
    "src/services/predictionMarketService.ts"
@@ -5075,7 +5067,6 @@
    "src/lib/redirecionamentoSeguro.ts"
   ],
   "src/lib/nr1Export.ts": [
-   "src/lib/csvExport.ts",
    "src/services/nr1RiskService.ts"
   ],
   "src/lib/predictionWatchdog.ts": [
@@ -5466,7 +5457,6 @@
    "src/hooks/useEngagementReports.ts",
    "src/hooks/useExecutiveMetrics.ts",
    "src/hooks/useSEO.ts",
-   "src/lib/exportReports.ts",
    "src/lib/format.ts",
    "src/types/charts.ts"
   ],
@@ -5564,7 +5554,6 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/textarea.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/csvExport.ts",
    "src/lib/errorMessages.ts",
    "src/lib/format.ts"
   ],
@@ -5854,7 +5843,6 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useChartColors.ts",
    "src/hooks/useEngagementReports.ts",
-   "src/lib/exportReports.ts",
    "src/lib/format.ts"
   ],
   "src/pages/ErrorBudget.tsx": [
@@ -5865,8 +5853,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/progress.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/lib/csvExport.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/pages/ExecutiveDashboard.tsx": [
    "src/components/PageWrapper.tsx",
@@ -6138,7 +6125,6 @@
    "src/hooks/useSEO.ts",
    "src/hooks/useScrollHeader.ts",
    "src/hooks/useUrlState.ts",
-   "src/lib/exportReports.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/MemoryDeckAdminPage.tsx": [
@@ -6554,8 +6540,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/lib/csvExport.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/pages/ResetPassword.tsx": [
    "src/components/PasswordStrengthIndicator.tsx",
@@ -6691,7 +6676,6 @@
    "src/components/ui/dados-do-grafico.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/csvExport.ts",
    "src/lib/errorMessages.ts"
   ],
   "src/pages/SecurityRunbook.tsx": [
@@ -6705,8 +6689,7 @@
    "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/hooks/useRBAC.ts",
-   "src/integrations/supabase/client.ts",
-   "src/lib/csvExport.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/pages/SequenceGamePage.tsx": [
    "src/components/SEOHead.tsx",

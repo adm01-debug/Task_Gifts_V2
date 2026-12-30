@@ -59,12 +59,14 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.announcements | announcements_author_id_fkey | author_id | CASCADE |
+| public.atraso_pendente_do_gestor | atraso_pendente_do_gestor_user_id_fkey | user_id | SET NULL |
 | public.celebrations | celebrations_user_id_fkey | user_id | CASCADE |
 | public.colaborador_grupo_suprimento | colaborador_grupo_suprimento_suprimido_por_fkey | suprimido_por | SET NULL |
 | public.colaborador_grupo_suprimento | colaborador_grupo_suprimento_usuario_id_fkey | usuario_id | CASCADE |
 | public.colaborador_vinculo | colaborador_vinculo_user_id_fkey | user_id | CASCADE |
 | public.colaboradores_sem_conta | colaboradores_sem_conta_user_id_fkey | user_id | SET NULL |
 | public.external_tasks | external_tasks_assignee_user_id_fkey | assignee_user_id | SET NULL |
+| public.extrato_pontos | extrato_pontos_user_id_fkey | user_id | CASCADE |
 | public.league_history | league_history_user_id_fkey | user_id | CASCADE |
 | public.shop_purchases | shop_purchases_user_id_fkey | user_id | CASCADE |
 | public.tarefa_penalidade_aplicada | tarefa_penalidade_aplicada_user_id_fkey | user_id | CASCADE |

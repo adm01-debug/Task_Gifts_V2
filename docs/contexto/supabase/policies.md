@@ -37,6 +37,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.announcements | Everyone can view published announcements | SELECT | PERMISSIVE | public | `((published_at IS NOT NULL) AND (published_at <= now()) AND ((expires_at IS NULL) OR (expires_at > now())) AND ((department_id IS NULL) OR (department_id IN ( SELECT team_members.department_id    FROM team_members   WHERE (team_members.user_id = auth.uid())))))` |  |
 | public.announcements | Managers can create announcements | INSERT | PERMISSIVE | public |  | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | public.api_request_logs | Admins can view API logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.atraso_pendente_do_gestor | atraso_pendente_dono_le | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.attendance_records | Managers can view team attendance | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.attendance_records | Users can view own attendance | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.attendance_settings | Admins can manage settings | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -207,6 +208,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.external_api_keys | Admins can manage API keys | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.external_tasks | Admins manage external tasks | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.external_tasks | Users can view own external tasks | SELECT | PERMISSIVE | public | `(user_id = auth.uid())` |  |
+| public.extrato_pontos | extrato_pontos_do_dono | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.feedback_cycles | Everyone can view active cycles | SELECT | PERMISSIVE | public | `((status = ANY (ARRAY['active'::text, 'review'::text, 'completed'::text])) OR (created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.feedback_cycles | Managers can manage cycles | ALL | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.feedback_evaluations | Users insert own evaluations | INSERT | PERMISSIVE | authenticated |  | `(evaluator_id = auth.uid())` |
@@ -357,6 +359,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.permission_groups | Everyone can view permission groups | SELECT | PERMISSIVE | public | `true` |  |
 | public.permissions | Admins can manage permissions | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.permissions | Everyone can view permissions | SELECT | PERMISSIVE | public | `true` |  |
+| public.pesos_tarefa | pesos_tarefa_leitura | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.position_competencies | Admins manage position competencies | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.position_competencies | position_competencies_select | SELECT | PERMISSIVE | public | `true` |  |
 | public.position_task_templates | Admins and managers can manage templates | ALL | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |

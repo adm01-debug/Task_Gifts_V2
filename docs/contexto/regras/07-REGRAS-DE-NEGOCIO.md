@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b3bcd3440e` · branch `main` · 2026-12-30 00:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11873dea23` · branch `main` · 2026-12-30 01:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1270,9 +1270,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `string` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`supabase/functions/_shared/sentry.ts`<br>`supabase/functions/_shared/webauthn.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>… +1 |
 | `type` | `success` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/components/mobile/HapticWrapper.tsx`<br>`src/hooks/useFeedback.ts`<br>`src/lib/syncEntreAbas.ts`<br>`src/stories/feedback/Notifications.stories.tsx` |
 | `type` | `suggestion` | compara | `src/components/copilot/CopilotAlertSection.tsx` |
-| `type` | `summary` | escreve | `src/lib/exportReports.ts`<br>`src/pages/BIDashboard.tsx`<br>`src/pages/EngagementReports.tsx`<br>`src/pages/ManagerDashboard.tsx` |
 | `type` | `suspicious_login` | compara | `src/components/security/SecurityAlertsPanel.tsx` |
-| `type` | `table` | escreve | `src/lib/exportReports.ts`<br>`src/pages/BIDashboard.tsx`<br>`src/pages/EngagementReports.tsx`<br>`src/pages/ManagerDashboard.tsx` |
 | `type` | `tablet` | compara | `src/components/security/DevicesPanel.tsx` |
 | `type` | `task_score` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `team_split` | escreve | `src/components/campaigns/CreateCampaignDialog.tsx` |
@@ -1509,7 +1507,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ChallengeDifficulty | sem-dados \| muito-facil \| equilibrado \| dificil \| critico | `src/lib/boardStats.ts` |
 | ChallengeFlag | amostra-insuficiente \| revisar-enunciado \| recompensa-baixa-demais \| jogadores-travados | `src/lib/boardStats.ts` |
 | BoardMedal | ouro \| prata \| bronze | `src/lib/boardStats.ts` |
-| BOARD_CHALLENGE_CSV_HEADERS | "casa", "pergunta", "tentativas", "acertos", "acerto_pct", "jogadores", "travados", "dificuldade", "alertas", | `src/lib/boardStatsExport.ts` |
 | BoardTileType | start \| bonus \| penalty \| challenge \| neutral \| checkpoint \| finish | `src/lib/boardTrail.ts` |
 | ALERT_PHASES | "wounded", "enraged", "critical", "defeated" | `src/lib/bossAlerts.ts` |
 | TaskCompletionStatus | pending \| on_time \| late \| rejected \| rework | `src/lib/bossAutoHooks.ts` |
@@ -2540,10 +2537,6 @@ _nenhum item encontrado_
   ```
   // Arredondamento simétrico: evita viés em valores negativos. return Math.sign(value) * Math.round(Math.abs(value) * 10) / 10;
   ```
-- **generatePDFHTML(report: ReportData)** — `src/lib/exportReports.ts`
-  ```
-  const sectionsHTML = report.sections.map((section) => { let tableHTML = ""; if (section.columns && section.data.length > 0) { const headerRow = section.columns .map((col) => `<th>${escapeHTML(col.label)}</th>`) .join(""); const dataRows = section.data .map((row) => { const cells = section.columns! .map((col) => { const value = row[col.key]; return `<td>${escapeHTML(formatValue(value, col.format))}</td>`; }) .join(""); return `<tr>${cells}</tr>`; }) .join(""); tableHTML = ` <table> <thead><tr>${h …
-  ```
 - **computeGoalBetExposure(input: { markets: readonly PredictionMarketRow[] | null | undefined; stakes: readonly PredictionStakeRow[] | null | unde)** — `src/lib/goalBetExposure.ts`
   ```
   const balance = Math.max(0, Number.isFinite(input.balance ?? NaN) ? (input.balance as number) : 0); const extra = Number.isFinite(input.extraStake ?? NaN) ? Math.max(0, input.extraStake as number) : 0; const openIds = new Set( (input.markets ?? []) .filter((m) => m.status !== "settled" && m.status !== "voided") .map((m) => m.id), ); const touched = new Set<string>(); let exposed = extra; for (const stake of input.stakes ?? []) { if (!openIds.has(stake.market_id)) continue; const amount = Number. …
@@ -3360,7 +3353,6 @@ _nenhum item encontrado_
 | `MAX_RETRY_AFTER` | `3600` | `src/lib/edgeErrors.ts` |
 | `INSIGHT_MIN_RESPONDENTS` | `5` | `src/lib/engagementInsights.ts` |
 | `INSIGHT_MIN_BENCHMARK_SAMPLE` | `30` | `src/lib/engagementInsights.ts` |
-| `BOM` | `"\uFEFF"` | `src/lib/exportReports.ts` |
 | `LOCALE` | `"pt-BR"` | `src/lib/format.ts` |
 | `CHAVE` | `"taskgifts-preferencias-de-apoio"` | `src/lib/gestosDoApp.ts` |
 | `EVENTO_PREFERENCIAS` | `"taskgifts:preferencias-de-apoio"` | `src/lib/gestosDoApp.ts` |
@@ -3499,7 +3491,6 @@ _nenhum item encontrado_
 | `XP_POR_BONUS_DIARIO` | `20` | `src/lib/dashboard/adaptadoresDosWidgets.ts` |
 | `COINS_POR_BONUS_DIARIO` | `5` | `src/lib/dashboard/adaptadoresDosWidgets.ts` |
 | `BONUS_DO_SETIMO_DIA` | `7` | `src/lib/dashboard/adaptadoresDosWidgets.ts` |
-| `BOM` | `"\uFEFF"` | `src/pages/AdminTelemetria.tsx` |
 | `ENTITY_TYPE` | `"audit_logs"` | `src/pages/AuditLogs.tsx` |
 | `POR_PAGINA` | `25` | `src/pages/AuditLogs.tsx` |
 | `ACAO_DESLIGADA` | `"user_login"` | `src/pages/AuditLogs.tsx` |
@@ -3522,7 +3513,9 @@ _nenhum item encontrado_
 | `PREFER_NOT_ANSWER` | `"__prefer_not_answer__"` | `src/services/demographicsService.ts` |
 | `JANELA_DESFAZER_DUELO_MS` | `15000` | `src/services/duelsService.ts` |
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
-| … +88 linhas — lista completa em `context.json` | | |
+| `MINUTOS_PADRAO_POR_MODULO` | `15` | `src/services/engagementReportsService.ts` |
+| `MINIMO_PARA_FUNIL` | `5` | `src/services/flowService.ts` |
+| … +86 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4152,7 +4145,7 @@ _nenhum item encontrado_
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
 | Não foi possível alterar o modelo | `src/hooks/useNotificationTemplates.ts` |
-| … +291 linhas — lista completa em `context.json` | |
+| … +287 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4237,7 +4230,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 | `manager` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 
-## K. Testes como especificação (6979 testes em 784 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6936 testes em 780 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4339,7 +4332,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/contracts/validation.contract.spec.ts` | 18 | destino de notificação (destinoUrl) · aceita caminho relativo do app — é o que salesCampaignsService envia · recusa esquema perigoso e texto que não é rota nem URL · formato único de erro 422 (validation.ts) … |
 | `src/test/bossBattlePlanner.simulation.test.ts` | 17 | windowDays · retorna 0 para janelas invertidas ou inválidas · arredonda janelas parciais para cima · projectCapacity … |
 | `src/test/dailyWagerService.test.ts` | 17 | dailyWagerService — pergunta do dia · chama a RPC e sanea o payload · descarta a pergunta com menos de duas alternativas · registra o log e propaga o erro … |
-| `src/test/external-db-bridge.test.ts` | 17 | formatDuration · mantem milissegundos abaixo de 1s · converte para segundos a partir de 1s com uma casa · formatTime … |
 | `src/test/kudosService.test.ts` | 17 | kudosService — leitura · lista badges e devolve [] quando o banco traz null · propaga erro ao listar badges · getBadgeById devolve null quando não existe … |
 | `src/test/memoryDeckAuthoring.simulation.test.ts` | 17 | normalização · colapsa espaços e remove pontas · compara ignorando caixa e acento · validateDeckDraft … |
 | `src/test/mentorshipService.test.ts` | 17 | markMyPart · delega a gravação da parte e o crédito ao servidor · não concede recompensa duas vezes para a mesma parte · reporta a liquidação da missão decidida pelo servidor … |
@@ -4375,7 +4367,6 @@ _nenhum item encontrado_
 | `src/test/auctionService.test.ts` | 14 | auctionService · lista apenas leilões públicos, do que acaba antes para o que acaba depois · devolve lista vazia quando a consulta não traz nada · lança o erro do banco em vez de mostrar leilão vazio … |
 | `src/test/departmentWarService.test.ts` | 14 | departmentWarService.settle · encerra a guerra e devolve o resultado do banco · recusa do banco vira falha com motivo legível · resposta sem corpo não é tratada como sucesso … |
 | `src/test/gestoEAtalhosDesligaveis.test.tsx` | 14 | gesto de voltar (etapa 138) · volta no deslize limpo a partir da borda · não volta quando o toque nasce dentro de um campo · não volta quando o toque nasce em área com rolagem horizontal … |
-| `src/test/luckyWheelPayoutCsv.simulation.test.ts` | 14 | buildPayoutCsv — estrutura · emite as quatro seções na ordem esperada · é determinístico para o mesmo relatório e metadados · suporta relatório totalmente vazio sem quebrar as seções … |
 | `src/test/predictionAdmin.simulation.test.ts` | 14 | predictionAdmin — validação de rascunho · aceita um rascunho saudável · rejeita pergunta curta, longa e descrição excessiva · rejeita opções insuficientes, duplicadas, excessivas ou longas … |
 | `src/test/pushFlow.simulation.test.ts` | 14 | push simulation :: 1. environment detection · cobre ${matrix.length} combinações (>=64) sem falso positivo · push simulation :: 2. subscribe orchestration · percorre ${matrix.length} cenários (>=240) sem estados inconsistentes … |
 | `src/test/wagerAuthoring.test.ts` | 14 | wagerAuthoring · aceita um rascunho íntegro · rejeita enunciado curto · rejeita enunciado acima de 500 caracteres … |
@@ -4398,6 +4389,7 @@ _nenhum item encontrado_
 | `src/test/campaignTeamMetrics.test.ts` | 12 | resolvePeriod · retorna janela aberta para todo o histórico · calcula janelas relativas sem deslocamento de fuso · campaignInPeriod … |
 | `src/test/certificationsService.test.ts` | 12 | certificationsService — certificações a vencer · junta o dado da certificação em cada registro do usuário · devolve lista vazia quando o usuário não tem nenhuma a vencer · devolve lista vazia (e não estoura) quando a consulta volta nula … |
 | `src/test/clientUpdatePayloads.test.ts` | 12 | payloads de atualização respeitam colunas reais · avatar %s atualiza somente %s · avatar novo mantém user_id e permite limpar a seleção · datas do perfil não alteram outros campos … |
+| `src/test/external-db-bridge.test.ts` | 12 | formatDuration · mantem milissegundos abaixo de 1s · converte para segundos a partir de 1s com uma casa · formatTime … |
 | `src/test/goalBetFilter.test.ts` | 12 | filterMarkets · all preserva a ordem recebida · open traz somente mercados abertos · closed traz apurados e anulados … |
 | `src/test/goalBetPosition.test.ts` | 12 | computeGoalBetPosition · retorna vazio sem mercado ou sem aportes · ignora aportes de outros mercados · projeta rateio líquido com rake em mercado aberto … |
 | `src/test/goalBetUrlState.test.ts` | 12 | sanitizeGoalBetQuery · apara e colapsa espaços · trunca consultas patológicas · tolera valores nulos … |
@@ -4489,13 +4481,11 @@ _nenhum item encontrado_
 | `src/test/destaqueNasPaginas174.test.tsx` | 8 | etapa 174: a página destino rola até o item do aviso · missão: rola, realça e tira o parâmetro da URL depois · só avisa que o item sumiu depois que os dados chegam · conquista apontada pela chave do servidor … |
 | `src/test/erroDeMutation194.test.ts` | 8 | etapa 194 - erro de mutation por rota · mutation que rejeita gera exatamente um evento, com a rota de window.location · o onError local continua rodando junto do global (toast preservado) · mutation sem chave vira  … |
 | `src/test/executiveService.test.ts` | 8 | executiveService · getMetrics devolve o objeto da RPC · getMetrics propaga e registra erro · getMonthlyTrends devolve a lista e tolera data null … |
-| `src/test/exportReports.test.ts` | 8 | exportReports · gera CSV com cabeçalho, título das seções e colunas declaradas · formata percentual e marca valores ausentes com - · infere colunas da primeira linha quando não declaradas … |
 | `src/test/focusTrapNosOverlays.test.tsx` | 8 | foco preso nos overlays base · dialog: Tab no ultimo elemento volta ao primeiro · dialog: Shift+Tab no primeiro vai ao ultimo · sheet: Tab cicla dentro da folha … |
 | `src/test/formTelemetry195.test.tsx` | 8 | useFormTelemetry (etapa 195) · digitar sem enviar e desmontar gera um form_abandon com o ultimo campo · submit ok gera form_submit_ok e nenhum abandon · erro de validacao registra o nome do campo, nunca o valor … |
 | `src/test/goalsService.test.ts` | 8 | goalsService.recalculateGoalProgress · média ponderada dos resultados-chave vira o percentual da meta · marca a meta como concluída ao chegar a 100% · não passa de 100% quando o resultado-chave estoura a meta … |
 | `src/test/guerraChefao114.test.ts` | 8 | E114 — guerra e chefão no topo · as duas páginas usam o contêiner de largura cheia · as métricas cabem em duas colunas no celular · os números das métricas usam o token de bloco … |
 | `src/test/loggingRedacao.test.ts` | 8 | logger: redação de PII e envio ao Sentry · não guarda e-mail, senha nem token no buffer em memória · reporta o erro ao Sentry com o contexto como tag · envolve mensagem sem Error num Error, para o Sentry ter stack … |
-| `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
 | `src/test/manifestPwa.test.ts` | 8 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/pdiGeneratorService.test.ts` | 8 | pdiGeneratorService.generatePDIFromNineBox · gera plano com as ações do quadrante · cita o quadrante e as áreas de desenvolvimento no texto do plano · não cita áreas quando nenhuma é informada … |
 | `src/test/perguntasDoDia115.test.ts` | 8 | E115 — Perguntas do dia · a página usa o contêiner de largura cheia · a grade de duas colunas alinha pelo topo · o campo de alternativa tem rótulo acessível … |
@@ -4510,7 +4500,6 @@ _nenhum item encontrado_
 | `src/test/atalhosPorPapelA18.test.tsx` | 7 | atalhos respeitam o papel (A18) · sem papel de gestor, G + Q nao existe nem aparece na ajuda · gestor tem G + Q e o atalho leva ao construtor de missoes · atalhos de tela comum continuam disponiveis para todo mundo … |
 | `src/test/atualizacaoDoApp.test.tsx` | 7 | aviso de atualizacao do PWA (etapa 61) · nao mostra nada sem versao nova · mostra o aviso depois de 3 s e so recarrega no clique · com formulario sujo nao recarrega sozinho mesmo ocioso … |
 | `src/test/avisoGlobalMutation86.test.ts` | 7 | etapa 86: aviso global de falha de mutation · mutation sem onError recebe mensagem · sessao vencida explica que precisa entrar de novo · RLS negando (42501) vira falta de permissao … |
-| `src/test/boardStatsExport.simulation.test.ts` | 7 | boardStatsExport — invariantes · mantém cabeçalho estável e uma linha por desafio · neutraliza CSV injection e escapa aspas/vírgulas/quebras · não quebra com payload vazio, nulo ou corrompido … |
 | `src/test/bossDepartmentComparison.simulation.test.ts` | 7 | compareDepartments — simulação massiva · mantém invariantes em 800 cenários · normaliza janela invertida · agrupa batalhas sem departamento em bucket explícito … |
 | `src/test/botoesDeIconeNomeados.test.tsx` | 7 | fechar de dialogs e sheets · Dialog expõe botão com nome  · Sheet expõe botão com nome  · sem  … |
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
@@ -4541,7 +4530,11 @@ _nenhum item encontrado_
 | `src/test/progressoAcessivel.test.tsx` | 7 | Progress acessível (etapa 99) · repassa value ao Radix e expõe aria-valuenow · limita valor fora do intervalo entre 0 e 100 · sem valor fica indeterminado e não inventa número … |
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
-| … +484 linhas — lista completa em `context.json` | | |
+| `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
+| `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
+| `src/test/restauracaoRolagem.test.tsx` | 7 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
+| `src/test/rotulosFormularios131.test.tsx` | 7 | Rótulo visível nos formulários (etapa 131) · os quatro arquivos do aceite têm Label ou aria-label(ledby) · o formulário de meta não deixa nenhum campo sem nome · o anúncio novo pede título, categoria e conteúdo por rótulo … |
+| … +480 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4832,7 +4825,6 @@ _nenhum item encontrado_
 | * Efeito mínimo (Cohen's d) para considerar a variação relevante. Padrão: 0,5. */ | `src/lib/luckyWheelComparisonAlerts.ts` |
 | acontece exclusivamente no servidor. Aqui é apenas projeção/validação. | `src/lib/luckyWheelOdds.ts` |
 | * Número máximo de setores legíveis na roleta. */ | `src/lib/luckyWheelOdds.ts` |
-| negativo como -2.5 não pode ser prefixado, senão vira texto na planilha. | `src/lib/luckyWheelPayout.ts` |
 | * Motor PURO: não toca no banco, não dispara nada. Ele apenas decide, a partir | `src/lib/luckyWheelPayoutAlerts.ts` |
 | um registro em `security_alerts`. A mesma regra é reimplementada na rotina | `src/lib/luckyWheelPayoutAlerts.ts` |
 | — este módulo é a especificação executável e testável dessa regra. | `src/lib/luckyWheelPayoutAlerts.ts` |
@@ -4908,4 +4900,5 @@ _nenhum item encontrado_
 | * Limite inferior: 1 minuto (o CHECK do banco exige > 0 segundos). */ | `src/lib/slaTargets.ts` |
 | * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
 | nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
-| … +356 linhas — lista completa em `context.json` | |
+| * Partida com apenas um lado: avanço automático (bye). */ | `src/lib/tournamentBracket.ts` |
+| … +355 linhas — lista completa em `context.json` | |

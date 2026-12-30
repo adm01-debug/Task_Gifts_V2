@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 189,
+ "total": 190,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -5284,6 +5284,27 @@
    "usado_por_arquivos": [
     "src/components/dashboard/DashboardLeftColumn.tsx",
     "src/components/dashboard/DashboardRightColumn.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/lib/modeloImportacao.ts",
+   "hooks_exportados": [
+    "useBaixarModelo"
+   ],
+   "linhas": 31,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/campaigns/CampaignImportDialog.tsx",
+    "src/components/wager/WagerBulkImportDialog.tsx"
    ],
    "coberto_por_testes": 0
   }

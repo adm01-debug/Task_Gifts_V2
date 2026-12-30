@@ -2569,6 +2569,305 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sistema",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tarefa_dono_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "titulo",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "peso_tarefa_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "peso",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_pontos",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atraso_horas_uteis",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dias_uteis_atraso",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fator_tempo",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dano",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "smallint"
+      },
+      {
+        "comment": null,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "natureza",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "smallint"
+      },
+      {
+        "comment": null,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "circunstancia",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "'medido'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_atraso",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "grau_proposto",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "grau_decidido",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "(now() + '2 days'::interval)",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "classificar_ate",
+        "nullable": false,
+        "position": 19,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decidido_em",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decidido_por",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 23,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "attendance_records",
         "type": "uuid"
       },
@@ -14893,6 +15192,162 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "extrato_pontos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pontos",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "estorna_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atraso_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pontos_brutos",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pontos_cortados_pelo_teto",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "integer"
+      },
+      {
+        "comment": "false = simulacao (nao abate saldo). So vira true quando a fase de perdas da especificacao for liberada.",
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vale_de_verdade",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "explicacao",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conta_aberta",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "feedback_cycles",
         "type": "uuid"
       },
@@ -17000,6 +17455,97 @@
         "position": 12,
         "schema": "public",
         "table": "index_health_report",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave_hash",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "expira_em",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
         "type": "timestamp with time zone"
       },
       {
@@ -23722,6 +24268,227 @@
         "schema": "public",
         "table": "permissions",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sistema",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "rotulo",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nota_data",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "smallint"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nota_dinheiro",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "smallint"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nota_cliente",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "smallint"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nota_cascata",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "smallint"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nota_irreversivel",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "smallint"
+      },
+      {
+        "comment": "Tarefas que contam dentro de outra (ex.: arte-final dentro do fechamento da O.S.) nao recebem peso proprio.",
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conta_na_mae",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "boolean"
+      },
+      {
+        "comment": "Primeira resposta ao cliente vale +1 de peso (diretriz do dono sobre atendimento rapido).",
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ajuste_resposta_rapida",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aceita_bonus_antecipacao",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "'pessoa'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pontua_por",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_minutos",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vigente_de",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_em",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_por",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -37978,6 +38745,248 @@
       },
       {
         "columns": [
+          "atraso_horas_uteis"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (atraso_horas_uteis >= 0::numeric)",
+        "name": "atraso_pendente_do_gestor_atraso_horas_uteis_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "circunstancia"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (circunstancia > 0::numeric)",
+        "name": "atraso_pendente_do_gestor_circunstancia_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "dano"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (dano >= 0 AND dano <= 4)",
+        "name": "atraso_pendente_do_gestor_dano_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "dias_uteis_atraso"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (dias_uteis_atraso >= 0)",
+        "name": "atraso_pendente_do_gestor_dias_uteis_atraso_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fator_tempo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (fator_tempo >= 0::numeric AND fator_tempo <= 2::numeric)",
+        "name": "atraso_pendente_do_gestor_fator_tempo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "grau_decidido"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (grau_decidido = ANY (ARRAY['G0'::text, 'G1'::text, 'G2a'::text, 'G2b'::text, 'G2c'::text, 'G3'::text, 'G4'::text]))",
+        "name": "atraso_pendente_do_gestor_grau_decidido_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "grau_proposto"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (grau_proposto = ANY (ARRAY['G0'::text, 'G1'::text, 'G2a'::text, 'G2b'::text, 'G2c'::text, 'G3'::text, 'G4'::text]))",
+        "name": "atraso_pendente_do_gestor_grau_proposto_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "natureza"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (natureza >= 0 AND natureza <= 4)",
+        "name": "atraso_pendente_do_gestor_natureza_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem_atraso"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (origem_atraso = ANY (ARRAY['medido'::text, 'herdado'::text, 'causa_externa'::text, 'aguardando'::text]))",
+        "name": "atraso_pendente_do_gestor_origem_atraso_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "peso"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (peso >= 0 AND peso <= 5)",
+        "name": "atraso_pendente_do_gestor_peso_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "peso_tarefa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (peso_tarefa_id) REFERENCES pesos_tarefa(id) ON DELETE SET NULL",
+        "name": "atraso_pendente_do_gestor_peso_tarefa_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "pesos_tarefa",
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "atraso_pendente_do_gestor_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE SET NULL",
+        "name": "atraso_pendente_do_gestor_user_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "valor_pontos"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (valor_pontos >= 0)",
+        "name": "atraso_pendente_do_gestor_valor_pontos_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -44134,6 +45143,97 @@
       },
       {
         "columns": [
+          "atraso_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (atraso_id) REFERENCES atraso_pendente_do_gestor(id) ON DELETE SET NULL",
+        "name": "extrato_pontos_atraso_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "atraso_pendente_do_gestor",
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "estorna_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (estorna_id) REFERENCES extrato_pontos(id) ON DELETE SET NULL",
+        "name": "extrato_pontos_estorna_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "extrato_pontos",
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "extrato_pontos_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "pontos_cortados_pelo_teto"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (pontos_cortados_pelo_teto >= 0)",
+        "name": "extrato_pontos_pontos_cortados_pelo_teto_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "name": "extrato_pontos_user_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "extrato_pontos",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "cycle_type"
         ],
         "deferrable": false,
@@ -44963,6 +46063,40 @@
         "schema": "public",
         "table": "goals",
         "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "chave_hash"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (chave_hash)",
+        "name": "indicadores_360_chaves_chave_hash_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "indicadores_360_chaves_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "PRIMARY KEY",
         "validated": true
       },
       {
@@ -48012,6 +49146,161 @@
         "schema": "public",
         "table": "permissions",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nota_cascata"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (nota_cascata >= 0 AND nota_cascata <= 2)",
+        "name": "pesos_tarefa_nota_cascata_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nota_cliente"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (nota_cliente >= 0 AND nota_cliente <= 2)",
+        "name": "pesos_tarefa_nota_cliente_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nota_data"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (nota_data >= 0 AND nota_data <= 2)",
+        "name": "pesos_tarefa_nota_data_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nota_dinheiro"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (nota_dinheiro >= 0 AND nota_dinheiro <= 2)",
+        "name": "pesos_tarefa_nota_dinheiro_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nota_irreversivel"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (nota_irreversivel >= 0 AND nota_irreversivel <= 2)",
+        "name": "pesos_tarefa_nota_irreversivel_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "pesos_tarefa_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "pontua_por"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (pontua_por = ANY (ARRAY['pessoa'::text, 'time'::text]))",
+        "name": "pesos_tarefa_pontua_por_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "prazo_minutos"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (prazo_minutos IS NULL OR prazo_minutos > 0)",
+        "name": "pesos_tarefa_prazo_minutos_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "sistema",
+          "tipo",
+          "vigente_de"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (sistema, tipo, vigente_de)",
+        "name": "pesos_tarefa_sistema_tipo_vigente_de_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "UNIQUE",
         "validated": true
       },
       {
@@ -55837,6 +57126,36 @@
         "volatility": "stable"
       },
       {
+        "args": "p_sistema text, p_tipo text, p_tarefa_dono_id uuid, p_user_id uuid, p_titulo text, p_horas_uteis numeric, p_dano smallint, p_origem text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7877c310db525955",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "abrir_atraso_do_gestor",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_campaign_id uuid, p_target numeric",
         "callers": {
           "code": [
@@ -56741,6 +58060,7 @@
             "public.announcement_reads.zz_exclusao_logica",
             "public.announcements.zz_exclusao_logica",
             "public.api_request_logs.zz_exclusao_logica",
+            "public.atraso_pendente_do_gestor.zz_exclusao_logica",
             "public.attendance_records.zz_exclusao_logica",
             "public.attendance_settings.zz_exclusao_logica",
             "public.attendance_streaks.zz_exclusao_logica",
@@ -56821,6 +58141,7 @@
             "public.executive_monthly_reports.zz_exclusao_logica",
             "public.external_api_keys.zz_exclusao_logica",
             "public.external_tasks.zz_exclusao_logica",
+            "public.extrato_pontos.zz_exclusao_logica",
             "public.feedback_cycles.zz_exclusao_logica",
             "public.feedback_evaluations.zz_exclusao_logica",
             "public.feedback_questions.zz_exclusao_logica",
@@ -56835,6 +58156,7 @@
             "public.goal_templates.zz_exclusao_logica",
             "public.goal_updates.zz_exclusao_logica",
             "public.goals.zz_exclusao_logica",
+            "public.indicadores_360_chaves.zz_exclusao_logica",
             "public.ip_access_logs.zz_exclusao_logica",
             "public.ip_whitelist.zz_exclusao_logica",
             "public.key_results.zz_exclusao_logica",
@@ -56887,6 +58209,7 @@
             "public.penalty_rules.zz_exclusao_logica",
             "public.permission_groups.zz_exclusao_logica",
             "public.permissions.zz_exclusao_logica",
+            "public.pesos_tarefa.zz_exclusao_logica",
             "public.position_competencies.zz_exclusao_logica",
             "public.position_task_templates.zz_exclusao_logica",
             "public.positions.zz_exclusao_logica",
@@ -57035,6 +58358,73 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_horas_uteis numeric, p_resposta_rapida boolean, p_prazo_horas_uteis numeric",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.simular_atraso_da_tarefa"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E456: fator de tempo do atraso em horas uteis (ESPEC-PESO §2.2). Teto 2,0 a partir do 4o dia util.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2332b106c77b6f36",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "atraso_do_dia_util",
+        "owner": "postgres",
+        "returns": "numeric",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_limite integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2b334605b84ef224",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "atrasos_a_classificar",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, sistema text, tipo text, titulo text, user_id uuid, peso integer, valor_pontos integer, atraso_horas_uteis numeric, fator_tempo numeric, dano smallint, grau_decidido text, classificar_ate timestamp with time zone, perda_simulada integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -57526,6 +58916,8 @@
             "public.announcements.zz_exclusao_logica_uma_por_vez",
             "public.api_request_logs.zz_exclusao_logica_inicio",
             "public.api_request_logs.zz_exclusao_logica_uma_por_vez",
+            "public.atraso_pendente_do_gestor.zz_exclusao_logica_inicio",
+            "public.atraso_pendente_do_gestor.zz_exclusao_logica_uma_por_vez",
             "public.attendance_records.zz_exclusao_logica_inicio",
             "public.attendance_records.zz_exclusao_logica_uma_por_vez",
             "public.attendance_settings.zz_exclusao_logica_inicio",
@@ -57686,6 +59078,8 @@
             "public.external_api_keys.zz_exclusao_logica_uma_por_vez",
             "public.external_tasks.zz_exclusao_logica_inicio",
             "public.external_tasks.zz_exclusao_logica_uma_por_vez",
+            "public.extrato_pontos.zz_exclusao_logica_inicio",
+            "public.extrato_pontos.zz_exclusao_logica_uma_por_vez",
             "public.feedback_cycles.zz_exclusao_logica_inicio",
             "public.feedback_cycles.zz_exclusao_logica_uma_por_vez",
             "public.feedback_evaluations.zz_exclusao_logica_inicio",
@@ -57714,6 +59108,8 @@
             "public.goal_updates.zz_exclusao_logica_uma_por_vez",
             "public.goals.zz_exclusao_logica_inicio",
             "public.goals.zz_exclusao_logica_uma_por_vez",
+            "public.indicadores_360_chaves.zz_exclusao_logica_inicio",
+            "public.indicadores_360_chaves.zz_exclusao_logica_uma_por_vez",
             "public.ip_access_logs.zz_exclusao_logica_inicio",
             "public.ip_access_logs.zz_exclusao_logica_uma_por_vez",
             "public.ip_whitelist.zz_exclusao_logica_inicio",
@@ -57818,6 +59214,8 @@
             "public.permission_groups.zz_exclusao_logica_uma_por_vez",
             "public.permissions.zz_exclusao_logica_inicio",
             "public.permissions.zz_exclusao_logica_uma_por_vez",
+            "public.pesos_tarefa.zz_exclusao_logica_inicio",
+            "public.pesos_tarefa.zz_exclusao_logica_uma_por_vez",
             "public.position_competencies.zz_exclusao_logica_inicio",
             "public.position_competencies.zz_exclusao_logica_uma_por_vez",
             "public.position_task_templates.zz_exclusao_logica_inicio",
@@ -58050,6 +59448,7 @@
             "public.announcement_reads.zz_exclusao_logica_sem_esvaziar",
             "public.announcements.zz_exclusao_logica_sem_esvaziar",
             "public.api_request_logs.zz_exclusao_logica_sem_esvaziar",
+            "public.atraso_pendente_do_gestor.zz_exclusao_logica_sem_esvaziar",
             "public.attendance_records.zz_exclusao_logica_sem_esvaziar",
             "public.attendance_settings.zz_exclusao_logica_sem_esvaziar",
             "public.attendance_streaks.zz_exclusao_logica_sem_esvaziar",
@@ -58130,6 +59529,7 @@
             "public.executive_monthly_reports.zz_exclusao_logica_sem_esvaziar",
             "public.external_api_keys.zz_exclusao_logica_sem_esvaziar",
             "public.external_tasks.zz_exclusao_logica_sem_esvaziar",
+            "public.extrato_pontos.zz_exclusao_logica_sem_esvaziar",
             "public.feedback_cycles.zz_exclusao_logica_sem_esvaziar",
             "public.feedback_evaluations.zz_exclusao_logica_sem_esvaziar",
             "public.feedback_questions.zz_exclusao_logica_sem_esvaziar",
@@ -58144,6 +59544,7 @@
             "public.goal_templates.zz_exclusao_logica_sem_esvaziar",
             "public.goal_updates.zz_exclusao_logica_sem_esvaziar",
             "public.goals.zz_exclusao_logica_sem_esvaziar",
+            "public.indicadores_360_chaves.zz_exclusao_logica_sem_esvaziar",
             "public.ip_access_logs.zz_exclusao_logica_sem_esvaziar",
             "public.ip_whitelist.zz_exclusao_logica_sem_esvaziar",
             "public.key_results.zz_exclusao_logica_sem_esvaziar",
@@ -58196,6 +59597,7 @@
             "public.penalty_rules.zz_exclusao_logica_sem_esvaziar",
             "public.permission_groups.zz_exclusao_logica_sem_esvaziar",
             "public.permissions.zz_exclusao_logica_sem_esvaziar",
+            "public.pesos_tarefa.zz_exclusao_logica_sem_esvaziar",
             "public.position_competencies.zz_exclusao_logica_sem_esvaziar",
             "public.position_task_templates.zz_exclusao_logica_sem_esvaziar",
             "public.positions.zz_exclusao_logica_sem_esvaziar",
@@ -58350,6 +59752,36 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_peso integer, p_usou_ate_metade_do_prazo boolean, p_aceita_antecipacao boolean, p_sequencia integer, p_tarefa_critica_salva boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E456: bonus da entrega no prazo (ESPEC-PESO §2.4). Antecipado +20%, sequencia +10%/+20%, critica salva +50%.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "05c47a847afa265e",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "bonus_da_entrega",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "",
@@ -58574,6 +60006,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "bulk_rotate_webhook_secrets",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_sistema text, p_tipo text, p_rotulo text, p_nota_data smallint, p_nota_dinheiro smallint, p_nota_cliente smallint, p_nota_cascata smallint, p_nota_irreversivel smallint, p_conta_na_mae boolean, p_ajuste_resposta_rapida boolean, p_aceita_bonus_antecipacao boolean, p_pontua_por text, p_prazo_minutos integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "c3a3e6586b671268",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "cadastrar_peso_tarefa",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -59619,6 +61081,36 @@
         "name": "claim_seasonal_reward",
         "owner": "postgres",
         "returns": "TABLE(challenge_id uuid, xp integer, level integer, coins integer, already boolean)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_atraso_id uuid, p_grau text, p_motivo text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "bdbd39442bfcf1c3",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "classificar_atraso_da_tarefa",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -61331,6 +62823,156 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.extrato_pontos.extrato_pontos_sem_update"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "950b1fd21a384243",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "extrato_pontos_imutavel",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_soma integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.peso_do_caso"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "bec021551d2a078e",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "faixa_do_peso",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_grau text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.atrasos_a_classificar",
+            "public.simular_atraso_da_tarefa"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7275df43bb618e75",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fator_da_natureza",
+        "owner": "postgres",
+        "returns": "numeric",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_dano smallint",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.atrasos_a_classificar",
+            "public.simular_atraso_da_tarefa"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "cf5343374f93da7a",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fator_do_dano",
+        "owner": "postgres",
+        "returns": "numeric",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "p_week date",
@@ -64828,15 +66470,18 @@
             "public.add_league_weekly_xp",
             "public.apply_campaign_import",
             "public.apply_task_penalty",
+            "public.atrasos_a_classificar",
             "public.auto_promote_expired_webhook_secrets",
             "public.bulk_enroll_campaign",
             "public.bulk_rotate_webhook_secrets",
+            "public.cadastrar_peso_tarefa",
             "public.can_handle_opinion",
             "public.cancel_auction",
             "public.cancel_webhook_secret_rotation",
             "public.check_overdue_postmortem_actions",
             "public.check_sla_breaches_and_alert",
             "public.check_webhook_sla_and_alert",
+            "public.classificar_atraso_da_tarefa",
             "public.climate_recalculate_pillar_scores",
             "public.climate_survey_enps",
             "public.close_auction",
@@ -64875,12 +66520,14 @@
             "public.get_webhook_executive_metrics_7d",
             "public.grant_card_pack",
             "public.guard_engagement_answer_assignment",
+            "public.indicadores_360_cadastrar_chave",
             "public.list_stuck_board_players",
             "public.list_tournaments",
             "public.list_wager_questions",
             "public.listar_registros_excluidos",
             "public.log_campaign_progress",
             "public.log_runbook_step",
+            "public.pesos_tarefa_antes_de_gravar",
             "public.pode_revisar_reset_senha",
             "public.promote_webhook_secret",
             "public.publish_auction",
@@ -65131,6 +66778,66 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_nome text, p_chave text, p_empresa_id text, p_expira_em timestamp with time zone",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "8ffe198cf1f9eda4",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "indicadores_360_cadastrar_chave",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_chave text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "9f7a4e5b63096899",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "indicadores_360_gifts",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_user_id uuid, p_metric_key text, p_amount numeric, p_dedupe_key text",
@@ -65677,6 +67384,36 @@
         "name": "list_wager_questions",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_sistema text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "99367eb5a2ebc551",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "listar_pesos_tarefa",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, sistema text, tipo text, rotulo text, nota_data smallint, nota_dinheiro smallint, nota_cliente smallint, nota_cascata smallint, nota_irreversivel smallint, conta_na_mae boolean, ajuste_resposta_rapida boolean, pontua_por text, prazo_minutos integer, peso integer, valor_pontos integer, vigente_de timestamp with time zone)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -66323,6 +68060,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_dias integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7eddc65d11f0a47f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "meu_extrato_de_pontos",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -66800,6 +68567,82 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_linha pesos_tarefa",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.cadastrar_peso_tarefa",
+            "public.listar_pesos_tarefa",
+            "public.simular_atraso_da_tarefa"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E456: peso 1..5 calculado das cinco notas; 0 quando a tarefa conta dentro de outra.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "56839dd6aad59f60",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "peso_do_caso",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.pesos_tarefa.pesos_tarefa_guarda"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7abad02126e641d0",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "pesos_tarefa_antes_de_gravar",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_auction_id uuid, p_amount integer, p_dedupe_key text",
@@ -69404,6 +71247,44 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_sistema text, p_tipo text, p_horas_uteis numeric, p_dano smallint, p_grau text, p_circunstancia numeric, p_ganho_no_mes integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.abrir_atraso_do_gestor",
+            "public.classificar_atraso_da_tarefa"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E456: devolve a conta aberta do atraso (peso, tempo, dano, natureza, circunstancia, teto). Nao grava nada.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "c180ec040d0332a7",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "simular_atraso_da_tarefa",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -73036,6 +74917,18 @@
           "grantee": "authenticated",
           "privileges": "SELECT",
           "schema": "public",
+          "table": "atraso_pendente_do_gestor"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "atraso_pendente_do_gestor"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
           "table": "attendance_records"
         },
         {
@@ -74042,6 +75935,18 @@
         },
         {
           "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "extrato_pontos"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "extrato_pontos"
+        },
+        {
+          "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "feedback_cycles"
@@ -74237,6 +76142,12 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "index_health_report"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "indicadores_360_chaves"
         },
         {
           "grantee": "authenticated",
@@ -74897,6 +76808,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "permissions"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "pesos_tarefa"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "pesos_tarefa"
         },
         {
           "grantee": "anon",
@@ -76790,6 +78713,35 @@
         "predicate": null,
         "schema": "public",
         "table": "api_request_logs"
+      },
+      {
+        "columns": [
+          "sistema",
+          "tarefa_dono_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX atraso_pendente_do_gestor_idx ON public.atraso_pendente_do_gestor USING btree (sistema, tarefa_dono_id) WHERE (tarefa_dono_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "atraso_pendente_do_gestor_idx",
+        "predicate": "(tarefa_dono_id IS NOT NULL)",
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX atraso_pendente_do_gestor_pkey ON public.atraso_pendente_do_gestor USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "atraso_pendente_do_gestor_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor"
       },
       {
         "columns": [
@@ -80563,6 +82515,35 @@
         "columns": [
           "id"
         ],
+        "definition": "CREATE UNIQUE INDEX extrato_pontos_pkey ON public.extrato_pontos USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "extrato_pontos_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "extrato_pontos"
+      },
+      {
+        "columns": [
+          "user_id",
+          "criado_em"
+        ],
+        "definition": "CREATE INDEX extrato_pontos_user_idx ON public.extrato_pontos USING btree (user_id, criado_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "extrato_pontos_user_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "extrato_pontos"
+      },
+      {
+        "columns": [
+          "id"
+        ],
         "definition": "CREATE UNIQUE INDEX feedback_cycles_pkey ON public.feedback_cycles USING btree (id)",
         "is_primary": true,
         "is_unique": true,
@@ -81076,6 +83057,34 @@
         "predicate": null,
         "schema": "public",
         "table": "goals"
+      },
+      {
+        "columns": [
+          "chave_hash"
+        ],
+        "definition": "CREATE UNIQUE INDEX indicadores_360_chaves_chave_hash_key ON public.indicadores_360_chaves USING btree (chave_hash)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "indicadores_360_chaves_chave_hash_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "indicadores_360_chaves"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX indicadores_360_chaves_pkey ON public.indicadores_360_chaves USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "indicadores_360_chaves_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "indicadores_360_chaves"
       },
       {
         "columns": [
@@ -83266,6 +85275,36 @@
         "predicate": null,
         "schema": "public",
         "table": "permissions"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX pesos_tarefa_pkey ON public.pesos_tarefa USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "pesos_tarefa_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "pesos_tarefa"
+      },
+      {
+        "columns": [
+          "sistema",
+          "tipo",
+          "vigente_de"
+        ],
+        "definition": "CREATE UNIQUE INDEX pesos_tarefa_sistema_tipo_vigente_de_key ON public.pesos_tarefa USING btree (sistema, tipo, vigente_de)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "pesos_tarefa_sistema_tipo_vigente_de_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "pesos_tarefa"
       },
       {
         "columns": [
@@ -87689,6 +89728,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.indicadores_360_chaves",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.tarefa_evento_estado",
         "severity": "MÉDIA"
       },
@@ -87708,6 +89753,18 @@
         "code": "extension_in_public",
         "detail": "Extensão instalada no schema public (recomendado: schema extensions).",
         "object": "pg_net",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['peso_tarefa_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.atraso_pendente_do_gestor.atraso_pendente_do_gestor_peso_tarefa_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.atraso_pendente_do_gestor.atraso_pendente_do_gestor_user_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -87906,6 +89963,18 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['assignee_user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.external_tasks.external_tasks_assignee_user_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['atraso_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.extrato_pontos.extrato_pontos_atraso_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['estorna_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.extrato_pontos.extrato_pontos_estorna_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -88326,6 +90395,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.api_request_logs.Admins can view API logs",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.atraso_pendente_do_gestor.atraso_pendente_dono_le",
         "severity": "BAIXA"
       },
       {
@@ -89220,6 +91295,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.external_tasks.Users can view own external tasks",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.extrato_pontos.extrato_pontos_do_dono",
         "severity": "BAIXA"
       },
       {
@@ -91134,6 +93215,12 @@
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.has_role(_user_id uuid, _role app_role)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.indicadores_360_gifts(p_chave text)",
         "severity": "INFO"
       },
       {
@@ -93365,6 +95452,16 @@
         "name": "lembrete_de_ponto_na_tabela_real",
         "statements": null,
         "version": "20261301500000"
+      },
+      {
+        "name": "porta_indicadores_360_gifts",
+        "statements": null,
+        "version": "20261302110000"
+      },
+      {
+        "name": "peso_de_tarefa_e_natureza_do_atraso",
+        "statements": null,
+        "version": "20261302120000"
       }
     ],
     "policies": [
@@ -93750,6 +95847,18 @@
         "schema": "public",
         "table": "api_request_logs",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "atraso_pendente_dono_le",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "atraso_pendente_do_gestor",
+        "using": "((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
         "with_check": null
       },
       {
@@ -95794,6 +97903,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "extrato_pontos_do_dono",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "extrato_pontos",
+        "using": "((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "Everyone can view active cycles",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -97589,6 +99710,18 @@
         ],
         "schema": "public",
         "table": "permissions",
+        "using": "true",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "pesos_tarefa_leitura",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "pesos_tarefa",
         "using": "true",
         "with_check": null
       },
@@ -100583,6 +102716,21 @@
         "schema": "public"
       },
       {
+        "comment": "E456: dossie de cada atraso e o rito que decide a natureza da falha (ESPEC-PESO §2.3). O sistema sozinho nunca passa de atraso simples (G1).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "atraso_pendente_do_gestor",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -101783,6 +103931,21 @@
         "schema": "public"
       },
       {
+        "comment": "E456: extrato de pontos so de acrescimo. Correcao e lancamento novo com estorna_id; nada e apagado nem alterado.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "extrato_pontos",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -101983,6 +104146,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "goals",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda só o hash sha256.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "indicadores_360_chaves",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -102763,6 +104941,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "permissions",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "E456: peso de 1 a 5 por tipo de tarefa (ESPEC-PESO §2.1 e §3). Vigencia por data: mudanca de regra nunca recalcula o passado.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "pesos_tarefa",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -104758,6 +106951,50 @@
         "schema": "public",
         "status": "enabled",
         "table": "api_request_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON atraso_pendente_do_gestor FOR EACH ROW EXECUTE FUNCTION arquivar_registro_excluido()",
+        "events": "DELETE",
+        "function": "public.arquivar_registro_excluido",
+        "level": "ROW",
+        "name": "zz_exclusao_logica",
+        "schema": "public",
+        "status": "enabled",
+        "table": "atraso_pendente_do_gestor",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_inicio BEFORE DELETE ON atraso_pendente_do_gestor FOR EACH STATEMENT EXECUTE FUNCTION barrar_exclusao_em_massa()",
+        "events": "DELETE",
+        "function": "public.barrar_exclusao_em_massa",
+        "level": "STATEMENT",
+        "name": "zz_exclusao_logica_inicio",
+        "schema": "public",
+        "status": "enabled",
+        "table": "atraso_pendente_do_gestor",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_sem_esvaziar BEFORE TRUNCATE ON atraso_pendente_do_gestor FOR EACH STATEMENT EXECUTE FUNCTION barrar_truncate()",
+        "events": "TRUNCATE",
+        "function": "public.barrar_truncate",
+        "level": "STATEMENT",
+        "name": "zz_exclusao_logica_sem_esvaziar",
+        "schema": "public",
+        "status": "enabled",
+        "table": "atraso_pendente_do_gestor",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_uma_por_vez BEFORE DELETE ON atraso_pendente_do_gestor FOR EACH ROW EXECUTE FUNCTION barrar_exclusao_em_massa()",
+        "events": "DELETE",
+        "function": "public.barrar_exclusao_em_massa",
+        "level": "ROW",
+        "name": "zz_exclusao_logica_uma_por_vez",
+        "schema": "public",
+        "status": "enabled",
+        "table": "atraso_pendente_do_gestor",
         "timing": "BEFORE"
       },
       {
@@ -108864,6 +111101,61 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER extrato_pontos_sem_update BEFORE DELETE OR UPDATE ON extrato_pontos FOR EACH ROW EXECUTE FUNCTION extrato_pontos_imutavel()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.extrato_pontos_imutavel",
+        "level": "ROW",
+        "name": "extrato_pontos_sem_update",
+        "schema": "public",
+        "status": "enabled",
+        "table": "extrato_pontos",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON extrato_pontos FOR EACH ROW EXECUTE FUNCTION arquivar_registro_excluido()",
+        "events": "DELETE",
+        "function": "public.arquivar_registro_excluido",
+        "level": "ROW",
+        "name": "zz_exclusao_logica",
+        "schema": "public",
+        "status": "enabled",
+        "table": "extrato_pontos",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_inicio BEFORE DELETE ON extrato_pontos FOR EACH STATEMENT EXECUTE FUNCTION barrar_exclusao_em_massa()",
+        "events": "DELETE",
+        "function": "public.barrar_exclusao_em_massa",
+        "level": "STATEMENT",
+        "name": "zz_exclusao_logica_inicio",
+        "schema": "public",
+        "status": "enabled",
+        "table": "extrato_pontos",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_sem_esvaziar BEFORE TRUNCATE ON extrato_pontos FOR EACH STATEMENT EXECUTE FUNCTION barrar_truncate()",
+        "events": "TRUNCATE",
+        "function": "public.barrar_truncate",
+        "level": "STATEMENT",
+        "name": "zz_exclusao_logica_sem_esvaziar",
+        "schema": "public",
+        "status": "enabled",
+        "table": "extrato_pontos",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_uma_por_vez BEFORE DELETE ON extrato_pontos FOR EACH ROW EXECUTE FUNCTION barrar_exclusao_em_massa()",
+        "events": "DELETE",
+        "function": "public.barrar_exclusao_em_massa",
+        "level": "ROW",
+        "name": "zz_exclusao_logica_uma_por_vez",
+        "schema": "public",
+        "status": "enabled",
+        "table": "extrato_pontos",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_feedback_cycles_updated_at BEFORE UPDATE ON feedback_cycles FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -109587,6 +111879,50 @@
         "schema": "public",
         "status": "enabled",
         "table": "goals",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON indicadores_360_chaves FOR EACH ROW EXECUTE FUNCTION arquivar_registro_excluido()",
+        "events": "DELETE",
+        "function": "public.arquivar_registro_excluido",
+        "level": "ROW",
+        "name": "zz_exclusao_logica",
+        "schema": "public",
+        "status": "enabled",
+        "table": "indicadores_360_chaves",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_inicio BEFORE DELETE ON indicadores_360_chaves FOR EACH STATEMENT EXECUTE FUNCTION barrar_exclusao_em_massa()",
+        "events": "DELETE",
+        "function": "public.barrar_exclusao_em_massa",
+        "level": "STATEMENT",
+        "name": "zz_exclusao_logica_inicio",
+        "schema": "public",
+        "status": "enabled",
+        "table": "indicadores_360_chaves",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_sem_esvaziar BEFORE TRUNCATE ON indicadores_360_chaves FOR EACH STATEMENT EXECUTE FUNCTION barrar_truncate()",
+        "events": "TRUNCATE",
+        "function": "public.barrar_truncate",
+        "level": "STATEMENT",
+        "name": "zz_exclusao_logica_sem_esvaziar",
+        "schema": "public",
+        "status": "enabled",
+        "table": "indicadores_360_chaves",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_uma_por_vez BEFORE DELETE ON indicadores_360_chaves FOR EACH ROW EXECUTE FUNCTION barrar_exclusao_em_massa()",
+        "events": "DELETE",
+        "function": "public.barrar_exclusao_em_massa",
+        "level": "ROW",
+        "name": "zz_exclusao_logica_uma_por_vez",
+        "schema": "public",
+        "status": "enabled",
+        "table": "indicadores_360_chaves",
         "timing": "BEFORE"
       },
       {
@@ -112249,6 +114585,61 @@
         "schema": "public",
         "status": "enabled",
         "table": "permissions",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER pesos_tarefa_guarda BEFORE INSERT OR UPDATE ON pesos_tarefa FOR EACH ROW EXECUTE FUNCTION pesos_tarefa_antes_de_gravar()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.pesos_tarefa_antes_de_gravar",
+        "level": "ROW",
+        "name": "pesos_tarefa_guarda",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pesos_tarefa",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON pesos_tarefa FOR EACH ROW EXECUTE FUNCTION arquivar_registro_excluido()",
+        "events": "DELETE",
+        "function": "public.arquivar_registro_excluido",
+        "level": "ROW",
+        "name": "zz_exclusao_logica",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pesos_tarefa",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_inicio BEFORE DELETE ON pesos_tarefa FOR EACH STATEMENT EXECUTE FUNCTION barrar_exclusao_em_massa()",
+        "events": "DELETE",
+        "function": "public.barrar_exclusao_em_massa",
+        "level": "STATEMENT",
+        "name": "zz_exclusao_logica_inicio",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pesos_tarefa",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_sem_esvaziar BEFORE TRUNCATE ON pesos_tarefa FOR EACH STATEMENT EXECUTE FUNCTION barrar_truncate()",
+        "events": "TRUNCATE",
+        "function": "public.barrar_truncate",
+        "level": "STATEMENT",
+        "name": "zz_exclusao_logica_sem_esvaziar",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pesos_tarefa",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_uma_por_vez BEFORE DELETE ON pesos_tarefa FOR EACH ROW EXECUTE FUNCTION barrar_exclusao_em_massa()",
+        "events": "DELETE",
+        "function": "public.barrar_exclusao_em_massa",
+        "level": "ROW",
+        "name": "zz_exclusao_logica_uma_por_vez",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pesos_tarefa",
         "timing": "BEFORE"
       },
       {

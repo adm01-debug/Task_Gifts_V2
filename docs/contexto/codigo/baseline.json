@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b3bcd3440eb69df68a37f1d5a3e5543b8b360488",
+  "commit": "11873dea235e0c0ff0411e0b53705240c850a015",
   "branch": "main",
-  "data_commit": "2026-12-29T20:41:31-03:00",
+  "data_commit": "2026-12-29T22:37:48-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "11873de",
+    "data": "2026-12-29",
+    "assunto": "fix: retirar a exportacao de relatorio (CSV/Excel) das telas restantes (#1249)"
+   },
    {
     "sha": "b3bcd34",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "fc728f9",
     "data": "2026-12-29",
     "assunto": "fix(design): E048 grades das telas de admin param de estourar o celular (#1230)"
-   },
-   {
-    "sha": "c7e5f15",
-    "data": "2026-12-29",
-    "assunto": "resgate: feat-sentry-privacidade-261225-1010 (#1227)"
    }
   ],
-  "arquivos_mudados_7d": 911,
+  "arquivos_mudados_7d": 924,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -148,16 +148,16 @@
     "mudancas": 76
    },
    {
+    "pasta": "src/components/security",
+    "mudancas": 39
+   },
+   {
     "pasta": "src/components/engagement",
     "mudancas": 38
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 38
-   },
-   {
     "pasta": "src/components/campaigns",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "src/components/manager",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "eslint-suppressions.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "src/components/goals/GoalCard.tsx",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2656,
-  "arquivos_codigo": 2022,
-  "linhas_codigo": 342886,
+  "arquivos_total": 2651,
+  "arquivos_codigo": 2017,
+  "linhas_codigo": 340662,
   "rotas": 96,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 76,
   "componentes": 546,
-  "hooks": 189,
+  "hooks": 190,
   "edge_functions": 25,
   "tabelas": 261,
   "migrations": 417,
   "cron_jobs": 48,
-  "testes": 801,
+  "testes": 797,
   "workflows": 8,
   "scripts": 72,
   "docs_md": 98
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 91045
+   "linhas": 90950
   },
   "src/constants": {
    "arquivos": 1,
@@ -415,8 +415,8 @@
    "linhas": 14066
   },
   "src/lib": {
-   "arquivos": 155,
-   "linhas": 26337
+   "arquivos": 154,
+   "linhas": 25426
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 94,
-   "linhas": 29764
+   "linhas": 29307
   },
   "src/services": {
    "arquivos": 119,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 770,
-   "linhas": 87285
+   "arquivos": 766,
+   "linhas": 86524
   },
   "src/types": {
    "arquivos": 2,
@@ -579,7 +579,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 6,
-  "arquivos_acima_500_linhas": 46
+  "arquivos_acima_500_linhas": 43
  },
  "todos": [
   {

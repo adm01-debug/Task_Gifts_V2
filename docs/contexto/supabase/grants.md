@@ -35,6 +35,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.announcements | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.api_request_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.api_request_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.atraso_pendente_do_gestor | authenticated | SELECT |
+| public.atraso_pendente_do_gestor | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.attendance_records | authenticated | SELECT |
 | public.attendance_records | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.attendance_settings | anon | SELECT |
@@ -203,6 +205,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.external_api_keys | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.external_tasks | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.external_tasks | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.extrato_pontos | authenticated | SELECT |
+| public.extrato_pontos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.feedback_cycles | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.feedback_cycles | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.feedback_evaluations | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -236,6 +240,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.goals | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.goals | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.index_health_report | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.indicadores_360_chaves | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ip_access_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.ip_access_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ip_whitelist | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -346,6 +351,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.permissions | anon | SELECT |
 | public.permissions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.permissions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.pesos_tarefa | authenticated | SELECT |
+| public.pesos_tarefa | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.position_competencies | anon | SELECT |
 | public.position_competencies | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.position_competencies | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

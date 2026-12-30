@@ -419,3 +419,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261301300000 | [missao_e_kudos_sem_forja](migrations/20261301300000_missao_e_kudos_sem_forja.sql) | 0 |
 | 20261301400000 | [certificado_pelo_servidor](migrations/20261301400000_certificado_pelo_servidor.sql) | 0 |
 | 20261301500000 | [lembrete_de_ponto_na_tabela_real](migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql) | 0 |
+| 20261302110000 | [porta_indicadores_360_gifts](migrations/20261302110000_porta_indicadores_360_gifts.sql) | 0 |
+| 20261302120000 | [peso_de_tarefa_e_natureza_do_atraso](migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql) | 0 |

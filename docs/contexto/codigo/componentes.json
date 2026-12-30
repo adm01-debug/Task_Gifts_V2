@@ -1853,7 +1853,7 @@
     "BoardChallengeReportProps"
    ],
    "export_default": null,
-   "linhas": 170,
+   "linhas": 150,
    "dominio": "components/board",
    "hooks_locais": [
     "useBoardChallengeStats"
@@ -2140,7 +2140,7 @@
     "CampaignImportDialogProps"
    ],
    "export_default": null,
-   "linhas": 404,
+   "linhas": 399,
    "dominio": "components/campaigns",
    "hooks_locais": [],
    "tabelas": [],
@@ -3738,7 +3738,7 @@
     "LuckyWheelPayoutPanel"
    ],
    "export_default": null,
-   "linhas": 273,
+   "linhas": 271,
    "dominio": "components/luckywheel",
    "hooks_locais": [
     "useLuckyWheelAdminPrizes",
@@ -5751,7 +5751,7 @@
     "AlertHeatmap"
    ],
    "export_default": null,
-   "linhas": 169,
+   "linhas": 146,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [],
@@ -6765,7 +6765,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 332,
+   "usado_por": 331,
    "orfao": false
   },
   {
@@ -7722,7 +7722,7 @@
     "WagerBulkImportDialog"
    ],
    "export_default": "WagerBulkImportDialog",
-   "linhas": 312,
+   "linhas": 267,
    "dominio": "components/wager",
    "hooks_locais": [
     "useBulkImportWagerQuestions"
@@ -8128,7 +8128,7 @@
     "TimeFilter"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 376,
+   "linhas": 346,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -8254,7 +8254,7 @@
     "BIDashboard"
    ],
    "export_default": "BIDashboard",
-   "linhas": 250,
+   "linhas": 197,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8632,7 +8632,7 @@
     "EngagementReports"
    ],
    "export_default": "EngagementReports",
-   "linhas": 329,
+   "linhas": 230,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8812,7 +8812,7 @@
     "ManagerDashboard"
    ],
    "export_default": "ManagerDashboard",
-   "linhas": 337,
+   "linhas": 269,
    "dominio": "pages",
    "hooks_locais": [
     "useAllTeamMembers",

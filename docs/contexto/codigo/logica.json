@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 282,
+ "total": 281,
  "por_camada": {
   "integrations": 3,
-  "lib": 155,
+  "lib": 154,
   "python": 3,
   "services": 118,
   "utils": 3
@@ -681,26 +681,23 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/board",
     "lib",
     "services"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
    "arquivo": "src/lib/boardStatsExport.ts",
    "camada": "lib",
    "exports": [
-    "BOARD_CHALLENGE_CSV_HEADERS",
-    "BoardChallengeCsvOptions",
-    "boardChallengeFileName",
-    "buildBoardChallengeCsv"
+    "boardChallengeFileName"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 16,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -709,12 +706,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_modulos": [
-    "components/board",
     "lib"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -1708,33 +1704,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/lib/csvExport.ts",
-   "camada": "lib",
-   "exports": [
-    "downloadCSV",
-    "toCSV"
-   ],
-   "export_default": null,
-   "linhas": 31,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 8,
-   "usado_por_modulos": [
-    "components/board",
-    "components/security",
-    "lib",
-    "pages"
-   ],
-   "coberto_por_testes": 0,
-   "orfao": false
-  },
-  {
    "arquivo": "src/lib/dailyWager.ts",
    "camada": "lib",
    "exports": [
@@ -2229,39 +2198,6 @@
     "pages"
    ],
    "coberto_por_testes": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/lib/exportReports.ts",
-   "camada": "lib",
-   "exports": [
-    "ExportOptions",
-    "ReportData",
-    "ReportSection",
-    "createEngagementReport",
-    "createTeamPerformanceReport",
-    "exportReport",
-    "exportToCSV",
-    "exportToExcel",
-    "exportToPDF"
-   ],
-   "export_default": null,
-   "linhas": 545,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "date-fns"
-   ],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 3,
-   "usado_por_modulos": [
-    "pages"
-   ],
-   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -3107,7 +3043,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {
@@ -3117,20 +3053,17 @@
     "DailyPayout",
     "PayoutAlert",
     "PayoutAlertLevel",
-    "PayoutCsvMeta",
     "PayoutOptions",
     "PayoutReport",
     "PayoutSpin",
     "PayoutTotals",
     "PrizeReconciliation",
     "ReconciliationStatus",
-    "buildPayoutCsv",
     "buildPayoutReport",
-    "payoutCsvFilename",
     "payoutSeverity"
    ],
    "export_default": null,
-   "linhas": 540,
+   "linhas": 418,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3145,7 +3078,7 @@
     "lib",
     "services"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -3215,18 +3148,16 @@
    "camada": "lib",
    "exports": [
     "PayoutSnapshotRow",
-    "PayoutTrendCsvMeta",
     "PayoutTrendOptions",
     "PayoutTrendPoint",
     "PayoutTrendResult",
     "PayoutTrendStatus",
     "PayoutTrendSummary",
     "buildPayoutTrend",
-    "buildPayoutTrendCsv",
     "isValidDay"
    ],
    "export_default": null,
-   "linhas": 441,
+   "linhas": 318,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3241,7 +3172,7 @@
     "lib",
     "services"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -3346,6 +3277,34 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/modeloImportacao.ts",
+   "camada": "lib",
+   "exports": [
+    "baixarCsv",
+    "baixarModelo",
+    "useBaixarModelo"
+   ],
+   "export_default": null,
+   "linhas": 31,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/campaigns",
+    "components/wager"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -3555,12 +3514,11 @@
     "Nr1ExportContext",
     "Nr1ExportRow",
     "buildNr1ExportRows",
-    "exportNr1Csv",
     "exportNr1Pdf",
     "nr1ExportFilename"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 120,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -9559,10 +9517,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_modulos": [
-    "components/campaigns",
-    "lib"
+    "components/campaigns"
    ],
    "coberto_por_testes": 0,
    "orfao": false

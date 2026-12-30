@@ -17,6 +17,8 @@
 | public.announcements | author_id | public.profiles | id | CASCADE | NO ACTION |
 | public.announcements | department_id | public.departments | id | SET NULL | NO ACTION |
 | public.api_request_logs | api_key_id | public.external_api_keys | id | SET NULL | NO ACTION |
+| public.atraso_pendente_do_gestor | peso_tarefa_id | public.pesos_tarefa | id | SET NULL | NO ACTION |
+| public.atraso_pendente_do_gestor | user_id | public.profiles | id | SET NULL | NO ACTION |
 | public.attendance_records | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.attendance_settings | department_id | public.departments | id | CASCADE | NO ACTION |
 | public.attendance_streaks | user_id | auth.users | id | CASCADE | NO ACTION |
@@ -133,6 +135,9 @@
 | public.entity_versions | changed_by | auth.users | id | NO ACTION | NO ACTION |
 | public.external_tasks | api_key_id | public.external_api_keys | id | SET NULL | NO ACTION |
 | public.external_tasks | assignee_user_id | public.profiles | id | SET NULL | NO ACTION |
+| public.extrato_pontos | atraso_id | public.atraso_pendente_do_gestor | id | SET NULL | NO ACTION |
+| public.extrato_pontos | estorna_id | public.extrato_pontos | id | SET NULL | NO ACTION |
+| public.extrato_pontos | user_id | public.profiles | id | CASCADE | NO ACTION |
 | public.feedback_cycles | department_id | public.departments | id | SET NULL | NO ACTION |
 | public.feedback_evaluations | cycle_id | public.feedback_cycles | id | CASCADE | NO ACTION |
 | public.feedback_questions | competency_id | public.competencies | id | RESTRICT | NO ACTION |
