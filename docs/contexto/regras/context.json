@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0522c853c38fa8f6c0eb1c55acc846b30e078b82",
+  "sha": "535a5ea79b4f8cb1575ea1f43e08905d7db589f2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-30 09:46 UTC",
+  "generated_at": "2026-12-30 09:53 UTC",
   "files_total": 2672,
   "code_files": 2506,
   "code_lines": 411004
@@ -224062,10 +224062,19 @@
   }
  },
  "git": {
-  "sha": "0522c853c38fa8f6c0eb1c55acc846b30e078b82",
+  "sha": "535a5ea79b4f8cb1575ea1f43e08905d7db589f2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "535a5ea",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(ci): db-migrate recusa apply fora da main (#1253)",
+    "files": [
+     ".github/workflows/db-migrate.yml"
+    ]
+   },
    {
     "sha": "0522c85",
     "date": "2026-12-30",
@@ -224438,13 +224447,6 @@
     "author": "adm01-debug",
     "subject": "fix(design): ponto fala em entrada e saída (E142) (#1226)",
     "files": []
-   },
-   {
-    "sha": "52a96dd",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(storybook): consolida catalogo visual em Foundations (etapa 150) (#1225)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -224501,6 +224503,10 @@
     2
    ],
    [
+    ".github/workflows/db-migrate.yml",
+    1
+   ],
+   [
     "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
     1
    ],
@@ -224522,10 +224528,6 @@
    ],
    [
     "src/test/pesoDeTarefaNaTela.test.ts",
-    1
-   ],
-   [
-    "src/components/board/BoardChallengeReport.tsx",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0522c853c38fa8f6c0eb1c55acc846b30e078b82",
+  "commit": "535a5ea79b4f8cb1575ea1f43e08905d7db589f2",
   "branch": "main",
-  "data_commit": "2026-12-30T06:45:54-03:00",
+  "data_commit": "2026-12-30T06:52:52-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "535a5ea",
+    "data": "2026-12-30",
+    "assunto": "fix(ci): db-migrate recusa apply fora da main (#1253)"
+   },
    {
     "sha": "0522c85",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "56b597f",
     "data": "2026-12-29",
     "assunto": "fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1232)"
-   },
-   {
-    "sha": "4db613b",
-    "data": "2026-12-29",
-    "assunto": "fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1229)"
    }
   ],
-  "arquivos_mudados_7d": 929,
+  "arquivos_mudados_7d": 930,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -290,11 +290,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 10
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 9
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "src/components/NotificationCenter.tsx",
     "mudancas": 9
    }
   ],
