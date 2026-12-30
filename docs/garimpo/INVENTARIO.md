@@ -116,6 +116,13 @@ Todos os caminhos de F3, nome a nome (o veredito de cada um é o da linha do com
 - `1529fc9ff` (2): supabase/functions/_shared/cors.ts.bak, supabase/functions/_shared/env.ts.bak
 - `fe235c637`, `f88978d0b`, `f55c5db3c`, `b1e3f3b9e`, `96c33826a`, `30c494a61` (1 cada): src/components/dashboard/QuickActionsGrid.tsx, src/components/gamification/StreakFlame.tsx, src/components/points/PointsHistoryChart.tsx, src/components/tasks/TaskFiltersBar.tsx, src/components/ui/empty-state.tsx, src/hooks/useDebouncedValue.ts
 
+
+Nomes de F3 por commit, parte 2 (as linhas acima completam):
+
+| G035-a | `242c3a2f6`, `9e2e819c7`, `9774315c0`, `1529fc9ff`, `6f81dc52a`, `d558ca391`, `e1b0f368d`, `a18b67fa0` | Telas, hooks e funções de edge que saíram do projeto | **A** | os PDFs de quadro/NR1 viraram `src/lib/boardStatsExport.ts` e `src/components/engagement/nr1/` + `useNr1Risk`; os testes foram substituídos pelos `.test.ts(x)` da mesma função na main; `useLeaderboard` está na main; as 17 edge functions saíram pela consolidação de cron (`db-migrate`/`cron.job` agora chamam RPCs, ver cron 69 do duelo) | nada a fazer |
+| G035-b | `495151727` | `src/stories/design-system/Colors.stories.tsx`, `src/stories/design-system/Typography.stories.tsx` | **E** | Storybook saiu do projeto: não existe `.storybook/` na main | nada a fazer |
+| G035-c | shadcn podado | `src/components/ui/aspect-ratio.tsx`, `carousel.tsx`, `context-menu.tsx`, `hover-card.tsx`, `menubar.tsx`, `navigation-menu.tsx`, `sidebar.tsx` | **E** | componentes de `components/ui` sem uso; a função de `sidebar` vive em `src/components/layout/` | nada a fazer |
+
 ## F5 — Banco: sem consumidor e fora da main
 
 | Item | Origem | O que fazia | Veredito | Evidência | Destino |
