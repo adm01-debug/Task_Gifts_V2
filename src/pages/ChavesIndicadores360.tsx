@@ -25,6 +25,7 @@ import { getErrorMessage } from "@/lib/errorMessages";
 import {
   TAMANHO_MINIMO_CHAVE,
   cadastrarChaveIndicadores360,
+  chaveRevogada,
   chaveVencida,
   definirChaveIndicadores360Ativa,
   gerarChaveIndicadores360,
@@ -201,7 +202,8 @@ export default function ChavesIndicadores360() {
           <CardHeader>
             <CardTitle>Chaves cadastradas</CardTitle>
             <CardDescription>
-              Desligar suspende o acesso na hora e mantém o cadastro. Revogar apaga de vez.
+              Desligar suspende o acesso na hora e mantém o cadastro. Revogar encerra a chave para
+              sempre — o segredo nunca é mostrado de novo, então quem precisa voltar gera outra.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -249,9 +251,17 @@ export default function ChavesIndicadores360() {
                   <TableBody>
                     {chaves.map((chave) => {
                       const vencida = chaveVencida(chave);
+                      const revogada = chaveRevogada(chave);
                       return (
                         <TableRow key={chave.id}>
-                          <TableCell className="font-medium">{chave.nome}</TableCell>
+                          <TableCell className="font-medium">
+                            {chave.nome}
+                            {revogada && (
+                              <Badge variant="destructive" className="ml-2">
+                                revogada
+                              </Badge>
+                            )}
+                          </TableCell>
                           <TableCell className="text-sm text-muted-foreground">
                             {chave.empresa_id || "todas"}
                           </TableCell>
@@ -275,7 +285,8 @@ export default function ChavesIndicadores360() {
                               checked={chave.ativo}
                               aria-label={`Ativar chave ${chave.nome}`}
                               onCheckedChange={(ativo) => alternar.mutate({ id: chave.id, ativo })}
-                              disabled={alternar.isPending}
+                              disabled={alternar.isPending || revogada}
+                              title={revogada ? "Chave revogada não volta a funcionar" : undefined}
                             />
                           </TableCell>
                           <TableCell className="text-right">
@@ -283,6 +294,7 @@ export default function ChavesIndicadores360() {
                               size="sm"
                               variant="ghost"
                               onClick={() => setRevogar(chave)}
+                              disabled={revogada}
                               aria-label={`Revogar chave ${chave.nome}`}
                             >
                               <Trash2 className="h-4 w-4" />
@@ -307,7 +319,7 @@ export default function ChavesIndicadores360() {
         title="Revogar esta chave?"
         description={
           revogar
-            ? `“${revogar.nome}” para de funcionar imediatamente e o Promo 360 perde o acesso até receber outra chave.`
+            ? `“${revogar.nome}” para de funcionar imediatamente e o Promo 360 perde o acesso até receber outra chave. A revogação não tem volta.`
             : ""
         }
         confirmText="Revogar"

@@ -12,6 +12,7 @@ export interface ChaveIndicadores360Resumo {
   expira_em: string | null;
   criado_em: string;
   ultimo_acesso_em: string | null;
+  revogada_em: string | null;
 }
 
 /** 32 caracteres é o piso que o banco aceita. */
@@ -54,6 +55,11 @@ export async function definirChaveIndicadores360Ativa(id: string, ativo: boolean
 export async function revogarChaveIndicadores360(id: string): Promise<void> {
   const { error } = await supabase.rpc("indicadores_360_revogar_chave", { p_id: id });
   if (error) throw error;
+}
+
+/** Revogada não volta: a tela mostra o fato e só oferece gerar outra. */
+export function chaveRevogada(chave: ChaveIndicadores360Resumo): boolean {
+  return chave.revogada_em !== null;
 }
 
 /** Verdadeiro quando a chave já venceu — a porta recusa a partir daí. */

@@ -5292,6 +5292,7 @@ export type Database = {
           expira_em: string | null
           id: string
           nome: string
+          revogada_em: string | null
           ultimo_acesso_em: string | null
         }
         Insert: {
@@ -5303,6 +5304,7 @@ export type Database = {
           expira_em?: string | null
           id?: string
           nome: string
+          revogada_em?: string | null
           ultimo_acesso_em?: string | null
         }
         Update: {
@@ -5314,6 +5316,7 @@ export type Database = {
           expira_em?: string | null
           id?: string
           nome?: string
+          revogada_em?: string | null
           ultimo_acesso_em?: string | null
         }
         Relationships: []
@@ -13206,6 +13209,7 @@ export type Database = {
           expira_em: string
           id: string
           nome: string
+          revogada_em: string
           ultimo_acesso_em: string
         }[]
       }

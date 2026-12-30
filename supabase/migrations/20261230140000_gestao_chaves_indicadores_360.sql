@@ -9,9 +9,45 @@
 --     demais credenciais (external_api_keys, webhook_subscriptions).
 
 -- ---- trilha de exclusao: credencial nao guarda valor na copia -------------
-DROP TRIGGER IF EXISTS zz_exclusao_logica ON public.indicadores_360_chaves;
-CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON public.indicadores_360_chaves
-  FOR EACH ROW EXECUTE FUNCTION public.arquivar_registro_excluido('sem_conteudo');
+-- A tabela nasceu na migration da porta e recebeu os gatilhos da trilha como
+-- registro comum — a copia guardaria o chave_hash. Aqui os quatro gatilhos sao
+-- refeitos com `sem_conteudo` (como external_api_keys). Cada um so nasce se
+-- ainda nao existir, entao rodar de novo nao quebra.
+DO $d$
+DECLARE
+  t record;
+BEGIN
+  SELECT c.oid, c.relname INTO t
+    FROM pg_class c
+   WHERE c.relnamespace = 'public'::regnamespace
+     AND c.relname = 'indicadores_360_chaves';
+  IF t.oid IS NULL THEN
+    RAISE EXCEPTION 'indicadores_360_chaves nao existe: rode a migration da porta 360 antes';
+  END IF;
+
+  -- copia sem conteudo (o gatilho antigo era chamado sem o argumento)
+  IF EXISTS (SELECT 1 FROM pg_trigger g WHERE g.tgrelid = t.oid AND g.tgname = 'zz_exclusao_logica') THEN
+    EXECUTE format('DROP TRIGGER zz_exclusao_logica ON public.%I', t.relname);
+  END IF;
+  EXECUTE format('CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.arquivar_registro_excluido(%L)',
+    t.relname, 'sem_conteudo');
+
+  -- um registro por vez
+  IF EXISTS (SELECT 1 FROM pg_trigger g WHERE g.tgrelid = t.oid AND g.tgname = 'zz_exclusao_logica_uma_por_vez') THEN
+    EXECUTE format('DROP TRIGGER zz_exclusao_logica_uma_por_vez ON public.%I', t.relname);
+  END IF;
+  EXECUTE format('CREATE TRIGGER zz_exclusao_logica_uma_por_vez BEFORE DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.barrar_exclusao_em_massa()', t.relname);
+
+  IF EXISTS (SELECT 1 FROM pg_trigger g WHERE g.tgrelid = t.oid AND g.tgname = 'zz_exclusao_logica_inicio') THEN
+    EXECUTE format('DROP TRIGGER zz_exclusao_logica_inicio ON public.%I', t.relname);
+  END IF;
+  EXECUTE format('CREATE TRIGGER zz_exclusao_logica_inicio BEFORE DELETE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION public.barrar_exclusao_em_massa()', t.relname);
+
+  IF EXISTS (SELECT 1 FROM pg_trigger g WHERE g.tgrelid = t.oid AND g.tgname = 'zz_exclusao_logica_sem_esvaziar') THEN
+    EXECUTE format('DROP TRIGGER zz_exclusao_logica_sem_esvaziar ON public.%I', t.relname);
+  END IF;
+  EXECUTE format('CREATE TRIGGER zz_exclusao_logica_sem_esvaziar BEFORE TRUNCATE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION public.barrar_truncate()', t.relname);
+END $d$;
 
 CREATE OR REPLACE FUNCTION public.aplicar_trilha_exclusao()
 RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'pg_catalog', 'public' AS $f$
@@ -42,23 +78,17 @@ BEGIN
 END $f$;
 REVOKE ALL ON FUNCTION public.aplicar_trilha_exclusao() FROM PUBLIC, anon, authenticated;
 
--- Um registro por vez, como as demais credenciais. O laco acima pula a tabela
--- porque o gatilho ja existe; aqui entram os dois que faltam.
-DROP TRIGGER IF EXISTS zz_exclusao_logica_uma_por_vez ON public.indicadores_360_chaves;
-CREATE TRIGGER zz_exclusao_logica_uma_por_vez BEFORE DELETE ON public.indicadores_360_chaves
-  FOR EACH ROW EXECUTE FUNCTION public.barrar_exclusao_em_massa();
-DROP TRIGGER IF EXISTS zz_exclusao_logica_inicio ON public.indicadores_360_chaves;
-CREATE TRIGGER zz_exclusao_logica_inicio BEFORE DELETE ON public.indicadores_360_chaves
-  FOR EACH STATEMENT EXECUTE FUNCTION public.barrar_exclusao_em_massa();
-DROP TRIGGER IF EXISTS zz_exclusao_logica_sem_esvaziar ON public.indicadores_360_chaves;
-CREATE TRIGGER zz_exclusao_logica_sem_esvaziar BEFORE TRUNCATE ON public.indicadores_360_chaves
-  FOR EACH STATEMENT EXECUTE FUNCTION public.barrar_truncate();
+-- ---- coluna de revogacao ---------------------------------------------------
+-- Revogar nao apaga: a linha guarda o hash e a trilha de exclusao nao copia
+-- valor de credencial. `revogada_em` marca a decisao do administrador.
+ALTER TABLE public.indicadores_360_chaves
+  ADD COLUMN IF NOT EXISTS revogada_em timestamptz;
 
 -- ---- leitura e manutencao da chave, so para administrador -----------------
 -- Devolve o cadastro SEM o hash: nem o administrador precisa ver o segredo.
 CREATE OR REPLACE FUNCTION public.indicadores_360_listar_chaves()
 RETURNS TABLE (id uuid, nome text, empresa_id text, ativo boolean, expira_em timestamptz,
-               criado_em timestamptz, ultimo_acesso_em timestamptz)
+               criado_em timestamptz, ultimo_acesso_em timestamptz, revogada_em timestamptz)
 LANGUAGE plpgsql
 STABLE
 SECURITY DEFINER
@@ -69,7 +99,7 @@ BEGIN
     RAISE EXCEPTION 'somente admin lista chaves da porta 360' USING ERRCODE = '42501';
   END IF;
   RETURN QUERY
-    SELECT c.id, c.nome, c.empresa_id, c.ativo, c.expira_em, c.criado_em, c.ultimo_acesso_em
+    SELECT c.id, c.nome, c.empresa_id, c.ativo, c.expira_em, c.criado_em, c.ultimo_acesso_em, c.revogada_em
       FROM public.indicadores_360_chaves c
      ORDER BY c.criado_em DESC;
 END $f$;
@@ -88,6 +118,9 @@ BEGIN
   IF auth.uid() IS NULL OR NOT public.has_role(auth.uid(), 'admin') THEN
     RAISE EXCEPTION 'somente admin altera chave da porta 360' USING ERRCODE = '42501';
   END IF;
+  IF p_ativo AND EXISTS (SELECT 1 FROM public.indicadores_360_chaves c WHERE c.id = p_id AND c.revogada_em IS NOT NULL) THEN
+    RAISE EXCEPTION 'chave revogada nao volta a funcionar; gere uma chave nova' USING ERRCODE = '55000';
+  END IF;
   UPDATE public.indicadores_360_chaves SET ativo = p_ativo WHERE id = p_id;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'chave da porta 360 nao encontrada' USING ERRCODE = 'P0002';
@@ -96,7 +129,9 @@ END $f$;
 REVOKE ALL ON FUNCTION public.indicadores_360_definir_chave_ativa(uuid, boolean) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.indicadores_360_definir_chave_ativa(uuid, boolean) TO authenticated;
 
--- Revogar de vez. A exclusao passa pela trilha, que registra o fato sem o hash.
+-- Revogar de vez = desligar. O cadastro NAO e' apagado: a tabela e' a unica
+-- com o hash da chave e a trilha de exclusao guarda o fato, nao o valor. Quem
+-- tenta apagar por outro caminho e' barrado pelo gatilho da trilha.
 CREATE OR REPLACE FUNCTION public.indicadores_360_revogar_chave(p_id uuid)
 RETURNS void
 LANGUAGE plpgsql
@@ -107,7 +142,12 @@ BEGIN
   IF auth.uid() IS NULL OR NOT public.has_role(auth.uid(), 'admin') THEN
     RAISE EXCEPTION 'somente admin revoga chave da porta 360' USING ERRCODE = '42501';
   END IF;
-  DELETE FROM public.indicadores_360_chaves WHERE id = p_id;
+  IF EXISTS (SELECT 1 FROM public.indicadores_360_chaves c WHERE c.id = p_id AND c.revogada_em IS NOT NULL) THEN
+    RETURN;
+  END IF;
+  UPDATE public.indicadores_360_chaves
+     SET ativo = false, revogada_em = now()
+   WHERE id = p_id;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'chave da porta 360 nao encontrada' USING ERRCODE = 'P0002';
   END IF;
