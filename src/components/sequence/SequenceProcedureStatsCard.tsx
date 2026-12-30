@@ -4,15 +4,12 @@ import {
   BarChart3,
   Clock,
   Coins,
-  FileText,
   Target,
   Trophy,
   Users,
 } from "lucide-react";
-import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -24,13 +21,7 @@ import {
 } from "@/components/ui/select";
 import { useSequenceProcedureStats } from "@/hooks/useSequenceGame";
 import { formatDuration, weakestSteps } from "@/lib/sequenceProcedureStats";
-import {
-  buildSequenceStatsCsv,
-  exportSequenceStatsPdf,
-  sequenceStatsFileName,
-} from "@/lib/sequenceProcedureStatsExport";
 import { StatCard } from "@/components/ui/stat-card";
-import { logger } from "@/services/loggingService";
 import { EmptyState } from "@/components/ui/empty-state";
 
 export interface SequenceProcedureStatsCardProps {
@@ -64,7 +55,6 @@ export function SequenceProcedureStatsCard({
   className,
 }: SequenceProcedureStatsCardProps) {
   const [days, setDays] = useState<string>("30");
-  const [exportingPdf, setExportingPdf] = useState(false);
   const { data, isLoading, isError } = useSequenceProcedureStats(procedureId, Number(days));
 
   if (!procedureId) {
@@ -78,25 +68,6 @@ export function SequenceProcedureStatsCard({
   }
 
   const weak = data ? weakestSteps(data.steps) : [];
-  const exportMeta = {
-    procedureTitle: procedureTitle?.trim() || "Procedimento",
-    days: Number(days),
-  };
-
-  const handlePdf = async () => {
-    if (!data) return;
-    setExportingPdf(true);
-    try {
-      await exportSequenceStatsPdf(data, exportMeta);
-      toast.success("PDF gerado com sucesso");
-    } catch (err: unknown) {
-      logger.error("Falha ao exportar PDF do SOP", "SequenceProcedureStatsCard", err);
-      toast.error("Não foi possível gerar o PDF");
-    } finally {
-      setExportingPdf(false);
-    }
-  };
-
   return (
     <Card className={className}>
       <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
@@ -117,15 +88,6 @@ export function SequenceProcedureStatsCard({
               ))}
             </SelectContent>
           </Select>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => void handlePdf()}
-            disabled={!data || data.summary.attempts === 0 || exportingPdf}
-          >
-            <FileText className="mr-1.5 h-4 w-4" aria-hidden />
-            {exportingPdf ? "Gerando…" : "PDF"}
-          </Button>
         </div>
       </CardHeader>
 

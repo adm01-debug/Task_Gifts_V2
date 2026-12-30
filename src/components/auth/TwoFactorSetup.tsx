@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
-import { Shield, ShieldCheck, ShieldOff, Copy, Check, AlertTriangle, Download, KeyRound, Smartphone } from "lucide-react";
+import { Shield, ShieldCheck, ShieldOff, Copy, Check, AlertTriangle, KeyRound, Smartphone } from "lucide-react";
 import { toast } from "sonner";
 import { logger } from "@/services/loggingService";
 import QRCode from "qrcode";
@@ -17,26 +17,6 @@ import { useReauth } from "@/components/security/ReauthProvider";
 import { cn } from "@/lib/utils";
 
 const PASSOS = ["Escanear", "Confirmar código", "Guardar códigos"] as const;
-
-/** Nome do arquivo com os codigos de backup, para baixar e guardar fora do app. */
-const baixarCodigos = (codigos: string[]) => {
-  const conteudo = [
-    "Códigos de backup da autenticação de dois fatores",
-    "",
-    "Cada código serve uma única vez, no lugar do código do aplicativo.",
-    "",
-    ...codigos,
-    "",
-  ].join("\n");
-  const url = URL.createObjectURL(new Blob([conteudo], { type: "text/plain;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "codigos-de-backup-2fa.txt";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-};
 
 export function TwoFactorSetup() {
   const {
@@ -356,10 +336,6 @@ export function TwoFactorSetup() {
                           <Button size="sm" variant="outline" onClick={copyBackupCodes}>
                             {copiedBackup ? <Check className="h-4 w-4 mr-2" /> : <Copy className="h-4 w-4 mr-2" />}
                             Copiar códigos
-                          </Button>
-                          <Button size="sm" variant="outline" onClick={() => baixarCodigos(setupData.backupCodes)}>
-                            <Download className="h-4 w-4 mr-2" />
-                            Baixar .txt
                           </Button>
                         </div>
                       </div>
