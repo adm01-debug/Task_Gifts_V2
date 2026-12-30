@@ -97,8 +97,11 @@ begin
           or (ct.unlock_type = 'achievement'
                and (ct.unlock_requirement ->> 'count') is not null
                and v_conquistas >= (ct.unlock_requirement ->> 'count')::int)
-          or ct.unlock_type = 'purchase'
-           )
+          or (ct.unlock_type = 'purchase'
+               and exists (
+                     select 1 from public.shop_purchases sp
+                      where sp.user_id = p_user
+                        and sp.status in ('pending', 'approved', 'completed')))
        -- Titulo limitado respeita o teto de donos.
        and (
              not coalesce(ct.is_limited, false)
@@ -124,10 +127,8 @@ begin
            'Novo titulo',
            'Voce desbloqueou ' || ct.name || '.',
            'achievement'
-      from public.user_titles ut
-      join public.custom_titles ct on ct.id = ut.title_id
-     where ut.user_id = p_user
-       and ut.earned_at > now() - interval '5 seconds';
+     from inseridos i
+     join public.custom_titles ct on ct.id = i.title_id;
   end if;
 
   return v_entregues;
@@ -200,6 +201,9 @@ revoke all on function public.user_achievements_concede_titulos() from public, a
 revoke all on function public.shop_purchases_concede_titulos() from public, anon, authenticated;
 
 -- Quem ja cumpriu os requisitos antes da migration recebe agora.
+-- Titulo de compra so sai para quem tem compra: o laco passa por todos os
+-- perfis de proposito (nivel e conquista valem para todos), e a regra e que
+-- decide quem recebe o que.
 do $$
 declare
   v_user uuid;
