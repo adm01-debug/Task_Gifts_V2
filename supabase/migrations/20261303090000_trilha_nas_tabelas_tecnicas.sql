@@ -48,7 +48,10 @@ BEGIN
   LOOP
     EXECUTE format('CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.arquivar_registro_excluido()', t.relname);
     EXECUTE format('CREATE TRIGGER zz_exclusao_logica_inicio BEFORE DELETE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION public.barrar_exclusao_em_massa()', t.relname);
-    EXECUTE format('CREATE TRIGGER zz_exclusao_logica_uma_por_vez BEFORE DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.barrar_exclusao_em_massa()', t.relname);
+    EXECUTE format('CREATE TRIGGER zz_exclusao_logica_uma_por_vez BEFORE DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.barrar_exclusao_em_massa(%s)', t.relname, quote_literal('lista_tecnica'));
+-- A saida: apaga o antigo, guardando a linha inteira. Vai por gatilho de
+-- sentenca porque a rotina pode descartar em lote; o limite de um por vez nao
+-- vale aqui (a linha vai para a trilha do mesmo jeito).
   END LOOP;
 END $d$;
 
