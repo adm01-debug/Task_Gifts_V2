@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a95037a610eeaec3d65f2b3ae8a3803389d69e09",
+  "sha": "8a98d63d169f8d82c84ac088356c748944513ada",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-30 21:47 UTC",
+  "generated_at": "2026-12-30 22:15 UTC",
   "files_total": 2687,
   "code_files": 2520,
   "code_lines": 412712
@@ -224942,10 +224942,19 @@
   }
  },
  "git": {
-  "sha": "a95037a610eeaec3d65f2b3ae8a3803389d69e09",
+  "sha": "8a98d63d169f8d82c84ac088356c748944513ada",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8a98d63",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(garimpo): fecha G033 e G025 com prova arquivo a arquivo (#1267)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
    {
     "sha": "a95037a",
     "date": "2026-12-30",
@@ -225388,13 +225397,6 @@
      "src/index.css",
      "tailwind.config.ts"
     ]
-   },
-   {
-    "sha": "40e7b30",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1231)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -225421,6 +225423,10 @@
    [
     "eslint-suppressions.json",
     3
+   ],
+   [
+    "docs/garimpo/INVENTARIO.md",
+    2
    ],
    [
     "src/test/dashboardSemFormulaFicticia.test.ts",
@@ -225472,10 +225478,6 @@
    ],
    [
     "scripts/db-tests/exclusao-logica.sql",
-    2
-   ],
-   [
-    "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
     2
    ]
   ]

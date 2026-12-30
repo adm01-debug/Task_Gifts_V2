@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a95037a610eeaec3d65f2b3ae8a3803389d69e09",
+  "commit": "8a98d63d169f8d82c84ac088356c748944513ada",
   "branch": "main",
-  "data_commit": "2026-12-30T18:39:13-03:00",
+  "data_commit": "2026-12-30T18:49:17-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8a98d63",
+    "data": "2026-12-30",
+    "assunto": "chore(garimpo): fecha G033 e G025 com prova arquivo a arquivo (#1267)"
+   },
    {
     "sha": "a95037a",
     "data": "2026-12-30",
@@ -126,11 +131,6 @@
     "sha": "0a2ff24",
     "data": "2026-12-29",
     "assunto": "security(banco): fecha no servidor certificado, combo, 2FA, loja, missão e elogio (#1210)"
-   },
-   {
-    "sha": "f88978d",
-    "data": "2026-12-29",
-    "assunto": "feat(banco): exclusão lógica com trilha, restauração e sem exclusão em massa (#1208)"
    }
   ],
   "arquivos_mudados_7d": 945,

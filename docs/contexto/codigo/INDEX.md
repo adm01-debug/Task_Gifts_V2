@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a95037a610eeaec3d65f2b3ae8a3803389d69e09` (2026-12-30T18:39:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a98d63d169f8d82c84ac088356c748944513ada` (2026-12-30T18:49:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -318,7 +318,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17295 nós · 44241 arestas · 1238 comunidades · grafo do commit `a95037a6`
+- 17295 nós · 44242 arestas · 1235 comunidades · grafo do commit `8a98d63d`
 - comunidades maiores: vitest (389), card.tsx (372), button.tsx (347), cn (322), react (313), ManagerDashboard.tsx (198), @testing-library/react (195), react-router-dom (151), PesosDeTarefa.tsx (149), Shop.tsx (132), @tanstack/react-query (129), QuestBuilder.tsx (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `8a98d63` chore(garimpo): fecha G033 e G025 com prova arquivo a arquivo (#1267)
 - 2026-12-30 `a95037a` feat(e456): carga inicial de pesos, bonus com teto e estorno (#1254)
 - 2026-12-30 `47a22d3` test(e338): prova da porta 360 vira teste de banco descartavel, sem criar admin em producao (#1265)
 - 2026-12-30 `11ec562` chore(garimpo): inventario das 6 fontes de trabalho descartado (#1264)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `11873de` fix: retirar a exportacao de relatorio (CSV/Excel) das telas restantes (#1249)
 - 2026-12-29 `b3bcd34` feat: modelo 'nada se perde' generico para adotar em qualquer sistema (E768) (#1247)
 - 2026-12-29 `aaa5e61` feat(e183): nenhuma tela exporta dado de negocio para CSV (#1248)
-- 2026-12-29 `64a3109` fix(dashboard): performance por departamento usa o score do banco, sem formula inventada (#1246)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
