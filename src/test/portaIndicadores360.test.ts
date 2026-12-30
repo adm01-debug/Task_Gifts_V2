@@ -15,7 +15,7 @@ const EDGE = readFileSync("supabase/functions/indicadores-360/index.ts", "utf8")
 describe("entrada HTTP da porta (E338)", () => {
   it("chama a porta do banco com a chave recebida", () => {
     expect(EDGE).toContain('deps.rpc("indicadores_360_gifts", { p_chave: chave })');
-    expect(EDGE).toContain('return json(data);');
+    expect(EDGE).toContain("return json(data, 200, req);");
   });
 });
 

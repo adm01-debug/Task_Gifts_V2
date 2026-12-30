@@ -68,6 +68,19 @@ const FIXTURES: Record<string, ContractFixtures> = {
   "push-outbox-dispatcher": emptyBodyFixtures(),
   "push-public-key": emptyBodyFixtures(),
   "security-weekly-digest": emptyBodyFixtures(),
+  // indicadores-360/index.ts -> chave do consumidor no corpo do POST (o GET usa querystring)
+  "indicadores-360": {
+    valid: [
+      { nome: "chave do consumidor no corpo", payload: { chave: "a".repeat(64) } },
+      { nome: "sem a chave no corpo (GET manda no cabecalho)", payload: {} },
+    ],
+    missing: [],
+    wrongType: [
+      { nome: "chave numérica", payload: { chave: 123 }, field: "chave", code: "invalid_type" },
+    ],
+    empty: [{ nome: "chave em branco", payload: { chave: "" }, field: "chave", code: "too_small" }],
+    notObject: [{ nome: "string", payload: "chave", field: "(body)", code: "invalid_type" }],
+  },
   "verify-ip": emptyBodyFixtures(),
   "webhook-health-monitor": emptyBodyFixtures(),
 
