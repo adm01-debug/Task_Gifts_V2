@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "38f503eaea06cfe276e500927579962e4a19c672",
+  "sha": "98407db7c9c6cd4e507f4e05ff12460f79813c43",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-30 19:28 UTC",
-  "files_total": 2673,
-  "code_files": 2507,
-  "code_lines": 411156
+  "generated_at": "2026-12-30 19:30 UTC",
+  "files_total": 2681,
+  "code_files": 2515,
+  "code_lines": 411844
  },
  "version": "1.3.2",
- "facts_hash": "fd85f87d7616d241",
+ "facts_hash": "5b142f8c7de52fca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -208,7 +208,7 @@
   "languages": {
    ".ts": 1043,
    ".tsx": 946,
-   ".sql": 482,
+   ".sql": 490,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -29268,7 +29268,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260711194726_d4508070-d4f0-4b68-9cc4-83171b3b1d84.sql",
+    "src": "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE result jsonb; total_users integer; active_users_today integer; active_users_week integer; level_5_plus integer; total_xp_earned integer; total_quests_completed integer; total_kudos integer; punctual_checkins integer; total_checkins integer; completed_trails integer; total_enrollments integer; avg_training_hours numeric; BEGIN PERFORM public._require_admin(); SELECT COUNT(*) INTO total_users FROM profiles; SELECT COUNT(DISTINCT user_id) INTO active_users_today FROM attendance_records WHERE DATE(check_in) = CURRENT_DATE; SELECT COUNT(DISTINCT user_id) INTO active_users_week FROM attendance_records WHERE check_in >= DATE_TRUNC('week', CURRENT_DATE); SELECT COUNT(*) INTO level_5_plus FRO …",
@@ -29295,7 +29295,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712110233_c2c516f4-081f-48da-a073-abbbe32b95c6.sql",
+    "src": "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE result jsonb := '[]'::jsonb; month_data jsonb; month_start date; month_end date; i integer; month_users integer; month_xp integer; month_punctual integer; month_total integer; month_enrollments integer; month_completed integer; BEGIN PERFORM public._require_admin(); FOR i IN 0..5 LOOP month_start := DATE_TRUNC('month', CURRENT_DATE - (i || ' months')::interval)::date; month_end := (month_start + INTERVAL '1 month' - INTERVAL '1 day')::date; SELECT COUNT(*) INTO month_users FROM profiles WHERE DATE(created_at) <= month_end; SELECT COALESCE(SUM(xp), 0) INTO month_xp FROM profiles WHERE DATE(created_at) <= month_end; SELECT COUNT(*) FILTER (WHERE is_punctual = true), COUNT(*) INTO month …",
@@ -29316,7 +29316,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712110233_c2c516f4-081f-48da-a073-abbbe32b95c6.sql",
+    "src": "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE result jsonb := '[]'::jsonb; BEGIN PERFORM public._require_admin(); SELECT COALESCE(jsonb_agg(dept_data), '[]'::jsonb) INTO result FROM ( SELECT jsonb_build_object( 'id', d.id, 'name', d.name, 'color', d.color, 'employeeCount', (SELECT COUNT(*) FROM team_members tm WHERE tm.department_id = d.id), 'totalXp', COALESCE(( SELECT SUM(p.xp) FROM team_members tm JOIN profiles p ON p.id = tm.user_id WHERE tm.department_id = d.id ), 0), 'avgLevel', COALESCE(( SELECT ROUND(AVG(p.level), 1) FROM team_members tm JOIN profiles p ON p.id = tm.user_id WHERE tm.department_id = d.id ), 0), 'punctualityRate', COALESCE(( SELECT ROUND( (COUNT(*) FILTER (WHERE ar.is_punctual = true)::numeric / NULLIF(COU …",
@@ -41379,6 +41379,8 @@
    "supabase/migrations/20261229160000_corrige_tipo_dos_avisos_de_pesquisa.sql",
    "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
    "supabase/migrations/20261230090000_backfill_janela_de_silencio_dos_avisos.sql",
+   "supabase/migrations/20261230124500_e513_horas_de_treino_reais.sql",
+   "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql",
    "supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql",
    "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql",
    "supabase/migrations/20261232000000_compra_da_loja_atomica.sql",
@@ -41472,6 +41474,8 @@
    "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
    "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
    "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
+   "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
+   "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
    "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql",
    "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
    "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
@@ -51494,6 +51498,54 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_executive_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261230124500_e513_horas_de_treino_reais.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_executive_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261230124500_e513_horas_de_treino_reais.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_department_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_department_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_monthly_trends",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_monthly_trends",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql"
    },
    {
     "kind": "revoke",
@@ -64041,8 +64093,8 @@
   },
   {
    "module": "scripts",
-   "files": 82,
-   "lines": 24640,
+   "files": 86,
+   "lines": 24948,
    "tables": [
     "a",
     "contacts",
@@ -64172,12 +64224,14 @@
     "scripts/db-tests/esquema-liga-xp.sql",
     "scripts/db-tests/esquema-liga.sql",
     "scripts/db-tests/esquema-loja-admin-e-teto.sql",
+    "scripts/db-tests/esquema-metricas-executivas.sql",
     "scripts/db-tests/esquema-minimo.sql",
     "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
     "scripts/db-tests/esquema-missao-kudos.sql",
     "scripts/db-tests/esquema-ponto-e-trilha.sql",
     "scripts/db-tests/esquema-ponto-no-servidor.sql",
     "scripts/db-tests/esquema-privilegios.sql",
+    "scripts/db-tests/esquema-relatorio-executivo.sql",
     "scripts/db-tests/esquema-segunda-leva.sql",
     "scripts/db-tests/exclusao-logica.sql",
     "scripts/db-tests/fora-bitrix24.sql",
@@ -64189,21 +64243,19 @@
     "scripts/db-tests/liga-fechamento.sql",
     "scripts/db-tests/liga-xp-no-servidor.sql",
     "scripts/db-tests/loja-admin-grava.sql",
+    "scripts/db-tests/metricas-executivas.sql",
     "scripts/db-tests/missao-e-kudos-sem-forja.sql",
     "scripts/db-tests/missao-e-kudos.sql",
     "scripts/db-tests/ponto-no-servidor.sql",
     "scripts/db-tests/ponto-unico-por-dia.sql",
     "scripts/db-tests/privilegios-minimos.sql",
     "scripts/db-tests/progresso-de-trilha.sql",
+    "scripts/db-tests/relatorio-executivo.sql",
     "scripts/db-tests/resgate-com-teto.sql",
     "scripts/db-tests/segunda-leva.sql",
     "scripts/maintenance/lib.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
-    "scripts/maintenance/run.mjs",
-    "scripts/maintenance/typecheck.mjs",
-    "scripts/regras_negocio/generate.py",
-    "scripts/regras_negocio/indice.py",
-    "scripts/regras_negocio/test_generate.py"
+    "scripts/maintenance/run.mjs"
    ]
   },
   {
@@ -65434,7 +65486,7 @@
   {
    "module": "src/test",
    "files": 765,
-   "lines": 86432,
+   "lines": 86450,
    "tables": [
     "enps_responses",
     "kudos",
@@ -65828,8 +65880,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 419,
-   "lines": 58840,
+   "files": 421,
+   "lines": 59052,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -65920,14 +65972,16 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 4,
-   "lines": 301,
+   "files": 6,
+   "lines": 451,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
+    "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
     "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql",
     "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
     "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
@@ -111229,6 +111283,10 @@
     "name": "o eixo do grafico vai de 0 a 100 e a dica escreve a mesma escala"
    },
    {
+    "file": "src/test/dashboardSemFormulaFicticia.test.ts",
+    "name": "horas de treino vem da duracao real do modulo, nao de uma constante"
+   },
+   {
     "file": "src/test/datasDeCelebracao.test.tsx",
     "name": "Card de datas de celebração"
    },
@@ -138572,7 +138630,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260711194726_d4508070-d4f0-4b68-9cc4-83171b3b1d84.sql",
+    "src": "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE result jsonb; total_users integer; active_users_today integer; active_users_week integer; level_5_plus integer; total_xp_earned integer; total_quests_completed integer; total_kudos integer; punctual_checkins integer; total_checkins integer; completed_trails integer; total_enrollments integer; avg_training_hours numeric; BEGIN PERFORM public._require_admin(); SELECT COUNT(*) INTO total_users FROM profiles; SELECT COUNT(DISTINCT user_id) INTO active_users_today FROM attendance_records WHERE DATE(check_in) = CURRENT_DATE; SELECT COUNT(DISTINCT user_id) INTO active_users_week FROM attendance_records WHERE check_in >= DATE_TRUNC('week', CURRENT_DATE); SELECT COUNT(*) INTO level_5_plus FRO …",
@@ -138599,7 +138657,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712110233_c2c516f4-081f-48da-a073-abbbe32b95c6.sql",
+    "src": "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE result jsonb := '[]'::jsonb; month_data jsonb; month_start date; month_end date; i integer; month_users integer; month_xp integer; month_punctual integer; month_total integer; month_enrollments integer; month_completed integer; BEGIN PERFORM public._require_admin(); FOR i IN 0..5 LOOP month_start := DATE_TRUNC('month', CURRENT_DATE - (i || ' months')::interval)::date; month_end := (month_start + INTERVAL '1 month' - INTERVAL '1 day')::date; SELECT COUNT(*) INTO month_users FROM profiles WHERE DATE(created_at) <= month_end; SELECT COALESCE(SUM(xp), 0) INTO month_xp FROM profiles WHERE DATE(created_at) <= month_end; SELECT COUNT(*) FILTER (WHERE is_punctual = true), COUNT(*) INTO month …",
@@ -138620,7 +138678,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712110233_c2c516f4-081f-48da-a073-abbbe32b95c6.sql",
+    "src": "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE result jsonb := '[]'::jsonb; BEGIN PERFORM public._require_admin(); SELECT COALESCE(jsonb_agg(dept_data), '[]'::jsonb) INTO result FROM ( SELECT jsonb_build_object( 'id', d.id, 'name', d.name, 'color', d.color, 'employeeCount', (SELECT COUNT(*) FROM team_members tm WHERE tm.department_id = d.id), 'totalXp', COALESCE(( SELECT SUM(p.xp) FROM team_members tm JOIN profiles p ON p.id = tm.user_id WHERE tm.department_id = d.id ), 0), 'avgLevel', COALESCE(( SELECT ROUND(AVG(p.level), 1) FROM team_members tm JOIN profiles p ON p.id = tm.user_id WHERE tm.department_id = d.id ), 0), 'punctualityRate', COALESCE(( SELECT ROUND( (COUNT(*) FILTER (WHERE ar.is_punctual = true)::numeric / NULLIF(COU …",
@@ -153716,6 +153774,8 @@
    "supabase/migrations/20261229000000_janela_de_silencio_dos_avisos.sql",
    "supabase/migrations/20261229150000_modelos_de_notificacao_ligados_ao_evento.sql",
    "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
+   "supabase/migrations/20261230124500_e513_horas_de_treino_reais.sql",
+   "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql",
    "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql",
    "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
    "supabase/migrations/20261233070000_ux_feedback_tela.sql",
@@ -163882,6 +163942,54 @@
    },
    {
     "kind": "revoke",
+    "privs": "execute",
+    "object": "get_executive_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261230124500_e513_horas_de_treino_reais.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_executive_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261230124500_e513_horas_de_treino_reais.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_department_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_department_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_monthly_trends",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_monthly_trends",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "aplicar_trilha_exclusao",
     "objkind": "function",
@@ -170425,6 +170533,10 @@
     "starts_at timestamptz not null default now() - interval '1 day', ends_at timestamptz not null default now() + interval '1 day',"
    ]
   },
+  "scripts/db-tests/esquema-metricas-executivas.sql": {
+   "path": "scripts/db-tests/esquema-metricas-executivas.sql",
+   "lines": 59
+  },
   "scripts/db-tests/esquema-minimo.sql": {
    "path": "scripts/db-tests/esquema-minimo.sql",
    "lines": 28
@@ -170454,6 +170566,10 @@
    "path": "scripts/db-tests/esquema-privilegios.sql",
    "lines": 60,
    "uses_service_role": true
+  },
+  "scripts/db-tests/esquema-relatorio-executivo.sql": {
+   "path": "scripts/db-tests/esquema-relatorio-executivo.sql",
+   "lines": 52
   },
   "scripts/db-tests/esquema-segunda-leva.sql": {
    "path": "scripts/db-tests/esquema-segunda-leva.sql",
@@ -170530,6 +170646,10 @@
    "path": "scripts/db-tests/loja-admin-grava.sql",
    "lines": 82
   },
+  "scripts/db-tests/metricas-executivas.sql": {
+   "path": "scripts/db-tests/metricas-executivas.sql",
+   "lines": 70
+  },
   "scripts/db-tests/missao-e-kudos-sem-forja.sql": {
    "path": "scripts/db-tests/missao-e-kudos-sem-forja.sql",
    "lines": 246,
@@ -170561,6 +170681,22 @@
   "scripts/db-tests/progresso-de-trilha.sql": {
    "path": "scripts/db-tests/progresso-de-trilha.sql",
    "lines": 98
+  },
+  "scripts/db-tests/relatorio-executivo.sql": {
+   "path": "scripts/db-tests/relatorio-executivo.sql",
+   "lines": 127,
+   "temporal": [
+    "('40000000-0000-0000-0000-00000000000a', 8, 800, 20, now() - interval '60 days'),",
+    "('40000000-0000-0000-0000-00000000000a', date_trunc('day', now()) - interval '1 day' + interval '12 hours', true),",
+    "('40000000-0000-0000-0000-00000000000a', date_trunc('day', now()) - interval '2 day' + interval '12 hours', true),",
+    "('40000000-0000-0000-0000-00000000000a', date_trunc('week', current_date) - interval '5 days', false),",
+    "('40000000-0000-0000-0000-00000000000b', 2, 50, 0, now() - interval '60 days'),",
+    "('40000000-0000-0000-0000-00000000000b', date_trunc('week', current_date) - interval '2 days', false),",
+    "('40000000-0000-0000-0000-00000000000c', 4, 120, 4, now() - interval '60 days'),",
+    "('40000000-0000-0000-0000-00000000000c', date_trunc('day', now()) + interval '12 hours', true),",
+    "('40000000-0000-0000-0000-00000000000d', 4, 120, 4, now() - interval '60 days');",
+    "('40000000-0000-0000-0000-00000000000d', date_trunc('day', now()) + interval '12 hours', true);"
+   ]
   },
   "scripts/db-tests/resgate-com-teto.sql": {
    "path": "scripts/db-tests/resgate-com-teto.sql",
@@ -206137,12 +206273,13 @@
   },
   "src/test/dashboardSemFormulaFicticia.test.ts": {
    "path": "src/test/dashboardSemFormulaFicticia.test.ts",
-   "lines": 22,
+   "lines": 40,
    "is_test": true,
    "tests": [
     "dashboard executivo nao inventa numero (E513)",
     "o score do grafico vem do banco, sem soma de nivel com assiduidade",
-    "o eixo do grafico vai de 0 a 100 e a dica escreve a mesma escala"
+    "o eixo do grafico vai de 0 a 100 e a dica escreve a mesma escala",
+    "horas de treino vem da duracao real do modulo, nao de uma constante"
    ]
   },
   "src/test/datasDeCelebracao.test.tsx": {
@@ -223825,6 +223962,16 @@
    "path": "supabase/migrations/20261230090000_backfill_janela_de_silencio_dos_avisos.sql",
    "lines": 25
   },
+  "supabase/migrations/20261230124500_e513_horas_de_treino_reais.sql": {
+   "path": "supabase/migrations/20261230124500_e513_horas_de_treino_reais.sql",
+   "lines": 63,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql": {
+   "path": "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql",
+   "lines": 149,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql": {
    "path": "supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql",
    "lines": 384
@@ -224338,6 +224485,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql": {
+   "path": "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
+   "lines": 43
+  },
+  "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql": {
+   "path": "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
+   "lines": 107
+  },
   "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql": {
    "path": "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql",
    "lines": 224
@@ -224492,10 +224647,35 @@
   }
  },
  "git": {
-  "sha": "38f503eaea06cfe276e500927579962e4a19c672",
+  "sha": "98407db7c9c6cd4e507f4e05ff12460f79813c43",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "98407db",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(e513): relatorio executivo sem formula inventada (#1259)",
+    "files": [
+     "scripts/db-tests/esquema-relatorio-executivo.sql",
+     "scripts/db-tests/relatorio-executivo.sql",
+     "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql",
+     "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql"
+    ]
+   },
+   {
+    "sha": "0ee4d06",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(e513): horas de treino vem da duracao real do modulo, nao de constante (#1258)",
+    "files": [
+     "scripts/db-tests/esquema-metricas-executivas.sql",
+     "scripts/db-tests/metricas-executivas.sql",
+     "src/test/dashboardSemFormulaFicticia.test.ts",
+     "supabase/migrations/20261230124500_e513_horas_de_treino_reais.sql",
+     "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql"
+    ]
+   },
    {
     "sha": "38f503e",
     "date": "2026-12-30",
@@ -224910,20 +225090,6 @@
     "author": "adm01-debug",
     "subject": "fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1232)",
     "files": []
-   },
-   {
-    "sha": "4db613b",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(design): titulos sem classe propria seguem a escala e nao crescem com a tela (#1229)",
-    "files": []
-   },
-   {
-    "sha": "7dfbe71",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1221)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -224950,6 +225116,10 @@
    [
     "eslint-suppressions.json",
     3
+   ],
+   [
+    "src/test/dashboardSemFormulaFicticia.test.ts",
+    2
    ],
    [
     "src/pages/AdminPanel.tsx",
@@ -225001,10 +225171,6 @@
    ],
    [
     "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
-    2
-   ],
-   [
-    "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
     2
    ]
   ]

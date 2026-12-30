@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "38f503eaea06cfe276e500927579962e4a19c672",
+  "commit": "98407db7c9c6cd4e507f4e05ff12460f79813c43",
   "branch": "main",
-  "data_commit": "2026-12-30T16:25:41-03:00",
+  "data_commit": "2026-12-30T16:25:51-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "98407db",
+    "data": "2026-12-30",
+    "assunto": "fix(e513): relatorio executivo sem formula inventada (#1259)"
+   },
+   {
+    "sha": "0ee4d06",
+    "data": "2026-12-30",
+    "assunto": "fix(e513): horas de treino vem da duracao real do modulo, nao de constante (#1258)"
+   },
    {
     "sha": "38f503e",
     "data": "2026-12-30",
@@ -121,19 +131,9 @@
     "sha": "ed40f4d",
     "data": "2026-12-29",
     "assunto": "fix(metas): tela de metas em portugues simples (#1235)"
-   },
-   {
-    "sha": "b8cfee1",
-    "data": "2026-12-29",
-    "assunto": "fix(design): E074 fecha a escala de cantos em quatro degraus (#1234)"
-   },
-   {
-    "sha": "40e7b30",
-    "data": "2026-12-29",
-    "assunto": "fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1231)"
    }
   ],
-  "arquivos_mudados_7d": 932,
+  "arquivos_mudados_7d": 940,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2657,
+  "arquivos_total": 2665,
   "arquivos_codigo": 2019,
-  "linhas_codigo": 341003,
+  "linhas_codigo": 341021,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,11 +322,11 @@
   "hooks": 190,
   "edge_functions": 26,
   "tabelas": 261,
-  "migrations": 419,
+  "migrations": 421,
   "cron_jobs": 48,
   "testes": 796,
   "workflows": 8,
-  "scripts": 72,
+  "scripts": 76,
   "docs_md": 98
  },
  "por_pasta": {
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 765,
-   "linhas": 86432
+   "linhas": 86450
   },
   "src/types": {
    "arquivos": 2,
@@ -735,13 +735,17 @@
    "scripts/db-tests/esquema-liga-xp.sql",
    "scripts/db-tests/esquema-liga.sql",
    "scripts/db-tests/esquema-loja-admin-e-teto.sql",
+   "scripts/db-tests/esquema-metricas-executivas.sql",
    "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",
+   "scripts/db-tests/esquema-relatorio-executivo.sql",
    "scripts/db-tests/kudos-so-pela-rpc.sql",
    "scripts/db-tests/liga-xp-no-servidor.sql",
    "scripts/db-tests/loja-admin-grava.sql",
+   "scripts/db-tests/metricas-executivas.sql",
    "scripts/db-tests/missao-e-kudos-sem-forja.sql",
    "scripts/db-tests/ponto-no-servidor.sql",
+   "scripts/db-tests/relatorio-executivo.sql",
    "scripts/db-tests/resgate-com-teto.sql"
   ],
   "env_usadas_nao_declaradas": [

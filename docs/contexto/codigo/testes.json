@@ -2026,9 +2026,9 @@
   {
    "arquivo": "src/test/dashboardSemFormulaFicticia.test.ts",
    "tipo": "unit",
-   "linhas": 22,
+   "linhas": 40,
    "testa": [],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/test/datasDeCelebracao.test.tsx",

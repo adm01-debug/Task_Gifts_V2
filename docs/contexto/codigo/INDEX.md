@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `38f503eaea06cfe276e500927579962e4a19c672` (2026-12-30T16:25:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `98407db7c9c6cd4e507f4e05ff12460f79813c43` (2026-12-30T16:25:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1987), SQL (482), Markdown (98), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1987), SQL (490), Markdown (98), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2657 |
+| arquivos_total | 2665 |
 | arquivos_codigo | 2019 |
-| linhas_codigo | 341003 |
+| linhas_codigo | 341021 |
 | rotas | 98 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 190 |
 | edge_functions | 26 |
 | tabelas | 261 |
-| migrations | 419 |
+| migrations | 421 |
 | cron_jobs | 48 |
 | testes | 796 |
 | workflows | 8 |
-| scripts | 72 |
+| scripts | 76 |
 | docs_md | 98 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (*.test) (768), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (49), scripts/ci (7), scripts/db-audit (4)
+- scripts: scripts/db-tests (53), scripts/ci (7), scripts/db-audit (4)
 - docs: (raiz) (15), docs (9), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -312,14 +312,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
-- scripts_orfaos: 18 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
+- scripts_orfaos: 22 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17224 nós · 44165 arestas · 1235 comunidades · grafo do commit `38f503ea`
-- comunidades maiores: vitest (390), button.tsx (367), card.tsx (306), lucide-react (250), @testing-library/react (216), react (195), cn (184), react-router-dom (174), formatNumber (139), profilesService.ts (130), AdminPanel.tsx (129), @tanstack/react-query (115)
+- 17258 nós · 44196 arestas · 1238 comunidades · grafo do commit `98407db7`
+- comunidades maiores: lucide-react (464), vitest (373), button.tsx (344), react (256), @testing-library/react (196), getErrorMessage (169), cn (167), EmptyState (152), formatNumber (146), AdminPanel.tsx (122), profilesService.ts (119), PageShell.tsx (118)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -417,6 +417,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `98407db` fix(e513): relatorio executivo sem formula inventada (#1259)
+- 2026-12-30 `0ee4d06` fix(e513): horas de treino vem da duracao real do modulo, nao de constante (#1258)
 - 2026-12-30 `38f503e` feat(e338): tela para administrar a chave da porta de números do Promo 360 (#1257)
 - 2026-12-30 `d3c42e4` chore(e338): consulta pronta para conferir a porta depois do apply (#1261)
 - 2026-12-30 `9774315` chore(e183): tira a exportacao de relatorio do sistema (#1256)
@@ -430,8 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `ecdd4c2` feat: peso por tarefa e natureza do atraso com bonus (E456) (#1245)
 - 2026-12-29 `70c7835` feat: porta de numeros indicadores-360 para o Promo 360 (#1244)
 - 2026-12-29 `3c9cd05` fix(exclusao): telas apontam para Registros excluidos em vez de prometer irreversibilidade (#1243)
-- 2026-12-29 `90d0611` docs(estado): fecha a auditoria de resgate com o que foi aplicado em producao (#1241)
-- 2026-12-29 `de39c58` fix(notificacoes): lembrete de ponto aponta para a tabela que existe (#1240)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

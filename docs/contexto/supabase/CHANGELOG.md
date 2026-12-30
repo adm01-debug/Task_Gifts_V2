@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 19:30 UTC
+
+- **edge functions** adicionado (1): `indicadores-360`
+- **edge functions** alterado (14): `ai-coach`, `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-device-revoked`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `send-campaign-push`, `tarefa-eventos`, `webhook-health-monitor`, `zapp-mensagens`, `zapp-mensagens-canal`
+- **functions** alterado (4): `public._require_admin()`, `public.get_department_metrics()`, `public.get_executive_metrics()`, `public.get_monthly_trends()`
+
 ## 2026-12-30 19:28 UTC
 
 - **functions** alterado (6): `public.arquivar_registro_excluido()`, `public.barrar_exclusao_em_massa()`, `public.barrar_truncate()`, `public.has_role(_user_id uuid, _role app_role)`, `public.indicadores_360_cadastrar_chave(p_nome text, p_chave text, p_empresa_id text, p_expira_em timestamp with time zone)`, `public.indicadores_360_gifts(p_chave text)`

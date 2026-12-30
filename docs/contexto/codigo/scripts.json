@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 72,
+ "total": 76,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -381,6 +381,15 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/db-tests/esquema-metricas-executivas.sql",
+   "descricao": null,
+   "linhas": 59,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/esquema-minimo.sql",
    "descricao": null,
    "linhas": 28,
@@ -433,6 +442,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/esquema-relatorio-executivo.sql",
+   "descricao": null,
+   "linhas": 52,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/db-tests/esquema-segunda-leva.sql",
@@ -534,6 +552,15 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/db-tests/metricas-executivas.sql",
+   "descricao": null,
+   "linhas": 70,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/missao-e-kudos-sem-forja.sql",
    "descricao": null,
    "linhas": 246,
@@ -586,6 +613,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/relatorio-executivo.sql",
+   "descricao": null,
+   "linhas": 127,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/db-tests/resgate-com-teto.sql",
