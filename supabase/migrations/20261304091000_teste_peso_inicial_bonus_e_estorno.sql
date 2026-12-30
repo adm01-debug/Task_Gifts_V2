@@ -47,7 +47,7 @@ BEGIN
 
   -- 3) Exemplo 1: FI-20 (peso 2) atrasada 10 h uteis, G1, dano 0, circunstancia 0,75.
   --    Ganho por concluir = 10 (metade de 20). Perda = 7,5 -> 8.
-  v_j := public.simular_atraso_da_tarefa('Finance', 'FI-20', 10, 0, 'G1', 0.75, 0);
+  v_j := public.simular_atraso_da_tarefa('Finance', 'FI-20', 10::numeric, 0::smallint, 'G1', 0.75::numeric, 0::integer);
   IF (v_j ->> 'peso')::integer <> 2 THEN
     RAISE EXCEPTION 'Exemplo 1: peso % (esperado 2)', v_j ->> 'peso';
   END IF;
@@ -67,7 +67,7 @@ BEGIN
   RAISE NOTICE 'Exemplo 1 ok: ganho +10 (metade de 20), perda -8';
 
   -- 4) Exemplo 2: CH-22 (peso 5) atrasada 20 h uteis, dano 3, G1 -> 150 cortado em 100.
-  v_j := public.simular_atraso_da_tarefa('Champions', 'CH-22', 20, 3, 'G1', 1, 600);
+  v_j := public.simular_atraso_da_tarefa('Champions', 'CH-22', 20::numeric, 3::smallint, 'G1', 1::numeric, 600::integer);
   IF (v_j ->> 'valor_pontos')::integer <> 50 THEN
     RAISE EXCEPTION 'Exemplo 2: valor % (esperado 50)', v_j ->> 'valor_pontos';
   END IF;
@@ -78,7 +78,7 @@ BEGIN
     RAISE EXCEPTION 'Exemplo 2: perda aplicada % (esperado 100 no teto G1)', v_j ->> 'perda_aplicada';
   END IF;
   --    Depois o gestor sobe para G2b: 225, teto 5x = 250, teto do mes 180 -> aplica 180.
-  v_j := public.simular_atraso_da_tarefa('Champions', 'CH-22', 20, 3, 'G2b', 1, 600);
+  v_j := public.simular_atraso_da_tarefa('Champions', 'CH-22', 20::numeric, 3::smallint, 'G2b', 1::numeric, 600::integer);
   IF (v_j ->> 'perda_bruta')::integer <> 225 THEN
     RAISE EXCEPTION 'Exemplo 2 G2b: perda bruta % (esperado 225)', v_j ->> 'perda_bruta';
   END IF;
@@ -91,14 +91,15 @@ BEGIN
   RAISE NOTICE 'Exemplo 2 ok: G1 150 -> 100; G2b 225, aplica 180, corta 45';
 
   -- 5) Exemplo 4: LO-02 (peso 3) atrasada 10 h uteis, dano 1, G3 -> 56.
-  v_j := public.simular_atraso_da_tarefa('Logistica', 'LO-02', 10, 1, 'G3', 1, 0);
+  v_j := public.simular_atraso_da_tarefa('Logistica', 'LO-02', 10::numeric, 1::smallint, 'G3', 1::numeric, 0::integer);
   IF (v_j ->> 'perda_aplicada')::integer <> 56 THEN
     RAISE EXCEPTION 'Exemplo 4: perda % (esperado 56)', v_j ->> 'perda_aplicada';
   END IF;
   RAISE NOTICE 'Exemplo 4 ok: G3 aplica -56';
 
-  -- 6) Exemplo 5: ES-01 (peso 4) G4, dano 2 -> 400 brutos, sem teto por tarefa.
-  v_j := public.simular_atraso_da_tarefa('Estoki', 'ES-01', 0, 2, 'G4', 1, 0);
+  -- 6) Exemplo 5: ES-01 (peso 4) G4, dano 2, 20 h uteis (fator 1,0)
+  --    -> 400 brutos, sem teto por tarefa nem teto do mes.
+  v_j := public.simular_atraso_da_tarefa('Estoki', 'ES-01', 20::numeric, 2::smallint, 'G4', 1::numeric, 0::integer);
   IF (v_j ->> 'perda_aplicada')::integer <> 400 THEN
     RAISE EXCEPTION 'Exemplo 5: perda % (esperado 400)', v_j ->> 'perda_aplicada';
   END IF;

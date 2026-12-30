@@ -37,143 +37,143 @@ END
 $antes$;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
-  ('Champions', 'CH-01', 'Distribuir lead', 0, 1, 2, 1, 1, true, false, false, 'pessoa', 60, 'CH-01', 'Coord. Comercial', 2, 'parcial'),
-  ('Champions', 'CH-02', 'Primeiro contato com a empresa', 0, 1, 2, 0, 1, true, false, false, 'pessoa', 60, 'CH-02', 'Closer / SDR', 4, 'parcial'),
-  ('Champions', 'CH-03', 'Marcar lead qualificado ou descartado', 0, 0, 0, 1, 0, true, false, false, 'pessoa', NULL, 'CH-03', 'Closer / SDR', 0, 'nao'),
-  ('Champions', 'CH-07', 'Montar orcamento', 0, 1, 2, 0, 1, true, false, false, 'pessoa', NULL, 'CH-07', 'Closer', 4, 'sim'),
-  ('Champions', 'CH-08', 'Follow-up do orcamento', 0, 1, 1, 0, 0, true, false, false, 'pessoa', NULL, 'CH-08', 'Closer', 2, 'sim'),
-  ('Champions', 'CH-09', 'Retomar negociacao parada', 0, 1, 1, 0, 0, true, false, false, 'pessoa', 4320, 'CH-09', 'Closer', 2, 'nao'),
-  ('Champions', 'CH-12', 'Completar dados de faturamento e entrega', 1, 1, 0, 2, 0, true, false, false, 'pessoa', 240, 'CH-12', 'Closer', 3, 'sim'),
-  ('Champions', 'CH-14', 'Credito reprovado: negociar pagamento antecipado', 1, 2, 1, 1, 0, true, false, false, 'pessoa', 240, 'CH-14', 'Closer', 4, 'sim'),
-  ('Champions', 'CH-15', 'Formalizar o pedido por e-mail', 2, 2, 1, 2, 0, true, false, false, 'pessoa', 480, 'CH-15', 'Closer', 4, 'sim'),
-  ('Champions', 'CH-19', 'Pos-venda: confirmar entrega e pedir avaliacao', 0, 0, 1, 0, 0, true, false, false, 'pessoa', 480, 'CH-19', 'Closer', 1, 'nao'),
-  ('Champions', 'CH-20', 'Tratar avaliacao baixa do cliente', 0, 1, 2, 0, 1, true, false, false, 'pessoa', NULL, 'CH-20', 'Closer e Coord. Comercial', 1, 'nao'),
-  ('Champions', 'CH-21', 'Decidir pedido de cancelamento', 1, 2, 1, 2, 1, true, false, false, 'pessoa', NULL, 'CH-21', 'Coord. Comercial', 2, 'nao'),
-  ('Champions', 'CH-22', 'Aprovar primeira peca (lado comercial)', 2, 2, 2, 2, 2, true, false, false, 'pessoa', 240, 'CH-22', 'Closer', 3, 'sim'),
-  ('Champions', 'CH-23', 'Revisar layout e enviar ao cliente', 1, 1, 2, 1, 0, true, false, false, 'pessoa', NULL, 'CH-23', 'Closer', 2, 'nao')
+  ('Champions', 'CH-01', 'Distribuir lead', 0, 1, 2, 1, 1, false, false, true, 'pessoa', 60, 'CH-01', 'Coord. Comercial', 2, 'parcial'),
+  ('Champions', 'CH-02', 'Primeiro contato com a empresa', 0, 1, 2, 0, 1, false, false, true, 'pessoa', 60, 'CH-02', 'Closer / SDR', 4, 'parcial'),
+  ('Champions', 'CH-03', 'Marcar lead qualificado ou descartado', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'CH-03', 'Closer / SDR', 0, 'nao'),
+  ('Champions', 'CH-07', 'Montar orcamento', 0, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'CH-07', 'Closer', 4, 'sim'),
+  ('Champions', 'CH-08', 'Follow-up do orcamento', 0, 1, 1, 0, 0, false, false, true, 'pessoa', NULL, 'CH-08', 'Closer', 2, 'sim'),
+  ('Champions', 'CH-09', 'Retomar negociacao parada', 0, 1, 1, 0, 0, false, false, true, 'pessoa', 4320, 'CH-09', 'Closer', 2, 'nao'),
+  ('Champions', 'CH-12', 'Completar dados de faturamento e entrega', 1, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'CH-12', 'Closer', 3, 'sim'),
+  ('Champions', 'CH-14', 'Credito reprovado: negociar pagamento antecipado', 1, 2, 1, 1, 0, false, false, true, 'pessoa', 240, 'CH-14', 'Closer', 4, 'sim'),
+  ('Champions', 'CH-15', 'Formalizar o pedido por e-mail', 2, 2, 1, 2, 0, false, false, true, 'pessoa', 480, 'CH-15', 'Closer', 4, 'sim'),
+  ('Champions', 'CH-19', 'Pos-venda: confirmar entrega e pedir avaliacao', 0, 0, 1, 0, 0, false, false, true, 'pessoa', 480, 'CH-19', 'Closer', 1, 'nao'),
+  ('Champions', 'CH-20', 'Tratar avaliacao baixa do cliente', 0, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'CH-20', 'Closer e Coord. Comercial', 1, 'nao'),
+  ('Champions', 'CH-21', 'Decidir pedido de cancelamento', 1, 2, 1, 2, 1, false, false, true, 'pessoa', NULL, 'CH-21', 'Coord. Comercial', 2, 'nao'),
+  ('Champions', 'CH-22', 'Aprovar primeira peca (lado comercial)', 2, 2, 2, 2, 2, false, false, true, 'pessoa', 240, 'CH-22', 'Closer', 3, 'sim'),
+  ('Champions', 'CH-23', 'Revisar layout e enviar ao cliente', 1, 1, 2, 1, 0, false, false, true, 'pessoa', NULL, 'CH-23', 'Closer', 2, 'nao')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
-  ('Gifts', 'GI-02', 'Aprovar desconto acima da alada', 0, 1, 2, 1, 0, true, false, false, 'pessoa', 120, 'GI-02', 'Coord. Comercial', 2, 'nao'),
-  ('Gifts', 'GI-06', 'Conferir o PDF da proposta', 0, 1, 2, 0, 1, true, false, false, 'pessoa', NULL, 'GI-06', 'Closer', 2, 'nao')
+  ('Gifts', 'GI-02', 'Aprovar desconto acima da alada', 0, 1, 2, 1, 0, false, false, true, 'pessoa', 120, 'GI-02', 'Coord. Comercial', 2, 'nao'),
+  ('Gifts', 'GI-06', 'Conferir o PDF da proposta', 0, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'GI-06', 'Closer', 2, 'nao')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
-  ('Design', 'DS-01', 'Criar layout/mockup do produto', 1, 1, 2, 1, 0, true, false, false, 'pessoa', 480, 'DS-01', 'Designer', 2, 'sim'),
-  ('Design', 'DS-02', 'Distribuir a fila de criacao', 0, 1, 1, 2, 0, true, false, false, 'pessoa', 240, 'DS-02', 'Coord. de Criacao', 1, 'nao'),
-  ('Design', 'DS-04', 'Revisao tecnica do layout', 1, 1, 1, 1, 1, true, false, false, 'pessoa', 120, 'DS-04', 'Coord. de Criacao', 2, 'nao'),
-  ('Design', 'DS-07', 'Fechar a O.S. do item', 2, 2, 1, 2, 2, true, false, false, 'pessoa', 480, 'DS-07', 'Coord. de Arte-Final / arte-finalista', 3, 'sim'),
-  ('Design', 'DS-07b', 'Aprovar primeira peca (lado tecnico)', 2, 2, 2, 2, 2, true, false, false, 'pessoa', 240, 'DS-07b', 'Coord. de Criacao', 3, 'sim'),
-  ('Design', 'DS-09', 'Executar a arte-final', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'DS-09', 'Arte-finalista', 0, 'nao'),
-  ('Design', 'DS-10', 'Aprovar a ficha da O.S. (fabricado)', 2, 2, 0, 2, 1, true, false, false, 'pessoa', NULL, 'DS-10', 'Coord. de Compras', 2, 'nao')
+  ('Design', 'DS-01', 'Criar layout/mockup do produto', 1, 1, 2, 1, 0, false, false, true, 'pessoa', 480, 'DS-01', 'Designer', 2, 'sim'),
+  ('Design', 'DS-02', 'Distribuir a fila de criacao', 0, 1, 1, 2, 0, false, false, true, 'pessoa', 240, 'DS-02', 'Coord. de Criacao', 1, 'nao'),
+  ('Design', 'DS-04', 'Revisao tecnica do layout', 1, 1, 1, 1, 1, false, false, true, 'pessoa', 120, 'DS-04', 'Coord. de Criacao', 2, 'nao'),
+  ('Design', 'DS-07', 'Fechar a O.S. do item', 2, 2, 1, 2, 2, false, false, true, 'pessoa', 480, 'DS-07', 'Coord. de Arte-Final / arte-finalista', 3, 'sim'),
+  ('Design', 'DS-07b', 'Aprovar primeira peca (lado tecnico)', 2, 2, 2, 2, 2, false, false, true, 'pessoa', 240, 'DS-07b', 'Coord. de Criacao', 3, 'sim'),
+  ('Design', 'DS-09', 'Executar a arte-final', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'DS-09', 'Arte-finalista', 0, 'nao'),
+  ('Design', 'DS-10', 'Aprovar a ficha da O.S. (fabricado)', 2, 2, 0, 2, 1, false, false, true, 'pessoa', NULL, 'DS-10', 'Coord. de Compras', 2, 'nao')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
-  ('Supply', 'SU-01', 'Cotar e comprar o item', 2, 2, 0, 2, 1, true, false, false, 'pessoa', 480, 'SU-01', 'Analista de Compras', 3, 'sim'),
-  ('Supply', 'SU-03', 'Escolher fornecedor e emitir a ordem de compra', 2, 2, 0, 2, 1, true, false, false, 'pessoa', NULL, 'SU-03', 'Analista / Coord. de Compras', 3, 'nao'),
-  ('Supply', 'SU-05', 'Enviar comprovante ao fornecedor', 2, 1, 0, 1, 0, true, false, false, 'pessoa', 240, 'SU-05', 'Comprador da ordem', 3, 'sim'),
-  ('Supply', 'SU-06', 'Cobrar fornecedor atrasado', 2, 1, 1, 2, 0, true, false, false, 'pessoa', NULL, 'SU-06', 'Comprador', 3, 'sim'),
-  ('Supply', 'SU-09', 'Comunicar a ocorrencia ao fornecedor', 2, 2, 1, 1, 1, true, false, false, 'pessoa', 240, 'SU-09', 'Comprador da ordem', 3, 'nao'),
-  ('Supply', 'SU-10', 'Tratar pedido de cancelamento da compra', 1, 2, 0, 2, 1, true, false, false, 'pessoa', NULL, 'SU-10', 'Coord. de Compras', 3, 'nao'),
-  ('Supply', 'SU-11', 'Liberar a compra do fabricado', 2, 2, 0, 2, 1, true, false, false, 'pessoa', 480, 'SU-11', 'Analista de Compras', 3, 'sim'),
-  ('Supply', 'SU-12', 'Repor pecas (perda na gravacao)', 2, 2, 1, 2, 1, true, false, false, 'pessoa', NULL, 'SU-12', 'Compras', 4, 'sim'),
-  ('Supply', 'SU-13', 'Tratar ocorrencia aberta na triagem', 2, 2, 1, 1, 1, true, false, false, 'pessoa', NULL, 'SU-13', 'Compras e Estoque', 3, 'nao')
+  ('Supply', 'SU-01', 'Cotar e comprar o item', 2, 2, 0, 2, 1, false, false, true, 'pessoa', 480, 'SU-01', 'Analista de Compras', 3, 'sim'),
+  ('Supply', 'SU-03', 'Escolher fornecedor e emitir a ordem de compra', 2, 2, 0, 2, 1, false, false, true, 'pessoa', NULL, 'SU-03', 'Analista / Coord. de Compras', 3, 'nao'),
+  ('Supply', 'SU-05', 'Enviar comprovante ao fornecedor', 2, 1, 0, 1, 0, false, false, true, 'pessoa', 240, 'SU-05', 'Comprador da ordem', 3, 'sim'),
+  ('Supply', 'SU-06', 'Cobrar fornecedor atrasado', 2, 1, 1, 2, 0, false, false, true, 'pessoa', NULL, 'SU-06', 'Comprador', 3, 'sim'),
+  ('Supply', 'SU-09', 'Comunicar a ocorrencia ao fornecedor', 2, 2, 1, 1, 1, false, false, true, 'pessoa', 240, 'SU-09', 'Comprador da ordem', 3, 'nao'),
+  ('Supply', 'SU-10', 'Tratar pedido de cancelamento da compra', 1, 2, 0, 2, 1, false, false, true, 'pessoa', NULL, 'SU-10', 'Coord. de Compras', 3, 'nao'),
+  ('Supply', 'SU-11', 'Liberar a compra do fabricado', 2, 2, 0, 2, 1, false, false, true, 'pessoa', 480, 'SU-11', 'Analista de Compras', 3, 'sim'),
+  ('Supply', 'SU-12', 'Repor pecas (perda na gravacao)', 2, 2, 1, 2, 1, false, false, true, 'pessoa', NULL, 'SU-12', 'Compras', 4, 'sim'),
+  ('Supply', 'SU-13', 'Tratar ocorrencia aberta na triagem', 2, 2, 1, 1, 1, false, false, true, 'pessoa', NULL, 'SU-13', 'Compras e Estoque', 3, 'nao')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
-  ('Fast', 'FG-01', 'Aceitar ou devolver a O.S.', 2, 1, 0, 2, 0, true, false, false, 'pessoa', 240, 'FG-01', 'Coord. de Gravacao', 1, 'nao'),
-  ('Fast', 'FG-03', 'Agendar a gravacao', 2, 1, 0, 2, 0, true, false, false, 'pessoa', 480, 'FG-03', 'Coord. de Gravacao', 2, 'sim'),
-  ('Fast', 'FG-04', 'Fazer e registrar a primeira peca com foto', 2, 2, 2, 2, 2, true, false, false, 'pessoa', NULL, 'FG-04', 'Tecnico de gravacao', 4, 'sim'),
-  ('Fast', 'FG-05', 'Registrar perdas', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'FG-05', 'Tecnico de gravacao', 2, 'nao'),
-  ('Fast', 'FG-07', 'Concluir a gravacao ate o fim previsto', 2, 2, 1, 1, 2, true, false, false, 'time', NULL, 'FG-07', 'Lider / tecnico', 3, 'sim'),
-  ('Fast', 'FG-08', 'Manusear, embalar e montar kit', 2, 1, 1, 1, 1, true, false, false, 'time', 480, 'FG-08', 'Manuseio', 2, 'sim'),
-  ('Fast', 'FG-09', 'Checklist de embalagem', 0, 0, 0, 0, 0, true, false, false, 'time', NULL, 'FG-09', 'Embalador', 0, 'nao')
+  ('Fast', 'FG-01', 'Aceitar ou devolver a O.S.', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'FG-01', 'Coord. de Gravacao', 1, 'nao'),
+  ('Fast', 'FG-03', 'Agendar a gravacao', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 480, 'FG-03', 'Coord. de Gravacao', 2, 'sim'),
+  ('Fast', 'FG-04', 'Fazer e registrar a primeira peca com foto', 2, 2, 2, 2, 2, false, false, true, 'pessoa', NULL, 'FG-04', 'Tecnico de gravacao', 4, 'sim'),
+  ('Fast', 'FG-05', 'Registrar perdas', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'FG-05', 'Tecnico de gravacao', 2, 'nao'),
+  ('Fast', 'FG-07', 'Concluir a gravacao ate o fim previsto', 2, 2, 1, 1, 2, false, false, true, 'time', NULL, 'FG-07', 'Lider / tecnico', 3, 'sim'),
+  ('Fast', 'FG-08', 'Manusear, embalar e montar kit', 2, 1, 1, 1, 1, false, false, true, 'time', 480, 'FG-08', 'Manuseio', 2, 'sim'),
+  ('Fast', 'FG-09', 'Checklist de embalagem', 0, 0, 0, 0, 0, false, false, true, 'time', NULL, 'FG-09', 'Embalador', 0, 'nao')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
-  ('Estoki', 'ES-01', 'Receber e conferir os volumes da compra', 1, 2, 0, 2, 1, true, false, false, 'pessoa', 240, 'ES-01', 'Expedicao - Entrada', 2, 'sim'),
-  ('Estoki', 'ES-02', 'Bipar os volumes', 0, 0, 0, 0, 0, true, false, false, 'time', NULL, 'ES-02', 'Ajudante de carga e descarga', 0, 'nao'),
-  ('Estoki', 'ES-04', 'Triar e fazer o controle de qualidade do lote', 2, 2, 1, 2, 1, true, false, false, 'time', 480, 'ES-04', 'Estoque e Triagem', 3, 'sim'),
-  ('Estoki', 'ES-06', 'Amostragem na triagem', 0, 0, 0, 0, 0, true, false, false, 'time', NULL, 'ES-06', 'Especialista de Triagem', 0, 'nao'),
-  ('Estoki', 'ES-09', 'Decidir troca ou conserto das reprovadas', 2, 2, 1, 2, 1, true, false, false, 'pessoa', NULL, 'ES-09', 'Coord. de Compras', 3, 'nao'),
-  ('Estoki', 'ES-10', 'Conferir pedido completo e separar volumes', 2, 1, 2, 1, 1, true, false, false, 'pessoa', 1440, 'ES-10', 'Expedicao - Saida', 3, 'sim'),
-  ('Estoki', 'ES-11', 'Recontar quando a contagem nao bate', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'ES-11', 'Expedicao - Saida', 0, 'nao'),
-  ('Estoki', 'ES-13', 'Despachar o pedido', 2, 1, 2, 1, 2, true, false, false, 'pessoa', NULL, 'ES-13', 'Expedicao - Saida', 4, 'sim'),
-  ('Estoki', 'ES-15', 'Bipe na coleta', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'ES-15', 'Expedicao - Saida', 0, 'nao')
+  ('Estoki', 'ES-01', 'Receber e conferir os volumes da compra', 1, 2, 0, 2, 1, false, false, true, 'pessoa', 240, 'ES-01', 'Expedicao - Entrada', 2, 'sim'),
+  ('Estoki', 'ES-02', 'Bipar os volumes', 0, 0, 0, 0, 0, false, false, true, 'time', NULL, 'ES-02', 'Ajudante de carga e descarga', 0, 'nao'),
+  ('Estoki', 'ES-04', 'Triar e fazer o controle de qualidade do lote', 2, 2, 1, 2, 1, false, false, true, 'time', 480, 'ES-04', 'Estoque e Triagem', 3, 'sim'),
+  ('Estoki', 'ES-06', 'Amostragem na triagem', 0, 0, 0, 0, 0, false, false, true, 'time', NULL, 'ES-06', 'Especialista de Triagem', 0, 'nao'),
+  ('Estoki', 'ES-09', 'Decidir troca ou conserto das reprovadas', 2, 2, 1, 2, 1, false, false, true, 'pessoa', NULL, 'ES-09', 'Coord. de Compras', 3, 'nao'),
+  ('Estoki', 'ES-10', 'Conferir pedido completo e separar volumes', 2, 1, 2, 1, 1, false, false, true, 'pessoa', 1440, 'ES-10', 'Expedicao - Saida', 3, 'sim'),
+  ('Estoki', 'ES-11', 'Recontar quando a contagem nao bate', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ES-11', 'Expedicao - Saida', 0, 'nao'),
+  ('Estoki', 'ES-13', 'Despachar o pedido', 2, 1, 2, 1, 2, false, false, true, 'pessoa', NULL, 'ES-13', 'Expedicao - Saida', 4, 'sim'),
+  ('Estoki', 'ES-15', 'Bipe na coleta', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ES-15', 'Expedicao - Saida', 0, 'nao')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
-  ('Logistica', 'LO-01', 'Definir a data-limite de despacho', 2, 0, 1, 2, 0, true, false, false, 'pessoa', 480, 'LO-01', 'Logistica', 3, 'nao'),
-  ('Logistica', 'LO-02', 'Planejar a coleta (modal)', 2, 1, 0, 2, 0, true, false, false, 'pessoa', 240, 'LO-02', 'Logistica', 2, 'sim'),
-  ('Logistica', 'LO-03', 'Programar a expedicao (frete, coleta, romaneio)', 2, 1, 2, 1, 0, true, false, false, 'pessoa', 1440, 'LO-03', 'Logistica', 3, 'nao'),
-  ('Logistica', 'LO-05', 'Escolher transporte quando nenhuma opcao atende', 2, 2, 2, 1, 0, true, false, false, 'pessoa', NULL, 'LO-05', 'Logistica', 3, 'sim'),
-  ('Logistica', 'LO-07', 'Conferir volumes na coleta', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'LO-07', 'Logistica / motorista', 0, 'nao'),
-  ('Logistica', 'LO-08', 'Tratar entrega atrasada em transito', 2, 1, 2, 0, 1, true, false, false, 'pessoa', NULL, 'LO-08', 'Logistica', 4, 'sim'),
-  ('Logistica', 'LO-10', 'Tratar fatura de frete diferente da cotacao', 0, 1, 0, 1, 0, true, false, false, 'pessoa', NULL, 'LO-10', 'Logistica', 1, 'nao'),
-  ('Logistica', 'LO-11', 'Contratar e acompanhar o transporte', 2, 1, 2, 1, 1, true, false, false, 'pessoa', NULL, 'LO-11', 'Logistica', 4, 'sim'),
-  ('Logistica', 'LA-03', 'Tratar corrida parada ou fora de rota', 2, 1, 1, 0, 1, true, false, false, 'pessoa', NULL, 'LA-03', 'Logistica', 4, 'sim')
+  ('Logistica', 'LO-01', 'Definir a data-limite de despacho', 2, 0, 1, 2, 0, false, false, true, 'pessoa', 480, 'LO-01', 'Logistica', 3, 'nao'),
+  ('Logistica', 'LO-02', 'Planejar a coleta (modal)', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'LO-02', 'Logistica', 2, 'sim'),
+  ('Logistica', 'LO-03', 'Programar a expedicao (frete, coleta, romaneio)', 2, 1, 2, 1, 0, false, false, true, 'pessoa', 1440, 'LO-03', 'Logistica', 3, 'nao'),
+  ('Logistica', 'LO-05', 'Escolher transporte quando nenhuma opcao atende', 2, 2, 2, 1, 0, false, false, true, 'pessoa', NULL, 'LO-05', 'Logistica', 3, 'sim'),
+  ('Logistica', 'LO-07', 'Conferir volumes na coleta', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'LO-07', 'Logistica / motorista', 0, 'nao'),
+  ('Logistica', 'LO-08', 'Tratar entrega atrasada em transito', 2, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'LO-08', 'Logistica', 4, 'sim'),
+  ('Logistica', 'LO-10', 'Tratar fatura de frete diferente da cotacao', 0, 1, 0, 1, 0, false, false, true, 'pessoa', NULL, 'LO-10', 'Logistica', 1, 'nao'),
+  ('Logistica', 'LO-11', 'Contratar e acompanhar o transporte', 2, 1, 2, 1, 1, false, false, true, 'pessoa', NULL, 'LO-11', 'Logistica', 4, 'sim'),
+  ('Logistica', 'LA-03', 'Tratar corrida parada ou fora de rota', 2, 1, 1, 0, 1, false, false, true, 'pessoa', NULL, 'LA-03', 'Logistica', 4, 'sim')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
-  ('Finance', 'FI-02', 'Pagar fornecedor (parcela da compra)', 2, 2, 0, 2, 2, true, false, false, 'pessoa', 120, 'FI-02', 'Contas a Pagar', 3, 'sim'),
-  ('Finance', 'FI-03', 'Validar chave PIX por videochamada', 1, 2, 0, 1, 2, true, false, false, 'pessoa', NULL, 'FI-03', 'A confirmar', 3, 'sim'),
-  ('Finance', 'FI-04', 'Aprovar pagamento fora da alada de quem pediu', 2, 2, 0, 2, 2, true, false, false, 'pessoa', 120, 'FI-04', 'Analista / Diretora Financeira', 3, 'nao'),
-  ('Finance', 'FI-05', 'Mover para Pagar', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'FI-05', 'Alada', 0, 'nao'),
-  ('Finance', 'FI-07', 'Tratar pagamento nao realizado', 2, 2, 0, 2, 1, true, false, false, 'pessoa', NULL, 'FI-07', 'Analista Financeiro', 3, 'sim'),
-  ('Finance', 'FI-10', 'Pagar frete, comissao, vale ou reembolso', 1, 1, 0, 1, 2, true, false, false, 'pessoa', NULL, 'FI-10', 'Contas a Pagar', 2, 'nao'),
-  ('Finance', 'FI-22', 'Pagar o saldo do fabricado', 1, 2, 0, 1, 2, true, false, false, 'pessoa', NULL, 'FI-22', 'Contas a Pagar', 3, 'sim'),
-  ('Finance', 'FI-23', 'Pagar boleto vencendo', 0, 1, 0, 0, 1, true, false, false, 'pessoa', NULL, 'FI-23', 'A confirmar', 1, 'nao'),
-  ('Finance', 'FI-11', 'Analisar credito do cliente', 1, 2, 1, 2, 1, true, false, false, 'pessoa', 120, 'FI-11', 'Analista de credito', 3, 'sim'),
-  ('Finance', 'FI-12', 'Emitir boleto, cobrar o sinal e lancar os titulos', 2, 2, 0, 2, 0, true, false, false, 'pessoa', 480, 'FI-12', 'Contas a Receber', 2, 'nao'),
-  ('Finance', 'FI-13', 'Cobrar boleto (regua de vencimento)', 0, 2, 1, 0, 0, true, false, false, 'pessoa', NULL, 'FI-13', 'Contas a Receber + vendedor', 1, 'sim'),
-  ('Finance', 'FI-14', 'Cobranca de inadimplente', 0, 2, 1, 0, 1, true, false, false, 'pessoa', NULL, 'FI-14', 'Contas a Receber', 1, 'nao'),
-  ('Finance', 'FI-16', 'Faturar e emitir a nota do pedido', 2, 2, 2, 2, 2, true, false, false, 'pessoa', 480, 'FI-16', 'Faturamento', 4, 'sim'),
-  ('Finance', 'FI-17', 'Corrigir falha na validacao da nota', 2, 1, 1, 2, 1, true, false, false, 'pessoa', NULL, 'FI-17', 'Faturamento', 4, 'nao'),
-  ('Finance', 'FI-18', 'Clique de emissao', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'FI-18', 'Faturamento', 0, 'nao'),
-  ('Finance', 'FI-19', 'Agir no alerta das 20 h (nota ainda cancelavel)', 0, 2, 1, 0, 2, true, false, false, 'pessoa', NULL, 'FI-19', 'Faturamento', 2, 'nao'),
-  ('Finance', 'FI-20', 'Enviar nota de venda e boleto ao cliente', 0, 1, 1, 0, 0, true, false, false, 'pessoa', 480, 'FI-20', 'Faturamento e Contas a Receber', 1, 'nao')
+  ('Finance', 'FI-02', 'Pagar fornecedor (parcela da compra)', 2, 2, 0, 2, 2, false, false, true, 'pessoa', 120, 'FI-02', 'Contas a Pagar', 3, 'sim'),
+  ('Finance', 'FI-03', 'Validar chave PIX por videochamada', 1, 2, 0, 1, 2, false, false, true, 'pessoa', NULL, 'FI-03', 'A confirmar', 3, 'sim'),
+  ('Finance', 'FI-04', 'Aprovar pagamento fora da alada de quem pediu', 2, 2, 0, 2, 2, false, false, true, 'pessoa', 120, 'FI-04', 'Analista / Diretora Financeira', 3, 'nao'),
+  ('Finance', 'FI-05', 'Mover para Pagar', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'FI-05', 'Alada', 0, 'nao'),
+  ('Finance', 'FI-07', 'Tratar pagamento nao realizado', 2, 2, 0, 2, 1, false, false, true, 'pessoa', NULL, 'FI-07', 'Analista Financeiro', 3, 'sim'),
+  ('Finance', 'FI-10', 'Pagar frete, comissao, vale ou reembolso', 1, 1, 0, 1, 2, false, false, true, 'pessoa', NULL, 'FI-10', 'Contas a Pagar', 2, 'nao'),
+  ('Finance', 'FI-22', 'Pagar o saldo do fabricado', 1, 2, 0, 1, 2, false, false, true, 'pessoa', NULL, 'FI-22', 'Contas a Pagar', 3, 'sim'),
+  ('Finance', 'FI-23', 'Pagar boleto vencendo', 0, 1, 0, 0, 1, false, false, true, 'pessoa', NULL, 'FI-23', 'A confirmar', 1, 'nao'),
+  ('Finance', 'FI-11', 'Analisar credito do cliente', 1, 2, 1, 2, 1, false, false, true, 'pessoa', 120, 'FI-11', 'Analista de credito', 3, 'sim'),
+  ('Finance', 'FI-12', 'Emitir boleto, cobrar o sinal e lancar os titulos', 2, 2, 0, 2, 0, false, false, true, 'pessoa', 480, 'FI-12', 'Contas a Receber', 2, 'nao'),
+  ('Finance', 'FI-13', 'Cobrar boleto (regua de vencimento)', 0, 2, 1, 0, 0, false, false, true, 'pessoa', NULL, 'FI-13', 'Contas a Receber + vendedor', 1, 'sim'),
+  ('Finance', 'FI-14', 'Cobranca de inadimplente', 0, 2, 1, 0, 1, false, false, true, 'pessoa', NULL, 'FI-14', 'Contas a Receber', 1, 'nao'),
+  ('Finance', 'FI-16', 'Faturar e emitir a nota do pedido', 2, 2, 2, 2, 2, false, false, true, 'pessoa', 480, 'FI-16', 'Faturamento', 4, 'sim'),
+  ('Finance', 'FI-17', 'Corrigir falha na validacao da nota', 2, 1, 1, 2, 1, false, false, true, 'pessoa', NULL, 'FI-17', 'Faturamento', 4, 'nao'),
+  ('Finance', 'FI-18', 'Clique de emissao', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'FI-18', 'Faturamento', 0, 'nao'),
+  ('Finance', 'FI-19', 'Agir no alerta das 20 h (nota ainda cancelavel)', 0, 2, 1, 0, 2, false, false, true, 'pessoa', NULL, 'FI-19', 'Faturamento', 2, 'nao'),
+  ('Finance', 'FI-20', 'Enviar nota de venda e boleto ao cliente', 0, 1, 1, 0, 0, false, false, true, 'pessoa', 480, 'FI-20', 'Faturamento e Contas a Receber', 1, 'nao')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
-  ('Singu', 'SI-04', 'Decidir a homologacao do fornecedor', 1, 2, 0, 1, 1, true, false, false, 'pessoa', NULL, 'SI-04', 'Coord. de Compras ou Direcao', 2, 'sim'),
-  ('Singu', 'SI-05', 'Video na troca de chave PIX', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'SI-05', 'A confirmar', 0, 'nao'),
-  ('Singu', 'SI-07', 'Proteger cliente da carteira', 0, 2, 1, 0, 1, true, false, false, 'pessoa', NULL, 'SI-07', 'Closer', 2, 'nao')
+  ('Singu', 'SI-04', 'Decidir a homologacao do fornecedor', 1, 2, 0, 1, 1, false, false, true, 'pessoa', NULL, 'SI-04', 'Coord. de Compras ou Direcao', 2, 'sim'),
+  ('Singu', 'SI-05', 'Video na troca de chave PIX', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'SI-05', 'A confirmar', 0, 'nao'),
+  ('Singu', 'SI-07', 'Proteger cliente da carteira', 0, 2, 1, 0, 1, false, false, true, 'pessoa', NULL, 'SI-07', 'Closer', 2, 'nao')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
-  ('Administrativo', 'DP-01', 'Aprovar solicitacao de vaga', 0, 1, 0, 1, 0, true, false, false, 'pessoa', NULL, 'DP-01', 'Chefe da area - Direcao', 1, 'nao'),
-  ('Administrativo', 'DP-02', 'Cumprir cada etapa da admissao', 0, 1, 0, 1, 1, true, false, false, 'pessoa', NULL, 'DP-02', 'DP / TI / estoque', 1, 'sim'),
-  ('Administrativo', 'DP-03', 'Criar acessos do novo colaborador', 0, 0, 0, 2, 0, true, false, false, 'pessoa', NULL, 'DP-03', 'TI', 1, 'nao'),
-  ('Administrativo', 'DP-04', 'Confirmar a revogacao de acessos', 0, 2, 2, 0, 2, true, false, false, 'pessoa', NULL, 'DP-04', 'TI', 3, 'nao'),
-  ('Administrativo', 'DP-05', 'Aprovar ferias ou ausencia', 0, 0, 0, 1, 0, true, false, false, 'pessoa', NULL, 'DP-05', 'Chefe, RH e Direcao', 0, 'nao'),
-  ('Administrativo', 'DP-06', 'Aprovar e pagar o vale', 0, 1, 0, 1, 1, true, false, false, 'pessoa', NULL, 'DP-06', 'Financeiro', 1, 'nao'),
-  ('Administrativo', 'DP-08', 'Fazer a avaliacao de experiencia', 0, 1, 0, 0, 2, true, false, false, 'pessoa', NULL, 'DP-08', 'A confirmar', 2, 'nao'),
-  ('Administrativo', 'DP-09', 'Montar/atualizar as trilhas de integracao', 0, 0, 0, 1, 0, true, false, false, 'pessoa', NULL, 'DP-09', 'RH', 0, 'nao'),
-  ('Administrativo', 'DP-10', 'Entregar EPI pedido', 0, 1, 0, 1, 1, true, false, false, 'pessoa', NULL, 'DP-10', 'Estoque', 2, 'sim'),
-  ('Administrativo', 'DP-11', 'Validar atestado e ajustar o ponto', 0, 1, 0, 0, 0, true, false, false, 'pessoa', NULL, 'DP-11', 'A confirmar', 1, 'nao'),
-  ('Administrativo', 'DP-12', 'Pedir os pagamentos da folha ao Financeiro', 0, 2, 0, 1, 2, true, false, false, 'pessoa', NULL, 'DP-12', 'DP', 3, 'nao'),
-  ('Administrativo', 'DP-13', 'Autorizar emprestimo (3 autorizacoes)', 0, 1, 0, 0, 0, true, false, false, 'pessoa', NULL, 'DP-13', 'Coordenador, RH, gestor', 0, 'nao'),
-  ('Administrativo', 'DP-14', 'Abrir a admissao do contratado', 0, 0, 0, 1, 0, true, false, false, 'pessoa', NULL, 'DP-14', 'A confirmar', 0, 'nao'),
-  ('Administrativo', 'TI-01', 'Rotina de backup', 0, 2, 1, 1, 2, true, false, false, 'pessoa', NULL, 'TI-01', 'TI', 4, 'nao'),
-  ('Administrativo', 'TI-02', 'Renovar licenca/assinatura vencendo', 0, 1, 0, 2, 0, true, false, false, 'pessoa', NULL, 'TI-02', 'A confirmar', 1, 'nao'),
-  ('Administrativo', 'LC-01', 'Limpeza do dia', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'LC-01', 'Limpeza e Conservacao', 0, 'nao'),
-  ('Administrativo', 'LC-02', 'Compra interna (da solicitacao a retirada)', 0, 0, 0, 1, 0, true, false, false, 'pessoa', NULL, 'LC-02', 'A confirmar', 0, 'sim')
+  ('Administrativo', 'DP-01', 'Aprovar solicitacao de vaga', 0, 1, 0, 1, 0, false, false, true, 'pessoa', NULL, 'DP-01', 'Chefe da area - Direcao', 1, 'nao'),
+  ('Administrativo', 'DP-02', 'Cumprir cada etapa da admissao', 0, 1, 0, 1, 1, false, false, true, 'pessoa', NULL, 'DP-02', 'DP / TI / estoque', 1, 'sim'),
+  ('Administrativo', 'DP-03', 'Criar acessos do novo colaborador', 0, 0, 0, 2, 0, false, false, true, 'pessoa', NULL, 'DP-03', 'TI', 1, 'nao'),
+  ('Administrativo', 'DP-04', 'Confirmar a revogacao de acessos', 0, 2, 2, 0, 2, false, false, true, 'pessoa', NULL, 'DP-04', 'TI', 3, 'nao'),
+  ('Administrativo', 'DP-05', 'Aprovar ferias ou ausencia', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'DP-05', 'Chefe, RH e Direcao', 0, 'nao'),
+  ('Administrativo', 'DP-06', 'Aprovar e pagar o vale', 0, 1, 0, 1, 1, false, false, true, 'pessoa', NULL, 'DP-06', 'Financeiro', 1, 'nao'),
+  ('Administrativo', 'DP-08', 'Fazer a avaliacao de experiencia', 0, 1, 0, 0, 2, false, false, true, 'pessoa', NULL, 'DP-08', 'A confirmar', 2, 'nao'),
+  ('Administrativo', 'DP-09', 'Montar/atualizar as trilhas de integracao', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'DP-09', 'RH', 0, 'nao'),
+  ('Administrativo', 'DP-10', 'Entregar EPI pedido', 0, 1, 0, 1, 1, false, false, true, 'pessoa', NULL, 'DP-10', 'Estoque', 2, 'sim'),
+  ('Administrativo', 'DP-11', 'Validar atestado e ajustar o ponto', 0, 1, 0, 0, 0, false, false, true, 'pessoa', NULL, 'DP-11', 'A confirmar', 1, 'nao'),
+  ('Administrativo', 'DP-12', 'Pedir os pagamentos da folha ao Financeiro', 0, 2, 0, 1, 2, false, false, true, 'pessoa', NULL, 'DP-12', 'DP', 3, 'nao'),
+  ('Administrativo', 'DP-13', 'Autorizar emprestimo (3 autorizacoes)', 0, 1, 0, 0, 0, false, false, true, 'pessoa', NULL, 'DP-13', 'Coordenador, RH, gestor', 0, 'nao'),
+  ('Administrativo', 'DP-14', 'Abrir a admissao do contratado', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'DP-14', 'A confirmar', 0, 'nao'),
+  ('Administrativo', 'TI-01', 'Rotina de backup', 0, 2, 1, 1, 2, false, false, true, 'pessoa', NULL, 'TI-01', 'TI', 4, 'nao'),
+  ('Administrativo', 'TI-02', 'Renovar licenca/assinatura vencendo', 0, 1, 0, 2, 0, false, false, true, 'pessoa', NULL, 'TI-02', 'A confirmar', 1, 'nao'),
+  ('Administrativo', 'LC-01', 'Limpeza do dia', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'LC-01', 'Limpeza e Conservacao', 0, 'nao'),
+  ('Administrativo', 'LC-02', 'Compra interna (da solicitacao a retirada)', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'LC-02', 'A confirmar', 0, 'sim')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
-  ('Zapp', 'ZA-03', 'Promessa da conversa vira tarefa', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'ZA-03', 'Quem recebe', 1, 'nao'),
-  ('Zapp', 'ZA-04', 'Pode fechar no WhatsApp', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'ZA-04', 'Vendedor', 0, 'nao'),
-  ('Zapp', 'ZA-05', 'Conversa parada encerrada', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'ZA-05', 'Atendente', 0, 'nao')
+  ('Zapp', 'ZA-03', 'Promessa da conversa vira tarefa', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ZA-03', 'Quem recebe', 1, 'nao'),
+  ('Zapp', 'ZA-04', 'Pode fechar no WhatsApp', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ZA-04', 'Vendedor', 0, 'nao'),
+  ('Zapp', 'ZA-05', 'Conversa parada encerrada', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ZA-05', 'Atendente', 0, 'nao')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
-  ('Transversal', 'X-01', 'Definir responsavel para papel sem ocupante', 2, 0, 0, 2, 0, true, false, false, 'pessoa', 240, 'X-01', 'Coordenador do time', 2, 'sim'),
-  ('Transversal', 'X-02', 'Tratar robo parado', 2, 1, 0, 2, 0, true, false, false, 'pessoa', 240, 'X-02', 'Coordenador do time', 2, 'parcial'),
-  ('Transversal', 'X-04', 'Tarefa pedida por outro sistema', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'X-04', 'Quem recebe', 0, 'nao'),
-  ('Transversal', 'X-05', 'Tarefa filha replicada para outro time', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'X-05', 'Quem recebe', 0, 'sim'),
-  ('Transversal', 'X-06', 'Tarefa avulsa atribuida', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'X-06', 'Quem recebe', 0, 'nao'),
-  ('Transversal', 'X-07', 'Tarefa recorrente do cargo', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'X-07', 'O cargo', 0, 'nao'),
-  ('Transversal', 'X-08', 'Desbloquear trava de negocio', 0, 0, 0, 0, 0, true, false, false, 'pessoa', NULL, 'X-08', 'Quem resolve', 0, 'nao')
+  ('Transversal', 'X-01', 'Definir responsavel para papel sem ocupante', 2, 0, 0, 2, 0, false, false, true, 'pessoa', 240, 'X-01', 'Coordenador do time', 2, 'sim'),
+  ('Transversal', 'X-02', 'Tratar robo parado', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'X-02', 'Coordenador do time', 2, 'parcial'),
+  ('Transversal', 'X-04', 'Tarefa pedida por outro sistema', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-04', 'Quem recebe', 0, 'nao'),
+  ('Transversal', 'X-05', 'Tarefa filha replicada para outro time', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-05', 'Quem recebe', 0, 'sim'),
+  ('Transversal', 'X-06', 'Tarefa avulsa atribuida', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-06', 'Quem recebe', 0, 'nao'),
+  ('Transversal', 'X-07', 'Tarefa recorrente do cargo', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-07', 'O cargo', 0, 'nao'),
+  ('Transversal', 'X-08', 'Desbloquear trava de negocio', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-08', 'Quem resolve', 0, 'nao')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 
@@ -225,6 +225,9 @@ REVOKE ALL ON FUNCTION public.listar_pesos_tarefa(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.listar_pesos_tarefa(text) TO authenticated;
 
 -- Bonus da entrega (2.4): entra o "cobriu colega ausente" (+25%) e o teto de +100%.
+-- A versao de 5 argumentos tem valores padrao, entao criar a de 6 com o 6o tambem
+-- padrao deixaria a chamada bonus_da_entrega(40) ambigua: a de 5 sai primeiro.
+DROP FUNCTION IF EXISTS public.bonus_da_entrega(integer, boolean, boolean, integer, boolean);
 CREATE OR REPLACE FUNCTION public.bonus_da_entrega(
   p_peso integer,
   p_usou_ate_metade_do_prazo boolean DEFAULT false,
