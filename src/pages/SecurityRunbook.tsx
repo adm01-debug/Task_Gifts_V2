@@ -9,11 +9,10 @@ import { Input } from "@/components/ui/input";
 import { AlertHeatmap } from "@/components/security/AlertHeatmap";
 import { SlaTargetEditor } from "@/components/security/SlaTargetEditor";
 import { useRBAC } from "@/hooks/useRBAC";
-import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { PageContainer } from "@/components/navigation/PageContainer";
 import {
   BookOpen, Search, ShieldAlert, Activity, Ban, KeyRound, Bug, Bell,
-  ExternalLink, ArrowRight, AlertTriangle, TrendingUp, TrendingDown, Minus, Download,
+  ExternalLink, ArrowRight, AlertTriangle, TrendingUp, TrendingDown, Minus,
   Dices, Coins, Users,
 } from "lucide-react";
 import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
@@ -363,31 +362,6 @@ function SecurityRunbook() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button
-              variant="outline"
-              disabled={!mttrData || mttrData.length === 0}
-              onClick={() => {
-                const rows = RUNBOOK.map((r) => {
-                  const s = mttrByType[r.alertType];
-                  return {
-                    tipo: r.alertType,
-                    titulo: r.title,
-                    dono: r.owner,
-                    sla_alvo_min: slaFor(r),
-                    total_7d: s?.total_count ?? 0,
-                    resolvidos_7d: s?.resolved_count ?? 0,
-                    pendentes_7d: s?.unresolved_count ?? 0,
-                    mttr_medio_min: s?.avg_mttr_minutes ?? "",
-                    mttr_mediano_min: s?.median_mttr_minutes ?? "",
-                    mttr_max_min: s?.max_mttr_minutes ?? "",
-                  };
-                });
-                const csv = toCSV(rows);
-                downloadCSV(`mttr_runbook_${new Date().toISOString().slice(0, 10)}.csv`, csv);
-              }}
-            >
-              <Download className="w-4 h-4 mr-2" /> Exportar MTTR
-            </Button>
             <Button asChild variant="outline">
               <Link to="/security">
                 <Bug className="w-4 h-4 mr-2" /> Central de segurança

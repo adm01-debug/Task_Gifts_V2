@@ -23,7 +23,7 @@ vi.mock("jspdf", () => {
 });
 vi.mock("jspdf-autotable", () => ({ default: pdf.autoTable }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: vi.fn() } }));
-const { formatDuration, formatTime, getTimeThreshold, exportTelemetryCSV, exportTelemetryPDF } = await import(
+const { formatDuration, formatTime, getTimeThreshold, exportTelemetryPDF } = await import(
   "@/pages/AdminTelemetria"
 );
 
@@ -101,43 +101,6 @@ describe("getTimeThreshold", () => {
   it("custom sem data cai no padrao de 24h", () => {
     const diferenca = Date.now() - new Date(getTimeThreshold("custom")).getTime();
     expect(Math.abs(diferenca - 86400000)).toBeLessThan(5000);
-  });
-});
-
-describe("exportTelemetryCSV", () => {
-  it("gera CSV com BOM, cabecalho em portugues e separador ponto e virgula", async () => {
-    exportTelemetryCSV([row()] as never);
-    expect(blobDeCapturado).not.toBeNull();
-    // Blob.text() descarta o BOM; os bytes crus provam que ele foi emitido.
-    const bytes = new Uint8Array(await blobDeCapturado!.arrayBuffer());
-    expect([bytes[0], bytes[1], bytes[2]]).toEqual([0xef, 0xbb, 0xbf]);
-    const texto = await blobDeCapturado!.text();
-    expect(texto).toContain("Quando;Operação;Tabela/RPC");
-    expect(texto).toContain("profiles");
-    expect(texto).toContain("5000");
-  });
-
-  it("usa rpc_name quando existe, senao table_name, senao travessao", async () => {
-    exportTelemetryCSV([
-      row({ table_name: "profiles", rpc_name: "fn_xp" }),
-      row({ table_name: "quests", rpc_name: null }),
-      row({ table_name: null, rpc_name: null }),
-    ] as never);
-    const texto = await blobDeCapturado!.text();
-    expect(texto).toContain("fn_xp");
-    expect(texto).toContain("quests");
-    expect(texto).toMatch(/unknown|-/);
-  });
-
-  it("escreve travessao para campos nulos", async () => {
-    exportTelemetryCSV([row({ record_count: null, query_limit: null, count_mode: null, error_message: null })]);
-    const texto = await blobDeCapturado!.text();
-    expect(texto).toContain(";-;-;");
-  });
-
-  it("revoga a URL do blob depois do download", () => {
-    exportTelemetryCSV([row()] as never);
-    expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:x");
   });
 });
 

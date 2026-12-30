@@ -20,7 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton";
 import { StatCard } from "@/components/ui/stat-card";
 import { useLuckyWheelPayoutSnapshots } from "@/hooks/useLuckyWheel";
-import { buildPayoutTrend, buildPayoutTrendCsv, type PayoutTrendPoint } from "@/lib/luckyWheelPayoutHistory";
+import { buildPayoutTrend, type PayoutTrendPoint } from "@/lib/luckyWheelPayoutHistory";
 import { cn } from "@/lib/utils";
 
 const PERIODS = [

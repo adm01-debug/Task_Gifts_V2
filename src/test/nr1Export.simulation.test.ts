@@ -54,8 +54,8 @@ describe("Exportação NR-1 (simulação combinatória)", () => {
     const at = new Date("2026-07-26T10:30:00Z");
     const cases = ["Toda a empresa", "Operações / Logística", "  ", "P&D — Inovação"];
     for (const scope of cases) {
-      const name = nr1ExportFilename({ scope, days: 180, generatedAt: at }, "csv");
-      expect(name).toMatch(/^inventario-nr1_[a-z0-9-]+_180d_\d{4}-\d{2}-\d{2}_\d{4}\.csv$/);
+      const name = nr1ExportFilename({ scope, days: 180, generatedAt: at }, "pdf");
+      expect(name).toMatch(/^inventario-nr1_[a-z0-9-]+_180d_\d{4}-\d{2}-\d{2}_\d{4}\.pdf$/);
       expect(name).not.toMatch(/[^a-z0-9._-]/);
     }
   });

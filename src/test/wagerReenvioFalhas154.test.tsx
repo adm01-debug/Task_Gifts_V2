@@ -63,19 +63,14 @@ describe("importação em lote de perguntas (etapa 154)", () => {
     expect(toast.success).toHaveBeenCalledWith("2 pergunta(s) agendada(s) com sucesso.");
   });
 
-  it("oferece o CSV das falhas com o motivo", async () => {
-    const createObjectURL = vi.fn(() => "blob:x");
-    vi.stubGlobal("URL", { ...URL, createObjectURL, revokeObjectURL: vi.fn() });
+  it("mostra na tela o motivo de cada falha mesmo quando todas falham", async () => {
     estado.mutateAsync.mockResolvedValueOnce({
-      saved: 2,
-      failures: [{ date: "2026-08-03", reason: "Data já agendada" }],
+      saved: 0,
+      failures: [{ date: "2026-08-03", reason: "Data j\u00e1 agendada" }],
     });
     await importarArquivo();
     fireEvent.click(screen.getByRole("button", { name: /Importar 3 pergunta/ }));
 
-    const baixar = await screen.findByRole("button", { name: /Baixar CSV das 1 falha/ });
-    fireEvent.click(baixar);
-    expect(createObjectURL).toHaveBeenCalledTimes(1);
-    vi.unstubAllGlobals();
+    expect(await screen.findByText(/Falhou no envio: Data j\u00e1 agendada/)).toBeTruthy();
   });
 });
