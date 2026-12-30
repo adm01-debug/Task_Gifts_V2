@@ -5,7 +5,6 @@ import {
   requiresActionPlan,
   type Nr1RiskRow,
 } from "@/services/nr1RiskService";
-import { downloadCSV, toCSV } from "@/lib/csvExport";
 
 export interface Nr1ExportContext {
   /** Nome do recorte (departamento ou "Toda a empresa"). */
@@ -54,7 +53,7 @@ export function buildNr1ExportRows(rows: Nr1RiskRow[]): Nr1ExportRow[] {
 }
 
 /** Nome de arquivo determinístico e seguro para sistemas de arquivos. */
-export function nr1ExportFilename(ctx: Nr1ExportContext, ext: "csv" | "pdf"): string {
+export function nr1ExportFilename(ctx: Nr1ExportContext, ext: "pdf"): string {
   const slug = ctx.scope
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -63,11 +62,6 @@ export function nr1ExportFilename(ctx: Nr1ExportContext, ext: "csv" | "pdf"): st
     .toLowerCase() || "geral";
   const stamp = format(ctx.generatedAt ?? new Date(), "yyyy-MM-dd_HHmm");
   return `inventario-nr1_${slug}_${ctx.days}d_${stamp}.${ext}`;
-}
-
-export function exportNr1Csv(rows: Nr1RiskRow[], ctx: Nr1ExportContext): void {
-  const csv = toCSV(buildNr1ExportRows(rows));
-  downloadCSV(nr1ExportFilename(ctx, "csv"), csv);
 }
 
 /** PDF de auditoria com cabeçalho legal e tabela do inventário. */

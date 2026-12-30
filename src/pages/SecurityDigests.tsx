@@ -6,9 +6,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { TrendingDown, TrendingUp, Minus, Download, ShieldAlert, CheckCircle2, Users } from "lucide-react";
+import { TrendingDown, TrendingUp, Minus, ShieldAlert, CheckCircle2, Users } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
-import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { BackLink } from "@/components/navigation/BackLink";
@@ -80,22 +79,6 @@ function SecurityDigests() {
     total: d.total,
   }));
 
-  const handleExport = () => {
-    if (!data || data.length === 0) return;
-    const rows = data.map((d) => ({
-        semana: d.week_key,
-        sla_pct: d.sla_pct ?? "",
-        mttr_min: d.avg_mttr_min ?? "",
-        total: d.total,
-        pendentes: d.pending,
-        criticos: d.critical,
-        altos: d.high,
-        top_ofensores: d.top.map((t) => `${t.type}:${t.count}`).join(" | "),
-        gerado_em: d.created_at,
-    }));
-    downloadCSV(`security-digests-${new Date().toISOString().split("T")[0]}.csv`, toCSV(rows));
-  };
-
   return (
     <div className="p-4 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
@@ -112,10 +95,6 @@ function SecurityDigests() {
               </p>
             </div>
           </div>
-          <Button variant="outline" onClick={handleExport} disabled={!data || data.length === 0}>
-            <Download className="w-4 h-4 mr-2" />
-            Exportar CSV
-          </Button>
         </div>
 
         {isLoading && (

@@ -1,6 +1,6 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { comRegiaoPrincipal } from "@/components/navigation/comRegiaoPrincipal";
-import { BookOpen, ShieldAlert, Wrench, LifeBuoy, ClipboardList, ExternalLink, CheckCircle2, Download, Filter } from "lucide-react";
+import { BookOpen, ShieldAlert, Wrench, LifeBuoy, ClipboardList, ExternalLink, CheckCircle2, Filter } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -166,28 +166,6 @@ function Runbook() {
     [timeline, phaseFilter]
   );
 
-  const exportCSV = () => {
-    const rows = [["created_at", "phase", "step_index", "step_title", "notes", "alert_id"]];
-    filtered.forEach((t) => {
-      rows.push([
-        new Date(t.created_at).toISOString(),
-        t.phase,
-        String(t.step_index ?? ""),
-        (t.step_title ?? "").replace(/"/g, '""'),
-        (t.notes ?? "").replace(/"/g, '""'),
-        t.alert_id ?? "",
-      ]);
-    });
-    const csv = rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `runbook-timeline-${type}-${Date.now()}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   if (!rb) {
     return (
       <div className="container mx-auto p-6 max-w-3xl">
@@ -270,9 +248,6 @@ function Runbook() {
                 <SelectItem value="note">Nota</SelectItem>
               </SelectContent>
             </Select>
-            <Button size="sm" variant="outline" onClick={exportCSV} disabled={filtered.length === 0}>
-              <Download className="w-3.5 h-3.5 mr-1" /> CSV
-            </Button>
           </div>
         </CardHeader>
         <CardContent className="space-y-3">

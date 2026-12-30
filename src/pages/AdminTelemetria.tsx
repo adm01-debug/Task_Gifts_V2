@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Activity, RefreshCw, Trash2, Download, FileText, CalendarIcon } from "lucide-react";
+import { Activity, RefreshCw, Trash2, FileText, CalendarIcon } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { TelemetryStatsCards } from "@/components/admin/telemetry/TelemetryStatsCards";
@@ -69,32 +69,6 @@ export function formatTime(iso: string) {
     day: "2-digit",
     month: "2-digit",
   });
-}
-
-export function exportTelemetryCSV(rows: TelemetryRow[]) {
-  const BOM = "\uFEFF";
-  const headers = ["Quando", "Operação", "Tabela/RPC", "Duração (ms)", "Records", "Limit", "Offset", "Count Mode", "Severidade", "Erro"];
-  const csvRows = rows.map(r => [
-    formatTime(r.created_at),
-    r.operation,
-    r.rpc_name || r.table_name || "-",
-    String(r.duration_ms),
-    r.record_count != null ? String(r.record_count) : "-",
-    r.query_limit != null ? String(r.query_limit) : "-",
-    r.query_offset != null ? String(r.query_offset) : "-",
-    r.count_mode || "-",
-    r.severity,
-    r.error_message || "-",
-  ]);
-
-  const csv = BOM + [headers.join(";"), ...csvRows.map(r => r.join(";"))].join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `telemetria_${format(new Date(), "yyyy-MM-dd_HHmm")}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
 }
 
 export async function exportTelemetryPDF(rows: TelemetryRow[]) {
@@ -247,10 +221,6 @@ function AdminTelemetriaContent() {
            <TabsContent value="queries" className="mt-6 space-y-6">
            <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
              <div className="flex flex-wrap items-center gap-2">
-               <Button variant="outline" size="sm" onClick={() => exportTelemetryCSV(rows)} disabled={rows.length === 0}>
-                 <Download className="h-3.5 w-3.5 mr-1.5" />
-                 CSV
-               </Button>
                <Button variant="outline" size="sm" onClick={() => { void exportTelemetryPDF(rows); }} disabled={rows.length === 0}>
                  <FileText className="h-3.5 w-3.5 mr-1.5" />
                  PDF

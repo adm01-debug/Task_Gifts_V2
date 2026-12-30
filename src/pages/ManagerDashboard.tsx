@@ -20,7 +20,6 @@ import { useDepartments } from "@/hooks/useDepartments";
 import { useAllTeamMembers } from "@/hooks/useAdminUsers";
 import { useQuests } from "@/hooks/useQuests";
 import { ErrorState } from "@/components/ui/error-state";
-import { exportReport } from "@/lib/exportReports";
 import { QuestsList } from "@/components/manager/QuestsList";
 import { ChurnPredictionPanel } from "@/components/ChurnPredictionPanel";
 import { TeamCompetencyDashboard } from "@/components/manager/TeamCompetencyDashboard";
@@ -128,62 +127,6 @@ export default function ManagerDashboard() {
   const avgStreak = teamMembers.length > 0 ? Math.round(teamMembers.reduce((acc, m) => acc + m.streak, 0) / totalMembers) : 0;
   const atRiskCount = teamMembers.filter(m => m.riskLevel === "high").length;
   const seo = useSEO();
-  const [exportFormat, setExportFormat] = useState<"csv" | "excel" | "pdf">("csv");
-
-  const handleExport = () => {
-    if (teamMembers.length === 0) {
-      toast.error("Nenhum membro disponível para exportar.");
-      return;
-    }
-    const rows = teamMembers.map(m => ({
-      Nome: m.name, Departamento: m.department, Nivel: m.level,
-      XP: m.xp, Quest_Concluidas: m.questsAssigned === null ? "sem missões atribuídas" : m.questsCompleted,
-      Quest_Total: m.questsAssigned === null ? "—" : m.questsTotal,
-      Streak: m.streak, Ultima_Atividade: m.lastActive, Risco: m.riskLevel,
-    }));
-    exportReport(
-      {
-        title: "Relatório da equipe",
-        subtitle: `${teamMembers.length} membros · ${atRiskCount} em risco alto · conclusão média ${avgCompletionLabel}`,
-        generatedAt: new Date(),
-        generatedBy: user?.email ?? "Gestor",
-        sections: [
-          {
-            title: "Resumo da equipe",
-            type: "summary",
-            data: [
-              { metrica: "Membros", valor: teamMembers.length },
-              { metrica: "Conclusão média de missões", valor: avgCompletionLabel },
-              { metrica: "Streak médio", valor: `${avgStreak} dias` },
-              { metrica: "Membros em risco alto", valor: atRiskCount },
-            ],
-            columns: [
-              { key: "metrica", label: "Métrica" },
-              { key: "valor", label: "Valor" },
-            ],
-          },
-          {
-            title: "Membros da equipe",
-            type: "table",
-            data: rows,
-            columns: [
-              { key: "Nome", label: "Nome" },
-              { key: "Departamento", label: "Departamento" },
-              { key: "Nivel", label: "Nível" },
-              { key: "XP", label: "XP", format: "number" },
-              { key: "Quest_Concluidas", label: "Missões concluídas" },
-              { key: "Quest_Total", label: "Total de missões" },
-              { key: "Streak", label: "Streak (dias)" },
-              { key: "Ultima_Atividade", label: "Última atividade" },
-              { key: "Risco", label: "Risco" },
-            ],
-          },
-        ],
-      },
-      { format: exportFormat, filename: `equipe-gestor-${new Date().toISOString().slice(0, 10)}` },
-    );
-    toast.success("Relatório da equipe exportado!");
-  };
 
   const { mutate: giveKudos } = useGiveKudos();
   const { data: kudosBadges = [] } = useKudosBadges();
@@ -302,17 +245,6 @@ export default function ManagerDashboard() {
                         </DialogContent>
                       </Dialog>
                       <div className="space-y-2">
-                        <Select value={exportFormat} onValueChange={(v) => setExportFormat(v as "csv" | "excel" | "pdf")}>
-                          <SelectTrigger className="w-full" aria-label="Formato do relatório">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="csv">CSV (planilha simples)</SelectItem>
-                            <SelectItem value="excel">Excel</SelectItem>
-                            <SelectItem value="pdf">PDF</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <Button variant="outline" className="w-full justify-start gap-2" size="sm" onClick={handleExport}><BarChart3 className="w-4 h-4" />Exportar relatório</Button>
                       </div>
                     </div>
                   </Card>

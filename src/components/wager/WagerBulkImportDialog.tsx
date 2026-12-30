@@ -121,27 +121,6 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
     }
   };
 
-  const baixarCsvDeFalhas = () => {
-    const falhas = report?.rows.filter((row) => row.errors.length > 0 || row.retryReason) ?? [];
-    if (falhas.length === 0) return;
-    baixarCsv(
-      falhas,
-      "falhas-perguntas-do-dia.csv",
-      "data,pergunta,opcoes,alternativa_correta,motivo",
-      (row) =>
-        [
-          row.draft.scheduledDate,
-          row.draft.question,
-          row.draft.options.map((option) => option.label).join(" | "),
-          row.draft.options.find((option) => option.id === row.draft.correctOption)?.label ??
-            row.draft.correctOption,
-          row.errors.length > 0 ? row.errors.join("; ") : (row.retryReason ?? ""),
-        ]
-          .map(celulaCsv)
-          .join(","),
-    );
-  };
-
   const baixarCsv = (rows: WagerImportRow[], nome: string, cabecalho: string, linha: (row: WagerImportRow) => string) => {
     const conteudo = [cabecalho, ...rows.map(linha)].join("\n");
     const blob = new Blob([`\uFEFF${conteudo}`], { type: "text/csv;charset=utf-8;" });
@@ -283,10 +262,6 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
         <DialogFooter className="flex-wrap gap-2">
           {falhas > 0 && (
             <>
-              <Button variant="ghost" size="sm" className="gap-2" onClick={baixarCsvDeFalhas}>
-                <Download className="h-4 w-4" />
-                Baixar CSV das {falhas} falha(s)
-              </Button>
               <Button variant="outline" size="sm" className="gap-2" onClick={() => setReport(null)}>
                 <RotateCcw className="h-4 w-4" />
                 Começar outro arquivo
