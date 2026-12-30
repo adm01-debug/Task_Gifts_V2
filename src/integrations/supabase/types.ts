@@ -13197,7 +13197,18 @@ export type Database = {
         Returns: Json
       }
       indicadores_360_gifts: { Args: { p_chave: string }; Returns: Json }
-      indicadores_360_listar_chaves: { Args: never; Returns: Json }
+      indicadores_360_listar_chaves: {
+        Args: never
+        Returns: {
+          ativo: boolean
+          criado_em: string
+          empresa_id: string
+          expira_em: string
+          id: string
+          nome: string
+          ultimo_acesso_em: string
+        }[]
+      }
       indicadores_360_definir_chave_ativa: { Args: { p_id: string; p_ativo: boolean }; Returns: undefined }
       indicadores_360_revogar_chave: { Args: { p_id: string }; Returns: undefined }
       ingest_war_event: {
