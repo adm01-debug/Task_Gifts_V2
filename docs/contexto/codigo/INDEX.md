@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a98d63d169f8d82c84ac088356c748944513ada` (2026-12-30T18:49:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `db032c9eec0a486fd2b170c5a744622bc8fb001f` (2026-12-30T19:24:43-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,13 +312,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
-- scripts_orfaos: 25 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql, scripts/db-tests/esquema-auditoria-ator.sql
+- scripts_orfaos: 24 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql, scripts/db-tests/esquema-auditoria-ator.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17295 nós · 44242 arestas · 1235 comunidades · grafo do commit `8a98d63d`
+- 17295 nós · 44243 arestas · 1235 comunidades · grafo do commit `db032c9e`
 - comunidades maiores: vitest (389), card.tsx (372), button.tsx (347), cn (322), react (313), ManagerDashboard.tsx (198), @testing-library/react (195), react-router-dom (151), PesosDeTarefa.tsx (149), Shop.tsx (132), @tanstack/react-query (129), QuestBuilder.tsx (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `db032c9` chore(garimpo): G037 reconferido com os 5 ramos de trabalho abertos um a um (#1268)
 - 2026-12-30 `8a98d63` chore(garimpo): fecha G033 e G025 com prova arquivo a arquivo (#1267)
 - 2026-12-30 `a95037a` feat(e456): carga inicial de pesos, bonus com teto e estorno (#1254)
 - 2026-12-30 `47a22d3` test(e338): prova da porta 360 vira teste de banco descartavel, sem criar admin em producao (#1265)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `fcdf0a1` feat(e456): tela de peso das tarefas ligada ao banco (#1251)
 - 2026-12-29 `11873de` fix: retirar a exportacao de relatorio (CSV/Excel) das telas restantes (#1249)
 - 2026-12-29 `b3bcd34` feat: modelo 'nada se perde' generico para adotar em qualquer sistema (E768) (#1247)
-- 2026-12-29 `aaa5e61` feat(e183): nenhuma tela exporta dado de negocio para CSV (#1248)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

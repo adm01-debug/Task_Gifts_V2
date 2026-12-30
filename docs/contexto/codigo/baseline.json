@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8a98d63d169f8d82c84ac088356c748944513ada",
+  "commit": "db032c9eec0a486fd2b170c5a744622bc8fb001f",
   "branch": "main",
-  "data_commit": "2026-12-30T18:49:17-03:00",
+  "data_commit": "2026-12-30T19:24:43-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "db032c9",
+    "data": "2026-12-30",
+    "assunto": "chore(garimpo): G037 reconferido com os 5 ramos de trabalho abertos um a um (#1268)"
+   },
    {
     "sha": "8a98d63",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "ce9e7f2",
     "data": "2026-12-29",
     "assunto": "fix(notificacao): liga a notificacao a fila de push do aparelho (#1236)"
-   },
-   {
-    "sha": "0a2ff24",
-    "data": "2026-12-29",
-    "assunto": "security(banco): fecha no servidor certificado, combo, 2FA, loja, missão e elogio (#1210)"
    }
   ],
-  "arquivos_mudados_7d": 945,
+  "arquivos_mudados_7d": 943,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -748,7 +748,6 @@
    "scripts/db-tests/metricas-executivas.sql",
    "scripts/db-tests/missao-e-kudos-sem-forja.sql",
    "scripts/db-tests/ponto-no-servidor.sql",
-   "scripts/db-tests/porta-indicadores-360.sql",
    "scripts/db-tests/relatorio-executivo.sql",
    "scripts/db-tests/resgate-com-teto.sql"
   ],

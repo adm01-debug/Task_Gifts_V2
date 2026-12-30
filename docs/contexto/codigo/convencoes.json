@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(garimpo): G037 reconferido com os 5 ramos de trabalho abertos um a um (#1268)",
    "chore(garimpo): fecha G033 e G025 com prova arquivo a arquivo (#1267)",
    "feat(e456): carga inicial de pesos, bonus com teto e estorno (#1254)",
    "test(e338): prova da porta 360 vira teste de banco descartavel, sem criar admin em producao (#1265)",
-   "chore(garimpo): inventario das 6 fontes de trabalho descartado (#1264)",
-   "fix(e513): relatorio executivo sem formula inventada (#1259)"
+   "chore(garimpo): inventario das 6 fontes de trabalho descartado (#1264)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
