@@ -106,7 +106,7 @@ function TabelaDePesos() {
   if (isError) {
     return (
       <Card>
-        <ErrorState title="Não foi possível carregar os pesos" action={{ label: "Tentar novamente", onClick: () => void refetch() }} />
+        <ErrorState title="Não foi possível carregar os pesos" onRetry={() => void refetch()} />
       </Card>
     );
   }
@@ -353,7 +353,7 @@ function AtrasosAClassificar({ podeClassificar }: { podeClassificar: boolean }) 
   if (isError) {
     return (
       <Card>
-        <ErrorState title="Não foi possível carregar os atrasos" action={{ label: "Tentar novamente", onClick: () => void refetch() }} />
+        <ErrorState title="Não foi possível carregar os atrasos" onRetry={() => void refetch()} />
       </Card>
     );
   }
