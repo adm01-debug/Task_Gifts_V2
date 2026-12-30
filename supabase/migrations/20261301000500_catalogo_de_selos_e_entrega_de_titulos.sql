@@ -35,11 +35,11 @@ select t.id, v.name, v.description, v.icon, v.color, v.rarity, v.category, v.xp,
  cross join (values
    ('Bem-vindo a bordo', 'Concluiu o primeiro dia e conheceu o time.', '🎉', '#22d3ee', 'common',    'onboarding',  50,  25, 10),
    ('Time que joga junto', 'Participou de uma atividade com outra area.', '🤝', '#34d399', 'uncommon',  'colaboracao', 100,  50, 20),
-   ('Mao na massa', 'Concluiu a primeira entrega de ponta a ponta.',      '🚀', '#f59e0b', 'rare',      'entrega',    200, 100, 30),
+   ('Mão na massa', 'Concluiu a primeira entrega de ponta a ponta.',      '🚀', '#f59e0b', 'rare',      'entrega',    200, 100, 30),
    ('Olho no resultado', 'Bateu a meta do trimestre.',                     '🎯', '#ef4444', 'rare',      'resultado',  250, 125, 40),
    ('Mentor do time', 'Acompanhou um colega ate ele concluir a primeira entrega.', '🧭', '#a78bfa', 'epic', 'mentoria', 400, 200, 50),
-   ('Guardiao da qualidade', 'Apontou e resolveu um problema antes de chegar ao cliente.', '🛡️', '#38bdf8', 'epic', 'qualidade', 400, 200, 60),
-   ('Referencia do ano', 'Foi reconhecido pela empresa inteira no ano.',    '🏅', '#fbbf24', 'legendary', 'reconhecimento', 1000, 300, 70)
+   ('Guardião da qualidade', 'Apontou e resolveu um problema antes de chegar ao cliente.', '🛡️', '#38bdf8', 'epic', 'qualidade', 400, 200, 60),
+   ('Referência do ano', 'Foi reconhecido pela empresa inteira no ano.',    '🏅', '#fbbf24', 'legendary', 'reconhecimento', 1000, 300, 70)
  ) as v(name, description, icon, color, rarity, category, xp, coins, ordem)
  where not exists (select 1 from public.custom_badges where custom_badges.name = v.name);
 

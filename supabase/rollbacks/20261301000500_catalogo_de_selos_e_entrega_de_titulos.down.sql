@@ -22,8 +22,8 @@ WHERE name IN ('Explorador', 'Veterano', 'Colecionador', 'Lenda do time', 'Clien
 
 DELETE FROM public.custom_badges
 WHERE name IN (
-  'Bem-vindo a bordo', 'Time que joga junto', 'Mao na massa', 'Olho no resultado',
-  'Mentor do time', 'Guardiao da qualidade', 'Referencia do ano'
+  'Bem-vindo a bordo', 'Time que joga junto', 'Mão na massa', 'Olho no resultado',
+  'Mentor do time', 'Guardião da qualidade', 'Referência do ano'
 );
 
 -- O tema sai so se nada mais depender dele.
