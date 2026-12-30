@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 // A15: este arquivo reimplementava as funções dentro do próprio teste, então
 // passava mesmo se a página quebrasse. Agora importa o código real de
@@ -8,40 +8,6 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: vi.fn() } }
 const { formatDuration, formatTime, getTimeThreshold } = await import(
   "@/pages/AdminTelemetria"
 );
-
-const row = (over: Partial<Record<string, unknown>> = {}) => ({
-  id: "1",
-  operation: "select",
-  table_name: "profiles",
-  rpc_name: null,
-  duration_ms: 5000,
-  record_count: 50,
-  query_limit: 100,
-  query_offset: 0,
-  count_mode: "exact",
-  severity: "slow",
-  error_message: null,
-  user_id: "u1",
-  created_at: "2026-03-23T10:00:00Z",
-  ...over,
-});
-
-let blobDeCapturado: Blob | null = null;
-
-beforeEach(() => {
-  blobDeCapturado = null;
-  pdf.save.mockClear();
-  pdf.autoTable.mockClear();
-  vi.spyOn(URL, "createObjectURL").mockImplementation((b: Blob | MediaSource) => {
-    blobDeCapturado = b as Blob;
-    return "blob:x";
-  });
-  vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => undefined);
-});
-
-afterEach(() => {
-  vi.restoreAllMocks();
-});
 
 describe("formatDuration", () => {
   it("mantem milissegundos abaixo de 1s", () => {
