@@ -148,9 +148,9 @@ export default defineConfig((): UserConfig => ({
         // (vendor/radix) não fiquem fora do precache do service worker.
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
-        // Anexo A19: pdf (jsPDF) e excel (exceljs) só entram no cache quando o
-        // usuário abre o recurso, nunca no precache de todo mundo.
-        globIgnores: ["**/pdf-*.js", "**/excel-*.js"],
+        // Anexo A19: excel (exceljs) só entra no cache quando o usuário importa
+        // uma campanha, nunca no precache de todo mundo (E183 tirou o PDF).
+        globIgnores: ["**/excel-*.js"],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

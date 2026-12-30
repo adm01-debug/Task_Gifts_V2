@@ -15,6 +15,27 @@ export interface ResponseFixtures {
 }
 
 const RESPONSES: Record<string, ResponseFixtures> = {
+  // indicadores-360/index.ts -> devolve o envelope que a RPC `indicadores_360_gifts` monta
+  "indicadores-360": {
+    valid: [
+      {
+        nome: "envelope versao 1 sem itens (janela vazia)",
+        payload: {
+          contrato_versao: "1",
+          fonte: "gifts",
+          gerado_em: "2026-12-30T12:00:00-03",
+          sinal_de_vida: "2026-12-30T12:00:00-03",
+          data_de_estreia: "2027-01-05",
+          itens: [],
+        },
+      },
+    ],
+    invalid: [
+      { nome: "contrato versao errada", payload: { contrato_versao: "2", fonte: "gifts", gerado_em: "x", sinal_de_vida: "x", data_de_estreia: "2027-01-05", itens: [] } },
+      { nome: "sem itens", payload: { contrato_versao: "1", fonte: "gifts", gerado_em: "x", sinal_de_vida: "x", data_de_estreia: "2027-01-05" } },
+    ],
+  },
+
   // admin-alerts/index.ts:200 → new Response(JSON.stringify({ alerts }))
   "admin-alerts": {
     valid: [

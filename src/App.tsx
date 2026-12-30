@@ -123,6 +123,7 @@ const ResetPassword = lazyComCarregador("ResetPassword");
 const SecurityDashboard = lazyComCarregador("SecurityDashboard");
 const PermissionsAdmin = lazyComCarregador("PermissionsAdmin");
 const ApiKeysAdmin = lazyComCarregador("ApiKeysAdmin");
+const ChavesIndicadores360 = lazyComCarregador("ChavesIndicadores360");
 const AdminTelemetria = lazyComCarregador("AdminTelemetria");
 const AdminSaudeNavegacao = lazyComCarregador("AdminSaudeNavegacao");
 const WebhooksAdmin = lazyComCarregador("WebhooksAdmin");
@@ -337,6 +338,7 @@ const RotasDoApp = () => {
         <Route path="/security-dashboard" element={<Navigate to="/security" replace />} />
         <Route path="/admin/permissions" element={<RotaProtegida role="admin"><PermissionsAdmin /></RotaProtegida>} />
         <Route path="/admin/api-keys" element={<RotaProtegida role="admin"><ApiKeysAdmin /></RotaProtegida>} />
+        <Route path="/admin/chaves-360" element={<RotaProtegida role="admin"><ChavesIndicadores360 /></RotaProtegida>} />
         <Route path="/admin/telemetria" element={<RotaProtegida role="admin"><AdminTelemetria /></RotaProtegida>} />
         <Route path="/admin/webhooks" element={<RotaProtegida role="admin"><WebhooksAdmin /></RotaProtegida>} />
         <Route path="/admin/webhooks/executive" element={<RotaProtegida role="admin"><WebhooksExecutive /></RotaProtegida>} />
