@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `47a22d3c809c67ecf3e84bd57f3ead47dd400cc3` (2026-12-30T18:08:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a95037a610eeaec3d65f2b3ae8a3803389d69e09` (2026-12-30T18:39:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1987), SQL (492), Markdown (99), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1987), SQL (495), Markdown (99), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2668 |
+| arquivos_total | 2671 |
 | arquivos_codigo | 2019 |
-| linhas_codigo | 341021 |
+| linhas_codigo | 341030 |
 | rotas | 98 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 190 |
 | edge_functions | 26 |
 | tabelas | 261 |
-| migrations | 421 |
+| migrations | 422 |
 | cron_jobs | 48 |
 | testes | 796 |
 | workflows | 8 |
-| scripts | 78 |
+| scripts | 79 |
 | docs_md | 99 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (*.test) (768), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (55), scripts/ci (7), scripts/db-audit (4)
+- scripts: scripts/db-tests (56), scripts/ci (7), scripts/db-audit (4)
 - docs: (raiz) (15), docs (9), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -308,18 +308,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 3 — ex.: evolution-webhook, external-send-message, x
 - tabelas_sem_rls: 1 — ex.: lucky_wheel_prizes
 - tabelas_usadas_sem_definicao: 12 — ex.: avatars, contacts, external_channel_routing
-- tabelas_com_drift_migration_vs_types: 20 — ex.: achievements, atraso_pendente_do_gestor, economy_grants
+- tabelas_com_drift_migration_vs_types: 21 — ex.: achievements, atraso_pendente_do_gestor, economy_grants
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
-- scripts_orfaos: 24 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
+- scripts_orfaos: 25 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql, scripts/db-tests/esquema-auditoria-ator.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17282 nós · 44231 arestas · 1248 comunidades · grafo do commit `47a22d3c`
-- comunidades maiores: button.tsx (427), lucide-react (421), vitest (399), @tanstack/react-query (307), react (269), empty-state.tsx (210), cn (208), react-router-dom (165), formatNumber (160), App.tsx (114), contracts/index.ts (109), ManagerDashboard.tsx (106)
+- 17295 nós · 44241 arestas · 1238 comunidades · grafo do commit `a95037a6`
+- comunidades maiores: vitest (389), card.tsx (372), button.tsx (347), cn (322), react (313), ManagerDashboard.tsx (198), @testing-library/react (195), react-router-dom (151), PesosDeTarefa.tsx (149), Shop.tsx (132), @tanstack/react-query (129), QuestBuilder.tsx (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `a95037a` feat(e456): carga inicial de pesos, bonus com teto e estorno (#1254)
 - 2026-12-30 `47a22d3` test(e338): prova da porta 360 vira teste de banco descartavel, sem criar admin em producao (#1265)
 - 2026-12-30 `11ec562` chore(garimpo): inventario das 6 fontes de trabalho descartado (#1264)
 - 2026-12-30 `98407db` fix(e513): relatorio executivo sem formula inventada (#1259)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `b3bcd34` feat: modelo 'nada se perde' generico para adotar em qualquer sistema (E768) (#1247)
 - 2026-12-29 `aaa5e61` feat(e183): nenhuma tela exporta dado de negocio para CSV (#1248)
 - 2026-12-29 `64a3109` fix(dashboard): performance por departamento usa o score do banco, sem formula inventada (#1246)
-- 2026-12-29 `ecdd4c2` feat: peso por tarefa e natureza do atraso com bonus (E456) (#1245)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

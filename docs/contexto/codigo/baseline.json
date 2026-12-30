@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "47a22d3c809c67ecf3e84bd57f3ead47dd400cc3",
+  "commit": "a95037a610eeaec3d65f2b3ae8a3803389d69e09",
   "branch": "main",
-  "data_commit": "2026-12-30T18:08:51-03:00",
+  "data_commit": "2026-12-30T18:39:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a95037a",
+    "data": "2026-12-30",
+    "assunto": "feat(e456): carga inicial de pesos, bonus com teto e estorno (#1254)"
+   },
    {
     "sha": "47a22d3",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "f88978d",
     "data": "2026-12-29",
     "assunto": "feat(banco): exclusão lógica com trilha, restauração e sem exclusão em massa (#1208)"
-   },
-   {
-    "sha": "2952ed2",
-    "data": "2026-12-29",
-    "assunto": "docs(pendencias): registra o veredito das treze tabelas sem tela (#1237)"
    }
   ],
-  "arquivos_mudados_7d": 942,
+  "arquivos_mudados_7d": 945,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2668,
+  "arquivos_total": 2671,
   "arquivos_codigo": 2019,
-  "linhas_codigo": 341021,
+  "linhas_codigo": 341030,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,11 +322,11 @@
   "hooks": 190,
   "edge_functions": 26,
   "tabelas": 261,
-  "migrations": 421,
+  "migrations": 422,
   "cron_jobs": 48,
   "testes": 796,
   "workflows": 8,
-  "scripts": 78,
+  "scripts": 79,
   "docs_md": 99
  },
  "por_pasta": {
@@ -412,7 +412,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14084
+   "linhas": 14093
   },
   "src/lib": {
    "arquivos": 150,
@@ -474,7 +474,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14027
+   "linhas": 14036
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -703,6 +703,7 @@
    "notification_templates",
    "nr1_risk_categories",
    "permissions",
+   "pesos_tarefa",
    "profiles",
    "push_outbox",
    "roles",
@@ -726,6 +727,7 @@
   ],
   "scripts_orfaos": [
    "scripts/db-tests/auditoria-lucky-wheel.sql",
+   "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
    "scripts/db-tests/esquema-auditoria-ator.sql",
    "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
    "scripts/db-tests/esquema-dois-fatores-admin.sql",

@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 21:47 UTC
+
+- **colunas** adicionado (4): `public.pesos_tarefa.cargo`, `public.pesos_tarefa.causa_externa`, `public.pesos_tarefa.codigo`, `public.pesos_tarefa.dano_tipico`
+- **constraints** adicionado (2): `public.pesos_tarefa.pesos_tarefa_causa_externa_check`, `public.pesos_tarefa.pesos_tarefa_dano_tipico_check`
+- **functions** adicionado (2): `public.bonus_da_entrega(p_peso integer, p_usou_ate_metade_do_prazo boolean, p_aceita_antecipacao boolean, p_sequencia integer, p_tarefa_critica_salva boolean, p_cobriu_colega boolean)`, `public.estornar_ganho_da_tarefa(p_user_id uuid, p_tipo text, p_motivo text)`
+- **functions** removido (1): `public.bonus_da_entrega(p_peso integer, p_usou_ate_metade_do_prazo boolean, p_aceita_antecipacao boolean, p_sequencia integer, p_tarefa_critica_salva boolean)`
+- **functions** alterado (5): `public.faixa_do_peso(p_soma integer)`, `public.has_role(_user_id uuid, _role app_role)`, `public.listar_pesos_tarefa(p_sistema text)`, `public.peso_do_caso(p_linha pesos_tarefa)`, `public.simular_atraso_da_tarefa(p_sistema text, p_tipo text, p_horas_uteis numeric, p_dano smallint, p_grau text, p_circunstancia numeric, p_ganho_no_mes integer)`
+- **indexes** adicionado (1): `public.pesos_tarefa_codigo_uk`
+- **migrations** adicionado (1): `20261304090000_peso_inicial_bonus_e_estorno`
+
 ## 2026-12-30 21:11 UTC
 
 - **colunas** adicionado (2): `public.indicadores_360_chaves.revogada_em`, `public.indicadores_360_chaves.ultimo_acesso_em`

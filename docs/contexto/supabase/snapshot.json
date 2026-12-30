@@ -24529,6 +24529,58 @@
         "type": "uuid"
       },
       {
+        "comment": "E456: codigo do gatilho no catalogo de tarefas (ex.: CH-01, FI-20).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "codigo",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "text"
+      },
+      {
+        "comment": "E456: cargo que responde pela tarefa (coluna Cargo da tabela inicial).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cargo",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "text"
+      },
+      {
+        "comment": "E456: dano usual quando a tarefa atrasa (0 a 4), sugestao no dossie do atraso.",
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dano_tipico",
+        "nullable": false,
+        "position": 20,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "smallint"
+      },
+      {
+        "comment": "E456: o sistema consegue provar causa de fora sozinho? sim, parcial ou nao.",
+        "default": "'nao'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "causa_externa",
+        "nullable": false,
+        "position": 21,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -49188,6 +49240,40 @@
       },
       {
         "columns": [
+          "causa_externa"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (causa_externa = ANY (ARRAY['nao'::text, 'parcial'::text, 'sim'::text]))",
+        "name": "pesos_tarefa_causa_externa_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "dano_tipico"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (dano_tipico >= 0 AND dano_tipico <= 4)",
+        "name": "pesos_tarefa_dano_tipico_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pesos_tarefa",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "nota_cascata"
         ],
         "deferrable": false,
@@ -59835,23 +59921,32 @@
         "volatility": "stable"
       },
       {
-        "args": "p_peso integer, p_usou_ate_metade_do_prazo boolean, p_aceita_antecipacao boolean, p_sequencia integer, p_tarefa_critica_salva boolean",
+        "args": "p_peso integer, p_usou_ate_metade_do_prazo boolean, p_aceita_antecipacao boolean, p_sequencia integer, p_tarefa_critica_salva boolean, p_cobriu_colega boolean",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "E456: bonus da entrega no prazo (ESPEC-PESO §2.4). Antecipado +20%, sequencia +10%/+20%, critica salva +50%.",
+        "comment": "E456: bonus da entrega no prazo (ESPEC-PESO 2.4). Antecipado +20%, sequencia +10%/+20%, critica salva +50%, cobriu colega +25%; soma limitada a +100% da tarefa.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "05c47a847afa265e",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "definition_sha": "5ba3e957a95c765d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
@@ -62838,6 +62933,36 @@
         "volatility": "immutable"
       },
       {
+        "args": "p_user_id uuid, p_tipo text, p_motivo text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4f36e00748abd2e6",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "estornar_ganho_da_tarefa",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "query text",
         "callers": {
           "code": [
@@ -62992,11 +63117,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.peso_do_caso"
@@ -66618,7 +66747,7 @@
               "hits": 15
             }
           ],
-          "code_total_files": 179,
+          "code_total_files": 180,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -66649,6 +66778,7 @@
             "public.create_prediction_market",
             "public.deal_boss_damage",
             "public.delete_board_trail",
+            "public.estornar_ganho_da_tarefa",
             "public.fechar_ciclo_ligas",
             "public.generate_action_plan_from_factor",
             "public.generate_action_plan_from_nr1_category",
@@ -67730,7 +67860,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "99367eb5a2ebc551",
+        "definition_sha": "9fffd29e7734eb12",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -67739,7 +67869,7 @@
         "leakproof": false,
         "name": "listar_pesos_tarefa",
         "owner": "postgres",
-        "returns": "TABLE(id uuid, sistema text, tipo text, rotulo text, nota_data smallint, nota_dinheiro smallint, nota_cliente smallint, nota_cascata smallint, nota_irreversivel smallint, conta_na_mae boolean, ajuste_resposta_rapida boolean, pontua_por text, prazo_minutos integer, peso integer, valor_pontos integer, vigente_de timestamp with time zone)",
+        "returns": "TABLE(id uuid, sistema text, tipo text, rotulo text, nota_data smallint, nota_dinheiro smallint, nota_cliente smallint, nota_cascata smallint, nota_irreversivel smallint, conta_na_mae boolean, ajuste_resposta_rapida boolean, pontua_por text, prazo_minutos integer, peso integer, valor_pontos integer, vigente_de timestamp with time zone, codigo text, cargo text, dano_tipico smallint, causa_externa text)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -68899,11 +69029,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.cadastrar_peso_tarefa",
@@ -71579,6 +71717,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
+              "hits": 5
+            },
+            {
               "file": "src/services/pesoDeTarefaService.ts",
               "hits": 1
             },
@@ -71587,7 +71729,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.abrir_atraso_do_gestor",
@@ -85608,6 +85750,21 @@
       },
       {
         "columns": [
+          "sistema",
+          "codigo"
+        ],
+        "definition": "CREATE UNIQUE INDEX pesos_tarefa_codigo_uk ON public.pesos_tarefa USING btree (sistema, codigo) WHERE (codigo IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "pesos_tarefa_codigo_uk",
+        "predicate": "(codigo IS NOT NULL)",
+        "schema": "public",
+        "table": "pesos_tarefa"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX pesos_tarefa_pkey ON public.pesos_tarefa USING btree (id)",
@@ -95812,6 +95969,11 @@
         "name": "trilha_nas_tabelas_tecnicas",
         "statements": null,
         "version": "20261303090000"
+      },
+      {
+        "name": "peso_inicial_bonus_e_estorno",
+        "statements": null,
+        "version": "20261304090000"
       }
     ],
     "policies": [

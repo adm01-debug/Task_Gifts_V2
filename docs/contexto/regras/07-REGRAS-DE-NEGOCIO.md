@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `47a22d3c80` · branch `main` · 2026-12-30 21:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a95037a610` · branch `main` · 2026-12-30 21:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1073,7 +1073,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `zapp_destinos_do_colaborador` | somente administracao consulta destinos de outro colaborador | `supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql` |
 | `zapp_destinos_do_sem_conta` | somente administracao consulta destinos | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
 | `zapp_definir_opt_out_sem_conta` | sem e-mail na sessao | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
-| … +44 linhas — lista completa em `context.json` | | |
+| … +47 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4255,6 +4255,8 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261301200100_loja_admin_volta_a_gravar.sql` |
 | `admin` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 | `manager` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
+| `admin` | `supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql` |
+| `manager` | `supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql` |
 
 ## K. Testes como especificação (6936 testes em 779 arquivos — nomes completos em `context.json`)
 

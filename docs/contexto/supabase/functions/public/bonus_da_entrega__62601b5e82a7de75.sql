@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.bonus_da_entrega(p_peso integer, p_usou_ate_metade_do_prazo boolean DEFAULT false, p_aceita_antecipacao boolean DEFAULT true, p_sequencia integer DEFAULT 0, p_tarefa_critica_salva boolean DEFAULT false)
+CREATE OR REPLACE FUNCTION public.bonus_da_entrega(p_peso integer, p_usou_ate_metade_do_prazo boolean DEFAULT false, p_aceita_antecipacao boolean DEFAULT true, p_sequencia integer DEFAULT 0, p_tarefa_critica_salva boolean DEFAULT false, p_cobriu_colega boolean DEFAULT false)
  RETURNS jsonb
  LANGUAGE sql
  IMMUTABLE
@@ -15,8 +15,14 @@ AS $function$
                 WHEN COALESCE(p_sequencia, 0) >= 10 THEN ROUND(valor * 0.10)
                 ELSE 0 END AS sequencia,
            CASE WHEN COALESCE(p_tarefa_critica_salva, false)
-                THEN ROUND(valor * 0.50) ELSE 0 END AS critica
+                THEN ROUND(valor * 0.50) ELSE 0 END AS critica,
+           CASE WHEN COALESCE(p_cobriu_colega, false)
+                THEN ROUND(valor * 0.25) ELSE 0 END AS colega
     FROM base
+  ), soma AS (
+    SELECT valor, antecipacao, sequencia, critica, colega,
+           antecipacao + sequencia + critica + colega AS pedido
+    FROM partes
   )
   SELECT jsonb_build_object(
     'valor_pontos', valor::integer,
@@ -24,7 +30,12 @@ AS $function$
     'bonus_antecipacao', antecipacao::integer,
     'bonus_sequencia', sequencia::integer,
     'bonus_critica_salva', critica::integer,
-    'total', (valor + antecipacao + sequencia + critica)::integer
+    'bonus_cobriu_colega', colega::integer,
+    'bonus_bruto', pedido::integer,
+    -- Soma dos bonus limitada a +100% do valor da tarefa (2.4).
+    'bonus_aplicado', LEAST(pedido, valor)::integer,
+    'bonus_cortado_pelo_teto', GREATEST(0, pedido - valor)::integer,
+    'total', (valor + LEAST(pedido, valor))::integer
   )
-  FROM partes;
+  FROM soma;
 $function$

@@ -502,6 +502,7 @@ Uso e tamanho em `stats.md`.
 | public.permissions | idx_permissions_module | btree | module | não | sim |  |
 | public.permissions | permissions_key_key | btree | key | sim | sim |  |
 | public.permissions | permissions_pkey | btree | id | sim | sim |  |
+| public.pesos_tarefa | pesos_tarefa_codigo_uk | btree | sistema, codigo | sim | sim | `(codigo IS NOT NULL)` |
 | public.pesos_tarefa | pesos_tarefa_pkey | btree | id | sim | sim |  |
 | public.pesos_tarefa | pesos_tarefa_sistema_tipo_vigente_de_key | btree | sistema, tipo, vigente_de | sim | sim |  |
 | public.position_competencies | idx_position_competencies_competency_id | btree | competency_id | não | sim |  |

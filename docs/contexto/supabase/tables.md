@@ -168,7 +168,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.penalty_rules](tables/public/penalty_rules.md) | table | sim | 2 | 14 | não |  |
 | [public.permission_groups](tables/public/permission_groups.md) | table | sim | 2 | 7 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 8 | não |  |
-| [public.pesos_tarefa](tables/public/pesos_tarefa.md) | table | sim | 1 | 17 | não | E456: peso de 1 a 5 por tipo de tarefa (ESPEC-PESO §2.1 e §3). Vigencia por data: mudanca de regra nunca recalcula o passado. |
+| [public.pesos_tarefa](tables/public/pesos_tarefa.md) | table | sim | 1 | 21 | não | E456: peso de 1 a 5 por tipo de tarefa (ESPEC-PESO §2.1 e §3). Vigencia por data: mudanca de regra nunca recalcula o passado. |
 | [public.position_competencies](tables/public/position_competencies.md) | table | sim | 2 | 8 | não |  |
 | [public.position_task_templates](tables/public/position_task_templates.md) | table | sim | 2 | 16 | não |  |
 | [public.positions](tables/public/positions.md) | table | sim | 2 | 8 | não |  |

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 421,
+ "migrations": 422,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -307,6 +307,7 @@
   "ensure_onboarding_progress",
   "ensure_single_default_filter",
   "erf_inverse",
+  "estornar_ganho_da_tarefa",
   "expire_card_trades",
   "expire_climate_surveys",
   "extrato_pontos_imutavel",
@@ -23481,11 +23482,39 @@
      "default": null,
      "ref": null
     },
+    "cargo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "causa_externa": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'nao'",
+     "ref": null
+    },
+    "codigo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "conta_na_mae": {
      "tipo": "boolean",
      "nn": true,
      "pk": false,
      "default": "false",
+     "ref": null
+    },
+    "dano_tipico": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": "0",
      "ref": null
     },
     "id": {
@@ -23582,7 +23611,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "pesos_tarefa_codigo_uk",
+     "colunas": "sistema, codigo",
+     "unico": true
+    }
+   ],
    "fks": [],
    "criada_em": "20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
    "colunas_types": {
@@ -23605,7 +23640,12 @@
     "vigente_de": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "codigo",
+     "cargo",
+     "dano_tipico",
+     "causa_externa"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
