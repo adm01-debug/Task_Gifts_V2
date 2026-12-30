@@ -11816,6 +11816,7 @@ export type Database = {
           p_aceita_antecipacao?: boolean
           p_sequencia?: number
           p_tarefa_critica_salva?: boolean
+          p_cobriu_colega?: boolean
         }
         Returns: Json
       }
@@ -11860,7 +11861,15 @@ export type Database = {
           peso: number
           valor_pontos: number
           vigente_de: string
+          codigo: string | null
+          cargo: string | null
+          dano_tipico: number
+          causa_externa: string
         }[]
+      }
+      estornar_ganho_da_tarefa: {
+        Args: { p_user_id: string; p_tipo: string; p_motivo: string }
+        Returns: Json
       }
       listar_registros_excluidos: {
         Args: { p_antes_de?: number; p_limite?: number; p_tabela?: string }
