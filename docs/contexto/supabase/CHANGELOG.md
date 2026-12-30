@@ -2,7 +2,7 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
-## 2026-12-30 03:23 UTC
+## 2026-12-30 03:35 UTC
 
 - **functions** alterado (5): `public.atrasos_a_classificar(p_limite integer)`, `public.cadastrar_peso_tarefa(p_sistema text, p_tipo text, p_rotulo text, p_nota_data smallint, p_nota_dinheiro smallint, p_nota_cliente smallint, p_nota_cascata smallint, p_nota_irreversivel smallint, p_conta_na_mae boolean, p_ajuste_resposta_rapida boolean, p_aceita_bonus_antecipacao boolean, p_pontua_por text, p_prazo_minutos integer)`, `public.classificar_atraso_da_tarefa(p_atraso_id uuid, p_grau text, p_motivo text)`, `public.listar_pesos_tarefa(p_sistema text)`, `public.simular_atraso_da_tarefa(p_sistema text, p_tipo text, p_horas_uteis numeric, p_dano smallint, p_grau text, p_circunstancia numeric, p_ganho_no_mes integer)`
 
