@@ -6,9 +6,15 @@
 -- tabelas tecnicas: a rotina precisa descartar as antigas. Mas as duas guardam
 -- `user_id`: apagar sem rastro viola "nada some do sistema".
 --
+-- A copia destas duas NAO guarda o conteudo. Em `webauthn_challenges` o conteudo
+-- e o desafio do login (quem tivesse a copia poderia reaproveitar a prova) e em
+-- `query_telemetry` e so medicao. As duas entram em `c_segredos`, e a copia
+-- registra apenas que a linha existiu (modo 'sem_conteudo').
+--
 -- Aqui elas entram na trilha como as demais e ganham a saida legitima: a funcao
 -- `descartar_registro_tecnico` apaga o registro ANTIGO (com prazo) guardando a
--- linha inteira em `registros_excluidos`. Excluir pela API segue barrado.
+-- linha em `registros_excluidos` - inteira nas demais tabelas, e so a prova de
+-- que existiu (sem o desafio) nestas duas. Excluir pela API segue barrado.
 -- Idempotente.
 -- =============================================================================
 
@@ -60,7 +66,7 @@ CREATE OR REPLACE FUNCTION public.aplicar_trilha_exclusao()
 RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'pg_catalog', 'public' AS $f$
 DECLARE
   c_tecnicas CONSTANT text[] := ARRAY['webhook_idempotency','registros_excluidos'];
-  c_segredos CONSTANT text[] := ARRAY['webauthn_credentials','password_reset_requests','two_factor_sessions',
+  c_segredos CONSTANT text[] := ARRAY['webauthn_challenges','webauthn_credentials','password_reset_requests','two_factor_sessions',
     'user_two_factor','push_subscriptions','external_api_keys','webhook_subscriptions'];
   c_listas CONSTANT text[] := ARRAY['memory_pairs','quest_steps','quiz_options','ai_coach_messages'];
   t record; v_n integer := 0;
