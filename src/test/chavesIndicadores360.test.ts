@@ -73,6 +73,19 @@ describe("gestão da chave da porta 360 (E338)", () => {
     expect(SQL).toContain("FUNCTION public.indicadores_360_registrar_uso(p_chave text)");
     expect(SQL).toContain("AND (expira_em IS NULL OR expira_em > now())");
   });
+
+  it("a porta chama a marca de uso e perde o STABLE", () => {
+    const inicio = SQL.indexOf("CREATE OR REPLACE FUNCTION public.indicadores_360_gifts(p_chave text)");
+    expect(inicio).toBeGreaterThan(-1);
+    const fim = SQL.indexOf("TO anon, authenticated;", inicio);
+    const corpo = SQL.slice(inicio, fim + "TO anon, authenticated;".length);
+    expect(corpo).toContain("PERFORM public.indicadores_360_registrar_uso(p_chave);");
+    expect(corpo.indexOf("PERFORM public.indicadores_360_registrar_uso")).toBeGreaterThan(
+      corpo.indexOf("RAISE EXCEPTION 'chave invalida para indicadores-360'"),
+    );
+    expect(corpo).not.toMatch(/\bSTABLE\b/);
+    expect(corpo).toContain("GRANT EXECUTE ON FUNCTION public.indicadores_360_gifts(text) TO anon, authenticated;");
+  });
 });
 
 describe("chave gerada no navegador", () => {
