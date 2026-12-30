@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1981)",
-   "SQL (480)",
+   "TypeScript (1987)",
+   "SQL (482)",
    "Markdown (98)",
    "JavaScript (28)",
    "JSON (19)",
@@ -719,6 +719,10 @@
     "arquivos": 3
    },
    {
+    "host": "exemplo.test",
+    "arquivos": 3
+   },
+   {
     "host": "task-gifts-v2.vercel.app",
     "arquivos": 3
    },
@@ -736,10 +740,6 @@
    },
    {
     "host": "exemplo.com",
-    "arquivos": 2
-   },
-   {
-    "host": "exemplo.test",
     "arquivos": 2
    },
    {
@@ -966,6 +966,7 @@
    "burn-rate-monitor",
    "dispatch-critical-alert",
    "error-budget-monitor",
+   "indicadores-360",
    "passkey-auth",
    "push-outbox-dispatcher",
    "push-public-key",
@@ -1009,7 +1010,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 21
+    "ocorrencias": 22
    },
    {
     "papel": "button",
@@ -1227,6 +1228,7 @@
    "/*",
    "/*",
    "/admin/burn-rate",
+   "/admin/chaves-360",
    "/admin/error-budget",
    "/admin/executive-report",
    "/admin/incident-metrics",

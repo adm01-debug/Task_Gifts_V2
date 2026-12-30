@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 278,
+ "total": 279,
  "por_camada": {
   "integrations": 3,
   "lib": 150,
   "python": 3,
-  "services": 119,
+  "services": 120,
   "utils": 3
  },
  "arquivos": [
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 191,
+   "usado_por": 192,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 14009,
+   "linhas": 14027,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2111,7 +2111,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 78,
+   "usado_por": 79,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -4111,7 +4111,7 @@
     "prefetchRoute"
    ],
    "export_default": null,
-   "linhas": 166,
+   "linhas": 167,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4147,7 +4147,7 @@
     "tituloDaRota"
    ],
    "export_default": null,
-   "linhas": 314,
+   "linhas": 316,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6150,6 +6150,42 @@
     "services"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/chavesIndicadores360Service.ts",
+   "camada": "services",
+   "exports": [
+    "ChaveIndicadores360Resumo",
+    "TAMANHO_MINIMO_CHAVE",
+    "cadastrarChaveIndicadores360",
+    "chaveRevogada",
+    "chaveVencida",
+    "definirChaveIndicadores360Ativa",
+    "gerarChaveIndicadores360",
+    "listarChavesIndicadores360",
+    "revogarChaveIndicadores360"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "tabelas": [],
+   "rpcs": [
+    "indicadores_360_cadastrar_chave",
+    "indicadores_360_definir_chave_ativa",
+    "indicadores_360_listar_chaves",
+    "indicadores_360_revogar_chave"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

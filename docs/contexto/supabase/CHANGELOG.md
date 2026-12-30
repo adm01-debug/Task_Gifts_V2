@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 19:28 UTC
+
+- **functions** alterado (6): `public.arquivar_registro_excluido()`, `public.barrar_exclusao_em_massa()`, `public.barrar_truncate()`, `public.has_role(_user_id uuid, _role app_role)`, `public.indicadores_360_cadastrar_chave(p_nome text, p_chave text, p_empresa_id text, p_expira_em timestamp with time zone)`, `public.indicadores_360_gifts(p_chave text)`
+
 ## 2026-12-30 10:16 UTC
 
 - **functions** adicionado (1): `public.descartar_registro_tecnico(p_tabela text, p_antes_de interval, p_limite integer)`

@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1220,
- "arestas": 5961,
+ "nos": 1225,
+ "arestas": 5982,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 331
+   "importado_por": 332
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 321
+   "importado_por": 322
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 267
+   "importado_por": 268
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,15 +22,15 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 205
+   "importado_por": 206
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 200
+   "importado_por": 201
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 133
+   "importado_por": 134
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -42,11 +42,11 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 116
+   "importado_por": 117
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 111
+   "importado_por": 112
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/lib/errorMessages.ts",
-   "importado_por": 80
+   "importado_por": 81
   },
   {
    "arquivo": "src/lib/format.ts",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/components/navigation/index.ts",
-   "importado_por": 70
+   "importado_por": 71
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 56
+   "importado_por": 57
   },
   {
    "arquivo": "src/hooks/useRBAC.ts",
@@ -97,12 +97,12 @@
    "importado_por": 50
   },
   {
-   "arquivo": "src/components/SEOHead.tsx",
+   "arquivo": "src/components/ConfirmDialog.tsx",
    "importado_por": 48
   },
   {
-   "arquivo": "src/components/ConfirmDialog.tsx",
-   "importado_por": 47
+   "arquivo": "src/components/SEOHead.tsx",
+   "importado_por": 48
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -141,16 +141,16 @@
    "importado_por": 31
   },
   {
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 30
+  },
+  {
    "arquivo": "src/hooks/use-mobile.tsx",
    "importado_por": 30
   },
   {
    "arquivo": "src/hooks/useHaptics.ts",
    "importado_por": 30
-  },
-  {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 29
   },
   {
    "arquivo": "src/lib/routes.ts",
@@ -169,7 +169,7 @@
   "total": 5,
   "maiores": [
    {
-    "tamanho": 80,
+    "tamanho": 81,
     "arquivos": [
      "src/components/AppSidebar.tsx",
      "src/components/MobileDrawer.tsx",
@@ -235,6 +235,7 @@
   "src/lib/pushOutbox.ts",
   "src/lib/warAutoHooks.ts",
   "src/utils/validators.ts",
+  "supabase/functions/indicadores-360/index_test.ts",
   "supabase/functions/tarefa-eventos/index_test.ts",
   "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
   "supabase/functions/zapp-mensagens-canal/index_test.ts",

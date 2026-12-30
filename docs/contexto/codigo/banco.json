@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 418,
+ "migrations": 419,
  "seeds": [
   "supabase/seed.sql"
  ],
  "avisos": [
-  "34 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "36 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -401,7 +401,11 @@
   "increment_streak",
   "increment_user_xp_coins",
   "indicadores_360_cadastrar_chave",
+  "indicadores_360_definir_chave_ativa",
   "indicadores_360_gifts",
+  "indicadores_360_listar_chaves",
+  "indicadores_360_registrar_uso",
+  "indicadores_360_revogar_chave",
   "ingest_war_event",
   "init_onboarding_progress",
   "initialize_avatar_defaults",
@@ -17084,6 +17088,20 @@
      "pk": false,
      "default": null,
      "ref": null
+    },
+    "revogada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ultimo_acesso_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     }
    },
    "rls": true,
@@ -17100,13 +17118,13 @@
     "expira_em": "string | null",
     "id": "string",
     "nome": "string",
+    "revogada_em": "string | null",
     "ultimo_acesso_em": "string | null"
    },
    "drift": {
     "so_na_migration": [],
     "so_no_types": [
-     "criado_por",
-     "ultimo_acesso_em"
+     "criado_por"
     ]
    },
    "usada_no_front": 0,
@@ -36669,6 +36687,31 @@
   },
   {
    "nome": "increment_streak",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "indicadores_360_cadastrar_chave",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "indicadores_360_definir_chave_ativa",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "indicadores_360_gifts",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "indicadores_360_listar_chaves",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "indicadores_360_revogar_chave",
    "definida": true,
    "usada_em": 1
   },

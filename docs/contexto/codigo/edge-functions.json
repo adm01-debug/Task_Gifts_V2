@@ -2,11 +2,12 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 25,
+ "total": 26,
  "verify_jwt_false": [
   "burn-rate-monitor",
   "dispatch-critical-alert",
   "error-budget-monitor",
+  "indicadores-360",
   "passkey-auth",
   "push-outbox-dispatcher",
   "push-public-key",
@@ -43,6 +44,7 @@
   "supabase/functions/_shared/contracts/error-budget-monitor.ts",
   "supabase/functions/_shared/contracts/generate-quiz-questions.ts",
   "supabase/functions/_shared/contracts/index.ts",
+  "supabase/functions/_shared/contracts/indicadores-360.ts",
   "supabase/functions/_shared/contracts/passkey-auth.ts",
   "supabase/functions/_shared/contracts/push-device-revoked.ts",
   "supabase/functions/_shared/contracts/push-outbox-dispatcher.ts",
@@ -463,6 +465,40 @@
    "chamada_pelo_front": [
     "src/components/quiz/AIQuestionGenerator.tsx"
    ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "indicadores-360",
+   "entrada": "supabase/functions/indicadores-360/index.ts",
+   "arquivos": 2,
+   "linhas": 200,
+   "verify_jwt": false,
+   "metodos": [
+    "GET",
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "indicadores_360_gifts"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "exemplo.test"
+   ],
+   "usa_shared": [
+    "rate-limiter.ts",
+    "security.ts"
+   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 547,
+ "total": 548,
  "orfaos": 0,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -33,7 +33,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 473,
+   "linhas": 475,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -2663,7 +2663,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 45,
+   "usado_por": 46,
    "orfao": false
   },
   {
@@ -6680,7 +6680,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "orfao": false
   },
   {
@@ -6725,7 +6725,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 265,
+   "usado_por": 266,
    "orfao": false
   },
   {
@@ -6762,7 +6762,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 328,
+   "usado_por": 329,
    "orfao": false
   },
   {
@@ -6797,7 +6797,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 320,
+   "usado_por": 321,
    "orfao": false
   },
   {
@@ -7007,7 +7007,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 132,
+   "usado_por": 133,
    "orfao": false
   },
   {
@@ -7090,7 +7090,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 114,
+   "usado_por": 115,
    "orfao": false
   },
   {
@@ -7104,7 +7104,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 110,
+   "usado_por": 111,
    "orfao": false
   },
   {
@@ -7420,7 +7420,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 200,
+   "usado_por": 201,
    "orfao": false
   },
   {
@@ -7566,7 +7566,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 56,
+   "usado_por": 57,
    "orfao": false
   },
   {
@@ -7587,7 +7587,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "orfao": false
   },
   {
@@ -8103,7 +8103,7 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 305,
+   "linhas": 306,
    "dominio": "pages",
    "hooks_locais": [
     "useContadoresAdmin",
@@ -8383,6 +8383,20 @@
    "hooks_locais": [
     "useFormTelemetry"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/ChavesIndicadores360.tsx",
+   "exports": [
+    "ChavesIndicadores360"
+   ],
+   "export_default": "ChavesIndicadores360",
+   "linhas": 336,
+   "dominio": "pages",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

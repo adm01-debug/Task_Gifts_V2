@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d3c42e4962af478f26888409b70c7a466afca935",
+  "commit": "38f503eaea06cfe276e500927579962e4a19c672",
   "branch": "main",
-  "data_commit": "2026-12-30T15:09:03-03:00",
+  "data_commit": "2026-12-30T16:25:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "38f503e",
+    "data": "2026-12-30",
+    "assunto": "feat(e338): tela para administrar a chave da porta de números do Promo 360 (#1257)"
+   },
    {
     "sha": "d3c42e4",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "40e7b30",
     "data": "2026-12-29",
     "assunto": "fix(design): E049 limitar nomes no alerta de atencao do painel do gestor (#1231)"
-   },
-   {
-    "sha": "576b537",
-    "data": "2026-12-29",
-    "assunto": "fix(campanhas): nome e podio dos times legiveis no celular (#1218)"
    }
   ],
-  "arquivos_mudados_7d": 924,
+  "arquivos_mudados_7d": 932,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 76
+    "mudancas": 81
    },
    {
     "pasta": "src/components/security",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2649,
-  "arquivos_codigo": 2013,
-  "linhas_codigo": 340176,
-  "rotas": 97,
+  "arquivos_total": 2657,
+  "arquivos_codigo": 2019,
+  "linhas_codigo": 341003,
+  "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 76,
-  "componentes": 547,
+  "componentes": 548,
   "hooks": 190,
-  "edge_functions": 25,
+  "edge_functions": 26,
   "tabelas": 261,
-  "migrations": 418,
+  "migrations": 419,
   "cron_jobs": 48,
-  "testes": 795,
+  "testes": 796,
   "workflows": 8,
   "scripts": 72,
   "docs_md": 98
@@ -388,7 +388,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 473
+   "linhas": 475
   },
   "src/components": {
    "arquivos": 510,
@@ -412,31 +412,31 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14066
+   "linhas": 14084
   },
   "src/lib": {
    "arquivos": 150,
-   "linhas": 24635
+   "linhas": 24638
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 189
   },
   "src/pages": {
-   "arquivos": 95,
-   "linhas": 29815
+   "arquivos": 96,
+   "linhas": 30152
   },
   "src/services": {
-   "arquivos": 120,
-   "linhas": 26167
+   "arquivos": 121,
+   "linhas": 26236
   },
   "src/stories": {
    "arquivos": 28,
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 764,
-   "linhas": 86310
+   "arquivos": 765,
+   "linhas": 86432
   },
   "src/types": {
    "arquivos": 2,
@@ -447,8 +447,8 @@
    "linhas": 172
   },
   "supabase/functions": {
-   "arquivos": 118,
-   "linhas": 22774
+   "arquivos": 121,
+   "linhas": 23050
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -474,7 +474,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14009
+   "linhas": 14027
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

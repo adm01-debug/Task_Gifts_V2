@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d3c42e4962` · branch `main` · 2026-12-30 18:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `38f503eaea` · branch `main` · 2026-12-30 19:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -767,6 +767,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_certificado_ao_concluir_trilha | AFTER INSERT OR UPDATE | `trail_enrollments` | `certificado_ao_concluir_trilha` |  |
 | pesos_tarefa_guarda | BEFORE INSERT OR UPDATE | `pesos_tarefa` | `pesos_tarefa_antes_de_gravar` |  |
 | extrato_pontos_sem_update | BEFORE UPDATE OR DELETE | `extrato_pontos` | `extrato_pontos_imutavel` |  |
+| zz_exclusao_logica | BEFORE DELETE | `indicadores_360_chaves` | `arquivar_registro_excluido` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -957,6 +958,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `review_purchase` | Somente pedidos aprovados podem ser entregues | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
 | `complete_quest_assignment` | atribuicao de quest nao encontrada | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `claim_seasonal_reward` | progresso do desafio nao encontrado | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
+| `indicadores_360_listar_chaves` | somente admin lista chaves da porta 360 | `supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql` |
+| `indicadores_360_definir_chave_ativa` | somente admin altera chave da porta 360 | `supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql` |
+| `indicadores_360_definir_chave_ativa` | chave revogada nao volta a funcionar; gere uma chave nova | `supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql` |
+| `indicadores_360_definir_chave_ativa` | chave da porta 360 nao encontrada | `supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql` |
+| `indicadores_360_revogar_chave` | somente admin revoga chave da porta 360 | `supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql` |
+| `indicadores_360_revogar_chave` | chave da porta 360 nao encontrada | `supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql` |
 | `attendance_check_out` | sessao obrigatoria | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
 | `purchase_shop_reward` | nao autenticado | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
 | `purchase_shop_reward` | quantidade invalida | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
@@ -1066,13 +1073,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `zapp_destinos_do_colaborador` | somente administracao consulta destinos de outro colaborador | `supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql` |
 | `zapp_destinos_do_sem_conta` | somente administracao consulta destinos | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
 | `zapp_definir_opt_out_sem_conta` | sem e-mail na sessao | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
-| `zapp_definir_opt_out_sem_conta` | nenhum colaborador sem conta com o e-mail da sessao | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
-| `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql` |
-| `add_coins` | add_coins so credita na propria economia | `supabase/migrations/20261300500000_guarda_do_add_coins.sql` |
-| `cleanup_old_security_logs` | p_days_to_keep deve ser >= 1 | `supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql` |
-| `get_weekly_goals` | get_weekly_goals: sessao expirada | `supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql` |
-| `registros_excluidos_imutavel` | A trilha de exclusões não pode ser alterada nem apagada | `supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql` |
-| … +38 linhas — lista completa em `context.json` | | |
+| … +44 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1927,6 +1928,18 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { trail: z.object({ id: z.string(), title: z.string() }), quizType: z.string(), questions: z.array(GeneratedQuestionSchema), }
   ```
+- **HoraDoContrato** (`supabase/functions/_shared/contracts/indicadores-360.ts`, z.string):
+  ```ts
+  
+  ```
+- **Indicadores360ItemSchema** (`supabase/functions/_shared/contracts/indicadores-360.ts`, z.object):
+  ```ts
+  { indicador: z.string().min(1), versao: z.string().optional(), valor: z.number().nullable(), motivo: z.string().nullable().optional(), }
+  ```
+- **Indicadores360ResponseSchema** (`supabase/functions/_shared/contracts/indicadores-360.ts`, z.object):
+  ```ts
+  { contrato_versao: z.literal("1"), fonte: z.literal("gifts"), gerado_em: HoraDoContrato, sinal_de_vida: HoraDoContrato, data_de_estreia: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), itens: z.array(Indicadores360ItemSchema), }
+  ```
 - **PasskeyAuthRequestSchema** (`supabase/functions/_shared/contracts/passkey-auth.ts`, z.object):
   ```ts
   { action: z.enum(["options", "verify"]), email: z.string().trim().email().max(255).optional(), credentialId: z.string().trim().max(2048).optional(), authenticatorData: z.string().trim().max(8192).optional(), clientDataJSON: z.string().trim().max(8192).optional(), signature: z.string().trim().max(8192).optional(), }
@@ -2222,6 +2235,7 @@ _nenhum item encontrado_
 | `grace` | type=number, min=1, max=168 | `src/components/webhooks/BulkRotateDialog.tsx` |
 | `grace` | type=number, min=1, max=168 | `src/components/webhooks/EditWebhookDialog.tsx` |
 | `trail-moves` | type=number, min=1, max=BOARD_MAX_MOVES_PER_DAY, max | `src/pages/BoardTrailAdminPage.tsx` |
+| `chave-expira` | type=date | `src/pages/ChavesIndicadores360.tsx` |
 | `checkins-3` | type=datetime-local | `src/pages/Checkins.tsx` |
 | `rel-pct` | type=number, min=1, max=500, step=5 | `src/pages/ExecutiveMonthlyReport.tsx` |
 | `pp-abs` | type=number, min=1, max=100, step=1 | `src/pages/ExecutiveMonthlyReport.tsx` |
@@ -2709,6 +2723,10 @@ _nenhum item encontrado_
   ```
   if (position === 1) return "🥇"; if (position === 2) return "🥈"; if (position === 3) return "🥉"; return null;
   ```
+- **invalidar()** — `src/pages/ChavesIndicadores360.tsx`
+  ```
+  queryClient.invalidateQueries({ queryKey: ["indicadores-360-chaves"] });
+  ```
 - **calculateFinancialMetrics()** — `src/pages/ExecutiveDashboard.tsx`
   ```
   roiGamification: { value: null as number | null, target: 200, trend: null as number | null }, costPerHire: { value: null as number | null, target: 1200, trend: null as number | null }, turnoverCostSaved: { value: null as number | null, target: 50000, trend: null as number | null },
@@ -2772,6 +2790,10 @@ _nenhum item encontrado_
 - **generateAnnualCelebrations(userId: string)** — `src/services/celebrationsService.ts`
   ```
   const { data: profile } = await supabase .from("profiles") .select("display_name, birth_date, hire_date") .eq("id", userId) .maybeSingle(); if (!profile) return; const currentYear = new Date().getFullYear(); const celebrations: Omit<Celebration, 'id' | 'created_at' | 'profile' | 'reward_granted_at'>[] = []; // `new Date("1990-05-10")` é meia-noite UTC; `toISOString()` devolveria o // dia anterior no fuso de Brasília. `diaLocal` formata o calendário local. const aniversarioNoAno = (iso: string) = …
+  ```
+- **gerarChaveIndicadores360()** — `src/services/chavesIndicadores360Service.ts`
+  ```
+  const bytes = new Uint8Array(32); crypto.getRandomValues(bytes); return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
   ```
 - **calculateENPS(surveyId: string, minResponses = MIN_RESPONDENTS)** — `src/services/climateSurveyService.ts`
   ```
@@ -3514,12 +3536,12 @@ _nenhum item encontrado_
 | `ROTATION_MAX_AGE_DAYS` | `90` | `src/services/apiKeysService.ts` |
 | `ADMIN_REASON_LABELS_GENERIC` | `"Não foi possível concluir a operação do leilão."` | `src/services/auctionService.ts` |
 | `RESULT_PAGE_SIZE` | `1000` | `src/services/campaignImportService.ts` |
+| `TAMANHO_MINIMO_CHAVE` | `32` | `src/services/chavesIndicadores360Service.ts` |
 | `PREFER_NOT_ANSWER` | `"__prefer_not_answer__"` | `src/services/demographicsService.ts` |
 | `JANELA_DESFAZER_DUELO_MS` | `15000` | `src/services/duelsService.ts` |
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
 | `MINUTOS_PADRAO_POR_MODULO` | `15` | `src/services/engagementReportsService.ts` |
-| `MINIMO_PARA_FUNIL` | `5` | `src/services/flowService.ts` |
-| … +86 linhas — lista completa em `context.json` | | |
+| … +87 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4149,7 +4171,7 @@ _nenhum item encontrado_
 | Não foi possível salvar o modelo | `src/hooks/useNotificationTemplates.ts` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useNotifications.ts` |
 | Não foi possível gerar o plano | `src/hooks/useNr1Risk.ts` |
-| … +286 linhas — lista completa em `context.json` | |
+| … +288 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4234,7 +4256,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 | `manager` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 
-## K. Testes como especificação (6921 testes em 778 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6935 testes em 779 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4392,6 +4414,7 @@ _nenhum item encontrado_
 | `src/test/bossHistory.simulation.test.ts` | 12 | bossHistory — regras determinísticas · ignora rascunhos e batalhas em andamento · limita HP destruído entre 0 e o total mesmo com dados inconsistentes · descarta duração de abate negativa ou ausente … |
 | `src/test/campaignTeamMetrics.test.ts` | 12 | resolvePeriod · retorna janela aberta para todo o histórico · calcula janelas relativas sem deslocamento de fuso · campaignInPeriod … |
 | `src/test/certificationsService.test.ts` | 12 | certificationsService — certificações a vencer · junta o dado da certificação em cada registro do usuário · devolve lista vazia quando o usuário não tem nenhuma a vencer · devolve lista vazia (e não estoura) quando a consulta volta nula … |
+| `src/test/chavesIndicadores360.test.ts` | 12 | gestão da chave da porta 360 (E338) · a tela administra a chave de ponta a ponta · só o administrador lê, desliga e revoga · a listagem não devolve o hash … |
 | `src/test/clientUpdatePayloads.test.ts` | 12 | payloads de atualização respeitam colunas reais · avatar %s atualiza somente %s · avatar novo mantém user_id e permite limpar a seleção · datas do perfil não alteram outros campos … |
 | `src/test/goalBetFilter.test.ts` | 12 | filterMarkets · all preserva a ordem recebida · open traz somente mercados abertos · closed traz apurados e anulados … |
 | `src/test/goalBetPosition.test.ts` | 12 | computeGoalBetPosition · retorna vazio sem mercado ou sem aportes · ignora aportes de outros mercados · projeta rateio líquido com rake em mercado aberto … |
@@ -4493,6 +4516,7 @@ _nenhum item encontrado_
 | `src/test/pdiGeneratorService.test.ts` | 8 | pdiGeneratorService.generatePDIFromNineBox · gera plano com as ações do quadrante · cita o quadrante e as áreas de desenvolvimento no texto do plano · não cita áreas quando nenhuma é informada … |
 | `src/test/perguntasDoDia115.test.ts` | 8 | E115 — Perguntas do dia · a página usa o contêiner de largura cheia · a grade de duas colunas alinha pelo topo · o campo de alternativa tem rótulo acessível … |
 | `src/test/pontoNoServidor.test.ts` | 8 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · a RPC credita o XP na mesma transação: o cliente não credita de novo … |
+| `src/test/portaIndicadores360.test.ts` | 8 | entrada HTTP da porta (E338) · chama a porta do banco com a chave recebida · porta indicadores-360 (E338) · autentica pela chave e recusa quando não encontra … |
 | `src/test/pullToRefreshResultado.test.tsx` | 8 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
 | `src/test/screenFeedback196.test.tsx` | 8 | ScreenFeedback (etapa 196) · aparece depois de 2 s e some com  · nao aparece em /loja nem em /auth · nao aparece dentro dos 14 dias do ultimo prompt … |
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
@@ -4536,9 +4560,7 @@ _nenhum item encontrado_
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
-| `src/test/restauracaoRolagem.test.tsx` | 7 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
-| `src/test/rotulosFormularios131.test.tsx` | 7 | Rótulo visível nos formulários (etapa 131) · os quatro arquivos do aceite têm Label ou aria-label(ledby) · o formulário de meta não deixa nenhum campo sem nome · o anúncio novo pede título, categoria e conteúdo por rótulo … |
-| … +478 linhas — lista completa em `context.json` | | |
+| … +479 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4905,4 +4927,4 @@ _nenhum item encontrado_
 | * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
 | nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
 | * Partida com apenas um lado: avanço automático (bye). */ | `src/lib/tournamentBracket.ts` |
-| … +356 linhas — lista completa em `context.json` | |
+| … +358 linhas — lista completa em `context.json` | |

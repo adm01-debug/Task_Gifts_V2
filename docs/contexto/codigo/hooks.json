@@ -115,7 +115,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 45,
+   "usado_por": 46,
    "usado_por_arquivos": [
     "src/components/MobileDrawer.tsx",
     "src/components/ProfileKudosSection.tsx",
@@ -310,7 +310,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 70,
+   "usado_por": 71,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/pages/Achievements.tsx",
@@ -330,6 +330,7 @@
     "src/pages/BoardTrailPage.tsx",
     "src/pages/BossBattlePage.tsx",
     "src/pages/CardAlbumPage.tsx",
+    "src/pages/ChavesIndicadores360.tsx",
     "src/pages/Checkins.tsx",
     "src/pages/ClimateDiagnostics.tsx",
     "src/pages/ClimateSurveyAdmin.tsx",
@@ -340,8 +341,7 @@
     "src/pages/DailyWagerPage.tsx",
     "src/pages/DemographicAttributesAdmin.tsx",
     "src/pages/DepartmentWarPage.tsx",
-    "src/pages/Duels.tsx",
-    "src/pages/EngagementReports.tsx"
+    "src/pages/Duels.tsx"
    ],
    "coberto_por_testes": 0
   },

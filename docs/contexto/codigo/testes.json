@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 795,
+ "total": 796,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 782
+  "unit": 783
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 767
+   "arquivos": 768
   },
   {
    "padrao": "outro",
@@ -1601,6 +1601,15 @@
     "src/pages/ApiKeysAdmin.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/chavesIndicadores360.test.ts",
+   "tipo": "unit",
+   "linhas": 110,
+   "testa": [
+    "src/services/chavesIndicadores360Service.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/test/checkinsHistorico.test.tsx",
@@ -4523,9 +4532,9 @@
   {
    "arquivo": "src/test/portaIndicadores360.test.ts",
    "tipo": "unit",
-   "linhas": 41,
+   "linhas": 53,
    "testa": [],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/test/positionsService.test.ts",
@@ -7729,6 +7738,7 @@
   "src/services/campaignTeamsService.ts": 1,
   "src/services/celebrationsService.ts": 2,
   "src/services/certificationsService.ts": 2,
+  "src/services/chavesIndicadores360Service.ts": 1,
   "src/services/checkinsService.ts": 2,
   "src/services/churnPredictionService.ts": 1,
   "src/services/climateSurveyService.ts": 3,
@@ -7842,6 +7852,7 @@
    "src/pages/BoardTrailPage.tsx",
    "src/pages/BossBattlePage.tsx",
    "src/pages/CardAlbumPage.tsx",
+   "src/pages/ChavesIndicadores360.tsx",
    "src/pages/ClimateDiagnostics.tsx",
    "src/pages/ClimateSurveyAdmin.tsx",
    "src/pages/CompetenciasAdmin.tsx",
@@ -8003,6 +8014,7 @@
    "dispatch-critical-alert",
    "error-budget-monitor",
    "generate-quiz-questions",
+   "indicadores-360",
    "passkey-auth",
    "push-device-revoked",
    "push-outbox-dispatcher",

@@ -58038,6 +58038,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
               "hits": 1
             },
@@ -58046,7 +58050,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.aplicar_trilha_exclusao"
@@ -58893,6 +58897,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql",
+              "hits": 4
+            },
+            {
               "file": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
               "hits": 2
             },
@@ -58901,7 +58909,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.aplicar_trilha_exclusao"
@@ -59445,6 +59453,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
               "hits": 1
             },
@@ -59453,7 +59465,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.aplicar_trilha_exclusao"
@@ -66528,7 +66540,7 @@
               "hits": 15
             }
           ],
-          "code_total_files": 178,
+          "code_total_files": 179,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -66850,8 +66862,13 @@
       {
         "args": "p_nome text, p_chave text, p_empresa_id text, p_expira_em timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/chavesIndicadores360Service.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -66880,8 +66897,13 @@
       {
         "args": "p_chave text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/indicadores-360/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],

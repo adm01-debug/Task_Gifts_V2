@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d3c42e4962` · branch `main` · 2026-12-30 18:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `38f503eaea` · branch `main` · 2026-12-30 19:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -118,7 +118,7 @@
 | `goal_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `goal_updates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `goals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
-| `indicadores_360_chaves` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `indicadores_360_chaves` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | types.ts |
 | `ip_access_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `ip_whitelist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `key_results` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
