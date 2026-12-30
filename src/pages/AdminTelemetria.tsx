@@ -71,53 +71,6 @@ export function formatTime(iso: string) {
   });
 }
 
-export async function exportTelemetryPDF(rows: TelemetryRow[]) {
-  // jsPDF + autotable sao ~358 kB. Com import estatico no topo, abrir
-  // /admin/telemetria baixava tudo isso so para ver os graficos, mesmo sem
-  // nunca clicar em exportar. Os outros seis exportadores de PDF do repo ja
-  // carregam sob demanda (ex.: src/lib/bossReportPdf.ts:31).
-  const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
-    import("jspdf"),
-    import("jspdf-autotable"),
-  ]);
-
-  const doc = new jsPDF({ orientation: "landscape", format: "a4" });
-  doc.setFontSize(16);
-  doc.text("Telemetria de queries — Relatório", 14, 15);
-  doc.setFontSize(9);
-  doc.text(`Gerado em: ${format(new Date(), "dd/MM/yyyy HH:mm")} · ${rows.length} registros`, 14, 22);
-
-  const tableData = rows.map(r => [
-    formatTime(r.created_at),
-    r.operation,
-    r.rpc_name || r.table_name || "-",
-    formatDuration(r.duration_ms),
-    r.record_count != null ? String(r.record_count) : "-",
-    r.query_limit != null ? String(r.query_limit) : "-",
-    r.severity,
-    r.error_message ? r.error_message.substring(0, 40) : "-",
-  ]);
-
-  autoTable(doc, {
-    startY: 28,
-    head: [["Quando", "Operação", "Tabela/RPC", "Duração", "Records", "Limit", "Severidade", "Erro"]],
-    body: tableData,
-    styles: { fontSize: 7, cellPadding: 2 },
-    headStyles: { fillColor: [59, 130, 246], textColor: 255 },
-    alternateRowStyles: { fillColor: [245, 247, 250] },
-    didParseCell: (data) => {
-      if (data.column.index === 6 && data.section === "body") {
-        const val = String(data.cell.raw);
-        if (val === "very_slow") data.cell.styles.textColor = [220, 38, 38];
-        else if (val === "slow") data.cell.styles.textColor = [202, 138, 4];
-        else if (val === "error") data.cell.styles.textColor = [220, 38, 38];
-      }
-    },
-  });
-
-  doc.save(`telemetria_${format(new Date(), "yyyy-MM-dd_HHmm")}.pdf`);
-}
-
 function AdminTelemetriaContent() {
   // Apagar telemetria não tem volta: o botão agora abre confirmação.
   const [limpezaAberta, setLimpezaAberta] = useState(false);
@@ -221,10 +174,6 @@ function AdminTelemetriaContent() {
            <TabsContent value="queries" className="mt-6 space-y-6">
            <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
              <div className="flex flex-wrap items-center gap-2">
-               <Button variant="outline" size="sm" onClick={() => { void exportTelemetryPDF(rows); }} disabled={rows.length === 0}>
-                 <FileText className="h-3.5 w-3.5 mr-1.5" />
-                 PDF
-               </Button>
                <Button variant="outline" size="sm" onClick={() => setLimpezaAberta(true)}>
                  <Trash2 className="h-3.5 w-3.5 mr-1.5" />
                  Limpar +7d
