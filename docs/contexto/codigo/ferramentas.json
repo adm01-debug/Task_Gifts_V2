@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1988)",
+   "TypeScript (1981)",
    "SQL (480)",
    "Markdown (98)",
    "JavaScript (28)",
@@ -81,7 +81,7 @@
    "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json"
   },
-  "dependencias": 57,
+  "dependencias": 55,
   "dev_dependencias": 36,
   "principais": {
    "@supabase/supabase-js": "^2.120.1",

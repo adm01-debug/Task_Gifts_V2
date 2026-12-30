@@ -3567,10 +3567,9 @@
    "canais_realtime": [
     "org-${query.data.id}"
    ],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/admin/OrganizationSettings.tsx",
-    "src/components/certifications/CertificateActions.tsx",
     "src/components/sidebar/SidebarLogo.tsx",
     "src/components/theme/ThemeInjector.tsx",
     "src/hooks/useRouteTitle.ts"
@@ -3857,7 +3856,7 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 47,
+   "usado_por": 46,
    "usado_por_arquivos": [
     "src/components/AnalyticsWidget.tsx",
     "src/components/AttendanceModule.tsx",
@@ -3879,7 +3878,6 @@
     "src/components/admin/NineBoxMatrix.tsx",
     "src/components/admin/PositionsManager.tsx",
     "src/components/admin/UsersManager.tsx",
-    "src/components/certifications/CertificateActions.tsx",
     "src/components/dashboard/DashboardHeader.tsx",
     "src/components/feedback/FeedbackRequestForm.tsx",
     "src/components/manager/AICopilotDashboard.tsx",
@@ -3888,7 +3886,8 @@
     "src/components/manager/TeamCompetencyDashboard.tsx",
     "src/components/prediction/OracleLeaderboard.tsx",
     "src/components/profile/MyCelebrationDatesCard.tsx",
-    "src/components/sidebar/SidebarUserStats.tsx"
+    "src/components/sidebar/SidebarUserStats.tsx",
+    "src/hooks/useAICoach.ts"
    ],
    "coberto_por_testes": 4
   },

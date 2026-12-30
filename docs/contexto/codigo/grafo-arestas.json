@@ -1773,13 +1773,11 @@
   ],
   "src/components/board/BoardChallengeReport.tsx": [
    "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useBoardTrail.ts",
-   "src/lib/boardStats.ts",
-   "src/lib/boardStatsPdf.ts"
+   "src/lib/boardStats.ts"
   ],
   "src/components/board/BoardLeaderboard.tsx": [
    "src/components/ui/avatar.tsx",
@@ -1831,14 +1829,11 @@
   ],
   "src/components/boss/BossConsolidatedReportCard.tsx": [
    "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
-   "src/components/ui/spinner.tsx",
    "src/hooks/useDepartments.ts",
    "src/lib/bossHistory.ts",
    "src/lib/bossReport.ts",
-   "src/lib/bossReportPdf.ts",
    "src/lib/utils.ts"
   ],
   "src/components/boss/BossContributorsCard.tsx": [
@@ -2072,12 +2067,8 @@
   "src/components/certifications/CertificateActions.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/sonner.tsx",
-   "src/components/ui/spinner.tsx",
-   "src/hooks/useOrganization.ts",
-   "src/hooks/useProfiles.ts",
    "src/lib/certificatePdf.ts",
-   "src/services/certificationsService.ts",
-   "src/services/loggingService.ts"
+   "src/services/certificationsService.ts"
   ],
   "src/components/certifications/EmitirCertificacaoDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -3565,7 +3556,6 @@
   ],
   "src/components/sequence/SequenceProcedureStatsCard.tsx": [
    "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/progress.tsx",
@@ -3573,9 +3563,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/stat-card.tsx",
    "src/hooks/useSequenceGame.ts",
-   "src/lib/sequenceProcedureStats.ts",
-   "src/lib/sequenceProcedureStatsExport.ts",
-   "src/services/loggingService.ts"
+   "src/lib/sequenceProcedureStats.ts"
   ],
   "src/components/sequence/SequenceStepList.tsx": [
    "src/components/ui/button.tsx",
@@ -4896,10 +4884,6 @@
   "src/lib/boardChallenge.ts": [
    "src/lib/boardTrail.ts"
   ],
-  "src/lib/boardStatsPdf.ts": [
-   "src/lib/boardStats.ts",
-   "src/lib/boardStatsExport.ts"
-  ],
   "src/lib/boardTrailAuthoring.ts": [
    "src/lib/boardTrail.ts"
   ],
@@ -4938,10 +4922,6 @@
    "src/lib/bossHistory.ts",
    "src/lib/bossHistoryTrend.ts",
    "src/lib/bossWinRateGoals.ts"
-  ],
-  "src/lib/bossReportPdf.ts": [
-   "src/lib/bossHistory.ts",
-   "src/lib/bossReport.ts"
   ],
   "src/lib/bossWinRateGoals.ts": [
    "src/lib/bossDepartmentComparison.ts",
@@ -5066,9 +5046,6 @@
   "src/lib/notificationUrl.ts": [
    "src/lib/redirecionamentoSeguro.ts"
   ],
-  "src/lib/nr1Export.ts": [
-   "src/services/nr1RiskService.ts"
-  ],
   "src/lib/predictionWatchdog.ts": [
    "src/lib/predictionAdmin.ts"
   ],
@@ -5181,9 +5158,6 @@
   ],
   "src/lib/semanaLiga.ts": [
    "src/lib/diaLocal.ts"
-  ],
-  "src/lib/sequenceProcedureStatsExport.ts": [
-   "src/lib/sequenceProcedureStats.ts"
   ],
   "src/lib/sessaoExpirada.ts": [
    "src/integrations/supabase/client.ts",
@@ -6263,7 +6237,6 @@
    "src/components/engagement/nr1/Nr1RiskMatrix.tsx",
    "src/components/mobile/index.ts",
    "src/components/navigation/index.ts",
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/error-state.tsx",
    "src/components/ui/select.tsx",
@@ -6271,10 +6244,7 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/useDepartments.ts",
    "src/hooks/useNr1Risk.ts",
-   "src/lib/errorMessages.ts",
-   "src/lib/format.ts",
-   "src/lib/nr1Export.ts",
-   "src/services/loggingService.ts"
+   "src/lib/format.ts"
   ],
   "src/pages/OpinionChannel.tsx": [
    "src/components/engagement/opinions/OpinionCard.tsx",

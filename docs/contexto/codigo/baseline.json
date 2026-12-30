@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "535a5ea79b4f8cb1575ea1f43e08905d7db589f2",
+  "commit": "9774315c021a54ef728d713fa302fa5a87571866",
   "branch": "main",
-  "data_commit": "2026-12-30T06:52:52-03:00",
+  "data_commit": "2026-12-30T09:49:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9774315",
+    "data": "2026-12-30",
+    "assunto": "chore(e183): tira a exportacao de relatorio do sistema (#1256)"
+   },
    {
     "sha": "535a5ea",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "2d606a0",
     "data": "2026-12-29",
     "assunto": "fix(design): corrige contadores e cabecalho da Central de seguranca (#1233)"
-   },
-   {
-    "sha": "56b597f",
-    "data": "2026-12-29",
-    "assunto": "fix(design): E052 cabecalho e abas do dashboard executivo no celular (#1232)"
    }
   ],
-  "arquivos_mudados_7d": 930,
+  "arquivos_mudados_7d": 938,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 139
+    "mudancas": 138
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -198,16 +198,16 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
+    "arquivo": "eslint-suppressions.json",
+    "mudancas": 19
+   },
+   {
     "arquivo": "src/pages/Leagues.tsx",
     "mudancas": 19
    },
    {
     "arquivo": "src/pages/Shop.tsx",
     "mudancas": 19
-   },
-   {
-    "arquivo": "eslint-suppressions.json",
-    "mudancas": 18
    },
    {
     "arquivo": "src/components/goals/GoalCard.tsx",
@@ -290,11 +290,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 9
+    "arquivo": "src/pages/AdminTelemetria.tsx",
+    "mudancas": 10
    },
    {
-    "arquivo": "src/components/NotificationCenter.tsx",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2656,
-  "arquivos_codigo": 2020,
-  "linhas_codigo": 341472,
+  "arquivos_total": 2649,
+  "arquivos_codigo": 2013,
+  "linhas_codigo": 340176,
   "rotas": 97,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 261,
   "migrations": 418,
   "cron_jobs": 48,
-  "testes": 798,
+  "testes": 795,
   "workflows": 8,
   "scripts": 72,
   "docs_md": 98
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90952
+   "linhas": 90802
   },
   "src/constants": {
    "arquivos": 1,
@@ -415,8 +415,8 @@
    "linhas": 14066
   },
   "src/lib": {
-   "arquivos": 154,
-   "linhas": 25429
+   "arquivos": 150,
+   "linhas": 24635
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 95,
-   "linhas": 29893
+   "linhas": 29815
   },
   "src/services": {
    "arquivos": 120,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 767,
-   "linhas": 86584
+   "arquivos": 764,
+   "linhas": 86310
   },
   "src/types": {
    "arquivos": 2,

@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 282,
+ "total": 278,
  "por_camada": {
   "integrations": 3,
-  "lib": 154,
+  "lib": 150,
   "python": 3,
   "services": 119,
   "utils": 3
@@ -681,13 +681,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/board",
-    "lib",
     "services"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -706,41 +705,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "lib"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 0,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/lib/boardStatsPdf.ts",
-   "camada": "lib",
-   "exports": [
-    "BoardChallengePdfModel",
-    "BoardChallengePdfOptions",
-    "buildBoardChallengePdfModel",
-    "exportBoardChallengePdf"
-   ],
-   "export_default": null,
-   "linhas": 145,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "jspdf",
-    "jspdf-autotable"
-   ],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "components/board"
-   ],
-   "coberto_por_testes": 1,
-   "orfao": false
+   "orfao": true
   },
   {
    "arquivo": "src/lib/boardTrail.ts",
@@ -1066,7 +1034,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/boss",
     "lib"
@@ -1181,38 +1149,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
-   "usado_por_modulos": [
-    "components/boss",
-    "lib"
-   ],
-   "coberto_por_testes": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/lib/bossReportPdf.ts",
-   "camada": "lib",
-   "exports": [
-    "exportBossReportPdf"
-   ],
-   "export_default": null,
-   "linhas": 118,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "jspdf",
-    "jspdf-autotable"
-   ],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
    "usado_por": 1,
    "usado_por_modulos": [
     "components/boss"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -1542,23 +1483,15 @@
    "arquivo": "src/lib/certificatePdf.ts",
    "camada": "lib",
    "exports": [
-    "CertificatePdfInput",
-    "buildCertificateFileName",
-    "buildVerificationUrl",
-    "downloadCertificatePdf",
-    "generateCertificatePdf"
+    "buildVerificationUrl"
    ],
    "export_default": null,
-   "linhas": 153,
+   "linhas": 13,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [],
-   "externos": [
-    "date-fns",
-    "jspdf",
-    "qrcode"
-   ],
+   "externos": [],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
@@ -2178,7 +2111,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 79,
+   "usado_por": 78,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -3508,37 +3441,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/lib/nr1Export.ts",
-   "camada": "lib",
-   "exports": [
-    "Nr1ExportContext",
-    "Nr1ExportRow",
-    "buildNr1ExportRows",
-    "exportNr1Pdf",
-    "nr1ExportFilename"
-   ],
-   "export_default": null,
-   "linhas": 120,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "date-fns",
-    "jspdf",
-    "jspdf-autotable"
-   ],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "pages"
-   ],
-   "coberto_por_testes": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/lib/opinionChannel.ts",
    "camada": "lib",
    "exports": [
@@ -4492,41 +4394,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/sequence",
-    "lib",
     "services"
-   ],
-   "coberto_por_testes": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/lib/sequenceProcedureStatsExport.ts",
-   "camada": "lib",
-   "exports": [
-    "SEQUENCE_REPORT_SECTIONS",
-    "SequenceExportMeta",
-    "buildSequenceStatsCsv",
-    "exportSequenceStatsPdf",
-    "sequenceStatsFileName"
-   ],
-   "export_default": null,
-   "linhas": 271,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "jspdf",
-    "jspdf-autotable"
-   ],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "components/sequence"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -7307,18 +7178,16 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 119,
+   "usado_por": 116,
    "usado_por_modulos": [
     "components",
     "components/admin",
     "components/auth",
-    "components/certifications",
     "components/filters",
     "components/luckywheel",
     "components/profile",
     "components/quiz",
     "components/security",
-    "components/sequence",
     "hooks",
     "lib",
     "pages",
@@ -7702,13 +7571,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/engagement",
-    "hooks",
-    "lib"
+    "hooks"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

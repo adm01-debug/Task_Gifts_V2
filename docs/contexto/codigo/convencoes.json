@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (154)",
+   "src/lib (150)",
    "src/services (119)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (770)",
+   "co-localizado (*.test) (767)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(e183): tira a exportacao de relatorio do sistema (#1256)",
    "fix(ci): db-migrate recusa apply fora da main (#1253)",
    "fix(banco): trilha de exclusao nas duas tabelas tecnicas (E183) (#1250)",
    "feat(e456): tela de peso das tarefas ligada ao banco (#1251)",
-   "fix: retirar a exportacao de relatorio (CSV/Excel) das telas restantes (#1249)",
-   "feat: modelo 'nada se perde' generico para adotar em qualquer sistema (E768) (#1247)"
+   "fix: retirar a exportacao de relatorio (CSV/Excel) das telas restantes (#1249)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

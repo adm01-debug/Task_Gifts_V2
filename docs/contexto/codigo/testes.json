@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 798,
+ "total": 795,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 785
+  "unit": 782
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 770
+   "arquivos": 767
   },
   {
    "padrao": "outro",
@@ -941,16 +941,6 @@
    "casos": 12
   },
   {
-   "arquivo": "src/test/boardStatsPdf.simulation.test.ts",
-   "tipo": "unit",
-   "linhas": 68,
-   "testa": [
-    "src/lib/boardStats.ts",
-    "src/lib/boardStatsPdf.ts"
-   ],
-   "casos": 3
-  },
-  {
    "arquivo": "src/test/boardTrail.simulation.test.ts",
    "tipo": "unit",
    "linhas": 124,
@@ -1217,7 +1207,7 @@
   {
    "arquivo": "src/test/bundleInicialSemLibPesada.test.ts",
    "tipo": "unit",
-   "linhas": 89,
+   "linhas": 88,
    "testa": [],
    "casos": 3
   },
@@ -1588,11 +1578,11 @@
   {
    "arquivo": "src/test/certificates.simulation.test.ts",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 45,
    "testa": [
     "src/lib/certificatePdf.ts"
    ],
-   "casos": 5
+   "casos": 4
   },
   {
    "arquivo": "src/test/certificationsService.test.ts",
@@ -2505,11 +2495,11 @@
   {
    "arquivo": "src/test/external-db-bridge.test.ts",
    "tipo": "unit",
-   "linhas": 124,
+   "linhas": 54,
    "testa": [
     "src/pages/AdminTelemetria.tsx"
    ],
-   "casos": 8
+   "casos": 6
   },
   {
    "arquivo": "src/test/feedAcoes93.test.ts",
@@ -4055,16 +4045,6 @@
     "src/services/nr1RiskService.ts"
    ],
    "casos": 4
-  },
-  {
-   "arquivo": "src/test/nr1Export.simulation.test.ts",
-   "tipo": "unit",
-   "linhas": 63,
-   "testa": [
-    "src/lib/nr1Export.ts",
-    "src/services/nr1RiskService.ts"
-   ],
-   "casos": 3
   },
   {
    "arquivo": "src/test/nr1Risk.simulation.test.ts",
@@ -5622,6 +5602,13 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/semExportacaoDeRelatorio.test.ts",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/semItalicoNaInterface.test.ts",
    "tipo": "unit",
    "linhas": 40,
@@ -5716,16 +5703,6 @@
     "src/lib/sequenceProcedureStats.ts"
    ],
    "casos": 6
-  },
-  {
-   "arquivo": "src/test/sequenceProcedureStatsExport.test.ts",
-   "tipo": "unit",
-   "linhas": 83,
-   "testa": [
-    "src/lib/sequenceProcedureStats.ts",
-    "src/lib/sequenceProcedureStatsExport.ts"
-   ],
-   "casos": 7
   },
   {
    "arquivo": "src/test/sequenciaDasMissoesDiarias.test.tsx",
@@ -6081,13 +6058,6 @@
     "src/lib/trackEventos.ts"
    ],
    "casos": 8
-  },
-  {
-   "arquivo": "src/test/telemetriaPdfSobDemanda.test.ts",
-   "tipo": "unit",
-   "linhas": 37,
-   "testa": [],
-   "casos": 2
   },
   {
    "arquivo": "src/test/telemetriaVoltar183.test.tsx",
@@ -7562,8 +7532,7 @@
   "src/lib/barrasProporcionais.ts": 1,
   "src/lib/bingoEngine.ts": 1,
   "src/lib/boardChallenge.ts": 1,
-  "src/lib/boardStats.ts": 2,
-  "src/lib/boardStatsPdf.ts": 1,
+  "src/lib/boardStats.ts": 1,
   "src/lib/boardTrail.ts": 2,
   "src/lib/boardTrailAuthoring.ts": 1,
   "src/lib/bossAlerts.ts": 1,
@@ -7643,7 +7612,6 @@
   "src/lib/notificationTypePrefs.ts": 2,
   "src/lib/notificationUrl.ts": 3,
   "src/lib/npsHistory.ts": 1,
-  "src/lib/nr1Export.ts": 1,
   "src/lib/opinionChannel.ts": 2,
   "src/lib/pendingTwoFactor.ts": 2,
   "src/lib/playerResume.ts": 1,
@@ -7671,8 +7639,7 @@
   "src/lib/sentryPrivacidade.ts": 2,
   "src/lib/sequenceGame.ts": 1,
   "src/lib/sequenceProcedureAuthoring.ts": 1,
-  "src/lib/sequenceProcedureStats.ts": 2,
-  "src/lib/sequenceProcedureStatsExport.ts": 1,
+  "src/lib/sequenceProcedureStats.ts": 1,
   "src/lib/sessaoExpirada.ts": 2,
   "src/lib/slaTargets.ts": 1,
   "src/lib/sus.ts": 3,
@@ -7799,7 +7766,7 @@
   "src/services/nineBoxService.ts": 3,
   "src/services/notificationTemplatesService.ts": 2,
   "src/services/notificationsService.ts": 7,
-  "src/services/nr1RiskService.ts": 4,
+  "src/services/nr1RiskService.ts": 3,
   "src/services/onboardingService.ts": 3,
   "src/services/oneOnOnePreparationService.ts": 2,
   "src/services/opinionsService.ts": 2,

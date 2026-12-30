@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `535a5ea79b` · branch `main` · 2026-12-30 09:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9774315c02` · branch `main` · 2026-12-30 12:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1587,7 +1587,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | OrigemDoErro | global \| raiz \| secao | `src/lib/reportError.ts` |
 | NivelRota | tab \| section \| detail | `src/lib/routes.ts` |
 | PARAMETROS_SECRETOS | "token", "access_token", "refresh_token", "id_token", "code", "email", "password", | `src/lib/sentryPrivacidade.ts` |
-| SEQUENCE_REPORT_SECTIONS | "PARAMETROS", "RESUMO", "ETAPAS", "RANKING", "SERIE_DIARIA", "TENTATIVAS", | `src/lib/sequenceProcedureStatsExport.ts` |
 | FaixaSus | ruim \| aceitavel \| bom \| excelente | `src/lib/sus.ts` |
 | NomeDeEvento | nav_back \| route_404 \| vital | `src/lib/trackEventos.ts` |
 | CardRarity | common \| rare \| epic \| legendary | `src/lib/tradingCards.ts` |
@@ -2497,10 +2496,6 @@ _nenhum item encontrado_
 - **applyGrant(existingKeys: Set<string>, candidate: CardPackGrant | null,)** — `src/lib/cardPackTriggers.ts`
   ```
   granted: boolean; replayed: boolean
-  ```
-- **generateCertificatePdf(input: CertificatePdfInput)** — `src/lib/certificatePdf.ts`
-  ```
-  const [{ default: jsPDF }, QRCode] = await Promise.all([ import("jspdf"), import("qrcode"), ]); const verificationUrl = buildVerificationUrl(input.certificateCode, input.verificationBaseUrl); const qrDataUrl = await QRCode.toDataURL(verificationUrl, { errorCorrectionLevel: "M", margin: 1, width: 320, color: { dark: "#0f172a", light: "#ffffff" }, }); const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" }); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight …
   ```
 - **round1(value: number)** — `src/lib/climateBenchmark.ts`
   ```
@@ -3627,7 +3622,6 @@ _nenhum item encontrado_
 | `export const MAX_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;` | `src/lib/auctionAdmin.ts` |
 | `export const MIN_WINDOW_MS = 10 * 60 * 1000;` | `src/lib/auctionAdmin.ts` |
 | `const timeoutId = setTimeout(() => controller.abort(), 4000);` | `src/lib/authValidations.ts` |
-| `setTimeout(() => URL.revokeObjectURL(url), 4000);` | `src/lib/certificatePdf.ts` |
 | `MAX_DURATION_MS: 365 * 24 * 60 * 60 * 1000, // 1 ano` | `src/lib/departmentWarConfig.ts` |
 | `MIN_DURATION_MS: 60 * 60 * 1000, // 1 hora` | `src/lib/departmentWarConfig.ts` |
 | `const end = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);` | `src/lib/departmentWarConfig.ts` |
@@ -3982,13 +3976,11 @@ _nenhum item encontrado_
 |  className= | `src/components/auth/TwoFactorSetup.tsx` |
 | Resposta incorreta. A casa foi liberada, mas sem recompensa. | `src/components/board/BoardChallengeDialog.tsx` |
 | Resposta incorreta. Você ainda tem ${result.attempts_left} tentativa(s) — valendo metade do prêmio. | `src/components/board/BoardChallengeDialog.tsx` |
-| Não foi possível gerar o PDF | `src/components/boss/BossConsolidatedReportCard.tsx` |
 | ; import { AlertTriangle, CheckCircle2, FileSpreadsheet, Upload } from  | `src/components/campaigns/CampaignImportDialog.tsx` |
 | Não foi possível reverter o rateio. Verifique suas permissões. | `src/components/campaigns/CampaignTeamSplitTrail.tsx` |
 | Falha ao abrir o pacote. Tente novamente. | `src/components/cards/PackList.tsx` |
 | Não foi possível abrir o pacote agora. | `src/components/cards/PackList.tsx` |
 | Falha ao responder à proposta. | `src/components/cards/TradeInbox.tsx` |
-| Não foi possível gerar o PDF | `src/components/certifications/CertificateActions.tsx` |
 | >           {error}         </p>       )}        <div className= | `src/components/climate/ClimateSurveyAnswerForm.tsx` |
 | >           {error}         </p>       )}        <div className= | `src/components/climate/ClimateSurveyForm.tsx` |
 | >               {error}             </p>           )}           <Button onClick={handleAdd} disabled={isAdding}>             <Plus className= | `src/components/climate/ClimateSurveyQuestions.tsx` |
@@ -4048,7 +4040,6 @@ _nenhum item encontrado_
 | Ative as notificações primeiro | `src/components/security/SecurityNotificationsToggle.tsx` |
 | Erro ao encerrar sessão | `src/components/security/SessionsPanel.tsx` |
 | Erro ao encerrar sessões | `src/components/security/SessionsPanel.tsx` |
-| Não foi possível gerar o PDF | `src/components/sequence/SequenceProcedureStatsCard.tsx` |
 |  className= | `src/components/shop/PurchaseHistory.tsx` |
 |  : undefined}                 className={cn( | `src/components/shop-admin/PurchaseGovernanceDialog.tsx` |
 |  className= | `src/components/shop-admin/PurchasesManager.tsx` |
@@ -4155,7 +4146,10 @@ _nenhum item encontrado_
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
 | Não foi possível alterar o modelo | `src/hooks/useNotificationTemplates.ts` |
-| … +290 linhas — lista completa em `context.json` | |
+| Não foi possível salvar o modelo | `src/hooks/useNotificationTemplates.ts` |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useNotifications.ts` |
+| Não foi possível gerar o plano | `src/hooks/useNr1Risk.ts` |
+| … +286 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4240,7 +4234,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 | `manager` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 
-## K. Testes como especificação (6943 testes em 781 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6921 testes em 778 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4399,7 +4393,6 @@ _nenhum item encontrado_
 | `src/test/campaignTeamMetrics.test.ts` | 12 | resolvePeriod · retorna janela aberta para todo o histórico · calcula janelas relativas sem deslocamento de fuso · campaignInPeriod … |
 | `src/test/certificationsService.test.ts` | 12 | certificationsService — certificações a vencer · junta o dado da certificação em cada registro do usuário · devolve lista vazia quando o usuário não tem nenhuma a vencer · devolve lista vazia (e não estoura) quando a consulta volta nula … |
 | `src/test/clientUpdatePayloads.test.ts` | 12 | payloads de atualização respeitam colunas reais · avatar %s atualiza somente %s · avatar novo mantém user_id e permite limpar a seleção · datas do perfil não alteram outros campos … |
-| `src/test/external-db-bridge.test.ts` | 12 | formatDuration · mantem milissegundos abaixo de 1s · converte para segundos a partir de 1s com uma casa · formatTime … |
 | `src/test/goalBetFilter.test.ts` | 12 | filterMarkets · all preserva a ordem recebida · open traz somente mercados abertos · closed traz apurados e anulados … |
 | `src/test/goalBetPosition.test.ts` | 12 | computeGoalBetPosition · retorna vazio sem mercado ou sem aportes · ignora aportes de outros mercados · projeta rateio líquido com rake em mercado aberto … |
 | `src/test/goalBetUrlState.test.ts` | 12 | sanitizeGoalBetQuery · apara e colapsa espaços · trunca consultas patológicas · tolera valores nulos … |
@@ -4463,6 +4456,7 @@ _nenhum item encontrado_
 | `src/test/contrasteEFrustracaoA6A15.test.tsx` | 9 | A6 contraste do texto sobre gradiente claro · nao usa texto branco sobre tinta de 10% do token warning · o selo do primeiro lugar usa texto escuro sobre o dourado · o banner de oferta relampago usa texto de primeiro plano … |
 | `src/test/coresDeTextoPorTema.test.ts` | 9 | cores de texto por tema (E065/E067 do PLANO-150) · laranja como texto passa 4,5:1 sobre card e muted nos dois temas · azul como texto passa 4,5:1 sobre card e muted nos dois temas · vermelho como texto passa 4,5:1 sobre card e muted nos dois temas … |
 | `src/test/errorState.test.tsx` | 9 | estado de erro unico · mostra titulo, causa e as duas saidas · sem acesso nunca se disfarca de pagina inexistente · tela quebrada e anunciada como alerta, o resto como status … |
+| `src/test/external-db-bridge.test.ts` | 9 | formatDuration · mantem milissegundos abaixo de 1s · converte para segundos a partir de 1s com uma casa · formatTime … |
 | `src/test/goalBetExposure.test.ts` | 9 | computeGoalBetExposure · sem aportes não há exposição · ignora mercados já apurados ou anulados · classifica exposição segura … |
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
 | `src/test/i18nMenu165.test.tsx` | 9 | Traducao do menu (etapa 165) · troca para en-US os rotulos de Sidebar, Painel e Loja · es-ES traduz e mantem a mesma quantidade de itens · rota sem chave no dicionario mantem o rotulo do manifesto … |
@@ -4474,7 +4468,6 @@ _nenhum item encontrado_
 | `src/test/reauthAcoesSensiveis160.test.tsx` | 9 | reauth das ações sensíveis (etapa 160) · sem provider montado a ação não fica sem saída · primeira vez pede senha (não executa a ação ainda) · dentro da janela de 5 minutos do mesmo tipo de ação não pede senha de novo … |
 | `src/test/segundoFatorGate.test.tsx` | 9 | SegundoFatorGate · enquanto a consulta carrega a tela protegida nao renderiza · %s: falha fechado com  · refetch que falha com resposta em cache nao bloqueia a tela … |
 | `src/test/sequenceProcedureStats.test.ts` | 9 | parseSequenceProcedureStats · devolve estrutura vazia para payloads inválidos · sanea números negativos, NaN e acertos maiores que a amostra · ordena a série diária e descarta linhas sem chave … |
-| `src/test/sequenceProcedureStatsExport.test.ts` | 9 | buildSequenceStatsCsv · emite todas as seções na ordem esperada · usa CRLF e aspas em todas as células (RFC 4180) · neutraliza fórmulas e escapa aspas/vírgulas … |
 | `src/test/sessaoExpirada.test.ts` | 9 | 401 de edge function · renova o token e reexecuta uma vez · 401 persistente encerra só a sessão deste aparelho · 401 persistente com %s não desloga (senão login vira laço) … |
 | `src/test/tarefasDoCargoTela.test.tsx` | 9 | execução das tarefas do cargo · mostra o resumo, o atraso e o XP já creditado · concluir no prazo registra a entrega sem pedir confirmação · devolver para retrabalho pede confirmação antes de penalizar … |
 | `src/test/telemetriaDeRota193.test.tsx` | 9 | etapa 193 - page_view por rota · padraoDaRota troca id por :id e descarta query e hash · sem sessao nao enfileira page_view · com sessao registra page_view com rota em padrao, papel e release … |
@@ -4544,7 +4537,8 @@ _nenhum item encontrado_
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/restauracaoRolagem.test.tsx` | 7 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
-| … +481 linhas — lista completa em `context.json` | | |
+| `src/test/rotulosFormularios131.test.tsx` | 7 | Rótulo visível nos formulários (etapa 131) · os quatro arquivos do aceite têm Label ou aria-label(ledby) · o formulário de meta não deixa nenhum campo sem nome · o anúncio novo pede título, categoria e conteúdo por rótulo … |
+| … +478 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4645,7 +4639,8 @@ _nenhum item encontrado_
 | e direciona o comportamento (entregar no prazo vale mais que entregar). | `src/components/boss/BossDamageSourcesCard.tsx` |
 | * Visível apenas para gestores e administradores — a leitura consolidada de | `src/components/boss/BossExecutiveSummaryCard.tsx` |
 | Hidrata os controles com o padrão global persistido apenas uma vez, para | `src/components/boss/BossWinRateGoalsCard.tsx` |
-| e cópia do link público de validação. | `src/components/certifications/CertificateActions.tsx` |
+| * Ação do certificado: cópia do link público de validação. O certificado não é | `src/components/certifications/CertificateActions.tsx` |
+| baixado — a validação é feita pela tela pública, com o código (E183). | `src/components/certifications/CertificateActions.tsx` |
 | Passou do prazo e ainda está `active`: falta encerrar e pagar o prêmio. | `src/components/duels/DuelCard.tsx` |
 | * Exibido quando o recorte não atinge o mínimo de respondentes. */ | `src/components/engagement/diagnostics/AnonymityGuardNotice.tsx` |
 | * Grau máximo teórico da matriz (probabilidade 10 x severidade 3). */ | `src/components/engagement/nr1/Nr1RiskMatrix.tsx` |
@@ -4745,8 +4740,6 @@ _nenhum item encontrado_
 | Password strength validation | `src/lib/authValidations.ts` |
 | * Espelha `sync_bingo_card`: credita apenas as linhas novas | `src/lib/bingoEngine.ts` |
 | * Invariantes de negócio (replicados na RPC `resolve_board_challenge`): | `src/lib/boardChallenge.ts` |
-| - a seção "Prioridades" repete apenas o subconjunto já classificado pelo | `src/lib/boardStatsPdf.ts` |
-| motor (`needsAttention`), sem nenhuma regra estatística nova aqui; | `src/lib/boardStatsPdf.ts` |
 | * Chave idempotente de uma jogada — deve ser enviada à RPC para garantir que | `src/lib/boardTrail.ts` |
 | * Validação e simulação puras da autoria da "Trilha Tipo Tabuleiro". | `src/lib/boardTrailAuthoring.ts` |
 | * Partidas que alcançaram a Chegada dentro do limite de jogadas. */ | `src/lib/boardTrailAuthoring.ts` |
@@ -4780,6 +4773,7 @@ _nenhum item encontrado_
 | administrativo inflacionasse o estoque. Por isso cada regra observa a | `src/lib/cardPackTriggers.ts` |
 | nunca deve virar pacote gigante. | `src/lib/cardPackTriggers.ts` |
 | * Tarefa entregue no prazo, sem retrabalho e sem atraso registrado. | `src/lib/cardPackTriggers.ts` |
+| * Identidade pública do certificado: link de validação. | `src/lib/certificatePdf.ts` |
 | * Silencioso por desenho: ambiente sem `window` (SSR/teste de nó) não pode | `src/lib/conexaoOnline.ts` |
 | Aqui apenas saneamos o payload e derivamos números para a interface — | `src/lib/dailyWager.ts` |
 | * Teto real da aposta: limite da pergunta cruzado com o saldo disponível. */ | `src/lib/dailyWager.ts` |

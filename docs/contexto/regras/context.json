@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "535a5ea79b4f8cb1575ea1f43e08905d7db589f2",
+  "sha": "9774315c021a54ef728d713fa302fa5a87571866",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-30 09:53 UTC",
-  "files_total": 2672,
-  "code_files": 2506,
-  "code_lines": 411004
+  "generated_at": "2026-12-30 12:50 UTC",
+  "files_total": 2665,
+  "code_files": 2499,
+  "code_lines": 409708
  },
  "version": "1.3.2",
- "facts_hash": "c1c682761e642be3",
+ "facts_hash": "cac0291bf0db4b66",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -34,11 +34,6 @@
    "date-fns": {
     "version": "^4.4.0",
     "role": "Datas date-fns",
-    "in": "package.json"
-   },
-   "jspdf": {
-    "version": "^4.2.1",
-    "role": "PDF (jsPDF)",
     "in": "package.json"
    },
    "lucide-react": {
@@ -211,7 +206,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1045,
+   ".ts": 1038,
    ".tsx": 945,
    ".sql": 480,
    ".mjs": 28,
@@ -57930,7 +57925,7 @@
      "get_nr1_summary",
      "registrar_meu_acesso"
     ],
-    "deps_count": 105
+    "deps_count": 104
    },
    {
     "path": "",
@@ -58233,9 +58228,6 @@
      "notification_preferences",
      "notification_templates",
      "notifications",
-     "org_members",
-     "org_theme_history",
-     "organizations",
      "profiles",
      "profiles_public",
      "push_notification_logs",
@@ -58292,7 +58284,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 211
+    "deps_count": 209
    },
    {
     "path": "",
@@ -58576,7 +58568,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 108
+    "deps_count": 107
    },
    {
     "path": "",
@@ -64035,7 +64027,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 90952,
+   "lines": 90802,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -64490,8 +64482,8 @@
   },
   {
    "module": "src/lib",
-   "files": 154,
-   "lines": 25429,
+   "files": 150,
+   "lines": 24635,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -64510,7 +64502,6 @@
     "boardChallenge.ts: BOARD_CHALLENGE_MAX_ATTEMPTS, BoardChallengeInput, BoardChallengeOutcome, challengeRewardFactor, resolveChallenge, buildChallengeDedupeKey",
     "boardStats.ts: BoardChallengeStatRow, ChallengeDifficulty, ChallengeFlag, AnalyzedChallenge, BoardChallengeReport, MIN_SAMPLE_FOR_CALIBRATION",
     "boardStatsExport.ts: boardChallengeFileName",
-    "boardStatsPdf.ts: BoardChallengePdfModel, BoardChallengePdfOptions, buildBoardChallengePdfModel, exportBoardChallengePdf",
     "boardTrail.ts: BOARD_MIN_TILES, BOARD_MAX_TILES, BOARD_DICE_FACES, BOARD_MAX_COINS_PER_MOVE, BOARD_MAX_XP_PER_MOVE, BoardTileType",
     "boardTrailAuthoring.ts: BOARD_TITLE_MAX, BOARD_DESCRIPTION_MAX, BOARD_LABEL_MAX, BOARD_MIN_MOVES_PER_DAY, BOARD_MAX_MOVES_PER_DAY, BOARD_TILE_TYPES",
     "bossAlerts.ts: ALERT_PHASES, BossAlertPhase, BossAlert, BossAlertInput, buildBossAlertDedupeKey, detectBossAlert",
@@ -64525,7 +64516,6 @@
     "bossHistoryTrend.ts: BossTrendPoint, BossTrendResult, BossTrendOptions, buildBossHistoryTrend",
     "bossLeaderboard.ts: LeaderboardInput, LeaderboardRow, BuildLeaderboardOptions, LeaderboardResult, buildBossLeaderboard, rankLabel",
     "bossReport.ts: DepartmentNames, BossReportFilters, BossReportMeta, BossReport, GOAL_STATUS_LABEL, SEVERITY_LABEL",
-    "bossReportPdf.ts: exportBossReportPdf",
     "bossWinRateGoals.ts: GoalStatus, DropSeverity, WinRateGoalRow, WinRateGoalsResult, WinRateGoalsOptions, evaluateWinRateGoals",
     "campaignImport.ts: Progresso, OpcoesProgresso, OperacaoCancelada, ParsedResultRow, ReconciliationIssue, DetectedColumns",
     "campaignTeamHealth.ts: TeamHealthSeverity, TeamHealthCode, HealthTeam, HealthMember, HealthParticipant, TeamHealthIssue",
@@ -64535,10 +64525,12 @@
     "cardPackNotifications.ts: PUSH_TYPE_CARD_PACK, PUSH_TITLE_MAX, PUSH_MESSAGE_MAX, CARD_PACK_URL, CardPackPushPayload, CardPackRow",
     "cardPackTriggers.ts: CardPackSource, CARD_PACK_MIN_SIZE, CARD_PACK_MAX_SIZE, PACK_SIZE_TASK_ON_TIME, PACK_SIZE_TRAIL_COMPLETED, PACK_SIZE_STREAK_MILESTONE",
     "cardSetRewards.ts: SET_MILESTONES, SetMilestone, COINS_PER_VALUE_POINT, XP_PER_VALUE_POINT, SetMilestoneReward, SetProgress",
-    "certificatePdf.ts: CertificatePdfInput, buildVerificationUrl, buildCertificateFileName, generateCertificatePdf, downloadCertificatePdf",
+    "certificatePdf.ts: buildVerificationUrl",
     "climateBenchmark.ts: PillarBenchmarkRow, BenchmarkPosition, PillarBenchmarkComparison, BenchmarkSummary, BENCHMARK_POSITION_LABEL, BENCHMARK_POSITION_CLASS",
     "coletaDeEventos.ts: TABELA_DE_EVENTOS, INTERVALO_DE_FLUSH_MS, TAMANHO_MAXIMO_DO_LOTE, LinhaDeEvento, segmentoDeViewport, linhaDeEvento",
-    "conexaoOnline.ts: conectarOnlineManager"
+    "conexaoOnline.ts: conectarOnlineManager",
+    "copy.ts: TERMS, Term",
+    "dailyWager.ts: WagerOption, DailyWagerQuestion, DailyWagerEntry, DailyWagerState, parseWagerOptions, parseDailyWager"
    ],
    "docs": [
     "anuncioDeRota.ts: Regiao viva unica da troca de rota (WCAG 2.2 4.1.3). O nó é persistente: quem cria/remove o `role=\"status\"` a cada anúncio deixa vários leitores de tela em silêncio, porque o nó nasce já com o texto. Aqui ele existe desde o primeiro quadro e só o conteúdo muda. Quem avisa o título é quem sabe o títu …",
@@ -64553,7 +64545,6 @@
     "@supabase/supabase-js",
     "@tanstack/react-query",
     "clsx",
-    "date-fns",
     "lucide-react",
     "react",
     "sonner",
@@ -64577,7 +64568,6 @@
     "src/lib/boardChallenge.ts",
     "src/lib/boardStats.ts",
     "src/lib/boardStatsExport.ts",
-    "src/lib/boardStatsPdf.ts",
     "src/lib/boardTrail.ts",
     "src/lib/boardTrailAuthoring.ts",
     "src/lib/bossAlerts.ts",
@@ -64592,7 +64582,6 @@
     "src/lib/bossHistoryTrend.ts",
     "src/lib/bossLeaderboard.ts",
     "src/lib/bossReport.ts",
-    "src/lib/bossReportPdf.ts",
     "src/lib/bossWinRateGoals.ts",
     "src/lib/campaignImport.ts",
     "src/lib/campaignTeamHealth.ts",
@@ -64644,13 +64633,15 @@
     "src/lib/ligaPerks.ts",
     "src/lib/lightningQuizScoring.ts",
     "src/lib/logoutCleanup.ts",
-    "src/lib/luckyWheelAudit.ts"
+    "src/lib/luckyWheelAudit.ts",
+    "src/lib/luckyWheelBudget.ts",
+    "src/lib/luckyWheelBudgetWhatIf.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 95,
-   "lines": 29893,
+   "lines": 29815,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -65226,8 +65217,8 @@
   },
   {
    "module": "src/test",
-   "files": 767,
-   "lines": 86584,
+   "files": 764,
+   "lines": 86310,
    "tables": [
     "enps_responses",
     "kudos",
@@ -65255,7 +65246,6 @@
     "date-fns",
     "framer-motion",
     "fs",
-    "jspdf",
     "lucide-react",
     "node:child_process",
     "node:fs",
@@ -73211,11 +73201,6 @@
     "values": "\"token\", \"access_token\", \"refresh_token\", \"id_token\", \"code\", \"email\", \"password\","
    },
    {
-    "file": "src/lib/sequenceProcedureStatsExport.ts",
-    "name": "SEQUENCE_REPORT_SECTIONS",
-    "values": "\"PARAMETROS\", \"RESUMO\", \"ETAPAS\", \"RANKING\", \"SERIE_DIARIA\", \"TENTATIVAS\","
-   },
-   {
     "file": "src/lib/sus.ts",
     "name": "FaixaSus",
     "values": "ruim | aceitavel | bom | excelente"
@@ -74161,10 +74146,6 @@
     "msg": "Resposta incorreta. Você ainda tem ${result.attempts_left} tentativa(s) — valendo metade do prêmio."
    },
    {
-    "file": "src/components/boss/BossConsolidatedReportCard.tsx",
-    "msg": "Não foi possível gerar o PDF"
-   },
-   {
     "file": "src/components/campaigns/CampaignImportDialog.tsx",
     "msg": ";\nimport { AlertTriangle, CheckCircle2, FileSpreadsheet, Upload } from "
    },
@@ -74183,10 +74164,6 @@
    {
     "file": "src/components/cards/TradeInbox.tsx",
     "msg": "Falha ao responder à proposta."
-   },
-   {
-    "file": "src/components/certifications/CertificateActions.tsx",
-    "msg": "Não foi possível gerar o PDF"
    },
    {
     "file": "src/components/climate/ClimateSurveyAnswerForm.tsx",
@@ -74423,10 +74400,6 @@
    {
     "file": "src/components/security/SessionsPanel.tsx",
     "msg": "Erro ao encerrar sessões"
-   },
-   {
-    "file": "src/components/sequence/SequenceProcedureStatsCard.tsx",
-    "msg": "Não foi possível gerar o PDF"
    },
    {
     "file": "src/components/shop/PurchaseHistory.tsx",
@@ -75171,10 +75144,6 @@
    {
     "file": "src/pages/MemoryGamePage.tsx",
     "msg": "Não foi possível registrar a partida."
-   },
-   {
-    "file": "src/pages/Nr1Risks.tsx",
-    "msg": "Não foi possível exportar o PDF"
    },
    {
     "file": "src/pages/Pdi.tsx",
@@ -76466,7 +76435,11 @@
    },
    {
     "file": "src/components/certifications/CertificateActions.tsx",
-    "text": "e cópia do link público de validação."
+    "text": "* Ação do certificado: cópia do link público de validação. O certificado não é"
+   },
+   {
+    "file": "src/components/certifications/CertificateActions.tsx",
+    "text": "baixado — a validação é feita pela tela pública, com o código (E183)."
    },
    {
     "file": "src/components/duels/DuelCard.tsx",
@@ -76865,14 +76838,6 @@
     "text": "* Invariantes de negócio (replicados na RPC `resolve_board_challenge`):"
    },
    {
-    "file": "src/lib/boardStatsPdf.ts",
-    "text": "- a seção \"Prioridades\" repete apenas o subconjunto já classificado pelo"
-   },
-   {
-    "file": "src/lib/boardStatsPdf.ts",
-    "text": "motor (`needsAttention`), sem nenhuma regra estatística nova aqui;"
-   },
-   {
     "file": "src/lib/boardTrail.ts",
     "text": "* Chave idempotente de uma jogada — deve ser enviada à RPC para garantir que"
    },
@@ -77003,6 +76968,10 @@
    {
     "file": "src/lib/cardPackTriggers.ts",
     "text": "* Tarefa entregue no prazo, sem retrabalho e sem atraso registrado."
+   },
+   {
+    "file": "src/lib/certificatePdf.ts",
+    "text": "* Identidade pública do certificado: link de validação."
    },
    {
     "file": "src/lib/conexaoOnline.ts",
@@ -100643,12 +100612,6 @@
     "body": "granted: boolean; replayed: boolean"
    },
    {
-    "file": "src/lib/certificatePdf.ts",
-    "name": "generateCertificatePdf",
-    "params": "input: CertificatePdfInput",
-    "body": "const [{ default: jsPDF }, QRCode] = await Promise.all([ import(\"jspdf\"), import(\"qrcode\"), ]); const verificationUrl = buildVerificationUrl(input.certificateCode, input.verificationBaseUrl); const qrDataUrl = await QRCode.toDataURL(verificationUrl, { errorCorrectionLevel: \"M\", margin: 1, width: 320, color: { dark: \"#0f172a\", light: \"#ffffff\" }, }); const doc = new jsPDF({ orientation: \"landscape\", unit: \"mm\", format: \"a4\" }); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight …"
-   },
-   {
     "file": "src/lib/climateBenchmark.ts",
     "name": "round1",
     "params": "value: number",
@@ -101775,10 +101738,6 @@
    {
     "file": "src/lib/authValidations.ts",
     "line": "const timeoutId = setTimeout(() => controller.abort(), 4000);"
-   },
-   {
-    "file": "src/lib/certificatePdf.ts",
-    "line": "setTimeout(() => URL.revokeObjectURL(url), 4000);"
    },
    {
     "file": "src/lib/departmentWarConfig.ts",
@@ -106245,26 +106204,6 @@
     "name": "calcula progresso sem estourar limites"
    },
    {
-    "file": "src/test/boardStatsPdf.simulation.test.ts",
-    "name": "boardStatsPdf — invariantes"
-   },
-   {
-    "file": "src/test/boardStatsPdf.simulation.test.ts",
-    "name": "gera nome .pdf coerente com o CSV e cabeçalho estável"
-   },
-   {
-    "file": "src/test/boardStatsPdf.simulation.test.ts",
-    "name": "tolera payload nulo/corrompido sem lançar nem vazar NaN"
-   },
-   {
-    "file": "src/test/boardStatsPdf.simulation.test.ts",
-    "name": "boardStatsPdf — simulação em massa"
-   },
-   {
-    "file": "src/test/boardStatsPdf.simulation.test.ts",
-    "name": "400 relatórios aleatórios batem exatamente com o motor"
-   },
-   {
     "file": "src/test/boardTrail.simulation.test.ts",
     "name": "boardTrail — normalização"
    },
@@ -109167,10 +109106,6 @@
    {
     "file": "src/test/certificates.simulation.test.ts",
     "name": "escapa códigos hostis na URL"
-   },
-   {
-    "file": "src/test/certificates.simulation.test.ts",
-    "name": "produz nomes de arquivo seguros para títulos arbitrários (300 cenários)"
    },
    {
     "file": "src/test/certificationsService.test.ts",
@@ -113431,18 +113366,6 @@
    {
     "file": "src/test/external-db-bridge.test.ts",
     "name": "custom sem data cai no padrao de 24h"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "exportTelemetryPDF"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "monta a tabela com uma linha por registro e salva o arquivo"
-   },
-   {
-    "file": "src/test/external-db-bridge.test.ts",
-    "name": "trunca a mensagem de erro em 40 caracteres"
    },
    {
     "file": "src/test/feedAcoes93.test.ts",
@@ -118899,22 +118822,6 @@
    {
     "file": "src/test/nr1ActionPlan.simulation.test.ts",
     "name": "trata entradas inválidas com fallback determinístico"
-   },
-   {
-    "file": "src/test/nr1Export.simulation.test.ts",
-    "name": "Exportação NR-1 (simulação combinatória)"
-   },
-   {
-    "file": "src/test/nr1Export.simulation.test.ts",
-    "name": "nunca emite célula vazia ou "
-   },
-   {
-    "file": "src/test/nr1Export.simulation.test.ts",
-    "name": "marca plano obrigatório exatamente para riscos alto e crítico"
-   },
-   {
-    "file": "src/test/nr1Export.simulation.test.ts",
-    "name": "gera nome de arquivo seguro para recortes com acentos e símbolos"
    },
    {
     "file": "src/test/nr1Risk.simulation.test.ts",
@@ -124837,6 +124744,18 @@
     "name": "o mapa de ErrorBudget guarda a variante e a tela a repassa"
    },
    {
+    "file": "src/test/semExportacaoDeRelatorio.test.ts",
+    "name": "E183: sem exportacao de relatorio"
+   },
+   {
+    "file": "src/test/semExportacaoDeRelatorio.test.ts",
+    "name": "nenhum arquivo de src gera PDF, Excel ou planilha de relatorio"
+   },
+   {
+    "file": "src/test/semExportacaoDeRelatorio.test.ts",
+    "name": "o baixador de modelo continua existindo para importacao"
+   },
+   {
     "file": "src/test/semItalicoNaInterface.test.ts",
     "name": "italico fora da interface"
    },
@@ -125367,42 +125286,6 @@
    {
     "file": "src/test/sequenceProcedureStats.test.ts",
     "name": "formata minutos e segundos com padding"
-   },
-   {
-    "file": "src/test/sequenceProcedureStatsExport.test.ts",
-    "name": "buildSequenceStatsCsv"
-   },
-   {
-    "file": "src/test/sequenceProcedureStatsExport.test.ts",
-    "name": "emite todas as seções na ordem esperada"
-   },
-   {
-    "file": "src/test/sequenceProcedureStatsExport.test.ts",
-    "name": "usa CRLF e aspas em todas as células (RFC 4180)"
-   },
-   {
-    "file": "src/test/sequenceProcedureStatsExport.test.ts",
-    "name": "neutraliza fórmulas e escapa aspas/vírgulas"
-   },
-   {
-    "file": "src/test/sequenceProcedureStatsExport.test.ts",
-    "name": "reflete os números do resumo"
-   },
-   {
-    "file": "src/test/sequenceProcedureStatsExport.test.ts",
-    "name": "não quebra com relatório vazio"
-   },
-   {
-    "file": "src/test/sequenceProcedureStatsExport.test.ts",
-    "name": "sequenceStatsFileName"
-   },
-   {
-    "file": "src/test/sequenceProcedureStatsExport.test.ts",
-    "name": "gera slug seguro sem acentos nem path traversal"
-   },
-   {
-    "file": "src/test/sequenceProcedureStatsExport.test.ts",
-    "name": "tem fallback para título vazio e janela inválida"
    },
    {
     "file": "src/test/sequenciaDasMissoesDiarias.test.tsx",
@@ -126495,18 +126378,6 @@
    {
     "file": "src/test/telemetriaDeRota193.test.tsx",
     "name": "segmentoDeViewport separa celular de desktop em 768 px"
-   },
-   {
-    "file": "src/test/telemetriaPdfSobDemanda.test.ts",
-    "name": "PDF é carregado sob demanda"
-   },
-   {
-    "file": "src/test/telemetriaPdfSobDemanda.test.ts",
-    "name": "AdminTelemetria carrega jsPDF dentro da função que monta o PDF"
-   },
-   {
-    "file": "src/test/telemetriaPdfSobDemanda.test.ts",
-    "name": "%s não importa jspdf no topo"
    },
    {
     "file": "src/test/telemetriaVoltar183.test.tsx",
@@ -174644,7 +174515,7 @@
   },
   "src/components/auth/TwoFactorSetup.tsx": {
    "path": "src/components/auth/TwoFactorSetup.tsx",
-   "lines": 450,
+   "lines": 426,
    "exports": [
     "function TwoFactorSetup"
    ],
@@ -174733,7 +174604,7 @@
   },
   "src/components/board/BoardChallengeReport.tsx": {
    "path": "src/components/board/BoardChallengeReport.tsx",
-   "lines": 150,
+   "lines": 127,
    "exports": [
     "interface BoardChallengeReportProps",
     "function BoardChallengeReport"
@@ -174860,13 +174731,10 @@
   },
   "src/components/boss/BossConsolidatedReportCard.tsx": {
    "path": "src/components/boss/BossConsolidatedReportCard.tsx",
-   "lines": 203,
+   "lines": 178,
    "exports": [
     "interface BossConsolidatedReportCardProps",
     "function BossConsolidatedReportCard"
-   ],
-   "errors": [
-    "Não foi possível gerar o PDF"
    ],
    "params": [
     {
@@ -175441,16 +175309,14 @@
   },
   "src/components/certifications/CertificateActions.tsx": {
    "path": "src/components/certifications/CertificateActions.tsx",
-   "lines": 89,
+   "lines": 49,
    "exports": [
     "interface CertificateActionsProps",
     "function CertificateActions"
    ],
-   "errors": [
-    "Não foi possível gerar o PDF"
-   ],
    "rule_comments": [
-    "e cópia do link público de validação."
+    "* Ação do certificado: cópia do link público de validação. O certificado não é",
+    "baixado — a validação é feita pela tela pública, com o código (E183)."
    ],
    "temporal": [
     "setTimeout(() => setCopied(false), 2000);"
@@ -178609,13 +178475,10 @@
   },
   "src/components/sequence/SequenceProcedureStatsCard.tsx": {
    "path": "src/components/sequence/SequenceProcedureStatsCard.tsx",
-   "lines": 276,
+   "lines": 238,
    "exports": [
     "interface SequenceProcedureStatsCardProps",
     "function SequenceProcedureStatsCard"
-   ],
-   "errors": [
-    "Não foi possível gerar o PDF"
    ]
   },
   "src/components/sequence/SequenceStepList.tsx": {
@@ -184617,21 +184480,6 @@
    ],
    "doc": "Nome de arquivo estável e seguro para o sistema de arquivos."
   },
-  "src/lib/boardStatsPdf.ts": {
-   "path": "src/lib/boardStatsPdf.ts",
-   "lines": 145,
-   "exports": [
-    "interface BoardChallengePdfModel",
-    "interface BoardChallengePdfOptions",
-    "function buildBoardChallengePdfModel",
-    "function exportBoardChallengePdf"
-   ],
-   "rule_comments": [
-    "- a seção \"Prioridades\" repete apenas o subconjunto já classificado pelo",
-    "motor (`needsAttention`), sem nenhuma regra estatística nova aqui;"
-   ],
-   "doc": "PDF de auditoria do relatório de calibração da Trilha tabuleiro. Premissas explícitas: - reaproveita `buildChallengeReport` como fonte única da verdade — PDF, CSV e tela mostram exatamente os mesmos números; - jsPDF é importado sob demanda para não pesar o bundle inicial; - a seção \"Prioridades\" rep …"
-  },
   "src/lib/boardTrail.ts": {
    "path": "src/lib/boardTrail.ts",
    "lines": 272,
@@ -185305,14 +185153,6 @@
     "estatística nova, apenas composição;"
    ]
   },
-  "src/lib/bossReportPdf.ts": {
-   "path": "src/lib/bossReportPdf.ts",
-   "lines": 118,
-   "exports": [
-    "function exportBossReportPdf"
-   ],
-   "doc": "PDF de auditoria do relatório consolidado do Chefão. Premissas: reaproveita `buildBossReport` como fonte única da verdade (mesmos números do CSV e da tela), importa jsPDF sob demanda para não pesar o bundle e mantém uma seção por bloco, na mesma ordem do CSV."
-  },
   "src/lib/bossWinRateGoals.ts": {
    "path": "src/lib/bossWinRateGoals.ts",
    "lines": 201,
@@ -185794,25 +185634,14 @@
   },
   "src/lib/certificatePdf.ts": {
    "path": "src/lib/certificatePdf.ts",
-   "lines": 153,
+   "lines": 13,
    "exports": [
-    "interface CertificatePdfInput",
-    "function buildVerificationUrl",
-    "function buildCertificateFileName",
-    "function generateCertificatePdf",
-    "function downloadCertificatePdf"
+    "function buildVerificationUrl"
    ],
-   "doc": "Geração de certificados em PDF (A4 paisagem) com QR Code de verificação. Estratégia: imports dinâmicos de `jspdf` e `qrcode` para manter o bundle inicial enxuto — o PDF só é necessário sob ação explícita do usuário.",
-   "calc_fns": [
-    {
-     "name": "generateCertificatePdf",
-     "params": "input: CertificatePdfInput",
-     "body": "const [{ default: jsPDF }, QRCode] = await Promise.all([ import(\"jspdf\"), import(\"qrcode\"), ]); const verificationUrl = buildVerificationUrl(input.certificateCode, input.verificationBaseUrl); const qrDataUrl = await QRCode.toDataURL(verificationUrl, { errorCorrectionLevel: \"M\", margin: 1, width: 320, color: { dark: \"#0f172a\", light: \"#ffffff\" }, }); const doc = new jsPDF({ orientation: \"landscape\", unit: \"mm\", format: \"a4\" }); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight …"
-    }
+   "rule_comments": [
+    "* Identidade pública do certificado: link de validação."
    ],
-   "temporal": [
-    "setTimeout(() => URL.revokeObjectURL(url), 4000);"
-   ]
+   "doc": "Identidade pública do certificado: link de validação. O certificado não é gerado nem baixado como arquivo (E183) — quem precisa conferir abre o link de verificação e confere o código."
   },
   "src/lib/climateBenchmark.ts": {
    "path": "src/lib/climateBenchmark.ts",
@@ -187681,17 +187510,6 @@
     }
    ]
   },
-  "src/lib/nr1Export.ts": {
-   "path": "src/lib/nr1Export.ts",
-   "lines": 120,
-   "exports": [
-    "interface Nr1ExportContext",
-    "interface Nr1ExportRow",
-    "function buildNr1ExportRows",
-    "function nr1ExportFilename",
-    "function exportNr1Pdf"
-   ]
-  },
   "src/lib/opinionChannel.ts": {
    "path": "src/lib/opinionChannel.ts",
    "lines": 423,
@@ -189035,24 +188853,6 @@
    ],
    "doc": "Motor puro de leitura das estatísticas por procedimento (SOPs). A RPC `get_sequence_procedure_stats` devolve JSON dinâmico; aqui ele é saneado (nunca confiamos em números vindos do transporte) e transformado em insights determinísticos que a UI apenas renderiza."
   },
-  "src/lib/sequenceProcedureStatsExport.ts": {
-   "path": "src/lib/sequenceProcedureStatsExport.ts",
-   "lines": 271,
-   "exports": [
-    "interface SequenceExportMeta",
-    "const SEQUENCE_REPORT_SECTIONS",
-    "function buildSequenceStatsCsv",
-    "function sequenceStatsFileName",
-    "function exportSequenceStatsPdf"
-   ],
-   "enums": [
-    {
-     "name": "SEQUENCE_REPORT_SECTIONS",
-     "values": "\"PARAMETROS\", \"RESUMO\", \"ETAPAS\", \"RANKING\", \"SERIE_DIARIA\", \"TENTATIVAS\","
-    }
-   ],
-   "doc": "Exportação do relatório de procedimento (SOPs). Premissas: a mesma estrutura saneada por `parseSequenceProcedureStats` é a fonte única da verdade — tela, CSV e PDF nunca divergem. O CSV é multi-seção (RFC 4180, com BOM adicionado no download) e neutraliza fórmulas para evitar CSV injection no Excel/ …"
-  },
   "src/lib/sessaoExpirada.ts": {
    "path": "src/lib/sessaoExpirada.ts",
    "lines": 66,
@@ -190222,7 +190022,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 346,
+   "lines": 295,
    "exports": [
     "interface TelemetryRow",
     "type SeverityFilter",
@@ -190230,7 +190030,6 @@
     "function getTimeThreshold",
     "function formatDuration",
     "function formatTime",
-    "function exportTelemetryPDF",
     "function AdminTelemetriaPage"
    ],
    "tables": [
@@ -191541,15 +191340,12 @@
   },
   "src/pages/Nr1Risks.tsx": {
    "path": "src/pages/Nr1Risks.tsx",
-   "lines": 224,
+   "lines": 197,
    "exports": [
     "function Nr1Risks"
    ],
    "navigates": [
     "/planos-acao"
-   ],
-   "errors": [
-    "Não foi possível exportar o PDF"
    ],
    "params": [
     {
@@ -203571,18 +203367,6 @@
     "calcula progresso sem estourar limites"
    ]
   },
-  "src/test/boardStatsPdf.simulation.test.ts": {
-   "path": "src/test/boardStatsPdf.simulation.test.ts",
-   "lines": 68,
-   "is_test": true,
-   "tests": [
-    "boardStatsPdf — invariantes",
-    "gera nome .pdf coerente com o CSV e cabeçalho estável",
-    "tolera payload nulo/corrompido sem lançar nem vazar NaN",
-    "boardStatsPdf — simulação em massa",
-    "400 relatórios aleatórios batem exatamente com o motor"
-   ]
-  },
   "src/test/boardTrail.simulation.test.ts": {
    "path": "src/test/boardTrail.simulation.test.ts",
    "lines": 124,
@@ -204110,7 +203894,7 @@
   },
   "src/test/bundleInicialSemLibPesada.test.ts": {
    "path": "src/test/bundleInicialSemLibPesada.test.ts",
-   "lines": 89,
+   "lines": 88,
    "is_test": true,
    "tests": [
     "primeira tela não carrega lib de gráfico nem de PDF",
@@ -204911,7 +204695,7 @@
   },
   "src/test/certificates.simulation.test.ts": {
    "path": "src/test/certificates.simulation.test.ts",
-   "lines": 63,
+   "lines": 45,
    "is_test": true,
    "params": [
     {
@@ -204924,8 +204708,7 @@
     "gera códigos sempre no formato público esperado (500 cenários)",
     "nunca usa caracteres ambíguos (0, O, 1, I)",
     "monta URL de verificação absoluta e sem barras duplicadas",
-    "escapa códigos hostis na URL",
-    "produz nomes de arquivo seguros para títulos arbitrários (300 cenários)"
+    "escapa códigos hostis na URL"
    ]
   },
   "src/test/certificationsService.test.ts": {
@@ -206866,7 +206649,7 @@
   },
   "src/test/external-db-bridge.test.ts": {
    "path": "src/test/external-db-bridge.test.ts",
-   "lines": 124,
+   "lines": 54,
    "is_test": true,
    "tests": [
     "formatDuration",
@@ -206877,10 +206660,7 @@
     "getTimeThreshold",
     "%s fica no passado correspondente",
     "custom usa a data inicial fornecida",
-    "custom sem data cai no padrao de 24h",
-    "exportTelemetryPDF",
-    "monta a tabela com uma linha por registro e salva o arquivo",
-    "trunca a mensagem de erro em 40 caracteres"
+    "custom sem data cai no padrao de 24h"
    ]
   },
   "src/test/feedAcoes93.test.ts": {
@@ -209802,17 +209582,6 @@
     "prazo é monotonicamente menor conforme o risco cresce",
     "meta de score nunca ultrapassa 10 nem regride",
     "trata entradas inválidas com fallback determinístico"
-   ]
-  },
-  "src/test/nr1Export.simulation.test.ts": {
-   "path": "src/test/nr1Export.simulation.test.ts",
-   "lines": 63,
-   "is_test": true,
-   "tests": [
-    "Exportação NR-1 (simulação combinatória)",
-    "nunca emite célula vazia ou ",
-    "marca plano obrigatório exatamente para riscos alto e crítico",
-    "gera nome de arquivo seguro para recortes com acentos e símbolos"
    ]
   },
   "src/test/nr1Risk.simulation.test.ts": {
@@ -212863,6 +212632,19 @@
     "o mapa de ErrorBudget guarda a variante e a tela a repassa"
    ]
   },
+  "src/test/semExportacaoDeRelatorio.test.ts": {
+   "path": "src/test/semExportacaoDeRelatorio.test.ts",
+   "lines": 66,
+   "is_test": true,
+   "rule_comments": [
+    "E183: nenhuma tela do sistema exporta relatório. A regra do dono é que a"
+   ],
+   "tests": [
+    "E183: sem exportacao de relatorio",
+    "nenhum arquivo de src gera PDF, Excel ou planilha de relatorio",
+    "o baixador de modelo continua existindo para importacao"
+   ]
+  },
   "src/test/semItalicoNaInterface.test.ts": {
    "path": "src/test/semItalicoNaInterface.test.ts",
    "lines": 40,
@@ -213105,22 +212887,6 @@
     "respeita o limite",
     "formatDuration",
     "formata minutos e segundos com padding"
-   ]
-  },
-  "src/test/sequenceProcedureStatsExport.test.ts": {
-   "path": "src/test/sequenceProcedureStatsExport.test.ts",
-   "lines": 83,
-   "is_test": true,
-   "tests": [
-    "buildSequenceStatsCsv",
-    "emite todas as seções na ordem esperada",
-    "usa CRLF e aspas em todas as células (RFC 4180)",
-    "neutraliza fórmulas e escapa aspas/vírgulas",
-    "reflete os números do resumo",
-    "não quebra com relatório vazio",
-    "sequenceStatsFileName",
-    "gera slug seguro sem acentos nem path traversal",
-    "tem fallback para título vazio e janela inválida"
    ]
   },
   "src/test/sequenciaDasMissoesDiarias.test.tsx": {
@@ -213684,16 +213450,6 @@
     "com a flag ligada a fila vira linha de ux_events",
     "linhaDeEvento ignora eventos que nao sao page_view",
     "segmentoDeViewport separa celular de desktop em 768 px"
-   ]
-  },
-  "src/test/telemetriaPdfSobDemanda.test.ts": {
-   "path": "src/test/telemetriaPdfSobDemanda.test.ts",
-   "lines": 37,
-   "is_test": true,
-   "tests": [
-    "PDF é carregado sob demanda",
-    "AdminTelemetria carrega jsPDF dentro da função que monta o PDF",
-    "%s não importa jspdf no topo"
    ]
   },
   "src/test/telemetriaVoltar183.test.tsx": {
@@ -224062,10 +223818,42 @@
   }
  },
  "git": {
-  "sha": "535a5ea79b4f8cb1575ea1f43e08905d7db589f2",
+  "sha": "9774315c021a54ef728d713fa302fa5a87571866",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9774315",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(e183): tira a exportacao de relatorio do sistema (#1256)",
+    "files": [
+     "bun.lock",
+     "eslint-suppressions.json",
+     "package.json",
+     "src/components/auth/TwoFactorSetup.tsx",
+     "src/components/board/BoardChallengeReport.tsx",
+     "src/components/boss/BossConsolidatedReportCard.tsx",
+     "src/components/certifications/CertificateActions.tsx",
+     "src/components/sequence/SequenceProcedureStatsCard.tsx",
+     "src/lib/boardStatsPdf.ts",
+     "src/lib/bossReportPdf.ts",
+     "src/lib/certificatePdf.ts",
+     "src/lib/nr1Export.ts",
+     "src/lib/sequenceProcedureStatsExport.ts",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/Nr1Risks.tsx",
+     "src/test/boardStatsPdf.simulation.test.ts",
+     "src/test/bundleInicialSemLibPesada.test.ts",
+     "src/test/certificates.simulation.test.ts",
+     "src/test/external-db-bridge.test.ts",
+     "src/test/nr1Export.simulation.test.ts",
+     "src/test/semExportacaoDeRelatorio.test.ts",
+     "src/test/sequenceProcedureStatsExport.test.ts",
+     "src/test/telemetriaPdfSobDemanda.test.ts",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "535a5ea",
     "date": "2026-12-30",
@@ -224440,13 +224228,6 @@
     "author": "adm01-debug",
     "subject": "resgate: feat-sentry-privacidade-261225-1010 (#1227)",
     "files": []
-   },
-   {
-    "sha": "e9c49bb",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(design): ponto fala em entrada e saída (E142) (#1226)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -224455,8 +224236,44 @@
     5
    ],
    [
+    "eslint-suppressions.json",
+    3
+   ],
+   [
     "src/integrations/supabase/types.ts",
     3
+   ],
+   [
+    "src/components/board/BoardChallengeReport.tsx",
+    2
+   ],
+   [
+    "src/components/boss/BossConsolidatedReportCard.tsx",
+    2
+   ],
+   [
+    "src/components/sequence/SequenceProcedureStatsCard.tsx",
+    2
+   ],
+   [
+    "src/lib/nr1Export.ts",
+    2
+   ],
+   [
+    "src/pages/AdminTelemetria.tsx",
+    2
+   ],
+   [
+    "src/pages/Nr1Risks.tsx",
+    2
+   ],
+   [
+    "src/test/external-db-bridge.test.ts",
+    2
+   ],
+   [
+    "src/test/nr1Export.simulation.test.ts",
+    2
    ],
    [
     "scripts/db-tests/esquema-exclusao-logica.sql",
@@ -224479,10 +224296,6 @@
     2
    ],
    [
-    "eslint-suppressions.json",
-    2
-   ],
-   [
     "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
     2
    ],
@@ -224497,38 +224310,6 @@
    [
     ".impeccable/hook.cache.json",
     2
-   ],
-   [
-    "docs/pendencias/15-backend-sem-ui.md",
-    2
-   ],
-   [
-    ".github/workflows/db-migrate.yml",
-    1
-   ],
-   [
-    "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
-    1
-   ],
-   [
-    "src/components/sidebar/menus.tsx",
-    1
-   ],
-   [
-    "src/pages/PesosDeTarefa.tsx",
-    1
-   ],
-   [
-    "src/services/pesoDeTarefaService.ts",
-    1
-   ],
-   [
-    "src/test/pesoDeTarefaNaTela.test.ts",
-    1
    ]
   ]
  }

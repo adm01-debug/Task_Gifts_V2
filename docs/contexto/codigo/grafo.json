@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1224,
- "arestas": 5983,
+ "nos": 1220,
+ "arestas": 5961,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 335
+   "importado_por": 331
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/services/loggingService.ts",
-   "importado_por": 124
+   "importado_por": 121
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/lib/errorMessages.ts",
-   "importado_por": 81
+   "importado_por": 80
   },
   {
    "arquivo": "src/lib/format.ts",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 63
+   "importado_por": 61
   },
   {
    "arquivo": "src/components/ui/error-state.tsx",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/hooks/useProfiles.ts",
-   "importado_por": 51
+   "importado_por": 50
   },
   {
    "arquivo": "src/components/SEOHead.tsx",
@@ -225,6 +225,7 @@
   "src/components/ui/toaster.tsx",
   "src/constants/texts.ts",
   "src/lib/auctionEngine.ts",
+  "src/lib/boardStatsExport.ts",
   "src/lib/bossAlerts.ts",
   "src/lib/bossAutoHooks.ts",
   "src/lib/bossDepartmentComparisonExport.ts",
@@ -263,7 +264,7 @@
   {
    "modulo": "services",
    "depende_de": 4,
-   "importado_por": 42
+   "importado_por": 41
   },
   {
    "modulo": "components",
