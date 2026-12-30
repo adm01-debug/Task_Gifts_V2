@@ -204,6 +204,7 @@ function AdminPanelContent() {
     { icon: BarChart3, title: "Saúde da navegação", description: "Onde as pessoas se perdem entre as telas", href: "/admin/saude-navegacao", color: "#0ea5e9" },
     { icon: Lock, title: "Permissões & papéis", description: "Gerenciar cargos de acesso e permissões", href: "/admin/permissions", color: "#a855f7" },
     { icon: KeyRound, title: "Chaves de API", description: "Emitir, rotacionar e revogar credenciais externas", href: "/admin/api-keys", color: "#f59e0b" },
+    { icon: KeyRound, title: "Chaves da porta 360", description: "Quem lê os números do Gifts pelo Promo 360", href: "/admin/chaves-360", color: "hsl(var(--chart-5))" },
     { icon: Gavel, title: "Leilão de recompensas", description: "Lotes, lances e arremates do leilão", href: "/leilao/admin", color: "#f97316" },
     { icon: ListOrdered, title: "Sequência de procedimentos", description: "Gerar e revisar sequências de procedimentos", href: "/sequencia/admin", color: "#22c55e" },
     { icon: CalendarDays, title: "Pergunta do dia", description: "Banco de perguntas e apostas diárias", href: "/pergunta-do-dia/admin", color: "#eab308" },

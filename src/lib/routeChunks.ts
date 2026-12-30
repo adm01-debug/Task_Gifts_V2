@@ -13,6 +13,7 @@ export type CarregadorDeRota = () => Promise<unknown>;
 export const carregadoresPorRota: Record<string, CarregadorDeRota> = {
   "/admin": () => import("../pages/AdminPanel"),
   "/admin/api-keys": () => import("../pages/ApiKeysAdmin"),
+  "/admin/chaves-360": () => import("../pages/ChavesIndicadores360"),
   "/admin/atributos-demograficos": () => import("../pages/DemographicAttributesAdmin"),
   "/admin/burn-rate": () => import("../pages/BurnRate"),
   "/admin/error-budget": () => import("../pages/ErrorBudget"),
