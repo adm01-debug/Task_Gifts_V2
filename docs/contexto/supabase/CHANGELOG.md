@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 10:16 UTC
+
+- **functions** adicionado (1): `public.descartar_registro_tecnico(p_tabela text, p_antes_de interval, p_limite integer)`
+- **functions** alterado (3): `public.aplicar_trilha_exclusao()`, `public.arquivar_registro_excluido()`, `public.barrar_exclusao_em_massa()`
+- **migrations** adicionado (1): `20261303090000_trilha_nas_tabelas_tecnicas`
+- **triggers** adicionado (6): `public.query_telemetry.zz_exclusao_logica`, `public.query_telemetry.zz_exclusao_logica_inicio`, `public.query_telemetry.zz_exclusao_logica_uma_por_vez`, `public.webauthn_challenges.zz_exclusao_logica`, `public.webauthn_challenges.zz_exclusao_logica_inicio`, `public.webauthn_challenges.zz_exclusao_logica_uma_por_vez`
+
 ## 2026-12-30 09:46 UTC
 
 - **functions** alterado (3): `public.arquivar_registro_excluido()`, `public.barrar_exclusao_em_massa()`, `public.barrar_truncate()`

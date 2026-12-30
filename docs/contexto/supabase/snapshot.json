@@ -57866,7 +57866,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "5377b00e158bafa6",
+        "definition_sha": "9825bcde539195ca",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -58233,6 +58233,7 @@
             "public.push_outbox_health_snapshots.zz_exclusao_logica",
             "public.push_subscriptions.zz_exclusao_logica",
             "public.push_sync_events.zz_exclusao_logica",
+            "public.query_telemetry.zz_exclusao_logica",
             "public.quest_assignments.zz_exclusao_logica",
             "public.quest_steps.zz_exclusao_logica",
             "public.quiz_answers.zz_exclusao_logica",
@@ -58299,6 +58300,7 @@
             "public.wager_integrity_review_events.zz_exclusao_logica",
             "public.wager_integrity_reviews.zz_exclusao_logica",
             "public.wager_questions.zz_exclusao_logica",
+            "public.webauthn_challenges.zz_exclusao_logica",
             "public.webauthn_credentials.zz_exclusao_logica",
             "public.webhook_delivery_logs.zz_exclusao_logica",
             "public.webhook_subscriptions.zz_exclusao_logica",
@@ -59267,6 +59269,8 @@
             "public.push_subscriptions.zz_exclusao_logica_uma_por_vez",
             "public.push_sync_events.zz_exclusao_logica_inicio",
             "public.push_sync_events.zz_exclusao_logica_uma_por_vez",
+            "public.query_telemetry.zz_exclusao_logica_inicio",
+            "public.query_telemetry.zz_exclusao_logica_uma_por_vez",
             "public.quest_assignments.zz_exclusao_logica_inicio",
             "public.quest_assignments.zz_exclusao_logica_uma_por_vez",
             "public.quest_steps.zz_exclusao_logica_inicio",
@@ -59399,6 +59403,8 @@
             "public.wager_integrity_reviews.zz_exclusao_logica_uma_por_vez",
             "public.wager_questions.zz_exclusao_logica_inicio",
             "public.wager_questions.zz_exclusao_logica_uma_por_vez",
+            "public.webauthn_challenges.zz_exclusao_logica_inicio",
+            "public.webauthn_challenges.zz_exclusao_logica_uma_por_vez",
             "public.webauthn_credentials.zz_exclusao_logica_inicio",
             "public.webauthn_credentials.zz_exclusao_logica_uma_por_vez",
             "public.webhook_delivery_logs.zz_exclusao_logica_inicio",
@@ -62079,6 +62085,41 @@
         "name": "delete_external_api_key",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tabela text, p_antes_de interval, p_limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/exclusao-logica.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "0fd8e98a48815182",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "descartar_registro_tecnico",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -95498,6 +95539,11 @@
         "name": "peso_de_tarefa_e_natureza_do_atraso",
         "statements": null,
         "version": "20261302120000"
+      },
+      {
+        "name": "trilha_nas_tabelas_tecnicas",
+        "statements": null,
+        "version": "20261303090000"
       }
     ],
     "policies": [
@@ -115658,6 +115704,39 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON query_telemetry FOR EACH ROW EXECUTE FUNCTION arquivar_registro_excluido()",
+        "events": "DELETE",
+        "function": "public.arquivar_registro_excluido",
+        "level": "ROW",
+        "name": "zz_exclusao_logica",
+        "schema": "public",
+        "status": "enabled",
+        "table": "query_telemetry",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_inicio BEFORE DELETE ON query_telemetry FOR EACH STATEMENT EXECUTE FUNCTION barrar_exclusao_em_massa()",
+        "events": "DELETE",
+        "function": "public.barrar_exclusao_em_massa",
+        "level": "STATEMENT",
+        "name": "zz_exclusao_logica_inicio",
+        "schema": "public",
+        "status": "enabled",
+        "table": "query_telemetry",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_uma_por_vez BEFORE DELETE ON query_telemetry FOR EACH ROW EXECUTE FUNCTION barrar_exclusao_em_massa('lista_tecnica')",
+        "events": "DELETE",
+        "function": "public.barrar_exclusao_em_massa",
+        "level": "ROW",
+        "name": "zz_exclusao_logica_uma_por_vez",
+        "schema": "public",
+        "status": "enabled",
+        "table": "query_telemetry",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON quest_assignments FOR EACH ROW EXECUTE FUNCTION arquivar_registro_excluido()",
         "events": "DELETE",
         "function": "public.arquivar_registro_excluido",
@@ -119098,6 +119177,39 @@
         "schema": "public",
         "status": "enabled",
         "table": "wager_questions",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON webauthn_challenges FOR EACH ROW EXECUTE FUNCTION arquivar_registro_excluido('sem_conteudo')",
+        "events": "DELETE",
+        "function": "public.arquivar_registro_excluido",
+        "level": "ROW",
+        "name": "zz_exclusao_logica",
+        "schema": "public",
+        "status": "enabled",
+        "table": "webauthn_challenges",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_inicio BEFORE DELETE ON webauthn_challenges FOR EACH STATEMENT EXECUTE FUNCTION barrar_exclusao_em_massa()",
+        "events": "DELETE",
+        "function": "public.barrar_exclusao_em_massa",
+        "level": "STATEMENT",
+        "name": "zz_exclusao_logica_inicio",
+        "schema": "public",
+        "status": "enabled",
+        "table": "webauthn_challenges",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zz_exclusao_logica_uma_por_vez BEFORE DELETE ON webauthn_challenges FOR EACH ROW EXECUTE FUNCTION barrar_exclusao_em_massa('lista_tecnica')",
+        "events": "DELETE",
+        "function": "public.barrar_exclusao_em_massa",
+        "level": "ROW",
+        "name": "zz_exclusao_logica_uma_por_vez",
+        "schema": "public",
+        "status": "enabled",
+        "table": "webauthn_challenges",
         "timing": "BEFORE"
       },
       {
