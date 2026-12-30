@@ -123,6 +123,19 @@ Nomes de F3 por commit, parte 2 (as linhas acima completam):
 | G035-b | `495151727` | `src/stories/design-system/Colors.stories.tsx`, `src/stories/design-system/Typography.stories.tsx` | **E** | Storybook saiu do projeto: não existe `.storybook/` na main | nada a fazer |
 | G035-c | shadcn podado | `src/components/ui/aspect-ratio.tsx`, `carousel.tsx`, `context-menu.tsx`, `hover-card.tsx`, `menubar.tsx`, `navigation-menu.tsx`, `sidebar.tsx` | **E** | componentes de `components/ui` sem uso; a função de `sidebar` vive em `src/components/layout/` | nada a fazer |
 
+
+Os 24 arquivos abaixo tinham veredito em bloco; agora ficam citados um a um (o commit que os levou está na linha acima de cada bloco):
+
+- `242c3a2f6`: `src/components/copilot/CopilotAlertCard.tsx`, `src/components/weekly/WeeklyMetricCards.tsx`, `src/components/social/ActivityItem.tsx`
+- `9e2e819c7`: `src/components/ui/sidebar.tsx`
+- `9774315c0`: `src/lib/boardStatsPdf.ts`, `src/lib/bossReportPdf.ts`, `src/lib/nr1Export.ts`, `src/lib/sequenceProcedureStatsExport.ts`, `src/test/boardStatsPdf.simulation.test.ts`, `src/test/nr1Export.simulation.test.ts`
+- `11873dea2`: `src/test/boardStatsExport.simulation.test.ts`, `src/test/exportReports.test.ts`, `src/test/estadoErroPerfil85.test.ts`, `src/test/luckyWheelPayoutCsv.simulation.test.ts`, `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts`, `src/test/sequenceProcedureStatsExport.test.ts`, `src/test/telemetriaPdfSobDemanda.test.ts`
+- `e1b0f368d`: `supabase/functions/external-webhook/validation.test.ts`
+- `1529fc9ff`: `src/components/dashboard/DashboardTabs.tsx`
+- `6f81dc52a`: `src/components/effects/AnimatedCoinsIndicator.tsx`, `src/components/effects/AnimatedFireIndicator.tsx`, `src/components/effects/AnimatedLevelIndicator.tsx`
+- `d558ca391`: `src/components/navigation/DesktopBackButton.tsx`, `src/components/navigation/MobileBackButton.tsx`
+- `a18b67fa0`: `src/hooks/useLeaderboard.ts`
+
 ## F5 — Banco: sem consumidor e fora da main
 
 | Item | Origem | O que fazia | Veredito | Evidência | Destino |
