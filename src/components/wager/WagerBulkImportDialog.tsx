@@ -23,6 +23,7 @@ import {
 } from "@/lib/wagerBulkImport";
 import { cn } from "@/lib/utils";
 import { getErrorMessage } from "@/lib/errorMessages";
+import { baixarModelo } from "@/lib/modeloImportacao";
 
 interface WagerBulkImportDialogProps {
   /** Datas já agendadas no banco, para sinalizar conflitos antes do envio. */
@@ -121,29 +122,8 @@ export function WagerBulkImportDialog({ existingDates }: WagerBulkImportDialogPr
     }
   };
 
-  const baixarCsv = (rows: WagerImportRow[], nome: string, cabecalho: string, linha: (row: WagerImportRow) => string) => {
-    const conteudo = [cabecalho, ...rows.map(linha)].join("\n");
-    const blob = new Blob([`\uFEFF${conteudo}`], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = nome;
-    anchor.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const celulaCsv = (valor: string) => `"${valor.replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
-
   const downloadTemplate = () => {
-    const blob = new Blob([`\uFEFF${WAGER_IMPORT_TEMPLATE}`], {
-      type: "text/csv;charset=utf-8;",
-    });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "modelo-perguntas-do-dia.csv";
-    anchor.click();
-    URL.revokeObjectURL(url);
+    baixarModelo("modelo-perguntas-do-dia.csv", WAGER_IMPORT_TEMPLATE);
   };
 
   return (

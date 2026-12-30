@@ -1,3 +1,4 @@
+import { baixarModelo } from "@/lib/modeloImportacao";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { toast as sonner } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -10,7 +11,6 @@ import { AlertTriangle, CheckCircle2, FileSpreadsheet, Upload } from "lucide-rea
 import { toast } from "@/components/ui/sonner";
 import { campaignImportService } from "@/services/campaignImportService";
 import {
-  IMPORT_TEMPLATE_CSV,
   MAX_IMPORT_ROWS,
   OperacaoCancelada,
   parseCampaignResultFile,
@@ -169,13 +169,7 @@ export function CampaignImportDialog({ campaignId, metricUnit, onApplied }: Camp
   }, [campaignId, fileName, rows, validRows.length, onApplied, reset]);
 
   const downloadTemplate = useCallback(() => {
-    const blob = new Blob([`\ufeff${IMPORT_TEMPLATE_CSV}`], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "modelo-importacao-campanha.csv";
-    a.click();
-    URL.revokeObjectURL(url);
+    baixarModelo("modelo-importacao-campanha.csv", IMPORT_TEMPLATE_CSV);
   }, []);
 
   return (
