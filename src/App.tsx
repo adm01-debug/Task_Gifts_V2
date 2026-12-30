@@ -103,6 +103,7 @@ const BIDashboard = lazyComCarregador("BIDashboard");
 const Goals = lazyComCarregador("Goals");
 const MinhasMissoes = lazyComCarregador("MinhasMissoes");
 const MinhasTarefas = lazyComCarregador("MinhasTarefas");
+const PesosDeTarefa = lazyComCarregador("PesosDeTarefa");
 const ContinuousEngagement = lazyComCarregador("ContinuousEngagement");
 const ClimateDiagnostics = lazyComCarregador("ClimateDiagnostics");
 const OpinionChannel = lazyComCarregador("OpinionChannel");
@@ -315,6 +316,7 @@ const RotasDoApp = () => {
         <Route path="/goals" element={<RotaProtegida><Goals /></RotaProtegida>} />
         <Route path="/minhas-missoes" element={<RotaProtegida><MinhasMissoes /></RotaProtegida>} />
         <Route path="/minhas-tarefas" element={<RotaProtegida><MinhasTarefas /></RotaProtegida>} />
+        <Route path="/admin/pesos-de-tarefa" element={<RotaProtegida role="manager"><PesosDeTarefa /></RotaProtegida>} />
         <Route path="/engajamento" element={<RotaProtegida><ContinuousEngagement /></RotaProtegida>} />
         <Route path="/engajamento/diagnostico" element={<RotaProtegida role="manager"><ClimateDiagnostics /></RotaProtegida>} />
         <Route path="/engajamento/opinioes" element={<RotaProtegida><OpinionChannel /></RotaProtegida>} />
