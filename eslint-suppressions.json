@@ -1235,11 +1235,6 @@
       "count": 1
     }
   },
-  "src/lib/exportReports.ts": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "src/lib/goalBetting.ts": {
     "no-useless-assignment": {
       "count": 1
@@ -1272,7 +1267,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
     "react-refresh/only-export-components": {
-      "count": 5
+      "count": 4
     }
   },
   "src/pages/Attendance.tsx": {
