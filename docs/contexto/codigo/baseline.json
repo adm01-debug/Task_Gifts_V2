@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "11873dea235e0c0ff0411e0b53705240c850a015",
+  "commit": "fcdf0a18409eaea72686ab8683b5c2d6e55b70e8",
   "branch": "main",
-  "data_commit": "2026-12-29T22:37:48-03:00",
+  "data_commit": "2026-12-30T00:14:10-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fcdf0a1",
+    "data": "2026-12-30",
+    "assunto": "feat(e456): tela de peso das tarefas ligada ao banco (#1251)"
+   },
    {
     "sha": "11873de",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "7dfbe71",
     "data": "2026-12-29",
     "assunto": "fix(pesquisa): nota escolhida de 0 a 10 fica visível (#1221)"
-   },
-   {
-    "sha": "fc728f9",
-    "data": "2026-12-29",
-    "assunto": "fix(design): E048 grades das telas de admin param de estourar o celular (#1230)"
    }
   ],
-  "arquivos_mudados_7d": 924,
+  "arquivos_mudados_7d": 927,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2651,
-  "arquivos_codigo": 2017,
-  "linhas_codigo": 340662,
-  "rotas": 96,
+  "arquivos_total": 2654,
+  "arquivos_codigo": 2020,
+  "linhas_codigo": 341472,
+  "rotas": 97,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 76,
-  "componentes": 546,
+  "componentes": 547,
   "hooks": 190,
   "edge_functions": 25,
   "tabelas": 261,
   "migrations": 417,
   "cron_jobs": 48,
-  "testes": 797,
+  "testes": 798,
   "workflows": 8,
   "scripts": 72,
   "docs_md": 98
@@ -388,11 +388,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 471
+   "linhas": 473
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 90950
+   "linhas": 90952
   },
   "src/constants": {
    "arquivos": 1,
@@ -416,27 +416,27 @@
   },
   "src/lib": {
    "arquivos": 154,
-   "linhas": 25426
+   "linhas": 25429
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 189
   },
   "src/pages": {
-   "arquivos": 94,
-   "linhas": 29307
+   "arquivos": 95,
+   "linhas": 29893
   },
   "src/services": {
-   "arquivos": 119,
-   "linhas": 26010
+   "arquivos": 120,
+   "linhas": 26167
   },
   "src/stories": {
    "arquivos": 28,
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 766,
-   "linhas": 86524
+   "arquivos": 767,
+   "linhas": 86584
   },
   "src/types": {
    "arquivos": 2,
@@ -579,7 +579,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 6,
-  "arquivos_acima_500_linhas": 43
+  "arquivos_acima_500_linhas": 44
  },
  "todos": [
   {

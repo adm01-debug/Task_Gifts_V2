@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 281,
+ "total": 282,
  "por_camada": {
   "integrations": 3,
   "lib": 154,
   "python": 3,
-  "services": 118,
+  "services": 119,
   "utils": 3
  },
  "arquivos": [
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 190,
+   "usado_por": 191,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -4209,7 +4209,7 @@
     "prefetchRoute"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 166,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4245,7 +4245,7 @@
     "tituloDaRota"
    ],
    "export_default": null,
-   "linhas": 312,
+   "linhas": 314,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7971,6 +7971,42 @@
     "hooks"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/pesoDeTarefaService.ts",
+   "camada": "services",
+   "exports": [
+    "AtrasoAClassificar",
+    "ContaDoAtraso",
+    "FAIXAS_DO_DANO",
+    "GRAUS_DA_NATUREZA",
+    "GrauDaNatureza",
+    "NovoPeso",
+    "PesoDaTarefa",
+    "pesoDeTarefaService"
+   ],
+   "export_default": null,
+   "linhas": 157,
+   "tabelas": [],
+   "rpcs": [
+    "atrasos_a_classificar",
+    "cadastrar_peso_tarefa",
+    "classificar_atraso_da_tarefa",
+    "listar_pesos_tarefa",
+    "simular_atraso_da_tarefa"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

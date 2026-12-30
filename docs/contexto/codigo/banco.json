@@ -36117,6 +36117,11 @@
    "usada_em": 1
   },
   {
+   "nome": "atrasos_a_classificar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "attendance_check_in",
    "definida": true,
    "usada_em": 1
@@ -36138,6 +36143,11 @@
   },
   {
    "nome": "bulk_rotate_webhook_secrets",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "cadastrar_peso_tarefa",
    "definida": true,
    "usada_em": 1
   },
@@ -36183,6 +36193,11 @@
   },
   {
    "nome": "claim_seasonal_reward",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "classificar_atraso_da_tarefa",
    "definida": true,
    "usada_em": 1
   },
@@ -36707,6 +36722,11 @@
    "usada_em": 1
   },
   {
+   "nome": "listar_pesos_tarefa",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "listar_registros_excluidos",
    "definida": true,
    "usada_em": 1
@@ -36993,6 +37013,11 @@
   },
   {
    "nome": "settle_prediction_market",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "simular_atraso_da_tarefa",
    "definida": true,
    "usada_em": 1
   },

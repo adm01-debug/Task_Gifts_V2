@@ -5150,6 +5150,7 @@
    "src/pages/Pdi.tsx",
    "src/pages/PermissionsAdmin.tsx",
    "src/pages/PersonalStats.tsx",
+   "src/pages/PesosDeTarefa.tsx",
    "src/pages/Postmortems.tsx",
    "src/pages/PredictionAdminPage.tsx",
    "src/pages/PredictionMarketsPage.tsx",
@@ -6351,6 +6352,24 @@
    "src/services/questsService.ts",
    "src/types/charts.ts"
   ],
+  "src/pages/PesosDeTarefa.tsx": [
+   "src/components/navigation/PageContainer.tsx",
+   "src/components/navigation/index.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/checkbox.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/error-state.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useRBAC.ts",
+   "src/services/pesoDeTarefaService.ts"
+  ],
   "src/pages/Postmortems.tsx": [
    "src/components/ConfirmDialog.tsx",
    "src/components/navigation/BackLink.tsx",
@@ -7279,6 +7298,9 @@
   "src/services/permissionsService.ts": [
    "src/integrations/supabase/client.ts",
    "src/services/loggingService.ts"
+  ],
+  "src/services/pesoDeTarefaService.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/positionsService.ts": [
    "src/integrations/supabase/client.ts",

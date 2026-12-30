@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11873dea23` · branch `main` · 2026-12-30 01:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fcdf0a1840` · branch `main` · 2026-12-30 03:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1639,6 +1639,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | MentorshipRole | mentor \| apprentice | `src/services/mentorshipService.ts` |
 | Nr1RiskLevel | critical \| high \| moderate \| low | `src/services/nr1RiskService.ts` |
 | OpinionScope | mine \| queue | `src/services/opinionsService.ts` |
+| GrauDaNatureza | G0 \| G1 \| G2a \| G2b \| G2c \| G3 \| G4 | `src/services/pesoDeTarefaService.ts` |
 | PredictionMarketStatus | draft \| open \| locked \| settled \| voided | `src/services/predictionMarketService.ts` |
 | EngagementTrend | rising \| stable \| declining \| critical | `src/services/predictiveFeedbackService.ts` |
 | ApprovalAction | requested \| ai_review \| approve \| first_approval \| reject \| deliver \| cancel \| reopen | `src/services/purchaseGovernanceService.ts` |
@@ -2237,6 +2238,10 @@ _nenhum item encontrado_
 | `missao-ordem` | type=number | `src/pages/MissoesDepartamentoAdmin.tsx` |
 | `pdi-template-months` | type=number, min=1 | `src/pages/Pdi.tsx` |
 | `checkin-date` | type=date | `src/pages/Pdi.tsx` |
+| `calc-horas` | type=number, min=0 | `src/pages/PesosDeTarefa.tsx` |
+| `calc-ganho` | type=number, min=0 | `src/pages/PesosDeTarefa.tsx` |
+| `calc-circ` | type=number, step=0.05, min=0.25, max=1.5 | `src/pages/PesosDeTarefa.tsx` |
+| `np-prazo` | type=number, min=1 | `src/pages/PesosDeTarefa.tsx` |
 | `postmortems-2` | type=date | `src/pages/Postmortems.tsx` |
 | `wager-question` | disabled=isLocked | `src/pages/WagerQuestionAdminPage.tsx` |
 | `wager-date` | type=date, disabled=isLocked | `src/pages/WagerQuestionAdminPage.tsx` |
@@ -2728,6 +2733,10 @@ _nenhum item encontrado_
 - **aplicar()** — `src/pages/NotFound.tsx`
   ```
   const titulo = `Página não encontrada | ${MARCA_APP}`; if (titulo === pedido && document.title === lido) return; document.title = titulo; pedido = titulo; lido = document.title;
+  ```
+- **Calculadora()** — `src/pages/PesosDeTarefa.tsx`
+  ```
+  const [sistema, setSistema] = useState(""); const [tipo, setTipo] = useState(""); const [horas, setHoras] = useState(16); const [dano, setDano] = useState(0); const [grau, setGrau] = useState<GrauDaNatureza>("G1"); const [circunstancia, setCircunstancia] = useState(1); const [ganhoNoMes, setGanhoNoMes] = useState(0); const simular = useMutation({ mutationFn: () => pesoDeTarefaService.simular({ sistema: sistema.trim(), tipo: tipo.trim(), horasUteis: horas, dano, grau, circunstancia, ganhoNoMes, } …
   ```
 - **severityRank(sev: string | null)** — `src/pages/Postmortems.tsx`
   ```
@@ -4145,7 +4154,7 @@ _nenhum item encontrado_
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
 | Não foi possível alterar o modelo | `src/hooks/useNotificationTemplates.ts` |
-| … +287 linhas — lista completa em `context.json` | |
+| … +290 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4230,7 +4239,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 | `manager` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 
-## K. Testes como especificação (6936 testes em 780 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6943 testes em 781 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4524,6 +4533,7 @@ _nenhum item encontrado_
 | `src/test/notificacoesAgrupadas175.test.tsx` | 7 | agrupamento de notificações (etapa 175) · separa Hoje, Ontem, Esta semana e Mais antigas · colapsa itens seguidos do mesmo tipo e título · painel e lista de notificações (etapa 175) … |
 | `src/test/overlayHistory.test.ts` | 7 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay que continua aberto depois do Voltar ignora os popstates seguintes … |
 | `src/test/pendingTwoFactor.test.ts` | 7 | login aguardando segundo fator · começa limpo · segura o redirecionamento desde ANTES de saber se há 2FA · sem 2FA, limpar libera o redirecionamento … |
+| `src/test/pesoDeTarefaNaTela.test.ts` | 7 | peso de tarefa na tela (E456) · a rota está registrada no manifesto, no chunk e no App · a tela aparece no menu lateral, não só por URL · o papel da rota é o mesmo do menu … |
 | `src/test/pontoEmPortugues142.test.ts` | 7 | E142 — Ponto fala em entrada e saída · os botões do ponto dizem Registrar entrada e Registrar saída · o aviso de saída usa a mesma palavra do registro · o calendário marca o dia pendente como Aguardando entrada … |
 | `src/test/postmortemActionsService.test.ts` | 7 | postmortemActionsService · create aplica título e prioridade padrão · create permite sobrescrever os padrões · create propaga erro … |
 | `src/test/predictionOracle.simulation.test.ts` | 7 | ranking Oráculo — simulação massiva · preserva invariantes de pontuação, ordenação e elegibilidade · é indiferente à ordem de chegada dos aportes · não recompensa quem apenas copia o consenso … |
@@ -4533,8 +4543,7 @@ _nenhum item encontrado_
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/restauracaoRolagem.test.tsx` | 7 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
-| `src/test/rotulosFormularios131.test.tsx` | 7 | Rótulo visível nos formulários (etapa 131) · os quatro arquivos do aceite têm Label ou aria-label(ledby) · o formulário de meta não deixa nenhum campo sem nome · o anúncio novo pede título, categoria e conteúdo por rótulo … |
-| … +480 linhas — lista completa em `context.json` | | |
+| … +481 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4901,4 +4910,4 @@ _nenhum item encontrado_
 | * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
 | nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
 | * Partida com apenas um lado: avanço automático (bye). */ | `src/lib/tournamentBracket.ts` |
-| … +355 linhas — lista completa em `context.json` | |
+| … +356 linhas — lista completa em `context.json` | |

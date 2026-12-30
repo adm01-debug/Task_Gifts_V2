@@ -310,7 +310,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 69,
+   "usado_por": 70,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/pages/Achievements.tsx",
@@ -4202,7 +4202,7 @@
     "useRBACConsulta"
    ],
    "canais_realtime": [],
-   "usado_por": 46,
+   "usado_por": 47,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/AppSidebar.tsx",

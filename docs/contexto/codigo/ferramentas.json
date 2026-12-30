@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1985)",
+   "TypeScript (1988)",
    "SQL (478)",
    "Markdown (98)",
    "JavaScript (28)",
@@ -1021,7 +1021,7 @@
    },
    {
     "papel": "manager",
-    "ocorrencias": 13
+    "ocorrencias": 14
    },
    {
     "papel": "user",
@@ -1230,6 +1230,7 @@
    "/admin/error-budget",
    "/admin/executive-report",
    "/admin/incident-metrics",
+   "/admin/pesos-de-tarefa",
    "/admin/postmortems",
    "/admin/registros-excluidos",
    "/admin/reliability",

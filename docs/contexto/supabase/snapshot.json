@@ -58399,8 +58399,13 @@
       {
         "args": "p_limite integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/pesoDeTarefaService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60016,8 +60021,13 @@
       {
         "args": "p_sistema text, p_tipo text, p_rotulo text, p_nota_data smallint, p_nota_dinheiro smallint, p_nota_cliente smallint, p_nota_cascata smallint, p_nota_irreversivel smallint, p_conta_na_mae boolean, p_ajuste_resposta_rapida boolean, p_aceita_bonus_antecipacao boolean, p_pontua_por text, p_prazo_minutos integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/pesoDeTarefaService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61089,8 +61099,13 @@
       {
         "args": "p_atraso_id uuid, p_grau text, p_motivo text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/pesoDeTarefaService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -67392,8 +67407,13 @@
       {
         "args": "p_sistema text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/pesoDeTarefaService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -71253,11 +71273,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/services/pesoDeTarefaService.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.abrir_atraso_do_gestor",

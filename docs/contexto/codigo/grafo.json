@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1222,
- "arestas": 5965,
+ "nos": 1224,
+ "arestas": 5983,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 334
+   "importado_por": 335
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 320
+   "importado_por": 321
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 266
+   "importado_por": 267
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,15 +22,15 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 204
+   "importado_por": 205
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 199
+   "importado_por": 200
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 132
+   "importado_por": 133
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -42,15 +42,15 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 115
+   "importado_por": 116
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 110
+   "importado_por": 111
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 110
+   "importado_por": 111
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -70,11 +70,11 @@
   },
   {
    "arquivo": "src/components/navigation/index.ts",
-   "importado_por": 69
+   "importado_por": 70
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 69
+   "importado_por": 70
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
@@ -82,18 +82,18 @@
   },
   {
    "arquivo": "src/components/ui/error-state.tsx",
-   "importado_por": 57
+   "importado_por": 58
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 56
   },
   {
-   "arquivo": "src/hooks/useProfiles.ts",
-   "importado_por": 51
+   "arquivo": "src/hooks/useRBAC.ts",
+   "importado_por": 52
   },
   {
-   "arquivo": "src/hooks/useRBAC.ts",
+   "arquivo": "src/hooks/useProfiles.ts",
    "importado_por": 51
   },
   {
@@ -105,11 +105,11 @@
    "importado_por": 47
   },
   {
-   "arquivo": "src/components/ui/avatar.tsx",
-   "importado_por": 42
+   "arquivo": "src/components/ui/tabs.tsx",
+   "importado_por": 43
   },
   {
-   "arquivo": "src/components/ui/tabs.tsx",
+   "arquivo": "src/components/ui/avatar.tsx",
    "importado_por": 42
   },
   {
@@ -169,7 +169,7 @@
   "total": 5,
   "maiores": [
    {
-    "tamanho": 79,
+    "tamanho": 80,
     "arquivos": [
      "src/components/AppSidebar.tsx",
      "src/components/MobileDrawer.tsx",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 546,
+ "total": 547,
  "orfaos": 0,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -33,7 +33,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 471,
+   "linhas": 473,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -4411,7 +4411,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -6728,7 +6728,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 264,
+   "usado_por": 265,
    "orfao": false
   },
   {
@@ -6765,7 +6765,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 331,
+   "usado_por": 332,
    "orfao": false
   },
   {
@@ -6800,7 +6800,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 319,
+   "usado_por": 320,
    "orfao": false
   },
   {
@@ -6834,7 +6834,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -7010,7 +7010,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 131,
+   "usado_por": 132,
    "orfao": false
   },
   {
@@ -7025,7 +7025,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 56,
+   "usado_por": 57,
    "orfao": false
   },
   {
@@ -7093,7 +7093,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 113,
+   "usado_por": 114,
    "orfao": false
   },
   {
@@ -7107,7 +7107,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 109,
+   "usado_por": 110,
    "orfao": false
   },
   {
@@ -7361,7 +7361,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 109,
+   "usado_por": 110,
    "orfao": false
   },
   {
@@ -7423,7 +7423,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 199,
+   "usado_por": 200,
    "orfao": false
   },
   {
@@ -7607,7 +7607,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "orfao": false
   },
   {
@@ -7637,7 +7637,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 68,
+   "usado_por": 69,
    "orfao": false
   },
   {
@@ -9096,6 +9096,22 @@
     "useSEO",
     "useUserAchievements",
     "useUserStreak"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/PesosDeTarefa.tsx",
+   "exports": [
+    "PesosDeTarefa"
+   ],
+   "export_default": "PesosDeTarefa",
+   "linhas": 586,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useRBAC"
    ],
    "tabelas": [],
    "edges": [],
