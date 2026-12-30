@@ -1,8 +1,10 @@
 -- E456 (2a parte): prova da carga inicial, do bonus com teto e do estorno.
 -- Numeros da secao 4 da especificacao (exemplos resolvidos). Repositorio publico:
 -- so os resultados, nenhum texto do documento.
--- Roda por psql -v ON_ERROR_STOP=1 e termina sem deixar prova publicada: a
--- validacao sai por RAISE NOTICE e nao muda dado de producao.
+-- Banco descartavel (scripts/db-tests/rodar.sh), nunca producao: esta prova grava
+-- e le pesos_tarefa e so faz sentido depois da migration 20261304090000. Sai por
+-- RAISE NOTICE e nao muda dado nenhum fora do banco de ensaio.
+-- Uso: sudo scripts/db-tests/rodar.sh <base-com-as-migrations> scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql
 
 DO $teste$
 DECLARE
