@@ -321,5 +321,9 @@ BEGIN
 END;
 $fn$;
 
+-- A versao nova e a que vale: visitante sem login nao executa, somente usuario logado.
+REVOKE ALL ON FUNCTION public.bonus_da_entrega(integer, boolean, boolean, integer, boolean, boolean) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.bonus_da_entrega(integer, boolean, boolean, integer, boolean, boolean) TO authenticated;
+
 REVOKE ALL ON FUNCTION public.estornar_ganho_da_tarefa(uuid, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.estornar_ganho_da_tarefa(uuid, text, text) TO authenticated;
