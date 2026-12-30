@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 
 import { formatNumber } from "@/lib/format";
- import { Users, Target, Clock, Award, AlertTriangle, Download, Calendar, BarChart3, Activity, Building2, CheckCircle2, XCircle } from "lucide-react";
+ import { Users, Target, Clock, Award, AlertTriangle, Calendar, BarChart3, Activity, Building2, CheckCircle2, XCircle } from "lucide-react";
 import {
   AreaChart, Area, BarChart, Bar, PieChart as RechartsPie, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
@@ -20,7 +20,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { StatCard, ChartCard, EngagementCustomTooltip, StrugglingAreasSection } from "@/components/engagement/EngagementCharts";
 import { useAuth } from "@/hooks/useAuth";
-import { exportReport, type ReportSection } from "@/lib/exportReports";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 
@@ -28,7 +27,6 @@ import { CHART_COLORS } from "@/hooks/useChartColors";
 export default function EngagementReports() {
   const { user } = useAuth();
   const [period, setPeriod] = useState("6m");
-  const [exportFormat, setExportFormat] = useState<"csv" | "excel" | "pdf">("csv");
 
   const periodMonths = period === "1m" ? 1 : period === "3m" ? 3 : period === "6m" ? 6 : 12;
   const { data: completionTrend, isLoading: loadingTrend } = useCompletionTrend(periodMonths);
@@ -44,94 +42,6 @@ export default function EngagementReports() {
   const { isError: erroWeekly, refetch: refetchWeekly } = useWeeklyEngagement();
   const { isError: erroTop, refetch: refetchTop } = useTopQuests(5);
   const { isError: erroStruggle, refetch: refetchStruggle } = useStrugglingAreas();
-
-  const handleExport = () => {
-    const sections: ReportSection[] = [];
-    if (metrics) {
-      sections.push({
-        title: "Métricas gerais",
-        type: "summary",
-        data: [
-          { metrica: "Horas de treinamento", valor: metrics.totalTrainingHours },
-          { metrica: "Taxa de conclusão", valor: `${metrics.avgCompletionRate}%` },
-          { metrica: "Certificações emitidas", valor: metrics.totalCertifications },
-          { metrica: "Score de engajamento", valor: metrics.engagementScore },
-        ],
-        columns: [
-          { key: "metrica", label: "Métrica" },
-          { key: "valor", label: "Valor" },
-        ],
-      });
-    }
-    if ((departmentPerformance ?? []).length > 0) {
-      sections.push({
-        title: "Desempenho por departamento",
-        type: "table",
-        data: (departmentPerformance ?? []) as unknown as Record<string, unknown>[],
-        columns: [
-          { key: "name", label: "Departamento" },
-          { key: "completion", label: "Conclusão (%)" },
-          { key: "avgTime", label: "Tempo médio (h)" },
-          { key: "engagement", label: "Engajamento" },
-        ],
-      });
-    }
-    if ((topQuests ?? []).length > 0) {
-      sections.push({
-        title: "Top missões",
-        type: "table",
-        data: (topQuests ?? []) as unknown as Record<string, unknown>[],
-        columns: [
-          { key: "name", label: "Missão" },
-          { key: "completions", label: "Conclusões" },
-          { key: "avgTime", label: "Tempo médio" },
-        ],
-      });
-    }
-    if ((strugglingAreas ?? []).length > 0) {
-      sections.push({
-        title: "Áreas críticas",
-        type: "table",
-        data: (strugglingAreas ?? []) as unknown as Record<string, unknown>[],
-        columns: [
-          { key: "name", label: "Área" },
-          { key: "dropRate", label: "Taxa de abandono (%)" },
-          { key: "avgAttempts", label: "Tentativas médias" },
-          { key: "difficulty", label: "Dificuldade" },
-        ],
-      });
-    }
-    if ((completionTrend ?? []).length > 0) {
-      sections.push({
-        title: "Tendência de conclusão",
-        type: "table",
-        data: (completionTrend ?? []) as unknown as Record<string, unknown>[],
-        columns: [
-          { key: "month", label: "Mês" },
-          { key: "completed", label: "Concluídas" },
-          { key: "started", label: "Iniciadas" },
-          { key: "abandoned", label: "Abandonadas" },
-        ],
-      });
-    }
-    if (sections.length === 0) {
-      toast.error("Nenhum dado disponível para exportar.");
-      return;
-    }
-    const periodLabel =
-      period === "1m" ? "último mês" : period === "3m" ? "últimos 3 meses" : period === "6m" ? "últimos 6 meses" : "último ano";
-    exportReport(
-      {
-        title: "Relatório de engajamento",
-        subtitle: `Período: ${periodLabel}`,
-        generatedAt: new Date(),
-        generatedBy: user?.email ?? "Sistema",
-        sections,
-      },
-      { format: exportFormat, filename: `relatorio-engajamento-${period}` },
-    );
-    toast.success("Relatório exportado com sucesso!");
-  };
 
    const relatorioFalhou = erroMetricas || erroTrend || erroDepts || erroDiff || erroWeekly || erroTop || erroStruggle;
    const recarregarRelatorio = () =>
@@ -152,15 +62,6 @@ export default function EngagementReports() {
                    <SelectItem value="1y">Último ano</SelectItem>
                  </SelectContent>
                </Select>
-               <Select value={exportFormat} onValueChange={(v) => setExportFormat(v as "csv" | "excel" | "pdf")}>
-                <SelectTrigger className="w-32" aria-label="Formato do relatório"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="csv">CSV</SelectItem>
-                  <SelectItem value="excel">Excel</SelectItem>
-                  <SelectItem value="pdf">PDF</SelectItem>
-                </SelectContent>
-              </Select>
-              <Button variant="outline" className="gap-2" onClick={handleExport}><Download className="w-4 h-4" />Exportar</Button>
              </div>
            </div>
          </div>
