@@ -72,7 +72,7 @@ returns integer
 language plpgsql
 security definer
 set search_path to 'public'
-as $function$
+as $fn$
 declare
   v_nivel      integer;
   v_conquistas integer;
@@ -101,7 +101,7 @@ begin
                and exists (
                      select 1 from public.shop_purchases sp
                       where sp.user_id = p_user
-                        and sp.status in ('pending', 'approved', 'completed')))
+                        and sp.status in ('pending', 'approved', 'delivered')))
        -- Titulo limitado respeita o teto de donos.
        and (
              not coalesce(ct.is_limited, false)
@@ -133,7 +133,7 @@ begin
 
   return v_entregues;
 end;
-$function$;
+$fn$;
 
 -- Gatilho do nivel: `economy_credit` atualiza `profiles.level` a cada XP.
 create or replace function public.profiles_concede_titulos_por_nivel()
@@ -141,14 +141,14 @@ returns trigger
 language plpgsql
 security definer
 set search_path to 'public'
-as $function$
+as $fn$
 begin
   if new.level is distinct from old.level then
     perform public._grant_titles_internal(new.id);
   end if;
   return new;
 end;
-$function$;
+$fn$;
 
 drop trigger if exists trg_profiles_concede_titulos on public.profiles;
 create trigger trg_profiles_concede_titulos
@@ -161,12 +161,12 @@ returns trigger
 language plpgsql
 security definer
 set search_path to 'public'
-as $function$
+as $fn$
 begin
   perform public._grant_titles_internal(new.user_id);
   return new;
 end;
-$function$;
+$fn$;
 
 drop trigger if exists trg_user_achievements_concede_titulos on public.user_achievements;
 create trigger trg_user_achievements_concede_titulos
@@ -179,12 +179,12 @@ returns trigger
 language plpgsql
 security definer
 set search_path to 'public'
-as $function$
+as $fn$
 begin
   perform public._grant_titles_internal(new.user_id);
   return new;
 end;
-$function$;
+$fn$;
 
 drop trigger if exists trg_shop_purchases_concede_titulos on public.shop_purchases;
 create trigger trg_shop_purchases_concede_titulos
