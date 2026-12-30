@@ -190,6 +190,15 @@ create trigger trg_shop_purchases_concede_titulos
   after insert on public.shop_purchases
   for each row execute function public.shop_purchases_concede_titulos();
 
+-- Nenhuma destas funcoes e chamada pelo aplicativo: as tres de gatilho rodam
+-- pelo proprio gatilho e a de entrega so pela rotina do banco. Sem o REVOKE
+-- abaixo, `anon` (visitante sem login) podia executar `_grant_titles_internal`
+-- e dar titulo a qualquer pessoa.
+revoke all on function public._grant_titles_internal(uuid) from public, anon, authenticated;
+revoke all on function public.profiles_concede_titulos_por_nivel() from public, anon, authenticated;
+revoke all on function public.user_achievements_concede_titulos() from public, anon, authenticated;
+revoke all on function public.shop_purchases_concede_titulos() from public, anon, authenticated;
+
 -- Quem ja cumpriu os requisitos antes da migration recebe agora.
 do $$
 declare
