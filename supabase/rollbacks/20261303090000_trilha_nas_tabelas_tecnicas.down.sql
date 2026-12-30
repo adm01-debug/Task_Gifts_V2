@@ -12,9 +12,12 @@ DROP TRIGGER IF EXISTS zz_exclusao_logica_uma_por_vez ON public.webauthn_challen
 CREATE OR REPLACE FUNCTION public.aplicar_trilha_exclusao()
 RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'pg_catalog', 'public' AS $f$
 DECLARE
+  -- Contador/fila técnica sem informação de negócio: o descarte faz parte do uso.
   c_tecnicas CONSTANT text[] := ARRAY['webauthn_challenges','webhook_idempotency','query_telemetry','registros_excluidos'];
+  -- Credencial: registra que foi excluída, sem guardar o segredo.
   c_segredos CONSTANT text[] := ARRAY['webauthn_credentials','password_reset_requests','two_factor_sessions',
     'user_two_factor','push_subscriptions','external_api_keys','webhook_subscriptions'];
+  -- Detalhe que o dono regrava inteiro: não entram no limite de um por vez.
   c_listas CONSTANT text[] := ARRAY['memory_pairs','quest_steps','quiz_options','ai_coach_messages'];
   t record; v_n integer := 0;
 BEGIN
@@ -37,3 +40,5 @@ BEGIN
   RETURN v_n;
 END $f$;
 REVOKE ALL ON FUNCTION public.aplicar_trilha_exclusao() FROM PUBLIC, anon, authenticated;
+
+SELECT public.aplicar_trilha_exclusao();
