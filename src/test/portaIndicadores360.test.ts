@@ -7,6 +7,18 @@ const SQL = readFileSync(
   "utf8",
 );
 
+// A porta de banco so e util se houver uma entrada HTTP que a chame com a
+// chave. Sem esta funcao o consumidor tinha de chamar /rest/v1/rpc com a
+// chave anon, que esta no mesmo lugar para todos.
+const EDGE = readFileSync("supabase/functions/indicadores-360/index.ts", "utf8");
+
+describe("entrada HTTP da porta (E338)", () => {
+  it("chama a porta do banco com a chave recebida", () => {
+    expect(EDGE).toContain('deps.rpc("indicadores_360_gifts", { p_chave: chave })');
+    expect(EDGE).toContain("export const chave");
+  });
+});
+
 describe("porta indicadores-360 (E338)", () => {
   it("autentica pela chave e recusa quando não encontra", () => {
     expect(SQL).toContain("public.indicadores_360_chaves");
