@@ -138,8 +138,12 @@ if [ "${MOSTRAR_APLICACAO:-}" = "1" ]; then
   grep -n "ERROR" "$MIG_LOG" | head -20 >&2 || true
   echo "--- fim ---" >&2
 fi
+# Teste de supabase/tests vem por caminho do repositorio: o cd abaixo nao pode
+# apaga-lo. So o nome puro chega aqui.
+TESTE_ORIGEM="$(cd "$(dirname "$TESTE")" && pwd)/$(basename "$TESTE")"
 cd "$AQUI"
-TESTE="$(basename "$TESTE")"
+if [ -f "$TESTE_ORIGEM" ]; then TESTE="$TESTE_ORIGEM"; else TESTE="$(basename "$TESTE")"; fi
+RAIZ="$(cd "$AQUI/../.." && pwd)"
 psql -h "$PGDATA" -p "$PORTA" -U postgres -v raiz="$RAIZ" -f "$TESTE"
 STATUS=$?
 rm -f "$MIG_LOG"
