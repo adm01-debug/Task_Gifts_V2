@@ -9,7 +9,7 @@
 ALTER TABLE public.pesos_tarefa
   ADD COLUMN IF NOT EXISTS codigo text,
   ADD COLUMN IF NOT EXISTS cargo text,
-  ADD COLUMN IF NOT EXISTS dano_tipico smallint NOT NULL DEFAULT 0 CHECK (dano_tipico BETWEEN 0 AND 4),
+  ADD COLUMN IF NOT EXISTS dano_tipico smallint NOT NULL DEFAULT 0 CHECK (dano_tipico BETWEEN 0 AND 5),
   ADD COLUMN IF NOT EXISTS causa_externa text NOT NULL DEFAULT 'nao'
     CHECK (causa_externa IN ('nao', 'parcial', 'sim'));
 
@@ -18,7 +18,7 @@ COMMENT ON COLUMN public.pesos_tarefa.codigo IS
 COMMENT ON COLUMN public.pesos_tarefa.cargo IS
   'E456: cargo que responde pela tarefa (coluna Cargo da tabela inicial).';
 COMMENT ON COLUMN public.pesos_tarefa.dano_tipico IS
-  'E456: dano usual quando a tarefa atrasa (0 a 4), sugestao no dossie do atraso.';
+  'E456: dano usual quando a tarefa atrasa (0 a 5; 5 = pagou, emitiu nota, gravou ou despachou), sugestao no dossie do atraso.';
 COMMENT ON COLUMN public.pesos_tarefa.causa_externa IS
   'E456: o sistema consegue provar causa de fora sozinho? sim, parcial ou nao.';
 
