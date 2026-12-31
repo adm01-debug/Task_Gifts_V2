@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `788ab6e0fb` · branch `main` · 2026-12-31 21:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d592319fd` · branch `main` · 2026-12-31 21:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -281,7 +281,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 245 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 248 arquivo(s)
 
 - `docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/modelo.sql`
 - `docs/resgate/vigia-20261213/migrate-helper/index.ts`
@@ -297,6 +297,7 @@
 - `scripts/db-tests/esquema-forjas-criticas.sql`
 - `scripts/db-tests/esquema-guarda-de-economia-e-kit.sql`
 - `scripts/db-tests/esquema-kit-legado.sql`
+- `scripts/db-tests/esquema-lembrete-pesquisa.sql`
 - `scripts/db-tests/esquema-metricas-executivas.sql`
 - `scripts/db-tests/esquema-missao-kudos-sem-forja.sql`
 - `scripts/db-tests/esquema-pesquisa-anonima.sql`
@@ -306,6 +307,7 @@
 - `scripts/db-tests/esquema-segunda-leva.sql`
 - `scripts/db-tests/forjas-criticas.sql`
 - `scripts/db-tests/funcoes-antigas-do-kit.sql`
+- `scripts/db-tests/lembrete-pesquisa-rapida.sql`
 - `scripts/db-tests/privilegios-minimos.sql`
 - `scripts/db-tests/segunda-leva.sql`
 - `scripts/regras_negocio/generate.py`
@@ -431,9 +433,7 @@
 - `supabase/migrations/20260728125833_b6b2c15a-1960-4e13-9c2a-0cdff052ea01.sql`
 - `supabase/migrations/20260728150404_176dbae6-505f-48df-85d3-80751f60fa73.sql`
 - `supabase/migrations/20260728150843_a77f1b38-b81a-46ff-a471-be5eda43d4ff.sql`
-- `supabase/migrations/20260728155537_900a1488-1655-4e15-b4be-26a2b8676126.sql`
-- `supabase/migrations/20260728160710_b44a5761-2e2e-411a-87d5-5f4df8341b48.sql`
-- … +95 (lista completa em `context.json`)
+- … +98 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -849,7 +849,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated, service_role | all | `demographic_attributes`, `geo_access_logs`, `geo_blocking_rules`, `notification_preferences`, `permission_groups`, `user_demographic_values`, `user_permission_groups` |
 | grant | authenticated, service_role | execute | `public`, `_require_admin`, `get_webhook_delivery_stats_24h`, `get_webhook_delivery_stats_1h`, `get_webhook_delivery_logs`, `rotate_webhook_secret`, `promote_webhook_secret`, `cancel_webhook_secret_rotation`, `bulk_rotate_webhook_secrets`, `get_webhook_executive_metrics_7d`, `check_webhook_sla_and_alert`, `get_error_budget_30d`, `get_burn_rate`, `generate_executive_monthly_report`, `get_burn_rate` … +115 |
 | grant | service_role | all | `runbook_executions`, `sla_targets`, `postmortems`, `postmortem_actions`, `executive_monthly_reports`, `ai_course_jobs`, `organizations`, `org_members`, `org_theme_history`, `sales_campaigns`, `campaign_participants`, `campaign_progress_events`, `push_subscriptions`, `push_notification_logs`, `engagement_factors` … +87 |
-| grant | service_role | execute | `cleanup_old_security_logs`, `approve_password_reset`, `reject_password_reset`, `auto_block_ip`, `cleanup_old_security_logs`, `cleanup_old_security_logs`, `cleanup_expired_idempotency_keys`, `cleanup_expired_challenges`, `update_certification_statuses`, `log_ip_access`, `log_geo_access`, `validate_api_key`, `process_external_task`, `complete_external_task`, `apply_task_penalty` … +74 |
+| grant | service_role | execute | `cleanup_old_security_logs`, `approve_password_reset`, `reject_password_reset`, `auto_block_ip`, `cleanup_old_security_logs`, `cleanup_old_security_logs`, `cleanup_expired_idempotency_keys`, `cleanup_expired_challenges`, `update_certification_statuses`, `log_ip_access`, `log_geo_access`, `validate_api_key`, `process_external_task`, `complete_external_task`, `apply_task_penalty` … +75 |
 | grant | service_role | select | `webhook_delivery_stats_24h`, `webhook_delivery_stats_24h`, `cron_job_watch_baseline`, `_internal.migration_log`, `registros_excluidos` |
 | grant | service_role | select, insert, update, delete | `webhook_idempotency`, `two_factor_sessions` |
 | grant | service_role | usage, select | `_internal.migration_log_id_seq` |
@@ -858,7 +858,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC | execute | `cleanup_old_security_logs`, `public`, `approve_password_reset`, `reject_password_reset`, `auto_block_ip`, `cleanup_old_security_logs`, `cleanup_old_security_logs`, `cleanup_expired_idempotency_keys`, `cleanup_expired_challenges`, `get_security_stats`, `update_certification_statuses`, `log_ip_access`, `log_geo_access`, `validate_api_key`, `process_external_task` … +34 |
 | revoke | PUBLIC, anon | all | `generate_executive_monthly_report`, `generate_action_plan_from_factor`, `generate_action_plan_from_nr1_category`, `get_engagement_nps_history`, `get_engagement_pillar_benchmark`, `get_engagement_pillar_benchmark`, `trim_push_sync_events`, `revoke_push_device`, `can_handle_opinion`, `get_opinion_feed`, `toggle_opinion_support`, `respond_to_opinion`, `set_opinion_status`, `generate_action_plan_from_opinion`, `revoke_push_device` … +189 |
 | revoke | PUBLIC, anon | execute | `get_webhook_delivery_stats_24h`, `get_webhook_delivery_hourly_24h`, `get_webhook_delivery_stats_1h`, `get_webhook_delivery_logs`, `get_error_budget_30d`, `get_burn_rate`, `get_burn_rate`, `is_org_admin`, `is_org_member`, `get_active_engagement_cycle`, `assign_engagement_questions`, `submit_engagement_answer`, `get_engagement_cycle_progress`, `engagement_min_respondents`, `get_engagement_pillar_scores` … +23 |
-| revoke | PUBLIC, anon, authenticated | all | `webhook_delivery_stats_24h`, `check_sla_breaches_and_alert`, `auto_create_postmortem_on_resolve`, `check_overdue_postmortem_actions`, `notify_admins_of_monthly_report`, `close_expired_sales_campaigns`, `increment_push_failures`, `reset_push_failures`, `log_lucky_wheel_prize_change`, `chi_square_critical`, `erf_inverse`, `snapshot_lucky_wheel_payout`, `raise_lucky_wheel_window_alerts`, `raise_lucky_wheel_window_alerts`, `log_lucky_wheel_budget_change` … +65 |
+| revoke | PUBLIC, anon, authenticated | all | `webhook_delivery_stats_24h`, `check_sla_breaches_and_alert`, `auto_create_postmortem_on_resolve`, `check_overdue_postmortem_actions`, `notify_admins_of_monthly_report`, `close_expired_sales_campaigns`, `increment_push_failures`, `reset_push_failures`, `log_lucky_wheel_prize_change`, `chi_square_critical`, `erf_inverse`, `snapshot_lucky_wheel_payout`, `raise_lucky_wheel_window_alerts`, `raise_lucky_wheel_window_alerts`, `log_lucky_wheel_budget_change` … +66 |
 | revoke | PUBLIC, anon, authenticated | execute | `validate_reset_token`, `generate_certificate_code`, `ingest_war_event`, `war_hook_task_scores`, `war_hook_attendance`, `war_hook_trail_enrollments`, `war_hook_module_progress`, `war_hook_quiz_scores`, `war_hook_kudos`, `validate_reset_token`, `claim_push_outbox`, `increment_push_failures`, `reset_push_failures`, `user_wants_push_notification`, `get_passkeys_by_email` … +30 |
 | revoke | PUBLIC, anon, authenticated | insert | `kudos` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `registros_excluidos` |

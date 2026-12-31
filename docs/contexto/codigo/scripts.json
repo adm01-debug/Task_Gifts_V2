@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 89,
+ "total": 91,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -426,6 +426,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-tests/esquema-lembrete-pesquisa.sql",
+   "descricao": null,
+   "linhas": 43,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-tests/esquema-liga-xp.sql",
    "descricao": null,
    "linhas": 50,
@@ -609,6 +618,15 @@
    "arquivo": "scripts/db-tests/leitura-de-dados-de-usuario.sql",
    "descricao": null,
    "linhas": 94,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/lembrete-pesquisa-rapida.sql",
+   "descricao": null,
+   "linhas": 66,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

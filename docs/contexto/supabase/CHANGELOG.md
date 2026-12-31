@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 21:42 UTC
+
+- **functions** alterado (3): `public.send_climate_survey_reminders()`, `public.send_pulse_survey_reminders()`, `public.user_wants_in_app_notification(_user_id uuid, _type text)`
+
 ## 2026-12-31 21:34 UTC
 
 - **cron jobs** adicionado (1): `86:pulse-survey-reminders`

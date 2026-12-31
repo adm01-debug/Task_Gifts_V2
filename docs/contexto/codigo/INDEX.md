@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `788ab6e0fb12d7bd4dd90fa3a83bbd1bc5932691` (2026-12-31T17:58:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8d592319fd3256edcafb40d3a26b82d283154d14` (2026-12-31T18:21:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1975), SQL (519), Markdown (129), JavaScript (28), JSON (19), YAML (12), Shell (6), Python (5)
+- linguagens: TypeScript (1975), SQL (523), Markdown (129), JavaScript (28), JSON (19), YAML (12), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2716 |
+| arquivos_total | 2720 |
 | arquivos_codigo | 2007 |
 | linhas_codigo | 337809 |
 | rotas | 98 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 190 |
 | edge_functions | 26 |
 | tabelas | 261 |
-| migrations | 428 |
-| cron_jobs | 48 |
+| migrations | 429 |
+| cron_jobs | 49 |
 | testes | 792 |
 | workflows | 8 |
-| scripts | 89 |
+| scripts | 91 |
 | docs_md | 129 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (*.test) (761), outro (14), co-localizado (__tests__) (7)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (66), scripts/ci (7), scripts/db-audit (4)
+- scripts: scripts/db-tests (68), scripts/ci (7), scripts/db-audit (4)
 - docs: (raiz) (15), docs (10), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -273,6 +273,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `lucky-wheel-window-alerts` 5 6 * * * (20260727213924_1ac322ab-1677-4094-96a8-c1ad0812647f.sql)
 - `pdi_due_reminder_diario` 0 12 * * 1-5 (20261229150000_modelos_de_notificacao_ligados_ao_evento.sql)
 - `postmortem_overdue_daily_check` 0 9 * * * (20260712222316_d8f7eabc-3e3b-437f-b041-70b9f3b88f9b.sql)
+- `pulse-survey-reminders` 0 12 * * * (20261304092000_lembrete_da_pesquisa_rapida.sql)
 - `push-outbox-dispatcher` * * * * * → edge push-outbox-dispatcher (20260728112123_ea25bb13-aa3c-4f75-9892-c58e2785e70b.sql)
 - `push-outbox-health-snapshot` */15 * * * * (20260728112815_fd49db87-3ae3-448d-b394-dfe7f248adae.sql)
 - `refresh-leaderboard-cache` */5 * * * * (20261228120000_cron_jobs_e_leaderboard_cache.sql)
@@ -318,8 +319,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17634 nós · 44488 arestas · 1281 comunidades · grafo do commit `788ab6e0`
-- comunidades maiores: vitest (374), lucide-react (374), react (365), cn (328), skeleton.tsx (194), client.ts (177), empty-state.tsx (174), @tanstack/react-query (148), getErrorMessage (147), react-router-dom (139), AccessibilityProvider.tsx (134), NotificationCenter.tsx (132)
+- 17656 nós · 44508 arestas · 1317 comunidades · grafo do commit `8d592319`
+- comunidades maiores: button.tsx (428), vitest (372), lucide-react (335), react (324), badge.tsx (264), Mentoria.tsx (227), cn (196), @testing-library/react (184), useDepartments (171), formatNumber (152), AccessibilityProvider.tsx (126), @tanstack/react-query (124)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -418,6 +419,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `8d59231` fix(pesquisas): lembrete, anonimato e aviso de clima no mesmo lote (#1302)
 - 2026-12-31 `788ab6e` fix(clima): aviso da pesquisa no celular abre a pesquisa e nao a tela inicial (#1296)
 - 2026-12-31 `efeb8d4` security(anonimato): opinioes, pesquisa continua e enps nao mostram mais o autor (#1298)
 - 2026-12-31 `fe02dc2` feat(e041): XP mensal e o ganho do mes, datas de Brasilia e painel de quiz do gestor (#1297)
@@ -432,7 +434,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `16f8079` docs(e186): modelo unico das variaveis do servidor e teste contra o codigo (#1303)
 - 2026-12-31 `0cdc9ff` fix(e183): retira geradores de arquivo de relatorio restantes (#1301)
 - 2026-12-31 `30e8508` security(pesquisas): pesquisa rapida anonima nao mostra mais quem respondeu (#1295)
-- 2026-12-31 `3863cb9` docs(garimpo): fecha o inventario do trabalho descartado e atualiza o mapa (#1300)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

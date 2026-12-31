@@ -71594,9 +71594,13 @@
             {
               "file": "supabase/migrations/20261227140000_engagement_reminder.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [
             "36:climate-survey-reminders"
           ],
@@ -71705,8 +71709,17 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/db-tests/lembrete-pesquisa-rapida.sql",
+              "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [
             "86:pulse-survey-reminders"
           ],
@@ -74253,11 +74266,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 15,
           "cron": [],
           "db": [
             "public.close_expired_sales_campaigns",

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 428,
+ "migrations": 429,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -515,6 +515,7 @@
   "send_climate_survey_reminders",
   "send_engagement_reminders",
   "send_pdi_due_reminders",
+  "send_pulse_survey_reminders",
   "set_certificate_identity",
   "set_external_api_key_active",
   "set_goal_templates_updated_at",
@@ -1933,6 +1934,11 @@
    "nome": "postmortem_overdue_daily_check",
    "agenda": "0 9 * * *",
    "migration": "20260712222316_d8f7eabc-3e3b-437f-b041-70b9f3b88f9b.sql"
+  },
+  {
+   "nome": "pulse-survey-reminders",
+   "agenda": "0 12 * * *",
+   "migration": "20261304092000_lembrete_da_pesquisa_rapida.sql"
   },
   {
    "nome": "push-outbox-dispatcher",

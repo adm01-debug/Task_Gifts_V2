@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "788ab6e0fb12d7bd4dd90fa3a83bbd1bc5932691",
+  "sha": "8d592319fd3256edcafb40d3a26b82d283154d14",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 21:33 UTC",
-  "files_total": 2733,
-  "code_files": 2533,
-  "code_lines": 414051
+  "generated_at": "2026-12-31 21:38 UTC",
+  "files_total": 2737,
+  "code_files": 2537,
+  "code_lines": 414229
  },
  "version": "1.3.2",
- "facts_hash": "f33450c630a6a22e",
+ "facts_hash": "81b1ffbfdec07775",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "languages": {
    ".ts": 1024,
    ".tsx": 953,
-   ".sql": 519,
+   ".sql": 523,
    ".mjs": 28,
    ".py": 6,
    ".js": 3
@@ -41074,6 +41074,12 @@
     "schedule": "0 */6 * * *",
     "body": "SELECT public.coleta_telemetria_de_queries()",
     "src": "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql"
+   },
+   {
+    "job": "pulse-survey-reminders",
+    "schedule": "0 12 * * *",
+    "body": "SELECT public.send_pulse_survey_reminders();",
+    "src": "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql"
    }
   ],
   "views": {
@@ -41527,6 +41533,7 @@
    "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
    "supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql",
    "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql",
+   "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql",
    "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
    "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql",
    "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql",
@@ -41540,6 +41547,7 @@
    "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
    "supabase/rollbacks/20261304090000_peso_inicial_bonus_e_estorno.down.sql",
    "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql",
+   "supabase/rollbacks/20261304092000_lembrete_da_pesquisa_rapida.down.sql",
    "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql",
    "supabase/rollbacks/20261304094000_aviso_de_clima_abre_a_pesquisa.down.sql",
    "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql",
@@ -54864,6 +54872,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "send_pulse_survey_reminders",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "send_pulse_survey_reminders",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "pulse_respostas_sem_autor",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -64464,8 +64488,8 @@
   },
   {
    "module": "scripts",
-   "files": 100,
-   "lines": 27941,
+   "files": 102,
+   "lines": 28050,
    "tables": [
     "a",
     "contacts",
@@ -64602,6 +64626,7 @@
     "scripts/db-tests/esquema-kit-legado.sql",
     "scripts/db-tests/esquema-kudos-rls.sql",
     "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
+    "scripts/db-tests/esquema-lembrete-pesquisa.sql",
     "scripts/db-tests/esquema-liga-xp.sql",
     "scripts/db-tests/esquema-liga.sql",
     "scripts/db-tests/esquema-loja-admin-e-teto.sql",
@@ -64623,11 +64648,10 @@
     "scripts/db-tests/guarda-do-add-coins.sql",
     "scripts/db-tests/kudos-so-pela-rpc.sql",
     "scripts/db-tests/leitura-de-dados-de-usuario.sql",
+    "scripts/db-tests/lembrete-pesquisa-rapida.sql",
     "scripts/db-tests/liga-fechamento.sql",
     "scripts/db-tests/liga-xp-no-servidor.sql",
-    "scripts/db-tests/loja-admin-grava.sql",
-    "scripts/db-tests/metricas-executivas.sql",
-    "scripts/db-tests/missao-e-kudos-sem-forja.sql"
+    "scripts/db-tests/loja-admin-grava.sql"
    ]
   },
   {
@@ -66234,8 +66258,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 428,
-   "lines": 60701,
+   "files": 429,
+   "lines": 60766,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66326,8 +66350,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 13,
-   "lines": 1023,
+   "files": 14,
+   "lines": 1027,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66343,6 +66367,7 @@
     "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
     "supabase/rollbacks/20261304090000_peso_inicial_bonus_e_estorno.down.sql",
     "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql",
+    "supabase/rollbacks/20261304092000_lembrete_da_pesquisa_rapida.down.sql",
     "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql",
     "supabase/rollbacks/20261304094000_aviso_de_clima_abre_a_pesquisa.down.sql",
     "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql",
@@ -79507,6 +79532,10 @@
    {
     "file": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
     "text": "O estorno e por lancamento (`economy_grants.revoked_at`), nunca DELETE."
+   },
+   {
+    "file": "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql",
+    "text": "no maximo um aviso por pessoa, por pesquisa, por dia;"
    }
   ],
   "db_constraints": [
@@ -152959,6 +152988,7 @@
    "scripts/db-tests/esquema-forjas-criticas.sql",
    "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
    "scripts/db-tests/esquema-kit-legado.sql",
+   "scripts/db-tests/esquema-lembrete-pesquisa.sql",
    "scripts/db-tests/esquema-metricas-executivas.sql",
    "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
    "scripts/db-tests/esquema-pesquisa-anonima.sql",
@@ -152968,6 +152998,7 @@
    "scripts/db-tests/esquema-segunda-leva.sql",
    "scripts/db-tests/forjas-criticas.sql",
    "scripts/db-tests/funcoes-antigas-do-kit.sql",
+   "scripts/db-tests/lembrete-pesquisa-rapida.sql",
    "scripts/db-tests/privilegios-minimos.sql",
    "scripts/db-tests/segunda-leva.sql",
    "scripts/regras_negocio/generate.py",
@@ -153186,6 +153217,7 @@
    "supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql",
    "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
    "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
+   "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql",
    "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
    "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql",
    "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql",
@@ -166613,6 +166645,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "send_pulse_survey_reminders",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "send_pulse_survey_reminders",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "pulse_respostas_sem_autor",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -170213,6 +170261,11 @@
    "path": "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
    "lines": 74
   },
+  "scripts/db-tests/esquema-lembrete-pesquisa.sql": {
+   "path": "scripts/db-tests/esquema-lembrete-pesquisa.sql",
+   "lines": 43,
+   "uses_service_role": true
+  },
   "scripts/db-tests/esquema-liga-xp.sql": {
    "path": "scripts/db-tests/esquema-liga-xp.sql",
    "lines": 50
@@ -170342,6 +170395,19 @@
   "scripts/db-tests/leitura-de-dados-de-usuario.sql": {
    "path": "scripts/db-tests/leitura-de-dados-de-usuario.sql",
    "lines": 94
+  },
+  "scripts/db-tests/lembrete-pesquisa-rapida.sql": {
+   "path": "scripts/db-tests/lembrete-pesquisa-rapida.sql",
+   "lines": 66,
+   "temporal": [
+    "('00000000-0000-0000-0000-0000000000a1','Hoje', true, NULL, now()-interval '1 day', pg_temp.fim(0),'active'),",
+    "('00000000-0000-0000-0000-0000000000a2','Longe', true, NULL, now()-interval '1 day', pg_temp.fim(3),'active'),",
+    "('00000000-0000-0000-0000-0000000000a3','Rascunho', true, NULL, now()-interval '1 day', pg_temp.fim(1),'draft'),",
+    "('00000000-0000-0000-0000-0000000000a4','Vencida', true, NULL, now()-interval '9 day', now()-interval '1 minute','active'),",
+    "('00000000-0000-0000-0000-0000000000a5','Futura', true, NULL, now()+interval '1 minute', pg_temp.fim(1),'active'),",
+    "('00000000-0000-0000-0000-0000000000a6','Do time', false,'00000000-0000-0000-0000-0000000000d1', now()-interval '1 day', pg_temp.fim(2),'active');"
+   ],
+   "uses_service_role": true
   },
   "scripts/db-tests/liga-fechamento.sql": {
    "path": "scripts/db-tests/liga-fechamento.sql",
@@ -223469,6 +223535,14 @@
     "manager"
    ]
   },
+  "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql": {
+   "path": "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql",
+   "lines": 65,
+   "rule_comments": [
+    "no maximo um aviso por pessoa, por pesquisa, por dia;"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql": {
    "path": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
    "lines": 67,
@@ -223524,6 +223598,10 @@
   "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql": {
    "path": "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql",
    "lines": 168
+  },
+  "supabase/rollbacks/20261304092000_lembrete_da_pesquisa_rapida.down.sql": {
+   "path": "supabase/rollbacks/20261304092000_lembrete_da_pesquisa_rapida.down.sql",
+   "lines": 4
   },
   "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql": {
    "path": "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql",
@@ -223699,10 +223777,23 @@
   }
  },
  "git": {
-  "sha": "788ab6e0fb12d7bd4dd90fa3a83bbd1bc5932691",
+  "sha": "8d592319fd3256edcafb40d3a26b82d283154d14",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8d59231",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(pesquisas): lembrete, anonimato e aviso de clima no mesmo lote (#1302)",
+    "files": [
+     "scripts/db-tests/esquema-lembrete-pesquisa.sql",
+     "scripts/db-tests/lembrete-pesquisa-rapida.sql",
+     "scripts/db-tests/sugestao.yml",
+     "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql",
+     "supabase/rollbacks/20261304092000_lembrete_da_pesquisa_rapida.down.sql"
+    ]
+   },
    {
     "sha": "788ab6e",
     "date": "2026-12-31",
@@ -224133,20 +224224,6 @@
      "scripts/db-tests/rodar.sh",
      "scripts/db-tests/sugestao.yml"
     ]
-   },
-   {
-    "sha": "85b7ab0",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "test(e338): porta 360 provada pelo runner da suite (#1279)",
-    "files": [
-     "scripts/automation.config.json",
-     "scripts/db-tests/.ler-sugestao.py",
-     "scripts/db-tests/esquema-porta-360.sql",
-     "scripts/db-tests/rodar.sh",
-     "scripts/db-tests/sugestao.yml",
-     "supabase/tests/porta-indicadores-360.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -224163,11 +224240,11 @@
     5
    ],
    [
-    "scripts/db-tests/rodar.sh",
-    4
+    "docs/estado/03-hooks-services-lib.md",
+    3
    ],
    [
-    "docs/estado/03-hooks-services-lib.md",
+    "scripts/db-tests/rodar.sh",
     3
    ],
    [
@@ -224195,6 +224272,22 @@
     2
    ],
    [
+    "scripts/db-tests/esquema-lembrete-pesquisa.sql",
+    1
+   ],
+   [
+    "scripts/db-tests/lembrete-pesquisa-rapida.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261304092000_lembrete_da_pesquisa_rapida.down.sql",
+    1
+   ],
+   [
     "scripts/db-tests/aviso-de-clima.sql",
     1
    ],
@@ -224212,22 +224305,6 @@
    ],
    [
     "scripts/db-tests/anonimato-demais-pesquisas.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/esquema-anonimato.sql",
-    1
-   ],
-   [
-    "src/components/admin/enps/ENPSSubComponents.tsx",
-    1
-   ],
-   [
-    "src/services/enpsService.ts",
-    1
-   ],
-   [
-    "src/test/enpsService.test.ts",
     1
    ]
   ]

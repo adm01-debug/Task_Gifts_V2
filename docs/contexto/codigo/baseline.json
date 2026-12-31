@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "788ab6e0fb12d7bd4dd90fa3a83bbd1bc5932691",
+  "commit": "8d592319fd3256edcafb40d3a26b82d283154d14",
   "branch": "main",
-  "data_commit": "2026-12-31T17:58:44-03:00",
+  "data_commit": "2026-12-31T18:21:20-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8d59231",
+    "data": "2026-12-31",
+    "assunto": "fix(pesquisas): lembrete, anonimato e aviso de clima no mesmo lote (#1302)"
+   },
    {
     "sha": "788ab6e",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "a4855b8",
     "data": "2026-12-31",
     "assunto": "fix(design): margem lateral volta em 33 telas que encostavam na borda (#1286)"
-   },
-   {
-    "sha": "63b42aa",
-    "data": "2026-12-31",
-    "assunto": "security(ia): so admin e gestor geram perguntas de quiz com IA (#1285)"
    }
   ],
   "arquivos_mudados_7d": 990,
@@ -274,6 +274,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "scripts/db-tests/sugestao.yml",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/DepartmentMissions.tsx",
     "mudancas": 10
    },
@@ -288,10 +292,6 @@
    {
     "arquivo": "src/pages/ManagerDashboard.tsx",
     "mudancas": 10
-   },
-   {
-    "arquivo": "scripts/db-tests/sugestao.yml",
-    "mudancas": 9
    },
    {
     "arquivo": "src/components/BehavioralBadgesWidget.tsx",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2716,
+  "arquivos_total": 2720,
   "arquivos_codigo": 2007,
   "linhas_codigo": 337809,
   "rotas": 98,
@@ -322,11 +322,11 @@
   "hooks": 190,
   "edge_functions": 26,
   "tabelas": 261,
-  "migrations": 428,
-  "cron_jobs": 48,
+  "migrations": 429,
+  "cron_jobs": 49,
   "testes": 792,
   "workflows": 8,
-  "scripts": 89,
+  "scripts": 91,
   "docs_md": 129
  },
  "por_pasta": {

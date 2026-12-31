@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `788ab6e0fb` · branch `main` · 2026-12-31 21:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d592319fd` · branch `main` · 2026-12-31 21:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4885,4 +4885,4 @@ _nenhum item encontrado_
 | * Erros estruturais (arquivo vazio, cabeçalho ausente, limite excedido). */ | `src/lib/wagerBulkImport.ts` |
 | apenas observado, nunca sinalizado por acurácia. | `src/lib/wagerIntegrity.ts` |
 | * Mínimo de apostas para avaliar acurácia estatisticamente. */ | `src/lib/wagerIntegrity.ts` |
-| … +337 linhas — lista completa em `context.json` | |
+| … +338 linhas — lista completa em `context.json` | |
