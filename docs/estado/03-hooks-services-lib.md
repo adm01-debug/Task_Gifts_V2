@@ -39,7 +39,7 @@
 
 | Diretório | Arquivos | Linhas |
 |---|---|---|
-| `src/hooks` | 129 (`.ts`/`.tsx`) | 14.320 |
+| `src/hooks` | 162 (157 `.ts` + 8 `.tsx`) | 18.222 |
 | `src/contexts` | 4 | 516 |
 | `src/constants` | 1 | 60 |
 | `src/utils` | 3 | 149 |
@@ -218,10 +218,60 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `src/hooks/useLeaderboard.ts` | — | — | REMOVIDO (PR #127) | Duplicata exata de `useProfiles.ts:54` (mesma chamada `profilesService.getLeaderboard`, mesmo `staleTime`); nenhum importador. |
 | `src/hooks/usePDI.ts` | — | — | LIGADO (tela `/pdi`) | Deixou de ser órfão: `src/pages/Pdi.tsx` consome `usePDI` → `pdiService` para templates, mentores e check-ins. As tabelas `pdi_templates`, `pdi_mentors`, `pdi_checkins` passam a ter consumidor no cliente. |
 
-### B. Funções-hook órfãs dentro de módulos vivos — 79 funções (recontagem; a tabela abaixo é a baseline da auditoria original, com 92)
+### B. Fun??es-hook ?rf?s dentro de m?dulos vivos ? 42 fun??es (recontagem E185, 2026-12-31)
 
-| Hook órfão | Local |
+Recontagem: para cada `export (const|function) use*` em `src/hooks/**`, o identificador foi procurado em todos os
+outros arquivos `.ts/.tsx` de `src` fora de `src/test/` (0 ocorr?ncias = ?rf?o). Antes eram 89 de 497; a lista
+antiga de 79/92 foi substitu?da abaixo. Chamadores conferidos em arquivo:linha.
+
+| Hook ?rf?o | Local |
 |---|---|
+| `useUnlockAchievement` | src/hooks/useAchievements.ts:24 |
+| `useCheckComboAchievements` | src/hooks/useAchievements.ts:54 |
+| `useAuctionSummary` | src/hooks/useAuctions.ts:38 |
+| `useAuditLogsByAction` | src/hooks/useAudit.ts:22 |
+| `useRecentAuditLogsEstado` | src/hooks/useAudit.ts:59 |
+| `useAuditLogsByDateRange` | src/hooks/useAudit.ts:86 |
+| `useCheckExpiringCertifications` | src/hooks/useCertifications.ts:107 |
+| `useClimateSurvey` | src/hooks/useClimateSurveys.ts:14 |
+| `useEngagementProgress` | src/hooks/useContinuousEngagement.ts:26 |
+| `useDebouncedCallback` | src/hooks/useDebounce.ts:35 |
+| `useThrottledCallback` | src/hooks/useDebounce.ts:72 |
+| `useSetPreferNotAnswer` | src/hooks/useDemographics.ts:107 |
+| `useUpdateDepartmentWar` | src/hooks/useDepartmentWars.ts:145 |
+| `useDepartment` | src/hooks/useDepartments.ts:22 |
+| `useDepartmentWithMembers` | src/hooks/useDepartments.ts:30 |
+| `useTeamMembers` | src/hooks/useDepartments.ts:38 |
+| `useAddTeamMember` | src/hooks/useDepartments.ts:88 |
+| `useRemoveTeamMember` | src/hooks/useDepartments.ts:108 |
+| `useSetManager` | src/hooks/useDepartments.ts:121 |
+| `useActiveDuel` | src/hooks/useDuels.ts:62 |
+| `useDuelReverso` | src/hooks/useDuels.ts:184 |
+| `useTopHighPotentials` | src/hooks/useHighPotentials.ts:13 |
+| `useI18nContext` | src/hooks/useI18n.ts:133 |
+| `useUpdateMissionProgress` | src/hooks/useMissions.ts:119 |
+| `usePDIAlertCounts` | src/hooks/usePDIAlerts.ts:227 |
+| `useAddCoins` | src/hooks/useProfiles.ts:118 |
+| `useIncrementStreak` | src/hooks/useProfiles.ts:134 |
+| `useQuizQuestionsWithOptions` | src/hooks/useQuizQuestions.ts:35 |
+| `useHasPermission` | src/hooks/useRBAC.ts:296 |
+| `useCanAccess` | src/hooks/useRBAC.ts:301 |
+| `useDefaultSavedFilter` | src/hooks/useSavedFilters.ts:22 |
+| `useGrantScratchCard` | src/hooks/useScratchCards.ts:31 |
+| `useShopRewardsByCategory` | src/hooks/useShop.ts:40 |
+| `useUserFeed` | src/hooks/useSocialFeed.ts:67 |
+| `useTrailsByDepartment` | src/hooks/useTrails.ts:28 |
+| `useUpdateTrail` | src/hooks/useTrails.ts:250 |
+| `useDeleteTrail` | src/hooks/useTrails.ts:263 |
+| `useCheckPrerequisites` | src/hooks/useTrails.ts:282 |
+| `useAddPrerequisite` | src/hooks/useTrails.ts:292 |
+| `useRemovePrerequisite` | src/hooks/useTrails.ts:308 |
+| `useFormDirtyState` | src/hooks/useUnsavedChanges.ts:33 |
+| `useMyDepartmentId` | src/hooks/useWarLeadership.ts:17 |
+
+**Total: 42 fun??es-hook ?rf?s** (recontagem E185, 2026-12-31; m?todo: identificador ausente dos demais arquivos de `src`, fora de testes).
+
+---|---|
 | `useUnlockAchievement` | src/hooks/useAchievements.ts:24 |
 | `useCheckComboAchievements` | src/hooks/useAchievements.ts:54 |
 | `useAuctionSummary` | src/hooks/useAuctions.ts:38 |

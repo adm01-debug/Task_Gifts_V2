@@ -29,7 +29,7 @@
 | OBS-E01-07 | Conversões "as any" em chamadas de RPC já tipadas | estado/01:305 | ❌ não iniciado | E156 |  |
 | OBS-E01-08 | Imports mortos apontados em 15 páginas | estado/01:61 | ⬛ resíduo | E156 |  |
 | OBS-E01-09 | useScrollHeader chamado sem uso em três telas | estado/01:281 | ⬛ resíduo | E156 |  |
-| OBS-E01-16 | Inventário de páginas desatualizado (82 páginas, 84 rotas) | estado/01:10 | ❌ não iniciado | E185 |  |
+| OBS-E01-16 | Invent?rio de p?ginas desatualizado (82 p?ginas, 84 rotas) | estado/01:10 | ? resolvido (E185) | E185 | mapa de rotas recontado: 97 `<Route path>`; 3 publicas, 4 redirects, catch-all, 44 auth, 12 manager, 33 admin |
 | OBS-E01-17 | Tabelas publicadas em tempo real: nenhuma em produção | estado/01:128 | ❌ não iniciado | E069, E070 |  |
 | OBS-E02-01 | Subir de nível não mostra comemoração nenhuma | estado/02:122 | 🟦 órfão | E017 |  |
 | OBS-E02-02 | Humor "da equipe" ainda é o humor do próprio admin | estado/02:401 | ❌ não iniciado | E037 |  |
@@ -173,7 +173,7 @@
 | OBS-E03-49 | getUnreadAlerts e markAlertAsRead sem uso | src/hooks/useDeviceDetection.ts:137 | ⬛ resíduo | E049 |  |
 | OBS-E03-50 | Painel "Tentativas de login" parou de receber registro | src/hooks/useLoginLockout.ts:11 | ❌ não iniciado | E062 | D13 |
 | OBS-E03-51 | Desafio de evento sazonal não avança; missão e desafio semanal já avançam pelo… | planos/PLANO-190-ETAPAS-FRONTEND.md:931 | 🟨 parcial | E086, E087 |  |
-| OBS-E03-52 | Tabela de hooks órfãos lista 92 funções antigas | estado/03:221-296 | ❌ não iniciado | E185 |  |
+| OBS-E03-52 | Tabela de hooks ?rf?os lista 92 fun??es antigas | estado/03:221-296 | ? resolvido (E185) | E185 | tabela B refeita: 42 orfaos de 578 hooks em 162 arquivos (recontagem 2026-12-31) |
 | OBS-E03-53 | Achado "i18n é uma casca" | estado/03:417 | 🟨 parcial | E034 | D09 |
 | OBS-E03-55 | Dois RBAC e quatro colisões de nome | estado/03:427 | 🟨 parcial | E158 |  |
 | OBS-E03-56 | Hooks de gravação sem nenhum chamador | estado/03:436 | 🟨 parcial | E136 |  |
@@ -229,7 +229,7 @@
 | OBS-SV-04 | Regra de dinheiro copiada no front sem conferência com o banco | estado/03:1782 | ❌ não iniciado | E159 |  |
 | OBS-SV-05 | Dependência otpauth sem uso | estado/03:931 | ⬛ resíduo | E141 |  |
 | OBS-SV-06 | Outras sobras da exportação retirada | estado/03:1700 | ⬛ resíduo | E145 |  |
-| OBS-SV-07 | Inventário de serviços e lib com achados vencidos | estado/03:476 | ❌ não iniciado | E185 |  |
+| OBS-SV-07 | Invent?rio de servi?os e lib com achados vencidos | estado/03:476 | ? resolvido (E185) | E185 | achados 1-5 e refactors riscados/anotados com o estado de 2026-12-31 |
 | OBS-SV-08 | Potenciais e sucessão tratam falha de leitura como "ninguém" | estado/03:516 | ❌ não iniciado | E052 |  |
 | OBS-SV-09 | Quatro regras de serviço ainda sem valer em produção | estado/03:1782 | ❌ não iniciado | E092 |  |
 | E05-L44 | admin-alerts: 7 regras de alerta do painel do admin | estado/05:44 | 🟨 parcial | E058 |  |
