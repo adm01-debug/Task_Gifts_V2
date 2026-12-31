@@ -184,7 +184,7 @@ E182,"Apagar textos, validadores, formatadores e tipos sem uso",7,E03-L408 E03-L
 E183,Dar nomes próprios aos hooks de competências e ao cartão de duelos,7,E02-L184 E03-L109 E03-L116,código-front,R0,P,,E182 E187 E188 E189,,não,pendente,,,,
 E184,Remover cópias de regra e esquemas sem uso da lib,7,E03-L1095 E03-L1104 E03-L1105 E03-L1122 E03-L1123 E03-L1124 E03-L1176 E03-L1197 E03-L1136 E03-L1189,código-front,R0,P,,E182 E187 E188 E189,,não,pendente,,,,
 E185,"Atualizar os inventários de páginas, componentes, hooks, serviços e lib",7,OBS-E01-16 OBS-E03-52 OBS-SV-07,docs,R0,P,E135 E136 E137 E138 E139 E140 E141 E142 E145 E157 E183 E184,E186 E187 E188 E189,,não,pendente,,,,
-E186,Documentar as variáveis do servidor num modelo único,7,E03-L555 E03-L862 E03-L863 E03-L864 E03-L865 E07-L258,docs,R0,P,,E185 E187 E188 E189,,não,pendente,,,,
+E186,Documentar as variáveis do servidor num modelo único,7,E03-L555 E03-L862 E03-L863 E03-L864 E03-L865 E07-L258,docs,R0,P,,E185 E187 E188 E189,,não,✅ concluída,,,,
 E187,Retirar do Vercel as variáveis de servidor sem uso,7,OBS-AG-01,config,R3,P,E101,E183 E184 E185 E186,D24,sim,⛔ aguarda decisão,,,,
 E188,Retirar a cópia parada do canal de envio do Zapp,7,CAN-01,edge,R3,M,,E183 E184 E185 E186,D30,sim,⛔ aguarda decisão,,,,
 E189,Fixar a linha de base dos indicadores de navegação,7,OBS-E09-18,verificação,R0,P,E078,E183 E184 E185 E186,D18,não,⛔ aguarda decisão,,,,
