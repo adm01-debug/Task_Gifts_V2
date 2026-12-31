@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(e182): apaga textos, validadores, formatadores e tipos sem consumo (#1307)",
    "refactor(lib): E184 parte 2 - tira copias de regra e esquemas sem uso (#1311)",
    "docs(e185): inventarios refletem a E183 (ActiveDuelsCard e useCatalogoDeCompetencias) (#1305)",
    "docs(e185): recontagem de rotas (97) e hooks orfaos (42) com matriz atualizada (#1308)",
-   "docs(e186): fecha checklist com CI verde e merge na main (#1309)",
-   "fix(e183): nome proprio para o catalogo de competencias e para o cartao de duelos (#1304)"
+   "docs(e186): fecha checklist com CI verde e merge na main (#1309)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

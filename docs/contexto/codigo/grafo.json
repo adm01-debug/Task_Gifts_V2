@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1220,
+ "nos": 1218,
  "arestas": 5994,
  "hubs": [
   {
@@ -230,10 +230,8 @@
   "src/components/security/index.ts",
   "src/components/shop-admin/index.ts",
   "src/components/ui/toaster.tsx",
-  "src/constants/texts.ts",
   "src/lib/bossDepartmentComparisonTabela.ts",
   "src/lib/bossHistoryTabela.ts",
-  "src/utils/validators.ts",
   "supabase/functions/indicadores-360/index_test.ts",
   "supabase/functions/tarefa-eventos/index_test.ts",
   "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",

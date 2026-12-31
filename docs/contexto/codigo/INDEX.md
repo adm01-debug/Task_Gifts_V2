@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b1feb41476112388e62e55a0f5fc886e2d4aa0a4` (2026-12-31T20:47:42Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `797b9866cb24583a0e064e370076d449b6c211ed` (2026-12-31T20:49:21Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1976), SQL (507), Markdown (129), JavaScript (28), JSON (19), YAML (12), Shell (6), Python (5)
+- linguagens: TypeScript (1974), SQL (507), Markdown (129), JavaScript (28), JSON (19), YAML (12), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,14 +34,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2705 |
-| arquivos_codigo | 2008 |
-| linhas_codigo | 337959 |
+| arquivos_total | 2703 |
+| arquivos_codigo | 2006 |
+| linhas_codigo | 337792 |
 | rotas | 98 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 30 |
-| modulos | 77 |
+| modulos | 76 |
 | componentes | 551 |
 | hooks | 190 |
 | edge_functions | 26 |
@@ -318,8 +318,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17581 nós · 44444 arestas · 1312 comunidades · grafo do commit `b1feb414`
-- comunidades maiores: vitest (373), select.tsx (358), lucide-react (340), react (271), button.tsx (236), Skeleton (201), client.ts (192), formatNumber (185), @testing-library/react (173), react-router-dom (131), useAuth (130), @tanstack/react-query (115)
+- 17568 nós · 44425 arestas · 1269 comunidades · grafo do commit `797b9866`
+- comunidades maiores: button.tsx (397), vitest (378), lucide-react (337), card.tsx (312), cn (261), react (240), formatNumber (180), @testing-library/react (176), react-router-dom (131), profilesService.ts (130), NotificationCenter.tsx (127), client.ts (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -418,6 +418,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `797b986` chore(e182): apaga textos, validadores, formatadores e tipos sem consumo (#1307)
 - 2026-12-31 `b1feb41` refactor(lib): E184 parte 2 - tira copias de regra e esquemas sem uso (#1311)
 - 2026-12-31 `f62242d` docs(e185): inventarios refletem a E183 (ActiveDuelsCard e useCatalogoDeCompetencias) (#1305)
 - 2026-12-31 `60fabce` docs(e185): recontagem de rotas (97) e hooks orfaos (42) com matriz atualizada (#1308)
@@ -432,7 +433,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `69f2f49` test(e513): horas de treino e relatorio executivo com prova que roda na suite (#1293)
 - 2026-12-31 `be1716c` docs(garimpo): inventario refeito com os 334 arquivos apagados e o destino de cada achado (#1292)
 - 2026-12-31 `d82e414` fix(notificacoes): aviso de pesquisa abre a tela e o interruptor de clima funciona (#1290)
-- 2026-12-31 `9110ebc` fix(design): textos com acento quebrado e ajustes desfeitos por engano (#1289)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

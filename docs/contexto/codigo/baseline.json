@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b1feb41476112388e62e55a0f5fc886e2d4aa0a4",
+  "commit": "797b9866cb24583a0e064e370076d449b6c211ed",
   "branch": "main",
-  "data_commit": "2026-12-31T20:47:42Z",
+  "data_commit": "2026-12-31T20:49:21Z",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "797b986",
+    "data": "2026-12-31",
+    "assunto": "chore(e182): apaga textos, validadores, formatadores e tipos sem consumo (#1307)"
+   },
    {
     "sha": "b1feb41",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "85b7ab0",
     "data": "2026-12-31",
     "assunto": "test(e338): porta 360 provada pelo runner da suite (#1279)"
-   },
-   {
-    "sha": "bb431ed",
-    "data": "2026-12-31",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1277)"
    }
   ],
-  "arquivos_mudados_7d": 969,
+  "arquivos_mudados_7d": 974,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 160
+    "mudancas": 159
    },
    {
     "pasta": "src/components/admin",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "src/components/mobile",
@@ -310,14 +310,14 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2705,
-  "arquivos_codigo": 2008,
-  "linhas_codigo": 337959,
+  "arquivos_total": 2703,
+  "arquivos_codigo": 2006,
+  "linhas_codigo": 337792,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
-  "modulos": 77,
+  "modulos": 76,
   "componentes": 551,
   "hooks": 190,
   "edge_functions": 26,
@@ -394,10 +394,6 @@
    "arquivos": 514,
    "linhas": 91218
   },
-  "src/constants": {
-   "arquivos": 1,
-   "linhas": 61
-  },
   "src/contexts": {
    "arquivos": 7,
    "linhas": 917
@@ -440,11 +436,11 @@
   },
   "src/types": {
    "arquivos": 2,
-   "linhas": 177
+   "linhas": 126
   },
   "src/utils": {
-   "arquivos": 3,
-   "linhas": 172
+   "arquivos": 2,
+   "linhas": 117
   },
   "supabase/functions": {
    "arquivos": 122,

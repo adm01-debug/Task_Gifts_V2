@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 270,
+ "total": 269,
  "por_camada": {
   "contexts": 1,
   "integrations": 3,
   "lib": 140,
   "python": 3,
   "services": 120,
-  "utils": 3
+  "utils": 2
  },
  "arquivos": [
   {
@@ -9156,13 +9156,10 @@
    "arquivo": "src/utils/formatters.ts",
    "camada": "utils",
    "exports": [
-    "formatCurrency",
-    "formatDate",
-    "formatNumber",
-    "formatRelativeTime"
+    "formatCurrency"
    ],
    "export_default": null,
-   "linhas": 50,
+   "linhas": 14,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -9177,28 +9174,6 @@
    ],
    "coberto_por_testes": 0,
    "orfao": false
-  },
-  {
-   "arquivo": "src/utils/validators.ts",
-   "camada": "utils",
-   "exports": [
-    "isStrongPassword",
-    "isValidEmail"
-   ],
-   "export_default": null,
-   "linhas": 19,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
   }
  ]
 }
