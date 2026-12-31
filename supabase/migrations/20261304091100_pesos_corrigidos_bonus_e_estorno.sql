@@ -342,6 +342,8 @@ BEGIN
     -- Ja corrigido numa rodada anterior (mesma carga repetida): nao e defeito.
     IF n = 0 AND NOT EXISTS (SELECT 1 FROM public.pesos_tarefa q
                               WHERE q.sistema = r.sistema AND q.codigo = r.codigo
+                                AND q.vigente_de = (SELECT max(m.vigente_de) FROM public.pesos_tarefa m
+                                                     WHERE m.sistema = r.sistema AND m.codigo = r.codigo)
                                 AND q.dano_tipico = r.dano) THEN
       RAISE EXCEPTION 'peso %-% nao esta com dano % como esperado', r.sistema, r.codigo, r.dano_atual;
     END IF;
