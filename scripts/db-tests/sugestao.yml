@@ -31,6 +31,12 @@
     - 20261302110000_porta_indicadores_360_gifts.sql
     - 20261230140000_gestao_chaves_indicadores_360.sql
 
+# Pesquisa rapida anonima: a gestao nao le quem respondeu.
+- esquema: esquema-pesquisa-anonima.sql
+  teste: pesquisa-rapida-anonima.sql
+  migrations:
+    - 20261304093000_pesquisa_rapida_anonima_de_verdade.sql
+
 # Exclusao logica: a prova do descarte tecnico usa descartar_registro_tecnico, que
 # so nasce na 20261303090000.
 - esquema: esquema-exclusao-logica.sql

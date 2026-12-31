@@ -3,7 +3,7 @@ import { pulseSurveysService } from "@/services/pulseSurveysService";
 import { PERGUNTAS_SUS } from "@/lib/sus";
 
 const db = vi.hoisted(() => {
-  const state: any = { filas: new Map<string, any[]>(), calls: [] as any[], user: { id: "u1" } as any };
+  const state: any = { filas: new Map<string, any[]>(), calls: [] as any[], semFuncao: false, user: { id: "u1" } as any };
   const proxima = (tabela: string) => {
     const f = state.filas.get(tabela);
     if (f && f.length > 0) return f.shift();
@@ -25,11 +25,18 @@ const db = vi.hoisted(() => {
     from: (t: string) => builder(t),
     auth: { getUser: () => Promise.resolve({ data: { user: state.user } }) },
     ler: (t: string, ...rs: any[]) => state.filas.set(t, rs),
+    // As respostas do painel vem da funcao, que devolve so o conteudo de `answers`.
+    rpc: async (nome: string, args: any) => {
+      state.calls.push({ op: "rpc", args: [nome, args], tabela: nome });
+      if (state.semFuncao) return { data: null, error: { code: "PGRST202", message: "sem funcao" } };
+      const r = proxima("pulse_responses");
+      return { data: r.data?.map((l: any) => l.answers) ?? null, error: r.error };
+    },
     tabela: (t: string) => state.calls.filter((c: any) => c.tabela === t),
   };
 });
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from, auth: db.auth } }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from, auth: db.auth, rpc: db.rpc } }));
 
 const perguntas = [
   { id: "q1", question: "Como você está?", type: "rating" as const },
@@ -38,6 +45,7 @@ const perguntas = [
 beforeEach(() => {
   db.state.filas.clear();
   db.state.calls.length = 0;
+  db.state.semFuncao = false;
   db.state.user = { id: "u1" };
 });
 
@@ -225,6 +233,32 @@ describe("pulseSurveysService — análise", () => {
     expect(a.total_responses).toBe(0);
     expect(a.nps_score).toBeUndefined();
     expect(a.sus_scores).toBeUndefined();
+  });
+
+  it("nao le a tabela de respostas: o autor nem chega ao navegador", async () => {
+    db.ler("pulse_surveys", { data: { questions: perguntasMistas }, error: null });
+    db.ler("pulse_responses", { data: [{ answers: { r1: 4 } }], error: null });
+
+    const a = await pulseSurveysService.getSurveyAnalytics("s1");
+
+    expect(a.total_responses).toBe(1);
+    expect(db.tabela("pulse_respostas_sem_autor")[0].args[1]).toEqual({ p_survey_id: "s1" });
+    expect(db.tabela("pulse_responses")).toHaveLength(0);
+  });
+
+  it("sem a funcao no banco, o painel continua pela leitura antiga", async () => {
+    db.state.semFuncao = true;
+    db.ler("pulse_surveys", { data: { questions: perguntasMistas }, error: null });
+    db.ler("pulse_responses", { data: [{ answers: { r1: 4 } }, { answers: { r1: 2 } }], error: null });
+
+    expect((await pulseSurveysService.getSurveyAnalytics("s1")).average_ratings.r1).toBe(3);
+  });
+
+  it("erro na leitura aparece, em vez de virar zero respostas", async () => {
+    db.ler("pulse_surveys", { data: { questions: perguntasMistas }, error: null });
+    db.ler("pulse_responses", { data: null, error: { code: "42501", message: "sem permissao" } });
+
+    await expect(pulseSurveysService.getSurveyAnalytics("s1")).rejects.toMatchObject({ code: "42501" });
   });
 
   it("tolera pesquisa inexistente", async () => {

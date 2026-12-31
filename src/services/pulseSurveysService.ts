@@ -66,6 +66,29 @@ export interface QuestionStats {
   distribution?: Record<string, number>;
 }
 
+type RespostasDaPesquisa = Record<string, string | number>;
+
+/** RPC que ainda não está nos tipos gerados do banco. */
+type RpcSemTipo = (
+  nome: string,
+  args: Record<string, unknown>,
+) => PromiseLike<{ data: RespostasDaPesquisa[] | null; error: { code?: string; message: string } | null }>;
+
+/**
+ * Respostas para o painel de resultados, sem quem respondeu. Sem a migration
+ * 20261304093000 a função não existe: cai na leitura antiga da tabela.
+ */
+async function respostasSemAutor(surveyId: string): Promise<{ answers: RespostasDaPesquisa }[]> {
+  const rpc = supabase.rpc.bind(supabase) as unknown as RpcSemTipo;
+  const { data, error } = await rpc("pulse_respostas_sem_autor", { p_survey_id: surveyId });
+  if (!error) return (data ?? []).map((answers) => ({ answers }));
+  if (error.code !== "PGRST202" && error.code !== "42883") throw error;
+
+  const antiga = await supabase.from("pulse_responses").select("answers").eq("survey_id", surveyId);
+  if (antiga.error) throw antiga.error;
+  return (antiga.data ?? []) as { answers: RespostasDaPesquisa }[];
+}
+
 export const pulseSurveysService = {
   async getActiveSurveys(): Promise<PulseSurvey[]> {
     const user = await usuarioDaSessao();
@@ -183,13 +206,10 @@ export const pulseSurveysService = {
       .eq("id", surveyId)
       .maybeSingle();
 
-    const { data: responses } = await supabase
-      .from("pulse_responses")
-      .select("answers")
-      .eq("survey_id", surveyId);
+    const responses = await respostasSemAutor(surveyId);
 
     const questions = (survey?.questions || []) as unknown as SurveyQuestion[];
-    const allResponses = responses || [];
+    const allResponses = responses;
     
     const questionStats: Record<string, QuestionStats> = {};
     const averageRatings: Record<string, number> = {};
