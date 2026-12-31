@@ -6,22 +6,43 @@ CREATE SCHEMA IF NOT EXISTS extensions;
 CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions;
 
 CREATE SCHEMA IF NOT EXISTS auth;
+
+-- papeis que o Supabase sempre cria; o esquema minimo precisa deles para GRANT
+DO $r$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+    CREATE ROLE anon NOLOGIN;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+    CREATE ROLE authenticated NOLOGIN;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN
+    CREATE ROLE service_role NOLOGIN;
+  END IF;
+END
+$r$;
 DROP TABLE IF EXISTS auth.users;
 CREATE TABLE auth.users (id uuid PRIMARY KEY, email text);
+CREATE OR REPLACE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS $j$
+  SELECT COALESCE(NULLIF(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb)
+$j$;
+
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $a$
   SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
 $a$;
+
+-- Sem a chave estrangeira para auth.users: no ensaio o perfil da loja nao roda e
+-- o usuario do teste e so um uuid. A FK existe na producao e nao interfere na porta.
+CREATE TABLE IF NOT EXISTS public.user_roles (
+  user_id uuid NOT NULL,
+  role text NOT NULL,
+  PRIMARY KEY (user_id, role)
+);
 
 CREATE OR REPLACE FUNCTION public.has_role(p_user uuid, p_role text) RETURNS boolean
 LANGUAGE sql STABLE SET search_path TO 'pg_catalog', 'public' AS $a$
   SELECT EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = p_user AND r.role = p_role)
 $a$;
-
-CREATE TABLE IF NOT EXISTS public.user_roles (
-  user_id uuid NOT NULL REFERENCES auth.users(id),
-  role text NOT NULL,
-  PRIMARY KEY (user_id, role)
-);
 
 -- O gatilho de cadastro de perfil da loja exige o usuario em auth.users antes de
 -- gravar papel. O ensaio nasce sem usuario, entao a prova cria o dela.
@@ -873,12 +894,9 @@ $fn$;
 REVOKE ALL ON FUNCTION public.meu_extrato_de_pontos(integer) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.meu_extrato_de_pontos(integer) TO authenticated;
 
-SELECT public.aplicar_trilha_exclusao();
+-- (aplicar_trilha_exclusao vem da migration 20261301100000; a prova roda depois dela)
 
-create role anon;
-create role authenticated;
-create role service_role;
-create or replace function public.has_role(p_user uuid, p_role text) returns boolean language sql stable as $$ select true; $$;
+-- (papeis anon/authenticated/service_role e has_role de ensaio: criados no cabecalho)
 
 -- Carga: as 104 linhas de public.pesos_tarefa vem da 20261304090000 (ja na producao),
 -- copiadas literalmente. Sem elas a foto do ensaio nasce vazia e a correcao

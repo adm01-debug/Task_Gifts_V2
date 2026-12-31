@@ -6,14 +6,47 @@
 #                             scripts/db-tests/compra-da-loja.sql
 set -euo pipefail
 
-MIGRATION="${1:?informe a migration}"
-TESTE="${2:?informe o arquivo de teste}"
+# Ou os dois primeiro (migration e teste), ou so o teste: ai a suite diz qual e a
+# migration (campo migrations do sugestao.yml, uma por suite).
+if [ $# -eq 1 ]; then
+  TESTE="$1"
+  MIGRATION=""
+else
+  MIGRATION="${1:?informe a migration}"
+  TESTE="${2:?informe o arquivo de teste}"
+fi
 # Antes: migrations que precisam rodar antes desta, separadas por dois-pontos
 # (ex.: ANTES=20261304090000_peso_inicial_bonus_e_estorno.sql), so o nome do
 # arquivo desta pasta de migrations.
+# Sem ANTES na chamada, a definicao da suite vem de sugestao.yml (mesma pasta):
+# o nome do arquivo no campo testes casa com o que veio aqui. Cada caso diz o
+# esquema minimo, as migrations anteriores e a migration da suite.
 ANTES="${ANTES:-}"
+if [ -z "$ANTES" ] && [ -f "$(dirname "$0")/sugestao.yml" ]; then
+  ANTES="$(awk -v alvo="$(basename "$TESTE")" '
+    /^ *teste: / {
+      linha = $0
+      sub(/^ *teste: */, "", linha)
+      if (linha == alvo) achou = 1
+      else achou = 0
+    }
+    achou && /^ *antes:/ { dentro = 1; next }
+    achou && dentro && /^ *- / { item = $0; sub(/^ *- */, "", item); printf "%s:", item; next }
+    achou && dentro { dentro = 0 }
+  ' "$(dirname "$0")/sugestao.yml")"
+  ANTES="${ANTES%:}"
+  if [ -z "${ESQUEMA_CHAMADO:-}" ]; then
+    ESQUEMA="$(awk -v alvo="$(basename "$TESTE")" '
+      /^ *teste: / { linha = $0; sub(/^ *teste: */, "", linha); achou = (linha == alvo) }
+      achou && /^ *esquema: / { v = $0; sub(/^ *esquema: */, "", v); print v; exit }
+    ' "$(dirname "$0")/sugestao.yml")"
+  fi
+fi
 # 3o argumento opcional: esquema minimo alternativo (migrations fora da loja).
-ESQUEMA="${3:-esquema-minimo.sql}"
+ESQUEMA_CHAMADO="${3:-}"
+
+ESQUEMA_DEFAULT="esquema-minimo.sql"
+
 # A area temporaria tem de ser do usuario que roda: como root, chown postgres da certo;
 # como o dono, nao (Operation not permitted).
 PGDATA="${PGDATA:-${TMPDIR:-/var/tmp}/pgtest-$$}"
