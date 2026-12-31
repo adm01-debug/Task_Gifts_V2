@@ -19,7 +19,7 @@ import {
   useCreatePlanAction,
   useUpdatePlanAction,
   useDeletePlanAction,
-  useCompetencies,
+  useCatalogoDeCompetencias,
 } from "@/hooks/useDevelopmentPlans";
 import { ACTION_TYPES, PRIORITY_COLORS } from "@/services/developmentPlanService";
 import { format } from "date-fns";
@@ -133,7 +133,7 @@ export function PlanDetailInline({ planId }: { planId: string }) {
   });
   // O PDI ja lia `competency_id` da acao (gargalos no 1:1 e no radar), mas o formulario
   // nao oferecia escolher a competencia: toda acao nascia sem vinculo.
-  const { data: competencias = [] } = useCompetencies();
+  const { data: competencias = [] } = useCatalogoDeCompetencias();
 
   const handleAddAction = async () => {
     if (!newAction.title) return;

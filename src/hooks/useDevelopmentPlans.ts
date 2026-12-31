@@ -121,7 +121,7 @@ export function useDeletePlanAction() {
   });
 }
 
-export function useCompetencies(departmentId?: string) {
+export function useCatalogoDeCompetencias(departmentId?: string) {
   return useQuery({
     queryKey: ["competencies", departmentId],
     queryFn: () => developmentPlanService.getCompetencies(departmentId),

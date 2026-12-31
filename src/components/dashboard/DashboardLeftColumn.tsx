@@ -3,7 +3,7 @@ import { SocialFeed } from "@/components/SocialFeed";
 import { DepartmentMissionsLazy } from "@/components/DepartmentMissions";
 import { DailyQuestsLazy } from "@/components/DailyQuests";
 import { PeerRecognitionLazy } from "@/components/PeerRecognition";
-import { TeamChallengesLazy } from "@/components/TeamChallenges";
+import { ActiveDuelsCardLazy } from "@/components/ActiveDuelsCard";
 import { TeamChallengesPanel } from "./TeamChallengesPanel";
 import { GoalsWidget } from "@/components/GoalsWidget";
 import { CelebrationsBanner } from "@/components/CelebrationsBanner";
@@ -113,7 +113,7 @@ export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
           </div>
           <LazyWidget fallbackHeight="200px" variant="card">
             <SectionErrorBoundary sectionName="Duelos">
-              <TeamChallengesLazy />
+              <ActiveDuelsCardLazy />
             </SectionErrorBoundary>
           </LazyWidget>
         </div>

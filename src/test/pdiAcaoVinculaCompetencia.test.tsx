@@ -22,7 +22,7 @@ vi.mock("@/hooks/useDevelopmentPlans", () => ({
   useCreatePlanAction: () => ({ mutateAsync: createAction, isPending: false }),
   useUpdatePlanAction: () => ({ mutate: vi.fn(), isPending: false }),
   useDeletePlanAction: () => ({ mutate: vi.fn(), isPending: false }),
-  useCompetencies: () => ({
+  useCatalogoDeCompetencias: () => ({
     data: [
       { id: "c1", name: "Comunicação", is_active: true },
       { id: "c2", name: "Liderança", is_active: true },
