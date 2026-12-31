@@ -63,9 +63,9 @@ export default function AuctionsPage() {
               <EmptyState
                 compact
                 icon={Gavel}
-                title="Nenhum leil?o aberto agora"
-                description="Os leil?es abrem em datas definidas. Ganhe pontos nas miss?es para dar o primeiro lance no pr?ximo."
-                action={{ label: "Ver minhas miss?es", to: "/missoes" }}
+                title="Nenhum leilão aberto agora"
+                description="Os leilões abrem em datas definidas. Ganhe pontos nas missões para dar o primeiro lance no próximo."
+                action={{ label: "Ver minhas missões", to: "/missoes" }}
               />
             </div>
           ) : (

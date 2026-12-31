@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 
 /**
- * Baixa um modelo CSV de importa??o, para o usu?rio preencher e enviar de volta.
- * Modelo em branco ? entrada de dado, n?o exporta??o de relat?rio.
+ * Baixa um modelo CSV de importação, para o usuário preencher e enviar de volta.
+ * Modelo em branco é entrada de dado, não exportação de relatório.
  */
 
 function salvarCsv(nome: string, conteudo: string): void {
@@ -19,12 +19,12 @@ export function baixarCsv(nome: string, conteudo: string): void {
   salvarCsv(nome, conteudo);
 }
 
-/** Hook com o baixador de modelo, para n?o recriar a l?gica em cada tela. */
+/** Hook com o baixador de modelo, para não recriar a lógica em cada tela. */
 export function useBaixarModelo() {
   return useCallback((nome: string, conteudo: string) => salvarCsv(nome, conteudo), []);
 }
 
-/** Alias usado pelos di?logos de importa??o. */
+/** Alias usado pelos diálogos de importação. */
 export function baixarModelo(nome: string, conteudo: string): void {
   salvarCsv(nome, conteudo);
 }

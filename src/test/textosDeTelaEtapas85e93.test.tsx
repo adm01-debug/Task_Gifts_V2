@@ -55,6 +55,16 @@ describe("codificação", () => {
     const corrompidos = fontes(raiz).filter((arquivo) => /ðŸ|â€|Ã[©£§µ¡³ºª]/.test(readFileSync(arquivo, "utf8")));
     expect(corrompidos).toEqual([]);
   });
+
+  // Outro estrago de codificacao: o acento vira "?" ("leil?o", "a??es") e a tela
+  // mostra a palavra quebrada. Ja aconteceu em Leiloes, Roleta e no plano de PDI.
+  it("nenhum texto de src tem acento trocado por interrogação", () => {
+    const palavraQuebrada = /(?<=^|[\s>"'`(])[A-Za-zÀ-ú]+\?{1,2}[a-zà-ú]+(?:\?{1,2}[a-zà-ú]+)*(?=$|[\s,.;:!<"'`)])/;
+    const corrompidos = fontes(raiz).flatMap((arquivo) =>
+      readFileSync(arquivo, "utf8").split("\n").filter((linha) => palavraQuebrada.test(linha)).map((linha) => `${arquivo}: ${linha.trim()}`),
+    );
+    expect(corrompidos).toEqual([]);
+  });
 });
 
 describe("power-ups", () => {

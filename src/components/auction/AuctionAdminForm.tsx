@@ -78,7 +78,7 @@ export function AuctionAdminForm() {
   const blocked = hasBlockingIssues(issues);
 
   // Etapa 123: falha de envio fica na tela, aponta o campo culpado e oferece nova tentativa.
-  // Etapa 124: só aponta pend?ncia depois que a pessoa come?a a preencher ou tenta publicar.
+  // Etapa 124: só aponta pendência depois que a pessoa começa a preencher ou tenta publicar.
   const [tocado, setTocado] = useState(false);
   const [falha, setFalha] = useState<string | null>(null);
   const falhaRef = useRef<HTMLDivElement | null>(null);
