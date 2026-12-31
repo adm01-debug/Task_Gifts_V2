@@ -61,12 +61,12 @@ INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro
   ('Champions', 'CH-21', 'Decidir pedido de cancelamento', 1, 2, 1, 2, 1, false, false, true, 'pessoa', NULL, 'CH-21', 'Coord. Comercial', 4, 'nao'),
   ('Champions', 'CH-22', 'Aprovar primeira peca (lado comercial)', 2, 2, 2, 2, 2, false, false, true, 'pessoa', 240, 'CH-22', 'Closer', 5, 'sim'),
   ('Champions', 'CH-23', 'Revisar layout e enviar ao cliente', 1, 1, 2, 1, 0, false, false, true, 'pessoa', NULL, 'CH-23', 'Closer', 3, 'nao')
-ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
   ('Gifts', 'GI-02', 'Aprovar desconto acima da alada', 0, 1, 2, 1, 0, false, false, true, 'pessoa', 120, 'GI-02', 'Coord. Comercial', 3, 'nao'),
   ('Gifts', 'GI-06', 'Conferir o PDF da proposta', 0, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'GI-06', 'Closer', 3, 'nao')
-ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
   ('Design', 'DS-01', 'Criar layout/mockup do produto', 1, 1, 2, 1, 0, false, false, true, 'pessoa', 480, 'DS-01', 'Designer', 3, 'sim'),
@@ -76,7 +76,7 @@ INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro
   ('Design', 'DS-07b', 'Aprovar primeira peca (lado tecnico)', 2, 2, 2, 2, 2, false, false, true, 'pessoa', 240, 'DS-07b', 'Coord. de Criacao', 5, 'sim'),
   ('Design', 'DS-09', 'Executar a arte-final', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'DS-09', 'Arte-finalista', 1, 'nao'),
   ('Design', 'DS-10', 'Aprovar a ficha da O.S. (fabricado)', 2, 2, 0, 2, 1, false, false, true, 'pessoa', NULL, 'DS-10', 'Coord. de Compras', 4, 'nao')
-ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
   ('Supply', 'SU-01', 'Cotar e comprar o item', 2, 2, 0, 2, 1, false, false, true, 'pessoa', 480, 'SU-01', 'Analista de Compras', 4, 'sim'),
@@ -88,7 +88,7 @@ INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro
   ('Supply', 'SU-11', 'Liberar a compra do fabricado', 2, 2, 0, 2, 1, false, false, true, 'pessoa', 480, 'SU-11', 'Analista de Compras', 4, 'sim'),
   ('Supply', 'SU-12', 'Repor pecas (perda na gravacao)', 2, 2, 1, 2, 1, false, false, true, 'pessoa', NULL, 'SU-12', 'Compras', 5, 'sim'),
   ('Supply', 'SU-13', 'Tratar ocorrencia aberta na triagem', 2, 2, 1, 1, 1, false, false, true, 'pessoa', NULL, 'SU-13', 'Compras e Estoque', 4, 'nao')
-ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
   ('Fast', 'FG-01', 'Aceitar ou devolver a O.S.', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'FG-01', 'Coord. de Gravacao', 3, 'nao'),
@@ -98,7 +98,7 @@ INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro
   ('Fast', 'FG-07', 'Concluir a gravacao ate o fim previsto', 2, 2, 1, 1, 2, false, false, true, 'time', NULL, 'FG-07', 'Lider / tecnico', 5, 'sim'),
   ('Fast', 'FG-08', 'Manusear, embalar e montar kit', 2, 1, 1, 1, 1, false, false, true, 'time', 480, 'FG-08', 'Manuseio', 4, 'sim'),
   ('Fast', 'FG-09', 'Checklist de embalagem', 0, 0, 0, 0, 0, false, false, true, 'time', NULL, 'FG-09', 'Embalador', 1, 'nao')
-ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
   ('Estoki', 'ES-01', 'Receber e conferir os volumes da compra', 1, 2, 0, 2, 1, false, false, true, 'pessoa', 240, 'ES-01', 'Expedicao - Entrada', 4, 'sim'),
@@ -110,7 +110,7 @@ INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro
   ('Estoki', 'ES-11', 'Recontar quando a contagem nao bate', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ES-11', 'Expedicao - Saida', 1, 'nao'),
   ('Estoki', 'ES-13', 'Despachar o pedido', 2, 1, 2, 1, 2, false, false, true, 'pessoa', NULL, 'ES-13', 'Expedicao - Saida', 5, 'sim'),
   ('Estoki', 'ES-15', 'Bipe na coleta', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ES-15', 'Expedicao - Saida', 1, 'nao')
-ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
   ('Logistica', 'LO-01', 'Definir a data-limite de despacho', 2, 0, 1, 2, 0, false, false, true, 'pessoa', 480, 'LO-01', 'Logistica', 3, 'nao'),
@@ -122,7 +122,7 @@ INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro
   ('Logistica', 'LO-10', 'Tratar fatura de frete diferente da cotacao', 0, 1, 0, 1, 0, false, false, true, 'pessoa', NULL, 'LO-10', 'Logistica', 2, 'nao'),
   ('Logistica', 'LO-11', 'Contratar e acompanhar o transporte', 2, 1, 2, 1, 1, false, false, true, 'pessoa', NULL, 'LO-11', 'Logistica', 4, 'sim'),
   ('Logistica', 'LA-03', 'Tratar corrida parada ou fora de rota', 2, 1, 1, 0, 1, false, false, true, 'pessoa', NULL, 'LA-03', 'Logistica', 3, 'sim')
-ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
   ('Finance', 'FI-02', 'Pagar fornecedor (parcela da compra)', 2, 2, 0, 2, 2, false, false, true, 'pessoa', 120, 'FI-02', 'Contas a Pagar', 5, 'sim'),
@@ -142,13 +142,13 @@ INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro
   ('Finance', 'FI-18', 'Clique de emissao', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'FI-18', 'Faturamento', 1, 'nao'),
   ('Finance', 'FI-19', 'Agir no alerta das 20 h (nota ainda cancelavel)', 0, 2, 1, 0, 2, false, false, true, 'pessoa', NULL, 'FI-19', 'Faturamento', 3, 'nao'),
   ('Finance', 'FI-20', 'Enviar nota de venda e boleto ao cliente', 0, 1, 1, 0, 0, false, false, true, 'pessoa', 480, 'FI-20', 'Faturamento e Contas a Receber', 2, 'nao')
-ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
   ('Singu', 'SI-04', 'Decidir a homologacao do fornecedor', 1, 2, 0, 1, 1, false, false, true, 'pessoa', NULL, 'SI-04', 'Coord. de Compras ou Direcao', 3, 'sim'),
   ('Singu', 'SI-05', 'Video na troca de chave PIX', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'SI-05', 'A confirmar', 1, 'nao'),
   ('Singu', 'SI-07', 'Proteger cliente da carteira', 0, 2, 1, 0, 1, false, false, true, 'pessoa', NULL, 'SI-07', 'Closer', 3, 'nao')
-ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
   ('Administrativo', 'DP-01', 'Aprovar solicitacao de vaga', 0, 1, 0, 1, 0, false, false, true, 'pessoa', NULL, 'DP-01', 'Chefe da area - Direcao', 2, 'nao'),
@@ -168,13 +168,13 @@ INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro
   ('Administrativo', 'TI-02', 'Renovar licenca/assinatura vencendo', 0, 1, 0, 2, 0, false, false, true, 'pessoa', NULL, 'TI-02', 'A confirmar', 2, 'nao'),
   ('Administrativo', 'LC-01', 'Limpeza do dia', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'LC-01', 'Limpeza e Conservacao', 1, 'nao'),
   ('Administrativo', 'LC-02', 'Compra interna (da solicitacao a retirada)', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'LC-02', 'A confirmar', 1, 'sim')
-ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
   ('Zapp', 'ZA-03', 'Promessa da conversa vira tarefa', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ZA-03', 'Quem recebe', 1, 'nao'),
   ('Zapp', 'ZA-04', 'Pode fechar no WhatsApp', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ZA-04', 'Vendedor', 1, 'nao'),
   ('Zapp', 'ZA-05', 'Conversa parada encerrada', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ZA-05', 'Atendente', 1, 'nao')
-ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 DO $teste$
 DECLARE
@@ -337,7 +337,192 @@ $teste$;
 
 COMMIT;
 
--- Terceira parte: as provas da mudanca nova e do desfazer.
+-- Terceira parte: aplica o bloco da correcao (2) e depois as provas (1) e (3).
+BEGIN;
+
+DO $correcao$ devolve ao dossie as 88 linhas com o dano errado; cada uma so grava
+--    se o valor encontrado for o de hoje, entao rodar duas vezes nao regrave nem minta.
+--    causa_externa nao muda: conferido, as 104 linhas ja estao iguais ao dossie.
+-- 2) a lista da tela passa a mostrar codigo, cargo, dano tipico e causa externa.
+-- 3) o bonus da entrega com teto de +100% e o cobriu colega (+25%).
+-- 4) o estorno do ganho quando a tarefa reabre: lancamento novo ligado ao original,
+--    nada e apagado.
+--
+-- Desfazer: supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql
+--
+ALTER TABLE public.pesos_tarefa DROP CONSTRAINT IF EXISTS pesos_tarefa_dano_tipico_check;
+ALTER TABLE public.pesos_tarefa
+  ADD CONSTRAINT pesos_tarefa_dano_tipico_check CHECK (dano_tipico BETWEEN 0 AND 5);
+-- calculo. Sem esta conferencia a tela mostraria um peso e o motor do atraso usaria outro.
+
+ALTER TABLE public.pesos_tarefa ENABLE TRIGGER pesos_tarefa_guarda;
+
+-- A lista da tela passa a mostrar codigo, cargo, dano tipico e causa externa.
+-- A versao anterior devolvia peso e valor como smallint; mudar o tipo de retorno
+-- exige apagar a funcao antes de recriar (create or replace nao aceita).
+DROP FUNCTION IF EXISTS public.listar_pesos_tarefa(text);
+
+CREATE OR REPLACE FUNCTION public.listar_pesos_tarefa(p_sistema text DEFAULT NULL)
+RETURNS TABLE (
+  id uuid,
+  sistema text,
+  tipo text,
+  rotulo text,
+  nota_data smallint,
+  nota_dinheiro smallint,
+  nota_cliente smallint,
+  nota_cascata smallint,
+  nota_irreversivel smallint,
+  conta_na_mae boolean,
+  ajuste_resposta_rapida boolean,
+  pontua_por text,
+  prazo_minutos integer,
+  peso integer,
+  valor_pontos integer,
+  vigente_de timestamptz,
+  codigo text,
+  cargo text,
+  dano_tipico smallint,
+  causa_externa text
+)
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $fn$
+  SELECT p.id, p.sistema, p.tipo, p.rotulo, p.nota_data, p.nota_dinheiro, p.nota_cliente,
+         p.nota_cascata, p.nota_irreversivel, p.conta_na_mae, p.ajuste_resposta_rapida,
+         p.pontua_por, p.prazo_minutos, public.peso_do_caso(p),
+         public.peso_do_caso(p) * 10, p.vigente_de,
+         p.codigo, p.cargo, p.dano_tipico, p.causa_externa
+  FROM public.pesos_tarefa p
+  WHERE p_sistema IS NULL OR p.sistema = p_sistema
+  ORDER BY p.sistema, public.peso_do_caso(p) DESC NULLS LAST, p.tipo;
+$fn$;
+
+REVOKE ALL ON FUNCTION public.listar_pesos_tarefa(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.listar_pesos_tarefa(text) TO authenticated;
+
+-- Correcao dos pesos de dano tipico.
+-- A carga da 20261304090000 ja esta aplicada na producao e, pela regra do projeto,
+-- arquivo aplicado nao se muda: a correcao entra aqui, aparte. Cada linha leva
+-- (sistema, codigo, dano correto, dano que esta no banco hoje) e so grava quando o
+-- valor encontrado e o de hoje, para que rodar duas vezes nao regrave nem minta.
+DO $correcao$
+DECLARE
+  r record;
+  n integer := 0;
+  total integer := 0;
+BEGIN
+  FOR r IN SELECT * FROM (VALUES
+    ('Administrativo', 'DP-01', 1, 2),
+    ('Administrativo', 'DP-02', 1, 2),
+    ('Administrativo', 'DP-03', 1, 2),
+    ('Administrativo', 'DP-04', 3, 4),
+    ('Administrativo', 'DP-05', 0, 1),
+    ('Administrativo', 'DP-06', 1, 2),
+    ('Administrativo', 'DP-09', 0, 1),
+    ('Administrativo', 'DP-13', 0, 1),
+    ('Administrativo', 'DP-14', 0, 1),
+    ('Administrativo', 'LC-01', 0, 1),
+    ('Administrativo', 'LC-02', 0, 1),
+    ('Administrativo', 'TI-02', 1, 2),
+    ('Champions', 'CH-01', 2, 3),
+    ('Champions', 'CH-02', 4, 3),
+    ('Champions', 'CH-03', 0, 1),
+    ('Champions', 'CH-07', 4, 3),
+    ('Champions', 'CH-14', 4, 3),
+    ('Champions', 'CH-20', 1, 3),
+    ('Champions', 'CH-21', 2, 4),
+    ('Champions', 'CH-22', 3, 5),
+    ('Champions', 'CH-23', 2, 3),
+    ('Design', 'DS-01', 2, 3),
+    ('Design', 'DS-02', 1, 3),
+    ('Design', 'DS-04', 2, 3),
+    ('Design', 'DS-07', 3, 5),
+    ('Design', 'DS-07b', 3, 5),
+    ('Design', 'DS-09', 0, 1),
+    ('Design', 'DS-10', 2, 4),
+    ('Estoki', 'ES-01', 2, 4),
+    ('Estoki', 'ES-02', 0, 1),
+    ('Estoki', 'ES-04', 3, 5),
+    ('Estoki', 'ES-06', 0, 1),
+    ('Estoki', 'ES-09', 3, 5),
+    ('Estoki', 'ES-10', 3, 4),
+    ('Estoki', 'ES-11', 0, 1),
+    ('Estoki', 'ES-13', 4, 5),
+    ('Estoki', 'ES-15', 0, 1),
+    ('Fast', 'FG-01', 1, 3),
+    ('Fast', 'FG-03', 2, 3),
+    ('Fast', 'FG-04', 4, 5),
+    ('Fast', 'FG-05', 2, 1),
+    ('Fast', 'FG-07', 3, 5),
+    ('Fast', 'FG-08', 2, 4),
+    ('Fast', 'FG-09', 0, 1),
+    ('Finance', 'FI-02', 3, 5),
+    ('Finance', 'FI-03', 3, 4),
+    ('Finance', 'FI-04', 3, 5),
+    ('Finance', 'FI-05', 0, 1),
+    ('Finance', 'FI-07', 3, 4),
+    ('Finance', 'FI-10', 2, 3),
+    ('Finance', 'FI-11', 3, 4),
+    ('Finance', 'FI-12', 2, 4),
+    ('Finance', 'FI-13', 1, 2),
+    ('Finance', 'FI-14', 1, 3),
+    ('Finance', 'FI-16', 4, 5),
+    ('Finance', 'FI-18', 0, 1),
+    ('Finance', 'FI-19', 2, 3),
+    ('Finance', 'FI-20', 1, 2),
+    ('Finance', 'FI-22', 3, 4),
+    ('Finance', 'FI-23', 1, 2),
+    ('Gifts', 'GI-02', 2, 3),
+    ('Gifts', 'GI-06', 2, 3),
+    ('Logistica', 'LA-03', 4, 3),
+    ('Logistica', 'LO-02', 2, 3),
+    ('Logistica', 'LO-03', 3, 4),
+    ('Logistica', 'LO-05', 3, 4),
+    ('Logistica', 'LO-07', 0, 1),
+    ('Logistica', 'LO-10', 1, 2),
+    ('Singu', 'SI-04', 2, 3),
+    ('Singu', 'SI-05', 0, 1),
+    ('Singu', 'SI-07', 2, 3),
+    ('Supply', 'SU-01', 3, 4),
+    ('Supply', 'SU-03', 3, 4),
+    ('Supply', 'SU-06', 3, 4),
+    ('Supply', 'SU-09', 3, 4),
+    ('Supply', 'SU-10', 3, 4),
+    ('Supply', 'SU-11', 3, 4),
+    ('Supply', 'SU-12', 4, 5),
+    ('Supply', 'SU-13', 3, 4),
+    ('Transversal', 'X-01', 2, 3),
+    ('Transversal', 'X-02', 2, 3),
+    ('Transversal', 'X-04', 0, 1),
+    ('Transversal', 'X-05', 0, 1),
+    ('Transversal', 'X-06', 0, 1),
+    ('Transversal', 'X-07', 0, 1),
+    ('Transversal', 'X-08', 0, 1),
+    ('Zapp', 'ZA-04', 0, 1),
+    ('Zapp', 'ZA-05', 0, 1)
+  ) AS t(sistema, codigo, dano, dano_atual)
+  LOOP
+    total := total + 1;
+    UPDATE public.pesos_tarefa p
+       SET dano_tipico = r.dano
+     WHERE p.sistema = r.sistema
+       AND p.codigo = r.codigo
+       AND p.dano_tipico = r.dano_atual
+       AND NOT EXISTS (SELECT 1 FROM public.pesos_tarefa n WHERE n.sistema = p.sistema AND n.codigo = p.codigo AND n.vigente_de > p.vigente_de);
+    GET DIAGNOSTICS n = ROW_COUNT;
+    IF n = 0 THEN
+      RAISE EXCEPTION 'peso % nao esta com dano % como esperado', r.sistema, r.codigo, r.dano_atual;
+    END IF;
+  END LOOP;
+  RAISE NOTICE 'pesos corrigidos: % linha(s) conferida(s)', total;
+END
+$correcao$;
+
+COMMIT;
+
 BEGIN;
 
 DO $teste_mudanca$
@@ -364,7 +549,7 @@ BEGIN
   END IF;
   IF (SELECT dano_tipico FROM public.pesos_tarefa
        WHERE sistema = 'Administrativo' AND codigo = 'DP-01') <> 1 THEN
-    RAISE EXCEPTION 'DP-01 continuou com o peso de dano errado';
+    RAISE EXCEPTION 'DP-01 continuou com o peso de dano errado: valor % (esperava 1)', (SELECT dano_tipico FROM public.pesos_tarefa WHERE sistema = 'Administrativo' AND codigo = 'DP-01');
   END IF;
   IF (SELECT dano_tipico FROM public.pesos_tarefa
        WHERE sistema = 'Fast' AND codigo = 'FG-08') <> 2 THEN
