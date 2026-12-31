@@ -64,3 +64,21 @@
   teste: relatorio-executivo.sql
   migrations:
     - 20261230132000_e513_relatorio_sem_formula.sql
+
+# Lembrete da pesquisa rapida (pulse_surveys).
+- esquema: esquema-lembrete-pesquisa.sql
+  teste: lembrete-pesquisa-rapida.sql
+  migrations:
+    - 20261304092000_lembrete_da_pesquisa_rapida.sql
+
+# Anonimato em opinioes, pesquisa continua e eNPS.
+- esquema: esquema-anonimato.sql
+  teste: anonimato-demais-pesquisas.sql
+  migrations:
+    - 20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql
+
+# Aviso da pesquisa de clima abre a pesquisa.
+- esquema: esquema-aviso-de-clima.sql
+  teste: aviso-de-clima.sql
+  migrations:
+    - 20261304094000_aviso_de_clima_abre_a_pesquisa.sql
