@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 801,
+ "total": 802,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 786
+  "unit": 787
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 770
+   "arquivos": 771
   },
   {
    "padrao": "outro",
@@ -2537,6 +2537,15 @@
     "src/pages/AdminTelemetria.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/test/faixaEventoSemEnfeite.test.tsx",
+   "tipo": "unit",
+   "linhas": 59,
+   "testa": [
+    "src/components/SeasonalEventBanner.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/feedAcoes93.test.ts",
@@ -7332,6 +7341,7 @@
   "src/components/ProfileKudosSection.tsx": 1,
   "src/components/Providers.tsx": 1,
   "src/components/PushNotificationGlobalToggle.tsx": 1,
+  "src/components/SeasonalEventBanner.tsx": 1,
   "src/components/StatsGrid.tsx": 1,
   "src/components/SurveyNotificationPreferences.tsx": 1,
   "src/components/TeamCertificationsPanel.tsx": 1,

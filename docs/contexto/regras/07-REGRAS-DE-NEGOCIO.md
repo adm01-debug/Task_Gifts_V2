@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4fd28ac578` · branch `main` · 2026-12-31 16:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `baa6b7fe7a` · branch `main` · 2026-12-31 17:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4263,7 +4263,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 
-## K. Testes como especificação (6958 testes em 782 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6962 testes em 783 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4567,7 +4567,7 @@ _nenhum item encontrado_
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
-| … +482 linhas — lista completa em `context.json` | | |
+| … +483 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

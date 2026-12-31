@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4fd28ac578966e317188f91763e84eec71d3964f",
+  "commit": "baa6b7fe7a8a2c2aea35702063391c7bdb0f879b",
   "branch": "main",
-  "data_commit": "2026-12-31T13:24:11-03:00",
+  "data_commit": "2026-12-31T16:58:27Z",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "baa6b7f",
+    "data": "2026-12-31",
+    "assunto": "fix(e043): tira da home os dois enfeites que fingiam informacao (#1299)"
+   },
    {
     "sha": "4fd28ac",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "8a98d63",
     "data": "2026-12-30",
     "assunto": "chore(garimpo): fecha G033 e G025 com prova arquivo a arquivo (#1267)"
-   },
-   {
-    "sha": "a95037a",
-    "data": "2026-12-30",
-    "assunto": "feat(e456): carga inicial de pesos, bonus com teto e estorno (#1254)"
    }
   ],
-  "arquivos_mudados_7d": 927,
+  "arquivos_mudados_7d": 928,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -254,16 +254,16 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/components/WeeklyChallengeCard.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/components/dashboard/DashboardHeader.tsx",
     "mudancas": 12
    },
    {
     "arquivo": "src/components/profile/ProfileAchievements.tsx",
     "mudancas": 12
-   },
-   {
-    "arquivo": "src/components/WeeklyChallengeCard.tsx",
-    "mudancas": 11
    },
    {
     "arquivo": "src/pages/AdminTelemetria.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2719,
-  "arquivos_codigo": 2027,
-  "linhas_codigo": 341730,
+  "arquivos_total": 2720,
+  "arquivos_codigo": 2028,
+  "linhas_codigo": 341775,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 261,
   "migrations": 424,
   "cron_jobs": 48,
-  "testes": 801,
+  "testes": 802,
   "workflows": 8,
   "scripts": 81,
   "docs_md": 129
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 514,
-   "linhas": 91169
+   "linhas": 91155
   },
   "src/constants": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 767,
-   "linhas": 86657
+   "arquivos": 768,
+   "linhas": 86716
   },
   "src/types": {
    "arquivos": 2,

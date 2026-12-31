@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4fd28ac578966e317188f91763e84eec71d3964f",
+  "sha": "baa6b7fe7a8a2c2aea35702063391c7bdb0f879b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 16:45 UTC",
-  "files_total": 2736,
-  "code_files": 2537,
-  "code_lines": 416837
+  "generated_at": "2026-12-31 17:03 UTC",
+  "files_total": 2737,
+  "code_files": 2538,
+  "code_lines": 416882
  },
  "version": "1.3.2",
- "facts_hash": "7763f6569bee401b",
+ "facts_hash": "31c8749cede888f0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -207,7 +207,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1045,
-   ".tsx": 952,
+   ".tsx": 953,
    ".sql": 503,
    ".mjs": 28,
    ".py": 6,
@@ -64522,7 +64522,7 @@
   {
    "module": "src/components",
    "files": 514,
-   "lines": 91169,
+   "lines": 91155,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -65714,8 +65714,8 @@
   },
   {
    "module": "src/test",
-   "files": 767,
-   "lines": 86657,
+   "files": 768,
+   "lines": 86716,
    "tables": [
     "enps_responses",
     "kudos",
@@ -114129,6 +114129,22 @@
    {
     "file": "src/test/external-db-bridge.test.ts",
     "name": "custom sem data cai no padrao de 24h"
+   },
+   {
+    "file": "src/test/faixaEventoSemEnfeite.test.tsx",
+    "name": "faixa de evento sazonal"
+   },
+   {
+    "file": "src/test/faixaEventoSemEnfeite.test.tsx",
+    "name": "mostra o multiplicador quando ele existe"
+   },
+   {
+    "file": "src/test/faixaEventoSemEnfeite.test.tsx",
+    "name": "nao mostra selo de XP quando o multiplicador e 1"
+   },
+   {
+    "file": "src/test/faixaEventoSemEnfeite.test.tsx",
+    "name": "nao promete drops que nao existem"
    },
    {
     "file": "src/test/feedAcoes93.test.ts",
@@ -173883,7 +173899,7 @@
   },
   "src/components/SeasonalEventBanner.tsx": {
    "path": "src/components/SeasonalEventBanner.tsx",
-   "lines": 107,
+   "lines": 105,
    "exports": [
     "function SeasonalEventBanner"
    ],
@@ -174111,7 +174127,7 @@
   },
   "src/components/WeeklyChallengeCard.tsx": {
    "path": "src/components/WeeklyChallengeCard.tsx",
-   "lines": 335,
+   "lines": 323,
    "exports": [
     "function WeeklyChallengeCard"
    ]
@@ -208112,6 +208128,17 @@
     "custom sem data cai no padrao de 24h"
    ]
   },
+  "src/test/faixaEventoSemEnfeite.test.tsx": {
+   "path": "src/test/faixaEventoSemEnfeite.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "faixa de evento sazonal",
+    "mostra o multiplicador quando ele existe",
+    "nao mostra selo de XP quando o multiplicador e 1",
+    "nao promete drops que nao existem"
+   ]
+  },
   "src/test/feedAcoes93.test.ts": {
    "path": "src/test/feedAcoes93.test.ts",
    "lines": 46,
@@ -225431,10 +225458,21 @@
   }
  },
  "git": {
-  "sha": "4fd28ac578966e317188f91763e84eec71d3964f",
+  "sha": "baa6b7fe7a8a2c2aea35702063391c7bdb0f879b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "baa6b7f",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(e043): tira da home os dois enfeites que fingiam informacao (#1299)",
+    "files": [
+     "src/components/SeasonalEventBanner.tsx",
+     "src/components/WeeklyChallengeCard.tsx",
+     "src/test/faixaEventoSemEnfeite.test.tsx"
+    ]
+   },
    {
     "sha": "4fd28ac",
     "date": "2026-12-31",
@@ -225837,33 +225875,6 @@
      "supabase/migrations/20261230124500_e513_horas_de_treino_reais.sql",
      "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql"
     ]
-   },
-   {
-    "sha": "38f503e",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(e338): tela para administrar a chave da porta de números do Promo 360 (#1257)",
-    "files": [
-     "src/App.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/lib/routeChunks.ts",
-     "src/lib/routes.ts",
-     "src/pages/AdminPanel.tsx",
-     "src/pages/ChavesIndicadores360.tsx",
-     "src/services/chavesIndicadores360Service.ts",
-     "src/test/chavesIndicadores360.test.ts",
-     "src/test/portaIndicadores360.test.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/contracts/_fixtures/index.ts",
-     "supabase/functions/_shared/contracts/_fixtures/responses.ts",
-     "supabase/functions/_shared/contracts/index.ts",
-     "supabase/functions/_shared/contracts/indicadores-360.ts",
-     "supabase/functions/_shared/rateLimitCobertura_test.ts",
-     "supabase/functions/indicadores-360/index.ts",
-     "supabase/functions/indicadores-360/index_test.ts",
-     "supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql",
-     "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -225886,10 +225897,6 @@
    [
     "scripts/db-tests/esquema-e456-pesos.sql",
     3
-   ],
-   [
-    "src/App.tsx",
-    2
    ],
    [
     "src/components/navigation/PageShell.tsx",
@@ -225920,14 +225927,6 @@
     2
    ],
    [
-    "src/pages/AdminPanel.tsx",
-    2
-   ],
-   [
-    "src/pages/ChavesIndicadores360.tsx",
-    2
-   ],
-   [
     "scripts/db-tests/esquema-porta-360.sql",
     2
    ],
@@ -225944,8 +225943,20 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
+    "src/components/SeasonalEventBanner.tsx",
+    1
+   ],
+   [
+    "src/components/WeeklyChallengeCard.tsx",
+    1
+   ],
+   [
+    "src/test/faixaEventoSemEnfeite.test.tsx",
+    1
+   ],
+   [
+    "src/App.tsx",
+    1
    ]
   ]
  }
