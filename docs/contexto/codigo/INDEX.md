@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9110ebc37de36bdf6243924b347a10524aefdbfa` (2026-12-31T13:10:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d82e414929eec32e7817b7bb379fa3958d85bab0` (2026-12-31T13:13:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2716 |
 | arquivos_codigo | 2024 |
-| linhas_codigo | 341616 |
+| linhas_codigo | 341654 |
 | rotas | 98 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -318,8 +318,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17731 nós · 44763 arestas · 1300 comunidades · grafo do commit `9110ebc3`
-- comunidades maiores: lucide-react (481), empty-state.tsx (378), vitest (371), react (328), @tanstack/react-query (246), cn (210), skeleton.tsx (166), formatNumber (139), react-router-dom (134), getErrorMessage (124), NotificationCenter.tsx (111), client.ts (111)
+- 17731 nós · 44765 arestas · 1298 comunidades · grafo do commit `d82e4149`
+- comunidades maiores: lucide-react (481), empty-state.tsx (378), vitest (368), react (328), cn (210), @testing-library/react (188), skeleton.tsx (166), formatNumber (139), @tanstack/react-query (131), getErrorMessage (124), react-router-dom (115), NotificationCenter.tsx (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -418,6 +418,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `d82e414` fix(notificacoes): aviso de pesquisa abre a tela e o interruptor de clima funciona (#1290)
 - 2026-12-31 `9110ebc` fix(design): textos com acento quebrado e ajustes desfeitos por engano (#1289)
 - 2026-12-31 `dfc8469` fix(gestor): volta o botao de enviar alertas de competencia (#1288)
 - 2026-12-31 `7cbc65d` test(banco): dois ensaios quebrados voltam a passar e gatilho nao e truncate (#1287)
@@ -432,7 +433,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `a83fc84` fix(banco): desfazer dos pesos da E456 devolve os valores sem apagar colunas (#1276)
 - 2026-12-31 `ed7f414` fix(banco): correcao dos pesos da E456 volta a gravar os 88 valores certos (#1275)
 - 2026-12-31 `dd7f542` docs(branches): registra a auditoria de branches de 31/12 (#1274)
-- 2026-12-31 `b68a80a` feat(garimpo): carga de pesos, bônus com teto e estorno da E456 (G030) (#1272)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

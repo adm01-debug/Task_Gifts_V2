@@ -4049,11 +4049,11 @@
   {
    "arquivo": "src/test/notificationUrl.test.ts",
    "tipo": "unit",
-   "linhas": 131,
+   "linhas": 141,
    "testa": [
     "src/lib/notificationUrl.ts"
    ],
-   "casos": 14
+   "casos": 15
   },
   {
    "arquivo": "src/test/npsHistory.simulation.test.ts",
@@ -5933,11 +5933,11 @@
   {
    "arquivo": "src/test/surveyNotificationPreferences.test.tsx",
    "tipo": "unit",
-   "linhas": 86,
+   "linhas": 105,
    "testa": [
     "src/components/SurveyNotificationPreferences.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/test/sus187.test.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9110ebc37de36bdf6243924b347a10524aefdbfa",
+  "commit": "d82e414929eec32e7817b7bb379fa3958d85bab0",
   "branch": "main",
-  "data_commit": "2026-12-31T13:10:19-03:00",
+  "data_commit": "2026-12-31T13:13:59-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d82e414",
+    "data": "2026-12-31",
+    "assunto": "fix(notificacoes): aviso de pesquisa abre a tela e o interruptor de clima funciona (#1290)"
+   },
    {
     "sha": "9110ebc",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "98407db",
     "data": "2026-12-30",
     "assunto": "fix(e513): relatorio executivo sem formula inventada (#1259)"
-   },
-   {
-    "sha": "0ee4d06",
-    "data": "2026-12-30",
-    "assunto": "fix(e513): horas de treino vem da duracao real do modulo, nao de constante (#1258)"
    }
   ],
-  "arquivos_mudados_7d": 919,
+  "arquivos_mudados_7d": 922,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2716,
   "arquivos_codigo": 2024,
-  "linhas_codigo": 341616,
+  "linhas_codigo": 341654,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 513,
-   "linhas": 91145
+   "linhas": 91147
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 150,
-   "linhas": 24644
+   "linhas": 24651
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 766,
-   "linhas": 86578
+   "linhas": 86607
   },
   "src/types": {
    "arquivos": 2,

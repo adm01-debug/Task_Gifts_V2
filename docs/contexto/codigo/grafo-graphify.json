@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "9110ebc37de36bdf6243924b347a10524aefdbfa",
+ "commit_do_grafo": "d82e414929eec32e7817b7bb379fa3958d85bab0",
  "grafo_atual": true,
  "nos": 17731,
- "arestas": 44763,
- "comunidades_total": 1300,
+ "arestas": 44765,
+ "comunidades_total": 1298,
  "relacoes": {
   "calls": 4991,
   "cites": 12,
@@ -17,7 +17,7 @@
   "dynamic_import": 214,
   "extends": 1,
   "imports": 11741,
-  "imports_from": 10830,
+  "imports_from": 10832,
   "indexes": 572,
   "indirect_call": 248,
   "inherits": 36,
@@ -29,7 +29,7 @@
   "triggers": 169
  },
  "origem": {
-  "EXTRACTED": 43967,
+  "EXTRACTED": 43969,
   "INFERRED": 796
  },
  "comunidades": [
@@ -70,18 +70,18 @@
   {
    "id": 2,
    "nome": "vitest",
-   "nos": 371,
-   "callables": 107,
-   "arquivos": 142,
+   "nos": 368,
+   "callables": 105,
+   "arquivos": 140,
    "exemplos_arquivos": [
     "package.json",
-    "playwright.config.ts",
     "src/test/a11yHumorETabs.test.ts",
     "src/test/abasDePermissoes.test.ts",
     "src/test/acentosAdmin144.test.ts",
     "src/test/acentosAvisos146.test.ts",
     "src/test/acentosMenu134.test.ts",
-    "src/test/adminLazyPorAba129.test.ts"
+    "src/test/adminLazyPorAba129.test.ts",
+    "src/test/alertasGestor108.test.ts"
    ]
   },
   {
@@ -103,23 +103,6 @@
   },
   {
    "id": 4,
-   "nome": "@tanstack/react-query",
-   "nos": 246,
-   "callables": 67,
-   "arquivos": 74,
-   "exemplos_arquivos": [
-    "package.json",
-    "src/components/DailyQuests.tsx",
-    "src/components/PeerRecognition.tsx",
-    "src/components/auth/__tests__/AuthFormContent.test.tsx",
-    "src/hooks/__tests__/useAuth.test.tsx",
-    "src/hooks/__tests__/useShop.test.tsx",
-    "src/hooks/useTempoEsgotado.ts",
-    "src/lib/conexaoOnline.ts"
-   ]
-  },
-  {
-   "id": 5,
    "nome": "cn",
    "nos": 210,
    "callables": 121,
@@ -133,6 +116,23 @@
     "src/components/ENPSSurveyWidget.tsx",
     "src/components/KudosRanking.tsx",
     "src/components/LeagueCard.tsx"
+   ]
+  },
+  {
+   "id": 5,
+   "nome": "@testing-library/react",
+   "nos": 188,
+   "callables": 63,
+   "arquivos": 60,
+   "exemplos_arquivos": [
+    "package.json",
+    "src/components/DailyQuests.tsx",
+    "src/components/admin/users/UserRow.tsx",
+    "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx",
+    "src/hooks/useTempoEsgotado.ts",
+    "src/lib/voltarPara.ts",
+    "src/test/actionPlanTimeline.test.tsx",
+    "src/test/atalhoCtrlKUnico.test.tsx"
    ]
   },
   {
@@ -171,19 +171,19 @@
   },
   {
    "id": 8,
-   "nome": "react-router-dom",
-   "nos": 134,
-   "callables": 71,
-   "arquivos": 39,
+   "nome": "@tanstack/react-query",
+   "nos": 131,
+   "callables": 44,
+   "arquivos": 37,
    "exemplos_arquivos": [
-    "framer-motion",
     "package.json",
-    "src/components/navigation/PageTransition.tsx",
-    "src/contexts/BreadcrumbLabelContext.tsx",
-    "src/hooks/useNavigationGuard.ts",
-    "src/hooks/useRouteTitle.ts",
-    "src/lib/anuncioDeRota.ts",
-    "src/lib/voltarPara.ts"
+    "src/components/PeerRecognition.tsx",
+    "src/hooks/useSocialFeed.ts",
+    "src/lib/conexaoOnline.ts",
+    "src/pages/AdminTelemetria.tsx",
+    "src/services/socialFeedService.ts",
+    "src/test/acaoDestrutivaConfirma.test.tsx",
+    "src/test/aiCourseBuilderHistorico.test.tsx"
    ]
   },
   {
@@ -205,6 +205,23 @@
   },
   {
    "id": 10,
+   "nome": "react-router-dom",
+   "nos": 115,
+   "callables": 60,
+   "arquivos": 33,
+   "exemplos_arquivos": [
+    "framer-motion",
+    "package.json",
+    "src/components/navigation/PageTransition.tsx",
+    "src/contexts/BreadcrumbLabelContext.tsx",
+    "src/hooks/useNavigationGuard.ts",
+    "src/hooks/useRouteTitle.ts",
+    "src/lib/anuncioDeRota.ts",
+    "src/pages/Profile.tsx"
+   ]
+  },
+  {
+   "id": 11,
    "nome": "NotificationCenter.tsx",
    "nos": 111,
    "callables": 57,
@@ -221,7 +238,7 @@
    ]
   },
   {
-   "id": 11,
+   "id": 12,
    "nome": "client.ts",
    "nos": 111,
    "callables": 55,
@@ -235,23 +252,6 @@
     "src/services/auditService.ts",
     "src/services/climateSurveyService.ts",
     "src/services/departmentsService.ts"
-   ]
-  },
-  {
-   "id": 12,
-   "nome": "@testing-library/user-event",
-   "nos": 107,
-   "callables": 42,
-   "arquivos": 28,
-   "exemplos_arquivos": [
-    "package.json",
-    "src/components/admin/users/UserRow.tsx",
-    "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx",
-    "src/test/actionPlanTimeline.test.tsx",
-    "src/test/atalhoCtrlKUnico.test.tsx",
-    "src/test/atribuicaoCargoSoAtivos.test.tsx",
-    "src/test/avisoNoGrupoCard.test.tsx",
-    "src/test/buscaGlobalQuestDestacada.test.tsx"
    ]
   },
   {
@@ -478,6 +478,23 @@
   },
   {
    "id": 27,
+   "nome": "menus.tsx",
+   "nos": 75,
+   "callables": 34,
+   "arquivos": 21,
+   "exemplos_arquivos": [
+    "docs/planos/PLANO-190-ETAPAS-FRONTEND.md",
+    "docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md",
+    "src/components/AppSidebar.tsx",
+    "src/components/LanguageSelector.tsx",
+    "src/components/Providers.tsx",
+    "src/components/auth/AuthFormContent.tsx",
+    "src/components/search/destinosDaBusca.ts",
+    "src/components/sidebar/SidebarFooter.tsx"
+   ]
+  },
+  {
+   "id": 28,
    "nome": "generate.py",
    "nos": 73,
    "callables": 64,
@@ -487,7 +504,7 @@
    ]
   },
   {
-   "id": 28,
+   "id": 29,
    "nome": "useAuth",
    "nos": 72,
    "callables": 51,
@@ -504,41 +521,41 @@
    ]
   },
   {
-   "id": 29,
+   "id": 30,
    "nome": "useKeyboardShortcuts.ts",
-   "nos": 70,
+   "nos": 71,
    "callables": 40,
-   "arquivos": 15,
+   "arquivos": 16,
    "exemplos_arquivos": [
     "docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md",
     "src/components/accessibility/AccessibilitySettings.tsx",
+    "src/components/mobile/SwipeablePage.tsx",
     "src/components/quest-builder/QuestFormSections.tsx",
     "src/hooks/useKeyboardShortcuts.ts",
     "src/hooks/useNavigationHelpers.ts",
     "src/hooks/useOverlayHistory.ts",
-    "src/hooks/useSwipeBack.ts",
-    "src/hooks/useSwipeNavigation.ts"
-   ]
-  },
-  {
-   "id": 30,
-   "nome": "menus.tsx",
-   "nos": 66,
-   "callables": 29,
-   "arquivos": 20,
-   "exemplos_arquivos": [
-    "docs/planos/PLANO-190-ETAPAS-FRONTEND.md",
-    "docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md",
-    "src/components/AppSidebar.tsx",
-    "src/components/LanguageSelector.tsx",
-    "src/components/Providers.tsx",
-    "src/components/auth/AuthFormContent.tsx",
-    "src/components/sidebar/SidebarFooter.tsx",
-    "src/components/sidebar/SidebarUserStats.tsx"
+    "src/hooks/useSwipeBack.ts"
    ]
   },
   {
    "id": 31,
+   "nome": "@testing-library/jest-dom",
+   "nos": 71,
+   "callables": 17,
+   "arquivos": 16,
+   "exemplos_arquivos": [
+    "package.json",
+    "src/components/auth/__tests__/AuthFormContent.test.tsx",
+    "src/hooks/__tests__/useAuth.test.tsx",
+    "src/hooks/__tests__/useShop.test.tsx",
+    "src/pages/__tests__/Auth.test.tsx",
+    "src/test/demographicValuesPanel.test.tsx",
+    "src/test/notificationQuietHoursCard.test.tsx",
+    "src/test/passkeysPanel.test.tsx"
+   ]
+  },
+  {
+   "id": 32,
    "nome": "snapshot.py",
    "nos": 64,
    "callables": 44,
@@ -548,7 +565,7 @@
    ]
   },
   {
-   "id": 32,
+   "id": 33,
    "nome": "_shared/validation.ts",
    "nos": 64,
    "callables": 30,
@@ -565,7 +582,7 @@
    ]
   },
   {
-   "id": 33,
+   "id": 34,
    "nome": "MillionaireQuiz.tsx",
    "nos": 63,
    "callables": 31,
@@ -582,7 +599,7 @@
    ]
   },
   {
-   "id": 34,
+   "id": 35,
    "nome": "messaging/types.ts",
    "nos": 62,
    "callables": 50,
@@ -599,7 +616,7 @@
    ]
   },
   {
-   "id": 35,
+   "id": 36,
    "nome": "attendanceService.ts",
    "nos": 61,
    "callables": 32,
@@ -613,23 +630,6 @@
     "src/lib/diaLocal.ts",
     "src/lib/semanaLiga.ts",
     "src/pages/DailyQuiz.tsx"
-   ]
-  },
-  {
-   "id": 36,
-   "nome": "useIsMobile",
-   "nos": 61,
-   "callables": 36,
-   "arquivos": 17,
-   "exemplos_arquivos": [
-    "docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md",
-    "package.json",
-    "src/App.tsx",
-    "src/components/FloatingActionButton.tsx",
-    "src/components/MobileDrawer.tsx",
-    "src/components/mobile/SwipeablePage.tsx",
-    "src/components/ui/drawer.tsx",
-    "src/components/ui/level-up-celebration.tsx"
    ]
   },
   {
@@ -666,6 +666,23 @@
   },
   {
    "id": 40,
+   "nome": "useIsMobile",
+   "nos": 60,
+   "callables": 36,
+   "arquivos": 16,
+   "exemplos_arquivos": [
+    "docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md",
+    "package.json",
+    "src/App.tsx",
+    "src/components/FloatingActionButton.tsx",
+    "src/components/MobileDrawer.tsx",
+    "src/components/ui/drawer.tsx",
+    "src/components/ui/level-up-celebration.tsx",
+    "src/components/ui/responsive-dialog.tsx"
+   ]
+  },
+  {
+   "id": 41,
    "nome": "NavigationGuardContext.tsx",
    "nos": 59,
    "callables": 35,
@@ -679,23 +696,6 @@
     "src/pages/WebhookSubscriptionNew.tsx",
     "src/test/atualizacaoDoApp.test.tsx",
     "src/test/backLink.test.tsx"
-   ]
-  },
-  {
-   "id": 41,
-   "nome": "CampaignNotificationPreferences.tsx",
-   "nos": 59,
-   "callables": 29,
-   "arquivos": 10,
-   "exemplos_arquivos": [
-    "src/components/CampaignNotificationPreferences.tsx",
-    "src/components/GameNotificationPreferences.tsx",
-    "src/components/SurveyNotificationPreferences.tsx",
-    "src/components/notifications/BulkChannelActions.tsx",
-    "src/hooks/useTypePreferences.ts",
-    "src/lib/notificationTypePrefs.ts",
-    "src/test/notificationPrefsCrossModule.simulation.test.ts",
-    "src/test/notificationTypePrefs.simulation.test.ts"
    ]
   },
   {
@@ -778,6 +778,23 @@
   },
   {
    "id": 47,
+   "nome": "CampaignNotificationPreferences.tsx",
+   "nos": 56,
+   "callables": 29,
+   "arquivos": 9,
+   "exemplos_arquivos": [
+    "src/components/CampaignNotificationPreferences.tsx",
+    "src/components/GameNotificationPreferences.tsx",
+    "src/components/SurveyNotificationPreferences.tsx",
+    "src/components/notifications/BulkChannelActions.tsx",
+    "src/hooks/useTypePreferences.ts",
+    "src/lib/notificationTypePrefs.ts",
+    "src/test/notificationPrefsCrossModule.simulation.test.ts",
+    "src/test/notificationTypePrefs.simulation.test.ts"
+   ]
+  },
+  {
+   "id": 48,
    "nome": "20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql",
    "nos": 56,
    "callables": 0,
@@ -787,7 +804,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 49,
    "nome": "main",
    "nos": 55,
    "callables": 47,
@@ -797,7 +814,7 @@
    ]
   },
   {
-   "id": 49,
+   "id": 50,
    "nome": "showErrorToast",
    "nos": 54,
    "callables": 51,
@@ -814,7 +831,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 51,
    "nome": "StatsGrid.tsx",
    "nos": 54,
    "callables": 28,
@@ -831,7 +848,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 52,
    "nome": "lib.mjs",
    "nos": 54,
    "callables": 45,
@@ -843,7 +860,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 53,
    "nome": "zapp-mensagens-canal/validation.ts",
    "nos": 54,
    "callables": 40,
@@ -856,7 +873,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 54,
    "nome": "pulseSurveysService.ts",
    "nos": 53,
    "callables": 25,
@@ -872,7 +889,7 @@
    ]
   },
   {
-   "id": 54,
+   "id": 55,
    "nome": "SecurityDashboard.tsx",
    "nos": 53,
    "callables": 32,
@@ -889,7 +906,7 @@
    ]
   },
   {
-   "id": 55,
+   "id": 56,
    "nome": "mobile/index.ts",
    "nos": 52,
    "callables": 25,
@@ -906,7 +923,7 @@
    ]
   },
   {
-   "id": 56,
+   "id": 57,
    "nome": "sonner.tsx",
    "nos": 52,
    "callables": 22,
@@ -923,7 +940,7 @@
    ]
   },
   {
-   "id": 57,
+   "id": 58,
    "nome": "hooksDados178.test.tsx",
    "nos": 51,
    "callables": 23,
@@ -940,7 +957,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 59,
    "nome": "MyDemographicValuesCard.tsx",
    "nos": 50,
    "callables": 35,
@@ -956,7 +973,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 60,
    "nome": "useNineBox.ts",
    "nos": 50,
    "callables": 24,
@@ -973,7 +990,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 61,
    "nome": "useChartColors.ts",
    "nos": 48,
    "callables": 12,
@@ -987,7 +1004,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 62,
    "nome": "AdminPanel.tsx",
    "nos": 48,
    "callables": 12,
@@ -1002,7 +1019,7 @@
    ]
   },
   {
-   "id": 62,
+   "id": 63,
    "nome": "evolution-helpers.ts",
    "nos": 48,
    "callables": 37,
@@ -1014,7 +1031,7 @@
    ]
   },
   {
-   "id": 63,
+   "id": 64,
    "nome": "graphify-local.mjs",
    "nos": 47,
    "callables": 38,
@@ -1026,7 +1043,7 @@
    ]
   },
   {
-   "id": 64,
+   "id": 65,
    "nome": "useQuests.ts",
    "nos": 47,
    "callables": 31,
@@ -1043,7 +1060,7 @@
    ]
   },
   {
-   "id": 65,
+   "id": 66,
    "nome": "useRBAC",
    "nos": 47,
    "callables": 32,
@@ -1060,7 +1077,7 @@
    ]
   },
   {
-   "id": 66,
+   "id": 67,
    "nome": "trackEventos.ts",
    "nos": 47,
    "callables": 31,
@@ -1077,7 +1094,7 @@
    ]
   },
   {
-   "id": 67,
+   "id": 68,
    "nome": "ProtectedRoute.tsx",
    "nos": 46,
    "callables": 18,
@@ -1094,7 +1111,7 @@
    ]
   },
   {
-   "id": 68,
+   "id": 69,
    "nome": "automation.mjs",
    "nos": 46,
    "callables": 35,
@@ -1106,7 +1123,7 @@
    ]
   },
   {
-   "id": 69,
+   "id": 70,
    "nome": "useAttendance.ts",
    "nos": 46,
    "callables": 32,
@@ -1123,7 +1140,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 71,
    "nome": "assinaturaUnicaNotificacoes.test.tsx",
    "nos": 46,
    "callables": 25,
@@ -1140,7 +1157,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 72,
    "nome": "LuckyWheelWindowComparison.tsx",
    "nos": 45,
    "callables": 31,
@@ -1157,7 +1174,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 73,
    "nome": "20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql",
    "nos": 45,
    "callables": 0,
@@ -1167,7 +1184,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 74,
    "nome": "Auth.tsx",
    "nos": 44,
    "callables": 20,
@@ -1184,7 +1201,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 75,
    "nome": "webauthn.ts",
    "nos": 44,
    "callables": 31,
@@ -1196,7 +1213,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 76,
    "nome": "twoFactorService.ts",
    "nos": 44,
    "callables": 19,
@@ -1208,16 +1225,6 @@
     "src/test/segundoFatorGate.test.tsx",
     "src/test/twoFactorService.test.ts",
     "src/test/unit-legado/twoFactor.test.ts"
-   ]
-  },
-  {
-   "id": 76,
-   "nome": "Bloco 5 — Consistência e padrões de UI",
-   "nos": 44,
-   "callables": 0,
-   "arquivos": 1,
-   "exemplos_arquivos": [
-    "docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md"
    ]
   },
   {
@@ -1348,7 +1355,7 @@
    "rotulo": "@testing-library/react",
    "arquivo": "package.json",
    "grau": 322,
-   "comunidade": "@tanstack/react-query"
+   "comunidade": "@testing-library/react"
   },
   {
    "id": "src_components_ui_card_cardcontent",
@@ -1424,7 +1431,7 @@
    "id": "ref_node_fs",
    "rotulo": "ref_node_fs",
    "arquivo": null,
-   "grau": 210,
+   "grau": 211,
    "comunidade": "vitest"
   },
   {
@@ -1438,7 +1445,7 @@
    "id": "ref_node_path",
    "rotulo": "ref_node_path",
    "arquivo": null,
-   "grau": 202,
+   "grau": 203,
    "comunidade": "vitest"
   },
   {
@@ -2231,7 +2238,7 @@
   "npm:@supabase/supabase-js@2.87.1": "rate-limit-log.ts",
   "package.json": "lucide-react",
   "papaparse": "campaignImport.ts",
-  "playwright.config.ts": "vitest",
+  "playwright.config.ts": "rotasRegistradas.test.ts",
   "postcss.config.js": "postcss.config.js",
   "public/push-handlers.js": "push-handlers.js",
   "react-router-dom": "NotificationCenter.tsx",
@@ -2522,7 +2529,7 @@
   "src/components/auth/SegundoFatorGate.tsx": "twoFactorService.ts",
   "src/components/auth/TwoFactorSetup.tsx": "SecurityDashboard.tsx",
   "src/components/auth/TwoFactorVerify.tsx": "SecurityDashboard.tsx",
-  "src/components/auth/__tests__/AuthFormContent.test.tsx": "@tanstack/react-query",
+  "src/components/auth/__tests__/AuthFormContent.test.tsx": "@testing-library/jest-dom",
   "src/components/b/B": "cenarios.mjs",
   "src/components/bi/BIChartComponents.tsx": "skeleton.tsx",
   "src/components/bi/BIDepartmentsTab.tsx": "skeleton.tsx",
@@ -2613,7 +2620,7 @@
   "src/components/feedback/FeedbackSummaryCard.tsx": "formatNumber",
   "src/components/filters/SavedFiltersBar.tsx": "savedFiltersService.ts",
   "src/components/gamification/ColecaoDeSelos.tsx": "empty-state.tsx",
-  "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx": "@testing-library/user-event",
+  "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx": "@testing-library/react",
   "src/components/goals/GoalCard.tsx": "goals.ts",
   "src/components/home/Home": "ref_node_child_process",
   "src/components/lms/ModuleViewer.tsx": "useTrails.ts",
@@ -2735,7 +2742,7 @@
   "src/components/scratchcard/index.ts": "cn",
   "src/components/search/SearchFilters.tsx": "formatNumber",
   "src/components/search/SearchResultsList.tsx": "formatNumber",
-  "src/components/search/destinosDaBusca.ts": "GlobalSearch.tsx",
+  "src/components/search/destinosDaBusca.ts": "menus.tsx",
   "src/components/search/searchUtils.ts": "GlobalSearch.tsx",
   "src/components/security/AlertHeatmap.tsx": "lucide-react",
   "src/components/security/BlockedIPsPanel.tsx": "SecurityDashboard.tsx",
@@ -2865,13 +2872,13 @@
   "src/components/webhooks/EditWebhookDialog.tsx": "react",
   "src/constants/texts.ts": "texts.ts",
   "src/contexts/AchievementNotificationContext.tsx": "useProfiles.ts",
-  "src/contexts/BreadcrumbLabelContext.tsx": "routes.ts",
+  "src/contexts/BreadcrumbLabelContext.tsx": "react-router-dom",
   "src/contexts/GamificationContext.tsx": "gamified-toast.tsx",
   "src/contexts/NavigationGuardContext.tsx": "NavigationGuardContext.tsx",
   "src/contexts/OnboardingTourContext.tsx": "OnboardingTourContext.tsx",
   "src/contexts/SoundSettingsContext.tsx": "assinaturaUnicaNotificacoes.test.tsx",
-  "src/hooks/__tests__/useAuth.test.tsx": "@tanstack/react-query",
-  "src/hooks/__tests__/useShop.test.tsx": "@tanstack/react-query",
+  "src/hooks/__tests__/useAuth.test.tsx": "@testing-library/jest-dom",
+  "src/hooks/__tests__/useShop.test.tsx": "@testing-library/jest-dom",
   "src/hooks/use-mobile.tsx": "useIsMobile",
   "src/hooks/useAICoach.ts": "useAICoach.ts",
   "src/hooks/useAchievements.ts": "empty-state.tsx",
@@ -3011,12 +3018,12 @@
   "src/hooks/useSecurityPushNotifications.ts": "useSecurityPushNotifications.ts",
   "src/hooks/useSequenceGame.ts": "sequenceProcedureStats.ts",
   "src/hooks/useShop.ts": "useShop.ts",
-  "src/hooks/useSocialFeed.ts": "useSocialFeed.ts",
+  "src/hooks/useSocialFeed.ts": "@tanstack/react-query",
   "src/hooks/useSoundEffects.tsx": "useProfiles.ts",
   "src/hooks/useSuccession.ts": "successionService.ts",
   "src/hooks/useSwipeBack.ts": "useKeyboardShortcuts.ts",
   "src/hooks/useSwipeNavigation.ts": "useKeyboardShortcuts.ts",
-  "src/hooks/useTempoEsgotado.ts": "@tanstack/react-query",
+  "src/hooks/useTempoEsgotado.ts": "@testing-library/react",
   "src/hooks/useTheme.tsx": "assinaturaUnicaNotificacoes.test.tsx",
   "src/hooks/useTourNoServidor.ts": "OnboardingTourContext.tsx",
   "src/hooks/useTournaments.ts": "useAuth.tsx",
@@ -3178,7 +3185,7 @@
   "src/lib/trailAuthoring.ts": "TrailModuleEditor.tsx",
   "src/lib/utils.ts": "parseCampaignResultFile",
   "src/lib/validations.ts": "validations.ts",
-  "src/lib/voltarPara.ts": "react-router-dom",
+  "src/lib/voltarPara.ts": "@testing-library/react",
   "src/lib/wagerAuthoring.ts": "wagerAdminService.ts",
   "src/lib/wagerBulkImport.ts": "wagerBulkImport.ts",
   "src/lib/wagerIntegrity.ts": "wagerIntegrityReviewService.ts",
@@ -3288,7 +3295,7 @@
   "src/pages/WebhookSubscriptionNew.tsx": "NavigationGuardContext.tsx",
   "src/pages/WebhooksAdmin.tsx": "skeleton.tsx",
   "src/pages/WebhooksExecutive.tsx": "skeleton.tsx",
-  "src/pages/__tests__/Auth.test.tsx": "Auth.test.tsx",
+  "src/pages/__tests__/Auth.test.tsx": "@testing-library/jest-dom",
   "src/pages/admin/Admin": "ref_node_child_process",
   "src/services/achievementsService.ts": "profilesService.ts",
   "src/services/actionPlanGeneratorService.ts": "loggingService.ts",
@@ -3451,7 +3458,7 @@
   "src/test/achievementsService.test.ts": "profilesService.ts",
   "src/test/acoesRapidas.test.tsx": "StatsGrid.tsx",
   "src/test/actionPlanGeneratorService.test.ts": "loggingService.ts",
-  "src/test/actionPlanTimeline.test.tsx": "@testing-library/user-event",
+  "src/test/actionPlanTimeline.test.tsx": "@testing-library/react",
   "src/test/actionPlansService.test.ts": "actionPlansService.ts",
   "src/test/activityCommentsService.test.ts": "useKudos.ts",
   "src/test/activityReactionsService.test.ts": "loggingService.ts",
@@ -3463,7 +3470,7 @@
   "src/test/aiCourseBuilderHistorico.test.tsx": "@tanstack/react-query",
   "src/test/aiCourseBuilderService.test.ts": "usuarioDaSessao",
   "src/test/alertasGestor108.test.ts": "vitest",
-  "src/test/altoContrastePorTokens.test.ts": "vitest",
+  "src/test/altoContrastePorTokens.test.ts": "rotasRegistradas.test.ts",
   "src/test/alturaBotoes83.test.ts": "vitest",
   "src/test/alturaDeBotaoPadrao.test.ts": "vitest",
   "src/test/alvos24px133.test.ts": "vitest",
@@ -3476,13 +3483,13 @@
   "src/test/appAriaPwa.test.ts": "vitest",
   "src/test/arquivosDaOrganizacaoEtapa34.test.tsx": "useOrganization.ts",
   "src/test/assinaturaUnicaNotificacoes.test.tsx": "assinaturaUnicaNotificacoes.test.tsx",
-  "src/test/atalhoCtrlKUnico.test.tsx": "@testing-library/user-event",
+  "src/test/atalhoCtrlKUnico.test.tsx": "@testing-library/react",
   "src/test/atalhosPorPapelA18.test.tsx": "useKeyboardShortcuts.ts",
   "src/test/atalhosVoltar.test.tsx": "useKeyboardShortcuts.ts",
   "src/test/atividadePorCategoria.test.tsx": "atividadePorCategoria.test.tsx",
-  "src/test/atribuicaoCargoSoAtivos.test.tsx": "@testing-library/user-event",
+  "src/test/atribuicaoCargoSoAtivos.test.tsx": "@testing-library/react",
   "src/test/atribuirQuest.test.tsx": ".hasPointerCapture",
-  "src/test/attendanceModuleRelogioVivo.test.tsx": "@tanstack/react-query",
+  "src/test/attendanceModuleRelogioVivo.test.tsx": "@testing-library/react",
   "src/test/attendanceService.test.ts": "attendanceService.ts",
   "src/test/atualizacaoDoApp.test.tsx": "NavigationGuardContext.tsx",
   "src/test/auction.simulation.test.ts": "auctionEngine.ts",
@@ -3498,12 +3505,12 @@
   "src/test/auditoriaLinhas109.test.ts": "vitest",
   "src/test/auditoriaPorPeriodo.test.tsx": "AuditLogs.tsx",
   "src/test/auth2faFailClosed.test.tsx": "Auth.tsx",
-  "src/test/authFormAcessivel.test.tsx": "react-router-dom",
+  "src/test/authFormAcessivel.test.tsx": "@testing-library/react",
   "src/test/autoChallengesService.test.ts": "sonner.tsx",
   "src/test/avatarService.test.ts": "AvatarCustomizer.tsx",
-  "src/test/avisoDescartarRascunho.test.tsx": "@tanstack/react-query",
+  "src/test/avisoDescartarRascunho.test.tsx": "@testing-library/react",
   "src/test/avisoGlobalMutation86.test.ts": "Auditoria das branches remotas (2026-12-13)",
-  "src/test/avisoNoGrupoCard.test.tsx": "@testing-library/user-event",
+  "src/test/avisoNoGrupoCard.test.tsx": "@testing-library/react",
   "src/test/avisoOfflineA2.test.tsx": "regioesVivasRede.test.tsx",
   "src/test/avisoUnico.test.tsx": "vitest",
   "src/test/avisoUnicoEtapa86.test.tsx": "erroDeMutation.ts",
@@ -3526,7 +3533,7 @@
   "src/test/boardTrail.simulation.test.ts": "boardTrail.ts",
   "src/test/boardTrailAuthoring.test.ts": "boardTrailAuthoring.ts",
   "src/test/boardTrailService.test.ts": "boardTrailService.ts",
-  "src/test/bootStorageBloqueado35.test.tsx": "@tanstack/react-query",
+  "src/test/bootStorageBloqueado35.test.tsx": "@testing-library/react",
   "src/test/bossAlerts.simulation.test.ts": "bossAlerts.ts",
   "src/test/bossAutoHooks.simulation.test.ts": "bossAutoHooks.ts",
   "src/test/bossBattle.simulation.test.ts": "bossBattle.ts",
@@ -3543,8 +3550,8 @@
   "src/test/bossWinRateGoalService.test.ts": "usuarioDaSessao",
   "src/test/bossWinRateGoals.simulation.test.ts": "BossHistoryInput",
   "src/test/botaoAtualizarA10.test.tsx": "getErrorMessage",
-  "src/test/botaoCarregando.test.tsx": "@tanstack/react-query",
-  "src/test/botaoFeedbackNeutro.test.tsx": "@tanstack/react-query",
+  "src/test/botaoCarregando.test.tsx": "@testing-library/react",
+  "src/test/botaoFeedbackNeutro.test.tsx": "@testing-library/react",
   "src/test/botoesAcaoReal.test.tsx": "assinaturaUnicaNotificacoes.test.tsx",
   "src/test/botoesDeIconeNomeados.test.tsx": "sheet.tsx",
   "src/test/breadcrumbManifesto.test.tsx": "react-router-dom",
@@ -3554,11 +3561,11 @@
   "src/test/bundleInicialSemLibPesada.test.ts": "vitest",
   "src/test/buscaGlobalComNomeAcessivel.test.tsx": "CommandPalette.tsx",
   "src/test/buscaGlobalDestino.test.tsx": "buscaGlobalDestino.test.tsx",
-  "src/test/buscaGlobalQuestDestacada.test.tsx": "@testing-library/user-event",
+  "src/test/buscaGlobalQuestDestacada.test.tsx": "@testing-library/react",
   "src/test/buscaMobileEstados172.test.tsx": "NotificationCenter.tsx",
   "src/test/buscaNoHeaderMobile172.test.tsx": "NotificationCenter.tsx",
-  "src/test/buscaPorPapel179.test.tsx": "@testing-library/user-event",
-  "src/test/buscaTelasAcoes173.test.tsx": "@testing-library/user-event",
+  "src/test/buscaPorPapel179.test.tsx": "@testing-library/react",
+  "src/test/buscaTelasAcoes173.test.tsx": "@testing-library/react",
   "src/test/cabecalhoDesktop126.test.ts": "vitest",
   "src/test/cabecalhoMobile.test.ts": "vitest",
   "src/test/cabecalhoStickyFoco.test.ts": "vitest",
@@ -3586,8 +3593,8 @@
   "src/test/cartoesClicaveisComTeclado.test.tsx": "successionService.ts",
   "src/test/cartoesDeResumoSemanal.test.ts": "vitest",
   "src/test/casasDoTabuleiroIdsUnicos.test.ts": "vitest",
-  "src/test/celebracoesBannerDismissPersistente.test.tsx": "@tanstack/react-query",
-  "src/test/celebracoesTiposReais.test.tsx": "@tanstack/react-query",
+  "src/test/celebracoesBannerDismissPersistente.test.tsx": "@testing-library/react",
+  "src/test/celebracoesTiposReais.test.tsx": "@testing-library/react",
   "src/test/celebracoesTopo105.test.ts": "vitest",
   "src/test/celebrationManagerRewards.test.tsx": "react",
   "src/test/celebrationsService.test.ts": "attendanceService.ts",
@@ -3601,7 +3608,7 @@
   "src/test/checkinsService.test.ts": "sonner.tsx",
   "src/test/chunkComRetry.test.tsx": "GlobalErrorBoundary.tsx",
   "src/test/churnPredictionService.test.ts": "churnPredictionService.ts",
-  "src/test/classesDoCssUsadas.test.ts": "vitest",
+  "src/test/classesDoCssUsadas.test.ts": "classesDoCssUsadas.test.ts",
   "src/test/clientUpdatePayloads.test.ts": "useNineBox.ts",
   "src/test/climateBenchmark.simulation.test.ts": "climateBenchmark.ts",
   "src/test/climateBenchmarkSegments.simulation.test.ts": "climateBenchmark.ts",
@@ -3613,19 +3620,19 @@
   "src/test/competenciasAdmin.test.ts": "useNineBox.ts",
   "src/test/competenciasEmLote.test.ts": "competencyService.ts",
   "src/test/competencyAlertsStorageBloqueado35.test.tsx": "StatsGrid.tsx",
-  "src/test/competencyRecommendationsFonte.test.tsx": "@tanstack/react-query",
+  "src/test/competencyRecommendationsFonte.test.tsx": "@testing-library/react",
   "src/test/competencyService.test.ts": "competencyService.ts",
-  "src/test/componentesArquivados.test.ts": "vitest",
+  "src/test/componentesArquivados.test.ts": "rotasRegistradas.test.ts",
   "src/test/componentesBaseCalmos.test.ts": "vitest",
   "src/test/confirmDialogFocoNoCancelar.test.tsx": "empty-state.tsx",
   "src/test/confirmDialogTexto.test.tsx": "empty-state.tsx",
   "src/test/confirmacaoNomeadaAcoes.test.tsx": "vitest",
   "src/test/confirmarExclusoes118.test.tsx": "@tanstack/react-query",
-  "src/test/conquistaCompartilhar.test.tsx": "react-router-dom",
+  "src/test/conquistaCompartilhar.test.tsx": "@testing-library/react",
   "src/test/conquistasAbasECores.test.ts": "vitest",
   "src/test/conquistasTexto140.test.ts": "vitest",
   "src/test/conquistasTopo113.test.ts": "vitest",
-  "src/test/containerUnicoA22.test.tsx": "@tanstack/react-query",
+  "src/test/containerUnicoA22.test.tsx": "@testing-library/react",
   "src/test/continuousEngagement.simulation.test.ts": "continuousEngagementService.ts",
   "src/test/continuousEngagementService.test.ts": "continuousEngagementService.ts",
   "src/test/contrasteBarraInferior127.test.ts": "contrasteBarraInferior127.test.ts",
@@ -3634,7 +3641,7 @@
   "src/test/contrasteEFrustracaoA6A15.test.tsx": "contrasteEFrustracaoA6A15.test.tsx",
   "src/test/contrasteRotulosInformativos99.test.ts": "vitest",
   "src/test/contrasteTokens.test.ts": "vitest",
-  "src/test/copiarLinkTela.test.tsx": "@tanstack/react-query",
+  "src/test/copiarLinkTela.test.tsx": "@testing-library/react",
   "src/test/copyBotoes.test.ts": "vitest",
   "src/test/coresDeJogoSeguemTema.test.ts": "coresDeJogoSeguemTema.test.ts",
   "src/test/coresDeTextoPorTema.test.ts": "coresDeTextoPorTema.test.ts",
@@ -3648,7 +3655,7 @@
   "src/test/dashboardSemFormulaFicticia.test.ts": "vitest",
   "src/test/datasDeCelebracao.test.tsx": "@tanstack/react-query",
   "src/test/deepLinkHash.test.ts": "useAuth",
-  "src/test/demographicValuesPanel.test.tsx": "@tanstack/react-query",
+  "src/test/demographicValuesPanel.test.tsx": "@testing-library/jest-dom",
   "src/test/demographicsService.test.ts": "react-router-dom",
   "src/test/departmentWar.simulation.test.ts": "departmentWar.ts",
   "src/test/departmentWarAdminService.test.ts": "departmentWarAdminService.test.ts",
@@ -3685,32 +3692,32 @@
   "src/test/erroVisivel88.test.tsx": "empty-state.tsx",
   "src/test/errorBudgetAutomacao.test.tsx": "AccessibilityProvider.tsx",
   "src/test/errorState.test.tsx": "react-router-dom",
-  "src/test/errosJogos123.test.tsx": "@tanstack/react-query",
-  "src/test/errosUsoDiario122.test.tsx": "react-router-dom",
+  "src/test/errosJogos123.test.tsx": "react-router-dom",
+  "src/test/errosUsoDiario122.test.tsx": "@tanstack/react-query",
   "src/test/escalaTipografica.test.ts": "vitest",
   "src/test/escopoDaBuscaA20.test.ts": "GlobalSearch.tsx",
-  "src/test/escopoNaListaDeTrilhasA20.test.tsx": "@testing-library/user-event",
+  "src/test/escopoNaListaDeTrilhasA20.test.tsx": "GlobalSearch.tsx",
   "src/test/espacoDaBarraInferior.test.tsx": "react-router-dom",
   "src/test/estadoDesabilitadoExplicado.test.tsx": "ModuleViewer.tsx",
   "src/test/etiquetasDeOpiniao.test.ts": "opinionsService.ts",
-  "src/test/eventoSazonalRedirect.test.tsx": "react-router-dom",
+  "src/test/eventoSazonalRedirect.test.tsx": "@testing-library/react",
   "src/test/excluirAnuncio117.test.tsx": "react",
   "src/test/executiveService.test.ts": "loggingService.ts",
   "src/test/experimentoAB24.test.tsx": "useExperiment.ts",
   "src/test/external-db-bridge.test.ts": "layoutNoCelular.test.ts",
   "src/test/feedAcoes93.test.ts": "vitest",
-  "src/test/feedSocialAtualiza.test.tsx": "useSocialFeed.ts",
+  "src/test/feedSocialAtualiza.test.tsx": "@tanstack/react-query",
   "src/test/feedTitulo106.test.ts": "vitest",
   "src/test/feedback360Flow.test.tsx": "formatNumber",
   "src/test/feedbackService.test.ts": "feedbackService.ts",
-  "src/test/filtrosNaUrl.test.tsx": "@testing-library/user-event",
+  "src/test/filtrosNaUrl.test.tsx": "@testing-library/react",
   "src/test/flowFunnelCard.test.tsx": "react-router-dom",
   "src/test/flowService199.test.ts": "flowService.ts",
   "src/test/focoForcedColors.test.ts": "focoForcedColors.test.ts",
   "src/test/focusTrapNosOverlays.test.tsx": "sheet.tsx",
   "src/test/fonteUnicaRotulos.test.ts": "routes.ts",
   "src/test/formTelemetry195.test.tsx": "trackEventos.ts",
-  "src/test/formTelemetryAdocao195.test.tsx": "@testing-library/user-event",
+  "src/test/formTelemetryAdocao195.test.tsx": "@testing-library/react",
   "src/test/formatacaoPtBr.test.tsx": "vitest",
   "src/test/geoBlockingAdmin.test.tsx": "@tanstack/react-query",
   "src/test/gestoEAtalhosDesligaveis.test.tsx": "useKeyboardShortcuts.ts",
@@ -3731,7 +3738,7 @@
   "src/test/goalsService.test.ts": "goalsService.ts",
   "src/test/governancaResgateConfirmacao.test.tsx": "@tanstack/react-query",
   "src/test/graficosComAlternativaTextual.test.tsx": "vitest",
-  "src/test/guardaDeSaidaFormularios40.test.tsx": "useKeyboardShortcuts.ts",
+  "src/test/guardaDeSaidaFormularios40.test.tsx": "react",
   "src/test/guardaNavegacaoTelas156.test.tsx": "vitest",
   "src/test/guerraChefao114.test.ts": "vitest",
   "src/test/highPotentialService.test.ts": "highPotentialService.test.ts",
@@ -3791,7 +3798,7 @@
   "src/test/luckyWheelPayoutHistory.simulation.test.ts": "luckyWheelPayoutHistory.ts",
   "src/test/luckyWheelService.test.ts": "useLuckyWheel.ts",
   "src/test/luckyWheelWhatIfSignature.simulation.test.ts": "LuckyWheelWindowComparison.tsx",
-  "src/test/mainEH1NoCelular.test.tsx": "@tanstack/react-query",
+  "src/test/mainEH1NoCelular.test.tsx": "react-router-dom",
   "src/test/mainSemPreventDefault186.test.tsx": "main.tsx",
   "src/test/mainUnicoPorTela.test.tsx": "@tanstack/react-query",
   "src/test/manifestPwa.test.ts": "vitest",
@@ -3823,15 +3830,15 @@
   "src/test/missionsService.test.ts": "profilesService.ts",
   "src/test/missoesCurtas94.test.tsx": ".hasPointerCapture",
   "src/test/missoesLargura111.test.ts": "vitest",
-  "src/test/mobileBottomNavGavetaVoltar.test.tsx": "react-router-dom",
+  "src/test/mobileBottomNavGavetaVoltar.test.tsx": "@testing-library/react",
   "src/test/mobileBottomNavHistorico.test.tsx": "MobileBottomNav.tsx",
   "src/test/mobileHeaderEsconde261214.test.tsx": "react-router-dom",
   "src/test/mobilePageLayoutVolta.test.tsx": "react-router-dom",
   "src/test/modelosNotificacaoLigados.test.ts": "notificationTemplatesService.ts",
   "src/test/modoLeitorDeTela.test.ts": "modoLeitorDeTela.test.ts",
   "src/test/modoOfflineExplicito.test.tsx": "useShop.ts",
-  "src/test/moduleViewerTemaClaro187.test.tsx": "@tanstack/react-query",
-  "src/test/moduleViewerVoltar.test.tsx": "@tanstack/react-query",
+  "src/test/moduleViewerTemaClaro187.test.tsx": "@testing-library/react",
+  "src/test/moduleViewerVoltar.test.tsx": "@testing-library/react",
   "src/test/moodAnalyticsPeriodo.test.tsx": ".hasPointerCapture",
   "src/test/moodTrackerService.test.ts": "sonner.tsx",
   "src/test/movimentoReduzido.test.tsx": "AccessibilityProvider.tsx",
@@ -3858,7 +3865,7 @@
   "src/test/notificacoesLidasNoToque.test.tsx": "NotificationCenter.tsx",
   "src/test/notificationCenterKeyboard.test.tsx": "NotificationCenter.tsx",
   "src/test/notificationPrefsCrossModule.simulation.test.ts": "CampaignNotificationPreferences.tsx",
-  "src/test/notificationQuietHoursCard.test.tsx": "@tanstack/react-query",
+  "src/test/notificationQuietHoursCard.test.tsx": "@testing-library/jest-dom",
   "src/test/notificationTemplatesLigados.test.ts": "notificationTemplatesLigados.test.ts",
   "src/test/notificationTypePrefs.simulation.test.ts": "CampaignNotificationPreferences.tsx",
   "src/test/notificationUrl.test.ts": "NotificationCenter.tsx",
@@ -3877,7 +3884,7 @@
   "src/test/opinionChannel.simulation.test.ts": "OpinionComposer.tsx",
   "src/test/opinionsService.test.ts": "opinionsService.ts",
   "src/test/organizationService.test.ts": "useOrganization.ts",
-  "src/test/origemVoltarRegistrada.test.tsx": "react-router-dom",
+  "src/test/origemVoltarRegistrada.test.tsx": "@testing-library/react",
   "src/test/overlayHistory.test.ts": "useKeyboardShortcuts.ts",
   "src/test/pagina404Recuperacao.test.tsx": "NotFound.tsx",
   "src/test/paginacao91.test.tsx": "pagination.tsx",
@@ -3886,20 +3893,20 @@
   "src/test/painelDeEquipesCampanha.test.ts": "vitest",
   "src/test/palavrasLongasQuebramLinha.test.ts": "vitest",
   "src/test/paletaGraficos.test.ts": "useChartColors.ts",
-  "src/test/passkeysPanel.test.tsx": "@tanstack/react-query",
+  "src/test/passkeysPanel.test.tsx": "@testing-library/jest-dom",
   "src/test/passwordResetService.test.ts": "client.ts",
   "src/test/pdiAcaoVinculaCompetencia.test.tsx": ".hasPointerCapture",
   "src/test/pdiGeneratorService.test.ts": "useNineBox.ts",
   "src/test/pdiService.test.ts": "usePDIAlerts.ts",
   "src/test/pendingTwoFactor.test.ts": "Auth.tsx",
-  "src/test/perfilAtividadeUsuario.test.tsx": "@testing-library/user-event",
-  "src/test/perfilDeAcessoComTeclado.test.tsx": "@testing-library/user-event",
+  "src/test/perfilAtividadeUsuario.test.tsx": "@testing-library/react",
+  "src/test/perfilDeAcessoComTeclado.test.tsx": "@testing-library/react",
   "src/test/perfilEmPortugues141.test.ts": "vitest",
-  "src/test/perfilKudosEnviados.test.tsx": "@tanstack/react-query",
-  "src/test/perfilSemDados85.test.tsx": "@tanstack/react-query",
+  "src/test/perfilKudosEnviados.test.tsx": "@testing-library/react",
+  "src/test/perfilSemDados85.test.tsx": "@testing-library/jest-dom",
   "src/test/perguntasDoDia115.test.ts": "vitest",
   "src/test/perksDasLigas.test.ts": "useKudos.ts",
-  "src/test/permissionsManagerToggleRevert.test.tsx": "@tanstack/react-query",
+  "src/test/permissionsManagerToggleRevert.test.tsx": "@testing-library/react",
   "src/test/permissionsService.test.ts": "loggingService.ts",
   "src/test/pesoDeTarefa.test.ts": "vitest",
   "src/test/pesoDeTarefaNaTela.test.ts": "vitest",
@@ -3914,7 +3921,7 @@
   "src/test/ponteNotificacaoPush.test.ts": "vitest",
   "src/test/pontoDizHorarioERede.test.tsx": "useAttendance.ts",
   "src/test/pontoEmPortugues142.test.ts": "vitest",
-  "src/test/pontoErro121.test.tsx": "@tanstack/react-query",
+  "src/test/pontoErro121.test.tsx": "@testing-library/react",
   "src/test/pontoNoServidor.test.ts": "attendanceService.ts",
   "src/test/pontoOffline163.test.tsx": "AccessibilityProvider.tsx",
   "src/test/pontoTimeEquipe.test.tsx": "@tanstack/react-query",
@@ -3922,7 +3929,7 @@
   "src/test/portaIndicadores360.test.ts": "vitest",
   "src/test/positionsService.test.ts": "positionsService.ts",
   "src/test/postmortemActionsService.test.ts": "client.ts",
-  "src/test/powerUpsPanel.test.tsx": "@testing-library/user-event",
+  "src/test/powerUpsPanel.test.tsx": "@testing-library/react",
   "src/test/powerUpsService.test.ts": "PowerUpsPanel.tsx",
   "src/test/predictionAdmin.simulation.test.ts": "predictionAdmin.ts",
   "src/test/predictionMarket.simulation.test.ts": "predictionMarket.ts",
@@ -3939,7 +3946,7 @@
   "src/test/profilesService.test.ts": "profilesService.ts",
   "src/test/profilesServiceEconomyKind.test.ts": "profilesService.ts",
   "src/test/progressBarraArtesanal.test.tsx": "vitest",
-  "src/test/progressoAcessivel.test.tsx": "@tanstack/react-query",
+  "src/test/progressoAcessivel.test.tsx": "@testing-library/react",
   "src/test/progressoImportacao.test.tsx": "parseCampaignResultFile",
   "src/test/providersGlobais.test.tsx": "Providers.tsx",
   "src/test/proximoPassoVerdadeiro.test.tsx": "successionService.ts",
@@ -3952,7 +3959,7 @@
   "src/test/pushFlow.simulation.test.ts": "pushFlow.simulation.test.ts",
   "src/test/pushHandlersCliqueEIcone.test.ts": "vitest",
   "src/test/pushHistoryService.test.ts": "usuarioDaSessao",
-  "src/test/pushNotificationGlobalToggle.test.tsx": "@tanstack/react-query",
+  "src/test/pushNotificationGlobalToggle.test.tsx": "@testing-library/jest-dom",
   "src/test/pushOutbox.simulation.test.ts": "pushOutbox.ts",
   "src/test/pushOutboxHealth.simulation.test.ts": "pushOutboxHealth.ts",
   "src/test/pushRevocationBroadcast.simulation.test.ts": "Anexo B — achados descartados na verificação",
@@ -3960,7 +3967,7 @@
   "src/test/pushServiceWorker.test.ts": "vitest",
   "src/test/pushSubscriptionService.test.ts": "pushSubscriptionService.ts",
   "src/test/pwaStorageBloqueado153.test.tsx": "PWAInstallPrompt.tsx",
-  "src/test/queryKeysInvalidacao.test.ts": "queryKeysInvalidacao.test.ts",
+  "src/test/queryKeysInvalidacao.test.ts": "vitest",
   "src/test/questBuilderDescarte.test.tsx": "NavigationGuardContext.tsx",
   "src/test/questBuilderEdicao.test.tsx": "AccessibilityProvider.tsx",
   "src/test/questBuilderEtapas157.test.tsx": "AccessibilityProvider.tsx",
@@ -3974,8 +3981,8 @@
   "src/test/quizService.test.ts": "attendanceService.ts",
   "src/test/quizStatsService.test.ts": "MillionaireQuiz.tsx",
   "src/test/quizTitulo102.test.ts": "vitest",
-  "src/test/rankingDepartamentalPorPeriodo.test.tsx": "@tanstack/react-query",
-  "src/test/rankingKudosMesInteiro127.test.tsx": "@tanstack/react-query",
+  "src/test/rankingDepartamentalPorPeriodo.test.tsx": "@testing-library/react",
+  "src/test/rankingKudosMesInteiro127.test.tsx": "@testing-library/jest-dom",
   "src/test/raspadinhaConclusaoModulo.test.tsx": "raspadinhaConclusaoModulo.test.tsx",
   "src/test/rbacHierarquiaPapeis.test.tsx": "useRBAC",
   "src/test/rbacProviderGlobal.test.tsx": "useRBAC",
@@ -3990,13 +3997,13 @@
   "src/test/reducedMotion.test.ts": "vitest",
   "src/test/regiaoPrincipalForaDoShell.test.tsx": "vitest",
   "src/test/regioesVivasRede.test.tsx": "regioesVivasRede.test.tsx",
-  "src/test/registrarMeuAcesso.test.ts": "check-font-scale.mjs",
+  "src/test/registrarMeuAcesso.test.ts": "vitest",
   "src/test/registrosExcluidos.test.tsx": "AccessibilityProvider.tsx",
   "src/test/regraDeNomeELimiteDeLogin.test.ts": "Auth.tsx",
-  "src/test/relatorioE2eSemCredencial.test.ts": "vitest",
+  "src/test/relatorioE2eSemCredencial.test.ts": "rotasRegistradas.test.ts",
   "src/test/relatorioExecutivoCelular.test.ts": "vitest",
   "src/test/relatoriosSemNumerosInventados.test.ts": "engagementReportsService.ts",
-  "src/test/removerDeDepartamento120.test.tsx": "@testing-library/user-event",
+  "src/test/removerDeDepartamento120.test.tsx": "@testing-library/react",
   "src/test/removerVinculoConfirma120.test.tsx": "@tanstack/react-query",
   "src/test/resgateComprovante.test.tsx": "AccessibilityProvider.tsx",
   "src/test/resgateDizSaldoEProximoPasso.test.tsx": "useShop.ts",
@@ -4011,13 +4018,13 @@
   "src/test/rolagemContainer.test.tsx": "useNavigationHelpers.ts",
   "src/test/rolagemMovimentoReduzido.test.tsx": "ScrollToTopFAB.tsx",
   "src/test/rolePermissionsSalvamentoAtomico.test.tsx": "rolePermissionsSalvamentoAtomico.test.tsx",
-  "src/test/rolesTabRpcAtomica.test.tsx": "@testing-library/user-event",
-  "src/test/roletaErro119.test.tsx": "@tanstack/react-query",
+  "src/test/rolesTabRpcAtomica.test.tsx": "rolesTabRpcAtomica.test.tsx",
+  "src/test/roletaErro119.test.tsx": "react-router-dom",
   "src/test/roletaResponsivaESeo.test.ts": "vitest",
   "src/test/rotasRegistradas.test.ts": "rotasRegistradas.test.ts",
   "src/test/rotulosFormularios131.test.tsx": "react",
   "src/test/rpcAccess.test.ts": "usuarioDaSessao",
-  "src/test/sairDaContaA8.test.tsx": "@testing-library/user-event",
+  "src/test/sairDaContaA8.test.tsx": "@testing-library/react",
   "src/test/salesCampaignsService.test.ts": "salesCampaignsService.test.ts",
   "src/test/salvarCriarOutro151.test.tsx": "react",
   "src/test/saudeDaNavegacao197.test.ts": "saudeDaNavegacaoService.ts",
@@ -4029,12 +4036,12 @@
   "src/test/seasonalEventsService.test.ts": "profilesService.ts",
   "src/test/securityAlertsRunbook.test.tsx": "AccessibilityProvider.tsx",
   "src/test/securityNotificationPrefsGating.test.ts": "useSecurityPushNotifications.ts",
-  "src/test/securityOverviewTelemetria.test.tsx": "@tanstack/react-query",
+  "src/test/securityOverviewTelemetria.test.tsx": "@testing-library/react",
   "src/test/securityService.test.ts": "client.ts",
   "src/test/segundoFatorGate.test.tsx": "twoFactorService.ts",
   "src/test/selectsComRotulo111.test.tsx": "react",
   "src/test/seletorDeRodada.test.ts": "vitest",
-  "src/test/selosDoGestor48.test.tsx": "@tanstack/react-query",
+  "src/test/selosDoGestor48.test.tsx": "@testing-library/jest-dom",
   "src/test/selosEstado86.test.tsx": "vitest",
   "src/test/semExportacaoDeRelatorio.test.ts": "semExportacaoDeRelatorio.test.ts",
   "src/test/semItalicoNaInterface.test.ts": "vitest",
@@ -4050,9 +4057,9 @@
   "src/test/sequenceGameService.test.ts": "sequenceGameService.ts",
   "src/test/sequenceProcedureAuthoring.test.ts": "sequenceProcedureAuthoring.ts",
   "src/test/sequenceProcedureStats.test.ts": "sequenceProcedureStats.ts",
-  "src/test/sequenciaDasMissoesDiarias.test.tsx": "@tanstack/react-query",
+  "src/test/sequenciaDasMissoesDiarias.test.tsx": "@testing-library/react",
   "src/test/sessaoExpirada.test.ts": "requestId.ts",
-  "src/test/setup.ts": "setup.ts",
+  "src/test/setup.ts": "@testing-library/jest-dom",
   "src/test/shopPurchaseRpc.test.ts": "useShop.ts",
   "src/test/shopService.test.ts": "useNotifications.ts",
   "src/test/sidebarDisclosure.test.tsx": "MobileBottomNav.tsx",
@@ -4065,31 +4072,31 @@
   "src/test/slaTargetsService.test.ts": "client.ts",
   "src/test/socialFeedService.test.ts": "client.ts",
   "src/test/somRespeitaPerfil.test.tsx": "assinaturaUnicaNotificacoes.test.tsx",
-  "src/test/sombrasDoTema.test.ts": "sombrasDoTema.test.ts",
+  "src/test/sombrasDoTema.test.ts": "vitest",
   "src/test/statusBadgeUnico.test.tsx": "vitest",
   "src/test/storybookAutodocs.test.ts": "vitest",
   "src/test/stubs/pwaRegister.ts": "Bloco 4 — Feedback visual de transição e carregamento",
   "src/test/successionService.test.ts": "successionService.ts",
   "src/test/sucessaoPlanoCarregado.test.tsx": "successionService.ts",
   "src/test/sucessaoPosicaoInexistente36.test.ts": "successionService.ts",
-  "src/test/surveyNotificationPreferences.test.tsx": "CampaignNotificationPreferences.tsx",
+  "src/test/surveyNotificationPreferences.test.tsx": "@testing-library/jest-dom",
   "src/test/sus187.test.ts": "pulseSurveysService.ts",
   "src/test/suspensePorRota.test.ts": "vitest",
   "src/test/swipeNavigationOverlay.test.tsx": "react-router-dom",
-  "src/test/swipeNavigationSemHistorico.test.tsx": "react-router-dom",
+  "src/test/swipeNavigationSemHistorico.test.tsx": "@testing-library/react",
   "src/test/swipeVoltarUnicoDono.test.tsx": "useKeyboardShortcuts.ts",
   "src/test/syncEntreAbas167.test.tsx": "syncEntreAbas.ts",
   "src/test/syncEntreAbasSemLaco.test.tsx": "syncEntreAbas.ts",
   "src/test/tabelaDensa85.test.tsx": "skeleton.tsx",
   "src/test/tabelaIncidentMetrics136.test.ts": "vitest",
-  "src/test/tarefaPontuacaoManager.test.tsx": "@testing-library/user-event",
+  "src/test/tarefaPontuacaoManager.test.tsx": "@testing-library/react",
   "src/test/tarefasDoCargoTela.test.tsx": ".scrollIntoView",
   "src/test/teamChallengesService.test.ts": "teamChallengesService.ts",
   "src/test/telasDiarias177.test.tsx": "assinaturaUnicaNotificacoes.test.tsx",
   "src/test/telemetria404_184.test.tsx": "trackEventos.ts",
   "src/test/telemetriaDeRota193.test.tsx": "trackEventos.ts",
   "src/test/telemetriaVoltar183.test.tsx": "trackEventos.ts",
-  "src/test/telemetry.test.tsx": "@tanstack/react-query",
+  "src/test/telemetry.test.tsx": "@testing-library/jest-dom",
   "src/test/temaClaroGoalCard.test.ts": "vitest",
   "src/test/temaValueEstavel117.test.tsx": "assinaturaUnicaNotificacoes.test.tsx",
   "src/test/templateMetaDesfazer.test.tsx": "@tanstack/react-query",
@@ -4103,7 +4110,7 @@
   "src/test/tituloAbaPageShell.test.tsx": "react-router-dom",
   "src/test/tituloAbaRota.test.tsx": "react-router-dom",
   "src/test/tituloDo404_156.test.tsx": "react-router-dom",
-  "src/test/tituloMobileUnico.test.tsx": "@tanstack/react-query",
+  "src/test/tituloMobileUnico.test.tsx": "react-router-dom",
   "src/test/tituloUnico.test.tsx": "tituloUnico.test.tsx",
   "src/test/titulosRegistradosPorTela.test.tsx": "react-router-dom",
   "src/test/titulosSemanticos129.test.tsx": "lucide-react",
@@ -4112,7 +4119,7 @@
   "src/test/tourFocoVoltaAoGatilho.test.tsx": "OnboardingTourContext.tsx",
   "src/test/tourOnboarding177.test.tsx": "destaqueNasPaginas174.test.tsx",
   "src/test/tourRetomaDoPasso.test.tsx": "OnboardingTourContext.tsx",
-  "src/test/tourSpotlightAcessivel.test.tsx": "@testing-library/user-event",
+  "src/test/tourSpotlightAcessivel.test.tsx": "@testing-library/react",
   "src/test/tournamentBracket.simulation.test.ts": "tournamentBracket.ts",
   "src/test/tournamentService.test.ts": "loggingService.ts",
   "src/test/toursPadraoRegistrados.test.tsx": "OnboardingTourContext.tsx",
@@ -4132,7 +4139,7 @@
   "src/test/trilhaDetalhe99.test.ts": "vitest",
   "src/test/trilhasPrimeiraTela98.test.ts": "vitest",
   "src/test/trocaConta.test.tsx": "useAuth.tsx",
-  "src/test/twoFactorPassos159.test.tsx": "@tanstack/react-query",
+  "src/test/twoFactorPassos159.test.tsx": "@testing-library/react",
   "src/test/twoFactorService.test.ts": "twoFactorService.ts",
   "src/test/uiLibraryContracts.test.tsx": "Containers.stories.tsx",
   "src/test/unifiedDevices.simulation.test.ts": "pushDevices.ts",
@@ -4163,23 +4170,23 @@
   "src/test/useFuseSearchIndice.test.tsx": "useFuseSearchIndice.test.tsx",
   "src/test/useLoginLockout.test.ts": "useLoginLockout",
   "src/test/useMoodTrackerDias.test.tsx": "@tanstack/react-query",
-  "src/test/useTempoEsgotado.test.ts": "@tanstack/react-query",
+  "src/test/useTempoEsgotado.test.ts": "@testing-library/react",
   "src/test/useTypePreferences.test.tsx": "CampaignNotificationPreferences.tsx",
   "src/test/useUnsavedChanges.test.tsx": "Anexo B — propostas descartadas na checagem",
-  "src/test/useUrlState.test.tsx": "react-router-dom",
+  "src/test/useUrlState.test.tsx": "@testing-library/react",
   "src/test/userDevicesService.test.ts": "client.ts",
-  "src/test/userRolesTabRpcAtomica.test.tsx": "@testing-library/user-event",
+  "src/test/userRolesTabRpcAtomica.test.tsx": "@testing-library/react",
   "src/test/usuarioDaSessao38.test.ts": "vitest",
   "src/test/uxRegression198.test.ts": "uxRegression.ts",
   "src/test/validacaoQuestBuilderForm.test.ts": "validations.ts",
   "src/test/validationLibraryContracts.test.ts": "parseCampaignResultFile",
   "src/test/vaziosColaborador83.test.tsx": "Fase 5 — Rotas, navegação e guards",
-  "src/test/vaziosComProximoPasso.test.tsx": "@testing-library/user-event",
-  "src/test/vaziosVerdadeirosEFalhas.test.tsx": "@testing-library/user-event",
+  "src/test/vaziosComProximoPasso.test.tsx": "@testing-library/react",
+  "src/test/vaziosVerdadeirosEFalhas.test.tsx": "@testing-library/react",
   "src/test/vercelRewrite155.test.ts": "vitest",
   "src/test/viewTransitionNavegacao.test.tsx": "NotificationCenter.tsx",
   "src/test/vocabularioUnico.test.ts": "nomesAcessiveisDoFront.test.tsx",
-  "src/test/voltarComDestino.test.tsx": "react-router-dom",
+  "src/test/voltarComDestino.test.tsx": "@testing-library/react",
   "src/test/voltarMobileRespeitaDestino.test.tsx": "@tanstack/react-query",
   "src/test/wagerAdminService.test.ts": "wagerAdminService.ts",
   "src/test/wagerAuthoring.test.ts": "Anexo B — propostas descartadas na checagem",
@@ -4195,7 +4202,7 @@
   "src/test/wagerReenvioFalhas154.test.tsx": "log",
   "src/test/wagerScheduleExport.test.ts": "wagerScheduleExport.ts",
   "src/test/warAutoHooks.simulation.test.ts": "warAutoHooks.simulation.test.ts",
-  "src/test/warDuplicar.test.tsx": "@tanstack/react-query",
+  "src/test/warDuplicar.test.tsx": "@testing-library/react",
   "src/test/warFeed.simulation.test.ts": "warFeed.ts",
   "src/test/warLeadership.simulation.test.ts": "useWarLeadership.ts",
   "src/test/webVitals185.test.ts": "webVitals.ts",
@@ -4644,7 +4651,7 @@
   "supabase/migrations/20261228200000_alinha_triggers_department_war_e_auditoria.sql": "20261228200000_alinha_triggers_department_war_e_auditoria.sql",
   "supabase/migrations/20261228210000_reaplica_mensagens_funcoes_divergentes.sql": "20261228210000_reaplica_mensagens_funcoes_divergentes.sql",
   "supabase/migrations/20261228220000_alinha_nulabilidade_external_api_keys.sql": "20261228220000_alinha_nulabilidade_external_api_keys.sql",
-  "supabase/migrations/20261228230000_reaproveita_indices_de_producao.sql": "idx_lucky_wheel_whatif_snapshots",
+  "supabase/migrations/20261228230000_reaproveita_indices_de_producao.sql": "idx_module_progress_module_id",
   "supabase/migrations/20261228231000_reaplica_indices_do_repositorio_em_producao.sql": "idx_bingo_board_tasks_board",
   "supabase/migrations/20261228240000_traz_constraints_de_producao_para_o_repo.sql": "20261228240000_traz_constraints_de_producao_para_o_repo.sql",
   "supabase/migrations/20261228250000_reaplica_em_producao_constraints_do_repositorio.sql": "20261228250000_reaplica_em_producao_constraints_do_repositorio.sql",
