@@ -57,6 +57,12 @@
   migrations:
     - 20261301300000_missao_e_kudos_sem_forja.sql
 
+# Aviso da pesquisa de clima abre a pesquisa.
+- esquema: esquema-aviso-de-clima.sql
+  teste: aviso-de-clima.sql
+  migrations:
+    - 20261304094000_aviso_de_clima_abre_a_pesquisa.sql
+
 # E513: horas de treino vem da duracao real dos modulos (20261230124500) e o
 # relatorio executivo deixa de somar unidades diferentes (20261230132000).
 # Cada prova e do objeto que ela exercita; com o nome so do teste, a suite
