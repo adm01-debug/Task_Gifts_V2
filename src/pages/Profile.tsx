@@ -156,7 +156,7 @@ const Profile = () => {
   // dentro do PageShell, para o titulo aparecer no primeiro quadro.
   if (loading || loadingProfile) {
     return (
-      <PageShell title="Perfil" hideHeader={isMobile}>
+      <PageShell margemPropria title="Perfil" hideHeader={isMobile}>
         <div className="container max-w-4xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6">
           <SkeletonProfileHeader />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -177,7 +177,7 @@ const Profile = () => {
   // guarda é a ausência do perfil. O perfil de outra pessoa não depende dela.
   if (!profile && !perfilVisitado) {
     return (
-      <PageShell title="Perfil" hideHeader={isMobile}>
+      <PageShell margemPropria title="Perfil" hideHeader={isMobile}>
         <div className="container max-w-4xl mx-auto px-4 md:px-6 py-4 md:py-8">
           <ErrorState
             variant="error"
@@ -201,7 +201,7 @@ const Profile = () => {
 
    if (perfilVisitado) {
      return (
-       <PageShell title="Perfil" hideHeader={isMobile}>
+       <PageShell margemPropria title="Perfil" hideHeader={isMobile}>
          <MobilePageLayout title="Perfil" icon={User}>
            <BreadcrumbLabelPerfilVisitado />
            <div className="container max-w-4xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6 relative z-10">
@@ -214,7 +214,7 @@ const Profile = () => {
    }
 
    return (
-     <PageShell title="Perfil" hideHeader={isMobile}>
+     <PageShell margemPropria title="Perfil" hideHeader={isMobile}>
        <MobilePageLayout
          title="Meu perfil"
          icon={User}

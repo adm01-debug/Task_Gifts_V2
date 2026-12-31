@@ -282,7 +282,8 @@ export default function Shop() {
   };
 
    return (
-     <PageShell 
+     <PageShell
+       margemPropria
        title={rotuloDoMenu("/loja")} 
        subtitle="Troque suas moedas por produtos e benefícios exclusivos"
        icon={<Sparkles className="w-6 h-6 text-warning-strong" />}

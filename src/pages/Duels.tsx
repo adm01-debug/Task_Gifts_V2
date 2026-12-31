@@ -78,7 +78,7 @@ const Duels = () => {
 
   if (loading) {
     return (
-      <PageShell title="Duelos diretos" subtitle="Desafie colegas para competições 1v1" icon={<Swords className="h-6 w-6" />}>
+      <PageShell margemPropria title="Duelos diretos" subtitle="Desafie colegas para competições 1v1" icon={<Swords className="h-6 w-6" />}>
         <PageWrapper pageName="Duelos" className="pb-24">
           <SkeletonDuelList items={2} />
         </PageWrapper>
@@ -90,7 +90,7 @@ const Duels = () => {
   const completedDuels = duels?.filter(d => ['completed', 'declined', 'cancelled'].includes(d.status)) || [];
 
    return (
-     <PageShell title="Duelos">
+     <PageShell margemPropria title="Duelos">
        <PageWrapper pageName="Duelos" className="pb-24">
          <SEOHead {...seo} />
          <div className="bg-background pb-24">

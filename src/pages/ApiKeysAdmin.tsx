@@ -89,6 +89,7 @@ export default function ApiKeysAdmin() {
 
   return (
     <PageShell
+      margemPropria
       title="Chaves de API"
       subtitle="Credenciais de integrações externas — segredos armazenados apenas como hash"
       icon={<KeyRound className="h-6 w-6" />}

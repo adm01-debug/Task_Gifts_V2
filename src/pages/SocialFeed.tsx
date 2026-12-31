@@ -134,7 +134,7 @@ export default function SocialFeedPage() {
    }
 
    return (
-     <PageShell title="Feed social" subtitle="Acompanhe o progresso de todos" icon={<Activity className="h-6 w-6" />}>
+     <PageShell margemPropria title="Feed social" subtitle="Acompanhe o progresso de todos" icon={<Activity className="h-6 w-6" />}>
        <SEOHead {...seoData} />
        <PageContainer className="p-4 md:p-6 space-y-4 pb-24">
         <FeedFilters

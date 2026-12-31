@@ -34,7 +34,8 @@ const CLASSES_DOS_PERKS = [
    const [analiseAberta, setAnaliseAberta] = useState(false);
  
    return (
-     <PageShell 
+     <PageShell
+       margemPropria
        title="Ligas & divisões" 
        subtitle="Suba nas divisões e prove sua maestria competindo com outros usuários"
        icon={<Shield className="w-6 h-6 text-primary" />}

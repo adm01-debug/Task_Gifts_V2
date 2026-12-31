@@ -145,6 +145,7 @@ export default function MissoesDepartamentoAdmin() {
     <>
       <SEOHead title="Missões de departamento" description="Cadastro das missões que aparecem no painel do colaborador." />
       <PageShell
+        margemPropria
         title="Missões de departamento"
         subtitle="Estas missões alimentam o bloco de missões diárias do colaborador, com XP e moedas creditados no servidor."
         icon={<Target className="h-5 w-5" />}

@@ -48,7 +48,7 @@ export default function EngagementReports() {
      Promise.all([refetchMetricas(), refetchTrend(), refetchDepts(), refetchDiff(), refetchWeekly(), refetchTop(), refetchStruggle()]);
 
    return (
-     <PageShell title="Relatórios de engajamento" subtitle="Métricas e ROI do treinamento corporativo">
+     <PageShell margemPropria title="Relatórios de engajamento" subtitle="Métricas e ROI do treinamento corporativo">
        <div className="bg-background">
          <div className="max-w-7xl mx-auto px-4 py-4">
            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

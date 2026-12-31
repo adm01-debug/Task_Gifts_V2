@@ -113,6 +113,7 @@ export default function RealTimeAnalytics() {
 
    return (
      <PageShell
+       margemPropria
        title="Analytics em tempo real"
        subtitle="Monitoramento de atividade do sistema"
        icon={<BarChart3 className="h-6 w-6" />}

@@ -81,7 +81,8 @@ export default function Goals() {
   );
 
   return (
-    <PageShell 
+    <PageShell
+      margemPropria
       title="Metas"
       subtitle="Acompanhe seus objetivos e resultados-chave"
       icon={<Target className="w-6 h-6 text-primary" />}

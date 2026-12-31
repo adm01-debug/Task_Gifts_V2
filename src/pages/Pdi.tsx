@@ -141,7 +141,7 @@ export default function Pdi() {
 
   if (plansLoading) {
     return (
-      <PageShell title="PDI" subtitle="Plano de Desenvolvimento Individual: templates, mentores e check-ins.">
+      <PageShell margemPropria title="PDI" subtitle="Plano de Desenvolvimento Individual: templates, mentores e check-ins.">
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-8 space-y-4">
           <Skeleton className="h-32 w-full" />
           <Skeleton className="h-64 w-full" />
@@ -152,7 +152,7 @@ export default function Pdi() {
 
   if (!activePlan) {
     return (
-      <PageShell title="PDI" subtitle="Plano de Desenvolvimento Individual: templates, mentores e check-ins.">
+      <PageShell margemPropria title="PDI" subtitle="Plano de Desenvolvimento Individual: templates, mentores e check-ins.">
         <div className="max-w-3xl mx-auto px-6 md:px-12 py-16">
           <Card>
             <CardHeader>
@@ -171,6 +171,7 @@ export default function Pdi() {
 
   return (
     <PageShell
+      margemPropria
       title="PDI"
       subtitle="Plano de Desenvolvimento Individual: templates, mentores e check-ins."
       icon={<BookOpen className="w-6 h-6" />}
