@@ -1779,26 +1779,15 @@ Evidência:
 
 ---
 
-## Módulos órfãos
+## Modulos orfaos - resolvido (E184)
 
-**8 módulos de `src/lib` (1.161 linhas, 5,3% da camada) sem nenhum consumidor de runtime.**
-
-| Módulo | LOC | Situação | Prova |
-|---|---|---|---|
-| `warAutoHooks.ts` | 261 | só teste | `src/test/warAutoHooks.simulation.test.ts` |
-| `bossAutoHooks.ts` | 219 | só teste | `src/test/bossAutoHooks.simulation.test.ts` |
-| `cardPackTriggers.ts` | 152 | só teste + módulo morto | `src/test/cardPackTriggers.simulation.test.ts`; `src/lib/cardPackNotifications.ts:20` (também morto) |
-| `campaignTeamSplitRevert.ts` | 136 | só teste | `src/test/campaignTeamSplitRevert.simulation.test.ts` |
-| `bossAlerts.ts` | 123 | só teste | `src/test/bossAlerts.simulation.test.ts` |
-| `auctionEngine.ts` | 103 | só teste | `src/test/auction.simulation.test.ts` |
-| `cardPackNotifications.ts` | 84 | só teste | `src/test/cardPackNotifications.simulation.test.ts` |
-| `pushOutbox.ts` | 83 | só teste | `src/test/pushOutbox.simulation.test.ts` (atenção: `src/components/security/PushOutboxHealthPanel.tsx:13` importa `pushOutboxHealth`, módulo diferente) |
-
-**Falsos-negativos checados e descartados:** import dinâmico (`import("@/lib/...")`) — só `luckyWheelBudgetWhatIf.ts:176,:210` usa e é para o client Supabase, não para módulos de lib; re-export via `index.ts` — **não existe `src/lib/index.ts`** (`ls src/lib` confirma 106 arquivos, nenhum barrel); referência por string dinâmica — nenhuma ocorrência.
-
-**Módulos sem teste dedicado** (risco diferente: rodam em produção sem rede de segurança): `authValidations`, `csvExport`, `edgeAvailability`, `errorMessages`, `trailAuthoring`, `utils`, `validations`, `bossExecutiveSummary` (259 linhas), `bossReportPdf` (117 linhas).
-
----
+Os 8 modulos que so o teste importava (auctionEngine, bossAlerts, bossAutoHooks,
+campaignTeamSplitRevert, cardPackNotifications, cardPackTriggers, pushOutbox e
+warAutoHooks, 1.161 linhas) e os 8 `*.simulation.test.ts` que os exercitavam foram
+apagados na E184: o teste comparava o espelho TypeScript com ele mesmo, e a regra
+viva so existe no banco (`settle_auction`, `revert_campaign_team_split`,
+`claim_push_outbox`, `trg_boss_damage_*`, `trg_card_pack_*`). `pushOutboxHealth.ts`
+continua, porque `PushOutboxHealthPanel` usa.
 
 ## Achados graves
 

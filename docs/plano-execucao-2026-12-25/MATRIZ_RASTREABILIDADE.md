@@ -210,17 +210,17 @@
 | E03-L863 | Segredos de push-public-key sem registro no .env.example | estado/03:863 | ✅ resolvido (E186) | E186 |  |
 | E03-L864 | Segredos de push-device-revoked sem registro no .env.example | estado/03:864 | ✅ resolvido (E186) | E186 |  |
 | E03-L865 | Segredos de send-campaign-push sem registro no .env.example | estado/03:865 | ✅ resolvido (E186) | E186 |  |
-| E03-L1095 | auctionEngine.ts: cópia de regra do banco sem uso | estado/03:1095 | ⬛ resíduo | E184 |  |
-| E03-L1104 | bossAlerts.ts: cópia de regra do banco sem uso | estado/03:1104 | ⬛ resíduo | E184 |  |
-| E03-L1105 | bossAutoHooks.ts: cópia de regra do banco sem uso | estado/03:1105 | ⬛ resíduo | E184 |  |
-| E03-L1122 | campaignTeamSplitRevert.ts: cópia de regra do banco sem uso | estado/03:1122 | ⬛ resíduo | E184 |  |
-| E03-L1123 | cardPackNotifications.ts: cópia de regra do banco sem uso | estado/03:1123 | ⬛ resíduo | E184 |  |
-| E03-L1124 | cardPackTriggers.ts: cópia de regra do banco sem uso | estado/03:1124 | ⬛ resíduo | E184 |  |
-| E03-L1176 | pushOutbox.ts: cópia de regra do banco sem uso | estado/03:1176 | ⬛ resíduo | E184 |  |
-| E03-L1197 | warAutoHooks.ts: cópia de regra do banco sem uso | estado/03:1197 | ⬛ resíduo | E184 |  |
+| E03-L1095 | auctionEngine.ts: cópia de regra do banco sem uso | estado/03:1095 | resolvido | resolvido (E184) |  |
+| E03-L1104 | bossAlerts.ts: cópia de regra do banco sem uso | estado/03:1104 | resolvido | resolvido (E184) |  |
+| E03-L1105 | bossAutoHooks.ts: cópia de regra do banco sem uso | estado/03:1105 | resolvido | resolvido (E184) |  |
+| E03-L1122 | campaignTeamSplitRevert.ts: cópia de regra do banco sem uso | estado/03:1122 | resolvido | resolvido (E184) |  |
+| E03-L1123 | cardPackNotifications.ts: cópia de regra do banco sem uso | estado/03:1123 | resolvido | resolvido (E184) |  |
+| E03-L1124 | cardPackTriggers.ts: cópia de regra do banco sem uso | estado/03:1124 | resolvido | resolvido (E184) |  |
+| E03-L1176 | pushOutbox.ts: cópia de regra do banco sem uso | estado/03:1176 | resolvido | resolvido (E184) |  |
+| E03-L1197 | warAutoHooks.ts: cópia de regra do banco sem uso | estado/03:1197 | resolvido | resolvido (E184) |  |
 | E03-L1096 | authValidations: senha não verificada aparece como segura | estado/03:1096 | ❌ não iniciado | E051 |  |
-| E03-L1136 | engagementInsights.ts depende de um serviço em execução | estado/03:1136 | ⬛ resíduo | E184 |  |
-| E03-L1189 | validations.ts: 12 de 25 esquemas sem uso | estado/03:1189 | ⬛ resíduo | E184 |  |
+| E03-L1136 | engagementInsights.ts depende de um serviço em execução | estado/03:1136 | resolvido | resolvido (E184) |  |
+| E03-L1189 | validations.ts: 12 de 25 esquemas sem uso | estado/03:1189 | resolvido | resolvido (E184) |  |
 | E03-L1193 | wagerIntegrityExport.ts: exportação retirada, código ficou | estado/03:1193 | ⬛ resíduo | E145 |  |
 | E03-L1196 | wagerScheduleExport.ts: planilha sem botão | estado/03:1196 | ⬛ resíduo | E145 |  |
 | OBS-SV-01 | Métodos de serviço que ninguém chama, fora dos já listados | estado/03:582 | ⬛ resíduo | E141 |  |
