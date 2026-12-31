@@ -10,7 +10,9 @@ MIGRATION="${1:?informe a migration}"
 TESTE="${2:?informe o arquivo de teste}"
 # 3o argumento opcional: esquema minimo alternativo (migrations fora da loja).
 ESQUEMA="${3:-esquema-minimo.sql}"
-PGDATA="${PGDATA:-/var/tmp/pgtest-$$}"
+# A area temporaria tem de ser do usuario que roda: como root, chown postgres da certo;
+# como o dono, nao (Operation not permitted).
+PGDATA="${PGDATA:-${TMPDIR:-/var/tmp}/pgtest-$$}"
 PORTA="${PGPORT:-55432}"
 # Precisa de servidor, nao so clientes: em algumas maquinas a versao mais nova de
 # /usr/lib/postgresql/*/bin traz psql sem initdb/pg_ctl.
@@ -23,27 +25,47 @@ if [ -z "$BIN" ]; then
 fi
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 
-limpar() { su postgres -c "$BIN/pg_ctl -D $PGDATA stop -m immediate" >/dev/null 2>&1 || true; rm -rf "$PGDATA"; }
+limpar() {
+  if [ "${SU_DEFINIDO:-}" = "1" ]; then
+    su postgres -c "$BIN/pg_ctl -D $PGDATA stop -m immediate" >/dev/null 2>&1 || true
+  else
+    "$BIN/pg_ctl" -D "$PGDATA" stop -m immediate >/dev/null 2>&1 || true
+  fi
+  rm -rf "$PGDATA";
+}
+SU_DEFINIDO=""
 trap limpar EXIT
 
-rm -rf "$PGDATA"; mkdir -p "$PGDATA"; chown postgres:postgres "$PGDATA"; chmod 700 "$PGDATA"
-su postgres -c "$BIN/initdb -U postgres -A trust -D $PGDATA" >/dev/null
-su postgres -c "$BIN/pg_ctl -D $PGDATA -o '-k /tmp -p $PORTA -c listen_addresses=' -l /tmp/pg-teste.log start" >/dev/null
+rm -rf "$PGDATA"; mkdir -p "$PGDATA"; chmod 700 "$PGDATA"
+SU="su postgres -c"
+if [ "$(id -u)" -ne 0 ]; then chown postgres:postgres "$PGDATA" 2>/dev/null || SU=""; fi
+if [ -n "$SU" ]; then
+  SU_DEFINIDO=1
+  su postgres -c "$BIN/initdb -U postgres -A trust -D $PGDATA" >/dev/null
+  su postgres -c "$BIN/pg_ctl -D $PGDATA -o '-k "$PGDATA" -p $PORTA -c listen_addresses=' -l "$PGDATA/pg-teste.log" start" >/dev/null
+else
+  "$BIN/initdb" -U postgres -A trust -D "$PGDATA" >/dev/null
+  "$BIN/pg_ctl" -D "$PGDATA" -o "-k $PGDATA -p $PORTA -c listen_addresses=" -l "$PGDATA/pg-teste.log" start >/dev/null
+fi
 sleep 2
 
-psql -h /tmp -p "$PORTA" -U postgres -q -f "$AQUI/$ESQUEMA" >/dev/null 2>&1 || true
+psql -h "$PGDATA" -p "$PORTA" -U postgres -q -f "$AQUI/$ESQUEMA" >/dev/null 2>&1 || true
 # anon/authenticated não existem fora do Supabase: os GRANT falham e tudo bem.
 # A migration precisa aplicar sem erro que nao seja de papel do Supabase.
 # Saida da migration vai para um arquivo: o teste e o que aparece na tela.
 MIG_LOG="$(mktemp)"
-psql -h /tmp -p "$PORTA" -U postgres -q -f "$MIGRATION" >"$MIG_LOG" 2>&1 || true
+psql -h "$PGDATA" -p "$PORTA" -U postgres -q -f "$MIGRATION" >"$MIG_LOG" 2>&1 || true
 ERROS="$(grep "^psql:.*ERROR" "$MIG_LOG" | grep -v "anon" | grep -v "authenticated" | grep -v "service_role" || true)"
 if [ -n "$ERROS" ]; then
   printf "%s\n" "$ERROS" >&2
   echo "a migration nao aplicou limpa no banco de teste" >&2
   exit 1
 fi
-psql -h /tmp -p "$PORTA" -U postgres -f "$TESTE"
+# O teste roda de dentro da pasta db-tests: os caminhos que ele cita sao do repositorio.
+cd "$AQUI"
+TESTE="$(basename "$TESTE")"
+RAIZ="$(cd "$AQUI/../.." && pwd)"
+psql -h "$PGDATA" -p "$PORTA" -U postgres -v raiz="$RAIZ" -f "$TESTE"
 STATUS=$?
 rm -f "$MIG_LOG"
 exit $STATUS

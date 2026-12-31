@@ -6,6 +6,24 @@
 -- RAISE NOTICE e nao muda dado nenhum fora do banco de ensaio.
 -- Uso: sudo scripts/db-tests/rodar.sh <base-com-as-migrations> scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql
 
+-- 0) O gatilho de guarda da producao recusa quem grava sem usuario logado. A
+--    migration o desliga so para a carga e tem de devolve-lo ligado.
+DO $confere_guarda$
+DECLARE
+  v_modo "char";
+  v_nome text;
+BEGIN
+  SELECT tgname, tgenabled INTO v_nome, v_modo FROM pg_trigger
+   WHERE tgrelid = 'public.pesos_tarefa'::regclass
+     AND tgname IN ('pesos_tarefa_antes_de_gravar', 'pesos_tarefa_guarda')
+   ORDER BY (tgname = 'pesos_tarefa_antes_de_gravar') DESC LIMIT 1;
+  IF v_nome IS NULL OR v_modo <> 'O' THEN
+    RAISE EXCEPTION 'guarda de pesos nao esta ligado (%, %)', coalesce(v_nome, 'sumiu'), v_modo;
+  END IF;
+  RAISE NOTICE 'guarda de pesos ok: % ligado (%).', v_nome, v_modo;
+END
+$confere_guarda$;
+
 DO $teste$
 DECLARE
   v integer;
@@ -195,7 +213,7 @@ CREATE TEMP TABLE antes_do_desfazer AS
     (SELECT dano_tipico FROM public.pesos_tarefa WHERE codigo = 'DP-01') AS dp01,
     (SELECT count(*) FROM public.pesos_tarefa WHERE dano_tipico = 5)     AS com_cinco;
 
-\i supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql
+\i :raiz/supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql
 
 DO $depois$
 DECLARE
