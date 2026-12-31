@@ -55,15 +55,15 @@ BEGIN
     RAISE EXCEPTION 'a tarefa CH-22 do Exemplo 2 nao entrou na carga';
   END IF;
 
-  -- 1b) A trava vai ate 5 e as 5 linhas com dano 5 no banco de hoje continuam 5 (nenhuma
-  --     delas esta na lista de correcao); sem a mudanca a trava 0..4 barrava esse valor.
+  -- 1b) A trava vai ate 5 e a correcao deixa os 12 gatilhos do dossie com dano 5; sem a
+  --     mudanca a trava 0..4 barrava esse valor. DP-01 sai de 1 para 2.
   SELECT count(*) INTO v_5 FROM public.pesos_tarefa WHERE dano_tipico = 5;
-  IF v_5 <> 5 THEN
-    RAISE EXCEPTION 'gatilhos com dano 5: % (esperado 5: CH-22, DS-07, DS-07b, SU-12, FI-04)', v_5;
+  IF v_5 <> 12 THEN
+    RAISE EXCEPTION 'gatilhos com dano 5: % (esperado 12)', v_5;
   END IF;
-  SELECT count(*) INTO v_5 FROM public.pesos_tarefa WHERE codigo = 'DP-01' AND dano_tipico = 1;
+  SELECT count(*) INTO v_5 FROM public.pesos_tarefa WHERE codigo = 'DP-01' AND dano_tipico = 2;
   IF v_5 <> 1 THEN
-    RAISE EXCEPTION 'DP-01 com dano 1: % (esperado 1)', v_5;
+    RAISE EXCEPTION 'DP-01 com dano 2: % (esperado 1)', v_5;
   END IF;
 
   -- 2) O peso gravado e o mesmo que a regra calcula (notas D-$-C-K-I + resposta rapida).
@@ -221,8 +221,8 @@ DECLARE
   v integer;
 BEGIN
   SELECT * INTO a FROM antes_do_desfazer;
-  IF a.dp01 <> 1 THEN RAISE EXCEPTION 'antes do desfazer DP-01 deveria valer 1 (vale %)', a.dp01; END IF;
-  IF a.com_cinco < 1 THEN RAISE EXCEPTION 'a correcao deveria ter deixado ao menos 1 gatilho com 5'; END IF;
+  IF a.dp01 <> 2 THEN RAISE EXCEPTION 'antes do desfazer DP-01 deveria valer 2 (vale %)', a.dp01; END IF;
+  IF a.com_cinco <> 12 THEN RAISE EXCEPTION 'a correcao deveria ter deixado 12 gatilhos com 5'; END IF;
 
   SELECT count(*) INTO v FROM information_schema.columns
    WHERE table_schema = 'public' AND table_name = 'pesos_tarefa'
