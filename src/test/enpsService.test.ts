@@ -48,7 +48,7 @@ const chamadas = (tabela: string, op: string) =>
 describe("enpsService.getSurveys", () => {
   it("anexa contagem de respostas e nota de cada pesquisa", async () => {
     db.definir("enps_surveys", { data: [{ id: "s1" }], error: null });
-    db.definir("enps_responses", { data: null, error: null, count: 8 });
+    db.definirRpc("enps_respostas", { data: Array(8).fill({ score: 10 }), error: null });
     db.definirRpc("calculate_enps_score", { data: 42, error: null });
 
     const [s] = await enpsService.getSurveys();
@@ -58,7 +58,7 @@ describe("enpsService.getSurveys", () => {
 
   it("contagem ausente vira zero", async () => {
     db.definir("enps_surveys", { data: [{ id: "s1" }], error: null });
-    db.definir("enps_responses", { data: null, error: null, count: null });
+    db.definirRpc("enps_respostas", { data: null, error: null });
     db.definirRpc("calculate_enps_score", { data: null, error: null });
 
     const [s] = await enpsService.getSurveys();
@@ -67,14 +67,13 @@ describe("enpsService.getSurveys", () => {
     expect(s.enps_score).toBeNull();
   });
 
-  it("a contagem é feita com head e sem trazer linhas", async () => {
+  it("conta pela função que não traz o autor, sem ler a tabela", async () => {
     db.definir("enps_surveys", { data: [{ id: "s1" }], error: null });
 
     await enpsService.getSurveys();
 
-    const [args] = chamadas("enps_responses", "select");
-    expect(args[1]).toEqual({ count: "exact", head: true });
-    expect(chamadas("enps_responses", "eq")).toContainEqual(["survey_id", "s1"]);
+    expect(db.state.calls).toContainEqual({ op: "rpc", args: ["enps_respostas", { p_survey_id: "s1" }] });
+    expect(chamadas("enps_responses", "select")).toHaveLength(0);
   });
 
   it("ordena do mais recente e filtra por status quando informado", async () => {
@@ -199,18 +198,33 @@ describe("enpsService.deleteSurvey", () => {
 });
 
 describe("enpsService.getResponses", () => {
-  it("filtra pela pesquisa e ordena do mais recente", async () => {
-    db.definir("enps_responses", { data: [{ id: "r1" }], error: null });
+  const semFuncao = () =>
+    db.definirRpc("enps_respostas", { data: null, error: { code: "PGRST202", message: "sem funcao" } });
 
-    await expect(enpsService.getResponses("s1")).resolves.toEqual([{ id: "r1" }]);
-    expect(chamadas("enps_responses", "eq")).toEqual([["survey_id", "s1"]]);
-    expect(chamadas("enps_responses", "order")).toEqual([["created_at", { ascending: false }]]);
+  it("devolve o que a função entrega, sem ler a tabela", async () => {
+    db.definirRpc("enps_respostas", { data: [{ score: 9 }], error: null });
+
+    await expect(enpsService.getResponses("s1")).resolves.toEqual([{ score: 9 }]);
+    expect(chamadas("enps_responses", "select")).toHaveLength(0);
   });
 
-  it("relança erro do banco", async () => {
-    db.definir("enps_responses", { data: null, error: { message: "x" } });
+  it("sem a função no banco lê a tabela, mas nunca pede o autor", async () => {
+    semFuncao();
+    db.definir("enps_responses", { data: [{ score: 9 }], error: null });
 
-    await expect(enpsService.getResponses("s1")).rejects.toEqual({ message: "x" });
+    await expect(enpsService.getResponses("s1")).resolves.toEqual([{ score: 9 }]);
+    expect(chamadas("enps_responses", "eq")).toEqual([["survey_id", "s1"]]);
+    expect(chamadas("enps_responses", "order")).toEqual([["created_at", { ascending: false }]]);
+    expect(chamadas("enps_responses", "select")[0][0]).not.toMatch(/user_id|\*/);
+  });
+
+  it("relança erro da função e da leitura antiga", async () => {
+    db.definirRpc("enps_respostas", { data: null, error: { code: "42501", message: "x" } });
+    await expect(enpsService.getResponses("s1")).rejects.toMatchObject({ code: "42501" });
+
+    semFuncao();
+    db.definir("enps_responses", { data: null, error: { message: "y" } });
+    await expect(enpsService.getResponses("s1")).rejects.toEqual({ message: "y" });
   });
 });
 
@@ -259,7 +273,7 @@ describe("enpsService.hasResponded", () => {
 
 describe("enpsService.getSurveyStats", () => {
   const comRespostas = (categories: string[]) =>
-    db.definir("enps_responses", { data: categories.map((category) => ({ score: 10, category })), error: null });
+    db.definirRpc("enps_respostas", { data: categories.map((category) => ({ score: 10, category })), error: null });
 
   it("calcula a nota como %promotores - %detratores", async () => {
     comRespostas(["promoter", "promoter", "passive", "detractor"]);
@@ -284,7 +298,7 @@ describe("enpsService.getSurveyStats", () => {
   });
 
   it("sem respostas tudo é zero", async () => {
-    db.definir("enps_responses", { data: [], error: null });
+    db.definirRpc("enps_respostas", { data: [], error: null });
 
     await expect(enpsService.getSurveyStats("s1")).resolves.toEqual({
       promoters: 0,
@@ -308,16 +322,8 @@ describe("enpsService.getSurveyStats", () => {
     expect(s.score).toBe(33);
   });
 
-  it("só busca score e category", async () => {
-    comRespostas([]);
-
-    await enpsService.getSurveyStats("s1");
-
-    expect(chamadas("enps_responses", "select")[0][0]).toBe("score, category");
-  });
-
   it("relança erro do banco", async () => {
-    db.definir("enps_responses", { data: null, error: { message: "x" } });
+    db.definirRpc("enps_respostas", { data: null, error: { message: "x" } });
 
     await expect(enpsService.getSurveyStats("s1")).rejects.toEqual({ message: "x" });
   });

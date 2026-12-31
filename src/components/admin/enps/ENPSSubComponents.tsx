@@ -393,8 +393,8 @@ export function SurveyDetailView({ surveyId }: { surveyId: string }) {
         <div>
           <h4 className="font-medium mb-3">Respostas ({responses?.length || 0})</h4>
           <div className="space-y-2 max-h-[300px] overflow-y-auto">
-            {responses?.map((response) => (
-              <Card key={response.id} className="bg-muted/30">
+            {responses?.map((response, posicao) => (
+              <Card key={posicao} className="bg-muted/30">
                 <CardContent className="p-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
@@ -405,7 +405,7 @@ export function SurveyDetailView({ surveyId }: { surveyId: string }) {
                         {response.category === "promoter" ? "Promotor" : response.category === "passive" ? "Neutro" : "Detrator"}
                       </span>
                     </div>
-                    <span className="text-xs text-muted-foreground">{format(new Date(response.created_at), "dd/MM/yyyy HH:mm")}</span>
+                    <span className="text-xs text-muted-foreground">{format(new Date(response.created_at), survey?.is_anonymous === false ? "dd/MM/yyyy HH:mm" : "dd/MM/yyyy")}</span>
                   </div>
                   {response.follow_up_answer && (
                     <p className="text-sm text-muted-foreground mt-2">"{response.follow_up_answer}"</p>
