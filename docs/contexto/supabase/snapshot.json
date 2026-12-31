@@ -299,9 +299,9 @@
         "name": "admin-alerts",
         "slug": "admin-alerts",
         "status": "ACTIVE",
-        "updated_at": 1798311509749,
+        "updated_at": 1798732999963,
         "verify_jwt": "[REDACTED]",
-        "version": 32
+        "version": 33
       },
       {
         "created_at": 1785958692086,
@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1798658954295,
+        "updated_at": 1798732999963,
         "verify_jwt": "[REDACTED]",
-        "version": 45
+        "version": 46
       },
       {
         "created_at": 1785958694074,
@@ -359,9 +359,9 @@
         "name": "competency-alerts",
         "slug": "competency-alerts",
         "status": "ACTIVE",
-        "updated_at": 1798311509749,
+        "updated_at": 1798732999963,
         "verify_jwt": "[REDACTED]",
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1794660083462,
@@ -371,9 +371,9 @@
         "name": "detect-new-device",
         "slug": "detect-new-device",
         "status": "ACTIVE",
-        "updated_at": 1798311509749,
+        "updated_at": 1798732999963,
         "verify_jwt": "[REDACTED]",
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1795376892642,
@@ -407,9 +407,9 @@
         "name": "generate-quiz-questions",
         "slug": "generate-quiz-questions",
         "status": "ACTIVE",
-        "updated_at": 1798311509749,
+        "updated_at": 1798732999963,
         "verify_jwt": "[REDACTED]",
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1798658923455,
@@ -419,9 +419,9 @@
         "name": "indicadores-360",
         "slug": "indicadores-360",
         "status": "ACTIVE",
-        "updated_at": 1798658954295,
+        "updated_at": 1798732999963,
         "verify_jwt": "[REDACTED]",
-        "version": 1
+        "version": 2
       },
       {
         "created_at": 1795514302582,
@@ -539,9 +539,9 @@
         "name": "verify-ip",
         "slug": "verify-ip",
         "status": "ACTIVE",
-        "updated_at": 1798311509749,
+        "updated_at": 1798732999963,
         "verify_jwt": "[REDACTED]",
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1794660109565,
@@ -575,9 +575,9 @@
         "name": "webhook-ping",
         "slug": "webhook-ping",
         "status": "ACTIVE",
-        "updated_at": 1798311509749,
+        "updated_at": 1798732999963,
         "verify_jwt": "[REDACTED]",
-        "version": 30
+        "version": 31
       },
       {
         "created_at": 1797303833178,

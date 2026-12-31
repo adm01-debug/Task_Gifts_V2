@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a4855b87541967acfca66ca35419f3009594ead8",
+  "sha": "7cbc65dbb628e5dd74cf7f98f3d94feaa743644f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 15:58 UTC",
+  "generated_at": "2026-12-31 16:05 UTC",
   "files_total": 2731,
   "code_files": 2532,
-  "code_lines": 416531
+  "code_lines": 416538
  },
  "version": "1.3.2",
- "facts_hash": "755f5a93e65339cd",
+ "facts_hash": "263ee2f24a54bd05",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -64316,7 +64316,7 @@
   {
    "module": "scripts",
    "files": 92,
-   "lines": 27341,
+   "lines": 27348,
    "tables": [
     "a",
     "contacts",
@@ -170674,7 +170674,7 @@
   },
   "scripts/ci/check-migration-drift.unit.mjs": {
    "path": "scripts/ci/check-migration-drift.unit.mjs",
-   "lines": 545,
+   "lines": 551,
    "rule_comments": [
     "Consertar METADE do problema nao pode reprovar (era o bug: a chave tinha (Nx))."
    ],
@@ -170813,7 +170813,7 @@
   },
   "scripts/db-audit/check-migration-drift.mjs": {
    "path": "scripts/db-audit/check-migration-drift.mjs",
-   "lines": 767,
+   "lines": 768,
    "exports": [
     "const TIPOS",
     "function limparCorpo",
@@ -171123,7 +171123,7 @@
   },
   "scripts/db-tests/exclusao-logica.sql": {
    "path": "scripts/db-tests/exclusao-logica.sql",
-   "lines": 73,
+   "lines": 72,
    "rule_comments": [
     "FROM public.registros_excluidos', 'permission denied', 'sem leitura direta');"
    ],
@@ -171189,7 +171189,7 @@
   },
   "scripts/db-tests/missao-e-kudos-sem-forja.sql": {
    "path": "scripts/db-tests/missao-e-kudos-sem-forja.sql",
-   "lines": 246,
+   "lines": 247,
    "temporal": [
     "insert into public.attendance_records (user_id, check_in, is_punctual) values (:m, now() - interval '45 days', true);",
     "insert into public.two_factor_sessions values (:s, 'uid:' || :s, now() + interval '1 hour');"
@@ -225299,10 +225299,23 @@
   }
  },
  "git": {
-  "sha": "a4855b87541967acfca66ca35419f3009594ead8",
+  "sha": "7cbc65dbb628e5dd74cf7f98f3d94feaa743644f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "7cbc65d",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "test(banco): dois ensaios quebrados voltam a passar e gatilho nao e truncate (#1287)",
+    "files": [
+     "scripts/ci/check-migration-drift.unit.mjs",
+     "scripts/db-audit/check-migration-drift.mjs",
+     "scripts/db-tests/exclusao-logica.sql",
+     "scripts/db-tests/missao-e-kudos-sem-forja.sql",
+     "scripts/db-tests/sugestao.yml"
+    ]
+   },
    {
     "sha": "a4855b8",
     "date": "2026-12-31",
@@ -225756,19 +225769,6 @@
      "src/test/nr1Export.simulation.test.ts",
      "src/test/wagerReenvioFalhas154.test.tsx"
     ]
-   },
-   {
-    "sha": "b3bcd34",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: modelo 'nada se perde' generico para adotar em qualquer sistema (E768) (#1247)",
-    "files": [
-     "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/ADOCAO.md",
-     "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/antes.sql",
-     "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/modelo.sql",
-     "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/teste.sql",
-     "docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/volta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -225781,6 +225781,10 @@
     5
    ],
    [
+    "scripts/db-tests/sugestao.yml",
+    4
+   ],
+   [
     "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
     4
    ],
@@ -225789,12 +225793,12 @@
     3
    ],
    [
-    "scripts/db-tests/sugestao.yml",
+    "scripts/db-tests/esquema-e456-pesos.sql",
     3
    ],
    [
-    "scripts/db-tests/esquema-e456-pesos.sql",
-    3
+    "scripts/db-tests/exclusao-logica.sql",
+    2
    ],
    [
     "src/pages/Achievements.tsx",
@@ -225846,10 +225850,6 @@
    ],
    [
     "src/test/pesoDeTarefaNaTela.test.ts",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ]
   ]

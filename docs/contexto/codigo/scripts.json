@@ -135,7 +135,7 @@
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
    "descricao": "* Guarda das migrations de supabase/migrations/.",
-   "linhas": 767,
+   "linhas": 768,
    "env": [
     "MIGRATIONS_DIR",
     "MIGRATION_BASELINE",
@@ -423,7 +423,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/esquema-missao-kudos.sql",
@@ -491,7 +491,7 @@
   {
    "arquivo": "scripts/db-tests/exclusao-logica.sql",
    "descricao": null,
-   "linhas": 73,
+   "linhas": 72,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -590,11 +590,11 @@
   {
    "arquivo": "scripts/db-tests/missao-e-kudos-sem-forja.sql",
    "descricao": null,
-   "linhas": 246,
+   "linhas": 247,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/missao-e-kudos.sql",

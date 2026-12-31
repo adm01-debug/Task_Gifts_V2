@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 16:05 UTC
+
+- **edge functions** alterado (8): `admin-alerts`, `ai-coach`, `competency-alerts`, `detect-new-device`, `generate-quiz-questions`, `indicadores-360`, `verify-ip`, `webhook-ping`
+
 ## 2026-12-31 14:38 UTC
 
 - **config: auth_config** alterado (1): `auth_config`

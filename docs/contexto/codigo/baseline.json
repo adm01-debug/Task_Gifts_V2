@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a4855b87541967acfca66ca35419f3009594ead8",
+  "commit": "7cbc65dbb628e5dd74cf7f98f3d94feaa743644f",
   "branch": "main",
-  "data_commit": "2026-12-31T12:45:16-03:00",
+  "data_commit": "2026-12-31T12:56:25-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7cbc65d",
+    "data": "2026-12-31",
+    "assunto": "test(banco): dois ensaios quebrados voltam a passar e gatilho nao e truncate (#1287)"
+   },
    {
     "sha": "a4855b8",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "d3c42e4",
     "data": "2026-12-30",
     "assunto": "chore(e338): consulta pronta para conferir a porta depois do apply (#1261)"
-   },
-   {
-    "sha": "9774315",
-    "data": "2026-12-30",
-    "assunto": "chore(e183): tira a exportacao de relatorio do sistema (#1256)"
    }
   ],
-  "arquivos_mudados_7d": 918,
+  "arquivos_mudados_7d": 920,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2714,
   "arquivos_codigo": 2022,
-  "linhas_codigo": 341474,
+  "linhas_codigo": 341481,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -364,11 +364,11 @@
   },
   "scripts/ci": {
    "arquivos": 14,
-   "linhas": 2191
+   "linhas": 2197
   },
   "scripts/db-audit": {
    "arquivos": 3,
-   "linhas": 1164
+   "linhas": 1165
   },
   "scripts/graphify-local.mjs": {
    "arquivos": 1,
@@ -546,7 +546,7 @@
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-   "linhas": 767
+   "linhas": 768
   },
   {
    "arquivo": "src/components/admin/BadgesETitulosAdmin.tsx",
@@ -741,14 +741,12 @@
    "scripts/db-tests/esquema-liga.sql",
    "scripts/db-tests/esquema-loja-admin-e-teto.sql",
    "scripts/db-tests/esquema-metricas-executivas.sql",
-   "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",
    "scripts/db-tests/esquema-relatorio-executivo.sql",
    "scripts/db-tests/kudos-so-pela-rpc.sql",
    "scripts/db-tests/liga-xp-no-servidor.sql",
    "scripts/db-tests/loja-admin-grava.sql",
    "scripts/db-tests/metricas-executivas.sql",
-   "scripts/db-tests/missao-e-kudos-sem-forja.sql",
    "scripts/db-tests/ponto-no-servidor.sql",
    "scripts/db-tests/resgate-com-teto.sql",
    "scripts/db-tests/titulos-compra.sql"

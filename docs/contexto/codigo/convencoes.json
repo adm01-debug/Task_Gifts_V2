@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(banco): dois ensaios quebrados voltam a passar e gatilho nao e truncate (#1287)",
    "fix(design): margem lateral volta em 33 telas que encostavam na borda (#1286)",
    "security(ia): so admin e gestor geram perguntas de quiz com IA (#1285)",
    "fix(banco): ensaio de banco volta a rodar como root e como postgres (#1280)",
-   "test(e338): prova da porta 360 pelo caminho do consumidor vai para supabase/tests (#1284)",
-   "fix(banco): ensaio da E456 roda como root e como postgres (#1283)"
+   "test(e338): prova da porta 360 pelo caminho do consumidor vai para supabase/tests (#1284)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
