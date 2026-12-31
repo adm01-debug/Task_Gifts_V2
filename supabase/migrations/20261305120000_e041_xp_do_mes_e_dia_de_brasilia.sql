@@ -24,7 +24,7 @@ AS $function$
   SELECT (p_quando AT TIME ZONE 'America/Sao_Paulo')::date;
 $function$;
 
-REVOKE EXECUTE ON FUNCTION public.data_local(timestamptz) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.data_local(timestamptz) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.data_local(timestamptz) TO authenticated, service_role;
 
 CREATE OR REPLACE FUNCTION public.get_monthly_trends()
