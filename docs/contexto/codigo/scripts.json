@@ -302,7 +302,7 @@
   {
    "arquivo": "scripts/db-tests/esquema-e456-pesos.sql",
    "descricao": null,
-   "linhas": 1010,
+   "linhas": 1004,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -671,7 +671,7 @@
   {
    "arquivo": "scripts/db-tests/rodar.sh",
    "descricao": "Sobe um Postgres descartável, aplica o esquema mínimo + a migration pedida e roda o arquivo de teste. Nunca toca o banco de produção.",
-   "linhas": 147,
+   "linhas": 151,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

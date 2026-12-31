@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(e338): prova da porta 360 pelo caminho do consumidor vai para supabase/tests (#1284)",
+   "fix(banco): ensaio da E456 roda como root e como postgres (#1283)",
    "fix(banco): desfazer dos pesos da E456 nao apaga o que a carga anterior criou (#1282)",
    "test(e338): porta 360 provada pelo runner da suite (#1279)",
-   "chore: atualiza o grafo do Graphify [auto] (#1277)",
-   "fix(banco): desfazer dos pesos da E456 devolve os valores sem apagar colunas (#1276)",
-   "fix(banco): correcao dos pesos da E456 volta a gravar os 88 valores certos (#1275)"
+   "chore: atualiza o grafo do Graphify [auto] (#1277)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

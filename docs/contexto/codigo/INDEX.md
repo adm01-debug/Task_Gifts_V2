@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `636e88cff6f376b725bea6e5bee9525d18ef3c89` (2026-12-31T10:52:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `16bc2c63de421bc930bb880b8a8d9c374ee196ae` (2026-12-31T11:28:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1989), SQL (502), Markdown (129), JavaScript (28), JSON (19), YAML (12), Shell (6), Python (5)
+- linguagens: TypeScript (1989), SQL (503), Markdown (129), JavaScript (28), JSON (19), YAML (12), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2712 |
+| arquivos_total | 2713 |
 | arquivos_codigo | 2021 |
 | linhas_codigo | 341373 |
 | rotas | 98 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 261 |
 | migrations | 424 |
 | cron_jobs | 48 |
-| testes | 798 |
+| testes | 799 |
 | workflows | 8 |
 | scripts | 81 |
 | docs_md | 129 |
@@ -318,7 +318,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17719 nós · 44731 arestas · 1284 comunidades · grafo do commit `636e88cf`
+- 17720 nós · 44731 arestas · 1285 comunidades · grafo do commit `16bc2c63`
 - comunidades maiores: card.tsx (398), vitest (393), button.tsx (390), cn (287), badge.tsx (282), @testing-library/react (221), react (198), client.ts (193), @tanstack/react-query (135), NotificationCenter.tsx (132), requestId.ts (120), contracts/index.ts (118)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -418,6 +418,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `16bc2c6` test(e338): prova da porta 360 pelo caminho do consumidor vai para supabase/tests (#1284)
+- 2026-12-31 `594b740` fix(banco): ensaio da E456 roda como root e como postgres (#1283)
 - 2026-12-31 `636e88c` fix(banco): desfazer dos pesos da E456 nao apaga o que a carga anterior criou (#1282)
 - 2026-12-31 `85b7ab0` test(e338): porta 360 provada pelo runner da suite (#1279)
 - 2026-12-31 `bb431ed` chore: atualiza o grafo do Graphify [auto] (#1277)
@@ -431,8 +433,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `db032c9` chore(garimpo): G037 reconferido com os 5 ramos de trabalho abertos um a um (#1268)
 - 2026-12-30 `8a98d63` chore(garimpo): fecha G033 e G025 com prova arquivo a arquivo (#1267)
 - 2026-12-30 `a95037a` feat(e456): carga inicial de pesos, bonus com teto e estorno (#1254)
-- 2026-12-30 `47a22d3` test(e338): prova da porta 360 vira teste de banco descartavel, sem criar admin em producao (#1265)
-- 2026-12-30 `11ec562` chore(garimpo): inventario das 6 fontes de trabalho descartado (#1264)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

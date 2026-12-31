@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 14:38 UTC
+
+- **config: auth_config** alterado (1): `auth_config`
+
 ## 2026-12-31 14:22 UTC
 
 - **functions** alterado (1): `public.aplicar_trilha_exclusao()`

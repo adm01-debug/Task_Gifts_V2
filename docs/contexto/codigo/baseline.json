@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "636e88cff6f376b725bea6e5bee9525d18ef3c89",
+  "commit": "16bc2c63de421bc930bb880b8a8d9c374ee196ae",
   "branch": "main",
-  "data_commit": "2026-12-31T10:52:06-03:00",
+  "data_commit": "2026-12-31T11:28:17-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "16bc2c6",
+    "data": "2026-12-31",
+    "assunto": "test(e338): prova da porta 360 pelo caminho do consumidor vai para supabase/tests (#1284)"
+   },
+   {
+    "sha": "594b740",
+    "data": "2026-12-31",
+    "assunto": "fix(banco): ensaio da E456 roda como root e como postgres (#1283)"
+   },
    {
     "sha": "636e88c",
     "data": "2026-12-31",
@@ -121,19 +131,9 @@
     "sha": "fcdf0a1",
     "data": "2026-12-30",
     "assunto": "feat(e456): tela de peso das tarefas ligada ao banco (#1251)"
-   },
-   {
-    "sha": "11873de",
-    "data": "2026-12-29",
-    "assunto": "fix: retirar a exportacao de relatorio (CSV/Excel) das telas restantes (#1249)"
-   },
-   {
-    "sha": "b3bcd34",
-    "data": "2026-12-29",
-    "assunto": "feat: modelo 'nada se perde' generico para adotar em qualquer sistema (E768) (#1247)"
    }
   ],
-  "arquivos_mudados_7d": 919,
+  "arquivos_mudados_7d": 920,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2712,
+  "arquivos_total": 2713,
   "arquivos_codigo": 2021,
   "linhas_codigo": 341373,
   "rotas": 98,
@@ -328,7 +328,7 @@
   "tabelas": 261,
   "migrations": 424,
   "cron_jobs": 48,
-  "testes": 798,
+  "testes": 799,
   "workflows": 8,
   "scripts": 81,
   "docs_md": 129

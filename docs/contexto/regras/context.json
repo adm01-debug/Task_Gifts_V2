@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "636e88cff6f376b725bea6e5bee9525d18ef3c89",
+  "sha": "16bc2c63de421bc930bb880b8a8d9c374ee196ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 14:19 UTC",
-  "files_total": 2729,
-  "code_files": 2530,
-  "code_lines": 416352
+  "generated_at": "2026-12-31 14:33 UTC",
+  "files_total": 2730,
+  "code_files": 2531,
+  "code_lines": 416430
  },
  "version": "1.3.2",
- "facts_hash": "086fafa56c124e8a",
+ "facts_hash": "0bc36ee8c904717d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -208,7 +208,7 @@
   "languages": {
    ".ts": 1043,
    ".tsx": 948,
-   ".sql": 502,
+   ".sql": 503,
    ".mjs": 28,
    ".py": 6,
    ".js": 3
@@ -41534,6 +41534,7 @@
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
+   "supabase/tests/e338-porta-360-consumidor.sql",
    "supabase/tests/porta-indicadores-360.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -64314,7 +64315,7 @@
   {
    "module": "scripts",
    "files": 92,
-   "lines": 27347,
+   "lines": 27341,
    "tables": [
     "a",
     "contacts",
@@ -66214,14 +66215,15 @@
   },
   {
    "module": "supabase/tests",
-   "files": 3,
-   "lines": 682,
+   "files": 4,
+   "lines": 766,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "supabase/tests/e338-porta-360-consumidor.sql",
     "supabase/tests/porta-indicadores-360.sql",
     "supabase/tests/climate/assertions.sql",
     "supabase/tests/climate/stubs.sql"
@@ -170965,7 +170967,7 @@
   },
   "scripts/db-tests/esquema-e456-pesos.sql": {
    "path": "scripts/db-tests/esquema-e456-pesos.sql",
-   "lines": 1010,
+   "lines": 1004,
    "role_checks": [
     "admin",
     "manager"
@@ -225092,6 +225094,14 @@
    "path": "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql",
    "lines": 168
   },
+  "supabase/tests/e338-porta-360-consumidor.sql": {
+   "path": "supabase/tests/e338-porta-360-consumidor.sql",
+   "lines": 84,
+   "is_test": true,
+   "temporal": [
+    "VALUES (v_quest, v_uid, now() - interval '1 day', now());"
+   ]
+  },
   "supabase/tests/porta-indicadores-360.sql": {
    "path": "supabase/tests/porta-indicadores-360.sql",
    "lines": 128,
@@ -225242,10 +225252,31 @@
   }
  },
  "git": {
-  "sha": "636e88cff6f376b725bea6e5bee9525d18ef3c89",
+  "sha": "16bc2c63de421bc930bb880b8a8d9c374ee196ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "16bc2c6",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "test(e338): prova da porta 360 pelo caminho do consumidor vai para supabase/tests (#1284)",
+    "files": [
+     "scripts/db-tests/rodar.sh",
+     "scripts/db-tests/sugestao.yml",
+     "supabase/tests/e338-porta-360-consumidor.sql"
+    ]
+   },
+   {
+    "sha": "594b740",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(banco): ensaio da E456 roda como root e como postgres (#1283)",
+    "files": [
+     "scripts/db-tests/esquema-e456-pesos.sql",
+     "scripts/db-tests/rodar.sh"
+    ]
+   },
    {
     "sha": "636e88c",
     "date": "2026-12-31",
@@ -225672,36 +225703,6 @@
      "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
      "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql"
     ]
-   },
-   {
-    "sha": "70c7835",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: porta de numeros indicadores-360 para o Promo 360 (#1244)",
-    "files": [
-     "docs/contratos/indicadores-360/gifts.md",
-     "scripts/db-audit/migration-pendentes.json",
-     "src/integrations/supabase/types.ts",
-     "src/test/portaIndicadores360.test.ts",
-     "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
-     "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql"
-    ]
-   },
-   {
-    "sha": "3c9cd05",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(exclusao): telas apontam para Registros excluidos em vez de prometer irreversibilidade (#1243)",
-    "files": [
-     "src/components/ProfileKudosSection.tsx",
-     "src/components/admin/IpWhitelistManager.tsx",
-     "src/components/admin/departments/DepartmentDialogs.tsx",
-     "src/components/security/PasskeysPanel.tsx",
-     "src/components/security/RateLimitRulesPanel.tsx",
-     "src/components/shop-admin/RewardsManager.tsx",
-     "src/pages/QuizAdmin.tsx",
-     "src/test/textosExclusaoTrilha183.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -225710,28 +225711,24 @@
     6
    ],
    [
+    "scripts/db-tests/rodar.sh",
+    5
+   ],
+   [
     "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
     4
    ],
    [
-    "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
-    "scripts/db-tests/rodar.sh",
-    3
-   ],
-   [
-    "scripts/db-audit/migration-pendentes.json",
+    "scripts/db-tests/sugestao.yml",
     3
    ],
    [
     "scripts/db-tests/esquema-e456-pesos.sql",
-    2
+    3
    ],
    [
-    "scripts/db-tests/sugestao.yml",
-    2
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "scripts/db-tests/esquema-porta-360.sql",
@@ -225778,11 +225775,15 @@
     2
    ],
    [
-    "src/test/portaIndicadores360.test.ts",
+    "eslint-suppressions.json",
     2
    ],
    [
-    "eslint-suppressions.json",
+    "src/components/board/BoardChallengeReport.tsx",
+    2
+   ],
+   [
+    "src/components/boss/BossConsolidatedReportCard.tsx",
     2
    ]
   ]
