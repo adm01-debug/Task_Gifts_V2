@@ -2,7 +2,7 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
-## 2026-12-31 12:24 UTC
+## 2026-12-31 12:33 UTC
 
 - **constraints** alterado (1): `public.pesos_tarefa.pesos_tarefa_dano_tipico_check`
 - **migrations** adicionado (1): `20261304091100_pesos_corrigidos_bonus_e_estorno`
