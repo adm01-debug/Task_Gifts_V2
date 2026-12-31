@@ -8,4 +8,4 @@
     - 20261303090000_trilha_nas_tabelas_tecnicas.sql
   migrations:
     - 20261302110000_porta_indicadores_360_gifts.sql
-  teste: ../../supabase/tests/porta-indicadores-360.sql
+  teste: porta-indicadores-360.sql
