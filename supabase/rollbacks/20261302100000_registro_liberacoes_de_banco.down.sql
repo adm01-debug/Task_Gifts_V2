@@ -4,30 +4,29 @@
 --
 -- A tabela e trilha permanente (quem liberou, qual PR, qual commit, com que prova):
 -- o status de commit some depois do merge, este registro nao. Por isso a tabela so
--- pode sair VAZIA. Havendo qualquer linha, o desfazer recusa com erro e nada e apagado.
-
-DROP FUNCTION IF EXISTS public.registrar_liberacao_de_banco(integer, text, text, text);
+-- pode sair VAZIA. Havendo qualquer linha, o desfazer recusa com erro e NADA e apagado
+-- (a funcao tambem fica: tudo acontece dentro do mesmo bloco, depois da conferencia).
 
 DO $confere_trilha$
 DECLARE
   v_linhas bigint;
 BEGIN
   IF to_regclass('public.liberacoes_de_banco') IS NULL THEN
-    RAISE NOTICE 'desfazer ok: tabela liberacoes_de_banco nao existe, nada a remover.';
-    RETURN;
+    RAISE NOTICE 'desfazer ok: tabela liberacoes_de_banco nao existe; removendo so a funcao, se houver.';
+  ELSE
+    EXECUTE 'SELECT count(*) FROM public.liberacoes_de_banco' INTO v_linhas;
+
+    IF v_linhas > 0 THEN
+      RAISE EXCEPTION
+        'desfazer recusado: public.liberacoes_de_banco tem % linha(s) de trilha permanente. '
+        'A tabela so pode cair vazia; preserve ou exporte o registro antes.', v_linhas
+        USING HINT = 'Este registro e a unica prova de quem liberou DDL em producao depois do merge.';
+    END IF;
+
+    RAISE NOTICE 'desfazer ok: liberacoes_de_banco vazia (0 linhas), tabela pode sair.';
   END IF;
 
-  EXECUTE 'SELECT count(*) FROM public.liberacoes_de_banco' INTO v_linhas;
-
-  IF v_linhas > 0 THEN
-    RAISE EXCEPTION
-      'desfazer recusado: public.liberacoes_de_banco tem % linha(s) de trilha permanente. '
-      'A tabela so pode cair vazia; preserve ou exporte o registro antes.', v_linhas
-      USING HINT = 'Este registro e a unica prova de quem liberou DDL em producao depois do merge.';
-  END IF;
-
-  RAISE NOTICE 'desfazer ok: liberacoes_de_banco vazia (0 linhas), tabela pode sair.';
+  DROP FUNCTION IF EXISTS public.registrar_liberacao_de_banco(integer, text, text, text);
+  DROP TABLE IF EXISTS public.liberacoes_de_banco;
 END
 $confere_trilha$;
-
-DROP TABLE IF EXISTS public.liberacoes_de_banco;
