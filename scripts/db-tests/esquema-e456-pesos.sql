@@ -3,6 +3,10 @@ create schema if not exists auth;
 create or replace function auth.uid() returns uuid language sql stable as $$
   select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
+-- has_role vem depois na ordem da producao (papeis); aqui entra antes porque a copia da
+-- 20261302120000 ja o chama.
+create or replace function public.has_role(p_user uuid, p_role text) returns boolean
+  language sql stable as $$ select true; $$;
 create table public.profiles (id uuid primary key, coins integer not null default 0);
 create type public.reward_category as enum ('product','benefit','experience');
 create type public.reward_rarity as enum ('common','rare','epic','legendary');
@@ -802,7 +806,21 @@ $fn$;
 REVOKE ALL ON FUNCTION public.meu_extrato_de_pontos(integer) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.meu_extrato_de_pontos(integer) TO authenticated;
 
-SELECT public.aplicar_trilha_exclusao();
+-- A trilha entra aqui, depois da copia: na producao ela nasce antes, mas aplica-la
+-- antes da 20261302120000 troca o tipo de retorno de funcao que essa migration criou.
+\i :raiz/supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql
+\i :raiz/supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql
+
+-- As colunas novas nascem na 20261304090000; aqui elas ficam iguais para a carga
+-- literal das 104 linhas ter onde entrar (a migration roda de novo sem efeito).
+ALTER TABLE public.pesos_tarefa
+  ADD COLUMN IF NOT EXISTS codigo text,
+  ADD COLUMN IF NOT EXISTS cargo text,
+  ADD COLUMN IF NOT EXISTS dano_tipico smallint NOT NULL DEFAULT 0 CHECK (dano_tipico BETWEEN 0 AND 4),
+  ADD COLUMN IF NOT EXISTS causa_externa text NOT NULL DEFAULT 'nao';
+
+CREATE UNIQUE INDEX IF NOT EXISTS pesos_tarefa_codigo_uk
+  ON public.pesos_tarefa (sistema, codigo) WHERE codigo IS NOT NULL;
 
 create role anon;
 create role authenticated;
