@@ -2,10 +2,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/services/loggingService";
 import { MIN_RESPONDENTS } from "@/services/engagementDiagnosticsService";
 import type { Database, Json } from "@/integrations/supabase/types";
+import type { ClimatePillar } from "@/lib/pilaresDoClima";
 
-export type ClimatePillar = 
-  | 'recognition' | 'autonomy' | 'growth' | 'leadership' | 'peers'
-  | 'purpose' | 'environment' | 'communication' | 'benefits' | 'balance';
+export type { ClimatePillar } from "@/lib/pilaresDoClima";
+export { PILLAR_LABELS } from "@/lib/pilaresDoClima";
 
 export interface ClimateSurvey {
   id: string;
@@ -63,19 +63,6 @@ export interface ClimateSurveyEnps {
   suppressed: boolean;
   min_responses: number;
 }
-
-export const PILLAR_LABELS: Record<ClimatePillar, { pt: string; en: string; es: string }> = {
-  recognition: { pt: 'Reconhecimento', en: 'Recognition', es: 'Reconocimiento' },
-  autonomy: { pt: 'Autonomia', en: 'Autonomy', es: 'Autonomía' },
-  growth: { pt: 'Crescimento', en: 'Growth', es: 'Crecimiento' },
-  leadership: { pt: 'Liderança', en: 'Leadership', es: 'Liderazgo' },
-  peers: { pt: 'Pares', en: 'Peers', es: 'Pares' },
-  purpose: { pt: 'Propósito', en: 'Purpose', es: 'Propósito' },
-  environment: { pt: 'Ambiente', en: 'Environment', es: 'Ambiente' },
-  communication: { pt: 'Comunicação', en: 'Communication', es: 'Comunicación' },
-  benefits: { pt: 'Benefícios', en: 'Benefits', es: 'Beneficios' },
-  balance: { pt: 'Equilíbrio', en: 'Balance', es: 'Equilibrio' },
-};
 
 export const climateSurveyService = {
   async getSurveys(status?: string): Promise<ClimateSurvey[]> {
