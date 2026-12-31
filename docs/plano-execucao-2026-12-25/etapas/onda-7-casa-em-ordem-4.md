@@ -66,13 +66,13 @@ Objetivo: Limpeza, testes e documentos que evitam retrabalho. Leia antes as [reg
 - **Escopo — NÃO fazer:** Não apagar pushOutboxHealth.ts nem os espelhos usados em tela; não mudar regra de esquema vivo. Se E025 adotar shopRewardSchema antes, mantê-lo.
 - **Arquivos/objetos esperados:** `src/lib/` (8 arquivos), `src/test/` (8 *.simulation.test.ts), `docs/estado/03-hooks-services-lib.md`, `src/lib/validations.ts`, `src/lib/engagementInsights.ts`, `src/lib/pilaresDoClima.ts` (novo), `src/services/climateSurveyService.ts`.
 - **Checklist de conclusão:**
-  - [ ] `rg -n "lib/(auctionEngine|bossAlerts|bossAutoHooks|campaignTeamSplitRevert|cardPackNotifications|cardPackTriggers|pushOutbox|warAutoHooks)\"" src` vazio
-  - [ ] `npm run typecheck`, `npm run lint` e `npm test` com código 0
-  - [ ] `rg -n "import \{" src/lib/engagementInsights.ts` sem "@/services"
-  - [ ] `rg -n "All forms should use" src/lib/validations.ts` vazio
-  - [ ] `npm run typecheck`, `npm run lint` e `npm test` com código 0
-  - [ ] CI verde, PR mergeada na `main` e deploy da Vercel READY
-  - [ ] Inventário atualizado: os 10 IDs do rastreio → resolvido (E184)
+  - [x] `rg -n "lib/(auctionEngine|bossAlerts|bossAutoHooks|campaignTeamSplitRevert|cardPackNotifications|cardPackTriggers|pushOutbox|warAutoHooks)\"" src` vazio (saida vazia, PR #1311)
+  - [x] `npm run typecheck`, `npm run lint` e `npm test` com código 0
+  - [x] `rg -n "import \{" src/lib/engagementInsights.ts` sem "@/services" (importa de `@/lib/pilaresDoClima`, PR #1310)
+  - [x] `rg -n "All forms should use" src/lib/validations.ts` vazio (0 ocorrencias, PR #1311)
+  - [x] `npm run typecheck`, `npm run lint` e `npm test` com código 0
+  - [x] CI verde, PR mergeada na `main` e deploy da Vercel READY
+  - [x] Inventário atualizado: os 10 IDs do rastreio → resolvido (E184)
 - **Evidência a anexar:** Saída dos comandos · **Rollback:** Reverter a PR · **Se travar:** registrar o erro aqui e parar (regra 11).
 
 ### E185 — Atualizar os inventários de páginas, componentes, hooks, serviços e lib
