@@ -5129,6 +5129,7 @@
    "src/pages/IncidentMetrics.tsx",
    "src/pages/Leagues.tsx",
    "src/pages/LearningTrails.tsx",
+   "src/pages/LiberacoesDeBanco.tsx",
    "src/pages/LightningQuizPage.tsx",
    "src/pages/LuckyWheelAdmin.tsx",
    "src/pages/LuckyWheelPage.tsx",
@@ -6038,6 +6039,17 @@
    "src/hooks/useTrails.ts",
    "src/hooks/useUrlState.ts",
    "src/services/trailsService.ts"
+  ],
+  "src/pages/LiberacoesDeBanco.tsx": [
+   "src/components/navigation/BackLink.tsx",
+   "src/components/navigation/comRegiaoPrincipal.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/error-state.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/services/liberacoesDeBancoService.ts"
   ],
   "src/pages/LightningQuizPage.tsx": [
    "src/components/SEOHead.tsx",
@@ -7212,6 +7224,9 @@
    "src/lib/authSessao.ts",
    "src/lib/diaLocal.ts",
    "src/services/loggingService.ts"
+  ],
+  "src/services/liberacoesDeBancoService.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/lightningQuizService.ts": [
    "src/integrations/supabase/client.ts",

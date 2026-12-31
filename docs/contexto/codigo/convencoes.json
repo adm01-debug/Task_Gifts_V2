@@ -18,11 +18,11 @@
   ],
   "servicos_logica": [
    "src/lib (141)",
-   "src/services (120)",
+   "src/services (121)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (761)",
+   "co-localizado (*.test) (762)",
    "outro (14)",
    "co-localizado (__tests__) (7)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(admin): resgata registro permanente de liberacoes de banco (ramo esquecido) (#1312)",
    "fix(pesquisas): lembrete, anonimato e aviso de clima no mesmo lote (#1302)",
    "fix(clima): aviso da pesquisa no celular abre a pesquisa e nao a tela inicial (#1296)",
    "security(anonimato): opinioes, pesquisa continua e enps nao mostram mais o autor (#1298)",
-   "feat(e041): XP mensal e o ganho do mes, datas de Brasilia e painel de quiz do gestor (#1297)",
-   "refactor(e184): pilares do clima saem do servico para a lib e a lib nao importa mais services (#1310)"
+   "feat(e041): XP mensal e o ganho do mes, datas de Brasilia e painel de quiz do gestor (#1297)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

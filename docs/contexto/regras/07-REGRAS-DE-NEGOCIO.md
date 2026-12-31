@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d592319fd` · branch `main` · 2026-12-31 21:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f878552010` · branch `main` · 2026-12-31 22:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `notifications` | Users can delete their own notifications | DELETE | authenticated | permissive | `(auth.uid() = user_id)` |  |
 | `notifications` | Users can update their own notifications | UPDATE | authenticated | permissive | `(auth.uid() = user_id)` |  |
 | `notifications` | Users can view their own notifications | SELECT | authenticated | permissive | `(auth.uid() = user_id)` |  |
-| … +269 linhas — lista completa em `context.json` | | | | | | |
+| … +271 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +2023 linhas — lista completa em `context.json` | | |
+| … +2033 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1073,7 +1073,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `zapp_destinos_do_colaborador` | somente administracao consulta destinos de outro colaborador | `supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql` |
 | `zapp_destinos_do_sem_conta` | somente administracao consulta destinos | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
 | `zapp_definir_opt_out_sem_conta` | sem e-mail na sessao | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
-| … +51 linhas — lista completa em `context.json` | | |
+| … +57 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3465,6 +3465,7 @@ _nenhum item encontrado_
 | `ALL_DEPARTMENTS` | `"all"` | `src/pages/ClimateDiagnostics.tsx` |
 | `DEFAULT_REL_PCT` | `30` | `src/pages/ExecutiveMonthlyReport.tsx` |
 | `DEFAULT_PP` | `15` | `src/pages/ExecutiveMonthlyReport.tsx` |
+| `REPOSITORIO` | `"https://github.com/adm01-debug/Task_Gifts_V2"` | `src/pages/LiberacoesDeBanco.tsx` |
 | `FLIP_BACK_DELAY_MS` | `900` | `src/pages/MemoryGamePage.tsx` |
 | `ALL_DEPARTMENTS` | `"all"` | `src/pages/Nr1Risks.tsx` |
 | `ALL_STATUS` | `"all"` | `src/pages/OpinionChannel.tsx` |
@@ -3484,6 +3485,7 @@ _nenhum item encontrado_
 | `MINIMO_PARA_FUNIL` | `5` | `src/services/flowService.ts` |
 | `CHAVE_DA_SESSAO` | `"ux:flow:session"` | `src/services/flowService.ts` |
 | `PAGINA` | `1000` | `src/services/kudosService.ts` |
+| `TAMANHO_PAGINA_LIBERACOES` | `50` | `src/services/liberacoesDeBancoService.ts` |
 | `LUCKY_DROP_ABERTURAS_POR_DIA` | `3` | `src/services/luckyDropService.ts` |
 | `DECK_COLUMNS` | `"id, title, description, department_id, is_active"` | `src/services/memoryGameService.ts` |
 | `CANDIDATE_COLUMNS` | `"id, display_name, avatar_url, level, xp"` | `src/services/mentorshipService.ts` |
@@ -3494,9 +3496,7 @@ _nenhum item encontrado_
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
 | `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
 | `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
-| `DIAS_DE_SILENCIO_NA_MESMA_ROTA` | `30` | `src/services/uxFeedbackService.ts` |
-| `CHAVE_ULTIMO_PROMPT` | `"ux_feedback:ultimo_prompt"` | `src/services/uxFeedbackService.ts` |
-| … +72 linhas — lista completa em `context.json` | | |
+| … +74 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4214,7 +4214,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 
-## K. Testes como especificação (6794 testes em 773 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6799 testes em 774 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4518,7 +4518,7 @@ _nenhum item encontrado_
 | `src/components/gamification/__tests__/ColecaoDeSelos.test.tsx` | 6 | ColecaoDeSelos · mostra esqueleto de carregamento enquanto o catalogo nao chega · mostra o erro quando o catalogo falha · nao ocupa espaco quando nao ha selo nem titulo cadastrado … |
 | `src/pages/__tests__/Auth.test.tsx` | 6 | Auth — login · submit válido chama supabase.auth.signInWithPassword (não o signIn do hook) · credencial inválida mostra erro inline e toast · senha curta é barrada pela validação local, sem chamar o Supabase … |
 | `src/test/actionPlanGeneratorService.test.ts` | 6 | actionPlanGeneratorService · envia os parâmetros e devolve o id do plano · encaminha departamento e janela informados · recusa fator vazio sem chamar a RPC … |
-| … +473 linhas — lista completa em `context.json` | | |
+| … +474 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

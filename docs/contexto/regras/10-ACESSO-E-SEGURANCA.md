@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d592319fd` · branch `main` · 2026-12-31 21:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f878552010` · branch `main` · 2026-12-31 22:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -137,6 +137,7 @@
 | `leagues` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: true | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
 | `learning_trails` | enabled | public: ((status = 'published'::trail_status) OR (created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: ((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | public: ((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) |
 | `level_configs` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: true | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
+| `liberacoes_de_banco` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') AND autor_id = auth.uid() | — | — |
 | `lightning_quiz_answers` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `lightning_quiz_questions` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (is_active OR has_role(auth.uid(), 'admin'::app_role)) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `lightning_quiz_sessions` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) |
@@ -281,7 +282,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 248 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 249 arquivo(s)
 
 - `docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/modelo.sql`
 - `docs/resgate/vigia-20261213/migrate-helper/index.ts`
@@ -433,7 +434,7 @@
 - `supabase/migrations/20260728125833_b6b2c15a-1960-4e13-9c2a-0cdff052ea01.sql`
 - `supabase/migrations/20260728150404_176dbae6-505f-48df-85d3-80751f60fa73.sql`
 - `supabase/migrations/20260728150843_a77f1b38-b81a-46ff-a471-be5eda43d4ff.sql`
-- … +98 (lista completa em `context.json`)
+- … +99 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -690,6 +691,7 @@
 - `refresh_weekly_challenges`
 - `register_device`
 - `register_war_contribution`
+- `registrar_liberacao_de_banco`
 - `registrar_meu_acesso`
 - `reject_password_reset`
 - `report_tournament_match`
@@ -838,7 +840,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | insert, update, delete | `boss_battles`, `boss_win_rate_goals`, `memory_decks`, `memory_pairs`, `api_request_logs`, `auction_admin_events`, `auction_bids`, `bingo_cards`, `bingo_marks`, `board_moves`, `board_player_states`, `boss_battle_damage`, `boss_battle_rewards`, `campaign_team_split_batches`, `campaign_team_split_entries` … +37 |
 | grant | authenticated | select | `push_notification_logs`, `engagement_action_playbooks`, `nr1_risk_categories`, `nr1_factor_mappings`, `purchase_approvals`, `campaign_team_split_batches`, `campaign_team_split_entries`, `lucky_wheel_prize_audit`, `lucky_wheel_payout_snapshots`, `lucky_wheel_settings_audit`, `scratch_card_prizes`, `scratch_cards`, `lightning_quiz_sessions`, `lightning_quiz_answers`, `lightning_quiz_sessions` … +57 |
 | grant | authenticated | select, delete | `ux_events` |
-| grant | authenticated | select, insert | `runbook_executions`, `org_theme_history`, `campaign_progress_events`, `engagement_answers`, `push_sync_events` |
+| grant | authenticated | select, insert | `runbook_executions`, `org_theme_history`, `campaign_progress_events`, `engagement_answers`, `push_sync_events`, `liberacoes_de_banco` |
 | grant | authenticated | select, insert, delete | `opinion_supports`, `ux_feedback`, `ux_flow_events` |
 | grant | authenticated | select, insert, update | `ai_course_jobs`, `lucky_wheel_settings`, `lucky_wheel_whatif_snapshots`, `wager_budget_settings`, `board_player_states` |
 | grant | authenticated | select, insert, update, delete | `sla_targets`, `postmortems`, `postmortem_actions`, `executive_monthly_reports`, `org_members`, `sales_campaigns`, `campaign_participants`, `push_subscriptions`, `engagement_factors`, `engagement_question_pool`, `engagement_cycles`, `engagement_question_assignments`, `campaign_result_imports`, `campaign_result_rows`, `campaign_teams` … +12 |
@@ -847,10 +849,11 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | usage, select | `ux_events_id_seq` |
 | grant | authenticated, anon | select | `profiles_public`, `profiles_public`, `user_avatar_items` |
 | grant | authenticated, service_role | all | `demographic_attributes`, `geo_access_logs`, `geo_blocking_rules`, `notification_preferences`, `permission_groups`, `user_demographic_values`, `user_permission_groups` |
-| grant | authenticated, service_role | execute | `public`, `_require_admin`, `get_webhook_delivery_stats_24h`, `get_webhook_delivery_stats_1h`, `get_webhook_delivery_logs`, `rotate_webhook_secret`, `promote_webhook_secret`, `cancel_webhook_secret_rotation`, `bulk_rotate_webhook_secrets`, `get_webhook_executive_metrics_7d`, `check_webhook_sla_and_alert`, `get_error_budget_30d`, `get_burn_rate`, `generate_executive_monthly_report`, `get_burn_rate` … +115 |
+| grant | authenticated, service_role | execute | `public`, `_require_admin`, `get_webhook_delivery_stats_24h`, `get_webhook_delivery_stats_1h`, `get_webhook_delivery_logs`, `rotate_webhook_secret`, `promote_webhook_secret`, `cancel_webhook_secret_rotation`, `bulk_rotate_webhook_secrets`, `get_webhook_executive_metrics_7d`, `check_webhook_sla_and_alert`, `get_error_budget_30d`, `get_burn_rate`, `generate_executive_monthly_report`, `get_burn_rate` … +116 |
 | grant | service_role | all | `runbook_executions`, `sla_targets`, `postmortems`, `postmortem_actions`, `executive_monthly_reports`, `ai_course_jobs`, `organizations`, `org_members`, `org_theme_history`, `sales_campaigns`, `campaign_participants`, `campaign_progress_events`, `push_subscriptions`, `push_notification_logs`, `engagement_factors` … +87 |
 | grant | service_role | execute | `cleanup_old_security_logs`, `approve_password_reset`, `reject_password_reset`, `auto_block_ip`, `cleanup_old_security_logs`, `cleanup_old_security_logs`, `cleanup_expired_idempotency_keys`, `cleanup_expired_challenges`, `update_certification_statuses`, `log_ip_access`, `log_geo_access`, `validate_api_key`, `process_external_task`, `complete_external_task`, `apply_task_penalty` … +75 |
 | grant | service_role | select | `webhook_delivery_stats_24h`, `webhook_delivery_stats_24h`, `cron_job_watch_baseline`, `_internal.migration_log`, `registros_excluidos` |
+| grant | service_role | select, insert | `liberacoes_de_banco` |
 | grant | service_role | select, insert, update, delete | `webhook_idempotency`, `two_factor_sessions` |
 | grant | service_role | usage, select | `_internal.migration_log_id_seq` |
 | grant | service_role, authenticated | execute | `get_security_stats`, `log_login_attempt`, `get_nine_box_distribution`, `get_department_metrics`, `get_monthly_trends`, `get_executive_metrics` |
@@ -858,7 +861,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC | execute | `cleanup_old_security_logs`, `public`, `approve_password_reset`, `reject_password_reset`, `auto_block_ip`, `cleanup_old_security_logs`, `cleanup_old_security_logs`, `cleanup_expired_idempotency_keys`, `cleanup_expired_challenges`, `get_security_stats`, `update_certification_statuses`, `log_ip_access`, `log_geo_access`, `validate_api_key`, `process_external_task` … +34 |
 | revoke | PUBLIC, anon | all | `generate_executive_monthly_report`, `generate_action_plan_from_factor`, `generate_action_plan_from_nr1_category`, `get_engagement_nps_history`, `get_engagement_pillar_benchmark`, `get_engagement_pillar_benchmark`, `trim_push_sync_events`, `revoke_push_device`, `can_handle_opinion`, `get_opinion_feed`, `toggle_opinion_support`, `respond_to_opinion`, `set_opinion_status`, `generate_action_plan_from_opinion`, `revoke_push_device` … +189 |
 | revoke | PUBLIC, anon | execute | `get_webhook_delivery_stats_24h`, `get_webhook_delivery_hourly_24h`, `get_webhook_delivery_stats_1h`, `get_webhook_delivery_logs`, `get_error_budget_30d`, `get_burn_rate`, `get_burn_rate`, `is_org_admin`, `is_org_member`, `get_active_engagement_cycle`, `assign_engagement_questions`, `submit_engagement_answer`, `get_engagement_cycle_progress`, `engagement_min_respondents`, `get_engagement_pillar_scores` … +23 |
-| revoke | PUBLIC, anon, authenticated | all | `webhook_delivery_stats_24h`, `check_sla_breaches_and_alert`, `auto_create_postmortem_on_resolve`, `check_overdue_postmortem_actions`, `notify_admins_of_monthly_report`, `close_expired_sales_campaigns`, `increment_push_failures`, `reset_push_failures`, `log_lucky_wheel_prize_change`, `chi_square_critical`, `erf_inverse`, `snapshot_lucky_wheel_payout`, `raise_lucky_wheel_window_alerts`, `raise_lucky_wheel_window_alerts`, `log_lucky_wheel_budget_change` … +66 |
+| revoke | PUBLIC, anon, authenticated | all | `webhook_delivery_stats_24h`, `check_sla_breaches_and_alert`, `auto_create_postmortem_on_resolve`, `check_overdue_postmortem_actions`, `notify_admins_of_monthly_report`, `close_expired_sales_campaigns`, `increment_push_failures`, `reset_push_failures`, `log_lucky_wheel_prize_change`, `chi_square_critical`, `erf_inverse`, `snapshot_lucky_wheel_payout`, `raise_lucky_wheel_window_alerts`, `raise_lucky_wheel_window_alerts`, `log_lucky_wheel_budget_change` … +68 |
 | revoke | PUBLIC, anon, authenticated | execute | `validate_reset_token`, `generate_certificate_code`, `ingest_war_event`, `war_hook_task_scores`, `war_hook_attendance`, `war_hook_trail_enrollments`, `war_hook_module_progress`, `war_hook_quiz_scores`, `war_hook_kudos`, `validate_reset_token`, `claim_push_outbox`, `increment_push_failures`, `reset_push_failures`, `user_wants_push_notification`, `get_passkeys_by_email` … +30 |
 | revoke | PUBLIC, anon, authenticated | insert | `kudos` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `registros_excluidos` |
@@ -1203,6 +1206,7 @@ Middleware matcher (Next.js): nenhum
 | `tarefa_evento_estado` | `atualizado_em` |
 | `colaborador_grupo_suprimento` | `created_at` |
 | `colaboradores_sem_conta` | `created_at`, `updated_at` |
+| `liberacoes_de_banco` | `criado_em` |
 | `pesos_tarefa` | `atualizado_em` |
 | `atraso_pendente_do_gestor` | `criado_em` |
 | `extrato_pontos` | `criado_em` |

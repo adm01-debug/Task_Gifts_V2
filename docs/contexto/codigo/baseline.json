@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8d592319fd3256edcafb40d3a26b82d283154d14",
+  "commit": "f87855201020644be3e02adb2cd6996794978936",
   "branch": "main",
-  "data_commit": "2026-12-31T18:21:20-03:00",
+  "data_commit": "2026-12-31T22:22:35Z",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f878552",
+    "data": "2026-12-31",
+    "assunto": "feat(admin): resgata registro permanente de liberacoes de banco (ramo esquecido) (#1312)"
+   },
    {
     "sha": "8d59231",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "7cbc65d",
     "data": "2026-12-31",
     "assunto": "test(banco): dois ensaios quebrados voltam a passar e gatilho nao e truncate (#1287)"
-   },
-   {
-    "sha": "a4855b8",
-    "data": "2026-12-31",
-    "assunto": "fix(design): margem lateral volta em 33 telas que encostavam na borda (#1286)"
    }
   ],
-  "arquivos_mudados_7d": 990,
+  "arquivos_mudados_7d": 996,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -290,12 +290,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/ManagerDashboard.tsx",
+    "arquivo": "src/pages/AdminPanel.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
-    "mudancas": 9
+    "arquivo": "src/pages/ManagerDashboard.tsx",
+    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -310,10 +310,10 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2720,
-  "arquivos_codigo": 2007,
-  "linhas_codigo": 337809,
-  "rotas": 98,
+  "arquivos_total": 2726,
+  "arquivos_codigo": 2010,
+  "linhas_codigo": 338094,
+  "rotas": 99,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
@@ -321,13 +321,13 @@
   "componentes": 551,
   "hooks": 190,
   "edge_functions": 26,
-  "tabelas": 261,
-  "migrations": 429,
+  "tabelas": 262,
+  "migrations": 430,
   "cron_jobs": 49,
-  "testes": 792,
+  "testes": 793,
   "workflows": 8,
   "scripts": 91,
-  "docs_md": 129
+  "docs_md": 130
  },
  "por_pasta": {
   "docs/resgate": {
@@ -388,11 +388,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 474
+   "linhas": 476
   },
   "src/components": {
    "arquivos": 514,
-   "linhas": 91218
+   "linhas": 91219
   },
   "src/contexts": {
    "arquivos": 7,
@@ -408,31 +408,31 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14093
+   "linhas": 14141
   },
   "src/lib": {
    "arquivos": 141,
-   "linhas": 22867
+   "linhas": 22870
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 189
   },
   "src/pages": {
-   "arquivos": 96,
-   "linhas": 30209
+   "arquivos": 97,
+   "linhas": 30341
   },
   "src/services": {
-   "arquivos": 121,
-   "linhas": 26251
+   "arquivos": 122,
+   "linhas": 26304
   },
   "src/stories": {
    "arquivos": 28,
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 758,
-   "linhas": 84634
+   "arquivos": 759,
+   "linhas": 84680
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14036
+   "linhas": 14084
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -622,6 +622,7 @@
    "/admin/error-budget",
    "/admin/executive-report",
    "/admin/incident-metrics",
+   "/admin/liberacoes-de-banco",
    "/admin/postmortems",
    "/admin/registros-excluidos",
    "/admin/reliability",

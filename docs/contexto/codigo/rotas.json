@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 98,
+  "urls": 99,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
@@ -1335,6 +1335,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_drop_claims",
@@ -1606,6 +1607,7 @@
     "rbac_set_user_roles",
     "recalc_campaign_teams",
     "refresh_weekly_challenges",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -1749,7 +1751,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 968
+   "arquivos_puxados": 970
   },
   {
    "protegida": false,
@@ -3104,6 +3106,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -3364,6 +3367,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -3494,7 +3498,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -4790,6 +4794,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -5050,6 +5055,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -5180,7 +5186,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -6476,6 +6482,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -6736,6 +6743,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -6866,7 +6874,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -8186,6 +8194,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -8446,6 +8455,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -8576,7 +8586,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -8637,6 +8647,30 @@
    "tipo": "tela",
    "caminho": "/admin/incident-metrics",
    "componente": "IncidentMetrics",
+   "arquivo": null,
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 0
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "RotaProtegida"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/admin/liberacoes-de-banco",
+   "componente": "LiberacoesDeBanco",
    "arquivo": null,
    "definida_em": "src/App.tsx",
    "redireciona": null,
@@ -9944,6 +9978,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -10204,6 +10239,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -10334,7 +10370,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -11630,6 +11666,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -11890,6 +11927,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -12020,7 +12058,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -13619,6 +13657,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -13879,6 +13918,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -14009,7 +14049,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -15305,6 +15345,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -15565,6 +15606,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -15695,7 +15737,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -16991,6 +17033,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -17251,6 +17294,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -17381,7 +17425,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -18677,6 +18721,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -18937,6 +18982,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -19067,7 +19113,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -20402,6 +20448,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -20662,6 +20709,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -20792,7 +20840,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -22088,6 +22136,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -22348,6 +22397,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -22478,7 +22528,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -23894,6 +23944,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -24154,6 +24205,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -24284,7 +24336,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -25580,6 +25632,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -25840,6 +25893,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -25970,7 +26024,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -27266,6 +27320,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -27526,6 +27581,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -27656,7 +27712,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -28952,6 +29008,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -29212,6 +29269,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -29342,7 +29400,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -30638,6 +30696,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -30898,6 +30957,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -31028,7 +31088,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -32324,6 +32384,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -32584,6 +32645,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -32714,7 +32776,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -34010,6 +34072,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -34270,6 +34333,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -34400,7 +34464,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -35696,6 +35760,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -35956,6 +36021,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -36086,7 +36152,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -37382,6 +37448,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -37642,6 +37709,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -37772,7 +37840,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -39068,6 +39136,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -39328,6 +39397,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -39458,7 +39528,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -40754,6 +40824,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -41014,6 +41085,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -41144,7 +41216,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -42440,6 +42512,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -42700,6 +42773,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -42830,7 +42904,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -44261,6 +44335,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -44521,6 +44596,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -44651,7 +44727,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -45986,6 +46062,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -46246,6 +46323,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -46376,7 +46454,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -47672,6 +47750,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -47932,6 +48011,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -48062,7 +48142,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -49358,6 +49438,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -49618,6 +49699,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -49748,7 +49830,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -51044,6 +51126,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -51304,6 +51387,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -51434,7 +51518,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -52730,6 +52814,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -52990,6 +53075,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -53120,7 +53206,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -54416,6 +54502,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -54676,6 +54763,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -54806,7 +54894,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -56102,6 +56190,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -56362,6 +56451,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -56492,7 +56582,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -57788,6 +57878,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -58048,6 +58139,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -58178,7 +58270,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -59474,6 +59566,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -59734,6 +59827,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -59864,7 +59958,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -61160,6 +61254,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -61420,6 +61515,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -61550,7 +61646,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -62846,6 +62942,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -63106,6 +63203,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -63236,7 +63334,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -64532,6 +64630,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -64792,6 +64891,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -64922,7 +65022,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -66218,6 +66318,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -66478,6 +66579,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -66608,7 +66710,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -67904,6 +68006,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -68164,6 +68267,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -68294,7 +68398,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -69590,6 +69694,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -69850,6 +69955,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -69980,7 +70086,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -71276,6 +71382,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -71536,6 +71643,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -71666,7 +71774,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -72962,6 +73070,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -73222,6 +73331,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -73352,7 +73462,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -74648,6 +74758,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -74908,6 +75019,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -75038,7 +75150,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -76334,6 +76446,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -76594,6 +76707,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -76724,7 +76838,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -78020,6 +78134,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -78280,6 +78395,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -78410,7 +78526,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -79706,6 +79822,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -79966,6 +80083,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -80096,7 +80214,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -81392,6 +81510,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -81652,6 +81771,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -81782,7 +81902,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -83078,6 +83198,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -83338,6 +83459,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -83468,7 +83590,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -84764,6 +84886,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -85024,6 +85147,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -85154,7 +85278,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -86450,6 +86574,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -86710,6 +86835,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -86840,7 +86966,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -88136,6 +88262,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -88396,6 +88523,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -88526,7 +88654,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -89822,6 +89950,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -90082,6 +90211,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -90212,7 +90342,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -91508,6 +91638,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -91768,6 +91899,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -91898,7 +92030,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -93194,6 +93326,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -93454,6 +93587,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -93584,7 +93718,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -94919,6 +95053,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -95179,6 +95314,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -95309,7 +95445,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -96605,6 +96741,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -96865,6 +97002,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -96995,7 +97133,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -98339,6 +98477,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -98599,6 +98738,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -98729,7 +98869,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -100025,6 +100165,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -100285,6 +100426,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -100415,7 +100557,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -101711,6 +101853,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -101971,6 +102114,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -102101,7 +102245,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -103397,6 +103541,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -103657,6 +103802,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -103787,7 +103933,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": true,
@@ -105083,6 +105229,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -105343,6 +105490,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -105473,7 +105621,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -106769,6 +106917,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -107029,6 +107178,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -107159,7 +107309,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -108455,6 +108605,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -108715,6 +108866,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -108845,7 +108997,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 899
+   "arquivos_puxados": 901
   },
   {
    "protegida": false,
@@ -110142,6 +110294,7 @@
     "leagues",
     "learning_trails",
     "level_configs",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -110402,6 +110555,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_liberacao_de_banco",
     "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
@@ -110532,7 +110686,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 905
+   "arquivos_puxados": 907
   },
   {
    "protegida": false,

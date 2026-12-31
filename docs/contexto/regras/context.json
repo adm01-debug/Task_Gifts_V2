@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8d592319fd3256edcafb40d3a26b82d283154d14",
+  "sha": "f87855201020644be3e02adb2cd6996794978936",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 21:38 UTC",
-  "files_total": 2737,
-  "code_files": 2537,
-  "code_lines": 414229
+  "generated_at": "2026-12-31 22:26 UTC",
+  "files_total": 2743,
+  "code_files": 2542,
+  "code_lines": 414675
  },
  "version": "1.3.2",
- "facts_hash": "81b1ffbfdec07775",
+ "facts_hash": "b413b748237e69cd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,9 +210,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1024,
-   ".tsx": 953,
-   ".sql": 523,
+   ".ts": 1026,
+   ".tsx": 954,
+   ".sql": 525,
    ".mjs": 28,
    ".py": 6,
    ".js": 3
@@ -21323,6 +21323,84 @@
     "comment": "Trilha imutável de exclusões. Sem acesso direto pela API: leitura por listar_registros_excluidos, volta por restaurar_registro_excluido. Sem FK de propósito: a trilha sobrevive ao que foi excluído.",
     "origin": "migration"
    },
+   "liberacoes_de_banco": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+     },
+     {
+      "name": "pr_numero",
+      "type": "integer NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+     },
+     {
+      "name": "commit_sha",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+     },
+     {
+      "name": "ambiente",
+      "type": "text NOT NULL DEFAULT 'producao' CHECK (ambiente IN ('producao', 'homologacao', 'local'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+     },
+     {
+      "name": "evidencia",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+     },
+     {
+      "name": "autor",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+     },
+     {
+      "name": "autor_id",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+     },
+     {
+      "name": "migrations_aplicadas",
+      "type": "text[] NOT NULL DEFAULT '{}'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql",
+    "comment": "Trilha permanente de liberacoes de banco (quem liberou, qual PR, qual commit, com que evidencia). Substitui a descricao efemera do status de commit.",
+    "origin": "migration"
+   },
    "pesos_tarefa": {
     "columns": [
      {
@@ -27635,6 +27713,26 @@
     "using": "",
     "check": "public.has_role(auth.uid(), 'admin'::public.app_role)",
     "src": "supabase/migrations/20261301400000_certificado_pelo_servidor.sql"
+   },
+   {
+    "name": "liberacoes_de_banco_admin_le",
+    "table": "liberacoes_de_banco",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "name": "liberacoes_de_banco_admin_registra",
+    "table": "liberacoes_de_banco",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin') AND autor_id = auth.uid()",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
    },
    {
     "name": "pesos_tarefa_leitura",
@@ -35713,6 +35811,30 @@
      "user_certifications"
     ]
    },
+   "registrar_liberacao_de_banco": {
+    "args": "p_pr_numero integer, p_commit_sha text, p_motivo text, p_evidencia text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; v_autor text; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'somente admin registra liberacao de banco' USING ERRCODE = '42501'; END IF; IF p_pr_numero IS NULL OR p_pr_numero <= 0 THEN RAISE EXCEPTION 'pr_numero invalido'; END IF; IF length(btrim(coalesce(p_commit_sha, ''))) < 7 THEN RAISE EXCEPTION 'commit_sha invalido'; END IF; IF length(btrim(coalesce(p_motivo, ''))) = 0 THEN RAISE EXCEPTION 'motivo obrigatorio'; END IF; IF length(btrim(coalesce(p_evidencia, ''))) = 0 THEN RAISE EXCEPTION 'evidencia obrigatoria: registre a prova da liberacao'; END IF; S …",
+    "raises": [
+     "nao autenticado",
+     "somente admin registra liberacao de banco",
+     "pr_numero invalido",
+     "commit_sha invalido",
+     "motivo obrigatorio",
+     "evidencia obrigatoria: registre a prova da liberacao"
+    ],
+    "tables": [
+     "auth",
+     "liberacoes_de_banco",
+     "profiles",
+     "v_autor",
+     "v_id"
+    ]
+   },
    "bonus_da_entrega": {
     "args": "p_peso integer, p_usou_ate_metade_do_prazo boolean DEFAULT false, p_aceita_antecipacao boolean DEFAULT true, p_sequencia integer DEFAULT 0, p_tarefa_critica_salva boolean DEFAULT false",
     "returns": "jsonb",
@@ -40822,6 +40944,22 @@
     "src": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
    },
    {
+    "name": "liberacoes_de_banco_pr_commit_key",
+    "table": "liberacoes_de_banco",
+    "columns": "pr_numero, commit_sha",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "name": "liberacoes_de_banco_criado_em_idx",
+    "table": "liberacoes_de_banco",
+    "columns": "criado_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
     "name": "atraso_pendente_do_gestor_idx",
     "table": "atraso_pendente_do_gestor",
     "columns": "sistema, tarefa_dono_id",
@@ -41528,6 +41666,7 @@
    "supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql",
    "supabase/migrations/20261301400000_certificado_pelo_servidor.sql",
    "supabase/migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql",
+   "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql",
    "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
    "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
    "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
@@ -41542,6 +41681,7 @@
    "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
    "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql",
    "supabase/rollbacks/20261301000500_catalogo_de_selos_e_entrega_de_titulos.down.sql",
+   "supabase/rollbacks/20261302100000_registro_liberacoes_de_banco.down.sql",
    "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
    "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
    "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
@@ -41815,6 +41955,7 @@
    "colaborador_grupo_suprimento": "enabled",
    "colaboradores_sem_conta": "enabled",
    "registros_excluidos": "enabled",
+   "liberacoes_de_banco": "enabled",
    "indicadores_360_chaves": "enabled",
    "pesos_tarefa": "enabled",
    "atraso_pendente_do_gestor": "enabled",
@@ -54560,6 +54701,46 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "liberacoes_de_banco",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "liberacoes_de_banco",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "liberacoes_de_banco",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_liberacao_de_banco",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_liberacao_de_banco",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "indicadores_360_chaves",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
@@ -56673,6 +56854,36 @@
     "src": "supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql"
    },
    {
+    "function": "registrar_liberacao_de_banco",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "function": "registrar_liberacao_de_banco",
+    "msg": "somente admin registra liberacao de banco",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "function": "registrar_liberacao_de_banco",
+    "msg": "pr_numero invalido",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "function": "registrar_liberacao_de_banco",
+    "msg": "commit_sha invalido",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "function": "registrar_liberacao_de_banco",
+    "msg": "motivo obrigatorio",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "function": "registrar_liberacao_de_banco",
+    "msg": "evidencia obrigatoria: registre a prova da liberacao",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
     "function": "indicadores_360_cadastrar_chave",
     "msg": "somente admin cadastra chave da porta 360",
     "src": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql"
@@ -56857,6 +57068,9 @@
    "column:user_challenges.completed_by": "Quem fechou o desafio. Nulo quando o fechamento veio de trigger (conclusao de aula, checkin, kudos) sem sessao ativa.",
    "column:task_scores.source": "internal = tarefa atribuida pelo gestor no Task Gifts; outro valor = sistema dono que gerou a linha. Tarefa externa do kit promo-tarefas mora em external_tasks (external_system + tarefa_dono_id). Bitrix24 removido (RB-190, DEC-15; migration 20261300700000).",
    "table:registros_excluidos": "Trilha imutável de exclusões. Sem acesso direto pela API: leitura por listar_registros_excluidos, volta por restaurar_registro_excluido. Sem FK de propósito: a trilha sobrevive ao que foi excluído.",
+   "table:liberacoes_de_banco": "Trilha permanente de liberacoes de banco (quem liberou, qual PR, qual commit, com que evidencia). Substitui a descricao efemera do status de commit.",
+   "column:liberacoes_de_banco.evidencia": "Prova citada na liberacao: saida de CI, resultado de consulta, nome do workflow.",
+   "column:liberacoes_de_banco.migrations_aplicadas": "Nomes dos arquivos de migration cobertos por esta liberacao.",
    "table:indicadores_360_chaves": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda só o hash sha256.",
    "table:pesos_tarefa": "E456: peso de 1 a 5 por tipo de tarefa (ESPEC-PESO §2.1 e §3). Vigencia por data: mudanca de regra nunca recalcula o passado.",
    "column:pesos_tarefa.conta_na_mae": "Tarefas que contam dentro de outra (ex.: arte-final dentro do fechamento da O.S.) nao recebem peso proprio.",
@@ -58130,6 +58344,19 @@
      "verify_certificate"
     ],
     "deps_count": 134
+   },
+   {
+    "path": "",
+    "file": "src/pages/LiberacoesDeBanco.tsx",
+    "component": "LiberacoesDeBanco",
+    "tables_transitive": [
+     "liberacoes_de_banco"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "registrar_liberacao_de_banco"
+    ],
+    "deps_count": 26
    },
    {
     "path": "",
@@ -60749,6 +60976,13 @@
    },
    {
     "path": "/admin/incident-metrics",
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "/admin/liberacoes-de-banco",
     "component": "RotaProtegida",
     "guard": "",
     "roles": [],
@@ -64657,7 +64891,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 673,
+   "lines": 675,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -64691,7 +64925,7 @@
   {
    "module": "src/components",
    "files": 514,
-   "lines": 91218,
+   "lines": 91219,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -65105,7 +65339,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14093,
+   "lines": 14141,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -65132,7 +65366,7 @@
   {
    "module": "src/lib",
    "files": 141,
-   "lines": 22867,
+   "lines": 22870,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -65289,8 +65523,8 @@
   },
   {
    "module": "src/pages",
-   "files": 96,
-   "lines": 30209,
+   "files": 97,
+   "lines": 30341,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -65422,6 +65656,7 @@
     "src/pages/Index.tsx",
     "src/pages/Leagues.tsx",
     "src/pages/LearningTrails.tsx",
+    "src/pages/LiberacoesDeBanco.tsx",
     "src/pages/LightningQuizPage.tsx",
     "src/pages/LuckyWheelAdmin.tsx",
     "src/pages/LuckyWheelPage.tsx",
@@ -65454,14 +65689,13 @@
     "src/pages/SalesCampaignDetail.tsx",
     "src/pages/SalesCampaigns.tsx",
     "src/pages/ScratchCardPage.tsx",
-    "src/pages/SeasonalEventDetail.tsx",
-    "src/pages/SecurityDashboard.tsx"
+    "src/pages/SeasonalEventDetail.tsx"
    ]
   },
   {
    "module": "src/services",
-   "files": 121,
-   "lines": 26251,
+   "files": 122,
+   "lines": 26304,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -65545,6 +65779,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "liberacoes_de_banco",
     "lightning_quiz_sessions",
     "lucky_drop_claims",
     "lucky_wheel_payout_snapshots",
@@ -65757,6 +65992,7 @@
     "src/services/ipWhitelistService.ts",
     "src/services/kudosService.ts",
     "src/services/leaguesService.ts",
+    "src/services/liberacoesDeBancoService.ts",
     "src/services/lightningQuizService.ts",
     "src/services/loggingService.ts",
     "src/services/luckyDropService.ts",
@@ -65781,8 +66017,7 @@
     "src/services/positionsService.ts",
     "src/services/postmortemActionsService.ts",
     "src/services/powerUpService.ts",
-    "src/services/predictionMarketService.ts",
-    "src/services/predictiveFeedbackService.ts"
+    "src/services/predictionMarketService.ts"
    ]
   },
   {
@@ -65866,8 +66101,8 @@
   },
   {
    "module": "src/test",
-   "files": 758,
-   "lines": 84634,
+   "files": 759,
+   "lines": 84680,
    "tables": [
     "enps_responses",
     "kudos",
@@ -66258,8 +66493,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 429,
-   "lines": 60766,
+   "files": 430,
+   "lines": 60895,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66350,8 +66585,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 14,
-   "lines": 1027,
+   "files": 15,
+   "lines": 1059,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66362,6 +66597,7 @@
     "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
     "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql",
     "supabase/rollbacks/20261301000500_catalogo_de_selos_e_entrega_de_titulos.down.sql",
+    "supabase/rollbacks/20261302100000_registro_liberacoes_de_banco.down.sql",
     "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
     "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
     "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
@@ -67373,6 +67609,11 @@
    "level_configs": {
     "select": [
      "src/hooks/useNivelCatalogo.ts"
+    ]
+   },
+   "liberacoes_de_banco": {
+    "select": [
+     "src/services/liberacoesDeBancoService.ts"
     ]
    },
    "lightning_quiz_sessions": {
@@ -69168,6 +69409,16 @@
     "level",
     "name"
    ],
+   "liberacoes_de_banco": [
+    "ambiente",
+    "autor",
+    "commit_sha",
+    "criado_em",
+    "evidencia",
+    "id",
+    "motivo",
+    "pr_numero"
+   ],
    "lightning_quiz_sessions": [
     "best_streak",
     "coins_awarded",
@@ -70889,6 +71140,9 @@
    ],
    "register_device": [
     "supabase/functions/detect-new-device/index.ts"
+   ],
+   "registrar_liberacao_de_banco": [
+    "src/services/liberacoesDeBancoService.ts"
    ],
    "registrar_meu_acesso": [
     "src/hooks/useAuth.tsx"
@@ -90855,6 +91109,56 @@
     "rule": "default '{}'::jsonb"
    },
    {
+    "table": "liberacoes_de_banco",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "liberacoes_de_banco",
+    "column": "pr_numero",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "liberacoes_de_banco",
+    "column": "commit_sha",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "liberacoes_de_banco",
+    "column": "ambiente",
+    "rule": "default 'producao'; CHECK ambiente IN ('producao', 'homologacao', 'local')"
+   },
+   {
+    "table": "liberacoes_de_banco",
+    "column": "motivo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "liberacoes_de_banco",
+    "column": "evidencia",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "liberacoes_de_banco",
+    "column": "autor",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "liberacoes_de_banco",
+    "column": "autor_id",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "liberacoes_de_banco",
+    "column": "migrations_aplicadas",
+    "rule": "default '{}'"
+   },
+   {
+    "table": "liberacoes_de_banco",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
     "table": "pesos_tarefa",
     "column": "aceita_bonus_antecipacao",
     "rule": "obrigatório"
@@ -92502,6 +92806,11 @@
     "value": "15"
    },
    {
+    "file": "src/pages/LiberacoesDeBanco.tsx",
+    "name": "REPOSITORIO",
+    "value": "\"https://github.com/adm01-debug/Task_Gifts_V2\""
+   },
+   {
     "file": "src/pages/MemoryGamePage.tsx",
     "name": "FLIP_BACK_DELAY_MS",
     "value": "900"
@@ -92595,6 +92904,11 @@
     "file": "src/services/kudosService.ts",
     "name": "PAGINA",
     "value": "1000"
+   },
+   {
+    "file": "src/services/liberacoesDeBancoService.ts",
+    "name": "TAMANHO_PAGINA_LIBERACOES",
+    "value": "50"
    },
    {
     "file": "src/services/luckyDropService.ts",
@@ -115365,6 +115679,26 @@
     "name": "protege contra valores inválidos"
    },
    {
+    "file": "src/test/liberacoesDeBanco20261229.test.ts",
+    "name": "registro permanente de liberações de banco"
+   },
+   {
+    "file": "src/test/liberacoesDeBanco20261229.test.ts",
+    "name": "está registrada nas quatro camadas de navegação"
+   },
+   {
+    "file": "src/test/liberacoesDeBanco20261229.test.ts",
+    "name": "aparece no painel de administração"
+   },
+   {
+    "file": "src/test/liberacoesDeBanco20261229.test.ts",
+    "name": "lê a tabela certa e passa as quatro provas ao registrar"
+   },
+   {
+    "file": "src/test/liberacoesDeBanco20261229.test.ts",
+    "name": "a migration exige prova, autoria e imutabilidade"
+   },
+   {
     "file": "src/test/ligasComSaidaDeErro.test.tsx",
     "name": "ligas quando a consulta falha"
    },
@@ -136359,6 +136693,26 @@
     "src": "supabase/migrations/20261301400000_certificado_pelo_servidor.sql"
    },
    {
+    "name": "liberacoes_de_banco_admin_le",
+    "table": "liberacoes_de_banco",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "name": "liberacoes_de_banco_admin_registra",
+    "table": "liberacoes_de_banco",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin') AND autor_id = auth.uid()",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
     "name": "pesos_tarefa_leitura",
     "table": "pesos_tarefa",
     "cmd": "SELECT",
@@ -144435,6 +144789,30 @@
      "user_certifications"
     ]
    },
+   "registrar_liberacao_de_banco": {
+    "args": "p_pr_numero integer, p_commit_sha text, p_motivo text, p_evidencia text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; v_autor text; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'somente admin registra liberacao de banco' USING ERRCODE = '42501'; END IF; IF p_pr_numero IS NULL OR p_pr_numero <= 0 THEN RAISE EXCEPTION 'pr_numero invalido'; END IF; IF length(btrim(coalesce(p_commit_sha, ''))) < 7 THEN RAISE EXCEPTION 'commit_sha invalido'; END IF; IF length(btrim(coalesce(p_motivo, ''))) = 0 THEN RAISE EXCEPTION 'motivo obrigatorio'; END IF; IF length(btrim(coalesce(p_evidencia, ''))) = 0 THEN RAISE EXCEPTION 'evidencia obrigatoria: registre a prova da liberacao'; END IF; S …",
+    "raises": [
+     "nao autenticado",
+     "somente admin registra liberacao de banco",
+     "pr_numero invalido",
+     "commit_sha invalido",
+     "motivo obrigatorio",
+     "evidencia obrigatoria: registre a prova da liberacao"
+    ],
+    "tables": [
+     "auth",
+     "liberacoes_de_banco",
+     "profiles",
+     "v_autor",
+     "v_id"
+    ]
+   },
    "bonus_da_entrega": {
     "args": "p_peso integer, p_usou_ate_metade_do_prazo boolean DEFAULT false, p_aceita_antecipacao boolean DEFAULT true, p_sequencia integer DEFAULT 0, p_tarefa_critica_salva boolean DEFAULT false",
     "returns": "jsonb",
@@ -146535,6 +146913,36 @@
     "function": "give_kudos",
     "msg": "limite semanal de kudos para esta pessoa atingido (%)",
     "src": "supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql"
+   },
+   {
+    "function": "registrar_liberacao_de_banco",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "function": "registrar_liberacao_de_banco",
+    "msg": "somente admin registra liberacao de banco",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "function": "registrar_liberacao_de_banco",
+    "msg": "pr_numero invalido",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "function": "registrar_liberacao_de_banco",
+    "msg": "commit_sha invalido",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "function": "registrar_liberacao_de_banco",
+    "msg": "motivo obrigatorio",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "function": "registrar_liberacao_de_banco",
+    "msg": "evidencia obrigatoria: registre a prova da liberacao",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
    },
    {
     "function": "indicadores_360_cadastrar_chave",
@@ -150905,6 +151313,17 @@
      "public: has_role(auth.uid(), 'admin'::app_role)"
     ]
    },
+   "liberacoes_de_banco": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_role(auth.uid(), 'admin')"
+    ],
+    "INSERT": [
+     "authenticated: public.has_role(auth.uid(), 'admin') AND autor_id = auth.uid()"
+    ],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "lightning_quiz_answers": {
     "rls": "enabled",
     "SELECT": [
@@ -153215,6 +153634,7 @@
    "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql",
    "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
    "supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql",
+   "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql",
    "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
    "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
    "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql",
@@ -153477,6 +153897,7 @@
    "refresh_weekly_challenges",
    "register_device",
    "register_war_contribution",
+   "registrar_liberacao_de_banco",
    "registrar_meu_acesso",
    "reject_password_reset",
    "report_tournament_match",
@@ -166333,6 +166754,46 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "liberacoes_de_banco",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "liberacoes_de_banco",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "liberacoes_de_banco",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_liberacao_de_banco",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_liberacao_de_banco",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "indicadores_360_chaves",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
@@ -168026,6 +168487,9 @@
    ],
    "_internal.migration_log": [],
    "registros_excluidos": [],
+   "liberacoes_de_banco": [
+    "criado_em"
+   ],
    "pesos_tarefa": [
     "atualizado_em"
    ],
@@ -169113,7 +169577,7 @@
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "243/262 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "243/263 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -170914,7 +171378,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 474,
+   "lines": 476,
    "exports": [
     "default App"
    ],
@@ -170996,6 +171460,12 @@
     },
     {
      "path": "/admin/registros-excluidos",
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/liberacoes-de-banco",
      "component": "RotaProtegida",
      "guard": "",
      "roles": []
@@ -178511,7 +178981,7 @@
   },
   "src/components/search/destinosDaBusca.ts": {
    "path": "src/components/search/destinosDaBusca.ts",
-   "lines": 147,
+   "lines": 148,
    "exports": [
     "type PapelMinimo",
     "interface DestinoDaBusca",
@@ -184467,7 +184937,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14036,
+   "lines": 14084,
    "exports": [
     "type Json",
     "type Database",
@@ -188596,7 +189066,7 @@
   },
   "src/lib/routeChunks.ts": {
    "path": "src/lib/routeChunks.ts",
-   "lines": 167,
+   "lines": 168,
    "exports": [
     "type CarregadorDeRota",
     "const carregadoresPorRota",
@@ -188612,7 +189082,7 @@
   },
   "src/lib/routes.ts": {
    "path": "src/lib/routes.ts",
-   "lines": 316,
+   "lines": 318,
    "exports": [
     "type NivelRota",
     "interface RotaManifesto",
@@ -189915,7 +190385,7 @@
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 307,
+   "lines": 308,
    "exports": [
     "function AdminPanel"
    ],
@@ -190957,6 +191427,19 @@
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
+   ]
+  },
+  "src/pages/LiberacoesDeBanco.tsx": {
+   "path": "src/pages/LiberacoesDeBanco.tsx",
+   "lines": 131,
+   "exports": [
+    "default comRegiaoPrincipal"
+   ],
+   "params": [
+    {
+     "name": "REPOSITORIO",
+     "value": "\"https://github.com/adm01-debug/Task_Gifts_V2\""
+    }
    ]
   },
   "src/pages/LightningQuizPage.tsx": {
@@ -196586,6 +197069,42 @@
    ],
    "pagination": [
     "1"
+   ]
+  },
+  "src/services/liberacoesDeBancoService.ts": {
+   "path": "src/services/liberacoesDeBancoService.ts",
+   "lines": 53,
+   "exports": [
+    "const TAMANHO_PAGINA_LIBERACOES",
+    "interface LiberacaoDeBanco",
+    "const liberacoesDeBancoService"
+   ],
+   "tables": [
+    {
+     "table": "liberacoes_de_banco",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "liberacoes_de_banco": [
+     "ambiente",
+     "autor",
+     "commit_sha",
+     "criado_em",
+     "evidencia",
+     "id",
+     "motivo",
+     "pr_numero"
+    ]
+   },
+   "rpc": [
+    "registrar_liberacao_de_banco"
+   ],
+   "params": [
+    {
+     "name": "TAMANHO_PAGINA_LIBERACOES",
+     "value": "50"
+    }
    ]
   },
   "src/services/lightningQuizService.ts": {
@@ -207550,6 +208069,18 @@
     "vira o nível exatamente em 1000 XP",
     "não acusa nível errado quando o servidor não rebaixa o nível",
     "protege contra valores inválidos"
+   ]
+  },
+  "src/test/liberacoesDeBanco20261229.test.ts": {
+   "path": "src/test/liberacoesDeBanco20261229.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "registro permanente de liberações de banco",
+    "está registrada nas quatro camadas de navegação",
+    "aparece no painel de administração",
+    "lê a tabela certa e passa as quatro provas ao registrar",
+    "a migration exige prova, autoria e imutabilidade"
    ]
   },
   "src/test/ligasComSaidaDeErro.test.tsx": {
@@ -223494,6 +224025,11 @@
    "path": "supabase/migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql",
    "lines": 49
   },
+  "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql": {
+   "path": "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql",
+   "lines": 129,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql": {
    "path": "supabase/migrations/20261302110000_porta_indicadores_360_gifts.sql",
    "lines": 251
@@ -223578,6 +224114,10 @@
   "supabase/rollbacks/20261301000500_catalogo_de_selos_e_entrega_de_titulos.down.sql": {
    "path": "supabase/rollbacks/20261301000500_catalogo_de_selos_e_entrega_de_titulos.down.sql",
    "lines": 35
+  },
+  "supabase/rollbacks/20261302100000_registro_liberacoes_de_banco.down.sql": {
+   "path": "supabase/rollbacks/20261302100000_registro_liberacoes_de_banco.down.sql",
+   "lines": 32
   },
   "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql": {
    "path": "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
@@ -223777,10 +224317,32 @@
   }
  },
  "git": {
-  "sha": "8d592319fd3256edcafb40d3a26b82d283154d14",
+  "sha": "f87855201020644be3e02adb2cd6996794978936",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f878552",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(admin): resgata registro permanente de liberacoes de banco (ramo esquecido) (#1312)",
+    "files": [
+     "docs/estado/23-registro-de-liberacoes-de-banco.md",
+     "docs/estado/README.md",
+     "scripts/db-audit/migration-pendentes.json",
+     "src/App.tsx",
+     "src/components/search/destinosDaBusca.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/routeChunks.ts",
+     "src/lib/routes.ts",
+     "src/pages/AdminPanel.tsx",
+     "src/pages/LiberacoesDeBanco.tsx",
+     "src/services/liberacoesDeBancoService.ts",
+     "src/test/liberacoesDeBanco20261229.test.ts",
+     "supabase/migrations/20261302100000_registro_liberacoes_de_banco.sql",
+     "supabase/rollbacks/20261302100000_registro_liberacoes_de_banco.down.sql"
+    ]
+   },
    {
     "sha": "8d59231",
     "date": "2026-12-31",
@@ -224213,23 +224775,12 @@
      "scripts/db-tests/esquema-e456-pesos.sql",
      "scripts/db-tests/rodar.sh"
     ]
-   },
-   {
-    "sha": "636e88c",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(banco): desfazer dos pesos da E456 nao apaga o que a carga anterior criou (#1282)",
-    "files": [
-     "scripts/db-tests/esquema-e456-pesos.sql",
-     "scripts/db-tests/rodar.sh",
-     "scripts/db-tests/sugestao.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db-tests/sugestao.yml",
-    9
+    8
    ],
    [
     "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-4.md",
@@ -224244,8 +224795,12 @@
     3
    ],
    [
-    "scripts/db-tests/rodar.sh",
-    3
+    "src/App.tsx",
+    2
+   ],
+   [
+    "src/pages/AdminPanel.tsx",
+    2
    ],
    [
     "src/pages/WagerQuestionAdminPage.tsx",
@@ -224268,43 +224823,39 @@
     2
    ],
    [
-    "scripts/db-tests/esquema-e456-pesos.sql",
+    "scripts/db-tests/rodar.sh",
     2
    ],
    [
-    "scripts/db-tests/esquema-lembrete-pesquisa.sql",
+    "docs/estado/23-registro-de-liberacoes-de-banco.md",
     1
    ],
    [
-    "scripts/db-tests/lembrete-pesquisa-rapida.sql",
+    "docs/estado/README.md",
     1
    ],
    [
-    "supabase/migrations/20261304092000_lembrete_da_pesquisa_rapida.sql",
+    "scripts/db-audit/migration-pendentes.json",
     1
    ],
    [
-    "supabase/rollbacks/20261304092000_lembrete_da_pesquisa_rapida.down.sql",
+    "src/components/search/destinosDaBusca.ts",
     1
    ],
    [
-    "scripts/db-tests/aviso-de-clima.sql",
+    "src/integrations/supabase/types.ts",
     1
    ],
    [
-    "scripts/db-tests/esquema-aviso-de-clima.sql",
+    "src/lib/routeChunks.ts",
     1
    ],
    [
-    "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql",
+    "src/lib/routes.ts",
     1
    ],
    [
-    "supabase/rollbacks/20261304094000_aviso_de_clima_abre_a_pesquisa.down.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/anonimato-demais-pesquisas.sql",
+    "src/pages/LiberacoesDeBanco.tsx",
     1
    ]
   ]

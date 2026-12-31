@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1219,
- "arestas": 5995,
+ "nos": 1221,
+ "arestas": 6006,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 333
+   "importado_por": 334
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 323
+   "importado_por": 324
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 269
+   "importado_por": 270
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,15 +22,15 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 206
+   "importado_por": 207
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 202
+   "importado_por": 203
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 134
+   "importado_por": 135
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "src/components/ui/error-state.tsx",
-   "importado_por": 58
+   "importado_por": 59
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -153,12 +153,12 @@
    "importado_por": 30
   },
   {
-   "arquivo": "src/lib/routes.ts",
+   "arquivo": "src/components/navigation/BackLink.tsx",
    "importado_por": 29
   },
   {
-   "arquivo": "src/components/navigation/BackLink.tsx",
-   "importado_por": 28
+   "arquivo": "src/lib/routes.ts",
+   "importado_por": 29
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",

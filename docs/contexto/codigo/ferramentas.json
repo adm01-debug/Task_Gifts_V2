@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1975)",
-   "SQL (523)",
-   "Markdown (129)",
+   "TypeScript (1978)",
+   "SQL (525)",
+   "Markdown (130)",
    "JavaScript (28)",
    "JSON (19)",
    "YAML (12)",
@@ -534,7 +534,7 @@
   },
   {
    "pasta": "docs/estado",
-   "arquivos_md": 13
+   "arquivos_md": 14
   },
   {
    "pasta": "docs/agentes",
@@ -1281,6 +1281,7 @@
    "/admin/error-budget",
    "/admin/executive-report",
    "/admin/incident-metrics",
+   "/admin/liberacoes-de-banco",
    "/admin/pesos-de-tarefa",
    "/admin/postmortems",
    "/admin/registros-excluidos",

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 429,
+ "migrations": 430,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -482,6 +482,7 @@
   "refresh_weekly_challenges",
   "register_device",
   "register_war_contribution",
+  "registrar_liberacao_de_banco",
   "registrar_meu_acesso",
   "registros_excluidos_imutavel",
   "reject_password_reset",
@@ -18370,6 +18371,132 @@
     "rewards": "Json | null",
     "theme_id": "string | null",
     "xp_required": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "liberacoes_de_banco": {
+   "colunas": {
+    "ambiente": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'producao'",
+     "ref": null
+    },
+    "autor": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "autor_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "commit_sha": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "evidencia": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "migrations_aplicadas": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pr_numero": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "liberacoes_de_banco_admin_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "liberacoes_de_banco_admin_registra",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "liberacoes_de_banco_criado_em_idx",
+     "colunas": "criado_em DESC",
+     "unico": false
+    },
+    {
+     "nome": "liberacoes_de_banco_pr_commit_key",
+     "colunas": "pr_numero, commit_sha",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "autor_id->auth"
+   ],
+   "criada_em": "20261302100000_registro_liberacoes_de_banco.sql",
+   "colunas_types": {
+    "ambiente": "string",
+    "autor": "string",
+    "autor_id": "string | null",
+    "commit_sha": "string",
+    "criado_em": "string",
+    "evidencia": "string",
+    "id": "string",
+    "migrations_aplicadas": "string[]",
+    "motivo": "string",
+    "pr_numero": "number"
    },
    "drift": {
     "so_na_migration": [],
@@ -36996,6 +37123,11 @@
   },
   {
    "nome": "register_device",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "registrar_liberacao_de_banco",
    "definida": true,
    "usada_em": 1
   },

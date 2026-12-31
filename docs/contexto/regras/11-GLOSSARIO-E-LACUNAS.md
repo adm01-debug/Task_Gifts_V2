@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d592319fd` · branch `main` · 2026-12-31 21:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f878552010` · branch `main` · 2026-12-31 22:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -128,6 +128,7 @@
 | `leagues` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `learning_trails` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `level_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `liberacoes_de_banco` | Trilha permanente de liberacoes de banco (quem liberou, qual PR, qual commit, com que evidencia). Substitui a descricao efemera do status de commit. | 10 colunas | migration |
 | `lightning_quiz_answers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `lightning_quiz_questions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `lightning_quiz_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
@@ -306,8 +307,7 @@
 | `HapticStyle` (TS) | light \| medium \| heavy \| success \| warning \| error \| selection \| none |  | `src/hooks/useHaptics.ts` |
 | `MetodoDeVoltar` (TS) | button \| swipe \| browser |  | `src/hooks/useNavigationHelpers.ts` |
 | `AppRole` (TS) | admin \| manager \| employee |  | `src/hooks/useRBAC.ts` |
-| `SupportedLocale` (TS) | pt-BR \| en-US \| es-ES |  | `src/i18n/translations.ts` |
-| … +165 linhas — lista completa em `context.json` | | | |
+| … +166 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -454,7 +454,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 243/262 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 243/263 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
