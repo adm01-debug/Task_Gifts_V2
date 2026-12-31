@@ -30,6 +30,13 @@ DECLARE
   v_estreia date;
 BEGIN
   PERFORM set_config('request.jwt.claim.sub', v_uid::text, true);
+  -- o gatilho de perfil da loja exige o usuario em auth.users antes do papel
+  v_uid := public.prova_cria_usuario(v_uid);
+  IF v_uid IS NULL THEN
+    RAISE EXCEPTION 'E338: nao criou o usuario da prova';
+  END IF;
+  INSERT INTO public.user_roles (user_id, role) VALUES (v_uid, 'admin')
+  ON CONFLICT (user_id, role) DO NOTHING;
 
   v_id := public.indicadores_360_cadastrar_chave('Promo 360 (prova)', c_chave, 'promo');
   IF v_id IS NULL THEN

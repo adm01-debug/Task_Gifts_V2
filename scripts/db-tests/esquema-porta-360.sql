@@ -1,3 +1,88 @@
+-- Esquema minimo para provar a porta indicadores-360 pelo caminho do consumidor
+-- (E338) em Postgres descartavel. Base: esquema minimo do E456 (pesos, atraso,
+-- extrato e funcoes que a loja usa). Nada aqui vai para a producao: e so o que a
+-- funcao da porta le.
+CREATE SCHEMA IF NOT EXISTS extensions;
+CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions;
+
+CREATE SCHEMA IF NOT EXISTS auth;
+DROP TABLE IF EXISTS auth.users;
+CREATE TABLE auth.users (id uuid PRIMARY KEY, email text);
+CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $a$
+  SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
+$a$;
+
+CREATE OR REPLACE FUNCTION public.has_role(p_user uuid, p_role text) RETURNS boolean
+LANGUAGE sql STABLE SET search_path TO 'pg_catalog', 'public' AS $a$
+  SELECT EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = p_user AND r.role = p_role)
+$a$;
+
+CREATE TABLE IF NOT EXISTS public.user_roles (
+  user_id uuid NOT NULL REFERENCES auth.users(id),
+  role text NOT NULL,
+  PRIMARY KEY (user_id, role)
+);
+
+-- O gatilho de cadastro de perfil da loja exige o usuario em auth.users antes de
+-- gravar papel. O ensaio nasce sem usuario, entao a prova cria o dela.
+CREATE OR REPLACE FUNCTION public.prova_cria_usuario(p_id uuid) RETURNS uuid
+LANGUAGE plpgsql AS $a$
+BEGIN
+  INSERT INTO auth.users (id, email) VALUES (p_id, p_id::text || '@ensaio.local')
+  ON CONFLICT (id) DO NOTHING;
+  RETURN p_id;
+END
+$a$;
+
+CREATE TABLE IF NOT EXISTS public.indicadores_360_chaves (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  nome text NOT NULL,
+  empresa_id text,
+  chave_hash text NOT NULL UNIQUE,
+  ativo boolean NOT NULL DEFAULT true,
+  expira_em timestamptz,
+  criado_em timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS public.custom_quests (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  title text NOT NULL,
+  description text,
+  deadline_days integer,
+  created_by uuid,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS public.quest_assignments (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  quest_id uuid NOT NULL REFERENCES public.custom_quests(id) ON DELETE CASCADE,
+  user_id uuid NOT NULL,
+  started_at timestamptz,
+  completed_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS public.kudos (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  from_user_id uuid,
+  to_user_id uuid,
+  mensagem text,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS public.user_certifications (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL,
+  trail_id uuid,
+  issued_at timestamptz
+);
+
+CREATE TABLE IF NOT EXISTS public.trail_enrollments (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL,
+  trail_id uuid,
+  completed_at timestamptz
+);
 create schema if not exists auth;
 -- auth.uid() do Supabase: lê o claim da sessão. Aqui, um GUC.
 create or replace function auth.uid() returns uuid language sql stable as $$
