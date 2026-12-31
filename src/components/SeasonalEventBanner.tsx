@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { differenceInDays, differenceInHours } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Clock, Gift, ChevronRight } from "lucide-react";
+import { Clock, ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -66,16 +66,18 @@ export function SeasonalEventBanner() {
                  <h3 className="min-w-0 truncate text-lg font-semibold group-hover:text-primary transition-colors">
                    {event.title}
                  </h3>
-                 <span
-                   className="shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-caption font-semibold"
-                   style={{
-                     backgroundColor: `color-mix(in srgb, ${event.banner_color} 18%, transparent)`,
-                     color: 'hsl(var(--foreground))',
-                     border: `1px solid ${event.banner_color}`,
-                   }}
-                 >
-                   {event.xp_multiplier}x XP
-                 </span>
+                 {event.xp_multiplier > 1 && (
+                   <span
+                     className="shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-caption font-semibold"
+                     style={{
+                       backgroundColor: `color-mix(in srgb, ${event.banner_color} 18%, transparent)`,
+                       color: 'hsl(var(--foreground))',
+                       border: `1px solid ${event.banner_color}`,
+                     }}
+                   >
+                     {event.xp_multiplier}x XP
+                   </span>
+                 )}
                </div>
                <p className="text-sm text-muted-foreground line-clamp-2">
                  <span className="font-semibold text-foreground">Evento ativo: </span>
@@ -85,10 +87,6 @@ export function SeasonalEventBanner() {
                  <div className="flex items-center gap-2 rounded-md px-2.5 py-1 text-caption font-semibold bg-muted text-foreground border border-border">
                    <Clock className="h-4 w-4 shrink-0" />
                    <span className="whitespace-nowrap">{timeText}</span>
-                 </div>
-                 <div className="flex items-center gap-2 text-caption font-semibold text-muted-foreground">
-                   <Gift className="h-4 w-4 shrink-0" />
-                   <span>Drops lendarios detectados</span>
                  </div>
                </div>
              </div>
