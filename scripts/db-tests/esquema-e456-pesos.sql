@@ -1,3 +1,9 @@
+-- Papeis e permissao vem antes: as tabelas e funcoes abaixo ja os usam. Os pesos nao
+-- entram aqui: quem carrega e a migration 20261304090000, que tambem cria as colunas.
+create role anon;
+create role authenticated;
+create role service_role;
+create or replace function public.has_role(p_user uuid, p_role text) returns boolean language sql stable as $$ select true; $$;
 create schema if not exists auth;
 -- auth.uid() do Supabase: lê o claim da sessão. Aqui, um GUC.
 create or replace function auth.uid() returns uuid language sql stable as $$
