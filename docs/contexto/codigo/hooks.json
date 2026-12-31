@@ -115,7 +115,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 46,
+   "usado_por": 47,
    "usado_por_arquivos": [
     "src/components/MobileDrawer.tsx",
     "src/components/ProfileKudosSection.tsx",
@@ -138,6 +138,7 @@
     "src/components/campaigns/CampaignTeamsPanel.tsx",
     "src/components/climate/ClimateSurveyQuestions.tsx",
     "src/components/goals/GoalCard.tsx",
+    "src/components/manager/EnviarAlertasDeCompetencia.tsx",
     "src/components/manager/QuestsList.tsx",
     "src/components/prediction/PredictionAdminRow.tsx",
     "src/components/rbac/UserRolesTab.tsx",
@@ -145,8 +146,7 @@
     "src/components/security/RateLimitRulesPanel.tsx",
     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
     "src/components/trails/TrailModuleEditor.tsx",
-    "src/components/webhooks/EditWebhookDialog.tsx",
-    "src/hooks/useGuardaDeSaida.tsx"
+    "src/components/webhooks/EditWebhookDialog.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -1717,9 +1717,10 @@
   {
    "arquivo": "src/hooks/useCompetencyAlerts.ts",
    "hooks_exportados": [
-    "useCompetencyAlerts"
+    "useCompetencyAlerts",
+    "useEnviarAlertasDeCompetencia"
    ],
-   "linhas": 108,
+   "linhas": 113,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1734,8 +1735,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/manager/EnviarAlertasDeCompetencia.tsx",
     "src/pages/Index.tsx"
    ],
    "coberto_por_testes": 1
@@ -4202,7 +4204,7 @@
     "useRBACConsulta"
    ],
    "canais_realtime": [],
-   "usado_por": 47,
+   "usado_por": 48,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/AppSidebar.tsx",
@@ -4219,6 +4221,7 @@
     "src/components/attendance/TeamAttendanceCard.tsx",
     "src/components/boss/BossExecutiveSummaryCard.tsx",
     "src/components/boss/BossWinRateGoalsCard.tsx",
+    "src/components/manager/EnviarAlertasDeCompetencia.tsx",
     "src/components/mobile/MobileBottomNav.tsx",
     "src/components/profile/ProfileActivityTimeline.tsx",
     "src/components/rbac/AccessControl.tsx",
@@ -4232,8 +4235,7 @@
     "src/pages/ActionPlans.tsx",
     "src/pages/BoardTrailPage.tsx",
     "src/pages/BossBattlePage.tsx",
-    "src/pages/ClimateDiagnostics.tsx",
-    "src/pages/ClimateSurveyAdmin.tsx"
+    "src/pages/ClimateDiagnostics.tsx"
    ],
    "coberto_por_testes": 5
   },

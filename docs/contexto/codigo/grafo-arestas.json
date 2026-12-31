@@ -2591,6 +2591,12 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/skeleton.tsx"
   ],
+  "src/components/manager/EnviarAlertasDeCompetencia.tsx": [
+   "src/components/ConfirmDialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/useCompetencyAlerts.ts",
+   "src/hooks/useRBAC.ts"
+  ],
   "src/components/manager/HighPotentialsPanel.tsx": [
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
@@ -2668,6 +2674,7 @@
   ],
   "src/components/manager/TeamCompetencyDashboard.tsx": [
    "src/components/manager/CompetencyRecommendationsDialog.tsx",
+   "src/components/manager/EnviarAlertasDeCompetencia.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

@@ -277,6 +277,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExperiment",
     "useExpireBossBattle",
@@ -897,6 +898,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExperiment",
     "useExpireBossBattle",
@@ -1745,7 +1747,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 965
+   "arquivos_puxados": 966
   },
   {
    "protegida": false,
@@ -1955,6 +1957,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -2066,6 +2069,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -2560,6 +2564,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -2666,6 +2671,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -3478,7 +3484,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -3629,6 +3635,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -3740,6 +3747,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -4234,6 +4242,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -4340,6 +4349,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -5152,7 +5162,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -5303,6 +5313,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -5414,6 +5425,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -5908,6 +5920,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -6014,6 +6027,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -6826,7 +6840,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -7001,6 +7015,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -7112,6 +7127,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -7606,6 +7622,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -7712,6 +7729,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -8524,7 +8542,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -8747,6 +8765,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -8858,6 +8877,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -9352,6 +9372,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -9458,6 +9479,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -10270,7 +10292,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -10421,6 +10443,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -10532,6 +10555,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -11026,6 +11050,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -11132,6 +11157,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -11944,7 +11970,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -12398,6 +12424,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -12509,6 +12536,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -13003,6 +13031,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -13109,6 +13138,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -13921,7 +13951,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -14072,6 +14102,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -14183,6 +14214,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -14677,6 +14709,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -14783,6 +14816,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -15595,7 +15629,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -15746,6 +15780,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -15857,6 +15892,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -16351,6 +16387,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -16457,6 +16494,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -17269,7 +17307,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -17420,6 +17458,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -17531,6 +17570,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -18025,6 +18065,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -18131,6 +18172,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -18943,7 +18985,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -19133,6 +19175,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -19244,6 +19287,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -19738,6 +19782,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -19844,6 +19889,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -20656,7 +20702,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -20807,6 +20853,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -20918,6 +20965,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -21412,6 +21460,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -21518,6 +21567,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -22330,7 +22380,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -22601,6 +22651,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -22712,6 +22763,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -23206,6 +23258,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -23312,6 +23365,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -24124,7 +24178,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -24275,6 +24329,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -24386,6 +24441,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -24880,6 +24936,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -24986,6 +25043,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -25798,7 +25856,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -25949,6 +26007,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -26060,6 +26119,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -26554,6 +26614,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -26660,6 +26721,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -27472,7 +27534,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -27623,6 +27685,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -27734,6 +27797,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -28228,6 +28292,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -28334,6 +28399,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -29146,7 +29212,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -29297,6 +29363,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -29408,6 +29475,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -29902,6 +29970,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -30008,6 +30077,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -30820,7 +30890,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -30971,6 +31041,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -31082,6 +31153,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -31576,6 +31648,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -31682,6 +31755,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -32494,7 +32568,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -32645,6 +32719,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -32756,6 +32831,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -33250,6 +33326,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -33356,6 +33433,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -34168,7 +34246,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -34319,6 +34397,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -34430,6 +34509,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -34924,6 +35004,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -35030,6 +35111,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -35842,7 +35924,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -35993,6 +36075,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -36104,6 +36187,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -36598,6 +36682,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -36704,6 +36789,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -37516,7 +37602,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -37667,6 +37753,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -37778,6 +37865,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -38272,6 +38360,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -38378,6 +38467,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -39190,7 +39280,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -39341,6 +39431,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -39452,6 +39543,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -39946,6 +40038,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -40052,6 +40145,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -40864,7 +40958,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -41015,6 +41109,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -41126,6 +41221,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -41620,6 +41716,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -41726,6 +41823,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -42538,7 +42636,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -42824,6 +42922,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -42935,6 +43034,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -43429,6 +43529,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -43535,6 +43636,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -44347,7 +44449,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -44537,6 +44639,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -44648,6 +44751,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -45142,6 +45246,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -45248,6 +45353,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -46060,7 +46166,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -46211,6 +46317,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -46322,6 +46429,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -46816,6 +46924,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -46922,6 +47031,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -47734,7 +47844,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -47885,6 +47995,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -47996,6 +48107,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -48490,6 +48602,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -48596,6 +48709,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -49408,7 +49522,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -49559,6 +49673,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -49670,6 +49785,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -50164,6 +50280,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -50270,6 +50387,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -51082,7 +51200,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -51233,6 +51351,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -51344,6 +51463,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -51838,6 +51958,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -51944,6 +52065,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -52756,7 +52878,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -52907,6 +53029,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -53018,6 +53141,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -53512,6 +53636,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -53618,6 +53743,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -54430,7 +54556,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -54581,6 +54707,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -54692,6 +54819,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -55186,6 +55314,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -55292,6 +55421,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -56104,7 +56234,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -56255,6 +56385,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -56366,6 +56497,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -56860,6 +56992,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -56966,6 +57099,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -57778,7 +57912,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -57929,6 +58063,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -58040,6 +58175,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -58534,6 +58670,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -58640,6 +58777,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -59452,7 +59590,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -59603,6 +59741,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -59714,6 +59853,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -60208,6 +60348,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -60314,6 +60455,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -61126,7 +61268,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -61277,6 +61419,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -61388,6 +61531,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -61882,6 +62026,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -61988,6 +62133,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -62800,7 +62946,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -62951,6 +63097,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -63062,6 +63209,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -63556,6 +63704,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -63662,6 +63811,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -64474,7 +64624,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -64625,6 +64775,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -64736,6 +64887,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -65230,6 +65382,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -65336,6 +65489,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -66148,7 +66302,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -66299,6 +66453,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -66410,6 +66565,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -66904,6 +67060,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -67010,6 +67167,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -67822,7 +67980,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -67973,6 +68131,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -68084,6 +68243,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -68578,6 +68738,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -68684,6 +68845,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -69496,7 +69658,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -69647,6 +69809,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -69758,6 +69921,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -70252,6 +70416,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -70358,6 +70523,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -71170,7 +71336,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -71321,6 +71487,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -71432,6 +71599,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -71926,6 +72094,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -72032,6 +72201,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -72844,7 +73014,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -72995,6 +73165,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -73106,6 +73277,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -73600,6 +73772,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -73706,6 +73879,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -74518,7 +74692,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -74669,6 +74843,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -74780,6 +74955,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -75274,6 +75450,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -75380,6 +75557,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -76192,7 +76370,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -76343,6 +76521,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -76454,6 +76633,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -76948,6 +77128,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -77054,6 +77235,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -77866,7 +78048,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -78017,6 +78199,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -78128,6 +78311,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -78622,6 +78806,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -78728,6 +78913,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -79540,7 +79726,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -79691,6 +79877,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -79802,6 +79989,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -80296,6 +80484,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -80402,6 +80591,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -81214,7 +81404,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -81365,6 +81555,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -81476,6 +81667,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -81970,6 +82162,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -82076,6 +82269,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -82888,7 +83082,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -83039,6 +83233,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -83150,6 +83345,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -83644,6 +83840,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -83750,6 +83947,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -84562,7 +84760,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -84713,6 +84911,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -84824,6 +85023,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -85318,6 +85518,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -85424,6 +85625,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -86236,7 +86438,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -86387,6 +86589,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -86498,6 +86701,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -86992,6 +87196,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -87098,6 +87303,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -87910,7 +88116,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -88061,6 +88267,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -88172,6 +88379,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -88666,6 +88874,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -88772,6 +88981,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -89584,7 +89794,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -89735,6 +89945,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -89846,6 +90057,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -90340,6 +90552,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -90446,6 +90659,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -91258,7 +91472,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -91409,6 +91623,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -91520,6 +91735,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -92014,6 +92230,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -92120,6 +92337,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -92932,7 +93150,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -93122,6 +93340,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -93233,6 +93452,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -93727,6 +93947,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -93833,6 +94054,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -94645,7 +94867,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -94796,6 +95018,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -94907,6 +95130,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -95401,6 +95625,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -95507,6 +95732,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -96319,7 +96545,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -96518,6 +96744,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -96629,6 +96856,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -97123,6 +97351,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -97229,6 +97458,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -98041,7 +98271,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -98192,6 +98422,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -98303,6 +98534,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -98797,6 +99029,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -98903,6 +99136,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -99715,7 +99949,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -99866,6 +100100,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -99977,6 +100212,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -100471,6 +100707,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -100577,6 +100814,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -101389,7 +101627,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -101540,6 +101778,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -101651,6 +101890,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -102145,6 +102385,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -102251,6 +102492,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -103063,7 +103305,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": true,
@@ -103214,6 +103456,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -103325,6 +103568,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -103819,6 +104063,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -103925,6 +104170,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -104737,7 +104983,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -104888,6 +105134,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -104999,6 +105246,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -105493,6 +105741,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -105599,6 +105848,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -106411,7 +106661,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -106562,6 +106812,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -106673,6 +106924,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -107167,6 +107419,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -107273,6 +107526,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -108085,7 +108339,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 891
+   "arquivos_puxados": 893
   },
   {
    "protegida": false,
@@ -108236,6 +108490,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -108348,6 +108603,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useEntradaNoHistorico",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -108842,6 +109098,7 @@
     "useCommentsCounts",
     "useCompetencies",
     "useCompetenciesForAdmin",
+    "useCompetencyAlerts",
     "useCompleteDuel",
     "useCompleteModule",
     "useCompleteQuest",
@@ -108948,6 +109205,7 @@
     "useEngagementProgress",
     "useEngagementSnapshots",
     "useEnrollInTrail",
+    "useEnviarAlertasDeCompetencia",
     "useExecutiveMetrics",
     "useExpireBossBattle",
     "useExpiredCertifications",
@@ -109760,7 +110018,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 897
+   "arquivos_puxados": 899
   },
   {
    "protegida": false,

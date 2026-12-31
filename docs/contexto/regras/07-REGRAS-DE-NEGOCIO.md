@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7cbc65dbb6` · branch `main` · 2026-12-31 16:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfc84695ac` · branch `main` · 2026-12-31 16:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4131,7 +4131,8 @@ _nenhum item encontrado_
 | Erro ao recalcular resultados | `src/hooks/useClimateSurveys.ts` |
 | Erro ao remover pergunta | `src/hooks/useClimateSurveys.ts` |
 | ${error.message} (requestId=${requestId}) | `src/hooks/useCompetencyAlerts.ts` |
-| Erro ao analisar competências | `src/hooks/useCompetencyAlerts.ts` |
+| Erro ao enviar os alertas de competência | `src/hooks/useCompetencyAlerts.ts` |
+| Resposta vazia (requestId=${requestId}) | `src/hooks/useCompetencyAlerts.ts` |
 | Não foi possível registrar sua resposta | `src/hooks/useContinuousEngagement.ts` |
 | ${error.message} (requestId=${requestId}) | `src/hooks/useDeviceDetection.ts` |
 | Erro ao atualizar ciclo | `src/hooks/useFeedback360.ts` |
@@ -4171,8 +4172,7 @@ _nenhum item encontrado_
 | Não foi possível alterar o modelo | `src/hooks/useNotificationTemplates.ts` |
 | Não foi possível salvar o modelo | `src/hooks/useNotificationTemplates.ts` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useNotifications.ts` |
-| Não foi possível gerar o plano | `src/hooks/useNr1Risk.ts` |
-| … +288 linhas — lista completa em `context.json` | |
+| … +289 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4262,7 +4262,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 
-## K. Testes como especificação (6946 testes em 780 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6951 testes em 781 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4566,7 +4566,7 @@ _nenhum item encontrado_
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
-| … +480 linhas — lista completa em `context.json` | | |
+| … +481 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4732,6 +4732,7 @@ _nenhum item encontrado_
 | equipes são buscadas apenas das campanhas visíveis, evitando payload inútil. | `src/hooks/useCampaignTeamsDashboard.ts` |
 | * Dispara os avisos de vencimento uma vez por dia por navegador. | `src/hooks/useCertifications.ts` |
 | deve agrupar as extras em "Outros" em vez de repetir cor. | `src/hooks/useChartColors.ts` |
+| manda no máximo um aviso de gap por pessoa por dia. | `src/hooks/useCompetencyAlerts.ts` |
 | @param limit - Minimum time between calls in milliseconds (default: 300ms) | `src/hooks/useDebounce.ts` |
 | * Rascunho velho perde valor (a quest pode ter mudado); 7 dias e o limite. */ | `src/hooks/useDraftAutosave.ts` |
 | localStorage bloqueado (modo privado, cota cheia) nao pode quebrar a tela. | `src/hooks/useDraftAutosave.ts` |
@@ -4932,5 +4933,4 @@ _nenhum item encontrado_
 | * Limite inferior: 1 minuto (o CHECK do banco exige > 0 segundos). */ | `src/lib/slaTargets.ts` |
 | * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
 | nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
-| * Partida com apenas um lado: avanço automático (bye). */ | `src/lib/tournamentBracket.ts` |
-| … +359 linhas — lista completa em `context.json` | |
+| … +360 linhas — lista completa em `context.json` | |

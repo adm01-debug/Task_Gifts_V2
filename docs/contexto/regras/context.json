@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7cbc65dbb628e5dd74cf7f98f3d94feaa743644f",
+  "sha": "dfc84695ac60378ff756a076897d82cef57d7c5e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 16:05 UTC",
-  "files_total": 2731,
-  "code_files": 2532,
-  "code_lines": 416538
+  "generated_at": "2026-12-31 16:14 UTC",
+  "files_total": 2733,
+  "code_files": 2534,
+  "code_lines": 416657
  },
  "version": "1.3.2",
- "facts_hash": "263ee2f24a54bd05",
+ "facts_hash": "b60a1a4f277280d8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -207,7 +207,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1044,
-   ".tsx": 948,
+   ".tsx": 950,
    ".sql": 503,
    ".mjs": 28,
    ".py": 6,
@@ -58117,7 +58117,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 179
+    "deps_count": 181
    },
    {
     "path": "",
@@ -61691,7 +61691,7 @@
     "file": ".github/workflows/graphify-diario.yml"
    }
   ],
-  "components_count": 518,
+  "components_count": 519,
   "hooks": [
    {
     "name": "useContacts",
@@ -62339,6 +62339,10 @@
    },
    {
     "name": "useCompetencyAlerts",
+    "file": "src/hooks/useCompetencyAlerts.ts"
+   },
+   {
+    "name": "useEnviarAlertasDeCompetencia",
     "file": "src/hooks/useCompetencyAlerts.ts"
    },
    {
@@ -64517,8 +64521,8 @@
   },
   {
    "module": "src/components",
-   "files": 512,
-   "lines": 91104,
+   "files": 513,
+   "lines": 91144,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -64758,7 +64762,7 @@
   {
    "module": "src/hooks",
    "files": 165,
-   "lines": 18741,
+   "lines": 18746,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -64806,7 +64810,7 @@
     "useClimateSurveys.ts: useClimateSurveys, useClimateSurvey, useSurveyQuestions, usePillarScores, useENPS, useCreateClimateSurvey",
     "useCombo.ts: comboKeys, setTierUpCallback, useTodayCombo, useComboHistory",
     "useCompetencies.ts: competencyKeys, useCompetencies",
-    "useCompetencyAlerts.ts: useCompetencyAlerts",
+    "useCompetencyAlerts.ts: useCompetencyAlerts, useEnviarAlertasDeCompetencia",
     "useContadoresAdmin.ts: contadoresAdminKeys, useContadoresAdmin",
     "useContinuousEngagement.ts: useActiveEngagementCycle, useMyEngagementQuestions, useEngagementProgress, useSubmitEngagementAnswer",
     "useDailyWager.ts: dailyWagerKeys, useDailyWager, useWagerHistory, useSubmitWager, useWagerLeaderboard"
@@ -65708,8 +65712,8 @@
   },
   {
    "module": "src/test",
-   "files": 765,
-   "lines": 86490,
+   "files": 766,
+   "lines": 86564,
    "tables": [
     "enps_responses",
     "kudos",
@@ -75227,7 +75231,11 @@
    },
    {
     "file": "src/hooks/useCompetencyAlerts.ts",
-    "msg": "Erro ao analisar competências"
+    "msg": "Erro ao enviar os alertas de competência"
+   },
+   {
+    "file": "src/hooks/useCompetencyAlerts.ts",
+    "msg": "Resposta vazia (requestId=${requestId})"
    },
    {
     "file": "src/hooks/useContinuousEngagement.ts",
@@ -77272,6 +77280,10 @@
    {
     "file": "src/hooks/useChartColors.ts",
     "text": "deve agrupar as extras em \"Outros\" em vez de repetir cor."
+   },
+   {
+    "file": "src/hooks/useCompetencyAlerts.ts",
+    "text": "manda no máximo um aviso de gap por pessoa por dia."
    },
    {
     "file": "src/hooks/useDebounce.ts",
@@ -113613,6 +113625,26 @@
    {
     "file": "src/test/entradaMinhasMissoesETarefas.test.ts",
     "name": "o item do menu usa o rótulo e o ícone do manifesto"
+   },
+   {
+    "file": "src/test/enviarAlertasDeCompetencia.test.tsx",
+    "name": "botão Enviar alertas de competência"
+   },
+   {
+    "file": "src/test/enviarAlertasDeCompetencia.test.tsx",
+    "name": "só chama a edge depois da confirmação e conta os avisos enviados"
+   },
+   {
+    "file": "src/test/enviarAlertasDeCompetencia.test.tsx",
+    "name": "diz quando não havia ninguém para avisar"
+   },
+   {
+    "file": "src/test/enviarAlertasDeCompetencia.test.tsx",
+    "name": "mostra erro quando a edge falha"
+   },
+   {
+    "file": "src/test/enviarAlertasDeCompetencia.test.tsx",
+    "name": "não aparece para quem não é admin"
    },
    {
     "file": "src/test/equipeRealGestor.test.ts",
@@ -177657,6 +177689,13 @@
     "function CompetencyRecommendationsDialog"
    ]
   },
+  "src/components/manager/EnviarAlertasDeCompetencia.tsx": {
+   "path": "src/components/manager/EnviarAlertasDeCompetencia.tsx",
+   "lines": 36,
+   "exports": [
+    "function EnviarAlertasDeCompetencia"
+   ]
+  },
   "src/components/manager/HighPotentialsPanel.tsx": {
    "path": "src/components/manager/HighPotentialsPanel.tsx",
    "lines": 292,
@@ -177822,7 +177861,7 @@
   },
   "src/components/manager/TeamCompetencyDashboard.tsx": {
    "path": "src/components/manager/TeamCompetencyDashboard.tsx",
-   "lines": 229,
+   "lines": 233,
    "exports": [
     "function TeamCompetencyDashboard"
    ],
@@ -182209,16 +182248,22 @@
   },
   "src/hooks/useCompetencyAlerts.ts": {
    "path": "src/hooks/useCompetencyAlerts.ts",
-   "lines": 108,
+   "lines": 113,
    "exports": [
-    "function useCompetencyAlerts"
+    "function useCompetencyAlerts",
+    "function useEnviarAlertasDeCompetencia"
    ],
    "errors": [
     "${error.message} (requestId=${requestId})",
-    "Erro ao analisar competências"
+    "Erro ao enviar os alertas de competência",
+    "Resposta vazia (requestId=${requestId})"
+   ],
+   "rule_comments": [
+    "manda no máximo um aviso de gap por pessoa por dia."
    ],
    "hooks": [
-    "useCompetencyAlerts"
+    "useCompetencyAlerts",
+    "useEnviarAlertasDeCompetencia"
    ],
    "temporal": [
     "if (!lastAnalysis || now - parseInt(lastAnalysis) > 4 * 60 * 60 * 1000) {"
@@ -207699,6 +207744,18 @@
     "o item do menu usa o rótulo e o ícone do manifesto"
    ]
   },
+  "src/test/enviarAlertasDeCompetencia.test.tsx": {
+   "path": "src/test/enviarAlertasDeCompetencia.test.tsx",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "botão Enviar alertas de competência",
+    "só chama a edge depois da confirmação e conta os avisos enviados",
+    "diz quando não havia ninguém para avisar",
+    "mostra erro quando a edge falha",
+    "não aparece para quem não é admin"
+   ]
+  },
   "src/test/equipeRealGestor.test.ts": {
    "path": "src/test/equipeRealGestor.test.ts",
    "lines": 25,
@@ -225299,10 +225356,23 @@
   }
  },
  "git": {
-  "sha": "7cbc65dbb628e5dd74cf7f98f3d94feaa743644f",
+  "sha": "dfc84695ac60378ff756a076897d82cef57d7c5e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "dfc8469",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(gestor): volta o botao de enviar alertas de competencia (#1288)",
+    "files": [
+     "eslint-suppressions.json",
+     "src/components/manager/EnviarAlertasDeCompetencia.tsx",
+     "src/components/manager/TeamCompetencyDashboard.tsx",
+     "src/hooks/useCompetencyAlerts.ts",
+     "src/test/enviarAlertasDeCompetencia.test.tsx"
+    ]
+   },
    {
     "sha": "7cbc65d",
     "date": "2026-12-31",
@@ -225727,48 +225797,6 @@
      "src/services/pesoDeTarefaService.ts",
      "src/test/pesoDeTarefaNaTela.test.ts"
     ]
-   },
-   {
-    "sha": "11873de",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix: retirar a exportacao de relatorio (CSV/Excel) das telas restantes (#1249)",
-    "files": [
-     "eslint-suppressions.json",
-     "src/components/board/BoardChallengeReport.tsx",
-     "src/components/campaigns/CampaignImportDialog.tsx",
-     "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
-     "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
-     "src/components/security/AlertHeatmap.tsx",
-     "src/components/wager/WagerBulkImportDialog.tsx",
-     "src/lib/boardStatsExport.ts",
-     "src/lib/csvExport.ts",
-     "src/lib/exportReports.ts",
-     "src/lib/luckyWheelPayout.ts",
-     "src/lib/luckyWheelPayoutHistory.ts",
-     "src/lib/modeloImportacao.ts",
-     "src/lib/nr1Export.ts",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/pages/BurnRate.tsx",
-     "src/pages/EngagementReports.tsx",
-     "src/pages/ErrorBudget.tsx",
-     "src/pages/IncidentMetrics.tsx",
-     "src/pages/ManagerDashboard.tsx",
-     "src/pages/ReliabilitySLO.tsx",
-     "src/pages/Runbook.tsx",
-     "src/pages/SecurityDigests.tsx",
-     "src/pages/SecurityRunbook.tsx",
-     "src/pages/WebhookSubscriptionDetail.tsx",
-     "src/test/boardStatsExport.simulation.test.ts",
-     "src/test/botoesAcaoReal.test.tsx",
-     "src/test/exportReports.test.ts",
-     "src/test/external-db-bridge.test.ts",
-     "src/test/luckyWheelPayoutCsv.simulation.test.ts",
-     "src/test/luckyWheelPayoutTrendCsv.simulation.test.ts",
-     "src/test/nr1Export.simulation.test.ts",
-     "src/test/wagerReenvioFalhas154.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -225789,12 +225817,12 @@
     4
    ],
    [
-    "src/pages/AdminTelemetria.tsx",
+    "scripts/db-tests/esquema-e456-pesos.sql",
     3
    ],
    [
-    "scripts/db-tests/esquema-e456-pesos.sql",
-    3
+    "eslint-suppressions.json",
+    2
    ],
    [
     "scripts/db-tests/exclusao-logica.sql",
@@ -225809,19 +225837,11 @@
     2
    ],
    [
-    "src/pages/BIDashboard.tsx",
+    "src/pages/AdminTelemetria.tsx",
     2
    ],
    [
     "src/pages/ChavesIndicadores360.tsx",
-    2
-   ],
-   [
-    "src/pages/EngagementReports.tsx",
-    2
-   ],
-   [
-    "src/pages/ManagerDashboard.tsx",
     2
    ],
    [
@@ -225850,6 +225870,14 @@
    ],
    [
     "src/test/pesoDeTarefaNaTela.test.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "src/App.tsx",
     2
    ]
   ]

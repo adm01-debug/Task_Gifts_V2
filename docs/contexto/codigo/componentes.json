@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 549,
+ "total": 550,
  "orfaos": 0,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -2663,7 +2663,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 46,
+   "usado_por": 47,
    "orfao": false
   },
   {
@@ -3849,6 +3849,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/manager/EnviarAlertasDeCompetencia.tsx",
+   "exports": [
+    "EnviarAlertasDeCompetencia"
+   ],
+   "export_default": null,
+   "linhas": 36,
+   "dominio": "components/manager",
+   "hooks_locais": [
+    "useEnviarAlertasDeCompetencia",
+    "useRBAC"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/manager/HighPotentialsPanel.tsx",
    "exports": [
     "HighPotentialsPanel"
@@ -3976,7 +3993,7 @@
     "TeamCompetencyDashboard"
    ],
    "export_default": null,
-   "linhas": 229,
+   "linhas": 233,
    "dominio": "components/manager",
    "hooks_locais": [
     "useAllTeamMembers",
@@ -6779,7 +6796,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 329,
+   "usado_por": 330,
    "orfao": false
   },
   {
