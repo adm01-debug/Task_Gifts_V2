@@ -39,6 +39,12 @@
     - 20261301100000_exclusao_logica_com_trilha.sql
     - 20261303090000_trilha_nas_tabelas_tecnicas.sql
 
+# Anonimato em opinioes, pesquisa continua e eNPS.
+- esquema: esquema-anonimato.sql
+  teste: anonimato-demais-pesquisas.sql
+  migrations:
+    - 20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql
+
 # Missao e kudos sem forja: o caso b9 abre duas sessoes ao mesmo tempo.
 - esquema: esquema-missao-kudos-sem-forja.sql
   teste: missao-e-kudos-sem-forja.sql
