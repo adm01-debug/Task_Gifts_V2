@@ -194,13 +194,21 @@ recalculado em mais de 140 fotos do histórico: 41 chegaram a uma tela e 266 nã
 | G511 | `c2547cce1` | `useRankChangeNotifier` | **A** | renomeado para `useListenToRankChanges.ts`, usado em `Index.tsx` | nada a fazer |
 | G512 | `e1b0f368d` (#54) | edges `birthday-celebrations`, `checkin-reminders`, `weekly-league-processing` | **A** | `useCelebrations.ts` gera a data de quem abre o painel e `claim_celebration_reward` paga; jobs `checkin_reminder_diario` e `liga-fechamento-semanal` ativos | nada a fazer |
 | G513 | limpezas de 2026-01-07 a 2026-01-12 | 266 arquivos que nunca chegaram a uma tela | **D** | telas de demonstração com `mock*` no próprio arquivo (guilda, passe, hábitos, chat, OKR, KPI, pessoas); os 7 que citavam tabela têm versão viva, usavam tabela que não existe (`tarefas`) ou dependem de G400 | nada a fazer |
+| G514 | anonimato prometido nas telas | respostas "anônimas" com autor legível pela gestão | **C** | `pulse_responses`, `opinions`, `engagement_answers` e `enps_responses` tinham policy de leitura direta para admin/gestor com `user_id`/`sender_id` | PRs #1295 e #1298, com migration: aguardam o dono |
+| G515 | `20261229150000` | aviso de clima no celular abria a tela inicial e saía sem acento | **C** | faltava a chave `url` em `data`; o push usa `coalesce(data->>'url','/')` | PR #1296, com migration: aguarda o dono |
+| G516 | PRs #1278 e #1281, fechadas sem merge | porta 360 pelo runner e desfazer dos pesos da E456 | **A** | comparado arquivo a arquivo em 2026-12-31: o que não é igual na main foi refeito pelas #1275, #1276, #1279, #1282, #1283, #1284 e #1287 | nada a fazer |
+| G517 | `useDuels.ts` e mais 6 (G203) | "TODO pontual" | **A** | falso positivo: é a palavra "todo" em português; não há TODO/FIXME de código em `src/` nem em `supabase/functions/` | nada a fazer |
 
-Fora do escopo de trabalho perdido: `pulse_responses` deixa admin e gestor lerem o `user_id` de quem respondeu, mesmo
-com `is_anonymous = true`.
+Migrations da `main` contra produção em 2026-12-31: 424 arquivos e 424 versões aplicadas, com o mesmo md5 da lista ordenada.
 
-## O que precisa de decisão (não é código)
+## O que precisava de decisão, e onde parou
 
-1. **Selos e títulos do colaborador (G020/G031/G400)** — o catálogo inicial proposto cria 7 selos e 5 títulos com XP e moedas. Isso define recompensa na economia real. Entregar como está, ou o dono escolhe os nomes e valores antes?
-2. **E456 pesos e estorno (G030)** — a main tem só o peso inicial (#1254). A carga de pesos, o bônus com teto e o estorno existem apenas num commit inalcançável. Reconstruir? Isso mexe em apuração de XP.
-3. **Feedback 360 e competências (G400)** — 5 tabelas vazias esperando catálogo de negócio, não tela.
-
+1. **Selos e títulos do colaborador (G020/G031)** — resolvido: #1270 na main e 7 selos e 5 títulos em produção.
+2. **E456 pesos e estorno (G030)** — resolvido: #1272 e #1275, com a `20261304091100` aplicada.
+3. **Tabelas do esquema herdado (G400)** — `feedback_questions`, `feedback_evaluations`, `feedback_results`,
+   `position_competencies`, `user_competency_assessments`, `user_permission_groups` e `entity_versions` têm 0 linhas e
+   nenhum uso em `src/` (fora de `types.ts`) nem em `supabase/functions/`. São modelagem planejada, não trabalho parado
+   (`docs/pendencias/_ordem.md`): o feedback 360 roda em `/feedback` e as competências em `/competencias/admin`.
+   Ligar qualquer uma é funcionalidade nova, com regra que só o dono define.
+4. **Registro de liberações de banco (G014/G040)** — recusado pela coordenação; o código está inteiro na tag
+   `arquivo/20261231/registro-liberacoes-e-coordenacao`.
