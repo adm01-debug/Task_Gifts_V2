@@ -7,6 +7,8 @@
 -- pode sair VAZIA. Havendo qualquer linha, o desfazer recusa com erro e NADA e apagado
 -- (a funcao tambem fica: tudo acontece dentro do mesmo bloco, depois da conferencia).
 
+BEGIN;
+
 DO $confere_trilha$
 DECLARE
   v_linhas bigint;
@@ -30,3 +32,5 @@ BEGIN
   DROP TABLE IF EXISTS public.liberacoes_de_banco;
 END
 $confere_trilha$;
+
+COMMIT;
