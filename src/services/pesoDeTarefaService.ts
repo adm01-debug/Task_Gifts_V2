@@ -25,6 +25,11 @@ export interface PesoDaTarefa {
   peso: number;
   valor_pontos: number;
   vigente_de: string;
+  /** E456: codigo, cargo, dano usual e se a causa de fora e provavel (`listar_pesos_tarefa`). */
+  codigo?: string | null;
+  cargo?: string | null;
+  dano_tipico?: number;
+  causa_externa?: "nao" | "parcial" | "sim";
 }
 
 export interface AtrasoAClassificar {
@@ -88,6 +93,7 @@ export const FAIXAS_DO_DANO: { valor: number; rotulo: string }[] = [
   { valor: 2, rotulo: "Gerou custo" },
   { valor: 3, rotulo: "Estourou a data do cliente" },
   { valor: 4, rotulo: "Perdeu a venda" },
+  { valor: 5, rotulo: "Entrega perdida" },
 ];
 
 export const pesoDeTarefaService = {
