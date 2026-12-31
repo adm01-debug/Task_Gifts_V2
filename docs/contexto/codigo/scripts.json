@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 80,
+ "total": 81,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -239,11 +239,11 @@
   {
    "arquivo": "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
    "descricao": null,
-   "linhas": 149,
+   "linhas": 237,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/esquema-auditoria-ator.sql",
@@ -294,6 +294,15 @@
    "arquivo": "scripts/db-tests/esquema-dois-fatores-admin.sql",
    "descricao": null,
    "linhas": 616,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/db-tests/esquema-e456-pesos.sql",
+   "descricao": null,
+   "linhas": 992,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -662,7 +671,7 @@
   {
    "arquivo": "scripts/db-tests/rodar.sh",
    "descricao": "Sobe um Postgres descartável, aplica o esquema mínimo + a migration pedida e roda o arquivo de teste. Nunca toca o banco de produção.",
-   "linhas": 38,
+   "linhas": 84,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

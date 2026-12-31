@@ -9136,7 +9136,7 @@
     "PesosDeTarefa"
    ],
    "export_default": "PesosDeTarefa",
-   "linhas": 586,
+   "linhas": 597,
    "dominio": "pages",
    "hooks_locais": [
     "useRBAC"

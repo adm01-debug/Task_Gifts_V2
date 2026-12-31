@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3427f2c3f9` · branch `main` · 2026-12-31 05:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b68a80a8f6` · branch `main` · 2026-12-31 11:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +2022 linhas — lista completa em `context.json` | | |
+| … +2023 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -4259,8 +4259,10 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql` |
 | `admin` | `supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql` |
+| `admin` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
+| `manager` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 
-## K. Testes como especificação (6942 testes em 780 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6943 testes em 780 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4519,6 +4521,7 @@ _nenhum item encontrado_
 | `src/test/manifestPwa.test.ts` | 8 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/pdiGeneratorService.test.ts` | 8 | pdiGeneratorService.generatePDIFromNineBox · gera plano com as ações do quadrante · cita o quadrante e as áreas de desenvolvimento no texto do plano · não cita áreas quando nenhuma é informada … |
 | `src/test/perguntasDoDia115.test.ts` | 8 | E115 — Perguntas do dia · a página usa o contêiner de largura cheia · a grade de duas colunas alinha pelo topo · o campo de alternativa tem rótulo acessível … |
+| `src/test/pesoDeTarefaNaTela.test.ts` | 8 | peso de tarefa na tela (E456) · a rota está registrada no manifesto, no chunk e no App · a tela aparece no menu lateral, não só por URL · o papel da rota é o mesmo do menu … |
 | `src/test/pontoNoServidor.test.ts` | 8 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · a RPC credita o XP na mesma transação: o cliente não credita de novo … |
 | `src/test/portaIndicadores360.test.ts` | 8 | entrada HTTP da porta (E338) · chama a porta do banco com a chave recebida · porta indicadores-360 (E338) · autentica pela chave e recusa quando não encontra … |
 | `src/test/pullToRefreshResultado.test.tsx` | 8 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
@@ -4555,7 +4558,6 @@ _nenhum item encontrado_
 | `src/test/notificacoesAgrupadas175.test.tsx` | 7 | agrupamento de notificações (etapa 175) · separa Hoje, Ontem, Esta semana e Mais antigas · colapsa itens seguidos do mesmo tipo e título · painel e lista de notificações (etapa 175) … |
 | `src/test/overlayHistory.test.ts` | 7 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay que continua aberto depois do Voltar ignora os popstates seguintes … |
 | `src/test/pendingTwoFactor.test.ts` | 7 | login aguardando segundo fator · começa limpo · segura o redirecionamento desde ANTES de saber se há 2FA · sem 2FA, limpar libera o redirecionamento … |
-| `src/test/pesoDeTarefaNaTela.test.ts` | 7 | peso de tarefa na tela (E456) · a rota está registrada no manifesto, no chunk e no App · a tela aparece no menu lateral, não só por URL · o papel da rota é o mesmo do menu … |
 | `src/test/pontoEmPortugues142.test.ts` | 7 | E142 — Ponto fala em entrada e saída · os botões do ponto dizem Registrar entrada e Registrar saída · o aviso de saída usa a mesma palavra do registro · o calendário marca o dia pendente como Aguardando entrada … |
 | `src/test/postmortemActionsService.test.ts` | 7 | postmortemActionsService · create aplica título e prioridade padrão · create permite sobrescrever os padrões · create propaga erro … |
 | `src/test/predictionOracle.simulation.test.ts` | 7 | ranking Oráculo — simulação massiva · preserva invariantes de pontuação, ordenação e elegibilidade · é indiferente à ordem de chegada dos aportes · não recompensa quem apenas copia o consenso … |

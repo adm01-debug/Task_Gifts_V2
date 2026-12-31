@@ -29,7 +29,7 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-tests (57)",
+   "scripts/db-tests (58)",
    "scripts/ci (7)",
    "scripts/db-audit (4)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(garimpo): carga de pesos, bônus com teto e estorno da E456 (G030) (#1272)",
    "docs(planos): plano P200 com 200 etapas do que falta no sistema (#1273)",
    "chore(garimpo): religa o teste do estado vazio de postmortems e mostra o proximo passo (#1271)",
    "feat(gamificacao): selos e titulos recuperados sobre a main atual (E338/E513 parte de gamificacao) (#1270)",
-   "chore(garimpo): G037 reconferido com os 5 ramos de trabalho abertos um a um (#1268)",
-   "chore(garimpo): fecha G033 e G025 com prova arquivo a arquivo (#1267)"
+   "chore(garimpo): G037 reconferido com os 5 ramos de trabalho abertos um a um (#1268)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

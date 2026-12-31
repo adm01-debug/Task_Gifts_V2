@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 797,
+ "total": 798,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
@@ -4400,11 +4400,11 @@
   {
    "arquivo": "src/test/pesoDeTarefaNaTela.test.ts",
    "tipo": "unit",
-   "linhas": 60,
+   "linhas": 69,
    "testa": [
     "src/pages/PesosDeTarefa.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/test/pisoFonteLegivel.test.ts",
@@ -7268,7 +7268,8 @@
  ],
  "sql": [
   "supabase/tests/climate/assertions.sql",
-  "supabase/tests/climate/stubs.sql"
+  "supabase/tests/climate/stubs.sql",
+  "supabase/tests/porta-indicadores-360.sql"
  ],
  "cobertura_por_arquivo": {
   "playwright.config.ts": 1,

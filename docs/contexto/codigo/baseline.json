@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3427f2c3f903cf61a220fe80a87340cea0a08829",
+  "commit": "b68a80a8f6be7f07ca87e7a62d0df32544269e94",
   "branch": "main",
-  "data_commit": "2026-12-31T01:39:36-03:00",
+  "data_commit": "2026-12-31T08:17:52-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b68a80a",
+    "data": "2026-12-31",
+    "assunto": "feat(garimpo): carga de pesos, bônus com teto e estorno da E456 (G030) (#1272)"
+   },
    {
     "sha": "3427f2c",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "90d0611",
     "data": "2026-12-29",
     "assunto": "docs(estado): fecha a auditoria de resgate com o que foi aplicado em producao (#1241)"
-   },
-   {
-    "sha": "de39c58",
-    "data": "2026-12-29",
-    "assunto": "fix(notificacoes): lembrete de ponto aponta para a tabela que existe (#1240)"
    }
   ],
-  "arquivos_mudados_7d": 973,
+  "arquivos_mudados_7d": 970,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2706,
+  "arquivos_total": 2710,
   "arquivos_codigo": 2021,
-  "linhas_codigo": 341347,
+  "linhas_codigo": 341373,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,11 +322,11 @@
   "hooks": 190,
   "edge_functions": 26,
   "tabelas": 261,
-  "migrations": 423,
+  "migrations": 424,
   "cron_jobs": 48,
-  "testes": 797,
+  "testes": 798,
   "workflows": 8,
-  "scripts": 80,
+  "scripts": 81,
   "docs_md": 128
  },
  "por_pasta": {
@@ -424,11 +424,11 @@
   },
   "src/pages": {
    "arquivos": 96,
-   "linhas": 30179
+   "linhas": 30190
   },
   "src/services": {
    "arquivos": 121,
-   "linhas": 26237
+   "linhas": 26243
   },
   "src/stories": {
    "arquivos": 28,
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 765,
-   "linhas": 86454
+   "linhas": 86463
   },
   "src/types": {
    "arquivos": 2,
@@ -727,10 +727,10 @@
   ],
   "scripts_orfaos": [
    "scripts/db-tests/auditoria-lucky-wheel.sql",
-   "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
    "scripts/db-tests/esquema-auditoria-ator.sql",
    "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
    "scripts/db-tests/esquema-dois-fatores-admin.sql",
+   "scripts/db-tests/esquema-e456-pesos.sql",
    "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
    "scripts/db-tests/esquema-kit-legado.sql",
    "scripts/db-tests/esquema-kudos-rls.sql",

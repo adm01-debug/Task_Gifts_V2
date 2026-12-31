@@ -58014,6 +58014,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-e456-pesos.sql",
+              "hits": 1
+            },
+            {
               "file": "scripts/db-tests/exclusao-logica.sql",
               "hits": 1
             },
@@ -58030,7 +58034,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -58549,11 +58553,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-e456-pesos.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.simular_atraso_da_tarefa"
@@ -59974,9 +59982,13 @@
             {
               "file": "supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62978,8 +62990,13 @@
       {
         "args": "p_user_id uuid, p_tipo text, p_motivo text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -63123,11 +63140,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-e456-pesos.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -63164,11 +63185,19 @@
               "hits": 1
             },
             {
+              "file": "scripts/db-tests/esquema-e456-pesos.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.peso_do_caso"
@@ -63201,11 +63230,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-e456-pesos.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.atrasos_a_classificar",
@@ -63239,11 +63272,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-e456-pesos.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.atrasos_a_classificar",
@@ -66682,6 +66719,10 @@
               "hits": 7
             },
             {
+              "file": "scripts/db-tests/esquema-e456-pesos.sql",
+              "hits": 11
+            },
+            {
               "file": "scripts/db-tests/esquema-liga-xp.sql",
               "hits": 1
             },
@@ -66784,13 +66825,9 @@
             {
               "file": "supabase/migrations/20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql",
               "hits": 36
-            },
-            {
-              "file": "supabase/migrations/20251223002456_a5001762-a7bf-4e65-a1be-b366060925b7.sql",
-              "hits": 15
             }
           ],
-          "code_total_files": 181,
+          "code_total_files": 183,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -69076,15 +69113,23 @@
               "hits": 1
             },
             {
+              "file": "scripts/db-tests/esquema-e456-pesos.sql",
+              "hits": 6
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 6
             },
             {
               "file": "supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.cadastrar_peso_tarefa",
@@ -69119,11 +69164,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-e456-pesos.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -71838,6 +71887,10 @@
               "hits": 5
             },
             {
+              "file": "scripts/db-tests/esquema-e456-pesos.sql",
+              "hits": 2
+            },
+            {
               "file": "src/services/pesoDeTarefaService.ts",
               "hits": 1
             },
@@ -71846,7 +71899,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.abrir_atraso_do_gestor",
