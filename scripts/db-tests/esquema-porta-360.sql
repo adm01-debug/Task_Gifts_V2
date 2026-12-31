@@ -27,8 +27,14 @@ CREATE OR REPLACE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS $j$
   SELECT COALESCE(NULLIF(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb)
 $j$;
 
+-- Na producao o auth.uid() le o pedido assinado; aqui o ensaio grava a mesma
+-- configuracao que o set_config do teste escreve. Sem isso a porta ve o usuario
+-- como nulo e recusa como nao-admin.
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $a$
-  SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
+  SELECT COALESCE(
+    NULLIF(current_setting('request.jwt.claim.sub', true), ''),
+    NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub'
+  )::uuid
 $a$;
 
 -- Sem a chave estrangeira para auth.users: no ensaio o perfil da loja nao roda e
@@ -44,8 +50,16 @@ LANGUAGE sql STABLE SET search_path TO 'pg_catalog', 'public' AS $a$
   SELECT EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = p_user AND r.role = p_role)
 $a$;
 
+-- A prova da porta tambem usa o atalho public.is_admin(), que na producao passa
+-- pelo mesmo papel 'admin'.
+CREATE OR REPLACE FUNCTION public.is_admin(p_user uuid DEFAULT auth.uid()) RETURNS boolean
+LANGUAGE sql STABLE SET search_path TO 'pg_catalog', 'public' AS $a$
+  SELECT public.has_role(p_user, 'admin')
+$a$;
+
 -- O gatilho de cadastro de perfil da loja exige o usuario em auth.users antes de
 -- gravar papel. O ensaio nasce sem usuario, entao a prova cria o dela.
+
 CREATE OR REPLACE FUNCTION public.prova_cria_usuario(p_id uuid) RETURNS uuid
 LANGUAGE plpgsql AS $a$
 BEGIN

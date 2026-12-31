@@ -37,6 +37,11 @@ BEGIN
   END IF;
   INSERT INTO public.user_roles (user_id, role) VALUES (v_uid, 'admin')
   ON CONFLICT (user_id, role) DO NOTHING;
+  -- a chave e cadastrada por quem e admin de verdade: se a role nao pegar, a
+  -- prova tem de falhar aqui e nao passar por engano
+  IF NOT public.has_role(v_uid, 'admin') THEN
+    RAISE EXCEPTION 'E338: o usuario da prova nao ficou admin';
+  END IF;
 
   v_id := public.indicadores_360_cadastrar_chave('Promo 360 (prova)', c_chave, 'promo');
   IF v_id IS NULL THEN
