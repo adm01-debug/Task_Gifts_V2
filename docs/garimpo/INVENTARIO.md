@@ -78,7 +78,8 @@ por conteúdo, não por nome.
 ## F3 — Arquivos apagados na história inteira e ausentes hoje
 
 Prova: `git log origin/main --diff-filter=D --name-only` cruzado com `git ls-tree -r origin/main`
-(68 arquivos, sem `.snap`, `.lock` e `types.ts`). Cada bloco é um commit de retirada, com os
+(68 arquivos, sem `.snap`, `.lock` e `types.ts`). **Lista incompleta: sem `--full-history` o git
+esconde o que foi apagado em ramo mergeado. A contagem certa e o resto estão em F7.** Cada bloco é um commit de retirada, com os
 arquivos que ele levou embora. Nenhum tinha substituto ausente.
 
 | Item | Commit | O que apagou | Veredito | Evidência | Destino |
@@ -163,13 +164,39 @@ Os 24 arquivos abaixo tinham veredito em bloco; agora ficam citados um a um (o c
 | Item | Origem | O que fazia | Veredito | Evidência | Destino |
 |---|---|---|---|---|---|
 | G400 | `docs/pendencias/15-backend-sem-ui.md` | 17 tabelas sem tela em 2026-12-13 | **C** | hoje `notification_templates`, `opinion_tags` e `geo_blocking_rules` (`GeoBlockingManager.tsx`/`IpAccessGuard.tsx`) têm caminho; `custom_badges`/`custom_titles`/`user_titles` têm serviço mas **nenhuma tela de colaborador** (ver G020); `department_rankings` é lida por `DepartmentRankings.tsx`/`missionsService`; seguem sem ligação: `entity_versions`, `feedback_questions`/`feedback_evaluations`/`feedback_results`, `position_competencies`, `user_competency_assessments`, `user_permission_groups` | G020 entrega os selos; o resto depende de decisão de negócio |
-| G401 | `docs/pendencias/16-ligas-e-rankings-legiveis-por-visitante.md` | liga e ranking legíveis por visitante | **B** | documento de 2026-12-13 pedindo RLS; não há migration de correção citada | conferir RLS viva antes de mexer |
-| G402 | `docs/pendencias/10-2fa-sem-enforcement-no-servidor.md` | 2FA só no cliente | **B** | a #1181 levava o enforcement para o servidor, mas não entrou; conferir se o #1181 era a fonte | reavaliar com G004 |
+| G401 | `docs/pendencias/16-ligas-e-rankings-legiveis-por-visitante.md` | liga e ranking legíveis por visitante | **A** | corrigido na `20261281000000`; conferido em produção em 2026-12-31: `user_leagues` e `department_rankings` só têm SELECT para `authenticated` e nenhuma das duas tem grant para `anon` | nada a fazer |
+| G402 | `docs/pendencias/10-2fa-sem-enforcement-no-servidor.md` | 2FA só no cliente | **A** | fechado na `20261275000000`; em produção existem `two_factor_exigir_sessao_verificada` e `_two_factor_guarda_porta_de_valor` (2026-12-31) | nada a fazer |
 | G403 | `docs/pendencias/05-lockfiles-triplos-package-manager.md` | 3 lockfiles | **A** | `f34642c91` removeu o `package-lock.json` e declarou `packageManager` (bun); a main só tem `bun.lock` | nada a fazer |
 | G404 | `docs/pendencias/11-duelo-semanal-sem-apuracao.md` | duelo semanal sem apuração | **A** | cron job 69 rodou em produção, 4 duelos apurados com prêmio creditado em `economy_grants`, pagamento duplo impossível por constraint | nada a fazer |
-| G405 | `docs/pendencias/06-secret-edge-allowlist-ausente.md` | `VITE_DEPLOYED_EDGE_FUNCTIONS` | **B** | `edgeAvailability.ts` documenta a variável; não há valor versionado (correto) | conferir no projeto Supabase |
+| G405 | `docs/pendencias/06-secret-edge-allowlist-ausente.md` | `VITE_DEPLOYED_EDGE_FUNCTIONS` | **A** | concluído em 2026-12-09 (`docs/pendencias/_ordem.md`, item 6): secret criado e piso `VERIFIED_DEPLOYED` em `edgeAvailability.ts` | nada a fazer |
 | G406 | `docs/estado/*` (13 documentos) | mapa do sistema | **A** | são leitura de estado, não trabalho pendente | nada a fazer |
 | G407 | `docs/pendencias/14-auditoria-prs-fechadas-sem-merge.md` | auditoria anterior das PRs fechadas | **D** | substituída por F1 deste inventário | nada a fazer |
+
+## F7 — Reconferência de tudo o que foi descartado (2026-12-31)
+
+Prova: `git log origin/main --full-history -m --no-renames --diff-filter=D -- src supabase` devolve **334** arquivos
+apagados e ausentes hoje, contra os 88 do comando de F3. Para os 307 de `src/`, o alcance a partir de `src/main.tsx` foi
+recalculado em mais de 140 fotos do histórico: 41 chegaram a uma tela e 266 não chegaram em nenhuma das fotos.
+
+| Item | Origem | O que era | Veredito | Evidência | Destino |
+|---|---|---|---|---|---|
+| G500 | `bda64b85c` (2026-01-08) | `CompetencyAlertsPanel`: botão "Enviar alertas" do gestor | **C** | apagado como órfão com `ManagerDashboard` ainda usando; o painel virou `TeamCompetencyDashboard`, o botão não voltou; a edge `competency-alerts` seguia pronta | PR #1288 |
+| G501 | `e1b0f368d` (#54) | edge `survey-reminders`: lembrete da pesquisa rápida | **C** | nunca teve chamador; clima e engajamento ganharam job, `pulse_surveys` não | PR #1291, com migration: aguarda o dono |
+| G502 | `20261229150000` e `20261229160000` | lembrete de clima passou a sair como `survey_reminder` | **C** | a tela ficou em `climate_survey_reminder`: 58 de 94 avisos sem destino no clique e interruptor sem efeito | PR #1290 |
+| G503 | #1164, #1183 e #1188 | ajustes de design desfeitos por ramo de base antiga e acentos gravados como `?` | **C** | comparação commit a commit | PR #1289 |
+| G504 | contêiner único de página | margem lateral perdida em 33 telas | **C** | medição de 85 rotas em 3 larguras | PR #1286 |
+| G505 | PR #1181 | papel exigido nas funções de IA | **C** | `generate-quiz-questions` aceitava qualquer pessoa logada | PR #1285 |
+| G506 | PR #1141 | `BEFORE TRUNCATE` acusado como `TRUNCATE`; 2 ensaios de banco quebrados | **C** | `check-migration-drift.unit.mjs` e `rodar.sh` | PR #1287 |
+| G507 | `4051381a7`, `aa9378b0f`, `aa77792eb` | `Bitrix24CRM`, `Bitrix24Integration`, `ApiIntegrationManager` e serviços | **E** | Bitrix24 saiu por decisão do dono (RB-190); a API externa saiu na #54 (`external_api_keys` vazia) | nada a fazer |
+| G508 | `4051381a7` | página `Mentorship` | **A** | refeita em `src/pages/Mentoria.tsx`, rota `/mentoria` | nada a fazer |
+| G509 | `4051381a7` | `GamificationManager` (temas, selos, títulos, ranks) | **A** | temas, selos e títulos em `BadgesETitulosAdmin.tsx`; `custom_ranks` tem 0 linhas e só o próprio painel lia; o nível vem de `level_configs` | nada a fazer |
+| G510 | `8ae885f61` | `ReportBuilder`, `ReportLibrary`, `ExportReportDialog` | **E** | catálogo fixo na tela, sem consulta ao banco; exportação saiu por ordem do dono | nada a fazer |
+| G511 | `c2547cce1` | `useRankChangeNotifier` | **A** | renomeado para `useListenToRankChanges.ts`, usado em `Index.tsx` | nada a fazer |
+| G512 | `e1b0f368d` (#54) | edges `birthday-celebrations`, `checkin-reminders`, `weekly-league-processing` | **A** | `useCelebrations.ts` gera a data de quem abre o painel e `claim_celebration_reward` paga; jobs `checkin_reminder_diario` e `liga-fechamento-semanal` ativos | nada a fazer |
+| G513 | limpezas de 2026-01-07 a 2026-01-12 | 266 arquivos que nunca chegaram a uma tela | **D** | telas de demonstração com `mock*` no próprio arquivo (guilda, passe, hábitos, chat, OKR, KPI, pessoas); os 7 que citavam tabela têm versão viva, usavam tabela que não existe (`tarefas`) ou dependem de G400 | nada a fazer |
+
+Fora do escopo de trabalho perdido: `pulse_responses` deixa admin e gestor lerem o `user_id` de quem respondeu, mesmo
+com `is_anonymous = true`.
 
 ## O que precisa de decisão (não é código)
 
