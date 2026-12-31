@@ -22,6 +22,7 @@ import { useAllTeamMembers } from "@/hooks/useAdminUsers";
 import { useProfiles } from "@/hooks/useProfiles";
 import { invokeEdgeSafe } from "@/lib/requestId";
 import { CompetencyRecommendationsDialog, type RecommendationsResponse } from "./CompetencyRecommendationsDialog";
+import { EnviarAlertasDeCompetencia } from "./EnviarAlertasDeCompetencia";
 import { Spinner } from "@/components/ui/spinner";
 import { getErrorMessage } from "@/lib/errorMessages";
 
@@ -182,7 +183,10 @@ export function TeamCompetencyDashboard() {
 
       {/* Individual Analysis */}
       <Card className="p-6 bg-card/50 border-border/50">
-        <h3 className="text-lg font-semibold text-foreground mb-4">Análise individual</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 className="text-lg font-semibold text-foreground">Análise individual</h3>
+          <EnviarAlertasDeCompetencia />
+        </div>
         <div className="space-y-3">
           {teamCompetencies.sort((a, b) => a.avgScore - b.avgScore).map((member, index) => (
             <motion.div key={member.userId} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.05 }}>

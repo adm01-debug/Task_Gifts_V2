@@ -42,33 +42,6 @@ export function useCompetencyAlerts() {
     },
   });
 
-  const triggerBatchAnalysis = useMutation({
-    mutationFn: async () => {
-      const { data, error, requestId } = await invokeEdgeSafe<CompetencyAlertResponse>(
-        'competency-alerts',
-        { body: { checkAllUsers: true } }
-      );
-
-      if (error) throw new Error(`${error.message} (requestId=${requestId})`);
-      return data;
-    },
-    onSuccess: (data) => {
-      if (data) {
-        const totalNotifications = data.results.reduce(
-          (acc, r) => acc + r.notificationsCreated, 
-          0
-        );
-        if (totalNotifications > 0) {
-          toast.success(`${totalNotifications} alertas de competência enviados`);
-        }
-      }
-    },
-    onError: (error: Error) => {
-      logger.apiError("Batch competency alerts error", error, "useCompetencyAlerts");
-      toast.error('Erro ao analisar competências');
-    },
-  });
-
   // Auto-trigger analysis when user logs in (once per session)
   useEffect(() => {
     if (!user?.id) return;
@@ -100,8 +73,40 @@ export function useCompetencyAlerts() {
 
   return {
     triggerAnalysis: useCallback((userId?: string) => triggerAnalysis.mutate(userId), []),
-    triggerBatchAnalysis: useCallback(() => triggerBatchAnalysis.mutate(), []),
     isAnalyzing: triggerAnalysis.isPending,
-    isBatchAnalyzing: triggerBatchAnalysis.isPending,
   };
+}
+
+/**
+ * Analisa todos os colaboradores e avisa quem tem gap. A edge exige papel admin e
+ * manda no máximo um aviso de gap por pessoa por dia.
+ */
+export function useEnviarAlertasDeCompetencia() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async () => {
+      const { data, error, requestId } = await invokeEdgeSafe<CompetencyAlertResponse>(
+        'competency-alerts',
+        { body: { checkAllUsers: true } }
+      );
+
+      if (error) throw new Error(`${error.message} (requestId=${requestId})`);
+      if (!data) throw new Error(`Resposta vazia (requestId=${requestId})`);
+      return data;
+    },
+    onSuccess: (data) => {
+      const enviados = data.results.reduce((acc, r) => acc + r.notificationsCreated, 0);
+      if (enviados === 0) {
+        toast.info('Nenhum alerta novo: ninguém com gap ou todos já avisados hoje.');
+        return;
+      }
+      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      toast.success(enviados === 1 ? '1 alerta de competência enviado' : `${enviados} alertas de competência enviados`);
+    },
+    onError: (error: Error) => {
+      logger.apiError("Batch competency alerts error", error, "useEnviarAlertasDeCompetencia");
+      toast.error('Erro ao enviar os alertas de competência');
+    },
+  });
 }
