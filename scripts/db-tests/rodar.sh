@@ -9,6 +9,7 @@ set -euo pipefail
 # Ou os dois primeiro (migration e teste), ou so o teste: ai a suite diz qual e a
 # migration no sugestao.yml (campo migrations).
 AQUI="$(cd "$(dirname "$0")" && pwd)"
+RAIZ="$(cd "$AQUI/../.." && pwd)"
 if [ $# -eq 1 ]; then
   TESTE="$1"
   MIGRATION=""
@@ -84,7 +85,7 @@ sleep 2
 # anon/authenticated nao existem fora do Supabase: estes dois erros sao esperados
 # e o resto do esquema tem que aplicar limpo.
 ESQ_LOG="$(mktemp)"
-psql -v ON_ERROR_STOP=0 -h "$PGDATA" -p "$PORTA" -U postgres -q -f "$AQUI/$ESQUEMA" >"$ESQ_LOG" 2>&1 || true
+psql -v ON_ERROR_STOP=0 -h "$PGDATA" -p "$PORTA" -U postgres -v raiz="$RAIZ" -q -f "$AQUI/$ESQUEMA" >"$ESQ_LOG" 2>&1 || true
 ERROS_ESQ="$(grep "ERROR" "$ESQ_LOG" | grep -v 'role "anon"' | grep -v 'role "authenticated"' | grep -v 'role "service_role"' || true)"
 if [ -n "$ERROS_ESQ" ]; then
   printf "%s\n" "$ERROS_ESQ" >&2
@@ -139,7 +140,6 @@ if [ "${MOSTRAR_APLICACAO:-}" = "1" ]; then
 fi
 cd "$AQUI"
 TESTE="$(basename "$TESTE")"
-RAIZ="$(cd "$AQUI/../.." && pwd)"
 psql -h "$PGDATA" -p "$PORTA" -U postgres -v raiz="$RAIZ" -f "$TESTE"
 STATUS=$?
 rm -f "$MIG_LOG"

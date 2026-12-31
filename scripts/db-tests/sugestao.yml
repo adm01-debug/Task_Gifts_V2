@@ -10,3 +10,13 @@
   migrations:
     - 20261302110000_porta_indicadores_360_gifts.sql
     - 20261230140000_gestao_chaves_indicadores_360.sql
+
+# Pesos da E456 (carga, bonus, estorno e desfazer).
+# O esquema ja traz a 20261302120000 literais e, depois delas, a trilha de exclusao
+# (20261301100000) e a trilha nas tabelas tecnicas (20261303090000), que a guarda de
+# pesos e o estorno precisam. Nenhuma delas entra em 'antes' de novo.
+- esquema: esquema-e456-pesos.sql
+  teste: e456-pesos-inicial-bonus-estorno.sql
+  migrations:
+    - 20261304090000_peso_inicial_bonus_e_estorno.sql
+    - 20261304091100_pesos_corrigidos_bonus_e_estorno.sql
