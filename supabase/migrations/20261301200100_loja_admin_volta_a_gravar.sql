@@ -20,6 +20,11 @@
 -- FROM authenticated.
 -- =============================================================================
 
+BEGIN;
+
+-- A trava vem antes de qualquer GRANT: dentro de DO, o RAISE EXCEPTION aborta so o bloco,
+-- e sem transacao aberta o psql seguiria para os GRANT seguintes e liberaria a escrita
+-- assim mesmo. Com BEGIN, a recusa derruba a transacao inteira.
 DO $guarda$
 BEGIN
   -- Sem RLS, o GRANT abriria as tabelas para qualquer usuário logado.
@@ -35,3 +40,5 @@ $guarda$;
 
 GRANT INSERT, UPDATE ON TABLE public.shop_rewards TO authenticated;
 GRANT INSERT, UPDATE, DELETE ON TABLE public.shop_promotions TO authenticated;
+
+COMMIT;
