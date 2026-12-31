@@ -20,7 +20,9 @@ Objetivo: Limpeza, testes e documentos que evitam retrabalho. Leia antes as [reg
   - [x] `ls src/constants/texts.ts src/utils/validators.ts` devolve "No such file"
   - [x] `rg -n "ShopPurchaseRow|ProfileBasic" src` vazio
   - [x] `npm run typecheck` com código 0 (feito)
-  - [x] CI verde, PR mergeada na `main` e deploy da Vercel READY (CI verde e PR mergeada na main)
+  - [x] CI verde e PR mergeada na `main`
+  - [ ] deploy da Vercel READY ? **nao aplicavel**: a Vercel esta pausada por ordem do dono (503 DEPLOYMENT_PAUSED);
+        sem deploy, a conferencia de producao desta etapa fica pendente
   - [x] Inventário atualizado: E03-L408, E03-L409, E03-L410, E03-L411, E03-L412 → resolvido (E182)
 - **Evidência a anexar:** Saída dos comandos · **Rollback:** Reverter a PR · **Se travar:** registrar o erro aqui e parar (regra 11).
 
