@@ -58,3 +58,9 @@
   teste: relatorio-executivo.sql
   migrations:
     - 20261230132000_e513_relatorio_sem_formula.sql
+
+# Lembrete da pesquisa rapida (pulse_surveys).
+- esquema: esquema-lembrete-pesquisa.sql
+  teste: lembrete-pesquisa-rapida.sql
+  migrations:
+    - 20261304092000_lembrete_da_pesquisa_rapida.sql
