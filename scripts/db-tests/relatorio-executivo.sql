@@ -29,15 +29,23 @@ insert into public.team_members(user_id, department_id) values
 
 -- "Agora" do teste = meio-dia de hoje, para nao depender de que dia da semana
 -- a suite roda.
+-- O que importa e a semana de CALENDARIO (segunda a domingo), nao "hoje menos
+-- N dias": na segunda-feira, hoje - 1 dia cai no domingo da semana passada.
+-- Por isso os pontos de dentro/fora sao ancorados no inicio da semana, e cada
+-- um cai num dia diferente dela (semana de 7 dias; domingo no Brasil).
 insert into public.attendance_records(user_id, check_in, is_punctual) values
-  -- A na semana corrente: dois dias antes de hoje (segunda-feira usa o
-  -- sabado anterior, que esta fora da semana - cenario do bug do score).
-  ('40000000-0000-0000-0000-00000000000a', date_trunc('day', now()) - interval '1 day' + interval '12 hours', true),
-  ('40000000-0000-0000-0000-00000000000a', date_trunc('day', now()) - interval '2 day' + interval '12 hours', true),
+  -- A: dois pontos dentro da semana corrente (segunda e terca as 12h, desde que
+  -- ainda nao sejam futuro) e um na semana passada. So conta UMA vez no score
+  -- da semana (DISTINCT user_id) e nos tres registros do mes para a adesao.
+  ('40000000-0000-0000-0000-00000000000a', date_trunc('week', current_date) + interval '12 hours', true),
+  ('40000000-0000-0000-0000-00000000000a', date_trunc('week', current_date) + interval '1 day 12 hours', true),
   ('40000000-0000-0000-0000-00000000000a', date_trunc('week', current_date) - interval '5 days', false),
+  -- B: um ponto so na semana passada (fora da semana corrente, dentro do mes
+  -- ou do mes anterior - nao altera o score atual).
   ('40000000-0000-0000-0000-00000000000b', date_trunc('week', current_date) - interval '2 days', false),
-  ('40000000-0000-0000-0000-00000000000c', date_trunc('day', now()) + interval '12 hours', true),
-  ('40000000-0000-0000-0000-00000000000d', date_trunc('day', now()) + interval '12 hours', true);
+  -- C e D: pontos na semana corrente (terca e quarta as 12h), em Operacoes.
+  ('40000000-0000-0000-0000-00000000000c', date_trunc('week', current_date) + interval '1 day 12 hours', true),
+  ('40000000-0000-0000-0000-00000000000d', date_trunc('week', current_date) + interval '2 day 12 hours', true);
 
 do $$
 declare
