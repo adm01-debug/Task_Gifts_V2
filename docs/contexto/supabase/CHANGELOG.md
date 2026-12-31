@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 12:24 UTC
+
+- **constraints** alterado (1): `public.pesos_tarefa.pesos_tarefa_dano_tipico_check`
+- **migrations** adicionado (1): `20261304091100_pesos_corrigidos_bonus_e_estorno`
+
 ## 2026-12-31 11:20 UTC
 
 - **functions** alterado (12): `public.aplicar_trilha_exclusao()`, `public.atraso_do_dia_util(p_horas_uteis numeric, p_resposta_rapida boolean, p_prazo_horas_uteis numeric)`, `public.bonus_da_entrega(p_peso integer, p_usou_ate_metade_do_prazo boolean, p_aceita_antecipacao boolean, p_sequencia integer, p_tarefa_critica_salva boolean, p_cobriu_colega boolean)`, `public.estornar_ganho_da_tarefa(p_user_id uuid, p_tipo text, p_motivo text)`, `public.extrato_pontos_imutavel()`, `public.faixa_do_peso(p_soma integer)`, `public.fator_da_natureza(p_grau text)`, `public.fator_do_dano(p_dano smallint)`, `public.has_role(_user_id uuid, _role app_role)`, `public.peso_do_caso(p_linha pesos_tarefa)`, `public.pesos_tarefa_antes_de_gravar()`, `public.simular_atraso_da_tarefa(p_sistema text, p_tipo text, p_horas_uteis numeric, p_dano smallint, p_grau text, p_circunstancia numeric, p_ganho_no_mes integer)`

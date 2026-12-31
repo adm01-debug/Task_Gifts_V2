@@ -46,7 +46,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | pesos_tarefa_causa_externa_check | CHECK | `CHECK (causa_externa = ANY (ARRAY['nao'::text, 'parcial'::text, 'sim'::text]))` |  |  | sim |
-| pesos_tarefa_dano_tipico_check | CHECK | `CHECK (dano_tipico >= 0 AND dano_tipico <= 4)` |  |  | sim |
+| pesos_tarefa_dano_tipico_check | CHECK | `CHECK (dano_tipico >= 0 AND dano_tipico <= 5)` |  |  | sim |
 | pesos_tarefa_nota_cascata_check | CHECK | `CHECK (nota_cascata >= 0 AND nota_cascata <= 2)` |  |  | sim |
 | pesos_tarefa_nota_cliente_check | CHECK | `CHECK (nota_cliente >= 0 AND nota_cliente <= 2)` |  |  | sim |
 | pesos_tarefa_nota_data_check | CHECK | `CHECK (nota_data >= 0 AND nota_data <= 2)` |  |  | sim |

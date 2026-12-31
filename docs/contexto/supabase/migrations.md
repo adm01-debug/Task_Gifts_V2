@@ -427,3 +427,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261302120000 | [peso_de_tarefa_e_natureza_do_atraso](migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql) | 0 |
 | 20261303090000 | [trilha_nas_tabelas_tecnicas](migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql) | 0 |
 | 20261304090000 | [peso_inicial_bonus_e_estorno](migrations/20261304090000_peso_inicial_bonus_e_estorno.sql) | 0 |
+| 20261304091100 | [pesos_corrigidos_bonus_e_estorno](migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql) | 0 |

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b68a80a8f6be7f07ca87e7a62d0df32544269e94` (2026-12-31T08:17:52-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ed7f414e391f7e79c173bc20d55fb5cfc560aae5` (2026-12-31T09:15:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1989), SQL (502), Markdown (128), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1989), SQL (502), Markdown (129), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2710 |
+| arquivos_total | 2711 |
 | arquivos_codigo | 2021 |
 | linhas_codigo | 341373 |
 | rotas | 98 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 798 |
 | workflows | 8 |
 | scripts | 81 |
-| docs_md | 128 |
+| docs_md | 129 |
 
 ## Onde ficam as coisas
 - telas: src/pages (65), src/components (2)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (58), scripts/ci (7), scripts/db-audit (4)
-- docs: (raiz) (15), docs (9), .github (1)
+- docs: (raiz) (15), docs (10), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -318,8 +318,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17672 nós · 44664 arestas · 1271 comunidades · grafo do commit `b68a80a8`
-- comunidades maiores: vitest (387), button.tsx (350), card.tsx (318), badge.tsx (309), cn (236), formatNumber (212), @testing-library/react (210), react-router-dom (166), lucide-react (166), react (155), @tanstack/react-query (138), NotificationCenter.tsx (137)
+- 17683 nós · 44676 arestas · 1255 comunidades · grafo do commit `ed7f414e`
+- comunidades maiores: vitest (414), lucide-react (409), Button (356), @tanstack/react-query (309), date-fns (188), react-router-dom (179), react (179), cn (153), mobile/index.ts (149), button.tsx (145), client.ts (126), getErrorMessage (126)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -405,6 +405,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `SYSTEM_RELIABILITY_AUDIT.md` — 🛡️ Relatório de Auditoria de Confiabilidade e Robustez (Versão 10/10) (49 linhas)
 - `audit_report.md` — 📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema (81 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Task_Gifts_V2 (81 linhas)
+- `docs/auditoria-branches-261231.md` — Auditoria de branches — 2026-12-31 (70 linhas)
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/fora-bitrix-textos-residuais.md` — Bitrix24 nos textos da interface (fechamento do RB-190) (35 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (99 linhas)
@@ -417,6 +418,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `ed7f414` fix(banco): correcao dos pesos da E456 volta a gravar os 88 valores certos (#1275)
+- 2026-12-31 `dd7f542` docs(branches): registra a auditoria de branches de 31/12 (#1274)
 - 2026-12-31 `b68a80a` feat(garimpo): carga de pesos, bônus com teto e estorno da E456 (G030) (#1272)
 - 2026-12-31 `3427f2c` docs(planos): plano P200 com 200 etapas do que falta no sistema (#1273)
 - 2026-12-30 `2411c77` chore(garimpo): religa o teste do estado vazio de postmortems e mostra o proximo passo (#1271)
@@ -430,8 +433,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `0ee4d06` fix(e513): horas de treino vem da duracao real do modulo, nao de constante (#1258)
 - 2026-12-30 `38f503e` feat(e338): tela para administrar a chave da porta de números do Promo 360 (#1257)
 - 2026-12-30 `d3c42e4` chore(e338): consulta pronta para conferir a porta depois do apply (#1261)
-- 2026-12-30 `9774315` chore(e183): tira a exportacao de relatorio do sistema (#1256)
-- 2026-12-30 `535a5ea` fix(ci): db-migrate recusa apply fora da main (#1253)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

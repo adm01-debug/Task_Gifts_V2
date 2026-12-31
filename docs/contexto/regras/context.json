@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "b68a80a8f6be7f07ca87e7a62d0df32544269e94",
+  "sha": "ed7f414e391f7e79c173bc20d55fb5cfc560aae5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 11:20 UTC",
-  "files_total": 2726,
+  "generated_at": "2026-12-31 12:26 UTC",
+  "files_total": 2727,
   "code_files": 2529,
   "code_lines": 415438
  },
@@ -225250,10 +225250,29 @@
   }
  },
  "git": {
-  "sha": "b68a80a8f6be7f07ca87e7a62d0df32544269e94",
+  "sha": "ed7f414e391f7e79c173bc20d55fb5cfc560aae5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ed7f414",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(banco): correcao dos pesos da E456 volta a gravar os 88 valores certos (#1275)",
+    "files": [
+     "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
+     "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql"
+    ]
+   },
+   {
+    "sha": "dd7f542",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(branches): registra a auditoria de branches de 31/12 (#1274)",
+    "files": [
+     "docs/auditoria-branches-261231.md"
+    ]
+   },
    {
     "sha": "b68a80a",
     "date": "2026-12-31",
@@ -225691,44 +225710,6 @@
      "src/test/sementeMissoesDepartamento.test.ts",
      "supabase/migrations/20261229140000_semente_das_missoes_de_departamento.sql"
     ]
-   },
-   {
-    "sha": "ce9e7f2",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(notificacao): liga a notificacao a fila de push do aparelho (#1236)",
-    "files": [
-     "src/test/ponteNotificacaoPush.test.ts",
-     "supabase/migrations/20261229120000_ponte_notificacao_push.sql"
-    ]
-   },
-   {
-    "sha": "0a2ff24",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "security(banco): fecha no servidor certificado, combo, 2FA, loja, missão e elogio (#1210)",
-    "files": [
-     "docs/auditoria-migrations/MIGRATIONS-PRESAS.md",
-     "docs/pendencias/01-mcp-json-com-segredo.md",
-     "docs/pendencias/02-profiles-update-sem-restricao-de-coluna.md",
-     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-     "docs/pendencias/14-auditoria-prs-fechadas-sem-merge.md",
-     "docs/pendencias/15-backend-sem-ui.md",
-     "scripts/db-tests/README.md",
-     "scripts/db-tests/certificado-pelo-servidor.sql",
-     "scripts/db-tests/esquema-certificado-servidor.sql",
-     "src/components/profile/MyTitlesCard.tsx",
-     "src/hooks/__tests__/useShop.test.tsx",
-     "src/hooks/useShop.ts",
-     "src/pages/Profile.tsx",
-     "src/test/meusTitulosNoPerfil.test.tsx",
-     "supabase/migrations/20261301100100_combo_calculado_no_servidor.sql",
-     "supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql",
-     "supabase/migrations/20261301200100_loja_admin_volta_a_gravar.sql",
-     "supabase/migrations/20261301200200_resgate_nao_cobra_acima_do_exibido.sql",
-     "supabase/migrations/20261301300000_missao_e_kudos_sem_forja.sql",
-     "supabase/migrations/20261301400000_certificado_pelo_servidor.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -225746,6 +225727,10 @@
    ],
    [
     "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
+    3
+   ],
+   [
+    "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql",
     2
    ],
    [
@@ -225806,10 +225791,6 @@
    ],
    [
     "src/pages/Nr1Risks.tsx",
-    2
-   ],
-   [
-    "src/test/external-db-bridge.test.ts",
     2
    ]
   ]

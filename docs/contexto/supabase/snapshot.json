@@ -49260,7 +49260,7 @@
           "dano_tipico"
         ],
         "deferrable": false,
-        "definition": "CHECK (dano_tipico >= 0 AND dano_tipico <= 4)",
+        "definition": "CHECK (dano_tipico >= 0 AND dano_tipico <= 5)",
         "name": "pesos_tarefa_dano_tipico_check",
         "on_delete": null,
         "on_update": null,
@@ -96201,6 +96201,11 @@
         "name": "peso_inicial_bonus_e_estorno",
         "statements": null,
         "version": "20261304090000"
+      },
+      {
+        "name": "pesos_corrigidos_bonus_e_estorno",
+        "statements": null,
+        "version": "20261304091100"
       }
     ],
     "policies": [

@@ -35,7 +35,7 @@
   ],
   "docs": [
    "(raiz) (15)",
-   "docs (9)",
+   "docs (10)",
    ".github (1)"
   ]
  },
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): correcao dos pesos da E456 volta a gravar os 88 valores certos (#1275)",
+   "docs(branches): registra a auditoria de branches de 31/12 (#1274)",
    "feat(garimpo): carga de pesos, bônus com teto e estorno da E456 (G030) (#1272)",
    "docs(planos): plano P200 com 200 etapas do que falta no sistema (#1273)",
-   "chore(garimpo): religa o teste do estado vazio de postmortems e mostra o proximo passo (#1271)",
-   "feat(gamificacao): selos e titulos recuperados sobre a main atual (E338/E513 parte de gamificacao) (#1270)",
-   "chore(garimpo): G037 reconferido com os 5 ramos de trabalho abertos um a um (#1268)"
+   "chore(garimpo): religa o teste do estado vazio de postmortems e mostra o proximo passo (#1271)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
