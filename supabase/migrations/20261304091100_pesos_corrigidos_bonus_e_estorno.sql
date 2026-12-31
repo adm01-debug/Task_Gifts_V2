@@ -124,10 +124,11 @@ GRANT EXECUTE ON FUNCTION public.listar_pesos_tarefa(text) TO authenticated;
 -- (sistema, codigo, dano correto, dano que esta no banco hoje) e so grava quando o
 -- valor encontrado e o de hoje, para que rodar duas vezes nao regrave nem minta.
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.sistema, v.tipo, v.rotulo, v.nota_data, v.nota_dinheiro, v.nota_cliente, v.nota_cascata, v.nota_irreversivel, v.conta_na_mae, v.ajuste_resposta_rapida, v.aceita_bonus_antecipacao, v.pontua_por,
-       v.prazo_minutos::integer, v.codigo, v.cargo, v.dano_tipico::smallint, v.causa_externa
+SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
+       v.nota_cascata::smallint, v.nota_irreversivel::smallint, v.conta_na_mae, v.ajuste_resposta_rapida,
+       v.aceita_bonus_antecipacao, v.pontua_por::text,
+       v.prazo_minutos::integer, v.codigo::text, v.cargo::text, v.dano_tipico::smallint, v.causa_externa::text
 FROM (VALUES
-SELECT v.* FROM (VALUES
   ('Champions', 'CH-01', 'Distribuir lead', 0, 1, 2, 1, 1, false, false, true, 'pessoa', 60, 'CH-01', 'Coord. Comercial', 3, 'parcial'),
   ('Champions', 'CH-02', 'Primeiro contato com a empresa', 0, 1, 2, 0, 1, false, false, true, 'pessoa', 60, 'CH-02', 'Closer / SDR', 3, 'parcial'),
   ('Champions', 'CH-03', 'Marcar lead qualificado ou descartado', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'CH-03', 'Closer / SDR', 1, 'nao'),
@@ -233,7 +234,8 @@ SELECT v.* FROM (VALUES
   ('Transversal', 'X-07', 'Tarefa recorrente do cargo', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-07', 'O cargo', 1, 'nao'),
   ('Transversal', 'X-08', 'Desbloquear trava de negocio', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-08', 'Quem resolve', 1, 'nao')
 ) AS v(sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa);
+WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa o
+                     WHERE o.sistema = v.sistema AND o.codigo = v.codigo);
 
 DO $correcao$
 DECLARE
@@ -343,6 +345,8 @@ BEGIN
     -- Ja corrigido numa rodada anterior (mesma carga repetida): nao e defeito.
     IF n = 0 AND NOT EXISTS (SELECT 1 FROM public.pesos_tarefa q
                               WHERE q.sistema = r.sistema AND q.codigo = r.codigo
+                                AND q.vigente_de = (SELECT max(m.vigente_de) FROM public.pesos_tarefa m
+                                                     WHERE m.sistema = r.sistema AND m.codigo = r.codigo)
                                 AND q.dano_tipico = r.dano) THEN
       RAISE EXCEPTION 'peso %-% nao esta com dano % como esperado', r.sistema, r.codigo, r.dano_atual;
     END IF;
@@ -353,20 +357,23 @@ $correcao$;
 
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.sistema, v.tipo, v.rotulo, v.nota_data, v.nota_dinheiro, v.nota_cliente, v.nota_cascata, v.nota_irreversivel, v.conta_na_mae, v.ajuste_resposta_rapida, v.aceita_bonus_antecipacao, v.pontua_por,
-       v.prazo_minutos::integer, v.codigo, v.cargo, v.dano_tipico::smallint, v.causa_externa
+SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
+       v.nota_cascata::smallint, v.nota_irreversivel::smallint, v.conta_na_mae, v.ajuste_resposta_rapida,
+       v.aceita_bonus_antecipacao, v.pontua_por::text,
+       v.prazo_minutos::integer, v.codigo::text, v.cargo::text, v.dano_tipico::smallint, v.causa_externa::text
 FROM (VALUES
-SELECT v.* FROM (VALUES
   ('Gifts', 'GI-02', 'Aprovar desconto acima da alada', 0, 1, 2, 1, 0, false, false, true, 'pessoa', 120, 'GI-02', 'Coord. Comercial', 3, 'nao'),
   ('Gifts', 'GI-06', 'Conferir o PDF da proposta', 0, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'GI-06', 'Closer', 3, 'nao')
 ) AS v(sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa);
+WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa o
+                     WHERE o.sistema = v.sistema AND o.codigo = v.codigo);
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.sistema, v.tipo, v.rotulo, v.nota_data, v.nota_dinheiro, v.nota_cliente, v.nota_cascata, v.nota_irreversivel, v.conta_na_mae, v.ajuste_resposta_rapida, v.aceita_bonus_antecipacao, v.pontua_por,
-       v.prazo_minutos::integer, v.codigo, v.cargo, v.dano_tipico::smallint, v.causa_externa
+SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
+       v.nota_cascata::smallint, v.nota_irreversivel::smallint, v.conta_na_mae, v.ajuste_resposta_rapida,
+       v.aceita_bonus_antecipacao, v.pontua_por::text,
+       v.prazo_minutos::integer, v.codigo::text, v.cargo::text, v.dano_tipico::smallint, v.causa_externa::text
 FROM (VALUES
-SELECT v.* FROM (VALUES
   ('Design', 'DS-01', 'Criar layout/mockup do produto', 1, 1, 2, 1, 0, false, false, true, 'pessoa', 480, 'DS-01', 'Designer', 3, 'sim'),
   ('Design', 'DS-02', 'Distribuir a fila de criacao', 0, 1, 1, 2, 0, false, false, true, 'pessoa', 240, 'DS-02', 'Coord. de Criacao', 3, 'nao'),
   ('Design', 'DS-04', 'Revisao tecnica do layout', 1, 1, 1, 1, 1, false, false, true, 'pessoa', 120, 'DS-04', 'Coord. de Criacao', 3, 'nao'),
@@ -375,13 +382,15 @@ SELECT v.* FROM (VALUES
   ('Design', 'DS-09', 'Executar a arte-final', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'DS-09', 'Arte-finalista', 1, 'nao'),
   ('Design', 'DS-10', 'Aprovar a ficha da O.S. (fabricado)', 2, 2, 0, 2, 1, false, false, true, 'pessoa', NULL, 'DS-10', 'Coord. de Compras', 4, 'nao')
 ) AS v(sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa);
+WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa o
+                     WHERE o.sistema = v.sistema AND o.codigo = v.codigo);
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.sistema, v.tipo, v.rotulo, v.nota_data, v.nota_dinheiro, v.nota_cliente, v.nota_cascata, v.nota_irreversivel, v.conta_na_mae, v.ajuste_resposta_rapida, v.aceita_bonus_antecipacao, v.pontua_por,
-       v.prazo_minutos::integer, v.codigo, v.cargo, v.dano_tipico::smallint, v.causa_externa
+SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
+       v.nota_cascata::smallint, v.nota_irreversivel::smallint, v.conta_na_mae, v.ajuste_resposta_rapida,
+       v.aceita_bonus_antecipacao, v.pontua_por::text,
+       v.prazo_minutos::integer, v.codigo::text, v.cargo::text, v.dano_tipico::smallint, v.causa_externa::text
 FROM (VALUES
-SELECT v.* FROM (VALUES
   ('Supply', 'SU-01', 'Cotar e comprar o item', 2, 2, 0, 2, 1, false, false, true, 'pessoa', 480, 'SU-01', 'Analista de Compras', 4, 'sim'),
   ('Supply', 'SU-03', 'Escolher fornecedor e emitir a ordem de compra', 2, 2, 0, 2, 1, false, false, true, 'pessoa', NULL, 'SU-03', 'Analista / Coord. de Compras', 4, 'nao'),
   ('Supply', 'SU-05', 'Enviar comprovante ao fornecedor', 2, 1, 0, 1, 0, false, false, true, 'pessoa', 240, 'SU-05', 'Comprador da ordem', 3, 'sim'),
@@ -392,13 +401,15 @@ SELECT v.* FROM (VALUES
   ('Supply', 'SU-12', 'Repor pecas (perda na gravacao)', 2, 2, 1, 2, 1, false, false, true, 'pessoa', NULL, 'SU-12', 'Compras', 5, 'sim'),
   ('Supply', 'SU-13', 'Tratar ocorrencia aberta na triagem', 2, 2, 1, 1, 1, false, false, true, 'pessoa', NULL, 'SU-13', 'Compras e Estoque', 4, 'nao')
 ) AS v(sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa);
+WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa o
+                     WHERE o.sistema = v.sistema AND o.codigo = v.codigo);
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.sistema, v.tipo, v.rotulo, v.nota_data, v.nota_dinheiro, v.nota_cliente, v.nota_cascata, v.nota_irreversivel, v.conta_na_mae, v.ajuste_resposta_rapida, v.aceita_bonus_antecipacao, v.pontua_por,
-       v.prazo_minutos::integer, v.codigo, v.cargo, v.dano_tipico::smallint, v.causa_externa
+SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
+       v.nota_cascata::smallint, v.nota_irreversivel::smallint, v.conta_na_mae, v.ajuste_resposta_rapida,
+       v.aceita_bonus_antecipacao, v.pontua_por::text,
+       v.prazo_minutos::integer, v.codigo::text, v.cargo::text, v.dano_tipico::smallint, v.causa_externa::text
 FROM (VALUES
-SELECT v.* FROM (VALUES
   ('Fast', 'FG-01', 'Aceitar ou devolver a O.S.', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'FG-01', 'Coord. de Gravacao', 3, 'nao'),
   ('Fast', 'FG-03', 'Agendar a gravacao', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 480, 'FG-03', 'Coord. de Gravacao', 3, 'sim'),
   ('Fast', 'FG-04', 'Fazer e registrar a primeira peca com foto', 2, 2, 2, 2, 2, false, false, true, 'pessoa', NULL, 'FG-04', 'Tecnico de gravacao', 5, 'sim'),
@@ -407,13 +418,15 @@ SELECT v.* FROM (VALUES
   ('Fast', 'FG-08', 'Manusear, embalar e montar kit', 2, 1, 1, 1, 1, false, false, true, 'time', 480, 'FG-08', 'Manuseio', 4, 'sim'),
   ('Fast', 'FG-09', 'Checklist de embalagem', 0, 0, 0, 0, 0, false, false, true, 'time', NULL, 'FG-09', 'Embalador', 1, 'nao')
 ) AS v(sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa);
+WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa o
+                     WHERE o.sistema = v.sistema AND o.codigo = v.codigo);
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.sistema, v.tipo, v.rotulo, v.nota_data, v.nota_dinheiro, v.nota_cliente, v.nota_cascata, v.nota_irreversivel, v.conta_na_mae, v.ajuste_resposta_rapida, v.aceita_bonus_antecipacao, v.pontua_por,
-       v.prazo_minutos::integer, v.codigo, v.cargo, v.dano_tipico::smallint, v.causa_externa
+SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
+       v.nota_cascata::smallint, v.nota_irreversivel::smallint, v.conta_na_mae, v.ajuste_resposta_rapida,
+       v.aceita_bonus_antecipacao, v.pontua_por::text,
+       v.prazo_minutos::integer, v.codigo::text, v.cargo::text, v.dano_tipico::smallint, v.causa_externa::text
 FROM (VALUES
-SELECT v.* FROM (VALUES
   ('Estoki', 'ES-01', 'Receber e conferir os volumes da compra', 1, 2, 0, 2, 1, false, false, true, 'pessoa', 240, 'ES-01', 'Expedicao - Entrada', 4, 'sim'),
   ('Estoki', 'ES-02', 'Bipar os volumes', 0, 0, 0, 0, 0, false, false, true, 'time', NULL, 'ES-02', 'Ajudante de carga e descarga', 1, 'nao'),
   ('Estoki', 'ES-04', 'Triar e fazer o controle de qualidade do lote', 2, 2, 1, 2, 1, false, false, true, 'time', 480, 'ES-04', 'Estoque e Triagem', 5, 'sim'),
@@ -424,13 +437,15 @@ SELECT v.* FROM (VALUES
   ('Estoki', 'ES-13', 'Despachar o pedido', 2, 1, 2, 1, 2, false, false, true, 'pessoa', NULL, 'ES-13', 'Expedicao - Saida', 5, 'sim'),
   ('Estoki', 'ES-15', 'Bipe na coleta', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ES-15', 'Expedicao - Saida', 1, 'nao')
 ) AS v(sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa);
+WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa o
+                     WHERE o.sistema = v.sistema AND o.codigo = v.codigo);
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.sistema, v.tipo, v.rotulo, v.nota_data, v.nota_dinheiro, v.nota_cliente, v.nota_cascata, v.nota_irreversivel, v.conta_na_mae, v.ajuste_resposta_rapida, v.aceita_bonus_antecipacao, v.pontua_por,
-       v.prazo_minutos::integer, v.codigo, v.cargo, v.dano_tipico::smallint, v.causa_externa
+SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
+       v.nota_cascata::smallint, v.nota_irreversivel::smallint, v.conta_na_mae, v.ajuste_resposta_rapida,
+       v.aceita_bonus_antecipacao, v.pontua_por::text,
+       v.prazo_minutos::integer, v.codigo::text, v.cargo::text, v.dano_tipico::smallint, v.causa_externa::text
 FROM (VALUES
-SELECT v.* FROM (VALUES
   ('Logistica', 'LO-01', 'Definir a data-limite de despacho', 2, 0, 1, 2, 0, false, false, true, 'pessoa', 480, 'LO-01', 'Logistica', 3, 'nao'),
   ('Logistica', 'LO-02', 'Planejar a coleta (modal)', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'LO-02', 'Logistica', 3, 'sim'),
   ('Logistica', 'LO-03', 'Programar a expedicao (frete, coleta, romaneio)', 2, 1, 2, 1, 0, false, false, true, 'pessoa', 1440, 'LO-03', 'Logistica', 4, 'nao'),
@@ -441,13 +456,15 @@ SELECT v.* FROM (VALUES
   ('Logistica', 'LO-11', 'Contratar e acompanhar o transporte', 2, 1, 2, 1, 1, false, false, true, 'pessoa', NULL, 'LO-11', 'Logistica', 4, 'sim'),
   ('Logistica', 'LA-03', 'Tratar corrida parada ou fora de rota', 2, 1, 1, 0, 1, false, false, true, 'pessoa', NULL, 'LA-03', 'Logistica', 3, 'sim')
 ) AS v(sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa);
+WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa o
+                     WHERE o.sistema = v.sistema AND o.codigo = v.codigo);
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.sistema, v.tipo, v.rotulo, v.nota_data, v.nota_dinheiro, v.nota_cliente, v.nota_cascata, v.nota_irreversivel, v.conta_na_mae, v.ajuste_resposta_rapida, v.aceita_bonus_antecipacao, v.pontua_por,
-       v.prazo_minutos::integer, v.codigo, v.cargo, v.dano_tipico::smallint, v.causa_externa
+SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
+       v.nota_cascata::smallint, v.nota_irreversivel::smallint, v.conta_na_mae, v.ajuste_resposta_rapida,
+       v.aceita_bonus_antecipacao, v.pontua_por::text,
+       v.prazo_minutos::integer, v.codigo::text, v.cargo::text, v.dano_tipico::smallint, v.causa_externa::text
 FROM (VALUES
-SELECT v.* FROM (VALUES
   ('Finance', 'FI-02', 'Pagar fornecedor (parcela da compra)', 2, 2, 0, 2, 2, false, false, true, 'pessoa', 120, 'FI-02', 'Contas a Pagar', 5, 'sim'),
   ('Finance', 'FI-03', 'Validar chave PIX por videochamada', 1, 2, 0, 1, 2, false, false, true, 'pessoa', NULL, 'FI-03', 'A confirmar', 4, 'sim'),
   ('Finance', 'FI-04', 'Aprovar pagamento fora da alada de quem pediu', 2, 2, 0, 2, 2, false, false, true, 'pessoa', 120, 'FI-04', 'Analista / Diretora Financeira', 5, 'nao'),
@@ -466,24 +483,28 @@ SELECT v.* FROM (VALUES
   ('Finance', 'FI-19', 'Agir no alerta das 20 h (nota ainda cancelavel)', 0, 2, 1, 0, 2, false, false, true, 'pessoa', NULL, 'FI-19', 'Faturamento', 3, 'nao'),
   ('Finance', 'FI-20', 'Enviar nota de venda e boleto ao cliente', 0, 1, 1, 0, 0, false, false, true, 'pessoa', 480, 'FI-20', 'Faturamento e Contas a Receber', 2, 'nao')
 ) AS v(sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa);
+WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa o
+                     WHERE o.sistema = v.sistema AND o.codigo = v.codigo);
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.sistema, v.tipo, v.rotulo, v.nota_data, v.nota_dinheiro, v.nota_cliente, v.nota_cascata, v.nota_irreversivel, v.conta_na_mae, v.ajuste_resposta_rapida, v.aceita_bonus_antecipacao, v.pontua_por,
-       v.prazo_minutos::integer, v.codigo, v.cargo, v.dano_tipico::smallint, v.causa_externa
+SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
+       v.nota_cascata::smallint, v.nota_irreversivel::smallint, v.conta_na_mae, v.ajuste_resposta_rapida,
+       v.aceita_bonus_antecipacao, v.pontua_por::text,
+       v.prazo_minutos::integer, v.codigo::text, v.cargo::text, v.dano_tipico::smallint, v.causa_externa::text
 FROM (VALUES
-SELECT v.* FROM (VALUES
   ('Singu', 'SI-04', 'Decidir a homologacao do fornecedor', 1, 2, 0, 1, 1, false, false, true, 'pessoa', NULL, 'SI-04', 'Coord. de Compras ou Direcao', 3, 'sim'),
   ('Singu', 'SI-05', 'Video na troca de chave PIX', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'SI-05', 'A confirmar', 1, 'nao'),
   ('Singu', 'SI-07', 'Proteger cliente da carteira', 0, 2, 1, 0, 1, false, false, true, 'pessoa', NULL, 'SI-07', 'Closer', 3, 'nao')
 ) AS v(sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa);
+WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa o
+                     WHERE o.sistema = v.sistema AND o.codigo = v.codigo);
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.sistema, v.tipo, v.rotulo, v.nota_data, v.nota_dinheiro, v.nota_cliente, v.nota_cascata, v.nota_irreversivel, v.conta_na_mae, v.ajuste_resposta_rapida, v.aceita_bonus_antecipacao, v.pontua_por,
-       v.prazo_minutos::integer, v.codigo, v.cargo, v.dano_tipico::smallint, v.causa_externa
+SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
+       v.nota_cascata::smallint, v.nota_irreversivel::smallint, v.conta_na_mae, v.ajuste_resposta_rapida,
+       v.aceita_bonus_antecipacao, v.pontua_por::text,
+       v.prazo_minutos::integer, v.codigo::text, v.cargo::text, v.dano_tipico::smallint, v.causa_externa::text
 FROM (VALUES
-SELECT v.* FROM (VALUES
   ('Administrativo', 'DP-01', 'Aprovar solicitacao de vaga', 0, 1, 0, 1, 0, false, false, true, 'pessoa', NULL, 'DP-01', 'Chefe da area - Direcao', 2, 'nao'),
   ('Administrativo', 'DP-02', 'Cumprir cada etapa da admissao', 0, 1, 0, 1, 1, false, false, true, 'pessoa', NULL, 'DP-02', 'DP / TI / estoque', 2, 'sim'),
   ('Administrativo', 'DP-03', 'Criar acessos do novo colaborador', 0, 0, 0, 2, 0, false, false, true, 'pessoa', NULL, 'DP-03', 'TI', 2, 'nao'),
@@ -502,24 +523,28 @@ SELECT v.* FROM (VALUES
   ('Administrativo', 'LC-01', 'Limpeza do dia', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'LC-01', 'Limpeza e Conservacao', 1, 'nao'),
   ('Administrativo', 'LC-02', 'Compra interna (da solicitacao a retirada)', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'LC-02', 'A confirmar', 1, 'sim')
 ) AS v(sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa);
+WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa o
+                     WHERE o.sistema = v.sistema AND o.codigo = v.codigo);
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.sistema, v.tipo, v.rotulo, v.nota_data, v.nota_dinheiro, v.nota_cliente, v.nota_cascata, v.nota_irreversivel, v.conta_na_mae, v.ajuste_resposta_rapida, v.aceita_bonus_antecipacao, v.pontua_por,
-       v.prazo_minutos::integer, v.codigo, v.cargo, v.dano_tipico::smallint, v.causa_externa
+SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
+       v.nota_cascata::smallint, v.nota_irreversivel::smallint, v.conta_na_mae, v.ajuste_resposta_rapida,
+       v.aceita_bonus_antecipacao, v.pontua_por::text,
+       v.prazo_minutos::integer, v.codigo::text, v.cargo::text, v.dano_tipico::smallint, v.causa_externa::text
 FROM (VALUES
-SELECT v.* FROM (VALUES
   ('Zapp', 'ZA-03', 'Promessa da conversa vira tarefa', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ZA-03', 'Quem recebe', 1, 'nao'),
   ('Zapp', 'ZA-04', 'Pode fechar no WhatsApp', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ZA-04', 'Vendedor', 1, 'nao'),
   ('Zapp', 'ZA-05', 'Conversa parada encerrada', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ZA-05', 'Atendente', 1, 'nao')
 ) AS v(sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa);
+WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa o
+                     WHERE o.sistema = v.sistema AND o.codigo = v.codigo);
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.sistema, v.tipo, v.rotulo, v.nota_data, v.nota_dinheiro, v.nota_cliente, v.nota_cascata, v.nota_irreversivel, v.conta_na_mae, v.ajuste_resposta_rapida, v.aceita_bonus_antecipacao, v.pontua_por,
-       v.prazo_minutos::integer, v.codigo, v.cargo, v.dano_tipico::smallint, v.causa_externa
+SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
+       v.nota_cascata::smallint, v.nota_irreversivel::smallint, v.conta_na_mae, v.ajuste_resposta_rapida,
+       v.aceita_bonus_antecipacao, v.pontua_por::text,
+       v.prazo_minutos::integer, v.codigo::text, v.cargo::text, v.dano_tipico::smallint, v.causa_externa::text
 FROM (VALUES
-SELECT v.* FROM (VALUES
   ('Transversal', 'X-01', 'Definir responsavel para papel sem ocupante', 2, 0, 0, 2, 0, false, false, true, 'pessoa', 240, 'X-01', 'Coordenador do time', 3, 'sim'),
   ('Transversal', 'X-02', 'Tratar robo parado', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'X-02', 'Coordenador do time', 3, 'parcial'),
   ('Transversal', 'X-04', 'Tarefa pedida por outro sistema', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-04', 'Quem recebe', 1, 'nao'),
@@ -528,7 +553,8 @@ SELECT v.* FROM (VALUES
   ('Transversal', 'X-07', 'Tarefa recorrente do cargo', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-07', 'O cargo', 1, 'nao'),
   ('Transversal', 'X-08', 'Desbloquear trava de negocio', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-08', 'Quem resolve', 1, 'nao')
 ) AS v(sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa);
+WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa o
+                     WHERE o.sistema = v.sistema AND o.codigo = v.codigo);
 
 
 -- Bonus da entrega (2.4): entra o "cobriu colega ausente" (+25%) e o teto de +100%.
