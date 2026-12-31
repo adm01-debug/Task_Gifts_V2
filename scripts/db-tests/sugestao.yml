@@ -20,3 +20,13 @@
   migrations:
     - 20261304090000_peso_inicial_bonus_e_estorno.sql
     - 20261304091100_pesos_corrigidos_bonus_e_estorno.sql
+
+# E338: porta indicadores-360 pelo caminho do consumidor (supabase/tests).
+- esquema: esquema-porta-360.sql
+  teste: ../supabase/tests/e338-porta-360-consumidor.sql
+  antes:
+    - 20261301100000_exclusao_logica_com_trilha.sql
+    - 20261303090000_trilha_nas_tabelas_tecnicas.sql
+  migrations:
+    - 20261302110000_porta_indicadores_360_gifts.sql
+    - 20261230140000_gestao_chaves_indicadores_360.sql
