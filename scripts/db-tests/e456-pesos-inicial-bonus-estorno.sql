@@ -156,7 +156,6 @@ BEGIN
     RAISE EXCEPTION 'ganho no prazo: total % (esperado 30)', v_r ->> 'total';
   END IF;
   RAISE NOTICE 'ganho no prazo ok: 30 pontos (o estorno gravado e provado no teste autenticado)';
-END;
 
   -- 10) Estorno: tarefa reaberta lanca a volta do ganho, negativo e ligado ao
   --     original por estorna_id; o ganho antigo continua la.
