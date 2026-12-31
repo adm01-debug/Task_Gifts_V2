@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed7f414e391f7e79c173bc20d55fb5cfc560aae5",
+  "commit": "a83fc84d87c274c7176c48f80f92b12aa6f63d02",
   "branch": "main",
-  "data_commit": "2026-12-31T09:15:22-03:00",
+  "data_commit": "2026-12-31T09:38:12-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a83fc84",
+    "data": "2026-12-31",
+    "assunto": "fix(banco): desfazer dos pesos da E456 devolve os valores sem apagar colunas (#1276)"
+   },
    {
     "sha": "ed7f414",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "ecdd4c2",
     "data": "2026-12-29",
     "assunto": "feat: peso por tarefa e natureza do atraso com bonus (E456) (#1245)"
-   },
-   {
-    "sha": "70c7835",
-    "data": "2026-12-29",
-    "assunto": "feat: porta de numeros indicadores-360 para o Promo 360 (#1244)"
    }
   ],
   "arquivos_mudados_7d": 952,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 81
+    "mudancas": 79
    },
    {
     "pasta": "src/components/security",

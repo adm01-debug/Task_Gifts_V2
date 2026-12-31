@@ -67925,11 +67925,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
+              "hits": 1
+            },
+            {
               "file": "src/services/pesoDeTarefaService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

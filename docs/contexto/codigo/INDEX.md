@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ed7f414e391f7e79c173bc20d55fb5cfc560aae5` (2026-12-31T09:15:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a83fc84d87c274c7176c48f80f92b12aa6f63d02` (2026-12-31T09:38:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -318,8 +318,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17683 nós · 44676 arestas · 1255 comunidades · grafo do commit `ed7f414e`
-- comunidades maiores: vitest (414), lucide-react (409), Button (356), @tanstack/react-query (309), date-fns (188), react-router-dom (179), react (179), cn (153), mobile/index.ts (149), button.tsx (145), client.ts (126), getErrorMessage (126)
+- 17682 nós · 44674 arestas · 1276 comunidades · grafo do commit `a83fc84d`
+- comunidades maiores: lucide-react (406), vitest (368), button.tsx (346), react (289), cn (233), empty-state.tsx (226), @testing-library/react (183), useDepartments (145), client.ts (143), @tanstack/react-query (116), contracts/index.ts (110), react-router-dom (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -418,6 +418,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `a83fc84` fix(banco): desfazer dos pesos da E456 devolve os valores sem apagar colunas (#1276)
 - 2026-12-31 `ed7f414` fix(banco): correcao dos pesos da E456 volta a gravar os 88 valores certos (#1275)
 - 2026-12-31 `dd7f542` docs(branches): registra a auditoria de branches de 31/12 (#1274)
 - 2026-12-31 `b68a80a` feat(garimpo): carga de pesos, bônus com teto e estorno da E456 (G030) (#1272)
@@ -432,7 +433,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `98407db` fix(e513): relatorio executivo sem formula inventada (#1259)
 - 2026-12-30 `0ee4d06` fix(e513): horas de treino vem da duracao real do modulo, nao de constante (#1258)
 - 2026-12-30 `38f503e` feat(e338): tela para administrar a chave da porta de números do Promo 360 (#1257)
-- 2026-12-30 `d3c42e4` chore(e338): consulta pronta para conferir a porta depois do apply (#1261)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
