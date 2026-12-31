@@ -3,7 +3,7 @@
 -- 20261304090000), volta a trava de 0 a 4 e tira as funcoes que ela criou ou trocou.
 -- Nada e apagado do extrato: o estorno grava lancamento novo e o desfazer nao mexe nele.
 
-BEGIN;
+-- Transacao: se o teste chama o desfazer dentro de uma sessao, quem abre/fecha e ele.
 
 -- 1) Pesos de dano de volta ao valor anterior. So grava se o valor hoje for o novo.
 DO $desfaz_pesos$
@@ -195,4 +195,3 @@ $fn$;
 REVOKE ALL ON FUNCTION public.listar_pesos_tarefa(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.listar_pesos_tarefa(text) TO authenticated;
 
-COMMIT;
