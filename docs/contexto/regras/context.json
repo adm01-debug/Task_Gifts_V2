@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "2411c77f8cc8e9ca05998ad57179a81a07210988",
+  "sha": "3427f2c3f903cf61a220fe80a87340cea0a08829",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 01:04 UTC",
-  "files_total": 2692,
+  "generated_at": "2026-12-31 05:15 UTC",
+  "files_total": 2722,
   "code_files": 2525,
   "code_lines": 413271
  },
@@ -225094,10 +225094,48 @@
   }
  },
  "git": {
-  "sha": "2411c77f8cc8e9ca05998ad57179a81a07210988",
+  "sha": "3427f2c3f903cf61a220fe80a87340cea0a08829",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3427f2c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(planos): plano P200 com 200 etapas do que falta no sistema (#1273)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/EXCLUIDOS.md",
+     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
+     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-0-preparacao.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-1-promessas-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-1-promessas-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-1-promessas-3.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-2-numeros-verdadeiros-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-2-numeros-verdadeiros-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-2-numeros-verdadeiros-3.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-3-rotinas-e-integracoes-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-3-rotinas-e-integracoes-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-4-base-do-banco-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-4-base-do-banco-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-5-completar-o-parcial-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-5-completar-o-parcial-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-5-completar-o-parcial-3.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-6-entregar-e-remover-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-6-entregar-e-remover-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-3.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-4.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-8-fechamento.md",
+     "docs/plano-execucao-2026-12-25/excluidos/parte-1.md",
+     "docs/plano-execucao-2026-12-25/excluidos/parte-2.md",
+     "docs/plano-execucao-2026-12-25/excluidos/parte-3.md",
+     "docs/plano-execucao-2026-12-25/excluidos/parte-4.md",
+     "docs/plano-execucao-2026-12-25/excluidos/parte-5.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
    {
     "sha": "2411c77",
     "date": "2026-12-30",
@@ -225546,15 +225584,6 @@
      "src/test/notificationsService.test.ts",
      "src/test/registrosExcluidos.test.tsx",
      "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql"
-    ]
-   },
-   {
-    "sha": "2952ed2",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra o veredito das treze tabelas sem tela (#1237)",
-    "files": [
-     "docs/pendencias/15-backend-sem-ui.md"
     ]
    }
   ],

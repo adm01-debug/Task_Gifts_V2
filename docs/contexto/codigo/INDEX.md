@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2411c77f8cc8e9ca05998ad57179a81a07210988` (2026-12-30T22:03:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3427f2c3f903cf61a220fe80a87340cea0a08829` (2026-12-31T01:39:36-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1989), SQL (498), Markdown (99), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1989), SQL (498), Markdown (128), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2676 |
+| arquivos_total | 2706 |
 | arquivos_codigo | 2021 |
 | linhas_codigo | 341347 |
 | rotas | 98 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 797 |
 | workflows | 8 |
 | scripts | 80 |
-| docs_md | 99 |
+| docs_md | 128 |
 
 ## Onde ficam as coisas
 - telas: src/pages (65), src/components (2)
@@ -312,14 +312,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
-- scripts_orfaos: 25 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql, scripts/db-tests/esquema-auditoria-ator.sql
+- scripts_orfaos: 24 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql, scripts/db-tests/esquema-auditoria-ator.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17322 nós · 44306 arestas · 1267 comunidades · grafo do commit `2411c77f`
-- comunidades maiores: button.tsx (452), vitest (417), lucide-react (344), @tanstack/react-query (322), cn (242), react (199), client.ts (160), useAuth (153), trackEventos.ts (149), badge.tsx (142), Profile.tsx (141), MobileBottomNav.tsx (137)
+- 17632 nós · 44615 arestas · 1279 comunidades · grafo do commit `3427f2c3`
+- comunidades maiores: button.tsx (415), vitest (400), react (361), card.tsx (275), @testing-library/react (245), skeleton.tsx (220), cn (219), client.ts (218), date-fns (170), MobileBottomNav.tsx (136), useAuth (135), formatNumber (130)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -413,10 +413,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
 - `docs/resgate-limpeza-segredo-20261222.md` — Resgate das fotos do vigia e do Estoki (2026-12-22) (95 linhas)
 - `docs/zapp-aviso-colaboradores.md` — Aviso aos colaboradores pelo Zapp Web V2 (148 linhas)
-- subpastas de docs/: docs/pendencias (23), docs/estado (13), docs/agentes (8), docs/auditoria-design (6), docs/ux (3), docs/contexto (2), docs/planos (2), docs/ECOSSISTEMA-COORDENACAO (1), docs/auditoria-migrations (1), docs/contratos (1), docs/garimpo (1), docs/resgate (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/plano-execucao-2026-12-25 (29), docs/pendencias (23), docs/estado (13), docs/agentes (8), docs/auditoria-design (6), docs/ux (3), docs/contexto (2), docs/planos (2), docs/ECOSSISTEMA-COORDENACAO (1), docs/auditoria-migrations (1), docs/contratos (1), docs/garimpo (1), docs/resgate (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-31 `3427f2c` docs(planos): plano P200 com 200 etapas do que falta no sistema (#1273)
 - 2026-12-30 `2411c77` chore(garimpo): religa o teste do estado vazio de postmortems e mostra o proximo passo (#1271)
 - 2026-12-30 `e04a759` feat(gamificacao): selos e titulos recuperados sobre a main atual (E338/E513 parte de gamificacao) (#1270)
 - 2026-12-30 `db032c9` chore(garimpo): G037 reconferido com os 5 ramos de trabalho abertos um a um (#1268)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `9774315` chore(e183): tira a exportacao de relatorio do sistema (#1256)
 - 2026-12-30 `535a5ea` fix(ci): db-migrate recusa apply fora da main (#1253)
 - 2026-12-30 `0522c85` fix(banco): trilha de exclusao nas duas tabelas tecnicas (E183) (#1250)
-- 2026-12-30 `fcdf0a1` feat(e456): tela de peso das tarefas ligada ao banco (#1251)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

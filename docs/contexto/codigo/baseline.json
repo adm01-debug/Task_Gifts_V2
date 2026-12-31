@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2411c77f8cc8e9ca05998ad57179a81a07210988",
+  "commit": "3427f2c3f903cf61a220fe80a87340cea0a08829",
   "branch": "main",
-  "data_commit": "2026-12-30T22:03:05-03:00",
+  "data_commit": "2026-12-31T01:39:36-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3427f2c",
+    "data": "2026-12-31",
+    "assunto": "docs(planos): plano P200 com 200 etapas do que falta no sistema (#1273)"
+   },
    {
     "sha": "2411c77",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "de39c58",
     "data": "2026-12-29",
     "assunto": "fix(notificacoes): lembrete de ponto aponta para a tabela que existe (#1240)"
-   },
-   {
-    "sha": "8d16632",
-    "data": "2026-12-29",
-    "assunto": "fix(notificacoes): liga os cinco modelos que nao tinham emissor (#1239)"
    }
   ],
-  "arquivos_mudados_7d": 947,
+  "arquivos_mudados_7d": 973,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2676,
+  "arquivos_total": 2706,
   "arquivos_codigo": 2021,
   "linhas_codigo": 341347,
   "rotas": 98,
@@ -327,7 +327,7 @@
   "testes": 797,
   "workflows": 8,
   "scripts": 80,
-  "docs_md": 99
+  "docs_md": 128
  },
  "por_pasta": {
   "docs/resgate": {
@@ -748,7 +748,6 @@
    "scripts/db-tests/metricas-executivas.sql",
    "scripts/db-tests/missao-e-kudos-sem-forja.sql",
    "scripts/db-tests/ponto-no-servidor.sql",
-   "scripts/db-tests/relatorio-executivo.sql",
    "scripts/db-tests/resgate-com-teto.sql",
    "scripts/db-tests/titulos-compra.sql"
   ],
