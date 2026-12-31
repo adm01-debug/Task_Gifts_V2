@@ -199,7 +199,7 @@ BEGIN
        AND NOT EXISTS (SELECT 1 FROM public.pesos_tarefa n WHERE n.sistema = p.sistema AND n.codigo = p.codigo AND n.vigente_de > p.vigente_de);
     GET DIAGNOSTICS n = ROW_COUNT;
     IF n = 0 THEN
-      RAISE EXCEPTION 'peso % nao esta com dano % como esperado', r.sistema, r.codigo, r.dano_atual;
+      RAISE EXCEPTION 'peso %-% nao esta com dano % como esperado', r.sistema, r.codigo, r.dano_atual;
     END IF;
   END LOOP;
   RAISE NOTICE 'pesos corrigidos: % linha(s) conferida(s)', total;

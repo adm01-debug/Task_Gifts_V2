@@ -340,69 +340,6 @@ COMMIT;
 -- Terceira parte: aplica o bloco da correcao (2) e depois as provas (1) e (3).
 BEGIN;
 
-DO $correcao$ devolve ao dossie as 88 linhas com o dano errado; cada uma so grava
---    se o valor encontrado for o de hoje, entao rodar duas vezes nao regrave nem minta.
---    causa_externa nao muda: conferido, as 104 linhas ja estao iguais ao dossie.
--- 2) a lista da tela passa a mostrar codigo, cargo, dano tipico e causa externa.
--- 3) o bonus da entrega com teto de +100% e o cobriu colega (+25%).
--- 4) o estorno do ganho quando a tarefa reabre: lancamento novo ligado ao original,
---    nada e apagado.
---
--- Desfazer: supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql
---
-ALTER TABLE public.pesos_tarefa DROP CONSTRAINT IF EXISTS pesos_tarefa_dano_tipico_check;
-ALTER TABLE public.pesos_tarefa
-  ADD CONSTRAINT pesos_tarefa_dano_tipico_check CHECK (dano_tipico BETWEEN 0 AND 5);
--- calculo. Sem esta conferencia a tela mostraria um peso e o motor do atraso usaria outro.
-
-ALTER TABLE public.pesos_tarefa ENABLE TRIGGER pesos_tarefa_guarda;
-
--- A lista da tela passa a mostrar codigo, cargo, dano tipico e causa externa.
--- A versao anterior devolvia peso e valor como smallint; mudar o tipo de retorno
--- exige apagar a funcao antes de recriar (create or replace nao aceita).
-DROP FUNCTION IF EXISTS public.listar_pesos_tarefa(text);
-
-CREATE OR REPLACE FUNCTION public.listar_pesos_tarefa(p_sistema text DEFAULT NULL)
-RETURNS TABLE (
-  id uuid,
-  sistema text,
-  tipo text,
-  rotulo text,
-  nota_data smallint,
-  nota_dinheiro smallint,
-  nota_cliente smallint,
-  nota_cascata smallint,
-  nota_irreversivel smallint,
-  conta_na_mae boolean,
-  ajuste_resposta_rapida boolean,
-  pontua_por text,
-  prazo_minutos integer,
-  peso integer,
-  valor_pontos integer,
-  vigente_de timestamptz,
-  codigo text,
-  cargo text,
-  dano_tipico smallint,
-  causa_externa text
-)
-LANGUAGE sql
-STABLE
-SECURITY DEFINER
-SET search_path TO 'public'
-AS $fn$
-  SELECT p.id, p.sistema, p.tipo, p.rotulo, p.nota_data, p.nota_dinheiro, p.nota_cliente,
-         p.nota_cascata, p.nota_irreversivel, p.conta_na_mae, p.ajuste_resposta_rapida,
-         p.pontua_por, p.prazo_minutos, public.peso_do_caso(p),
-         public.peso_do_caso(p) * 10, p.vigente_de,
-         p.codigo, p.cargo, p.dano_tipico, p.causa_externa
-  FROM public.pesos_tarefa p
-  WHERE p_sistema IS NULL OR p.sistema = p_sistema
-  ORDER BY p.sistema, public.peso_do_caso(p) DESC NULLS LAST, p.tipo;
-$fn$;
-
-REVOKE ALL ON FUNCTION public.listar_pesos_tarefa(text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.listar_pesos_tarefa(text) TO authenticated;
-
 -- Correcao dos pesos de dano tipico.
 -- A carga da 20261304090000 ja esta aplicada na producao e, pela regra do projeto,
 -- arquivo aplicado nao se muda: a correcao entra aqui, aparte. Cada linha leva
@@ -514,12 +451,13 @@ BEGIN
        AND NOT EXISTS (SELECT 1 FROM public.pesos_tarefa n WHERE n.sistema = p.sistema AND n.codigo = p.codigo AND n.vigente_de > p.vigente_de);
     GET DIAGNOSTICS n = ROW_COUNT;
     IF n = 0 THEN
-      RAISE EXCEPTION 'peso % nao esta com dano % como esperado', r.sistema, r.codigo, r.dano_atual;
+      RAISE EXCEPTION 'peso %-% nao esta com dano % como esperado', r.sistema, r.codigo, r.dano_atual;
     END IF;
   END LOOP;
   RAISE NOTICE 'pesos corrigidos: % linha(s) conferida(s)', total;
 END
 $correcao$;
+
 
 COMMIT;
 
