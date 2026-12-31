@@ -439,8 +439,8 @@ BEGIN
   RAISE NOTICE 'pesos corrigidos: % linha(s) conferida(s)', total;
 END
 $correcao$;
-DO $$ DECLARE q text; BEGIN SELECT string_agg(relname, chr(44)) INTO q FROM pg_class WHERE relname IN (chr(112)||chr(101)||chr(115)||chr(111)||chr(115)||chr(95)||chr(116)||chr(97)||chr(114)||chr(101)||chr(102)||chr(97)) AND relkind=chr(114); RAISE NOTICE 'deb7=%', q; END $$;
-SELECT sistema, codigo, dano_tipico FROM public.pesos_tarefa WHERE codigo IN ('SU-12','CH-22','FI-02','FI-16') ORDER BY 1,2;
+
+SELECT dano_tipico = 5 AS d5, count(*) AS q, min(dano_tipico) AS mn, max(dano_tipico) AS mx, count(DISTINCT dano_tipico) AS tip FROM public.pesos_tarefa GROUP BY 1;
 
 
 COMMIT;
@@ -467,8 +467,7 @@ BEGIN
   SELECT count(*) INTO v_n FROM public.pesos_tarefa;
   SELECT count(*) INTO v_5 FROM public.pesos_tarefa WHERE dano_tipico = 5;
   IF v_5 <> 12 THEN
-    RAISE EXCEPTION 'esperava 12 gatilhos com dano 5, achei % | SU12=%, CH22=%, trava=%', v_5, (SELECT dano_tipico FROM public.pesos_tarefa WHERE codigo='SU-12'), (SELECT dano_tipico FROM public.pesos_tarefa WHERE codigo='CH-22'), (SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conname='pesos_tarefa_dano_tipico_check');
-  SELECT count(*) INTO v FROM public.pesos_tarefa WHERE codigo='SU-12';
+    RAISE EXCEPTION 'esperava 12 gatilhos com dano 5, achei %', v_5;
   END IF;
   IF (SELECT dano_tipico FROM public.pesos_tarefa
        WHERE sistema = 'Administrativo' AND codigo = 'DP-01') <> 1 THEN
