@@ -299,9 +299,9 @@
         "name": "admin-alerts",
         "slug": "admin-alerts",
         "status": "ACTIVE",
-        "updated_at": 1798732999963,
+        "updated_at": 1798745244628,
         "verify_jwt": "[REDACTED]",
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1785958692086,
@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1798732999963,
+        "updated_at": 1798745244628,
         "verify_jwt": "[REDACTED]",
-        "version": 46
+        "version": 47
       },
       {
         "created_at": 1785958694074,
@@ -359,9 +359,9 @@
         "name": "competency-alerts",
         "slug": "competency-alerts",
         "status": "ACTIVE",
-        "updated_at": 1798732999963,
+        "updated_at": 1798745244628,
         "verify_jwt": "[REDACTED]",
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1794660083462,
@@ -371,9 +371,9 @@
         "name": "detect-new-device",
         "slug": "detect-new-device",
         "status": "ACTIVE",
-        "updated_at": 1798732999963,
+        "updated_at": 1798745244628,
         "verify_jwt": "[REDACTED]",
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1795376892642,
@@ -419,9 +419,9 @@
         "name": "indicadores-360",
         "slug": "indicadores-360",
         "status": "ACTIVE",
-        "updated_at": 1798732999963,
+        "updated_at": 1798745244628,
         "verify_jwt": "[REDACTED]",
-        "version": 2
+        "version": 3
       },
       {
         "created_at": 1795514302582,
@@ -539,9 +539,9 @@
         "name": "verify-ip",
         "slug": "verify-ip",
         "status": "ACTIVE",
-        "updated_at": 1798732999963,
+        "updated_at": 1798745244628,
         "verify_jwt": "[REDACTED]",
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1794660109565,
@@ -575,9 +575,9 @@
         "name": "webhook-ping",
         "slug": "webhook-ping",
         "status": "ACTIVE",
-        "updated_at": 1798732999963,
+        "updated_at": 1798745244628,
         "verify_jwt": "[REDACTED]",
-        "version": 31
+        "version": 32
       },
       {
         "created_at": 1797303833178,

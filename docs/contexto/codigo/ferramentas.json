@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1991)",
+   "TypeScript (1992)",
    "SQL (507)",
    "Markdown (129)",
    "JavaScript (28)",
@@ -450,7 +450,7 @@
   {
    "arquivo": "README.md",
    "titulo": "Task Gifts V2 — Plataforma de Gamificação Corporativa",
-   "linhas": 85
+   "linhas": 87
   },
   {
    "arquivo": "RELATORIO_CI.md",
@@ -584,6 +584,33 @@
  "changelog_topo": null,
  "env": {
   "declaradas_no_env_example": [
+   "ALLOWED_ORIGINS",
+   "CRON_SECRET",
+   "DEEPSEEK_API_KEY",
+   "EVOLUTION_API_FLAVOR",
+   "EVOLUTION_API_KEY",
+   "EVOLUTION_API_URL",
+   "EVOLUTION_INSTANCE_NAME",
+   "EVOLUTION_INSTANCE_TOKEN",
+   "EXTERNAL_SEND_SECRET",
+   "INTERNAL_FUNCTION_SECRET",
+   "MESSAGING_MEDIA_MAX_BYTES",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
+   "RESEND_API_KEY",
+   "SENTRY_DSN",
+   "SENTRY_ENV",
+   "SLACK_ALERT_WEBHOOK_URL",
+   "SLO_TARGET",
+   "SUPABASE_ANON_KEY",
+   "SUPABASE_PUBLISHABLE_KEY",
+   "SUPABASE_SERVICE_ROLE_KEY",
+   "SUPABASE_URL",
+   "TAREFA_EVENTOS_WEBHOOK_SECRETS",
+   "UPSTASH_REDIS_REST_TOKEN",
+   "UPSTASH_REDIS_REST_URL",
+   "VAPID_PRIVATE_KEY",
+   "VAPID_PUBLIC_KEY",
+   "VAPID_SUBJECT",
    "VITE_APP_VERSION",
    "VITE_DEPLOYED_EDGE_FUNCTIONS",
    "VITE_ENABLE_ANALYTICS",
@@ -591,7 +618,15 @@
    "VITE_SUPABASE_ANON_KEY",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
-   "VITE_VERCEL_ENV"
+   "VITE_VERCEL_ENV",
+   "WEBAUTHN_ALLOWED_ORIGINS",
+   "WEBAUTHN_RP_ID",
+   "WEBHOOK_HEALTH_MIN_SAMPLE",
+   "WEBHOOK_HEALTH_THRESHOLD",
+   "WEBHOOK_SECRET",
+   "ZAPP_ENVIO_URL",
+   "ZAPP_MENSAGENS_CRON_SECRET",
+   "ZAPP_PROJETO"
   ],
   "usadas_no_front": [
    "DEV",
@@ -973,6 +1008,7 @@
    "VITE_SENTRY_DSN",
    "WEBHOOK_HEALTH_MIN_SAMPLE",
    "WEBHOOK_HEALTH_THRESHOLD",
+   "WEBHOOK_SECRET",
    "ZAPP_MENSAGENS_CRON_SECRET"
   ],
   "webhooks_recebidos": [

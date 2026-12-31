@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0cdc9ff14aa9387e4ef97de470046da9d53bf6d2",
+  "sha": "16f8079bca66cdb727e09e264d63685176c5048d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 18:38 UTC",
-  "files_total": 2736,
-  "code_files": 2537,
-  "code_lines": 416031
+  "generated_at": "2026-12-31 19:31 UTC",
+  "files_total": 2738,
+  "code_files": 2538,
+  "code_lines": 416097
  },
  "version": "1.3.2",
- "facts_hash": "d7ad494d7920ee80",
+ "facts_hash": "2f72a480c40f01e1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -136,6 +136,10 @@
    {
     "file": "supabase/config.toml",
     "role": "Supabase CLI"
+   },
+   {
+    "file": "supabase/functions/.env.example",
+    "role": "Template de variáveis (.env.example)"
    }
   ],
   "ci": [
@@ -206,7 +210,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1040,
+   ".ts": 1041,
    ".tsx": 953,
    ".sql": 507,
    ".mjs": 28,
@@ -65750,8 +65754,8 @@
   },
   {
    "module": "src/test",
-   "files": 765,
-   "lines": 86073,
+   "files": 766,
+   "lines": 86139,
    "tables": [
     "enps_responses",
     "kudos",
@@ -113546,6 +113550,26 @@
    {
     "file": "src/test/entradaMinhasMissoesETarefas.test.ts",
     "name": "o item do menu usa o rótulo e o ícone do manifesto"
+   },
+   {
+    "file": "src/test/envServidorModelo.test.ts",
+    "name": "modelo das variáveis do servidor (E186)"
+   },
+   {
+    "file": "src/test/envServidorModelo.test.ts",
+    "name": "todo Deno.env.get literal do código está no modelo"
+   },
+   {
+    "file": "src/test/envServidorModelo.test.ts",
+    "name": "o modelo não lista nome que o código não lê"
+   },
+   {
+    "file": "src/test/envServidorModelo.test.ts",
+    "name": "nenhum nome do modelo tem valor preenchido"
+   },
+   {
+    "file": "src/test/envServidorModelo.test.ts",
+    "name": "o modelo existe e tem ao menos os 35 nomes lidos pelas funções"
    },
    {
     "file": "src/test/enviarAlertasDeCompetencia.test.tsx",
@@ -169835,7 +169859,7 @@
   ]
  },
  "manual": [],
- "readme": "# Task Gifts V2 — Plataforma de Gamificação Corporativa\n\n> **Promo Brindes** · Stack: React 19 + Vite 8 + TypeScript 5.9 + Supabase + Vercel\n\n[![CI](https://github.com/adm01-debug/Task_Gifts_V2/actions/workflows/ci.yml/badge.svg)](https://github.com/adm01-debug/Task_Gifts_V2/actions/workflows/ci.yml)\n\n## 🚀 Produção\n\n**URL:** https://task-gifts-v2.vercel.app\n\n## How can I edit this code?\n\nThere are several ways of editing your application.\n\n**Use Lovable**\n\nSimply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.\n\nChanges made via Lovable will be committed automatically to this repo.\n\n**Use your preferred IDE**\n\nIf you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.\n\nThe only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)\n\nFollow these steps:\n\n```sh\n# Step 1: Clone the repository using the project's Git URL.\ngit clone <YOUR_GIT_URL>\n\n# Step 2: Navigate to the project directory.\ncd <YOUR_PROJECT_NAME>\n\n# Step 3: Install the necessary dependencies.\nnpm i\n\n# Step 4: Start the development server with auto-reloading and an instant preview.\nnpm run dev\n```\n\n**Edit a file directly in GitHub**\n\n- Navigate to the desired file(s).\n- Click the \"Edit\" button (pencil icon) at the top right of the file view.\n- Make your changes and commit the changes.\n\n**Use GitHub Codespaces**\n\n- Navigate to the main page of your repository.\n- Click on the \"Code\" button (green button) near the top right.\n- Select the \"Codespaces\" tab.\n- Click on \"New codespace\" to launch a new Codespace environment.\n- Edit files directly within the Codespace and commit and push your changes once you're done.\n\n## What technologies are used for this project?\n\nThis project is built with:\n\n- Vite\n- TypeScript\n- React\n- shadcn-ui\n- Tailwind CSS\n\n ## 📋 Audit & Inventory\n \n Access the full enterprise audit report and system inventory:\n - [Audit Report (Markdown)](./audit_report.md)\n - [Audit Report (PDF)](./audit_report.pdf)\n - [System Inventory Detail](./SYSTEM_INVENTORY_AUDIT.md)\n \n ## How can I deploy this project?\n\nSimply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.\n\n## Can I connect a custom domain to my Lovable project?\n\nYes, you can!\n\nTo connect a domain, navigate to Project > Settings > Domains and click Connect Domain.\n\nRead more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)",
+ "readme": "# Task Gifts V2 — Plataforma de Gamificação Corporativa\n\n> **Promo Brindes** · Stack: React 19 + Vite 8 + TypeScript 5.9 + Supabase + Vercel\n\n[![CI](https://github.com/adm01-debug/Task_Gifts_V2/actions/workflows/ci.yml/badge.svg)](https://github.com/adm01-debug/Task_Gifts_V2/actions/workflows/ci.yml)\n\n## 🚀 Produção\n\n**URL:** https://task-gifts-v2.vercel.app\n\n**Variáveis de ambiente do servidor (Edge Functions):** o modelo único — nome, função que lê, se é obrigatório e o efeito de faltar — está em [`supabase/functions/.env.example`](supabase/functions/.env.example). Nenhum segredo mora no repositório; detalhes em [`docs/agentes/banco.md`](docs/agentes/banco.md#variáveis-do-servidor).\n\n## How can I edit this code?\n\nThere are several ways of editing your application.\n\n**Use Lovable**\n\nSimply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.\n\nChanges made via Lovable will be committed automatically to this repo.\n\n**Use your preferred IDE**\n\nIf you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.\n\nThe only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)\n\nFollow these steps:\n\n```sh\n# Step 1: Clone the repository using the project's Git URL.\ngit clone <YOUR_GIT_URL>\n\n# Step 2: Navigate to the project directory.\ncd <YOUR_PROJECT_NAME>\n\n# Step 3: Install the necessary dependencies.\nnpm i\n\n# Step 4: Start the development server with auto-reloading and an instant preview.\nnpm run dev\n```\n\n**Edit a file directly in GitHub**\n\n- Navigate to the desired file(s).\n- Click the \"Edit\" button (pencil icon) at the top right of the file view.\n- Make your changes and commit the changes.\n\n**Use GitHub Codespaces**\n\n- Navigate to the main page of your repository.\n- Click on the \"Code\" button (green button) near the top right.\n- Select the \"Codespaces\" tab.\n- Click on \"New codespace\" to launch a new Codespace environment.\n- Edit files directly within the Codespace and commit and push your changes once you're done.\n\n## What technologies are used for this project?\n\nThis project is built with:\n\n- Vite\n- TypeScript\n- React\n- shadcn-ui\n- Tailwind CSS\n\n ## 📋 Audit & Inventory\n \n Access the full enterprise audit report and system inventory:\n - [Audit Report (Markdown)](./audit_report.md)\n - [Audit Report (PDF)](./audit_report.pdf)\n - [System Inventory Detail](./SYSTEM_INVENTORY_AUDIT.md)\n \n ## How can I deploy this project?\n\nSimply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.\n\n## Can I connect a custom domain to my Lovable project?\n\nYes, you can!\n\nTo connect a domain, navigate to Project > Settings > Domains and click Connect Domain.\n\nRead more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)",
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
@@ -207548,6 +207572,21 @@
     "o item do menu usa o rótulo e o ícone do manifesto"
    ]
   },
+  "src/test/envServidorModelo.test.ts": {
+   "path": "src/test/envServidorModelo.test.ts",
+   "lines": 66,
+   "is_test": true,
+   "rule_comments": [
+    "- o modelo traz um nome com valor preenchido (não pode guardar segredo);"
+   ],
+   "tests": [
+    "modelo das variáveis do servidor (E186)",
+    "todo Deno.env.get literal do código está no modelo",
+    "o modelo não lista nome que o código não lê",
+    "nenhum nome do modelo tem valor preenchido",
+    "o modelo existe e tem ao menos os 35 nomes lidos pelas funções"
+   ]
+  },
   "src/test/enviarAlertasDeCompetencia.test.tsx": {
    "path": "src/test/enviarAlertasDeCompetencia.test.tsx",
    "lines": 74,
@@ -225138,10 +225177,25 @@
   }
  },
  "git": {
-  "sha": "0cdc9ff14aa9387e4ef97de470046da9d53bf6d2",
+  "sha": "16f8079bca66cdb727e09e264d63685176c5048d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "16f8079",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(e186): modelo unico das variaveis do servidor e teste contra o codigo (#1303)",
+    "files": [
+     "README.md",
+     "docs/agentes/banco.md",
+     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-4.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/test/envServidorModelo.test.ts",
+     "supabase/functions/.env.example"
+    ]
+   },
    {
     "sha": "0cdc9ff",
     "date": "2026-12-31",
@@ -225570,16 +225624,6 @@
      "supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql",
      "supabase/rollbacks/20261304090000_peso_inicial_bonus_e_estorno.down.sql"
     ]
-   },
-   {
-    "sha": "47a22d3",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "test(e338): prova da porta 360 vira teste de banco descartavel, sem criar admin em producao (#1265)",
-    "files": [
-     "scripts/db-tests/esquema-porta-360.sql",
-     "scripts/db-tests/porta-indicadores-360.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -225602,6 +225646,18 @@
    [
     "scripts/db-tests/esquema-e456-pesos.sql",
     3
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
+    2
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-4.md",
+    2
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    2
    ],
    [
     "src/pages/WagerQuestionAdminPage.tsx",
@@ -225632,10 +225688,6 @@
     2
    ],
    [
-    "scripts/db-tests/esquema-porta-360.sql",
-    2
-   ],
-   [
     "supabase/tests/porta-indicadores-360.sql",
     2
    ],
@@ -225648,19 +225700,11 @@
     2
    ],
    [
-    "src/components/boss/BossConsolidatedReportCard.tsx",
+    "README.md",
     1
    ],
    [
-    "src/components/prediction/GoalBetHistoryPanel.tsx",
-    1
-   ],
-   [
-    "src/components/wager/WagerIntegrityCard.tsx",
-    1
-   ],
-   [
-    "src/lib/boardStatsExport.ts",
+    "docs/agentes/banco.md",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0cdc9ff14aa9387e4ef97de470046da9d53bf6d2",
+  "commit": "16f8079bca66cdb727e09e264d63685176c5048d",
   "branch": "main",
-  "data_commit": "2026-12-31T15:06:38-03:00",
+  "data_commit": "2026-12-31T16:13:33-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "16f8079",
+    "data": "2026-12-31",
+    "assunto": "docs(e186): modelo unico das variaveis do servidor e teste contra o codigo (#1303)"
+   },
    {
     "sha": "0cdc9ff",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "3427f2c",
     "data": "2026-12-31",
     "assunto": "docs(planos): plano P200 com 200 etapas do que falta no sistema (#1273)"
-   },
-   {
-    "sha": "2411c77",
-    "data": "2026-12-30",
-    "assunto": "chore(garimpo): religa o teste do estado vazio de postmortems e mostra o proximo passo (#1271)"
    }
   ],
-  "arquivos_mudados_7d": 948,
+  "arquivos_mudados_7d": 949,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -198,15 +198,15 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 21
-   },
-   {
     "arquivo": "eslint-suppressions.json",
     "mudancas": 20
    },
    {
     "arquivo": "src/pages/Leagues.tsx",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 20
    },
    {
@@ -238,11 +238,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Achievements.tsx",
-    "mudancas": 14
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 13
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
+    "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 13
    },
    {
@@ -274,10 +274,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/DepartmentMissions.tsx",
     "mudancas": 10
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/ManagerDashboard.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
+    "mudancas": 9
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2719,
-  "arquivos_codigo": 2023,
-  "linhas_codigo": 340744,
+  "arquivos_total": 2721,
+  "arquivos_codigo": 2024,
+  "linhas_codigo": 340810,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 261,
   "migrations": 425,
   "cron_jobs": 48,
-  "testes": 799,
+  "testes": 800,
   "workflows": 8,
   "scripts": 83,
   "docs_md": 129
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 765,
-   "linhas": 86073
+   "arquivos": 766,
+   "linhas": 86139
   },
   "src/types": {
    "arquivos": 2,
