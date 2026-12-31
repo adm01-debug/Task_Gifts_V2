@@ -96,8 +96,9 @@ select public.confere('b8: nenhum XP sobrou dos apagados', sum(xp) = 0, sum(xp):
 -- (b) envios simultâneos ------------------------------------------------------
 select public.como(:g);
 select public.enviar(:h);
+\setenv PGHOST :HOST
 \setenv PGPORT :PORT
-\! psql -h /tmp -U postgres -qc "set request.jwt.claim.sub='11111111-1111-1111-1111-111111111111'; begin; select public.enviar('22222222-2222-2222-2222-222222222222'); select pg_sleep(2); commit;" >/dev/null & sleep 0.7; psql -h /tmp -U postgres -qc "set request.jwt.claim.sub='11111111-1111-1111-1111-111111111111'; select public.enviar('22222222-2222-2222-2222-222222222222');" >/dev/null; wait
+\! psql -U postgres -qc "set request.jwt.claim.sub='11111111-1111-1111-1111-111111111111'; begin; select public.enviar('22222222-2222-2222-2222-222222222222'); select pg_sleep(2); commit;" >/dev/null & sleep 0.7; psql -U postgres -qc "set request.jwt.claim.sub='11111111-1111-1111-1111-111111111111'; select public.enviar('22222222-2222-2222-2222-222222222222');" >/dev/null; wait
 select public.confere('b9: simultâneos não passam de 2 por par', count(*) = 2, count(*)::text)
   from public.kudos where from_user_id = :g and to_user_id = :h;
 
