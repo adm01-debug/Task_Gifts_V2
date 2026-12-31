@@ -71,7 +71,7 @@ trap limpar EXIT
 
 rm -rf "$PGDATA"; mkdir -p "$PGDATA"; chmod 700 "$PGDATA"
 SU="su postgres -c"
-if [ "$(id -u)" -ne 0 ]; then chown postgres:postgres "$PGDATA" 2>/dev/null || SU=""; fi
+if [ "$(id -u)" -eq 0 ]; then chown postgres:postgres "$PGDATA"; else SU=""; fi
 if [ -n "$SU" ]; then
   SU_DEFINIDO=1
   su postgres -c "$BIN/initdb -U postgres -A trust -D $PGDATA" >/dev/null
