@@ -35,7 +35,7 @@ vi.mock("@/components/navigation", () => ({
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
 
 import DepartmentMissions from "@/components/DepartmentMissions";
-import { TeamChallenges } from "@/components/TeamChallenges";
+import { ActiveDuelsCard } from "@/components/ActiveDuelsCard";
 import { LiveLeaderboard } from "@/components/LiveLeaderboard";
 import { WeeklyChallengeCard } from "@/components/WeeklyChallengeCard";
 import { ProfileAchievements } from "@/components/profile/ProfileAchievements";
@@ -54,7 +54,7 @@ const links = () => screen.getAllByRole("link").map((a) => [a.textContent, a.get
 describe("etapa 83: vazio do colaborador diz o próximo passo", () => {
   it.each([
     ["missões do departamento", <DepartmentMissions />, "Ver minhas missões", "/minhas-missoes"],
-    ["duelos do painel", <TeamChallenges />, "Criar duelo", "/duelos?novo=1"],
+    ["duelos do painel", <ActiveDuelsCard />, "Criar duelo", "/duelos?novo=1"],
     ["classificação", <LiveLeaderboard />, "Ver minhas missões", "/minhas-missoes"],
     ["desafio semanal", <WeeklyChallengeCard />, "Criar duelo", "/duelos?novo=1"],
     ["conquistas do perfil", <ProfileAchievements />, "Ver minhas missões", "/minhas-missoes"],

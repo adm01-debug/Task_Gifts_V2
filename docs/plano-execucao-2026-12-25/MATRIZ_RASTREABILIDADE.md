@@ -12,7 +12,7 @@
 | E02-L72 | DepartmentRankings: indicadores por área sem número | estado/02:72 | 🟨 parcial | E032 | D07 |
 | E02-L153 | LiveLeaderboard: tendência inventada e selo Realtime | estado/02:153 | 🟨 parcial | E039 |  |
 | E02-L181 | StaggeredItem e StaggeredGrid sem consumidor | estado/02:181 | ⬛ resíduo | E180 |  |
-| E02-L184 | TeamChallenges: nome não bate com o conteúdo (duelos) | estado/02:184 | ⬛ resíduo | E183 |  |
+| E02-L184 | TeamChallenges: nome não bate com o conteúdo (duelos) | estado/02:184 | ✅ resolvido (E183) | E183 |  |
 | E02-L186 | TrailDependencyTree: standalone calculado e não exibido | estado/02:186 | ⬛ resíduo | E180 |  |
 | E02-L196 | GlobalBreadcrumbs: mapa de rotas paralelo | estado/02:196 | ⬛ resíduo | E180 |  |
 | E02-L308 | FeedbackCycleManager: ciclo criado sem perguntas | estado/02:308 | 🟨 parcial | E134 |  |
@@ -96,12 +96,12 @@
 | OBS-E02M-23 | Sobra da exportação CSV da integridade das apostas | estado/02:917 | ⬛ resíduo | E181 |  |
 | E03-L79 | useAchievements.ts: parte sem uso ou incompleta | estado/03:79 | 🟨 parcial | E018 |  |
 | E03-L89 | useAuctions.ts: parte sem uso ou incompleta | estado/03:89 | 🟨 parcial | E138 |  |
-| E03-L109 | useCompetencies.ts: parte sem uso ou incompleta | estado/03:109 | 🟨 parcial | E183 |  |
+| E03-L109 | useCompetencies.ts: parte sem uso ou incompleta | estado/03:109 | ✅ resolvido (E183) | E183 |  |
 | E03-L111 | useContinuousEngagement.ts: parte sem uso ou incompleta | estado/03:111 | 🟨 parcial | E138 |  |
 | E03-L113 | useDebounce.ts: parte sem uso ou incompleta | estado/03:113 | 🟨 parcial | E137 |  |
 | E03-L114 | useDepartments.ts: parte sem uso ou incompleta | estado/03:114 | 🟨 parcial | E135 |  |
 | E03-L115 | useDepartmentWars.ts: parte sem uso ou incompleta | estado/03:115 | 🟨 parcial | E111 |  |
-| E03-L116 | useDevelopmentPlans.ts: parte sem uso ou incompleta | estado/03:116 | 🟨 parcial | E183 |  |
+| E03-L116 | useDevelopmentPlans.ts: parte sem uso ou incompleta | estado/03:116 | ✅ resolvido (E183) | E183 |  |
 | E03-L117 | useDeviceDetection.ts: parte sem uso ou incompleta | estado/03:117 | 🟨 parcial | E049 |  |
 | E03-L132 | useHighPotentials.ts: parte sem uso ou incompleta | estado/03:132 | 🟨 parcial | E157 |  |
 | E03-L133 | useI18n.ts: parte sem uso ou incompleta | estado/03:133 | 🟨 parcial | E034 | D09 |

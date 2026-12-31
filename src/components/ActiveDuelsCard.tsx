@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 
-const TeamChallengesComponent = () => {
+const ActiveDuelsComponent = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { data: duels = [], isLoading } = useActiveDuels();
@@ -60,5 +60,5 @@ const TeamChallengesComponent = () => {
   );
 };
 
-export const TeamChallengesLazy = memo(TeamChallengesComponent);
-export const TeamChallenges = TeamChallengesLazy;
+export const ActiveDuelsCardLazy = memo(ActiveDuelsComponent);
+export const ActiveDuelsCard = ActiveDuelsCardLazy;

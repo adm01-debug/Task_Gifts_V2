@@ -40,12 +40,12 @@ Objetivo: Limpeza, testes e documentos que evitam retrabalho. Leia antes as [reg
 - **Escopo — NÃO fazer:** Não mudar consulta, chave de cache nem comportamento; não mudar aparência nem consulta.
 - **Arquivos/objetos esperados:** `src/hooks/useDevelopmentPlans.ts`, `src/components/admin/pdi/PlanDetailView.tsx`, `src/test/pdiAcaoVinculaCompetencia.test.tsx`, `src/components/TeamChallenges.tsx`, `src/components/dashboard/DashboardLeftColumn.tsx`.
 - **Checklist de conclusão:**
-  - [ ] `rg -n "export function useCompetencies\b" src` devolve 1 linha
-  - [ ] `npm run typecheck` e `npm test` com código 0
-  - [ ] rg "components/TeamChallenges\"|TeamChallengesLazy" src = 0
-  - [ ] bun run typecheck termina com código 0
+  - [x] `rg -n "export function useCompetencies\b" src` devolve 1 linha
+  - [x] `npm run typecheck` e `npm test` com código 0
+  - [x] rg "components/TeamChallenges\"|TeamChallengesLazy" src = 0
+  - [x] bun run typecheck termina com código 0
   - [ ] CI verde, PR mergeada na `main` e deploy da Vercel READY
-  - [ ] Inventário atualizado: E02-L184, E03-L109, E03-L116 → resolvido (E183)
+  - [x] Inventário atualizado: E02-L184, E03-L109, E03-L116 → resolvido (E183)
 - **Evidência a anexar:** Saída dos comandos · **Rollback:** Reverter a PR · **Se travar:** registrar o erro aqui e parar (regra 11).
 
 ### E184 — Remover cópias de regra e esquemas sem uso da lib
