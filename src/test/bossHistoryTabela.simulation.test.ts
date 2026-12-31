@@ -1,9 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
-  BOSS_HISTORY_CSV_HEADERS,
-  bossHistoryFileName,
-  buildBossHistoryCsv,
-} from "@/lib/bossHistoryExport";
+  BOSS_HISTORY_TABLE_HEADERS,
+  buildBossHistoryTable,
+} from "@/lib/bossHistoryTabela";
 import { summarizeBossHistory, type BossHistoryInput } from "@/lib/bossHistory";
 
 const STATUSES = ["draft", "running", "defeated", "expired", "settled"] as const;
@@ -39,58 +38,43 @@ function makeBattles(seed: number, count: number): BossHistoryInput[] {
   });
 }
 
-function parseRows(csv: string): string[] {
-  return csv.replace(/^\uFEFF/, "").trimEnd().split("\r\n");
-}
-
-describe("buildBossHistoryCsv — simulação massiva", () => {
+describe("buildBossHistoryTable — simulação massiva", () => {
   it("mantém invariantes em 600 cenários", () => {
     for (let seed = 1; seed <= 600; seed++) {
       const battles = makeBattles(seed, 12);
       const dep = seed % 3 === 0 ? "dep-a" : null;
-      const csv = buildBossHistoryCsv(battles, { departmentId: dep });
-      const lines = parseRows(csv);
+      const rows = buildBossHistoryTable(battles, { departmentId: dep });
       const expected = summarizeBossHistory(battles, { departmentId: dep, limit: 0 });
 
-      // cabeçalho + 1 linha por batalha concluída (quebras internas são escapadas)
-      const header = lines[0];
-      expect(header).toBe(BOSS_HISTORY_CSV_HEADERS.map((h) => `"${h}"`).join(","));
-      expect(csv.startsWith("\uFEFF")).toBe(true);
-
-      const body = csv.replace(/^\uFEFF/, "").slice(header.length + 2);
-      for (const row of expected.rows) {
-        expect(body).toContain(`"${row.id}"`);
+      // 1 linha por batalha concluída, com todas as colunas
+      expect(rows).toHaveLength(expected.rows.length);
+      for (const [i, row] of expected.rows.entries()) {
+        expect(rows[i][0]).toBe(row.id);
+        expect(rows[i]).toHaveLength(BOSS_HISTORY_TABLE_HEADERS.length);
       }
-      // nenhuma célula pode iniciar fórmula
-      const cells = body.match(/"(?:[^"]|"")*"/g) ?? [];
-      for (const c of cells) {
-        expect(/^"[=+\-@]/.test(c)).toBe(false);
+      // nenhuma célula sai pronta para virar fórmula na tela
+      for (const linha of rows) {
+        for (const c of linha) expect(c.startsWith("=")).toBe(false);
       }
     }
   });
 
   it("ignora rascunhos e batalhas em andamento", () => {
-    const csv = buildBossHistoryCsv([
+    const rows = buildBossHistoryTable([
       { id: "d", status: "draft", total_hp: 10, current_hp: 10 },
       { id: "r", status: "running", total_hp: 10, current_hp: 5 },
       { id: "s", status: "settled", total_hp: 10, current_hp: 0 },
     ]);
-    expect(csv).toContain('"s"');
-    expect(csv).not.toContain('"d"');
-    expect(csv).not.toContain('"r"');
+    expect(rows.map((r) => r[0])).toEqual(["s"]);
   });
 
-  it("escapa aspas duplicando-as", () => {
-    const csv = buildBossHistoryCsv([
+  it("mantém o título como está na tela e barra fórmula no texto", () => {
+    const rows = buildBossHistoryTable([
       { id: "x", title: 'Boss "Alfa"', status: "defeated", total_hp: 10, current_hp: 0 },
+      { id: "y", title: "=HYPERLINK(1)", status: "defeated", total_hp: 10, current_hp: 0 },
     ]);
-    expect(csv).toContain('"Boss ""Alfa"""');
-  });
-
-  it("gera nome de arquivo seguro", () => {
-    expect(bossHistoryFileName("Operações & Logística", new Date("2026-07-28T10:00:00Z")))
-      .toBe("chefao-historico-operacoes-logistica-2026-07-28.csv");
-    expect(bossHistoryFileName(null, new Date("2026-07-28T10:00:00Z")))
-      .toBe("chefao-historico-geral-2026-07-28.csv");
+    const porId = new Map(rows.map((r) => [r[0], r[1]]));
+    expect(porId.get("x")).toBe('Boss "Alfa"');
+    expect(porId.get("y")).toBe("'=HYPERLINK(1)");
   });
 });

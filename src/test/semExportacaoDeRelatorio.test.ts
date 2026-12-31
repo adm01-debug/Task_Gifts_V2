@@ -30,6 +30,8 @@ const MARCAS_DE_EXPORTACAO = [
   /createObjectURL\s*\(/,
   /\.download\s*=/,
   /window\.print\s*\(/,
+  // Gerador de arquivo de relatorio: nome "build...Csv" e o sinal mais comum.
+  /\bbuild\w*Csv\b/,
 ];
 
 function arquivosDe(dir: string): string[] {

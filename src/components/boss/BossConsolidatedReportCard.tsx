@@ -14,8 +14,6 @@ import { formatDuration, type BossHistoryInput } from "@/lib/bossHistory";
 import {
   GOAL_STATUS_LABEL,
   buildBossReport,
-  buildBossReportCsv,
-  bossReportFileName,
   pct,
   resolveDepartmentName,
 } from "@/lib/bossReport";

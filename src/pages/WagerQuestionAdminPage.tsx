@@ -51,10 +51,6 @@ import {
   type WagerQuestionDraft,
 } from "@/lib/wagerAuthoring";
 import { cn } from "@/lib/utils";
-import {
-  buildWagerScheduleCsv,
-  wagerScheduleFileName,
-} from "@/lib/wagerScheduleExport";
 import { getErrorMessage } from "@/lib/errorMessages";
 import { EmptyState } from "@/components/ui/empty-state";
 
