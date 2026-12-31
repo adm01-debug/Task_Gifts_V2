@@ -16,6 +16,7 @@ import { LARGURAS_DA_PAGINA } from "@/lib/larguraDaPagina";
 import { ScreenFeedback } from "./ScreenFeedback";
  import { PullToRefresh } from "../mobile/PullToRefresh";
 import { BotaoAtualizar } from "./BotaoAtualizar";
+import { BotaoDeAjuda } from "@/components/onboarding/BotaoDeAjuda";
  import { useQueryClient } from "@tanstack/react-query";
  import { useHapticFeedback } from "@/hooks/useHaptics";
 
@@ -250,6 +251,7 @@ export const PageShell = memo(function PageShell({
                 <div className="shrink-0 self-start lg:self-center flex items-center gap-2">
                   <BotaoAtualizar onAtualizar={handleRefresh} />
                   <CopiarLink />
+                  <BotaoDeAjuda />
                 </div>
               </div>
             </PageContainer>

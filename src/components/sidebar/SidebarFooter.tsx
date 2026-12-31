@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { LinkDeMenu } from "./LinkDeMenu";
 import { cliqueDeNovaAba } from "./sidebarNavigation";
 import { LanguageSelector } from "@/components/LanguageSelector";
+import { BotaoDeAjuda } from "@/components/onboarding/BotaoDeAjuda";
 import { rotaLiberadaPara } from "./menus";
 import { routeManifest } from "@/lib/routes";
 import { useRBAC } from "@/hooks/useRBAC";
@@ -49,6 +50,10 @@ export const SidebarFooter = memo(function SidebarFooter({
           <LanguageSelector compact={false} className="w-full" />
         </motion.div>
       )}
+
+      <div className="flex justify-center px-3 pb-2">
+        <BotaoDeAjuda variant={collapsed ? "floating" : "inline"} className={collapsed ? undefined : "w-full"} />
+      </div>
 
       {/* Footer Actions */}
       <div className="p-2 border-t border-sidebar-border space-y-1">
