@@ -8,6 +8,8 @@
 
 **URL:** https://task-gifts-v2.vercel.app
 
+**Variáveis de ambiente do servidor (Edge Functions):** o modelo único — nome, função que lê, se é obrigatório e o efeito de faltar — está em [`supabase/functions/.env.example`](supabase/functions/.env.example). Nenhum segredo mora no repositório; detalhes em [`docs/agentes/banco.md`](docs/agentes/banco.md#variáveis-do-servidor).
+
 ## How can I edit this code?
 
 There are several ways of editing your application.
