@@ -1,6 +1,5 @@
 -- Exclusão lógica: guarda, lista, restaura e barra massa/esvaziamento.
--- scripts/db-tests/rodar.sh supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql \
---                           scripts/db-tests/exclusao-logica.sql esquema-exclusao-logica.sql
+-- scripts/db-tests/rodar.sh scripts/db-tests/exclusao-logica.sql   (esquema e migrations no sugestao.yml)
 \set ON_ERROR_STOP 1
 CREATE FUNCTION pg_temp.confere(ok boolean, nome text) RETURNS void LANGUAGE plpgsql AS
   $$BEGIN IF ok IS NOT TRUE THEN RAISE EXCEPTION 'FALHOU: %', nome; END IF; RAISE NOTICE 'ok: %', nome; END$$;
