@@ -76,11 +76,15 @@ describe("próximo passo verdadeiro", () => {
     window.localStorage.clear();
   });
 
-  // PENDENTE: Postmortems.tsx está numa PR aberta; reativar quando a tela puder mudar.
-  it.skip("postmortems vazio aponta para onde um postmortem de fato nasce", async () => {
+  it("postmortems vazio aponta para onde um postmortem de fato nasce", async () => {
     renderTela(<Postmortems />);
     expect(await screen.findByText(/violação de SLA é resolvida/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Ver relatório mensal" })).toHaveAttribute("href", "/admin/executive-report");
+    // O estado vazio da lista só entra na tela no render seguinte ao carregamento
+    // (o painel monta com o esqueleto); esperar o link resolve sem depender do relógio.
+    expect(await screen.findByRole("link", { name: "Ver relatório mensal" })).toHaveAttribute(
+      "href",
+      "/admin/executive-report",
+    );
     expect(screen.queryByRole("link", { name: "Ver incidentes" })).not.toBeInTheDocument();
   });
 
