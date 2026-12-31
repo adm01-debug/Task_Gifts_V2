@@ -1952,7 +1952,7 @@
     "BossConsolidatedReportCardProps"
    ],
    "export_default": null,
-   "linhas": 178,
+   "linhas": 249,
    "dominio": "components/boss",
    "hooks_locais": [
     "useDepartments"
@@ -4899,7 +4899,7 @@
     "GoalBetHistoryPanelProps"
    ],
    "export_default": null,
-   "linhas": 109,
+   "linhas": 105,
    "dominio": "components/prediction",
    "hooks_locais": [],
    "tabelas": [],
@@ -7784,7 +7784,7 @@
     "WagerIntegrityCardProps"
    ],
    "export_default": null,
-   "linhas": 463,
+   "linhas": 459,
    "dominio": "components/wager",
    "hooks_locais": [
     "useSaveWagerIntegrityReview",
@@ -9497,7 +9497,7 @@
     "WagerQuestionAdminPage"
    ],
    "export_default": "WagerQuestionAdminPage",
-   "linhas": 702,
+   "linhas": 698,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminWagerQuestions",

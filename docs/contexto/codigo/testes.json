@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 802,
+ "total": 799,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 787
+  "unit": 784
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 771
+   "arquivos": 768
   },
   {
    "padrao": "outro",
@@ -1042,15 +1042,15 @@
    "casos": 6
   },
   {
-   "arquivo": "src/test/bossDepartmentComparisonExport.simulation.test.ts",
+   "arquivo": "src/test/bossDepartmentComparisonTabela.simulation.test.ts",
    "tipo": "unit",
-   "linhas": 130,
+   "linhas": 88,
    "testa": [
     "src/lib/bossDepartmentComparison.ts",
-    "src/lib/bossDepartmentComparisonExport.ts",
+    "src/lib/bossDepartmentComparisonTabela.ts",
     "src/lib/bossHistory.ts"
    ],
-   "casos": 5
+   "casos": 3
   },
   {
    "arquivo": "src/test/bossHistory.simulation.test.ts",
@@ -1062,14 +1062,14 @@
    "casos": 10
   },
   {
-   "arquivo": "src/test/bossHistoryExport.simulation.test.ts",
+   "arquivo": "src/test/bossHistoryTabela.simulation.test.ts",
    "tipo": "unit",
-   "linhas": 97,
+   "linhas": 81,
    "testa": [
     "src/lib/bossHistory.ts",
-    "src/lib/bossHistoryExport.ts"
+    "src/lib/bossHistoryTabela.ts"
    ],
-   "casos": 5
+   "casos": 3
   },
   {
    "arquivo": "src/test/bossHistoryTrend.simulation.test.ts",
@@ -1091,25 +1091,15 @@
    "casos": 14
   },
   {
-   "arquivo": "src/test/bossReport.edgecases.test.ts",
+   "arquivo": "src/test/bossReportTabela.test.ts",
    "tipo": "unit",
-   "linhas": 270,
-   "testa": [
-    "src/lib/bossDepartmentComparison.ts",
-    "src/lib/bossHistory.ts",
-    "src/lib/bossReport.ts"
-   ],
-   "casos": 20
-  },
-  {
-   "arquivo": "src/test/bossReport.simulation.test.ts",
-   "tipo": "unit",
-   "linhas": 122,
+   "linhas": 71,
    "testa": [
     "src/lib/bossHistory.ts",
-    "src/lib/bossReport.ts"
+    "src/lib/bossReport.ts",
+    "src/lib/bossReportTabela.ts"
    ],
-   "casos": 6
+   "casos": 3
   },
   {
    "arquivo": "src/test/bossWinRateGoals.simulation.test.ts",
@@ -2741,16 +2731,6 @@
     "src/services/predictionMarketService.ts"
    ],
    "casos": 8
-  },
-  {
-   "arquivo": "src/test/goalBetHistoryCsv.test.ts",
-   "tipo": "unit",
-   "linhas": 87,
-   "testa": [
-    "src/lib/goalBetHistory.ts",
-    "src/lib/goalBetHistoryCsv.ts"
-   ],
-   "casos": 6
   },
   {
    "arquivo": "src/test/goalBetOrdering.test.ts",
@@ -5650,7 +5630,7 @@
   {
    "arquivo": "src/test/semExportacaoDeRelatorio.test.ts",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 72,
    "testa": [],
    "casos": 5
   },
@@ -6979,6 +6959,17 @@
    "casos": 30
   },
   {
+   "arquivo": "src/test/wagerAgendaImportacao.test.ts",
+   "tipo": "unit",
+   "linhas": 130,
+   "testa": [
+    "src/lib/wagerBulkImport.ts",
+    "src/lib/wagerScheduleExport.ts",
+    "src/services/wagerAdminService.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/test/wagerAuthoring.test.ts",
    "tipo": "unit",
    "linhas": 121,
@@ -7023,17 +7014,6 @@
     "src/lib/wagerLeaderboard.ts"
    ],
    "casos": 38
-  },
-  {
-   "arquivo": "src/test/wagerIntegrityExport.test.ts",
-   "tipo": "unit",
-   "linhas": 192,
-   "testa": [
-    "src/lib/wagerIntegrity.ts",
-    "src/lib/wagerIntegrityExport.ts",
-    "src/services/wagerIntegrityReviewService.ts"
-   ],
-   "casos": 14
   },
   {
    "arquivo": "src/test/wagerIntegrityReviewEventService.test.ts",
@@ -7081,17 +7061,6 @@
     "src/lib/wagerBulkImport.ts"
    ],
    "casos": 2
-  },
-  {
-   "arquivo": "src/test/wagerScheduleExport.test.ts",
-   "tipo": "unit",
-   "linhas": 155,
-   "testa": [
-    "src/lib/wagerBulkImport.ts",
-    "src/lib/wagerScheduleExport.ts",
-    "src/services/wagerAdminService.ts"
-   ],
-   "casos": 18
   },
   {
    "arquivo": "src/test/warAutoHooks.simulation.test.ts",
@@ -7591,13 +7560,14 @@
   "src/lib/bossAutoHooks.ts": 1,
   "src/lib/bossBattle.ts": 2,
   "src/lib/bossBattlePlanner.ts": 1,
-  "src/lib/bossDepartmentComparison.ts": 3,
-  "src/lib/bossDepartmentComparisonExport.ts": 1,
-  "src/lib/bossHistory.ts": 8,
-  "src/lib/bossHistoryExport.ts": 1,
+  "src/lib/bossDepartmentComparison.ts": 2,
+  "src/lib/bossDepartmentComparisonTabela.ts": 1,
+  "src/lib/bossHistory.ts": 7,
+  "src/lib/bossHistoryTabela.ts": 1,
   "src/lib/bossHistoryTrend.ts": 1,
   "src/lib/bossLeaderboard.ts": 1,
-  "src/lib/bossReport.ts": 2,
+  "src/lib/bossReport.ts": 1,
+  "src/lib/bossReportTabela.ts": 1,
   "src/lib/bossWinRateGoals.ts": 1,
   "src/lib/campaignImport.ts": 4,
   "src/lib/campaignTeamHealth.ts": 1,
@@ -7629,8 +7599,7 @@
   "src/lib/goalBetCountdown.ts": 1,
   "src/lib/goalBetExposure.ts": 1,
   "src/lib/goalBetFilter.ts": 1,
-  "src/lib/goalBetHistory.ts": 2,
-  "src/lib/goalBetHistoryCsv.ts": 1,
+  "src/lib/goalBetHistory.ts": 1,
   "src/lib/goalBetOrdering.ts": 1,
   "src/lib/goalBetPosition.ts": 1,
   "src/lib/goalBetSearch.ts": 1,
@@ -7705,8 +7674,7 @@
   "src/lib/voltarPara.ts": 1,
   "src/lib/wagerAuthoring.ts": 2,
   "src/lib/wagerBulkImport.ts": 3,
-  "src/lib/wagerIntegrity.ts": 2,
-  "src/lib/wagerIntegrityExport.ts": 1,
+  "src/lib/wagerIntegrity.ts": 1,
   "src/lib/wagerLeaderboard.ts": 2,
   "src/lib/wagerMonthlyExposure.ts": 1,
   "src/lib/wagerScheduleExport.ts": 1,
@@ -7865,7 +7833,7 @@
   "src/services/wagerAdminService.ts": 3,
   "src/services/wagerBudgetService.ts": 2,
   "src/services/wagerIntegrityReviewEventService.ts": 1,
-  "src/services/wagerIntegrityReviewService.ts": 2,
+  "src/services/wagerIntegrityReviewService.ts": 1,
   "src/services/webauthnService.ts": 1,
   "src/services/weeklyChallengesService.ts": 1,
   "src/services/xpBalancingService.ts": 3,

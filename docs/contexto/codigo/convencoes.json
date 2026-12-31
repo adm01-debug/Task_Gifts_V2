@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (150)",
+   "src/lib (148)",
    "src/services (120)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (771)",
+   "co-localizado (*.test) (768)",
    "outro (14)",
    "co-localizado (__tests__) (7)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e183): retira geradores de arquivo de relatorio restantes (#1301)",
    "security(pesquisas): pesquisa rapida anonima nao mostra mais quem respondeu (#1295)",
    "docs(garimpo): fecha o inventario do trabalho descartado e atualiza o mapa (#1300)",
    "fix(e043): tira da home os dois enfeites que fingiam informacao (#1299)",
-   "fix(ajuda): botao de tours sai do topo e entra no cabecalho da tela (#1294)",
-   "test(e513): horas de treino e relatorio executivo com prova que roda na suite (#1293)"
+   "fix(ajuda): botao de tours sai do topo e entra no cabecalho da tela (#1294)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "30e85085af72a815332c6c57b3befd510f5b5030",
+  "commit": "0cdc9ff14aa9387e4ef97de470046da9d53bf6d2",
   "branch": "main",
-  "data_commit": "2026-12-31T14:46:30-03:00",
+  "data_commit": "2026-12-31T15:06:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0cdc9ff",
+    "data": "2026-12-31",
+    "assunto": "fix(e183): retira geradores de arquivo de relatorio restantes (#1301)"
+   },
    {
     "sha": "30e8508",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "2411c77",
     "data": "2026-12-30",
     "assunto": "chore(garimpo): religa o teste do estado vazio de postmortems e mostra o proximo passo (#1271)"
-   },
-   {
-    "sha": "e04a759",
-    "data": "2026-12-30",
-    "assunto": "feat(gamificacao): selos e titulos recuperados sobre a main atual (E338/E513 parte de gamificacao) (#1270)"
    }
   ],
-  "arquivos_mudados_7d": 931,
+  "arquivos_mudados_7d": 948,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/prediction",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "src/components/onboarding",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2724,
-  "arquivos_codigo": 2028,
-  "linhas_codigo": 341833,
+  "arquivos_total": 2719,
+  "arquivos_codigo": 2023,
+  "linhas_codigo": 340744,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 261,
   "migrations": 425,
   "cron_jobs": 48,
-  "testes": 802,
+  "testes": 799,
   "workflows": 8,
   "scripts": 83,
   "docs_md": 129
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 514,
-   "linhas": 91155
+   "linhas": 91218
   },
   "src/constants": {
    "arquivos": 1,
@@ -415,8 +415,8 @@
    "linhas": 14093
   },
   "src/lib": {
-   "arquivos": 150,
-   "linhas": 24651
+   "arquivos": 148,
+   "linhas": 24184
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 96,
-   "linhas": 30213
+   "linhas": 30209
   },
   "src/services": {
    "arquivos": 121,
@@ -435,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 768,
-   "linhas": 86754
+   "arquivos": 765,
+   "linhas": 86073
   },
   "src/types": {
    "arquivos": 2,
@@ -562,7 +562,7 @@
   },
   {
    "arquivo": "src/pages/WagerQuestionAdminPage.tsx",
-   "linhas": 702
+   "linhas": 698
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",

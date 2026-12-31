@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 280,
+ "total": 278,
  "por_camada": {
   "contexts": 1,
   "integrations": 3,
-  "lib": 150,
+  "lib": 148,
   "python": 3,
   "services": 120,
   "utils": 3
@@ -717,27 +717,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/lib/boardStatsExport.ts",
-   "camada": "lib",
-   "exports": [
-    "boardChallengeFileName"
-   ],
-   "export_default": null,
-   "linhas": 16,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/lib/boardTrail.ts",
    "camada": "lib",
    "exports": [
@@ -980,20 +959,19 @@
     "components/boss",
     "lib"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
-   "arquivo": "src/lib/bossDepartmentComparisonExport.ts",
+   "arquivo": "src/lib/bossDepartmentComparisonTabela.ts",
    "camada": "lib",
    "exports": [
-    "BOSS_COMPARISON_CSV_HEADERS",
-    "BossComparisonCsvOptions",
-    "bossComparisonFileName",
-    "buildBossComparisonCsv"
+    "BOSS_COMPARISON_TABLE_HEADERS",
+    "BossComparisonTableOptions",
+    "buildBossComparisonTable"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 91,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1066,20 +1044,19 @@
     "components/boss",
     "lib"
    ],
-   "coberto_por_testes": 8,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {
-   "arquivo": "src/lib/bossHistoryExport.ts",
+   "arquivo": "src/lib/bossHistoryTabela.ts",
    "camada": "lib",
    "exports": [
-    "BOSS_HISTORY_CSV_HEADERS",
+    "BOSS_HISTORY_TABLE_HEADERS",
     "BossHistoryCsvOptions",
-    "bossHistoryFileName",
-    "buildBossHistoryCsv"
+    "buildBossHistoryTable"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 76,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1153,21 +1130,44 @@
    "arquivo": "src/lib/bossReport.ts",
    "camada": "lib",
    "exports": [
-    "BOSS_REPORT_SECTIONS",
     "BossReport",
     "BossReportFilters",
     "BossReportMeta",
     "DepartmentNames",
     "GOAL_STATUS_LABEL",
     "SEVERITY_LABEL",
-    "bossReportFileName",
     "buildBossReport",
-    "buildBossReportCsv",
     "pct",
     "resolveDepartmentName"
    ],
    "export_default": null,
-   "linhas": 340,
+   "linhas": 190,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/boss",
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/bossReportTabela.ts",
+   "camada": "lib",
+   "exports": [
+    "BOSS_REPORT_TABLE_HEADERS",
+    "BossReportTables",
+    "buildBossReportTables"
+   ],
+   "export_default": null,
+   "linhas": 122,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1180,7 +1180,7 @@
    "usado_por_modulos": [
     "components/boss"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -2345,33 +2345,6 @@
    ],
    "export_default": null,
    "linhas": 105,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 2,
-   "usado_por_modulos": [
-    "components/prediction",
-    "lib"
-   ],
-   "coberto_por_testes": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/lib/goalBetHistoryCsv.ts",
-   "camada": "lib",
-   "exports": [
-    "GOAL_BET_CSV_HEADER",
-    "buildGoalBetHistoryCsv",
-    "escapeCsvField",
-    "goalBetHistoryCsvFilename"
-   ],
-   "export_default": null,
-   "linhas": 79,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4943,7 +4916,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_modulos": [
     "hooks",
     "lib",
@@ -5006,40 +4979,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/wager",
     "hooks",
-    "lib",
     "services"
-   ],
-   "coberto_por_testes": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/lib/wagerIntegrityExport.ts",
-   "camada": "lib",
-   "exports": [
-    "WagerIntegrityExportInput",
-    "anomalyCodeLabel",
-    "buildReviewIndex",
-    "buildWagerIntegrityCsv",
-    "reviewStatusLabel",
-    "wagerIntegrityFileName"
-   ],
-   "export_default": null,
-   "linhas": 196,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "components/wager"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -5108,12 +5052,10 @@
    "arquivo": "src/lib/wagerScheduleExport.ts",
    "camada": "lib",
    "exports": [
-    "buildWagerScheduleCsv",
-    "sanitizeExportedCell",
-    "wagerScheduleFileName"
+    "sanitizeExportedCell"
    ],
    "export_default": null,
-   "linhas": 107,
+   "linhas": 16,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5122,10 +5064,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_modulos": [
-    "lib",
-    "pages"
+    "lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -9205,7 +9146,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/wager",
     "hooks",
@@ -9264,11 +9205,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/wager",
-    "hooks",
-    "lib"
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -9294,14 +9234,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/wager",
     "hooks",
-    "lib",
     "services"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

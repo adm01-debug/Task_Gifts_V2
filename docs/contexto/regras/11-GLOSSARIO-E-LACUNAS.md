@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30e85085af` · branch `main` · 2026-12-31 17:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0cdc9ff14a` · branch `main` · 2026-12-31 18:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `MetodoDeVoltar` (TS) | button \| swipe \| browser |  | `src/hooks/useNavigationHelpers.ts` |
 | `AppRole` (TS) | admin \| manager \| employee |  | `src/hooks/useRBAC.ts` |
 | `SupportedLocale` (TS) | pt-BR \| en-US \| es-ES |  | `src/i18n/translations.ts` |
-| … +175 linhas — lista completa em `context.json` | | | |
+| … +173 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

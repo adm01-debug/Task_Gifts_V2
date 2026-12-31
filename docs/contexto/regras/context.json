@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "30e85085af72a815332c6c57b3befd510f5b5030",
+  "sha": "0cdc9ff14aa9387e4ef97de470046da9d53bf6d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 17:56 UTC",
-  "files_total": 2741,
-  "code_files": 2542,
-  "code_lines": 417120
+  "generated_at": "2026-12-31 18:22 UTC",
+  "files_total": 2736,
+  "code_files": 2537,
+  "code_lines": 416031
  },
  "version": "1.3.2",
- "facts_hash": "9568eb5dd8a78cdf",
+ "facts_hash": "d7ad494d7920ee80",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -206,7 +206,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1045,
+   ".ts": 1040,
    ".tsx": 953,
    ".sql": 507,
    ".mjs": 28,
@@ -57192,7 +57192,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 127
+    "deps_count": 128
    },
    {
     "path": "",
@@ -58633,7 +58633,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 150
+    "deps_count": 149
    },
    {
     "path": "",
@@ -58684,7 +58684,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 163
+    "deps_count": 162
    },
    {
     "path": "",
@@ -59293,7 +59293,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 125
+    "deps_count": 124
    },
    {
     "path": "",
@@ -59435,7 +59435,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 124
+    "deps_count": 123
    },
    {
     "path": "/eventos/:eventId",
@@ -64558,7 +64558,7 @@
   {
    "module": "src/components",
    "files": 514,
-   "lines": 91155,
+   "lines": 91218,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -65015,8 +65015,8 @@
   },
   {
    "module": "src/lib",
-   "files": 150,
-   "lines": 24651,
+   "files": 148,
+   "lines": 24184,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -65034,7 +65034,6 @@
     "bingoEngine.ts: BINGO_SIZE, BINGO_CELLS, BINGO_FREE_POSITION, BINGO_TOTAL_LINES, BingoCell, BingoRewardRules",
     "boardChallenge.ts: BOARD_CHALLENGE_MAX_ATTEMPTS, BoardChallengeInput, BoardChallengeOutcome, challengeRewardFactor, resolveChallenge, buildChallengeDedupeKey",
     "boardStats.ts: BoardChallengeStatRow, ChallengeDifficulty, ChallengeFlag, AnalyzedChallenge, BoardChallengeReport, MIN_SAMPLE_FOR_CALIBRATION",
-    "boardStatsExport.ts: boardChallengeFileName",
     "boardTrail.ts: BOARD_MIN_TILES, BOARD_MAX_TILES, BOARD_DICE_FACES, BOARD_MAX_COINS_PER_MOVE, BOARD_MAX_XP_PER_MOVE, BoardTileType",
     "boardTrailAuthoring.ts: BOARD_TITLE_MAX, BOARD_DESCRIPTION_MAX, BOARD_LABEL_MAX, BOARD_MIN_MOVES_PER_DAY, BOARD_MAX_MOVES_PER_DAY, BOARD_TILE_TYPES",
     "bossAlerts.ts: ALERT_PHASES, BossAlertPhase, BossAlert, BossAlertInput, buildBossAlertDedupeKey, detectBossAlert",
@@ -65042,13 +65041,14 @@
     "bossBattle.ts: BossDamageSource, BossDamageRules, DEFAULT_DAMAGE_RULES, BossBattleState, DamageRequest, DamageOutcome",
     "bossBattlePlanner.ts: BossPlanInput, BossPaceAssumptions, DEFAULT_PACE, PlanLevel, PlanIssue, BossPlanProjection",
     "bossDepartmentComparison.ts: NO_DEPARTMENT, DepartmentComparisonRow, DepartmentComparisonResult, ComparisonOptions, compareDepartments, lastDaysWindow",
-    "bossDepartmentComparisonExport.ts: BOSS_COMPARISON_CSV_HEADERS, BossComparisonCsvOptions, buildBossComparisonCsv, bossComparisonFileName",
+    "bossDepartmentComparisonTabela.ts: BOSS_COMPARISON_TABLE_HEADERS, BossComparisonTableOptions, buildBossComparisonTable",
     "bossExecutiveSummary.ts: ExecutiveAlertLevel, ExecutiveAlertKind, BossExecutiveAlert, BossExecutiveDepartmentRow, BossExecutiveSummary, BossExecutiveOptions",
     "bossHistory.ts: BossHistoryStatus, BossHistoryInput, BossHistoryRow, BossHistorySummary, toHistoryRow, SummarizeOptions",
-    "bossHistoryExport.ts: BOSS_HISTORY_CSV_HEADERS, BossHistoryCsvOptions, buildBossHistoryCsv, bossHistoryFileName",
+    "bossHistoryTabela.ts: BOSS_HISTORY_TABLE_HEADERS, BossHistoryCsvOptions, buildBossHistoryTable",
     "bossHistoryTrend.ts: BossTrendPoint, BossTrendResult, BossTrendOptions, buildBossHistoryTrend",
     "bossLeaderboard.ts: LeaderboardInput, LeaderboardRow, BuildLeaderboardOptions, LeaderboardResult, buildBossLeaderboard, rankLabel",
     "bossReport.ts: DepartmentNames, BossReportFilters, BossReportMeta, BossReport, GOAL_STATUS_LABEL, SEVERITY_LABEL",
+    "bossReportTabela.ts: BOSS_REPORT_TABLE_HEADERS, BossReportTables, buildBossReportTables",
     "bossWinRateGoals.ts: GoalStatus, DropSeverity, WinRateGoalRow, WinRateGoalsResult, WinRateGoalsOptions, evaluateWinRateGoals",
     "campaignImport.ts: Progresso, OpcoesProgresso, OperacaoCancelada, ParsedResultRow, ReconciliationIssue, DetectedColumns",
     "campaignTeamHealth.ts: TeamHealthSeverity, TeamHealthCode, HealthTeam, HealthMember, HealthParticipant, TeamHealthIssue",
@@ -65100,7 +65100,6 @@
     "src/lib/bingoEngine.ts",
     "src/lib/boardChallenge.ts",
     "src/lib/boardStats.ts",
-    "src/lib/boardStatsExport.ts",
     "src/lib/boardTrail.ts",
     "src/lib/boardTrailAuthoring.ts",
     "src/lib/bossAlerts.ts",
@@ -65108,13 +65107,14 @@
     "src/lib/bossBattle.ts",
     "src/lib/bossBattlePlanner.ts",
     "src/lib/bossDepartmentComparison.ts",
-    "src/lib/bossDepartmentComparisonExport.ts",
+    "src/lib/bossDepartmentComparisonTabela.ts",
     "src/lib/bossExecutiveSummary.ts",
     "src/lib/bossHistory.ts",
-    "src/lib/bossHistoryExport.ts",
+    "src/lib/bossHistoryTabela.ts",
     "src/lib/bossHistoryTrend.ts",
     "src/lib/bossLeaderboard.ts",
     "src/lib/bossReport.ts",
+    "src/lib/bossReportTabela.ts",
     "src/lib/bossWinRateGoals.ts",
     "src/lib/campaignImport.ts",
     "src/lib/campaignTeamHealth.ts",
@@ -65149,7 +65149,6 @@
     "src/lib/goalBetExposure.ts",
     "src/lib/goalBetFilter.ts",
     "src/lib/goalBetHistory.ts",
-    "src/lib/goalBetHistoryCsv.ts",
     "src/lib/goalBetOrdering.ts",
     "src/lib/goalBetPosition.ts",
     "src/lib/goalBetSearch.ts",
@@ -65168,13 +65167,14 @@
     "src/lib/logoutCleanup.ts",
     "src/lib/luckyWheelAudit.ts",
     "src/lib/luckyWheelBudget.ts",
-    "src/lib/luckyWheelBudgetWhatIf.ts"
+    "src/lib/luckyWheelBudgetWhatIf.ts",
+    "src/lib/luckyWheelComparisonAlerts.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 96,
-   "lines": 30213,
+   "lines": 30209,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -65750,8 +65750,8 @@
   },
   {
    "module": "src/test",
-   "files": 768,
-   "lines": 86754,
+   "files": 765,
+   "lines": 86073,
    "tables": [
     "enps_responses",
     "kudos",
@@ -65764,9 +65764,9 @@
     "aiCoachSessaoExpirada.test.tsx: Etapa 32: status do fetch do coach vira a mensagem canônica das edge functions.",
     "arquivosDaOrganizacaoEtapa34.test.tsx: Etapa 34: o favicon é um caminho em bucket privado (precisa assinar). O arquivo substituído fica no bucket: `org_theme_history` ainda aponta para ele.",
     "avisoUnicoEtapa86.test.tsx: Etapa 86: quando a tela já mostra o próprio toast, o aviso global de mutation precisa se calar — senão a mesma falha aparece duas vezes.",
-    "bossReport.edgecases.test.ts: Casos-limite do relatório consolidado do Chefão. Foco em branches que a simulação aleatória raramente cobre: fronteiras exatas da janela, datas inválidas, meses vazios, virada de ano, saneamento de parâmetros e contagem de batalhas sem data.",
     "campaignImport.simulation.test.ts: Simulacao exaustiva do motor de ingestao de resultados de campanhas. Objetivo: provar que nenhuma planilha hostil produz credito indevido, duplicidade silenciosa ou excecao nao tratada.",
-    "confirmarExclusoes118.test.tsx: Etapa 118 do PLANO-150: toda exclusão de um clique precisa pedir confirmação com o nome do item, e \"Manter\" não pode apagar nada."
+    "confirmarExclusoes118.test.tsx: Etapa 118 do PLANO-150: toda exclusão de um clique precisa pedir confirmação com o nome do item, e \"Manter\" não pode apagar nada.",
+    "conquistaCompartilhar.test.tsx: Etapa 106: o botao de compartilhar da conquista existia sem onClick e sem nome acessivel. Agora compartilha (Web Share) ou copia o link da conquista."
    ],
    "deps": [
     "@\\/lib\\",
@@ -73426,8 +73426,8 @@
     "values": "error | warning"
    },
    {
-    "file": "src/lib/bossDepartmentComparisonExport.ts",
-    "name": "BOSS_COMPARISON_CSV_HEADERS",
+    "file": "src/lib/bossDepartmentComparisonTabela.ts",
+    "name": "BOSS_COMPARISON_TABLE_HEADERS",
     "values": "\"rank\", \"departamento_id\", \"departamento\", \"batalhas\", \"vitorias\", \"derrotas\", \"taxa_vitoria_pct\", \"taxa_ajustada_pct\", \"hp_destruido\", \"moedas\", \"xp\", \"abate_medio_min\","
    },
    {
@@ -73446,14 +73446,9 @@
     "values": "draft | running | defeated | expired | settled"
    },
    {
-    "file": "src/lib/bossHistoryExport.ts",
-    "name": "BOSS_HISTORY_CSV_HEADERS",
+    "file": "src/lib/bossHistoryTabela.ts",
+    "name": "BOSS_HISTORY_TABLE_HEADERS",
     "values": "\"id\", \"titulo\", \"status\", \"resultado\", \"hp_total\", \"hp_destruido\", \"hp_destruido_pct\", \"duracao_abate_min\", \"moedas\", \"xp\", \"apurado\", \"concluido_em\","
-   },
-   {
-    "file": "src/lib/bossReport.ts",
-    "name": "BOSS_REPORT_SECTIONS",
-    "values": "\"PARAMETROS\", \"RESUMO\", \"TENDENCIA_MENSAL\", \"COMPARATIVO_DEPARTAMENTOS\", \"METAS_WIN_RATE\", \"BATALHAS\","
    },
    {
     "file": "src/lib/bossWinRateGoals.ts",
@@ -73584,11 +73579,6 @@
     "file": "src/lib/goalBetFilter.ts",
     "name": "GoalBetFilter",
     "values": "all | open | mine | closed"
-   },
-   {
-    "file": "src/lib/goalBetHistoryCsv.ts",
-    "name": "GOAL_BET_CSV_HEADER",
-    "values": "\"data\", \"mercado\", \"apostado\", \"retornado\", \"lucro\", \"resultado\","
    },
    {
     "file": "src/lib/goalBetSettlement.ts",
@@ -78203,10 +78193,6 @@
    {
     "file": "src/lib/wagerMonthlyExposure.ts",
     "text": "* Prêmio líquido máximo de uma pergunta para N participantes."
-   },
-   {
-    "file": "src/lib/wagerScheduleExport.ts",
-    "text": "* Premissa central: o arquivo gerado aqui DEVE ser reimportável por"
    },
    {
     "file": "src/lib/warAutoHooks.ts",
@@ -92522,16 +92508,6 @@
     "file": "src/lib/wagerBulkImport.ts",
     "name": "WAGER_IMPORT_MAX_ROWS",
     "value": "200"
-   },
-   {
-    "file": "src/lib/wagerIntegrityExport.ts",
-    "name": "DELIMITER",
-    "value": "\";\""
-   },
-   {
-    "file": "src/lib/wagerScheduleExport.ts",
-    "name": "DELIMITER",
-    "value": "\";\""
    },
    {
     "file": "src/lib/warAutoHooks.ts",
@@ -107496,24 +107472,20 @@
     "name": "gera janela relativa consistente"
    },
    {
-    "file": "src/test/bossDepartmentComparisonExport.simulation.test.ts",
-    "name": "buildBossComparisonCsv — simulação massiva"
+    "file": "src/test/bossDepartmentComparisonTabela.simulation.test.ts",
+    "name": "buildBossComparisonTable — simulação massiva"
    },
    {
-    "file": "src/test/bossDepartmentComparisonExport.simulation.test.ts",
+    "file": "src/test/bossDepartmentComparisonTabela.simulation.test.ts",
     "name": "mantém integridade em 600 cenários"
    },
    {
-    "file": "src/test/bossDepartmentComparisonExport.simulation.test.ts",
-    "name": "escapa aspas, vírgulas e fórmulas nos rótulos"
+    "file": "src/test/bossDepartmentComparisonTabela.simulation.test.ts",
+    "name": "mantém aspas e vírgulas nos rótulos e barra fórmula"
    },
    {
-    "file": "src/test/bossDepartmentComparisonExport.simulation.test.ts",
-    "name": "gera nomes de arquivo seguros e estáveis"
-   },
-   {
-    "file": "src/test/bossDepartmentComparisonExport.simulation.test.ts",
-    "name": "retorna apenas cabeçalho quando não há batalhas concluídas"
+    "file": "src/test/bossDepartmentComparisonTabela.simulation.test.ts",
+    "name": "sem batalhas concluídas a tabela fica vazia"
    },
    {
     "file": "src/test/bossHistory.simulation.test.ts",
@@ -107564,24 +107536,20 @@
     "name": "mantém invariantes em históricos aleatórios"
    },
    {
-    "file": "src/test/bossHistoryExport.simulation.test.ts",
-    "name": "buildBossHistoryCsv — simulação massiva"
+    "file": "src/test/bossHistoryTabela.simulation.test.ts",
+    "name": "buildBossHistoryTable — simulação massiva"
    },
    {
-    "file": "src/test/bossHistoryExport.simulation.test.ts",
+    "file": "src/test/bossHistoryTabela.simulation.test.ts",
     "name": "mantém invariantes em 600 cenários"
    },
    {
-    "file": "src/test/bossHistoryExport.simulation.test.ts",
+    "file": "src/test/bossHistoryTabela.simulation.test.ts",
     "name": "ignora rascunhos e batalhas em andamento"
    },
    {
-    "file": "src/test/bossHistoryExport.simulation.test.ts",
-    "name": "escapa aspas duplicando-as"
-   },
-   {
-    "file": "src/test/bossHistoryExport.simulation.test.ts",
-    "name": "gera nome de arquivo seguro"
+    "file": "src/test/bossHistoryTabela.simulation.test.ts",
+    "name": "mantém o título como está na tela e barra fórmula no texto"
    },
    {
     "file": "src/test/bossHistoryTrend.simulation.test.ts",
@@ -107668,128 +107636,20 @@
     "name": "formatShare limita entre 0% e 100%"
    },
    {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "buildBossReport — fronteiras da janela"
+    "file": "src/test/bossReportTabela.test.ts",
+    "name": "tabelas do relatorio consolidado"
    },
    {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "inclui os extremos exatos e exclui 1 ms fora"
+    "file": "src/test/bossReportTabela.test.ts",
+    "name": "tem uma coluna por cabecalho em todas as linhas"
    },
    {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "janela 0 traz todo o histórico, inclusive o futuro registrado"
+    "file": "src/test/bossReportTabela.test.ts",
+    "name": "resolve o nome do departamento e formata percentual em 2 casas"
    },
    {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "normaliza dias inválidos (NaN, negativo, fracionário)"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "usa o relógio real quando "
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "buildBossReport — batalhas sem data confiável"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "com janela ativa: conta em excludedUndated e não entra em nenhuma seção"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "sem janela: entram no resumo mas não na tendência nem no comparativo"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "rascunhos e batalhas em andamento nunca contam como sem data"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "respeita o filtro de departamento antes de contar sem data"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "buildBossReport — meses vazios na tendência"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "preenche lacunas entre o primeiro e o último mês com zeros"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "atravessa a virada de ano sem pular meses"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "mês único não produz delta de tendência"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "mês vazio entre dois meses com dados não gera delta artificial"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "buildBossReport — parâmetros e rótulos"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "satura a meta em 0..1 e sanea a tolerância"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "rotula o recorte com o nome do departamento quando disponível"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "agrupa batalhas sem departamento sob a chave dedicada"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "metas usam janela ampla quando o recorte é o histórico completo"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "percentual arredonda em 2 casas e neutraliza valores não finitos"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "buildBossReportCsv — casos-limite"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "mantém todos os cabeçalhos de seção mesmo sem linhas"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "exporta período aberto e batalha sem data com célula vazia"
-   },
-   {
-    "file": "src/test/bossReport.edgecases.test.ts",
-    "name": "nome de arquivo é saneado para janelas e rótulos hostis"
-   },
-   {
-    "file": "src/test/bossReport.simulation.test.ts",
-    "name": "buildBossReport — simulação massiva"
-   },
-   {
-    "file": "src/test/bossReport.simulation.test.ts",
-    "name": "mantém coerência entre seções em 600 cenários"
-   },
-   {
-    "file": "src/test/bossReport.simulation.test.ts",
-    "name": "gera CSV multi-seção seguro contra injeção de fórmula"
-   },
-   {
-    "file": "src/test/bossReport.simulation.test.ts",
-    "name": "sem janela, o resumo equivale ao motor de histórico"
-   },
-   {
-    "file": "src/test/bossReport.simulation.test.ts",
-    "name": "nomes de arquivo são saneados e estáveis"
-   },
-   {
-    "file": "src/test/bossReport.simulation.test.ts",
-    "name": "retorna relatório vazio sem batalhas concluídas"
+    "file": "src/test/bossReportTabela.test.ts",
+    "name": "nao deixa titulo virar formula e respeita a janela"
    },
    {
     "file": "src/test/bossWinRateGoalService.test.ts",
@@ -114898,34 +114758,6 @@
    {
     "file": "src/test/goalBetHistory.test.ts",
     "name": "agrega vários mercados"
-   },
-   {
-    "file": "src/test/goalBetHistoryCsv.test.ts",
-    "name": "buildGoalBetHistoryCsv"
-   },
-   {
-    "file": "src/test/goalBetHistoryCsv.test.ts",
-    "name": "gera cabeçalho, linhas e totais"
-   },
-   {
-    "file": "src/test/goalBetHistoryCsv.test.ts",
-    "name": "neutraliza injeção de fórmula e escapa separador"
-   },
-   {
-    "file": "src/test/goalBetHistoryCsv.test.ts",
-    "name": "data inválida vira campo vazio e anulado é rotulado"
-   },
-   {
-    "file": "src/test/goalBetHistoryCsv.test.ts",
-    "name": "histórico vazio ainda emite cabeçalho e totais zerados"
-   },
-   {
-    "file": "src/test/goalBetHistoryCsv.test.ts",
-    "name": "escapa aspas duplicando"
-   },
-   {
-    "file": "src/test/goalBetHistoryCsv.test.ts",
-    "name": "nome do arquivo é estável e tolera data inválida"
    },
    {
     "file": "src/test/goalBetOrdering.test.ts",
@@ -129416,6 +129248,46 @@
     "name": "erro é registrado e propagado"
    },
    {
+    "file": "src/test/wagerAgendaImportacao.test.ts",
+    "name": "wagerScheduleExport — so o sanitizador de celula (E183)"
+   },
+   {
+    "file": "src/test/wagerAgendaImportacao.test.ts",
+    "name": "a tela nao exporta mais agenda em arquivo"
+   },
+   {
+    "file": "src/test/wagerAgendaImportacao.test.ts",
+    "name": "sanitizeExportedCell so remove apostrofo defensivo"
+   },
+   {
+    "file": "src/test/wagerAgendaImportacao.test.ts",
+    "name": "importacao de agenda por arquivo"
+   },
+   {
+    "file": "src/test/wagerAgendaImportacao.test.ts",
+    "name": "reimporta sem erros e preserva os campos"
+   },
+   {
+    "file": "src/test/wagerAgendaImportacao.test.ts",
+    "name": "preserva enunciado com formula neutralizada"
+   },
+   {
+    "file": "src/test/wagerAgendaImportacao.test.ts",
+    "name": "preserva delimitador dentro do texto entre aspas"
+   },
+   {
+    "file": "src/test/wagerAgendaImportacao.test.ts",
+    "name": "mantem a contagem de varias perguntas"
+   },
+   {
+    "file": "src/test/wagerAgendaImportacao.test.ts",
+    "name": "detecta conflito com a agenda atual"
+   },
+   {
+    "file": "src/test/wagerAgendaImportacao.test.ts",
+    "name": "aceita pergunta com 6 alternativas"
+   },
+   {
     "file": "src/test/wagerAuthoring.test.ts",
     "name": "wagerAuthoring"
    },
@@ -129864,70 +129736,6 @@
     "name": "traduz severidades"
    },
    {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "wagerIntegrityExport"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "inclui metadados do relatório no cabeçalho"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "exporta anomalia sem apuração como Pendente"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "casa a apuração pela chave usuário+código+janela"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "não casa apuração de outra janela"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "neutraliza CSV injection no nome do jogador"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "escapa aspas duplicando-as"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "tolera métrica não finita"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "ignora apurações malformadas no índice"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "rotula códigos conhecidos e desconhecidos"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "gera nome de arquivo ordenável"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "usa CRLF entre linhas para compatibilidade com Excel"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "wagerIntegrityExport — histórico"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "exporta bloco de histórico com autor e transição"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "omite o bloco quando não há eventos"
-   },
-   {
-    "file": "src/test/wagerIntegrityExport.test.ts",
-    "name": "marca criação sem status anterior com travessão"
-   },
-   {
     "file": "src/test/wagerIntegrityReviewEventService.test.ts",
     "name": "wagerIntegrityReviewEventService — leitura"
    },
@@ -130282,90 +130090,6 @@
    {
     "file": "src/test/wagerReenvioFalhas154.test.tsx",
     "name": "mostra na tela o motivo de cada falha mesmo quando todas falham"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "buildWagerScheduleCsv"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "gera cabeçalho e uma linha por pergunta"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "ordena por data agendada"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "exporta o gabarito como letra posicional"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "neutraliza fórmulas (CSV injection)"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "escapa aspas duplas"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "lida com lista vazia"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "converte dificuldade para pt-BR"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "exporta explicação nula como vazio"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "marca inativa como nao"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "round-trip export → import"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "reimporta sem erros e preserva os campos"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "round-trip preserva enunciado com fórmula neutralizada"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "round-trip preserva delimitador dentro do texto"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "round-trip de várias perguntas mantém a contagem"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "round-trip detecta conflito com a agenda atual"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "round-trip com 6 alternativas"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "utilitários"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "sanitizeExportedCell só remove apóstrofo defensivo"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "nome do arquivo usa a data informada"
-   },
-   {
-    "file": "src/test/wagerScheduleExport.test.ts",
-    "name": "nome do arquivo tolera data inválida"
    },
    {
     "file": "src/test/warAutoHooks.simulation.test.ts",
@@ -176115,7 +175839,7 @@
   },
   "src/components/boss/BossConsolidatedReportCard.tsx": {
    "path": "src/components/boss/BossConsolidatedReportCard.tsx",
-   "lines": 178,
+   "lines": 249,
    "exports": [
     "interface BossConsolidatedReportCardProps",
     "function BossConsolidatedReportCard"
@@ -178778,7 +178502,7 @@
   },
   "src/components/prediction/GoalBetHistoryPanel.tsx": {
    "path": "src/components/prediction/GoalBetHistoryPanel.tsx",
-   "lines": 109,
+   "lines": 105,
    "exports": [
     "interface GoalBetHistoryPanelProps",
     "function GoalBetHistoryPanel"
@@ -181200,7 +180924,7 @@
   },
   "src/components/wager/WagerIntegrityCard.tsx": {
    "path": "src/components/wager/WagerIntegrityCard.tsx",
-   "lines": 463,
+   "lines": 459,
    "exports": [
     "interface WagerIntegrityCardProps",
     "function WagerIntegrityCard"
@@ -185904,14 +185628,6 @@
    ],
    "doc": "Camada pura de análise da Trilha tabuleiro. Responsabilidades: - Classificar a dificuldade de cada desafio a partir da taxa de acerto real. - Sinalizar desafios que precisam de recalibração (muito fáceis, muito difíceis, com amostra insuficiente ou com jogadores travados). - Derivar medalhas e desta …"
   },
-  "src/lib/boardStatsExport.ts": {
-   "path": "src/lib/boardStatsExport.ts",
-   "lines": 16,
-   "exports": [
-    "function boardChallengeFileName"
-   ],
-   "doc": "Nome de arquivo estável e seguro para o sistema de arquivos."
-  },
   "src/lib/boardTrail.ts": {
    "path": "src/lib/boardTrail.ts",
    "lines": 272,
@@ -186390,21 +186106,21 @@
     "* outro com 20 vitórias apenas por 100% de aproveitamento: aplica-se"
    ]
   },
-  "src/lib/bossDepartmentComparisonExport.ts": {
-   "path": "src/lib/bossDepartmentComparisonExport.ts",
-   "lines": 120,
+  "src/lib/bossDepartmentComparisonTabela.ts": {
+   "path": "src/lib/bossDepartmentComparisonTabela.ts",
+   "lines": 91,
    "exports": [
-    "const BOSS_COMPARISON_CSV_HEADERS",
-    "interface BossComparisonCsvOptions",
-    "function buildBossComparisonCsv",
-    "function bossComparisonFileName"
+    "const BOSS_COMPARISON_TABLE_HEADERS",
+    "interface BossComparisonTableOptions",
+    "function buildBossComparisonTable"
    ],
    "enums": [
     {
-     "name": "BOSS_COMPARISON_CSV_HEADERS",
+     "name": "BOSS_COMPARISON_TABLE_HEADERS",
      "values": "\"rank\", \"departamento_id\", \"departamento\", \"batalhas\", \"vitorias\", \"derrotas\", \"taxa_vitoria_pct\", \"taxa_ajustada_pct\", \"hp_destruido\", \"moedas\", \"xp\", \"abate_medio_min\","
     }
-   ]
+   ],
+   "doc": "Tabela do comparativo entre departamentos (Chefão) — a mesma que a tela mostra, entregue como linhas e colunas em vez de arquivo (E183: nenhuma tela exporta relatório). Premissas explícitas: - reaproveita `compareDepartments` como fonte única da verdade, garantindo que a tabela reflita exatamente o …"
   },
   "src/lib/bossExecutiveSummary.ts": {
    "path": "src/lib/bossExecutiveSummary.ts",
@@ -186495,18 +186211,17 @@
     }
    ]
   },
-  "src/lib/bossHistoryExport.ts": {
-   "path": "src/lib/bossHistoryExport.ts",
-   "lines": 104,
+  "src/lib/bossHistoryTabela.ts": {
+   "path": "src/lib/bossHistoryTabela.ts",
+   "lines": 76,
    "exports": [
-    "const BOSS_HISTORY_CSV_HEADERS",
+    "const BOSS_HISTORY_TABLE_HEADERS",
     "interface BossHistoryCsvOptions",
-    "function buildBossHistoryCsv",
-    "function bossHistoryFileName"
+    "function buildBossHistoryTable"
    ],
    "enums": [
     {
-     "name": "BOSS_HISTORY_CSV_HEADERS",
+     "name": "BOSS_HISTORY_TABLE_HEADERS",
      "values": "\"id\", \"titulo\", \"status\", \"resultado\", \"hp_total\", \"hp_destruido\", \"hp_destruido_pct\", \"duracao_abate_min\", \"moedas\", \"xp\", \"apurado\", \"concluido_em\","
     }
    ]
@@ -186553,7 +186268,7 @@
   },
   "src/lib/bossReport.ts": {
    "path": "src/lib/bossReport.ts",
-   "lines": 340,
+   "lines": 190,
    "exports": [
     "type DepartmentNames",
     "interface BossReportFilters",
@@ -186563,16 +186278,7 @@
     "const SEVERITY_LABEL",
     "function resolveDepartmentName",
     "function pct",
-    "function buildBossReport",
-    "const BOSS_REPORT_SECTIONS",
-    "function buildBossReportCsv",
-    "function bossReportFileName"
-   ],
-   "enums": [
-    {
-     "name": "BOSS_REPORT_SECTIONS",
-     "values": "\"PARAMETROS\", \"RESUMO\", \"TENDENCIA_MENSAL\", \"COMPARATIVO_DEPARTAMENTOS\", \"METAS_WIN_RATE\", \"BATALHAS\","
-    }
+    "function buildBossReport"
    ],
    "params": [
     {
@@ -186584,6 +186290,16 @@
     "`evaluateWinRateGoals` como fonte única da verdade — aqui não há regra",
     "estatística nova, apenas composição;"
    ]
+  },
+  "src/lib/bossReportTabela.ts": {
+   "path": "src/lib/bossReportTabela.ts",
+   "lines": 122,
+   "exports": [
+    "const BOSS_REPORT_TABLE_HEADERS",
+    "interface BossReportTables",
+    "function buildBossReportTables"
+   ],
+   "doc": "Tabelas do relatório consolidado do Chefão — a tela mostra as seções em vez de baixar arquivo (E183: nenhuma tela exporta relatório). Premissas explícitas: - reaproveita `buildBossReport` como fonte única da verdade, então as linhas respeitam exatamente o mesmo departamento, janela e meta que os qua …"
   },
   "src/lib/bossWinRateGoals.ts": {
    "path": "src/lib/bossWinRateGoals.ts",
@@ -187811,22 +187527,6 @@
      "name": "computeGoalBetHistory",
      "params": "markets: readonly PredictionMarketRow[] | null | undefined, stakes: readonly PredictionStakeRow[] | null | undefined,",
      "body": "if (!markets?.length || !stakes?.length) return EMPTY; const items: GoalBetHistoryItem[] = []; for (const market of markets) { if (market.status !== \"settled\" && market.status !== \"voided\") continue; const position = computeGoalBetPosition(market, stakes); if (position.entries.length === 0) continue; const voided = position.voided; const hit = !voided && position.entries.some((e) => e.isWinner && e.staked > 0); items.push({ marketId: market.id, title: market.title, resolvedAt: market.settled_at …"
-    }
-   ]
-  },
-  "src/lib/goalBetHistoryCsv.ts": {
-   "path": "src/lib/goalBetHistoryCsv.ts",
-   "lines": 79,
-   "exports": [
-    "const GOAL_BET_CSV_HEADER",
-    "function escapeCsvField",
-    "function buildGoalBetHistoryCsv",
-    "function goalBetHistoryCsvFilename"
-   ],
-   "enums": [
-    {
-     "name": "GOAL_BET_CSV_HEADER",
-     "values": "\"data\", \"mercado\", \"apostado\", \"retornado\", \"lucro\", \"resultado\","
     }
    ]
   },
@@ -191064,24 +190764,6 @@
     "* - O cálculo é 100% determinístico e puro (mesma entrada => mesma saída)."
    ]
   },
-  "src/lib/wagerIntegrityExport.ts": {
-   "path": "src/lib/wagerIntegrityExport.ts",
-   "lines": 196,
-   "exports": [
-    "function anomalyCodeLabel",
-    "function reviewStatusLabel",
-    "interface WagerIntegrityExportInput",
-    "function buildReviewIndex",
-    "function buildWagerIntegrityCsv",
-    "function wagerIntegrityFileName"
-   ],
-   "params": [
-    {
-     "name": "DELIMITER",
-     "value": "\";\""
-    }
-   ]
-  },
   "src/lib/wagerLeaderboard.ts": {
    "path": "src/lib/wagerLeaderboard.ts",
    "lines": 115,
@@ -191116,22 +190798,11 @@
   },
   "src/lib/wagerScheduleExport.ts": {
    "path": "src/lib/wagerScheduleExport.ts",
-   "lines": 107,
+   "lines": 16,
    "exports": [
-    "function sanitizeExportedCell",
-    "function buildWagerScheduleCsv",
-    "function wagerScheduleFileName"
+    "function sanitizeExportedCell"
    ],
-   "params": [
-    {
-     "name": "DELIMITER",
-     "value": "\";\""
-    }
-   ],
-   "rule_comments": [
-    "* Premissa central: o arquivo gerado aqui DEVE ser reimportável por"
-   ],
-   "doc": "Exportação CSV da agenda de Perguntas do dia (round-trip). Premissa central: o arquivo gerado aqui DEVE ser reimportável por `parseWagerImportCsv` sem edição manual. Por isso o cabeçalho é exatamente o do modelo oficial (delimitador `;`), e as colunas de telemetria (apostas, acertos, saldo) vêm depo …"
+   "doc": "Regras de célula da importação de Perguntas do dia. A agenda deixou de ser exportada como arquivo (E183: nenhuma tela exporta relatório); o que sobra aqui é o que a importação precisa — desfazer o apóstrofo defensivo que arquivos de fora trazem antes de `=`, `+`, `-`, `@`, TAB ou CR, para que o text …"
   },
   "src/lib/warAutoHooks.ts": {
    "path": "src/lib/warAutoHooks.ts",
@@ -193617,7 +193288,7 @@
   },
   "src/pages/WagerQuestionAdminPage.tsx": {
    "path": "src/pages/WagerQuestionAdminPage.tsx",
-   "lines": 702,
+   "lines": 698,
    "exports": [
     "function WagerQuestionAdminPage"
    ],
@@ -205099,19 +204770,15 @@
     "gera janela relativa consistente"
    ]
   },
-  "src/test/bossDepartmentComparisonExport.simulation.test.ts": {
-   "path": "src/test/bossDepartmentComparisonExport.simulation.test.ts",
-   "lines": 130,
+  "src/test/bossDepartmentComparisonTabela.simulation.test.ts": {
+   "path": "src/test/bossDepartmentComparisonTabela.simulation.test.ts",
+   "lines": 88,
    "is_test": true,
-   "rule_comments": [
-    "* Parser mínimo RFC 4180 para validar o que geramos. */"
-   ],
    "tests": [
-    "buildBossComparisonCsv — simulação massiva",
+    "buildBossComparisonTable — simulação massiva",
     "mantém integridade em 600 cenários",
-    "escapa aspas, vírgulas e fórmulas nos rótulos",
-    "gera nomes de arquivo seguros e estáveis",
-    "retorna apenas cabeçalho quando não há batalhas concluídas"
+    "mantém aspas e vírgulas nos rótulos e barra fórmula",
+    "sem batalhas concluídas a tabela fica vazia"
    ]
   },
   "src/test/bossHistory.simulation.test.ts": {
@@ -205133,16 +204800,15 @@
     "mantém invariantes em históricos aleatórios"
    ]
   },
-  "src/test/bossHistoryExport.simulation.test.ts": {
-   "path": "src/test/bossHistoryExport.simulation.test.ts",
-   "lines": 97,
+  "src/test/bossHistoryTabela.simulation.test.ts": {
+   "path": "src/test/bossHistoryTabela.simulation.test.ts",
+   "lines": 81,
    "is_test": true,
    "tests": [
-    "buildBossHistoryCsv — simulação massiva",
+    "buildBossHistoryTable — simulação massiva",
     "mantém invariantes em 600 cenários",
     "ignora rascunhos e batalhas em andamento",
-    "escapa aspas duplicando-as",
-    "gera nome de arquivo seguro"
+    "mantém o título como está na tela e barra fórmula no texto"
    ]
   },
   "src/test/bossHistoryTrend.simulation.test.ts": {
@@ -205180,59 +204846,15 @@
     "formatShare limita entre 0% e 100%"
    ]
   },
-  "src/test/bossReport.edgecases.test.ts": {
-   "path": "src/test/bossReport.edgecases.test.ts",
-   "lines": 270,
-   "is_test": true,
-   "params": [
-    {
-     "name": "DAY",
-     "value": "86"
-    }
-   ],
-   "rule_comments": [
-    "* Casos-limite do relatório consolidado do Chefão."
-   ],
-   "doc": "Casos-limite do relatório consolidado do Chefão. Foco em branches que a simulação aleatória raramente cobre: fronteiras exatas da janela, datas inválidas, meses vazios, virada de ano, saneamento de parâmetros e contagem de batalhas sem data.",
-   "tests": [
-    "buildBossReport — fronteiras da janela",
-    "inclui os extremos exatos e exclui 1 ms fora",
-    "janela 0 traz todo o histórico, inclusive o futuro registrado",
-    "normaliza dias inválidos (NaN, negativo, fracionário)",
-    "usa o relógio real quando ",
-    "buildBossReport — batalhas sem data confiável",
-    "com janela ativa: conta em excludedUndated e não entra em nenhuma seção",
-    "sem janela: entram no resumo mas não na tendência nem no comparativo",
-    "rascunhos e batalhas em andamento nunca contam como sem data",
-    "respeita o filtro de departamento antes de contar sem data",
-    "buildBossReport — meses vazios na tendência",
-    "preenche lacunas entre o primeiro e o último mês com zeros",
-    "atravessa a virada de ano sem pular meses",
-    "mês único não produz delta de tendência",
-    "mês vazio entre dois meses com dados não gera delta artificial",
-    "buildBossReport — parâmetros e rótulos",
-    "satura a meta em 0..1 e sanea a tolerância",
-    "rotula o recorte com o nome do departamento quando disponível",
-    "agrupa batalhas sem departamento sob a chave dedicada",
-    "metas usam janela ampla quando o recorte é o histórico completo",
-    "percentual arredonda em 2 casas e neutraliza valores não finitos",
-    "buildBossReportCsv — casos-limite",
-    "mantém todos os cabeçalhos de seção mesmo sem linhas",
-    "exporta período aberto e batalha sem data com célula vazia",
-    "nome de arquivo é saneado para janelas e rótulos hostis"
-   ]
-  },
-  "src/test/bossReport.simulation.test.ts": {
-   "path": "src/test/bossReport.simulation.test.ts",
-   "lines": 122,
+  "src/test/bossReportTabela.test.ts": {
+   "path": "src/test/bossReportTabela.test.ts",
+   "lines": 71,
    "is_test": true,
    "tests": [
-    "buildBossReport — simulação massiva",
-    "mantém coerência entre seções em 600 cenários",
-    "gera CSV multi-seção seguro contra injeção de fórmula",
-    "sem janela, o resumo equivale ao motor de histórico",
-    "nomes de arquivo são saneados e estáveis",
-    "retorna relatório vazio sem batalhas concluídas"
+    "tabelas do relatorio consolidado",
+    "tem uma coluna por cabecalho em todas as linhas",
+    "resolve o nome do departamento e formata percentual em 2 casas",
+    "nao deixa titulo virar formula e respeita a janela"
    ]
   },
   "src/test/bossWinRateGoalService.test.ts": {
@@ -208584,20 +208206,6 @@
     "ordena do mais recente para o mais antigo de forma estável",
     "usa locks_at quando não há data de apuração",
     "agrega vários mercados"
-   ]
-  },
-  "src/test/goalBetHistoryCsv.test.ts": {
-   "path": "src/test/goalBetHistoryCsv.test.ts",
-   "lines": 87,
-   "is_test": true,
-   "tests": [
-    "buildGoalBetHistoryCsv",
-    "gera cabeçalho, linhas e totais",
-    "neutraliza injeção de fórmula e escapa separador",
-    "data inválida vira campo vazio e anulado é rotulado",
-    "histórico vazio ainda emite cabeçalho e totais zerados",
-    "escapa aspas duplicando",
-    "nome do arquivo é estável e tolera data inválida"
    ]
   },
   "src/test/goalBetOrdering.test.ts": {
@@ -214214,7 +213822,7 @@
   },
   "src/test/semExportacaoDeRelatorio.test.ts": {
    "path": "src/test/semExportacaoDeRelatorio.test.ts",
-   "lines": 70,
+   "lines": 72,
    "is_test": true,
    "rule_comments": [
     "E183: nenhuma tela do sistema exporta relatório. A regra do dono é que a"
@@ -216236,6 +215844,23 @@
     "erro é registrado e propagado"
    ]
   },
+  "src/test/wagerAgendaImportacao.test.ts": {
+   "path": "src/test/wagerAgendaImportacao.test.ts",
+   "lines": 130,
+   "is_test": true,
+   "tests": [
+    "wagerScheduleExport — so o sanitizador de celula (E183)",
+    "a tela nao exporta mais agenda em arquivo",
+    "sanitizeExportedCell so remove apostrofo defensivo",
+    "importacao de agenda por arquivo",
+    "reimporta sem erros e preserva os campos",
+    "preserva enunciado com formula neutralizada",
+    "preserva delimitador dentro do texto entre aspas",
+    "mantem a contagem de varias perguntas",
+    "detecta conflito com a agenda atual",
+    "aceita pergunta com 6 alternativas"
+   ]
+  },
   "src/test/wagerAuthoring.test.ts": {
    "path": "src/test/wagerAuthoring.test.ts",
    "lines": 121,
@@ -216383,29 +216008,6 @@
     "traduz severidades"
    ]
   },
-  "src/test/wagerIntegrityExport.test.ts": {
-   "path": "src/test/wagerIntegrityExport.test.ts",
-   "lines": 192,
-   "is_test": true,
-   "tests": [
-    "wagerIntegrityExport",
-    "inclui metadados do relatório no cabeçalho",
-    "exporta anomalia sem apuração como Pendente",
-    "casa a apuração pela chave usuário+código+janela",
-    "não casa apuração de outra janela",
-    "neutraliza CSV injection no nome do jogador",
-    "escapa aspas duplicando-as",
-    "tolera métrica não finita",
-    "ignora apurações malformadas no índice",
-    "rotula códigos conhecidos e desconhecidos",
-    "gera nome de arquivo ordenável",
-    "usa CRLF entre linhas para compatibilidade com Excel",
-    "wagerIntegrityExport — histórico",
-    "exporta bloco de histórico com autor e transição",
-    "omite o bloco quando não há eventos",
-    "marca criação sem status anterior com travessão"
-   ]
-  },
   "src/test/wagerIntegrityReviewEventService.test.ts": {
    "path": "src/test/wagerIntegrityReviewEventService.test.ts",
    "lines": 174,
@@ -216528,34 +216130,6 @@
     "importação em lote de perguntas (etapa 154)",
     "falha parcial remove as salvas, mostra motivo e reenvia só as falhas",
     "mostra na tela o motivo de cada falha mesmo quando todas falham"
-   ]
-  },
-  "src/test/wagerScheduleExport.test.ts": {
-   "path": "src/test/wagerScheduleExport.test.ts",
-   "lines": 155,
-   "is_test": true,
-   "tests": [
-    "buildWagerScheduleCsv",
-    "gera cabeçalho e uma linha por pergunta",
-    "ordena por data agendada",
-    "exporta o gabarito como letra posicional",
-    "neutraliza fórmulas (CSV injection)",
-    "escapa aspas duplas",
-    "lida com lista vazia",
-    "converte dificuldade para pt-BR",
-    "exporta explicação nula como vazio",
-    "marca inativa como nao",
-    "round-trip export → import",
-    "reimporta sem erros e preserva os campos",
-    "round-trip preserva enunciado com fórmula neutralizada",
-    "round-trip preserva delimitador dentro do texto",
-    "round-trip de várias perguntas mantém a contagem",
-    "round-trip detecta conflito com a agenda atual",
-    "round-trip com 6 alternativas",
-    "utilitários",
-    "sanitizeExportedCell só remove apóstrofo defensivo",
-    "nome do arquivo usa a data informada",
-    "nome do arquivo tolera data inválida"
    ]
   },
   "src/test/warAutoHooks.simulation.test.ts": {
@@ -225564,10 +225138,42 @@
   }
  },
  "git": {
-  "sha": "30e85085af72a815332c6c57b3befd510f5b5030",
+  "sha": "0cdc9ff14aa9387e4ef97de470046da9d53bf6d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "0cdc9ff",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(e183): retira geradores de arquivo de relatorio restantes (#1301)",
+    "files": [
+     "src/components/boss/BossConsolidatedReportCard.tsx",
+     "src/components/prediction/GoalBetHistoryPanel.tsx",
+     "src/components/wager/WagerIntegrityCard.tsx",
+     "src/lib/boardStatsExport.ts",
+     "src/lib/bossDepartmentComparisonExport.ts",
+     "src/lib/bossDepartmentComparisonTabela.ts",
+     "src/lib/bossHistoryExport.ts",
+     "src/lib/bossHistoryTabela.ts",
+     "src/lib/bossReport.ts",
+     "src/lib/bossReportTabela.ts",
+     "src/lib/goalBetHistoryCsv.ts",
+     "src/lib/wagerIntegrityExport.ts",
+     "src/lib/wagerScheduleExport.ts",
+     "src/pages/WagerQuestionAdminPage.tsx",
+     "src/test/bossDepartmentComparisonTabela.simulation.test.ts",
+     "src/test/bossHistoryTabela.simulation.test.ts",
+     "src/test/bossReport.edgecases.test.ts",
+     "src/test/bossReport.simulation.test.ts",
+     "src/test/bossReportTabela.test.ts",
+     "src/test/goalBetHistoryCsv.test.ts",
+     "src/test/semExportacaoDeRelatorio.test.ts",
+     "src/test/wagerAgendaImportacao.test.ts",
+     "src/test/wagerIntegrityExport.test.ts",
+     "src/test/wagerScheduleExport.test.ts"
+    ]
+   },
    {
     "sha": "30e8508",
     "date": "2026-12-31",
@@ -225974,21 +225580,12 @@
      "scripts/db-tests/esquema-porta-360.sql",
      "scripts/db-tests/porta-indicadores-360.sql"
     ]
-   },
-   {
-    "sha": "11ec562",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(garimpo): inventario das 6 fontes de trabalho descartado (#1264)",
-    "files": [
-     "docs/garimpo/INVENTARIO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/garimpo/INVENTARIO.md",
-    8
+    7
    ],
    [
     "scripts/db-tests/sugestao.yml",
@@ -226005,6 +225602,14 @@
    [
     "scripts/db-tests/esquema-e456-pesos.sql",
     3
+   ],
+   [
+    "src/pages/WagerQuestionAdminPage.tsx",
+    2
+   ],
+   [
+    "src/test/semExportacaoDeRelatorio.test.ts",
+    2
    ],
    [
     "graphify-out/GRAPH_REPORT.md",
@@ -226043,27 +225648,19 @@
     2
    ],
    [
-    "scripts/db-tests/esquema-pesquisa-anonima.sql",
+    "src/components/boss/BossConsolidatedReportCard.tsx",
     1
    ],
    [
-    "scripts/db-tests/pesquisa-rapida-anonima.sql",
+    "src/components/prediction/GoalBetHistoryPanel.tsx",
     1
    ],
    [
-    "src/services/pulseSurveysService.ts",
+    "src/components/wager/WagerIntegrityCard.tsx",
     1
    ],
    [
-    "src/test/pulseSurveysService.test.ts",
-    1
-   ],
-   [
-    "src/test/pulseSus187.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
+    "src/lib/boardStatsExport.ts",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30e85085af` · branch `main` · 2026-12-31 17:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0cdc9ff14a` · branch `main` · 2026-12-31 18:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1515,12 +1515,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | BossDamageSource | task_score \| trail_completion \| attendance \| quiz \| manual | `src/lib/bossBattle.ts` |
 | BossPhase | healthy \| wounded \| enraged \| critical \| defeated | `src/lib/bossBattle.ts` |
 | PlanLevel | error \| warning | `src/lib/bossBattlePlanner.ts` |
-| BOSS_COMPARISON_CSV_HEADERS | "rank", "departamento_id", "departamento", "batalhas", "vitorias", "derrotas", "taxa_vitoria_pct", "taxa_ajustada_pct", "hp_destruido", "moedas", "xp", "abate_medio_min", | `src/lib/bossDepartmentComparisonExport.ts` |
+| BOSS_COMPARISON_TABLE_HEADERS | "rank", "departamento_id", "departamento", "batalhas", "vitorias", "derrotas", "taxa_vitoria_pct", "taxa_ajustada_pct", "hp_destruido", "moedas", "xp", "abate_medio_min", | `src/lib/bossDepartmentComparisonTabela.ts` |
 | ExecutiveAlertLevel | critical \| warning \| info | `src/lib/bossExecutiveSummary.ts` |
 | ExecutiveAlertKind | win_rate_drop \| below_target \| awaiting_settlement \| no_activity | `src/lib/bossExecutiveSummary.ts` |
 | BossHistoryStatus | draft \| running \| defeated \| expired \| settled | `src/lib/bossHistory.ts` |
-| BOSS_HISTORY_CSV_HEADERS | "id", "titulo", "status", "resultado", "hp_total", "hp_destruido", "hp_destruido_pct", "duracao_abate_min", "moedas", "xp", "apurado", "concluido_em", | `src/lib/bossHistoryExport.ts` |
-| BOSS_REPORT_SECTIONS | "PARAMETROS", "RESUMO", "TENDENCIA_MENSAL", "COMPARATIVO_DEPARTAMENTOS", "METAS_WIN_RATE", "BATALHAS", | `src/lib/bossReport.ts` |
+| BOSS_HISTORY_TABLE_HEADERS | "id", "titulo", "status", "resultado", "hp_total", "hp_destruido", "hp_destruido_pct", "duracao_abate_min", "moedas", "xp", "apurado", "concluido_em", | `src/lib/bossHistoryTabela.ts` |
 | GoalStatus | no_data \| on_track \| at_risk \| below_target | `src/lib/bossWinRateGoals.ts` |
 | DropSeverity | none \| watch \| warning \| critical | `src/lib/bossWinRateGoals.ts` |
 | ReconciliationIssue | ambiguous \| not_found \| duplicate \| invalid_data | `src/lib/campaignImport.ts` |
@@ -1547,7 +1546,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | CountdownUrgency | none \| calm \| soon \| urgent \| closed | `src/lib/goalBetCountdown.ts` |
 | ExposureLevel | none \| safe \| attention \| high | `src/lib/goalBetExposure.ts` |
 | GoalBetFilter | all \| open \| mine \| closed | `src/lib/goalBetFilter.ts` |
-| GOAL_BET_CSV_HEADER | "data", "mercado", "apostado", "retornado", "lucro", "resultado", | `src/lib/goalBetHistoryCsv.ts` |
 | GoalBetOutcomeKind | winner \| no_winner_option \| refund \| tie \| unmatched_winner \| ambiguous_label | `src/lib/goalBetSettlement.ts` |
 | StakePreviewBlock | no_market \| no_option \| market_closed \| invalid_amount \| below_min \| above_user_cap | `src/lib/goalBetStakePreview.ts` |
 | GoalBetBuildError | no_candidates \| too_few_options \| too_many_candidates | `src/lib/goalBetting.ts` |
@@ -3511,8 +3509,6 @@ _nenhum item encontrado_
 | `WAGER_MIN_STAKE` | `10` | `src/lib/wagerAuthoring.ts` |
 | `WAGER_MAX_STAKE` | `1000` | `src/lib/wagerAuthoring.ts` |
 | `WAGER_IMPORT_MAX_ROWS` | `200` | `src/lib/wagerBulkImport.ts` |
-| `DELIMITER` | `";"` | `src/lib/wagerIntegrityExport.ts` |
-| `DELIMITER` | `";"` | `src/lib/wagerScheduleExport.ts` |
 | `MAX_CONTRIBUTION_AMOUNT` | `1` | `src/lib/warAutoHooks.ts` |
 | `MAX_ITEMS` | `100` | `src/lib/warFeed.ts` |
 | `THREAT_RATIO` | `0.05` | `src/lib/warLeadership.ts` |
@@ -3543,7 +3539,9 @@ _nenhum item encontrado_
 | `PREFER_NOT_ANSWER` | `"__prefer_not_answer__"` | `src/services/demographicsService.ts` |
 | `JANELA_DESFAZER_DUELO_MS` | `15000` | `src/services/duelsService.ts` |
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
-| … +88 linhas — lista completa em `context.json` | | |
+| `MINUTOS_PADRAO_POR_MODULO` | `15` | `src/services/engagementReportsService.ts` |
+| `MINIMO_PARA_FUNIL` | `5` | `src/services/flowService.ts` |
+| … +86 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4263,7 +4261,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 
-## K. Testes como especificação (6965 testes em 783 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6902 testes em 780 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4318,7 +4316,6 @@ _nenhum item encontrado_
 | `src/test/autoChallengesService.test.ts` | 27 | autoChallengesService.generateWeeklyChallenges · gera uma escolha de cada dificuldade disponível · sem desafios difíceis gera só easy + medium · lista vazia não quebra … |
 | `src/test/leaguesService.test.ts` | 27 | leaguesService · getAllLeagues ordena por tier · getAllLeagues devolve [] com data null · getMyLeague sem usuário logado devolve null … |
 | `src/test/predictiveFeedbackService.test.ts` | 26 | computeEngagementScore · sinal máximo vale 100 · sinal zerado vale 0 · pondera cada sinal conforme os pesos documentados … |
-| `src/test/bossReport.edgecases.test.ts` | 25 | buildBossReport — fronteiras da janela · inclui os extremos exatos e exclui 1 ms fora · janela 0 traz todo o histórico, inclusive o futuro registrado · normaliza dias inválidos (NaN, negativo, fracionário) … |
 | `src/test/bossWinRateGoalService.test.ts` | 25 | bossWinRateGoalService — leitura · converte a meta de porcentagem para fração · aceita meta em texto vindo do banco · prende valores fora da faixa … |
 | `src/test/climateSurveysFlow.test.tsx` | 25 | ClimateSurveyAnswerForm · envia a nota escolhida para cada pergunta respondida · bloqueia o envio quando nenhuma pergunta foi respondida · quando a pesquisa não permite pular, cobra todas as perguntas obrigatórias … |
 | `src/test/oneOnOnePreparationService.test.ts` | 25 | oneOnOnePreparationService.generatePreparation · sempre oferece a conversa periódica de carreira · humor baixo entra na agenda com prioridade alta e gera alerta · humor bom não abre pauta de bem-estar e vira ponto positivo … |
@@ -4338,7 +4335,6 @@ _nenhum item encontrado_
 | `src/test/pushOutbox.simulation.test.ts` | 21 | fila de push — máquina de estados · entrega no primeiro sucesso · erro permanente não consome retries extras · erro transitório volta para a fila até esgotar tentativas … |
 | `src/test/sentryMascara.test.ts` | 21 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
 | `src/test/tournamentService.test.ts` | 21 | tournamentService — listagem · devolve os torneios · sem dado devolve [] · erro propaga com registro … |
-| `src/test/wagerScheduleExport.test.ts` | 21 | buildWagerScheduleCsv · gera cabeçalho e uma linha por pergunta · ordena por data agendada · exporta o gabarito como letra posicional … |
 | `src/test/bingoRpc.simulation.test.ts` | 20 | get_or_create_bingo_card — idempotência · retorna sempre a MESMA cartela em chamadas repetidas · id explícito e id implícito convergem para a mesma cartela · isola cartelas por usuário e por tabuleiro … |
 | `src/test/cardPackTriggers.simulation.test.ts` | 20 | gatilho de tarefa no prazo · cobre todas as transições de status (25 cenários) · insert já concluído paga uma única vez · rejeita entrega com atraso ou retrabalho (200 cenários) … |
 | `src/test/climateSurveyService.test.ts` | 20 | climateSurveyService · submitResponse · envia as respostas pela RPC com score e texto normalizados · traduz a violação de unicidade (23505) em mensagem clara … |
@@ -4385,7 +4381,6 @@ _nenhum item encontrado_
 | `src/test/nineBoxService.test.ts` | 16 | nineBoxService · os 9 quadrantes têm rótulo, cor e descrição · getEvaluations devolve [] quando o banco traz null · getEvaluations ordena por data e não filtra período quando não informado … |
 | `src/test/quizService.test.ts` | 16 | quizService — salvar pontuação · pede o placar ao servidor em vez de gravar escolha do cliente · sem usuário logado falha em vez de fingir sucesso · erro do banco propaga … |
 | `src/test/salesCampaignsService.test.ts` | 16 | salesCampaignsService · progresso abaixo da meta não conclui nem premia · notifica o marco devolvido pelo servidor · atingir a meta notifica o prêmio creditado pelo servidor … |
-| `src/test/wagerIntegrityExport.test.ts` | 16 | wagerIntegrityExport · inclui metadados do relatório no cabeçalho · exporta anomalia sem apuração como Pendente · casa a apuração pela chave usuário+código+janela … |
 | `src/test/activityCommentsService.test.ts` | 15 | activityCommentsService — listagem · ordena do mais antigo e anexa o autor · busca os perfis sem repetir ids · sem perfil encontrado apenas deixa o autor vazio … |
 | `src/test/auctionAdmin.simulation.test.ts` | 15 | auctionAdmin — validação de rascunho · aceita um rascunho bem formado · rejeita título curto ou longo demais · rejeita valores econômicos inválidos … |
 | `src/test/bossAutoHooks.simulation.test.ts` | 15 | bossAutoHooks — elegibilidade e seleção de alvo · rejeita batalhas fora da janela, sem HP ou não iniciadas · prioriza batalha do departamento sobre a global · ignora batalha de outro departamento … |
@@ -4477,6 +4472,7 @@ _nenhum item encontrado_
 | `src/test/pushNotificationGlobalToggle.test.tsx` | 10 | PushNotificationGlobalToggle · comeca ligado quando a conta nao tem linha (COALESCE default true) · reflete push_enabled=false salvo no banco · primeira gravacao cria a linha sem os padroes por tipo do banco … |
 | `src/test/tradingCardsService.test.ts` | 10 | tradingCardsService · abre o pacote pelo id informado · não inventa sucesso quando a abertura volta sem corpo · propõe a troca com a mensagem opcional … |
 | `src/test/trailModuloNaUrl.test.tsx` | 10 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
+| `src/test/wagerAgendaImportacao.test.ts` | 10 | wagerScheduleExport — so o sanitizador de celula (E183) · a tela nao exporta mais agenda em arquivo · sanitizeExportedCell so remove apostrofo defensivo · importacao de agenda por arquivo … |
 | `src/test/weeklyChallengesService.test.ts` | 10 | weeklyChallengesService.startChallenge · cria o duelo da semana no servidor e devolve o desafio · devolve created=false quando o duelo da semana já existia · erro do servidor propaga … |
 | `src/test/unit-legado/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
 | `supabase/functions/_shared/contracts/registry.contract.spec.ts` | 10 | registro de contratos cobre TODAS as edge functions · cada pasta de supabase/functions tem contrato e fixtures (nenhum endpoint sem validação) · cada contrato é coerente (nome = chave, métodos, auth, schema) · funções com corpo obrigatório têm casos de campo ausente, tipo errado e valor vazio … |
@@ -4544,7 +4540,6 @@ _nenhum item encontrado_
 | `src/test/conquistasTexto140.test.ts` | 7 | E140 — Conquistas e medalhas em linguagem simples · a página abre como Conquistas · o resumo fala em progresso e conquistas, sem posto militar · as raridades usam nomes comuns … |
 | `src/test/feedAcoes93.test.ts` | 7 | Ações do feed alcançáveis no toque e no teclado (etapa 93) · o item do feed usa as reações persistidas, não botões decorativos · comentar abre os comentários da atividade, com a contagem real · não sobrou botão de curtir com estado local que não gravava nada … |
 | `src/test/goalBetCountdown.test.ts` | 7 | computeGoalBetCountdown · ignora mercados que não estão abertos · marca como fechado quando o prazo já passou · classifica urgência por faixas … |
-| `src/test/goalBetHistoryCsv.test.ts` | 7 | buildGoalBetHistoryCsv · gera cabeçalho, linhas e totais · neutraliza injeção de fórmula e escapa separador · data inválida vira campo vazio e anulado é rotulado … |
 | `src/test/goalBetOrdering.test.ts` | 7 | sortMarketsByUrgency · coloca abertos antes de travados, apurados, anulados e rascunhos · dentro dos abertos, quem fecha antes vem primeiro · encerrados saem do mais recente para o mais antigo … |
 | `src/test/goalBetting.test.ts` | 7 | goalBetting · ordena por percentual e ignora quem recusou a meta · gera rótulos únicos para homônimos (B1) · respeita o teto de opções do servidor (B2) … |
 | `src/test/guardaDeSaidaFormularios40.test.tsx` | 7 | diálogo de %s com alteração não salva · Cancelar sem digitar fecha direto · Cancelar com texto digitado pergunta antes · Voltar do navegador com %s preenchida … |
@@ -4567,7 +4562,10 @@ _nenhum item encontrado_
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
-| … +483 linhas — lista completa em `context.json` | | |
+| `src/test/restauracaoRolagem.test.tsx` | 7 | restauracao de rolagem · abre no topo quando a navegacao e nova (PUSH) · salva a posicao de cada entrada do historico · ao Voltar (POP) restaura a posicao salva daquela entrada … |
+| `src/test/rotulosFormularios131.test.tsx` | 7 | Rótulo visível nos formulários (etapa 131) · os quatro arquivos do aceite têm Label ou aria-label(ledby) · o formulário de meta não deixa nenhum campo sem nome · o anúncio novo pede título, categoria e conteúdo por rótulo … |
+| `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
+| … +480 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4934,4 +4932,4 @@ _nenhum item encontrado_
 | * Limite inferior: 1 minuto (o CHECK do banco exige > 0 segundos). */ | `src/lib/slaTargets.ts` |
 | * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
 | nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
-| … +360 linhas — lista completa em `context.json` | |
+| … +359 linhas — lista completa em `context.json` | |

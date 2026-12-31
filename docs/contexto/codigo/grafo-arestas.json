@@ -1834,6 +1834,7 @@
    "src/hooks/useDepartments.ts",
    "src/lib/bossHistory.ts",
    "src/lib/bossReport.ts",
+   "src/lib/bossReportTabela.ts",
    "src/lib/utils.ts"
   ],
   "src/components/boss/BossContributorsCard.tsx": [
@@ -3014,7 +3015,6 @@
   "src/components/prediction/GoalBetHistoryPanel.tsx": [
    "src/components/ui/button.tsx",
    "src/lib/goalBetHistory.ts",
-   "src/lib/goalBetHistoryCsv.ts",
    "src/lib/utils.ts",
    "src/services/predictionMarketService.ts"
   ],
@@ -4137,7 +4137,6 @@
    "src/lib/errorMessages.ts",
    "src/lib/utils.ts",
    "src/lib/wagerIntegrity.ts",
-   "src/lib/wagerIntegrityExport.ts",
    "src/lib/wagerLeaderboard.ts",
    "src/services/wagerIntegrityReviewEventService.ts",
    "src/services/wagerIntegrityReviewService.ts"
@@ -4926,7 +4925,7 @@
   "src/lib/bossDepartmentComparison.ts": [
    "src/lib/bossHistory.ts"
   ],
-  "src/lib/bossDepartmentComparisonExport.ts": [
+  "src/lib/bossDepartmentComparisonTabela.ts": [
    "src/lib/bossDepartmentComparison.ts",
    "src/lib/bossHistory.ts"
   ],
@@ -4935,7 +4934,7 @@
    "src/lib/bossHistory.ts",
    "src/lib/bossWinRateGoals.ts"
   ],
-  "src/lib/bossHistoryExport.ts": [
+  "src/lib/bossHistoryTabela.ts": [
    "src/lib/bossHistory.ts"
   ],
   "src/lib/bossHistoryTrend.ts": [
@@ -4949,6 +4948,9 @@
    "src/lib/bossHistory.ts",
    "src/lib/bossHistoryTrend.ts",
    "src/lib/bossWinRateGoals.ts"
+  ],
+  "src/lib/bossReportTabela.ts": [
+   "src/lib/bossReport.ts"
   ],
   "src/lib/bossWinRateGoals.ts": [
    "src/lib/bossDepartmentComparison.ts",
@@ -4999,9 +5001,6 @@
   "src/lib/goalBetHistory.ts": [
    "src/lib/goalBetPosition.ts",
    "src/services/predictionMarketService.ts"
-  ],
-  "src/lib/goalBetHistoryCsv.ts": [
-   "src/lib/goalBetHistory.ts"
   ],
   "src/lib/goalBetOrdering.ts": [
    "src/services/predictionMarketService.ts"
@@ -5205,16 +5204,7 @@
   "src/lib/wagerIntegrity.ts": [
    "src/lib/wagerLeaderboard.ts"
   ],
-  "src/lib/wagerIntegrityExport.ts": [
-   "src/lib/wagerIntegrity.ts",
-   "src/services/wagerIntegrityReviewEventService.ts",
-   "src/services/wagerIntegrityReviewService.ts"
-  ],
   "src/lib/wagerMonthlyExposure.ts": [
-   "src/services/wagerAdminService.ts"
-  ],
-  "src/lib/wagerScheduleExport.ts": [
-   "src/lib/wagerAuthoring.ts",
    "src/services/wagerAdminService.ts"
   ],
   "src/lib/webVitals.ts": [
@@ -6906,7 +6896,6 @@
    "src/lib/errorMessages.ts",
    "src/lib/utils.ts",
    "src/lib/wagerAuthoring.ts",
-   "src/lib/wagerScheduleExport.ts",
    "src/services/wagerAdminService.ts"
   ],
   "src/pages/WebhookSubscriptionDetail.tsx": [
