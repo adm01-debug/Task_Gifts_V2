@@ -91,9 +91,4 @@ $$;
 create or replace function public.has_role(p_user uuid, p_role text)
 returns boolean language sql stable as $$ select true; $$;
 
-create or replace function public.peso_do_caso(p_linha public.pesos_tarefa)
-returns integer language sql immutable as $$
-  select least(10, p_linha.nota_data + p_linha.nota_dinheiro + p_linha.nota_cliente + p_linha.nota_cascata
-                + p_linha.nota_irreversivel + case when p_linha.ajuste_resposta_rapida then 1 else 0 end);
-$$;
 
