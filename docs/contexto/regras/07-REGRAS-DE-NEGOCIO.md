@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db77a4dd39` · branch `main` · 2026-12-31 21:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `788ab6e0fb` · branch `main` · 2026-12-31 21:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -180,8 +180,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `direct_duels` | Users can view their duels | SELECT | public | permissive | `((auth.uid() = challenger_id) OR (auth.uid() = opponent_id))` |  |
 | `engagement_action_playbooks` | engagement_action_playbooks_admin_all | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | `engagement_action_playbooks` | engagement_action_playbooks_manager_select | SELECT | authenticated | permissive | `(is_active OR has_role(auth.uid(), 'admin'::app_role))` |  |
-| `engagement_answers` | engagement_answers_admin_all | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
-| `engagement_answers` | engagement_answers_manager_select | SELECT | authenticated | permissive | `has_role(auth.uid(), 'manager'::app_role)` |  |
 | `engagement_answers` | engagement_answers_user_insert | INSERT | authenticated | permissive |  | `(user_id = auth.uid())` |
 | `engagement_answers` | engagement_answers_user_select_own | SELECT | authenticated | permissive | `((user_id = auth.uid()) AND (NOT is_anonymous))` |  |
 | `engagement_cycles` | engagement_cycles_admin_all | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
@@ -194,7 +192,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `engagement_question_pool` | engagement_question_pool_user_select | SELECT | authenticated | permissive | `true` |  |
 | `engagement_snapshots` | Admins can manage snapshots | ALL | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `engagement_snapshots` | Managers can view department snapshots | SELECT | public | permissive | `(EXISTS ( SELECT 1 FROM team_members tm WHERE ((tm.user_id = auth.uid()) AND (tm.is_manager = true) AND ((engagement_snapshots.department_id IS NULL) OR (tm.department_id = engagement_snapshots.department_id)))))` |  |
-| `enps_responses` | Admins can view all responses | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `enps_responses` | Users can submit their responses | INSERT | public | permissive |  | `(auth.uid() = user_id)` |
 | `enps_responses` | Users can view their own responses | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `enps_surveys` | Admins can manage surveys | ALL | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -311,6 +308,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `nine_box_evaluations` | Users can view their own evaluations | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `notification_preferences` | Users can manage own notification preferences | ALL | public | permissive | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
 | `notifications` | Authenticated insert notifications | INSERT | authenticated | permissive |  | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
+| `notifications` | Users can delete their own notifications | DELETE | authenticated | permissive | `(auth.uid() = user_id)` |  |
+| `notifications` | Users can update their own notifications | UPDATE | authenticated | permissive | `(auth.uid() = user_id)` |  |
+| `notifications` | Users can view their own notifications | SELECT | authenticated | permissive | `(auth.uid() = user_id)` |  |
 | … +269 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
@@ -1073,7 +1073,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `zapp_destinos_do_colaborador` | somente administracao consulta destinos de outro colaborador | `supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql` |
 | `zapp_destinos_do_sem_conta` | somente administracao consulta destinos | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
 | `zapp_definir_opt_out_sem_conta` | sem e-mail na sessao | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
-| … +49 linhas — lista completa em `context.json` | | |
+| … +51 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4219,7 +4219,7 @@ _nenhum item encontrado_
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `src/test/telemetry.test.tsx` | 69 | Telemetry Data Computation · Time threshold calculations · 1h threshold should be ~60 minutes ago · 6h threshold should be ~6 hours ago … |
-| `src/test/enpsService.test.ts` | 57 | enpsService.getSurveys · anexa contagem de respostas e nota de cada pesquisa · contagem ausente vira zero · a contagem é feita com head e sem trazer linhas … |
+| `src/test/enpsService.test.ts` | 57 | enpsService.getSurveys · anexa contagem de respostas e nota de cada pesquisa · contagem ausente vira zero · conta pela função que não traz o autor, sem ler a tabela … |
 | `src/test/campaignTeamsService.test.ts` | 54 | campaignTeamsService.list · ordena pelo ranking e nunca lança · erro vira lista vazia com log · resposta nula vira lista vazia … |
 | `src/test/pushSubscriptionService.test.ts` | 53 | pushSubscriptionService — suporte · isSupported falso sem service worker · isSupported falso quando a página roda dentro de iframe · isSupported verdadeiro no domínio normal … |
 | `src/test/profilesService.test.ts` | 48 | profilesService.update — 0 linhas nao e erro generico (etapa 36) · diz que o perfil nao existe/sem permissao em vez de PGRST116 · devolve o perfil quando o UPDATE atinge a linha · profilesService — leitura pública … |

@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "db77a4dd39dd6173135bd94124659ac328ebb9af",
+  "commit": "788ab6e0fb12d7bd4dd90fa3a83bbd1bc5932691",
   "branch": "main",
-  "data_commit": "2026-12-31T20:53:28Z",
+  "data_commit": "2026-12-31T17:58:44-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "788ab6e",
+    "data": "2026-12-31",
+    "assunto": "fix(clima): aviso da pesquisa no celular abre a pesquisa e nao a tela inicial (#1296)"
+   },
+   {
+    "sha": "efeb8d4",
+    "data": "2026-12-31",
+    "assunto": "security(anonimato): opinioes, pesquisa continua e enps nao mostram mais o autor (#1298)"
+   },
+   {
+    "sha": "fe02dc2",
+    "data": "2026-12-31",
+    "assunto": "feat(e041): XP mensal e o ganho do mes, datas de Brasilia e painel de quiz do gestor (#1297)"
+   },
    {
     "sha": "db77a4d",
     "data": "2026-12-31",
@@ -116,32 +131,17 @@
     "sha": "63b42aa",
     "data": "2026-12-31",
     "assunto": "security(ia): so admin e gestor geram perguntas de quiz com IA (#1285)"
-   },
-   {
-    "sha": "e5bf2d8",
-    "data": "2026-12-31",
-    "assunto": "fix(banco): ensaio de banco volta a rodar como root e como postgres (#1280)"
-   },
-   {
-    "sha": "16bc2c6",
-    "data": "2026-12-31",
-    "assunto": "test(e338): prova da porta 360 pelo caminho do consumidor vai para supabase/tests (#1284)"
-   },
-   {
-    "sha": "594b740",
-    "data": "2026-12-31",
-    "assunto": "fix(banco): ensaio da E456 roda como root e como postgres (#1283)"
    }
   ],
-  "arquivos_mudados_7d": 977,
+  "arquivos_mudados_7d": 991,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 156
+    "mudancas": 155
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 136
+    "mudancas": 137
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,15 +165,11 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "pasta": "src/components/prediction",
     "mudancas": 32
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 29
    },
    {
     "pasta": "supabase/functions/zapp-mensagens-canal",
@@ -181,6 +177,10 @@
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
+    "mudancas": 28
+   },
+   {
+    "pasta": "src/components/dashboard",
     "mudancas": 28
    },
    {
@@ -238,10 +238,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 13
    },
@@ -250,16 +246,20 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/LiveLeaderboard.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/WeeklyChallengeCard.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/dashboard/DashboardHeader.tsx",
+    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/LiveLeaderboard.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/dashboard/DashboardHeader.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/profile/ProfileAchievements.tsx",
@@ -290,11 +290,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
+    "arquivo": "scripts/db-tests/sugestao.yml",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/NotificationCenter.tsx",
+    "arquivo": "src/components/BehavioralBadgesWidget.tsx",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2704,
+  "arquivos_total": 2716,
   "arquivos_codigo": 2007,
-  "linhas_codigo": 337802,
+  "linhas_codigo": 337809,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,11 +322,11 @@
   "hooks": 190,
   "edge_functions": 26,
   "tabelas": 261,
-  "migrations": 425,
+  "migrations": 428,
   "cron_jobs": 48,
   "testes": 792,
   "workflows": 8,
-  "scripts": 83,
+  "scripts": 89,
   "docs_md": 129
  },
  "por_pasta": {
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 121,
-   "linhas": 26250
+   "linhas": 26251
   },
   "src/stories": {
    "arquivos": 28,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 758,
-   "linhas": 84628
+   "linhas": 84634
   },
   "src/types": {
    "arquivos": 2,

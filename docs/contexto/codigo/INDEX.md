@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `db77a4dd39dd6173135bd94124659ac328ebb9af` (2026-12-31T20:53:28Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `788ab6e0fb12d7bd4dd90fa3a83bbd1bc5932691` (2026-12-31T17:58:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1975), SQL (507), Markdown (129), JavaScript (28), JSON (19), YAML (12), Shell (6), Python (5)
+- linguagens: TypeScript (1975), SQL (519), Markdown (129), JavaScript (28), JSON (19), YAML (12), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2704 |
+| arquivos_total | 2716 |
 | arquivos_codigo | 2007 |
-| linhas_codigo | 337802 |
+| linhas_codigo | 337809 |
 | rotas | 98 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 190 |
 | edge_functions | 26 |
 | tabelas | 261 |
-| migrations | 425 |
+| migrations | 428 |
 | cron_jobs | 48 |
 | testes | 792 |
 | workflows | 8 |
-| scripts | 83 |
+| scripts | 89 |
 | docs_md | 129 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (*.test) (761), outro (14), co-localizado (__tests__) (7)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (60), scripts/ci (7), scripts/db-audit (4)
+- scripts: scripts/db-tests (66), scripts/ci (7), scripts/db-audit (4)
 - docs: (raiz) (15), docs (10), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -318,8 +318,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17569 nós · 44430 arestas · 1262 comunidades · grafo do commit `db77a4dd`
-- comunidades maiores: lucide-react (435), vitest (401), react (356), cn (259), @tanstack/react-query (240), getErrorMessage (211), framer-motion (167), supabase (152), Mentoria.tsx (151), formatNumber (138), react-router-dom (135), Shop.tsx (122)
+- 17634 nós · 44488 arestas · 1281 comunidades · grafo do commit `788ab6e0`
+- comunidades maiores: vitest (374), lucide-react (374), react (365), cn (328), skeleton.tsx (194), client.ts (177), empty-state.tsx (174), @tanstack/react-query (148), getErrorMessage (147), react-router-dom (139), AccessibilityProvider.tsx (134), NotificationCenter.tsx (132)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -334,11 +334,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/TrailDetail.tsx (15)
 - src/components/LeagueCard.tsx (14)
 - src/components/lms/ModuleViewer.tsx (13)
-- src/components/navigation/PageShell.tsx (13)
 - src/pages/Achievements.tsx (13)
 - tailwind.config.ts (13)
-- src/components/LiveLeaderboard.tsx (12)
 - src/components/WeeklyChallengeCard.tsx (12)
+- src/components/navigation/PageShell.tsx (12)
+- src/components/LiveLeaderboard.tsx (11)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -418,6 +418,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `788ab6e` fix(clima): aviso da pesquisa no celular abre a pesquisa e nao a tela inicial (#1296)
+- 2026-12-31 `efeb8d4` security(anonimato): opinioes, pesquisa continua e enps nao mostram mais o autor (#1298)
+- 2026-12-31 `fe02dc2` feat(e041): XP mensal e o ganho do mes, datas de Brasilia e painel de quiz do gestor (#1297)
 - 2026-12-31 `db77a4d` refactor(e184): pilares do clima saem do servico para a lib e a lib nao importa mais services (#1310)
 - 2026-12-31 `9995bae` docs(e183): fecha checklist com CI verde e merge na main (#1306)
 - 2026-12-31 `797b986` chore(e182): apaga textos, validadores, formatadores e tipos sem consumo (#1307)
@@ -430,9 +433,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `0cdc9ff` fix(e183): retira geradores de arquivo de relatorio restantes (#1301)
 - 2026-12-31 `30e8508` security(pesquisas): pesquisa rapida anonima nao mostra mais quem respondeu (#1295)
 - 2026-12-31 `3863cb9` docs(garimpo): fecha o inventario do trabalho descartado e atualiza o mapa (#1300)
-- 2026-12-31 `baa6b7f` fix(e043): tira da home os dois enfeites que fingiam informacao (#1299)
-- 2026-12-31 `4fd28ac` fix(ajuda): botao de tours sai do topo e entra no cabecalho da tela (#1294)
-- 2026-12-31 `69f2f49` test(e513): horas de treino e relatorio executivo com prova que roda na suite (#1293)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

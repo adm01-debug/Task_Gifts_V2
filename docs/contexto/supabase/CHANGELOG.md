@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 21:07 UTC
+
+- **functions** alterado (11): `public._require_admin()`, `public._require_manager_or_admin()`, `public.can_handle_opinion(_opinion_id uuid, _user_id uuid)`, `public.get_department_metrics()`, `public.get_monthly_trends()`, `public.get_opinion_feed(p_scope text, p_status text, p_limit integer)`, `public.get_quiz_category_stats()`, `public.has_role(_user_id uuid, _role app_role)`, `public.notifications_enfileira_push()`, `public.send_climate_survey_reminders()`, `public.user_wants_in_app_notification(_user_id uuid, _type text)`
+
 ## 2026-12-31 20:48 UTC
 
 - **functions** alterado (1): `public.push_quiet_hours_until(_user_id uuid)`

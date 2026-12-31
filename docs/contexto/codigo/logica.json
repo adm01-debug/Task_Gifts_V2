@@ -6479,7 +6479,7 @@
     "enpsService"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 297,
    "tabelas": [
     "engagement_snapshots",
     "enps_responses",

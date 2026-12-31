@@ -56824,9 +56824,13 @@
             {
               "file": "supabase/migrations/20261300700000_fora_bitrix24_kit_assume_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 15,
           "cron": [],
           "db": [
             "public.auto_unblock_board_players",
@@ -56913,9 +56917,13 @@
             {
               "file": "supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public._guard_manager_or_admin_if_user",
@@ -60370,6 +60378,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-anonimato.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260726182807_60e2ae2c-7399-42d5-80ca-722803ff15c9.sql",
               "hits": 8
             },
@@ -60380,9 +60392,13 @@
             {
               "file": "supabase/migrations/20260807030000_fix_opinion_feed_rpc.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.generate_action_plan_from_opinion",
@@ -64108,6 +64124,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-e041-xp-mensal.sql",
+              "hits": 1
+            },
+            {
               "file": "scripts/db-tests/esquema-relatorio-executivo.sql",
               "hits": 1
             },
@@ -64124,7 +64144,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -65088,6 +65108,14 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/e041-xp-mensal.sql",
+              "hits": 7
+            },
+            {
+              "file": "scripts/db-tests/esquema-e041-xp-mensal.sql",
+              "hits": 1
+            },
+            {
               "file": "scripts/db-tests/esquema-relatorio-executivo.sql",
               "hits": 1
             },
@@ -65104,7 +65132,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -65369,9 +65397,13 @@
             {
               "file": "src/services/opinionsService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -65655,11 +65687,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/e041-xp-mensal.sql",
+              "hits": 2
+            },
+            {
               "file": "src/services/quizStatsService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -66727,12 +66763,20 @@
               "hits": 7
             },
             {
+              "file": "scripts/db-tests/esquema-anonimato.sql",
+              "hits": 15
+            },
+            {
               "file": "scripts/db-tests/esquema-certificado-servidor.sql",
               "hits": 5
             },
             {
               "file": "scripts/db-tests/esquema-dois-fatores-admin.sql",
               "hits": 7
+            },
+            {
+              "file": "scripts/db-tests/esquema-e041-xp-mensal.sql",
+              "hits": 2
             },
             {
               "file": "scripts/db-tests/esquema-e456-pesos.sql",
@@ -66833,17 +66877,9 @@
             {
               "file": "supabase/migrations/20251213160546_d0b80c57-1d55-49bb-b72b-bb422b011a2a.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql",
-              "hits": 5
-            },
-            {
-              "file": "supabase/migrations/20251213165701_c72cce84-b6f4-4344-8e67-4a56769f08ee.sql",
-              "hits": 2
             }
           ],
-          "code_total_files": 186,
+          "code_total_files": 189,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -68830,11 +68866,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-aviso-de-clima.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261229120000_ponte_notificacao_push.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -71331,6 +71375,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/aviso-de-clima.sql",
+              "hits": 4
+            },
+            {
               "file": "supabase/migrations/20261224100000_climate_survey_cycle_jobs.sql",
               "hits": 1
             },
@@ -71347,7 +71395,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "36:climate-survey-reminders"
           ],
@@ -73970,9 +74018,13 @@
             {
               "file": "supabase/migrations/20261301500000_lembrete_de_ponto_na_tabela_real.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [
             "public.close_expired_sales_campaigns",

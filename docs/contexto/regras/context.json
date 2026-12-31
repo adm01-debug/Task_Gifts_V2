@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "db77a4dd39dd6173135bd94124659ac328ebb9af",
+  "sha": "788ab6e0fb12d7bd4dd90fa3a83bbd1bc5932691",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 21:04 UTC",
-  "files_total": 2721,
-  "code_files": 2521,
-  "code_lines": 413089
+  "generated_at": "2026-12-31 21:09 UTC",
+  "files_total": 2733,
+  "code_files": 2533,
+  "code_lines": 414051
  },
  "version": "1.3.2",
- "facts_hash": "3d1e2e17f7b6a526",
+ "facts_hash": "f33450c630a6a22e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "languages": {
    ".ts": 1024,
    ".tsx": 953,
-   ".sql": 507,
+   ".sql": 519,
    ".mjs": 28,
    ".py": 6,
    ".js": 3
@@ -23887,26 +23887,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "engagement_answers_admin_all",
-    "table": "engagement_answers",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role)",
-    "check": "has_role(auth.uid(), 'admin'::app_role)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "engagement_answers_manager_select",
-    "table": "engagement_answers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'manager'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "engagement_answers_user_insert",
     "table": "engagement_answers",
     "cmd": "INSERT",
@@ -24023,16 +24003,6 @@
     "roles": "public",
     "mode": "permissive",
     "using": "(EXISTS ( SELECT 1 FROM team_members tm WHERE ((tm.user_id = auth.uid()) AND (tm.is_manager = true) AND ((engagement_snapshots.department_id IS NULL) OR (tm.department_id = engagement_snapshots.department_id)))))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Admins can view all responses",
-    "table": "enps_responses",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
@@ -25277,26 +25247,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Responders can create responses",
-    "table": "opinion_responses",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "((auth.uid() = responder_id) AND (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_responses.opinion_id) AND ((o.recipient_id = auth.uid()) OR ((o.recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((o.recipient_type = 'manager'::text) AND has_role(auth.uid(), 'mana …",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "View opinion responses",
-    "table": "opinion_responses",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_responses.opinion_id) AND ((o.sender_id = auth.uid()) OR (o.recipient_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "opinion_supports_select",
     "table": "opinion_supports",
     "cmd": "SELECT",
@@ -25317,16 +25267,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Manage opinion tags",
-    "table": "opinion_tags",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Recipients can update opinions",
     "table": "opinions",
     "cmd": "UPDATE",
@@ -25344,16 +25284,6 @@
     "mode": "permissive",
     "using": "",
     "check": "(auth.uid() = sender_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "View opinions",
-    "table": "opinions",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((sender_id = auth.uid()) OR (recipient_id = auth.uid()) OR ((recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((recipient_type = 'manager'::text) AND has_role(auth.uid(), 'manager'::app_role)) OR has_role(auth.uid(), 'admin'::app_role))",
-    "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -27747,6 +27677,76 @@
     "src": "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql"
    },
    {
+    "name": "engagement_answers_admin_all",
+    "table": "engagement_answers",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "public.has_role(auth.uid(), 'admin')",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
+    "name": "engagement_answers_manager_select",
+    "table": "engagement_answers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
+    "name": "View opinions",
+    "table": "opinions",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "sender_id = auth.uid() OR recipient_id = auth.uid() OR (recipient_type = 'hr' AND public.has_role(auth.uid(), 'admin')) OR (recipient_type = 'manager' AND public.has_role(auth.uid(), 'manager')) OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
+    "name": "View opinion responses",
+    "table": "opinion_responses",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.opinions o WHERE o.id = opinion_responses.opinion_id AND (o.sender_id = auth.uid() OR o.recipient_id = auth.uid() OR public.has_role(auth.uid(), 'admin')))",
+    "check": "",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
+    "name": "Responders can create responses",
+    "table": "opinion_responses",
+    "cmd": "INSERT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "",
+    "check": "auth.uid() = responder_id AND EXISTS (SELECT 1 FROM public.opinions o WHERE o.id = opinion_responses.opinion_id AND (o.recipient_id = auth.uid() OR (o.recipient_type = 'hr' AND public.has_role(auth.uid(), 'admin')) OR (o.recipient_type = 'manager' AND public.has_role(auth.uid(), 'manager'))))",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
+    "name": "Manage opinion tags",
+    "table": "opinion_tags",
+    "cmd": "ALL",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.opinions o WHERE o.id = opinion_tags.opinion_id AND (o.recipient_id = auth.uid() OR public.has_role(auth.uid(), 'admin')))",
+    "check": "",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
+    "name": "Admins can view all responses",
+    "table": "enps_responses",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -29301,14 +29301,15 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
+    "src": "supabase/rollbacks/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.down.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE result jsonb := '[]'::jsonb; month_data jsonb; month_start date; month_end date; i integer; month_users integer; month_xp integer; month_punctual integer; month_total integer; month_enrollments integer; month_completed integer; BEGIN PERFORM public._require_admin(); FOR i IN 0..5 LOOP month_start := DATE_TRUNC('month', CURRENT_DATE - (i || ' months')::interval)::date; month_end := (month_start + INTERVAL '1 month' - INTERVAL '1 day')::date; SELECT COUNT(*) INTO month_users FROM profiles WHERE DATE(created_at) <= month_end; SELECT COALESCE(SUM(xp), 0) INTO month_xp FROM profiles WHERE DATE(created_at) <= month_end; SELECT COUNT(*) FILTER (WHERE is_punctual = true), COUNT(*) INTO month …",
+    "body": "DECLARE result jsonb := '[]'::jsonb; month_data jsonb; month_start date; month_end date; i integer; month_users integer; month_xp integer; month_punctual integer; month_total integer; month_enrollments integer; month_completed integer; month_active integer; BEGIN PERFORM public._require_admin(); FOR i IN 0..5 LOOP month_start := DATE_TRUNC('month', CURRENT_DATE - (i || ' months')::interval)::date; month_end := (month_start + INTERVAL '1 month' - INTERVAL '1 day')::date; SELECT COUNT(*) INTO month_users FROM profiles WHERE DATE(created_at) <= month_end; SELECT COALESCE(SUM(xp), 0) INTO month_xp FROM profiles WHERE DATE(created_at) <= month_end; SELECT COUNT(*) FILTER (WHERE is_punctual = true …",
     "raises": [],
     "tables": [
      "attendance_records",
      "jsonb_array_elements",
+     "month_active",
      "month_completed",
      "month_punctual",
      "month_users",
@@ -29352,7 +29353,7 @@
     "args": "",
     "returns": "TABLE(category text, total_answers bigint, correct_answers bigint, accuracy_rate numeric, avg_time_ms numeric, question_count bigint)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712110233_c2c516f4-081f-48da-a073-abbbe32b95c6.sql",
+    "src": "supabase/rollbacks/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN PERFORM public._require_admin(); RETURN QUERY SELECT COALESCE(qq.category, 'Sem categoria') as category, COUNT(qa.id) as total_answers, COUNT(qa.id) FILTER (WHERE qa.is_correct = true) as correct_answers, ROUND( (COUNT(qa.id) FILTER (WHERE qa.is_correct = true)::NUMERIC / NULLIF(COUNT(qa.id), 0)) * 100, 1 ) as accuracy_rate, ROUND(AVG(qa.time_spent_ms), 0) as avg_time_ms, COUNT(DISTINCT qq.id) as question_count FROM quiz_questions qq LEFT JOIN quiz_answers qa ON qa.question_id = qq.id WHERE qq.is_active = true GROUP BY qq.category ORDER BY total_answers DESC; END;",
@@ -33434,7 +33435,7 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229150000_modelos_de_notificacao_ligados_ao_evento.sql",
+    "src": "supabase/rollbacks/20261304094000_aviso_de_clima_abre_a_pesquisa.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_rows integer; BEGIN WITH elegiveis AS ( SELECT s.id AS survey_id, s.title AS survey_title, s.ends_at, s.is_anonymous, p.id AS user_id, CASE WHEN s.reminder_frequency = 'weekly' THEN date_trunc('week', now())::date ELSE current_date END AS balde FROM public.climate_surveys s JOIN public.profiles p ON p.status = 'confirmed' WHERE s.status = 'active' AND s.send_reminders AND public.user_wants_in_app_notification(p.id, 'survey_reminder') AND (s.starts_at IS NULL OR s.starts_at <= now()) AND s.ends_at IS NOT NULL AND s.ends_at > now() AND (s.ends_at AT TIME ZONE 'America/Sao_Paulo')::date <= ((now() AT TIME ZONE 'America/Sao_Paulo')::date + 7) AND NOT EXISTS ( SELECT 1 FROM public.clima …",
@@ -41527,6 +41528,9 @@
    "supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql",
    "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql",
    "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
+   "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql",
+   "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql",
+   "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql",
    "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
    "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
    "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql",
@@ -41537,6 +41541,9 @@
    "supabase/rollbacks/20261304090000_peso_inicial_bonus_e_estorno.down.sql",
    "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql",
    "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql",
+   "supabase/rollbacks/20261304094000_aviso_de_clima_abre_a_pesquisa.down.sql",
+   "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql",
+   "supabase/rollbacks/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.down.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -54881,6 +54888,94 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "send_climate_survey_reminders",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "send_climate_survey_reminders",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enps_respostas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enps_respostas",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mantem_anonimato_ja_prometido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "data_local",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "data_local",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_monthly_trends",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_monthly_trends",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_quiz_category_stats",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_quiz_category_stats",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "aplicar_trilha_exclusao",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -56667,6 +56762,16 @@
     "function": "pulse_mantem_anonimato",
     "msg": "Esta pesquisa já tem respostas anônimas e não pode virar identificada",
     "src": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
+   },
+   {
+    "function": "enps_respostas",
+    "msg": "Sem permissão para ver as respostas do eNPS",
+    "src": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql"
+   },
+   {
+    "function": "mantem_anonimato_ja_prometido",
+    "msg": "O que foi respondido como anônimo não pode virar identificado",
+    "src": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql"
    },
    {
     "function": "indicadores_360_gifts",
@@ -64359,8 +64464,8 @@
   },
   {
    "module": "scripts",
-   "files": 94,
-   "lines": 27501,
+   "files": 100,
+   "lines": 27941,
    "tables": [
     "a",
     "contacts",
@@ -64469,20 +64574,26 @@
     "scripts/db-audit/consultar-sql.mjs",
     "scripts/db-audit/consultas.sql",
     "scripts/db-tests/.ler-sugestao.py",
+    "scripts/db-tests/anonimato-demais-pesquisas.sql",
     "scripts/db-tests/auditoria-ator.sql",
     "scripts/db-tests/auditoria-lucky-wheel.sql",
+    "scripts/db-tests/aviso-de-clima.sql",
     "scripts/db-tests/campanha-e-mentoria.sql",
     "scripts/db-tests/certificado-pelo-servidor.sql",
     "scripts/db-tests/combo-no-servidor.sql",
     "scripts/db-tests/compra-da-loja.sql",
     "scripts/db-tests/dois-fatores-admin.sql",
+    "scripts/db-tests/e041-xp-mensal.sql",
     "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
+    "scripts/db-tests/esquema-anonimato.sql",
     "scripts/db-tests/esquema-auditoria-ator.sql",
     "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
+    "scripts/db-tests/esquema-aviso-de-clima.sql",
     "scripts/db-tests/esquema-campanha-e-mentoria.sql",
     "scripts/db-tests/esquema-certificado-servidor.sql",
     "scripts/db-tests/esquema-combo-servidor.sql",
     "scripts/db-tests/esquema-dois-fatores-admin.sql",
+    "scripts/db-tests/esquema-e041-xp-mensal.sql",
     "scripts/db-tests/esquema-e456-pesos.sql",
     "scripts/db-tests/esquema-exclusao-logica.sql",
     "scripts/db-tests/esquema-fora-bitrix24.sql",
@@ -64516,13 +64627,7 @@
     "scripts/db-tests/liga-xp-no-servidor.sql",
     "scripts/db-tests/loja-admin-grava.sql",
     "scripts/db-tests/metricas-executivas.sql",
-    "scripts/db-tests/missao-e-kudos-sem-forja.sql",
-    "scripts/db-tests/missao-e-kudos.sql",
-    "scripts/db-tests/pesquisa-rapida-anonima.sql",
-    "scripts/db-tests/ponto-no-servidor.sql",
-    "scripts/db-tests/ponto-unico-por-dia.sql",
-    "scripts/db-tests/porta-indicadores-360.sql",
-    "scripts/db-tests/privilegios-minimos.sql"
+    "scripts/db-tests/missao-e-kudos-sem-forja.sql"
    ]
   },
   {
@@ -65332,7 +65437,7 @@
   {
    "module": "src/services",
    "files": 121,
-   "lines": 26250,
+   "lines": 26251,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -65738,7 +65843,7 @@
   {
    "module": "src/test",
    "files": 758,
-   "lines": 84628,
+   "lines": 84634,
    "tables": [
     "enps_responses",
     "kudos",
@@ -66129,8 +66234,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 425,
-   "lines": 60380,
+   "files": 428,
+   "lines": 60701,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66221,8 +66326,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 10,
-   "lines": 829,
+   "files": 13,
+   "lines": 1023,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66238,7 +66343,10 @@
     "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
     "supabase/rollbacks/20261304090000_peso_inicial_bonus_e_estorno.down.sql",
     "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql",
-    "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql"
+    "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql",
+    "supabase/rollbacks/20261304094000_aviso_de_clima_abre_a_pesquisa.down.sql",
+    "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql",
+    "supabase/rollbacks/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.down.sql"
    ]
   },
   {
@@ -68879,6 +68987,8 @@
    ],
    "enps_responses": [
     "category",
+    "created_at",
+    "follow_up_answer",
     "id",
     "score",
     "survey_id",
@@ -112511,7 +112621,7 @@
    },
    {
     "file": "src/test/enpsService.test.ts",
-    "name": "a contagem é feita com head e sem trazer linhas"
+    "name": "conta pela função que não traz o autor, sem ler a tabela"
    },
    {
     "file": "src/test/enpsService.test.ts",
@@ -112591,11 +112701,15 @@
    },
    {
     "file": "src/test/enpsService.test.ts",
-    "name": "filtra pela pesquisa e ordena do mais recente"
+    "name": "devolve o que a função entrega, sem ler a tabela"
    },
    {
     "file": "src/test/enpsService.test.ts",
-    "name": "relança erro do banco"
+    "name": "sem a função no banco lê a tabela, mas nunca pede o autor"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "relança erro da função e da leitura antiga"
    },
    {
     "file": "src/test/enpsService.test.ts",
@@ -112644,10 +112758,6 @@
    {
     "file": "src/test/enpsService.test.ts",
     "name": "arredonda as porcentagens"
-   },
-   {
-    "file": "src/test/enpsService.test.ts",
-    "name": "só busca score e category"
    },
    {
     "file": "src/test/enpsService.test.ts",
@@ -132470,26 +132580,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "engagement_answers_admin_all",
-    "table": "engagement_answers",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role)",
-    "check": "has_role(auth.uid(), 'admin'::app_role)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "engagement_answers_manager_select",
-    "table": "engagement_answers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'manager'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "engagement_answers_user_insert",
     "table": "engagement_answers",
     "cmd": "INSERT",
@@ -132606,16 +132696,6 @@
     "roles": "public",
     "mode": "permissive",
     "using": "(EXISTS ( SELECT 1 FROM team_members tm WHERE ((tm.user_id = auth.uid()) AND (tm.is_manager = true) AND ((engagement_snapshots.department_id IS NULL) OR (tm.department_id = engagement_snapshots.department_id)))))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Admins can view all responses",
-    "table": "enps_responses",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
@@ -133860,26 +133940,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Responders can create responses",
-    "table": "opinion_responses",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "((auth.uid() = responder_id) AND (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_responses.opinion_id) AND ((o.recipient_id = auth.uid()) OR ((o.recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((o.recipient_type = 'manager'::text) AND has_role(auth.uid(), 'mana …",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "View opinion responses",
-    "table": "opinion_responses",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_responses.opinion_id) AND ((o.sender_id = auth.uid()) OR (o.recipient_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "opinion_supports_select",
     "table": "opinion_supports",
     "cmd": "SELECT",
@@ -133900,16 +133960,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Manage opinion tags",
-    "table": "opinion_tags",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Recipients can update opinions",
     "table": "opinions",
     "cmd": "UPDATE",
@@ -133927,16 +133977,6 @@
     "mode": "permissive",
     "using": "",
     "check": "(auth.uid() = sender_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "View opinions",
-    "table": "opinions",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((sender_id = auth.uid()) OR (recipient_id = auth.uid()) OR ((recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((recipient_type = 'manager'::text) AND has_role(auth.uid(), 'manager'::app_role)) OR has_role(auth.uid(), 'admin'::app_role))",
-    "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -136330,6 +136370,76 @@
     "src": "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql"
    },
    {
+    "name": "engagement_answers_admin_all",
+    "table": "engagement_answers",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "public.has_role(auth.uid(), 'admin')",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
+    "name": "engagement_answers_manager_select",
+    "table": "engagement_answers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
+    "name": "View opinions",
+    "table": "opinions",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "sender_id = auth.uid() OR recipient_id = auth.uid() OR (recipient_type = 'hr' AND public.has_role(auth.uid(), 'admin')) OR (recipient_type = 'manager' AND public.has_role(auth.uid(), 'manager')) OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
+    "name": "View opinion responses",
+    "table": "opinion_responses",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.opinions o WHERE o.id = opinion_responses.opinion_id AND (o.sender_id = auth.uid() OR o.recipient_id = auth.uid() OR public.has_role(auth.uid(), 'admin')))",
+    "check": "",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
+    "name": "Responders can create responses",
+    "table": "opinion_responses",
+    "cmd": "INSERT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "",
+    "check": "auth.uid() = responder_id AND EXISTS (SELECT 1 FROM public.opinions o WHERE o.id = opinion_responses.opinion_id AND (o.recipient_id = auth.uid() OR (o.recipient_type = 'hr' AND public.has_role(auth.uid(), 'admin')) OR (o.recipient_type = 'manager' AND public.has_role(auth.uid(), 'manager'))))",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
+    "name": "Manage opinion tags",
+    "table": "opinion_tags",
+    "cmd": "ALL",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.opinions o WHERE o.id = opinion_tags.opinion_id AND (o.recipient_id = auth.uid() OR public.has_role(auth.uid(), 'admin')))",
+    "check": "",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
+    "name": "Admins can view all responses",
+    "table": "enps_responses",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -137884,14 +137994,15 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
+    "src": "supabase/rollbacks/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.down.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE result jsonb := '[]'::jsonb; month_data jsonb; month_start date; month_end date; i integer; month_users integer; month_xp integer; month_punctual integer; month_total integer; month_enrollments integer; month_completed integer; BEGIN PERFORM public._require_admin(); FOR i IN 0..5 LOOP month_start := DATE_TRUNC('month', CURRENT_DATE - (i || ' months')::interval)::date; month_end := (month_start + INTERVAL '1 month' - INTERVAL '1 day')::date; SELECT COUNT(*) INTO month_users FROM profiles WHERE DATE(created_at) <= month_end; SELECT COALESCE(SUM(xp), 0) INTO month_xp FROM profiles WHERE DATE(created_at) <= month_end; SELECT COUNT(*) FILTER (WHERE is_punctual = true), COUNT(*) INTO month …",
+    "body": "DECLARE result jsonb := '[]'::jsonb; month_data jsonb; month_start date; month_end date; i integer; month_users integer; month_xp integer; month_punctual integer; month_total integer; month_enrollments integer; month_completed integer; month_active integer; BEGIN PERFORM public._require_admin(); FOR i IN 0..5 LOOP month_start := DATE_TRUNC('month', CURRENT_DATE - (i || ' months')::interval)::date; month_end := (month_start + INTERVAL '1 month' - INTERVAL '1 day')::date; SELECT COUNT(*) INTO month_users FROM profiles WHERE DATE(created_at) <= month_end; SELECT COALESCE(SUM(xp), 0) INTO month_xp FROM profiles WHERE DATE(created_at) <= month_end; SELECT COUNT(*) FILTER (WHERE is_punctual = true …",
     "raises": [],
     "tables": [
      "attendance_records",
      "jsonb_array_elements",
+     "month_active",
      "month_completed",
      "month_punctual",
      "month_users",
@@ -137935,7 +138046,7 @@
     "args": "",
     "returns": "TABLE(category text, total_answers bigint, correct_answers bigint, accuracy_rate numeric, avg_time_ms numeric, question_count bigint)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712110233_c2c516f4-081f-48da-a073-abbbe32b95c6.sql",
+    "src": "supabase/rollbacks/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN PERFORM public._require_admin(); RETURN QUERY SELECT COALESCE(qq.category, 'Sem categoria') as category, COUNT(qa.id) as total_answers, COUNT(qa.id) FILTER (WHERE qa.is_correct = true) as correct_answers, ROUND( (COUNT(qa.id) FILTER (WHERE qa.is_correct = true)::NUMERIC / NULLIF(COUNT(qa.id), 0)) * 100, 1 ) as accuracy_rate, ROUND(AVG(qa.time_spent_ms), 0) as avg_time_ms, COUNT(DISTINCT qq.id) as question_count FROM quiz_questions qq LEFT JOIN quiz_answers qa ON qa.question_id = qq.id WHERE qq.is_active = true GROUP BY qq.category ORDER BY total_answers DESC; END;",
@@ -142017,7 +142128,7 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229150000_modelos_de_notificacao_ligados_ao_evento.sql",
+    "src": "supabase/rollbacks/20261304094000_aviso_de_clima_abre_a_pesquisa.down.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_rows integer; BEGIN WITH elegiveis AS ( SELECT s.id AS survey_id, s.title AS survey_title, s.ends_at, s.is_anonymous, p.id AS user_id, CASE WHEN s.reminder_frequency = 'weekly' THEN date_trunc('week', now())::date ELSE current_date END AS balde FROM public.climate_surveys s JOIN public.profiles p ON p.status = 'confirmed' WHERE s.status = 'active' AND s.send_reminders AND public.user_wants_in_app_notification(p.id, 'survey_reminder') AND (s.starts_at IS NULL OR s.starts_at <= now()) AND s.ends_at IS NOT NULL AND s.ends_at > now() AND (s.ends_at AT TIME ZONE 'America/Sao_Paulo')::date <= ((now() AT TIME ZONE 'America/Sao_Paulo')::date + 7) AND NOT EXISTS ( SELECT 1 FROM public.clima …",
@@ -146512,6 +146623,16 @@
     "src": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
    },
    {
+    "function": "enps_respostas",
+    "msg": "Sem permissão para ver as respostas do eNPS",
+    "src": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql"
+   },
+   {
+    "function": "mantem_anonimato_ja_prometido",
+    "msg": "O que foi respondido como anônimo não pode virar identificado",
+    "src": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql"
+   },
+   {
     "function": "indicadores_360_gifts",
     "msg": "chave invalida para indicadores-360",
     "src": "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql"
@@ -150228,19 +150349,19 @@
    "engagement_answers": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role)",
-     "authenticated: has_role(auth.uid(), 'manager'::app_role)",
-     "authenticated: ((user_id = auth.uid()) AND (NOT is_anonymous))"
+     "authenticated: ((user_id = auth.uid()) AND (NOT is_anonymous))",
+     "authenticated: public.has_role(auth.uid(), 'admin')",
+     "authenticated: public.has_role(auth.uid(), 'manager')"
     ],
     "INSERT": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role)",
-     "authenticated: (user_id = auth.uid())"
+     "authenticated: (user_id = auth.uid())",
+     "authenticated: public.has_role(auth.uid(), 'admin')"
     ],
     "UPDATE": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role)"
+     "authenticated: public.has_role(auth.uid(), 'admin')"
     ],
     "DELETE": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role)"
+     "authenticated: public.has_role(auth.uid(), 'admin')"
     ]
    },
    "engagement_cycles": {
@@ -150326,8 +150447,8 @@
    "enps_responses": {
     "rls": "enabled",
     "SELECT": [
-     "public: has_role(auth.uid(), 'admin'::app_role)",
-     "public: (auth.uid() = user_id)"
+     "public: (auth.uid() = user_id)",
+     "public: public.has_role(auth.uid(), 'admin')"
     ],
     "INSERT": [
      "public: (auth.uid() = user_id)"
@@ -151170,10 +151291,10 @@
    "opinion_responses": {
     "rls": "enabled",
     "SELECT": [
-     "public: (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_responses.opinion_id) AND ((o.sender_id = auth.uid()) OR (o.recipient_id ="
+     "public: EXISTS (SELECT 1 FROM public.opinions o WHERE o.id = opinion_responses.opinion_id AND (o.sender_id = auth.uid() OR o.recipient_id = "
     ],
     "INSERT": [
-     "public: ((auth.uid() = responder_id) AND (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_responses.opinion_id) AND ((o.recipient_i"
+     "public: auth.uid() = responder_id AND EXISTS (SELECT 1 FROM public.opinions o WHERE o.id = opinion_responses.opinion_id AND (o.recipient_id "
     ],
     "UPDATE": [],
     "DELETE": []
@@ -151197,22 +151318,22 @@
    "opinion_tags": {
     "rls": "enabled",
     "SELECT": [
-     "public: (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid()"
+     "public: EXISTS (SELECT 1 FROM public.opinions o WHERE o.id = opinion_tags.opinion_id AND (o.recipient_id = auth.uid() OR public.has_role(aut"
     ],
     "INSERT": [
-     "public: (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid()"
+     "public: EXISTS (SELECT 1 FROM public.opinions o WHERE o.id = opinion_tags.opinion_id AND (o.recipient_id = auth.uid() OR public.has_role(aut"
     ],
     "UPDATE": [
-     "public: (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid()"
+     "public: EXISTS (SELECT 1 FROM public.opinions o WHERE o.id = opinion_tags.opinion_id AND (o.recipient_id = auth.uid() OR public.has_role(aut"
     ],
     "DELETE": [
-     "public: (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid()"
+     "public: EXISTS (SELECT 1 FROM public.opinions o WHERE o.id = opinion_tags.opinion_id AND (o.recipient_id = auth.uid() OR public.has_role(aut"
     ]
    },
    "opinions": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((sender_id = auth.uid()) OR (recipient_id = auth.uid()) OR ((recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_rol"
+     "public: sender_id = auth.uid() OR recipient_id = auth.uid() OR (recipient_type = 'hr' AND public.has_role(auth.uid(), 'admin')) OR (recipien"
     ],
     "INSERT": [
      "public: (auth.uid() = sender_id)"
@@ -152829,7 +152950,10 @@
    "scripts/ai-context/cenarios.mjs",
    "scripts/ai-context/gerar.unit.mjs",
    "scripts/db-tests/dois-fatores-admin.sql",
+   "scripts/db-tests/esquema-anonimato.sql",
+   "scripts/db-tests/esquema-aviso-de-clima.sql",
    "scripts/db-tests/esquema-campanha-e-mentoria.sql",
+   "scripts/db-tests/esquema-e041-xp-mensal.sql",
    "scripts/db-tests/esquema-e456-pesos.sql",
    "scripts/db-tests/esquema-exclusao-logica.sql",
    "scripts/db-tests/esquema-forjas-criticas.sql",
@@ -153062,7 +153186,10 @@
    "supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql",
    "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
    "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
-   "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
+   "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
+   "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql",
+   "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql",
+   "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -166510,6 +166637,94 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "send_climate_survey_reminders",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "send_climate_survey_reminders",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enps_respostas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enps_respostas",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mantem_anonimato_ja_prometido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "data_local",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "data_local",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_monthly_trends",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_monthly_trends",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_quiz_category_stats",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_quiz_category_stats",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "aplicar_trilha_exclusao",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -169832,6 +170047,10 @@
    ],
    "doc": "Le o sugestao.yml: para o teste pedido, devolve o valor de um campo. O arquivo e uma lista de casos. Cada caso comeca em \"- \" (na primeira coluna) e tem os campos esquema, antes (lista), migrations (lista) e teste. Listas voltam separadas por dois-pontos, igual ao formato aceito pelo ANTES do rodar. …"
   },
+  "scripts/db-tests/anonimato-demais-pesquisas.sql": {
+   "path": "scripts/db-tests/anonimato-demais-pesquisas.sql",
+   "lines": 76
+  },
   "scripts/db-tests/auditoria-ator.sql": {
    "path": "scripts/db-tests/auditoria-ator.sql",
    "lines": 35
@@ -169839,6 +170058,13 @@
   "scripts/db-tests/auditoria-lucky-wheel.sql": {
    "path": "scripts/db-tests/auditoria-lucky-wheel.sql",
    "lines": 25
+  },
+  "scripts/db-tests/aviso-de-clima.sql": {
+   "path": "scripts/db-tests/aviso-de-clima.sql",
+   "lines": 29,
+   "temporal": [
+    "('c0000000-0000-0000-0000-000000000001', 'Clima', now() - interval '1 day', now() + interval '2 days', 'active');"
+   ]
   },
   "scripts/db-tests/campanha-e-mentoria.sql": {
    "path": "scripts/db-tests/campanha-e-mentoria.sql",
@@ -169870,9 +170096,26 @@
    ],
    "uses_service_role": true
   },
+  "scripts/db-tests/e041-xp-mensal.sql": {
+   "path": "scripts/db-tests/e041-xp-mensal.sql",
+   "lines": 132,
+   "temporal": [
+    "v_dia22 timestamptz := ((date_trunc('month', (now() at time zone 'America/Sao_Paulo')::date) - interval '1 day')::date::text || ' 22:00:00-03')::timestamptz;",
+    "v_mes_passado text := to_char((now() at time zone 'America/Sao_Paulo')::date - interval '1 month', 'YYYY-MM');"
+   ]
+  },
   "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql": {
    "path": "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
    "lines": 245
+  },
+  "scripts/db-tests/esquema-anonimato.sql": {
+   "path": "scripts/db-tests/esquema-anonimato.sql",
+   "lines": 73,
+   "role_checks": [
+    "admin",
+    "manager"
+   ],
+   "uses_service_role": true
   },
   "scripts/db-tests/esquema-auditoria-ator.sql": {
    "path": "scripts/db-tests/esquema-auditoria-ator.sql",
@@ -169881,6 +170124,11 @@
   "scripts/db-tests/esquema-auditoria-lucky-wheel.sql": {
    "path": "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
    "lines": 59
+  },
+  "scripts/db-tests/esquema-aviso-de-clima.sql": {
+   "path": "scripts/db-tests/esquema-aviso-de-clima.sql",
+   "lines": 24,
+   "uses_service_role": true
   },
   "scripts/db-tests/esquema-campanha-e-mentoria.sql": {
    "path": "scripts/db-tests/esquema-campanha-e-mentoria.sql",
@@ -169905,6 +170153,11 @@
    "temporal": [
     "AND k.created_at >= now() - interval '7 days';"
    ]
+  },
+  "scripts/db-tests/esquema-e041-xp-mensal.sql": {
+   "path": "scripts/db-tests/esquema-e041-xp-mensal.sql",
+   "lines": 106,
+   "uses_service_role": true
   },
   "scripts/db-tests/esquema-e456-pesos.sql": {
    "path": "scripts/db-tests/esquema-e456-pesos.sql",
@@ -195063,7 +195316,7 @@
   },
   "src/services/enpsService.ts": {
    "path": "src/services/enpsService.ts",
-   "lines": 296,
+   "lines": 297,
    "exports": [
     "interface ENPSSurvey",
     "interface ENPSResponse",
@@ -195073,11 +195326,11 @@
    ],
    "tables": [
     {
-     "table": "enps_surveys",
+     "table": "enps_responses",
      "op": "select"
     },
     {
-     "table": "enps_responses",
+     "table": "enps_surveys",
      "op": "select"
     },
     {
@@ -195098,15 +195351,7 @@
     },
     {
      "table": "enps_responses",
-     "op": "select"
-    },
-    {
-     "table": "enps_responses",
      "op": "insert,select"
-    },
-    {
-     "table": "enps_responses",
-     "op": "select"
     },
     {
      "table": "enps_responses",
@@ -195128,6 +195373,8 @@
    "table_cols": {
     "enps_responses": [
      "category",
+     "created_at",
+     "follow_up_answer",
      "id",
      "score",
      "survey_id",
@@ -205817,7 +206064,7 @@
   },
   "src/test/enpsService.test.ts": {
    "path": "src/test/enpsService.test.ts",
-   "lines": 469,
+   "lines": 475,
    "is_test": true,
    "rule_comments": [
     "Uma resposta já dada não pode voltar para a tela: o filtro sai da URL."
@@ -205826,7 +206073,7 @@
     "enpsService.getSurveys",
     "anexa contagem de respostas e nota de cada pesquisa",
     "contagem ausente vira zero",
-    "a contagem é feita com head e sem trazer linhas",
+    "conta pela função que não traz o autor, sem ler a tabela",
     "ordena do mais recente e filtra por status quando informado",
     "sem status não filtra",
     "lista nula vira lista vazia",
@@ -205846,8 +206093,9 @@
     "apaga pela chave primária",
     "relança erro do banco",
     "enpsService.getResponses",
-    "filtra pela pesquisa e ordena do mais recente",
-    "relança erro do banco",
+    "devolve o que a função entrega, sem ler a tabela",
+    "sem a função no banco lê a tabela, mas nunca pede o autor",
+    "relança erro da função e da leitura antiga",
     "enpsService.submitResponse",
     "grava a resposta e devolve o registro",
     "relança erro do banco",
@@ -205860,7 +206108,6 @@
     "nota negativa quando há mais detratores que promotores",
     "sem respostas tudo é zero",
     "arredonda as porcentagens",
-    "só busca score e category",
     "relança erro do banco",
     "enpsService.getEngagementSnapshots",
     "sem departamento busca o consolidado da empresa (department_id nulo)",
@@ -223227,6 +223474,21 @@
    "lines": 67,
    "uses_service_role": true
   },
+  "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql": {
+   "path": "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql",
+   "lines": 75,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql": {
+   "path": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql",
+   "lines": 109,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql": {
+   "path": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql",
+   "lines": 137,
+   "uses_service_role": true
+  },
   "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql": {
    "path": "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
    "lines": 43
@@ -223266,6 +223528,18 @@
   "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql": {
    "path": "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql",
    "lines": 10
+  },
+  "supabase/rollbacks/20261304094000_aviso_de_clima_abre_a_pesquisa.down.sql": {
+   "path": "supabase/rollbacks/20261304094000_aviso_de_clima_abre_a_pesquisa.down.sql",
+   "lines": 66
+  },
+  "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql": {
+   "path": "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql",
+   "lines": 36
+  },
+  "supabase/rollbacks/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.down.sql": {
+   "path": "supabase/rollbacks/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.down.sql",
+   "lines": 92
   },
   "supabase/tests/e338-porta-360-consumidor.sql": {
    "path": "supabase/tests/e338-porta-360-consumidor.sql",
@@ -223425,10 +223699,52 @@
   }
  },
  "git": {
-  "sha": "db77a4dd39dd6173135bd94124659ac328ebb9af",
+  "sha": "788ab6e0fb12d7bd4dd90fa3a83bbd1bc5932691",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "788ab6e",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(clima): aviso da pesquisa no celular abre a pesquisa e nao a tela inicial (#1296)",
+    "files": [
+     "scripts/db-tests/aviso-de-clima.sql",
+     "scripts/db-tests/esquema-aviso-de-clima.sql",
+     "scripts/db-tests/sugestao.yml",
+     "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql",
+     "supabase/rollbacks/20261304094000_aviso_de_clima_abre_a_pesquisa.down.sql"
+    ]
+   },
+   {
+    "sha": "efeb8d4",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "security(anonimato): opinioes, pesquisa continua e enps nao mostram mais o autor (#1298)",
+    "files": [
+     "scripts/db-tests/anonimato-demais-pesquisas.sql",
+     "scripts/db-tests/esquema-anonimato.sql",
+     "scripts/db-tests/sugestao.yml",
+     "src/components/admin/enps/ENPSSubComponents.tsx",
+     "src/services/enpsService.ts",
+     "src/test/enpsService.test.ts",
+     "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql",
+     "supabase/rollbacks/20261304095000_anonimato_em_opinioes_engajamento_e_enps.down.sql"
+    ]
+   },
+   {
+    "sha": "fe02dc2",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(e041): XP mensal e o ganho do mes, datas de Brasilia e painel de quiz do gestor (#1297)",
+    "files": [
+     "scripts/db-tests/e041-xp-mensal.sql",
+     "scripts/db-tests/esquema-e041-xp-mensal.sql",
+     "scripts/db-tests/sugestao.yml",
+     "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql",
+     "supabase/rollbacks/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.down.sql"
+    ]
+   },
    {
     "sha": "db77a4d",
     "date": "2026-12-31",
@@ -223831,46 +224147,16 @@
      "scripts/db-tests/sugestao.yml",
      "supabase/tests/porta-indicadores-360.sql"
     ]
-   },
-   {
-    "sha": "bb431ed",
-    "date": "2026-12-31",
-    "author": "github-actions[bot]",
-    "subject": "chore: atualiza o grafo do Graphify [auto] (#1277)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
-   },
-   {
-    "sha": "a83fc84",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(banco): desfazer dos pesos da E456 devolve os valores sem apagar colunas (#1276)",
-    "files": [
-     "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
-     "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql"
-    ]
-   },
-   {
-    "sha": "ed7f414",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(banco): correcao dos pesos da E456 volta a gravar os 88 valores certos (#1275)",
-    "files": [
-     "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
-     "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-4.md",
-    7
+    "scripts/db-tests/sugestao.yml",
+    9
    ],
    [
-    "scripts/db-tests/sugestao.yml",
-    6
+    "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-4.md",
+    7
    ],
    [
     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
@@ -223897,14 +224183,6 @@
     2
    ],
    [
-    "graphify-out/GRAPH_REPORT.md",
-    2
-   ],
-   [
-    "graphify-out/manifest.json",
-    2
-   ],
-   [
     "src/components/navigation/PageShell.tsx",
     2
    ],
@@ -223917,31 +224195,39 @@
     2
    ],
    [
-    "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
-    2
-   ],
-   [
-    "src/lib/climateBenchmark.ts",
+    "scripts/db-tests/aviso-de-clima.sql",
     1
    ],
    [
-    "src/lib/engagementInsights.ts",
+    "scripts/db-tests/esquema-aviso-de-clima.sql",
     1
    ],
    [
-    "src/lib/pilaresDoClima.ts",
+    "supabase/migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql",
     1
    ],
    [
-    "src/services/climateSurveyService.ts",
+    "supabase/rollbacks/20261304094000_aviso_de_clima_abre_a_pesquisa.down.sql",
     1
    ],
    [
-    "src/constants/texts.ts",
+    "scripts/db-tests/anonimato-demais-pesquisas.sql",
     1
    ],
    [
-    "src/types/charts.ts",
+    "scripts/db-tests/esquema-anonimato.sql",
+    1
+   ],
+   [
+    "src/components/admin/enps/ENPSSubComponents.tsx",
+    1
+   ],
+   [
+    "src/services/enpsService.ts",
+    1
+   ],
+   [
+    "src/test/enpsService.test.ts",
     1
    ]
   ]

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 425,
+ "migrations": 428,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -290,6 +290,7 @@
   "create_auction_draft",
   "create_external_api_key",
   "create_prediction_market",
+  "data_local",
   "db_health_check",
   "deal_boss_damage",
   "decline_campaign_goal",
@@ -302,6 +303,7 @@
   "economy_reward_source",
   "enforce_campaign_team_consistency",
   "engagement_min_respondents",
+  "enps_respostas",
   "enqueue_push",
   "enroll_in_trail",
   "ensure_mission_progress",
@@ -437,6 +439,7 @@
   "log_wager_integrity_review_event",
   "lucky_drop_limite_diario",
   "lucky_drop_rewards",
+  "mantem_anonimato_ja_prometido",
   "mark_mentorship_mission_part",
   "meu_extrato_de_pontos",
   "minhas_tarefas_externas",
@@ -962,6 +965,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_mantem_anonimato",
+   "quando": "before",
+   "evento": "update of is_anonymous",
+   "tabela": "enps_surveys",
+   "funcao": "mantem_anonimato_ja_prometido"
+  },
+  {
    "nome": "trg_notify_admins_monthly_report",
    "quando": "after",
    "evento": "insert",
@@ -1219,6 +1229,13 @@
    "evento": "update",
    "tabela": "onboarding_progress",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_mantem_anonimato",
+   "quando": "before",
+   "evento": "update of is_anonymous",
+   "tabela": "opinions",
+   "funcao": "mantem_anonimato_ja_prometido"
   },
   {
    "nome": "update_opinions_updated_at",
@@ -13177,18 +13194,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "engagement_answers_admin_all",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "engagement_answers_manager_select",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "engagement_answers_user_insert",
      "comando": "insert",
      "para": "authenticated",
@@ -14005,9 +14010,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins can view all responses",
+     "nome": "Admin le respostas de eNPS identificado",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -14203,7 +14208,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_mantem_anonimato"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -21922,13 +21929,13 @@
     {
      "nome": "Responders can create responses",
      "comando": "insert",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
      "nome": "View opinion responses",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -22076,7 +22083,7 @@
     {
      "nome": "Manage opinion tags",
      "comando": "all",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -22225,7 +22232,7 @@
     {
      "nome": "View opinions",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -22276,6 +22283,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
+    "trg_mantem_anonimato",
     "update_opinions_updated_at"
    ],
    "sem_rls": false,
