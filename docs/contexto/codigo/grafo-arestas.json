@@ -2452,6 +2452,15 @@
    "src/services/loggingService.ts",
    "src/services/savedFiltersService.ts"
   ],
+  "src/components/gamification/ColecaoDeSelos.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/hooks/useGamificationAppearance.ts",
+   "src/lib/utils.ts",
+   "src/services/gamificationAppearanceService.ts"
+  ],
   "src/components/goals/GoalCard.tsx": [
    "src/components/ConfirmDialog.tsx",
    "src/components/ui/badge.tsx",
@@ -5206,7 +5215,9 @@
    "src/components/PageWrapper.tsx",
    "src/components/SEOHead.tsx",
    "src/components/achievements/AchievementGrid.tsx",
+   "src/components/gamification/ColecaoDeSelos.tsx",
    "src/components/navigation/index.ts",
+   "src/components/ui/accordion.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/error-state.tsx",

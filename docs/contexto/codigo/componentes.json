@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 548,
+ "total": 549,
  "orfaos": 0,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -309,7 +309,7 @@
     "BadgesETitulosAdmin"
    ],
    "export_default": null,
-   "linhas": 719,
+   "linhas": 747,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth",
@@ -3443,6 +3443,23 @@
    "dominio": "components",
    "hooks_locais": [
     "useTypePreferences"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/gamification/ColecaoDeSelos.tsx",
+   "exports": [
+    "ColecaoDeSelos"
+   ],
+   "export_default": null,
+   "linhas": 135,
+   "dominio": "components/gamification",
+   "hooks_locais": [
+    "useGamificationAppearance",
+    "useMyTitles"
    ],
    "tabelas": [],
    "edges": [],
@@ -6638,7 +6655,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6725,7 +6742,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 266,
+   "usado_por": 267,
    "orfao": false
   },
   {
@@ -6797,7 +6814,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 321,
+   "usado_por": 322,
    "orfao": false
   },
   {
@@ -7420,7 +7437,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 201,
+   "usado_por": 202,
    "orfao": false
   },
   {
@@ -7604,7 +7621,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "orfao": false
   },
   {
@@ -8061,7 +8078,7 @@
     "Achievements"
    ],
    "export_default": "Achievements",
-   "linhas": 261,
+   "linhas": 277,
    "dominio": "pages",
    "hooks_locais": [
     "useAllAchievements",

@@ -1282,7 +1282,7 @@
    "modulo": "components/admin",
    "arquivos": 57,
    "testes": 0,
-   "linhas": 15000,
+   "linhas": 15028,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4422,6 +4422,66 @@
    "pacotes_externos": [
     "lucide-react",
     "sonner"
+   ]
+  },
+  {
+   "modulo": "components/gamification",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 135,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useDeviceDetection",
+    "useGamificationAppearance",
+    "useGlobalMessage",
+    "useMyTitles"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "detect-new-device"
+   ],
+   "tabelas": [
+    "custom_badges",
+    "custom_titles",
+    "gamification_themes",
+    "new_device_alerts",
+    "user_devices",
+    "user_titles"
+   ],
+   "rpcs": [
+    "admin_profile_directory",
+    "registrar_meu_acesso"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks",
+    "lib",
+    "services"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
    ]
   },
   {
@@ -10343,6 +10403,7 @@
     "components/executive",
     "components/feedback",
     "components/filters",
+    "components/gamification",
     "components/goals",
     "components/lms",
     "components/luckywheel",
@@ -12429,6 +12490,7 @@
     "components/engagement",
     "components/feedback",
     "components/filters",
+    "components/gamification",
     "components/lms",
     "components/luckywheel",
     "components/manager",
@@ -13734,6 +13796,7 @@
     "components/engagement",
     "components/executive",
     "components/feedback",
+    "components/gamification",
     "components/goals",
     "components/lms",
     "components/luckywheel",
@@ -13873,7 +13936,7 @@
    "modulo": "pages",
    "arquivos": 95,
    "testes": 0,
-   "linhas": 29965,
+   "linhas": 29981,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -15125,6 +15188,7 @@
     "components/executive",
     "components/feedback",
     "components/filters",
+    "components/gamification",
     "components/goals",
     "components/lms",
     "components/luckywheel",
@@ -15207,7 +15271,7 @@
    "modulo": "services",
    "arquivos": 117,
    "testes": 1,
-   "linhas": 25594,
+   "linhas": 25595,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16037,6 +16101,7 @@
     "components/engagement",
     "components/feedback",
     "components/filters",
+    "components/gamification",
     "components/lms",
     "components/luckywheel",
     "components/manager",

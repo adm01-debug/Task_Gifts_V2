@@ -4745,7 +4745,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 216,
+   "usado_por": 217,
    "usado_por_modulos": [
     "components",
     "components/accessibility",
@@ -4759,6 +4759,7 @@
     "components/cards",
     "components/dashboard",
     "components/engagement",
+    "components/gamification",
     "components/goals",
     "components/luckywheel",
     "components/memory",
@@ -6921,7 +6922,7 @@
     "tituloCompleto"
    ],
    "export_default": null,
-   "linhas": 222,
+   "linhas": 223,
    "tabelas": [
     "custom_badges",
     "custom_titles",
@@ -6937,9 +6938,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/admin",
+    "components/gamification",
     "hooks"
    ],
    "coberto_por_testes": 1,

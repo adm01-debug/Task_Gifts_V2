@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 796,
+ "total": 797,
  "por_tipo": {
   "contrato": 4,
   "e2e": 5,
   "pytest": 2,
-  "unit": 783
+  "unit": 784
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 6
+   "arquivos": 7
   },
   {
    "padrao": "tests/",
@@ -136,6 +136,15 @@
     "src/components/auth/AuthFormContent.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "src/components/gamification/ColecaoDeSelos.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/shop/__tests__/ProductGridLoading.test.tsx",
@@ -7371,6 +7380,7 @@
   "src/components/executive/ExecutiveMetricCard.tsx": 1,
   "src/components/feedback/FeedbackRequestForm.tsx": 1,
   "src/components/feedback/FeedbackSummaryCard.tsx": 1,
+  "src/components/gamification/ColecaoDeSelos.tsx": 1,
   "src/components/lms/ModuleViewer.tsx": 3,
   "src/components/luckywheel/LuckyWheelPayoutPanel.tsx": 1,
   "src/components/manager/AtribuirQuestDialog.tsx": 1,

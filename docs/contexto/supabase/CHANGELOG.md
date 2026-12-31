@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 00:29 UTC
+
+- **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`
+
 ## 2026-12-30 21:47 UTC
 
 - **colunas** adicionado (4): `public.pesos_tarefa.cargo`, `public.pesos_tarefa.causa_externa`, `public.pesos_tarefa.codigo`, `public.pesos_tarefa.dano_tipico`

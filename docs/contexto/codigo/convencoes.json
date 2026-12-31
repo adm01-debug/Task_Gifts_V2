@@ -7,7 +7,7 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (470)",
+   "src/components (471)",
    "src/pages (69)",
    "src/contexts (6)"
   ],
@@ -24,12 +24,12 @@
   "testes": [
    "co-localizado (*.test) (768)",
    "outro (14)",
-   "co-localizado (__tests__) (6)"
+   "co-localizado (__tests__) (7)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-tests (56)",
+   "scripts/db-tests (57)",
    "scripts/ci (7)",
    "scripts/db-audit (4)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 21,
  "extensao_componentes": [
-  ".tsx (548)"
+  ".tsx (549)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(gamificacao): selos e titulos recuperados sobre a main atual (E338/E513 parte de gamificacao) (#1270)",
    "chore(garimpo): G037 reconferido com os 5 ramos de trabalho abertos um a um (#1268)",
    "chore(garimpo): fecha G033 e G025 com prova arquivo a arquivo (#1267)",
    "feat(e456): carga inicial de pesos, bonus com teto e estorno (#1254)",
-   "test(e338): prova da porta 360 vira teste de banco descartavel, sem criar admin em producao (#1265)",
-   "chore(garimpo): inventario das 6 fontes de trabalho descartado (#1264)"
+   "test(e338): prova da porta 360 vira teste de banco descartavel, sem criar admin em producao (#1265)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

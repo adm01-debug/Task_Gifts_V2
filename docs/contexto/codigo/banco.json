@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 422,
+ "migrations": 423,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -185,6 +185,7 @@
   "_climate_recompute_pillar_scores",
   "_grant_badge_internal",
   "_grant_card_pack_internal",
+  "_grant_titles_internal",
   "_guard_manager_or_admin_if_user",
   "_require_admin",
   "_require_manager_or_admin",
@@ -456,6 +457,7 @@
   "place_prediction_stake",
   "pode_revisar_reset_senha",
   "process_external_task",
+  "profiles_concede_titulos_por_nivel",
   "promote_webhook_secret",
   "propose_card_trade",
   "publish_auction",
@@ -519,6 +521,7 @@
   "settle_duel",
   "settle_prediction_market",
   "settle_tournament_rewards",
+  "shop_purchases_concede_titulos",
   "simular_atraso_da_tarefa",
   "skip_onboarding",
   "snapshot_lucky_wheel_payout",
@@ -562,6 +565,7 @@
   "update_notification_prefs_updated_at",
   "update_saved_filters_updated_at",
   "update_updated_at_column",
+  "user_achievements_concede_titulos",
   "user_combo_do_cliente_zerado",
   "user_has_passkeys",
   "user_wants_email_notification",
@@ -1313,6 +1317,13 @@
    "funcao": "handle_updated_at"
   },
   {
+   "nome": "trg_profiles_concede_titulos",
+   "quando": "after",
+   "evento": "update of level",
+   "tabela": "profiles",
+   "funcao": "profiles_concede_titulos_por_nivel"
+  },
+  {
    "nome": "update_profiles_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1488,6 +1499,13 @@
    "funcao": "log_purchase_requested"
   },
   {
+   "nome": "trg_shop_purchases_concede_titulos",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "shop_purchases",
+   "funcao": "shop_purchases_concede_titulos"
+  },
+  {
    "nome": "update_shop_rewards_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1584,6 +1602,13 @@
    "evento": "update",
    "tabela": "trail_modules",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_user_achievements_concede_titulos",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "user_achievements",
+   "funcao": "user_achievements_concede_titulos"
   },
   {
    "nome": "update_user_avatar_config_updated_at",
@@ -25254,6 +25279,7 @@
     "zapp-mensagens-canal"
    ],
    "triggers": [
+    "trg_profiles_concede_titulos",
     "update_profiles_updated_at"
    ],
    "sem_rls": false,
@@ -29997,7 +30023,8 @@
     "reward-approval-review"
    ],
    "triggers": [
-    "trg_log_purchase_requested"
+    "trg_log_purchase_requested",
+    "trg_shop_purchases_concede_titulos"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -31872,7 +31899,9 @@
    "usada_em_edges": [
     "competency-alerts"
    ],
-   "triggers": [],
+   "triggers": [
+    "trg_user_achievements_concede_titulos"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -33849,6 +33878,11 @@
      "nome": "idx_user_titles_user",
      "colunas": "user_id",
      "unico": false
+    },
+    {
+     "nome": "user_titles_user_title_uidx",
+     "colunas": "user_id, title_id",
+     "unico": true
     }
    ],
    "fks": [

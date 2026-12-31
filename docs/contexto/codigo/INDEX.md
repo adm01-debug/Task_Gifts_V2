@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `db032c9eec0a486fd2b170c5a744622bc8fb001f` (2026-12-30T19:24:43-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e04a75903da0783e88523384c0aa1e8f68c98f37` (2026-12-30T21:25:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1987), SQL (495), Markdown (99), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1989), SQL (498), Markdown (99), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,34 +34,34 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2671 |
-| arquivos_codigo | 2019 |
-| linhas_codigo | 341030 |
+| arquivos_total | 2676 |
+| arquivos_codigo | 2021 |
+| linhas_codigo | 341332 |
 | rotas | 98 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 30 |
-| modulos | 76 |
-| componentes | 548 |
+| modulos | 77 |
+| componentes | 549 |
 | hooks | 190 |
 | edge_functions | 26 |
 | tabelas | 261 |
-| migrations | 422 |
+| migrations | 423 |
 | cron_jobs | 48 |
-| testes | 796 |
+| testes | 797 |
 | workflows | 8 |
-| scripts | 79 |
+| scripts | 80 |
 | docs_md | 99 |
 
 ## Onde ficam as coisas
 - telas: src/pages (65), src/components (2)
-- componentes: src/components (470), src/pages (69), src/contexts (6)
+- componentes: src/components (471), src/pages (69), src/contexts (6)
 - hooks: src/hooks (163), src/components (20), src/contexts (6)
 - servicos_logica: src/lib (150), src/services (120), src/integrations (3)
-- testes: co-localizado (*.test) (768), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (768), outro (14), co-localizado (__tests__) (7)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (56), scripts/ci (7), scripts/db-audit (4)
+- scripts: scripts/db-tests (57), scripts/ci (7), scripts/db-audit (4)
 - docs: (raiz) (15), docs (9), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -312,14 +312,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
-- scripts_orfaos: 24 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql, scripts/db-tests/esquema-auditoria-ator.sql
+- scripts_orfaos: 25 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql, scripts/db-tests/esquema-auditoria-ator.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17295 nós · 44243 arestas · 1235 comunidades · grafo do commit `db032c9e`
-- comunidades maiores: vitest (389), card.tsx (372), button.tsx (347), cn (322), react (313), ManagerDashboard.tsx (198), @testing-library/react (195), react-router-dom (151), PesosDeTarefa.tsx (149), Shop.tsx (132), @tanstack/react-query (129), QuestBuilder.tsx (121)
+- 17322 nós · 44306 arestas · 1267 comunidades · grafo do commit `e04a7590`
+- comunidades maiores: button.tsx (452), vitest (417), lucide-react (344), @tanstack/react-query (322), cn (242), react (199), client.ts (160), useAuth (153), trackEventos.ts (149), badge.tsx (142), Profile.tsx (141), MobileBottomNav.tsx (137)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -334,10 +334,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/LeagueCard.tsx (14)
 - src/index.css (14)
 - src/pages/TrailDetail.tsx (14)
+- src/pages/Achievements.tsx (13)
 - tailwind.config.ts (13)
 - src/components/LiveLeaderboard.tsx (12)
 - src/components/profile/ProfileAchievements.tsx (12)
-- src/pages/Achievements.tsx (12)
 - src/components/WeeklyChallengeCard.tsx (11)
 
 ## Workflows
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `e04a759` feat(gamificacao): selos e titulos recuperados sobre a main atual (E338/E513 parte de gamificacao) (#1270)
 - 2026-12-30 `db032c9` chore(garimpo): G037 reconferido com os 5 ramos de trabalho abertos um a um (#1268)
 - 2026-12-30 `8a98d63` chore(garimpo): fecha G033 e G025 com prova arquivo a arquivo (#1267)
 - 2026-12-30 `a95037a` feat(e456): carga inicial de pesos, bonus com teto e estorno (#1254)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `0522c85` fix(banco): trilha de exclusao nas duas tabelas tecnicas (E183) (#1250)
 - 2026-12-30 `fcdf0a1` feat(e456): tela de peso das tarefas ligada ao banco (#1251)
 - 2026-12-29 `11873de` fix: retirar a exportacao de relatorio (CSV/Excel) das telas restantes (#1249)
-- 2026-12-29 `b3bcd34` feat: modelo 'nada se perde' generico para adotar em qualquer sistema (E768) (#1247)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

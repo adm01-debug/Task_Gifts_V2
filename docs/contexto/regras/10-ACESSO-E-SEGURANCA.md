@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db032c9eec` · branch `main` · 2026-12-30 23:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e04a75903d` · branch `main` · 2026-12-31 00:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -891,7 +891,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | public | all | `quiz_registrar_resposta`, `_grant_badge_internal`, `quiz_registrar_score` |
 | revoke | public, anon | all | `unblock_board_players`, `list_stuck_board_players`, `unblock_board_players`, `unblock_board_players`, `unblock_board_players` |
 | revoke | public, anon | execute | `refresh_weekly_challenges`, `advance_challenge`, `add_coins` |
-| revoke | public, anon, authenticated | all | `direct_duels_guarda_cliente` |
+| revoke | public, anon, authenticated | all | `direct_duels_guarda_cliente`, `_grant_titles_internal`, `profiles_concede_titulos_por_nivel`, `user_achievements_concede_titulos`, `shop_purchases_concede_titulos` |
 | revoke | public, anon, authenticated | delete | `direct_duels` |
 | revoke | public, anon, authenticated | execute | `apply_task_penalty`, `reset_weekly_challenges`, `advance_challenge`, `avancar_desafio_do_usuario`, `advance_challenge`, `reset_weekly_challenges`, `tg_desafio_semanal`, `tg_desafio_feedback`, `avancar_desafio_do_usuario`, `complete_external_task`, `process_external_task` |
 | revoke | public, anon, authenticated | insert, update, delete | `profiles_public` |

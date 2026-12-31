@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 79,
+ "total": 80,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -676,6 +676,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/titulos-compra.sql",
+   "descricao": null,
+   "linhas": 20,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

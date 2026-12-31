@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "db032c9eec0a486fd2b170c5a744622bc8fb001f",
+  "sha": "e04a75903da0783e88523384c0aa1e8f68c98f37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-30 23:11 UTC",
-  "files_total": 2687,
-  "code_files": 2520,
-  "code_lines": 412712
+  "generated_at": "2026-12-31 00:27 UTC",
+  "files_total": 2692,
+  "code_files": 2525,
+  "code_lines": 413256
  },
  "version": "1.3.2",
- "facts_hash": "1cc7379930f7c8df",
+ "facts_hash": "4f300216de620b51",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -207,8 +207,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1043,
-   ".tsx": 946,
-   ".sql": 495,
+   ".tsx": 948,
+   ".sql": 498,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -40791,6 +40791,14 @@
     "src": "supabase/migrations/20261300100000_ledger_das_aplicacoes_manuais.sql"
    },
    {
+    "name": "user_titles_user_title_uidx",
+    "table": "user_titles",
+    "columns": "user_id, title_id",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql"
+   },
+   {
     "name": "idx_registros_excluidos_tabela",
     "table": "registros_excluidos",
     "columns": "tabela, id DESC",
@@ -41498,6 +41506,7 @@
    "supabase/migrations/20261300800000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261300900000_kudos_so_pela_rpc.sql",
    "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql",
+   "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql",
    "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
    "supabase/migrations/20261301100100_combo_calculado_no_servidor.sql",
    "supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql",
@@ -41513,6 +41522,7 @@
    "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
    "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
    "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql",
+   "supabase/rollbacks/20261301000500_catalogo_de_selos_e_entrega_de_titulos.down.sql",
    "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
    "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
    "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
@@ -54363,6 +54373,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "_grant_titles_internal",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "profiles_concede_titulos_por_nivel",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "user_achievements_concede_titulos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "shop_purchases_concede_titulos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "registros_excluidos",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated, service_role",
@@ -56636,7 +56678,10 @@
      "announcements",
      "attendance_records",
      "checkins",
+     "custom_badges",
+     "custom_titles",
      "development_plan_actions",
+     "gamification_themes",
      "goals",
      "kudos",
      "mentorship_pairs",
@@ -56647,14 +56692,16 @@
      "trail_enrollments",
      "user_achievements",
      "user_devices",
-     "user_roles"
+     "user_roles",
+     "user_titles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "admin_profile_directory",
      "registrar_meu_acesso",
      "unlock_achievement_secure"
     ],
-    "deps_count": 111
+    "deps_count": 115
    },
    {
     "path": "",
@@ -61605,7 +61652,7 @@
     "file": ".github/workflows/graphify-diario.yml"
    }
   ],
-  "components_count": 516,
+  "components_count": 518,
   "hooks": [
    {
     "name": "useContacts",
@@ -64229,8 +64276,8 @@
   },
   {
    "module": "scripts",
-   "files": 89,
-   "lines": 25264,
+   "files": 90,
+   "lines": 25284,
    "tables": [
     "a",
     "contacts",
@@ -64430,8 +64477,8 @@
   },
   {
    "module": "src/components",
-   "files": 510,
-   "lines": 90802,
+   "files": 512,
+   "lines": 91087,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -65045,7 +65092,7 @@
   {
    "module": "src/pages",
    "files": 96,
-   "lines": 30152,
+   "lines": 30168,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -65216,7 +65263,7 @@
   {
    "module": "src/services",
    "files": 121,
-   "lines": 26236,
+   "lines": 26237,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -66016,8 +66063,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 422,
-   "lines": 59430,
+   "files": 423,
+   "lines": 59617,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66108,8 +66155,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 7,
-   "lines": 616,
+   "files": 8,
+   "lines": 651,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66119,6 +66166,7 @@
     "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
     "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
     "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql",
+    "supabase/rollbacks/20261301000500_catalogo_de_selos_e_entrega_de_titulos.down.sql",
     "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
     "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
     "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
@@ -72300,6 +72348,11 @@
    },
    {
     "file": "src/components/admin/BadgesETitulosAdmin.tsx",
+    "field": "titulo-requisito",
+    "rules": "type=number, min=1"
+   },
+   {
+    "file": "src/components/admin/BadgesETitulosAdmin.tsx",
     "field": "titulo-max",
     "rules": "max, type=number, min=1, max"
    },
@@ -76737,6 +76790,10 @@
    {
     "file": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
     "value": "manager"
+   },
+   {
+    "file": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql",
+    "value": "admin"
    },
    {
     "file": "supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql",
@@ -103762,6 +103819,30 @@
    {
     "file": "src/components/auth/__tests__/AuthFormContent.test.tsx",
     "name": "lockout não trava o cadastro (isLocked só vale no login)"
+   },
+   {
+    "file": "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx",
+    "name": "ColecaoDeSelos"
+   },
+   {
+    "file": "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx",
+    "name": "mostra esqueleto de carregamento enquanto o catalogo nao chega"
+   },
+   {
+    "file": "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx",
+    "name": "mostra o erro quando o catalogo falha"
+   },
+   {
+    "file": "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx",
+    "name": "nao ocupa espaco quando nao ha selo nem titulo cadastrado"
+   },
+   {
+    "file": "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx",
+    "name": "lista os selos com o XP e as moedas que valem"
+   },
+   {
+    "file": "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx",
+    "name": "marca como conquistado somente o titulo que a pessoa ja tem"
    },
    {
     "file": "src/components/shop/__tests__/ProductGridLoading.test.tsx",
@@ -166955,6 +167036,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "_grant_titles_internal",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "profiles_concede_titulos_por_nivel",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "user_achievements_concede_titulos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "shop_purchases_concede_titulos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "registros_excluidos",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated, service_role",
@@ -170997,6 +171110,10 @@
    ],
    "uses_service_role": true
   },
+  "scripts/db-tests/titulos-compra.sql": {
+   "path": "scripts/db-tests/titulos-compra.sql",
+   "lines": 20
+  },
   "scripts/maintenance/lib.mjs": {
    "path": "scripts/maintenance/lib.mjs",
    "lines": 937,
@@ -174077,7 +174194,7 @@
   },
   "src/components/admin/BadgesETitulosAdmin.tsx": {
    "path": "src/components/admin/BadgesETitulosAdmin.tsx",
-   "lines": 719,
+   "lines": 747,
    "exports": [
     "function BadgesETitulosAdmin"
    ],
@@ -174089,6 +174206,10 @@
     {
      "field": "selo-moedas",
      "rules": "type=number, min=0"
+    },
+    {
+     "field": "titulo-requisito",
+     "rules": "type=number, min=1"
     },
     {
      "field": "titulo-max",
@@ -177106,6 +177227,26 @@
      "params": "id: string",
      "body": "const alvo = filters.find((f) => f.id === id); if (!alvo) return; setSelectedId(id); applyRef.current((alvo.filters ?? {}) as SavedFilterPayload); toast.success(`Filtro \"${alvo.name}\" aplicado`);"
     }
+   ]
+  },
+  "src/components/gamification/ColecaoDeSelos.tsx": {
+   "path": "src/components/gamification/ColecaoDeSelos.tsx",
+   "lines": 135,
+   "exports": [
+    "function ColecaoDeSelos"
+   ]
+  },
+  "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx": {
+   "path": "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx",
+   "lines": 122,
+   "is_test": true,
+   "tests": [
+    "ColecaoDeSelos",
+    "mostra esqueleto de carregamento enquanto o catalogo nao chega",
+    "mostra o erro quando o catalogo falha",
+    "nao ocupa espaco quando nao ha selo nem titulo cadastrado",
+    "lista os selos com o XP e as moedas que valem",
+    "marca como conquistado somente o titulo que a pessoa ja tem"
    ]
   },
   "src/components/goals/GoalCard.tsx": {
@@ -190901,7 +191042,7 @@
   },
   "src/pages/Achievements.tsx": {
    "path": "src/pages/Achievements.tsx",
-   "lines": 261,
+   "lines": 277,
    "exports": [
     "function Achievements"
    ]
@@ -196821,7 +196962,7 @@
   },
   "src/services/gamificationAppearanceService.ts": {
    "path": "src/services/gamificationAppearanceService.ts",
-   "lines": 222,
+   "lines": 223,
    "exports": [
     "interface GamificationTheme",
     "interface CustomBadge",
@@ -224696,6 +224837,13 @@
    "path": "supabase/migrations/20261301000000_metas_da_semana_no_servidor.sql",
    "lines": 90
   },
+  "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql": {
+   "path": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql",
+   "lines": 187,
+   "role_checks": [
+    "admin"
+   ]
+  },
   "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql": {
    "path": "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
    "lines": 257,
@@ -224787,6 +224935,10 @@
   "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql": {
    "path": "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql",
    "lines": 224
+  },
+  "supabase/rollbacks/20261301000500_catalogo_de_selos_e_entrega_de_titulos.down.sql": {
+   "path": "supabase/rollbacks/20261301000500_catalogo_de_selos_e_entrega_de_titulos.down.sql",
+   "lines": 35
   },
   "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql": {
    "path": "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
@@ -224942,10 +225094,27 @@
   }
  },
  "git": {
-  "sha": "db032c9eec0a486fd2b170c5a744622bc8fb001f",
+  "sha": "e04a75903da0783e88523384c0aa1e8f68c98f37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e04a759",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(gamificacao): selos e titulos recuperados sobre a main atual (E338/E513 parte de gamificacao) (#1270)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md",
+     "scripts/db-tests/titulos-compra.sql",
+     "src/components/admin/BadgesETitulosAdmin.tsx",
+     "src/components/gamification/ColecaoDeSelos.tsx",
+     "src/components/gamification/__tests__/ColecaoDeSelos.test.tsx",
+     "src/pages/Achievements.tsx",
+     "src/services/gamificationAppearanceService.ts",
+     "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql",
+     "supabase/rollbacks/20261301000500_catalogo_de_selos_e_entrega_de_titulos.down.sql"
+    ]
+   },
    {
     "sha": "db032c9",
     "date": "2026-12-30",
@@ -225386,16 +225555,6 @@
      ".impeccable/hook.cache.json",
      "src/services/gamificationAppearanceService.ts"
     ]
-   },
-   {
-    "sha": "ed40f4d",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(metas): tela de metas em portugues simples (#1235)",
-    "files": [
-     "src/components/goals/GoalCard.tsx",
-     "src/pages/Goals.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -225409,7 +225568,7 @@
    ],
    [
     "docs/garimpo/INVENTARIO.md",
-    3
+    4
    ],
    [
     "src/App.tsx",
@@ -225426,6 +225585,10 @@
    [
     "eslint-suppressions.json",
     3
+   ],
+   [
+    "src/services/gamificationAppearanceService.ts",
+    2
    ],
    [
     "src/test/dashboardSemFormulaFicticia.test.ts",
@@ -225473,10 +225636,6 @@
    ],
    [
     "scripts/db-tests/esquema-exclusao-logica.sql",
-    2
-   ],
-   [
-    "scripts/db-tests/exclusao-logica.sql",
     2
    ]
   ]

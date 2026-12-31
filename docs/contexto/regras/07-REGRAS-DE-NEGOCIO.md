@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db032c9eec` · branch `main` · 2026-12-30 23:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e04a75903d` · branch `main` · 2026-12-31 00:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2108,6 +2108,7 @@ _nenhum item encontrado_
 | `expires_at` | type=date | `src/components/admin/AnnouncementPublisher.tsx` |
 | `selo-xp` | type=number, min=0 | `src/components/admin/BadgesETitulosAdmin.tsx` |
 | `selo-moedas` | type=number, min=0 | `src/components/admin/BadgesETitulosAdmin.tsx` |
+| `titulo-requisito` | type=number, min=1 | `src/components/admin/BadgesETitulosAdmin.tsx` |
 | `titulo-max` | max, type=number, min=1, max | `src/components/admin/BadgesETitulosAdmin.tsx` |
 | `date` | type=date | `src/components/admin/CelebrationManager.tsx` |
 | `xp` | type=number, min=0 | `src/components/admin/CelebrationManager.tsx` |
@@ -4250,6 +4251,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
+| `admin` | `supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql` |
 | `admin` | `supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql` |
 | `manager` | `supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql` |
 | `admin` | `supabase/migrations/20261301200100_loja_admin_volta_a_gravar.sql` |
@@ -4258,7 +4260,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql` |
 
-## K. Testes como especificação (6936 testes em 779 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6942 testes em 780 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4562,7 +4564,7 @@ _nenhum item encontrado_
 | `src/test/quizTitulo102.test.ts` | 7 | E102 — tela de quiz com título e jogos do tamanho do conteúdo · a tela tem título: o PageShell deixa de esconder o header · a faixa vazia de 49 px acima do conteúdo não existe mais · os cards de jogo não esticam até a altura do ranking … |
 | `src/test/recompensasLoja110.test.ts` | 7 | Lista de recompensas da loja administrativa (E110) · as raridades usam as cores do tema, sem paleta crua · o texto da raridade não carrega cor própria · o preço sai com separador de milhar … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
-| … +479 linhas — lista completa em `context.json` | | |
+| … +480 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

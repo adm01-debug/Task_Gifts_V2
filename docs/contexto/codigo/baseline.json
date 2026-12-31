@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "db032c9eec0a486fd2b170c5a744622bc8fb001f",
+  "commit": "e04a75903da0783e88523384c0aa1e8f68c98f37",
   "branch": "main",
-  "data_commit": "2026-12-30T19:24:43-03:00",
+  "data_commit": "2026-12-30T21:25:51-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e04a759",
+    "data": "2026-12-30",
+    "assunto": "feat(gamificacao): selos e titulos recuperados sobre a main atual (E338/E513 parte de gamificacao) (#1270)"
+   },
    {
     "sha": "db032c9",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "3b91a5d",
     "data": "2026-12-29",
     "assunto": "feat(missoes): semeia as missoes de departamento que o motor ja sabia medir (#1238)"
-   },
-   {
-    "sha": "ce9e7f2",
-    "data": "2026-12-29",
-    "assunto": "fix(notificacao): liga a notificacao a fila de push do aparelho (#1236)"
    }
   ],
-  "arquivos_mudados_7d": 943,
+  "arquivos_mudados_7d": 947,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 138
+    "mudancas": 139
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -238,6 +238,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/pages/Achievements.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "tailwind.config.ts",
     "mudancas": 13
    },
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": "src/components/profile/ProfileAchievements.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/pages/Achievements.tsx",
     "mudancas": 12
    },
    {
@@ -310,23 +310,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2671,
-  "arquivos_codigo": 2019,
-  "linhas_codigo": 341030,
+  "arquivos_total": 2676,
+  "arquivos_codigo": 2021,
+  "linhas_codigo": 341332,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
-  "modulos": 76,
-  "componentes": 548,
+  "modulos": 77,
+  "componentes": 549,
   "hooks": 190,
   "edge_functions": 26,
   "tabelas": 261,
-  "migrations": 422,
+  "migrations": 423,
   "cron_jobs": 48,
-  "testes": 796,
+  "testes": 797,
   "workflows": 8,
-  "scripts": 79,
+  "scripts": 80,
   "docs_md": 99
  },
  "por_pasta": {
@@ -391,8 +391,8 @@
    "linhas": 475
   },
   "src/components": {
-   "arquivos": 510,
-   "linhas": 90802
+   "arquivos": 512,
+   "linhas": 91087
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,11 +424,11 @@
   },
   "src/pages": {
    "arquivos": 96,
-   "linhas": 30152
+   "linhas": 30168
   },
   "src/services": {
    "arquivos": 121,
-   "linhas": 26236
+   "linhas": 26237
   },
   "src/stories": {
    "arquivos": 28,
@@ -545,16 +545,16 @@
    "linhas": 767
   },
   {
+   "arquivo": "src/components/admin/BadgesETitulosAdmin.tsx",
+   "linhas": 747
+  },
+  {
    "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
    "linhas": 744
   },
   {
    "arquivo": "src/components/admin/MensagensColaboradores.tsx",
    "linhas": 723
-  },
-  {
-   "arquivo": "src/components/admin/BadgesETitulosAdmin.tsx",
-   "linhas": 719
   },
   {
    "arquivo": "src/hooks/useSoundEffects.tsx",
@@ -749,7 +749,8 @@
    "scripts/db-tests/missao-e-kudos-sem-forja.sql",
    "scripts/db-tests/ponto-no-servidor.sql",
    "scripts/db-tests/relatorio-executivo.sql",
-   "scripts/db-tests/resgate-com-teto.sql"
+   "scripts/db-tests/resgate-com-teto.sql",
+   "scripts/db-tests/titulos-compra.sql"
   ],
   "env_usadas_nao_declaradas": [
    "DEV",
