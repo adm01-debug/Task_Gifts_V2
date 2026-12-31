@@ -440,7 +440,8 @@ BEGIN
 END
 $correcao$;
 
-SELECT dano_tipico = 5 AS d5, count(*) AS q, min(dano_tipico) AS mn, max(dano_tipico) AS mx, count(DISTINCT dano_tipico) AS tip FROM public.pesos_tarefa GROUP BY 1;
+DO $$ DECLARE r record; c text; BEGIN FOR c IN SELECT unnest(ARRAY['SU-12','CH-22','DP-01']) LOOP SELECT dano_tipico INTO STRICT r FROM public.pesos_tarefa WHERE codigo = c LIMIT 1; RAISE NOTICE 'deb9 % -> %', c, r.dano_tipico; END LOOP; END $$;
+DO $$ DECLARE v integer; BEGIN SELECT dano_tipico INTO v FROM public.pesos_tarefa WHERE codigo = 'SU-12'; RAISE NOTICE 'deb8 SU-12 em plpgsql = %', v; END $$;
 
 
 COMMIT;
