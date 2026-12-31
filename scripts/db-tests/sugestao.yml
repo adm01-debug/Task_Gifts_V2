@@ -44,3 +44,17 @@
   teste: missao-e-kudos-sem-forja.sql
   migrations:
     - 20261301300000_missao_e_kudos_sem_forja.sql
+
+# E513: horas de treino vem da duracao real dos modulos (20261230124500) e o
+# relatorio executivo deixa de somar unidades diferentes (20261230132000).
+# Cada prova e do objeto que ela exercita; com o nome so do teste, a suite
+# acha a migration aqui e o esquema minimo aqui.
+- esquema: esquema-metricas-executivas.sql
+  teste: metricas-executivas.sql
+  migrations:
+    - 20261230124500_e513_horas_de_treino_reais.sql
+
+- esquema: esquema-relatorio-executivo.sql
+  teste: relatorio-executivo.sql
+  migrations:
+    - 20261230132000_e513_relatorio_sem_formula.sql

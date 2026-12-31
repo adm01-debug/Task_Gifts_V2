@@ -1,6 +1,10 @@
 -- Esquema minimo para o teste da E513 (horas de treino reais):
 -- get_executive_metrics() le profiles, attendance_records, kudos,
 -- trail_enrollments, module_progress e trail_modules.
+-- Os papeis vem antes: a migration revoga/granta para eles.
+create role anon;
+create role authenticated;
+create role service_role;
 create schema if not exists auth;
 create or replace function auth.uid() returns uuid language sql stable as $$
   select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
