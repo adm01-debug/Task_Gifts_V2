@@ -17,6 +17,7 @@ import {
   pct,
   resolveDepartmentName,
 } from "@/lib/bossReport";
+import { BOSS_REPORT_TABLE_HEADERS, buildBossReportTables } from "@/lib/bossReportTabela";
 import { cn } from "@/lib/utils";
 
 const WINDOWS = [
@@ -69,6 +70,7 @@ export function BossConsolidatedReportCard({
   );
 
   const { meta, history, goals, comparison } = report;
+  const tables = useMemo(() => buildBossReportTables(report, nameById), [report, nameById]);
 
   return (
     <Card className={cn("mt-4 border-border/60 bg-card/70 backdrop-blur", className)}>
@@ -159,10 +161,81 @@ export function BossConsolidatedReportCard({
                 recorte por janela.
               </p>
             )}
+
+            <ReportTable
+              title="2. Tendência mensal"
+              headers={BOSS_REPORT_TABLE_HEADERS.trend}
+              rows={tables.trend}
+              empty="Nenhum mês no recorte."
+            />
+            <ReportTable
+              title="3. Comparativo entre departamentos"
+              headers={BOSS_REPORT_TABLE_HEADERS.comparison}
+              rows={tables.comparison}
+              empty="Nenhum departamento no recorte."
+            />
+            <ReportTable
+              title="4. Metas de aproveitamento"
+              headers={BOSS_REPORT_TABLE_HEADERS.goals}
+              rows={tables.goals}
+              empty="Nenhum departamento avaliado."
+            />
+            <ReportTable
+              title="5. Batalhas concluídas"
+              headers={BOSS_REPORT_TABLE_HEADERS.battles}
+              rows={tables.battles}
+              empty="Nenhuma batalha concluída no recorte."
+            />
           </>
         )}
       </CardContent>
     </Card>
+  );
+}
+
+function ReportTable({
+  title,
+  headers,
+  rows,
+  empty,
+}: {
+  title: string;
+  headers: readonly string[];
+  rows: string[][];
+  empty: string;
+}) {
+  return (
+    <div className="space-y-2">
+      <p className="text-sm font-medium">{title}</p>
+      {rows.length === 0 ? (
+        <p className="text-xs text-muted-foreground">{empty}</p>
+      ) : (
+        <div className="overflow-x-auto rounded-lg border border-border/60">
+          <table className="w-full text-xs">
+            <thead className="bg-muted/40 text-muted-foreground">
+              <tr>
+                {headers.map((h) => (
+                  <th key={h} scope="col" className="whitespace-nowrap px-2 py-1 text-left font-medium">
+                    {h.replace(/_/g, " ")}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, i) => (
+                <tr key={i} className="border-t border-border/40">
+                  {row.map((cell, j) => (
+                    <td key={j} className="whitespace-nowrap px-2 py-1 tabular-nums">
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
   );
 }
 
