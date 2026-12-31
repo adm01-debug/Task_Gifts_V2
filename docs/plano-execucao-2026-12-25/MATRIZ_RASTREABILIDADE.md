@@ -118,11 +118,11 @@
 | E03-L195 | useTrails.ts: parte sem uso ou incompleta | estado/03:195 | 🟨 parcial | E015 |  |
 | E03-L198 | useUnsavedChanges.ts: parte sem uso ou incompleta | estado/03:198 | 🟨 parcial | E137 |  |
 | E03-L399 | GamificationContext.tsx: parte sem uso ou incompleta | estado/03:399 | 🟨 parcial | E017 |  |
-| E03-L408 | formatters.ts: sobra sem uso | estado/03:408 | ⬛ resíduo | E182 |  |
-| E03-L409 | validators.ts: sobra sem uso | estado/03:409 | ⬛ resíduo | E182 |  |
-| E03-L410 | texts.ts: sobra sem uso | estado/03:410 | ⬛ resíduo | E182 |  |
-| E03-L411 | charts.ts: sobra sem uso | estado/03:411 | ⬛ resíduo | E182 |  |
-| E03-L412 | goals.ts: sobra sem uso | estado/03:412 | ⬛ resíduo | E182 |  |
+| E03-L408 | formatters.ts: sobra sem uso | estado/03:408 | ✅ resolvido (E182) | E182 |  |
+| E03-L409 | validators.ts: sobra sem uso | estado/03:409 | ✅ resolvido (E182) | E182 |  |
+| E03-L410 | texts.ts: sobra sem uso | estado/03:410 | ✅ resolvido (E182) | E182 |  |
+| E03-L411 | charts.ts: sobra sem uso | estado/03:411 | ✅ resolvido (E182) | E182 |  |
+| E03-L412 | goals.ts: sobra sem uso | estado/03:412 | ✅ resolvido (E182) | E182 |  |
 | OBS-E03-01 | useUpdateTrail: ligar no botão Publicar da trilha | estado/03:221-296 | 🟦 órfão | E015 |  |
 | OBS-E03-02 | useDeleteTrail: ligar na edição da trilha | estado/03:221-296 | 🟦 órfão | E107 |  |
 | OBS-E03-03 | useAddPrerequisite: ligar na tela de pré-requisitos | estado/03:221-296 | 🟦 órfão | E108 |  |
