@@ -48,14 +48,14 @@
 
 ## Policies (RLS)
 
-### `Admins can view all responses`
+### `Admin le respostas de eNPS identificado`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `has_role(auth.uid(), 'admin'::app_role)` |
+| roles | authenticated |
+| USING | `(has_role(auth.uid(), 'admin'::app_role) AND (EXISTS ( SELECT 1    FROM enps_surveys s   WHERE ((s.id = enps_responses.survey_id) AND (NOT s.is_anonymous)))))` |
 | WITH CHECK |  |
 
 ### `Users can submit their responses`

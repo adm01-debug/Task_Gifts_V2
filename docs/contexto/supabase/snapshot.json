@@ -56368,6 +56368,15 @@
           "jobname": "pdi_due_reminder_diario",
           "schedule": "0 12 * * 1-5",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.send_pulse_survey_reminders();",
+          "database": "postgres",
+          "jobid": 86,
+          "jobname": "pulse-survey-reminders",
+          "schedule": "0 12 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -56843,7 +56852,6 @@
             "public.get_executive_metrics",
             "public.get_monthly_trends",
             "public.get_nine_box_distribution",
-            "public.get_quiz_category_stats",
             "public.get_security_stats",
             "public.get_sequence_procedure_stats",
             "public.list_external_api_keys",
@@ -56930,6 +56938,7 @@
             "public.admin_profile_directory",
             "public.award_campaign_team_split",
             "public.get_leaderboard_api",
+            "public.get_quiz_category_stats",
             "public.get_user_stats_api",
             "public.revert_campaign_team_split",
             "public.settle_boss_battle"
@@ -62145,6 +62154,47 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_quando timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/e041-xp-mensal.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql",
+              "hits": 10
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.get_monthly_trends"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "50c2f8857964b523",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "data_local",
+        "owner": "postgres",
+        "returns": "date",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [],
@@ -62698,6 +62748,41 @@
         "security_definer": false,
         "strict": false,
         "volatility": "immutable"
+      },
+      {
+        "args": "p_survey_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/anonimato-demais-pesquisas.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "c9eb4767f76d9d04",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "enps_respostas",
+        "owner": "postgres",
+        "returns": "TABLE(score integer, category text, follow_up_answer text, created_at timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_user_id uuid, p_type text, p_title text, p_message text, p_dedupe_key text, p_url text, p_data jsonb",
@@ -65143,7 +65228,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "20a50be41628a95c",
+        "definition_sha": "08d623f826f4c31e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -65706,7 +65791,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9de137661781bfa0",
+        "definition_sha": "8a4fb2d885fb0b51",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -66910,6 +66995,7 @@
             "public.create_prediction_market",
             "public.deal_boss_damage",
             "public.delete_board_trail",
+            "public.enps_respostas",
             "public.estornar_ganho_da_tarefa",
             "public.fechar_ciclo_ligas",
             "public.generate_action_plan_from_factor",
@@ -66954,6 +67040,7 @@
             "public.pode_revisar_reset_senha",
             "public.promote_webhook_secret",
             "public.publish_auction",
+            "public.pulse_respostas_sem_autor",
             "public.rbac_set_role_permissions",
             "public.rbac_set_user_roles",
             "public.report_tournament_match",
@@ -68613,6 +68700,44 @@
         "volatility": "immutable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.enps_surveys.trg_mantem_anonimato",
+            "public.opinions.trg_mantem_anonimato"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "c8b00551f9c6c739",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "mantem_anonimato_ja_prometido",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_pair_id uuid, p_mission_id uuid",
         "callers": {
           "code": [
@@ -69573,6 +69698,82 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.pulse_surveys.trg_pulse_mantem_anonimato"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "00e419f3ef4c83dd",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "pulse_mantem_anonimato",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_survey_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/pesquisa-rapida-anonima.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "97eaa0fc6a964d9f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "pulse_respostas_sem_autor",
+        "owner": "postgres",
+        "returns": "SETOF jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_reward_id uuid, p_quantity integer, p_request_id uuid",
@@ -71408,7 +71609,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "8b2a2b573a014e70",
+        "definition_sha": "f7dcdc2d4dc201bb",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -71494,6 +71695,38 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "send_pdi_due_reminders",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [
+            "86:pulse-survey-reminders"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Lembrete da pesquisa rapida nos 3 ultimos dias, para quem pode ver e nao respondeu. Um por pessoa, pesquisa e dia.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "eeb6850c77aa14e8",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "send_pulse_survey_reminders",
         "owner": "postgres",
         "returns": "integer",
         "schema": "public",
@@ -74032,6 +74265,7 @@
             "public.send_climate_survey_reminders",
             "public.send_engagement_reminders",
             "public.send_pdi_due_reminders",
+            "public.send_pulse_survey_reminders",
             "public.settle_auction"
           ],
           "triggers": [],
@@ -91945,18 +92179,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.engagement_answers.engagement_answers_admin_all",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.engagement_answers.engagement_answers_manager_select",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.engagement_answers.engagement_answers_user_insert",
         "severity": "BAIXA"
       },
@@ -92017,7 +92239,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.enps_responses.Admins can view all responses",
+        "object": "public.enps_responses.Admin le respostas de eNPS identificado",
         "severity": "BAIXA"
       },
       {
@@ -92977,7 +93199,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.pulse_responses.Managers can view anonymous aggregated responses",
+        "object": "public.pulse_responses.Gestao le respostas de pesquisa identificada",
         "severity": "BAIXA"
       },
       {
@@ -96286,6 +96508,31 @@
         "name": "pesos_corrigidos_bonus_e_estorno",
         "statements": null,
         "version": "20261304091100"
+      },
+      {
+        "name": "lembrete_da_pesquisa_rapida",
+        "statements": null,
+        "version": "20261304092000"
+      },
+      {
+        "name": "pesquisa_rapida_anonima_de_verdade",
+        "statements": null,
+        "version": "20261304093000"
+      },
+      {
+        "name": "aviso_de_clima_abre_a_pesquisa",
+        "statements": null,
+        "version": "20261304094000"
+      },
+      {
+        "name": "anonimato_em_opinioes_engajamento_e_enps",
+        "statements": null,
+        "version": "20261304095000"
+      },
+      {
+        "name": "e041_xp_do_mes_e_dia_de_brasilia",
+        "statements": null,
+        "version": "20261305150000"
       }
     ],
     "policies": [
@@ -98414,30 +98661,6 @@
         "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "engagement_answers_admin_all",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "engagement_answers",
-        "using": "has_role(auth.uid(), 'admin'::app_role)",
-        "with_check": "has_role(auth.uid(), 'admin'::app_role)"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "engagement_answers_manager_select",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "engagement_answers",
-        "using": "has_role(auth.uid(), 'manager'::app_role)",
-        "with_check": null
-      },
-      {
         "cmd": "INSERT",
         "name": "engagement_answers_user_insert",
         "permissive": "PERMISSIVE",
@@ -98583,14 +98806,14 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Admins can view all responses",
+        "name": "Admin le respostas de eNPS identificado",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "enps_responses",
-        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) AND (EXISTS ( SELECT 1\n   FROM enps_surveys s\n  WHERE ((s.id = enps_responses.survey_id) AND (NOT s.is_anonymous)))))",
         "with_check": null
       },
       {
@@ -100158,23 +100381,23 @@
         "name": "Responders can create responses",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "opinion_responses",
         "using": null,
-        "with_check": "((auth.uid() = responder_id) AND (EXISTS ( SELECT 1\n   FROM opinions o\n  WHERE ((o.id = opinion_responses.opinion_id) AND ((o.recipient_id = auth.uid()) OR ((o.recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((o.recipient_type = 'manager'::text) AND has_role(auth.uid(), 'manager'::app_role)))))))"
+        "with_check": "((responder_id = auth.uid()) AND can_handle_opinion(opinion_id, auth.uid()))"
       },
       {
         "cmd": "SELECT",
         "name": "View opinion responses",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "opinion_responses",
-        "using": "(EXISTS ( SELECT 1\n   FROM opinions o\n  WHERE ((o.id = opinion_responses.opinion_id) AND ((o.sender_id = auth.uid()) OR (o.recipient_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))",
+        "using": "(can_handle_opinion(opinion_id, auth.uid()) OR ((NOT is_internal) AND (EXISTS ( SELECT 1\n   FROM opinions o\n  WHERE ((o.id = opinion_responses.opinion_id) AND (o.sender_id = auth.uid()))))))",
         "with_check": null
       },
       {
@@ -100206,12 +100429,12 @@
         "name": "Manage opinion tags",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "opinion_tags",
-        "using": "(EXISTS ( SELECT 1\n   FROM opinions o\n  WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))",
-        "with_check": null
+        "using": "can_handle_opinion(opinion_id, auth.uid())",
+        "with_check": "can_handle_opinion(opinion_id, auth.uid())"
       },
       {
         "cmd": "UPDATE",
@@ -100242,11 +100465,11 @@
         "name": "View opinions",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "opinions",
-        "using": "((sender_id = auth.uid()) OR (recipient_id = auth.uid()) OR ((recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((recipient_type = 'manager'::text) AND has_role(auth.uid(), 'manager'::app_role)) OR has_role(auth.uid(), 'admin'::app_role))",
+        "using": "((sender_id = auth.uid()) OR ((NOT is_anonymous) AND can_handle_opinion(id, auth.uid())))",
         "with_check": null
       },
       {
@@ -100779,14 +101002,14 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Managers can view anonymous aggregated responses",
+        "name": "Gestao le respostas de pesquisa identificada",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "pulse_responses",
-        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
+        "using": "((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) AND (EXISTS ( SELECT 1\n   FROM pulse_surveys s\n  WHERE ((s.id = pulse_responses.survey_id) AND (NOT s.is_anonymous)))))",
         "with_check": null
       },
       {
@@ -111628,6 +111851,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_mantem_anonimato BEFORE UPDATE OF is_anonymous ON enps_surveys FOR EACH ROW EXECUTE FUNCTION mantem_anonimato_ja_prometido()",
+        "events": "UPDATE",
+        "function": "public.mantem_anonimato_ja_prometido",
+        "level": "ROW",
+        "name": "trg_mantem_anonimato",
+        "schema": "public",
+        "status": "enabled",
+        "table": "enps_surveys",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON enps_surveys FOR EACH ROW EXECUTE FUNCTION arquivar_registro_excluido()",
         "events": "DELETE",
         "function": "public.arquivar_registro_excluido",
@@ -114862,6 +115096,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_mantem_anonimato BEFORE UPDATE OF is_anonymous ON opinions FOR EACH ROW EXECUTE FUNCTION mantem_anonimato_ja_prometido()",
+        "events": "UPDATE",
+        "function": "public.mantem_anonimato_ja_prometido",
+        "level": "ROW",
+        "name": "trg_mantem_anonimato",
+        "schema": "public",
+        "status": "enabled",
+        "table": "opinions",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_opinions_updated_at BEFORE UPDATE ON opinions FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -116091,6 +116336,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "pulse_responses",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_pulse_mantem_anonimato BEFORE UPDATE OF is_anonymous ON pulse_surveys FOR EACH ROW EXECUTE FUNCTION pulse_mantem_anonimato()",
+        "events": "UPDATE",
+        "function": "public.pulse_mantem_anonimato",
+        "level": "ROW",
+        "name": "trg_pulse_mantem_anonimato",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pulse_surveys",
         "timing": "BEFORE"
       },
       {

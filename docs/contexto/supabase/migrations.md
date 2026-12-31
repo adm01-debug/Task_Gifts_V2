@@ -428,3 +428,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261303090000 | [trilha_nas_tabelas_tecnicas](migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql) | 0 |
 | 20261304090000 | [peso_inicial_bonus_e_estorno](migrations/20261304090000_peso_inicial_bonus_e_estorno.sql) | 0 |
 | 20261304091100 | [pesos_corrigidos_bonus_e_estorno](migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql) | 0 |
+| 20261304092000 | [lembrete_da_pesquisa_rapida](migrations/20261304092000_lembrete_da_pesquisa_rapida.sql) | 0 |
+| 20261304093000 | [pesquisa_rapida_anonima_de_verdade](migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql) | 0 |
+| 20261304094000 | [aviso_de_clima_abre_a_pesquisa](migrations/20261304094000_aviso_de_clima_abre_a_pesquisa.sql) | 0 |
+| 20261304095000 | [anonimato_em_opinioes_engajamento_e_enps](migrations/20261304095000_anonimato_em_opinioes_engajamento_e_enps.sql) | 0 |
+| 20261305150000 | [e041_xp_do_mes_e_dia_de_brasilia](migrations/20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql) | 0 |

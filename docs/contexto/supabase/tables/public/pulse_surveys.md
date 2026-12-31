@@ -81,6 +81,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_pulse_mantem_anonimato | BEFORE | UPDATE | ROW | enabled | public.pulse_mantem_anonimato |
 | update_pulse_surveys_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
 | zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |

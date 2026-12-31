@@ -87,7 +87,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.direct_duels](tables/public/direct_duels.md) | table | sim | 3 | 17 | não |  |
 | [public.economy_grants](tables/public/economy_grants.md) | table | sim | 1 | 9 | não |  |
 | [public.engagement_action_playbooks](tables/public/engagement_action_playbooks.md) | table | sim | 2 | 11 | não |  |
-| [public.engagement_answers](tables/public/engagement_answers.md) | table | sim | 4 | 11 | não |  |
+| [public.engagement_answers](tables/public/engagement_answers.md) | table | sim | 2 | 11 | não |  |
 | [public.engagement_cycles](tables/public/engagement_cycles.md) | table | sim | 2 | 10 | não |  |
 | [public.engagement_factors](tables/public/engagement_factors.md) | table | sim | 2 | 9 | não |  |
 | [public.engagement_question_assignments](tables/public/engagement_question_assignments.md) | table | sim | 2 | 7 | não |  |

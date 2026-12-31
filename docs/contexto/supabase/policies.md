@@ -182,8 +182,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.economy_grants | economy_grants_select_own | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.engagement_action_playbooks | engagement_action_playbooks_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.engagement_action_playbooks | engagement_action_playbooks_manager_select | SELECT | PERMISSIVE | authenticated | `(is_active OR has_role(auth.uid(), 'admin'::app_role))` |  |
-| public.engagement_answers | engagement_answers_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.engagement_answers | engagement_answers_manager_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'manager'::app_role)` |  |
 | public.engagement_answers | engagement_answers_user_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = auth.uid())` |
 | public.engagement_answers | engagement_answers_user_select_own | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) AND (NOT is_anonymous))` |  |
 | public.engagement_cycles | engagement_cycles_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
@@ -196,7 +194,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.engagement_question_pool | engagement_question_pool_user_select | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.engagement_snapshots | Admins can manage snapshots | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.engagement_snapshots | Managers can view department snapshots | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM team_members tm   WHERE ((tm.user_id = auth.uid()) AND (tm.is_manager = true) AND ((engagement_snapshots.department_id IS NULL) OR (tm.department_id = engagement_snapshots.department_id)))))` |  |
-| public.enps_responses | Admins can view all responses | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.enps_responses | Admin le respostas de eNPS identificado | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND (EXISTS ( SELECT 1    FROM enps_surveys s   WHERE ((s.id = enps_responses.survey_id) AND (NOT s.is_anonymous)))))` |  |
 | public.enps_responses | Users can submit their responses | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.enps_responses | Users can view their own responses | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.enps_surveys | Admins can manage surveys | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -327,14 +325,14 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.nr1_risk_categories | nr1_risk_categories_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.nr1_risk_categories | nr1_risk_categories_select | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.onboarding_progress | Users can view own onboarding | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
-| public.opinion_responses | Responders can create responses | INSERT | PERMISSIVE | public |  | `((auth.uid() = responder_id) AND (EXISTS ( SELECT 1    FROM opinions o   WHERE ((o.id = opinion_responses.opinion_id) AND ((o.recipient_id = auth.uid()) OR ((o.recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((o.recipient_type = 'manager'::text) AND has_role(auth.uid(), 'manager'::app_role)))))))` |
-| public.opinion_responses | View opinion responses | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM opinions o   WHERE ((o.id = opinion_responses.opinion_id) AND ((o.sender_id = auth.uid()) OR (o.recipient_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |  |
+| public.opinion_responses | Responders can create responses | INSERT | PERMISSIVE | authenticated |  | `((responder_id = auth.uid()) AND can_handle_opinion(opinion_id, auth.uid()))` |
+| public.opinion_responses | View opinion responses | SELECT | PERMISSIVE | authenticated | `(can_handle_opinion(opinion_id, auth.uid()) OR ((NOT is_internal) AND (EXISTS ( SELECT 1    FROM opinions o   WHERE ((o.id = opinion_responses.opinion_id) AND (o.sender_id = auth.uid()))))))` |  |
 | public.opinion_supports | opinion_supports_select | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.opinion_supports | opinion_supports_user_own | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
-| public.opinion_tags | Manage opinion tags | ALL | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM opinions o   WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |  |
+| public.opinion_tags | Manage opinion tags | ALL | PERMISSIVE | authenticated | `can_handle_opinion(opinion_id, auth.uid())` | `can_handle_opinion(opinion_id, auth.uid())` |
 | public.opinions | Recipients can update opinions | UPDATE | PERMISSIVE | public | `((recipient_id = auth.uid()) OR ((recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((recipient_type = 'manager'::text) AND has_role(auth.uid(), 'manager'::app_role)) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.opinions | Users can create opinions | INSERT | PERMISSIVE | public |  | `(auth.uid() = sender_id)` |
-| public.opinions | View opinions | SELECT | PERMISSIVE | public | `((sender_id = auth.uid()) OR (recipient_id = auth.uid()) OR ((recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((recipient_type = 'manager'::text) AND has_role(auth.uid(), 'manager'::app_role)) OR has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.opinions | View opinions | SELECT | PERMISSIVE | authenticated | `((sender_id = auth.uid()) OR ((NOT is_anonymous) AND can_handle_opinion(id, auth.uid())))` |  |
 | public.org_members | Members can view their org membership | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR is_org_admin(auth.uid(), org_id))` |  |
 | public.org_members | Org admins manage members | ALL | PERMISSIVE | authenticated | `is_org_admin(auth.uid(), org_id)` | `is_org_admin(auth.uid(), org_id)` |
 | public.org_theme_history | Org admins insert history | INSERT | PERMISSIVE | authenticated |  | `is_org_admin(auth.uid(), org_id)` |
@@ -379,7 +377,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.profiles | Authenticated users can view profiles | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.profiles | Users can insert their own profile | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = id)` |
 | public.profiles | Users can update own profile | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = id)` | `(auth.uid() = id)` |
-| public.pulse_responses | Managers can view anonymous aggregated responses | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
+| public.pulse_responses | Gestao le respostas de pesquisa identificada | SELECT | PERMISSIVE | authenticated | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) AND (EXISTS ( SELECT 1    FROM pulse_surveys s   WHERE ((s.id = pulse_responses.survey_id) AND (NOT s.is_anonymous)))))` |  |
 | public.pulse_responses | Users can submit responses | INSERT | PERMISSIVE | public |  | `(user_id = auth.uid())` |
 | public.pulse_responses | Users can view own responses | SELECT | PERMISSIVE | public | `(user_id = auth.uid())` |  |
 | public.pulse_surveys | Managers can manage surveys | ALL | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |

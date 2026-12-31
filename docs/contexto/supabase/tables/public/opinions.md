@@ -89,8 +89,8 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `((sender_id = auth.uid()) OR (recipient_id = auth.uid()) OR ((recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((recipient_type = 'manager'::text) AND has_role(auth.uid(), 'manager'::app_role)) OR has_role(auth.uid(), 'admin'::app_role))` |
+| roles | authenticated |
+| USING | `((sender_id = auth.uid()) OR ((NOT is_anonymous) AND can_handle_opinion(id, auth.uid())))` |
 | WITH CHECK |  |
 
 
@@ -98,6 +98,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_mantem_anonimato | BEFORE | UPDATE | ROW | enabled | public.mantem_anonimato_ja_prometido |
 | update_opinions_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
 | zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |

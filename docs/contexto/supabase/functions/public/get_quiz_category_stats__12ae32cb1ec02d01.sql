@@ -5,7 +5,7 @@ CREATE OR REPLACE FUNCTION public.get_quiz_category_stats()
  SET search_path TO 'public'
 AS $function$
 BEGIN
-  PERFORM public._require_admin();
+  PERFORM public._require_manager_or_admin();
   RETURN QUERY
   SELECT
     COALESCE(qq.category, 'Sem categoria') as category,

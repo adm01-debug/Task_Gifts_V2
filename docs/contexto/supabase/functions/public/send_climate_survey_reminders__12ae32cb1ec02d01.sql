@@ -49,12 +49,12 @@ BEGIN
   SELECT e.user_id,
          'survey_reminder',
          'Pesquisa de clima aberta',
-         'A pesquisa "' || e.survey_title || '" fica aberta ate '
+         'A pesquisa "' || e.survey_title || '" fica aberta até '
            || to_char(e.ends_at AT TIME ZONE 'America/Sao_Paulo', 'DD/MM')
-                    || ' (horario de Brasilia). A resposta leva poucos minutos'
-                    || CASE WHEN e.is_anonymous THEN ' e e anonima.' ELSE '.' END,
+                    || ' (horário de Brasília). A resposta leva poucos minutos'
+                    || CASE WHEN e.is_anonymous THEN ' e é anônima.' ELSE '.' END,
          jsonb_build_object('survey_id', e.survey_id, 'balde', e.balde,
-                            'pesquisa', 'clima')
+                            'pesquisa', 'clima', 'url', '/clima')
     FROM elegiveis e
   ON CONFLICT DO NOTHING;
 

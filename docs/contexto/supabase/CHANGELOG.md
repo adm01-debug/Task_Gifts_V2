@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 21:34 UTC
+
+- **cron jobs** adicionado (1): `86:pulse-survey-reminders`
+- **functions** adicionado (6): `public.data_local(p_quando timestamp with time zone)`, `public.enps_respostas(p_survey_id uuid)`, `public.mantem_anonimato_ja_prometido()`, `public.pulse_mantem_anonimato()`, `public.pulse_respostas_sem_autor(p_survey_id uuid)`, `public.send_pulse_survey_reminders()`
+- **functions** alterado (7): `public._require_admin()`, `public._require_manager_or_admin()`, `public.get_monthly_trends()`, `public.get_quiz_category_stats()`, `public.has_role(_user_id uuid, _role app_role)`, `public.send_climate_survey_reminders()`, `public.user_wants_in_app_notification(_user_id uuid, _type text)`
+- **lints** adicionado (2): `policy_auth_fn_not_wrapped:public.enps_responses.Admin le respostas de eNPS identificado`, `policy_auth_fn_not_wrapped:public.pulse_responses.Gestao le respostas de pesquisa identificada`
+- **lints** removido (4): `policy_auth_fn_not_wrapped:public.engagement_answers.engagement_answers_admin_all`, `policy_auth_fn_not_wrapped:public.engagement_answers.engagement_answers_manager_select`, `policy_auth_fn_not_wrapped:public.enps_responses.Admins can view all responses`, `policy_auth_fn_not_wrapped:public.pulse_responses.Managers can view anonymous aggregated responses`
+- **migrations** adicionado (5): `20261304092000_lembrete_da_pesquisa_rapida`, `20261304093000_pesquisa_rapida_anonima_de_verdade`, `20261304094000_aviso_de_clima_abre_a_pesquisa`, `20261304095000_anonimato_em_opinioes_engajamento_e_enps`, `20261305150000_e041_xp_do_mes_e_dia_de_brasilia`
+- **policies (RLS)** adicionado (2): `public.enps_responses.Admin le respostas de eNPS identificado`, `public.pulse_responses.Gestao le respostas de pesquisa identificada`
+- **policies (RLS)** removido (4): `public.engagement_answers.engagement_answers_admin_all`, `public.engagement_answers.engagement_answers_manager_select`, `public.enps_responses.Admins can view all responses`, `public.pulse_responses.Managers can view anonymous aggregated responses`
+- **policies (RLS)** alterado (4): `public.opinion_responses.Responders can create responses`, `public.opinion_responses.View opinion responses`, `public.opinion_tags.Manage opinion tags`, `public.opinions.View opinions`
+- **triggers** adicionado (3): `public.enps_surveys.trg_mantem_anonimato`, `public.opinions.trg_mantem_anonimato`, `public.pulse_surveys.trg_pulse_mantem_anonimato`
+
 ## 2026-12-31 21:07 UTC
 
 - **functions** alterado (11): `public._require_admin()`, `public._require_manager_or_admin()`, `public.can_handle_opinion(_opinion_id uuid, _user_id uuid)`, `public.get_department_metrics()`, `public.get_monthly_trends()`, `public.get_opinion_feed(p_scope text, p_status text, p_limit integer)`, `public.get_quiz_category_stats()`, `public.has_role(_user_id uuid, _role app_role)`, `public.notifications_enfileira_push()`, `public.send_climate_survey_reminders()`, `public.user_wants_in_app_notification(_user_id uuid, _type text)`

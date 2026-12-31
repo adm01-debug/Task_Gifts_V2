@@ -41,14 +41,14 @@
 
 ## Policies (RLS)
 
-### `Managers can view anonymous aggregated responses`
+### `Gestao le respostas de pesquisa identificada`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
+| roles | authenticated |
+| USING | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) AND (EXISTS ( SELECT 1    FROM pulse_surveys s   WHERE ((s.id = pulse_responses.survey_id) AND (NOT s.is_anonymous)))))` |
 | WITH CHECK |  |
 
 ### `Users can submit responses`

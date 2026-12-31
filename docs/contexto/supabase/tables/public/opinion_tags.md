@@ -46,9 +46,9 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(EXISTS ( SELECT 1    FROM opinions o   WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |
-| WITH CHECK |  |
+| roles | authenticated |
+| USING | `can_handle_opinion(opinion_id, auth.uid())` |
+| WITH CHECK | `can_handle_opinion(opinion_id, auth.uid())` |
 
 
 ## Triggers

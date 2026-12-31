@@ -46,3 +46,4 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 78 | zapp-mensagens-pendentes-5min | `*/5 * * * *` | sim | postgres | postgres | `   SELECT net.http_post(     url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')            \|\| '/functions/v1/zapp-mensagens',     headers := jsonb_build_object(       'Content-Type', 'application/json',       'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')     ),     body := '{"acao":"notificar_pendentes"}'::jsonb,     timeout_milliseconds := 120000   ); ` |
 | 84 | checkin_reminder_diario | `0 11 * * 1-5` | sim | postgres | postgres | `SELECT public.send_checkin_reminders()` |
 | 85 | pdi_due_reminder_diario | `0 12 * * 1-5` | sim | postgres | postgres | `SELECT public.send_pdi_due_reminders()` |
+| 86 | pulse-survey-reminders | `0 12 * * *` | sim | postgres | postgres | `SELECT public.send_pulse_survey_reminders();` |
