@@ -37,11 +37,11 @@ BEGIN
     RAISE EXCEPTION 'a tarefa CH-22 do Exemplo 2 nao entrou na carga';
   END IF;
 
-  -- 1b) A trava agora vai ate 5 e os 12 gatilhos do dossie com dano 5 existem: sem
-  --     esta mudanca eles teriam nascido com o dano limitado a 4.
+  -- 1b) A trava vai ate 5 e as 5 linhas com dano 5 no banco de hoje continuam 5 (nenhuma
+  --     delas esta na lista de correcao); sem a mudanca a trava 0..4 barrava esse valor.
   SELECT count(*) INTO v_5 FROM public.pesos_tarefa WHERE dano_tipico = 5;
-  IF v_5 <> 12 THEN
-    RAISE EXCEPTION 'gatilhos com dano 5: % (esperado 12)', v_5;
+  IF v_5 <> 5 THEN
+    RAISE EXCEPTION 'gatilhos com dano 5: % (esperado 5: CH-22, DS-07, DS-07b, SU-12, FI-04)', v_5;
   END IF;
   SELECT count(*) INTO v_5 FROM public.pesos_tarefa WHERE codigo = 'DP-01' AND dano_tipico = 1;
   IF v_5 <> 1 THEN
@@ -159,6 +159,7 @@ BEGIN
 
   -- 10) Estorno: tarefa reaberta lanca a volta do ganho, negativo e ligado ao
   --     original por estorna_id; o ganho antigo continua la.
+  PERFORM set_config('request.jwt.claim.sub', gen_random_uuid()::text, true);
   v_uid := gen_random_uuid();
   INSERT INTO public.profiles (id) VALUES (v_uid);
   INSERT INTO public.extrato_pontos (user_id, tipo, pontos, vale_de_verdade, explicacao)
@@ -185,3 +186,39 @@ BEGIN
   RAISE NOTICE 'estorno ok: volta gravada, ganho antigo intacto e nao repete';
 END;
 $teste$;
+
+-- 11) O desfazer devolve o estado de antes: os pesos voltam ao valor da carga antiga,
+--     a trava volta a 0..4, o estorno deixa de existir e a lista perde as colunas novas.
+\i supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql
+
+DO $depois$
+DECLARE
+  v integer;
+BEGIN
+  SELECT count(*) INTO v FROM public.pesos_tarefa WHERE codigo = 'DP-01' AND dano_tipico = 2;
+  IF v <> 1 THEN
+    RAISE EXCEPTION 'desfazer: DP-01 deveria voltar a 2 (voltaram %)', v;
+  END IF;
+  SELECT count(*) INTO v FROM public.pesos_tarefa WHERE codigo = 'DP-04' AND dano_tipico = 4;
+  IF v <> 1 THEN
+    RAISE EXCEPTION 'desfazer: DP-04 deveria voltar a 4';
+  END IF;
+  BEGIN
+    INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, dano_tipico)
+    VALUES ('Ensaio', 'ZZ-01', 'prova da trava', 5);
+    RAISE EXCEPTION 'desfazer: a trava 0..4 deveria barrar o dano 5';
+  EXCEPTION WHEN check_violation THEN
+    NULL;
+  END;
+  SELECT count(*) INTO v FROM pg_proc WHERE proname = 'estornar_ganho_da_tarefa';
+  IF v <> 0 THEN
+    RAISE EXCEPTION 'desfazer: estornar_ganho_da_tarefa deveria sair';
+  END IF;
+  SELECT count(*) INTO v FROM information_schema.columns
+   WHERE table_schema = 'public' AND table_name = 'pesos_tarefa' AND column_name = 'dano_tipico';
+  IF v <> 0 THEN
+    RAISE EXCEPTION 'desfazer: a coluna dano_tipico deveria sair';
+  END IF;
+  RAISE NOTICE 'desfazer ok: pesos de volta, trava 0..4 de novo, estorno fora';
+END;
+$depois$;

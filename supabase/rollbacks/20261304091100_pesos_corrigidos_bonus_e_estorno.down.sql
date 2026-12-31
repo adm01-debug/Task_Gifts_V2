@@ -3,7 +3,12 @@
 -- 20261304090000), volta a trava de 0 a 4 e tira as funcoes que ela criou ou trocou.
 -- Nada e apagado do extrato: o estorno grava lancamento novo e o desfazer nao mexe nele.
 
--- Transacao: se o teste chama o desfazer dentro de uma sessao, quem abre/fecha e ele.
+-- Transacao: o arquivo inteiro roda numa transacao (BEGIN no comeco, COMMIT no fim).
+-- Quem executa usa: psql -v ON_ERROR_STOP=1 --single-transaction -f <este arquivo>.
+-- Sem isso, um RAISE EXCEPTION dentro de DO aborta so o bloco e o psql segue para os
+-- DROP seguintes, deixando o banco pela metade.
+BEGIN;
+
 
 -- 1) Pesos de dano de volta ao valor anterior. So grava se o valor hoje for o novo.
 DO $desfaz_pesos$
@@ -132,7 +137,13 @@ BEGIN
 END
 $desfaz_pesos$;
 
--- 2) Trava de volta a 0..4 (o desfazer roda antes de a coluna voltar a aceitar so 0..4).
+UPDATE public.pesos_tarefa p
+   SET dano_tipico = 4
+ WHERE dano_tipico = 5
+   AND NOT EXISTS (SELECT 1 FROM public.pesos_tarefa n
+                   WHERE n.sistema = p.sistema AND n.codigo = p.codigo AND n.vigente_de > p.vigente_de);
+
+-- 2) Trava de volta a 0..4. So depois que nenhum gatilho tem 5 (a trava barraria a linha).
 ALTER TABLE public.pesos_tarefa DROP CONSTRAINT IF EXISTS pesos_tarefa_dano_tipico_check;
 ALTER TABLE public.pesos_tarefa
   ADD CONSTRAINT pesos_tarefa_dano_tipico_check CHECK (dano_tipico BETWEEN 0 AND 4);
@@ -144,17 +155,20 @@ COMMENT ON COLUMN public.pesos_tarefa.dano_tipico IS
 -- despachou) deixariam de caber. Por isso, antes, esses voltam a 4: e o teto que a
 -- producao tinha antes desta mudanca. O desfazer NAO devolve o dano 5 para quem ja
 -- estava com 5; isso fica registrado aqui e na PR.
-UPDATE public.pesos_tarefa
-   SET dano_tipico = 4
- WHERE dano_tipico = 5
-   AND NOT EXISTS (SELECT 1 FROM public.pesos_tarefa n WHERE n.sistema = p.sistema AND n.codigo = p.codigo AND n.vigente_de > p.vigente_de);
-
 -- 3) Funcoes. O estorno so existe nesta mudanca: sai inteiro.
 -- O bonus fica com a assinatura de 6 argumentos da carga, que e o estado anterior.
 -- A lista volta exatamente ao corpo da 20261304090000 (conferido: igual nas duas versoes).
+-- Colunas que esta mudanca criou: saem (a ordem segue as dependecias).
+ALTER TABLE public.pesos_tarefa DROP CONSTRAINT IF EXISTS pesos_tarefa_causa_externa_check;
+ALTER TABLE public.pesos_tarefa DROP COLUMN IF EXISTS causa_externa;
+ALTER TABLE public.pesos_tarefa DROP COLUMN IF EXISTS cargo;
+ALTER TABLE public.pesos_tarefa DROP COLUMN IF EXISTS codigo;
+
 DROP FUNCTION IF EXISTS public.estornar_ganho_da_tarefa(uuid, text, text);
 
-CREATE FUNCTION public.listar_pesos_tarefa(p_sistema text DEFAULT NULL)
+DROP FUNCTION IF EXISTS public.listar_pesos_tarefa(text);
+
+CREATE OR REPLACE FUNCTION public.listar_pesos_tarefa(p_sistema text DEFAULT NULL)
 RETURNS TABLE (
   id uuid,
   sistema text,
@@ -195,3 +209,4 @@ $fn$;
 REVOKE ALL ON FUNCTION public.listar_pesos_tarefa(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.listar_pesos_tarefa(text) TO authenticated;
 
+COMMIT;
