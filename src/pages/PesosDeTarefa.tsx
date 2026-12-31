@@ -136,6 +136,8 @@ function TabelaDePesos() {
               <th className="py-2 pr-3">Tarefa</th>
               <th className="py-2 pr-3">Peso</th>
               <th className="py-2 pr-3">Vale</th>
+              <th className="py-2 pr-3">Cargo</th>
+              <th className="py-2 pr-3">Dano típico</th>
               <th className="py-2 pr-3">Prazo</th>
               <th className="py-2 pr-3">Marca</th>
               <th className="py-2 pr-3">Vigente desde</th>
@@ -147,12 +149,21 @@ function TabelaDePesos() {
                 <td className="py-2 pr-3 text-muted-foreground">{p.sistema}</td>
                 <td className="py-2 pr-3">
                   <div className="font-medium">{p.rotulo}</div>
-                  <div className="text-xs text-muted-foreground">{p.tipo}</div>
+                  <div className="text-xs text-muted-foreground">{p.codigo ? `${p.codigo} · ${p.tipo}` : p.tipo}</div>
                 </td>
                 <td className="py-2 pr-3">
                   <Badge variant={p.peso >= 4 ? "danger" : p.peso >= 3 ? "warning" : "secondary"}>{p.peso}</Badge>
                 </td>
                 <td className="py-2 pr-3">{p.valor_pontos} pts</td>
+                <td className="py-2 pr-3">{p.cargo ?? "—"}</td>
+                <td className="py-2 pr-3">
+                  {p.dano_tipico === undefined
+                    ? "—"
+                    : (FAIXAS_DO_DANO[p.dano_tipico]?.rotulo ?? p.dano_tipico)}
+                  {p.causa_externa !== "nao" && (
+                    <span className="ml-1 text-xs text-muted-foreground">· causa de fora</span>
+                  )}
+                </td>
                 <td className="py-2 pr-3">{p.prazo_minutos ? `${numero(p.prazo_minutos / 60, 1)} h` : "—"}</td>
                 <td className="py-2 pr-3 space-x-1">
                   {p.ajuste_resposta_rapida && <Badge variant="success">+1R</Badge>}

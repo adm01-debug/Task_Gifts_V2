@@ -51,6 +51,15 @@ describe("peso de tarefa na tela (E456)", () => {
     expect(tela).toContain("nunca desconto em salário");
   });
 
+  it("a tela mostra o código, o cargo e o dano típico vindos de listar_pesos_tarefa", () => {
+    const tela = ler("src/pages/PesosDeTarefa.tsx");
+    const servico = ler("src/services/pesoDeTarefaService.ts");
+    for (const campo of ["codigo", "cargo", "dano_tipico", "causa_externa"]) {
+      expect(servico).toContain(`  ${campo}?:`);
+      expect(tela).toContain(`{p.${campo}`);
+    }
+  });
+
   it("a tela trata carregando, erro e vazio", () => {
     const tela = ler("src/pages/PesosDeTarefa.tsx");
     expect(tela).toContain("isLoading");

@@ -36,181 +36,145 @@ BEGIN
 END
 $antes$;
 
-INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.*
-FROM (VALUES
-  ('Champions'::text, 'CH-01'::text, 'Distribuir lead'::text, 0, 1, 2, 1, 1, false, false, true, 'pessoa'::text, 60, 'CH-01'::text, 'Coord. Comercial'::text, 2, 'parcial'::text),
-  ('Champions'::text, 'CH-02'::text, 'Primeiro contato com a empresa'::text, 0, 1, 2, 0, 1, false, false, true, 'pessoa'::text, 60, 'CH-02'::text, 'Closer / SDR'::text, 4, 'parcial'::text),
-  ('Champions'::text, 'CH-03'::text, 'Marcar lead qualificado ou descartado'::text, 0, 0, 0, 1, 0, false, false, true, 'pessoa'::text, NULL::integer, 'CH-03'::text, 'Closer / SDR'::text, 0, 'nao'::text),
-  ('Champions'::text, 'CH-07'::text, 'Montar orcamento'::text, 0, 1, 2, 0, 1, false, false, true, 'pessoa'::text, NULL::integer, 'CH-07'::text, 'Closer'::text, 4, 'sim'::text),
-  ('Champions'::text, 'CH-08'::text, 'Follow-up do orcamento'::text, 0, 1, 1, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'CH-08'::text, 'Closer'::text, 2, 'sim'::text),
-  ('Champions'::text, 'CH-09'::text, 'Retomar negociacao parada'::text, 0, 1, 1, 0, 0, false, false, true, 'pessoa'::text, 4320, 'CH-09'::text, 'Closer'::text, 2, 'nao'::text),
-  ('Champions'::text, 'CH-12'::text, 'Completar dados de faturamento e entrega'::text, 1, 1, 0, 2, 0, false, false, true, 'pessoa'::text, 240, 'CH-12'::text, 'Closer'::text, 3, 'sim'::text),
-  ('Champions'::text, 'CH-14'::text, 'Credito reprovado: negociar pagamento antecipado'::text, 1, 2, 1, 1, 0, false, false, true, 'pessoa'::text, 240, 'CH-14'::text, 'Closer'::text, 4, 'sim'::text),
-  ('Champions'::text, 'CH-15'::text, 'Formalizar o pedido por e-mail'::text, 2, 2, 1, 2, 0, false, false, true, 'pessoa'::text, 480, 'CH-15'::text, 'Closer'::text, 4, 'sim'::text),
-  ('Champions'::text, 'CH-19'::text, 'Pos-venda: confirmar entrega e pedir avaliacao'::text, 0, 0, 1, 0, 0, false, false, true, 'pessoa'::text, 480, 'CH-19'::text, 'Closer'::text, 1, 'nao'::text),
-  ('Champions'::text, 'CH-20'::text, 'Tratar avaliacao baixa do cliente'::text, 0, 1, 2, 0, 1, false, false, true, 'pessoa'::text, NULL::integer, 'CH-20'::text, 'Closer e Coord. Comercial'::text, 1, 'nao'::text),
-  ('Champions'::text, 'CH-21'::text, 'Decidir pedido de cancelamento'::text, 1, 2, 1, 2, 1, false, false, true, 'pessoa'::text, NULL::integer, 'CH-21'::text, 'Coord. Comercial'::text, 2, 'nao'::text),
-  ('Champions'::text, 'CH-22'::text, 'Aprovar primeira peca (lado comercial)'::text, 2, 2, 2, 2, 2, false, false, true, 'pessoa'::text, 240, 'CH-22'::text, 'Closer'::text, 3, 'sim'::text),
-  ('Champions'::text, 'CH-23'::text, 'Revisar layout e enviar ao cliente'::text, 1, 1, 2, 1, 0, false, false, true, 'pessoa'::text, NULL::integer, 'CH-23'::text, 'Closer'::text, 2, 'nao'::text)
-) AS v (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa p WHERE p.codigo = v.codigo);
+INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
+  ('Champions', 'CH-01', 'Distribuir lead', 0, 1, 2, 1, 1, false, false, true, 'pessoa', 60, 'CH-01', 'Coord. Comercial', 2, 'parcial'),
+  ('Champions', 'CH-02', 'Primeiro contato com a empresa', 0, 1, 2, 0, 1, false, false, true, 'pessoa', 60, 'CH-02', 'Closer / SDR', 4, 'parcial'),
+  ('Champions', 'CH-03', 'Marcar lead qualificado ou descartado', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'CH-03', 'Closer / SDR', 0, 'nao'),
+  ('Champions', 'CH-07', 'Montar orcamento', 0, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'CH-07', 'Closer', 4, 'sim'),
+  ('Champions', 'CH-08', 'Follow-up do orcamento', 0, 1, 1, 0, 0, false, false, true, 'pessoa', NULL, 'CH-08', 'Closer', 2, 'sim'),
+  ('Champions', 'CH-09', 'Retomar negociacao parada', 0, 1, 1, 0, 0, false, false, true, 'pessoa', 4320, 'CH-09', 'Closer', 2, 'nao'),
+  ('Champions', 'CH-12', 'Completar dados de faturamento e entrega', 1, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'CH-12', 'Closer', 3, 'sim'),
+  ('Champions', 'CH-14', 'Credito reprovado: negociar pagamento antecipado', 1, 2, 1, 1, 0, false, false, true, 'pessoa', 240, 'CH-14', 'Closer', 4, 'sim'),
+  ('Champions', 'CH-15', 'Formalizar o pedido por e-mail', 2, 2, 1, 2, 0, false, false, true, 'pessoa', 480, 'CH-15', 'Closer', 4, 'sim'),
+  ('Champions', 'CH-19', 'Pos-venda: confirmar entrega e pedir avaliacao', 0, 0, 1, 0, 0, false, false, true, 'pessoa', 480, 'CH-19', 'Closer', 1, 'nao'),
+  ('Champions', 'CH-20', 'Tratar avaliacao baixa do cliente', 0, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'CH-20', 'Closer e Coord. Comercial', 1, 'nao'),
+  ('Champions', 'CH-21', 'Decidir pedido de cancelamento', 1, 2, 1, 2, 1, false, false, true, 'pessoa', NULL, 'CH-21', 'Coord. Comercial', 2, 'nao'),
+  ('Champions', 'CH-22', 'Aprovar primeira peca (lado comercial)', 2, 2, 2, 2, 2, false, false, true, 'pessoa', 240, 'CH-22', 'Closer', 3, 'sim'),
+  ('Champions', 'CH-23', 'Revisar layout e enviar ao cliente', 1, 1, 2, 1, 0, false, false, true, 'pessoa', NULL, 'CH-23', 'Closer', 2, 'nao')
+ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
-INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.*
-FROM (VALUES
-  ('Gifts'::text, 'GI-02'::text, 'Aprovar desconto acima da alada'::text, 0, 1, 2, 1, 0, false, false, true, 'pessoa'::text, 120, 'GI-02'::text, 'Coord. Comercial'::text, 2, 'nao'::text),
-  ('Gifts'::text, 'GI-06'::text, 'Conferir o PDF da proposta'::text, 0, 1, 2, 0, 1, false, false, true, 'pessoa'::text, NULL::integer, 'GI-06'::text, 'Closer'::text, 2, 'nao'::text)
-) AS v (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa p WHERE p.codigo = v.codigo);
+INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
+  ('Gifts', 'GI-02', 'Aprovar desconto acima da alada', 0, 1, 2, 1, 0, false, false, true, 'pessoa', 120, 'GI-02', 'Coord. Comercial', 2, 'nao'),
+  ('Gifts', 'GI-06', 'Conferir o PDF da proposta', 0, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'GI-06', 'Closer', 2, 'nao')
+ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
-INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.*
-FROM (VALUES
-  ('Design'::text, 'DS-01'::text, 'Criar layout/mockup do produto'::text, 1, 1, 2, 1, 0, false, false, true, 'pessoa'::text, 480, 'DS-01'::text, 'Designer'::text, 2, 'sim'::text),
-  ('Design'::text, 'DS-02'::text, 'Distribuir a fila de criacao'::text, 0, 1, 1, 2, 0, false, false, true, 'pessoa'::text, 240, 'DS-02'::text, 'Coord. de Criacao'::text, 1, 'nao'::text),
-  ('Design'::text, 'DS-04'::text, 'Revisao tecnica do layout'::text, 1, 1, 1, 1, 1, false, false, true, 'pessoa'::text, 120, 'DS-04'::text, 'Coord. de Criacao'::text, 2, 'nao'::text),
-  ('Design'::text, 'DS-07'::text, 'Fechar a O.S. do item'::text, 2, 2, 1, 2, 2, false, false, true, 'pessoa'::text, 480, 'DS-07'::text, 'Coord. de Arte-Final / arte-finalista'::text, 3, 'sim'::text),
-  ('Design'::text, 'DS-07b'::text, 'Aprovar primeira peca (lado tecnico)'::text, 2, 2, 2, 2, 2, false, false, true, 'pessoa'::text, 240, 'DS-07b'::text, 'Coord. de Criacao'::text, 3, 'sim'::text),
-  ('Design'::text, 'DS-09'::text, 'Executar a arte-final'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'DS-09'::text, 'Arte-finalista'::text, 0, 'nao'::text),
-  ('Design'::text, 'DS-10'::text, 'Aprovar a ficha da O.S. (fabricado)'::text, 2, 2, 0, 2, 1, false, false, true, 'pessoa'::text, NULL::integer, 'DS-10'::text, 'Coord. de Compras'::text, 2, 'nao'::text)
-) AS v (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa p WHERE p.codigo = v.codigo);
+INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
+  ('Design', 'DS-01', 'Criar layout/mockup do produto', 1, 1, 2, 1, 0, false, false, true, 'pessoa', 480, 'DS-01', 'Designer', 2, 'sim'),
+  ('Design', 'DS-02', 'Distribuir a fila de criacao', 0, 1, 1, 2, 0, false, false, true, 'pessoa', 240, 'DS-02', 'Coord. de Criacao', 1, 'nao'),
+  ('Design', 'DS-04', 'Revisao tecnica do layout', 1, 1, 1, 1, 1, false, false, true, 'pessoa', 120, 'DS-04', 'Coord. de Criacao', 2, 'nao'),
+  ('Design', 'DS-07', 'Fechar a O.S. do item', 2, 2, 1, 2, 2, false, false, true, 'pessoa', 480, 'DS-07', 'Coord. de Arte-Final / arte-finalista', 3, 'sim'),
+  ('Design', 'DS-07b', 'Aprovar primeira peca (lado tecnico)', 2, 2, 2, 2, 2, false, false, true, 'pessoa', 240, 'DS-07b', 'Coord. de Criacao', 3, 'sim'),
+  ('Design', 'DS-09', 'Executar a arte-final', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'DS-09', 'Arte-finalista', 0, 'nao'),
+  ('Design', 'DS-10', 'Aprovar a ficha da O.S. (fabricado)', 2, 2, 0, 2, 1, false, false, true, 'pessoa', NULL, 'DS-10', 'Coord. de Compras', 2, 'nao')
+ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
-INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.*
-FROM (VALUES
-  ('Supply'::text, 'SU-01'::text, 'Cotar e comprar o item'::text, 2, 2, 0, 2, 1, false, false, true, 'pessoa'::text, 480, 'SU-01'::text, 'Analista de Compras'::text, 3, 'sim'::text),
-  ('Supply'::text, 'SU-03'::text, 'Escolher fornecedor e emitir a ordem de compra'::text, 2, 2, 0, 2, 1, false, false, true, 'pessoa'::text, NULL::integer, 'SU-03'::text, 'Analista / Coord. de Compras'::text, 3, 'nao'::text),
-  ('Supply'::text, 'SU-05'::text, 'Enviar comprovante ao fornecedor'::text, 2, 1, 0, 1, 0, false, false, true, 'pessoa'::text, 240, 'SU-05'::text, 'Comprador da ordem'::text, 3, 'sim'::text),
-  ('Supply'::text, 'SU-06'::text, 'Cobrar fornecedor atrasado'::text, 2, 1, 1, 2, 0, false, false, true, 'pessoa'::text, NULL::integer, 'SU-06'::text, 'Comprador'::text, 3, 'sim'::text),
-  ('Supply'::text, 'SU-09'::text, 'Comunicar a ocorrencia ao fornecedor'::text, 2, 2, 1, 1, 1, false, false, true, 'pessoa'::text, 240, 'SU-09'::text, 'Comprador da ordem'::text, 3, 'nao'::text),
-  ('Supply'::text, 'SU-10'::text, 'Tratar pedido de cancelamento da compra'::text, 1, 2, 0, 2, 1, false, false, true, 'pessoa'::text, NULL::integer, 'SU-10'::text, 'Coord. de Compras'::text, 3, 'nao'::text),
-  ('Supply'::text, 'SU-11'::text, 'Liberar a compra do fabricado'::text, 2, 2, 0, 2, 1, false, false, true, 'pessoa'::text, 480, 'SU-11'::text, 'Analista de Compras'::text, 3, 'sim'::text),
-  ('Supply'::text, 'SU-12'::text, 'Repor pecas (perda na gravacao)'::text, 2, 2, 1, 2, 1, false, false, true, 'pessoa'::text, NULL::integer, 'SU-12'::text, 'Compras'::text, 4, 'sim'::text),
-  ('Supply'::text, 'SU-13'::text, 'Tratar ocorrencia aberta na triagem'::text, 2, 2, 1, 1, 1, false, false, true, 'pessoa'::text, NULL::integer, 'SU-13'::text, 'Compras e Estoque'::text, 3, 'nao'::text)
-) AS v (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa p WHERE p.codigo = v.codigo);
+INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
+  ('Supply', 'SU-01', 'Cotar e comprar o item', 2, 2, 0, 2, 1, false, false, true, 'pessoa', 480, 'SU-01', 'Analista de Compras', 3, 'sim'),
+  ('Supply', 'SU-03', 'Escolher fornecedor e emitir a ordem de compra', 2, 2, 0, 2, 1, false, false, true, 'pessoa', NULL, 'SU-03', 'Analista / Coord. de Compras', 3, 'nao'),
+  ('Supply', 'SU-05', 'Enviar comprovante ao fornecedor', 2, 1, 0, 1, 0, false, false, true, 'pessoa', 240, 'SU-05', 'Comprador da ordem', 3, 'sim'),
+  ('Supply', 'SU-06', 'Cobrar fornecedor atrasado', 2, 1, 1, 2, 0, false, false, true, 'pessoa', NULL, 'SU-06', 'Comprador', 3, 'sim'),
+  ('Supply', 'SU-09', 'Comunicar a ocorrencia ao fornecedor', 2, 2, 1, 1, 1, false, false, true, 'pessoa', 240, 'SU-09', 'Comprador da ordem', 3, 'nao'),
+  ('Supply', 'SU-10', 'Tratar pedido de cancelamento da compra', 1, 2, 0, 2, 1, false, false, true, 'pessoa', NULL, 'SU-10', 'Coord. de Compras', 3, 'nao'),
+  ('Supply', 'SU-11', 'Liberar a compra do fabricado', 2, 2, 0, 2, 1, false, false, true, 'pessoa', 480, 'SU-11', 'Analista de Compras', 3, 'sim'),
+  ('Supply', 'SU-12', 'Repor pecas (perda na gravacao)', 2, 2, 1, 2, 1, false, false, true, 'pessoa', NULL, 'SU-12', 'Compras', 4, 'sim'),
+  ('Supply', 'SU-13', 'Tratar ocorrencia aberta na triagem', 2, 2, 1, 1, 1, false, false, true, 'pessoa', NULL, 'SU-13', 'Compras e Estoque', 3, 'nao')
+ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
-INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.*
-FROM (VALUES
-  ('Fast'::text, 'FG-01'::text, 'Aceitar ou devolver a O.S.'::text, 2, 1, 0, 2, 0, false, false, true, 'pessoa'::text, 240, 'FG-01'::text, 'Coord. de Gravacao'::text, 1, 'nao'::text),
-  ('Fast'::text, 'FG-03'::text, 'Agendar a gravacao'::text, 2, 1, 0, 2, 0, false, false, true, 'pessoa'::text, 480, 'FG-03'::text, 'Coord. de Gravacao'::text, 2, 'sim'::text),
-  ('Fast'::text, 'FG-04'::text, 'Fazer e registrar a primeira peca com foto'::text, 2, 2, 2, 2, 2, false, false, true, 'pessoa'::text, NULL::integer, 'FG-04'::text, 'Tecnico de gravacao'::text, 4, 'sim'::text),
-  ('Fast'::text, 'FG-05'::text, 'Registrar perdas'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'FG-05'::text, 'Tecnico de gravacao'::text, 2, 'nao'::text),
-  ('Fast'::text, 'FG-07'::text, 'Concluir a gravacao ate o fim previsto'::text, 2, 2, 1, 1, 2, false, false, true, 'time'::text, NULL::integer, 'FG-07'::text, 'Lider / tecnico'::text, 3, 'sim'::text),
-  ('Fast'::text, 'FG-08'::text, 'Manusear, embalar e montar kit'::text, 2, 1, 1, 1, 1, false, false, true, 'time'::text, 480, 'FG-08'::text, 'Manuseio'::text, 2, 'sim'::text),
-  ('Fast'::text, 'FG-09'::text, 'Checklist de embalagem'::text, 0, 0, 0, 0, 0, false, false, true, 'time'::text, NULL::integer, 'FG-09'::text, 'Embalador'::text, 0, 'nao'::text)
-) AS v (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa p WHERE p.codigo = v.codigo);
+INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
+  ('Fast', 'FG-01', 'Aceitar ou devolver a O.S.', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'FG-01', 'Coord. de Gravacao', 1, 'nao'),
+  ('Fast', 'FG-03', 'Agendar a gravacao', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 480, 'FG-03', 'Coord. de Gravacao', 2, 'sim'),
+  ('Fast', 'FG-04', 'Fazer e registrar a primeira peca com foto', 2, 2, 2, 2, 2, false, false, true, 'pessoa', NULL, 'FG-04', 'Tecnico de gravacao', 4, 'sim'),
+  ('Fast', 'FG-05', 'Registrar perdas', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'FG-05', 'Tecnico de gravacao', 2, 'nao'),
+  ('Fast', 'FG-07', 'Concluir a gravacao ate o fim previsto', 2, 2, 1, 1, 2, false, false, true, 'time', NULL, 'FG-07', 'Lider / tecnico', 3, 'sim'),
+  ('Fast', 'FG-08', 'Manusear, embalar e montar kit', 2, 1, 1, 1, 1, false, false, true, 'time', 480, 'FG-08', 'Manuseio', 2, 'sim'),
+  ('Fast', 'FG-09', 'Checklist de embalagem', 0, 0, 0, 0, 0, false, false, true, 'time', NULL, 'FG-09', 'Embalador', 0, 'nao')
+ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
-INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.*
-FROM (VALUES
-  ('Estoki'::text, 'ES-01'::text, 'Receber e conferir os volumes da compra'::text, 1, 2, 0, 2, 1, false, false, true, 'pessoa'::text, 240, 'ES-01'::text, 'Expedicao - Entrada'::text, 2, 'sim'::text),
-  ('Estoki'::text, 'ES-02'::text, 'Bipar os volumes'::text, 0, 0, 0, 0, 0, false, false, true, 'time'::text, NULL::integer, 'ES-02'::text, 'Ajudante de carga e descarga'::text, 0, 'nao'::text),
-  ('Estoki'::text, 'ES-04'::text, 'Triar e fazer o controle de qualidade do lote'::text, 2, 2, 1, 2, 1, false, false, true, 'time'::text, 480, 'ES-04'::text, 'Estoque e Triagem'::text, 3, 'sim'::text),
-  ('Estoki'::text, 'ES-06'::text, 'Amostragem na triagem'::text, 0, 0, 0, 0, 0, false, false, true, 'time'::text, NULL::integer, 'ES-06'::text, 'Especialista de Triagem'::text, 0, 'nao'::text),
-  ('Estoki'::text, 'ES-09'::text, 'Decidir troca ou conserto das reprovadas'::text, 2, 2, 1, 2, 1, false, false, true, 'pessoa'::text, NULL::integer, 'ES-09'::text, 'Coord. de Compras'::text, 3, 'nao'::text),
-  ('Estoki'::text, 'ES-10'::text, 'Conferir pedido completo e separar volumes'::text, 2, 1, 2, 1, 1, false, false, true, 'pessoa'::text, 1440, 'ES-10'::text, 'Expedicao - Saida'::text, 3, 'sim'::text),
-  ('Estoki'::text, 'ES-11'::text, 'Recontar quando a contagem nao bate'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'ES-11'::text, 'Expedicao - Saida'::text, 0, 'nao'::text),
-  ('Estoki'::text, 'ES-13'::text, 'Despachar o pedido'::text, 2, 1, 2, 1, 2, false, false, true, 'pessoa'::text, NULL::integer, 'ES-13'::text, 'Expedicao - Saida'::text, 4, 'sim'::text),
-  ('Estoki'::text, 'ES-15'::text, 'Bipe na coleta'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'ES-15'::text, 'Expedicao - Saida'::text, 0, 'nao'::text)
-) AS v (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa p WHERE p.codigo = v.codigo);
+INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
+  ('Estoki', 'ES-01', 'Receber e conferir os volumes da compra', 1, 2, 0, 2, 1, false, false, true, 'pessoa', 240, 'ES-01', 'Expedicao - Entrada', 2, 'sim'),
+  ('Estoki', 'ES-02', 'Bipar os volumes', 0, 0, 0, 0, 0, false, false, true, 'time', NULL, 'ES-02', 'Ajudante de carga e descarga', 0, 'nao'),
+  ('Estoki', 'ES-04', 'Triar e fazer o controle de qualidade do lote', 2, 2, 1, 2, 1, false, false, true, 'time', 480, 'ES-04', 'Estoque e Triagem', 3, 'sim'),
+  ('Estoki', 'ES-06', 'Amostragem na triagem', 0, 0, 0, 0, 0, false, false, true, 'time', NULL, 'ES-06', 'Especialista de Triagem', 0, 'nao'),
+  ('Estoki', 'ES-09', 'Decidir troca ou conserto das reprovadas', 2, 2, 1, 2, 1, false, false, true, 'pessoa', NULL, 'ES-09', 'Coord. de Compras', 3, 'nao'),
+  ('Estoki', 'ES-10', 'Conferir pedido completo e separar volumes', 2, 1, 2, 1, 1, false, false, true, 'pessoa', 1440, 'ES-10', 'Expedicao - Saida', 3, 'sim'),
+  ('Estoki', 'ES-11', 'Recontar quando a contagem nao bate', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ES-11', 'Expedicao - Saida', 0, 'nao'),
+  ('Estoki', 'ES-13', 'Despachar o pedido', 2, 1, 2, 1, 2, false, false, true, 'pessoa', NULL, 'ES-13', 'Expedicao - Saida', 4, 'sim'),
+  ('Estoki', 'ES-15', 'Bipe na coleta', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ES-15', 'Expedicao - Saida', 0, 'nao')
+ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
-INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.*
-FROM (VALUES
-  ('Logistica'::text, 'LO-01'::text, 'Definir a data-limite de despacho'::text, 2, 0, 1, 2, 0, false, false, true, 'pessoa'::text, 480, 'LO-01'::text, 'Logistica'::text, 3, 'nao'::text),
-  ('Logistica'::text, 'LO-02'::text, 'Planejar a coleta (modal)'::text, 2, 1, 0, 2, 0, false, false, true, 'pessoa'::text, 240, 'LO-02'::text, 'Logistica'::text, 2, 'sim'::text),
-  ('Logistica'::text, 'LO-03'::text, 'Programar a expedicao (frete, coleta, romaneio)'::text, 2, 1, 2, 1, 0, false, false, true, 'pessoa'::text, 1440, 'LO-03'::text, 'Logistica'::text, 3, 'nao'::text),
-  ('Logistica'::text, 'LO-05'::text, 'Escolher transporte quando nenhuma opcao atende'::text, 2, 2, 2, 1, 0, false, false, true, 'pessoa'::text, NULL::integer, 'LO-05'::text, 'Logistica'::text, 3, 'sim'::text),
-  ('Logistica'::text, 'LO-07'::text, 'Conferir volumes na coleta'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'LO-07'::text, 'Logistica / motorista'::text, 0, 'nao'::text),
-  ('Logistica'::text, 'LO-08'::text, 'Tratar entrega atrasada em transito'::text, 2, 1, 2, 0, 1, false, false, true, 'pessoa'::text, NULL::integer, 'LO-08'::text, 'Logistica'::text, 4, 'sim'::text),
-  ('Logistica'::text, 'LO-10'::text, 'Tratar fatura de frete diferente da cotacao'::text, 0, 1, 0, 1, 0, false, false, true, 'pessoa'::text, NULL::integer, 'LO-10'::text, 'Logistica'::text, 1, 'nao'::text),
-  ('Logistica'::text, 'LO-11'::text, 'Contratar e acompanhar o transporte'::text, 2, 1, 2, 1, 1, false, false, true, 'pessoa'::text, NULL::integer, 'LO-11'::text, 'Logistica'::text, 4, 'sim'::text),
-  ('Logistica'::text, 'LA-03'::text, 'Tratar corrida parada ou fora de rota'::text, 2, 1, 1, 0, 1, false, false, true, 'pessoa'::text, NULL::integer, 'LA-03'::text, 'Logistica'::text, 4, 'sim'::text)
-) AS v (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa p WHERE p.codigo = v.codigo);
+INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
+  ('Logistica', 'LO-01', 'Definir a data-limite de despacho', 2, 0, 1, 2, 0, false, false, true, 'pessoa', 480, 'LO-01', 'Logistica', 3, 'nao'),
+  ('Logistica', 'LO-02', 'Planejar a coleta (modal)', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'LO-02', 'Logistica', 2, 'sim'),
+  ('Logistica', 'LO-03', 'Programar a expedicao (frete, coleta, romaneio)', 2, 1, 2, 1, 0, false, false, true, 'pessoa', 1440, 'LO-03', 'Logistica', 3, 'nao'),
+  ('Logistica', 'LO-05', 'Escolher transporte quando nenhuma opcao atende', 2, 2, 2, 1, 0, false, false, true, 'pessoa', NULL, 'LO-05', 'Logistica', 3, 'sim'),
+  ('Logistica', 'LO-07', 'Conferir volumes na coleta', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'LO-07', 'Logistica / motorista', 0, 'nao'),
+  ('Logistica', 'LO-08', 'Tratar entrega atrasada em transito', 2, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'LO-08', 'Logistica', 4, 'sim'),
+  ('Logistica', 'LO-10', 'Tratar fatura de frete diferente da cotacao', 0, 1, 0, 1, 0, false, false, true, 'pessoa', NULL, 'LO-10', 'Logistica', 1, 'nao'),
+  ('Logistica', 'LO-11', 'Contratar e acompanhar o transporte', 2, 1, 2, 1, 1, false, false, true, 'pessoa', NULL, 'LO-11', 'Logistica', 4, 'sim'),
+  ('Logistica', 'LA-03', 'Tratar corrida parada ou fora de rota', 2, 1, 1, 0, 1, false, false, true, 'pessoa', NULL, 'LA-03', 'Logistica', 4, 'sim')
+ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
-INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.*
-FROM (VALUES
-  ('Finance'::text, 'FI-02'::text, 'Pagar fornecedor (parcela da compra)'::text, 2, 2, 0, 2, 2, false, false, true, 'pessoa'::text, 120, 'FI-02'::text, 'Contas a Pagar'::text, 3, 'sim'::text),
-  ('Finance'::text, 'FI-03'::text, 'Validar chave PIX por videochamada'::text, 1, 2, 0, 1, 2, false, false, true, 'pessoa'::text, NULL::integer, 'FI-03'::text, 'A confirmar'::text, 3, 'sim'::text),
-  ('Finance'::text, 'FI-04'::text, 'Aprovar pagamento fora da alada de quem pediu'::text, 2, 2, 0, 2, 2, false, false, true, 'pessoa'::text, 120, 'FI-04'::text, 'Analista / Diretora Financeira'::text, 3, 'nao'::text),
-  ('Finance'::text, 'FI-05'::text, 'Mover para Pagar'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'FI-05'::text, 'Alada'::text, 0, 'nao'::text),
-  ('Finance'::text, 'FI-07'::text, 'Tratar pagamento nao realizado'::text, 2, 2, 0, 2, 1, false, false, true, 'pessoa'::text, NULL::integer, 'FI-07'::text, 'Analista Financeiro'::text, 3, 'sim'::text),
-  ('Finance'::text, 'FI-10'::text, 'Pagar frete, comissao, vale ou reembolso'::text, 1, 1, 0, 1, 2, false, false, true, 'pessoa'::text, NULL::integer, 'FI-10'::text, 'Contas a Pagar'::text, 2, 'nao'::text),
-  ('Finance'::text, 'FI-22'::text, 'Pagar o saldo do fabricado'::text, 1, 2, 0, 1, 2, false, false, true, 'pessoa'::text, NULL::integer, 'FI-22'::text, 'Contas a Pagar'::text, 3, 'sim'::text),
-  ('Finance'::text, 'FI-23'::text, 'Pagar boleto vencendo'::text, 0, 1, 0, 0, 1, false, false, true, 'pessoa'::text, NULL::integer, 'FI-23'::text, 'A confirmar'::text, 1, 'nao'::text),
-  ('Finance'::text, 'FI-11'::text, 'Analisar credito do cliente'::text, 1, 2, 1, 2, 1, false, false, true, 'pessoa'::text, 120, 'FI-11'::text, 'Analista de credito'::text, 3, 'sim'::text),
-  ('Finance'::text, 'FI-12'::text, 'Emitir boleto, cobrar o sinal e lancar os titulos'::text, 2, 2, 0, 2, 0, false, false, true, 'pessoa'::text, 480, 'FI-12'::text, 'Contas a Receber'::text, 2, 'nao'::text),
-  ('Finance'::text, 'FI-13'::text, 'Cobrar boleto (regua de vencimento)'::text, 0, 2, 1, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'FI-13'::text, 'Contas a Receber + vendedor'::text, 1, 'sim'::text),
-  ('Finance'::text, 'FI-14'::text, 'Cobranca de inadimplente'::text, 0, 2, 1, 0, 1, false, false, true, 'pessoa'::text, NULL::integer, 'FI-14'::text, 'Contas a Receber'::text, 1, 'nao'::text),
-  ('Finance'::text, 'FI-16'::text, 'Faturar e emitir a nota do pedido'::text, 2, 2, 2, 2, 2, false, false, true, 'pessoa'::text, 480, 'FI-16'::text, 'Faturamento'::text, 4, 'sim'::text),
-  ('Finance'::text, 'FI-17'::text, 'Corrigir falha na validacao da nota'::text, 2, 1, 1, 2, 1, false, false, true, 'pessoa'::text, NULL::integer, 'FI-17'::text, 'Faturamento'::text, 4, 'nao'::text),
-  ('Finance'::text, 'FI-18'::text, 'Clique de emissao'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'FI-18'::text, 'Faturamento'::text, 0, 'nao'::text),
-  ('Finance'::text, 'FI-19'::text, 'Agir no alerta das 20 h (nota ainda cancelavel)'::text, 0, 2, 1, 0, 2, false, false, true, 'pessoa'::text, NULL::integer, 'FI-19'::text, 'Faturamento'::text, 2, 'nao'::text),
-  ('Finance'::text, 'FI-20'::text, 'Enviar nota de venda e boleto ao cliente'::text, 0, 1, 1, 0, 0, false, false, true, 'pessoa'::text, 480, 'FI-20'::text, 'Faturamento e Contas a Receber'::text, 1, 'nao'::text)
-) AS v (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa p WHERE p.codigo = v.codigo);
+INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
+  ('Finance', 'FI-02', 'Pagar fornecedor (parcela da compra)', 2, 2, 0, 2, 2, false, false, true, 'pessoa', 120, 'FI-02', 'Contas a Pagar', 3, 'sim'),
+  ('Finance', 'FI-03', 'Validar chave PIX por videochamada', 1, 2, 0, 1, 2, false, false, true, 'pessoa', NULL, 'FI-03', 'A confirmar', 3, 'sim'),
+  ('Finance', 'FI-04', 'Aprovar pagamento fora da alada de quem pediu', 2, 2, 0, 2, 2, false, false, true, 'pessoa', 120, 'FI-04', 'Analista / Diretora Financeira', 3, 'nao'),
+  ('Finance', 'FI-05', 'Mover para Pagar', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'FI-05', 'Alada', 0, 'nao'),
+  ('Finance', 'FI-07', 'Tratar pagamento nao realizado', 2, 2, 0, 2, 1, false, false, true, 'pessoa', NULL, 'FI-07', 'Analista Financeiro', 3, 'sim'),
+  ('Finance', 'FI-10', 'Pagar frete, comissao, vale ou reembolso', 1, 1, 0, 1, 2, false, false, true, 'pessoa', NULL, 'FI-10', 'Contas a Pagar', 2, 'nao'),
+  ('Finance', 'FI-22', 'Pagar o saldo do fabricado', 1, 2, 0, 1, 2, false, false, true, 'pessoa', NULL, 'FI-22', 'Contas a Pagar', 3, 'sim'),
+  ('Finance', 'FI-23', 'Pagar boleto vencendo', 0, 1, 0, 0, 1, false, false, true, 'pessoa', NULL, 'FI-23', 'A confirmar', 1, 'nao'),
+  ('Finance', 'FI-11', 'Analisar credito do cliente', 1, 2, 1, 2, 1, false, false, true, 'pessoa', 120, 'FI-11', 'Analista de credito', 3, 'sim'),
+  ('Finance', 'FI-12', 'Emitir boleto, cobrar o sinal e lancar os titulos', 2, 2, 0, 2, 0, false, false, true, 'pessoa', 480, 'FI-12', 'Contas a Receber', 2, 'nao'),
+  ('Finance', 'FI-13', 'Cobrar boleto (regua de vencimento)', 0, 2, 1, 0, 0, false, false, true, 'pessoa', NULL, 'FI-13', 'Contas a Receber + vendedor', 1, 'sim'),
+  ('Finance', 'FI-14', 'Cobranca de inadimplente', 0, 2, 1, 0, 1, false, false, true, 'pessoa', NULL, 'FI-14', 'Contas a Receber', 1, 'nao'),
+  ('Finance', 'FI-16', 'Faturar e emitir a nota do pedido', 2, 2, 2, 2, 2, false, false, true, 'pessoa', 480, 'FI-16', 'Faturamento', 4, 'sim'),
+  ('Finance', 'FI-17', 'Corrigir falha na validacao da nota', 2, 1, 1, 2, 1, false, false, true, 'pessoa', NULL, 'FI-17', 'Faturamento', 4, 'nao'),
+  ('Finance', 'FI-18', 'Clique de emissao', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'FI-18', 'Faturamento', 0, 'nao'),
+  ('Finance', 'FI-19', 'Agir no alerta das 20 h (nota ainda cancelavel)', 0, 2, 1, 0, 2, false, false, true, 'pessoa', NULL, 'FI-19', 'Faturamento', 2, 'nao'),
+  ('Finance', 'FI-20', 'Enviar nota de venda e boleto ao cliente', 0, 1, 1, 0, 0, false, false, true, 'pessoa', 480, 'FI-20', 'Faturamento e Contas a Receber', 1, 'nao')
+ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
-INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.*
-FROM (VALUES
-  ('Singu'::text, 'SI-04'::text, 'Decidir a homologacao do fornecedor'::text, 1, 2, 0, 1, 1, false, false, true, 'pessoa'::text, NULL::integer, 'SI-04'::text, 'Coord. de Compras ou Direcao'::text, 2, 'sim'::text),
-  ('Singu'::text, 'SI-05'::text, 'Video na troca de chave PIX'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'SI-05'::text, 'A confirmar'::text, 0, 'nao'::text),
-  ('Singu'::text, 'SI-07'::text, 'Proteger cliente da carteira'::text, 0, 2, 1, 0, 1, false, false, true, 'pessoa'::text, NULL::integer, 'SI-07'::text, 'Closer'::text, 2, 'nao'::text)
-) AS v (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa p WHERE p.codigo = v.codigo);
+INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
+  ('Singu', 'SI-04', 'Decidir a homologacao do fornecedor', 1, 2, 0, 1, 1, false, false, true, 'pessoa', NULL, 'SI-04', 'Coord. de Compras ou Direcao', 2, 'sim'),
+  ('Singu', 'SI-05', 'Video na troca de chave PIX', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'SI-05', 'A confirmar', 0, 'nao'),
+  ('Singu', 'SI-07', 'Proteger cliente da carteira', 0, 2, 1, 0, 1, false, false, true, 'pessoa', NULL, 'SI-07', 'Closer', 2, 'nao')
+ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
-INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.*
-FROM (VALUES
-  ('Administrativo'::text, 'DP-01'::text, 'Aprovar solicitacao de vaga'::text, 0, 1, 0, 1, 0, false, false, true, 'pessoa'::text, NULL::integer, 'DP-01'::text, 'Chefe da area - Direcao'::text, 1, 'nao'::text),
-  ('Administrativo'::text, 'DP-02'::text, 'Cumprir cada etapa da admissao'::text, 0, 1, 0, 1, 1, false, false, true, 'pessoa'::text, NULL::integer, 'DP-02'::text, 'DP / TI / estoque'::text, 1, 'sim'::text),
-  ('Administrativo'::text, 'DP-03'::text, 'Criar acessos do novo colaborador'::text, 0, 0, 0, 2, 0, false, false, true, 'pessoa'::text, NULL::integer, 'DP-03'::text, 'TI'::text, 1, 'nao'::text),
-  ('Administrativo'::text, 'DP-04'::text, 'Confirmar a revogacao de acessos'::text, 0, 2, 2, 0, 2, false, false, true, 'pessoa'::text, NULL::integer, 'DP-04'::text, 'TI'::text, 3, 'nao'::text),
-  ('Administrativo'::text, 'DP-05'::text, 'Aprovar ferias ou ausencia'::text, 0, 0, 0, 1, 0, false, false, true, 'pessoa'::text, NULL::integer, 'DP-05'::text, 'Chefe, RH e Direcao'::text, 0, 'nao'::text),
-  ('Administrativo'::text, 'DP-06'::text, 'Aprovar e pagar o vale'::text, 0, 1, 0, 1, 1, false, false, true, 'pessoa'::text, NULL::integer, 'DP-06'::text, 'Financeiro'::text, 1, 'nao'::text),
-  ('Administrativo'::text, 'DP-08'::text, 'Fazer a avaliacao de experiencia'::text, 0, 1, 0, 0, 2, false, false, true, 'pessoa'::text, NULL::integer, 'DP-08'::text, 'A confirmar'::text, 2, 'nao'::text),
-  ('Administrativo'::text, 'DP-09'::text, 'Montar/atualizar as trilhas de integracao'::text, 0, 0, 0, 1, 0, false, false, true, 'pessoa'::text, NULL::integer, 'DP-09'::text, 'RH'::text, 0, 'nao'::text),
-  ('Administrativo'::text, 'DP-10'::text, 'Entregar EPI pedido'::text, 0, 1, 0, 1, 1, false, false, true, 'pessoa'::text, NULL::integer, 'DP-10'::text, 'Estoque'::text, 2, 'sim'::text),
-  ('Administrativo'::text, 'DP-11'::text, 'Validar atestado e ajustar o ponto'::text, 0, 1, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'DP-11'::text, 'A confirmar'::text, 1, 'nao'::text),
-  ('Administrativo'::text, 'DP-12'::text, 'Pedir os pagamentos da folha ao Financeiro'::text, 0, 2, 0, 1, 2, false, false, true, 'pessoa'::text, NULL::integer, 'DP-12'::text, 'DP'::text, 3, 'nao'::text),
-  ('Administrativo'::text, 'DP-13'::text, 'Autorizar emprestimo (3 autorizacoes)'::text, 0, 1, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'DP-13'::text, 'Coordenador, RH, gestor'::text, 0, 'nao'::text),
-  ('Administrativo'::text, 'DP-14'::text, 'Abrir a admissao do contratado'::text, 0, 0, 0, 1, 0, false, false, true, 'pessoa'::text, NULL::integer, 'DP-14'::text, 'A confirmar'::text, 0, 'nao'::text),
-  ('Administrativo'::text, 'TI-01'::text, 'Rotina de backup'::text, 0, 2, 1, 1, 2, false, false, true, 'pessoa'::text, NULL::integer, 'TI-01'::text, 'TI'::text, 4, 'nao'::text),
-  ('Administrativo'::text, 'TI-02'::text, 'Renovar licenca/assinatura vencendo'::text, 0, 1, 0, 2, 0, false, false, true, 'pessoa'::text, NULL::integer, 'TI-02'::text, 'A confirmar'::text, 1, 'nao'::text),
-  ('Administrativo'::text, 'LC-01'::text, 'Limpeza do dia'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'LC-01'::text, 'Limpeza e Conservacao'::text, 0, 'nao'::text),
-  ('Administrativo'::text, 'LC-02'::text, 'Compra interna (da solicitacao a retirada)'::text, 0, 0, 0, 1, 0, false, false, true, 'pessoa'::text, NULL::integer, 'LC-02'::text, 'A confirmar'::text, 0, 'sim'::text)
-) AS v (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa p WHERE p.codigo = v.codigo);
+INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
+  ('Administrativo', 'DP-01', 'Aprovar solicitacao de vaga', 0, 1, 0, 1, 0, false, false, true, 'pessoa', NULL, 'DP-01', 'Chefe da area - Direcao', 1, 'nao'),
+  ('Administrativo', 'DP-02', 'Cumprir cada etapa da admissao', 0, 1, 0, 1, 1, false, false, true, 'pessoa', NULL, 'DP-02', 'DP / TI / estoque', 1, 'sim'),
+  ('Administrativo', 'DP-03', 'Criar acessos do novo colaborador', 0, 0, 0, 2, 0, false, false, true, 'pessoa', NULL, 'DP-03', 'TI', 1, 'nao'),
+  ('Administrativo', 'DP-04', 'Confirmar a revogacao de acessos', 0, 2, 2, 0, 2, false, false, true, 'pessoa', NULL, 'DP-04', 'TI', 3, 'nao'),
+  ('Administrativo', 'DP-05', 'Aprovar ferias ou ausencia', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'DP-05', 'Chefe, RH e Direcao', 0, 'nao'),
+  ('Administrativo', 'DP-06', 'Aprovar e pagar o vale', 0, 1, 0, 1, 1, false, false, true, 'pessoa', NULL, 'DP-06', 'Financeiro', 1, 'nao'),
+  ('Administrativo', 'DP-08', 'Fazer a avaliacao de experiencia', 0, 1, 0, 0, 2, false, false, true, 'pessoa', NULL, 'DP-08', 'A confirmar', 2, 'nao'),
+  ('Administrativo', 'DP-09', 'Montar/atualizar as trilhas de integracao', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'DP-09', 'RH', 0, 'nao'),
+  ('Administrativo', 'DP-10', 'Entregar EPI pedido', 0, 1, 0, 1, 1, false, false, true, 'pessoa', NULL, 'DP-10', 'Estoque', 2, 'sim'),
+  ('Administrativo', 'DP-11', 'Validar atestado e ajustar o ponto', 0, 1, 0, 0, 0, false, false, true, 'pessoa', NULL, 'DP-11', 'A confirmar', 1, 'nao'),
+  ('Administrativo', 'DP-12', 'Pedir os pagamentos da folha ao Financeiro', 0, 2, 0, 1, 2, false, false, true, 'pessoa', NULL, 'DP-12', 'DP', 3, 'nao'),
+  ('Administrativo', 'DP-13', 'Autorizar emprestimo (3 autorizacoes)', 0, 1, 0, 0, 0, false, false, true, 'pessoa', NULL, 'DP-13', 'Coordenador, RH, gestor', 0, 'nao'),
+  ('Administrativo', 'DP-14', 'Abrir a admissao do contratado', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'DP-14', 'A confirmar', 0, 'nao'),
+  ('Administrativo', 'TI-01', 'Rotina de backup', 0, 2, 1, 1, 2, false, false, true, 'pessoa', NULL, 'TI-01', 'TI', 4, 'nao'),
+  ('Administrativo', 'TI-02', 'Renovar licenca/assinatura vencendo', 0, 1, 0, 2, 0, false, false, true, 'pessoa', NULL, 'TI-02', 'A confirmar', 1, 'nao'),
+  ('Administrativo', 'LC-01', 'Limpeza do dia', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'LC-01', 'Limpeza e Conservacao', 0, 'nao'),
+  ('Administrativo', 'LC-02', 'Compra interna (da solicitacao a retirada)', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'LC-02', 'A confirmar', 0, 'sim')
+ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
-INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.*
-FROM (VALUES
-  ('Zapp'::text, 'ZA-03'::text, 'Promessa da conversa vira tarefa'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'ZA-03'::text, 'Quem recebe'::text, 1, 'nao'::text),
-  ('Zapp'::text, 'ZA-04'::text, 'Pode fechar no WhatsApp'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'ZA-04'::text, 'Vendedor'::text, 0, 'nao'::text),
-  ('Zapp'::text, 'ZA-05'::text, 'Conversa parada encerrada'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'ZA-05'::text, 'Atendente'::text, 0, 'nao'::text)
-) AS v (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa p WHERE p.codigo = v.codigo);
+INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
+  ('Zapp', 'ZA-03', 'Promessa da conversa vira tarefa', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ZA-03', 'Quem recebe', 1, 'nao'),
+  ('Zapp', 'ZA-04', 'Pode fechar no WhatsApp', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ZA-04', 'Vendedor', 0, 'nao'),
+  ('Zapp', 'ZA-05', 'Conversa parada encerrada', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'ZA-05', 'Atendente', 0, 'nao')
+ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
-INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-SELECT v.*
-FROM (VALUES
-  ('Transversal'::text, 'X-01'::text, 'Definir responsavel para papel sem ocupante'::text, 2, 0, 0, 2, 0, false, false, true, 'pessoa'::text, 240, 'X-01'::text, 'Coordenador do time'::text, 2, 'sim'::text),
-  ('Transversal'::text, 'X-02'::text, 'Tratar robo parado'::text, 2, 1, 0, 2, 0, false, false, true, 'pessoa'::text, 240, 'X-02'::text, 'Coordenador do time'::text, 2, 'parcial'::text),
-  ('Transversal'::text, 'X-04'::text, 'Tarefa pedida por outro sistema'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'X-04'::text, 'Quem recebe'::text, 0, 'nao'::text),
-  ('Transversal'::text, 'X-05'::text, 'Tarefa filha replicada para outro time'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'X-05'::text, 'Quem recebe'::text, 0, 'sim'::text),
-  ('Transversal'::text, 'X-06'::text, 'Tarefa avulsa atribuida'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'X-06'::text, 'Quem recebe'::text, 0, 'nao'::text),
-  ('Transversal'::text, 'X-07'::text, 'Tarefa recorrente do cargo'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'X-07'::text, 'O cargo'::text, 0, 'nao'::text),
-  ('Transversal'::text, 'X-08'::text, 'Desbloquear trava de negocio'::text, 0, 0, 0, 0, 0, false, false, true, 'pessoa'::text, NULL::integer, 'X-08'::text, 'Quem resolve'::text, 0, 'nao'::text)
-) AS v (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
-WHERE NOT EXISTS (SELECT 1 FROM public.pesos_tarefa p WHERE p.codigo = v.codigo);
+INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
+  ('Transversal', 'X-01', 'Definir responsavel para papel sem ocupante', 2, 0, 0, 2, 0, false, false, true, 'pessoa', 240, 'X-01', 'Coordenador do time', 2, 'sim'),
+  ('Transversal', 'X-02', 'Tratar robo parado', 2, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'X-02', 'Coordenador do time', 2, 'parcial'),
+  ('Transversal', 'X-04', 'Tarefa pedida por outro sistema', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-04', 'Quem recebe', 0, 'nao'),
+  ('Transversal', 'X-05', 'Tarefa filha replicada para outro time', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-05', 'Quem recebe', 0, 'sim'),
+  ('Transversal', 'X-06', 'Tarefa avulsa atribuida', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-06', 'Quem recebe', 0, 'nao'),
+  ('Transversal', 'X-07', 'Tarefa recorrente do cargo', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-07', 'O cargo', 0, 'nao'),
+  ('Transversal', 'X-08', 'Desbloquear trava de negocio', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-08', 'Quem resolve', 0, 'nao')
+ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
 
 ALTER TABLE public.pesos_tarefa ENABLE TRIGGER pesos_tarefa_guarda;
@@ -368,10 +332,6 @@ BEGIN
     'origem_id', v_origem, 'pontos', -v_valor);
 END;
 $fn$;
-
--- A versao nova e a que vale: visitante sem login nao executa, somente usuario logado.
-REVOKE ALL ON FUNCTION public.bonus_da_entrega(integer, boolean, boolean, integer, boolean, boolean) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.bonus_da_entrega(integer, boolean, boolean, integer, boolean, boolean) TO authenticated;
 
 REVOKE ALL ON FUNCTION public.estornar_ganho_da_tarefa(uuid, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.estornar_ganho_da_tarefa(uuid, text, text) TO authenticated;
