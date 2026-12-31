@@ -26,6 +26,10 @@ const MARCAS_DE_EXPORTACAO = [
   /\bXLSX\b/,
   /writeFile\s*\(/,
   /\.pdf["'`]/,
+  // Download feito na mao, sem biblioteca, e o "salvar como PDF" do navegador.
+  /createObjectURL\s*\(/,
+  /\.download\s*=/,
+  /window\.print\s*\(/,
 ];
 
 function arquivosDe(dir: string): string[] {
