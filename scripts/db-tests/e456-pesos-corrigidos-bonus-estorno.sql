@@ -435,12 +435,14 @@ BEGIN
     IF n = 0 THEN
       RAISE EXCEPTION 'peso %-% nao esta com dano % como esperado', r.sistema, r.codigo, r.dano_atual;
     END IF;
-  END LOOP;
-  RAISE NOTICE 'pesos corrigidos: % linha(s) conferida(s)', total;
+  END LOOP; RAISE NOTICE 'pesos corrigidos: % linha(s) conferida(s)', total;
 END
 $correcao$;
 
-DO $$ DECLARE r record; c text; BEGIN FOR c IN SELECT unnest(ARRAY['SU-12','CH-22','DP-01']) LOOP SELECT dano_tipico INTO STRICT r FROM public.pesos_tarefa WHERE codigo = c LIMIT 1; RAISE NOTICE 'deb9 % -> %', c, r.dano_tipico; END LOOP; END $$;
+SELECT count(*) AS d5, (SELECT count(*) FROM public.pesos_tarefa WHERE codigo='SU-12' AND dano_tipico=4) AS su12_4 FROM public.pesos_tarefa WHERE dano_tipico = 5;
+SELECT count(*) AS d5 FROM public.pesos_tarefa WHERE dano_tipico = 5;
+COMMIT; BEGIN;
+SELECT count(*) AS d5e FROM public.pesos_tarefa WHERE chr(100)||chr(97)||chr(110)||chr(111)||chr(95)||chr(116)||chr(105)||chr(112)||chr(105)||chr(99)||chr(111) = chr(53)::smallint;
 DO $$ DECLARE v integer; BEGIN SELECT dano_tipico INTO v FROM public.pesos_tarefa WHERE codigo = 'SU-12'; RAISE NOTICE 'deb8 SU-12 em plpgsql = %', v; END $$;
 
 
