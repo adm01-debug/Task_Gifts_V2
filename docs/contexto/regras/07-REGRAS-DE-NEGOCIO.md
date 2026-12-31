@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `797b9866cb` · branch `main` · 2026-12-31 20:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db77a4dd39` · branch `main` · 2026-12-31 21:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1557,6 +1557,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | OpinionUrgency | low \| normal \| high \| critical | `src/lib/opinionChannel.ts` |
 | OpinionStatus | new \| read \| in_progress \| resolved \| archived | `src/lib/opinionChannel.ts` |
 | SlaState | on_track \| due_soon \| overdue \| closed | `src/lib/opinionChannel.ts` |
+| ClimatePillar | recognition \| autonomy \| growth \| leadership \| peers \| purpose \| environment \| communication \| benefits \| balance | `src/lib/pilaresDoClima.ts` |
 | ResumableContentType | video \| text \| quiz \| flashcard \| checklist | `src/lib/playerResume.ts` |
 | PredictionAdminStatus | draft \| open \| locked \| settled \| voided | `src/lib/predictionAdmin.ts` |
 | IssueLevel | error \| warning | `src/lib/predictionAdmin.ts` |
@@ -1600,7 +1601,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AvatarRarity | common \| rare \| epic \| legendary | `src/services/avatarService.ts` |
 | UnlockType | default \| level \| achievement \| purchase \| streak \| special | `src/services/avatarService.ts` |
 | BossBattleStatus | draft \| running \| defeated \| expired \| settled | `src/services/bossBattleService.ts` |
-| ClimatePillar | recognition \| autonomy \| growth \| leadership \| peers \| purpose \| environment \| communication \| benefits \| balance | `src/services/climateSurveyService.ts` |
 | COMBO_TIERS | { minActions: 0, multiplier: 1.0, label: "Normal", color: "text-muted-foreground", bgColor: "bg-muted" }, { minActions: 3, multiplier: 1.5, label: "Aquecendo", color: "text-blue-500", bgColor: "bg-blue-500/20" }, { minActions: 5, multiplier: 2.0, label: "Em Chamas!", color: "text-warning-strong", bg … | `src/services/comboService.ts` |
 | EngagementAnswerFormat | slider \| stars \| emoji \| cards \| checkbox \| percentage \| text | `src/services/continuousEngagementService.ts` |
 | DemographicAttributeType | text \| single_select \| multi_select \| number \| date \| calculated | `src/services/demographicsService.ts` |

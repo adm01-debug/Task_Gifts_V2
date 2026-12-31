@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "797b9866cb24583a0e064e370076d449b6c211ed",
+  "commit": "db77a4dd39dd6173135bd94124659ac328ebb9af",
   "branch": "main",
-  "data_commit": "2026-12-31T20:49:21Z",
+  "data_commit": "2026-12-31T20:53:28Z",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "db77a4d",
+    "data": "2026-12-31",
+    "assunto": "refactor(e184): pilares do clima saem do servico para a lib e a lib nao importa mais services (#1310)"
+   },
+   {
+    "sha": "9995bae",
+    "data": "2026-12-31",
+    "assunto": "docs(e183): fecha checklist com CI verde e merge na main (#1306)"
+   },
    {
     "sha": "797b986",
     "data": "2026-12-31",
@@ -121,27 +131,17 @@
     "sha": "594b740",
     "data": "2026-12-31",
     "assunto": "fix(banco): ensaio da E456 roda como root e como postgres (#1283)"
-   },
-   {
-    "sha": "636e88c",
-    "data": "2026-12-31",
-    "assunto": "fix(banco): desfazer dos pesos da E456 nao apaga o que a carga anterior criou (#1282)"
-   },
-   {
-    "sha": "85b7ab0",
-    "data": "2026-12-31",
-    "assunto": "test(e338): porta 360 provada pelo runner da suite (#1279)"
    }
   ],
-  "arquivos_mudados_7d": 974,
+  "arquivos_mudados_7d": 977,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 159
+    "mudancas": 156
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 139
+    "mudancas": 136
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "pasta": "src/components/manager",
@@ -176,24 +176,24 @@
     "mudancas": 29
    },
    {
-    "pasta": "src/components/onboarding",
-    "mudancas": 29
-   },
-   {
     "pasta": "supabase/functions/zapp-mensagens-canal",
     "mudancas": 29
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
-    "mudancas": 27
+    "mudancas": 28
+   },
+   {
+    "pasta": "src/components/onboarding",
+    "mudancas": 28
    },
    {
     "pasta": "src/components/mobile",
     "mudancas": 26
    },
    {
-    "pasta": "src/components/shop-admin",
-    "mudancas": 26
+    "pasta": "src/components/profile",
+    "mudancas": 25
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,14 +207,10 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "src/components/goals/GoalCard.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 16
    },
    {
@@ -223,6 +219,10 @@
    },
    {
     "arquivo": "src/index.css",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 15
    },
    {
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2703,
-  "arquivos_codigo": 2006,
-  "linhas_codigo": 337792,
+  "arquivos_total": 2704,
+  "arquivos_codigo": 2007,
+  "linhas_codigo": 337802,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -411,8 +411,8 @@
    "linhas": 14093
   },
   "src/lib": {
-   "arquivos": 140,
-   "linhas": 22844
+   "arquivos": 141,
+   "linhas": 22867
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 121,
-   "linhas": 26263
+   "linhas": 26250
   },
   "src/stories": {
    "arquivos": 28,

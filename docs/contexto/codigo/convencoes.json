@@ -17,7 +17,7 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (140)",
+   "src/lib (141)",
    "src/services (120)",
    "src/integrations (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(e184): pilares do clima saem do servico para a lib e a lib nao importa mais services (#1310)",
+   "docs(e183): fecha checklist com CI verde e merge na main (#1306)",
    "chore(e182): apaga textos, validadores, formatadores e tipos sem consumo (#1307)",
    "refactor(lib): E184 parte 2 - tira copias de regra e esquemas sem uso (#1311)",
-   "docs(e185): inventarios refletem a E183 (ActiveDuelsCard e useCatalogoDeCompetencias) (#1305)",
-   "docs(e185): recontagem de rotas (97) e hooks orfaos (42) com matriz atualizada (#1308)",
-   "docs(e186): fecha checklist com CI verde e merge na main (#1309)"
+   "docs(e185): inventarios refletem a E183 (ActiveDuelsCard e useCatalogoDeCompetencias) (#1305)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

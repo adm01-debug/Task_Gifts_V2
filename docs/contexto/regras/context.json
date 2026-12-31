@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "797b9866cb24583a0e064e370076d449b6c211ed",
+  "sha": "db77a4dd39dd6173135bd94124659ac328ebb9af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 20:53 UTC",
-  "files_total": 2720,
-  "code_files": 2520,
-  "code_lines": 413079
+  "generated_at": "2026-12-31 21:04 UTC",
+  "files_total": 2721,
+  "code_files": 2521,
+  "code_lines": 413089
  },
  "version": "1.3.2",
- "facts_hash": "20c6b12b909658fa",
+ "facts_hash": "3d1e2e17f7b6a526",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,7 +210,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1023,
+   ".ts": 1024,
    ".tsx": 953,
    ".sql": 507,
    ".mjs": 28,
@@ -56813,7 +56813,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 111
+    "deps_count": 112
    },
    {
     "path": "",
@@ -57416,7 +57416,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 125
+    "deps_count": 126
    },
    {
     "path": "",
@@ -57447,7 +57447,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 130
+    "deps_count": 131
    },
    {
     "path": "",
@@ -57478,7 +57478,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 118
+    "deps_count": 119
    },
    {
     "path": "",
@@ -57534,7 +57534,7 @@
      "registrar_meu_acesso",
      "submit_engagement_answer"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -58419,7 +58419,7 @@
      "get_nr1_summary",
      "registrar_meu_acesso"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -65002,8 +65002,8 @@
   },
   {
    "module": "src/lib",
-   "files": 140,
-   "lines": 22844,
+   "files": 141,
+   "lines": 22867,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -65332,7 +65332,7 @@
   {
    "module": "src/services",
    "files": 121,
-   "lines": 26263,
+   "lines": 26250,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -65545,7 +65545,7 @@
     "chavesIndicadores360Service.ts: ChaveIndicadores360Resumo, TAMANHO_MINIMO_CHAVE, gerarChaveIndicadores360, listarChavesIndicadores360, cadastrarChaveIndicadores360, definirChaveIndicadores360Ativa",
     "checkinsService.ts: CheckinTemplate, CheckinQuestion, Checkin, ActionItem, CheckinInsert, checkinsService",
     "churnPredictionService.ts: ChurnPrediction, ChurnPredictionSummary, ChurnPredictionResponse, churnPredictionService",
-    "climateSurveyService.ts: ClimatePillar, ClimateSurvey, ClimateSurveyQuestion, ClimatePillarScore, ClimateSurveyEnps, PILLAR_LABELS",
+    "climateSurveyService.ts: ClimateSurvey, ClimateSurveyQuestion, ClimatePillarScore, ClimateSurveyEnps, climateSurveyService",
     "comboService.ts: UserCombo, COMBO_TIERS, comboService",
     "competencyService.ts: CompetencyData, competencyService",
     "continuousEngagementService.ts: EngagementAnswerFormat, EngagementCycle, EngagementAssignment, EngagementProgress, SubmitAnswerInput, normalizeAnswer",
@@ -73642,6 +73642,11 @@
     "values": "on_track | due_soon | overdue | closed"
    },
    {
+    "file": "src/lib/pilaresDoClima.ts",
+    "name": "ClimatePillar",
+    "values": "recognition | autonomy | growth | leadership | peers | purpose | environment | communication | benefits | balance"
+   },
+   {
     "file": "src/lib/playerResume.ts",
     "name": "ResumableContentType",
     "values": "video | text | quiz | flashcard | checklist"
@@ -73855,11 +73860,6 @@
     "file": "src/services/bossBattleService.ts",
     "name": "BossBattleStatus",
     "values": "draft | running | defeated | expired | settled"
-   },
-   {
-    "file": "src/services/climateSurveyService.ts",
-    "name": "ClimatePillar",
-    "values": "recognition | autonomy | growth | leadership | peers | purpose | environment | communication | benefits | balance"
    },
    {
     "file": "src/services/comboService.ts",
@@ -187510,6 +187510,21 @@
     "* `true` enquanto o app não pode tratar a sessão como login concluído — isto é,"
    ]
   },
+  "src/lib/pilaresDoClima.ts": {
+   "path": "src/lib/pilaresDoClima.ts",
+   "lines": 23,
+   "exports": [
+    "type ClimatePillar",
+    "const PILLAR_LABELS"
+   ],
+   "enums": [
+    {
+     "name": "ClimatePillar",
+     "values": "recognition | autonomy | growth | leadership | peers | purpose | environment | communication | benefits | balance"
+    }
+   ],
+   "doc": "Pilares do clima (tipo e rótulos em pt/en/es). Movido de climateSurveyService para livrar a lib da dependência de serviços (E184)."
+  },
   "src/lib/playerResume.ts": {
    "path": "src/lib/playerResume.ts",
    "lines": 156,
@@ -193902,14 +193917,12 @@
   },
   "src/services/climateSurveyService.ts": {
    "path": "src/services/climateSurveyService.ts",
-   "lines": 275,
+   "lines": 262,
    "exports": [
-    "type ClimatePillar",
     "interface ClimateSurvey",
     "interface ClimateSurveyQuestion",
     "interface ClimatePillarScore",
     "interface ClimateSurveyEnps",
-    "const PILLAR_LABELS",
     "const climateSurveyService"
    ],
    "tables": [
@@ -193973,12 +193986,6 @@
    ],
    "errors": [
     "Você já respondeu esta pesquisa."
-   ],
-   "enums": [
-    {
-     "name": "ClimatePillar",
-     "values": "recognition | autonomy | growth | leadership | peers | purpose | environment | communication | benefits | balance"
-    }
    ],
    "calc_fns": [
     {
@@ -223418,10 +223425,31 @@
   }
  },
  "git": {
-  "sha": "797b9866cb24583a0e064e370076d449b6c211ed",
+  "sha": "db77a4dd39dd6173135bd94124659ac328ebb9af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "db77a4d",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "refactor(e184): pilares do clima saem do servico para a lib e a lib nao importa mais services (#1310)",
+    "files": [
+     "src/lib/climateBenchmark.ts",
+     "src/lib/engagementInsights.ts",
+     "src/lib/pilaresDoClima.ts",
+     "src/services/climateSurveyService.ts"
+    ]
+   },
+   {
+    "sha": "9995bae",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(e183): fecha checklist com CI verde e merge na main (#1306)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-4.md"
+    ]
+   },
    {
     "sha": "797b986",
     "date": "2026-12-31",
@@ -223833,39 +223861,12 @@
      "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
      "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql"
     ]
-   },
-   {
-    "sha": "dd7f542",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "docs(branches): registra a auditoria de branches de 31/12 (#1274)",
-    "files": [
-     "docs/auditoria-branches-261231.md"
-    ]
-   },
-   {
-    "sha": "b68a80a",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "feat(garimpo): carga de pesos, bônus com teto e estorno da E456 (G030) (#1272)",
-    "files": [
-     "docs/garimpo/INVENTARIO.md",
-     "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
-     "scripts/db-tests/esquema-e456-pesos.sql",
-     "scripts/db-tests/rodar.sh",
-     "src/pages/PesosDeTarefa.tsx",
-     "src/services/pesoDeTarefaService.ts",
-     "src/test/pesoDeTarefaNaTela.test.ts",
-     "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql",
-     "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql",
-     "supabase/tests/porta-indicadores-360.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-4.md",
-    6
+    7
    ],
    [
     "scripts/db-tests/sugestao.yml",
@@ -223877,22 +223878,10 @@
    ],
    [
     "scripts/db-tests/rodar.sh",
-    5
+    4
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
-    3
-   ],
-   [
-    "docs/garimpo/INVENTARIO.md",
-    3
-   ],
-   [
-    "scripts/db-tests/esquema-e456-pesos.sql",
-    3
-   ],
-   [
-    "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
     3
    ],
    [
@@ -223901,6 +223890,10 @@
    ],
    [
     "src/test/semExportacaoDeRelatorio.test.ts",
+    2
+   ],
+   [
+    "docs/garimpo/INVENTARIO.md",
     2
    ],
    [
@@ -223920,16 +223913,28 @@
     2
    ],
    [
-    "supabase/tests/porta-indicadores-360.sql",
+    "scripts/db-tests/esquema-e456-pesos.sql",
     2
    ],
    [
-    "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql",
+    "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
     2
    ],
    [
-    "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql",
-    2
+    "src/lib/climateBenchmark.ts",
+    1
+   ],
+   [
+    "src/lib/engagementInsights.ts",
+    1
+   ],
+   [
+    "src/lib/pilaresDoClima.ts",
+    1
+   ],
+   [
+    "src/services/climateSurveyService.ts",
+    1
    ],
    [
     "src/constants/texts.ts",
@@ -223937,10 +223942,6 @@
    ],
    [
     "src/types/charts.ts",
-    1
-   ],
-   [
-    "src/types/goals.ts",
     1
    ]
   ]

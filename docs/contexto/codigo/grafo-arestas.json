@@ -4957,7 +4957,7 @@
    "src/lib/tradingCards.ts"
   ],
   "src/lib/climateBenchmark.ts": [
-   "src/services/climateSurveyService.ts"
+   "src/lib/pilaresDoClima.ts"
   ],
   "src/lib/coletaDeEventos.ts": [
    "src/integrations/supabase/client.ts",
@@ -4974,7 +4974,7 @@
   ],
   "src/lib/engagementInsights.ts": [
    "src/lib/climateBenchmark.ts",
-   "src/services/climateSurveyService.ts"
+   "src/lib/pilaresDoClima.ts"
   ],
   "src/lib/erroDeMutation.ts": [
    "src/lib/edgeErrors.ts",
@@ -7098,6 +7098,7 @@
   "src/services/climateSurveyService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/pilaresDoClima.ts",
    "src/services/engagementDiagnosticsService.ts",
    "src/services/loggingService.ts"
   ],
