@@ -58557,11 +58557,15 @@
               "hits": 1
             },
             {
+              "file": "scripts/db-tests/esquema-porta-360.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.simular_atraso_da_tarefa"
@@ -63144,11 +63148,15 @@
               "hits": 1
             },
             {
+              "file": "scripts/db-tests/esquema-porta-360.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -63189,6 +63197,10 @@
               "hits": 1
             },
             {
+              "file": "scripts/db-tests/esquema-porta-360.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 1
             },
@@ -63197,7 +63209,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.peso_do_caso"
@@ -63234,11 +63246,15 @@
               "hits": 2
             },
             {
+              "file": "scripts/db-tests/esquema-porta-360.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.atrasos_a_classificar",
@@ -63276,11 +63292,15 @@
               "hits": 2
             },
             {
+              "file": "scripts/db-tests/esquema-porta-360.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.atrasos_a_classificar",
@@ -66735,6 +66755,10 @@
               "hits": 3
             },
             {
+              "file": "scripts/db-tests/esquema-porta-360.sql",
+              "hits": 12
+            },
+            {
               "file": "scripts/db-tests/esquema-segunda-leva.sql",
               "hits": 26
             },
@@ -66821,13 +66845,9 @@
             {
               "file": "supabase/migrations/20251213171744_b38f4523-9701-4553-bcfc-0d95347c20a1.sql",
               "hits": 8
-            },
-            {
-              "file": "supabase/migrations/20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql",
-              "hits": 36
             }
           ],
-          "code_total_files": 183,
+          "code_total_files": 184,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -69121,6 +69141,10 @@
               "hits": 6
             },
             {
+              "file": "scripts/db-tests/esquema-porta-360.sql",
+              "hits": 6
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 6
             },
@@ -69133,7 +69157,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.cadastrar_peso_tarefa",
@@ -69172,11 +69196,15 @@
               "hits": 1
             },
             {
+              "file": "scripts/db-tests/esquema-porta-360.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -71895,6 +71923,10 @@
               "hits": 2
             },
             {
+              "file": "scripts/db-tests/esquema-porta-360.sql",
+              "hits": 2
+            },
+            {
               "file": "src/services/pesoDeTarefaService.ts",
               "hits": 1
             },
@@ -71903,7 +71935,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.abrir_atraso_do_gestor",

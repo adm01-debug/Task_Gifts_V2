@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a83fc84d87c274c7176c48f80f92b12aa6f63d02",
+  "commit": "85b7ab0374ecf0e02a7fb2483c04bd43478fc06e",
   "branch": "main",
-  "data_commit": "2026-12-31T09:38:12-03:00",
+  "data_commit": "2026-12-31T10:09:40-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "85b7ab0",
+    "data": "2026-12-31",
+    "assunto": "test(e338): porta 360 provada pelo runner da suite (#1279)"
+   },
+   {
+    "sha": "bb431ed",
+    "data": "2026-12-31",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1277)"
+   },
    {
     "sha": "a83fc84",
     "data": "2026-12-31",
@@ -121,19 +131,9 @@
     "sha": "aaa5e61",
     "data": "2026-12-29",
     "assunto": "feat(e183): nenhuma tela exporta dado de negocio para CSV (#1248)"
-   },
-   {
-    "sha": "64a3109",
-    "data": "2026-12-29",
-    "assunto": "fix(dashboard): performance por departamento usa o score do banco, sem formula inventada (#1246)"
-   },
-   {
-    "sha": "ecdd4c2",
-    "data": "2026-12-29",
-    "assunto": "feat: peso por tarefa e natureza do atraso com bonus (E456) (#1245)"
    }
   ],
-  "arquivos_mudados_7d": 952,
+  "arquivos_mudados_7d": 946,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -301,16 +301,20 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 299
+    "commits": 298
    },
    {
     "autor": "dependabot[bot]",
+    "commits": 1
+   },
+   {
+    "autor": "github-actions[bot]",
     "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2711,
+  "arquivos_total": 2712,
   "arquivos_codigo": 2021,
   "linhas_codigo": 341373,
   "rotas": 98,
@@ -740,7 +744,6 @@
    "scripts/db-tests/esquema-metricas-executivas.sql",
    "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",
-   "scripts/db-tests/esquema-porta-360.sql",
    "scripts/db-tests/esquema-relatorio-executivo.sql",
    "scripts/db-tests/kudos-so-pela-rpc.sql",
    "scripts/db-tests/liga-xp-no-servidor.sql",

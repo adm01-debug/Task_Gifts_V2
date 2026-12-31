@@ -455,11 +455,11 @@
   {
    "arquivo": "scripts/db-tests/esquema-porta-360.sql",
    "descricao": null,
-   "linhas": 57,
+   "linhas": 921,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/esquema-privilegios.sql",
@@ -671,7 +671,7 @@
   {
    "arquivo": "scripts/db-tests/rodar.sh",
    "descricao": "Sobe um Postgres descartável, aplica o esquema mínimo + a migration pedida e roda o arquivo de teste. Nunca toca o banco de produção.",
-   "linhas": 84,
+   "linhas": 147,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

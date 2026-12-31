@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a83fc84d87c274c7176c48f80f92b12aa6f63d02` (2026-12-31T09:38:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `85b7ab0374ecf0e02a7fb2483c04bd43478fc06e` (2026-12-31T10:09:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1989), SQL (502), Markdown (129), JavaScript (28), JSON (19), YAML (11), Shell (6), Python (5)
+- linguagens: TypeScript (1989), SQL (502), Markdown (129), JavaScript (28), JSON (19), YAML (12), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2711 |
+| arquivos_total | 2712 |
 | arquivos_codigo | 2021 |
 | linhas_codigo | 341373 |
 | rotas | 98 |
@@ -312,14 +312,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
-- scripts_orfaos: 24 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
+- scripts_orfaos: 23 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17682 nós · 44674 arestas · 1276 comunidades · grafo do commit `a83fc84d`
-- comunidades maiores: lucide-react (406), vitest (368), button.tsx (346), react (289), cn (233), empty-state.tsx (226), @testing-library/react (183), useDepartments (145), client.ts (143), @tanstack/react-query (116), contracts/index.ts (110), react-router-dom (110)
+- 17718 nós · 44729 arestas · 1270 comunidades · grafo do commit `85b7ab03`
+- comunidades maiores: vitest (385), card.tsx (340), button.tsx (331), @tanstack/react-query (300), lucide-react (241), cn (229), react (221), AdminPanel.tsx (147), react-router-dom (135), AccessibilityProvider.tsx (126), QuestBuilder.tsx (117), graphify-local.mjs (115)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -418,6 +418,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `85b7ab0` test(e338): porta 360 provada pelo runner da suite (#1279)
+- 2026-12-31 `bb431ed` chore: atualiza o grafo do Graphify [auto] (#1277)
 - 2026-12-31 `a83fc84` fix(banco): desfazer dos pesos da E456 devolve os valores sem apagar colunas (#1276)
 - 2026-12-31 `ed7f414` fix(banco): correcao dos pesos da E456 volta a gravar os 88 valores certos (#1275)
 - 2026-12-31 `dd7f542` docs(branches): registra a auditoria de branches de 31/12 (#1274)
@@ -431,8 +433,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `47a22d3` test(e338): prova da porta 360 vira teste de banco descartavel, sem criar admin em producao (#1265)
 - 2026-12-30 `11ec562` chore(garimpo): inventario das 6 fontes de trabalho descartado (#1264)
 - 2026-12-30 `98407db` fix(e513): relatorio executivo sem formula inventada (#1259)
-- 2026-12-30 `0ee4d06` fix(e513): horas de treino vem da duracao real do modulo, nao de constante (#1258)
-- 2026-12-30 `38f503e` feat(e338): tela para administrar a chave da porta de números do Promo 360 (#1257)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

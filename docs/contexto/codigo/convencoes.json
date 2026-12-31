@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(e338): porta 360 provada pelo runner da suite (#1279)",
+   "chore: atualiza o grafo do Graphify [auto] (#1277)",
    "fix(banco): desfazer dos pesos da E456 devolve os valores sem apagar colunas (#1276)",
    "fix(banco): correcao dos pesos da E456 volta a gravar os 88 valores certos (#1275)",
-   "docs(branches): registra a auditoria de branches de 31/12 (#1274)",
-   "feat(garimpo): carga de pesos, bônus com teto e estorno da E456 (G030) (#1272)",
-   "docs(planos): plano P200 com 200 etapas do que falta no sistema (#1273)"
+   "docs(branches): registra a auditoria de branches de 31/12 (#1274)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
