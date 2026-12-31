@@ -128,7 +128,7 @@ Objetivo: Limpeza, testes e documentos que evitam retrabalho. Leia antes as [reg
   - [x] O teste falha ao acrescentar um Deno.env.get("NOVA") fora do modelo
   - [x] Todo nome do modelo está com valor vazio
   - [x] check-mcp-secret.mjs segue verde
-  - [ ] CI verde e PR mergeada na `main`
+  - [x] CI verde e PR mergeada na `main` (PR #1303 mergeada em 16f8079bc; Vercel pausada por ordem do dono ? deploy nao aplicavel)
   - [ ] Inventário atualizado: os 6 IDs do rastreio → resolvido (E186)
 - **Evidência (2026-12-31):** `supabase/functions/.env.example` (novo, 35 nomes, todos vazios); `src/test/envServidorModelo.test.ts` — 4 testes verdes; prova negativa: `SENTRY_ENV` trocada por `Deno.env.get("VARIAVEL_FORA_DO_MODELO")` → `AssertionError: expected [ 'VARIAVEL_FORA_DO_MODELO' ] to deeply equal []`; `check-mcp-secret: OK`; ponteiros no `README.md` e em `docs/agentes/banco.md` (seção "Variáveis do servidor").
 - **Evidência a anexar:** Saída do teste · **Rollback:** Reverter a PR · **Se travar:** registrar o erro aqui e parar (regra 11).
