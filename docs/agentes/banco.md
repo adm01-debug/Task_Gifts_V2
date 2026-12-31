@@ -144,3 +144,11 @@ Postgres descartável, aplica um esquema mínimo com `auth.uid()` e roda o teste
 
 Sessões paralelas commitam no mesmo repo e no mesmo banco: re-sync antes de editar e confira o estado
 real do objeto antes de criar/alterar.
+
+## Variáveis do servidor
+
+O modelo único das variáveis lidas pelas Edge Functions é [`supabase/functions/.env.example`](../../supabase/functions/.env.example): cada nome listado está lá com a função que o lê, se é obrigatório e o que acontece quando falta — **sem nenhum valor real** (só valores vazios). O Supabase injeta `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_DB_URL`, `SUPABASE_JWT_SECRET` e afins por conta própria; o comentário no topo do modelo as separa das manuais.
+
+O teste `src/test/envServidorModelo.test.ts` compara os nomes do código (`Deno.env.get("...")` em `supabase/functions/**/*.ts`) com os do modelo e falha se: (a) o código ler um nome fora do modelo, (b) o modelo listar um nome que o código não lê, (c) algum nome do modelo vier com valor preenchido. Para acrescentar uma variável, inclua-a no modelo e no código no mesmo commit.
+
+O `cron_secret` das tarefas agendadas vive no banco (`_internal.dispatch_config.cron_secret`), não em variável — não confunda com `CRON_SECRET`/`ZAPP_MENSAGENS_CRON_SECRET`.

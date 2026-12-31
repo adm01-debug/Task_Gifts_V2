@@ -189,7 +189,7 @@
 | E03-L535 | goalsService: progresso da meta é calculado no navegador | estado/03:535 | 🟨 parcial | E088, E092 |  |
 | E03-L536 | highPotentialService: dois indicadores sem fonte entram como zero | estado/03:536 | 🟨 parcial | E054 |  |
 | E03-L539 | leaguesService: zonas de promoção e queda sem chamador | estado/03:539 | ⬛ resíduo | E141 |  |
-| E03-L555 | Segredos das funções de IA sem registro no repositório | estado/03:555 | 🟨 parcial | E186 |  |
+| E03-L555 | Segredos das funções de IA sem registro no repositório | estado/03:555 | ✅ resolvido (E186) | E186 |  |
 | E03-L805 | missionsService: resgate no servidor, com caminho antigo sobrando | estado/03:805 | ⬛ resíduo | E140 |  |
 | E03-L806 | moodTrackerService: painel baixa a linha inteira de humor | estado/03:806 | 🟨 parcial | E050 |  |
 | E03-L808 | notificationsService: 6 métodos sem chamador | estado/03:808 | ⬛ resíduo | E141 |  |
@@ -206,10 +206,10 @@
 | E03-L834 | securityService: limites e IP sem validação no formulário | estado/03:834 | 🟨 parcial | E112 |  |
 | E03-L838 | successionService: tempo de casa e risco de saída do titular são falsos | estado/03:838 | 🟨 parcial | E054 |  |
 | E03-L841 | trailsService: emissão de certificado ainda tentada no navegador | estado/03:841 | ⬛ resíduo | E140 |  |
-| E03-L862 | Segredos de reward-approval-review sem registro no .env.example | estado/03:862 | 🟨 parcial | E186 |  |
-| E03-L863 | Segredos de push-public-key sem registro no .env.example | estado/03:863 | 🟨 parcial | E186 |  |
-| E03-L864 | Segredos de push-device-revoked sem registro no .env.example | estado/03:864 | 🟨 parcial | E186 |  |
-| E03-L865 | Segredos de send-campaign-push sem registro no .env.example | estado/03:865 | 🟨 parcial | E186 |  |
+| E03-L862 | Segredos de reward-approval-review sem registro no .env.example | estado/03:862 | ✅ resolvido (E186) | E186 |  |
+| E03-L863 | Segredos de push-public-key sem registro no .env.example | estado/03:863 | ✅ resolvido (E186) | E186 |  |
+| E03-L864 | Segredos de push-device-revoked sem registro no .env.example | estado/03:864 | ✅ resolvido (E186) | E186 |  |
+| E03-L865 | Segredos de send-campaign-push sem registro no .env.example | estado/03:865 | ✅ resolvido (E186) | E186 |  |
 | E03-L1095 | auctionEngine.ts: cópia de regra do banco sem uso | estado/03:1095 | ⬛ resíduo | E184 |  |
 | E03-L1104 | bossAlerts.ts: cópia de regra do banco sem uso | estado/03:1104 | ⬛ resíduo | E184 |  |
 | E03-L1105 | bossAutoHooks.ts: cópia de regra do banco sem uso | estado/03:1105 | ⬛ resíduo | E184 |  |
@@ -260,7 +260,7 @@
 | E07-L242 | PWA nunca validada por teste | estado/07:242 | 🟨 parcial | E166 |  |
 | E07-L245 | CSP com script embutido liberado | estado/07:245 | ❌ não iniciado | E174 |  |
 | E07-L255 | Mapa de código do Sentry não é enviado | estado/07:255 | 🟨 parcial | E128 | D19 |
-| E07-L258 | Variáveis de servidor sem modelo | estado/07:258 | 🟨 parcial | E186 |  |
+| E07-L258 | Variáveis de servidor sem modelo | estado/07:258 | ✅ resolvido (E186) | E186 |  |
 | E07-L259 | CI: custo do PDF de auditoria | estado/07:259 | ⬛ resíduo | E144 |  |
 | E07-L263 | vitest com tempo limite alto | estado/07:263 | 🟨 parcial | E165 |  |
 | OBS-E04-01 | Política das tabelas de configuração (seção 7 da fonte) | estado/04:238-241 | 🟨 parcial | E094, E095 |  |
