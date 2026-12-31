@@ -181,7 +181,7 @@ não retornou nenhum dos órfãos listados).
 | StaggeredContainer | 🟨 | `src/components/dashboard/DashboardLeftColumn.tsx:12,23`; `DashboardRightColumn.tsx:16,34` (só `StaggeredContainer` + `StaggeredItemLeft/Right`) | puro apresentacional | `src/components/StaggeredContainer.tsx:48,153,167` | `StaggeredItem` (`:77`) e `StaggeredGrid` (`:92`) exportados com **0 consumidores** |
 | StatsGrid | ✅ | `src/pages/Index.tsx:9,183` (+ `QuickActions`) | `useCurrentProfile`, `useUserRank`, `useFirstTimeIndicator` | `src/components/StatsGrid.tsx:242-244` | `import` de Card no meio do arquivo (`:100`) |
 | TeamCertificationsPanel | ✅ | `src/pages/ManagerDashboard.tsx:27,128` | `useTeamCertificationStatus`, `useMandatoryCertifications`, `useIssueCertification` (via diálogo) | `src/components/TeamCertificationsPanel.tsx` | Admin emite certificação pelo botão **Emitir certificação** (`certifications/EmitirCertificacaoDialog.tsx`) e pelo atalho "Emitir" de cada colaborador não conforme |
-| TeamChallenges | 🟨 | `src/components/dashboard/DashboardLeftColumn.tsx:6,105` (via `TeamChallengesLazy`) | hook `useActiveDuels` | `src/components/TeamChallenges.tsx:16` | Nome mente sobre o conteúdo: renderiza **Duelos 1v1**, não desafios de equipe (`:27,42`). Convive com outro `TeamChallenges` em `src/components/ui/team-challenges.tsx:97`, renderizado no **mesmo** arquivo em `DashboardLeftColumn.tsx:19,113`. Imports mortos: `AnimatePresence`, `useState`, `useCallback`, `cn`, `Clock`, `Zap`, `ChevronRight`, `Flame`, `Plus`, `differenceInHours/Minutes` (`:1-11`) |
+| ActiveDuelsCard | OK | `src/components/dashboard/DashboardLeftColumn.tsx:6,116` (via `ActiveDuelsCardLazy`) | hook `useActiveDuels` | `src/components/ActiveDuelsCard.tsx:16` | Renomeado na E183 (era `TeamChallenges`): renderiza **Duelos 1v1**, nao desafios de equipe; nome agora diz o que o cartao e. |
 | ThemeToggle | ✅ | `src/components/MobileDrawer.tsx:6,275`; `src/components/dashboard/DashboardHeader.tsx:10,201` | hook `useTheme` | `src/components/ThemeToggle.tsx:12` | — |
 | TrailDependencyTree | 🟨 | `src/pages/LearningTrails.tsx:21,241` | `usePublishedTrails`, `useUserEnrollments`, `useTrailPrerequisites` | `src/components/TrailDependencyTree.tsx:288-290` | `stats.standalone` é calculado (`:322-324`) e **nunca renderizado** (badges em `:458-467` não o usam). `TreeContent` montado 2× simultaneamente (dialog `:449` + card `:472`), duplicando a árvore em memória |
 | TrailRecommendations | ✅ | `src/pages/LearningTrails.tsx:20,145` | edge function `trail-recommendations` via `invokeEdgeSafe` | `src/components/TrailRecommendations.tsx:54-57` | — |
@@ -946,7 +946,7 @@ Ressalva: `skeleton.tsx` (700 ln, 36 exports) e `sidebar.tsx` (643 ln) estão li
 | `daily-challenges.tsx` | 343 | **0** (remontado fora do dashboard) | `sampleChallenges` removido; props agora obrigatorias. Nao e montado porque `AutoChallengesWidget` ja lista a mesma tabela `user_challenges` e credita XP/moedas automaticamente — dois resgates pagariam o mesmo desafio | ⬛ |
 | `power-ups.tsx` | 321 | **0** | `defaultPowerUps` e `userCoins = 500` removidos; props obrigatorias. Nao e montado porque a unica fonte real (`shop_rewards`) ja aparece em `RewardsShop`, sem categoria de buff | ⬛ |
 | `gamified-toast.tsx` | 336 | `contexts/GamificationContext.tsx` | Em uso | ✅ |
-| `team-challenges.tsx` | 288 | **0** | `defaultChallenges` removido; props obrigatorias. Nao e montado: nao existe tabela de desafio em equipe, e `TeamChallengesLazy` (duelos 1v1) ocupa o espaco | ⬛ |
+| `team-challenges.tsx` | 288 | **0** | `defaultChallenges` removido; props obrigatorias. Nao e montado: nao existe tabela de desafio em equipe, e `ActiveDuelsCardLazy` (duelos 1v1) ocupa o espaco | ⬛ |
 | `weekly-goals-tracker.tsx` | 292 | **0** | `defaultGoals` e `daysRemaining = 3` removidos; props obrigatorias. Nao e montado porque `GoalsWidget` ja mostra as metas reais com edicao | ⬛ |
 | `level-up-celebration.tsx` | 326 | `contexts/GamificationContext.tsx` | Em uso; `Math.random()` cosmético | ✅ |
 | `lucky-drop.tsx` | 344 | `DashboardLeftColumn.tsx:30` (`LuckyDropTrigger`) | ✅ Sorteio, valor e limite (3/dia) decididos por `open_lucky_drop` (`20261237060000_lucky_drop_no_servidor.sql`); trigger mostra aberturas restantes e o crédito entra no perfil durante a abertura. **Auditado 2026-12-11**: `lucky_drop_rewards()` e `lucky_drop_limite_diario()` concedidas a `authenticated` — sem risco: retornam apenas catálogo de pesos (probabilidades públicas, não o prêmio sorteado); `random()` server-side dentro de `open_lucky_drop` garante que o cliente não pode prever o resultado. | ✅ |
@@ -1034,7 +1034,7 @@ E `SessionsPanel.tsx:56-62,77-84` "encerra" sessões apenas marcando `is_active=
 
 ### 5. ✅ Dashboard não renderiza mais gamificação fictícia
 Os sete widgets montados sem props tinham defaults hardcoded e nenhum toca o Supabase. Estado atual:
-- `DashboardLeftColumn.tsx` — `<DailyLoginBonus />` recebe `useBonusDiarioDoDashboard` (ponto real); `<MicroQuestsList />`, `<PowerUps />` e `<TeamChallengesNew />` **saíram do dashboard** e tiveram os arrays de exemplo removidos (props obrigatórias), por duplicarem `DailyQuests`, `RewardsShop` e `TeamChallengesLazy` ou por não existir tabela de origem
+- `DashboardLeftColumn.tsx` — `<DailyLoginBonus />` recebe `useBonusDiarioDoDashboard` (ponto real); `<MicroQuestsList />`, `<PowerUps />` e `<TeamChallengesNew />` **saíram do dashboard** e tiveram os arrays de exemplo removidos (props obrigatórias), por duplicarem `DailyQuests`, `RewardsShop` e `ActiveDuelsCardLazy` ou por não existir tabela de origem
 - `DashboardRightColumn.tsx` — `<StreakTracker data={useStreakDoDashboard()} />` (perfil + ponto); `<DailyChallengesWidget />` e `<WeeklyGoalsTracker />` saíram do dashboard pelos mesmos motivos (`AutoChallengesWidget` e `GoalsWidget` já cobrem)
 - `DashboardHeader.tsx:220` — `<MiniStreakTracker streak={perfilAtual?.streak ?? 0} />`, valor real
 - ~~**Continua fictício**: `DashboardLeftColumn.tsx:30` `<LuckyDropTrigger />` → sorteio client-side `Math.random()` (`ui/lucky-drop.tsx:61-75`) e `handleClaim` **com corpo vazio** (`:260-263`) — recompensa nunca persistida~~ ✅ **CORRIGIDO (verificado em 2026-12-13)**: `ui/lucky-drop.tsx:44` documenta e usa o servidor — o prêmio vem de `open_lucky_drop` (migrações `20261237060000_lucky_drop_no_servidor.sql` e `20261246010000_lucky_drop_catalogo_privado.sql`); XP/moedas entram no perfil pela transação do banco e `lucky_drop_claims` guarda o resgate. Nada do sorteio é decidido no navegador.
@@ -1130,9 +1130,9 @@ commit da `main` de 2026-12-14, linha a linha, porque eram as últimas sem revis
   regressao em `src/test/questionFormDialogDepartamento.test.tsx:6`, que documenta o bug).
 - **Componentes de gamificação em `ui/` sem consumidor** — `ui/daily-challenges.tsx` (343 l),
   `ui/power-ups.tsx` (321 l) e `ui/team-challenges.tsx` (288 l) continuam sem importador. O que existe no
-  dashboard é `components/TeamChallenges.tsx` + `data-tour="daily-challenges"` (atributo de tour, não o
+  dashboard é `components/ActiveDuelsCard.tsx` (ex-`TeamChallenges.tsx`) + `data-tour="daily-challenges"` (atributo de tour, não o
   componente). Não é trabalho perdido: são telas alternativas da mesma funcionalidade, já ligadas por
-  `TeamChallenges.tsx`; ficam como biblioteca não adotada.
+  `ActiveDuelsCard.tsx`; ficam como biblioteca não adotada.
 
 ### Veredito
 
