@@ -72,67 +72,40 @@ returns integer
 language plpgsql
 security definer
 set search_path to 'public'
-as $function$
+as $fn$
 declare
-  v_nivel      integer;
+  v_nivel integer;
   v_conquistas integer;
-  v_entregues  integer := 0;
+  v_entregues integer := 0;
 begin
   if p_user is null then
     return 0;
   end if;
-
-  select coalesce(pr.level, 1) into v_nivel from public.profiles pr where pr.id = p_user;
+  select coalesce(pr.level,1) into v_nivel from public.profiles pr where pr.id = p_user;
   select count(*)::int into v_conquistas from public.user_achievements ua where ua.user_id = p_user;
-
-  with candidatos as (
-    select ct.id
+  with novos as (
+    insert into public.user_titles (user_id, title_id)
+    select p_user, ct.id
       from public.custom_titles ct
      where coalesce(ct.is_active, true)
        and ct.unlock_type in ('level', 'achievement', 'purchase')
        and (
-             (ct.unlock_type = 'level'
-               and (ct.unlock_requirement ->> 'level') is not null
-               and v_nivel >= (ct.unlock_requirement ->> 'level')::int)
-          or (ct.unlock_type = 'achievement'
-               and (ct.unlock_requirement ->> 'count') is not null
-               and v_conquistas >= (ct.unlock_requirement ->> 'count')::int)
-          or ct.unlock_type = 'purchase'
+             (ct.unlock_type = 'level' and (ct.unlock_requirement ->> 'level') is not null and v_nivel >= (ct.unlock_requirement ->> 'level')::int)
+          or (ct.unlock_type = 'achievement' and (ct.unlock_requirement ->> 'count') is not null and v_conquistas >= (ct.unlock_requirement ->> 'count')::int)
+          or (ct.unlock_type = 'purchase' and exists (select 1 from public.shop_purchases sp where sp.user_id = p_user and sp.status in ('pending','approved','delivered')))
            )
-       -- Titulo limitado respeita o teto de donos.
-       and (
-             not coalesce(ct.is_limited, false)
-          or ct.max_holders is null
-          or (select count(*) from public.user_titles ut where ut.title_id = ct.id) < ct.max_holders
-           )
-       and not exists (
-             select 1 from public.user_titles ut
-              where ut.user_id = p_user and ut.title_id = ct.id
-           )
-  ),
-  inseridos as (
-    insert into public.user_titles (user_id, title_id)
-    select p_user, c.id from candidatos c
+       and (not coalesce(ct.is_limited, false) or ct.max_holders is null or (select count(*) from public.user_titles ut where ut.title_id = ct.id) < ct.max_holders)
+       and not exists (select 1 from public.user_titles ut where ut.user_id = p_user and ut.title_id = ct.id)
     on conflict (user_id, title_id) do nothing
-    returning id, title_id
+    returning title_id
   )
-  select count(*)::int into v_entregues from inseridos;
-
-  if v_entregues > 0 then
-    insert into public.notifications (user_id, title, message, type)
-    select p_user,
-           'Novo titulo',
-           'Voce desbloqueou ' || ct.name || '.',
-           'achievement'
-      from public.user_titles ut
-      join public.custom_titles ct on ct.id = ut.title_id
-     where ut.user_id = p_user
-       and ut.earned_at > now() - interval '5 seconds';
-  end if;
-
+  insert into public.notifications (user_id, title, message, type)
+  select p_user, 'Novo titulo', 'Voce desbloqueou ' || ct.name || '.', 'achievement'
+    from novos n join public.custom_titles ct on ct.id = n.title_id;
+  get diagnostics v_entregues = row_count;
   return v_entregues;
 end;
-$function$;
+$fn$;
 
 -- Gatilho do nivel: `economy_credit` atualiza `profiles.level` a cada XP.
 create or replace function public.profiles_concede_titulos_por_nivel()
@@ -140,14 +113,14 @@ returns trigger
 language plpgsql
 security definer
 set search_path to 'public'
-as $function$
+as $fn$
 begin
   if new.level is distinct from old.level then
     perform public._grant_titles_internal(new.id);
   end if;
   return new;
 end;
-$function$;
+$fn$;
 
 drop trigger if exists trg_profiles_concede_titulos on public.profiles;
 create trigger trg_profiles_concede_titulos
@@ -160,12 +133,12 @@ returns trigger
 language plpgsql
 security definer
 set search_path to 'public'
-as $function$
+as $fn$
 begin
   perform public._grant_titles_internal(new.user_id);
   return new;
 end;
-$function$;
+$fn$;
 
 drop trigger if exists trg_user_achievements_concede_titulos on public.user_achievements;
 create trigger trg_user_achievements_concede_titulos
@@ -178,12 +151,12 @@ returns trigger
 language plpgsql
 security definer
 set search_path to 'public'
-as $function$
+as $fn$
 begin
   perform public._grant_titles_internal(new.user_id);
   return new;
 end;
-$function$;
+$fn$;
 
 drop trigger if exists trg_shop_purchases_concede_titulos on public.shop_purchases;
 create trigger trg_shop_purchases_concede_titulos
@@ -200,6 +173,9 @@ revoke all on function public.user_achievements_concede_titulos() from public, a
 revoke all on function public.shop_purchases_concede_titulos() from public, anon, authenticated;
 
 -- Quem ja cumpriu os requisitos antes da migration recebe agora.
+-- Titulo de compra so sai para quem tem compra: o laco passa por todos os
+-- perfis de proposito (nivel e conquista valem para todos), e a regra e que
+-- decide quem recebe o que.
 do $$
 declare
   v_user uuid;
