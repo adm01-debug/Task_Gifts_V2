@@ -22,15 +22,29 @@ serve(async (req) => {
 
   try {
     // Verify user JWT
-    await verifyUser(req);
-    
-    const parsed = await parseJsonBody(req, GenerateQuizQuestionsRequestSchema, { headers: corsHeaders });
-    if (!parsed.ok) return parsed.response;
-    const { trailId, quizType, questionCount } = parsed.data;
+    const authUser = await verifyUser(req);
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseKey);
+
+    // Somente admins e gestores (mesma regra da rota /quiz/admin): evita consumo
+    // de creditos de IA por qualquer usuario autenticado.
+    const { data: roleRows } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', authUser.id);
+    const userRoles = (roleRows ?? []).map((r: { role: string }) => r.role);
+    if (!userRoles.includes('admin') && !userRoles.includes('manager')) {
+      return new Response(
+        JSON.stringify({ error: 'Somente admins e gestores podem gerar perguntas com IA' }),
+        { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const parsed = await parseJsonBody(req, GenerateQuizQuestionsRequestSchema, { headers: corsHeaders });
+    if (!parsed.ok) return parsed.response;
+    const { trailId, quizType, questionCount } = parsed.data;
 
     // Get trail with modules
     const { data: trail, error: trailError } = await supabase
