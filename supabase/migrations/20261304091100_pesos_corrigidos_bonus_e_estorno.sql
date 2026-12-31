@@ -343,29 +343,6 @@ BEGIN
 END
 $correcao$;
 
--- Devolve o gatilho de guarda exatamente como estava: ligado, disparando por linha.
-DO $guarda_dentro$
-DECLARE
-  v_nome text;
-  v_modo "char";
-BEGIN
-  SELECT tgname INTO v_nome FROM pg_trigger
-   WHERE tgrelid = 'public.pesos_tarefa'::regclass
-     AND tgname IN ('pesos_tarefa_antes_de_gravar', 'pesos_tarefa_guarda')
-   ORDER BY (tgname = 'pesos_tarefa_antes_de_gravar') DESC LIMIT 1;
-  IF v_nome IS NULL THEN
-    RAISE EXCEPTION 'o gatilho de guarda de pesos_tarefa sumiu durante a correcao';
-  END IF;
-  EXECUTE format('ALTER TABLE public.pesos_tarefa ENABLE TRIGGER %I', v_nome);
-  SELECT tgenabled INTO v_modo FROM pg_trigger
-   WHERE tgrelid = 'public.pesos_tarefa'::regclass AND tgname = v_nome;
-  IF v_modo <> 'O' THEN
-    RAISE EXCEPTION 'gatilho % voltou como % e nao ligado (O)', v_nome, v_modo;
-  END IF;
-  RAISE NOTICE 'guarda de pesos religado: % (%).', v_nome, v_modo;
-END
-$guarda_dentro$;
-
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa) VALUES
   ('Gifts', 'GI-02', 'Aprovar desconto acima da alada', 0, 1, 2, 1, 0, false, false, true, 'pessoa', 120, 'GI-02', 'Coord. Comercial', 3, 'nao'),
@@ -602,5 +579,28 @@ $fn$;
 
 REVOKE ALL ON FUNCTION public.estornar_ganho_da_tarefa(uuid, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.estornar_ganho_da_tarefa(uuid, text, text) TO authenticated;
+
+-- Devolve o gatilho de guarda exatamente como estava: ligado, disparando por linha.
+DO $guarda_dentro$
+DECLARE
+  v_nome text;
+  v_modo "char";
+BEGIN
+  SELECT tgname INTO v_nome FROM pg_trigger
+   WHERE tgrelid = 'public.pesos_tarefa'::regclass
+     AND tgname IN ('pesos_tarefa_antes_de_gravar', 'pesos_tarefa_guarda')
+   ORDER BY (tgname = 'pesos_tarefa_antes_de_gravar') DESC LIMIT 1;
+  IF v_nome IS NULL THEN
+    RAISE EXCEPTION 'o gatilho de guarda de pesos_tarefa sumiu durante a correcao';
+  END IF;
+  EXECUTE format('ALTER TABLE public.pesos_tarefa ENABLE TRIGGER %I', v_nome);
+  SELECT tgenabled INTO v_modo FROM pg_trigger
+   WHERE tgrelid = 'public.pesos_tarefa'::regclass AND tgname = v_nome;
+  IF v_modo <> 'O' THEN
+    RAISE EXCEPTION 'gatilho % voltou como % e nao ligado (O)', v_nome, v_modo;
+  END IF;
+  RAISE NOTICE 'guarda de pesos religado: % (%).', v_nome, v_modo;
+END
+$guarda_dentro$;
 
 COMMIT;
