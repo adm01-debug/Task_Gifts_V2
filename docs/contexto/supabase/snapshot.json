@@ -56670,6 +56670,49 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_user uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/titulos-compra.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.profiles_concede_titulos_por_nivel",
+            "public.shop_purchases_concede_titulos",
+            "public.user_achievements_concede_titulos"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7ad1ee5b9b0d1606",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_grant_titles_internal",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -69269,6 +69312,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.profiles.trg_profiles_concede_titulos"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "17ade669bdc08a32",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "profiles_concede_titulos_por_nivel",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_subscription_id uuid",
         "callers": {
           "code": [
@@ -71713,6 +71793,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.shop_purchases.trg_shop_purchases_concede_titulos"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7b39c2083b0075db",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "shop_purchases_concede_titulos",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_sistema text, p_tipo text, p_horas_uteis numeric, p_dano smallint, p_grau text, p_circunstancia numeric, p_ganho_no_mes integer",
         "callers": {
           "code": [
@@ -73571,6 +73688,43 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.user_achievements.trg_user_achievements_concede_titulos"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b9d3e4e8d3936056",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "user_achievements_concede_titulos",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -89433,6 +89587,21 @@
       },
       {
         "columns": [
+          "user_id",
+          "title_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX user_titles_user_title_uidx ON public.user_titles USING btree (user_id, title_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "user_titles_user_title_uidx",
+        "predicate": null,
+        "schema": "public",
+        "table": "user_titles"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX user_two_factor_pkey ON public.user_two_factor USING btree (id)",
@@ -95914,6 +96083,11 @@
         "statements": 4,
         "statements_sha": "f5aa5674c09abf5f",
         "version": "20261301000000"
+      },
+      {
+        "name": "catalogo_de_selos_e_entrega_de_titulos",
+        "statements": null,
+        "version": "20261301000500"
       },
       {
         "name": "exclusao_logica_com_trilha",
@@ -115672,6 +115846,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_profiles_concede_titulos AFTER UPDATE OF level ON profiles FOR EACH ROW EXECUTE FUNCTION profiles_concede_titulos_por_nivel()",
+        "events": "UPDATE",
+        "function": "public.profiles_concede_titulos_por_nivel",
+        "level": "ROW",
+        "name": "trg_profiles_concede_titulos",
+        "schema": "public",
+        "status": "enabled",
+        "table": "profiles",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER update_profiles_updated_at BEFORE UPDATE ON profiles FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -117355,6 +117540,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_shop_purchases_concede_titulos AFTER INSERT ON shop_purchases FOR EACH ROW EXECUTE FUNCTION shop_purchases_concede_titulos()",
+        "events": "INSERT",
+        "function": "public.shop_purchases_concede_titulos",
+        "level": "ROW",
+        "name": "trg_shop_purchases_concede_titulos",
+        "schema": "public",
+        "status": "enabled",
+        "table": "shop_purchases",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON shop_purchases FOR EACH ROW EXECUTE FUNCTION arquivar_registro_excluido()",
         "events": "DELETE",
         "function": "public.arquivar_registro_excluido",
@@ -118244,6 +118440,17 @@
         "status": "enabled",
         "table": "two_factor_sessions",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_user_achievements_concede_titulos AFTER INSERT ON user_achievements FOR EACH ROW EXECUTE FUNCTION user_achievements_concede_titulos()",
+        "events": "INSERT",
+        "function": "public.user_achievements_concede_titulos",
+        "level": "ROW",
+        "name": "trg_user_achievements_concede_titulos",
+        "schema": "public",
+        "status": "enabled",
+        "table": "user_achievements",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER zz_exclusao_logica BEFORE DELETE ON user_achievements FOR EACH ROW EXECUTE FUNCTION arquivar_registro_excluido()",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e04a75903da0783e88523384c0aa1e8f68c98f37",
+  "commit": "2411c77f8cc8e9ca05998ad57179a81a07210988",
   "branch": "main",
-  "data_commit": "2026-12-30T21:25:51-03:00",
+  "data_commit": "2026-12-30T22:03:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2411c77",
+    "data": "2026-12-30",
+    "assunto": "chore(garimpo): religa o teste do estado vazio de postmortems e mostra o proximo passo (#1271)"
+   },
    {
     "sha": "e04a759",
     "data": "2026-12-30",
@@ -126,11 +131,6 @@
     "sha": "8d16632",
     "data": "2026-12-29",
     "assunto": "fix(notificacoes): liga os cinco modelos que nao tinham emissor (#1239)"
-   },
-   {
-    "sha": "3b91a5d",
-    "data": "2026-12-29",
-    "assunto": "feat(missoes): semeia as missoes de departamento que o motor ja sabia medir (#1238)"
    }
   ],
   "arquivos_mudados_7d": 947,
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2676,
   "arquivos_codigo": 2021,
-  "linhas_codigo": 341332,
+  "linhas_codigo": 341347,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/pages": {
    "arquivos": 96,
-   "linhas": 30168
+   "linhas": 30179
   },
   "src/services": {
    "arquivos": 121,
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 765,
-   "linhas": 86450
+   "linhas": 86454
   },
   "src/types": {
    "arquivos": 2,
@@ -506,7 +506,7 @@
   },
   {
    "arquivo": "src/pages/Postmortems.tsx",
-   "linhas": 1069
+   "linhas": 1080
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",

@@ -414,6 +414,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261300800000 | [pausa_rotinas_de_expurgo](migrations/20261300800000_pausa_rotinas_de_expurgo.sql) | 2 |
 | 20261300900000 | [kudos_so_pela_rpc](migrations/20261300900000_kudos_so_pela_rpc.sql) | 3 |
 | 20261301000000 | [metas_da_semana_no_servidor](migrations/20261301000000_metas_da_semana_no_servidor.sql) | 4 |
+| 20261301000500 | [catalogo_de_selos_e_entrega_de_titulos](migrations/20261301000500_catalogo_de_selos_e_entrega_de_titulos.sql) | 0 |
 | 20261301100000 | [exclusao_logica_com_trilha](migrations/20261301100000_exclusao_logica_com_trilha.sql) | 0 |
 | 20261301100100 | [combo_calculado_no_servidor](migrations/20261301100100_combo_calculado_no_servidor.sql) | 0 |
 | 20261301200000 | [dois_fatores_nas_acoes_de_admin](migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql) | 0 |

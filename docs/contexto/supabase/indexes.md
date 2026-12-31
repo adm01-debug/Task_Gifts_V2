@@ -759,6 +759,7 @@ Uso e tamanho em `stats.md`.
 | public.user_titles | idx_user_titles_title_id | btree | title_id | não | sim |  |
 | public.user_titles | idx_user_titles_user | btree | user_id | não | sim |  |
 | public.user_titles | user_titles_pkey | btree | id | sim | sim |  |
+| public.user_titles | user_titles_user_title_uidx | btree | user_id, title_id | sim | sim |  |
 | public.user_two_factor | user_two_factor_pkey | btree | id | sim | sim |  |
 | public.user_two_factor | user_two_factor_user_id_key | btree | user_id | sim | sim |  |
 | public.ux_events | idx_ux_events_occurred_at | btree | occurred_at | não | sim |  |

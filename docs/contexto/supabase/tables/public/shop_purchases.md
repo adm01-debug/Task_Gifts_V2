@@ -112,6 +112,7 @@
 |---|---|---|---|---|---|
 | dois_fatores_guarda_valor | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public._two_factor_guarda_porta_de_valor |
 | trg_log_purchase_requested | AFTER | INSERT | ROW | enabled | public.log_purchase_requested |
+| trg_shop_purchases_concede_titulos | AFTER | INSERT | ROW | enabled | public.shop_purchases_concede_titulos |
 | zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
 | zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
 | zz_exclusao_logica_sem_esvaziar | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |

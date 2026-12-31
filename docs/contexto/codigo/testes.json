@@ -4749,7 +4749,7 @@
   {
    "arquivo": "src/test/proximoPassoVerdadeiro.test.tsx",
    "tipo": "unit",
-   "linhas": 115,
+   "linhas": 119,
    "testa": [
     "src/components/succession/SuccessionPlanDetails.tsx",
     "src/pages/DepartmentWarPage.tsx",

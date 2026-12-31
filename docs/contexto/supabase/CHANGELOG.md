@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 01:04 UTC
+
+- **functions** adicionado (4): `public._grant_titles_internal(p_user uuid)`, `public.profiles_concede_titulos_por_nivel()`, `public.shop_purchases_concede_titulos()`, `public.user_achievements_concede_titulos()`
+- **indexes** adicionado (1): `public.user_titles_user_title_uidx`
+- **migrations** adicionado (1): `20261301000500_catalogo_de_selos_e_entrega_de_titulos`
+- **triggers** adicionado (3): `public.profiles.trg_profiles_concede_titulos`, `public.shop_purchases.trg_shop_purchases_concede_titulos`, `public.user_achievements.trg_user_achievements_concede_titulos`
+
 ## 2026-12-31 00:29 UTC
 
 - **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`

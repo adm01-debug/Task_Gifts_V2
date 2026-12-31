@@ -126,6 +126,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_profiles_concede_titulos | AFTER | UPDATE | ROW | enabled | public.profiles_concede_titulos_por_nivel |
 | update_profiles_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
 | zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |

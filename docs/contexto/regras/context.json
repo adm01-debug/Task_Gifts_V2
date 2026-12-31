@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e04a75903da0783e88523384c0aa1e8f68c98f37",
+  "sha": "2411c77f8cc8e9ca05998ad57179a81a07210988",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 00:30 UTC",
+  "generated_at": "2026-12-31 01:04 UTC",
   "files_total": 2692,
   "code_files": 2525,
-  "code_lines": 413256
+  "code_lines": 413271
  },
  "version": "1.3.2",
- "facts_hash": "4f300216de620b51",
+ "facts_hash": "c0febbfa146fcf08",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -65092,7 +65092,7 @@
   {
    "module": "src/pages",
    "files": 96,
-   "lines": 30168,
+   "lines": 30179,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -65669,7 +65669,7 @@
   {
    "module": "src/test",
    "files": 765,
-   "lines": 86450,
+   "lines": 86454,
    "tables": [
     "enps_responses",
     "kudos",
@@ -192569,7 +192569,7 @@
   },
   "src/pages/Postmortems.tsx": {
    "path": "src/pages/Postmortems.tsx",
-   "lines": 1069,
+   "lines": 1080,
    "exports": [
     "default comRegiaoPrincipal"
    ],
@@ -212126,7 +212126,7 @@
   },
   "src/test/proximoPassoVerdadeiro.test.tsx": {
    "path": "src/test/proximoPassoVerdadeiro.test.tsx",
-   "lines": 115,
+   "lines": 119,
    "is_test": true,
    "tests": [
     "próximo passo verdadeiro",
@@ -225094,10 +225094,21 @@
   }
  },
  "git": {
-  "sha": "e04a75903da0783e88523384c0aa1e8f68c98f37",
+  "sha": "2411c77f8cc8e9ca05998ad57179a81a07210988",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2411c77",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(garimpo): religa o teste do estado vazio de postmortems e mostra o proximo passo (#1271)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md",
+     "src/pages/Postmortems.tsx",
+     "src/test/proximoPassoVerdadeiro.test.tsx"
+    ]
+   },
    {
     "sha": "e04a759",
     "date": "2026-12-30",
@@ -225545,19 +225556,13 @@
     "files": [
      "docs/pendencias/15-backend-sem-ui.md"
     ]
-   },
-   {
-    "sha": "cd78264",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(gamificacao): alinha o tipo dos titulos com a tabela real (#1211)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/services/gamificationAppearanceService.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/garimpo/INVENTARIO.md",
+    5
+   ],
    [
     "src/integrations/supabase/types.ts",
     5
@@ -225565,10 +225570,6 @@
    [
     "scripts/db-audit/migration-pendentes.json",
     5
-   ],
-   [
-    "docs/garimpo/INVENTARIO.md",
-    4
    ],
    [
     "src/App.tsx",
@@ -225585,10 +225586,6 @@
    [
     "eslint-suppressions.json",
     3
-   ],
-   [
-    "src/services/gamificationAppearanceService.ts",
-    2
    ],
    [
     "src/test/dashboardSemFormulaFicticia.test.ts",
@@ -225636,6 +225633,10 @@
    ],
    [
     "scripts/db-tests/esquema-exclusao-logica.sql",
+    2
+   ],
+   [
+    "scripts/db-tests/exclusao-logica.sql",
     2
    ]
   ]
