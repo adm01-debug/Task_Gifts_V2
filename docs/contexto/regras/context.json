@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "85b7ab0374ecf0e02a7fb2483c04bd43478fc06e",
+  "sha": "636e88cff6f376b725bea6e5bee9525d18ef3c89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 13:25 UTC",
+  "generated_at": "2026-12-31 14:19 UTC",
   "files_total": 2729,
   "code_files": 2530,
-  "code_lines": 416334
+  "code_lines": 416352
  },
  "version": "1.3.2",
- "facts_hash": "63ebd9f79128ac96",
+ "facts_hash": "086fafa56c124e8a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -64314,7 +64314,7 @@
   {
    "module": "scripts",
    "files": 92,
-   "lines": 27329,
+   "lines": 27347,
    "tables": [
     "a",
     "contacts",
@@ -170965,7 +170965,7 @@
   },
   "scripts/db-tests/esquema-e456-pesos.sql": {
    "path": "scripts/db-tests/esquema-e456-pesos.sql",
-   "lines": 992,
+   "lines": 1010,
    "role_checks": [
     "admin",
     "manager"
@@ -225242,10 +225242,21 @@
   }
  },
  "git": {
-  "sha": "85b7ab0374ecf0e02a7fb2483c04bd43478fc06e",
+  "sha": "636e88cff6f376b725bea6e5bee9525d18ef3c89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "636e88c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(banco): desfazer dos pesos da E456 nao apaga o que a carga anterior criou (#1282)",
+    "files": [
+     "scripts/db-tests/esquema-e456-pesos.sql",
+     "scripts/db-tests/rodar.sh",
+     "scripts/db-tests/sugestao.yml"
+    ]
+   },
    {
     "sha": "85b7ab0",
     "date": "2026-12-31",
@@ -225691,15 +225702,6 @@
      "src/pages/QuizAdmin.tsx",
      "src/test/textosExclusaoTrilha183.test.ts"
     ]
-   },
-   {
-    "sha": "90d0611",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "docs(estado): fecha a auditoria de resgate com o que foi aplicado em producao (#1241)",
-    "files": [
-     "docs/estado/22-auditoria-de-resgate-20261229.md"
-    ]
    }
   ],
   "hot_files": [
@@ -225716,15 +225718,23 @@
     4
    ],
    [
+    "scripts/db-tests/rodar.sh",
+    3
+   ],
+   [
     "scripts/db-audit/migration-pendentes.json",
     3
    ],
    [
-    "scripts/db-tests/esquema-porta-360.sql",
+    "scripts/db-tests/esquema-e456-pesos.sql",
     2
    ],
    [
-    "scripts/db-tests/rodar.sh",
+    "scripts/db-tests/sugestao.yml",
+    2
+   ],
+   [
+    "scripts/db-tests/esquema-porta-360.sql",
     2
    ],
    [
@@ -225773,14 +225783,6 @@
    ],
    [
     "eslint-suppressions.json",
-    2
-   ],
-   [
-    "src/components/board/BoardChallengeReport.tsx",
-    2
-   ],
-   [
-    "src/components/boss/BossConsolidatedReportCard.tsx",
     2
    ]
   ]

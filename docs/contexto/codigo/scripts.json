@@ -302,11 +302,11 @@
   {
    "arquivo": "scripts/db-tests/esquema-e456-pesos.sql",
    "descricao": null,
-   "linhas": 992,
+   "linhas": 1010,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/esquema-exclusao-logica.sql",

@@ -58014,10 +58014,6 @@
         "callers": {
           "code": [
             {
-              "file": "scripts/db-tests/esquema-e456-pesos.sql",
-              "hits": 1
-            },
-            {
               "file": "scripts/db-tests/exclusao-logica.sql",
               "hits": 1
             },
@@ -58034,7 +58030,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
