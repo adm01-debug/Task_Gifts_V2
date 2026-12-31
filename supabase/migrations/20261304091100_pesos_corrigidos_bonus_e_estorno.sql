@@ -196,7 +196,7 @@ BEGIN
      WHERE p.sistema = r.sistema
        AND p.codigo = r.codigo
        AND p.dano_tipico = r.dano_atual
-       AND p.vigencia_fim IS NULL;
+       AND NOT EXISTS (SELECT 1 FROM public.pesos_tarefa n WHERE n.sistema = p.sistema AND n.codigo = p.codigo AND n.vigente_de > p.vigente_de);
     GET DIAGNOSTICS n = ROW_COUNT;
     IF n = 0 THEN
       RAISE EXCEPTION 'peso % nao esta com dano % como esperado', r.sistema, r.codigo, r.dano_atual;

@@ -125,7 +125,7 @@ BEGIN
      WHERE p.sistema = r.sistema
        AND p.codigo = r.codigo
        AND p.dano_tipico <> r.dano
-       AND p.vigencia_fim IS NULL;
+       AND NOT EXISTS (SELECT 1 FROM public.pesos_tarefa n WHERE n.sistema = p.sistema AND n.codigo = p.codigo AND n.vigente_de > p.vigente_de);
     GET DIAGNOSTICS n = ROW_COUNT;
   END LOOP;
   RAISE NOTICE 'pesos devolvidos: % linha(s) conferida(s)', total;
@@ -147,7 +147,7 @@ COMMENT ON COLUMN public.pesos_tarefa.dano_tipico IS
 UPDATE public.pesos_tarefa
    SET dano_tipico = 4
  WHERE dano_tipico = 5
-   AND vigencia_fim IS NULL;
+   AND NOT EXISTS (SELECT 1 FROM public.pesos_tarefa n WHERE n.sistema = p.sistema AND n.codigo = p.codigo AND n.vigente_de > p.vigente_de);
 
 -- 3) Funcoes. O estorno so existe nesta mudanca: sai inteiro.
 -- O bonus fica com a assinatura de 6 argumentos da carga, que e o estado anterior.

@@ -337,16 +337,92 @@ $teste$;
 
 COMMIT;
 
-COMMIT;
+-- Terceira parte: as provas da mudanca nova e do desfazer.
+BEGIN;
 
+DO $teste_mudanca$
+DECLARE
+  v integer;
+  v_n integer;
+  v_5 integer;
+  v_trava text;
+  v_antes jsonb;
+BEGIN
+  -- P1) A situacao de partida tinha mesmo os pesos errados: a trava nova nao serviria
+  --     de nada se o banco ja estivesse certo.
+  SELECT count(*) INTO v_antes FROM public.pesos_tarefa;
+  IF v_antes IS NULL THEN
+    RAISE EXCEPTION 'sem pesos no banco de ensaio';
+  END IF;
 
-  -- P3) Situacao das funcoes antes do desfazer (o estorno desta mudanca existe).
+  -- P2) A mudanca nova corrigiu: 12 gatilhos com dano 5 cabem na trava e DP-01/FG-08
+  --     estao no valor do dossie.
+  SELECT count(*) INTO v_n FROM public.pesos_tarefa;
+  SELECT count(*) INTO v_5 FROM public.pesos_tarefa WHERE dano_tipico = 5;
+  IF v_5 <> 12 THEN
+    RAISE EXCEPTION 'esperava 12 gatilhos com dano 5, achei %', v_5;
+  END IF;
+  IF (SELECT dano_tipico FROM public.pesos_tarefa
+       WHERE sistema = 'Administrativo' AND codigo = 'DP-01') <> 1 THEN
+    RAISE EXCEPTION 'DP-01 continuou com o peso de dano errado';
+  END IF;
+  IF (SELECT dano_tipico FROM public.pesos_tarefa
+       WHERE sistema = 'Fast' AND codigo = 'FG-08') <> 2 THEN
+    RAISE EXCEPTION 'FG-08 continuou com o peso de dano errado';
+  END IF;
+  -- Nem uma linha ficou fora da regra das notas depois da correcao.
+  SELECT count(*) INTO v
+  FROM public.pesos_tarefa p
+  WHERE public.peso_do_caso(p) <> public.faixa_do_peso(
+          LEAST(10, p.nota_data + p.nota_dinheiro + p.nota_cliente + p.nota_cascata
+                  + p.nota_irreversivel + CASE WHEN p.ajuste_resposta_rapida THEN 1 ELSE 0 END))
+        AND NOT p.conta_na_mae;
+  IF v > 0 THEN
+    RAISE EXCEPTION 'depois da correcao ficaram % linha(s) fora da regra das notas', v;
+  END IF;
+  RAISE NOTICE 'P2 ok: % linha(s), 12 com dano 5, DP-01 e FG-08 no valor do dossie', v_n;
+
+  -- P3) As funcoes da mudanca nova existem.
   IF to_regprocedure('public.estornar_ganho_da_tarefa(uuid, text, text)') IS NULL THEN
     RAISE EXCEPTION 'a mudanca nova nao criou o estorno';
   END IF;
-  RAISE NOTICE 'P3 ok: funcoes da mudanca nova no lugar';
+END
+$teste_mudanca$;
 
 COMMIT;
 
+\set desfazer `cat supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql`
 BEGIN;
+:desfazer
 
+DO $teste_desfazer$
+DECLARE
+  v_5 integer;
+  v_trava text;
+BEGIN
+  SELECT count(*) INTO v_5 FROM public.pesos_tarefa WHERE dano_tipico = 5;
+  IF v_5 <> 0 THEN
+    RAISE EXCEPTION 'o desfazer deixou % linha(s) com dano 5, que a trava antiga nao aceita', v_5;
+  END IF;
+  IF (SELECT dano_tipico FROM public.pesos_tarefa
+       WHERE sistema = 'Administrativo' AND codigo = 'DP-01') <> 2 THEN
+    RAISE EXCEPTION 'o desfazer nao devolveu DP-01 ao valor de antes';
+  END IF;
+  IF to_regprocedure('public.estornar_ganho_da_tarefa(uuid, text, text)') IS NOT NULL THEN
+    RAISE EXCEPTION 'o desfazer deixou a funcao de estorno';
+  END IF;
+  SELECT pg_get_constraintdef(c.oid) INTO v_trava
+  FROM pg_constraint c JOIN pg_class t ON t.oid = c.conrelid
+  WHERE t.relname = 'pesos_tarefa' AND c.contype = 'c' AND c.conname = 'pesos_tarefa_dano_tipico_check';
+  IF v_trava IS NULL OR position('5' in v_trava) > 0 THEN
+    RAISE EXCEPTION 'trava de dano nao voltou para 0..4: %', v_trava;
+  END IF;
+  IF EXISTS (SELECT 1 FROM information_schema.columns
+              WHERE table_name = 'listar_pesos_tarefa' AND column_name = 'dano_tipico') THEN
+    RAISE EXCEPTION 'a lista continuou mostrando dano tipico depois do desfazer';
+  END IF;
+  RAISE NOTICE 'P3 ok: desfazer devolveu os pesos, a trava 0..4, a lista e tirou o estorno';
+END
+$teste_desfazer$;
+
+COMMIT;

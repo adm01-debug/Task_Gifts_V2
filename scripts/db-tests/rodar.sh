@@ -31,7 +31,7 @@ su postgres -c "$BIN/initdb -U postgres -A trust -D $PGDATA" >/dev/null
 su postgres -c "$BIN/pg_ctl -D $PGDATA -o '-k /tmp -p $PORTA -c listen_addresses=' -l /tmp/pg-teste.log start" >/dev/null
 sleep 2
 
-psql -h /tmp -p "$PORTA" -U postgres -q -f "$AQUI/$ESQUEMA" >/dev/null 2>&1 || true
+psql -h /tmp -p "$PORTA" -U postgres -q -f "$AQUI/$ESQUEMA" >/dev/null 2>"${ESQ_LOG:-/dev/null}" || true
 # anon/authenticated não existem fora do Supabase: os GRANT falham e tudo bem.
 # A migration precisa aplicar sem erro que nao seja de papel do Supabase.
 # Saida da migration vai para um arquivo: o teste e o que aparece na tela.
