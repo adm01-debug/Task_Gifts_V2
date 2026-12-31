@@ -1,6 +1,6 @@
 /**
- * Pilares do clima (tipo e r?tulos em pt/en/es).
- * Movido de climateSurveyService para livrar a lib da depend?ncia de servi?os (E184).
+ * Pilares do clima (tipo e rótulos em pt/en/es).
+ * Movido de climateSurveyService para livrar a lib da dependência de serviços (E184).
  */
 
 export type ClimatePillar = 
