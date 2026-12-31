@@ -11,7 +11,7 @@
 
 import { safeNumber } from "@/lib/climateBenchmark";
 import type { PillarBenchmarkComparison } from "@/lib/climateBenchmark";
-import { PILLAR_LABELS, type ClimatePillar } from "@/services/climateSurveyService";
+import { PILLAR_LABELS, type ClimatePillar } from "@/lib/pilaresDoClima";
 
 /** Nome legível do pilar; chave desconhecida volta como veio. */
 function nomeDoPilar(pilar: string): string {
