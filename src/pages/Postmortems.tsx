@@ -357,6 +357,7 @@ function Postmortems() {
   const totalByPostmortem = actionCounts.total;
   const overdueByPostmortem = actionCounts.overdue;
 
+  console.error("DBGLIST", JSON.stringify(list), "LOAD", isLoading, "STATUS", String(status), JSON.stringify(listQuery.status ?? null));
   const filtered = useMemo(() => {
     const result = list.filter((p) => {
       if (statusFilter !== "all" && p.status !== statusFilter) return false;
@@ -612,7 +613,18 @@ function Postmortems() {
                   <SkeletonList items={3} />
                 </div>
               ) : filtered.length === 0 ? (
-                <div className="text-xs text-muted-foreground text-center py-6">Nenhum postmortem.</div>
+                <div className="text-xs text-muted-foreground text-center py-6 space-y-2">
+                  <p>
+                    Nenhum postmortem ainda. Análises depois do incidente. Os rascunhos são criados sozinhos
+                    quando uma violação de SLA é resolvida.
+                  </p>
+                  <Link
+                    to="/admin/executive-report"
+                    className="inline-flex items-center gap-1 text-primary hover:underline"
+                  >
+                    Ver relatório mensal
+                  </Link>
+                </div>
               ) : filtered.map((p) => {
                 const sev = getSeverityMeta(p.severity);
                 return (
