@@ -121,7 +121,7 @@ GRANT EXECUTE ON FUNCTION public.listar_pesos_tarefa(text) TO authenticated;
 -- Correcao dos pesos de dano tipico.
 -- A carga da 20261304090000 ja esta aplicada na producao e, pela regra do projeto,
 -- arquivo aplicado nao se muda: a correcao entra aqui, aparte. Cada linha leva
--- (sistema, codigo, dano correto, dano que esta no banco hoje) e so grava quando o
+-- (sistema, codigo, dano que esta no banco hoje, dano correto) e so grava quando o
 -- valor encontrado e o de hoje, para que rodar duas vezes nao regrave nem minta.
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
 SELECT v.sistema::text, v.tipo::text, v.rotulo::text, v.nota_data::smallint, v.nota_dinheiro::smallint, v.nota_cliente::smallint,
@@ -137,7 +137,7 @@ FROM (VALUES
   ('Champions', 'CH-09', 'Retomar negociacao parada', 0, 1, 1, 0, 0, false, false, true, 'pessoa', 4320, 'CH-09', 'Closer', 2, 'nao'),
   ('Champions', 'CH-12', 'Completar dados de faturamento e entrega', 1, 1, 0, 2, 0, false, false, true, 'pessoa', 240, 'CH-12', 'Closer', 3, 'sim'),
   ('Champions', 'CH-14', 'Credito reprovado: negociar pagamento antecipado', 1, 2, 1, 1, 0, false, false, true, 'pessoa', 240, 'CH-14', 'Closer', 3, 'sim'),
-  ('Champions', 'CH-15', 'Formalizar o pedido por e-mail', 2, 2, 1, 2, 0, false, false, true, 'pessoa', 480, 'CH-15', 'Closer', 5, 'sim'),
+  ('Champions', 'CH-15', 'Formalizar o pedido por e-mail', 2, 2, 1, 2, 0, false, false, true, 'pessoa', 480, 'CH-15', 'Closer', 4, 'sim'),
   ('Champions', 'CH-19', 'Pos-venda: confirmar entrega e pedir avaliacao', 0, 0, 1, 0, 0, false, false, true, 'pessoa', 480, 'CH-19', 'Closer', 1, 'nao'),
   ('Champions', 'CH-20', 'Tratar avaliacao baixa do cliente', 0, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'CH-20', 'Closer e Coord. Comercial', 3, 'nao'),
   ('Champions', 'CH-21', 'Decidir pedido de cancelamento', 1, 2, 1, 2, 1, false, false, true, 'pessoa', NULL, 'CH-21', 'Coord. Comercial', 4, 'nao'),
@@ -182,9 +182,9 @@ FROM (VALUES
   ('Logistica', 'LO-03', 'Programar a expedicao (frete, coleta, romaneio)', 2, 1, 2, 1, 0, false, false, true, 'pessoa', 1440, 'LO-03', 'Logistica', 4, 'nao'),
   ('Logistica', 'LO-05', 'Escolher transporte quando nenhuma opcao atende', 2, 2, 2, 1, 0, false, false, true, 'pessoa', NULL, 'LO-05', 'Logistica', 4, 'sim'),
   ('Logistica', 'LO-07', 'Conferir volumes na coleta', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'LO-07', 'Logistica / motorista', 1, 'nao'),
-  ('Logistica', 'LO-08', 'Tratar entrega atrasada em transito', 2, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'LO-08', 'Logistica', 5, 'sim'),
+  ('Logistica', 'LO-08', 'Tratar entrega atrasada em transito', 2, 1, 2, 0, 1, false, false, true, 'pessoa', NULL, 'LO-08', 'Logistica', 4, 'sim'),
   ('Logistica', 'LO-10', 'Tratar fatura de frete diferente da cotacao', 0, 1, 0, 1, 0, false, false, true, 'pessoa', NULL, 'LO-10', 'Logistica', 2, 'nao'),
-  ('Logistica', 'LO-11', 'Contratar e acompanhar o transporte', 2, 1, 2, 1, 1, false, false, true, 'pessoa', NULL, 'LO-11', 'Logistica', 5, 'sim'),
+  ('Logistica', 'LO-11', 'Contratar e acompanhar o transporte', 2, 1, 2, 1, 1, false, false, true, 'pessoa', NULL, 'LO-11', 'Logistica', 4, 'sim'),
   ('Logistica', 'LA-03', 'Tratar corrida parada ou fora de rota', 2, 1, 1, 0, 1, false, false, true, 'pessoa', NULL, 'LA-03', 'Logistica', 3, 'sim'),
   ('Finance', 'FI-02', 'Pagar fornecedor (parcela da compra)', 2, 2, 0, 2, 2, false, false, true, 'pessoa', 120, 'FI-02', 'Contas a Pagar', 5, 'sim'),
   ('Finance', 'FI-03', 'Validar chave PIX por videochamada', 1, 2, 0, 1, 2, false, false, true, 'pessoa', NULL, 'FI-03', 'A confirmar', 4, 'sim'),
@@ -199,7 +199,7 @@ FROM (VALUES
   ('Finance', 'FI-13', 'Cobrar boleto (regua de vencimento)', 0, 2, 1, 0, 0, false, false, true, 'pessoa', NULL, 'FI-13', 'Contas a Receber + vendedor', 2, 'sim'),
   ('Finance', 'FI-14', 'Cobranca de inadimplente', 0, 2, 1, 0, 1, false, false, true, 'pessoa', NULL, 'FI-14', 'Contas a Receber', 3, 'nao'),
   ('Finance', 'FI-16', 'Faturar e emitir a nota do pedido', 2, 2, 2, 2, 2, false, false, true, 'pessoa', 480, 'FI-16', 'Faturamento', 5, 'sim'),
-  ('Finance', 'FI-17', 'Corrigir falha na validacao da nota', 2, 1, 1, 2, 1, false, false, true, 'pessoa', NULL, 'FI-17', 'Faturamento', 5, 'nao'),
+  ('Finance', 'FI-17', 'Corrigir falha na validacao da nota', 2, 1, 1, 2, 1, false, false, true, 'pessoa', NULL, 'FI-17', 'Faturamento', 4, 'nao'),
   ('Finance', 'FI-18', 'Clique de emissao', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'FI-18', 'Faturamento', 1, 'nao'),
   ('Finance', 'FI-19', 'Agir no alerta das 20 h (nota ainda cancelavel)', 0, 2, 1, 0, 2, false, false, true, 'pessoa', NULL, 'FI-19', 'Faturamento', 3, 'nao'),
   ('Finance', 'FI-20', 'Enviar nota de venda e boleto ao cliente', 0, 1, 1, 0, 0, false, false, true, 'pessoa', 480, 'FI-20', 'Faturamento e Contas a Receber', 2, 'nao'),
@@ -219,7 +219,7 @@ FROM (VALUES
   ('Administrativo', 'DP-12', 'Pedir os pagamentos da folha ao Financeiro', 0, 2, 0, 1, 2, false, false, true, 'pessoa', NULL, 'DP-12', 'DP', 3, 'nao'),
   ('Administrativo', 'DP-13', 'Autorizar emprestimo (3 autorizacoes)', 0, 1, 0, 0, 0, false, false, true, 'pessoa', NULL, 'DP-13', 'Coordenador, RH, gestor', 1, 'nao'),
   ('Administrativo', 'DP-14', 'Abrir a admissao do contratado', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'DP-14', 'A confirmar', 1, 'nao'),
-  ('Administrativo', 'TI-01', 'Rotina de backup', 0, 2, 1, 1, 2, false, false, true, 'pessoa', NULL, 'TI-01', 'TI', 5, 'nao'),
+  ('Administrativo', 'TI-01', 'Rotina de backup', 0, 2, 1, 1, 2, false, false, true, 'pessoa', NULL, 'TI-01', 'TI', 4, 'nao'),
   ('Administrativo', 'TI-02', 'Renovar licenca/assinatura vencendo', 0, 1, 0, 2, 0, false, false, true, 'pessoa', NULL, 'TI-02', 'A confirmar', 2, 'nao'),
   ('Administrativo', 'LC-01', 'Limpeza do dia', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'LC-01', 'Limpeza e Conservacao', 1, 'nao'),
   ('Administrativo', 'LC-02', 'Compra interna (da solicitacao a retirada)', 0, 0, 0, 1, 0, false, false, true, 'pessoa', NULL, 'LC-02', 'A confirmar', 1, 'sim'),
@@ -332,7 +332,7 @@ BEGIN
     ('Transversal', 'X-08', 0, 1),
     ('Zapp', 'ZA-04', 0, 1),
     ('Zapp', 'ZA-05', 0, 1)
-  ) AS t(sistema, codigo, dano, dano_atual)
+  ) AS t(sistema, codigo, dano_atual, dano)
   LOOP
     total := total + 1;
     UPDATE public.pesos_tarefa p
