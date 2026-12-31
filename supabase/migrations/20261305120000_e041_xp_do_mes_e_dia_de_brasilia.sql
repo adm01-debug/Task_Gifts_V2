@@ -24,6 +24,9 @@ AS $function$
   SELECT (p_quando AT TIME ZONE 'America/Sao_Paulo')::date;
 $function$;
 
+-- data_local so serve a usuario logado: sem anon e sem PUBLIC (o Supabase
+-- concede EXECUTE a anon por ALTER DEFAULT PRIVILEGES, e so REVOKE de PUBLIC
+-- nao tira). authenticated continua podendo executar.
 REVOKE EXECUTE ON FUNCTION public.data_local(timestamptz) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.data_local(timestamptz) TO authenticated, service_role;
 
