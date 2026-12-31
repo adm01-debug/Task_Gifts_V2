@@ -163,6 +163,7 @@ ALTER TABLE public.pesos_tarefa DROP CONSTRAINT IF EXISTS pesos_tarefa_causa_ext
 ALTER TABLE public.pesos_tarefa DROP COLUMN IF EXISTS causa_externa;
 ALTER TABLE public.pesos_tarefa DROP COLUMN IF EXISTS cargo;
 ALTER TABLE public.pesos_tarefa DROP COLUMN IF EXISTS codigo;
+ALTER TABLE public.pesos_tarefa DROP COLUMN IF EXISTS dano_tipico;
 
 DROP FUNCTION IF EXISTS public.estornar_ganho_da_tarefa(uuid, text, text);
 
@@ -185,11 +186,7 @@ RETURNS TABLE (
   prazo_minutos integer,
   peso integer,
   valor_pontos integer,
-  vigente_de timestamptz,
-  codigo text,
-  cargo text,
-  dano_tipico smallint,
-  causa_externa text
+  vigente_de timestamptz
 )
 LANGUAGE sql
 STABLE
@@ -199,8 +196,7 @@ AS $fn$
   SELECT p.id, p.sistema, p.tipo, p.rotulo, p.nota_data, p.nota_dinheiro, p.nota_cliente,
          p.nota_cascata, p.nota_irreversivel, p.conta_na_mae, p.ajuste_resposta_rapida,
          p.pontua_por, p.prazo_minutos, public.peso_do_caso(p),
-         public.peso_do_caso(p) * 10, p.vigente_de,
-         p.codigo, p.cargo, p.dano_tipico, p.causa_externa
+         public.peso_do_caso(p) * 10, p.vigente_de
   FROM public.pesos_tarefa p
   WHERE p_sistema IS NULL OR p.sistema = p_sistema
   ORDER BY p.sistema, public.peso_do_caso(p) DESC NULLS LAST, p.tipo;
