@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "16f8079bca66cdb727e09e264d63685176c5048d",
+  "sha": "4fee7d6f1cad9608a345d28bd6560480cc00ddc3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 19:31 UTC",
+  "generated_at": "2026-12-31 19:47 UTC",
   "files_total": 2738,
   "code_files": 2538,
   "code_lines": 416097
  },
  "version": "1.3.2",
- "facts_hash": "2f72a480c40f01e1",
+ "facts_hash": "d09d8c2618f265f9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62606,7 +62606,7 @@
     "file": "src/hooks/useDevelopmentPlans.ts"
    },
    {
-    "name": "useCompetencies",
+    "name": "useCatalogoDeCompetencias",
     "file": "src/hooks/useDevelopmentPlans.ts"
    },
    {
@@ -64582,6 +64582,7 @@
    "exports": [
     "AICoachDialog.tsx: AICoachDialog",
     "AchievementSystem.tsx: useAchievements, SkeletonAchievementSystem, AchievementContainer",
+    "ActiveDuelsCard.tsx: ActiveDuelsCardLazy, ActiveDuelsCard",
     "ActivityComments.tsx: ActivityComments",
     "ActivityHeatmap.tsx: ActivityHeatmap, useActivityHeatmapData",
     "ActivityReactions.tsx: ActivityReactions",
@@ -64618,8 +64619,7 @@
     "GlobalErrorBoundary.tsx: GlobalErrorBoundary",
     "GlobalMessageProvider.tsx: MessageType, GlobalMessageProvider, useGlobalMessage",
     "GlobalSearch.tsx: GlobalSearch",
-    "GoalsWidget.tsx: GoalsWidget",
-    "HelpTooltip.tsx: HelpTooltip, helpTexts"
+    "GoalsWidget.tsx: GoalsWidget"
    ],
    "docs": [
     "LanguageSelector.tsx: LanguageSelector Component Allows users to change the application language",
@@ -64670,6 +64670,7 @@
    "file_list": [
     "src/components/AICoachDialog.tsx",
     "src/components/AchievementSystem.tsx",
+    "src/components/ActiveDuelsCard.tsx",
     "src/components/ActivityComments.tsx",
     "src/components/ActivityHeatmap.tsx",
     "src/components/ActivityReactions.tsx",
@@ -64745,7 +64746,6 @@
     "src/components/StatsGrid.tsx",
     "src/components/SurveyNotificationPreferences.tsx",
     "src/components/TeamCertificationsPanel.tsx",
-    "src/components/TeamChallenges.tsx",
     "src/components/ThemeToggle.tsx",
     "src/components/TrailDependencyTree.tsx"
    ]
@@ -93208,6 +93208,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/ActiveDuelsCard.tsx",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/ActivityHeatmap.tsx",
     "field": "type",
     "value": "spring",
@@ -93818,12 +93824,6 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
-   },
-   {
-    "file": "src/components/TeamChallenges.tsx",
-    "field": "status",
-    "value": "active",
-    "kind": "compara"
    },
    {
     "file": "src/components/accessibility/AccessibilitySettings.tsx",
@@ -149142,35 +149142,11 @@
      ]
     },
     "status": {
-     "weekend": [
-      "compara:src/components/AttendanceCalendar.tsx",
-      "escreve:src/components/AttendanceCalendar.tsx"
-     ],
-     "future": [
-      "compara:src/components/AttendanceCalendar.tsx",
-      "escreve:src/components/AttendanceCalendar.tsx"
-     ],
-     "today-pending": [
-      "compara:src/components/AttendanceCalendar.tsx",
-      "escreve:src/components/AttendanceCalendar.tsx"
-     ],
-     "absent": [
-      "compara:src/components/AttendanceCalendar.tsx",
-      "escreve:src/components/AttendanceCalendar.tsx"
-     ],
-     "punctual": [
-      "compara:src/components/AttendanceCalendar.tsx"
-     ],
-     "late": [
-      "compara:src/components/AttendanceCalendar.tsx",
-      "compara:src/services/positionsService.ts",
-      "escreve:src/components/admin/positions/TaskExecutionTab.tsx"
-     ],
      "active": [
+      "compara:src/components/ActiveDuelsCard.tsx",
       "compara:src/components/CertificationsPanel.tsx",
       "compara:src/components/GoalsWidget.tsx",
       "compara:src/components/MyDevelopmentPlanWidget.tsx",
-      "compara:src/components/TeamChallenges.tsx",
       "compara:src/components/admin/DevelopmentPlanManager.tsx",
       "compara:src/components/admin/ENPSDashboard.tsx",
       "compara:src/components/admin/SurveyCreator.tsx",
@@ -149220,6 +149196,30 @@
       "filtra:src/services/pdiService.ts",
       "filtra:src/services/pulseSurveysService.ts",
       "filtra:supabase/functions/admin-alerts/index.ts"
+     ],
+     "weekend": [
+      "compara:src/components/AttendanceCalendar.tsx",
+      "escreve:src/components/AttendanceCalendar.tsx"
+     ],
+     "future": [
+      "compara:src/components/AttendanceCalendar.tsx",
+      "escreve:src/components/AttendanceCalendar.tsx"
+     ],
+     "today-pending": [
+      "compara:src/components/AttendanceCalendar.tsx",
+      "escreve:src/components/AttendanceCalendar.tsx"
+     ],
+     "absent": [
+      "compara:src/components/AttendanceCalendar.tsx",
+      "escreve:src/components/AttendanceCalendar.tsx"
+     ],
+     "punctual": [
+      "compara:src/components/AttendanceCalendar.tsx"
+     ],
+     "late": [
+      "compara:src/components/AttendanceCalendar.tsx",
+      "compara:src/services/positionsService.ts",
+      "escreve:src/components/admin/positions/TaskExecutionTab.tsx"
      ],
      "completed": [
       "compara:src/components/GoalsWidget.tsx",
@@ -172344,6 +172344,24 @@
     "delay: i * 0.1,"
    ]
   },
+  "src/components/ActiveDuelsCard.tsx": {
+   "path": "src/components/ActiveDuelsCard.tsx",
+   "lines": 65,
+   "exports": [
+    "const ActiveDuelsCardLazy",
+    "const ActiveDuelsCard"
+   ],
+   "navigates": [
+    "/duelos"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/ActivityComments.tsx": {
    "path": "src/components/ActivityComments.tsx",
    "lines": 218,
@@ -173890,24 +173908,6 @@
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
-   ]
-  },
-  "src/components/TeamChallenges.tsx": {
-   "path": "src/components/TeamChallenges.tsx",
-   "lines": 65,
-   "exports": [
-    "const TeamChallengesLazy",
-    "const TeamChallenges"
-   ],
-   "navigates": [
-    "/duelos"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "compara"
-    }
    ]
   },
   "src/components/ThemeToggle.tsx": {
@@ -182430,7 +182430,7 @@
     "function useCreatePlanAction",
     "function useUpdatePlanAction",
     "function useDeletePlanAction",
-    "function useCompetencies",
+    "function useCatalogoDeCompetencias",
     "function useCreateCompetency",
     "function useCompetenciesForAdmin",
     "function useUpdateCompetency",
@@ -182446,7 +182446,7 @@
     "useCreatePlanAction",
     "useUpdatePlanAction",
     "useDeletePlanAction",
-    "useCompetencies",
+    "useCatalogoDeCompetencias",
     "useCreateCompetency",
     "useCompetenciesForAdmin",
     "useUpdateCompetency",
@@ -225177,10 +225177,26 @@
   }
  },
  "git": {
-  "sha": "16f8079bca66cdb727e09e264d63685176c5048d",
+  "sha": "4fee7d6f1cad9608a345d28bd6560480cc00ddc3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4fee7d6",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(e183): nome proprio para o catalogo de competencias e para o cartao de duelos (#1304)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-4.md",
+     "src/components/ActiveDuelsCard.tsx",
+     "src/components/admin/pdi/PlanDetailView.tsx",
+     "src/components/dashboard/DashboardLeftColumn.tsx",
+     "src/hooks/useDevelopmentPlans.ts",
+     "src/test/pdiAcaoVinculaCompetencia.test.tsx",
+     "src/test/vaziosColaborador83.test.tsx"
+    ]
+   },
    {
     "sha": "16f8079",
     "date": "2026-12-31",
@@ -225612,18 +225628,6 @@
     "files": [
      "docs/garimpo/INVENTARIO.md"
     ]
-   },
-   {
-    "sha": "a95037a",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(e456): carga inicial de pesos, bonus com teto e estorno (#1254)",
-    "files": [
-     "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql",
-     "supabase/rollbacks/20261304090000_peso_inicial_bonus_e_estorno.down.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -225640,20 +225644,20 @@
     5
    ],
    [
-    "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
-    4
+    "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
+    3
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-4.md",
+    3
    ],
    [
     "scripts/db-tests/esquema-e456-pesos.sql",
     3
    ],
    [
-    "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
-    2
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/onda-7-casa-em-ordem-4.md",
-    2
+    "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
+    3
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -225700,11 +225704,11 @@
     2
    ],
    [
-    "README.md",
+    "src/components/ActiveDuelsCard.tsx",
     1
    ],
    [
-    "docs/agentes/banco.md",
+    "src/components/admin/pdi/PlanDetailView.tsx",
     1
    ]
   ]

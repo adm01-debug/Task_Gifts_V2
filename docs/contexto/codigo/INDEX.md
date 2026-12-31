@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `16f8079bca66cdb727e09e264d63685176c5048d` (2026-12-31T16:13:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4fee7d6f1cad9608a345d28bd6560480cc00ddc3` (2026-12-31T16:32:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -69,9 +69,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 1 | 1 | 85 | 583 | 17 | 197 |
+| components | 1 | 1 | 85 | 584 | 17 | 197 |
 | components/accessibility | 0 | 0 | 6 | 4 | 0 | 0 |
-| components/admin | 0 | 0 | 57 | 571 | 16 | 195 |
+| components/admin | 0 | 0 | 57 | 572 | 16 | 195 |
 | components/analytics | 0 | 0 | 5 | 5 | 0 | 1 |
 | components/auction | 0 | 0 | 7 | 47 | 2 | 17 |
 | components/auth | 0 | 0 | 8 | 17 | 2 | 4 |
@@ -85,8 +85,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/engagement | 0 | 0 | 20 | 20 | 0 | 10 |
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
 | components/manager | 0 | 0 | 12 | 92 | 4 | 43 |
-| components/mobile | 0 | 0 | 16 | 571 | 16 | 195 |
-| components/navigation | 0 | 7 | 15 | 571 | 16 | 195 |
+| components/mobile | 0 | 0 | 16 | 572 | 16 | 195 |
+| components/navigation | 0 | 7 | 15 | 572 | 16 | 195 |
 | components/onboarding | 0 | 0 | 8 | 30 | 2 | 12 |
 | components/prediction | 0 | 0 | 17 | 35 | 3 | 17 |
 | components/profile | 0 | 0 | 6 | 48 | 2 | 25 |
@@ -94,15 +94,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/rbac | 0 | 0 | 10 | 28 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 18 | 4 | 14 |
 | components/shop-admin | 0 | 0 | 7 | 46 | 3 | 15 |
-| components/sidebar | 0 | 0 | 8 | 571 | 16 | 195 |
+| components/sidebar | 0 | 0 | 8 | 572 | 16 | 195 |
 | components/trails | 0 | 0 | 6 | 45 | 3 | 31 |
 | components/ui | 0 | 0 | 63 | 30 | 2 | 13 |
 | contexts | 0 | 0 | 7 | 30 | 2 | 12 |
-| hooks | 0 | 0 | 163 | 575 | 11 | 173 |
-| lib | 0 | 0 | 147 | 571 | 17 | 195 |
-| pages | 12 | 65 | 95 | 590 | 17 | 200 |
+| hooks | 0 | 0 | 163 | 576 | 11 | 173 |
+| lib | 0 | 0 | 147 | 572 | 17 | 195 |
+| pages | 12 | 65 | 95 | 591 | 17 | 200 |
 | services | 0 | 0 | 117 | 8 | 11 | 185 |
-| stories | 0 | 0 | 28 | 571 | 16 | 195 |
+| stories | 0 | 0 | 28 | 572 | 16 | 195 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx
@@ -311,15 +311,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_com_drift_migration_vs_types: 21 — ex.: achievements, atraso_pendente_do_gestor, economy_grants
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 0
-- componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
+- componentes_com_nome_duplicado: 4 — ex.: LevelUpCelebration, SkeletonGrid, SkeletonList
 - scripts_orfaos: 17 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 6
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17725 nós · 44711 arestas · 1291 comunidades · grafo do commit `16f8079b`
-- comunidades maiores: lucide-react (387), vitest (361), react (334), cn (291), useAuth.tsx (248), badge.tsx (233), @testing-library/react (195), EmptyState (186), react-router-dom (142), AdminPanel.tsx (138), NotificationCenter.tsx (135), @tanstack/react-query (127)
+- 17725 nós · 44711 arestas · 1292 comunidades · grafo do commit `4fee7d6f`
+- comunidades maiores: lucide-react (422), button.tsx (421), vitest (361), react (329), cn (306), empty-state.tsx (206), @testing-library/react (202), client.ts (195), @tanstack/react-query (136), react-router-dom (134), ManagerDashboard.tsx (133), AccessibilityProvider.tsx (130)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -418,6 +418,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `4fee7d6` fix(e183): nome proprio para o catalogo de competencias e para o cartao de duelos (#1304)
 - 2026-12-31 `16f8079` docs(e186): modelo unico das variaveis do servidor e teste contra o codigo (#1303)
 - 2026-12-31 `0cdc9ff` fix(e183): retira geradores de arquivo de relatorio restantes (#1301)
 - 2026-12-31 `30e8508` security(pesquisas): pesquisa rapida anonima nao mostra mais quem respondeu (#1295)
@@ -432,7 +433,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `7cbc65d` test(banco): dois ensaios quebrados voltam a passar e gatilho nao e truncate (#1287)
 - 2026-12-31 `a4855b8` fix(design): margem lateral volta em 33 telas que encostavam na borda (#1286)
 - 2026-12-31 `63b42aa` security(ia): so admin e gestor geram perguntas de quiz com IA (#1285)
-- 2026-12-31 `e5bf2d8` fix(banco): ensaio de banco volta a rodar como root e como postgres (#1280)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

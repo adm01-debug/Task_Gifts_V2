@@ -20,10 +20,6 @@
    "src/components/engagement/EngagementCharts.tsx",
    "src/components/manager/ManagerComponents.tsx",
    "src/components/ui/stat-card.tsx"
-  ],
-  "TeamChallenges": [
-   "src/components/TeamChallenges.tsx",
-   "src/components/ui/team-challenges.tsx"
   ]
  },
  "componentes": [
@@ -157,6 +153,24 @@
     "useAccessibilityOpcoes",
     "useHaptics",
     "useSoundEffects"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ActiveDuelsCard.tsx",
+   "exports": [
+    "ActiveDuelsCard",
+    "ActiveDuelsCardLazy"
+   ],
+   "export_default": null,
+   "linhas": 65,
+   "dominio": "components",
+   "hooks_locais": [
+    "useActiveDuels",
+    "useAuth"
    ],
    "tabelas": [],
    "edges": [],
@@ -837,7 +851,7 @@
    "linhas": 258,
    "dominio": "components/admin",
    "hooks_locais": [
-    "useCompetencies",
+    "useCatalogoDeCompetencias",
     "useCreatePlanAction",
     "useDeletePlanAction",
     "useDevelopmentPlan",
@@ -6486,24 +6500,6 @@
     "useMandatoryCertifications",
     "useRBAC",
     "useTeamCertificationStatus"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/TeamChallenges.tsx",
-   "exports": [
-    "TeamChallenges",
-    "TeamChallengesLazy"
-   ],
-   "export_default": null,
-   "linhas": 65,
-   "dominio": "components",
-   "hooks_locais": [
-    "useActiveDuels",
-    "useAuth"
    ],
    "tabelas": [],
    "edges": [],

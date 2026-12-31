@@ -70,6 +70,14 @@
    "src/hooks/useSoundEffects.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/ActiveDuelsCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useDuels.ts"
+  ],
   "src/components/ActivityComments.tsx": [
    "src/components/UndoToast.tsx",
    "src/components/ui/avatar.tsx",
@@ -760,14 +768,6 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/useCertifications.ts",
    "src/hooks/useRBAC.ts"
-  ],
-  "src/components/TeamChallenges.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/empty-state.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/hooks/useAuth.tsx",
-   "src/hooks/useDuels.ts"
   ],
   "src/components/ThemeToggle.tsx": [
    "src/components/ui/button.tsx",
@@ -2182,6 +2182,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/DashboardLeftColumn.tsx": [
+   "src/components/ActiveDuelsCard.tsx",
    "src/components/AnnouncementsBoard.tsx",
    "src/components/AutoChallengesWidget.tsx",
    "src/components/CelebrationsBanner.tsx",
@@ -2193,7 +2194,6 @@
    "src/components/SectionErrorBoundary.tsx",
    "src/components/SocialFeed.tsx",
    "src/components/StaggeredContainer.tsx",
-   "src/components/TeamChallenges.tsx",
    "src/components/WeeklyGoalsWidget.tsx",
    "src/components/dashboard/LazyWidget.tsx",
    "src/components/dashboard/TeamChallengesPanel.tsx",

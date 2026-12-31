@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "16f8079bca66cdb727e09e264d63685176c5048d",
+  "commit": "4fee7d6f1cad9608a345d28bd6560480cc00ddc3",
   "branch": "main",
-  "data_commit": "2026-12-31T16:13:33-03:00",
+  "data_commit": "2026-12-31T16:32:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4fee7d6",
+    "data": "2026-12-31",
+    "assunto": "fix(e183): nome proprio para o catalogo de competencias e para o cartao de duelos (#1304)"
+   },
    {
     "sha": "16f8079",
     "data": "2026-12-31",
@@ -126,22 +131,17 @@
     "sha": "b68a80a",
     "data": "2026-12-31",
     "assunto": "feat(garimpo): carga de pesos, bônus com teto e estorno da E456 (G030) (#1272)"
-   },
-   {
-    "sha": "3427f2c",
-    "data": "2026-12-31",
-    "assunto": "docs(planos): plano P200 com 200 etapas do que falta no sistema (#1273)"
    }
   ],
-  "arquivos_mudados_7d": 949,
+  "arquivos_mudados_7d": 950,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 164
+    "mudancas": 163
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 139
+    "mudancas": 140
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -176,12 +176,12 @@
     "mudancas": 30
    },
    {
-    "pasta": "supabase/functions/zapp-mensagens-canal",
+    "pasta": "src/components/dashboard",
     "mudancas": 29
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 28
+    "pasta": "supabase/functions/zapp-mensagens-canal",
+    "mudancas": 29
    },
    {
     "pasta": "src/components/mobile",
@@ -722,8 +722,7 @@
    "LevelUpCelebration",
    "SkeletonGrid",
    "SkeletonList",
-   "StatCard",
-   "TeamChallenges"
+   "StatCard"
   ],
   "scripts_orfaos": [
    "scripts/db-tests/auditoria-lucky-wheel.sql",

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e183): nome proprio para o catalogo de competencias e para o cartao de duelos (#1304)",
    "docs(e186): modelo unico das variaveis do servidor e teste contra o codigo (#1303)",
    "fix(e183): retira geradores de arquivo de relatorio restantes (#1301)",
    "security(pesquisas): pesquisa rapida anonima nao mostra mais quem respondeu (#1295)",
-   "docs(garimpo): fecha o inventario do trabalho descartado e atualiza o mapa (#1300)",
-   "fix(e043): tira da home os dois enfeites que fingiam informacao (#1299)"
+   "docs(garimpo): fecha o inventario do trabalho descartado e atualiza o mapa (#1300)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

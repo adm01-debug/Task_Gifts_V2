@@ -1163,6 +1163,7 @@
    "usado_por": 123,
    "usado_por_arquivos": [
     "src/App.tsx",
+    "src/components/ActiveDuelsCard.tsx",
     "src/components/ActivityComments.tsx",
     "src/components/ActivityHeatmap.tsx",
     "src/components/ActivityReactions.tsx",
@@ -1179,7 +1180,6 @@
     "src/components/ProfileKudosSection.tsx",
     "src/components/Providers.tsx",
     "src/components/PushNotificationGlobalToggle.tsx",
-    "src/components/TeamChallenges.tsx",
     "src/components/TrailRecommendations.tsx",
     "src/components/WeeklyChallengeCard.tsx",
     "src/components/WeeklyPerformanceComparison.tsx",
@@ -2031,7 +2031,7 @@
   {
    "arquivo": "src/hooks/useDevelopmentPlans.ts",
    "hooks_exportados": [
-    "useCompetencies",
+    "useCatalogoDeCompetencias",
     "useCompetenciesForAdmin",
     "useCreateCompetency",
     "useCreateDevelopmentPlan",
@@ -2151,7 +2151,7 @@
    ],
    "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/TeamChallenges.tsx",
+    "src/components/ActiveDuelsCard.tsx",
     "src/components/duels/CreateDuelDialog.tsx",
     "src/pages/Duels.tsx"
    ],
