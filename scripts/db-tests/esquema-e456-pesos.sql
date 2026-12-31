@@ -812,30 +812,18 @@ $fn$;
 REVOKE ALL ON FUNCTION public.meu_extrato_de_pontos(integer) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.meu_extrato_de_pontos(integer) TO authenticated;
 
--- A trilha entra aqui, depois da copia: na producao ela nasce antes, mas aplica-la
--- antes da 20261302120000 troca o tipo de retorno de funcao que essa migration criou.
+-- Colunas e indice que a carga literal abaixo usa nascem na 20261304090000. Aqui
+-- entram declarados, sem valores: o que a migration grava e ela que grava.
+ALTER TABLE public.pesos_tarefa ADD COLUMN IF NOT EXISTS codigo text;
+ALTER TABLE public.pesos_tarefa ADD COLUMN IF NOT EXISTS cargo text;
+ALTER TABLE public.pesos_tarefa ADD COLUMN IF NOT EXISTS dano_tipico integer CHECK (dano_tipico BETWEEN 0 AND 4);
+ALTER TABLE public.pesos_tarefa ADD COLUMN IF NOT EXISTS causa_externa text;
+CREATE UNIQUE INDEX IF NOT EXISTS pesos_tarefa_codigo_uk ON public.pesos_tarefa (codigo) WHERE codigo IS NOT NULL;
+
+-- Trilha (20261301100000 e 20261303090000) depois da copia, como na producao:
+-- antes, ela trocava o tipo de retorno de funcao ja existente.
 \i :raiz/supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql
 \i :raiz/supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql
-
--- As colunas novas nascem na 20261304090000; aqui elas ficam iguais para a carga
--- literal das 104 linhas ter onde entrar (a migration roda de novo sem efeito).
-ALTER TABLE public.pesos_tarefa
-  ADD COLUMN IF NOT EXISTS codigo text,
-  ADD COLUMN IF NOT EXISTS cargo text,
-  ADD COLUMN IF NOT EXISTS dano_tipico smallint NOT NULL DEFAULT 0 CHECK (dano_tipico BETWEEN 0 AND 4),
-  ADD COLUMN IF NOT EXISTS causa_externa text NOT NULL DEFAULT 'nao';
-
-CREATE UNIQUE INDEX IF NOT EXISTS pesos_tarefa_codigo_uk
-  ON public.pesos_tarefa (sistema, codigo) WHERE codigo IS NOT NULL;
-
-create role anon;
-create role authenticated;
-create role service_role;
-create or replace function public.has_role(p_user uuid, p_role text) returns boolean language sql stable as $$ select true; $$;
-
--- Carga: as 104 linhas de public.pesos_tarefa vem da 20261304090000 (ja na producao),
--- copiadas literalmente. Sem elas a foto do ensaio nasce vazia e a correcao
--- de valores nao tem o que corrigir.
 
 INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro, nota_cliente, nota_cascata, nota_irreversivel, conta_na_mae, ajuste_resposta_rapida, aceita_bonus_antecipacao, pontua_por, prazo_minutos, codigo, cargo, dano_tipico, causa_externa)
 SELECT v.*
