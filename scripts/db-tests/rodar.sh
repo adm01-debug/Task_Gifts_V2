@@ -8,6 +8,10 @@ set -euo pipefail
 
 MIGRATION="${1:?informe a migration}"
 TESTE="${2:?informe o arquivo de teste}"
+# Antes: migrations que precisam rodar antes desta, separadas por dois-pontos
+# (ex.: ANTES=20261304090000_peso_inicial_bonus_e_estorno.sql), so o nome do
+# arquivo desta pasta de migrations.
+ANTES="${ANTES:-}"
 # 3o argumento opcional: esquema minimo alternativo (migrations fora da loja).
 ESQUEMA="${3:-esquema-minimo.sql}"
 # A area temporaria tem de ser do usuario que roda: como root, chown postgres da certo;
@@ -54,7 +58,15 @@ psql -h "$PGDATA" -p "$PORTA" -U postgres -q -f "$AQUI/$ESQUEMA" >/dev/null 2>&1
 # A migration precisa aplicar sem erro que nao seja de papel do Supabase.
 # Saida da migration vai para um arquivo: o teste e o que aparece na tela.
 MIG_LOG="$(mktemp)"
-psql -h "$PGDATA" -p "$PORTA" -U postgres -q -f "$MIGRATION" >"$MIG_LOG" 2>&1 || true
+MIG_DIR="$(cd "$(dirname "$MIGRATION")" && pwd)"
+if [ -n "$ANTES" ]; then
+  # migrations que ja estao na producao rodam primeiro, em silencio
+  IFS=":" read -r -a ANTES_A <<< "$ANTES"
+  for a in "${ANTES_A[@]}"; do
+    psql -h "$PGDATA" -p "$PORTA" -U postgres -q -f "$MIG_DIR/$a" >>"$MIG_LOG" 2>&1 || true
+  done
+fi
+psql -h "$PGDATA" -p "$PORTA" -U postgres -q -f "$MIGRATION" >>"$MIG_LOG" 2>&1 || true
 ERROS="$(grep "^psql:.*ERROR" "$MIG_LOG" | grep -v "anon" | grep -v "authenticated" | grep -v "service_role" || true)"
 if [ -n "$ERROS" ]; then
   printf "%s\n" "$ERROS" >&2
