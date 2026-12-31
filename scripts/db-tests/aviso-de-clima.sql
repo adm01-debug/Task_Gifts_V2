@@ -11,6 +11,8 @@ DO $$ DECLARE v_n int; BEGIN
   IF v_n <> 1 THEN RAISE EXCEPTION 'FALHOU 1: avisou % pessoas', v_n; END IF;
   IF (SELECT array_agg(url) FROM public.push_de_teste) <> ARRAY['/clima'] THEN
     RAISE EXCEPTION 'FALHOU 2: push foi para %', (SELECT array_agg(url) FROM public.push_de_teste); END IF;
+  IF (SELECT message FROM public.notifications) !~ 'fica aberta até .*horário de Brasília.* e é anônima\.$' THEN
+    RAISE EXCEPTION 'FALHOU 2b: %', (SELECT message FROM public.notifications); END IF;
   IF public.send_climate_survey_reminders() <> 0 THEN RAISE EXCEPTION 'FALHOU 3: repetiu no mesmo dia'; END IF;
   IF has_function_privilege('authenticated', 'public.send_climate_survey_reminders()', 'execute') THEN
     RAISE EXCEPTION 'FALHOU 4: usuario comum dispara avisos'; END IF;
