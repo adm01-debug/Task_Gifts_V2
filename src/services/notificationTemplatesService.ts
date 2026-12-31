@@ -30,7 +30,7 @@ export type NotificationTemplateUpdate = Partial<
 export const CHAVES_EMITIDAS: Record<string, string> = {
   achievement_unlocked: "achievement",
   level_up: "level_up",
-  survey_reminder: "climate_survey_reminder",
+  survey_reminder: "survey_reminder",
   welcome: "welcome",
   checkin_reminder: "checkin_reminder",
   feedback_request: "feedback_request",

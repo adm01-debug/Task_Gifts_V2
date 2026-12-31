@@ -7,8 +7,10 @@ import { ClipboardList } from "lucide-react";
 import { useTypePreferences } from "@/hooks/useTypePreferences";
 import type { ChannelMap, NotificationChannel } from "@/lib/notificationTypePrefs";
 
-type SurveyPrefKey = "engagement_survey_reminder" | "climate_survey_reminder";
+type SurveyPrefKey = "engagement_survey_reminder" | "survey_reminder";
 
+// As chaves são os tipos que o banco consulta em `user_wants_in_app_notification`:
+// o lembrete de clima passou a sair como `survey_reminder` na 20261229150000.
 const ROWS: Array<{ key: SurveyPrefKey; label: string; description: string }> = [
   {
     key: "engagement_survey_reminder",
@@ -16,7 +18,7 @@ const ROWS: Array<{ key: SurveyPrefKey; label: string; description: string }> = 
     description: "Aviso semanal enquanto você tiver pergunta pendente em um ciclo aberto.",
   },
   {
-    key: "climate_survey_reminder",
+    key: "survey_reminder",
     label: "Lembrete da pesquisa de clima",
     description: "Aviso nos últimos dias da pesquisa, se você ainda não respondeu.",
   },
@@ -32,7 +34,7 @@ const CHANNELS: Array<{ key: NotificationChannel; label: string }> = [
 
 const DEFAULTS: Record<SurveyPrefKey, ChannelMap> = {
   engagement_survey_reminder: { in_app: true, push: true, email: false },
-  climate_survey_reminder: { in_app: true, push: true, email: false },
+  survey_reminder: { in_app: true, push: true, email: false },
 };
 
 const FALLBACK: ChannelMap = { in_app: true, push: true, email: false };

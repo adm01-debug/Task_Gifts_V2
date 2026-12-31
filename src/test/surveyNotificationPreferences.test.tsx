@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
@@ -56,7 +58,7 @@ describe("SurveyNotificationPreferences", () => {
   });
 
   it("hidrata o que ja esta salvo sem alterar o outro lembrete", async () => {
-    stored = { climate_survey_reminder: { in_app: false, push: false } };
+    stored = { survey_reminder: { in_app: false, push: false } };
     render(<SurveyNotificationPreferences />);
 
     const climaInApp = await screen.findByRole("switch", {
@@ -80,7 +82,23 @@ describe("SurveyNotificationPreferences", () => {
     await waitFor(() => expect(upserts.length).toBe(1));
     const written = upserts[0]!;
     expect(written.card_pack).toEqual({ in_app: true, push: true, email: false });
-    expect(written.climate_survey_reminder).toMatchObject({ in_app: true, push: false });
+    expect(written.survey_reminder).toMatchObject({ in_app: true, push: false });
     expect(written.engagement_survey_reminder).toBeUndefined();
+  });
+
+  it("grava a mesma chave que o job de clima consulta no banco", () => {
+    const sql = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "supabase/migrations/20261229150000_modelos_de_notificacao_ligados_ao_evento.sql",
+      ),
+      "utf8",
+    );
+    expect(sql).toContain("user_wants_in_app_notification(p.id, 'survey_reminder')");
+    const tela = readFileSync(
+      path.resolve(process.cwd(), "src/components/SurveyNotificationPreferences.tsx"),
+      "utf8",
+    );
+    expect(tela).toContain('key: "survey_reminder"');
   });
 });
