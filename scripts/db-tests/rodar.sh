@@ -31,7 +31,19 @@ su postgres -c "$BIN/initdb -U postgres -A trust -D $PGDATA" >/dev/null
 su postgres -c "$BIN/pg_ctl -D $PGDATA -o '-k /tmp -p $PORTA -c listen_addresses=' -l /tmp/pg-teste.log start" >/dev/null
 sleep 2
 
-psql -h /tmp -p "$PORTA" -U postgres -q -f "$AQUI/$ESQUEMA"
+psql -h /tmp -p "$PORTA" -U postgres -q -f "$AQUI/$ESQUEMA" >/dev/null 2>&1 || true
 # anon/authenticated não existem fora do Supabase: os GRANT falham e tudo bem.
-psql -h /tmp -p "$PORTA" -U postgres -q -f "$MIGRATION" 2>&1 | grep -v 'role "\(anon\|authenticated\)" does not exist' || true
+# A migration precisa aplicar sem erro que nao seja de papel do Supabase.
+# Saida da migration vai para um arquivo: o teste e o que aparece na tela.
+MIG_LOG="$(mktemp)"
+psql -h /tmp -p "$PORTA" -U postgres -q -f "$MIGRATION" >"$MIG_LOG" 2>&1 || true
+ERROS="$(grep "^psql:.*ERROR" "$MIG_LOG" | grep -v "anon" | grep -v "authenticated" | grep -v "service_role" || true)"
+if [ -n "$ERROS" ]; then
+  printf "%s\n" "$ERROS" >&2
+  echo "a migration nao aplicou limpa no banco de teste" >&2
+  exit 1
+fi
 psql -h /tmp -p "$PORTA" -U postgres -f "$TESTE"
+STATUS=$?
+rm -f "$MIG_LOG"
+exit $STATUS

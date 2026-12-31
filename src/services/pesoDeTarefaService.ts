@@ -25,6 +25,11 @@ export interface PesoDaTarefa {
   peso: number;
   valor_pontos: number;
   vigente_de: string;
+  /** E456: codigo, cargo, dano usual e se a causa de fora e provavel (`listar_pesos_tarefa`). */
+  codigo?: string | null;
+  cargo?: string | null;
+  dano_tipico?: number;
+  causa_externa?: "nao" | "parcial" | "sim";
 }
 
 export interface AtrasoAClassificar {
