@@ -1,6 +1,7 @@
 -- E513: "Horas Treinamento/Colaborador" tem de vir da duracao real dos modulos
 -- concluidos, e nao de uma constante. Antes a conta era
 -- (modulos concluidos * 0.25) -- o 0.25 tratava todo modulo como 15 minutos.
+\set ON_ERROR_STOP on
 begin;
 
 -- Duas pessoas. A primeira concluiu um modulo de 60 min e outro de 120 min;

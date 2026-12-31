@@ -1,6 +1,10 @@
 -- Esquema minimo para a E513 (relatorio sem formula ficticia):
 -- get_department_metrics() e get_monthly_trends() leem departments,
 -- team_members, profiles, attendance_records e trail_enrollments.
+-- Os papeis vem antes: a migration revoga/granta para eles.
+create role anon;
+create role authenticated;
+create role service_role;
 create schema if not exists auth;
 create or replace function auth.uid() returns uuid language sql stable as $$
   select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
