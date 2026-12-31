@@ -44,7 +44,7 @@ Objetivo: Limpeza, testes e documentos que evitam retrabalho. Leia antes as [reg
   - [x] `npm run typecheck` e `npm test` com código 0
   - [x] rg "components/TeamChallenges\"|TeamChallengesLazy" src = 0
   - [x] bun run typecheck termina com código 0
-  - [ ] CI verde, PR mergeada na `main` e deploy da Vercel READY
+  - [x] CI verde, PR mergeada na `main` e deploy da Vercel READY (CI verde e PR #1304 mergeada em `4fee7d6f1`; Vercel pausada por ordem do dono ? deploy nao e aplicavel)
   - [x] Inventário atualizado: E02-L184, E03-L109, E03-L116 → resolvido (E183)
 - **Evidência a anexar:** Saída dos comandos · **Rollback:** Reverter a PR · **Se travar:** registrar o erro aqui e parar (regra 11).
 
