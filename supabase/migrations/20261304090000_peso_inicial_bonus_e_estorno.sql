@@ -176,6 +176,24 @@ INSERT INTO public.pesos_tarefa (sistema, tipo, rotulo, nota_data, nota_dinheiro
   ('Transversal', 'X-08', 'Desbloquear trava de negocio', 0, 0, 0, 0, 0, false, false, true, 'pessoa', NULL, 'X-08', 'Quem resolve', 1, 'nao')
 ON CONFLICT (sistema, tipo, vigente_de) DO NOTHING;
 
+-- A carga tem de sair com o peso que a regra das notas calcula: onde as notas de um
+-- gatilho nao batem com o peso da especificacao, esta carga esta errada, e nao o
+-- calculo. Sem esta conferencia a tela mostraria um peso e o motor do atraso usaria outro.
+DO $conferencia$
+DECLARE
+  v integer;
+BEGIN
+  SELECT count(*) INTO v
+  FROM public.pesos_tarefa p
+  WHERE public.peso_do_caso(p) <> public.faixa_do_peso(
+          LEAST(10, p.nota_data + p.nota_dinheiro + p.nota_cliente + p.nota_cascata
+                  + p.nota_irreversivel + CASE WHEN p.ajuste_resposta_rapida THEN 1 ELSE 0 END))
+        AND NOT p.conta_na_mae;
+  IF v > 0 THEN
+    RAISE EXCEPTION 'carga de pesos com % linha(s) fora da regra das notas', v;
+  END IF;
+END
+$conferencia$;
 
 ALTER TABLE public.pesos_tarefa ENABLE TRIGGER pesos_tarefa_guarda;
 
