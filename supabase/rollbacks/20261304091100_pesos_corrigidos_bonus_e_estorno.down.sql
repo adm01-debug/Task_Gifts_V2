@@ -9,6 +9,23 @@
 -- DROP seguintes, deixando o banco pela metade.
 BEGIN;
 
+-- O desfazer grava pesos sem usuario logado, e a guarda da producao recusa isso.
+-- Desliga so ela, na transacao, e religa antes do COMMIT (conferido no fim).
+DO $guarda_fora$
+DECLARE v_nome text;
+BEGIN
+  SELECT tgname INTO v_nome FROM pg_trigger
+   WHERE tgrelid = 'public.pesos_tarefa'::regclass
+     AND tgname IN ('pesos_tarefa_antes_de_gravar', 'pesos_tarefa_guarda')
+   ORDER BY (tgname = 'pesos_tarefa_antes_de_gravar') DESC LIMIT 1;
+  IF v_nome IS NULL THEN
+    RAISE NOTICE 'desfazer: pesos_tarefa sem gatilho de guarda neste banco';
+  ELSE
+    EXECUTE format('ALTER TABLE public.pesos_tarefa DISABLE TRIGGER %I', v_nome);
+  END IF;
+END
+$guarda_fora$;
+
 
 -- 1) Pesos de dano de volta ao valor anterior. So grava se o valor hoje for o novo.
 DO $desfaz_pesos$
@@ -204,5 +221,25 @@ $fn$;
 
 REVOKE ALL ON FUNCTION public.listar_pesos_tarefa(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.listar_pesos_tarefa(text) TO authenticated;
+
+-- Devolve o gatilho de guarda ligado, como estava antes do desfazer.
+DO $guarda_dentro$
+DECLARE v_nome text; v_modo "char";
+BEGIN
+  SELECT tgname, tgenabled INTO v_nome, v_modo FROM pg_trigger
+   WHERE tgrelid = 'public.pesos_tarefa'::regclass
+     AND tgname IN ('pesos_tarefa_antes_de_gravar', 'pesos_tarefa_guarda')
+   ORDER BY (tgname = 'pesos_tarefa_antes_de_gravar') DESC LIMIT 1;
+  IF v_nome IS NOT NULL THEN
+    EXECUTE format('ALTER TABLE public.pesos_tarefa ENABLE TRIGGER %I', v_nome);
+    SELECT tgenabled INTO v_modo FROM pg_trigger
+     WHERE tgrelid = 'public.pesos_tarefa'::regclass AND tgname = v_nome;
+    IF v_modo <> 'O' THEN
+      RAISE EXCEPTION 'desfazer: gatilho % voltou como % e nao ligado (O)', v_nome, v_modo;
+    END IF;
+    RAISE NOTICE 'desfazer: guarda de pesos religada (%)', v_nome;
+  END IF;
+END
+$guarda_dentro$;
 
 COMMIT;
