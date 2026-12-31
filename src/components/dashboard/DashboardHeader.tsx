@@ -18,6 +18,7 @@ import { RankingBadge } from "@/components/RankingBadge";
 import { MiniStreakTracker } from "@/components/ui/streak-tracker";
 import { Badge } from "@/components/ui/badge";
 import { CommandTrigger } from "@/components/ui/command-trigger";
+import { BotaoDeAjuda } from "@/components/onboarding/BotaoDeAjuda";
 
 // Hooks
 import { useAuth } from "@/hooks/useAuth";
@@ -141,6 +142,7 @@ export const DashboardHeader = memo(function DashboardHeader({
           <div className="flex shrink-0 items-center gap-2">
             <ComboIndicator variant="compact" />
             <NotificationCenter />
+            <BotaoDeAjuda />
             
             <div className="relative">
               <LinkDeMenu

@@ -23,7 +23,6 @@ const CROMIA_GLOBAL = [
   "CommandPalette",
   "FloatingCommandHint",
   "TourSpotlight",
-  "TourLauncher",
   "MobileGlobalComponents",
 ];
 
