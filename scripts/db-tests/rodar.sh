@@ -126,7 +126,7 @@ if [ -n "$ERROS" ]; then
 fi
 if [ "${MOSTRAR_APLICACAO:-}" = "1" ]; then
   echo "--- tudo o que o ensaio escreveu ---" >&2
-  grep -n "ERROR" "$MIG_LOG" >&2 || true
+  grep -v "already exists, skipping" "$MIG_LOG" >&2 || true
   echo "--- fim ---" >&2
 fi
 # O teste roda de dentro da pasta db-tests: os caminhos que ele cita sao do repositorio.
@@ -140,7 +140,13 @@ fi
 cd "$AQUI"
 TESTE="$(basename "$TESTE")"
 RAIZ="$(cd "$AQUI/../.." && pwd)"
+if [ "${MOSTRAR_TESTE:-}" = "1" ]; then
+  psql -e -h "$PGDATA" -p "$PORTA" -U postgres -v raiz="$RAIZ" -f "$TESTE" 2>&1 | tee /tmp/t360.log
+  STATUS=${PIPESTATUS[0]}
+else
 psql -h "$PGDATA" -p "$PORTA" -U postgres -v raiz="$RAIZ" -f "$TESTE"
+STATUS=$?
+fi
 STATUS=$?
 rm -f "$MIG_LOG"
 exit $STATUS

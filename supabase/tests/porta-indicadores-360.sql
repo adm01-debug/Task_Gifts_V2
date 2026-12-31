@@ -29,9 +29,10 @@ DECLARE
   v_quest   uuid;
   v_estreia date;
 BEGIN
-  PERFORM set_config('request.jwt.claim.sub', v_uid::text, true);
   -- o gatilho de perfil da loja exige o usuario em auth.users antes do papel
   v_uid := public.prova_cria_usuario(v_uid);
+  -- depois do usuario: o set_config vale para o resto da transacao
+  PERFORM set_config('request.jwt.claim.sub', v_uid::text, true);
   IF v_uid IS NULL THEN
     RAISE EXCEPTION 'E338: nao criou o usuario da prova';
   END IF;

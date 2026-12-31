@@ -69,15 +69,8 @@ BEGIN
 END
 $a$;
 
-CREATE TABLE IF NOT EXISTS public.indicadores_360_chaves (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  nome text NOT NULL,
-  empresa_id text,
-  chave_hash text NOT NULL UNIQUE,
-  ativo boolean NOT NULL DEFAULT true,
-  expira_em timestamptz,
-  criado_em timestamptz NOT NULL DEFAULT now()
-);
+-- (indicadores_360_chaves nasce na migration da porta, como na producao)
+
 
 CREATE TABLE IF NOT EXISTS public.custom_quests (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
