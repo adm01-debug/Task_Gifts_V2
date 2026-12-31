@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f87855201020644be3e02adb2cd6996794978936` (2026-12-31T22:22:35Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d181fcc9fe4f0e932086f05ca9ebdbac0000afb9` (2026-12-31T23:03:28Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -320,7 +320,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17675 nós · 44554 arestas · 1306 comunidades · grafo do commit `f8785520`
+- 17675 nós · 44554 arestas · 1306 comunidades · grafo do commit `d181fcc9`
 - comunidades maiores: lucide-react (401), vitest (361), button.tsx (290), @testing-library/react (210), client.ts (189), AdminPanel.tsx (187), sonner (181), empty-state.tsx (170), routeChunks.ts (162), formatNumber (135), AccessibilityProvider.tsx (135), @tanstack/react-query (131)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -420,6 +420,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `d181fcc` fix(banco): desfazer do registro de liberacoes roda em transacao (#1313)
 - 2026-12-31 `f878552` feat(admin): resgata registro permanente de liberacoes de banco (ramo esquecido) (#1312)
 - 2026-12-31 `8d59231` fix(pesquisas): lembrete, anonimato e aviso de clima no mesmo lote (#1302)
 - 2026-12-31 `788ab6e` fix(clima): aviso da pesquisa no celular abre a pesquisa e nao a tela inicial (#1296)
@@ -434,7 +435,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `b46e72d` docs(e186): fecha checklist com CI verde e merge na main (#1309)
 - 2026-12-31 `4fee7d6` fix(e183): nome proprio para o catalogo de competencias e para o cartao de duelos (#1304)
 - 2026-12-31 `16f8079` docs(e186): modelo unico das variaveis do servidor e teste contra o codigo (#1303)
-- 2026-12-31 `0cdc9ff` fix(e183): retira geradores de arquivo de relatorio restantes (#1301)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

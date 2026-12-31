@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f87855201020644be3e02adb2cd6996794978936",
+  "sha": "d181fcc9fe4f0e932086f05ca9ebdbac0000afb9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 22:26 UTC",
+  "generated_at": "2026-12-31 23:03 UTC",
   "files_total": 2743,
   "code_files": 2542,
-  "code_lines": 414675
+  "code_lines": 414680
  },
  "version": "1.3.2",
- "facts_hash": "b413b748237e69cd",
+ "facts_hash": "6f18f50122c92191",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -66586,7 +66586,7 @@
   {
    "module": "supabase/rollbacks",
    "files": 15,
-   "lines": 1059,
+   "lines": 1064,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -224117,7 +224117,7 @@
   },
   "supabase/rollbacks/20261302100000_registro_liberacoes_de_banco.down.sql": {
    "path": "supabase/rollbacks/20261302100000_registro_liberacoes_de_banco.down.sql",
-   "lines": 32
+   "lines": 37
   },
   "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql": {
    "path": "supabase/rollbacks/20261302110000_porta_indicadores_360_gifts.down.sql",
@@ -224317,10 +224317,19 @@
   }
  },
  "git": {
-  "sha": "f87855201020644be3e02adb2cd6996794978936",
+  "sha": "d181fcc9fe4f0e932086f05ca9ebdbac0000afb9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d181fcc",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(banco): desfazer do registro de liberacoes roda em transacao (#1313)",
+    "files": [
+     "supabase/rollbacks/20261302100000_registro_liberacoes_de_banco.down.sql"
+    ]
+   },
    {
     "sha": "f878552",
     "date": "2026-12-31",
@@ -224765,16 +224774,6 @@
      "scripts/db-tests/sugestao.yml",
      "supabase/tests/e338-porta-360-consumidor.sql"
     ]
-   },
-   {
-    "sha": "594b740",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(banco): ensaio da E456 roda como root e como postgres (#1283)",
-    "files": [
-     "scripts/db-tests/esquema-e456-pesos.sql",
-     "scripts/db-tests/rodar.sh"
-    ]
    }
   ],
   "hot_files": [
@@ -224793,6 +224792,10 @@
    [
     "docs/estado/03-hooks-services-lib.md",
     3
+   ],
+   [
+    "supabase/rollbacks/20261302100000_registro_liberacoes_de_banco.down.sql",
+    2
    ],
    [
     "src/App.tsx",
@@ -224820,10 +224823,6 @@
    ],
    [
     "src/pages/Shop.tsx",
-    2
-   ],
-   [
-    "scripts/db-tests/rodar.sh",
     2
    ],
    [

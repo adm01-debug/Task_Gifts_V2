@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f87855201020644be3e02adb2cd6996794978936",
+  "commit": "d181fcc9fe4f0e932086f05ca9ebdbac0000afb9",
   "branch": "main",
-  "data_commit": "2026-12-31T22:22:35Z",
+  "data_commit": "2026-12-31T23:03:28Z",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d181fcc",
+    "data": "2026-12-31",
+    "assunto": "fix(banco): desfazer do registro de liberacoes roda em transacao (#1313)"
+   },
    {
     "sha": "f878552",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "dfc8469",
     "data": "2026-12-31",
     "assunto": "fix(gestor): volta o botao de enviar alertas de competencia (#1288)"
-   },
-   {
-    "sha": "7cbc65d",
-    "data": "2026-12-31",
-    "assunto": "test(banco): dois ensaios quebrados voltam a passar e gatilho nao e truncate (#1287)"
    }
   ],
-  "arquivos_mudados_7d": 996,
+  "arquivos_mudados_7d": 992,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",

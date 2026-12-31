@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): desfazer do registro de liberacoes roda em transacao (#1313)",
    "feat(admin): resgata registro permanente de liberacoes de banco (ramo esquecido) (#1312)",
    "fix(pesquisas): lembrete, anonimato e aviso de clima no mesmo lote (#1302)",
    "fix(clima): aviso da pesquisa no celular abre a pesquisa e nao a tela inicial (#1296)",
-   "security(anonimato): opinioes, pesquisa continua e enps nao mostram mais o autor (#1298)",
-   "feat(e041): XP mensal e o ganho do mes, datas de Brasilia e painel de quiz do gestor (#1297)"
+   "security(anonimato): opinioes, pesquisa continua e enps nao mostram mais o autor (#1298)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
