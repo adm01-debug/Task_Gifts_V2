@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d82e414929eec32e7817b7bb379fa3958d85bab0",
+  "commit": "4fd28ac578966e317188f91763e84eec71d3964f",
   "branch": "main",
-  "data_commit": "2026-12-31T13:13:59-03:00",
+  "data_commit": "2026-12-31T13:24:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4fd28ac",
+    "data": "2026-12-31",
+    "assunto": "fix(ajuda): botao de tours sai do topo e entra no cabecalho da tela (#1294)"
+   },
+   {
+    "sha": "69f2f49",
+    "data": "2026-12-31",
+    "assunto": "test(e513): horas de treino e relatorio executivo com prova que roda na suite (#1293)"
+   },
+   {
+    "sha": "be1716c",
+    "data": "2026-12-31",
+    "assunto": "docs(garimpo): inventario refeito com os 334 arquivos apagados e o destino de cada achado (#1292)"
+   },
    {
     "sha": "d82e414",
     "data": "2026-12-31",
@@ -116,28 +131,13 @@
     "sha": "a95037a",
     "data": "2026-12-30",
     "assunto": "feat(e456): carga inicial de pesos, bonus com teto e estorno (#1254)"
-   },
-   {
-    "sha": "47a22d3",
-    "data": "2026-12-30",
-    "assunto": "test(e338): prova da porta 360 vira teste de banco descartavel, sem criar admin em producao (#1265)"
-   },
-   {
-    "sha": "11ec562",
-    "data": "2026-12-30",
-    "assunto": "chore(garimpo): inventario das 6 fontes de trabalho descartado (#1264)"
-   },
-   {
-    "sha": "98407db",
-    "data": "2026-12-30",
-    "assunto": "fix(e513): relatorio executivo sem formula inventada (#1259)"
    }
   ],
-  "arquivos_mudados_7d": 922,
+  "arquivos_mudados_7d": 927,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 165
+    "mudancas": 164
    },
    {
     "pasta": "src/components/admin",
@@ -165,23 +165,23 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "src/components/prediction",
     "mudancas": 31
    },
    {
+    "pasta": "src/components/onboarding",
+    "mudancas": 30
+   },
+   {
     "pasta": "supabase/functions/zapp-mensagens-canal",
     "mudancas": 29
    },
    {
-    "pasta": "src/components/onboarding",
-    "mudancas": 28
-   },
-   {
     "pasta": "src/components/dashboard",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "src/components/mobile",
@@ -242,6 +242,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "tailwind.config.ts",
     "mudancas": 13
    },
@@ -250,7 +254,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
+    "arquivo": "src/components/dashboard/DashboardHeader.tsx",
     "mudancas": 12
    },
    {
@@ -259,10 +263,6 @@
    },
    {
     "arquivo": "src/components/WeeklyChallengeCard.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/dashboard/DashboardHeader.tsx",
     "mudancas": 11
    },
    {
@@ -301,11 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 298
-   },
-   {
-    "autor": "dependabot[bot]",
-    "commits": 1
+    "commits": 299
    },
    {
     "autor": "github-actions[bot]",
@@ -314,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2716,
-  "arquivos_codigo": 2024,
-  "linhas_codigo": 341654,
+  "arquivos_total": 2719,
+  "arquivos_codigo": 2027,
+  "linhas_codigo": 341730,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 77,
-  "componentes": 550,
+  "componentes": 551,
   "hooks": 190,
   "edge_functions": 26,
   "tabelas": 261,
   "migrations": 424,
   "cron_jobs": 48,
-  "testes": 800,
+  "testes": 801,
   "workflows": 8,
   "scripts": 81,
   "docs_md": 129
@@ -392,19 +388,19 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 475
+   "linhas": 474
   },
   "src/components": {
-   "arquivos": 513,
-   "linhas": 91147
+   "arquivos": 514,
+   "linhas": 91169
   },
   "src/constants": {
    "arquivos": 1,
    "linhas": 61
   },
   "src/contexts": {
-   "arquivos": 6,
-   "linhas": 912
+   "arquivos": 7,
+   "linhas": 917
   },
   "src/hooks": {
    "arquivos": 165,
@@ -439,8 +435,8 @@
    "linhas": 6865
   },
   "src/test": {
-   "arquivos": 766,
-   "linhas": 86607
+   "arquivos": 767,
+   "linhas": 86657
   },
   "src/types": {
    "arquivos": 2,
@@ -740,13 +736,10 @@
    "scripts/db-tests/esquema-liga-xp.sql",
    "scripts/db-tests/esquema-liga.sql",
    "scripts/db-tests/esquema-loja-admin-e-teto.sql",
-   "scripts/db-tests/esquema-metricas-executivas.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",
-   "scripts/db-tests/esquema-relatorio-executivo.sql",
    "scripts/db-tests/kudos-so-pela-rpc.sql",
    "scripts/db-tests/liga-xp-no-servidor.sql",
    "scripts/db-tests/loja-admin-grava.sql",
-   "scripts/db-tests/metricas-executivas.sql",
    "scripts/db-tests/ponto-no-servidor.sql",
    "scripts/db-tests/resgate-com-teto.sql",
    "scripts/db-tests/titulos-compra.sql"
@@ -757,7 +750,7 @@
    "NODE_ENV",
    "RLS_TESTS_REQUIRED"
   ],
-  "ciclos_de_import": 5,
+  "ciclos_de_import": 6,
   "possiveis_segredos_no_codigo": []
  },
  "erros_do_gerador": []

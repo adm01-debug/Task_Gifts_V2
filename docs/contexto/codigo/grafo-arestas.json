@@ -2165,6 +2165,7 @@
    "src/components/NotificationCenter.tsx",
    "src/components/RankingBadge.tsx",
    "src/components/ThemeToggle.tsx",
+   "src/components/onboarding/BotaoDeAjuda.tsx",
    "src/components/sidebar/LinkDeMenu.tsx",
    "src/components/sidebar/sidebarNavigation.tsx",
    "src/components/ui/badge.tsx",
@@ -2845,6 +2846,7 @@
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/ScreenFeedback.tsx",
+   "src/components/onboarding/BotaoDeAjuda.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
    "src/lib/anuncioDeRota.ts",
@@ -2897,6 +2899,10 @@
    "src/components/ui/empty-state.tsx",
    "src/hooks/useNotifications.ts",
    "src/services/notificationsService.ts"
+  ],
+  "src/components/onboarding/BotaoDeAjuda.tsx": [
+   "src/components/onboarding/TourLauncher.tsx",
+   "src/contexts/onboardingTourBase.ts"
   ],
   "src/components/onboarding/OnboardingModal.tsx": [
    "src/components/ui/badge.tsx",
@@ -3708,6 +3714,7 @@
   ],
   "src/components/sidebar/SidebarFooter.tsx": [
    "src/components/LanguageSelector.tsx",
+   "src/components/onboarding/BotaoDeAjuda.tsx",
    "src/components/sidebar/LinkDeMenu.tsx",
    "src/components/sidebar/menus.tsx",
    "src/components/sidebar/sidebarNavigation.tsx",
@@ -4226,9 +4233,13 @@
    "src/components/ui/level-up-celebration.tsx"
   ],
   "src/contexts/OnboardingTourContext.tsx": [
+   "src/contexts/onboardingTourBase.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useTourNoServidor.ts",
    "src/lib/progressoDoTour.ts"
+  ],
+  "src/contexts/onboardingTourBase.ts": [
+   "src/contexts/OnboardingTourContext.tsx"
   ],
   "src/hooks/useAICoach.ts": [
    "src/hooks/useAuth.tsx",

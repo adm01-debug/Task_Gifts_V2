@@ -7,7 +7,7 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (472)",
+   "src/components (473)",
    "src/pages (69)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (769)",
+   "co-localizado (*.test) (770)",
    "outro (14)",
    "co-localizado (__tests__) (7)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 21,
  "extensao_componentes": [
-  ".tsx (550)"
+  ".tsx (551)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ajuda): botao de tours sai do topo e entra no cabecalho da tela (#1294)",
+   "test(e513): horas de treino e relatorio executivo com prova que roda na suite (#1293)",
+   "docs(garimpo): inventario refeito com os 334 arquivos apagados e o destino de cada achado (#1292)",
    "fix(notificacoes): aviso de pesquisa abre a tela e o interruptor de clima funciona (#1290)",
-   "fix(design): textos com acento quebrado e ajustes desfeitos por engano (#1289)",
-   "fix(gestor): volta o botao de enviar alertas de competencia (#1288)",
-   "test(banco): dois ensaios quebrados voltam a passar e gatilho nao e truncate (#1287)",
-   "fix(design): margem lateral volta em 33 telas que encostavam na borda (#1286)"
+   "fix(design): textos com acento quebrado e ajustes desfeitos por engano (#1289)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

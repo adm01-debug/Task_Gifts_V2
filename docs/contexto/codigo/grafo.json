@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1228,
- "arestas": 5997,
+ "nos": 1230,
+ "arestas": 6004,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 5,
+  "total": 6,
   "maiores": [
    {
     "tamanho": 81,
@@ -206,6 +206,13 @@
     "arquivos": [
      "src/components/quiz/MillionaireHelpers.tsx",
      "src/components/quiz/MillionaireQuiz.tsx"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/contexts/OnboardingTourContext.tsx",
+     "src/contexts/onboardingTourBase.ts"
     ]
    },
    {
@@ -274,7 +281,7 @@
   },
   {
    "modulo": "components/navigation",
-   "depende_de": 7,
+   "depende_de": 8,
    "importado_por": 7
   },
   {
@@ -291,6 +298,16 @@
    "modulo": "components/auth",
    "depende_de": 8,
    "importado_por": 2
+  },
+  {
+   "modulo": "components/onboarding",
+   "depende_de": 6,
+   "importado_por": 4
+  },
+  {
+   "modulo": "components/sidebar",
+   "depende_de": 5,
+   "importado_por": 5
   },
   {
    "modulo": "components/campaigns",
@@ -313,11 +330,6 @@
    "importado_por": 3
   },
   {
-   "modulo": "components/sidebar",
-   "depende_de": 4,
-   "importado_por": 5
-  },
-  {
    "modulo": "contexts",
    "depende_de": 4,
    "importado_por": 5
@@ -328,18 +340,13 @@
    "importado_por": 6
   },
   {
-   "modulo": "components/manager",
+   "modulo": "components/dashboard",
    "depende_de": 7,
    "importado_por": 1
   },
   {
-   "modulo": "components/climate",
-   "depende_de": 6,
-   "importado_por": 1
-  },
-  {
-   "modulo": "components/dashboard",
-   "depende_de": 6,
+   "modulo": "components/manager",
+   "depende_de": 7,
    "importado_por": 1
   }
  ],

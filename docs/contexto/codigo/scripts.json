@@ -401,11 +401,11 @@
   {
    "arquivo": "scripts/db-tests/esquema-metricas-executivas.sql",
    "descricao": null,
-   "linhas": 59,
+   "linhas": 63,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/esquema-minimo.sql",
@@ -473,11 +473,11 @@
   {
    "arquivo": "scripts/db-tests/esquema-relatorio-executivo.sql",
    "descricao": null,
-   "linhas": 52,
+   "linhas": 56,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/esquema-segunda-leva.sql",
@@ -581,11 +581,11 @@
   {
    "arquivo": "scripts/db-tests/metricas-executivas.sql",
    "descricao": null,
-   "linhas": 70,
+   "linhas": 71,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/missao-e-kudos-sem-forja.sql",
@@ -653,7 +653,7 @@
   {
    "arquivo": "scripts/db-tests/relatorio-executivo.sql",
    "descricao": null,
-   "linhas": 127,
+   "linhas": 168,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d82e414929` · branch `main` · 2026-12-31 16:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4fd28ac578` · branch `main` · 2026-12-31 16:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -281,7 +281,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 235 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 237 arquivo(s)
 
 - `docs/ECOSSISTEMA-COORDENACAO/MODELOS/nada-se-perde/modelo.sql`
 - `docs/resgate/vigia-20261213/migrate-helper/index.ts`
@@ -294,9 +294,11 @@
 - `scripts/db-tests/esquema-forjas-criticas.sql`
 - `scripts/db-tests/esquema-guarda-de-economia-e-kit.sql`
 - `scripts/db-tests/esquema-kit-legado.sql`
+- `scripts/db-tests/esquema-metricas-executivas.sql`
 - `scripts/db-tests/esquema-missao-kudos-sem-forja.sql`
 - `scripts/db-tests/esquema-porta-360.sql`
 - `scripts/db-tests/esquema-privilegios.sql`
+- `scripts/db-tests/esquema-relatorio-executivo.sql`
 - `scripts/db-tests/esquema-segunda-leva.sql`
 - `scripts/db-tests/forjas-criticas.sql`
 - `scripts/db-tests/funcoes-antigas-do-kit.sql`
@@ -431,9 +433,7 @@
 - `supabase/migrations/20260728162910_ce6804ee-af74-4b26-a85c-c0b3c83c0965.sql`
 - `supabase/migrations/20260728162937_59158e05-a140-4ec9-92bc-19f6af968ea5.sql`
 - `supabase/migrations/20260728165352_0b6b1cf6-d904-4ea9-aa56-39273a7747d4.sql`
-- `supabase/migrations/20260728170048_6914a662-62a1-4083-8f9c-3acf7ec34b57.sql`
-- `supabase/migrations/20260728171612_1d7a91fb-2bc6-4dbd-b18c-99a6b9ee7326.sql`
-- … +85 (lista completa em `context.json`)
+- … +87 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

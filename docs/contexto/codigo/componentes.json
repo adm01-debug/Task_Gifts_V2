@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 550,
+ "total": 551,
  "orfaos": 0,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -33,7 +33,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 475,
+   "linhas": 474,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -2751,7 +2751,7 @@
     "DashboardHeader"
    ],
    "export_default": null,
-   "linhas": 316,
+   "linhas": 318,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAuth",
@@ -4451,7 +4451,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 276,
+   "linhas": 278,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4646,6 +4646,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/onboarding/BotaoDeAjuda.tsx",
+   "exports": [
+    "BotaoDeAjuda"
+   ],
+   "export_default": null,
+   "linhas": 13,
+   "dominio": "components/onboarding",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/onboarding/OnboardingModal.tsx",
    "exports": [
     "OnboardingModal"
@@ -4695,7 +4709,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6211,7 +6225,7 @@
     "SidebarFooter"
    ],
    "export_default": null,
-   "linhas": 89,
+   "linhas": 94,
    "dominio": "components/sidebar",
    "hooks_locais": [
     "useRBAC"
@@ -8024,12 +8038,13 @@
   {
    "arquivo": "src/contexts/OnboardingTourContext.tsx",
    "exports": [
+    "OnboardingTourContextType",
     "OnboardingTourProvider",
     "Tour",
     "TourStep"
    ],
    "export_default": null,
-   "linhas": 377,
+   "linhas": 376,
    "dominio": "contexts",
    "hooks_locais": [
     "useAuth",
@@ -8039,7 +8054,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "orfao": false
   },
   {

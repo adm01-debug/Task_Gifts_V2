@@ -639,7 +639,7 @@
     "useOnboardingTour",
     "useTour"
    ],
-   "linhas": 377,
+   "linhas": 376,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
@@ -656,16 +656,17 @@
     "useTourConcluidoNoServidor"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/onboarding/TourLauncher.tsx",
     "src/components/onboarding/TourSpotlight.tsx",
     "src/components/onboarding/ToursPadraoRegistrar.tsx",
     "src/components/onboarding/tours/dashboardTour.ts",
+    "src/contexts/onboardingTourBase.ts",
     "src/pages/Index.tsx"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/contexts/SoundSettingsContext.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d82e414929eec32e7817b7bb379fa3958d85bab0",
+  "sha": "4fd28ac578966e317188f91763e84eec71d3964f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 16:37 UTC",
-  "files_total": 2733,
-  "code_files": 2534,
-  "code_lines": 416711
+  "generated_at": "2026-12-31 16:45 UTC",
+  "files_total": 2736,
+  "code_files": 2537,
+  "code_lines": 416837
  },
  "version": "1.3.2",
- "facts_hash": "67aee5d8d834c715",
+ "facts_hash": "7763f6569bee401b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -206,8 +206,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1044,
-   ".tsx": 950,
+   ".ts": 1045,
+   ".tsx": 952,
    ".sql": 503,
    ".mjs": 28,
    ".py": 6,
@@ -56739,7 +56739,7 @@
      "registrar_meu_acesso",
      "unlock_achievement_secure"
     ],
-    "deps_count": 115
+    "deps_count": 118
    },
    {
     "path": "",
@@ -56773,7 +56773,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 108
+    "deps_count": 111
    },
    {
     "path": "",
@@ -56799,7 +56799,7 @@
      "two_factor_status",
      "two_factor_verify"
     ],
-    "deps_count": 106
+    "deps_count": 109
    },
    {
     "path": "",
@@ -56811,7 +56811,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 77
+    "deps_count": 80
    },
    {
     "path": "",
@@ -56832,7 +56832,7 @@
      "two_factor_status",
      "two_factor_verify"
     ],
-    "deps_count": 118
+    "deps_count": 121
    },
    {
     "path": "",
@@ -56851,7 +56851,7 @@
      "increment_announcement_views",
      "registrar_meu_acesso"
     ],
-    "deps_count": 108
+    "deps_count": 111
    },
    {
     "path": "",
@@ -56869,7 +56869,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 90
+    "deps_count": 93
    },
    {
     "path": "",
@@ -56924,7 +56924,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 126
+    "deps_count": 129
    },
    {
     "path": "",
@@ -56963,7 +56963,7 @@
      "purchase_shop_reward",
      "registrar_meu_acesso"
     ],
-    "deps_count": 111
+    "deps_count": 114
    },
    {
     "path": "",
@@ -57002,7 +57002,7 @@
      "purchase_shop_reward",
      "registrar_meu_acesso"
     ],
-    "deps_count": 115
+    "deps_count": 118
    },
    {
     "path": "",
@@ -57053,7 +57053,7 @@
      "get_monthly_trends",
      "registrar_meu_acesso"
     ],
-    "deps_count": 111
+    "deps_count": 114
    },
    {
     "path": "",
@@ -57072,7 +57072,7 @@
      "registrar_meu_acesso",
      "sync_bingo_card"
     ],
-    "deps_count": 93
+    "deps_count": 96
    },
    {
     "path": "",
@@ -57104,7 +57104,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 100
+    "deps_count": 103
    },
    {
     "path": "",
@@ -57131,7 +57131,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 107
+    "deps_count": 110
    },
    {
     "path": "",
@@ -57156,7 +57156,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 124
+    "deps_count": 127
    },
    {
     "path": "",
@@ -57265,7 +57265,7 @@
      "registrar_meu_acesso",
      "respond_card_trade"
     ],
-    "deps_count": 105
+    "deps_count": 108
    },
    {
     "path": "",
@@ -57300,7 +57300,7 @@
      "indicadores_360_listar_chaves",
      "indicadores_360_revogar_chave"
     ],
-    "deps_count": 85
+    "deps_count": 88
    },
    {
     "path": "",
@@ -57342,7 +57342,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 127
+    "deps_count": 130
    },
    {
     "path": "",
@@ -57376,7 +57376,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 122
+    "deps_count": 125
    },
    {
     "path": "",
@@ -57407,7 +57407,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 127
+    "deps_count": 130
    },
    {
     "path": "",
@@ -57438,7 +57438,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 115
+    "deps_count": 118
    },
    {
     "path": "",
@@ -57459,7 +57459,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 94
+    "deps_count": 97
    },
    {
     "path": "",
@@ -57494,7 +57494,7 @@
      "registrar_meu_acesso",
      "submit_engagement_answer"
     ],
-    "deps_count": 105
+    "deps_count": 108
    },
    {
     "path": "",
@@ -57528,7 +57528,7 @@
      "registrar_meu_acesso",
      "settle_boss_battle"
     ],
-    "deps_count": 107
+    "deps_count": 110
    },
    {
     "path": "",
@@ -57548,7 +57548,7 @@
      "registrar_meu_acesso",
      "submit_daily_wager"
     ],
-    "deps_count": 98
+    "deps_count": 101
    },
    {
     "path": "",
@@ -57586,7 +57586,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 111
+    "deps_count": 114
    },
    {
     "path": "",
@@ -57615,7 +57615,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 110
+    "deps_count": 113
    },
    {
     "path": "",
@@ -57649,7 +57649,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 120
+    "deps_count": 123
    },
    {
     "path": "",
@@ -57675,7 +57675,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 99
+    "deps_count": 102
    },
    {
     "path": "",
@@ -57700,7 +57700,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 94
+    "deps_count": 97
    },
    {
     "path": "",
@@ -57745,7 +57745,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 112
+    "deps_count": 115
    },
    {
     "path": "",
@@ -57774,7 +57774,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 99
+    "deps_count": 102
    },
    {
     "path": "",
@@ -57875,7 +57875,7 @@
      "start_trail_module",
      "sync_trail_progress"
     ],
-    "deps_count": 286
+    "deps_count": 288
    },
    {
     "path": "",
@@ -57893,7 +57893,7 @@
     "rpc_transitive": [
      "add_league_weekly_xp"
     ],
-    "deps_count": 103
+    "deps_count": 106
    },
    {
     "path": "",
@@ -57960,7 +57960,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 131
+    "deps_count": 134
    },
    {
     "path": "",
@@ -57980,7 +57980,7 @@
      "registrar_meu_acesso",
      "start_lightning_round"
     ],
-    "deps_count": 94
+    "deps_count": 97
    },
    {
     "path": "",
@@ -58007,7 +58007,7 @@
      "registrar_meu_acesso",
      "spin_lucky_wheel"
     ],
-    "deps_count": 120
+    "deps_count": 123
    },
    {
     "path": "",
@@ -58034,7 +58034,7 @@
      "registrar_meu_acesso",
      "spin_lucky_wheel"
     ],
-    "deps_count": 116
+    "deps_count": 119
    },
    {
     "path": "",
@@ -58117,7 +58117,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 181
+    "deps_count": 184
    },
    {
     "path": "",
@@ -58139,7 +58139,7 @@
      "registrar_meu_acesso",
      "start_memory_session"
     ],
-    "deps_count": 100
+    "deps_count": 103
    },
    {
     "path": "",
@@ -58161,7 +58161,7 @@
      "registrar_meu_acesso",
      "start_memory_session"
     ],
-    "deps_count": 97
+    "deps_count": 100
    },
    {
     "path": "",
@@ -58200,7 +58200,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 118
+    "deps_count": 121
    },
    {
     "path": "",
@@ -58248,7 +58248,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 99
+    "deps_count": 102
    },
    {
     "path": "",
@@ -58280,7 +58280,7 @@
      "registrar_meu_acesso",
      "settle_boss_battle"
     ],
-    "deps_count": 98
+    "deps_count": 101
    },
    {
     "path": "",
@@ -58322,7 +58322,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 102
+    "deps_count": 105
    },
    {
     "path": "",
@@ -58345,7 +58345,7 @@
      "registrar_meu_acesso",
      "zapp_colaboradores_do_departamento"
     ],
-    "deps_count": 111
+    "deps_count": 114
    },
    {
     "path": "",
@@ -58379,7 +58379,7 @@
      "get_nr1_summary",
      "registrar_meu_acesso"
     ],
-    "deps_count": 104
+    "deps_count": 107
    },
    {
     "path": "",
@@ -58404,7 +58404,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 111
+    "deps_count": 114
    },
    {
     "path": "",
@@ -58444,7 +58444,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 111
+    "deps_count": 114
    },
    {
     "path": "",
@@ -58465,7 +58465,7 @@
      "rbac_set_user_roles",
      "registrar_meu_acesso"
     ],
-    "deps_count": 98
+    "deps_count": 101
    },
    {
     "path": "",
@@ -58524,7 +58524,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 143
+    "deps_count": 146
    },
    {
     "path": "",
@@ -58545,7 +58545,7 @@
      "registrar_meu_acesso",
      "simular_atraso_da_tarefa"
     ],
-    "deps_count": 92
+    "deps_count": 95
    },
    {
     "path": "",
@@ -58597,7 +58597,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 147
+    "deps_count": 150
    },
    {
     "path": "",
@@ -58648,7 +58648,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 160
+    "deps_count": 163
    },
    {
     "path": "",
@@ -58738,7 +58738,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 209
+    "deps_count": 212
    },
    {
     "path": "",
@@ -58811,7 +58811,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 131
+    "deps_count": 134
    },
    {
     "path": "",
@@ -58845,7 +58845,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 121
+    "deps_count": 124
    },
    {
     "path": "",
@@ -58913,7 +58913,7 @@
      "registrar_meu_acesso",
      "reveal_scratch_card"
     ],
-    "deps_count": 93
+    "deps_count": 96
    },
    {
     "path": "",
@@ -58998,7 +58998,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 96
+    "deps_count": 99
    },
    {
     "path": "",
@@ -59022,7 +59022,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 107
+    "deps_count": 110
    },
    {
     "path": "",
@@ -59064,7 +59064,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 127
+    "deps_count": 130
    },
    {
     "path": "",
@@ -59105,7 +59105,7 @@
      "review_purchase",
      "settle_duel"
     ],
-    "deps_count": 123
+    "deps_count": 126
    },
    {
     "path": "",
@@ -59125,7 +59125,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 115
+    "deps_count": 118
    },
    {
     "path": "",
@@ -59144,7 +59144,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 107
+    "deps_count": 110
    },
    {
     "path": "",
@@ -59165,7 +59165,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 95
+    "deps_count": 98
    },
    {
     "path": "",
@@ -59230,7 +59230,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 128
+    "deps_count": 131
    },
    {
     "path": "",
@@ -59257,7 +59257,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 122
+    "deps_count": 125
    },
    {
     "path": "",
@@ -59351,7 +59351,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 120
+    "deps_count": 123
    },
    {
     "path": "/campanhas/:id",
@@ -59482,7 +59482,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 113
+    "deps_count": 116
    },
    {
     "path": "/reset-password",
@@ -61691,7 +61691,7 @@
     "file": ".github/workflows/graphify-diario.yml"
    }
   ],
-  "components_count": 519,
+  "components_count": 520,
   "hooks": [
    {
     "name": "useContacts",
@@ -64320,7 +64320,7 @@
   {
    "module": "scripts",
    "files": 92,
-   "lines": 27348,
+   "lines": 27398,
    "tables": [
     "a",
     "contacts",
@@ -64488,7 +64488,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 674,
+   "lines": 673,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -64521,8 +64521,8 @@
   },
   {
    "module": "src/components",
-   "files": 513,
-   "lines": 91147,
+   "files": 514,
+   "lines": 91169,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -64729,16 +64729,17 @@
   },
   {
    "module": "src/contexts",
-   "files": 6,
-   "lines": 912,
+   "files": 7,
+   "lines": 917,
    "tables": [],
    "exports": [
     "AchievementNotificationContext.tsx: useAchievementNotification, AchievementNotificationProvider",
     "BreadcrumbLabelContext.tsx: TitulosRegistrados, BreadcrumbLabelProvider, useBreadcrumbLabels, useBreadcrumbLabel",
     "GamificationContext.tsx: useGamification, useGamificationSafe, GamificationProvider",
     "NavigationGuardContext.tsx: NavigationGuardProvider, useNavigationGuardContext",
-    "OnboardingTourContext.tsx: TourStep, Tour, OnboardingTourProvider, useOnboardingTour, useTour",
-    "SoundSettingsContext.tsx: SoundSettingsProvider, useSoundSettings"
+    "OnboardingTourContext.tsx: TourStep, Tour, OnboardingTourContextType, OnboardingTourProvider, useOnboardingTour, useTour",
+    "SoundSettingsContext.tsx: SoundSettingsProvider, useSoundSettings",
+    "onboardingTourBase.ts: OnboardingTourContext"
    ],
    "docs": [],
    "deps": [
@@ -64756,7 +64757,8 @@
     "src/contexts/GamificationContext.tsx",
     "src/contexts/NavigationGuardContext.tsx",
     "src/contexts/OnboardingTourContext.tsx",
-    "src/contexts/SoundSettingsContext.tsx"
+    "src/contexts/SoundSettingsContext.tsx",
+    "src/contexts/onboardingTourBase.ts"
    ]
   },
   {
@@ -65712,8 +65714,8 @@
   },
   {
    "module": "src/test",
-   "files": 766,
-   "lines": 86607,
+   "files": 767,
+   "lines": 86657,
    "tables": [
     "enps_responses",
     "kudos",
@@ -107911,6 +107913,22 @@
    {
     "file": "src/test/botaoCarregando.test.tsx",
     "name": "falha explicita quando pede loading com asChild"
+   },
+   {
+    "file": "src/test/botaoDeAjudaNoCabecalho.test.tsx",
+    "name": "botao de ajuda"
+   },
+   {
+    "file": "src/test/botaoDeAjudaNoCabecalho.test.tsx",
+    "name": "aparece dentro do provider quando ha tour"
+   },
+   {
+    "file": "src/test/botaoDeAjudaNoCabecalho.test.tsx",
+    "name": "fora do provider nao aparece nem quebra a tela"
+   },
+   {
+    "file": "src/test/botaoDeAjudaNoCabecalho.test.tsx",
+    "name": "fica nos cabecalhos e nao solto no App"
    },
    {
     "file": "src/test/botaoFeedbackNeutro.test.tsx",
@@ -153998,9 +154016,11 @@
    "scripts/db-tests/esquema-forjas-criticas.sql",
    "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
    "scripts/db-tests/esquema-kit-legado.sql",
+   "scripts/db-tests/esquema-metricas-executivas.sql",
    "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
    "scripts/db-tests/esquema-porta-360.sql",
    "scripts/db-tests/esquema-privilegios.sql",
+   "scripts/db-tests/esquema-relatorio-executivo.sql",
    "scripts/db-tests/esquema-segunda-leva.sql",
    "scripts/db-tests/forjas-criticas.sql",
    "scripts/db-tests/funcoes-antigas-do-kit.sql",
@@ -171112,7 +171132,8 @@
   },
   "scripts/db-tests/esquema-metricas-executivas.sql": {
    "path": "scripts/db-tests/esquema-metricas-executivas.sql",
-   "lines": 59
+   "lines": 63,
+   "uses_service_role": true
   },
   "scripts/db-tests/esquema-minimo.sql": {
    "path": "scripts/db-tests/esquema-minimo.sql",
@@ -171159,7 +171180,8 @@
   },
   "scripts/db-tests/esquema-relatorio-executivo.sql": {
    "path": "scripts/db-tests/esquema-relatorio-executivo.sql",
-   "lines": 52
+   "lines": 56,
+   "uses_service_role": true
   },
   "scripts/db-tests/esquema-segunda-leva.sql": {
    "path": "scripts/db-tests/esquema-segunda-leva.sql",
@@ -171238,7 +171260,7 @@
   },
   "scripts/db-tests/metricas-executivas.sql": {
    "path": "scripts/db-tests/metricas-executivas.sql",
-   "lines": 70
+   "lines": 71
   },
   "scripts/db-tests/missao-e-kudos-sem-forja.sql": {
    "path": "scripts/db-tests/missao-e-kudos-sem-forja.sql",
@@ -171281,18 +171303,16 @@
   },
   "scripts/db-tests/relatorio-executivo.sql": {
    "path": "scripts/db-tests/relatorio-executivo.sql",
-   "lines": 127,
+   "lines": 168,
    "temporal": [
     "('40000000-0000-0000-0000-00000000000a', 8, 800, 20, now() - interval '60 days'),",
-    "('40000000-0000-0000-0000-00000000000a', date_trunc('day', now()) - interval '1 day' + interval '12 hours', true),",
-    "('40000000-0000-0000-0000-00000000000a', date_trunc('day', now()) - interval '2 day' + interval '12 hours', true),",
+    "('40000000-0000-0000-0000-00000000000a', date_trunc('week', current_date) + interval '12 hours', true),",
     "('40000000-0000-0000-0000-00000000000a', date_trunc('week', current_date) - interval '5 days', false),",
     "('40000000-0000-0000-0000-00000000000b', 2, 50, 0, now() - interval '60 days'),",
     "('40000000-0000-0000-0000-00000000000b', date_trunc('week', current_date) - interval '2 days', false),",
     "('40000000-0000-0000-0000-00000000000c', 4, 120, 4, now() - interval '60 days'),",
-    "('40000000-0000-0000-0000-00000000000c', date_trunc('day', now()) + interval '12 hours', true),",
     "('40000000-0000-0000-0000-00000000000d', 4, 120, 4, now() - interval '60 days');",
-    "('40000000-0000-0000-0000-00000000000d', date_trunc('day', now()) + interval '12 hours', true);"
+    "mes_anterior boolean := (mes->>'monthFull') = to_char((date_trunc('month', current_date) - interval '1 month'), 'YYYY-MM');"
    ]
   },
   "scripts/db-tests/resgate-com-teto.sql": {
@@ -171721,7 +171741,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 475,
+   "lines": 474,
    "exports": [
     "default App"
    ],
@@ -176778,7 +176798,7 @@
   },
   "src/components/dashboard/DashboardHeader.tsx": {
    "path": "src/components/dashboard/DashboardHeader.tsx",
-   "lines": 316,
+   "lines": 318,
    "exports": [
     "const DashboardHeader"
    ],
@@ -178277,7 +178297,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 276,
+   "lines": 278,
    "exports": [
     "const PageShell"
    ],
@@ -178429,6 +178449,13 @@
      "name": "BaldeDeNotificacoes",
      "values": "hoje | ontem | semana | antigas"
     }
+   ]
+  },
+  "src/components/onboarding/BotaoDeAjuda.tsx": {
+   "path": "src/components/onboarding/BotaoDeAjuda.tsx",
+   "lines": 13,
+   "exports": [
+    "function BotaoDeAjuda"
    ]
   },
   "src/components/onboarding/OnboardingModal.tsx": {
@@ -179985,7 +180012,7 @@
   },
   "src/components/sidebar/SidebarFooter.tsx": {
    "path": "src/components/sidebar/SidebarFooter.tsx",
-   "lines": 89,
+   "lines": 94,
    "exports": [
     "const SidebarFooter"
    ]
@@ -181334,10 +181361,11 @@
   },
   "src/contexts/OnboardingTourContext.tsx": {
    "path": "src/contexts/OnboardingTourContext.tsx",
-   "lines": 377,
+   "lines": 376,
    "exports": [
     "interface TourStep",
     "interface Tour",
+    "interface OnboardingTourContextType",
     "function OnboardingTourProvider",
     "function useOnboardingTour",
     "function useTour"
@@ -181391,6 +181419,13 @@
    ],
    "hooks": [
     "useSoundSettings"
+   ]
+  },
+  "src/contexts/onboardingTourBase.ts": {
+   "path": "src/contexts/onboardingTourBase.ts",
+   "lines": 6,
+   "exports": [
+    "const OnboardingTourContext"
    ]
   },
   "src/hooks/use-mobile.tsx": {
@@ -205161,6 +205196,17 @@
     "falha explicita quando pede loading com asChild"
    ]
   },
+  "src/test/botaoDeAjudaNoCabecalho.test.tsx": {
+   "path": "src/test/botaoDeAjudaNoCabecalho.test.tsx",
+   "lines": 51,
+   "is_test": true,
+   "tests": [
+    "botao de ajuda",
+    "aparece dentro do provider quando ha tour",
+    "fora do provider nao aparece nem quebra a tela",
+    "fica nos cabecalhos e nao solto no App"
+   ]
+  },
   "src/test/botaoFeedbackNeutro.test.tsx": {
    "path": "src/test/botaoFeedbackNeutro.test.tsx",
    "lines": 87,
@@ -214671,7 +214717,7 @@
   },
   "src/test/suspensePorRota.test.ts": {
    "path": "src/test/suspensePorRota.test.ts",
-   "lines": 66,
+   "lines": 65,
    "is_test": true,
    "tests": [
     "Suspense por rota em src/App.tsx",
@@ -225385,10 +225431,50 @@
   }
  },
  "git": {
-  "sha": "d82e414929eec32e7817b7bb379fa3958d85bab0",
+  "sha": "4fd28ac578966e317188f91763e84eec71d3964f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4fd28ac",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(ajuda): botao de tours sai do topo e entra no cabecalho da tela (#1294)",
+    "files": [
+     "src/App.tsx",
+     "src/components/dashboard/DashboardHeader.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/onboarding/BotaoDeAjuda.tsx",
+     "src/components/onboarding/TourLauncher.tsx",
+     "src/components/sidebar/SidebarFooter.tsx",
+     "src/contexts/OnboardingTourContext.tsx",
+     "src/contexts/onboardingTourBase.ts",
+     "src/test/botaoDeAjudaNoCabecalho.test.tsx",
+     "src/test/suspensePorRota.test.ts"
+    ]
+   },
+   {
+    "sha": "69f2f49",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "test(e513): horas de treino e relatorio executivo com prova que roda na suite (#1293)",
+    "files": [
+     "scripts/db-tests/esquema-metricas-executivas.sql",
+     "scripts/db-tests/esquema-relatorio-executivo.sql",
+     "scripts/db-tests/metricas-executivas.sql",
+     "scripts/db-tests/relatorio-executivo.sql",
+     "scripts/db-tests/sugestao.yml"
+    ]
+   },
+   {
+    "sha": "be1716c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): inventario refeito com os 334 arquivos apagados e o destino de cada achado (#1292)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
    {
     "sha": "d82e414",
     "date": "2026-12-31",
@@ -225778,70 +225864,20 @@
      "supabase/migrations/20261230140000_gestao_chaves_indicadores_360.sql",
      "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql"
     ]
-   },
-   {
-    "sha": "d3c42e4",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(e338): consulta pronta para conferir a porta depois do apply (#1261)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
-   },
-   {
-    "sha": "9774315",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(e183): tira a exportacao de relatorio do sistema (#1256)",
-    "files": [
-     "bun.lock",
-     "eslint-suppressions.json",
-     "package.json",
-     "src/components/auth/TwoFactorSetup.tsx",
-     "src/components/board/BoardChallengeReport.tsx",
-     "src/components/boss/BossConsolidatedReportCard.tsx",
-     "src/components/certifications/CertificateActions.tsx",
-     "src/components/sequence/SequenceProcedureStatsCard.tsx",
-     "src/lib/boardStatsPdf.ts",
-     "src/lib/bossReportPdf.ts",
-     "src/lib/certificatePdf.ts",
-     "src/lib/nr1Export.ts",
-     "src/lib/sequenceProcedureStatsExport.ts",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/Nr1Risks.tsx",
-     "src/test/boardStatsPdf.simulation.test.ts",
-     "src/test/bundleInicialSemLibPesada.test.ts",
-     "src/test/certificates.simulation.test.ts",
-     "src/test/external-db-bridge.test.ts",
-     "src/test/nr1Export.simulation.test.ts",
-     "src/test/semExportacaoDeRelatorio.test.ts",
-     "src/test/sequenceProcedureStatsExport.test.ts",
-     "src/test/telemetriaPdfSobDemanda.test.ts",
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "535a5ea",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(ci): db-migrate recusa apply fora da main (#1253)",
-    "files": [
-     ".github/workflows/db-migrate.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/garimpo/INVENTARIO.md",
-    6
+    7
+   ],
+   [
+    "scripts/db-tests/sugestao.yml",
+    5
    ],
    [
     "scripts/db-tests/rodar.sh",
     5
-   ],
-   [
-    "scripts/db-tests/sugestao.yml",
-    4
    ],
    [
     "scripts/db-tests/e456-pesos-inicial-bonus-estorno.sql",
@@ -225852,15 +225888,31 @@
     3
    ],
    [
+    "src/App.tsx",
+    2
+   ],
+   [
+    "src/components/navigation/PageShell.tsx",
+    2
+   ],
+   [
+    "scripts/db-tests/esquema-metricas-executivas.sql",
+    2
+   ],
+   [
+    "scripts/db-tests/esquema-relatorio-executivo.sql",
+    2
+   ],
+   [
+    "scripts/db-tests/metricas-executivas.sql",
+    2
+   ],
+   [
+    "scripts/db-tests/relatorio-executivo.sql",
+    2
+   ],
+   [
     "src/pages/Shop.tsx",
-    2
-   ],
-   [
-    "src/test/semExportacaoDeRelatorio.test.ts",
-    2
-   ],
-   [
-    "eslint-suppressions.json",
     2
    ],
    [
@@ -225869,10 +225921,6 @@
    ],
    [
     "src/pages/AdminPanel.tsx",
-    2
-   ],
-   [
-    "src/pages/AdminTelemetria.tsx",
     2
    ],
    [
@@ -225898,18 +225946,6 @@
    [
     "src/integrations/supabase/types.ts",
     2
-   ],
-   [
-    "src/components/SurveyNotificationPreferences.tsx",
-    1
-   ],
-   [
-    "src/lib/notificationUrl.ts",
-    1
-   ],
-   [
-    "src/services/notificationTemplatesService.ts",
-    1
    ]
   ]
  }
