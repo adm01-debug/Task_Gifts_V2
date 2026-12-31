@@ -4420,7 +4420,7 @@
     "PageContainer"
    ],
    "export_default": null,
-   "linhas": 21,
+   "linhas": 35,
    "dominio": "components/navigation",
    "hooks_locais": [],
    "tabelas": [],
@@ -4434,7 +4434,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 273,
+   "linhas": 276,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -8078,7 +8078,7 @@
     "Achievements"
    ],
    "export_default": "Achievements",
-   "linhas": 277,
+   "linhas": 278,
    "dominio": "pages",
    "hooks_locais": [
     "useAllAchievements",
@@ -8120,7 +8120,7 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 306,
+   "linhas": 307,
    "dominio": "pages",
    "hooks_locais": [
     "useContadoresAdmin",
@@ -8142,7 +8142,7 @@
     "TimeFilter"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 295,
+   "linhas": 296,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -8175,7 +8175,7 @@
     "ApiKeysAdmin"
    ],
    "export_default": "ApiKeysAdmin",
-   "linhas": 276,
+   "linhas": 277,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -8248,7 +8248,7 @@
     "AuditLogs"
    ],
    "export_default": "AuditLogs",
-   "linhas": 225,
+   "linhas": 226,
    "dominio": "pages",
    "hooks_locais": [
     "useAuditLogsByActionComAtualizacao",
@@ -8411,7 +8411,7 @@
     "ChavesIndicadores360"
    ],
    "export_default": "ChavesIndicadores360",
-   "linhas": 336,
+   "linhas": 337,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -8596,7 +8596,7 @@
     "DemographicAttributesAdmin"
    ],
    "export_default": "DemographicAttributesAdmin",
-   "linhas": 52,
+   "linhas": 53,
    "dominio": "pages",
    "hooks_locais": [
     "usePermissions"
@@ -8701,7 +8701,7 @@
     "Goals"
    ],
    "export_default": "Goals",
-   "linhas": 221,
+   "linhas": 222,
    "dominio": "pages",
    "hooks_locais": [
     "useGoals",
@@ -8720,7 +8720,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 223,
+   "linhas": 224,
    "dominio": "pages",
    "hooks_locais": [
     "useCompetencyAlerts",
@@ -8740,7 +8740,7 @@
     "Leagues"
    ],
    "export_default": "Leagues",
-   "linhas": 295,
+   "linhas": 296,
    "dominio": "pages",
    "hooks_locais": [
     "useLeagues"
@@ -8756,7 +8756,7 @@
     "LearningTrails"
    ],
    "export_default": "LearningTrails",
-   "linhas": 290,
+   "linhas": 291,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -8906,7 +8906,7 @@
     "Mentoria"
    ],
    "export_default": "Mentoria",
-   "linhas": 981,
+   "linhas": 982,
    "dominio": "pages",
    "hooks_locais": [
     "useAllMentorshipMissions",
@@ -8982,7 +8982,7 @@
     "MissoesDepartamentoAdmin"
    ],
    "export_default": "MissoesDepartamentoAdmin",
-   "linhas": 442,
+   "linhas": 443,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateMission",
@@ -9075,7 +9075,7 @@
     "Pdi"
    ],
    "export_default": "Pdi",
-   "linhas": 796,
+   "linhas": 797,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9095,7 +9095,7 @@
     "PermissionsAdmin"
    ],
    "export_default": "PermissionsAdmin",
-   "linhas": 170,
+   "linhas": 171,
    "dominio": "pages",
    "hooks_locais": [
     "usePermissions"
@@ -9113,7 +9113,7 @@
     "PersonalStats"
    ],
    "export_default": "PersonalStats",
-   "linhas": 230,
+   "linhas": 231,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9213,7 +9213,7 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 993,
+   "linhas": 994,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9260,7 +9260,7 @@
     "RealTimeAnalytics"
    ],
    "export_default": "RealTimeAnalytics",
-   "linhas": 160,
+   "linhas": 161,
    "dominio": "pages",
    "hooks_locais": [
     "useProfiles",
@@ -9336,7 +9336,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 597,
+   "linhas": 598,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
@@ -9364,7 +9364,7 @@
     "ShopAdmin"
    ],
    "export_default": "ShopAdmin",
-   "linhas": 57,
+   "linhas": 58,
    "dominio": "pages",
    "hooks_locais": [
     "useUrlState"
@@ -9441,7 +9441,7 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 656,
+   "linhas": 657,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -9465,7 +9465,7 @@
     "WagerQuestionAdminPage"
    ],
    "export_default": "WagerQuestionAdminPage",
-   "linhas": 701,
+   "linhas": 702,
    "dominio": "pages",
    "hooks_locais": [
     "useAdminWagerQuestions",

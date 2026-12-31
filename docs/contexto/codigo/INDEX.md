@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `63b42aaad5b3767df28cb03511e47dc025a70ad0` (2026-12-31T12:38:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a4855b87541967acfca66ca35419f3009594ead8` (2026-12-31T12:45:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2714 |
 | arquivos_codigo | 2022 |
-| linhas_codigo | 341402 |
+| linhas_codigo | 341474 |
 | rotas | 98 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -318,27 +318,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17721 nós · 44732 arestas · 1319 comunidades · grafo do commit `63b42aaa`
-- comunidades maiores: button.tsx (381), card.tsx (379), ref_node_fs (320), vitest (288), cn (247), lucide-react (242), client.ts (230), react (215), useAuth (175), react-router-dom (165), useRBAC (159), @tanstack/react-query (141)
+- 17723 nós · 44736 arestas · 1301 comunidades · grafo do commit `a4855b87`
+- comunidades maiores: vitest (367), card.tsx (344), button.tsx (341), react (316), badge.tsx (296), cn (216), @testing-library/react (169), utils.ts (169), react-router-dom (141), client.ts (140), empty-state.tsx (138), AdminTelemetria.tsx (127)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
+- src/pages/Leagues.tsx (20)
+- src/pages/Shop.tsx (20)
 - eslint-suppressions.json (19)
-- src/pages/Leagues.tsx (19)
-- src/pages/Shop.tsx (19)
 - src/components/goals/GoalCard.tsx (17)
-- src/pages/Goals.tsx (16)
+- src/pages/Goals.tsx (17)
 - src/components/ProfileAvatarSection.tsx (15)
 - src/components/lms/ModuleViewer.tsx (15)
+- src/pages/TrailDetail.tsx (15)
 - src/components/LeagueCard.tsx (14)
 - src/index.css (14)
-- src/pages/TrailDetail.tsx (14)
-- src/pages/Achievements.tsx (13)
+- src/pages/Achievements.tsx (14)
 - tailwind.config.ts (13)
 - src/components/LiveLeaderboard.tsx (12)
+- src/components/navigation/PageShell.tsx (12)
 - src/components/profile/ProfileAchievements.tsx (12)
-- src/components/WeeklyChallengeCard.tsx (11)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -418,6 +418,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `a4855b8` fix(design): margem lateral volta em 33 telas que encostavam na borda (#1286)
 - 2026-12-31 `63b42aa` security(ia): so admin e gestor geram perguntas de quiz com IA (#1285)
 - 2026-12-31 `e5bf2d8` fix(banco): ensaio de banco volta a rodar como root e como postgres (#1280)
 - 2026-12-31 `16bc2c6` test(e338): prova da porta 360 pelo caminho do consumidor vai para supabase/tests (#1284)
@@ -432,7 +433,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `3427f2c` docs(planos): plano P200 com 200 etapas do que falta no sistema (#1273)
 - 2026-12-30 `2411c77` chore(garimpo): religa o teste do estado vazio de postmortems e mostra o proximo passo (#1271)
 - 2026-12-30 `e04a759` feat(gamificacao): selos e titulos recuperados sobre a main atual (E338/E513 parte de gamificacao) (#1270)
-- 2026-12-30 `db032c9` chore(garimpo): G037 reconferido com os 5 ramos de trabalho abertos um a um (#1268)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

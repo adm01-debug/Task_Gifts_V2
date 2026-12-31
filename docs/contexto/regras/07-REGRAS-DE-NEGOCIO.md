@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `63b42aaad5` · branch `main` · 2026-12-31 15:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a4855b8754` · branch `main` · 2026-12-31 15:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3395,6 +3395,7 @@ _nenhum item encontrado_
 | `GOAL_BET_FILTER_PARAM` | `"f"` | `src/lib/goalBetUrlState.ts` |
 | `NO_WINNER_LABEL` | `"Ninguém bate a meta"` | `src/lib/goalBetting.ts` |
 | `LOCK_BUFFER_MS` | `24` | `src/lib/goalBetting.ts` |
+| `MARGEM_LATERAL` | `"px-4 md:px-6 xl:px-8"` | `src/lib/larguraDaPagina.ts` |
 | `CHAVE_RECARGA` | `"recarga-por-chunk"` | `src/lib/lazyWithRetry.ts` |
 | `JANELA_SEM_RECARGA_MS` | `30` | `src/lib/lazyWithRetry.ts` |
 | `ESPERA_RETRY_MS` | `800` | `src/lib/lazyWithRetry.ts` |
@@ -3541,8 +3542,7 @@ _nenhum item encontrado_
 | `PREFER_NOT_ANSWER` | `"__prefer_not_answer__"` | `src/services/demographicsService.ts` |
 | `JANELA_DESFAZER_DUELO_MS` | `15000` | `src/services/duelsService.ts` |
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
-| `MINUTOS_PADRAO_POR_MODULO` | `15` | `src/services/engagementReportsService.ts` |
-| … +87 linhas — lista completa em `context.json` | | |
+| … +88 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4262,7 +4262,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 
-## K. Testes como especificação (6943 testes em 780 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6946 testes em 780 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4422,6 +4422,7 @@ _nenhum item encontrado_
 | `src/test/certificationsService.test.ts` | 12 | certificationsService — certificações a vencer · junta o dado da certificação em cada registro do usuário · devolve lista vazia quando o usuário não tem nenhuma a vencer · devolve lista vazia (e não estoura) quando a consulta volta nula … |
 | `src/test/chavesIndicadores360.test.ts` | 12 | gestão da chave da porta 360 (E338) · a tela administra a chave de ponta a ponta · só o administrador lê, desliga e revoga · a listagem não devolve o hash … |
 | `src/test/clientUpdatePayloads.test.ts` | 12 | payloads de atualização respeitam colunas reais · avatar %s atualiza somente %s · avatar novo mantém user_id e permite limpar a seleção · datas do perfil não alteram outros campos … |
+| `src/test/containerUnicoA22.test.tsx` | 12 | container unico de pagina (A22) · declara a largura padrao num lugar so · renderiza o conteudo na largura padrao · aceita a largura de leitura e classes da tela … |
 | `src/test/goalBetFilter.test.ts` | 12 | filterMarkets · all preserva a ordem recebida · open traz somente mercados abertos · closed traz apurados e anulados … |
 | `src/test/goalBetPosition.test.ts` | 12 | computeGoalBetPosition · retorna vazio sem mercado ou sem aportes · ignora aportes de outros mercados · projeta rateio líquido com rake em mercado aberto … |
 | `src/test/goalBetUrlState.test.ts` | 12 | sanitizeGoalBetQuery · apara e colapsa espaços · trunca consultas patológicas · tolera valores nulos … |
@@ -4481,7 +4482,6 @@ _nenhum item encontrado_
 | `src/test/aiCoachService.test.ts` | 9 | aiCoachService — leitura · getMessages ordena do mais antigo e aplica o limite · getMessages aceita limite customizado e devolve [] sem dado · getMessages engole o erro, avisa e devolve [] … |
 | `src/test/auctionDelivery.simulation.test.ts` | 9 | resolveAuctionDelivery — casos determinísticos · não entrega nada quando ninguém deu lance · leilão simbólico não mexe em estoque · estoque ilimitado sempre reserva … |
 | `src/test/cabecalhoMobile.test.ts` | 9 | cabecalho no celular · o header do PageShell so e sticky no desktop · a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro · toda pagina que usa MobilePageLayout esconde o header do PageShell … |
-| `src/test/containerUnicoA22.test.tsx` | 9 | container unico de pagina (A22) · declara a largura padrao num lugar so · renderiza o conteudo na largura padrao · aceita a largura de leitura e classes da tela … |
 | `src/test/contrasteEFrustracaoA6A15.test.tsx` | 9 | A6 contraste do texto sobre gradiente claro · nao usa texto branco sobre tinta de 10% do token warning · o selo do primeiro lugar usa texto escuro sobre o dourado · o banner de oferta relampago usa texto de primeiro plano … |
 | `src/test/coresDeTextoPorTema.test.ts` | 9 | cores de texto por tema (E065/E067 do PLANO-150) · laranja como texto passa 4,5:1 sobre card e muted nos dois temas · azul como texto passa 4,5:1 sobre card e muted nos dois temas · vermelho como texto passa 4,5:1 sobre card e muted nos dois temas … |
 | `src/test/errorState.test.tsx` | 9 | estado de erro unico · mostra titulo, causa e as duas saidas · sem acesso nunca se disfarca de pagina inexistente · tela quebrada e anunciada como alerta, o resto como status … |

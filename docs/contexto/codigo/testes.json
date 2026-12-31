@@ -1876,12 +1876,12 @@
   {
    "arquivo": "src/test/containerUnicoA22.test.tsx",
    "tipo": "unit",
-   "linhas": 74,
+   "linhas": 101,
    "testa": [
     "src/components/navigation/PageContainer.tsx",
     "src/lib/larguraDaPagina.ts"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "src/test/continuousEngagement.simulation.test.ts",

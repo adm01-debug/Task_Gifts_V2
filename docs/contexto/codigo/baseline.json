@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "63b42aaad5b3767df28cb03511e47dc025a70ad0",
+  "commit": "a4855b87541967acfca66ca35419f3009594ead8",
   "branch": "main",
-  "data_commit": "2026-12-31T12:38:06-03:00",
+  "data_commit": "2026-12-31T12:45:16-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a4855b8",
+    "data": "2026-12-31",
+    "assunto": "fix(design): margem lateral volta em 33 telas que encostavam na borda (#1286)"
+   },
    {
     "sha": "63b42aa",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "9774315",
     "data": "2026-12-30",
     "assunto": "chore(e183): tira a exportacao de relatorio do sistema (#1256)"
-   },
-   {
-    "sha": "535a5ea",
-    "data": "2026-12-30",
-    "assunto": "fix(ci): db-migrate recusa apply fora da main (#1253)"
    }
   ],
-  "arquivos_mudados_7d": 914,
+  "arquivos_mudados_7d": 918,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -164,12 +164,12 @@
     "mudancas": 32
    },
    {
-    "pasta": "src/components/prediction",
-    "mudancas": 31
+    "pasta": "src/components/navigation",
+    "mudancas": 32
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 30
+    "pasta": "src/components/prediction",
+    "mudancas": 31
    },
    {
     "pasta": "supabase/functions/zapp-mensagens-canal",
@@ -198,15 +198,15 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "eslint-suppressions.json",
-    "mudancas": 19
-   },
-   {
     "arquivo": "src/pages/Leagues.tsx",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "eslint-suppressions.json",
     "mudancas": 19
    },
    {
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/ProfileAvatarSection.tsx",
@@ -223,6 +223,10 @@
    },
    {
     "arquivo": "src/components/lms/ModuleViewer.tsx",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 15
    },
    {
@@ -234,12 +238,8 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/pages/Achievements.tsx",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "tailwind.config.ts",
@@ -247,6 +247,10 @@
    },
    {
     "arquivo": "src/components/LiveLeaderboard.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 12
    },
    {
@@ -262,7 +266,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
+    "arquivo": "src/pages/AdminTelemetria.tsx",
     "mudancas": 11
    },
    {
@@ -290,12 +294,8 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/AdminTelemetria.tsx",
+    "arquivo": "src/pages/ManagerDashboard.tsx",
     "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/NotificationCenter.tsx",
-    "mudancas": 9
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2714,
   "arquivos_codigo": 2022,
-  "linhas_codigo": 341402,
+  "linhas_codigo": 341474,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 512,
-   "linhas": 91087
+   "linhas": 91104
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 150,
-   "linhas": 24638
+   "linhas": 24644
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 96,
-   "linhas": 30190
+   "linhas": 30212
   },
   "src/services": {
    "arquivos": 121,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 765,
-   "linhas": 86463
+   "linhas": 86490
   },
   "src/types": {
    "arquivos": 2,
@@ -518,11 +518,11 @@
   },
   {
    "arquivo": "src/pages/QuestBuilder.tsx",
-   "linhas": 993
+   "linhas": 994
   },
   {
    "arquivo": "src/pages/Mentoria.tsx",
-   "linhas": 981
+   "linhas": 982
   },
   {
    "arquivo": "src/i18n/translations.ts",
@@ -542,7 +542,7 @@
   },
   {
    "arquivo": "src/pages/Pdi.tsx",
-   "linhas": 796
+   "linhas": 797
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
@@ -566,7 +566,7 @@
   },
   {
    "arquivo": "src/pages/WagerQuestionAdminPage.tsx",
-   "linhas": 701
+   "linhas": 702
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
