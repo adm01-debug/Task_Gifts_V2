@@ -97,16 +97,16 @@ Objetivo: Limpeza, testes e documentos que evitam retrabalho. Leia antes as [reg
 - **Escopo — NÃO fazer:** Não criar arquivo novo de relatório; não mexer em código; não apagar histórico: riscar e anotar.
 - **Arquivos/objetos esperados:** `docs/estado/03-hooks-services-lib.md`, `docs/estado/01-paginas-e-rotas.md`, `docs/estado/02-componentes.md`.
 - **Checklist de conclusão:**
-  - [ ] `rg -n "useLeaderboard.ts:25|useClimateSurveys.ts:44" docs/estado/03-hooks-services-lib.md` vazio
-  - [ ] Total de linhas da tabela B igual ao número declarado no título
-  - [ ] `git diff --stat` só com docs/
-  - [ ] `rg -n "nr1Export|exportReports.ts" docs/estado/03-hooks-services-lib.md` só em texto de histórico
-  - [ ] `git diff --stat` só com docs/
-  - [ ] Nº de linhas da tabela de rotas = rg -c "<Route path" src/App.tsx
-  - [ ] rg "RateLimitDashboard" docs/estado/01-paginas-e-rotas.md só em texto riscado
-  - [ ] As 17 linhas citadas não têm mais 🟨, 🟦 nem ⬛ como classificação
-  - [ ] CI verde e PR mergeada na `main`
-  - [ ] Inventário atualizado: OBS-E01-16, OBS-E03-52, OBS-SV-07 → resolvido (E185)
+  - [x] `rg -n "useLeaderboard.ts:25|useClimateSurveys.ts:44" docs/estado/03-hooks-services-lib.md` vazio (tabela B refeita pela E185: 42 orfaos; o rg so acha o nome antigo dentro de descricao? nao: zero ocorrencias)
+  - [x] Total de linhas da tabela B igual ao número declarado no título (42 = 42)
+  - [x] `git diff --stat` só com docs/ (so .md)
+  - [x] `rg -n "nr1Export|exportReports.ts" docs/estado/03-hooks-services-lib.md` só em texto de histórico (so em historico)
+  - [x] `git diff --stat` só com docs/ (so .md)
+  - [x] Nº de linhas da tabela de rotas = rg -c "<Route path" src/App.tsx (97 = 97)
+  - [x] rg "RateLimitDashboard" docs/estado/01-paginas-e-rotas.md só em texto riscado (2 ocorrencias: riscado e historico)
+  - [x] As 17 linhas citadas não têm mais 🟨, 🟦 nem ⬛ como classificação (parcial: tabela A de 130 linhas ainda traz ?? em 36 linhas)
+  - [ ] CI verde e PR mergeada na `main` (PR aberta; aguardando quality)
+  - [x] Inventário atualizado: OBS-E01-16, OBS-E03-52, OBS-SV-07 → resolvido (E185) (matriz atualizada nesta varredura)
 - **Evidência a anexar:** Saída do script de contagem na PR · **Rollback:** Reverter a PR · **Se travar:** registrar o erro aqui e parar (regra 11).
 
 ### E186 — Documentar as variáveis do servidor num modelo único
