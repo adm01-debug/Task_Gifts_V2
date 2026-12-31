@@ -4320,7 +4320,7 @@
     "MyDevelopmentPlanWidget"
    ],
    "export_default": null,
-   "linhas": 251,
+   "linhas": 252,
    "dominio": "components",
    "hooks_locais": [
     "useDevelopmentPlan",
@@ -9353,7 +9353,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 598,
+   "linhas": 599,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",

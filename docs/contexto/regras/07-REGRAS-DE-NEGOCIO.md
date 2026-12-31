@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfc84695ac` · branch `main` · 2026-12-31 16:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9110ebc37d` · branch `main` · 2026-12-31 16:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3204,7 +3204,7 @@ _nenhum item encontrado_
 | `{/* Eram dois elementos de 40-50% da viewport com blur de 120-150px` | `src/pages/Index.tsx` |
 | `transition={{ delay: 0.4 + i * 0.1 }}` | `src/pages/Leagues.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/LearningTrails.tsx` |
-| `Recompensa variável saudável: 15% a 40%` | `src/pages/LuckyWheelAdmin.tsx` |
+| `Faixa saudável: 15% a 40% sem prêmio` | `src/pages/LuckyWheelAdmin.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/pages/SeasonalEventDetail.tsx` |
 | `transition={{ duration: 0.2, delay: Math.min(index * 0.03, 0.5) }}` | `src/pages/SocialFeed.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/TrailDetail.tsx` |
@@ -4262,7 +4262,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 
-## K. Testes como especificação (6951 testes em 781 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6952 testes em 781 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4500,6 +4500,7 @@ _nenhum item encontrado_
 | `src/test/sessaoExpirada.test.ts` | 9 | 401 de edge function · renova o token e reexecuta uma vez · 401 persistente encerra só a sessão deste aparelho · 401 persistente com %s não desloga (senão login vira laço) … |
 | `src/test/tarefasDoCargoTela.test.tsx` | 9 | execução das tarefas do cargo · mostra o resumo, o atraso e o XP já creditado · concluir no prazo registra a entrega sem pedir confirmação · devolver para retrabalho pede confirmação antes de penalizar … |
 | `src/test/telemetriaDeRota193.test.tsx` | 9 | etapa 193 - page_view por rota · padraoDaRota troca id por :id e descarta query e hash · sem sessao nao enfileira page_view · com sessao registra page_view com rota em padrao, papel e release … |
+| `src/test/textosDeTelaEtapas85e93.test.tsx` | 9 | codificação · os atalhos da busca mostram emojis de verdade · nenhum arquivo de src tem UTF-8 gravado duas vezes · nenhum texto de src tem acento trocado por interrogação … |
 | `src/test/useTypePreferences.test.tsx` | 9 | useTypePreferences · aplica defaults quando o banco esta vazio · hidrata valores existentes do banco · escreve de forma aditiva, preservando tipos de outros modulos … |
 | `src/test/acessoNegadoRecuperacao.test.tsx` | 8 | acesso negado · diz qual papel a rota exige · explica permissao e nivel minimo quando e o caso · oferece sair da tela sem historico e pedir acesso … |
 | `src/test/anuncioDeRotaEFoco.test.tsx` | 8 | anuncio da troca de rota e foco no conteudo · a regiao viva existe desde o primeiro quadro e anuncia o titulo do PageShell · no primeiro carregamento o foco nao e roubado do navegador · ao navegar para outra tela o titulo e anunciado e o main continua focavel … |
@@ -4528,7 +4529,6 @@ _nenhum item encontrado_
 | `src/test/screenFeedback196.test.tsx` | 8 | ScreenFeedback (etapa 196) · aparece depois de 2 s e some com  · nao aparece em /loja nem em /auth · nao aparece dentro dos 14 dias do ultimo prompt … |
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
 | `src/test/telemetriaVoltar183.test.tsx` | 8 | nav_back (etapa 183) · com historico: used_fallback=false, method button e navigate(-1) · sem historico: used_fallback=true e vai para a rota de reserva · gesto de borda gera method swipe, nao button … |
-| `src/test/textosDeTelaEtapas85e93.test.tsx` | 8 | codificação · os atalhos da busca mostram emojis de verdade · nenhum arquivo de src tem UTF-8 gravado duas vezes · power-ups … |
 | `src/test/tourOnboarding177.test.tsx` | 8 | tour de onboarding (etapa 177) · começa só depois do atraso e quando o perfil não diz concluído · não inicia se o perfil já tem o tour concluído (outro aparelho) · não inicia quando a chegada veio de push/deep link … |
 | `src/test/useAuth.test.tsx` | 8 | useAuth · sem sessão: user nulo e loading termina · com sessão: expõe user e session · getSession falhando NÃO deixa o app preso no spinner … |
 | `src/test/atalhosPorPapelA18.test.tsx` | 7 | atalhos respeitam o papel (A18) · sem papel de gestor, G + Q nao existe nem aparece na ajuda · gestor tem G + Q e o atalho leva ao construtor de missoes · atalhos de tela comum continuam disponiveis para todo mundo … |

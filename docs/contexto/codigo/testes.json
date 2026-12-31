@@ -5631,7 +5631,7 @@
   {
    "arquivo": "src/test/semExportacaoDeRelatorio.test.ts",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 70,
    "testa": [],
    "casos": 5
   },
@@ -6161,13 +6161,13 @@
   {
    "arquivo": "src/test/textosDeTelaEtapas85e93.test.tsx",
    "tipo": "unit",
-   "linhas": 114,
+   "linhas": 124,
    "testa": [
     "src/components/GlobalSearch.tsx",
     "src/components/ui/power-ups.tsx",
     "src/lib/copy.ts"
    ],
-   "casos": 14
+   "casos": 16
   },
   {
    "arquivo": "src/test/textosExclusaoTrilha183.test.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dfc84695ac60378ff756a076897d82cef57d7c5e",
+  "commit": "9110ebc37de36bdf6243924b347a10524aefdbfa",
   "branch": "main",
-  "data_commit": "2026-12-31T13:10:16-03:00",
+  "data_commit": "2026-12-31T13:10:19-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9110ebc",
+    "data": "2026-12-31",
+    "assunto": "fix(design): textos com acento quebrado e ajustes desfeitos por engano (#1289)"
+   },
    {
     "sha": "dfc8469",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "0ee4d06",
     "data": "2026-12-30",
     "assunto": "fix(e513): horas de treino vem da duracao real do modulo, nao de constante (#1258)"
-   },
-   {
-    "sha": "38f503e",
-    "data": "2026-12-30",
-    "assunto": "feat(e338): tela para administrar a chave da porta de números do Promo 360 (#1257)"
    }
   ],
   "arquivos_mudados_7d": 919,
@@ -198,15 +198,15 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 21
+   },
+   {
     "arquivo": "eslint-suppressions.json",
     "mudancas": 20
    },
    {
     "arquivo": "src/pages/Leagues.tsx",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 20
    },
    {
@@ -226,15 +226,15 @@
     "mudancas": 15
    },
    {
+    "arquivo": "src/index.css",
+    "mudancas": 15
+   },
+   {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 15
    },
    {
     "arquivo": "src/components/LeagueCard.tsx",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "src/index.css",
     "mudancas": 14
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2716,
   "arquivos_codigo": 2024,
-  "linhas_codigo": 341600,
+  "linhas_codigo": 341616,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 513,
-   "linhas": 91144
+   "linhas": 91145
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 96,
-   "linhas": 30212
+   "linhas": 30213
   },
   "src/services": {
    "arquivos": 121,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 766,
-   "linhas": 86564
+   "linhas": 86578
   },
   "src/types": {
    "arquivos": 2,

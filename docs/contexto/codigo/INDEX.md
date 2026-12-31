@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dfc84695ac60378ff756a076897d82cef57d7c5e` (2026-12-31T13:10:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9110ebc37de36bdf6243924b347a10524aefdbfa` (2026-12-31T13:10:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2716 |
 | arquivos_codigo | 2024 |
-| linhas_codigo | 341600 |
+| linhas_codigo | 341616 |
 | rotas | 98 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -318,22 +318,22 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17731 nós · 44761 arestas · 1300 comunidades · grafo do commit `dfc84695`
+- 17731 nós · 44763 arestas · 1300 comunidades · grafo do commit `9110ebc3`
 - comunidades maiores: lucide-react (481), empty-state.tsx (378), vitest (371), react (328), @tanstack/react-query (246), cn (210), skeleton.tsx (166), formatNumber (139), react-router-dom (134), getErrorMessage (124), NotificationCenter.tsx (111), client.ts (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), formatNumber() (src/lib/format.ts), showErrorToast() (src/lib/errorMessages.ts), getErrorMessage() (src/lib/errorMessages.ts), useRBAC() (src/hooks/useRBAC.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
+- src/pages/Shop.tsx (21)
 - eslint-suppressions.json (20)
 - src/pages/Leagues.tsx (20)
-- src/pages/Shop.tsx (20)
 - src/components/goals/GoalCard.tsx (17)
 - src/pages/Goals.tsx (17)
 - src/components/ProfileAvatarSection.tsx (15)
 - src/components/lms/ModuleViewer.tsx (15)
+- src/index.css (15)
 - src/pages/TrailDetail.tsx (15)
 - src/components/LeagueCard.tsx (14)
-- src/index.css (14)
 - src/pages/Achievements.tsx (14)
 - tailwind.config.ts (13)
 - src/components/LiveLeaderboard.tsx (12)
@@ -418,6 +418,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `9110ebc` fix(design): textos com acento quebrado e ajustes desfeitos por engano (#1289)
 - 2026-12-31 `dfc8469` fix(gestor): volta o botao de enviar alertas de competencia (#1288)
 - 2026-12-31 `7cbc65d` test(banco): dois ensaios quebrados voltam a passar e gatilho nao e truncate (#1287)
 - 2026-12-31 `a4855b8` fix(design): margem lateral volta em 33 telas que encostavam na borda (#1286)
@@ -432,7 +433,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `ed7f414` fix(banco): correcao dos pesos da E456 volta a gravar os 88 valores certos (#1275)
 - 2026-12-31 `dd7f542` docs(branches): registra a auditoria de branches de 31/12 (#1274)
 - 2026-12-31 `b68a80a` feat(garimpo): carga de pesos, bônus com teto e estorno da E456 (G030) (#1272)
-- 2026-12-31 `3427f2c` docs(planos): plano P200 com 200 etapas do que falta no sistema (#1273)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
