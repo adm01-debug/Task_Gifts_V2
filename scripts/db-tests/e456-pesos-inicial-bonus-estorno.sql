@@ -17,7 +17,7 @@ DECLARE
   v_soma integer;
   v_n integer;
   v_uid uuid;
-  v_admin uuid;
+  v_5 integer;
   v_r jsonb;
 BEGIN
   -- 1) Carga inicial: uma linha por gatilho que pontua, sem duplicata.
@@ -35,6 +35,17 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.pesos_tarefa WHERE codigo = 'CH-22' AND sistema = 'Champions') THEN
     RAISE EXCEPTION 'a tarefa CH-22 do Exemplo 2 nao entrou na carga';
+  END IF;
+
+  -- 1b) A trava agora vai ate 5 e os 12 gatilhos do dossie com dano 5 existem: sem
+  --     esta mudanca eles teriam nascido com o dano limitado a 4.
+  SELECT count(*) INTO v_5 FROM public.pesos_tarefa WHERE dano_tipico = 5;
+  IF v_5 <> 12 THEN
+    RAISE EXCEPTION 'gatilhos com dano 5: % (esperado 12)', v_5;
+  END IF;
+  SELECT count(*) INTO v_5 FROM public.pesos_tarefa WHERE codigo = 'DP-01' AND dano_tipico = 1;
+  IF v_5 <> 1 THEN
+    RAISE EXCEPTION 'DP-01 com dano 1: % (esperado 1)', v_5;
   END IF;
 
   -- 2) O peso gravado e o mesmo que a regra calcula (notas D-$-C-K-I + resposta rapida).
@@ -144,49 +155,34 @@ BEGIN
   IF (v_r ->> 'total')::integer <> 30 THEN
     RAISE EXCEPTION 'ganho no prazo: total % (esperado 30)', v_r ->> 'total';
   END IF;
-  RAISE NOTICE 'ganho no prazo ok: 30 pontos';
+  RAISE NOTICE 'ganho no prazo ok: 30 pontos (o estorno gravado e provado no teste autenticado)';
+END;
 
-  -- 10) Estorno gravado: tarefa reaberta lanca a volta da tarefa e do bonus, uma
-  --     linha negativa ligada ao original por estorna_id, e nao apaga o ganho antigo.
+  -- 10) Estorno: tarefa reaberta lanca a volta do ganho, negativo e ligado ao
+  --     original por estorna_id; o ganho antigo continua la.
   v_uid := gen_random_uuid();
-  v_admin := gen_random_uuid();
-  PERFORM set_config('request.jwt.claim.sub', v_admin::text, true);
-  INSERT INTO public.profiles (id) VALUES (v_uid) ON CONFLICT DO NOTHING;
+  INSERT INTO public.profiles (id) VALUES (v_uid);
   INSERT INTO public.extrato_pontos (user_id, tipo, pontos, vale_de_verdade, explicacao)
-  VALUES (v_uid, 'tarefa', 30, true, 'prova: entrega no prazo');
-  INSERT INTO public.extrato_pontos (user_id, tipo, pontos, vale_de_verdade, explicacao)
-  VALUES (v_uid, 'bonus', 6, true, 'prova: bonus de sequencia');
-
-  v_r := public.estornar_ganho_da_tarefa(v_uid, 'tarefa', 'tarefa reaberta no teste');
+  VALUES (v_uid, 'tarefa', 30, false, 'prova: entrega no prazo');
+  v_r := public.estornar_ganho_da_tarefa(v_uid, 'tarefa', 'tarefa reaberta no ensaio');
   IF NOT (v_r ->> 'estornado')::boolean THEN
     RAISE EXCEPTION 'estorno da tarefa: % (esperado estornado)', v_r;
   END IF;
-  v_r := public.estornar_ganho_da_tarefa(v_uid, 'bonus', 'tarefa reaberta no teste');
-  IF NOT (v_r ->> 'estornado')::boolean THEN
-    RAISE EXCEPTION 'estorno do bonus: % (esperado estornado)', v_r;
+  SELECT count(*) INTO v_n
+  FROM public.extrato_pontos e JOIN public.extrato_pontos o ON o.id = e.estorna_id
+  WHERE e.user_id = v_uid AND e.tipo = 'estorno_ganho' AND e.pontos = -30
+    AND o.tipo = 'tarefa' AND o.pontos = 30;
+  IF v_n <> 1 THEN
+    RAISE EXCEPTION 'estorno: % linha(s) negativa ligada ao original (esperado 1)', v_n;
   END IF;
-
-  SELECT COALESCE(sum(pontos), 0) INTO v_soma
-  FROM public.extrato_pontos WHERE user_id = v_uid;
-  IF v_soma <> 0 THEN
-    RAISE EXCEPTION 'estorno: saldo % (esperado 0: 36 ganhos e 36 estornados)', v_soma;
+  SELECT count(*) INTO v_n FROM public.extrato_pontos WHERE user_id = v_uid AND pontos > 0;
+  IF v_n <> 1 THEN
+    RAISE EXCEPTION 'estorno apagou o ganho antigo (restaram % linhas positivas)', v_n;
   END IF;
-  SELECT count(*) INTO v_soma
-  FROM public.extrato_pontos e
-  WHERE e.user_id = v_uid
-    AND e.tipo = 'estorno_ganho'
-    AND e.pontos < 0
-    AND e.vale_de_verdade = false
-    AND EXISTS (SELECT 1 FROM public.extrato_pontos o WHERE o.id = e.estorna_id AND o.pontos > 0);
-  IF v_soma <> 2 THEN
-    RAISE EXCEPTION 'estorno: % lancamento(s) ligado(s) ao original (esperado 2)', v_soma;
-  END IF;
-
-  -- O mesmo ganho nao volta a ser estornado; sem ganho novo, o segundo pedido nao grava.
-  v_r := public.estornar_ganho_da_tarefa(v_uid, 'tarefa', 'repeticao no teste');
+  v_r := public.estornar_ganho_da_tarefa(v_uid, 'tarefa', 'tarefa reaberta no ensaio');
   IF (v_r ->> 'estornado')::boolean THEN
-    RAISE EXCEPTION 'estorno repetido gravou de novo: %', v_r;
+    RAISE EXCEPTION 'estorno repetiu o mesmo ganho: %', v_r;
   END IF;
-  RAISE NOTICE 'estorno ok: 36 ganhos, 36 estornados, saldo 0, repeticao nao grava';
+  RAISE NOTICE 'estorno ok: volta gravada, ganho antigo intacto e nao repete';
 END;
 $teste$;
