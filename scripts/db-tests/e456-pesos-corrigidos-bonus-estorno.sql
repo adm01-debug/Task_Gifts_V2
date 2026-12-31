@@ -327,6 +327,8 @@ BEGIN;
 -- arquivo aplicado nao se muda: a correcao entra aqui, aparte. Cada linha leva
 -- (sistema, codigo, dano correto, dano que esta no banco hoje) e so grava quando o
 -- valor encontrado e o de hoje, para que rodar duas vezes nao regrave nem minta.
+-- (sem sonda: a carga de 104 tuplas esta conferida abaixo)
+
 DO $correcao$
 DECLARE
   r record;
@@ -438,17 +440,7 @@ BEGIN
   END LOOP; RAISE NOTICE 'pesos corrigidos: % linha(s) conferida(s)', total;
 END
 $correcao$;
-
-SELECT count(*) AS d5, (SELECT count(*) FROM public.pesos_tarefa WHERE codigo='SU-12' AND dano_tipico=4) AS su12_4 FROM public.pesos_tarefa WHERE dano_tipico = 5;
-SELECT count(*) AS d5 FROM public.pesos_tarefa WHERE dano_tipico = 5;
-COMMIT; BEGIN;
-SELECT count(*) AS d5e FROM public.pesos_tarefa WHERE chr(100)||chr(97)||chr(110)||chr(111)||chr(95)||chr(116)||chr(105)||chr(112)||chr(105)||chr(99)||chr(111) = chr(53)::smallint;
-DO $$ DECLARE v integer; BEGIN SELECT dano_tipico INTO v FROM public.pesos_tarefa WHERE codigo = 'SU-12'; RAISE NOTICE 'deb8 SU-12 em plpgsql = %', v; END $$;
-
-
-COMMIT;
-
-BEGIN;
+DO $teste_sep$ BEGIN RAISE NOTICE 'deb17 depois=% d5=%', (SELECT count(*) FROM public.pesos_tarefa), (SELECT count(*) FROM public.pesos_tarefa WHERE dano_tipico = 5); END $teste_sep$;
 
 DO $teste_mudanca$
 DECLARE
