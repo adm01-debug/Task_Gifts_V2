@@ -205,8 +205,10 @@ BEGIN
 END;
 $teste$;
 
--- 11) O desfazer devolve o estado de antes. Como as colunas novas saem, a conferencia
---     roda antes do \i: ele marca uma tabela temporaria que o bloco seguinte le.
+-- 11) O desfazer devolve os 88 pesos ao valor da carga e a trava a 0..4. As colunas
+--     novas (codigo, cargo, dano_tipico, causa_externa) e as funcoes ja existiam iguais
+--     desde a 20261304090000: quem as tira e o desfazer dela, nao o desta. A conferencia
+--     roda antes do \i por uma tabela temporaria que o bloco seguinte le.
 DROP TABLE IF EXISTS antes_do_desfazer;
 CREATE TEMP TABLE antes_do_desfazer AS
   SELECT
@@ -224,14 +226,26 @@ BEGIN
   IF a.dp01 <> 2 THEN RAISE EXCEPTION 'antes do desfazer DP-01 deveria valer 2 (vale %)', a.dp01; END IF;
   IF a.com_cinco <> 12 THEN RAISE EXCEPTION 'a correcao deveria ter deixado 12 gatilhos com 5'; END IF;
 
-  SELECT count(*) INTO v FROM information_schema.columns
-   WHERE table_schema = 'public' AND table_name = 'pesos_tarefa'
-     AND column_name IN ('codigo', 'cargo', 'dano_tipico', 'causa_externa');
-  IF v <> 0 THEN RAISE EXCEPTION 'desfazer: as colunas novas deveriam sair (sobraram %)', v; END IF;
+  -- DP-01 volta de 2 para 1; nada fica acima de 4 e a trava volta a barrar 5.
+  IF (SELECT dano_tipico FROM public.pesos_tarefa WHERE codigo = 'DP-01') <> 1 THEN
+    RAISE EXCEPTION 'desfazer: DP-01 deveria voltar a 1';
+  END IF;
+  SELECT count(*) INTO v FROM public.pesos_tarefa WHERE dano_tipico > 4;
+  IF v <> 0 THEN RAISE EXCEPTION 'desfazer: sobraram % peso(s) acima de 4', v; END IF;
+  BEGIN
+    UPDATE public.pesos_tarefa SET dano_tipico = 5 WHERE codigo = 'DP-01';
+    RAISE EXCEPTION 'desfazer: a trava 0..4 nao voltou';
+  EXCEPTION WHEN check_violation THEN
+    NULL;
+  END;
 
-  SELECT count(*) INTO v FROM pg_proc WHERE proname = 'estornar_ganho_da_tarefa';
-  IF v <> 0 THEN RAISE EXCEPTION 'desfazer: estornar_ganho_da_tarefa deveria sair'; END IF;
+  -- As funcoes criadas pela 20261304091100 saem; as da 20261304090000 ficam.
+  SELECT count(*) INTO v FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.proname IN ('peso_do_caso', 'listar_pesos_tarefa', 'bonus_da_entrega',
+                       'estornar_ganho_da_tarefa');
+  IF v <> 4 THEN RAISE EXCEPTION 'desfazer tirou funcao da 20261304090000 (sobraram %)', v; END IF;
 
-  RAISE NOTICE 'desfazer ok: 104 pesos devolvidos, colunas novas e estorno fora';
+  RAISE NOTICE 'desfazer ok: 88 pesos de volta, trava 0..4 religada e so as funcoes desta migration fora';
 END;
 $depois$;
