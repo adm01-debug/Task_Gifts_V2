@@ -26,7 +26,7 @@ YML="$AQUI/sugestao.yml"
 ALVO_YML="$(basename "$TESTE")"
 do_yml() {
   if [ -f "$YML" ]; then
-    python3 "$AQUI/.ler-sugestao.py" "$YML" "$ALVO_YML" "$1"
+    python3 "$AQUI/.ler-sugestao.py" "$YML" "$ALVO_YML" "$1" 2>/dev/null || true
   fi
 }
 ESQUEMA="${3:-$(do_yml esquema)}"
@@ -123,6 +123,11 @@ if [ -n "$ERROS" ]; then
   printf "%s\n" "$ERROS" >&2
   echo "a migration nao aplicou limpa no banco de teste" >&2
   exit 1
+fi
+if [ "${MOSTRAR_APLICACAO:-}" = "1" ]; then
+  echo "--- tudo o que o ensaio escreveu ---" >&2
+  grep -n "ERROR" "$MIG_LOG" >&2 || true
+  echo "--- fim ---" >&2
 fi
 # O teste roda de dentro da pasta db-tests: os caminhos que ele cita sao do repositorio.
 # O que nao aplicou limpo, com as linhas exatas. Sem isso o teste falha longe

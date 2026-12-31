@@ -3,9 +3,9 @@
 # 20261301100000: por isso ela entra antes. A de trilha nas tabelas tecnicas
 # entra junto porque a prova cria quest, kudos e certificacao.
 - esquema: esquema-porta-360.sql
+  teste: porta-indicadores-360.sql
   antes:
     - 20261301100000_exclusao_logica_com_trilha.sql
     - 20261303090000_trilha_nas_tabelas_tecnicas.sql
   migrations:
     - 20261302110000_porta_indicadores_360_gifts.sql
-  teste: porta-indicadores-360.sql

@@ -41,6 +41,10 @@ def valor(caso, campo):
         if s[0] == "-" and dentro:
             itens.append(s[1:].strip())
             continue
+        if s[0] == "-":
+            s = s[2:].strip() if len(s) > 2 else ""
+            if s == "":
+                continue
         if s[:tamanho] == chave:
             unico = s[tamanho:].strip()
             if unico != "":
@@ -58,8 +62,25 @@ def main():
     arquivo = sys.argv[1]
     alvo = sys.argv[2]
     campo = sys.argv[3]
+    # quem chama manda so o nome do teste; o yml pode trazer o caminho
+    partes = alvo.split("/")
+    alvo = partes[len(partes) - 1]
+    # o teste do caso mora em supabase/tests; o yml diz o nome dele
+    testes = {}
+    for caso in ler(arquivo):
+        t = valor(caso, "teste")
+        if t != "":
+            testes[t] = caso
+    if alvo in testes:
+        v = valor(testes[alvo], campo)
+        if v != "":
+            print(v)
+        return
     for caso in ler(arquivo):
         teste = valor(caso, "teste")
+        if "/" in teste:
+            partes = teste.split("/")
+            teste = partes[len(partes) - 1]
         if teste != "" and teste != alvo:
             continue
         v = valor(caso, campo)
