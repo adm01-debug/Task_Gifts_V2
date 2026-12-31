@@ -70,4 +70,4 @@
 - esquema: esquema-e041-xp-mensal.sql
   teste: e041-xp-mensal.sql
   migrations:
-    - 20261305120000_e041_xp_do_mes_e_dia_de_brasilia.sql
+    - 20261305150000_e041_xp_do_mes_e_dia_de_brasilia.sql

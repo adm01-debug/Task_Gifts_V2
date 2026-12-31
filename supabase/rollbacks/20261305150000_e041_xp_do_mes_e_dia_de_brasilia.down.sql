@@ -1,4 +1,4 @@
--- Volta ao estado anterior a 20261305120000 (E041): o XP de cada mes volta a
+-- Volta ao estado anterior a 20261305150000 (E041): o XP de cada mes volta a
 -- ser a soma de profiles.xp de quem existia na epoca, as datas voltam a ser
 -- DATE(...) e o desempenho por categoria volta a exigir admin.
 -- Corpo das funcoes copiado do rascunho da conferencia (volta-rascunho.sql),
