@@ -19,6 +19,7 @@ export default function DemographicAttributesAdmin() {
 
   return (
     <PageShell
+      margemPropria
       title="Perfil demográfico"
       subtitle="Atributos dos colaboradores e as respostas coletadas"
       icon={<Users className="h-6 w-6" />}

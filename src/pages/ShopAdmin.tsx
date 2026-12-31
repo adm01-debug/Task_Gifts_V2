@@ -15,6 +15,7 @@ export default function ShopAdmin() {
   const [aba, setAba] = useUrlState("tab", "rewards", ABAS_DA_LOJA);
    return (
      <PageShell
+       margemPropria
        title="Administração da loja"
        subtitle="Gerencie recompensas, pedidos e promoções"
        icon={<Settings className="h-6 w-6" />}

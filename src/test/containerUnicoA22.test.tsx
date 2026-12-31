@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { PageContainer } from "@/components/navigation/PageContainer";
-import { LARGURAS_DA_PAGINA } from "@/lib/larguraDaPagina";
+import { LARGURAS_DA_PAGINA, MARGEM_LATERAL } from "@/lib/larguraDaPagina";
 
 /**
  * Anexo A22: uma largura de pagina so. Telas de loja, quiz, mentoria e feed
@@ -64,7 +64,34 @@ describe("container unico de pagina (A22)", () => {
 describe("E078: o conteudo da tela tambem passa pelo PageContainer", () => {
   it("PageShell envolve o main, entao nenhuma tela comeca no pixel 0", () => {
     const fonte = fs.readFileSync(path.join(RAIZ, "src/components/navigation/PageShell.tsx"), "utf8");
-    expect(fonte).toMatch(/<main id="main-content"[\s\S]*?<PageContainer largura=\{largura\}>\{children\}<\/PageContainer>[\s\S]*?<\/main>/);
+    expect(fonte).toMatch(/<main id="main-content"[\s\S]*?<PageContainer largura=\{largura\} margem=\{!margemPropria\}>\{children\}<\/PageContainer>[\s\S]*?<\/main>/);
+  });
+
+  // A PR 1039 (sombras) desfez a margem da 1033 sem querer e 33 telas passaram a
+  // encostar na borda do celular; sem estes casos nada acusou.
+  it("E073: o container poe a margem lateral", () => {
+    render(<PageContainer>com margem</PageContainer>);
+    expect(screen.getByText("com margem").className).toContain(MARGEM_LATERAL);
+  });
+
+  it("E073: container dentro de container nao soma a margem", () => {
+    render(
+      <PageContainer>
+        <PageContainer>interno</PageContainer>
+      </PageContainer>,
+    );
+    expect(screen.getByText("interno").className).not.toContain("px-4");
+  });
+
+  it("E073: com a tela trazendo a propria margem, o de fora nao poe e o de dentro sim", () => {
+    render(
+      <PageContainer margem={false}>
+        <PageContainer>da tela</PageContainer>
+      </PageContainer>,
+    );
+    const interno = screen.getByText("da tela");
+    expect(interno.className).toContain(MARGEM_LATERAL);
+    expect(interno.parentElement?.className).not.toContain("px-4");
   });
 
   it("a largura larga existe e tem teto de 1536px", () => {

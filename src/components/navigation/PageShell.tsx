@@ -51,6 +51,8 @@ interface PageShellProps {
    * (painel de admin, diagnostico); `padrao` (7xl, 1280px) para o resto.
    */
   largura?: keyof typeof LARGURAS_DA_PAGINA;
+  /** A tela ja traz o proprio espaco lateral: o PageShell nao soma o dele (E073). */
+  margemPropria?: boolean;
 }
 
 /**
@@ -97,6 +99,7 @@ export const PageShell = memo(function PageShell({
    hideHeader = false,
    density = "default",
    largura = "padrao",
+   margemPropria = false,
  }: PageShellProps) {
 
   // Desktop: ao rolar, o cabecalho encolhe para uma faixa de 56px com titulo e
@@ -255,7 +258,7 @@ export const PageShell = memo(function PageShell({
  
        {/* Content */}
        <main id="main-content" aria-label={title} className="focus:outline-none" tabIndex={-1}>
-         <PageContainer largura={largura}>{children}</PageContainer>
+         <PageContainer largura={largura} margem={!margemPropria}>{children}</PageContainer>
        </main>
        {/* Etapa 196: CES por rota, discreto e no rodape. */}
        <ScreenFeedback key={location.pathname} />

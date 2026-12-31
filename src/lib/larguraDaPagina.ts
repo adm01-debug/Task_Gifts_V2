@@ -11,3 +11,9 @@ export const LARGURAS_DA_PAGINA = {
 } as const;
 
 export type LarguraDaPagina = keyof typeof LARGURAS_DA_PAGINA;
+
+/**
+ * E073: margem lateral unica da pagina, aplicada pelo PageContainer (e por ele no
+ * PageShell). Sem ela o conteudo encosta na borda do celular.
+ */
+export const MARGEM_LATERAL = "px-4 md:px-6 xl:px-8";

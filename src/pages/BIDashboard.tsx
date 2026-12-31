@@ -105,7 +105,7 @@ export default function BIDashboard() {
 
   if (falhou && !isLoading) {
     return (
-      <PageShell title="Business Intelligence">
+      <PageShell margemPropria title="Business Intelligence">
         <SEOHead {...seo} />
         <div className="bg-background p-4 md:p-6">
           <ErrorState
@@ -121,7 +121,7 @@ export default function BIDashboard() {
 
   if (isLoading) {
     return (
-      <PageShell title="Business Intelligence">
+      <PageShell margemPropria title="Business Intelligence">
         <div className="bg-background p-4 md:p-6 space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">{[...Array(8)].map((_, i) => <Skeleton key={i} className="h-32" />)}</div>
           <div className="grid md:grid-cols-2 gap-6"><Skeleton className="h-80" /><Skeleton className="h-80" /></div>
@@ -131,7 +131,7 @@ export default function BIDashboard() {
   }
 
   return (
-    <PageShell title="Business Intelligence">
+    <PageShell margemPropria title="Business Intelligence">
       <SEOHead {...seo} />
       <div className="bg-background">
         {/* Header */}

@@ -209,7 +209,8 @@ export default function PersonalStats() {
    );
 
    return (
-     <PageShell 
+     <PageShell
+       margemPropria
        title="Estatísticas" 
        subtitle="Visualize sua evolução detalhada e progresso no sistema"
        icon={<TrendingUp className="w-6 h-6 text-primary" />}

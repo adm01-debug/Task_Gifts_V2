@@ -42,6 +42,7 @@ export default function PermissionsAdmin() {
 
    return (
      <PageShell
+       margemPropria
        title="Gestão de permissões"
        subtitle="Cargos de acesso e permissões do sistema"
        icon={<Shield className="h-6 w-6" />}

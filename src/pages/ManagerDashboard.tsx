@@ -149,7 +149,7 @@ export default function ManagerDashboard() {
   };
 
   return (
-     <PageShell title="Dashboard do gestor" subtitle="Acompanhe o progresso da sua equipe">
+     <PageShell margemPropria title="Dashboard do gestor" subtitle="Acompanhe o progresso da sua equipe">
        <SEOHead {...seo} />
        <div className="bg-background">
          <div className="max-w-7xl mx-auto px-4 py-4">

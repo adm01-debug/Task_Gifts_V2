@@ -90,7 +90,8 @@ export default function Achievements() {
   };
 
   return (
-    <PageShell 
+    <PageShell
+      margemPropria
       title="Conquistas" 
       subtitle="Veja o que você já desbloqueou e o que falta"
       icon={<Trophy className="w-6 h-6 text-primary" />}

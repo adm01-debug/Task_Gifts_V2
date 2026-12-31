@@ -268,7 +268,7 @@ export default function TrailDetail() {
   // header final (sem salto) e esqueleto no lugar do conteudo.
   if (trailLoading) {
     return (
-      <PageShell title="Trilha" backFallback="/trails">
+      <PageShell margemPropria title="Trilha" backFallback="/trails">
         <div className="container max-w-7xl mx-auto px-4 py-8 md:py-12 pb-24 space-y-8">
           <Skeleton className="h-10 w-64" />
           <Skeleton className="h-48 w-full" />
@@ -289,7 +289,7 @@ export default function TrailDetail() {
 
   if (trailErro) {
     return (
-      <PageShell title="Trilha" backFallback="/trails">
+      <PageShell margemPropria title="Trilha" backFallback="/trails">
         <div className="container max-w-7xl mx-auto px-4 py-12">
           <ErrorState
             compact
@@ -306,7 +306,7 @@ export default function TrailDetail() {
 
   if (!trail) {
     return (
-      <PageShell title="Trilha" backFallback="/trails">
+      <PageShell margemPropria title="Trilha" backFallback="/trails">
         <div className="min-h-[50vh] flex flex-col items-center justify-center text-center gap-2">
           <h2 className="text-2xl font-bold">Trilha não encontrada</h2>
           <BackLink to="/trails" label="Trilhas" />
@@ -319,6 +319,7 @@ export default function TrailDetail() {
 
   return (
     <PageShell
+      margemPropria
       title={trail.title}
       backFallback="/trails"
       // Com o modulo aberto, o Voltar da pagina fecha o viewer (sai do ?modulo=)

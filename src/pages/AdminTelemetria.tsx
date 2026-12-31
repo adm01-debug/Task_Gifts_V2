@@ -156,6 +156,7 @@ function AdminTelemetriaContent() {
 
    return (
      <PageShell
+       margemPropria
        title="Telemetria de queries"
        subtitle="Monitoramento de performance do banco externo"
        icon={<Activity className="h-6 w-6" />}

@@ -115,6 +115,7 @@ export default function ChavesIndicadores360() {
 
   return (
     <PageShell
+      margemPropria
       title="Chaves da porta 360"
       subtitle="Quem pode ler os números do Gifts pelo Promo 360 — o segredo fica só como hash"
       icon={<KeyRound className="h-6 w-6" />}

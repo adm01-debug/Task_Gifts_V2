@@ -293,6 +293,7 @@ export default function WagerQuestionAdminPage() {
 
   return (
     <PageShell
+      margemPropria
       title="Perguntas do dia"
       subtitle="Agende, revise e acompanhe as perguntas com aposta"
       icon={<Dices className="h-5 w-5" />}

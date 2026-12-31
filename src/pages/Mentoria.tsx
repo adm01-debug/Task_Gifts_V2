@@ -375,6 +375,7 @@ export default function Mentoria() {
 
   return (
     <PageShell
+      margemPropria
       title="Mentoria"
       subtitle="Conecte-se com quem já trilhou o caminho e cresça junto"
       icon={<Heart className="w-6 h-6 text-primary" />}

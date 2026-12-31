@@ -97,7 +97,7 @@ function AdminSaudeNavegacao() {
   const resumo = useMemo(() => resumirNavegacao(data ?? []), [data]);
 
   return (
-    <PageShell title="Saúde da navegação" subtitle="Onde as pessoas se perdem nas telas internas.">
+    <PageShell margemPropria title="Saúde da navegação" subtitle="Onde as pessoas se perdem nas telas internas.">
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-6 space-y-6">
         <div className="flex items-center gap-3">
           <label htmlFor="periodo-navegacao" className="text-sm text-muted-foreground">

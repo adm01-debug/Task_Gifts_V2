@@ -218,6 +218,7 @@ function AdminPanelContent() {
 
    return (
      <PageShell
+       margemPropria
        title="Painel administrativo"
        subtitle="Gerenciamento centralizado da plataforma"
        icon={<Settings className="h-6 w-6" />}
