@@ -177,6 +177,10 @@ COMMENT ON COLUMN public.pesos_tarefa.dano_tipico IS
 -- A lista volta exatamente ao corpo da 20261304090000 (conferido: igual nas duas versoes).
 -- Colunas que esta mudanca criou: saem (a ordem segue as dependecias).
 ALTER TABLE public.pesos_tarefa DROP CONSTRAINT IF EXISTS pesos_tarefa_causa_externa_check;
+-- A chave unica de (sistema, codigo) nasceu junto com a coluna codigo nesta mudanca:
+-- ela sai antes da coluna, senao a remocao da coluna leva o indice junto e fica uma
+-- trava orfa. Ordem: restricoes, indice, depois as colunas.
+DROP INDEX IF EXISTS public.pesos_tarefa_codigo_uk;
 ALTER TABLE public.pesos_tarefa DROP COLUMN IF EXISTS causa_externa;
 ALTER TABLE public.pesos_tarefa DROP COLUMN IF EXISTS cargo;
 ALTER TABLE public.pesos_tarefa DROP COLUMN IF EXISTS codigo;
