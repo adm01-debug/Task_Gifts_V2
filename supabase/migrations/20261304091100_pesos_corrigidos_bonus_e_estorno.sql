@@ -335,7 +335,10 @@ BEGIN
        AND p.dano_tipico = r.dano_atual
        AND NOT EXISTS (SELECT 1 FROM public.pesos_tarefa n WHERE n.sistema = p.sistema AND n.codigo = p.codigo AND n.vigente_de > p.vigente_de);
     GET DIAGNOSTICS n = ROW_COUNT;
-    IF n = 0 THEN
+    -- Ja corrigido numa rodada anterior (mesma carga repetida): nao e defeito.
+    IF n = 0 AND NOT EXISTS (SELECT 1 FROM public.pesos_tarefa q
+                              WHERE q.sistema = r.sistema AND q.codigo = r.codigo
+                                AND q.dano_tipico = r.dano) THEN
       RAISE EXCEPTION 'peso %-% nao esta com dano % como esperado', r.sistema, r.codigo, r.dano_atual;
     END IF;
   END LOOP;
