@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "16bc2c63de421bc930bb880b8a8d9c374ee196ae",
+  "sha": "e5bf2d8474c444fe748dd652dff2412d1dc60897",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 14:33 UTC",
+  "generated_at": "2026-12-31 15:15 UTC",
   "files_total": 2730,
   "code_files": 2531,
   "code_lines": 416430
@@ -225252,10 +225252,17 @@
   }
  },
  "git": {
-  "sha": "16bc2c63de421bc930bb880b8a8d9c374ee196ae",
+  "sha": "e5bf2d8474c444fe748dd652dff2412d1dc60897",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e5bf2d8",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(banco): ensaio de banco volta a rodar como root e como postgres (#1280)",
+    "files": []
+   },
    {
     "sha": "16bc2c6",
     "date": "2026-12-31",
@@ -225690,19 +225697,6 @@
      "src/test/dashboardSemFormulaFicticia.test.ts",
      "src/test/executiveService.test.ts"
     ]
-   },
-   {
-    "sha": "ecdd4c2",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: peso por tarefa e natureza do atraso com bonus (E456) (#1245)",
-    "files": [
-     "scripts/db-audit/migration-pendentes.json",
-     "src/integrations/supabase/types.ts",
-     "src/test/pesoDeTarefa.test.ts",
-     "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
-     "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -225724,10 +225718,6 @@
    ],
    [
     "scripts/db-tests/esquema-e456-pesos.sql",
-    3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     3
    ],
    [
@@ -225756,6 +225746,10 @@
    ],
    [
     "src/test/pesoDeTarefaNaTela.test.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     2
    ],
    [
