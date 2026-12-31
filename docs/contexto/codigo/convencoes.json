@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "security(ia): so admin e gestor geram perguntas de quiz com IA (#1285)",
    "fix(banco): ensaio de banco volta a rodar como root e como postgres (#1280)",
    "test(e338): prova da porta 360 pelo caminho do consumidor vai para supabase/tests (#1284)",
    "fix(banco): ensaio da E456 roda como root e como postgres (#1283)",
-   "fix(banco): desfazer dos pesos da E456 nao apaga o que a carga anterior criou (#1282)",
-   "test(e338): porta 360 provada pelo runner da suite (#1279)"
+   "fix(banco): desfazer dos pesos da E456 nao apaga o que a carga anterior criou (#1282)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

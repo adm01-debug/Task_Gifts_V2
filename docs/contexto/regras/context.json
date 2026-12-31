@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e5bf2d8474c444fe748dd652dff2412d1dc60897",
+  "sha": "63b42aaad5b3767df28cb03511e47dc025a70ad0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 15:15 UTC",
-  "files_total": 2730,
-  "code_files": 2531,
-  "code_lines": 416430
+  "generated_at": "2026-12-31 15:48 UTC",
+  "files_total": 2731,
+  "code_files": 2532,
+  "code_lines": 416459
  },
  "version": "1.3.2",
- "facts_hash": "0bc36ee8c904717d",
+ "facts_hash": "6198d7ef533ee233",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -206,7 +206,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1043,
+   ".ts": 1044,
    ".tsx": 948,
    ".sql": 503,
    ".mjs": 28,
@@ -59754,7 +59754,8 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "learning_trails",
-     "trail_modules"
+     "trail_modules",
+     "user_roles"
     ],
     "env": [
      "DEEPSEEK_API_KEY",
@@ -65903,8 +65904,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 121,
-   "lines": 23050,
+   "files": 122,
+   "lines": 23079,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -66028,6 +66029,7 @@
     "supabase/functions/_shared/clientIp.ts",
     "supabase/functions/_shared/geoBlock.ts",
     "supabase/functions/_shared/geoBlock_test.ts",
+    "supabase/functions/_shared/papelNaIa_test.ts",
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/_shared/rate-limit_test.ts",
     "supabase/functions/_shared/rate-limiter.ts",
@@ -66096,8 +66098,7 @@
     "supabase/functions/push-device-revoked/index.ts",
     "supabase/functions/push-outbox-dispatcher/index.ts",
     "supabase/functions/push-public-key/index.ts",
-    "supabase/functions/reward-approval-review/index.ts",
-    "supabase/functions/reward-approval-review/risk.ts"
+    "supabase/functions/reward-approval-review/index.ts"
    ]
   },
   {
@@ -68302,6 +68303,7 @@
      "supabase/functions/ai-course-builder/index.ts",
      "supabase/functions/churn-prediction/index.ts",
      "supabase/functions/dispatch-critical-alert/index.ts",
+     "supabase/functions/generate-quiz-questions/index.ts",
      "supabase/functions/reward-approval-review/index.ts",
      "supabase/functions/security-weekly-digest/index.ts",
      "supabase/functions/send-campaign-push/index.ts",
@@ -78870,6 +78872,10 @@
    {
     "file": "supabase/functions/generate-quiz-questions/index.ts",
     "text": "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio"
+   },
+   {
+    "file": "supabase/functions/generate-quiz-questions/index.ts",
+    "text": "Somente admins e gestores (mesma regra da rota /quiz/admin): evita consumo"
    },
    {
     "file": "supabase/functions/indicadores-360/index.ts",
@@ -217102,6 +217108,11 @@
    "lines": 68,
    "doc": "Testes Deno do geobloqueio no gate de IP. Rodam no CI pelo job \"Tipos e testes das Edge Functions\"; local: `bun run test:edge`."
   },
+  "supabase/functions/_shared/papelNaIa_test.ts": {
+   "path": "supabase/functions/_shared/papelNaIa_test.ts",
+   "lines": 15,
+   "doc": "Geracao de conteudo por IA gasta credito pago: so admin e gestor podem chamar. A trava de `generate-quiz-questions` ja se perdeu uma vez (commit empurrado depois do merge da PR 737); este teste impede que ela, ou as irmas, sumam de novo."
+  },
   "supabase/functions/_shared/rate-limit.ts": {
    "path": "supabase/functions/_shared/rate-limit.ts",
    "lines": 69,
@@ -219812,8 +219823,12 @@
   },
   "supabase/functions/generate-quiz-questions/index.ts": {
    "path": "supabase/functions/generate-quiz-questions/index.ts",
-   "lines": 220,
+   "lines": 234,
    "tables": [
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
     {
      "table": "learning_trails",
      "op": "select"
@@ -219824,6 +219839,10 @@
     }
    ],
    "table_cols": {
+    "user_roles": [
+     "role",
+     "user_id"
+    ],
     "learning_trails": [
      "description",
      "id",
@@ -219861,7 +219880,8 @@
     }
    ],
    "rule_comments": [
-    "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio"
+    "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio",
+    "Somente admins e gestores (mesma regra da rota /quiz/admin): evita consumo"
    ],
    "uses_service_role": true
   },
@@ -225252,10 +225272,20 @@
   }
  },
  "git": {
-  "sha": "e5bf2d8474c444fe748dd652dff2412d1dc60897",
+  "sha": "63b42aaad5b3767df28cb03511e47dc025a70ad0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "63b42aa",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "security(ia): so admin e gestor geram perguntas de quiz com IA (#1285)",
+    "files": [
+     "supabase/functions/_shared/papelNaIa_test.ts",
+     "supabase/functions/generate-quiz-questions/index.ts"
+    ]
+   },
    {
     "sha": "e5bf2d8",
     "date": "2026-12-31",
@@ -225686,17 +225716,6 @@
      "src/pages/SalesCampaignDetail.tsx",
      "src/pages/WagerQuestionAdminPage.tsx"
     ]
-   },
-   {
-    "sha": "64a3109",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): performance por departamento usa o score do banco, sem formula inventada (#1246)",
-    "files": [
-     "src/pages/ExecutiveDashboard.tsx",
-     "src/test/dashboardSemFormulaFicticia.test.ts",
-     "src/test/executiveService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -225753,10 +225772,6 @@
     2
    ],
    [
-    "src/test/dashboardSemFormulaFicticia.test.ts",
-    2
-   ],
-   [
     "src/App.tsx",
     2
    ],
@@ -225778,6 +225793,10 @@
    ],
    [
     "src/components/boss/BossConsolidatedReportCard.tsx",
+    2
+   ],
+   [
+    "src/components/sequence/SequenceProcedureStatsCard.tsx",
     2
    ]
   ]

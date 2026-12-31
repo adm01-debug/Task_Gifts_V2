@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e5bf2d8474` · branch `main` · 2026-12-31 15:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `63b42aaad5` · branch `main` · 2026-12-31 15:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4933,4 +4933,4 @@ _nenhum item encontrado_
 | * Media da rodada. Abaixo de `minimo` respostas nao ha numero: expor seria enganoso. */ | `src/lib/sus.ts` |
 | nao pode quebrar um resgate que ja deu certo. | `src/lib/syncEntreAbas.ts` |
 | * Partida com apenas um lado: avanço automático (bye). */ | `src/lib/tournamentBracket.ts` |
-| … +358 linhas — lista completa em `context.json` | |
+| … +359 linhas — lista completa em `context.json` | |

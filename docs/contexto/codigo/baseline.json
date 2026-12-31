@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e5bf2d8474c444fe748dd652dff2412d1dc60897",
+  "commit": "63b42aaad5b3767df28cb03511e47dc025a70ad0",
   "branch": "main",
-  "data_commit": "2026-12-31T11:31:52-03:00",
+  "data_commit": "2026-12-31T12:38:06-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "63b42aa",
+    "data": "2026-12-31",
+    "assunto": "security(ia): so admin e gestor geram perguntas de quiz com IA (#1285)"
+   },
    {
     "sha": "e5bf2d8",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "535a5ea",
     "data": "2026-12-30",
     "assunto": "fix(ci): db-migrate recusa apply fora da main (#1253)"
-   },
-   {
-    "sha": "0522c85",
-    "data": "2026-12-30",
-    "assunto": "fix(banco): trilha de exclusao nas duas tabelas tecnicas (E183) (#1250)"
    }
   ],
   "arquivos_mudados_7d": 914,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 79
+    "mudancas": 80
    },
    {
     "pasta": "src/components/security",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2713,
-  "arquivos_codigo": 2021,
-  "linhas_codigo": 341373,
+  "arquivos_total": 2714,
+  "arquivos_codigo": 2022,
+  "linhas_codigo": 341402,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -451,8 +451,8 @@
    "linhas": 172
   },
   "supabase/functions": {
-   "arquivos": 121,
-   "linhas": 23050
+   "arquivos": 122,
+   "linhas": 23079
   },
   "tailwind.config.ts": {
    "arquivos": 1,

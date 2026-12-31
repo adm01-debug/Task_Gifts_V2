@@ -65,6 +65,7 @@
   "supabase/functions/_shared/contracts/zapp-mensagens.ts",
   "supabase/functions/_shared/geoBlock.ts",
   "supabase/functions/_shared/geoBlock_test.ts",
+  "supabase/functions/_shared/papelNaIa_test.ts",
   "supabase/functions/_shared/rate-limit.ts",
   "supabase/functions/_shared/rate-limit_test.ts",
   "supabase/functions/_shared/rate-limiter.ts",
@@ -435,14 +436,15 @@
    "nome": "generate-quiz-questions",
    "entrada": "supabase/functions/generate-quiz-questions/index.ts",
    "arquivos": 1,
-   "linhas": 220,
+   "linhas": 234,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
     "learning_trails",
-    "trail_modules"
+    "trail_modules",
+    "user_roles"
    ],
    "rpcs": [],
    "env": [
