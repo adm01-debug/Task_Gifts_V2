@@ -34,10 +34,6 @@ import {
   windowLabel,
   type WagerLeaderboardWindow,
 } from "@/lib/wagerLeaderboard";
-import {
-  buildWagerIntegrityCsv,
-  wagerIntegrityFileName,
-} from "@/lib/wagerIntegrityExport";
 import { cn } from "@/lib/utils";
 import { getErrorMessage } from "@/lib/errorMessages";
 

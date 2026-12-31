@@ -2,10 +2,6 @@ import { History, Minus, TrendingDown, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { computeGoalBetHistory } from "@/lib/goalBetHistory";
-import {
-  buildGoalBetHistoryCsv,
-  goalBetHistoryCsvFilename,
-} from "@/lib/goalBetHistoryCsv";
 import type {
   PredictionMarketRow,
   PredictionStakeRow,
