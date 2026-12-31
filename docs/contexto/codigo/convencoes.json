@@ -29,7 +29,7 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-tests (58)",
+   "scripts/db-tests (60)",
    "scripts/ci (7)",
    "scripts/db-audit (4)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "security(pesquisas): pesquisa rapida anonima nao mostra mais quem respondeu (#1295)",
+   "docs(garimpo): fecha o inventario do trabalho descartado e atualiza o mapa (#1300)",
    "fix(e043): tira da home os dois enfeites que fingiam informacao (#1299)",
    "fix(ajuda): botao de tours sai do topo e entra no cabecalho da tela (#1294)",
-   "test(e513): horas de treino e relatorio executivo com prova que roda na suite (#1293)",
-   "docs(garimpo): inventario refeito com os 334 arquivos apagados e o destino de cada achado (#1292)",
-   "fix(notificacoes): aviso de pesquisa abre a tela e o interruptor de clima funciona (#1290)"
+   "test(e513): horas de treino e relatorio executivo com prova que roda na suite (#1293)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

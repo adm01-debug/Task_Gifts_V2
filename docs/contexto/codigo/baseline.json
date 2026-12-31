@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "baa6b7fe7a8a2c2aea35702063391c7bdb0f879b",
+  "commit": "30e85085af72a815332c6c57b3befd510f5b5030",
   "branch": "main",
-  "data_commit": "2026-12-31T16:58:27Z",
+  "data_commit": "2026-12-31T14:46:30-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "30e8508",
+    "data": "2026-12-31",
+    "assunto": "security(pesquisas): pesquisa rapida anonima nao mostra mais quem respondeu (#1295)"
+   },
+   {
+    "sha": "3863cb9",
+    "data": "2026-12-31",
+    "assunto": "docs(garimpo): fecha o inventario do trabalho descartado e atualiza o mapa (#1300)"
+   },
    {
     "sha": "baa6b7f",
     "data": "2026-12-31",
@@ -121,19 +131,9 @@
     "sha": "e04a759",
     "data": "2026-12-30",
     "assunto": "feat(gamificacao): selos e titulos recuperados sobre a main atual (E338/E513 parte de gamificacao) (#1270)"
-   },
-   {
-    "sha": "db032c9",
-    "data": "2026-12-30",
-    "assunto": "chore(garimpo): G037 reconferido com os 5 ramos de trabalho abertos um a um (#1268)"
-   },
-   {
-    "sha": "8a98d63",
-    "data": "2026-12-30",
-    "assunto": "chore(garimpo): fecha G033 e G025 com prova arquivo a arquivo (#1267)"
    }
   ],
-  "arquivos_mudados_7d": 928,
+  "arquivos_mudados_7d": 931,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2720,
+  "arquivos_total": 2724,
   "arquivos_codigo": 2028,
-  "linhas_codigo": 341775,
+  "linhas_codigo": 341833,
   "rotas": 98,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,11 +322,11 @@
   "hooks": 190,
   "edge_functions": 26,
   "tabelas": 261,
-  "migrations": 424,
+  "migrations": 425,
   "cron_jobs": 48,
   "testes": 802,
   "workflows": 8,
-  "scripts": 81,
+  "scripts": 83,
   "docs_md": 129
  },
  "por_pasta": {
@@ -428,7 +428,7 @@
   },
   "src/services": {
    "arquivos": 121,
-   "linhas": 26243
+   "linhas": 26263
   },
   "src/stories": {
    "arquivos": 28,
@@ -436,7 +436,7 @@
   },
   "src/test": {
    "arquivos": 768,
-   "linhas": 86716
+   "linhas": 86754
   },
   "src/types": {
    "arquivos": 2,
@@ -574,7 +574,7 @@
   }
  ],
  "qualidade": {
-  "any": 1511,
+  "any": 1513,
   "console_log": 89,
   "ts_ignore": 0,
   "eslint_disable": 0,

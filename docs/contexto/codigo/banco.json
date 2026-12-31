@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 424,
+ "migrations": 425,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -461,6 +461,8 @@
   "promote_webhook_secret",
   "propose_card_trade",
   "publish_auction",
+  "pulse_mantem_anonimato",
+  "pulse_respostas_sem_autor",
   "purchase_shop_reward",
   "purchase_shop_reward_com_teto",
   "push_quiet_hours_until",
@@ -1364,6 +1366,13 @@
    "evento": "delete",
    "tabela": "public",
    "funcao": "barrar_exclusao_em_massa"
+  },
+  {
+   "nome": "trg_pulse_mantem_anonimato",
+   "quando": "before",
+   "evento": "update of is_anonymous",
+   "tabela": "pulse_surveys",
+   "funcao": "pulse_mantem_anonimato"
   },
   {
    "nome": "update_pulse_surveys_updated_at",
@@ -25326,9 +25335,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Managers can view anonymous aggregated responses",
+     "nome": "Gestao le respostas de pesquisa identificada",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -25506,6 +25515,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
+    "trg_pulse_mantem_anonimato",
     "update_pulse_surveys_updated_at"
    ],
    "sem_rls": false,

@@ -4800,17 +4800,17 @@
   {
    "arquivo": "src/test/pulseSurveysService.test.ts",
    "tipo": "unit",
-   "linhas": 300,
+   "linhas": 334,
    "testa": [
     "src/lib/sus.ts",
     "src/services/pulseSurveysService.ts"
    ],
-   "casos": 25
+   "casos": 28
   },
   {
    "arquivo": "src/test/pulseSus187.test.ts",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 67,
    "testa": [
     "src/lib/sus.ts",
     "src/services/pulseSurveysService.ts"

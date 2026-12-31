@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 81,
+ "total": 83,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -435,6 +435,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-tests/esquema-pesquisa-anonima.sql",
+   "descricao": null,
+   "linhas": 37,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-tests/esquema-ponto-e-trilha.sql",
    "descricao": null,
    "linhas": 36,
@@ -600,6 +609,15 @@
    "arquivo": "scripts/db-tests/missao-e-kudos.sql",
    "descricao": null,
    "linhas": 99,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/pesquisa-rapida-anonima.sql",
+   "descricao": null,
+   "linhas": 66,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

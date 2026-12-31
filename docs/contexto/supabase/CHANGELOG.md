@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 18:14 UTC
+
+- **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`
+
 ## 2026-12-31 16:05 UTC
 
 - **edge functions** alterado (8): `admin-alerts`, `ai-coach`, `competency-alerts`, `detect-new-device`, `generate-quiz-questions`, `indicadores-360`, `verify-ip`, `webhook-ping`

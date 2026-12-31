@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `baa6b7fe7a` · branch `main` · 2026-12-31 17:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30e85085af` · branch `main` · 2026-12-31 17:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1073,7 +1073,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `zapp_destinos_do_colaborador` | somente administracao consulta destinos de outro colaborador | `supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql` |
 | `zapp_destinos_do_sem_conta` | somente administracao consulta destinos | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
 | `zapp_definir_opt_out_sem_conta` | sem e-mail na sessao | `supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql` |
-| … +47 linhas — lista completa em `context.json` | | |
+| … +49 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4263,7 +4263,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 | `manager` | `supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql` |
 
-## K. Testes como especificação (6962 testes em 783 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6965 testes em 783 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4294,6 +4294,7 @@ _nenhum item encontrado_
 | `src/test/wagerAdminService.test.ts` | 34 | wagerAdminService.list · mapeia o payload do banco para o formato do painel · passa o intervalo de datas para a RPC · sem intervalo envia undefined … |
 | `src/test/campaignImport.simulation.test.ts` | 33 | normalizeHeader · remove acentos, caixa e espacos redundantes · nunca lanca para entradas nao textuais · detectColumns … |
 | `src/test/checkinsService.test.ts` | 33 | checkinsService — templates · lista templates com o padrão primeiro · devolve as perguntas do template · sem templates devolve [] … |
+| `src/test/pulseSurveysService.test.ts` | 33 | pulseSurveysService — sessão · exige sessão nas operações de usuário · pulseSurveysService — listagem · getActiveSurveys filtra vigência e marca quem já respondeu … |
 | `src/test/continuousEngagementService.test.ts` | 32 | normalizeAnswer · slider usa a própria nota de 0 a 10 · slider fora da faixa é preso · estrelas vão de 1 a 5 para 2 a 10 … |
 | `src/test/notificationsService.test.ts` | 32 | notificationsService — leitura · lista as notificações do usuário, mais recentes primeiro, com limite padrão 50 · respeita o limite pedido · sem notificações devolve [] … |
 | `src/test/permissionsService.test.ts` | 32 | permissionsService — catálogo · ordena permissões por módulo e nome · filtra por módulo · lista vazia devolve [] e erro propaga com log … |
@@ -4305,7 +4306,6 @@ _nenhum item encontrado_
 | `src/test/developmentPlanService.test.ts` | 30 | constantes de exibição · os 7 tipos de ação têm rótulo e ícone · as 4 prioridades têm cor · developmentPlanService — planos … |
 | `src/test/engagementDiagnosticsService.test.ts` | 30 | scoreZone · abaixo de 4 é crítico · de 4 até abaixo de 6 é atenção · de 6 até abaixo de 7,5 é neutro … |
 | `src/test/luckyWheelAudit.simulation.test.ts` | 30 | diffSnapshots — detecção de alterações · não reporta mudança quando os snapshots são idênticos · detecta exatamente o conjunto de campos alterados em 400 cenários · ignora ruído de serialização JSON (número como string, boolean como string) … |
-| `src/test/pulseSurveysService.test.ts` | 30 | pulseSurveysService — sessão · exige sessão nas operações de usuário · pulseSurveysService — listagem · getActiveSurveys filtra vigência e marca quem já respondeu … |
 | `src/test/xpBalancingService.test.ts` | 30 | median · lista vazia vale 0 · ímpar pega o elemento central · par faz a média dos dois centrais … |
 | `src/test/campaignTeamSplit.simulation.test.ts` | 29 | rateio team_split — arredondamento · replica ROUND() do Postgres (half away from zero) · rateio team_split — grade combinatória · t=${teams} m=${members} ${mode} xp=${pool.xp} coins=${pool.coins} … |
 | `src/test/pdiService.test.ts` | 29 | pdiService — modelos · lista apenas modelos ativos, em ordem alfabética · filtra por categoria quando informada · lista vazia vira [] … |

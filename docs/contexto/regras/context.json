@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "baa6b7fe7a8a2c2aea35702063391c7bdb0f879b",
+  "sha": "30e85085af72a815332c6c57b3befd510f5b5030",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-31 17:03 UTC",
-  "files_total": 2737,
-  "code_files": 2538,
-  "code_lines": 416882
+  "generated_at": "2026-12-31 17:56 UTC",
+  "files_total": 2741,
+  "code_files": 2542,
+  "code_lines": 417120
  },
  "version": "1.3.2",
- "facts_hash": "31c8749cede888f0",
+ "facts_hash": "9568eb5dd8a78cdf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -208,7 +208,7 @@
   "languages": {
    ".ts": 1045,
    ".tsx": 953,
-   ".sql": 503,
+   ".sql": 507,
    ".mjs": 28,
    ".py": 6,
    ".js": 3
@@ -25763,16 +25763,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Managers can view anonymous aggregated responses",
-    "table": "pulse_responses",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can submit responses",
     "table": "pulse_responses",
     "cmd": "INSERT",
@@ -27741,6 +27731,16 @@
     "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
     "check": "",
     "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "name": "Managers can view anonymous aggregated responses",
+    "table": "pulse_responses",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -41522,6 +41522,7 @@
    "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
    "supabase/migrations/20261304090000_peso_inicial_bonus_e_estorno.sql",
    "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql",
+   "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
    "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
    "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql",
    "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql",
@@ -41531,6 +41532,7 @@
    "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
    "supabase/rollbacks/20261304090000_peso_inicial_bonus_e_estorno.down.sql",
    "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql",
+   "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -54851,6 +54853,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pulse_respostas_sem_autor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pulse_respostas_sem_autor",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pulse_mantem_anonimato",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "aplicar_trilha_exclusao",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -56627,6 +56653,16 @@
     "function": "estornar_ganho_da_tarefa",
     "msg": "o estorno exige motivo escrito",
     "src": "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql"
+   },
+   {
+    "function": "pulse_respostas_sem_autor",
+    "msg": "Sem permissão para ver os resultados da pesquisa",
+    "src": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
+   },
+   {
+    "function": "pulse_mantem_anonimato",
+    "msg": "Esta pesquisa já tem respostas anônimas e não pode virar identificada",
+    "src": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
    },
    {
     "function": "indicadores_360_gifts",
@@ -64319,8 +64355,8 @@
   },
   {
    "module": "scripts",
-   "files": 92,
-   "lines": 27398,
+   "files": 94,
+   "lines": 27501,
    "tables": [
     "a",
     "contacts",
@@ -64458,6 +64494,7 @@
     "scripts/db-tests/esquema-minimo.sql",
     "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
     "scripts/db-tests/esquema-missao-kudos.sql",
+    "scripts/db-tests/esquema-pesquisa-anonima.sql",
     "scripts/db-tests/esquema-ponto-e-trilha.sql",
     "scripts/db-tests/esquema-ponto-no-servidor.sql",
     "scripts/db-tests/esquema-porta-360.sql",
@@ -64477,12 +64514,11 @@
     "scripts/db-tests/metricas-executivas.sql",
     "scripts/db-tests/missao-e-kudos-sem-forja.sql",
     "scripts/db-tests/missao-e-kudos.sql",
+    "scripts/db-tests/pesquisa-rapida-anonima.sql",
     "scripts/db-tests/ponto-no-servidor.sql",
     "scripts/db-tests/ponto-unico-por-dia.sql",
     "scripts/db-tests/porta-indicadores-360.sql",
-    "scripts/db-tests/privilegios-minimos.sql",
-    "scripts/db-tests/progresso-de-trilha.sql",
-    "scripts/db-tests/relatorio-executivo.sql"
+    "scripts/db-tests/privilegios-minimos.sql"
    ]
   },
   {
@@ -65309,7 +65345,7 @@
   {
    "module": "src/services",
    "files": 121,
-   "lines": 26243,
+   "lines": 26263,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -65715,7 +65751,7 @@
   {
    "module": "src/test",
    "files": 768,
-   "lines": 86716,
+   "lines": 86754,
    "tables": [
     "enps_responses",
     "kudos",
@@ -66109,8 +66145,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 424,
-   "lines": 60313,
+   "files": 425,
+   "lines": 60380,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66201,8 +66237,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 9,
-   "lines": 819,
+   "files": 10,
+   "lines": 829,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -66217,7 +66253,8 @@
     "supabase/rollbacks/20261302120000_peso_de_tarefa_e_natureza_do_atraso.down.sql",
     "supabase/rollbacks/20261303090000_trilha_nas_tabelas_tecnicas.down.sql",
     "supabase/rollbacks/20261304090000_peso_inicial_bonus_e_estorno.down.sql",
-    "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql"
+    "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql",
+    "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql"
    ]
   },
   {
@@ -122744,6 +122781,18 @@
    },
    {
     "file": "src/test/pulseSurveysService.test.ts",
+    "name": "nao le a tabela de respostas: o autor nem chega ao navegador"
+   },
+   {
+    "file": "src/test/pulseSurveysService.test.ts",
+    "name": "sem a funcao no banco, o painel continua pela leitura antiga"
+   },
+   {
+    "file": "src/test/pulseSurveysService.test.ts",
+    "name": "erro na leitura aparece, em vez de virar zero respostas"
+   },
+   {
+    "file": "src/test/pulseSurveysService.test.ts",
     "name": "tolera pesquisa inexistente"
    },
    {
@@ -135515,16 +135564,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Managers can view anonymous aggregated responses",
-    "table": "pulse_responses",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can submit responses",
     "table": "pulse_responses",
     "cmd": "INSERT",
@@ -137493,6 +137532,16 @@
     "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
     "check": "",
     "src": "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql"
+   },
+   {
+    "name": "Managers can view anonymous aggregated responses",
+    "table": "pulse_responses",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -147667,6 +147716,16 @@
     "src": "supabase/migrations/20261304091100_pesos_corrigidos_bonus_e_estorno.sql"
    },
    {
+    "function": "pulse_respostas_sem_autor",
+    "msg": "Sem permissão para ver os resultados da pesquisa",
+    "src": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
+   },
+   {
+    "function": "pulse_mantem_anonimato",
+    "msg": "Esta pesquisa já tem respostas anônimas e não pode virar identificada",
+    "src": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
+   },
+   {
     "function": "indicadores_360_gifts",
     "msg": "chave invalida para indicadores-360",
     "src": "supabase/rollbacks/20261230140000_gestao_chaves_indicadores_360.down.sql"
@@ -152741,8 +152800,8 @@
    "pulse_responses": {
     "rls": "enabled",
     "SELECT": [
-     "public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-     "public: (user_id = auth.uid())"
+     "public: (user_id = auth.uid())",
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
     ],
     "INSERT": [
      "public: (user_id = auth.uid())"
@@ -154034,6 +154093,7 @@
    "scripts/db-tests/esquema-kit-legado.sql",
    "scripts/db-tests/esquema-metricas-executivas.sql",
    "scripts/db-tests/esquema-missao-kudos-sem-forja.sql",
+   "scripts/db-tests/esquema-pesquisa-anonima.sql",
    "scripts/db-tests/esquema-porta-360.sql",
    "scripts/db-tests/esquema-privilegios.sql",
    "scripts/db-tests/esquema-relatorio-executivo.sql",
@@ -154257,7 +154317,8 @@
    "supabase/migrations/20261301100000_exclusao_logica_com_trilha.sql",
    "supabase/migrations/20261301200000_dois_fatores_nas_acoes_de_admin.sql",
    "supabase/migrations/20261302120000_peso_de_tarefa_e_natureza_do_atraso.sql",
-   "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql"
+   "supabase/migrations/20261303090000_trilha_nas_tabelas_tecnicas.sql",
+   "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -167681,6 +167742,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pulse_respostas_sem_autor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pulse_respostas_sem_autor",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pulse_mantem_anonimato",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "aplicar_trilha_exclusao",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -171168,6 +171253,11 @@
    "path": "scripts/db-tests/esquema-missao-kudos.sql",
    "lines": 30
   },
+  "scripts/db-tests/esquema-pesquisa-anonima.sql": {
+   "path": "scripts/db-tests/esquema-pesquisa-anonima.sql",
+   "lines": 37,
+   "uses_service_role": true
+  },
   "scripts/db-tests/esquema-ponto-e-trilha.sql": {
    "path": "scripts/db-tests/esquema-ponto-e-trilha.sql",
    "lines": 36
@@ -171292,6 +171382,10 @@
    "temporal": [
     "update public.kudos set created_at = now() - interval '2 days'"
    ]
+  },
+  "scripts/db-tests/pesquisa-rapida-anonima.sql": {
+   "path": "scripts/db-tests/pesquisa-rapida-anonima.sql",
+   "lines": 66
   },
   "scripts/db-tests/ponto-no-servidor.sql": {
    "path": "scripts/db-tests/ponto-no-servidor.sql",
@@ -200080,7 +200174,7 @@
   },
   "src/services/pulseSurveysService.ts": {
    "path": "src/services/pulseSurveysService.ts",
-   "lines": 305,
+   "lines": 325,
    "exports": [
     "interface PulseSurvey",
     "interface SurveyQuestion",
@@ -200092,6 +200186,10 @@
    ],
    "tables": [
     {
+     "table": "pulse_responses",
+     "op": "select"
+    },
+    {
      "table": "pulse_surveys",
      "op": "select"
     },
@@ -200117,10 +200215,6 @@
     },
     {
      "table": "pulse_surveys",
-     "op": "select"
-    },
-    {
-     "table": "pulse_responses",
      "op": "select"
     },
     {
@@ -200145,6 +200239,11 @@
     }
    ],
    "table_cols": {
+    "pulse_responses": [
+     "answers",
+     "survey_id",
+     "user_id"
+    ],
     "pulse_surveys": [
      "created_by",
      "department_id",
@@ -200153,11 +200252,6 @@
      "questions",
      "starts_at",
      "status"
-    ],
-    "pulse_responses": [
-     "answers",
-     "survey_id",
-     "user_id"
     ],
     "team_members": [
      "department_id",
@@ -212472,7 +212566,7 @@
   },
   "src/test/pulseSurveysService.test.ts": {
    "path": "src/test/pulseSurveysService.test.ts",
-   "lines": 300,
+   "lines": 334,
    "is_test": true,
    "tests": [
     "pulseSurveysService — sessão",
@@ -212496,6 +212590,9 @@
     "calcula média de rating, distribuição do select e NPS",
     "ignora respostas não numéricas no rating",
     "não divide por zero quando não há respostas",
+    "nao le a tabela de respostas: o autor nem chega ao navegador",
+    "sem a funcao no banco, o painel continua pela leitura antiga",
+    "erro na leitura aparece, em vez de virar zero respostas",
     "tolera pesquisa inexistente",
     "reconhece o SUS pela ordem oficial e calcula as notas",
     "não marca como SUS quando as perguntas estão fora de ordem",
@@ -212509,7 +212606,7 @@
   },
   "src/test/pulseSus187.test.ts": {
    "path": "src/test/pulseSus187.test.ts",
-   "lines": 63,
+   "lines": 67,
    "is_test": true,
    "tests": [
     "etapa 187 - SUS no motor de Pulse",
@@ -225264,6 +225361,11 @@
     "manager"
    ]
   },
+  "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql": {
+   "path": "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
+   "lines": 67,
+   "uses_service_role": true
+  },
   "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql": {
    "path": "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql",
    "lines": 43
@@ -225299,6 +225401,10 @@
   "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql": {
    "path": "supabase/rollbacks/20261304091100_pesos_corrigidos_bonus_e_estorno.down.sql",
    "lines": 168
+  },
+  "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql": {
+   "path": "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql",
+   "lines": 10
   },
   "supabase/tests/e338-porta-360-consumidor.sql": {
    "path": "supabase/tests/e338-porta-360-consumidor.sql",
@@ -225458,10 +225564,37 @@
   }
  },
  "git": {
-  "sha": "baa6b7fe7a8a2c2aea35702063391c7bdb0f879b",
+  "sha": "30e85085af72a815332c6c57b3befd510f5b5030",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "30e8508",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "security(pesquisas): pesquisa rapida anonima nao mostra mais quem respondeu (#1295)",
+    "files": [
+     "scripts/db-tests/esquema-pesquisa-anonima.sql",
+     "scripts/db-tests/pesquisa-rapida-anonima.sql",
+     "scripts/db-tests/sugestao.yml",
+     "src/services/pulseSurveysService.ts",
+     "src/test/pulseSurveysService.test.ts",
+     "src/test/pulseSus187.test.ts",
+     "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
+     "supabase/rollbacks/20261304093000_pesquisa_rapida_anonima_de_verdade.down.sql"
+    ]
+   },
+   {
+    "sha": "3863cb9",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): fecha o inventario do trabalho descartado e atualiza o mapa (#1300)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md",
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "baa6b7f",
     "date": "2026-12-31",
@@ -225850,41 +225983,16 @@
     "files": [
      "docs/garimpo/INVENTARIO.md"
     ]
-   },
-   {
-    "sha": "98407db",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(e513): relatorio executivo sem formula inventada (#1259)",
-    "files": [
-     "scripts/db-tests/esquema-relatorio-executivo.sql",
-     "scripts/db-tests/relatorio-executivo.sql",
-     "supabase/migrations/20261230132000_e513_relatorio_sem_formula.sql",
-     "supabase/rollbacks/20261230132000_e513_relatorio_sem_formula.down.sql"
-    ]
-   },
-   {
-    "sha": "0ee4d06",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(e513): horas de treino vem da duracao real do modulo, nao de constante (#1258)",
-    "files": [
-     "scripts/db-tests/esquema-metricas-executivas.sql",
-     "scripts/db-tests/metricas-executivas.sql",
-     "src/test/dashboardSemFormulaFicticia.test.ts",
-     "supabase/migrations/20261230124500_e513_horas_de_treino_reais.sql",
-     "supabase/rollbacks/20261230124500_e513_horas_de_treino_reais.down.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/garimpo/INVENTARIO.md",
-    7
+    8
    ],
    [
     "scripts/db-tests/sugestao.yml",
-    5
+    6
    ],
    [
     "scripts/db-tests/rodar.sh",
@@ -225899,23 +226007,15 @@
     3
    ],
    [
+    "graphify-out/GRAPH_REPORT.md",
+    2
+   ],
+   [
+    "graphify-out/manifest.json",
+    2
+   ],
+   [
     "src/components/navigation/PageShell.tsx",
-    2
-   ],
-   [
-    "scripts/db-tests/esquema-metricas-executivas.sql",
-    2
-   ],
-   [
-    "scripts/db-tests/esquema-relatorio-executivo.sql",
-    2
-   ],
-   [
-    "scripts/db-tests/metricas-executivas.sql",
-    2
-   ],
-   [
-    "scripts/db-tests/relatorio-executivo.sql",
     2
    ],
    [
@@ -225943,19 +226043,27 @@
     2
    ],
    [
-    "src/components/SeasonalEventBanner.tsx",
+    "scripts/db-tests/esquema-pesquisa-anonima.sql",
     1
    ],
    [
-    "src/components/WeeklyChallengeCard.tsx",
+    "scripts/db-tests/pesquisa-rapida-anonima.sql",
     1
    ],
    [
-    "src/test/faixaEventoSemEnfeite.test.tsx",
+    "src/services/pulseSurveysService.ts",
     1
    ],
    [
-    "src/App.tsx",
+    "src/test/pulseSurveysService.test.ts",
+    1
+   ],
+   [
+    "src/test/pulseSus187.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261304093000_pesquisa_rapida_anonima_de_verdade.sql",
     1
    ]
   ]
