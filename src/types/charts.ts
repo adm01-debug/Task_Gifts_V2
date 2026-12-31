@@ -30,32 +30,6 @@ export interface WeeklyEngagementData {
 }
 
 // Shop Service Types
-export interface ShopPurchaseRow {
-  id: string;
-  user_id: string;
-  reward_id: string;
-  quantity: number;
-  total_coins: number;
-  status: string;
-  notes: string | null;
-  processed_at: string | null;
-  processed_by: string | null;
-  created_at: string;
-  reward: {
-    id: string;
-    name: string;
-    description: string | null;
-    price_coins: number;
-    category: string;
-    rarity: string;
-    image_url: string | null;
-    stock: number | null;
-    is_active: boolean;
-    created_at: string;
-    updated_at: string;
-  };
-}
-
 // Achievement Types
 export interface AchievementRecord {
   icon: string;
@@ -65,10 +39,3 @@ export interface AchievementRecord {
 }
 
 // Profile Types for DepartmentsManager
-export interface ProfileBasic {
-  id: string;
-  display_name: string | null;
-  email: string | null;
-  level: number;
-  xp: number;
-}

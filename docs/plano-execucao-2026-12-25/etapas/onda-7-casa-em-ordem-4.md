@@ -17,11 +17,13 @@ Objetivo: Limpeza, testes e documentos que evitam retrabalho. Leia antes as [reg
 - **Escopo — NÃO fazer:** Não tocar em lib/format.ts, lib/validations.ts nem no GoalUpdate de goalsService.ts:39.
 - **Arquivos/objetos esperados:** `src/constants/texts.ts`, `src/utils/validators.ts`, `src/utils/formatters.ts`, `src/types/charts.ts`, `src/types/goals.ts`.
 - **Checklist de conclusão:**
-  - [ ] `ls src/constants/texts.ts src/utils/validators.ts` devolve "No such file"
-  - [ ] `rg -n "ShopPurchaseRow|ProfileBasic" src` vazio
-  - [ ] `npm run typecheck` com código 0
-  - [ ] CI verde, PR mergeada na `main` e deploy da Vercel READY
-  - [ ] Inventário atualizado: E03-L408, E03-L409, E03-L410, E03-L411, E03-L412 → resolvido (E182)
+  - [x] `ls src/constants/texts.ts src/utils/validators.ts` devolve "No such file"
+  - [x] `rg -n "ShopPurchaseRow|ProfileBasic" src` vazio
+  - [x] `npm run typecheck` com código 0 (feito)
+  - [x] CI verde e PR mergeada na `main`
+  - [ ] deploy da Vercel READY ? **nao aplicavel**: a Vercel esta pausada por ordem do dono (503 DEPLOYMENT_PAUSED);
+        sem deploy, a conferencia de producao desta etapa fica pendente
+  - [x] Inventário atualizado: E03-L408, E03-L409, E03-L410, E03-L411, E03-L412 → resolvido (E182)
 - **Evidência a anexar:** Saída dos comandos · **Rollback:** Reverter a PR · **Se travar:** registrar o erro aqui e parar (regra 11).
 
 ### E183 — Dar nomes próprios aos hooks de competências e ao cartão de duelos
